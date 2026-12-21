@@ -46,7 +46,7 @@ describe('la pestaña «Presupuesto» de cada ministerio (ajuste f19-a3)', () =>
     const { vista } = pestana('sanidad');
     const texto = vista.elemento.textContent!;
     expect(texto).toMatch(/Presupuesto del ministerio · [\d.]+ M\$ al año · \d+,\d % del gasto/);
-    expect(texto).toMatch(/[\d.]+ empleados públicos\* · sueldo medio de [\d.]+ \$ al año/);
+    expect(texto).toMatch(/[\d.]+ empleados públicos · sueldo medio de [\d.]+ \$ al año/);
     expect(texto).toContain('Puestos nuevos');
     expect(texto).toContain('Subida de los sueldos');
     expect(texto).toContain('Inversión');

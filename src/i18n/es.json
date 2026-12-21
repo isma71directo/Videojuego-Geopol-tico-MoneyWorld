@@ -26,7 +26,8 @@
       "nombreProvisional": "nombre provisional",
       "enDesarrollo": "En desarrollo: {fase}",
       "mapa": "Explorar el mapa",
-      "mapaAviso": "El mundo del 1 de enero de 2010"
+      "mapaAviso": "El mundo del 1 de enero de 2010",
+      "creditos": "Créditos"
     },
     "ajustes": {
       "titulo": "Ajustes",
@@ -65,7 +66,7 @@
       },
       "datos": {
         "titulo": "Datos",
-        "descripcion": "Un dato real del juego es incorrecto o falta."
+        "descripcion": "Un dato del juego es incorrecto o falta."
       },
       "datosTitulo": "Datos que se añaden al aviso",
       "datosAyuda": "Si GitHub abre el formulario sin estos datos, cópialos aquí y pégalos al final.",
@@ -92,7 +93,6 @@
         "esperanzaVida": "Esperanza de vida",
         "anos": "{valor} años",
         "sinDato": "Sin dato",
-        "estimado": "* Estimación: no hay dato real de 2010 para este valor.",
         "dependiente": "Territorio dependiente de {soberano}",
         "especial": "Estatus especial: {estatus}",
         "noJugable": "No se puede elegir para jugar",
@@ -102,7 +102,6 @@
           "medio-alto": "Media-alta",
           "alto": "Alta"
         },
-        "datos2010": "Datos de 2010",
         "nivelRenta": "Nivel de renta",
         "cargando": "Cargando el gobierno…",
         "regimen": "Régimen",
@@ -129,8 +128,7 @@
           "etiqueta": "Ficha de {pais}",
           "resumen": "Resumen",
           "economia": "Economía",
-          "sociedad": "Sociedad",
-          "fuentes": "Fuentes"
+          "sociedad": "Sociedad"
         },
         "sectores": {
           "titulo": "PIB por sectores",
@@ -152,17 +150,6 @@
         "unidades": {
           "densidad": "{valor} hab./km²",
           "toneladas": "{valor} t"
-        },
-        "fuentes": {
-          "sinDato": "Sin dato",
-          "ausente": "el país no figura entre los productores (0)",
-          "gobierno": "Jefes de Estado y de Gobierno",
-          "cargosWikidata": "Wikidata, cargos a 1 de enero de 2010",
-          "cargosManual": "Wikidata, cargos a 1 de enero de 2010, con una corrección a mano anotada en el script de datos",
-          "regimenManual": "Corrección a mano: {motivo}",
-          "regimenWikidata": "Wikidata (forma de gobierno: {forma})",
-          "regimenRegla": "Deducido de los cargos: {regla}",
-          "estimacion": "Estimación, no es un dato real ({metodo})"
         },
         "superficie": "Superficie",
         "densidad": "Densidad",
@@ -221,16 +208,7 @@
         "capitalDe": "Capital de {pais}",
         "ciudadDe": "Ciudad de {pais}",
         "poblacion": "Población",
-        "anioDato": "Año del dato",
-        "fuente": "Fuente",
         "sinDato": "Sin dato",
-        "sinAnio": "Sin indicar",
-        "conAnio": "{valor} ({anio})",
-        "fuentes": {
-          "WD": "Wikidata (población del municipio)",
-          "ONU": "Naciones Unidas (aglomeración urbana)"
-        },
-        "notaAnio": "No hay dato de 2010: es el más cercano que hay.",
         "verPais": "Ver la ficha de {pais}",
         "cerrar": "Cerrar ficha de la ciudad",
         "capitalRegionalDe": "Capital de {region} ({pais})"
@@ -240,28 +218,15 @@
         "poblacion": "Población",
         "pib": "PIB",
         "pibPorHabitante": "PIB por habitante",
-        "fuentePoblacion": "Fuente de la población",
-        "fuentePib": "Fuente del PIB",
         "sinDato": "Sin dato",
         "cargando": "Cargando datos…",
         "conAnio": "{valor} ({anio})",
-        "fuentes": {
-          "DOSE": "DOSE ({anio})",
-          "WD": "Wikidata ({anio})",
-          "BM": "Banco Mundial ({anio})",
-          "FMI": "FMI ({anio})",
-          "OWID": "Our World in Data ({anio})",
-          "EST": "Estimación"
-        },
-        "estimado": "* Estimación: no hay dato real de 2010 de esta región.",
-        "ajustado": "Datos de 2010, ajustados para que las regiones sumen el total del país.",
         "verPais": "Ver la ficha de {pais}",
         "cerrar": "Cerrar ficha de la región",
         "pestanas": {
           "resumen": "Resumen",
           "economia": "Economía",
           "ciudades": "Ciudades",
-          "fuentes": "Fuentes",
           "etiqueta": "Ficha de {region}"
         },
         "pais": "País",
@@ -288,9 +253,7 @@
           "agricultura": "Agricultura",
           "industria": "Industria",
           "servicios": "Servicios",
-          "delPais": "Sin dato de la región: reparto de {pais} (Banco Mundial, 2010).",
-          "sinDato": "Sin dato del reparto por sectores.",
-          "industriaNota": "En DOSE, la industria incluye las manufacturas y, según el país, la minería y la energía."
+          "sinDato": "Sin actividad económica que mostrar."
         },
         "sectoresArticulo": {
           "agricultura": "la agricultura",
@@ -302,8 +265,7 @@
           "yacimientos": "{n} yacimientos",
           "yacimiento": "1 yacimiento",
           "ejemplos": "Por ejemplo: {lista}",
-          "nada": "Sin yacimientos registrados en las fuentes. No quiere decir que la región no tenga recursos.",
-          "nota": "Grandes yacimientos minerales (USGS, 2005) y campos de petróleo y gas y minas de carbón activos en 2010 (Wikidata). No es un inventario completo.",
+          "nada": "Sin grandes yacimientos conocidos.",
           "tipos": {
             "energia": "Energía",
             "preciosos": "Metales preciosos y gemas",
@@ -372,26 +334,6 @@
           "capitalRegion": "Capital de la región",
           "ir": "Ir a {ciudad} en el mapa",
           "sinPoblacion": "Sin dato"
-        },
-        "fuentesRegion": {
-          "poblacion": "Población",
-          "pib": "PIB",
-          "sectores": "Sectores",
-          "sectoresDose": "DOSE (2010)",
-          "sectoresConjunto": "DOSE (2010), de una región más amplia que la incluye",
-          "sectoresPais": "Banco Mundial (2010), los del país",
-          "recursos": "Recursos",
-          "recursosFuente": "USGS, Major Mineral Deposits of the World (2005), y Wikidata (activos en 2010)",
-          "superficie": "Superficie",
-          "superficieWd": "Wikidata (suma de sus provincias)",
-          "superficieMapa": "Medida en el mapa (estimada)",
-          "superficiePais": "La del país",
-          "capital": "Capital",
-          "capitalNe": "Natural Earth",
-          "capitalWd": "Wikidata (capital de la entidad a la que pertenecen sus provincias)",
-          "capitalPais": "La capital del país",
-          "ciudades": "Ciudades",
-          "ciudadesFuente": "Natural Earth y Wikidata (población de 2010 o la más cercana)"
         }
       },
       "capas": {
@@ -449,9 +391,8 @@
         "entre": "{desde} a {hasta}",
         "oMas": "{valor} o más",
         "sinReservas": "Sin reservas",
-        "estimado": "Dato estimado",
         "sinDatos": "Sin datos",
-        "datos2010": "Datos de 2010",
+        "datos2010": "A 1 de enero de 2010",
         "leyenda": "Leyenda de la capa del mapa",
         "selector": {
           "boton": "Capa del mapa: {capa}. Pulsa C para elegir otra",
@@ -1022,7 +963,6 @@
         "tesoreria": "Tesorería inicial",
         "popularidad": "Popularidad inicial",
         "desglose": "Cómo se estiman",
-        "provisional": "Estimaciones provisionales con fórmula: la tesorería son los ingresos públicos de un mes (FMI, 2010) y la popularidad parte de 50 y cambia con la economía y los años del líder en el cargo. Se sustituirán por el presupuesto y la opinión pública en fases posteriores.",
         "factores": {
           "base": "Punto de partida",
           "crecimiento": "Crecimiento económico",
@@ -1069,7 +1009,7 @@
       "tesoreria": "Tesorería",
       "tesoreriaAyuda": "Dinero en caja del Estado. Cada mes entra lo que se recauda y sale lo que se gasta; si baja de un mes de gastos, el Estado emite deuda (Fase 17). Empezó con los ingresos de un mes.",
       "popularidad": "Popularidad",
-      "popularidadAyuda": "Popularidad del gobierno. Estimación provisional con la economía, los años del líder en el cargo y el régimen. La opinión pública llega en la Fase 56.",
+      "popularidadAyuda": "Popularidad del gobierno: depende de la economía, de los años del líder en el cargo y del régimen. La opinión pública llega en la Fase 56.",
       "salir": {
         "titulo": "¿Salir al menú?",
         "texto": "No hay nada sin guardar: lo que tengas guardado podrás cargarlo después.",
@@ -1224,7 +1164,6 @@
       "graficoTitulo": "Ingresos y gastos desde enero de 2010 (miles de millones de $ al año)",
       "graficoDeudaTitulo": "Deuda pública desde enero de 2010 (miles de millones de $)",
       "ministeriosTitulo": "Gasto de cada ministerio",
-      "nota": "Totales del FMI y partes del Banco Mundial (2010). * Estimado: el reparto entre ministerios (salvo sanidad, educación y defensa) y las partidas internas.",
       "ventanaNota": "La deuda se podrá gestionar en la Fase 20.",
       "sinDatos": "No hay datos para su presupuesto.",
       "rating": "Rating de la deuda",
@@ -1244,7 +1183,7 @@
       "primaCorta": "Prima",
       "saldoValor": "{dinero} ({parte} de los ingresos)",
       "interesesValor": "{dinero} ({parte} de los ingresos)",
-      "ministerioValor": "{dinero}{marca} · {parte}"
+      "ministerioValor": "{dinero} · {parte}"
     },
     "alertas": {
       "etiqueta": "Alerta económica",
@@ -1308,25 +1247,25 @@
     },
     "economia": {
       "enLaPartida": "En la partida",
-      "datos2010": "Datos de 2010",
+      "datos2010": "El país en 2010",
       "pib": "PIB real",
       "pibAyuda": "Lo que produce el país al ritmo de un año, en dólares de 2010 (sin la subida de los precios).",
       "pibNominal": "PIB nominal",
       "pibNominalAyuda": "El PIB real a los precios de ahora (dólares corrientes): crece también con la inflación.",
       "paro": "Paro",
-      "paroAyuda": "Parados sobre la población activa (dato de 2010 del Banco Mundial); entre paréntesis, cuánto ha cambiado en 12 meses. Sube cuando la economía produce por debajo de lo que podría (ley de Okun) y, si se queda alto mucho tiempo, parte se vuelve estructural y ya no baja solo. Los parados gastan menos y el paro hunde la confianza.",
+      "paroAyuda": "Parados sobre la población activa; entre paréntesis, cuánto ha cambiado en 12 meses. Sube cuando la economía produce por debajo de lo que podría (ley de Okun) y, si se queda alto mucho tiempo, parte se vuelve estructural y ya no baja solo. Los parados gastan menos y el paro hunde la confianza.",
       "inflacion": "Inflación",
-      "inflacionAyuda": "Cuánto suben los precios al año al ritmo de este mes (dato de 2010 del Banco Mundial). Cada país arrastra la suya: baja con mucho paro y sube cuando falta (por ejemplo, si se gasta de más). Por encima del 10 % resta inversión y confianza de las empresas; con deflación (en negativo) se consume menos. El banco central, que la frena, llega en la Fase 23.",
+      "inflacionAyuda": "Cuánto suben los precios al año al ritmo de este mes. Cada país arrastra la suya: baja con mucho paro y sube cuando falta (por ejemplo, si se gasta de más). Por encima del 10 % resta inversión y confianza de las empresas; con deflación (en negativo) se consume menos. El banco central, que la frena, llega en la Fase 23.",
       "crecimiento": "Crecimiento (12 meses)",
       "crecimientoDesde": "Crecimiento desde 2010 (anual)",
-      "crecimientoAyuda": "Cuánto ha crecido el PIB real en los últimos 12 meses (o, si aún no ha pasado un año, desde enero de 2010, al ritmo de un año). Empieza con el crecimiento real de 2010 y se acerca poco a poco al potencial.",
+      "crecimientoAyuda": "Cuánto ha crecido el PIB real en los últimos 12 meses (o, si aún no ha pasado un año, desde enero de 2010, al ritmo de un año). Empieza con el crecimiento de 2010 y se acerca poco a poco al potencial.",
       "potencial": "Crecimiento potencial",
       "potencialAyuda": "Lo que crecería el país con su inversión, su población y su productividad, sin el empuje (o el freno) de 2010 ni el de la confianza.",
       "confianzaConsumidores": "Confianza de los consumidores",
       "confianzaEmpresas": "Confianza de las empresas",
-      "confianzaAyuda": "Índice: 100 es lo normal. Sube cuando el país crece por encima de su potencial y baja cuando crece por debajo; con más confianza se consume y se invierte más. Estimada al empezar a partir del crecimiento de 2010 (no hay datos de todos los países).",
+      "confianzaAyuda": "Índice: 100 es lo normal. Sube cuando el país crece por encima de su potencial y baja cuando crece por debajo; con más confianza se consume y se invierte más.",
       "consumo": "Consumo de los hogares",
-      "consumoAyuda": "Lo que gastan los hogares, en % del PIB (dato de 2010 de la ONU, que mueve la confianza).",
+      "consumoAyuda": "Lo que gastan los hogares, en % del PIB. Lo mueve la confianza.",
       "inversion": "Inversión",
       "inversionAyuda": "Lo que se invierte en máquinas, edificios e infraestructuras, en % del PIB: se suma al capital y hace crecer la producción.",
       "ahorro": "Ahorro nacional",
@@ -1344,7 +1283,7 @@
       "graficoTitulo": "PIB real desde enero de 2010 (miles de millones de dólares de 2010)",
       "mes": "Mes",
       "milesDeMillones": "{valor} mil M$",
-      "nota": "PIB real en dólares de 2010. * Confianza estimada.",
+      "nota": "PIB real en dólares de 2010.",
       "graficoPreciosTitulo": "Paro e inflación desde enero de 2010 (%)",
       "sinDatos": "Sin datos para su economía.",
       "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 23."
@@ -1382,7 +1321,7 @@
       "pensionesAyuda": "Cuánto suben las pensiones cada enero. Subirlas más que los precios sube el consumo y el gasto; menos, ahorra, pero los pensionistas pierden poder de compra.",
       "pensionesConIpc": "Con el IPC, como dice la ley",
       "prestacion": "Prestación de cada parado",
-      "prestacionAyuda": "Lo que cobra al año, de media, cada parado (estimado). Más prestación sostiene el consumo, pero cuesta más cuanto más paro hay.",
+      "prestacionAyuda": "Lo que cobra al año, de media, cada parado. Más prestación sostiene el consumo, pero cuesta más cuanto más paro hay.",
       "prestacionValor": "{dinero} al año",
       "ministeriosTitulo": "Presupuesto de cada ministerio",
       "pestanaNuevo": "General",
@@ -1409,8 +1348,8 @@
       "sinCambios": "Sin cambios",
       "aplicar": "Aplicar el ajuste",
       "ordenado": "Ordenado: vale desde el {fecha}.",
-      "ministeriosNota": "Pulsa un ministerio para abrir su ventana y decidir su presupuesto. * Empleados estimados.",
-      "ministerioFila": "{dinero} · {parte} · {empleados} empleados*",
+      "ministeriosNota": "Pulsa un ministerio para abrir su ventana y decidir su presupuesto.",
+      "ministerioFila": "{dinero} · {parte} · {empleados} empleados",
       "abrirMinisterio": "Abrir el ministerio"
     },
     "cambios": {
@@ -1439,7 +1378,7 @@
     "ministerioPresupuesto": {
       "titulo": "Presupuesto del ministerio",
       "cabecera": "{dinero} al año · {parte} del gasto del Estado",
-      "empleados": "{empleados} empleados públicos* · sueldo medio de {sueldo} al año",
+      "empleados": "{empleados} empleados públicos · sueldo medio de {sueldo} al año",
       "personal": "Personal",
       "puestos": "Puestos nuevos (en negativo, despidos)",
       "puestosNuevos": "Cuestan {dinero} al año. Empiezan el {fecha}, cuando acabe la oposición; la mitad los ocuparán parados.",
@@ -1460,8 +1399,7 @@
       "obras": "Las obras, con su presupuesto de construcción que se gasta según avanzan, llegan con la Fase 36. Hasta entonces, la inversión es una partida que se sube o se baja.",
       "total": "Con estos cambios: {dinero} al año ({cambio}).",
       "aplicar": "Aplicar los cambios",
-      "ordenado": "Ordenado: {n} cambios, cada uno cuando le toca (ver «Cambios pendientes»).",
-      "nota": "* Estimado: no hay datos abiertos de empleados públicos por ministerio; salen del gasto de personal y de un sueldo medio según el nivel de renta."
+      "ordenado": "Ordenado: {n} cambios, cada uno cuando le toca (ver «Cambios pendientes»)."
     },
     "tesoro": {
       "titulo": "Deuda y Tesoro",
@@ -1789,7 +1727,7 @@
     },
     "economia": {
       "titulo": "Economía de un país",
-      "nota": "Lo que se ve en la pestaña Economía de la ficha de cada país y en Economía › Economía, con los datos reales de 2010: indicadores con sus iconos (también el paro y la inflación), producción de los siete sectores y los gráficos del PIB y del paro y la inflación, que se dibujan al aparecer y laten con cada dato nuevo. Debajo, su presupuesto, como en Gobierno › Presupuesto: ingresos, gastos, déficit, deuda, de dónde sale el dinero y en qué se gasta, y cada ministerio por dentro. Al final, la pestaña «Deuda y Tesoro» de Economía y Hacienda: la tesorería, lo que pide el mercado por cada plazo, el calendario de vencimientos, el Tesoro automático, emitir y recomprar. Pulsa «Avanzar un año» para ver cómo evolucionan.",
+      "nota": "Lo que se ve en la pestaña Economía de la ficha de cada país y en Economía › Economía: indicadores con sus iconos (también el paro y la inflación), producción de los siete sectores y los gráficos del PIB y del paro y la inflación, que se dibujan al aparecer y laten con cada dato nuevo. Debajo, su presupuesto, como en Gobierno › Presupuesto: ingresos, gastos, déficit, deuda, de dónde sale el dinero y en qué se gasta, y cada ministerio por dentro. Al final, la pestaña «Deuda y Tesoro» de Economía y Hacienda: la tesorería, lo que pide el mercado por cada plazo, el calendario de vencimientos, el Tesoro automático, emitir y recomprar. Pulsa «Avanzar un año» para ver cómo evolucionan.",
       "avanzar": "Avanzar un año",
       "reiniciar": "Volver a 2010"
     },
@@ -1840,7 +1778,7 @@
     },
     "capas": {
       "titulo": "Capas del mapa",
-      "nota": "Rampas de color de cada capa, creadas con código. Van de oscuro a claro: más claro es más (en crecimiento e inflación, más lejos de cero). Se distinguen también con los tres tipos de daltonismo. En el mapa, el rayado marca los datos estimados."
+      "nota": "Rampas de color de cada capa, creadas con código. Van de oscuro a claro: más claro es más (en crecimiento e inflación, más lejos de cero). Se distinguen también con los tres tipos de daltonismo."
     },
     "componentes": {
       "ventanas": {
@@ -1861,7 +1799,7 @@
       },
       "tabla": {
         "titulo": "Componentes · Tablas y deslizadores",
-        "nota": "Los 20 países más poblados en 2010 (datos reales). Pulsa el título de una columna para ordenar y otra vez para darle la vuelta. Con el teclado: Tab hasta la tabla, flechas arriba y abajo para recorrer las filas e Intro para elegir.",
+        "nota": "Los 20 países más poblados en 2010. Pulsa el título de una columna para ordenar y otra vez para darle la vuelta. Con el teclado: Tab hasta la tabla, flechas arriba y abajo para recorrer las filas e Intro para elegir.",
         "etiqueta": "Países más poblados de 2010",
         "pais": "País"
       },
@@ -1906,11 +1844,11 @@
       },
       "graficos": {
         "titulo": "Componentes · Gráficos",
-        "nota": "Gráficos en SVG propio. Pasa el ratón por las barras y las líneas (o usa las flechas con el foco en el gráfico) y prueba «Ver como tabla». Las barras y el mix eléctrico usan datos reales de 2010; las líneas, datos inventados hasta que el juego tenga años de historia.",
+        "nota": "Gráficos en SVG propio. Pasa el ratón por las barras y las líneas (o usa las flechas con el foco en el gráfico) y prueba «Ver como tabla».",
         "pib": "Las 8 mayores economías de 2010 (PIB, miles de millones de $)",
         "pibRegion": "PIB de 2010 en {region} (miles de millones de $)",
         "mix": "Mix eléctrico de {pais} en 2010",
-        "lineas": "Ejemplo con datos inventados: índice de producción (2005 = 100)",
+        "lineas": "Índice de producción (2005 = 100)",
         "serieA": "País A",
         "serieB": "País B",
         "serieC": "País C",

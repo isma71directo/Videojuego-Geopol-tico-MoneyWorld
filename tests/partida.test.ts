@@ -139,12 +139,11 @@ describe('pantalla «Nueva partida» (tarea f10-t1)', () => {
     expect(resumen).toContain('Rodríguez Zapatero');
     expect(resumen).toContain('Monarquía parlamentaria');
     expect(document.querySelector('.nueva-partida__retrato svg')).not.toBeNull();
-    // Tesorería y popularidad iniciales, marcadas como estimación, y cómo se estiman.
+    // Tesorería y popularidad iniciales, y de qué depende la popularidad.
     const tesoreria = document.querySelector('.nueva-partida__inicio--tesoreria dd')!;
-    expect(tesoreria.textContent).toMatch(/^43\.\d{3} M\$\*$/);
-    expect(tesoreria.classList.contains('es-estimado')).toBe(true);
+    expect(tesoreria.textContent).toMatch(/^43\.\d{3} M\$$/);
     const popularidad = document.querySelector('.nueva-partida__inicio--popularidad dd')!;
-    expect(popularidad.textContent).toMatch(/^\d{2} %\*$/);
+    expect(popularidad.textContent).toMatch(/^\d{2} %$/);
     const factores = [...document.querySelectorAll<HTMLElement>('.nueva-partida__desglose li')];
     expect(factores.map((f) => f.dataset.factor)).toEqual([
       'base',
@@ -187,7 +186,7 @@ describe('pantalla «Nueva partida» (tarea f10-t1)', () => {
     );
     // La partida empieza con la popularidad que se ha enseñado.
     const partida = alEmpezar.mock.calls[0]![0] as Partida;
-    expect(`${partida.paises.ESP!.popularidad} %*`).toBe(popularidad.textContent);
+    expect(`${partida.paises.ESP!.popularidad} %`).toBe(popularidad.textContent);
   });
 
   it('un país no jugable no se puede elegir y lo dice', () => {

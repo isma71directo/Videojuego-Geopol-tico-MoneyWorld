@@ -2,7 +2,7 @@
  * La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3; decisiones del jugador: como en Power
  * & Revolution, en cifras y en porcentajes, y cada cambio vale cuando le toca).
  *
- * - El presupuesto del ministerio, sus empleados públicos (estimados) y su sueldo medio.
+ * - El presupuesto del ministerio, sus empleados públicos y su sueldo medio.
  * - Personal: puestos nuevos (empiezan cuando acaba la oposición) o despidos (el mes siguiente,
  *   con indemnización), y la subida de los sueldos.
  * - Inversión, compras y mantenimiento, y programas: en % y en dinero.
@@ -398,7 +398,6 @@ export function presupuestoMinisterio(
       total,
       el('div', { class: 'presupuesto-editable__pie' }, aplicar, aviso),
       pendientes,
-      el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.ministerioPresupuesto.nota')),
     );
     pintarPuestos();
     pintarTotal();

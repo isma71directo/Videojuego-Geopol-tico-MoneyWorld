@@ -1,7 +1,6 @@
 /**
  * Ficha de una región en el mapa (tarea f5-t3): el recuadro que aparece al pasar el ratón y el
- * panel que se abre al hacer clic. Muestra su país, su población y su PIB de 2010, con la fuente
- * de cada dato; las estimaciones llevan asterisco.
+ * panel que se abre al hacer clic. Muestra su país, su población y su PIB de 2010.
  */
 import { urlBandera } from '../av/banderas';
 import { dolares, dolaresPorPersona, enteros, personas, porcentaje } from '../compartido/formato';
@@ -30,9 +29,7 @@ import { nombreCapa, textoValorCapa } from './leyenda';
 /** Datos de una región en /public/data/regiones-2010-datos.json. */
 export interface DatosRegion {
   poblacion: number | null;
-  origenPoblacion: string | null;
   pib: number | null;
-  origenPib: string | null;
 }
 
 export interface ConjuntoRegiones {
@@ -40,31 +37,14 @@ export interface ConjuntoRegiones {
   regiones: Record<string, DatosRegion>;
 }
 
-const esEstimado = (origen: string | null): boolean => origen?.startsWith('EST:') ?? false;
-
-/** «DOSE:2010» → «DOSE (2010)»; «EST:poblacion» → «Estimación». */
-export function textoFuente(origen: string | null): string {
-  if (!origen) return t('juego.mapa.region.sinDato');
-  const [sigla, anio] = origen.split(':');
-  const clave = `juego.mapa.region.fuentes.${sigla}`;
-  const texto = t(clave, { anio: anio ?? '' });
-  return texto === clave ? origen : texto;
-}
-
 function nombrePais(region: RegionSenalada, paises: ConjuntoPaises | null): string {
   return paises?.paises[region.pais]?.nombre ?? region.pais;
 }
 
-/** Valor con asterisco si es una estimación. */
-const conMarca = (texto: string, estimado: boolean): string => (estimado ? `${texto}*` : texto);
-
-/** PIB por habitante (con asterisco si alguno de los dos datos es estimado) o null. */
-export function pibPorHabitante(datos: DatosRegion): { texto: string; estimado: boolean } | null {
+/** PIB por habitante, o null si falta alguno de los dos datos. */
+export function pibPorHabitante(datos: DatosRegion): string | null {
   if (!datos.pib || !datos.poblacion) return null;
-  return {
-    texto: dolaresPorPersona(datos.pib / datos.poblacion),
-    estimado: esEstimado(datos.origenPib) || esEstimado(datos.origenPoblacion),
-  };
+  return dolaresPorPersona(datos.pib / datos.poblacion);
 }
 
 function bandera(region: RegionSenalada, clase: string): HTMLImageElement {
@@ -82,17 +62,13 @@ export function lineaCapaRegion(
   capa: CapaDatos,
 ): string {
   if (capa.porRegion) {
-    const dato = valorRegion(capa, datos, region.superficie);
-    const texto = dato
-      ? conMarca(textoValorCapa(capa, dato.valor), dato.estimado)
-      : t('juego.mapa.region.sinDato');
+    const valor = valorRegion(capa, datos, region.superficie);
+    const texto = valor === null ? t('juego.mapa.region.sinDato') : textoValorCapa(capa, valor);
     return `${nombreCapa(capa)}: ${texto}`;
   }
   const pais = paises?.paises[region.pais];
-  const dato = pais ? valorPais(capa, pais) : null;
-  const texto = dato
-    ? conMarca(textoValorCapa(capa, dato.valor), dato.estimado)
-    : t('juego.mapa.region.sinDato');
+  const valor = pais ? valorPais(capa, pais) : null;
+  const texto = valor === null ? t('juego.mapa.region.sinDato') : textoValorCapa(capa, valor);
   return `${nombreCapa(capa)} (${nombrePais(region, paises)}): ${texto}`;
 }
 
@@ -129,14 +105,14 @@ export function contenidoRecuadroRegion(
       ? el(
           'span',
           { class: 'ficha__dato' },
-          `${t('juego.mapa.region.poblacion')}: ${conMarca(personas(datos.poblacion), esEstimado(datos.origenPoblacion))}`,
+          `${t('juego.mapa.region.poblacion')}: ${personas(datos.poblacion)}`,
         )
       : null,
     porHabitante
       ? el(
           'span',
           { class: 'ficha__dato' },
-          `${t('juego.mapa.region.pibPorHabitante')}: ${conMarca(porHabitante.texto, porHabitante.estimado)}`,
+          `${t('juego.mapa.region.pibPorHabitante')}: ${porHabitante}`,
         )
       : null,
     datos ? null : el('span', { class: 'ficha__dato' }, t('juego.mapa.region.cargando')),
@@ -163,15 +139,10 @@ const km2 = (valor: number): string =>
 const pesoTexto = (peso: number): string => porcentaje(peso * 100);
 
 /** Fila «nombre: valor», con una explicación al pasar el ratón o con el foco si se da. */
-function fila(titulo: string, valor: string, estimado = false, explicacion?: string): HTMLElement {
+function fila(titulo: string, valor: string, explicacion?: string): HTMLElement {
   const nombre = el('dt', explicacion ? { tabindex: 0 } : {}, titulo);
   if (explicacion) conInformacion(nombre, () => [el('strong', {}, titulo), el('br'), explicacion]);
-  return el(
-    'div',
-    { class: 'panel-pais__fila' },
-    nombre,
-    el('dd', { class: estimado ? 'es-estimado' : undefined }, valor),
-  );
+  return el('div', { class: 'panel-pais__fila' }, nombre, el('dd', {}, valor));
 }
 
 /** Reparto por sectores de la región o, si no lo hay, el de su país (y de dónde sale). */
@@ -199,7 +170,6 @@ function pestanaResumen(
   if (!datos) return [el('p', { class: 'panel-pais__pie' }, t('juego.mapa.region.cargando'))];
   const porHabitante = pibPorHabitante(datos);
   const superficie = economia?.superficie ?? null;
-  const superficieEstimada = economia?.origenSuperficie?.startsWith('EST:') ?? false;
   const densidad = datos.poblacion !== null && superficie ? datos.poblacion / superficie : null;
   const principal = economia?.capital ?? (economia?.ciudades[0] ? economia.ciudades[0][0] : null);
   const sectores = sectoresDeRegion(economia, pais);
@@ -215,52 +185,38 @@ function pestanaResumen(
       'dl',
       { class: 'panel-pais__datos' },
       fila(t('juego.mapa.region.pais'), nombrePais(region, paises)),
-      economia === undefined
+      principal === null
         ? null
         : fila(
             economia?.capital
               ? t('juego.mapa.region.capital')
               : t('juego.mapa.region.ciudadPrincipal'),
-            principal ?? sinDato,
-            false,
+            principal,
             t('juego.mapa.region.explicacion.capital'),
           ),
       fila(
         t('juego.mapa.region.poblacion'),
-        datos.poblacion === null
-          ? sinDato
-          : conMarca(enteros(datos.poblacion), esEstimado(datos.origenPoblacion)),
-        esEstimado(datos.origenPoblacion),
-        `${t('juego.mapa.region.explicacion.poblacion')} ${textoFuente(datos.origenPoblacion)}`,
+        datos.poblacion === null ? sinDato : enteros(datos.poblacion),
+        t('juego.mapa.region.explicacion.poblacion'),
       ),
       fila(
         t('juego.mapa.region.pib'),
-        datos.pib === null ? sinDato : conMarca(dolares(datos.pib), esEstimado(datos.origenPib)),
-        esEstimado(datos.origenPib),
-        `${t('juego.mapa.region.explicacion.pib')} ${textoFuente(datos.origenPib)}`,
+        datos.pib === null ? sinDato : dolares(datos.pib),
+        t('juego.mapa.region.explicacion.pib'),
       ),
-      fila(
-        t('juego.mapa.region.pibPorHabitante'),
-        porHabitante ? conMarca(porHabitante.texto, porHabitante.estimado) : sinDato,
-        porHabitante?.estimado ?? false,
-      ),
+      fila(t('juego.mapa.region.pibPorHabitante'), porHabitante ?? sinDato),
       economia === undefined
         ? null
         : fila(
             t('juego.mapa.region.superficie'),
-            superficie ? conMarca(km2(superficie), superficieEstimada) : sinDato,
-            superficieEstimada,
+            superficie ? km2(superficie) : sinDato,
             t('juego.mapa.region.explicacion.superficie'),
           ),
       densidad === null
         ? null
         : fila(
             t('juego.mapa.region.densidad'),
-            conMarca(
-              t('juego.mapa.region.habKm2', { n: enteros(Math.round(densidad)) }),
-              superficieEstimada || esEstimado(datos.origenPoblacion),
-            ),
-            superficieEstimada || esEstimado(datos.origenPoblacion),
+            t('juego.mapa.region.habKm2', { n: enteros(Math.round(densidad)) }),
             t('juego.mapa.region.explicacion.densidad'),
           ),
       actividad
@@ -270,7 +226,6 @@ function pestanaResumen(
               sector: t(`juego.mapa.region.sectores.${actividad.principal}`),
               peso: pesoTexto(actividad.peso),
             }),
-            false,
             t('juego.mapa.region.explicacion.actividad'),
           )
         : null,
@@ -371,16 +326,8 @@ function pestanaEconomia(
           formato: (v) => porcentaje(v),
         })
       : el('p', { class: 'panel-pais__pie' }, t('juego.mapa.region.sectores.sinDato')),
-    sectores?.delPais
-      ? el(
-          'p',
-          { class: 'panel-pais__pie' },
-          t('juego.mapa.region.sectores.delPais', { pais: nombrePais(region, paises) }),
-        )
-      : null,
     el('h3', { class: 'ficha-recursos__titulo' }, t('juego.mapa.region.recursos.titulo')),
     economia ? el('div', { class: 'ficha-recursos' }, ...listaRecursos(economia)) : null,
-    el('p', { class: 'panel-pais__pie' }, t('juego.mapa.region.recursos.nota')),
   ];
 }
 
@@ -432,75 +379,6 @@ function pestanaCiudades(
   ];
 }
 
-function pestanaFuentes(
-  datos: DatosRegion | null,
-  economia: EconomiaRegion | null | undefined,
-): Hijo[] {
-  const elemento = (titulo: string, texto: string): HTMLElement =>
-    el('li', {}, el('strong', {}, titulo), el('span', {}, texto));
-  const origenSectores = economia?.origenSectores;
-  const textoSuperficie: Record<string, string> = {
-    WD: t('juego.mapa.region.fuentesRegion.superficieWd'),
-    'EST:mapa': t('juego.mapa.region.fuentesRegion.superficieMapa'),
-  };
-  const textoCapital: Record<string, string> = {
-    NE: t('juego.mapa.region.fuentesRegion.capitalNe'),
-    WD: t('juego.mapa.region.fuentesRegion.capitalWd'),
-    pais: t('juego.mapa.region.fuentesRegion.capitalPais'),
-  };
-  return [
-    el(
-      'ul',
-      { class: 'ficha-fuentes' },
-      datos
-        ? elemento(
-            t('juego.mapa.region.fuentesRegion.poblacion'),
-            textoFuente(datos.origenPoblacion),
-          )
-        : null,
-      datos
-        ? elemento(t('juego.mapa.region.fuentesRegion.pib'), textoFuente(datos.origenPib))
-        : null,
-      economia === undefined
-        ? null
-        : elemento(
-            t('juego.mapa.region.fuentesRegion.sectores'),
-            origenSectores?.endsWith(':conjunto')
-              ? t('juego.mapa.region.fuentesRegion.sectoresConjunto')
-              : origenSectores
-                ? t('juego.mapa.region.fuentesRegion.sectoresDose')
-                : t('juego.mapa.region.fuentesRegion.sectoresPais'),
-          ),
-      economia
-        ? elemento(
-            t('juego.mapa.region.fuentesRegion.recursos'),
-            t('juego.mapa.region.fuentesRegion.recursosFuente'),
-          )
-        : null,
-      economia?.origenSuperficie
-        ? elemento(
-            t('juego.mapa.region.fuentesRegion.superficie'),
-            textoSuperficie[economia.origenSuperficie] ??
-              t('juego.mapa.region.fuentesRegion.superficiePais'),
-          )
-        : null,
-      economia?.origenCapital
-        ? elemento(
-            t('juego.mapa.region.fuentesRegion.capital'),
-            textoCapital[economia.origenCapital] ?? economia.origenCapital,
-          )
-        : null,
-      economia && economia.ciudades.length > 0
-        ? elemento(
-            t('juego.mapa.region.fuentesRegion.ciudades'),
-            t('juego.mapa.region.fuentesRegion.ciudadesFuente'),
-          )
-        : null,
-    ),
-    el('p', { class: 'panel-pais__pie' }, t('juego.mapa.region.sectores.industriaNota')),
-  ];
-}
-
 /** Contenido del panel de la región seleccionada (tarea f9-t3): cabecera y pestañas. */
 export function contenidoPanelRegion(
   region: RegionSenalada,
@@ -523,11 +401,6 @@ export function contenidoPanelRegion(
   );
   verPais.addEventListener('click', alVerPais);
   const { economia } = opciones;
-  const hayEstimados =
-    datos !== null &&
-    (esEstimado(datos.origenPoblacion) ||
-      esEstimado(datos.origenPib) ||
-      (economia?.origenSuperficie?.startsWith('EST:') ?? false));
   const pestanas = crearPestanas(
     [
       {
@@ -544,11 +417,6 @@ export function contenidoPanelRegion(
         id: 'ciudades',
         titulo: t('juego.mapa.region.pestanas.ciudades'),
         contenido: () => pestanaCiudades(economia, opciones.alIrACiudad),
-      },
-      {
-        id: 'fuentes',
-        titulo: t('juego.mapa.region.pestanas.fuentes'),
-        contenido: () => pestanaFuentes(datos, economia),
       },
     ],
     {
@@ -571,8 +439,6 @@ export function contenidoPanelRegion(
       t('juego.mapa.region.regionDe', { pais: nombrePais(region, paises) }),
     ),
     pestanas.elemento,
-    datos ? el('p', { class: 'panel-pais__pie' }, t('juego.mapa.region.ajustado')) : null,
-    hayEstimados ? el('p', { class: 'panel-pais__pie' }, t('juego.mapa.region.estimado')) : null,
     verPais,
   ];
 }

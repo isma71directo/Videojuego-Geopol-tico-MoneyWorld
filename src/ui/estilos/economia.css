@@ -90,11 +90,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.economia .panel-pais__fila dd.es-estimado {
-  color: var(--texto-suave);
-  font-style: italic;
-}
-
 .economia .panel-pais__pie {
   color: var(--texto-suave);
   font-size: 12px;

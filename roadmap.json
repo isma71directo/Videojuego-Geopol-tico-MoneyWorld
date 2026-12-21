@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.21.1",
-  "actualizado": "2026-12-21T22:17:05Z",
+  "actualizado": "2026-12-21T22:33:12Z",
   "faseActiva": "fase-21",
   "ultimaSesion": {
-    "fecha": "2026-12-21",
-    "resumen": "v0.21.1 en el PR #42 (los déficits de la IA y el rescate de Irlanda). Fase 21 concretada con el jugador: ventana Gobierno › Impuestos, IRPF por tramos editables, cada cambio vale según su impuesto, y crear y quitar impuestos con un plazo.",
-    "siguientePaso": "Cuando el PR #42 esté fusionado: f21-t1, los impuestos en el motor con los tipos de 2010 y el IRPF por tramos.",
-    "pendienteDelJugador": ["Probar la v0.21.1 en el PC (ver el PR #42) y fusionarlo"]
+    "fecha": "2026-12-22",
+    "resumen": "El PR #42 (v0.21.1) está fusionado. Dos decisiones nuevas del jugador: el juego no indica qué datos son reales o inventados (f20-a3, hecha) y los países de la IA no tienen por qué mejorar (f20-a4, en curso).",
+    "siguientePaso": "f20-a4: gobiernos de la IA con mejor o peor gestión. Después, la v0.21.2 y la Fase 21 (impuestos), con f21-t1.",
+    "pendienteDelJugador": []
   },
   "etapas": [
     {
@@ -1255,6 +1255,24 @@
           "estado": "hecha",
           "fecha": "2026-12-21",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/c823f4e"
+        },
+        {
+          "id": "f20-a3",
+          "titulo": "El juego ya no dice qué datos son reales, cuáles se inventan ni de dónde salen: sin asteriscos, pestañas «Fuentes», rayado del mapa ni notas; y los huecos, rellenos",
+          "version": "0.21.2",
+          "origen": "Mensaje del jugador tras fusionar la v0.21.1: es un videojuego, los datos se pueden inventar y no hace falta indicarlo",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": ""
+        },
+        {
+          "id": "f20-a4",
+          "titulo": "No todos los países mejoran: cada gobierno de la IA gobierna mejor o peor, y los mal gobernados se estancan o empeoran salvo que alguien intervenga",
+          "version": "0.21.2",
+          "origen": "Mensaje del jugador tras fusionar la v0.21.1: la IA no tiene por qué mejorar siempre",
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
+          "enlace": ""
         }
       ]
     },

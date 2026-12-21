@@ -13,7 +13,7 @@ El juego es solo para PC (navegador, ratón y teclado); la Hoja de ruta y la gal
 4. **Hoja de ruta siempre al día:** marcar la tarea "en curso" al empezar y "hecha" al terminar, con fecha y enlace; añadir al historial lo nuevo de cada versión.
 5. **Motor puro y probado:** toda la lógica de simulación en `/src/sim`, sin dependencias de la interfaz, con tests en Vitest. No se fusiona nada con tests en rojo.
 6. **Parámetros fuera del código:** constantes de equilibrado en `/src/sim/config/*.json`.
-7. **Datos reproducibles:** todo dato real procede de un script en `/scripts` que indica fuente y año; los datos estimados se marcan.
+7. **Datos al servicio del juego (decisión del jugador, 22/12/2026):** es un videojuego. Se usan datos reales para que sea lo más realista posible (con un script en `/scripts` que los descarga) y lo que falte o no encaje se inventa con un valor creíble. En el juego no se indica qué es real y qué es inventado, ni de dónde sale. Las fuentes y sus licencias van en `docs/creditos.md`, con un enlace en el menú.
 8. **Pensado para PC:** probar cada pantalla en el navegador del PC a 1280 × 720 y a 1920 × 1080, con ratón y teclado. La Hoja de ruta y la galería siguen siendo usables en el móvil.
 9. **Compatibilidad de partidas:** si cambia el formato de guardado, incluir migración.
 10. **Versiones:** subir la versión (semver) al cerrar cada fase y actualizar `versionActual`.
@@ -24,7 +24,7 @@ El juego es solo para PC (navegador, ratón y teclado); la Hoja de ruta y la gal
 15. **Una fase, una rama y un PR:** trabajar cada fase en su rama. Al cerrarla, abrir el PR con un resumen en español de lo nuevo y la "Prueba en el PC" para que el jugador sepa qué comprobar.
 16. **Peticiones nuevas del jugador:** toda idea o corrección (mensaje o _issue_) se añade a `roadmap.json`: a la fase activa si es pequeña o un fallo; a los `ajustes` de una fase ya probada si cambia lo que esa fase entregó (sale en una versión de corrección, x.y.Z); a la fase que corresponda si es un sistema; o a `ideasPendientes` si no encaja. Avisar al jugador de dónde ha ido.
 17. **Prioridad de los fallos:** un fallo que rompa el juego publicado se corrige antes que cualquier tarea nueva.
-18. **Limitaciones de red:** si el entorno no puede acceder a una fuente de datos, explicarlo al jugador y proponer una alternativa; no inventar datos haciéndolos pasar por reales.
+18. **Limitaciones de red:** si el entorno no puede acceder a una fuente de datos, buscar otra o inventar valores creíbles (regla 7), sin parar el trabajo por ello.
 19. **Audiovisual en cada fase:** cada fase entrega su contenido audiovisual (gráficos, animación, sonido y, si procede, 3D) según la sección 7.1. Se crea con código o con material de licencia libre anotado en `/docs/creditos.md`; nunca se usa material sin licencia clara. El 3D se propone al jugador en el plan de la fase y siempre tiene alternativa en 2D.
 20. **Consecuencias probadas:** nada mejora solo y nada es gratis (pilar 9 del GDD). Cada sistema llega con al menos un test de «si se hace mal, empeora» y ningún modelo da mejoras gratis por defecto.
 21. **Jugable en cada fase:** desde la Fase 19, cada fase entrega al menos una decisión del jugador con consecuencias que se ven. Si una fase solo trae un sistema automático, se junta con la que trae su decisión o se reordena; se revisa al preparar el plan de cada fase.

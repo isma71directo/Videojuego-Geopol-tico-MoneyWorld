@@ -1,7 +1,7 @@
 /**
  * Ficha de una ciudad en el mapa (ajuste f4-a4): el recuadro que aparece al pasar el ratón por
  * su punto o su nombre y el panel que se abre al hacer clic. Muestra su país, si es capital y
- * su población de 2010 (o la más cercana), con el año y la fuente del dato.
+ * su población.
  */
 import { urlBandera } from '../av/banderas';
 import { enteros, personas } from '../compartido/formato';
@@ -9,20 +9,6 @@ import type { ConjuntoPaises } from '../datos/paises';
 import { t } from '../i18n';
 import type { Ciudad } from '../map/ciudades';
 import { el, type Hijo } from './dom';
-
-/** Año y fuente de la población a partir de su origen («WD:2008», «ONU:2010»…). */
-export function origenDePoblacion(
-  origen: string | null,
-): { fuente: string; anio: number | null } | null {
-  if (!origen) return null;
-  const [sigla, anio] = origen.split(':');
-  const clave = `juego.mapa.ciudad.fuentes.${sigla}`;
-  const fuente = t(clave);
-  return {
-    fuente: fuente === clave ? (sigla ?? origen) : fuente,
-    anio: anio && /^\d{4}$/.test(anio) ? Number(anio) : null,
-  };
-}
 
 function nombrePais(ciudad: Ciudad, conjunto: ConjuntoPaises | null): string {
   return conjunto?.paises[ciudad.pais]?.nombre ?? ciudad.pais;
@@ -38,12 +24,10 @@ export function subtituloCiudad(ciudad: Ciudad, conjunto: ConjuntoPaises | null)
   return t('juego.mapa.ciudad.ciudadDe', { pais });
 }
 
-/** «675.121 (2010)», «3,3 millones (2010)» o «Sin dato». */
+/** «675.121» o «3,3 millones». */
 export function textoPoblacion(ciudad: Ciudad, corto: boolean): string {
   if (ciudad.poblacion === null) return t('juego.mapa.ciudad.sinDato');
-  const valor = corto ? personas(ciudad.poblacion) : enteros(ciudad.poblacion);
-  const anio = origenDePoblacion(ciudad.origenPoblacion)?.anio;
-  return anio ? t('juego.mapa.ciudad.conAnio', { valor, anio }) : valor;
+  return corto ? personas(ciudad.poblacion) : enteros(ciudad.poblacion);
 }
 
 function bandera(ciudad: Ciudad, clase: string): HTMLImageElement {
@@ -87,7 +71,6 @@ export function contenidoPanelCiudad(
     t('juego.mapa.ciudad.verPais', { pais: nombrePais(ciudad, conjunto) }),
   );
   verPais.addEventListener('click', alVerPais);
-  const origen = origenDePoblacion(ciudad.origenPoblacion);
   const fila = (titulo: string, valor: string): HTMLElement =>
     el('div', { class: 'panel-pais__fila' }, el('dt', {}, titulo), el('dd', {}, valor));
   return [
@@ -102,21 +85,8 @@ export function contenidoPanelCiudad(
     el(
       'dl',
       { class: 'panel-pais__datos' },
-      fila(
-        t('juego.mapa.ciudad.poblacion'),
-        ciudad.poblacion === null ? t('juego.mapa.ciudad.sinDato') : enteros(ciudad.poblacion),
-      ),
-      origen
-        ? fila(
-            t('juego.mapa.ciudad.anioDato'),
-            origen.anio ? String(origen.anio) : t('juego.mapa.ciudad.sinAnio'),
-          )
-        : null,
-      origen ? fila(t('juego.mapa.ciudad.fuente'), origen.fuente) : null,
+      fila(t('juego.mapa.ciudad.poblacion'), textoPoblacion(ciudad, false)),
     ),
-    origen && origen.anio !== 2010
-      ? el('p', { class: 'panel-pais__pie' }, t('juego.mapa.ciudad.notaAnio'))
-      : null,
     verPais,
   ];
 }

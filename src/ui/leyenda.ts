@@ -69,10 +69,9 @@ function muestra(clase: string, color?: string): HTMLElement {
   return elemento;
 }
 
-/** Contenido de la leyenda; las muestras de estimado y sin datos solo si hacen falta. */
+/** Contenido de la leyenda; la muestra de «sin datos», solo si hace falta. */
 export function contenidoLeyenda(
   capa: CapaDatos,
-  hayEstimados: boolean,
   haySinDatos: boolean,
   colorSinDatos: string,
 ): Hijo[] {
@@ -80,14 +79,6 @@ export function contenidoLeyenda(
     el('li', { class: 'leyenda__linea' }, muestra('', entrada.color), textoEntrada(capa, entrada)),
   );
   const extras = [
-    hayEstimados
-      ? el(
-          'li',
-          { class: 'leyenda__linea' },
-          muestra('leyenda__muestra--rayada'),
-          t('juego.mapa.capas.estimado'),
-        )
-      : null,
     haySinDatos
       ? el(
           'li',

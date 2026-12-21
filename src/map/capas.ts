@@ -1,12 +1,11 @@
 /**
  * Capas del mapa (tareas f6-t1 y f6-t2): cada capa da a cada país un color según un dato de
- * 2010, por tramos redondos. Los países sin dato van en gris neutro y los datos estimados se
- * marcan con un rayado. Las capas de riqueza y población colorean también las regiones al
+ * 2010, por tramos redondos. Los países sin dato van en gris neutro. Las capas de riqueza y población colorean también las regiones al
  * acercarse. Lógica pura, con tests; los tramos y las rampas están en config/capas.json.
  */
 import { geoArea } from 'd3-geo';
 import type { Feature } from 'geojson';
-import { esEstimado, type PaisDatos } from '../datos/paises';
+import type { PaisDatos } from '../datos/paises';
 import configuracion from './config/capas.json';
 import { hexDeOklch, rampaDivergente, rampaSecuencial, type Brazo, type Oklch } from './rampas';
 
@@ -122,28 +121,16 @@ export function superficieKm2(forma: Feature): number {
   return geoArea(forma) * RADIO_TIERRA_KM ** 2;
 }
 
-/** Valor de un país o una región en una capa y si es una estimación. */
-export interface ValorCapa {
-  valor: number;
-  estimado: boolean;
-}
-
-/** Valor de un país en la capa (null si no hay dato). */
-export function valorPais(capa: CapaDatos, pais: PaisDatos): ValorCapa | null {
-  const valor = pais.datos[capa.campo];
-  if (valor === null || valor === undefined) return null;
-  return { valor, estimado: esEstimado(pais.origen[capa.campo]) };
+/** Valor de un país en la capa (null si no lo tiene). */
+export function valorPais(capa: CapaDatos, pais: PaisDatos): number | null {
+  return pais.datos[capa.campo] ?? null;
 }
 
 /** Datos de una región (public/data/regiones-2010-datos.json). */
 export interface DatosRegionCapa {
   poblacion: number | null;
-  origenPoblacion: string | null;
   pib: number | null;
-  origenPib: string | null;
 }
-
-const estimadoRegion = (origen: string | null): boolean => esEstimado(origen ?? undefined);
 
 /**
  * Valor de una región en la capa; null si la capa no se ve por regiones o falta el dato. La
@@ -153,59 +140,42 @@ export function valorRegion(
   capa: CapaDatos,
   datos: DatosRegionCapa | null | undefined,
   superficie?: number,
-): ValorCapa | null {
+): number | null {
   if (!capa.porRegion || !datos || !datos.poblacion) return null;
-  const poblacionEstimada = estimadoRegion(datos.origenPoblacion);
   switch (capa.campo) {
     case 'pibPerCapita':
-      return datos.pib
-        ? {
-            valor: datos.pib / datos.poblacion,
-            estimado: poblacionEstimada || estimadoRegion(datos.origenPib),
-          }
-        : null;
+      return datos.pib ? datos.pib / datos.poblacion : null;
     case 'poblacion':
-      return { valor: datos.poblacion, estimado: poblacionEstimada };
+      return datos.poblacion;
     case 'densidad':
       return superficie !== undefined && superficie >= SUPERFICIE_MINIMA_KM2
-        ? { valor: datos.poblacion / superficie, estimado: poblacionEstimada }
+        ? datos.poblacion / superficie
         : null;
     default:
       return null;
   }
 }
 
-/** Color de una región y si va rayada. */
-export interface ColorRegion {
-  color: string;
-  rayado: boolean;
-}
-
 /** Lo que el mapa necesita para pintar una capa de datos. */
 export interface Coloreado {
   /** Color de cada país con dato. */
   colores: Map<string, string>;
-  /** Países cuyo dato es una estimación (se dibujan con rayado). */
-  rayados: Set<string>;
   /** Color de los países que no tienen dato. */
   sinDatos: string;
   /**
    * Color de una región cuando su país se ve con regiones (solo en las capas por región); null
    * si no tiene dato, y entonces se ve el color de su país.
    */
-  region?: (id: string, forma: Feature) => ColorRegion | null;
+  region?: (id: string, forma: Feature) => string | null;
 }
 
 export function colorearCapa(capa: CapaDatos, paises: Record<string, PaisDatos>): Coloreado {
   const colores = new Map<string, string>();
-  const rayados = new Set<string>();
   for (const pais of Object.values(paises)) {
-    const dato = valorPais(capa, pais);
-    if (!dato) continue;
-    colores.set(pais.id, colorDe(capa, dato.valor));
-    if (dato.estimado) rayados.add(pais.id);
+    const valor = valorPais(capa, pais);
+    if (valor !== null) colores.set(pais.id, colorDe(capa, valor));
   }
-  return { colores, rayados, sinDatos: COLOR_SIN_DATOS };
+  return { colores, sinDatos: COLOR_SIN_DATOS };
 }
 
 /** Función que da el color de cada región en una capa por regiones (o undefined si no lo es). */
@@ -215,12 +185,12 @@ export function colorearRegiones(
 ): Coloreado['region'] {
   if (!capa.porRegion) return undefined;
   return (id, forma) => {
-    const dato = valorRegion(
+    const valor = valorRegion(
       capa,
       datos[id],
       capa.campo === 'densidad' ? superficieKm2(forma) : undefined,
     );
-    return dato ? { color: colorDe(capa, dato.valor), rayado: dato.estimado } : null;
+    return valor === null ? null : colorDe(capa, valor);
   };
 }
 

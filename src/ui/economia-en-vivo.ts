@@ -146,7 +146,7 @@ function filaParo(economia: EconomiaPais): HTMLElement {
 
 /** Índice de confianza con su comparación con lo normal: «104 (+4)». */
 const textoConfianza = (valor: number): string =>
-  `${Math.round(valor)} (${puntosConSigno(valor - 100)})*`;
+  `${Math.round(valor)} (${puntosConSigno(valor - 100)})`;
 
 /** Cómo se dibuja un bloque: el ancho del gráfico (más estrecho en la ficha). */
 export interface OpcionesBloque {
@@ -200,14 +200,12 @@ function contenido(
       t('juego.economia.confianzaConsumidores'),
       textoConfianza(economia.confianzaConsumidores),
       t('juego.economia.confianzaAyuda'),
-      'es-estimado',
     ),
     fila(
       'empresas',
       t('juego.economia.confianzaEmpresas'),
       textoConfianza(economia.confianzaEmpresas),
       t('juego.economia.confianzaAyuda'),
-      'es-estimado',
     ),
     fila(
       'consumo',

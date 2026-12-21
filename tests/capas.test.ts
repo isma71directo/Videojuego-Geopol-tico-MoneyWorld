@@ -140,17 +140,7 @@ describe('capas del mapa (tarea f6-t1)', () => {
     }
   });
 
-  it('marca con rayado justo los países cuyo dato es una estimación', () => {
-    for (const c of CAPAS) {
-      const { rayados } = colorearCapa(c, conjunto.paises);
-      const estimados = Object.values(conjunto.paises)
-        .filter((p) => p.origen[c.campo]?.startsWith('EST:'))
-        .map((p) => p.id);
-      expect([...rayados].sort(), c.id).toEqual(estimados.sort());
-    }
-  });
-
-  it('colorea con datos reales de 2010', () => {
+  it('colorea con los datos de 2010', () => {
     const riqueza = capa('riqueza');
     const coloreado = colorearCapa(riqueza, conjunto.paises);
     // España: unos 30.700 $ por habitante (entre 20.000 y 40.000).
@@ -256,11 +246,11 @@ describe('densidad y capas por región (tarea f6-t2)', () => {
     expect(colorearRegiones(capa('paro'), {})).toBeUndefined();
   });
 
-  it('calcula el dato de cada región y lo marca estimado si lo es alguna de sus partes', () => {
-    const datos = { poblacion: 2e6, origenPoblacion: 'DOSE:2010', pib: 4e10, origenPib: 'EST:x' };
-    expect(valorRegion(capa('riqueza'), datos)).toEqual({ valor: 20000, estimado: true });
-    expect(valorRegion(capa('poblacion'), datos)).toEqual({ valor: 2e6, estimado: false });
-    expect(valorRegion(capa('densidad'), datos, 20000)).toEqual({ valor: 100, estimado: false });
+  it('calcula el dato de cada región', () => {
+    const datos = { poblacion: 2e6, pib: 4e10 };
+    expect(valorRegion(capa('riqueza'), datos)).toBe(20000);
+    expect(valorRegion(capa('poblacion'), datos)).toBe(2e6);
+    expect(valorRegion(capa('densidad'), datos, 20000)).toBe(100);
     // Sin superficie fiable, la densidad de la región queda sin dato.
     expect(valorRegion(capa('densidad'), datos, SUPERFICIE_MINIMA_KM2 / 2)).toBeNull();
     expect(valorRegion(capa('paro'), datos)).toBeNull();
@@ -279,7 +269,7 @@ describe('densidad y capas por región (tarea f6-t2)', () => {
       properties: {},
       geometry: { type: 'Point', coordinates: [0, 0] },
     });
-    expect(color?.color).toBe(capa('riqueza').colores.at(-1));
+    expect(color).toBe(capa('riqueza').colores.at(-1));
   });
 
   it('mide la superficie de una forma en km²', () => {

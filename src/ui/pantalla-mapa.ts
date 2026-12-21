@@ -787,12 +787,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     mapa.capa = coloreado;
     reemplazar(
       leyenda,
-      ...contenidoLeyenda(
-        capa,
-        coloreado.rayados.size > 0,
-        mapa.hayPaisesSinDatos(coloreado),
-        coloreado.sinDatos,
-      ),
+      ...contenidoLeyenda(capa, mapa.hayPaisesSinDatos(coloreado), coloreado.sinDatos),
     );
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.

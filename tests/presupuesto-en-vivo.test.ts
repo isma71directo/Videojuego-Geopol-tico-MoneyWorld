@@ -132,13 +132,8 @@ describe('el presupuesto en vivo (tarea f17-t4)', () => {
     const educacion = ventana.querySelector<HTMLDetailsElement>('[data-ministerio="educacion"]')!;
     expect(educacion.querySelectorAll('.presupuesto__partidas .panel-pais__fila')).toHaveLength(4);
     expect(educacion.textContent).toContain('Personal');
-    // Los ministerios sin dato real llevan su asterisco de estimado; sanidad, no.
-    expect(
-      ventana.querySelector('[data-ministerio="transportes"] .presupuesto__valor')!.textContent,
-    ).toContain('*');
-    expect(
-      ventana.querySelector('[data-ministerio="sanidad"] .presupuesto__valor')!.textContent,
-    ).not.toContain('*');
+    // Sin marcas de dato estimado (ajuste f20-a3).
+    expect(ventana.textContent).not.toMatch(/\*|[Ee]stimad/);
     expect(ventana.textContent).toContain('Fase 20');
   });
 
