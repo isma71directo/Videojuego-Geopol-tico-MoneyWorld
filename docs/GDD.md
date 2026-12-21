@@ -647,6 +647,13 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Subir los que pagan los hogares frena el consumo** y, con él, la economía (el resto de los efectos, en la Fase 22).
 - **Economía sumergida:** la de cada nivel de renta (13 % del PIB en los ricos, 40 % en los pobres), más si se aprieta con los impuestos y menos con un buen gobierno.
 - **La IA, cada enero:** con un déficit del 5 % del PIB o más, un buen gobierno sube todos sus impuestos un 2 % (salvo los que ya rozan su máximo); con superávit los baja un 1 %; uno malo los baja un 1 % cada año, tenga el déficit que tenga.
+- **La ventana Gobierno › Impuestos (tarea f21-t3):**
+  - arriba, lo que se recauda en total (en dinero y en % de los ingresos) y la economía sumergida;
+  - cada impuesto con lo que recauda y sus tipos; al abrirlo, sus deslizadores, lo que cambiaría la recaudación, desde qué día vale y un aviso si está cerca de su máximo o lo ha pasado;
+  - el IRPF, con un ajuste de todos los tramos a la vez (del −30 % al +30 %) y, en cada tramo, su tipo y el sueldo desde el que se aplica (hasta 6 tramos);
+  - los impuestos que el país no tiene, para crearlos, y un botón para quitar cada uno;
+  - abajo, siempre a la vista, lo que cambia en total y «Aprobar los cambios»;
+  - se abre también desde el Presupuesto del Ministerio de Economía y Hacienda.
 - **Partidas guardadas:** formato 10; las de la v0.21 reciben sus impuestos al cargar y recaudan lo mismo.
 
 ### 6.4 Ministerios

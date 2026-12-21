@@ -7,6 +7,32 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.22.0 - 2026-12-22
+
+Fase 21: impuestos (decisiones del jugador: ventana propia; IRPF por tramos editables; cada cambio
+vale según su impuesto; crear y quitar impuestos con un plazo).
+
+### Añadido
+
+- **Ventana Gobierno › Impuestos**, con 17 impuestos: lo que recauda cada uno, en dinero y en % del
+  total, y sus tipos. Al moverlos se ve al momento cuánto dinero entraría y desde qué día.
+- **IRPF por tramos:** el tipo de cada uno, desde qué sueldo se aplica, añadir y quitar tramos, y un
+  ajuste para subirlos o bajarlos todos a la vez.
+- **Cuándo vale cada cambio:** el IVA, los especiales y las tasas, el mes siguiente; la renta,
+  sociedades y las cotizaciones, el 1 de enero.
+- **Crear impuestos** que el país no tiene, que tardan 6 meses en ponerse en marcha y al principio
+  recaudan menos, y quitar los que sí.
+- **Subir un impuesto recauda más hasta un punto y luego menos.** La ventana avisa al acercarse.
+- **Economía sumergida**, que crece con la presión de los impuestos.
+- **La IA** sube sus impuestos con un déficit alto o los baja, según cómo gobierne.
+- Un icono para cada impuesto y sonidos al subirlos, bajarlos y aprobarlos.
+
+### Cambiado
+
+- Cada país empieza con sus impuestos de 2010 y recauda lo mismo que aquel año.
+- El ajuste de un rescate del FMI sube los impuestos de verdad.
+- Las partidas guardadas pasan al formato 10. Las de la v0.21 reciben sus impuestos al cargar.
+
 ## 0.21.2 - 2026-12-22
 
 Dos decisiones del jugador: es un videojuego, así que no hace falta decir qué datos son reales; y

@@ -22,6 +22,7 @@ import {
   MAXIMO_TRAMOS,
   tipoEfectivoDe,
   tipoMedio,
+  tiposDeLosImpuestos,
   valorDelImpuesto,
   type Impuesto,
   type ImpuestosPais,
@@ -31,8 +32,8 @@ import {
 } from '../sim/impuestos';
 import {
   basesDeIngresos,
+  INGRESOS,
   salarioMedio,
-  totalIngresos,
   type CambioPresupuesto,
   type Ingreso,
 } from '../sim/presupuesto';
@@ -179,7 +180,9 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
     const { impuestos } = presupuesto;
     const bases = basesDeIngresos(economia);
     const nivel = economia.nivelRenta;
-    const ingresos = totalIngresos(presupuesto);
+    // (Con los impuestos de hoy: los del presupuesto son los del mes pasado.)
+    const tiposDeHoy = tiposDeLosImpuestos(impuestos);
+    const ingresos = INGRESOS.reduce((total, i) => total + tiposDeHoy[i] * bases[i], 0);
     const sueldo = salarioMedio(presupuesto, economia);
     const ahora = (k: Impuesto): number =>
       tipoEfectivoDe(k, impuestos) * bases[DEFINICIONES[k].categoria];

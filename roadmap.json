@@ -1,13 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.21.2",
-  "actualizado": "2026-12-21T22:49:51Z",
-  "faseActiva": "fase-21",
+  "versionActual": "0.22.0",
+  "actualizado": "2026-12-21T22:53:36Z",
+  "faseActiva": "fase-22",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f21-t2 hecha: cambiar, crear y quitar impuestos (cada uno vale cuando le toca), economía sumergida y la IA subiendo o bajando los suyos según su déficit y su gestión.",
-    "siguientePaso": "f21-t3: ventana Gobierno › Impuestos.",
-    "pendienteDelJugador": []
+    "resumen": "Fase 21 cerrada (v0.22.0): 17 impuestos con sus tipos de 2010, IRPF por tramos, curva de Laffer, crear y quitar impuestos, la IA los usa y la ventana Gobierno › Impuestos. El mismo PR trae la v0.21.2: el juego no dice qué datos son reales y no todos los países mejoran.",
+    "siguientePaso": "Cuando el jugador fusione el PR y lo pruebe: presentar el plan de la Fase 22 (impuestos: efectos y simulador) y preguntarle las decisiones de diseño.",
+    "pendienteDelJugador": [
+      "Probar la v0.22.0 en el PC (ver «Prueba en el PC» del PR) y fusionarlo"
+    ]
   },
   "etapas": [
     {
@@ -1285,7 +1287,7 @@
       "dependeDe": ["fase-20"],
       "hechoCuando": "Todos los impuestos recaudan y se pueden cambiar",
       "pruebaJugador": "Revisar los impuestos de España en 2010 y subir el IVA",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f21-t1",
@@ -1299,21 +1301,21 @@
           "titulo": "Cambiar los impuestos: cuándo vale cada cambio, crear y quitar con su plazo, economía sumergida, y la IA también los usa",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/42d41db"
         },
         {
           "id": "f21-t3",
           "titulo": "Ventana Gobierno › Impuestos: subir y bajar cada uno viendo lo que recauda en dinero y en %, los tramos del IRPF, crear y quitar, y los cambios pendientes",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/dd8d2ac"
         },
         {
           "id": "f21-t4",
           "titulo": "Audiovisual: iconos de cada impuesto y sus sonidos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/dd8d2ac"
         }
       ]
     },
@@ -4917,6 +4919,18 @@
       "cambios": [
         "No todos los países mejoran: cada gobierno de la IA gestiona bien, regular o mal, distinto en cada partida. Los mal gobernados se endeudan y empobrecen salvo que los tutelen desde fuera; se ve en la ficha de cada país",
         "El juego ya no dice qué datos son reales o inventados ni de dónde salen: sin asteriscos, pestañas «Fuentes», rayado del mapa ni notas; y todas las ciudades tienen población"
+      ]
+    },
+    {
+      "version": "0.22.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Ventana Gobierno › Impuestos (decisión del jugador): 17 impuestos con lo que recauda cada uno, en dinero y en % del total; subirlos y bajarlos viendo al momento cuánto dinero entra y desde cuándo",
+        "IRPF por tramos editables (tipo y sueldo desde el que se aplica cada uno), con un ajuste general para todos",
+        "Subir un impuesto recauda más hasta un punto y luego menos; con mucha presión crece la economía sumergida, y subir los de los hogares frena la economía",
+        "Crear impuestos que el país no tiene (tasa de carbono, lujo, patrimonio…), que tardan 6 meses en ponerse en marcha, y quitar los que sí",
+        "La IA también sube y baja sus impuestos, según su déficit y su gestión",
+        "Iconos de cada impuesto y sonidos al subirlos, bajarlos y aprobarlos"
       ]
     }
   ]
