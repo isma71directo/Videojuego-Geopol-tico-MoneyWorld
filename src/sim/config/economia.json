@@ -36,7 +36,7 @@
   },
   "$comentarioTrabajo": "Población activa = población × «tasaActividad»; trabajan los que no están en paro.",
   "tasaActividad": 0.45,
-  "$comentarioCrecimientos": "Crecimiento anual de la productividad (ajuste f15-a1: nada mejora solo): «base» más «convergencia» × ln(frontera / PIB por habitante) × la base del país para crecer (de 0 a 1: alfabetización, acceso a la electricidad, uso de internet sobre «internetPleno» y gasto en educación sobre «educacionPlena», de 2010), menos «lastre» × lo que le falta de esa base, entre «minimo» y «maximo»; más el de cada sector. Sin base, apenas crece. Y el de la población por nivel de renta (hasta que llegue la demografía, en la Fase 28).",
+  "$comentarioCrecimientos": "Crecimiento anual de la productividad (ajuste f15-a1: nada mejora solo): «base» más «convergencia» × ln(frontera / PIB por habitante) × la base del país para crecer (de 0 a 1: alfabetización, acceso a la electricidad, uso de internet sobre «internetPleno» y gasto en educación sobre «educacionPlena», de 2010), menos «lastre» × lo que le falta de esa base, entre «minimo» y «maximo»; más el de cada sector. Sin base, apenas crece. Y el de la población por nivel de renta (hasta que llegue la demografía, en la Fase 31).",
   "crecimientoProductividad": {
     "base": 0.008,
     "convergencia": 0.008,
@@ -121,7 +121,7 @@
     "confianzaPorPuntoCiclico": 1,
     "confianzaPorPuntoSubida": 2
   },
-  "$comentarioInflacion": "Inflación (tarea f16-t2; decisión del jugador: persistente, sin ancla hasta el banco central de la Fase 23). Cada mes, la inflación (tasa anual) es la esperada menos «pendiente» × el paro por encima del estructural (curva de Phillips: con paro de más, los salarios y los precios suben menos; con paro de menos, más); la esperada se acerca a la de verdad, a la mitad cada «mesesExpectativas» meses. Empieza en la de 2010 («sinDato» si no hay), entre «minimo» y «maximo». Consecuencias: cada punto por encima de «umbralInversion» resta «inversionPorPunto» a la inversión (hasta «inversionMaxima») y «confianzaEmpresasPorPunto» puntos a la confianza de las empresas; cada punto de deflación resta «consumoPorPuntoDeflacion» al consumo (se espera a que bajen los precios). La demanda de 2010 ya trae el daño de la inflación de ese año.",
+  "$comentarioInflacion": "Inflación (tarea f16-t2; decisión del jugador: persistente, sin ancla hasta el banco central de la Fase 26). Cada mes, la inflación (tasa anual) es la esperada menos «pendiente» × el paro por encima del estructural (curva de Phillips: con paro de más, los salarios y los precios suben menos; con paro de menos, más); la esperada se acerca a la de verdad, a la mitad cada «mesesExpectativas» meses. Empieza en la de 2010 («sinDato» si no hay), entre «minimo» y «maximo». Consecuencias: cada punto por encima de «umbralInversion» resta «inversionPorPunto» a la inversión (hasta «inversionMaxima») y «confianzaEmpresasPorPunto» puntos a la confianza de las empresas; cada punto de deflación resta «consumoPorPuntoDeflacion» al consumo (se espera a que bajen los precios). La demanda de 2010 ya trae el daño de la inflación de ese año.",
   "inflacion": {
     "pendiente": 0.15,
     "mesesExpectativas": 12,

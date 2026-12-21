@@ -41,7 +41,7 @@ export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
 export const HORA_INICIO = 0;
 
-/** Dificultades del GDD (sección 13): sus efectos llegan en la Fase 103. */
+/** Dificultades del GDD (sección 13): sus efectos llegan en la Fase 106. */
 export const DIFICULTADES = ['facil', 'normal', 'realista'] as const;
 export type Dificultad = (typeof DIFICULTADES)[number];
 

@@ -108,8 +108,8 @@ describe('secciones: configuración (ajuste f7-a4)', () => {
       'infraestructuras',
     ]);
     expect(pestanasDe('ministerio-trabajo').map((p) => p.id)).not.toContain('infraestructuras');
-    // Las acciones llegan en la fase de su sistema (Sanidad, en la 32).
-    expect(pestanasDe('ministerio-sanidad').find((p) => p.id === 'acciones')!.fase).toBe(32);
+    // Las acciones llegan en la fase de su sistema (Sanidad, en la 35).
+    expect(pestanasDe('ministerio-sanidad').find((p) => p.id === 'acciones')!.fase).toBe(35);
     // Cultura y Deporte no tiene fase todavía: se dice así, sin inventar una.
     const cultura = pestanasDe('ministerio-cultura').find((p) => p.id === 'acciones')!;
     expect(cultura.fase).toBeNull();
@@ -189,7 +189,7 @@ describe('barra, sub-barras y ventanas (ajuste f7-a4)', () => {
     );
     expect(pestanas).toEqual(['Resumen', 'Presupuesto', 'Leyes', 'Acciones', 'Infraestructuras']);
     expect(ventana.elemento.querySelector('.seccion__fase')!.textContent).toBe(
-      'Se llena en la Fase 26 · Consejo de Ministros (v0.27.0)',
+      'Se llena en la Fase 29 · Consejo de Ministros (v0.30.0)',
     );
     expect(secciones.abierto).toBe('ministerios');
   });
@@ -247,7 +247,7 @@ describe('barra, sub-barras y ventanas (ajuste f7-a4)', () => {
     expect(ventanasAbiertas()).toHaveLength(todosLosElementos().length);
     expect(abrirElemento('no-existe')).toBeNull();
     cerrarVentanas();
-    const consejo = contenidoPestana('consejo', { id: 'ministerios', fase: 26 });
+    const consejo = contenidoPestana('consejo', { id: 'ministerios', fase: 29 });
     document.body.appendChild(consejo);
     const tarjetas = consejo.querySelectorAll<HTMLButtonElement>('.seccion__ministerios button');
     expect(tarjetas).toHaveLength(20);

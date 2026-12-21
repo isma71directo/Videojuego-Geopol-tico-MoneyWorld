@@ -992,7 +992,7 @@
             "descripcion": "Tan exigente como el mundo real."
           }
         },
-        "dificultadAviso": "Sus efectos llegan con la revisión final del juego (Fase 103).",
+        "dificultadAviso": "Sus efectos llegan con la revisión final del juego (Fase 106).",
         "eventos": "Eventos históricos",
         "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… pueden ocurrir si la situación lo permite, sin guion fijo."
       },
@@ -1009,7 +1009,7 @@
       "tesoreria": "Tesorería",
       "tesoreriaAyuda": "Dinero en caja del Estado. Cada mes entra lo que se recauda y sale lo que se gasta; si baja de un mes de gastos, el Estado emite deuda (Fase 17). Empezó con los ingresos de un mes.",
       "popularidad": "Popularidad",
-      "popularidadAyuda": "Popularidad del gobierno: depende de la economía, de los años del líder en el cargo y del régimen. La opinión pública llega en la Fase 56.",
+      "popularidadAyuda": "Popularidad del gobierno: depende de la economía, de los años del líder en el cargo y del régimen. La opinión pública llega en la Fase 59.",
       "salir": {
         "titulo": "¿Salir al menú?",
         "texto": "No hay nada sin guardar: lo que tengas guardado podrás cargarlo después.",
@@ -1202,7 +1202,7 @@
       },
       "inflacionGrave": {
         "titulo": "Inflación desbocada",
-        "texto": "Los precios suben un {valor} al año. La inversión cae con fuerza y la confianza de las empresas se hunde. (El banco central, que puede frenarla, llega en la Fase 23.)"
+        "texto": "Los precios suben un {valor} al año. La inversión cae con fuerza y la confianza de las empresas se hunde. (El banco central, que puede frenarla, llega en la Fase 26.)"
       },
       "deflacion": {
         "titulo": "Deflación",
@@ -1255,7 +1255,7 @@
       "paro": "Paro",
       "paroAyuda": "Parados sobre la población activa; entre paréntesis, cuánto ha cambiado en 12 meses. Sube cuando la economía produce por debajo de lo que podría (ley de Okun) y, si se queda alto mucho tiempo, parte se vuelve estructural y ya no baja solo. Los parados gastan menos y el paro hunde la confianza.",
       "inflacion": "Inflación",
-      "inflacionAyuda": "Cuánto suben los precios al año al ritmo de este mes. Cada país arrastra la suya: baja con mucho paro y sube cuando falta (por ejemplo, si se gasta de más). Por encima del 10 % resta inversión y confianza de las empresas; con deflación (en negativo) se consume menos. El banco central, que la frena, llega en la Fase 23.",
+      "inflacionAyuda": "Cuánto suben los precios al año al ritmo de este mes. Cada país arrastra la suya: baja con mucho paro y sube cuando falta (por ejemplo, si se gasta de más). Por encima del 10 % resta inversión y confianza de las empresas; con deflación (en negativo) se consume menos. El banco central, que la frena, llega en la Fase 26.",
       "crecimiento": "Crecimiento (12 meses)",
       "crecimientoDesde": "Crecimiento desde 2010 (anual)",
       "crecimientoAyuda": "Cuánto ha crecido el PIB real en los últimos 12 meses (o, si aún no ha pasado un año, desde enero de 2010, al ritmo de un año). Empieza con el crecimiento de 2010 y se acerca poco a poco al potencial.",
@@ -1286,7 +1286,7 @@
       "nota": "PIB real en dólares de 2010.",
       "graficoPreciosTitulo": "Paro e inflación desde enero de 2010 (%)",
       "sinDatos": "Sin datos para su economía.",
-      "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 23.",
+      "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 26.",
       "gestion": "Gestión del gobierno",
       "gestionNiveles": {
         "buena": "Buena",
@@ -1406,7 +1406,7 @@
         "programas": "Programas y ayudas",
         "programasAyuda": "Ayudas, subvenciones y programas del ministerio: llegan a los hogares y a las empresas."
       },
-      "obras": "Las obras, con su presupuesto de construcción que se gasta según avanzan, llegan con la Fase 36. Hasta entonces, la inversión es una partida que se sube o se baja.",
+      "obras": "Las obras, con su presupuesto de construcción que se gasta según avanzan, llegan con la Fase 39. Hasta entonces, la inversión es una partida que se sube o se baja.",
       "total": "Con estos cambios: {dinero} al año ({cambio}).",
       "aplicar": "Aplicar los cambios",
       "ordenado": "Ordenado: {n} cambios, cada uno cuando le toca (ver «Cambios pendientes»)."
