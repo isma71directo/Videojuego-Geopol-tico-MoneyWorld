@@ -1,0 +1,364 @@
+/**
+ * Lo que les pasa a los países (tarea f23-t1; decisión del jugador, 22/12/2026: a ningún país le va
+ * mal porque sí, sino por sus catástrofes, crisis, protestas y malas decisiones).
+ *
+ * - Cada mes se sortea qué pasa en cada país, el del jugador incluido, y qué día. La probabilidad
+ *   depende de su geografía (config/riesgos.json), de su tamaño, de la calidad del servicio que
+ *   tendría que evitarlo y, en las protestas, del malestar.
+ * - Al llegar su día hace daño: destruye capital, para parte de la producción, causa víctimas y
+ *   cuesta dinero y popularidad. Con peores servicios, más.
+ * - Lo que dura (rehacer lo destruido, volver a producir, el enfado) queda «en curso» y avanza
+ *   cada mes. Todo se anota en el historial del país.
+ *
+ * Motor puro, sin interfaz; parámetros en src/sim/config/acontecimientos.json.
+ */
+import type { Azar } from './azar';
+import config from './config/acontecimientos.json';
+import riesgos from './config/riesgos.json';
+import { cambiarConfianza, golpear, pibNominal, type EconomiaPais } from './economia';
+import { sumarDias } from './efectos';
+import type { Sistema } from './motor';
+import type { EstadoPais, Partida } from './partida';
+import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
+import { horaAbsoluta, momentoDe } from './reloj';
+import { calidadObjetivo } from './servicios';
+import { programar } from './sucesos';
+
+export const CLASES = ['catastrofe', 'accidente', 'crisis', 'protesta', 'oportunidad'] as const;
+export type Clase = (typeof CLASES)[number];
+
+export type TipoAcontecimiento = keyof typeof config.tipos;
+export const TIPOS = Object.keys(config.tipos) as TipoAcontecimiento[];
+
+export interface DefinicionTipo {
+  clase: Clase;
+  /** El ministerio que lo previene y responde. */
+  ministerio: Ministerio;
+  /** Al año, en un país de referencia con riesgo 1 y un servicio de 50. */
+  frecuencia: number;
+  /** El riesgo de los países que no están en su lista. */
+  general: number;
+  /** Cuánto lo evita un buen servicio (negativo: cuánto lo atrae). */
+  prevencion?: number;
+  /** Capital destruido (tanto por uno) y producción parada, con intensidad 3. */
+  capital: number;
+  golpe: number;
+  /** Fallecidos por millón de habitantes, con intensidad 3. */
+  fallecidos: number;
+  /** O una cifra fija (un accidente no mata más por pasar en un país más poblado). */
+  victimas?: number;
+  confianza: number;
+  popularidad: number;
+  /** Cuántos meses tarda en volver la producción (6 si no se dice). */
+  meses?: number;
+  /** Lo que cuesta al Estado además de los daños (tanto por uno del PIB). */
+  costePib?: number;
+}
+
+export const DEFINICION = config.tipos as unknown as Record<TipoAcontecimiento, DefinicionTipo>;
+
+export interface Acontecimiento {
+  id: string;
+  tipo: TipoAcontecimiento;
+  pais: string;
+  fecha: string;
+  /** En qué parte del país (de 0 a 1; la pantalla lo lleva a una ciudad). */
+  lugar: number;
+  /** De 1 (leve) a 5 (histórico). */
+  intensidad: number;
+  fallecidos: number;
+  /** Lo destruido (negativo: lo que gana), en dólares. */
+  danos: number;
+  /** Lo que ha pagado el Estado, en dólares. */
+  coste: number;
+  /** Lo que cambia el PIB (tanto por uno) y la popularidad (puntos) al momento. */
+  pib: number;
+  popularidad: number;
+}
+
+/** Lo que falta por pasar este mes. */
+export interface Previsto {
+  tipo: TipoAcontecimiento;
+  pais: string;
+  fecha: string;
+  lugar: number;
+  intensidad: number;
+}
+
+/** Algo que sigue haciendo efecto durante unos meses. */
+export interface EnCurso {
+  /** El acontecimiento del que viene. */
+  de: string;
+  meses: number;
+  /** Lo que cambia cada mes: la productividad y el capital (tanto por uno) y la popularidad. */
+  productividad: number;
+  capital: number;
+  popularidad: number;
+}
+
+const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
+
+/** El riesgo de cada país para cada tipo, leído de las listas. */
+const RIESGO = new Map<string, Map<string, number>>(
+  Object.entries(riesgos)
+    .filter(([tipo]) => !tipo.startsWith('$'))
+    .map(([tipo, listas]) => [
+      tipo,
+      new Map(
+        Object.entries(listas as Record<string, string>).flatMap(([riesgo, paises]) =>
+          paises.split(' ').map((pais): [string, number] => [pais, Number(riesgo)]),
+        ),
+      ),
+    ]),
+);
+
+export function riesgoDe(tipo: TipoAcontecimiento, pais: string): number {
+  return RIESGO.get(tipo)?.get(pais) ?? DEFINICION[tipo].general;
+}
+
+/** El tamaño de un país frente al de referencia: en uno grande pasan más cosas, pero pesan menos. */
+export function tamanoDe(habitantes: number): number {
+  const { exponente, minimo, maximo } = config.tamano;
+  return entre(Math.pow(habitantes / config.poblacionReferencia, exponente), minimo, maximo);
+}
+
+type PaisConDatos = EstadoPais & { economia: EconomiaPais; presupuesto: PresupuestoPais };
+export const conDatos = (estado: EstadoPais | undefined): estado is PaisConDatos =>
+  Boolean(estado?.economia && estado.presupuesto);
+
+/** La calidad del servicio de un ministerio (50 si aún no se sabe). */
+export const servicioDe = (estado: EstadoPais, ministerio: Ministerio): number =>
+  estado.presupuesto?.servicios?.calidad[ministerio] ?? 50;
+
+/** El malestar de un país (1 = normal): paro, precios, popularidad y recortes que se notan. */
+export function malestar(estado: PaisConDatos): number {
+  const m = config.malestar;
+  const { economia, presupuesto, popularidad } = estado;
+  const { servicios } = presupuesto;
+  const recortes = servicios
+    ? (['sanidad', 'educacion', 'trabajo'] as const).reduce(
+        (t, k) => t + servicios.calidad[k] - calidadObjetivo(servicios, presupuesto, economia, k),
+        0,
+      ) / 3
+    : 0;
+  return entre(
+    1 +
+      m.porParo * Math.max(0, economia.paro - m.paro) +
+      m.porPrecios * Math.max(0, economia.inflacion - m.precios) +
+      m.porPopularidad * (m.popularidad - popularidad) +
+      m.porRecortes * Math.max(0, recortes),
+    m.minimo,
+    m.maximo,
+  );
+}
+
+/** La probabilidad de que pase algo de un tipo este mes en un país. */
+export function probabilidadAlMes(
+  tipo: TipoAcontecimiento,
+  id: string,
+  estado: PaisConDatos,
+): number {
+  const definicion = DEFINICION[tipo];
+  const riesgo = riesgoDe(tipo, id);
+  if (riesgo <= 0) return 0;
+  const servicio = servicioDe(estado, definicion.ministerio);
+  const alAnio =
+    definicion.frecuencia *
+    riesgo *
+    // (Lo que depende de la geografía o de los accidentes pasa más en un país grande.)
+    (definicion.clase === 'catastrofe' || definicion.clase === 'accidente'
+      ? tamanoDe(habitantesDe(estado))
+      : 1) *
+    Math.exp(((definicion.prevencion ?? 0) * (50 - servicio)) / 30) *
+    (definicion.clase === 'protesta' ? malestar(estado) : 1);
+  return Math.min(0.5, alAnio / 12);
+}
+
+/** Una intensidad al azar, de 1 a 5. */
+function intensidadAlAzar(azar: Azar): number {
+  let resto = azar.siguiente();
+  for (const [i, p] of config.intensidad.probabilidad.entries()) {
+    resto -= p;
+    if (resto < 0) return i + 1;
+  }
+  return 1;
+}
+
+/** Lo que pasará este mes en el mundo, por orden (`fecha`, el día 1). */
+export function sortearMes(partida: Partida, fecha: string, azar: Azar): Previsto[] {
+  const previstos: Previsto[] = [];
+  for (const [pais, estado] of Object.entries(partida.paises)) {
+    if (!conDatos(estado)) continue;
+    for (const tipo of TIPOS) {
+      if (!azar.probabilidad(probabilidadAlMes(tipo, pais, estado))) continue;
+      previstos.push({
+        tipo,
+        pais,
+        fecha: sumarDias(fecha, azar.entero(1, 27)),
+        lugar: Math.round(azar.siguiente() * 1000) / 1000,
+        intensidad: intensidadAlAzar(azar),
+      });
+    }
+  }
+  return previstos.sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
+}
+
+/** Lo que destruye, para, cuesta y a cuántos mata algo así en un país con los servicios de ahora. */
+export function impactoDe(
+  previsto: Pick<Previsto, 'tipo' | 'intensidad'>,
+  estado: PaisConDatos,
+): { capital: number; golpe: number; fallecidos: number; popularidad: number; confianza: number } {
+  const d = DEFINICION[previsto.tipo];
+  const { fuerza, peso } = config.intensidad;
+  const f = fuerza[previsto.intensidad - 1]!;
+  const p = peso[previsto.intensidad - 1]!;
+  const s = config.servicio;
+  const servicio = servicioDe(estado, d.ministerio);
+  const buena = d.clase === 'oportunidad';
+  const vulnerable = buena ? 1 : entre(Math.exp((50 - servicio) / s.danos), s.minimo, s.maximo);
+  const enPeligro = entre(Math.exp((50 - servicio) / s.victimas), s.minimo / 3, s.maximo);
+  const habitantes = habitantesDe(estado);
+  // (Una crisis o una protesta son de todo el país; un terremoto, de una parte.)
+  const parte = d.clase === 'crisis' || d.clase === 'protesta' ? 1 : 1 / tamanoDe(habitantes);
+  const { maximos } = config;
+  const victimas =
+    (d.fallecidos / 1e6) * parte * habitantes * f * enPeligro +
+    (d.victimas ?? 0) * f * Math.sqrt(enPeligro);
+  return {
+    capital: Math.min(maximos.capital, d.capital * (buena ? p : f) * vulnerable * parte),
+    golpe: Math.min(maximos.golpe, d.golpe * p * vulnerable * parte),
+    fallecidos: Math.round(Math.min(maximos.fallecidos * habitantes, victimas)),
+    popularidad: d.popularidad * p * (buena ? 1 : Math.sqrt(vulnerable)),
+    confianza: d.confianza * p * Math.min(1, parte),
+  };
+}
+
+/** Anota algo en el historial de un país (los más antiguos se olvidan). */
+export function anotar(partida: Partida, hecho: Acontecimiento): void {
+  const estado = partida.paises[hecho.pais];
+  if (!estado) return;
+  const { jugador, resto } = config.guardar;
+  const maximo = hecho.pais === partida.jugador.paisId ? jugador : resto;
+  estado.historial = [...(estado.historial ?? []), hecho].slice(-maximo);
+  partida.noticias = [...(partida.noticias ?? []), hecho];
+}
+
+/** Pasa lo previsto: hace su daño y queda anotado. Null si el país no tiene economía. */
+export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | null {
+  const estado = partida.paises[previsto.pais];
+  if (!conDatos(estado)) return null;
+  const { economia, presupuesto } = estado;
+  const d = DEFINICION[previsto.tipo];
+  const impacto = impactoDe(previsto, estado);
+  const pibAntes = economia.pib;
+  const habitantes = habitantesDe(estado);
+  const muertos = habitantes > 0 ? impacto.fallecidos / habitantes : 0;
+  const destruido = golpear(economia, {
+    capital: -impacto.capital,
+    productividad: -impacto.golpe,
+    trabajo: -muertos,
+  });
+  presupuesto.activos *= 1 - muertos;
+  cambiarConfianza(economia, impacto.confianza);
+  const danos = destruido * economia.nivelPrecios;
+  const coste =
+    Math.max(0, danos) * config.publico +
+    (d.costePib ?? 0) * pibNominal(economia) * config.intensidad.peso[previsto.intensidad - 1]!;
+  estado.tesoreria -= coste;
+  estado.popularidad = entre(estado.popularidad + impacto.popularidad, 0, 100);
+  const hecho: Acontecimiento = {
+    ...previsto,
+    id: `h${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
+    fallecidos: impacto.fallecidos,
+    danos: Math.round(danos),
+    coste: Math.round(coste),
+    pib: economia.pib / pibAntes - 1,
+    popularidad: impacto.popularidad,
+  };
+  // Lo que se va recuperando: la producción, parte de lo destruido y el enfado (o la alegría).
+  const meses = d.meses ?? 6;
+  const servicio = servicioDe(estado, d.ministerio) / 100;
+  const rehecho =
+    impacto.capital > 0 ? impacto.capital * (config.reparar + config.porServicio * servicio) : 0;
+  estado.enCurso = [
+    ...(estado.enCurso ?? []),
+    {
+      de: hecho.id,
+      meses,
+      productividad: impacto.golpe / meses,
+      capital: 0,
+      popularidad: 0,
+    },
+    {
+      de: hecho.id,
+      meses: config.mesesPopularidad,
+      productividad: 0,
+      capital: 0,
+      popularidad: -impacto.popularidad / config.mesesPopularidad,
+    },
+    ...(rehecho > 0
+      ? [
+          {
+            de: hecho.id,
+            meses: config.mesesReparar,
+            productividad: 0,
+            capital: rehecho / config.mesesReparar,
+            popularidad: 0,
+          },
+        ]
+      : []),
+  ].filter((e) => e.productividad !== 0 || e.capital !== 0 || e.popularidad !== 0);
+  anotar(partida, hecho);
+  return hecho;
+}
+
+/** Un mes de lo que sigue en curso en un país. */
+export function avanzarEnCurso(estado: EstadoPais): void {
+  const { enCurso, economia } = estado;
+  if (!enCurso?.length || !economia) return;
+  const suma = (campo: 'productividad' | 'capital' | 'popularidad'): number =>
+    enCurso.reduce((t, e) => t + e[campo], 0);
+  golpear(economia, { capital: suma('capital'), productividad: suma('productividad'), trabajo: 0 });
+  estado.popularidad = entre(estado.popularidad + suma('popularidad'), 0, 100);
+  estado.enCurso = enCurso.map((e) => ({ ...e, meses: e.meses - 1 })).filter((e) => e.meses > 0);
+}
+
+/** ¿Es lo bastante importante para parar la partida del jugador? */
+export const esImportante = (hecho: Pick<Acontecimiento, 'intensidad' | 'tipo'>): boolean =>
+  hecho.intensidad >= 3 && DEFINICION[hecho.tipo].clase !== 'oportunidad';
+
+/** Avisa al jugador de algo que ha pasado en su país, una hora después. */
+function avisar(partida: Partida, hecho: Acontecimiento): void {
+  const { fecha, hora } = momentoDe(horaAbsoluta(partida) + 1);
+  partida.agenda = programar(partida.agenda, {
+    id: hecho.id,
+    titulo: '',
+    texto: '',
+    fecha,
+    hora,
+    importante: esImportante(hecho),
+    origen: 'evento',
+    hecho,
+  });
+}
+
+/**
+ * Sistema de los acontecimientos: cada mes, lo que sigue en curso avanza y se sortea lo que
+ * pasará; cada día pasa lo que toca. Va antes de la economía.
+ */
+export const sistemaAcontecimientos: Sistema = (pasos, partida, azar) => {
+  for (const paso of pasos) {
+    if (paso.ritmo === 'mensual') {
+      for (const estado of Object.values(partida.paises)) avanzarEnCurso(estado);
+      partida.previstos = [...(partida.previstos ?? []), ...sortearMes(partida, paso.fecha, azar)];
+    }
+    if (paso.ritmo !== 'diario' || !partida.previstos?.length) continue;
+    const hoy = partida.previstos.filter((p) => p.fecha <= paso.fecha);
+    if (hoy.length === 0) continue;
+    partida.previstos = partida.previstos.filter((p) => p.fecha > paso.fecha);
+    for (const previsto of hoy) {
+      const hecho = ocurrir(partida, previsto);
+      if (hecho && hecho.pais === partida.jugador.paisId) avisar(partida, hecho);
+    }
+  }
+};

@@ -935,6 +935,12 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Formato:** título, descripción, imagen o icono, condiciones de activación, probabilidad, opciones de respuesta y efectos de cada opción.
 - **Noticias:** un teletipo con lo que pasa en el mundo, filtrable por país y tema.
 
+**Lo que les pasa a los países (v0.24.0, decisión del jugador, 22/12/2026)**
+- **A ningún país le va mal porque sí:** cada subida o bajada viene de algo que ha pasado o que ha decidido su gobierno, y queda en su historial. Le pasa a todos, también al jugador.
+- **36 sucesos en cinco clases:** catástrofes (terremotos, huracanes, inundaciones, sequías, incendios, epidemias…), accidentes (trenes, fábricas, minas, centrales nucleares, apagones…), crisis (bancaria, de la vivienda, de exportaciones, alimentaria…), protestas (manifestaciones, huelgas, disturbios, corrupción) y buenas noticias (inversiones, yacimientos, cosechas, avances…). Unos 3 o 4 al año por país.
+- **Qué pasa depende de** la geografía y lo que produce el país (terremotos en Japón, huracanes en Cuba), su tamaño, el servicio del ministerio que lo previene y, en las protestas, el malestar: paro, precios, popularidad y recortes que se notan.
+- **El daño** va de leve a histórico (1 a 5) y crece con peores servicios: destruye capital (y baja el PIB), para la producción unos meses, causa víctimas, cuesta dinero al Estado y popularidad. Lo destruido se rehace solo en parte.
+
 ### 6.24 IA de los demás países
 
 - Cada país no jugador tiene una **personalidad** (agresiva, pacifista, comercial, aislacionista, expansionista…) derivada de su régimen, ideología e historia.

@@ -5,6 +5,7 @@
  */
 import { arrancarBucle } from './bucle';
 import { crearMotor, type MensajeMotor, type OrdenMotor } from './motor';
+import { sistemaAcontecimientos } from './acontecimientos';
 import { sistemaAlertas } from './alertas';
 import { sistemaEconomia } from './economia';
 import { sistemaGobiernos } from './gestion';
@@ -23,6 +24,7 @@ const ambito = self as unknown as {
 // Los sistemas de la simulación (tarea f15-t2: la economía; f16-t4: sus alertas, después).
 const sistemas = [
   sistemaGobiernos,
+  sistemaAcontecimientos,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

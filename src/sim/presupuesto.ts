@@ -513,6 +513,14 @@ const anioDe = (meses: number): number => 2010 + Math.floor(meses / 12);
  * La población activa ESTIMADA (no hay datos abiertos en el conjunto de 2010): la población por la
  * tasa de actividad de su nivel de renta, crecida con la población los meses ya jugados.
  */
+/** Los habitantes de un país, por su población activa. */
+export function habitantesDe(estado: {
+  presupuesto: Pick<PresupuestoPais, 'activos'>;
+  economia: Pick<EconomiaPais, 'nivelRenta'>;
+}): number {
+  return estado.presupuesto.activos / h.tasaActividad[estado.economia.nivelRenta];
+}
+
 function activosDe(datos: DatosPresupuesto, nivel: NivelRenta, meses: number): number {
   const poblacion = dato(datos, 'poblacion') ?? 0;
   const crecimiento = configEconomia.crecimientoPoblacion[nivel];

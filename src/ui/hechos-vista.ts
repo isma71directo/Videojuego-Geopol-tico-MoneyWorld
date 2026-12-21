@@ -1,0 +1,133 @@
+/**
+ * Cómo se cuenta lo que pasa en el mundo (Fase 23): el titular con su ciudad, lo que ha pasado y
+ * sus cifras. Lo usan los avisos, las noticias y el historial de cada país.
+ */
+import { dolares, enteros } from '../compartido/formato';
+import { t } from '../i18n';
+import { DEFINICION, type Acontecimiento } from '../sim/acontecimientos';
+import { el } from './dom';
+
+/** Lo que hace falta de una ciudad para poner un suceso en ella. */
+export interface Lugar {
+  nombre: string;
+  pais: string;
+  lat: number;
+  lon: number;
+  poblacion?: number | null;
+}
+
+interface Contexto {
+  nombreDe: (pais: string) => string;
+  ciudades: () => readonly Lugar[];
+}
+
+let contexto: Contexto = { nombreDe: (pais) => pais, ciudades: () => [] };
+let porPais: Map<string, Lugar[]> | null = null;
+
+/** La pantalla dice cómo se llama cada país y qué ciudades hay. */
+export function ponerContexto(nuevo: Contexto): void {
+  contexto = nuevo;
+  porPais = null;
+}
+
+/** La ciudad de un suceso: siempre la misma; las grandes salen más. */
+export function lugarDe(hecho: Pick<Acontecimiento, 'pais' | 'lugar'>): Lugar | null {
+  if (!porPais?.size) {
+    porPais = new Map();
+    for (const ciudad of contexto.ciudades()) {
+      const suyas = porPais.get(ciudad.pais);
+      if (suyas) suyas.push(ciudad);
+      else porPais.set(ciudad.pais, [ciudad]);
+    }
+  }
+  const ciudades = porPais.get(hecho.pais);
+  if (!ciudades?.length) return null;
+  const peso = (c: Lugar): number => Math.sqrt(Math.max(5000, c.poblacion ?? 0));
+  let resto = hecho.lugar * ciudades.reduce((total, c) => total + peso(c), 0);
+  for (const ciudad of ciudades) {
+    resto -= peso(ciudad);
+    if (resto <= 0) return ciudad;
+  }
+  return ciudades.at(-1)!;
+}
+
+/** «Inundaciones en Valencia». */
+export function titularDe(hecho: Acontecimiento): string {
+  const pais = contexto.nombreDe(hecho.pais);
+  return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
+    pais,
+    lugar: lugarDe(hecho)?.nombre ?? pais,
+  });
+}
+
+const signo = new Intl.NumberFormat('es-ES', {
+  signDisplay: 'exceptZero',
+  maximumFractionDigits: 1,
+});
+const conSigno = (n: number): string => signo.format(n).replace('-', '−');
+
+export interface Cifra {
+  id: string;
+  nombre: string;
+  valor: string;
+  tono: 'bien' | 'mal' | 'neutro';
+}
+
+/** Las cifras de un suceso (solo las que cuentan algo). */
+export function cifrasDe(hecho: Acontecimiento): Cifra[] {
+  const cifras: Cifra[] = [];
+  const poner = (id: string, valor: string, tono: Cifra['tono']): void => {
+    cifras.push({ id, nombre: t(`juego.hechos.datos.${id}`), valor, tono });
+  };
+  if (hecho.fallecidos > 0) poner('fallecidos', enteros(hecho.fallecidos), 'mal');
+  if (hecho.danos >= 1e6) poner('danos', dolares(hecho.danos), 'mal');
+  if (hecho.danos <= -1e6) poner('ganancia', dolares(-hecho.danos), 'bien');
+  if (hecho.coste >= 1e6) poner('coste', dolares(hecho.coste), 'mal');
+  if (Math.abs(hecho.pib) >= 0.0005) {
+    poner('pib', `${conSigno(hecho.pib * 100)} %`, hecho.pib < 0 ? 'mal' : 'bien');
+  }
+  if (Math.abs(hecho.popularidad) >= 0.05) {
+    poner(
+      'popularidad',
+      t('juego.hechos.puntos', { puntos: conSigno(hecho.popularidad) }),
+      hecho.popularidad < 0 ? 'mal' : 'bien',
+    );
+  }
+  return cifras;
+}
+
+/** Lo que ha pasado, con palabras y con sus cifras. */
+export function detalleDe(hecho: Acontecimiento): string {
+  const buena = DEFINICION[hecho.tipo].clase === 'oportunidad';
+  return [
+    t(`juego.hechos.tipos.${hecho.tipo}.texto`),
+    ...(buena
+      ? []
+      : [
+          t('juego.hechos.gravedad', {
+            nivel: t(`juego.hechos.intensidad.${hecho.intensidad}`),
+          }),
+        ]),
+    cifrasDe(hecho)
+      .map((c) => `${c.nombre}: ${c.valor}`)
+      .join(' · '),
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+/** Las cifras, en fichas. */
+export function fichasDe(hecho: Acontecimiento): HTMLElement {
+  return el(
+    'dl',
+    { class: 'fichas hecho__cifras' },
+    ...cifrasDe(hecho).map((c) =>
+      el(
+        'div',
+        { class: 'fichas__dato', 'data-tono': c.tono },
+        el('dt', {}, c.nombre),
+        el('dd', {}, el('strong', {}, c.valor)),
+      ),
+    ),
+  );
+}

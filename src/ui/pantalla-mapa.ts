@@ -31,6 +31,7 @@ import {
 } from './despacho';
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
+import { ponerContexto } from './hechos-vista';
 import {
   consejoMinistros,
   estadoServicio,
@@ -454,6 +455,8 @@ export function abrirPantallaMapa(
     moverNoche(fraccion);
     if (velocidadMotor > 0) animacion = requestAnimationFrame(animar);
   };
+  // Los sucesos de cada país se cuentan con su nombre y sus ciudades (Fase 23).
+  ponerContexto({ nombreDe, ciudades: () => mapa.listaCiudades });
   if (motor && partida) {
     motor.alRecibir = (mensaje) => {
       if (mensaje.tipo === 'suceso') {
@@ -479,6 +482,14 @@ export function abrirPantallaMapa(
         } else if (mensaje.peticion !== undefined) {
           esperando.get(mensaje.peticion)?.(mensaje.partida);
           esperando.delete(mensaje.peticion);
+        }
+        return;
+      }
+      if (mensaje.tipo === 'noticias') {
+        // Lo que acaba de pasar en el mundo (Fase 23), al historial de cada país.
+        for (const hecho of mensaje.hechos) {
+          const estado = partida.paises[hecho.pais];
+          if (estado) estado.historial = [...(estado.historial ?? []), hecho];
         }
         return;
       }
@@ -514,10 +525,8 @@ export function abrirPantallaMapa(
     const alerta = suceso.alerta;
     if (!pausado) {
       // Las que no paran, en la tarjeta de arriba a la derecha.
-      if (alerta) {
-        reproducir(SONIDO_ALERTA[alerta.tipo]);
-        mostrarAlertaEconomica(suceso);
-      }
+      if (alerta) reproducir(SONIDO_ALERTA[alerta.tipo]);
+      if (alerta || suceso.hecho) mostrarAlertaEconomica(suceso);
       return;
     }
     velocidadMotor = 0;

@@ -9,6 +9,7 @@ import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
 import { presupuestoInicial, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
+import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
 import { crearAzar } from './azar';
 import { estrenarServicios } from './servicios';
 import { estrenarGobierno, type GobiernoIa } from './gestion';
@@ -80,6 +81,12 @@ export interface Partida {
   efectos: Efecto[];
   /** Sucesos programados, por orden (tarea f13-t3). */
   agenda: Suceso[];
+  /** Lo que pasará este mes en el mundo, por orden (Fase 23). */
+  previstos?: Previsto[];
+  /** Lo que acaba de pasar y aún no se ha contado a la pantalla. */
+  noticias?: Acontecimiento[];
+  /** Para dar a cada acontecimiento su identificador. */
+  contadorHechos?: number;
   /** Lo que ha decidido el jugador y aún no ha usado ningún sistema (tarea f18-t3). */
   decisiones?: Record<string, string>;
   /** El presupuesto que ha mandado el jugador y aún no se ha aplicado (Fase 19). */
@@ -98,6 +105,9 @@ export interface EstadoPais extends ValoresIniciales {
   mercado: MercadoDeuda | null;
   /** El gobierno de la IA y cómo gestiona (ajuste f20-a4); el del jugador es el jugador. */
   gobierno?: GobiernoIa;
+  /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
+  historial?: Acontecimiento[];
+  enCurso?: EnCurso[];
 }
 
 /** Cómo empieza un país el 1 de enero de 2010: valores iniciales, economía y presupuesto. */

@@ -1655,6 +1655,209 @@
         "delTotal": "Total",
         "empleados": "Empleados"
       }
+    },
+    "hechos": {
+      "tipos": {
+        "terremoto": {
+          "nombre": "Terremoto",
+          "titular": "Terremoto en {lugar}",
+          "texto": "La tierra tiembla y caen edificios, carreteras y líneas eléctricas."
+        },
+        "tsunami": {
+          "nombre": "Tsunami",
+          "titular": "Un tsunami golpea la costa de {lugar}",
+          "texto": "El mar entra en la costa y arrasa puertos y barrios enteros."
+        },
+        "huracan": {
+          "nombre": "Huracán",
+          "titular": "Un huracán golpea {lugar}",
+          "texto": "El viento y la lluvia arrancan tejados, cortan la luz e inundan las calles."
+        },
+        "inundacion": {
+          "nombre": "Inundaciones",
+          "titular": "Inundaciones en {lugar}",
+          "texto": "Los ríos se desbordan y el agua entra en casas, fábricas y cultivos."
+        },
+        "sequia": {
+          "nombre": "Sequía",
+          "titular": "Sequía en {pais}",
+          "texto": "Los embalses se vacían y se pierden cosechas."
+        },
+        "incendio": {
+          "nombre": "Incendio forestal",
+          "titular": "Grandes incendios cerca de {lugar}",
+          "texto": "El fuego avanza por los montes y obliga a evacuar pueblos."
+        },
+        "volcan": {
+          "nombre": "Erupción volcánica",
+          "titular": "Erupción volcánica cerca de {lugar}",
+          "texto": "La ceniza cubre pueblos y cultivos y cierra aeropuertos."
+        },
+        "deslizamiento": {
+          "nombre": "Deslizamiento de tierras",
+          "titular": "Un deslizamiento sepulta un barrio de {lugar}",
+          "texto": "La ladera cede tras las lluvias y sepulta viviendas."
+        },
+        "calor": {
+          "nombre": "Ola de calor",
+          "titular": "Ola de calor en {pais}",
+          "texto": "Las temperaturas baten marcas y los hospitales se llenan."
+        },
+        "frio": {
+          "nombre": "Ola de frío",
+          "titular": "Ola de frío en {pais}",
+          "texto": "La nieve corta carreteras y sube el gasto en calefacción."
+        },
+        "epidemia": {
+          "nombre": "Epidemia",
+          "titular": "Epidemia en {pais}",
+          "texto": "Los contagios se disparan y los hospitales no dan abasto."
+        },
+        "plaga": {
+          "nombre": "Plaga",
+          "titular": "Una plaga arrasa los cultivos de {pais}",
+          "texto": "Los agricultores pierden buena parte de la cosecha."
+        },
+        "accidenteTren": {
+          "nombre": "Accidente de tren",
+          "titular": "Accidente de tren en {lugar}",
+          "texto": "Un tren descarrila. La oposición pregunta por el estado de las vías."
+        },
+        "accidenteAereo": {
+          "nombre": "Accidente aéreo",
+          "titular": "Accidente aéreo en {lugar}",
+          "texto": "Un avión se estrella cerca del aeropuerto."
+        },
+        "accidenteIndustrial": {
+          "nombre": "Accidente industrial",
+          "titular": "Explosión en una fábrica de {lugar}",
+          "texto": "La explosión daña la fábrica y varios edificios de alrededor."
+        },
+        "accidenteMinero": {
+          "nombre": "Accidente minero",
+          "titular": "Derrumbe en una mina cerca de {lugar}",
+          "texto": "Los equipos de rescate trabajan contra el reloj."
+        },
+        "accidenteNuclear": {
+          "nombre": "Accidente nuclear",
+          "titular": "Accidente en una central nuclear cerca de {lugar}",
+          "texto": "Hay una fuga y se evacúa a la población de la zona."
+        },
+        "vertido": {
+          "nombre": "Vertido",
+          "titular": "Vertido de petróleo cerca de {lugar}",
+          "texto": "La mancha llega a la costa y para la pesca y el turismo."
+        },
+        "apagon": {
+          "nombre": "Apagón",
+          "titular": "Gran apagón en {pais}",
+          "texto": "La red eléctrica cae y paran fábricas, trenes y hospitales."
+        },
+        "ciberataque": {
+          "nombre": "Ciberataque",
+          "titular": "Ciberataque en {pais}",
+          "texto": "Bancos, empresas y ministerios se quedan sin sistemas."
+        },
+        "crisisBancaria": {
+          "nombre": "Crisis bancaria",
+          "titular": "Crisis bancaria en {pais}",
+          "texto": "Varios bancos no pueden devolver los depósitos y se corta el crédito."
+        },
+        "crisisVivienda": {
+          "nombre": "Crisis de la vivienda",
+          "titular": "Pincha la vivienda en {pais}",
+          "texto": "Caen los precios, paran las obras y muchas familias no pueden pagar su hipoteca."
+        },
+        "crisisExportaciones": {
+          "nombre": "Caída de las exportaciones",
+          "titular": "Se hunden las exportaciones de {pais}",
+          "texto": "Bajan los precios de lo que vende fuera y entra mucho menos dinero."
+        },
+        "crisisAlimentaria": {
+          "nombre": "Crisis alimentaria",
+          "titular": "Crisis alimentaria en {pais}",
+          "texto": "Faltan alimentos básicos y los precios se disparan."
+        },
+        "cierreEmpresas": {
+          "nombre": "Cierre de empresas",
+          "titular": "Grandes empresas cierran en {pais}",
+          "texto": "Varias fábricas echan el cierre y dejan a miles de personas sin trabajo."
+        },
+        "manifestaciones": {
+          "nombre": "Manifestaciones",
+          "titular": "Manifestaciones en {lugar}",
+          "texto": "Miles de personas salen a la calle contra el Gobierno."
+        },
+        "huelga": {
+          "nombre": "Huelga general",
+          "titular": "Huelga general en {pais}",
+          "texto": "Los sindicatos paran fábricas, transportes y servicios públicos."
+        },
+        "disturbios": {
+          "nombre": "Disturbios",
+          "titular": "Disturbios en {lugar}",
+          "texto": "Las protestas acaban en saqueos y enfrentamientos con la policía."
+        },
+        "corrupcion": {
+          "nombre": "Escándalo de corrupción",
+          "titular": "Escándalo de corrupción en {pais}",
+          "texto": "La prensa destapa sobornos en contratos del Estado."
+        },
+        "inversion": {
+          "nombre": "Gran inversión",
+          "titular": "Una multinacional invierte en {lugar}",
+          "texto": "Abre una planta nueva y contrata a miles de personas."
+        },
+        "yacimiento": {
+          "nombre": "Yacimiento nuevo",
+          "titular": "Descubren un yacimiento cerca de {lugar}",
+          "texto": "Las reservas nuevas atraen a empresas de todo el mundo."
+        },
+        "cosecha": {
+          "nombre": "Cosecha récord",
+          "titular": "Cosecha récord en {pais}",
+          "texto": "El campo produce más que nunca."
+        },
+        "turismo": {
+          "nombre": "Récord de turistas",
+          "titular": "Récord de turistas en {pais}",
+          "texto": "Los hoteles se llenan y las ciudades ganan con ello."
+        },
+        "deporte": {
+          "nombre": "Éxito deportivo",
+          "titular": "{pais} gana un gran campeonato",
+          "texto": "El país lo celebra en la calle."
+        },
+        "avance": {
+          "nombre": "Avance científico",
+          "titular": "Un equipo de {lugar} logra un avance científico",
+          "texto": "Las empresas ya trabajan para llevarlo al mercado."
+        }
+      },
+      "clases": {
+        "catastrofe": "Catástrofe",
+        "accidente": "Accidente",
+        "crisis": "Crisis",
+        "protesta": "Protesta",
+        "oportunidad": "Buena noticia"
+      },
+      "intensidad": {
+        "1": "leve",
+        "2": "moderada",
+        "3": "grave",
+        "4": "muy grave",
+        "5": "histórica"
+      },
+      "gravedad": "Gravedad: {nivel}",
+      "datos": {
+        "fallecidos": "Fallecidos",
+        "danos": "Daños",
+        "ganancia": "Gana",
+        "coste": "Le cuesta al Estado",
+        "pib": "PIB",
+        "popularidad": "Popularidad"
+      },
+      "puntos": "{puntos} puntos"
     }
   },
   "hojaDeRuta": {

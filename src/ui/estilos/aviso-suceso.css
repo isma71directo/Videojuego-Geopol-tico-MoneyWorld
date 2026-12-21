@@ -64,6 +64,7 @@
 
 .aviso-suceso__texto {
   margin: 0;
+  white-space: pre-line;
   line-height: 1.5;
 }
 

@@ -11,6 +11,7 @@
  * - Guardar (tarea f14-t2): con la orden «instantanea» manda una copia de la partida, y al empezar
  *   cada mes (el día 1 a las 00:00 en punto) manda otra para el guardado automático.
  */
+import type { Acontecimiento } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
 import {
   crearEfecto,
@@ -95,8 +96,14 @@ export interface PartidaMotor {
   peticion?: number;
 }
 
+/** Lo que acaba de pasar en el mundo (Fase 23), por orden. */
+export interface NoticiasMotor {
+  tipo: 'noticias';
+  hechos: Acontecimiento[];
+}
+
 /** Lo que el motor cuenta a la pantalla. */
-export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor;
+export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
 export function horasHastaElMesSiguiente(partida: Pick<Partida, 'fecha' | 'hora'>): number {
@@ -291,6 +298,10 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (hastaMes <= tramo) tramo = hastaMes;
         avanzarTramo(tramo);
         quedan -= tramo;
+        if (partida.noticias?.length) {
+          mensajes.push({ tipo: 'noticias', hechos: partida.noticias });
+        }
+        delete partida.noticias;
         if (tramo === hastaMes) {
           mensajes.push({ tipo: 'partida', partida: structuredClone(partida), motivo: 'mes' });
         }

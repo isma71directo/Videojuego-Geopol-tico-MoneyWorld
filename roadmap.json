@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.23.0",
-  "actualizado": "2026-12-21T23:27:46Z",
+  "actualizado": "2026-12-21T23:37:48Z",
   "faseActiva": "fase-23",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 22 cerrada (v0.23.0): despacho central, cifras del país en la barra superior, calidad de los servicios de cada ministerio, sus resúmenes y el Consejo de Ministros.",
-    "siguientePaso": "f23-t1: catástrofes, crisis, protestas y accidentes en el motor.",
-    "pendienteDelJugador": []
+    "resumen": "f23-t1 hecha: catástrofes, accidentes, crisis, protestas y buenas noticias en todos los países, según su geografía y sus servicios.",
+    "siguientePaso": "f23-t2: decisiones y leyes de la IA; quitar la gestión fija.",
+    "pendienteDelJugador": ["Probar la v0.23.0 (PR #44)"]
   },
   "etapas": [
     {
@@ -1340,14 +1340,14 @@
           "titulo": "Barra superior con las cifras del país (PIB, paro, precios, déficit y deuda) y cómo van; resumen de cada ministerio con lo que gasta, su personal y su servicio",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/f1d17d6"
         },
         {
           "id": "f22-t3",
           "titulo": "Audiovisual: estilo de despacho (paneles, medidores, cifras), animaciones y sonidos",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/f1d17d6"
         }
       ]
     },
@@ -1365,15 +1365,15 @@
         {
           "id": "f23-t1",
           "titulo": "Sucesos en el motor: catástrofes según la geografía, crisis, protestas y accidentes; daños en la población, las infraestructuras y la economía según los servicios de cada país",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f23-t2",
           "titulo": "Decisiones y leyes de la IA que pueden salir bien o mal; adiós a la gestión fija de cada gobierno",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

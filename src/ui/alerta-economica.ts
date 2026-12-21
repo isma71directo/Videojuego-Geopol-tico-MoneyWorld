@@ -13,6 +13,8 @@ import type { TipoAlerta } from '../sim/alertas';
 import type { Suceso } from '../sim/sucesos';
 import { animar, retirar } from './componentes/animacion';
 import { el } from './dom';
+import { detalleDe, titularDe } from './hechos-vista';
+import { DEFINICION } from '../sim/acontecimientos';
 import { textoRating } from './rating';
 import './estilos/alerta-economica.css';
 
@@ -69,7 +71,9 @@ const MAXIMO_A_LA_VISTA = 3;
 
 /** El suceso con el título y el texto de su alerta (los demás sucesos, tal cual). */
 export function traducirSuceso(suceso: Suceso): Suceso {
-  const { alerta } = suceso;
+  const { alerta, hecho } = suceso;
+  // (Lo que pasa en el país, Fase 23.)
+  if (hecho) return { ...suceso, titulo: titularDe(hecho), texto: detalleDe(hecho) };
   if (!alerta) return suceso;
   return {
     ...suceso,
@@ -82,6 +86,10 @@ export function traducirSuceso(suceso: Suceso): Suceso {
     }),
   };
 }
+
+/** «Alerta económica», o la clase de lo que ha pasado («Catástrofe», «Protesta»…). */
+const etiquetaDe = ({ hecho }: Suceso): string =>
+  hecho ? t(`juego.hechos.clases.${DEFINICION[hecho.tipo].clase}`) : t('juego.alertas.etiqueta');
 
 let pila: HTMLElement | null = null;
 
@@ -124,7 +132,7 @@ export function mostrarAlertaEconomica(suceso: Suceso): HTMLElement {
     el(
       'div',
       { class: 'alerta-economica__cuerpo' },
-      el('p', { class: 'alerta-economica__etiqueta' }, t('juego.alertas.etiqueta')),
+      el('p', { class: 'alerta-economica__etiqueta' }, etiquetaDe(suceso)),
       el('h2', { class: 'alerta-economica__titulo' }, traducido.titulo),
       el('p', { class: 'alerta-economica__texto' }, traducido.texto),
       el(
