@@ -1,15 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.21.0",
-  "actualizado": "2026-11-18T10:03:12Z",
+  "actualizado": "2026-12-21T22:08:34Z",
   "faseActiva": "fase-21",
   "ultimaSesion": {
-    "fecha": "2026-11-18",
-    "resumen": "Fase 20 cerrada (v0.21.0): la deuda por emisiones y el Tesoro, la pestaña «Deuda y Tesoro» en Economía y Hacienda, negociar con los acreedores por rondas, pedir ayuda (FMI, fondo del euro, países con superávit) y su audiovisual. PR #41 abierto para que el jugador lo pruebe.",
-    "siguientePaso": "Cuando el jugador fusione el PR #41: presentar el plan de la Fase 21 (impuestos: modelo y tipos) y preguntarle las decisiones de diseño.",
-    "pendienteDelJugador": [
-      "Probar la v0.21.0 en el PC (ver «Prueba en el PC» del PR #41) y fusionarlo"
-    ]
+    "fecha": "2026-12-21",
+    "resumen": "El PR #41 (v0.21.0) está fusionado. Ajustes de la v0.21.1: f20-a1 hecha (el rescate bancario de Irlanda de 2010, dato de Eurostat, ya no se repite cada año en su presupuesto).",
+    "siguientePaso": "f20-a2: los gobiernos de la IA corrigen los déficits muy altos (España, Grecia, Portugal). Después, cerrar la v0.21.1 y presentar el plan de la Fase 21 (impuestos).",
+    "pendienteDelJugador": []
   },
   "etapas": [
     {
@@ -1237,6 +1235,26 @@
           "estado": "hecha",
           "fecha": "2026-11-18",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/e2ddcc9"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f20-a1",
+          "titulo": "El rescate bancario de Irlanda de 2010 (21,4 % del PIB, Eurostat) cuenta como gasto de una sola vez, no como gasto de todos los años",
+          "version": "0.21.1",
+          "origen": "Detectado al simular el mundo hasta 2018 al cerrar la v0.21.0; el jugador dio el visto bueno para corregirlo",
+          "estado": "hecha",
+          "fecha": "2026-12-21",
+          "enlace": ""
+        },
+        {
+          "id": "f20-a2",
+          "titulo": "Los gobiernos de la IA corrigen los déficits muy altos (España, Grecia, Portugal) en lugar de dejar que crezcan año tras año",
+          "version": "0.21.1",
+          "origen": "Detectado al simular el mundo hasta 2018 al cerrar la v0.21.0; el jugador dio el visto bueno para corregirlo",
+          "estado": "en-curso",
+          "fecha": "2026-12-21",
+          "enlace": ""
         }
       ]
     },

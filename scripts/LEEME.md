@@ -17,22 +17,23 @@ npm run datos:construir   # une, estima, valida y genera el resultado (sin red)
 npm run datos             # las dos cosas seguidas
 ```
 
-| Script                | Qué hace                                                                                                    | Salida                                                     |
-| --------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `01-paises.ts`        | Tabla de países y territorios de 2010 (Banco Mundial, Wikidata, CLDR y tabla manual)                        | `fuentes/datos/paises.json`                                |
-| `02-banco-mundial.ts` | Indicadores WDI de 2008–2010                                                                                | `fuentes/datos/banco-mundial.json`                         |
-| `03-fmi.ts`           | Indicadores WEO de 2008–2010                                                                                | `fuentes/datos/fmi.json`                                   |
-| `24-husos.ts`         | Huso horario de cada país el 1 de enero de 2010 (base de datos IANA, dominio público; necesita `tar`)       | `public/data/husos-2010.json`                              |
-| `23-fmi-fiscal.ts`    | Ingresos y gasto públicos de 2008–2010 (FMI, Monitor Fiscal)                                                | `fuentes/datos/fmi-fiscal.json`                            |
-| `04-owid.ts`          | Energía y emisiones de Our World in Data                                                                    | `fuentes/datos/owid-*.json`                                |
-| `05-recursos.ts`      | Reservas y producción de recursos naturales                                                                 | `fuentes/datos/recursos.json`                              |
-| `06-territorios.ts`   | Población de los territorios sin datos oficiales (Wikidata)                                                 | `fuentes/datos/territorios.json`                           |
-| `07-banderas.ts`      | Banderas de 2010 (flag-icons y Wikimedia Commons) con su licencia                                           | `public/av/banderas/`                                      |
-| `08-creditos.ts`      | Créditos de datos y banderas (sin red)                                                                      | `docs/creditos.md`                                         |
-| `09-fronteras.ts`     | Fronteras del 1 de enero de 2010 a partir de Natural Earth, con las correcciones de `manual/mapa-2010.json` | `public/data/mapa-2010-*.json` (TopoJSON)                  |
-| `11-relieve.ts`       | Relieve sombreado y fondo oceánico reproyectados a Miller, en teselas (necesita `unzip`)                    | `public/av/relieve/`                                       |
-| `12-agua.ts`          | Ríos y lagos de Natural Earth con el zoom al que se muestran                                                | `public/data/mapa-agua.json`                               |
-| `10-construir.ts`     | Une las fuentes, aplica los valores de respaldo y valida                                                    | `public/data/paises-2010.json` y `docs/datos-cobertura.md` |
+| Script                          | Qué hace                                                                                                    | Salida                                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `01-paises.ts`                  | Tabla de países y territorios de 2010 (Banco Mundial, Wikidata, CLDR y tabla manual)                        | `fuentes/datos/paises.json`                                |
+| `02-banco-mundial.ts`           | Indicadores WDI de 2008–2010                                                                                | `fuentes/datos/banco-mundial.json`                         |
+| `03-fmi.ts`                     | Indicadores WEO de 2008–2010                                                                                | `fuentes/datos/fmi.json`                                   |
+| `24-husos.ts`                   | Huso horario de cada país el 1 de enero de 2010 (base de datos IANA, dominio público; necesita `tar`)       | `public/data/husos-2010.json`                              |
+| `23-fmi-fiscal.ts`              | Ingresos y gasto públicos de 2008–2010 (FMI, Monitor Fiscal)                                                | `fuentes/datos/fmi-fiscal.json`                            |
+| `28-eurostat-extraordinario.ts` | Gasto público extraordinario de 2010: rescates bancarios y otras operaciones de una sola vez (Eurostat)     | `fuentes/datos/eurostat-extraordinario.json`               |
+| `04-owid.ts`                    | Energía y emisiones de Our World in Data                                                                    | `fuentes/datos/owid-*.json`                                |
+| `05-recursos.ts`                | Reservas y producción de recursos naturales                                                                 | `fuentes/datos/recursos.json`                              |
+| `06-territorios.ts`             | Población de los territorios sin datos oficiales (Wikidata)                                                 | `fuentes/datos/territorios.json`                           |
+| `07-banderas.ts`                | Banderas de 2010 (flag-icons y Wikimedia Commons) con su licencia                                           | `public/av/banderas/`                                      |
+| `08-creditos.ts`                | Créditos de datos y banderas (sin red)                                                                      | `docs/creditos.md`                                         |
+| `09-fronteras.ts`               | Fronteras del 1 de enero de 2010 a partir de Natural Earth, con las correcciones de `manual/mapa-2010.json` | `public/data/mapa-2010-*.json` (TopoJSON)                  |
+| `11-relieve.ts`                 | Relieve sombreado y fondo oceánico reproyectados a Miller, en teselas (necesita `unzip`)                    | `public/av/relieve/`                                       |
+| `12-agua.ts`                    | Ríos y lagos de Natural Earth con el zoom al que se muestran                                                | `public/data/mapa-agua.json`                               |
+| `10-construir.ts`               | Une las fuentes, aplica los valores de respaldo y valida                                                    | `public/data/paises-2010.json` y `docs/datos-cobertura.md` |
 
 - `manual/mapa-2010.json` recoge las correcciones del mapa de 2010 (Crimea, Abjasia, Sudán unido…).
 - `manual/paises-2010.json` es la tabla de países hecha a mano: territorios especiales, nombres y

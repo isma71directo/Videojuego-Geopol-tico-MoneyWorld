@@ -55,6 +55,8 @@ describe('el presupuesto de 2010 (tarea f17-t2)', () => {
     for (const pais of jugables) {
       const p = presupuestoDe(pais.id);
       const { ingresosPublicosPib, gastoPublicoPib, saldoFiscalPib } = pais.datos;
+      // Irlanda, sin el rescate de sus bancos: va en su propio test (ajuste f20-a1).
+      if (pais.id === 'IRL') continue;
       expect(pib(pais.id, totalIngresos(p)), pais.id).toBeCloseTo(ingresosPublicosPib!, 6);
       expect(pib(pais.id, totalGastos(p)), pais.id).toBeCloseTo(gastoPublicoPib!, 6);
       // El saldo del FMI es (casi siempre) sus ingresos menos sus gastos (con datos reales; los
@@ -70,6 +72,19 @@ describe('el presupuesto de 2010 (tarea f17-t2)', () => {
     expect(descuadrados.length, descuadrados.join(', ')).toBeLessThanOrEqual(5);
     // España, como en la realidad: un déficit del 9,5 % del PIB.
     expect(pib('ESP', saldo(presupuestoDe('ESP')))).toBeCloseTo(-9.5, 0);
+  });
+
+  it('un rescate bancario no se repite cada año: Irlanda, sin los 21,4 puntos de 2010 (ajuste f20-a1)', () => {
+    const { gastoPublicoPib, gastoExtraordinarioPib, deudaPib } = paises.paises.IRL!.datos;
+    expect(gastoExtraordinarioPib).toBe(21.4);
+    const irlanda = presupuestoDe('IRL');
+    expect(pib('IRL', totalGastos(irlanda))).toBeCloseTo(gastoPublicoPib! - 21.4, 6);
+    // Queda el déficit de cada año (en 2010, un 32 % con el rescate); la deuda sí lo incluye.
+    expect(pib('IRL', saldo(irlanda))).toBeCloseTo(-10.8, 0);
+    expect(pib('IRL', irlanda.deuda)).toBeCloseTo(deudaPib!, 6);
+    // Es el único: los demás gastos extraordinarios de 2010 fueron pequeños y se quedan.
+    const conRescate = jugables.filter((p) => (p.datos.gastoExtraordinarioPib ?? 0) >= 5);
+    expect(conRescate.map((p) => p.id)).toEqual(['IRL']);
   });
 
   it('la suma de las partidas es el total (prueba del GDD)', () => {
