@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.21.1 - 2026-12-21
+
+Ajustes de la Fase 20: los déficits de los países que lleva la IA.
+
+### Corregido
+
+- **Los gobiernos de la IA ya no dejan que un déficit muy alto crezca año tras año.** Desde el 7 %
+  del PIB recortan hasta que el gasto baje un 5 % descontados los precios, y congelan las pensiones.
+  Donde la inflación ya pasa del 5 %, basta con congelar el gasto. Del 5 % al 7 % siguen congelando,
+  como antes.
+  - España, Irlanda, Portugal y EE. UU. bajan su déficit en lugar de acercarse a otra crisis.
+  - No es gratis: recortar frena el crecimiento y sube el paro.
+- **El rescate de los bancos irlandeses de 2010 (21,4 % del PIB) ya no se repite cada año.** Irlanda
+  empieza con el déficit de un año normal, un 10,8 % del PIB; la deuda de 2010 ya incluye el rescate.
+
+### Añadido
+
+- Dato de 2010: gasto público extraordinario (Eurostat, 24 países), con su script.
+
+### Notas
+
+- En las partidas guardadas, los recortes de la IA valen desde el siguiente enero. Irlanda conserva
+  el presupuesto con el que empezó: para verla corregida hay que empezar una partida nueva.
+
 ## 0.21.0 - 2026-11-18
 
 Fase 20: deuda y Tesoro jugables (decisiones del jugador: en el Ministerio de Economía y Hacienda;

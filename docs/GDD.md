@@ -152,6 +152,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 | FMI, Fiscal Monitor (vía DataMapper) | Ingresos y gasto de las administraciones públicas de 2010 (% del PIB) | Tesorería inicial provisional (Fase 10) y, más adelante, presupuesto |
 | Banco Mundial (API WDI y, si su servidor no responde, la descarga en CSV de cada indicador), a partir de las estadísticas de finanzas públicas del FMI | De qué se nutren los ingresos (renta, IVA y consumos, cotizaciones, aranceles, otros) y en qué se va el gasto (sueldos, compras, intereses, transferencias, inversión pública) de 2010, gasto sanitario público y población de 65 años o más (`scripts/datos/26-bm-presupuesto.ts`) | Presupuesto (Fase 17): las partes se reparten sobre los totales del FMI; lo que falta se estima con la mediana de la región y el nivel de renta |
 | OCDE (Financial market, SDMX) y Banco Mundial (Worldwide Governance Indicators) | Tipo de interés del bono público a 10 años de 2010 (40 países) y estabilidad política y ausencia de violencia (`scripts/datos/27-riesgo-pais.ts`) | Deuda, prima de riesgo y rating (Fase 18): calibran la fórmula de la prima; esos 40 países empiezan con su tipo real |
+| Eurostat (cuentas de las administraciones públicas, gov_10a_main, partida D99PAY) | Gasto público extraordinario de 2010: rescates bancarios y otras operaciones de una sola vez, en 24 países (`scripts/datos/28-eurostat-extraordinario.ts`) | Presupuesto (ajuste f20-a1): lo que no se repite cada año no cuenta en el presupuesto de partida. Solo Irlanda llega al mínimo del 5 % del PIB (21,4 %) |
 | DOSE (sectores) | Peso de la agricultura, la industria y los servicios en la economía de cada región en 2010 | Actividad económica principal en la ficha de región (Fase 9); donde no hay dato, se dice |
 | USGS, «Major Mineral Deposits of the World» (Open-File Report 2005-1294, dominio público) y Wikidata (CC0) | Grandes yacimientos minerales con su ubicación (USGS) y campos de petróleo, gas y carbón con coordenadas (Wikidata), asignados a la región en la que están | Recursos de cada región en la ficha de región (Fase 9); no es un inventario completo: solo los yacimientos registrados |
 | Wikidata (CC0) | Jefes de Estado y de Gobierno el 1 de enero de 2010 (cargos con fechas) y forma de gobierno, con correcciones a mano anotadas donde el régimen cambió desde 2010 (`scripts/datos/20-gobiernos.ts`) | Ficha de país (Fase 8) |
@@ -382,7 +383,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - al volver a los mercados, la prima lleva un recargo de 4 puntos que se apaga a la mitad cada 3 años;
   - contagia a los que se le parecen, como una prima de al menos 12 puntos.
 - **Si se hace mal, empeora:** con una deuda impagable, el rescate no basta. Grecia con el FMI acaba en 2015 con casi el triple de deuda y más paro que con el impago, y los mercados siguen cerrados.
-- **Sin intervención (2010–2018):** Grecia deja de pagar en agosto de 2011, con una caída del PIB del 26 % y un paro del 27 % en 2013 (real: −23 % y 27,5 %), y vuelve a los mercados en 2015. Con el contagio, Irlanda deja de pagar en 2012 y Portugal en 2013, y España pide el rescate en 2014. Lo real fue más suave, porque esos países recortaron por su cuenta (los recortes de la IA llegan en fases posteriores).
+- **Sin intervención (2010–2018), en la v0.19.0** (los resultados de ahora, con los presupuestos de la IA, más abajo)**:** Grecia deja de pagar en agosto de 2011, con una caída del PIB del 26 % y un paro del 27 % en 2013 (real: −23 % y 27,5 %), y vuelve a los mercados en 2015. Con el contagio, Irlanda deja de pagar en 2012 y Portugal en 2013, y España pide el rescate en 2014. Lo real fue más suave, porque esos países recortaron por su cuenta (los recortes de la IA llegan en fases posteriores).
 - **Límite:** Irlanda empieza con el déficit de 2010 (32 % del PIB), que incluye el rescate de sus bancos, de una sola vez. El modelo lo trata como un gasto que se repite, así que su crisis es peor de lo que fue.
 
 **En pantalla (tarea f18-t4):**
@@ -424,13 +425,15 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - Así, un gasto congelado pesa menos con la inflación y el crecimiento, y un recorte o una subida de impuestos frenan la demanda. Los recortes del FMI y del impago también llegan así.
 - **La IA aprueba su presupuesto cada enero**, salvo en una crisis de deuda:
   - con la prima por encima del 65 % del cierre de los mercados, recorta un 4 % y congela las pensiones;
-  - con un déficit del 5 % del PIB o más, congela el gasto;
+  - con un déficit muy alto, del 7 % del PIB o más, recorta hasta que el gasto baje un 5 % descontados los precios, y congela las pensiones; si la inflación ya pasa del 5 %, basta con congelar el gasto (ajuste f20-a2);
+  - con uno del 5 % al 7 %, congela el gasto;
   - con uno del 3 % al 5 %, lo sube con la inflación;
   - con menos (con margen), lo sube con la economía: inflación y crecimiento potencial, para que mantenga su peso;
   - con superávit, con la economía y un 2 % más.
 - **Sin intervención (2010–2018):**
-  - con los presupuestos de la IA, los déficits de 2018 son creíbles: EE. UU. 7 %, Reino Unido 4,5 %, Francia 3,5 %, Italia 3 % y Alemania con superávit;
-  - Grecia deja de pagar en 2011, Irlanda en 2013 y Portugal en 2013, y España pide el rescate en 2014.
+  - con los presupuestos de la IA (v0.21.1), los déficits de 2018 son creíbles: España 6 %, Irlanda 6 %, Portugal 6 %, EE. UU. 4 %, Reino Unido 3,5 %, Francia 3,5 %, Italia 2,5 % y Alemania con superávit;
+  - Grecia deja de pagar en 2012 y Portugal pide el fondo de rescate del euro en 2015. Irlanda y España ya no caen: en la v0.20 lo hacían porque su déficit crecía sin freno.
+  - Pendiente de calibrar: Letonia, con deflación y mucho paro, sigue sin salir de su crisis.
 
 **Decisiones del jugador (18/11/2026, plan de la Fase 19: presupuesto jugable):**
 - **Presupuesto anual con cambios a mitad de año:** se aprueba el del año y se puede modificar; cada cambio vale desde el mes siguiente. Si llega enero sin presupuesto nuevo, se prorroga el anterior.
@@ -614,6 +617,17 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 | Tasas | Turística, financiera, sobre tecnologías (IA y robótica en el futuro) |
 
 **Efectos:** recaudación (con curva de Laffer suave y economía sumergida), consumo, inversión, deslocalización de empresas, satisfacción de cada grupo social y desigualdad (índice de Gini).
+
+**Decisiones del jugador (21/12/2026, plan de la Fase 21):**
+- **Dónde:** una ventana propia, Gobierno › Impuestos. Gobierno › Presupuesto queda para el gasto, y el Ministerio de Economía y Hacienda tiene un botón que la abre.
+- **IRPF por tramos editables:** hasta 6 tramos, con su tipo y desde qué sueldo se aplica, y el mínimo exento; y un ajuste general para subirlos o bajarlos todos a la vez.
+- **Cuándo vale cada cambio, según el impuesto:** el IVA, los especiales y las tasas, el mes siguiente; el IRPF, sociedades y patrimonio, el 1 de enero.
+- **Crear y quitar impuestos, con un plazo:** se puede desde esta fase, pero uno nuevo tarda unos 6 meses en ponerse en marcha y al principio recauda menos. Cuando llegue el parlamento, habrá que aprobarlos.
+
+**Del plan, sin preguntar:**
+- lo que recauda cada impuesto se enseña en dinero y en % del total, como el presupuesto;
+- los tipos de 2010 son los reales de la OCDE donde los publica (sociedades, IRPF y cotizaciones); los demás se estiman y se marcan. Para el IVA falta encontrar una fuente;
+- la IA también sube impuestos para bajar un déficit alto, además de recortar.
 
 ### 6.4 Ministerios
 
@@ -1372,13 +1386,16 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 #### Fase 21 — v0.22.0 · Impuestos: modelo y tipos
 **Objetivo:** sistema fiscal completo, con los tipos en manos del jugador.
-**Tareas**
-1. Todos los impuestos de la sección 6.3 con sus parámetros.
-2. Recaudación con curva de Laffer suave, economía sumergida y evasión.
-3. Subir y bajar cada impuesto desde la Pantalla de Presupuesto, con su efecto en la recaudación.
-4. **Audiovisual:** iconos de cada impuesto.
+**Tareas** (decisiones del jugador del 21/12/2026: ventana Gobierno › Impuestos; IRPF por tramos editables; cada cambio vale según su impuesto; crear y quitar impuestos con un plazo)
+1. Los impuestos de la sección 6.3 en el motor, con sus parámetros y los tipos de 2010 (reales de la OCDE donde los haya; el resto, estimados y marcados), y el IRPF por tramos.
+2. Recaudación con curva de Laffer suave, economía sumergida y evasión; cuándo vale cada cambio; crear y quitar impuestos con su plazo; la IA también los usa.
+3. Ventana Gobierno › Impuestos: subir y bajar cada uno viendo al momento lo que recauda, en dinero y en % del total; los tramos del IRPF; crear y quitar; cambios pendientes.
+4. **Audiovisual:** iconos de cada impuesto y sus sonidos.
 
-**Tests:** subir un impuesto aumenta la recaudación hasta un punto y después la reduce.
+**Tests:**
+- Subir un impuesto aumenta la recaudación hasta un punto y después la reduce.
+- Un impuesto nuevo no recauda hasta que acaba su plazo, y al principio recauda menos.
+- El IVA cambia el mes siguiente; el IRPF, el 1 de enero.
 **Prueba en el PC:** revisar los impuestos de España en 2010 y subir el IVA.
 **Hecho cuando:** todos los impuestos recaudan y se pueden cambiar.
 
@@ -2564,6 +2581,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 18/11/2026 | Presupuesto de cada ministerio en su ventana (ajustes f19-a1 a f19-a3, v0.20.1): Gobierno › Presupuesto queda para ver y para un ajuste general; cada ministerio decide el suyo en su pestaña «Presupuesto», como en Power & Revolution, con cifras (empleados, sueldos, puestos nuevos) y porcentajes; cada cambio vale cuando le toca (anual en enero, extraordinario el mes siguiente, puestos tras la oposición, despidos con indemnización, obras según se construyen desde la Fase 36); los puestos nuevos sacan gente del paro; pensiones y prestación por desempleo, en Trabajo y Seguridad Social | Mensaje del jugador tras ver la v0.20.0 (PR #39) | 6.2, 9, 13 |
 | 18/11/2026 | Fase 20 concretada con el jugador: la deuda y el Tesoro, en el Ministerio de Economía y Hacienda; Tesoro automático que se puede apagar; negociación por rondas de oferta y contraoferta; ayuda del FMI, del fondo de la zona euro y de países con superávit | Plan de la Fase 20 aprobado por el jugador | 6.2, 9, 13 |
 | 18/11/2026 | El Tesoro en el motor (tarea f20-t1): curva de tipos por plazo, calendario de vencimientos de 10 años, colchón de un mes de gasto y avisos de tesorería. El test de la recompra se precisa: con la prima alta la deuda está barata (cotiza por debajo de su valor), así que lo caro es recomprarla con dinero prestado (sube los intereses) o recomprar cuando el mercado pide menos de lo que paga la deuda | Al programarlo: el plan decía «recomprar con la prima alta sale caro», que no es lo que pasa en los mercados | 6.2, 9 |
+| 21/12/2026 | El rescate de los bancos irlandeses de 2010 (21,4 % del PIB, Eurostat) cuenta como gasto de una sola vez: Irlanda empieza con el déficit de cada año (un 10,8 % del PIB) y no con el 32,2 % de aquel año; la deuda de 2010 ya lo incluye (ajuste f20-a1, v0.21.1) | Al simular el mundo hasta 2018: el gasto del rescate se repetía todos los años | 4, 6.2 |
+| 21/12/2026 | Un escalón más en los presupuestos de la IA (ajuste f20-a2, v0.21.1): con un déficit del 7 % del PIB o más, recorta un 5 % en términos reales y congela las pensiones. Del 5 % al 7 % sigue congelando, como decidió el jugador en la Fase 19. Bajar el déficit cuesta crecimiento y empleo (España, un 3 % menos de PIB en 2018) | Aviso al cerrar la v0.21.0, con el visto bueno del jugador: congelar no bastaba en los países sin inflación y su déficit crecía cada año | 6.2 |
+| 21/12/2026 | Fase 21 concretada con el jugador: los impuestos, en su ventana Gobierno › Impuestos (no en Presupuesto, como decía el plan); IRPF por tramos editables con un ajuste general; cada cambio vale según su impuesto (IVA, especiales y tasas, el mes siguiente; IRPF, sociedades y patrimonio, en enero); se pueden crear y quitar impuestos con un plazo de unos 6 meses | Plan de la Fase 21 aprobado por el jugador | 6.3, 9, 13 |
 
 ---
 
@@ -2598,6 +2618,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Presupuesto jugable | Cuándo: anual con cambios / en cualquier momento / solo en enero; detalle: ministerio y partidas / ministerio / bloques; pensiones y paro: sí / no; IA: según su situación / siempre prorrogan | **Decidido por el jugador (18/11/2026):** anual con cambios a mitad de año y prórroga; ministerio y sus 4 partidas; pensiones y paro también; la IA, según su situación |
 | Presupuesto por ministerio | General: ver y ajuste general / solo ver; ministerio: total y reparto / solo total / total y partidas / como Power & Revolution con cifras; cuándo vale: mes siguiente / se aprueba junto / según la acción; pensiones: en Trabajo / en general; empleo público: puestos que salen del paro / solo por la economía | **Decidido por el jugador (18/11/2026):** Gobierno › Presupuesto, para ver y el ajuste general; cada ministerio, en su pestaña «Presupuesto», con cifras y porcentajes (empleados, sueldos, puestos nuevos…); cada cambio vale según la acción (anual en enero, extraordinario el mes siguiente, puestos tras la oposición, obras según se construyen); los puestos nuevos sacan gente del paro tras la oposición; pensiones y prestación, en Trabajo y Seguridad Social |
 | Deuda y Tesoro | Dónde: pestaña en Presupuesto / en Economía y Hacienda; emitir: Tesoro automático que se apaga / todo a mano / siempre automático; negociar: propuesta y respuesta / rondas de oferta y contraoferta / siempre aceptan; ayuda: FMI, zona euro y países / FMI y países / solo FMI | **Decidido por el jugador (18/11/2026):** en Economía y Hacienda; Tesoro automático que se apaga; rondas de oferta y contraoferta; FMI, fondo de la zona euro y países con superávit |
+| Impuestos | Dónde: Gobierno › Impuestos / en Economía y Hacienda / en Gobierno › Presupuesto; IRPF: tramos editables / solo el tipo de cada tramo / tipo medio y progresividad; cuándo vale: según el impuesto / todos el mes siguiente / todos en enero; crear y quitar: con un plazo / al momento / solo cambiar los que hay | **Decidido por el jugador (21/12/2026):** Gobierno › Impuestos; tramos editables; según el impuesto; crear y quitar con un plazo |
 | Uso del 3D | Ninguno / solo componentes complementarios / también el mapa | **Decidido por el jugador (12/11/2026):** 3D donde sea posible y necesario para el juego; nada de 3D solo decorativo (no hay globo 3D). El mapa es 2D |
 | Aspecto del mapa | A: relieve con colores del terreno y profundidad del mar / B: imagen de satélite / C: efecto de volumen en 2D / D: vista inclinada en 3D real | **Decidido por el jugador (12/11/2026):** A + C, en la Fase 6. D queda como opción para más adelante, siempre con alternativa plana |
 | Regiones del mapa | Divisiones actuales / divisiones de 2010 | **Decidido por el jugador (12/11/2026):** las de 2010, agrupadas hasta unas 30 por país (Fase 5) |

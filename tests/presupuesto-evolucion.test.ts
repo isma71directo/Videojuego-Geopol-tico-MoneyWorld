@@ -72,8 +72,9 @@ describe('responde a la economía (tarea f17-t3)', () => {
   });
 
   it('las pensiones crecen con el envejecimiento y, cada enero, con el IPC; con deflación no bajan (Fase 19)', () => {
-    const espana = paisCompleto(paises, 'ESP');
-    const japon = paisCompleto(paises, 'JPN');
+    // (Sin nadie que las congele: con su déficit, la IA lo haría. Ajuste f20-a2.)
+    const espana = paisCompleto(paises, 'ESP', 1, { jugador: true });
+    const japon = paisCompleto(paises, 'JPN', 1, { jugador: true });
     const pensionesEspana = espana.presupuesto.transversales.pensiones;
     const pensionesJapon = japon.presupuesto.transversales.pensiones;
     espana.avanzar(60);

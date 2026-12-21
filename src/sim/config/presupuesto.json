@@ -1,5 +1,7 @@
 {
   "$comentario": "Presupuesto de cada país (Fase 17; decisiones del jugador: cada ministerio por dentro, datos del Banco Mundial y el FMI, lo demás estimado y marcado). Los totales de ingresos y gasto de 2010 son los del FMI; las partes de los ingresos y del gasto por tipo, del Banco Mundial (gobierno central); la sanidad, la educación y la defensa, reales. Lo que no tiene dato (el reparto del resto de ministerios y sus partidas internas) está ESTIMADO con los pesos de abajo.",
+  "$comentarioExtraordinario": "Gasto de una sola vez (ajuste f20-a1; dato real de Eurostat, scripts/datos/28-eurostat-extraordinario.ts): si en 2010 las transferencias de capital extraordinarias llegaron al menos a «minimoExtraordinario» % del PIB, fue un rescate (en 2010 solo Irlanda: 21,4 %, el de sus bancos) y no cuenta en el presupuesto de cada año; la deuda de 2010 ya lo incluye. Lo que no llega se deja: son operaciones pequeñas que se repiten.",
+  "minimoExtraordinario": 5,
   "$comentarioRenta": "Parte de los impuestos sobre la renta que pagan las personas (el resto, las sociedades), por nivel de renta (estimado: el Banco Mundial no los separa).",
   "rentaPersonas": {
     "bajo": 0.35,
@@ -93,7 +95,7 @@
     "maximoMeses": 3,
     "objetivoMeses": 2
   },
-  "$comentarioHacienda": "Hacienda (Fase 19; decisiones del jugador: el presupuesto en dinero y fijo hasta que se decida; anual, con cambios a mitad de año y prórroga; la subida de las pensiones y la prestación por parado también se deciden; la IA, según su situación). Población activa (ESTIMADA: no hay datos abiertos en el conjunto de 2010) = población × «tasaActividad» por nivel de renta; crece con la población. Lo que se decide llega a la economía cada mes, comparado con 2010 (o con el momento de cargar una partida antigua) en tanto por uno del PIB potencial nominal: el personal y el mantenimiento, al consumo público (en proporción); la inversión, a la inversión; los programas, las pensiones y la prestación por parado (con el paro de referencia), y los impuestos de los hogares («impuestosHogares», por lo que han cambiado sus tipos), al consumo, por «propensionConsumo». La IA cada enero (si no está en una crisis de deuda): con la prima por encima de «cercaDelCierre» × el cierre de los mercados, recorta «recorte» del gasto y congela las pensiones; con un déficit de «deficitAlto» del PIB o más, congela el gasto; con uno de «deficitMargen» o más, lo sube con la inflación; con menos (con margen), con la economía (inflación y crecimiento potencial: mantiene su peso); con superávit, con la economía más «extraSuperavit». Las pensiones suben cada enero lo decidido o, por defecto, el IPC (nunca bajan por ley); en una crisis de deuda, se congelan.",
+  "$comentarioHacienda": "Hacienda (Fase 19; decisiones del jugador: el presupuesto en dinero y fijo hasta que se decida; anual, con cambios a mitad de año y prórroga; la subida de las pensiones y la prestación por parado también se deciden; la IA, según su situación). Población activa (ESTIMADA: no hay datos abiertos en el conjunto de 2010) = población × «tasaActividad» por nivel de renta; crece con la población. Lo que se decide llega a la economía cada mes, comparado con 2010 (o con el momento de cargar una partida antigua) en tanto por uno del PIB potencial nominal: el personal y el mantenimiento, al consumo público (en proporción); la inversión, a la inversión; los programas, las pensiones y la prestación por parado (con el paro de referencia), y los impuestos de los hogares («impuestosHogares», por lo que han cambiado sus tipos), al consumo, por «propensionConsumo». La IA cada enero (si no está en una crisis de deuda): con la prima por encima de «cercaDelCierre» × el cierre de los mercados, recorta «recorte» del gasto y congela las pensiones; con un déficit de «deficitMuyAlto» del PIB o más, recorta hasta que, descontados los precios, el gasto baje «recorteReal» y congela las pensiones (con una inflación mayor, solo congela el gasto, que ya pierde más; ajuste f20-a2); con uno de «deficitAlto» o más, congela el gasto; con uno de «deficitMargen» o más, lo sube con la inflación; con menos (con margen), con la economía (inflación y crecimiento potencial: mantiene su peso); con superávit, con la economía más «extraSuperavit». Las pensiones suben cada enero lo decidido o, por defecto, el IPC (nunca bajan por ley); en una crisis de deuda, se congelan.",
   "hacienda": {
     "tasaActividad": {
       "bajo": 0.42,
@@ -106,6 +108,8 @@
     "ia": {
       "cercaDelCierre": 0.65,
       "recorte": 0.04,
+      "deficitMuyAlto": 0.07,
+      "recorteReal": 0.05,
       "deficitAlto": 0.05,
       "deficitMargen": 0.03,
       "extraSuperavit": 0.02

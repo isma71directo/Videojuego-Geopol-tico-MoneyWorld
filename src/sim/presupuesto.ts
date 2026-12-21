@@ -371,6 +371,14 @@ export function presupuestoInicial(
     otrosIngresos: dato(datos, 'ingresosOtros') ?? 0,
   } satisfies Record<Ingreso, number>);
 
+  // ── Lo que se gastó una sola vez (ajuste f20-a1) ──
+  // Un rescate bancario como el de Irlanda en 2010 no se repite cada año: ya está en la deuda. Las
+  // partes del Banco Mundial (intereses, sueldos…) sí van sobre el total de aquel año.
+  const extraordinarioPib = dato(datos, 'gastoExtraordinarioPib') ?? 0;
+  const extraordinario =
+    extraordinarioPib >= config.minimoExtraordinario ? delPib(extraordinarioPib) : 0;
+  const totalAnual = totalGas - extraordinario;
+
   // ── Gastos que no son de un ministerio ──
   const deuda = delPib(dato(datos, 'deudaPib') ?? 0);
   const interesesDatos = (totalGas * (dato(datos, 'gastoIntereses') ?? 0)) / 100;
@@ -384,13 +392,13 @@ export function presupuestoInicial(
     intereses: deuda * tipoInteres,
   };
   // No más de lo que cabe: el resto es para los ministerios.
-  const maximoTransversal = totalGas * config.maximoTransversal;
+  const maximoTransversal = totalAnual * config.maximoTransversal;
   const sumaTransversal = suma(Object.values(transversales));
   if (sumaTransversal > maximoTransversal) {
     const factor = maximoTransversal / sumaTransversal;
     for (const t of TRANSVERSALES) transversales[t] *= factor;
   }
-  const paraMinisterios = totalGas - suma(Object.values(transversales));
+  const paraMinisterios = totalAnual - suma(Object.values(transversales));
 
   // ── Ministerios: sanidad, educación y defensa reales; el resto, con los pesos estimados ──
   const conDatos = {

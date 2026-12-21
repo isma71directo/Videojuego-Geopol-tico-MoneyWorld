@@ -93,7 +93,7 @@ function buscar(
 
 function codigoEn(pais: PaisBase, archivo: Archivo): string | null {
   // La ONU se cruza con los códigos ISO3 del Banco Mundial (25-onu-cuentas.ts).
-  if (['bm', 'onu', 'presupuesto', 'ocde', 'gobernanza'].includes(archivo)) {
+  if (['bm', 'onu', 'presupuesto', 'ocde', 'gobernanza', 'extraordinario'].includes(archivo)) {
     return pais.codigos.bm;
   }
   if (archivo === 'fmi' || archivo === 'fiscal') return pais.codigos.fmi;

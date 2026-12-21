@@ -14,6 +14,7 @@ export type Archivo =
   | 'presupuesto'
   | 'ocde'
   | 'gobernanza'
+  | 'extraordinario'
   | 'energia'
   | 'emisiones'
   | 'recursos'
@@ -28,6 +29,7 @@ export const SIGLA: Record<Archivo, string> = {
   presupuesto: 'BM',
   ocde: 'OCDE',
   gobernanza: 'BM',
+  extraordinario: 'Eurostat',
   energia: 'OWID',
   emisiones: 'OWID',
   recursos: 'OWID',
@@ -433,6 +435,21 @@ export const CAMPOS: Campo[] = [
     agregacion: 'media-pib',
     respaldo: 'mediana',
     limites: [0, 30],
+  },
+  // Ajuste f20-a1: lo que se gastó una sola vez (28-eurostat-extraordinario.ts).
+  {
+    clave: 'gastoExtraordinarioPib',
+    nombre: 'Gasto público extraordinario (rescates bancarios y otras operaciones de una sola vez)',
+    unidad: '% del PIB',
+    grupo: 'estado',
+    fuentes: [{ archivo: 'extraordinario', indicador: 'gastoExtraordinarioPib' }],
+    // Solo vale el de 2010: el de otro año no dice nada de este.
+    anios: [2010],
+    agregacion: 'media-pib',
+    // Solo los países de Eurostat: de los demás no se sabe (y no se estima).
+    respaldo: 'ninguno',
+    limites: [0, 60],
+    habitual: [0, 5],
   },
   // Fase 18: riesgo país (27-riesgo-pais.ts).
   {
