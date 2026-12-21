@@ -127,6 +127,12 @@ export function presupuestoDeLaIa(
   ) {
     factor = 1 - h.ia.recorte;
     revalorizacion = 0;
+  } else if (deficit >= h.ia.deficitMuyAlto) {
+    // Congelar no basta: las pensiones, el paro y los intereses siguen subiendo y, sin inflación,
+    // el gasto no pierde peso (ajuste f20-a2). Recorta hasta que, descontados los precios, el gasto
+    // baje «recorteReal»; con una inflación mayor, congelar ya recorta de sobra.
+    factor = Math.min(1, 1 + inflacion - h.ia.recorteReal);
+    if (factor < 1) revalorizacion = 0;
   } else if (deficit >= h.ia.deficitAlto) {
     factor = 1;
   } else if (deficit >= h.ia.deficitMargen) {

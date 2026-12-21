@@ -1,13 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.21.0",
-  "actualizado": "2026-12-21T22:08:34Z",
+  "versionActual": "0.21.1",
+  "actualizado": "2026-12-21T22:13:10Z",
   "faseActiva": "fase-21",
   "ultimaSesion": {
     "fecha": "2026-12-21",
-    "resumen": "El PR #41 (v0.21.0) está fusionado. Ajustes de la v0.21.1: f20-a1 hecha (el rescate bancario de Irlanda de 2010, dato de Eurostat, ya no se repite cada año en su presupuesto).",
-    "siguientePaso": "f20-a2: los gobiernos de la IA corrigen los déficits muy altos (España, Grecia, Portugal). Después, cerrar la v0.21.1 y presentar el plan de la Fase 21 (impuestos).",
-    "pendienteDelJugador": []
+    "resumen": "v0.21.1: el rescate bancario de Irlanda de 2010 ya no se repite cada año (f20-a1, dato de Eurostat) y los gobiernos de la IA corrigen los déficits muy altos (f20-a2: desde el 7 % del PIB, recorte del 5 % real y pensiones congeladas).",
+    "siguientePaso": "Presentar el plan de la Fase 21 (impuestos: modelo y tipos) y preguntar al jugador las decisiones de diseño.",
+    "pendienteDelJugador": [
+      "Probar la v0.21.1 en el PC y fusionar su PR",
+      "Decidir el diseño de la Fase 21 (impuestos)"
+    ]
   },
   "etapas": [
     {
@@ -1245,14 +1248,14 @@
           "origen": "Detectado al simular el mundo hasta 2018 al cerrar la v0.21.0; el jugador dio el visto bueno para corregirlo",
           "estado": "hecha",
           "fecha": "2026-12-21",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/e3b6108"
         },
         {
           "id": "f20-a2",
           "titulo": "Los gobiernos de la IA corrigen los déficits muy altos (España, Grecia, Portugal) en lugar de dejar que crezcan año tras año",
           "version": "0.21.1",
           "origen": "Detectado al simular el mundo hasta 2018 al cerrar la v0.21.0; el jugador dio el visto bueno para corregirlo",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-21",
           "enlace": ""
         }
@@ -4877,6 +4880,14 @@
         "Negociar con los acreedores por rondas de oferta y contraoferta: más plazo, menos interés o una quita; un acuerdo o una ruptura suben la prima de después",
         "Pedir ayuda antes de la crisis: la línea preventiva del FMI, el fondo de rescate del euro (desde mayo de 2010) y préstamos de países con superávit, con sus condiciones; si no se cumple el objetivo de déficit, se retira. También la IA",
         "Alertas «Sin dinero en la tesorería», «Queda poca tesorería» y «Retiran la ayuda»; sonidos de la subasta y de la negociación"
+      ]
+    },
+    {
+      "version": "0.21.1",
+      "fecha": "2026-12-21",
+      "cambios": [
+        "Los gobiernos de la IA corrigen los déficits muy altos: desde el 7 % del PIB recortan de verdad y congelan las pensiones, a costa de crecimiento y empleo. España ya no pasa del 9,5 % al 13 %: baja al 6 % en 2018",
+        "El rescate de los bancos irlandeses de 2010 (dato de Eurostat) ya no se repite cada año: Irlanda empieza con un déficit del 10,8 % del PIB y no del 32,2 %"
       ]
     }
   ]

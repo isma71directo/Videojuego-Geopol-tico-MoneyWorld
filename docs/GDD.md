@@ -383,7 +383,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - al volver a los mercados, la prima lleva un recargo de 4 puntos que se apaga a la mitad cada 3 años;
   - contagia a los que se le parecen, como una prima de al menos 12 puntos.
 - **Si se hace mal, empeora:** con una deuda impagable, el rescate no basta. Grecia con el FMI acaba en 2015 con casi el triple de deuda y más paro que con el impago, y los mercados siguen cerrados.
-- **Sin intervención (2010–2018):** Grecia deja de pagar en agosto de 2011, con una caída del PIB del 26 % y un paro del 27 % en 2013 (real: −23 % y 27,5 %), y vuelve a los mercados en 2015. Con el contagio, Irlanda deja de pagar en 2012 y Portugal en 2013, y España pide el rescate en 2014. Lo real fue más suave, porque esos países recortaron por su cuenta (los recortes de la IA llegan en fases posteriores).
+- **Sin intervención (2010–2018), en la v0.19.0** (los resultados de ahora, con los presupuestos de la IA, más abajo)**:** Grecia deja de pagar en agosto de 2011, con una caída del PIB del 26 % y un paro del 27 % en 2013 (real: −23 % y 27,5 %), y vuelve a los mercados en 2015. Con el contagio, Irlanda deja de pagar en 2012 y Portugal en 2013, y España pide el rescate en 2014. Lo real fue más suave, porque esos países recortaron por su cuenta (los recortes de la IA llegan en fases posteriores).
 - **Límite:** Irlanda empieza con el déficit de 2010 (32 % del PIB), que incluye el rescate de sus bancos, de una sola vez. El modelo lo trata como un gasto que se repite, así que su crisis es peor de lo que fue.
 
 **En pantalla (tarea f18-t4):**
@@ -425,13 +425,15 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - Así, un gasto congelado pesa menos con la inflación y el crecimiento, y un recorte o una subida de impuestos frenan la demanda. Los recortes del FMI y del impago también llegan así.
 - **La IA aprueba su presupuesto cada enero**, salvo en una crisis de deuda:
   - con la prima por encima del 65 % del cierre de los mercados, recorta un 4 % y congela las pensiones;
-  - con un déficit del 5 % del PIB o más, congela el gasto;
+  - con un déficit muy alto, del 7 % del PIB o más, recorta hasta que el gasto baje un 5 % descontados los precios, y congela las pensiones; si la inflación ya pasa del 5 %, basta con congelar el gasto (ajuste f20-a2);
+  - con uno del 5 % al 7 %, congela el gasto;
   - con uno del 3 % al 5 %, lo sube con la inflación;
   - con menos (con margen), lo sube con la economía: inflación y crecimiento potencial, para que mantenga su peso;
   - con superávit, con la economía y un 2 % más.
 - **Sin intervención (2010–2018):**
-  - con los presupuestos de la IA, los déficits de 2018 son creíbles: EE. UU. 7 %, Reino Unido 4,5 %, Francia 3,5 %, Italia 3 % y Alemania con superávit;
-  - Grecia deja de pagar en 2011, Irlanda en 2013 y Portugal en 2013, y España pide el rescate en 2014.
+  - con los presupuestos de la IA (v0.21.1), los déficits de 2018 son creíbles: España 6 %, Irlanda 6 %, Portugal 6 %, EE. UU. 4 %, Reino Unido 3,5 %, Francia 3,5 %, Italia 2,5 % y Alemania con superávit;
+  - Grecia deja de pagar en 2012 y Portugal pide el fondo de rescate del euro en 2015. Irlanda y España ya no caen: en la v0.20 lo hacían porque su déficit crecía sin freno.
+  - Pendiente de calibrar: Letonia, con deflación y mucho paro, sigue sin salir de su crisis.
 
 **Decisiones del jugador (18/11/2026, plan de la Fase 19: presupuesto jugable):**
 - **Presupuesto anual con cambios a mitad de año:** se aprueba el del año y se puede modificar; cada cambio vale desde el mes siguiente. Si llega enero sin presupuesto nuevo, se prorroga el anterior.
@@ -2566,6 +2568,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 18/11/2026 | Fase 20 concretada con el jugador: la deuda y el Tesoro, en el Ministerio de Economía y Hacienda; Tesoro automático que se puede apagar; negociación por rondas de oferta y contraoferta; ayuda del FMI, del fondo de la zona euro y de países con superávit | Plan de la Fase 20 aprobado por el jugador | 6.2, 9, 13 |
 | 18/11/2026 | El Tesoro en el motor (tarea f20-t1): curva de tipos por plazo, calendario de vencimientos de 10 años, colchón de un mes de gasto y avisos de tesorería. El test de la recompra se precisa: con la prima alta la deuda está barata (cotiza por debajo de su valor), así que lo caro es recomprarla con dinero prestado (sube los intereses) o recomprar cuando el mercado pide menos de lo que paga la deuda | Al programarlo: el plan decía «recomprar con la prima alta sale caro», que no es lo que pasa en los mercados | 6.2, 9 |
 | 21/12/2026 | El rescate de los bancos irlandeses de 2010 (21,4 % del PIB, Eurostat) cuenta como gasto de una sola vez: Irlanda empieza con el déficit de cada año (un 10,8 % del PIB) y no con el 32,2 % de aquel año; la deuda de 2010 ya lo incluye (ajuste f20-a1, v0.21.1) | Al simular el mundo hasta 2018: el gasto del rescate se repetía todos los años | 4, 6.2 |
+| 21/12/2026 | Un escalón más en los presupuestos de la IA (ajuste f20-a2, v0.21.1): con un déficit del 7 % del PIB o más, recorta un 5 % en términos reales y congela las pensiones. Del 5 % al 7 % sigue congelando, como decidió el jugador en la Fase 19. Bajar el déficit cuesta crecimiento y empleo (España, un 3 % menos de PIB en 2018) | Aviso al cerrar la v0.21.0, con el visto bueno del jugador: congelar no bastaba en los países sin inflación y su déficit crecía cada año | 6.2 |
 
 ---
 

@@ -167,8 +167,11 @@ describe('los presupuestos de la IA (tarea f19-t1)', () => {
   });
 
   it('con un déficit alto, congela; moderado, sube con la inflación; con margen, con la economía; con superávit, algo más', () => {
-    // Grecia (déficit del 11 %): congela.
-    expect(factorDe('GRC').factor).toBeCloseTo(1, 6);
+    // Islandia (déficit del 6,6 %): congela.
+    const islandia = factorDe('ISL');
+    expect(deficit(islandia.pais)).toBeGreaterThan(h.ia.deficitAlto);
+    expect(deficit(islandia.pais)).toBeLessThan(h.ia.deficitMuyAlto);
+    expect(islandia.factor).toBeCloseTo(1, 6);
     // Alemania (4,2 %): con la inflación.
     const alemania = factorDe('DEU');
     expect(deficit(alemania.pais)).toBeGreaterThan(h.ia.deficitMargen);
@@ -186,6 +189,43 @@ describe('los presupuestos de la IA (tarea f19-t1)', () => {
     expect(china.decidido.prestacionParado).toBeGreaterThanOrEqual(
       china.pais.presupuesto.prestacionParado,
     );
+  });
+
+  it('con un déficit muy alto, recorta en términos reales; con mucha inflación, basta con congelar (ajuste f20-a2)', () => {
+    // España (déficit del 9,5 %, precios casi parados): recorta y congela las pensiones.
+    const espana = factorDe('ESP');
+    expect(deficit(espana.pais)).toBeGreaterThan(h.ia.deficitMuyAlto);
+    expect(espana.factor).toBeCloseTo(1 + espana.pais.economia.inflacion - h.ia.recorteReal, 6);
+    expect(espana.factor).toBeLessThan(1);
+    expect(espana.decidido.revalorizacion).toBe(0);
+    // Pero no la prestación de cada parado.
+    expect(espana.decidido.prestacionParado).toBe(espana.pais.presupuesto.prestacionParado);
+    // India (8,5 %, con una inflación mayor que el recorte): congelar ya quita más.
+    const india = factorDe('IND');
+    expect(deficit(india.pais)).toBeGreaterThan(h.ia.deficitMuyAlto);
+    expect(india.pais.economia.inflacion).toBeGreaterThan(h.ia.recorteReal);
+    expect(india.factor).toBe(1);
+    expect(india.decidido.revalorizacion).toBeNull();
+  });
+
+  it('el déficit de la IA ya no se dispara, pero bajarlo cuesta crecimiento y empleo (ajuste f20-a2)', () => {
+    for (const id of ['ESP', 'PRT', 'IRL', 'USA']) {
+      const conIa = paisCompleto(paises, id);
+      const alEmpezar = deficit(conIa);
+      conIa.avanzar(96);
+      expect(conIa.mercado.programa, id).toBeNull();
+      expect(deficit(conIa), id).toBeLessThan(alEmpezar - 0.02);
+    }
+    // Si no se hace nada (el presupuesto se prorroga), el de España sigue subiendo; a cambio, no
+    // sufre el frenazo de los recortes.
+    const recorta = paisCompleto(paises, 'ESP');
+    const noHaceNada = delJugador('ESP');
+    recorta.avanzar(60);
+    noHaceNada.avanzar(60);
+    expect(deficit(noHaceNada)).toBeGreaterThan(deficit(recorta) + 0.02);
+    expect(deudaPib(noHaceNada)).toBeGreaterThan(deudaPib(recorta));
+    expect(recorta.economia.pib).toBeLessThan(noHaceNada.economia.pib);
+    expect(recorta.economia.paro).toBeGreaterThan(noHaceNada.economia.paro);
   });
 
   it('la IA aprueba su presupuesto cada enero (y no se prorroga)', () => {
