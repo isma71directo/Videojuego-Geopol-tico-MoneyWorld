@@ -1,16 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.21.1",
-  "actualizado": "2026-12-21T22:13:10Z",
+  "actualizado": "2026-12-21T22:17:05Z",
   "faseActiva": "fase-21",
   "ultimaSesion": {
     "fecha": "2026-12-21",
-    "resumen": "v0.21.1: el rescate bancario de Irlanda de 2010 ya no se repite cada año (f20-a1, dato de Eurostat) y los gobiernos de la IA corrigen los déficits muy altos (f20-a2: desde el 7 % del PIB, recorte del 5 % real y pensiones congeladas).",
-    "siguientePaso": "Presentar el plan de la Fase 21 (impuestos: modelo y tipos) y preguntar al jugador las decisiones de diseño.",
-    "pendienteDelJugador": [
-      "Probar la v0.21.1 en el PC y fusionar su PR",
-      "Decidir el diseño de la Fase 21 (impuestos)"
-    ]
+    "resumen": "v0.21.1 en el PR #42 (los déficits de la IA y el rescate de Irlanda). Fase 21 concretada con el jugador: ventana Gobierno › Impuestos, IRPF por tramos editables, cada cambio vale según su impuesto, y crear y quitar impuestos con un plazo.",
+    "siguientePaso": "Cuando el PR #42 esté fusionado: f21-t1, los impuestos en el motor con los tipos de 2010 y el IRPF por tramos.",
+    "pendienteDelJugador": ["Probar la v0.21.1 en el PC (ver el PR #42) y fusionarlo"]
   },
   "etapas": [
     {
@@ -1257,7 +1254,7 @@
           "origen": "Detectado al simular el mundo hasta 2018 al cerrar la v0.21.0; el jugador dio el visto bueno para corregirlo",
           "estado": "hecha",
           "fecha": "2026-12-21",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/c823f4e"
         }
       ]
     },
@@ -1274,28 +1271,28 @@
       "tareas": [
         {
           "id": "f21-t1",
-          "titulo": "Todos los impuestos de la sección 6.3 con sus parámetros",
+          "titulo": "Los impuestos de la sección 6.3 en el motor, con sus parámetros y los tipos de 2010 (reales de la OCDE donde los haya; el resto, estimados), y el IRPF por tramos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f21-t2",
-          "titulo": "Recaudación con curva de Laffer suave, economía sumergida y evasión",
+          "titulo": "Recaudación con curva de Laffer suave, economía sumergida y evasión; cuándo vale cada cambio; crear y quitar impuestos con su plazo; la IA también los usa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f21-t3",
-          "titulo": "Subir y bajar cada impuesto desde la Pantalla de Presupuesto, con su efecto en la recaudación",
+          "titulo": "Ventana Gobierno › Impuestos: subir y bajar cada uno viendo lo que recauda en dinero y en %, los tramos del IRPF, crear y quitar, y los cambios pendientes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f21-t4",
-          "titulo": "Audiovisual: iconos de cada impuesto",
+          "titulo": "Audiovisual: iconos de cada impuesto y sus sonidos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
