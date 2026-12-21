@@ -9,7 +9,8 @@ import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
 import { presupuestoInicial, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
-import type { GobiernoIa } from './gestion';
+import { crearAzar } from './azar';
+import { estrenarGobierno, type GobiernoIa } from './gestion';
 import type { PresupuestoDecidido } from './hacienda';
 import type { Suceso } from './sucesos';
 import { avanzarHoras, HUSO_UTC, type Huso, type Paso } from './reloj';
@@ -31,9 +32,10 @@ import {
  *  - 6: v0.18.0: el presupuesto de cada país (Fase 17).
  *  - 7: v0.19.0: el mercado de la deuda de cada país (Fase 18).
  *  - 8: v0.20.x: el presupuesto en dinero y fijo hasta que se decida (Fase 19).
- *  - 9: v0.21.0 en adelante: la deuda por emisiones y el Tesoro (Fase 20).
+ *  - 9: v0.21.x: la deuda por emisiones y el Tesoro (Fase 20).
+ *  - 10: v0.22.0 en adelante: los impuestos de cada país (Fase 21).
  */
-export const FORMATO_PARTIDA = 9;
+export const FORMATO_PARTIDA = 10;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
@@ -104,7 +106,7 @@ function estadoInicial(
   gobierno: Parameters<typeof valoresIniciales>[1],
 ): EstadoPais {
   const economia = economiaInicial(pais.datos, pais.nivelRenta);
-  const presupuesto = presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia);
+  const presupuesto = presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia, id);
   return {
     ...valoresIniciales(pais.datos, gobierno, FECHA_INICIO),
     economia,
@@ -169,6 +171,14 @@ export function crearPartida(
   if (!Number.isSafeInteger(opciones.semilla) || opciones.semilla <= 0) {
     throw new Error(`Semilla no válida: ${opciones.semilla}`);
   }
+  const estados = Object.fromEntries(
+    paisesJugables(paises).map((id) => [id, estadoInicial(id, paises[id]!, gobiernos[id])]),
+  );
+  // Cada país de la IA empieza con su gobierno, distinto en cada partida (ajuste f20-a4).
+  const azar = crearAzar(opciones.semilla);
+  for (const [id, estado] of Object.entries(estados)) {
+    if (id !== opciones.paisId) estrenarGobierno(id, estado, FECHA_INICIO, azar);
+  }
   return {
     formato: FORMATO_PARTIDA,
     id: idDePartida(opciones.semilla),
@@ -180,9 +190,7 @@ export function crearPartida(
     opciones: { dificultad: opciones.dificultad, eventosHistoricos: opciones.eventosHistoricos },
     efectos: [],
     agenda: [],
-    paises: Object.fromEntries(
-      paisesJugables(paises).map((id) => [id, estadoInicial(id, paises[id]!, gobiernos[id])]),
-    ),
+    paises: estados,
   };
 }
 

@@ -322,6 +322,11 @@ describe('en la partida (tarea f15-t2)', () => {
     // (Y su presupuesto y el mercado de su deuda, como al cargarla en la pantalla: Fases 17 y 18.)
     completarPresupuesto(cargada, paises.paises);
     completarMercado(cargada, paises.paises);
+    // (El gobierno de cada país de la IA llega el primer mes: ajuste f20-a4.)
+    for (const estado of Object.values(partida.paises)) {
+      delete estado.gobierno;
+      delete estado.economia?.gestion;
+    }
     expect(cargada).toEqual(partida);
   });
 

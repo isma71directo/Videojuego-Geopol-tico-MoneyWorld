@@ -16,6 +16,7 @@ import type { Azar } from './azar';
 import config from './config/gestion.json';
 import type { MercadoDeuda } from './deuda';
 import type { Sistema } from './motor';
+import type { EstadoPais } from './partida';
 
 /** El gobierno de un país de la IA: cómo gestiona y hasta cuándo gobierna. */
 export interface GobiernoIa {
@@ -81,9 +82,16 @@ export function gestionEfectiva(
   return Math.max(gestion, Math.min(config.topeTutela, gestion + config.mejoraTutela));
 }
 
+/** Da a un país de la IA su primer gobierno, y su gestión a la economía. */
+export function estrenarGobierno(id: string, estado: EstadoPais, fecha: string, azar: Azar): void {
+  if (!estado.economia) return;
+  estado.gobierno = gobiernoNuevo(calidadDelGobierno(id, estado.mercado), fecha, azar);
+  estado.economia.gestion = gestionEfectiva(estado.gobierno, estado.mercado);
+}
+
 /**
  * Sistema de los gobiernos de la IA: cada mes, antes de la economía. Los países que aún no tienen
- * (partida nueva o de una versión anterior) reciben el suyo.
+ * (partidas de una versión anterior) reciben el suyo.
  */
 export const sistemaGobiernos: Sistema = (pasos, partida, azar) => {
   const mensual = pasos.find((paso) => paso.ritmo === 'mensual');
@@ -95,8 +103,8 @@ export const sistemaGobiernos: Sistema = (pasos, partida, azar) => {
       continue;
     }
     if (!estado.gobierno || mensual.fecha >= estado.gobierno.hasta) {
-      estado.gobierno = gobiernoNuevo(calidadDelGobierno(id, estado.mercado), mensual.fecha, azar);
+      estrenarGobierno(id, estado, mensual.fecha, azar);
     }
-    estado.economia.gestion = gestionEfectiva(estado.gobierno, estado.mercado);
+    estado.economia.gestion = gestionEfectiva(estado.gobierno!, estado.mercado);
   }
 };

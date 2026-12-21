@@ -179,6 +179,9 @@ export const MIGRACIONES: Record<number, (partida: Datos) => Datos> = {
   // 8 → 9 (Fase 20): el calendario de vencimientos de la deuda y el Tesoro. Se completa al cargar
   // (completarPresupuesto): la deuda vence como la de 2010 y el Tesoro empieza automático.
   8: (partida) => ({ ...partida, formato: 9 }),
+  // 9 → 10 (Fase 21): los impuestos de cada país. Se completan al cargar (completarPresupuesto): con
+  // los tipos de 2010, recaudan lo mismo que recaudaba la partida.
+  9: (partida) => ({ ...partida, formato: 10 }),
 };
 
 /** Lleva una partida de cualquier formato anterior al actual. */

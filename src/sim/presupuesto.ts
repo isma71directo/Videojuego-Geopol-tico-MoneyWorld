@@ -27,6 +27,7 @@ import {
 } from './economia';
 import type { FuenteAyuda, Propuesta } from './acreedores';
 import type { MercadoDeuda } from './deuda';
+import { impuestosIniciales, tiposDeLosImpuestos, type ImpuestosPais } from './impuestos';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida as PartidaJuego } from './partida';
 
@@ -145,10 +146,12 @@ export interface PresupuestoPais {
   tipoInteres: number;
   /**
    * Tipo efectivo de cada ingreso sobre su base (tanto por uno): lo recaudado en 2010 entre su
-   * base de 2010. Con él, la recaudación sigue a la economía (y son los impuestos que el jugador
-   * podrá cambiar en las Fases 21 y 22).
+   * base de 2010. Con él, la recaudación sigue a la economía. Desde la Fase 21 sale cada mes de los
+   * impuestos (`impuestos`).
    */
   tipos: Record<Ingreso, number>;
+  /** Los impuestos del país, con sus tramos y sus tipos (Fase 21). */
+  impuestos: ImpuestosPais;
   /**
    * Población activa (personas; ESTIMADA con la tasa de actividad de su nivel de renta). Crece con
    * la población.
@@ -349,6 +352,8 @@ export function presupuestoInicial(
   datos: DatosPresupuesto,
   nivel: NivelRenta,
   economia: EconomiaParaBases | null,
+  /** El país, para sus impuestos de 2010 (sin él, los de su nivel de renta). */
+  id = '',
 ): PresupuestoPais | null {
   const ingresosPib = dato(datos, 'ingresosPublicosPib');
   const gastoPib = dato(datos, 'gastoPublicoPib');
@@ -472,6 +477,7 @@ export function presupuestoInicial(
     deuda,
     tipoInteres,
     tipos,
+    impuestos: impuestosIniciales(id, nivel, tipos, pesosDelPib(bases, pib)),
     activos,
     prestacionParado: paro > 0 && activos > 0 ? transversales.desempleo / (paro * activos) : 0,
     revalorizacion: null,
@@ -786,6 +792,7 @@ export function avanzarPresupuesto(
   const pib = pibNominal(economia);
   // Ingresos: el tipo efectivo por su base de ahora.
   const bases = basesDeIngresos(economia);
+  presupuesto.tipos = tiposDeLosImpuestos(presupuesto.impuestos);
   for (const i of INGRESOS) presupuesto.ingresos[i] = presupuesto.tipos[i] * bases[i];
   // Los ministerios no cambian hasta que se decida otro presupuesto (Fase 19; los recortes de una
   // crisis de deuda los hace el mercado de la deuda). Las pensiones crecen con el envejecimiento
@@ -854,7 +861,7 @@ export function completarPresupuesto(
     const pais = paises[id];
     if (estado.presupuesto === undefined) {
       estado.presupuesto = pais
-        ? presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), estado.economia)
+        ? presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), estado.economia, id)
         : null;
     } else if (estado.presupuesto && !estado.presupuesto.referencia && pais) {
       completarHacienda(estado.presupuesto, estado.economia, pais);
@@ -862,8 +869,12 @@ export function completarPresupuesto(
       completarEmpleo(estado.presupuesto, estado.economia, pais);
     } else if (estado.presupuesto && !estado.presupuesto.vencimientos) {
       completarTesoro(estado.presupuesto);
-    } else {
+    } else if (!estado.presupuesto || estado.presupuesto.impuestos) {
       continue;
+    }
+    // Los impuestos (partidas de la v0.21 o anteriores).
+    if (estado.presupuesto && !estado.presupuesto.impuestos) {
+      completarImpuestos(id, estado.presupuesto, estado.economia, nivelDe(pais?.nivelRenta));
     }
     // Lo nuevo del Tesoro, con los tipos que pide hoy el mercado (si ya lo tiene).
     if (estado.presupuesto && estado.mercado) {
@@ -918,6 +929,27 @@ function completarEmpleo(
   completarTesoro(presupuesto);
 }
 
+/** La base de cada ingreso entre el PIB. */
+const pesosDelPib = (bases: Record<Ingreso, number>, pib: number): Record<Ingreso, number> =>
+  Object.fromEntries(INGRESOS.map((i) => [i, pib > 0 ? bases[i] / pib : 0])) as Record<
+    Ingreso,
+    number
+  >;
+
+/** Lo que la tarea f21-t1 añadió: los impuestos, con lo que recauda hoy cada categoría. */
+function completarImpuestos(
+  id: string,
+  presupuesto: PresupuestoPais,
+  economia: EconomiaPais | null | undefined,
+  nivel: NivelRenta,
+): void {
+  const pib = economia ? pibNominal(economia) : totalIngresos(presupuesto);
+  const bases = economia
+    ? basesDeIngresos(economia)
+    : (Object.fromEntries(INGRESOS.map((i) => [i, pib])) as Record<Ingreso, number>);
+  presupuesto.impuestos = impuestosIniciales(id, nivel, presupuesto.tipos, pesosDelPib(bases, pib));
+}
+
 /** Lo que la tarea f20-t1 añadió: el calendario de vencimientos y el Tesoro. */
 function completarTesoro(presupuesto: PresupuestoPais): void {
   presupuesto.vencimientos = vencimientosIniciales(presupuesto.deuda);
@@ -935,6 +967,7 @@ export function faltaPresupuesto(partida: Pick<PartidaJuego, 'paises'>): boolean
       (estado.presupuesto !== null &&
         (!estado.presupuesto.referencia ||
           !estado.presupuesto.empleados ||
-          !estado.presupuesto.vencimientos)),
+          !estado.presupuesto.vencimientos ||
+          !estado.presupuesto.impuestos)),
   );
 }

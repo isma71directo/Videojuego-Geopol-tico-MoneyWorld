@@ -462,7 +462,9 @@ function economia(conjunto: ConjuntoPaises): HTMLElement {
   const empezar = (): void => {
     const pais = conjunto.paises[paisId];
     actual = pais ? economiaInicial(pais.datos, pais.nivelRenta) : null;
-    presupuesto = pais ? presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), actual) : null;
+    presupuesto = pais
+      ? presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), actual, paisId)
+      : null;
     estado.tesoreria = presupuesto
       ? Object.values(presupuesto.ingresos).reduce((a, b) => a + b, 0) / 12
       : 0;

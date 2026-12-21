@@ -184,7 +184,12 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
     // Y su economía de 2010 (tarea f15-t2), su presupuesto (Fase 17) y su mercado (Fase 18).
     const espana = paises.paises.ESP!;
     const economia = economiaInicial(espana.datos, espana.nivelRenta)!;
-    const presupuesto = presupuestoInicial(espana.datos, nivelDe(espana.nivelRenta), economia)!;
+    const presupuesto = presupuestoInicial(
+      espana.datos,
+      nivelDe(espana.nivelRenta),
+      economia,
+      'ESP',
+    )!;
     const mercado = mercadoInicial(
       'ESP',
       espana.datos as never,

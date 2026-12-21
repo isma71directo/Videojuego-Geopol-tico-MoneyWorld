@@ -635,8 +635,15 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Del plan, sin preguntar:**
 - lo que recauda cada impuesto se enseña en dinero y en % del total, como el presupuesto;
-- los tipos de 2010 son los reales de la OCDE donde los publica (sociedades, IRPF y cotizaciones); los demás se estiman y se marcan. Para el IVA falta encontrar una fuente;
 - la IA también sube impuestos para bajar un déficit alto, además de recortar.
+
+**Los impuestos en el motor (tarea f21-t1; parámetros en `src/sim/config/impuestos.json`):**
+- **17 impuestos:** IRPF, rentas del capital, patrimonio y sucesiones, sociedades (general y pymes), cotizaciones (empresa y trabajador), IVA (general, reducido y superreducido), carburantes, electricidad, tabaco, alcohol, bebidas azucaradas, lujo, tasa de carbono, residuos, aranceles, tasa turística y tasa financiera. La tasa sobre tecnologías llega con ellas.
+- **Los tipos de 2010:** los de sociedades, de la OCDE (146 países); el IVA y el tipo máximo del IRPF, a mano en unos 100 países; lo demás, según el nivel de renta. Con ellos, cada país recauda justo lo que recaudó en 2010.
+- **IRPF por tramos:** cada tramo empieza en unas veces el sueldo medio, así que se actualiza solo con los sueldos. El tipo medio sale de cómo se reparten los sueldos en el país.
+- **Curva de Laffer suave:** cada impuesto tiene un tipo medio con el que más recauda (más bajo en los países pobres); por encima se evade más y se trabaja y se compra menos, y recauda menos. En 2010, ningún país lo ha pasado.
+- **Los ingresos del presupuesto** siguen en siete categorías, que ahora salen de sus impuestos: la economía, la deuda y las crisis no cambian. El ajuste de un rescate sube los tipos de verdad.
+- **Partidas guardadas:** formato 10; las de la v0.21 reciben sus impuestos al cargar y recaudan lo mismo.
 
 ### 6.4 Ministerios
 
