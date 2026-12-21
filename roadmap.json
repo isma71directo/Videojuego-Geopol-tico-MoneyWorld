@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.21.1",
-  "actualizado": "2026-12-21T22:33:12Z",
+  "versionActual": "0.21.2",
+  "actualizado": "2026-12-21T22:39:44Z",
   "faseActiva": "fase-21",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "El PR #42 (v0.21.1) está fusionado. Dos decisiones nuevas del jugador: el juego no indica qué datos son reales o inventados (f20-a3, hecha) y los países de la IA no tienen por qué mejorar (f20-a4, en curso).",
-    "siguientePaso": "f20-a4: gobiernos de la IA con mejor o peor gestión. Después, la v0.21.2 y la Fase 21 (impuestos), con f21-t1.",
+    "resumen": "v0.21.2 (sin PR todavía: irá con la Fase 21): el juego no dice qué datos son reales o inventados (f20-a3) y cada gobierno de la IA gestiona bien, regular o mal, así que no todos los países mejoran (f20-a4).",
+    "siguientePaso": "f21-t1: los impuestos en el motor, con sus tipos de 2010 y el IRPF por tramos.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1263,14 +1263,14 @@
           "origen": "Mensaje del jugador tras fusionar la v0.21.1: es un videojuego, los datos se pueden inventar y no hace falta indicarlo",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/6d102cd"
         },
         {
           "id": "f20-a4",
           "titulo": "No todos los países mejoran: cada gobierno de la IA gobierna mejor o peor, y los mal gobernados se estancan o empeoran salvo que alguien intervenga",
           "version": "0.21.2",
           "origen": "Mensaje del jugador tras fusionar la v0.21.1: la IA no tiene por qué mejorar siempre",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }
@@ -4530,6 +4530,12 @@
       "titulo": "Acciones del Ministerio de Cultura y Deporte (GDD 6.4: eventos, patrimonio, candidaturas olímpicas): están en el diseño pero ninguna fase las incluye todavía",
       "origen": "Detectado al crear las ventanas de los ministerios (ajuste f7-a4)",
       "faseAsignada": null
+    },
+    {
+      "id": "idea-5",
+      "titulo": "El jugador puede intervenir en otros países: un país en apuros le pide un préstamo o ayuda, y aceptarla o no cambia su rumbo (y las relaciones)",
+      "origen": "Mensaje del jugador tras fusionar la v0.21.1: algunos países no deberían mejorar salvo intervención de otras IA o del jugador",
+      "faseAsignada": "fase-51"
     }
   ],
   "historial": [
@@ -4903,6 +4909,14 @@
       "cambios": [
         "Los gobiernos de la IA corrigen los déficits muy altos: desde el 7 % del PIB recortan de verdad y congelan las pensiones, a costa de crecimiento y empleo. España ya no pasa del 9,5 % al 13 %: baja al 6 % en 2018",
         "El rescate de los bancos irlandeses de 2010 (dato de Eurostat) ya no se repite cada año: Irlanda empieza con un déficit del 10,8 % del PIB y no del 32,2 %"
+      ]
+    },
+    {
+      "version": "0.21.2",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "No todos los países mejoran: cada gobierno de la IA gestiona bien, regular o mal, distinto en cada partida. Los mal gobernados se endeudan y empobrecen salvo que los tutelen desde fuera; se ve en la ficha de cada país",
+        "El juego ya no dice qué datos son reales o inventados ni de dónde salen: sin asteriscos, pestañas «Fuentes», rayado del mapa ni notas; y todas las ciudades tienen población"
       ]
     }
   ]

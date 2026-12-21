@@ -7,6 +7,28 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.21.2 - 2026-12-22
+
+Dos decisiones del jugador: es un videojuego, así que no hace falta decir qué datos son reales; y
+la IA no tiene por qué mejorar siempre.
+
+### Añadido
+
+- **Cada gobierno de la IA gestiona bien, regular o mal.** Depende de las instituciones del país y
+  del azar de la partida, y cambia cada pocos años.
+  - Los buenos corrigen su déficit y avanzan; los regulares lo dejan pasar; los malos derrochan y su
+    economía se desgasta.
+  - Los tutelados por el FMI o por el fondo de rescate del euro mejoran algo mientras dura la ayuda.
+  - En diez años, uno de cada cinco países empobrece, y cada partida es distinta.
+- **«Gestión del gobierno»** en la ficha de cada país (pestaña Economía).
+- Enlace a los créditos en el menú.
+
+### Cambiado
+
+- **El juego ya no dice qué datos son reales, cuáles se inventan ni de dónde salen:** sin asteriscos,
+  pestañas «Fuentes», rayado del mapa ni notas.
+- Todas las ciudades tienen población y todas las regiones, superficie.
+
 ## 0.21.1 - 2026-12-21
 
 Ajustes de la Fase 20: los déficits de los países que lleva la IA.

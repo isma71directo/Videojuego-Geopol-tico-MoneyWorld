@@ -1286,7 +1286,14 @@
       "nota": "PIB real en dólares de 2010.",
       "graficoPreciosTitulo": "Paro e inflación desde enero de 2010 (%)",
       "sinDatos": "Sin datos para su economía.",
-      "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 23."
+      "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 23.",
+      "gestion": "Gestión del gobierno",
+      "gestionNiveles": {
+        "buena": "Buena",
+        "regular": "Regular",
+        "mala": "Mala"
+      },
+      "gestionAyuda": "Cómo gobierna: con una buena gestión, el país corrige sus cuentas y avanza; con una mala, gasta de más y se desgasta. Cambia con cada gobierno, y mejora algo mientras lo tutelan el FMI o el fondo de rescate del euro."
     },
     "decisiones": {
       "crisisDeuda": {

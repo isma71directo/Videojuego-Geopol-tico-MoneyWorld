@@ -208,7 +208,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Decisiones del jugador (17/11/2026, plan de la Fase 15):**
 - **Sectores:** siete ramas de actividad, con los datos reales de 2010 de la ONU (UNSD, *National Accounts – Analysis of Main Aggregates*): agricultura, ganadería y pesca; minería y energía; industria manufacturera; construcción; comercio, hostelería y turismo; transporte y comunicaciones; y otros servicios (finanzas, inmobiliaria, administración, educación, sanidad…). Cada una con su productividad, trabajo y capital.
-- **Sin azar en la economía:** no hay variaciones al azar mes a mes; la economía cambia por las decisiones que se toman (del jugador y de la IA): inversión, gasto, impuestos, servicios… Mientras esas decisiones no existan (presupuesto y deuda, Fases 19 y 20; impuestos, Fases 21 y 22), evoluciona según el modelo y según sus desequilibrios de 2010 (ajuste f15-a1). El azar de la partida está en las decisiones de la IA y en los sucesos, no en el PIB.
+- **Sin azar en la economía:** no hay variaciones al azar mes a mes (el azar decide cómo gobierna cada país de la IA: ajuste f20-a4); la economía cambia por las decisiones que se toman (del jugador y de la IA): inversión, gasto, impuestos, servicios… Mientras esas decisiones no existan (presupuesto y deuda, Fases 19 y 20; impuestos, Fases 21 y 22), evoluciona según el modelo y según sus desequilibrios de 2010 (ajuste f15-a1). El azar de la partida está en las decisiones de la IA y en los sucesos, no en el PIB.
 - **Arranque:** cada país empieza creciendo como creció de verdad en 2010 (muchos salían de la crisis de 2009) y el modelo lo lleva poco a poco a su crecimiento potencial.
 - **Dónde se ve:** en la pestaña Economía de la ficha de cada país (valores en vivo y gráfico desde el 1 de enero de 2010) y, para el país del jugador, en la ventana Economía › Economía (la pantalla completa de Economía llega en la Fase 23).
 
@@ -430,8 +430,17 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - con uno del 3 % al 5 %, lo sube con la inflación;
   - con menos (con margen), lo sube con la economía: inflación y crecimiento potencial, para que mantenga su peso;
   - con superávit, con la economía y un 2 % más.
+- **No todos los gobiernos de la IA gestionan igual (ajuste f20-a4; decisión del jugador, 22/12/2026: no todos los países tienen que mejorar, y algunos no deberían salvo que intervenga otro país, el jugador o un suceso).** Parámetros en `src/sim/config/gestion.json`:
+  - **Gestión**, de 0 a 1: la calidad de las instituciones de 2010 (riqueza, estabilidad y retoques a mano) más el azar de la partida. Cambia con cada gobierno, cada 2 años y medio a 5 (provisional hasta las elecciones).
+  - **Buena** (0,55 o más): sigue las reglas de arriba y la productividad avanza algo más.
+  - **Regular:** deja pasar los déficits; el gasto sube con los precios.
+  - **Mala** (menos de 0,35): gasta cada año un 2 % más de lo que crece la economía, tenga el déficit que tenga, y la productividad se desgasta hasta un 6 % al año. No cumple los objetivos de una ayuda.
+  - **La intervención de otros:** mientras dura un rescate del FMI o una ayuda con condiciones, el país gestiona 0,25 mejor (hasta 0,6). Al acabar, vuelve a depender de su gobierno. La ayuda directa del jugador a otro país llega con las relaciones internacionales; los sucesos, con la Fase 27.
+  - El país del jugador no tiene gestión: la pone el jugador.
+  - En diez años, un 20 % de los países empobrece, un 12 % se queda igual y el resto mejora, y cambia de una partida a otra. Antes mejoraban casi todos y todas las partidas salían iguales.
+  - Se ve en la ficha de cada país, en Economía: «Gestión del gobierno».
 - **Sin intervención (2010–2018):**
-  - con los presupuestos de la IA (v0.21.1), los déficits de 2018 son creíbles: España 6 %, Irlanda 6 %, Portugal 6 %, EE. UU. 4 %, Reino Unido 3,5 %, Francia 3,5 %, Italia 2,5 % y Alemania con superávit;
+  - con los presupuestos de la IA, si todos gobernaran bien (v0.21.1), los déficits de 2018 son creíbles: España 6 %, Irlanda 6 %, Portugal 6 %, EE. UU. 4 %, Reino Unido 3,5 %, Francia 3,5 %, Italia 2,5 % y Alemania con superávit;
   - Grecia deja de pagar en 2012 y Portugal pide el fondo de rescate del euro en 2015. Irlanda y España ya no caen: en la v0.20 lo hacían porque su déficit crecía sin freno.
   - Pendiente de calibrar: Letonia, con deflación y mucho paro, sigue sin salir de su crisis.
 
@@ -2585,6 +2594,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 21/12/2026 | Un escalón más en los presupuestos de la IA (ajuste f20-a2, v0.21.1): con un déficit del 7 % del PIB o más, recorta un 5 % en términos reales y congela las pensiones. Del 5 % al 7 % sigue congelando, como decidió el jugador en la Fase 19. Bajar el déficit cuesta crecimiento y empleo (España, un 3 % menos de PIB en 2018) | Aviso al cerrar la v0.21.0, con el visto bueno del jugador: congelar no bastaba en los países sin inflación y su déficit crecía cada año | 6.2 |
 | 21/12/2026 | Fase 21 concretada con el jugador: los impuestos, en su ventana Gobierno › Impuestos (no en Presupuesto, como decía el plan); IRPF por tramos editables con un ajuste general; cada cambio vale según su impuesto (IVA, especiales y tasas, el mes siguiente; IRPF, sociedades y patrimonio, en enero); se pueden crear y quitar impuestos con un plazo de unos 6 meses | Plan de la Fase 21 aprobado por el jugador | 6.3, 9, 13 |
 | 22/12/2026 | Los datos, al servicio del juego: se usan datos reales para que sea realista, pero lo que falte se puede inventar, y en el juego no se indica qué es real, qué es inventado ni de dónde sale. Se quitan los asteriscos, las pestañas «Fuentes», el rayado del mapa, el año de cada población y las notas; las 489 ciudades sin población y las 55 regiones sin superficie reciben un valor creíble (ajuste f20-a3, v0.21.2). Los créditos, que piden las licencias, quedan enlazados en el menú | Decisión del jugador: «es un videojuego» | 4, 11 (reglas 7 y 18) |
+| 22/12/2026 | No todos los países mejoran (ajuste f20-a4, v0.21.2): cada gobierno de la IA tiene una gestión buena, regular o mala, que sale de sus instituciones y del azar de la partida y cambia cada pocos años. Los mal gobernados se endeudan y se desgastan, y solo mejoran algo mientras los tutelan el FMI o el fondo del euro | Decisión del jugador: «la IA no tiene por qué mejorar siempre»; cómo hacerlo lo dejó en manos del proyecto | 5, 6.2 |
 
 ---
 

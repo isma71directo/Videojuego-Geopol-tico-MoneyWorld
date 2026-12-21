@@ -9,6 +9,7 @@ import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
 import { presupuestoInicial, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
+import type { GobiernoIa } from './gestion';
 import type { PresupuestoDecidido } from './hacienda';
 import type { Suceso } from './sucesos';
 import { avanzarHoras, HUSO_UTC, type Huso, type Paso } from './reloj';
@@ -92,6 +93,8 @@ export interface EstadoPais extends ValoresIniciales {
   presupuesto: PresupuestoPais | null;
   /** El mercado de su deuda: prima de riesgo y rating (Fase 18); null sin presupuesto. */
   mercado: MercadoDeuda | null;
+  /** El gobierno de la IA y cómo gestiona (ajuste f20-a4); el del jugador es el jugador. */
+  gobierno?: GobiernoIa;
 }
 
 /** Cómo empieza un país el 1 de enero de 2010: valores iniciales, economía y presupuesto. */

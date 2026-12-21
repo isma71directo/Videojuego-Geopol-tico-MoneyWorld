@@ -12,6 +12,7 @@ import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, porcentaje, puntosConSigno } from '../compartido/formato';
 import { t } from '../i18n';
+import { nivelGestion } from '../sim/gestion';
 import {
   ahorroNacional,
   crecimientoInteranual,
@@ -185,6 +186,17 @@ function contenido(
       porcentaje(crecimientoPotencial(economia) * 100),
       t('juego.economia.potencialAyuda'),
     ),
+    ...(economia.gestion === undefined
+      ? []
+      : [
+          fila(
+            'gobierno',
+            t('juego.economia.gestion'),
+            t(`juego.economia.gestionNiveles.${nivelGestion(economia.gestion)}`),
+            t('juego.economia.gestionAyuda'),
+            nivelGestion(economia.gestion) === 'mala' ? 'economia__baja' : undefined,
+          ),
+        ]),
     filaParo(economia),
     fila(
       'inflacion',

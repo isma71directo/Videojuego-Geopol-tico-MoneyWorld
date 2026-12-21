@@ -16,6 +16,7 @@
  * enero; una extraordinaria, el mes siguiente; los puestos nuevos, cuando acaba la oposición (y
  * sacan gente del paro); los despidos, el mes siguiente (vuelven al paro, con indemnización).
  */
+import configGestion from './config/gestion.json';
 import config from './config/presupuesto.json';
 import {
   aplicarAcuerdo,
@@ -27,6 +28,7 @@ import {
 } from './acreedores';
 import { ALERTAS_GRAVES } from './alertas';
 import { empezarSalida, UMBRAL_CIERRE, type MercadoDeuda } from './deuda';
+import { nivelGestion } from './gestion';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { programar } from './sucesos';
 import { crecimientoPotencial, pibNominal, type EconomiaPais, type NivelRenta } from './economia';
@@ -121,12 +123,20 @@ export function presupuestoDeLaIa(
   let revalorizacion: number | null = null;
   // (Con una ayuda que pide bajar el déficit, la IA recorta hasta cumplirlo: tarea f20-t3.)
   const objetivo = ayudaActiva(mercado?.ayuda) ? mercado!.ayuda!.objetivoDeficit : null;
+  // No todos los gobiernos gestionan igual (ajuste f20-a4).
+  const gestion = economia.gestion === undefined ? 'buena' : nivelGestion(economia.gestion);
   if (
     (mercado && mercado.prima >= h.ia.cercaDelCierre * UMBRAL_CIERRE) ||
     (objetivo !== null && deficit > objetivo)
   ) {
     factor = 1 - h.ia.recorte;
     revalorizacion = 0;
+  } else if (gestion === 'mala') {
+    // Derrocha: gasta más de lo que crece la economía, tenga el déficit que tenga.
+    factor = conLaEconomia + configGestion.derroche;
+  } else if (gestion === 'regular' && deficit >= h.ia.deficitMargen) {
+    // Lo deja pasar: el gasto sube con los precios y ya se verá.
+    factor = 1 + inflacion;
   } else if (deficit >= h.ia.deficitMuyAlto) {
     // Congelar no basta: las pensiones, el paro y los intereses siguen subiendo y, sin inflación,
     // el gasto no pierde peso (ajuste f20-a2). Recorta hasta que, descontados los precios, el gasto
