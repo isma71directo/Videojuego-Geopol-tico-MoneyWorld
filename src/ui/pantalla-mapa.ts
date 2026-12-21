@@ -60,6 +60,14 @@ import {
   SONIDO_ALERTA,
   traducirSuceso,
 } from './alerta-economica';
+import {
+  abrirRespuesta,
+  accionPosible,
+  panelEmergencias,
+  prepararRespuestas,
+  refrescarRespuesta,
+} from './respuesta-vista';
+import type { Acontecimiento } from '../sim/acontecimientos';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
 import { crearControlTiempo } from './tiempo';
@@ -114,6 +122,20 @@ function programarPrueba(motor: ConexionMotor, partida: Partida): void {
       origen: 'prueba',
     },
   });
+}
+
+/**
+ * Y para probar las respuestas (tarea f23-t3), sin esperar a que pasen: un terremoto y una protesta
+ * en el país del jugador y una catástrofe muy grave en otro, que pide ayuda.
+ */
+function sucesosDePrueba(partida: Partida): void {
+  const { paisId } = partida.jugador;
+  const lejos = paisId === 'CHL' ? 'JPN' : 'CHL';
+  partida.previstos = [
+    { tipo: 'terremoto', pais: paisId, fecha: '2010-01-05', lugar: 0.4, intensidad: 4 },
+    { tipo: 'manifestaciones', pais: paisId, fecha: '2010-01-08', lugar: 0, intensidad: 3 },
+    { tipo: 'terremoto', pais: lejos, fecha: '2010-01-12', lugar: 0.2, intensidad: 5 },
+  ];
 }
 
 /**
@@ -458,6 +480,7 @@ export function abrirPantallaMapa(
   // Los sucesos de cada país se cuentan con su nombre y sus ciudades (Fase 23).
   ponerContexto({ nombreDe, ciudades: () => mapa.listaCiudades });
   if (motor && partida) {
+    prepararRespuestas({ partida, enviar: (orden) => motor.enviar(orden) });
     motor.alRecibir = (mensaje) => {
       if (mensaje.tipo === 'suceso') {
         atenderSuceso(mensaje.suceso, mensaje.pausado);
@@ -487,10 +510,21 @@ export function abrirPantallaMapa(
       }
       if (mensaje.tipo === 'noticias') {
         // Lo que acaba de pasar en el mundo (Fase 23), al historial de cada país.
+        // (Los que ya estaban traen lo que ha cambiado.)
         for (const hecho of mensaje.hechos) {
           const estado = partida.paises[hecho.pais];
-          if (estado) estado.historial = [...(estado.historial ?? []), hecho];
+          if (!estado) continue;
+          const historial = estado.historial ?? [];
+          const antes = historial.find((h) => h.id === hecho.id);
+          estado.historial = antes
+            ? historial.map((h) => (h === antes ? hecho : h))
+            : [...historial, hecho];
+          contarEmergencia(hecho, antes);
         }
+        Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        barraPartida?.actualizar(partida);
+        refrescarRespuesta(mensaje.hechos);
+        refrescarLateral();
         return;
       }
       // Un día nuevo o efectos distintos cambian lo que dice «Efectos en curso» (tarea f13-t2).
@@ -507,6 +541,9 @@ export function abrirPantallaMapa(
       if (cambian) refrescarElemento('efectos');
       if (animacion === null) animar();
     };
+    // El modo de prueba, solo en una partida que empieza (no al cargar una guardada).
+    const enPrueba = modoPrueba() && partida.fecha === FECHA_INICIO && partida.hora === HORA_INICIO;
+    if (enPrueba) sucesosDePrueba(partida);
     motor.enviar({
       tipo: 'empezar',
       partida,
@@ -514,9 +551,50 @@ export function abrirPantallaMapa(
       // Pausa automática ante sucesos importantes (tarea f13-t3, opción de Ajustes).
       pausaAutomatica: leerAjuste('pausaSucesos'),
     });
-    // El modo de prueba, solo en una partida que empieza (no al cargar una guardada).
-    const empieza = partida.fecha === FECHA_INICIO && partida.hora === HORA_INICIO;
-    if (modoPrueba() && empieza) programarPrueba(motor, partida);
+    if (enPrueba) programarPrueba(motor, partida);
+  }
+  /** Una tarjeta para el que pide ayuda y otra con el balance de las propias (tarea f23-t3). */
+  function contarEmergencia(hecho: Acontecimiento, antes: Acontecimiento | undefined): void {
+    if (!partida || !hecho.emergencia) return;
+    const propia = hecho.pais === partida.jugador.paisId;
+    const region = (id: string) => partida.paises[id]?.mercado?.region;
+    const pide =
+      !antes &&
+      hecho.emergencia.pedida &&
+      accionPosible(hecho) === 'ayudar' &&
+      (hecho.intensidad === 5 || region(hecho.pais) === region(partida.jugador.paisId));
+    const acaba =
+      propia &&
+      hecho.emergencia.cerrada &&
+      hecho.emergencia.necesidad > 0 &&
+      antes !== undefined &&
+      !antes.emergencia?.cerrada;
+    if (!pide && !acaba) return;
+    mostrarAlertaEconomica(
+      {
+        id: `${pide ? 'pide' : 'balance'}-${hecho.id}`,
+        titulo: '',
+        texto: '',
+        fecha: partida.fecha,
+        hora: partida.hora,
+        importante: false,
+        origen: 'evento',
+        hecho,
+      },
+      {
+        etiqueta: t(pide ? 'juego.respuesta.pide' : 'juego.respuesta.balance'),
+        texto: t(pide ? 'juego.respuesta.ayudar' : 'juego.respuesta.ver'),
+        alPulsar: () => abrirRespuesta(hecho.pais, hecho.id),
+      },
+    );
+  }
+  /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
+  function accionDe({ hecho }: Suceso): { texto: string; alPulsar: () => void } | undefined {
+    if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
+    return {
+      texto: t('juego.respuesta.responder'),
+      alPulsar: () => abrirRespuesta(hecho.pais, hecho.id),
+    };
   }
   /** Un suceso: si ha parado la partida, se avisa en una ventana en el centro (tarea f13-t3). */
   function atenderSuceso(sucesoMotor: Suceso, pausado: boolean): void {
@@ -526,7 +604,7 @@ export function abrirPantallaMapa(
     if (!pausado) {
       // Las que no paran, en la tarjeta de arriba a la derecha.
       if (alerta) reproducir(SONIDO_ALERTA[alerta.tipo]);
-      if (alerta || suceso.hecho) mostrarAlertaEconomica(suceso);
+      if (alerta || suceso.hecho) mostrarAlertaEconomica(suceso, accionDe(suceso));
       return;
     }
     velocidadMotor = 0;
@@ -541,6 +619,7 @@ export function abrirPantallaMapa(
     }
     mostrarAvisoSuceso({
       suceso,
+      accion: accionDe(suceso),
       // «Seguir»: a la velocidad que llevaba (suena como al quitar la pausa).
       alSeguir: () => {
         if (tiempo && tiempo.velocidad === 0) tiempo.alternarPausa();
@@ -767,6 +846,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       if (!propio) return [];
       return [
         panelIndicadores(datosCuadro(partida)),
+        panelEmergencias(),
         panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : []),
         panelAccesos(elementoAbierto),
       ];
@@ -1220,6 +1300,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     barraPartida?.destruir();
     carril.destruir();
     prepararDespacho({});
+    prepararRespuestas(null);
     ponerContenido('efectos', null);
     ponerContenido('economia', null);
     ponerContenido('presupuesto', null);

@@ -207,10 +207,16 @@ describe('en la partida (tarea f23-t1)', () => {
         }
       }
       expect(noticias.length).toBeGreaterThan(500);
-      const propias = noticias.filter((h) => h.pais === 'ESP');
+      // (Los que cambian, porque se responde a ellos, vuelven a llegar con el mismo identificador.)
+      const ultimas = new Map(noticias.map((h) => [h.id, h]));
+      const propias = [...ultimas.values()].filter((h) => h.pais === 'ESP');
       expect(propias.length).toBeGreaterThan(2);
       expect(sucesos.map((s) => s.hecho!.id)).toEqual(propias.map((h) => h.id));
-      expect(new Set(noticias.map((h) => h.id)).size).toBe(noticias.length);
+      expect(ultimas.size).toBeLessThan(noticias.length);
+      // Lo que se podía atender y no se ha atendido se cierra solo al acabar el plazo.
+      for (const { emergencia } of ultimas.values()) {
+        if (emergencia && emergencia.limite < '2012-01-01') expect(emergencia.cerrada).toBe(true);
+      }
       // El historial de los demás se recorta, y no queda nada sin contar.
       for (const estado of Object.values(motor.partida!.paises)) {
         expect(estado.historial?.length ?? 0).toBeLessThanOrEqual(60);

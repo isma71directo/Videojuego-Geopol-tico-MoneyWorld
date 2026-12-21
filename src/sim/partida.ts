@@ -84,6 +84,8 @@ export interface Partida {
   previstos?: Previsto[];
   /** Lo que acaba de pasar y aún no se ha contado a la pantalla. */
   noticias?: Acontecimiento[];
+  /** Lo que aún se puede atender, con su plazo. */
+  emergencias?: { pais: string; hecho: string; limite: string }[];
   /** Para dar a cada acontecimiento su identificador. */
   contadorHechos?: number;
   /** Lo que ha decidido el jugador y aún no ha usado ningún sistema (tarea f18-t3). */
@@ -102,6 +104,8 @@ export interface EstadoPais extends ValoresIniciales {
   presupuesto: PresupuestoPais | null;
   /** El mercado de su deuda: prima de riesgo y rating (Fase 18); null sin presupuesto. */
   mercado: MercadoDeuda | null;
+  /** Los países que le han ayudado, y cuántas veces. */
+  ayudadoPor?: Record<string, number>;
   /** Las leyes de la IA que aún no se sabe cómo han salido (Fase 23). */
   leyes?: LeyEnMarcha[];
   /** Cómo hizo la IA su último presupuesto. */

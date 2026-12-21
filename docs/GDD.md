@@ -940,6 +940,15 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Qué pasa depende de** la geografía y lo que produce el país (terremotos en Japón, huracanes en Cuba), su tamaño, el servicio del ministerio que lo previene y, en las protestas, el malestar: paro, precios, popularidad y recortes que se notan.
 - **El daño** va de leve a histórico (1 a 5) y crece con peores servicios: destruye capital (y baja el PIB), para la producción unos meses, causa víctimas, cuesta dinero al Estado y popularidad. Lo destruido se rehace solo en parte.
 
+**Responder y ayudar (v0.24.0, decisión del jugador, 22/12/2026)**
+- **Lo leve lo atiende cada servicio** con su presupuesto. Desde una gravedad moderada, el gobierno tiene 30 días para decidir (12 en una protesta); si no decide, se cierra solo y la gente lo juzga.
+- **Gastar más:** se elige cuánto de lo que hace falta. Con más dinero se rehace antes lo destruido, vuelve antes la producción, se salva a más gente y gusta más; sin él, se pierde popularidad. Antes de aprobarlo se ve qué se consigue. Un mal servicio lo aprovecha peor, y ni con todo el dinero queda como si no hubiera pasado.
+- **Pedir ayuda a otros países:** responden unos cuantos, más los vecinos y quienes la recibieron antes, con dinero y efectivos que pagan ellos. Entre todos cubren como mucho un 45 %.
+- **Protestas:** negociar, ceder, no hacer nada o mandar a la policía; ante la corrupción, investigar, destituir, no hacer nada o taparla. Cada una tiene su coste, su popularidad y su riesgo de acabar peor, y se ven antes de elegir.
+- **Ayudar a otros:** los países con algo muy grave piden ayuda. El jugador manda dinero de su tesorería y policías y bomberos de Interior, que faltan en casa. Gusta según lo que cubra (igual de una vez que en trozos), salvo con mucho déficit o con una emergencia propia abierta: entonces enfada.
+- **La IA hace lo mismo** con las mismas reglas: gasta según la calidad de su servicio y sus cuentas (con mucho déficit o rescatada, la cuarta parte), y en las protestas acierta más con buenos servicios.
+- Con `?prueba` en la dirección, en enero de 2010 pasan un terremoto y una protesta en el país del jugador y una catástrofe en otro.
+
 ### 6.24 IA de los demás países
 
 - Cada país no jugador tiene una **personalidad** (agresiva, pacifista, comercial, aislacionista, expansionista…) derivada de su régimen, ideología e historia.

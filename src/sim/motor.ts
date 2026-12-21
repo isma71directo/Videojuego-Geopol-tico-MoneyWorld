@@ -21,6 +21,7 @@ import {
   type Efecto,
 } from './efectos';
 import { negociar, type AccionNegociacion } from './acreedores';
+import { ayudar, responder, type Respuesta } from './respuestas';
 import type { PresupuestoDecidido } from './hacienda';
 import type { CambioPresupuesto } from './presupuesto';
 import { avanzarPartida, type Partida } from './partida';
@@ -64,6 +65,10 @@ export type OrdenMotor =
   | { tipo: 'cambiosPresupuesto'; cambios: CambioPresupuesto[] }
   /** Negociar con los acreedores (tarea f20-t3): se responde al momento. */
   | { tipo: 'negociar'; accion: AccionNegociacion }
+  /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
+  | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
+  /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
+  | { tipo: 'ayudar'; pais: string; hecho: string; dinero: number; efectivos: number }
   | { tipo: 'terminar' };
 
 /** El estado de la partida que necesita la pantalla. */
@@ -99,7 +104,10 @@ export interface PartidaMotor {
 /** Lo que acaba de pasar en el mundo (Fase 23), por orden. */
 export interface NoticiasMotor {
   tipo: 'noticias';
+  /** Los nuevos y los que han cambiado (con el mismo identificador). */
   hechos: Acontecimiento[];
+  /** La tesorería y la popularidad del jugador después de ellos. */
+  propio: { tesoreria: number; popularidad: number };
 }
 
 /** Lo que el motor cuenta a la pantalla. */
@@ -164,6 +172,18 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           },
         ]
       : [];
+
+  /** Lo que ha pasado desde la última vez, para la pantalla. */
+  const noticias = (): NoticiasMotor[] => {
+    if (!partida?.noticias?.length) return [];
+    // (Cada uno, una vez: como ha quedado.)
+    const hechos = structuredClone([
+      ...new Map(partida.noticias.map((hecho) => [hecho.id, hecho])).values(),
+    ]);
+    delete partida.noticias;
+    const { tesoreria, popularidad } = partida.paises[partida.jugador.paisId]!;
+    return [{ tipo: 'noticias', hechos, propio: { tesoreria, popularidad } }];
+  };
 
   /** Avanza la partida unas horas y atiende los pasos de la simulación. */
   const avanzarTramo = (horas: number): void => {
@@ -257,6 +277,17 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         }
         return [];
       }
+      if (orden.tipo === 'responder') {
+        if (!partida || !azar) return [];
+        responder(partida, partida.jugador.paisId, orden.hecho, orden.respuesta, azar);
+        return noticias();
+      }
+      if (orden.tipo === 'ayudar') {
+        if (!partida) return [];
+        const { pais, hecho, dinero, efectivos } = orden;
+        ayudar(partida, partida.jugador.paisId, { pais, hecho, dinero, efectivos });
+        return noticias();
+      }
       if (orden.tipo === 'programar') {
         if (!partida) return [];
         const suceso: Suceso = { ...orden.suceso, id: `s${++contadorSucesos}` };
@@ -298,10 +329,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (hastaMes <= tramo) tramo = hastaMes;
         avanzarTramo(tramo);
         quedan -= tramo;
-        if (partida.noticias?.length) {
-          mensajes.push({ tipo: 'noticias', hechos: partida.noticias });
-        }
-        delete partida.noticias;
+        mensajes.push(...noticias());
         if (tramo === hastaMes) {
           mensajes.push({ tipo: 'partida', partida: structuredClone(partida), motivo: 'mes' });
         }

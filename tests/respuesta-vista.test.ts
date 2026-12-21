@@ -1,0 +1,172 @@
+// @vitest-environment happy-dom
+/** La ventana para responder a lo que pasa (tarea f23-t3). */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ConjuntoPaises } from '../src/datos/paises';
+import { t } from '../src/i18n';
+import { ocurrir, type PaisConDatos, type TipoAcontecimiento } from '../src/sim/acontecimientos';
+import { crearAzar } from '../src/sim/azar';
+import type { OrdenMotor } from '../src/sim/motor';
+import { crearPartida, type Partida } from '../src/sim/partida';
+import {
+  abrirEmergencia,
+  cerrarEmergencia,
+  OPCIONES_PROTESTA,
+  responder,
+} from '../src/sim/respuestas';
+import { cerrarAlertasEconomicas, mostrarAlertaEconomica } from '../src/ui/alerta-economica';
+import { mostrarAvisoSuceso } from '../src/ui/aviso-suceso';
+import { cerrarVentanas } from '../src/ui/componentes/ventana';
+import { ponerContexto } from '../src/ui/hechos-vista';
+import {
+  abrirRespuesta,
+  accionPosible,
+  panelEmergencias,
+  prepararRespuestas,
+  refrescarRespuesta,
+} from '../src/ui/respuesta-vista';
+
+const paises = JSON.parse(
+  readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
+) as ConjuntoPaises;
+const pocos = Object.fromEntries(
+  ['ESP', 'FRA', 'DEU', 'USA', 'HTI'].map((id) => [id, paises.paises[id]!]),
+);
+
+let partida: Partida;
+let ordenes: OrdenMotor[];
+const pasa = (tipo: TipoAcontecimiento, pais = 'ESP', intensidad = 4) => {
+  const hecho = ocurrir(partida, { tipo, pais, fecha: '2010-01-01', lugar: 0, intensidad })!;
+  abrirEmergencia(partida.paises[pais]! as PaisConDatos, hecho);
+  return hecho;
+};
+const mover = (control: HTMLInputElement, valor: number): void => {
+  control.value = String(valor);
+  control.dispatchEvent(new Event('input', { bubbles: true }));
+};
+const deslizadores = (caja: HTMLElement) => [
+  ...caja.querySelectorAll<HTMLInputElement>('input[type="range"]'),
+];
+const previsto = (caja: HTMLElement): string =>
+  caja.querySelector('.respuesta__previsto')!.textContent;
+
+beforeEach(() => {
+  partida = crearPartida(
+    { paisId: 'ESP', dificultad: 'realista', eventosHistoricos: true, semilla: 5 },
+    pocos,
+  );
+  ordenes = [];
+  ponerContexto({ nombreDe: (id) => pocos[id]?.nombre ?? id, ciudades: () => [] });
+  prepararRespuestas({ partida, enviar: (orden) => ordenes.push(orden) });
+});
+afterEach(() => {
+  cerrarVentanas();
+  cerrarAlertasEconomicas();
+  prepararRespuestas(null);
+  document.body.replaceChildren();
+});
+
+describe('responder en la pantalla (tarea f23-t3)', () => {
+  it('en una catástrofe propia se ve lo que se consigue antes de aprobar el gasto', () => {
+    const hecho = pasa('terremoto');
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    expect(cuerpo.textContent).toContain('Gravedad: muy grave');
+    expect(cuerpo.textContent).toContain('quedan 30 días');
+    const [dinero] = deslizadores(cuerpo);
+    const aprobar = cuerpo.querySelector<HTMLButtonElement>('.boton--principal')!;
+    expect(aprobar.disabled).toBe(true);
+    const antes = previsto(cuerpo);
+    mover(dinero!, 50);
+    expect(previsto(cuerpo)).not.toBe(antes);
+    expect(aprobar.disabled).toBe(false);
+    aprobar.click();
+    expect(ordenes).toEqual([
+      {
+        tipo: 'responder',
+        hecho: hecho.id,
+        respuesta: { extra: expect.closeTo(hecho.emergencia!.necesidad / 2, -2) as number },
+      },
+    ]);
+  });
+
+  it('se pide ayuda; al llegar, la ventana dice de quién, y al cerrarse, el balance', () => {
+    const hecho = pasa('terremoto', 'ESP', 5);
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    const pedir = [...cuerpo.querySelectorAll('button')].find(
+      (b) => b.textContent === t('juego.respuesta.pedir.boton'),
+    )!;
+    pedir.click();
+    expect(ordenes[0]).toMatchObject({ respuesta: { pedirAyuda: true } });
+    responder(partida, 'ESP', hecho.id, { pedirAyuda: true }, crearAzar(1));
+    refrescarRespuesta([{ id: 'otro' }]);
+    expect(cuerpo.querySelector('.respuesta__ayudas')).toBeNull();
+    refrescarRespuesta([hecho]);
+    expect(cuerpo.querySelectorAll('.respuesta__ayudas li').length).toBeGreaterThan(1);
+    cerrarEmergencia(partida, hecho, crearAzar(1));
+    refrescarRespuesta([hecho]);
+    expect(cuerpo.textContent).toContain(t('juego.respuesta.cerrada.titulo'));
+    expect(cuerpo.querySelector('input')).toBeNull();
+  });
+
+  it('ante una protesta, cada opción dice qué cuesta y qué riesgo tiene', () => {
+    const hecho = pasa('huelga', 'ESP', 3);
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    const botones = [...cuerpo.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
+    expect(botones.map((b) => b.dataset.opcion)).toEqual([...OPCIONES_PROTESTA.huelga]);
+    expect(botones[1]!.textContent).toContain('Cuesta');
+    expect(botones[3]!.textContent).toContain('35 % de que acabe en: disturbios');
+    botones[0]!.click();
+    expect(ordenes).toEqual([
+      { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'negociar' } },
+    ]);
+  });
+
+  it('a otro país se le mandan dinero y efectivos; a sus protestas, no', () => {
+    const hecho = pasa('terremoto', 'HTI', 5);
+    expect(accionPosible(hecho)).toBe('ayudar');
+    expect(accionPosible(pasa('huelga', 'FRA', 4))).toBeNull();
+    const { cuerpo } = abrirRespuesta('HTI', hecho.id)!;
+    expect(cuerpo.textContent).toContain('Mandar ayuda a Haití');
+    const [dinero, efectivos] = deslizadores(cuerpo);
+    mover(dinero!, 10);
+    mover(efectivos!, 500);
+    expect(previsto(cuerpo)).toContain('más');
+    cuerpo.querySelector<HTMLButtonElement>('.boton--principal')!.click();
+    const [orden] = ordenes as [Extract<OrdenMotor, { tipo: 'ayudar' }>];
+    expect(orden).toMatchObject({ tipo: 'ayudar', pais: 'HTI', hecho: hecho.id });
+    expect(orden.dinero).toBeGreaterThan(1e6);
+    expect(orden.efectivos).toBeGreaterThan(300);
+  });
+
+  it('el lateral del despacho enseña lo que falta por atender', () => {
+    expect(panelEmergencias()).toBeNull();
+    const hecho = pasa('inundacion');
+    const panel = panelEmergencias()!;
+    expect(panel.querySelectorAll('li')).toHaveLength(1);
+    panel.querySelector('button')!.click();
+    expect(document.querySelector(`[data-hecho="${hecho.id}"]`)).not.toBeNull();
+  });
+
+  it('del aviso y de la tarjeta se pasa a responder', () => {
+    const alPulsar = vi.fn();
+    const suceso = {
+      id: 'x',
+      titulo: 'Terremoto',
+      texto: '',
+      fecha: '2010-01-01',
+      hora: 1,
+      importante: true,
+      origen: 'evento' as const,
+    };
+    const accion = { texto: 'Responder', alPulsar };
+    const seguir = vi.fn();
+    const aviso = mostrarAvisoSuceso({ suceso, alSeguir: seguir, accion });
+    aviso.elemento.querySelector<HTMLButtonElement>('.aviso-suceso__accion')!.click();
+    mostrarAlertaEconomica(suceso, accion)
+      .querySelector<HTMLButtonElement>('.alerta-economica__accion')!
+      .click();
+    expect(alPulsar).toHaveBeenCalledTimes(2);
+    expect(seguir).not.toHaveBeenCalled();
+  });
+});

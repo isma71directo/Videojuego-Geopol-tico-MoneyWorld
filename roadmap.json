@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.23.0",
-  "actualizado": "2026-12-21T23:44:33Z",
+  "actualizado": "2026-12-21T23:57:45Z",
   "faseActiva": "fase-23",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f23-t2 hecha: la IA aprueba leyes que salen bien, a medias o mal, y cada enero decide su presupuesto; ya no hay gestión fija.",
-    "siguientePaso": "f23-t3: responder a una catástrofe y ayudar a otros países.",
+    "resumen": "f23-t3 hecha: ante una catástrofe se gasta más y se pide ayuda; ante una protesta se decide qué hacer; y se mandan dinero y efectivos a otros países. La IA hace lo mismo.",
+    "siguientePaso": "f23-t4: franja de noticias, marcas en el mapa e historial de cada país; cerrar la v0.24.0.",
     "pendienteDelJugador": ["Probar la v0.23.0 (PR #44)"]
   },
   "etapas": [
@@ -1367,27 +1367,27 @@
           "titulo": "Sucesos en el motor: catástrofes según la geografía, crisis, protestas y accidentes; daños en la población, las infraestructuras y la economía según los servicios de cada país",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/df05eae"
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/414109f"
         },
         {
           "id": "f23-t2",
           "titulo": "Decisiones y leyes de la IA que pueden salir bien o mal; adiós a la gestión fija de cada gobierno",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/414109f"
         },
         {
           "id": "f23-t3",
           "titulo": "Responder a una catástrofe (gastar más, pedir ayuda) y ayudar a otros países con dinero o efectivos; la IA hace lo mismo",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f23-t4",
           "titulo": "Audiovisual: noticias en una franja, marcas en el mapa, historial de cada país e iconos y sonidos de cada suceso",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]

@@ -63,14 +63,18 @@ export function titularDe(hecho: Acontecimiento): string {
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
+    destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
   });
 }
+
+/** El nombre de un país, como lo da la pantalla. */
+export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
 
 const signo = new Intl.NumberFormat('es-ES', {
   signDisplay: 'exceptZero',
   maximumFractionDigits: 1,
 });
-const conSigno = (n: number): string => signo.format(n).replace('-', '−');
+export const conSigno = (n: number): string => signo.format(n).replace('-', '−');
 
 export interface Cifra {
   id: string;

@@ -36,12 +36,13 @@ export type Postura = 'prudente' | 'laxo' | 'derroche';
 
 export type TipoLey = keyof typeof config.leyes;
 export const LEYES = Object.keys(config.leyes) as TipoLey[];
-/** Lo que decide con su presupuesto y su deuda. */
+/** Lo que decide con su presupuesto, su deuda y los demás países. */
 export const DECISIONES_HACIENDA = {
   austeridad: 'economia',
   electoralista: 'economia',
   rescate: 'economia',
   impago: 'economia',
+  ayudaExterior: 'exteriores',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

@@ -1242,7 +1242,8 @@
         "titulo": "Suceso de prueba",
         "texto": "Así te avisará el juego de un suceso importante, como una declaración de guerra o una moción de censura: la partida se para sola justo en ese momento. Es solo una prueba («?prueba» en la dirección).",
         "efecto": "Efecto de prueba"
-      }
+      },
+      "ayudaAccion": "Intro abre la respuesta; Escape deja la partida en pausa. Puedes desactivar la pausa automática en Ajustes."
     },
     "economia": {
       "enLaPartida": "En la partida",
@@ -1955,6 +1956,11 @@
           "nombre": "Impago de la deuda",
           "titular": "{pais} deja de pagar su deuda",
           "texto": "Los mercados le cierran la puerta y solo puede gastar lo que recauda."
+        },
+        "ayudaExterior": {
+          "nombre": "Ayuda a otro país",
+          "titular": "{pais} manda ayuda a {destino}",
+          "texto": "Dinero y equipos de emergencias para un país que lo está pasando mal."
         }
       },
       "clases": {
@@ -1993,6 +1999,82 @@
         "regular": "{ley}: se queda a medias en {pais}",
         "mal": "{ley}: sale mal en {pais}"
       }
+    },
+    "respuesta": {
+      "responder": "Responder",
+      "ayudar": "Mandar ayuda",
+      "ver": "Ver el balance",
+      "pide": "Un país pide ayuda",
+      "balance": "Balance de la emergencia",
+      "plazo": "Puedes responder hasta el {fecha} ({dias}).",
+      "dias": "quedan {n} días",
+      "ultimoDia": "último día",
+      "gastar": {
+        "titulo": "Gastar más",
+        "ayuda": "Los servicios ya hacen lo que pueden con su presupuesto. Con más dinero se rescata a más gente y se rehace antes lo destruido.",
+        "deslizador": "Dinero de más",
+        "valor": "{dinero} ({parte} de lo que hace falta)",
+        "aprobar": "Aprobar el gasto",
+        "puesto": "Ya has puesto {dinero}.",
+        "todo": "No hace falta más dinero."
+      },
+      "pedir": {
+        "titulo": "Ayuda de otros países",
+        "ayuda": "Sale gratis, pero quien ayuda lo recordará.",
+        "boton": "Pedir ayuda",
+        "pedida": "Has pedido ayuda. De momento, nadie ha respondido."
+      },
+      "llega": "Ha llegado",
+      "llegaDe": "{pais}: {que}",
+      "efectivos": "{n} efectivos",
+      "enviar": {
+        "titulo": "Mandar ayuda a {pais}",
+        "ayuda": "El dinero sale de tu tesorería y los efectivos, de Interior: hasta que vuelvan, faltan en casa.",
+        "dinero": "Dinero",
+        "efectivos": "Policías y bomberos",
+        "boton": "Mandar la ayuda",
+        "propia": "Ya has mandado {que}.",
+        "motivos": {
+          "enCasa": "Con una emergencia sin cerrar en casa, a la gente no le gusta que mandes ayuda fuera.",
+          "deficit": "Con el déficit que tienes, a la gente no le gusta que mandes ayuda fuera."
+        }
+      },
+      "previsto": {
+        "coste": "Cuesta",
+        "rehace": "Se rehace",
+        "salva": "Se salvan",
+        "salvaDe": "{n} de {total}",
+        "salvaMas": "{n} más",
+        "popularidad": "Popularidad",
+        "interior": "Interior",
+        "tesoreria": "Tesorería después"
+      },
+      "protesta": {
+        "titulo": "Qué haces",
+        "hecho": "Has decidido: {opcion}.",
+        "gratis": "No cuesta dinero",
+        "cuesta": "Cuesta {dinero}",
+        "popularidad": "popularidad {puntos}",
+        "servicio": "{ministerio} {puntos}",
+        "riesgo": "{parte} de que acabe en: {tipo}"
+      },
+      "opciones": {
+        "negociar": "Negociar",
+        "ceder": "Ceder a lo que piden",
+        "nada": "No hacer nada",
+        "reprimir": "Mandar a la policía",
+        "investigar": "Investigar hasta el final",
+        "destituir": "Destituir a los implicados",
+        "tapar": "Tapar el escándalo"
+      },
+      "cerrada": {
+        "titulo": "Cómo ha acabado",
+        "salvados": "Rescatados",
+        "perdidos": "No se pudo salvar",
+        "puesto": "Dinero de más",
+        "ayuda": "Ayuda de fuera"
+      },
+      "abiertas": "Emergencias abiertas"
     }
   },
   "hojaDeRuta": {

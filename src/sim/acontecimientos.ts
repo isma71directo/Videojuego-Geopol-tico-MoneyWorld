@@ -22,6 +22,7 @@ import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
 import { horaAbsoluta, momentoDe } from './reloj';
+import { atender, cerrarVencidas, type Emergencia } from './respuestas';
 import { calidadObjetivo } from './servicios';
 import { programar } from './sucesos';
 
@@ -87,6 +88,10 @@ export interface Acontecimiento {
   resuelve?: string;
   aprobada?: string;
   resultado?: ResultadoLey;
+  /** Lo que se puede hacer, o se ha hecho, ante ello (src/sim/respuestas.ts). */
+  emergencia?: Emergencia;
+  /** En una ayuda a otro país: a cuál y por qué. */
+  para?: { pais: string; hecho: string; tipo: TipoHecho };
 }
 
 /** Lo que falta por pasar este mes. */
@@ -362,13 +367,17 @@ export const sistemaAcontecimientos: Sistema = (pasos, partida, azar) => {
       for (const estado of Object.values(partida.paises)) avanzarEnCurso(estado);
       partida.previstos = [...(partida.previstos ?? []), ...sortearMes(partida, paso.fecha, azar)];
     }
-    if (paso.ritmo !== 'diario' || !partida.previstos?.length) continue;
+    if (paso.ritmo !== 'diario') continue;
+    cerrarVencidas(partida, paso.fecha, azar);
+    if (!partida.previstos?.length) continue;
     const hoy = partida.previstos.filter((p) => p.fecha <= paso.fecha);
     if (hoy.length === 0) continue;
     partida.previstos = partida.previstos.filter((p) => p.fecha > paso.fecha);
     for (const previsto of hoy) {
       const hecho = ocurrir(partida, previsto);
-      if (hecho && hecho.pais === partida.jugador.paisId) avisar(partida, hecho);
+      if (!hecho) continue;
+      atender(partida, hecho, azar);
+      if (hecho.pais === partida.jugador.paisId) avisar(partida, hecho);
     }
   }
 };

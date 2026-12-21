@@ -99,8 +99,16 @@ export function cerrarAlertasEconomicas(): void {
   pila = null;
 }
 
+/** Lo que se puede hacer desde una tarjeta (tarea f23-t3): responder, mandar ayuda… */
+export interface AccionAlerta {
+  texto: string;
+  alPulsar: () => void;
+  /** En lugar de la clase de lo que ha pasado («Un país pide ayuda»). */
+  etiqueta?: string;
+}
+
 /** Enseña una alerta en una tarjeta discreta que se va sola (o con su botón). */
-export function mostrarAlertaEconomica(suceso: Suceso): HTMLElement {
+export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAlerta): HTMLElement {
   const traducido = traducirSuceso(suceso);
   const tipo = suceso.alerta?.tipo;
   if (!pila?.isConnected) {
@@ -117,6 +125,9 @@ export function mostrarAlertaEconomica(suceso: Suceso): HTMLElement {
     },
     '×',
   );
+  const boton = accion
+    ? el('button', { class: 'boton alerta-economica__accion', type: 'button' }, accion.texto)
+    : null;
   const tarjeta = el(
     'article',
     {
@@ -132,7 +143,7 @@ export function mostrarAlertaEconomica(suceso: Suceso): HTMLElement {
     el(
       'div',
       { class: 'alerta-economica__cuerpo' },
-      el('p', { class: 'alerta-economica__etiqueta' }, etiquetaDe(suceso)),
+      el('p', { class: 'alerta-economica__etiqueta' }, accion?.etiqueta ?? etiquetaDe(suceso)),
       el('h2', { class: 'alerta-economica__titulo' }, traducido.titulo),
       el('p', { class: 'alerta-economica__texto' }, traducido.texto),
       el(
@@ -140,6 +151,7 @@ export function mostrarAlertaEconomica(suceso: Suceso): HTMLElement {
         { class: 'alerta-economica__cuando' },
         el('time', { datetime: suceso.fecha }, formatearFechaLarga(suceso.fecha)),
       ),
+      boton,
     ),
     cerrar,
   );
@@ -151,6 +163,10 @@ export function mostrarAlertaEconomica(suceso: Suceso): HTMLElement {
     retirar(tarjeta, [{ opacity: 1 }, { opacity: 0, translate: '12px 0' }], 220);
   };
   cerrar.addEventListener('click', quitar);
+  boton?.addEventListener('click', () => {
+    quitar();
+    accion!.alPulsar();
+  });
   pila.prepend(tarjeta);
   while (pila.children.length > MAXIMO_A_LA_VISTA) pila.lastElementChild!.remove();
   void animar(
@@ -161,6 +177,6 @@ export function mostrarAlertaEconomica(suceso: Suceso): HTMLElement {
     ],
     240,
   );
-  temporizador = window.setTimeout(quitar, DURACION_ALERTA);
+  temporizador = window.setTimeout(quitar, DURACION_ALERTA * (accion ? 2 : 1));
   return tarjeta;
 }
