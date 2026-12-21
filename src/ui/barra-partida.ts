@@ -1,13 +1,13 @@
 /**
- * Barra superior de la partida (tarea f10-t3, GDD 7: «barra superior: fecha, controles de
- * tiempo, tesorería, popularidad, alertas»). Por ahora: el país del jugador, la fecha, la
- * tesorería y la popularidad (estas dos, estimaciones provisionales de la tarea f10-t2). Los
- * controles de tiempo llegan con el reloj (Fase 11) y las alertas, con los sistemas que las dan.
+ * Barra superior de la partida (tarea f10-t3; Fase 22): el país del jugador, la fecha con los
+ * controles de tiempo y las cifras del país (crecimiento, paro, precios, saldo, deuda, tesorería y
+ * popularidad), cada una con su nombre encima y cómo va.
  */
 import { urlBandera } from '../av/banderas';
 import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros } from '../compartido/formato';
+import { flecha, indicadoresDe, type IdIndicador } from './cuadro-mando';
 import { t } from '../i18n';
 import { datoEfectivo, type CampoEstado } from '../sim/efectos';
 import type { Partida } from '../sim/partida';
@@ -21,6 +21,15 @@ import { el, type Hijo } from './dom';
 /** Popularidad por debajo de la cual se avisa en rojo, y por encima de la cual va en verde. */
 export const POPULARIDAD_BAJA = 35;
 export const POPULARIDAD_ALTA = 55;
+
+/** El icono de cada cifra de la economía. */
+const ICONO_CIFRA = {
+  crecimiento: 'crecimiento',
+  paro: 'paro',
+  precios: 'inflacion',
+  saldo: 'presupuesto',
+  deuda: 'deuda',
+} as const satisfies Partial<Record<IdIndicador, NombreIcono>>;
 
 export type NivelPopularidad = 'baja' | 'media' | 'alta';
 
@@ -110,8 +119,17 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
       'div',
       { class: `partida-barra__dato partida-barra__dato--${clase}`, tabindex: 0 },
       icono(nombreIcono),
-      el('span', { class: 'oculto-visual' }, `${titulo}: `),
-      ...valor,
+      el(
+        'span',
+        { class: 'partida-barra__cifra' },
+        el(
+          'span',
+          { class: 'partida-barra__etiqueta' },
+          titulo,
+          el('span', { class: 'oculto-visual' }, ': '),
+        ),
+        el('span', { class: 'partida-barra__linea' }, ...valor),
+      ),
     );
     desconectar.push(
       conInformacion(caja, () => [
@@ -137,6 +155,11 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
     textoDeHora,
   );
   let horaActual = partida.hora;
+  /** Las cifras de la economía, que cambian cada mes. */
+  const cifras = (['crecimiento', 'paro', 'precios', 'saldo', 'deuda'] as const).map((id) => {
+    const valor = el('span', { class: 'partida-barra__valor' });
+    return { id, valor };
+  });
   const tesoreria = el('span', { class: 'partida-barra__valor' });
   const popularidad = el('span', { class: 'partida-barra__valor' });
   const relleno = el('span', { class: 'partida-barra__relleno' });
@@ -157,6 +180,15 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
       hora,
     ),
     opciones.controles ?? null,
+    ...cifras.map(({ id, valor }) =>
+      dato(
+        id,
+        ICONO_CIFRA[id],
+        t(`juego.despacho.indicadores.${id}`),
+        t(`juego.despacho.ayudas.${id}`),
+        valor,
+      ),
+    ),
     dato(
       'tesoreria',
       'hacienda',
@@ -181,8 +213,21 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
     datos,
   );
 
+  /** La economía con la que se pintaron las cifras (cambia una vez al mes). */
+  let pintada: unknown;
+  const pintarCifras = (estado: Partida): void => {
+    const pais = estado.paises[estado.jugador.paisId];
+    if (!pais || pintada === pais.economia) return;
+    pintada = pais.economia;
+    const indicadores = indicadoresDe({ ...pais });
+    for (const { id: cual, valor } of cifras) {
+      const indicador = indicadores.find((i) => i.id === cual);
+      valor.replaceChildren(...(indicador ? [indicador.valor, flecha(indicador)] : ['—']));
+    }
+  };
   const actualizar = (estado: Partida): void => {
     actual = estado;
+    pintarCifras(estado);
     fecha.setAttribute('datetime', `${estado.fecha}T${textoHora(estado.hora)}`);
     fecha.textContent = formatearFechaLarga(estado.fecha);
     textoDeHora.textContent = textoHora(estado.hora);

@@ -1,27 +1,15 @@
 /**
- * Barra de secciones del mapa (ajustes f7-a2 y f7-a4, decisión del jugador), como en los
- * simuladores geopolíticos de PC:
+ * Las secciones del gobierno (ajustes f7-a2 y f7-a4; Fase 22): los 8 apartados (Gobierno,
+ * Ministerios, Política, Economía, Mundo, Ejército, Investigación e Informes), sus secciones y
+ * ministerios, las pestañas de cada uno y su contenido. Se ven en el despacho (`despacho.ts`).
  *
- * - Abajo, una barra grande con 8 apartados: Gobierno, Ministerios, Política, Economía, Mundo,
- *   Ejército, Investigación e Informes (sin «Más»).
- * - Cada apartado abre encima una sub-barra con sus elementos (Investigación, que solo tiene uno,
- *   abre su ventana directamente) y cada elemento abre su ventana flotante con pestañas.
- * - Gobierno y Ministerios van separados: cada ministerio tiene su ventana con resumen,
- *   presupuesto, leyes del departamento, acciones e infraestructuras.
- * - Por ahora todo está vacío: cada pestaña dice qué tendrá y en qué fase se llena.
- *
- * Teclado: la letra subrayada de cada apartado (G, I, P, E, U, J, V y N) abre su sub-barra; en
- * ella, flechas, Inicio, Fin, Intro y Escape. La M sigue siendo silenciar y la C, elegir la capa.
+ * - Gobierno y Ministerios van separados: cada ministerio tiene su resumen, su presupuesto, sus
+ *   leyes, sus acciones y sus infraestructuras.
+ * - Lo que aún no tiene contenido dice qué tendrá y en qué fase se llena.
  */
 import { icono, type NombreIcono } from '../av/iconos';
 import { t } from '../i18n';
 import { el, type Hijo } from './dom';
-import { animar, DURACIONES } from './componentes/animacion';
-import { indiceConTecla } from './componentes/geometria';
-import { ocultarInformacion } from './componentes/info';
-import { crearPestanas } from './componentes/pestanas';
-import { sonar } from './componentes/sonidos';
-import { abrirVentana, ventanasAbiertas, type Ventana } from './componentes/ventana';
 import config from './config/secciones.json';
 import './estilos/secciones.css';
 
@@ -189,12 +177,12 @@ function cuadriculaMinisterios(): HTMLElement {
           ministerio.id === 'presidencia' ? 'presidencia' : `${PREFIJO_MINISTERIO}${ministerio.id}`;
         const boton = el(
           'button',
-          { type: 'button', 'data-elemento': elemento },
+          // (El despacho abre lo que diga «data-ir».)
+          { type: 'button', 'data-ir': elemento },
           icono(ministerio.icono),
           el('strong', {}, t(`juego.secciones.ministerios.${ministerio.id}.nombre`)),
           el('span', {}, t(`juego.secciones.ministerios.${ministerio.id}.indicadores`)),
         );
-        boton.addEventListener('click', () => abrirElemento(elemento));
         return el('li', {}, boton);
       }),
     ),
@@ -226,7 +214,8 @@ export function contenidoPestana(elemento: string, pestana: PestanaSeccion): HTM
   );
 }
 
-function tituloPestana(elemento: string, pestana: string): string {
+/** Nombre de una pestaña de un elemento. */
+export function tituloPestana(elemento: string, pestana: string): string {
   return ministerioDe(elemento)
     ? t(`juego.secciones.ministerio.pestanas.${pestana}.titulo`)
     : t(`juego.secciones.${elemento}.pestanas.${pestana}.titulo`);
@@ -261,248 +250,17 @@ export function ponerContenidoPestana(
   else pestanasReales.delete(clave);
 }
 
+/** El contenido de verdad de un elemento sin pestañas, o null. */
+export function contenidoReal(elemento: string): HTMLElement | null {
+  return contenidosReales.get(elemento)?.() ?? null;
+}
+
+/** ¿Tiene ya contenido de verdad esta pestaña? */
+export function pestanaLlena(elemento: string, pestana: string): boolean {
+  return pestanasReales.has(`${elemento}/${pestana}`);
+}
+
 /** El contenido de una pestaña: el de verdad, si lo tiene, o el hueco de su fase. */
-function contenidoDe(elemento: string, pestana: PestanaSeccion): HTMLElement {
+export function contenidoDe(elemento: string, pestana: PestanaSeccion): HTMLElement {
   return pestanasReales.get(`${elemento}/${pestana.id}`)?.() ?? contenidoPestana(elemento, pestana);
-}
-
-/** Vuelve a pintar, si está abierta, la ventana de un elemento con contenido de verdad. */
-export function refrescarElemento(elemento: string): void {
-  const contenido = contenidosReales.get(elemento);
-  const ventana = ventanasAbiertas().find((v) => v.id === `seccion-${elemento}`);
-  if (contenido && ventana) ventana.cuerpo.replaceChildren(contenido());
-}
-
-/** Abre la ventana de un elemento (o la trae delante si ya está abierta). */
-export function abrirElemento(elemento: string): Ventana | null {
-  const pestanas = pestanasDe(elemento);
-  const iconoVentana = iconoElemento(elemento);
-  if (pestanas.length === 0 || !iconoVentana) return null;
-  const titulo = tituloElemento(elemento);
-  const [unica] = pestanas;
-  const real = contenidosReales.get(elemento);
-  const contenido = real
-    ? real()
-    : pestanas.length === 1 && unica
-      ? contenidoDe(elemento, unica)
-      : crearPestanas(
-          pestanas.map((pestana) => ({
-            id: pestana.id,
-            titulo: tituloPestana(elemento, pestana.id),
-            contenido: () => [contenidoDe(elemento, pestana)],
-          })),
-          { etiqueta: titulo },
-        ).elemento;
-  return abrirVentana({
-    id: `seccion-${elemento}`,
-    titulo,
-    icono: iconoVentana,
-    ancho: 560,
-    contenido: [contenido],
-  });
-}
-
-export interface BarraSecciones {
-  readonly elemento: HTMLElement;
-  /** Apartado cuya sub-barra está abierta (o null). */
-  readonly abierto: string | null;
-  /** Atiende una tecla de la pantalla; devuelve si era de la barra. */
-  alTeclear(evento: KeyboardEvent): boolean;
-  /** Abre (o cierra, si ya lo estaba) la sub-barra de un apartado. */
-  alternarApartado(id: string, conFoco?: boolean): void;
-  cerrarSubbarra(devolverFoco?: boolean): void;
-  /** Quita los oyentes del documento (al salir del mapa). */
-  destruir(): void;
-}
-
-/** ¿Se está escribiendo en un campo? Entonces las letras no son atajos. */
-function escribiendo(destino: EventTarget | null): boolean {
-  return (
-    destino instanceof HTMLElement &&
-    (destino.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(destino.tagName))
-  );
-}
-
-/** Elementos por fila de la sub-barra (los 19 ministerios ocupan dos filas). */
-const COLUMNAS_MAXIMAS = 10;
-
-export function crearBarraSecciones(): BarraSecciones {
-  const botones = new Map<string, HTMLButtonElement>();
-  let abierto: string | null = null;
-
-  const tituloSub = el('p', { class: 'secciones__sub-titulo' });
-  const lista = el('ul', { class: 'secciones__elementos' });
-  const sub = el(
-    'div',
-    { class: 'secciones__sub', id: 'secciones-sub', role: 'toolbar', hidden: true },
-    tituloSub,
-    lista,
-  );
-
-  const elementosSub = (): HTMLButtonElement[] => [
-    ...lista.querySelectorAll<HTMLButtonElement>('.secciones__elemento'),
-  ];
-
-  const cerrarSubbarra = (devolverFoco = false): void => {
-    if (!abierto) return;
-    const boton = botones.get(abierto);
-    boton?.setAttribute('aria-expanded', 'false');
-    abierto = null;
-    sub.hidden = true;
-    lista.replaceChildren();
-    if (devolverFoco) boton?.focus();
-  };
-
-  const alternarApartado = (id: string, conFoco = true): void => {
-    const apartado = APARTADOS.find((a) => a.id === id);
-    if (!apartado) return;
-    ocultarInformacion();
-    if (abierto === id) {
-      cerrarSubbarra(true);
-      return;
-    }
-    const [unico] = apartado.elementos;
-    if (apartado.elementos.length === 1 && unico) {
-      cerrarSubbarra();
-      abrirElemento(unico);
-      return;
-    }
-    if (abierto) botones.get(abierto)?.setAttribute('aria-expanded', 'false');
-    abierto = id;
-    botones.get(id)?.setAttribute('aria-expanded', 'true');
-    const nombre = t(`juego.secciones.apartados.${id}`);
-    tituloSub.textContent = nombre;
-    sub.setAttribute('aria-label', nombre);
-    lista.style.setProperty(
-      '--columnas',
-      String(Math.min(COLUMNAS_MAXIMAS, apartado.elementos.length)),
-    );
-    lista.replaceChildren(
-      ...apartado.elementos.map((elemento, i) => {
-        const iconoElem = iconoElemento(elemento);
-        const boton = el(
-          'button',
-          {
-            class: 'secciones__elemento',
-            type: 'button',
-            'data-elemento': elemento,
-            tabindex: i === 0 ? 0 : -1,
-          },
-          iconoElem ? icono(iconoElem) : null,
-          el('span', {}, nombreElemento(elemento)),
-        );
-        boton.addEventListener('click', () => abrirElemento(elemento));
-        return el('li', {}, boton);
-      }),
-    );
-    sub.hidden = false;
-    void animar(
-      sub,
-      [
-        { opacity: 0, translate: '-50% 8px' },
-        { opacity: 1, translate: '-50% 0' },
-      ],
-      DURACIONES.abrirMenu + 40,
-    );
-    sonar('menu');
-    if (conFoco) elementosSub()[0]?.focus();
-  };
-
-  // Flechas, Inicio y Fin recorren la sub-barra; Escape la cierra.
-  sub.addEventListener('keydown', (evento) => {
-    const elementos = elementosSub();
-    const actual = elementos.indexOf(document.activeElement as HTMLButtonElement);
-    if (evento.key === 'Escape') {
-      evento.preventDefault();
-      evento.stopPropagation();
-      cerrarSubbarra(true);
-      return;
-    }
-    if (actual < 0) return;
-    const tecla =
-      evento.key === 'ArrowUp'
-        ? 'ArrowLeft'
-        : evento.key === 'ArrowDown'
-          ? 'ArrowRight'
-          : evento.key;
-    const destino = indiceConTecla(actual, tecla, elementos.length);
-    if (destino === null) return;
-    evento.preventDefault();
-    elementos.forEach((boton, i) => (boton.tabIndex = i === destino ? 0 : -1));
-    elementos[destino]!.focus();
-  });
-
-  const listaApartados = el(
-    'ul',
-    { class: 'secciones__lista' },
-    ...APARTADOS.map((apartado) => {
-      const nombre = t(`juego.secciones.apartados.${apartado.id}`);
-      const tecla = apartado.tecla.toUpperCase();
-      const conSubbarra = apartado.elementos.length > 1;
-      const boton = el(
-        'button',
-        {
-          class: 'secciones__apartado',
-          type: 'button',
-          'data-apartado': apartado.id,
-          'aria-keyshortcuts': tecla,
-          'aria-controls': conSubbarra ? 'secciones-sub' : undefined,
-          'aria-expanded': conSubbarra ? 'false' : undefined,
-        },
-        icono(apartado.icono),
-        el('span', {}, ...etiquetaConAtajo(nombre, apartado.tecla)),
-      );
-      boton.addEventListener('click', (evento) =>
-        alternarApartado(apartado.id, evento.detail === 0),
-      );
-      botones.set(apartado.id, boton);
-      return el('li', {}, boton);
-    }),
-  );
-  const barra = el(
-    'nav',
-    { class: 'secciones__barra', 'aria-label': t('juego.secciones.etiqueta') },
-    listaApartados,
-  );
-  const elemento = el('div', { class: 'secciones' }, barra, sub);
-
-  // Un clic en el mapa (fuera de la barra y de las ventanas) cierra la sub-barra.
-  const alPulsarFuera = (evento: PointerEvent): void => {
-    const destino = evento.target as Element | null;
-    if (!abierto || !destino?.closest) return;
-    if (destino.closest('.secciones, .ventana, .menu')) return;
-    cerrarSubbarra();
-  };
-  document.addEventListener('pointerdown', alPulsarFuera, true);
-
-  return {
-    elemento,
-    get abierto() {
-      return abierto;
-    },
-    alternarApartado,
-    cerrarSubbarra,
-    destruir() {
-      document.removeEventListener('pointerdown', alPulsarFuera, true);
-    },
-    alTeclear(evento) {
-      if (evento.ctrlKey || evento.altKey || evento.metaKey || evento.defaultPrevented) {
-        return false;
-      }
-      // Escape cierra la sub-barra (antes que quitar la selección del mapa).
-      if (evento.key === 'Escape' && abierto) {
-        const destino = evento.target as Element | null;
-        if (destino?.closest?.('.ventana, .menu')) return false;
-        evento.preventDefault();
-        cerrarSubbarra();
-        return true;
-      }
-      if (escribiendo(evento.target) || evento.key.length !== 1) return false;
-      const apartado = APARTADOS.find((a) => a.tecla === evento.key.toLowerCase());
-      if (!apartado) return false;
-      evento.preventDefault();
-      alternarApartado(apartado.id, true);
-      return true;
-    },
-  };
 }

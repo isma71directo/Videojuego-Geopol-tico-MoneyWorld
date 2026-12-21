@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.22.0",
-  "actualizado": "2026-12-21T23:15:36Z",
+  "actualizado": "2026-12-21T23:24:20Z",
   "faseActiva": "fase-22",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "PR #43 fusionado (v0.22.0). El jugador pide tres cosas: que a los países les vaya mal por sucesos y decisiones, muchos más impuestos por ministerio y en el Parlamento, y una interfaz más tipo Power & Revolution. Tres fases nuevas (22, 23 y 24); las demás pasan tres números más adelante.",
-    "siguientePaso": "f22-t1: el despacho.",
+    "resumen": "f22-t1 hecha: el despacho central (carril de apartados, lista, centro con pestañas y cuadro de mando), con el mapa detrás, y las cifras del país en la barra superior.",
+    "siguientePaso": "f22-t2: resumen de cada ministerio y calidad de los servicios.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1331,15 +1331,15 @@
         {
           "id": "f22-t1",
           "titulo": "Despacho: a la izquierda, los apartados y ministerios; en el centro, sus pestañas y mandos; a la derecha, indicadores y acciones; el mapa, detrás",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f22-t2",
           "titulo": "Barra superior con las cifras del país (PIB, paro, precios, déficit y deuda) y cómo van; resumen de cada ministerio con lo que gasta, su personal y su servicio",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

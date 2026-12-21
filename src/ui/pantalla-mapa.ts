@@ -24,22 +24,28 @@ import { abrirMenuContextual, menuAbierto, SEPARADOR, type OpcionMenu } from './
 import { cerrarVentanas } from './componentes/ventana';
 import {
   abrirElemento,
-  crearBarraSecciones,
-  elementoDeMinisterio,
-  ponerContenido,
-  ponerContenidoPestana,
+  crearCarril,
+  prepararDespacho,
   refrescarElemento,
-} from './secciones';
+  refrescarLateral,
+} from './despacho';
+import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
+import { datoEfectivo } from '../sim/efectos';
+import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
 import { refrescarImpuestos, vistaImpuestos } from './impuestos-vista';
 import { ponerNombresDePaises } from './cambios-presupuesto';
 import { ofertasDeAyuda } from '../sim/acreedores';
-import { MINISTERIOS } from '../sim/presupuesto';
+import { MINISTERIOS, type CambioPresupuesto } from '../sim/presupuesto';
 import { contenidoEfectosEnCurso } from './efectos-en-curso';
 import { contenidoVentanaEconomia, refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
-import { editorPresupuesto, refrescarEditoresPresupuesto } from './presupuesto-editable';
+import {
+  editorPresupuesto,
+  pendientesDe,
+  refrescarEditoresPresupuesto,
+} from './presupuesto-editable';
 import { avisoAbierto, cerrarAviso, mostrarAvisoSuceso } from './aviso-suceso';
 import {
   cerrarAlertasEconomicas,
@@ -138,6 +144,20 @@ export interface OpcionesPantallaMapa {
   ranura?: number | null;
   /** Cargar otra partida desde el menú (tarea f14-t2): main.ts cambia de partida. */
   alCargar?: (partida: Partida, ranura: number | null) => void;
+}
+
+/** Las cifras del país del jugador, con los efectos en curso (tarea f22-t1). */
+function datosCuadro(partida: Partida): DatosCuadro {
+  const id = partida.jugador.paisId;
+  const estado = partida.paises[id]!;
+  const dato = (campo: 'tesoreria' | 'popularidad'): number =>
+    datoEfectivo(estado, partida.efectos ?? [], id, campo, partida.fecha);
+  return {
+    economia: estado.economia,
+    presupuesto: estado.presupuesto,
+    tesoreria: dato('tesoreria'),
+    popularidad: dato('popularidad'),
+  };
 }
 
 export function abrirPantallaMapa(
@@ -447,6 +467,7 @@ export function abrirPantallaMapa(
           refrescarPresupuestosMinisterio();
           refrescarDeudaTesoro();
           refrescarImpuestos();
+          refrescarLateral();
           void guardarAutomatico(mensaje.partida);
         } else if (mensaje.peticion !== undefined) {
           esperando.get(mensaje.peticion)?.(mensaje.partida);
@@ -585,9 +606,6 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   const barra = barraPartida
     ? el('header', { class: 'mapa__barra mapa__barra--partida' }, volver, barraPartida.elemento)
     : el('div', { class: 'mapa__barra' }, volver, ...herramientas);
-  const filaHerramientas = barraPartida
-    ? el('div', { class: 'mapa__herramientas mapa__herramientas--partida' }, ...herramientas)
-    : null;
   const estado = el('p', { class: 'mapa__estado', role: 'status' }, t('juego.mapa.cargando'));
   const lienzo = el('div', {
     class: 'mapa__contenedor',
@@ -622,8 +640,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     'aria-hidden': 'true',
     hidden: !leerAjuste('brilloAgua'),
   });
-  // Barra de secciones (ajuste f7-a2): Gobierno · Economía · Política · Mundo · Ejército · Más.
-  const secciones = crearBarraSecciones();
+  // El carril de los apartados y el despacho (tarea f22-t1); en la partida lleva también las
+  // herramientas del mapa.
+  const carril = crearCarril(barraPartida ? herramientas : []);
   // Informes › Efectos en curso (tarea f13-t2), con los de la partida (o un aviso sin ella).
   ponerContenido('efectos', () => contenidoEfectosEnCurso(partida));
   /** El presupuesto de un país en la partida, con su economía y su tesorería (tarea f17-t4). */
@@ -637,6 +656,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       fecha: partida.fecha,
       mercado: estado?.mercado ?? null,
     };
+  };
+  /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
+  const ordenarCambios = (cambios: CambioPresupuesto[]): void => {
+    motor?.enviar({ tipo: 'cambiosPresupuesto', cambios });
+    queueMicrotask(refrescarLateral);
   };
   // Economía › Economía (tarea f15-t3): la del país del jugador, en vivo.
   if (partida) {
@@ -667,7 +691,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                 }
               );
             },
-            ordenar: (cambios) => motor?.enviar({ tipo: 'cambiosPresupuesto', cambios }),
+            ordenar: ordenarCambios,
             abrirMinisterio: (ministerio) => abrirElemento(elementoDeMinisterio(ministerio)),
           }).elemento,
       ),
@@ -681,7 +705,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           presupuestoMinisterio({
             ministerio,
             fuente: () => fuentePresupuesto(partida.jugador.paisId),
-            ordenar: (cambios) => motor?.enviar({ tipo: 'cambiosPresupuesto', cambios }),
+            ordenar: ordenarCambios,
             // (Los impuestos se deciden en su ventana; Economía y Hacienda la abre: tarea f21-t3.)
             abrirImpuestos:
               ministerio === 'economia' ? () => abrirElemento('impuestos') : undefined,
@@ -695,7 +719,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () =>
         vistaImpuestos({
           fuente: () => fuentePresupuesto(partida.jugador.paisId),
-          ordenar: (cambios) => motor?.enviar({ tipo: 'cambiosPresupuesto', cambios }),
+          ordenar: ordenarCambios,
         }).elemento,
     );
     // Economía y Hacienda › Deuda y Tesoro (tarea f20-t2).
@@ -705,15 +729,35 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () =>
         deudaTesoro({
           fuente: () => fuentePresupuesto(partida.jugador.paisId),
-          ordenar: (cambios) => motor?.enviar({ tipo: 'cambiosPresupuesto', cambios }),
+          ordenar: ordenarCambios,
           // Negociar y pedir ayuda (tarea f20-t3).
           enviarNegociacion: (accion) => motor?.enviar({ tipo: 'negociar', accion }),
           ofertas: () => ofertasDeAyuda(partida.jugador.paisId, partida.paises, partida.fecha),
         }).elemento,
     );
   }
+  prepararDespacho({
+    lateral: (elementoAbierto) => {
+      if (!partida) return [];
+      const propio = partida.paises[partida.jugador.paisId];
+      if (!propio) return [];
+      return [
+        panelIndicadores(datosCuadro(partida)),
+        panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : []),
+        panelAccesos(elementoAbierto),
+      ];
+    },
+    // Lo que tapa el despacho no cuenta como mapa: el país del jugador queda a la vista.
+    alCambiar: (tapado) => {
+      mapa.tapadoIzquierda = tapado;
+      elemento.style.setProperty('--tapado', `${Math.round(tapado)}px`);
+      elemento.classList.toggle('mapa--despacho', tapado > 0);
+      mapa.tapadoDerecha = tapado > 0 && !panel.hidden ? panel.offsetWidth + 20 : 0;
+      if (tapado > 0 && partida) mapa.descubrirPais(partida.jugador.paisId);
+    },
+  });
   const alTeclearSecciones = (evento: KeyboardEvent): void => {
-    secciones.alTeclear(evento);
+    carril.alTeclear(evento);
   };
   document.addEventListener('keydown', alTeclearSecciones);
   const elemento = el(
@@ -722,12 +766,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     lienzo,
     brillo,
     barra,
-    filaHerramientas,
     estado,
     medidor,
     indicador.elemento,
     leyenda,
-    secciones.elemento,
+    carril.elemento,
     recuadro,
     panel,
   );
@@ -1133,7 +1176,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     motor?.cerrar();
     buscador.cerrar(false);
     barraPartida?.destruir();
-    secciones.destruir();
+    carril.destruir();
+    prepararDespacho({});
     ponerContenido('efectos', null);
     ponerContenido('economia', null);
     ponerContenido('presupuesto', null);

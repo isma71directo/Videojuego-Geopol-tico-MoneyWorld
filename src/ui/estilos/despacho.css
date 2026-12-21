@@ -1,0 +1,536 @@
+/* El despacho central (Fase 22): carril de apartados, lista, centro y cuadro de mando. */
+:root {
+  --carril: 82px;
+  --barra-alto: 58px;
+  /* Color de mando: lo elegido, los títulos y lo pendiente. */
+  --mando: #e2b65a;
+  --panel-1: #131d30;
+  --panel-2: #0d1524;
+  --linea: rgb(150 180 230 / 14%);
+}
+
+/* ── Carril: los 8 apartados, siempre a la vista ─────────────────────────────── */
+.carril {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--carril);
+  border-right: 1px solid var(--linea);
+  background: linear-gradient(90deg, var(--panel-2), var(--panel-1));
+  box-shadow: 6px 0 20px rgb(0 0 0 / 35%);
+}
+
+.mapa--partida .carril {
+  top: calc(var(--barra-alto) + env(safe-area-inset-top));
+}
+
+.mapa:not(.mapa--partida) .carril {
+  padding-top: 64px;
+}
+
+.carril__lista,
+.despacho__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carril__apartado {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  align-content: center;
+  width: 100%;
+  height: 53px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--linea);
+  background: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.carril__apartado .icono {
+  width: 21px;
+  height: 21px;
+  color: var(--acento);
+}
+
+.carril__apartado u {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgb(255 255 255 / 45%);
+}
+
+.carril__apartado:hover {
+  background: rgb(120 170 255 / 9%);
+  color: var(--texto);
+}
+
+.carril__apartado[aria-pressed='true'] {
+  background: linear-gradient(90deg, rgb(226 182 90 / 20%), rgb(226 182 90 / 4%));
+  color: var(--texto);
+}
+
+.carril__apartado[aria-pressed='true']::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--mando);
+  content: '';
+}
+
+.carril__apartado[aria-pressed='true'] .icono {
+  color: var(--mando);
+}
+
+.carril__apartado:focus-visible,
+.despacho__elemento:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: -2px;
+}
+
+/* Sonido, capas y buscador, al final del carril. */
+.carril__herramientas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  justify-items: center;
+  padding: 6px;
+}
+
+.carril__herramientas .boton {
+  min-width: 0;
+  min-height: 32px;
+  width: 33px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.carril__herramientas .capas {
+  position: static;
+}
+
+.carril__herramientas :is(.capas__nombre, .capas__flecha, .mapa__buscar > :not(.icono)) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.carril__herramientas .capas__menu {
+  top: auto;
+  bottom: 8px;
+  left: calc(100% + 6px);
+  max-height: calc(100vh - 90px);
+}
+
+/* ── Despacho ────────────────────────────────────────────────────────────────── */
+.despacho {
+  position: fixed;
+  top: calc(var(--barra-alto) + env(safe-area-inset-top));
+  bottom: var(--franja-alto, 0px);
+  left: var(--carril);
+  z-index: var(--capa-panel);
+  display: grid;
+  grid-template-columns: clamp(168px, 12vw, 212px) minmax(0, 1fr) clamp(214px, 15vw, 268px);
+  width: clamp(840px, calc(100vw - var(--carril) - 358px), 1180px);
+  border-right: 1px solid rgb(150 180 230 / 26%);
+  background: var(--panel-2);
+  box-shadow: 14px 0 40px rgb(0 0 0 / 45%);
+  color: var(--texto);
+  font-size: 13.5px;
+  outline: none;
+  /* Más anguloso y compacto que el resto. */
+  --radio: 5px;
+  --radio-pequeno: 4px;
+  --tactil: 34px;
+}
+
+.despacho--sin-lateral {
+  grid-template-columns: clamp(168px, 12vw, 212px) minmax(0, 1fr);
+}
+
+.despacho__nav {
+  overflow-y: auto;
+  border-right: 1px solid var(--linea);
+  background: var(--panel-1);
+}
+
+.despacho__apartado {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0 12px;
+  border-bottom: 1px solid rgb(226 182 90 / 35%);
+  background: linear-gradient(180deg, #1b2840, #152036);
+  color: var(--mando);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 39px;
+  text-transform: uppercase;
+}
+
+.despacho__elemento {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 10px 4px 12px;
+  border: 0;
+  border-bottom: 1px solid rgb(150 180 230 / 7%);
+  background: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.despacho__elemento .icono {
+  width: 17px;
+  height: 17px;
+  color: var(--acento);
+}
+
+.despacho__elemento:hover {
+  background: rgb(120 170 255 / 9%);
+  color: var(--texto);
+}
+
+.despacho__elemento[aria-current] {
+  background: rgb(226 182 90 / 14%);
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.despacho__elemento[aria-current]::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--mando);
+  content: '';
+}
+
+.despacho__elemento[aria-current] .icono {
+  color: var(--mando);
+}
+
+.despacho__centro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.despacho__cabecera {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  border-bottom: 1px solid var(--linea);
+  background: linear-gradient(180deg, #1b2840, #152036);
+}
+
+.despacho__icono .icono {
+  display: block;
+  width: 19px;
+  height: 19px;
+  color: var(--mando);
+}
+
+.despacho__titulo {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.despacho__cuerpo {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 14px 14px;
+  scrollbar-width: thin;
+}
+
+/* Las pestañas, pegadas arriba y más compactas. */
+.despacho__cuerpo > .pestanas > .pestanas__lista {
+  position: sticky;
+  top: -10px;
+  z-index: 3;
+  margin: -10px -14px 0;
+  padding: 0 8px;
+  background: var(--panel-1);
+}
+
+.despacho .pestanas__pestana {
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.despacho .pestanas__pestana--vacia {
+  opacity: 0.55;
+}
+
+.despacho .presupuesto-editable__pie {
+  bottom: -14px;
+  z-index: 2;
+  margin: 8px -14px -14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--linea);
+  background: var(--panel-1);
+}
+
+/* ── Cuadro de mando (lateral) ───────────────────────────────────────────────── */
+.despacho__lateral {
+  overflow-y: auto;
+  border-left: 1px solid var(--linea);
+  background: var(--panel-1);
+  scrollbar-width: thin;
+}
+
+.despacho__lateral[hidden] {
+  display: none;
+}
+
+.mando__titulo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--linea);
+  background: linear-gradient(180deg, #1b2840, #152036);
+  color: var(--texto-suave);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 28px;
+  text-transform: uppercase;
+}
+
+.mando:first-child .mando__titulo {
+  color: var(--mando);
+  line-height: 39px;
+}
+
+.mando__cuenta {
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--mando);
+  color: #241a05;
+  letter-spacing: 0;
+  line-height: 17px;
+}
+
+.mando__lista {
+  margin: 0;
+}
+
+.mando__fila {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  padding: 5px 12px 6px;
+  border-bottom: 1px solid rgb(150 180 230 / 8%);
+}
+
+.mando__fila dt {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+.mando__fila dt .icono {
+  width: 14px;
+  height: 14px;
+}
+
+.mando__fila dd {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mando__fila dd strong {
+  font-weight: 650;
+}
+
+.mando__fila .minigrafico {
+  order: 3;
+  margin-left: auto;
+}
+
+.flecha {
+  color: var(--texto-suave);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.flecha[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.flecha[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.flecha[data-tono='neutro'] {
+  font-size: 6px;
+  opacity: 0.7;
+}
+
+.mando__vacio {
+  margin: 0;
+  padding: 7px 12px;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.mando__pendientes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mando__pendientes li {
+  display: grid;
+  gap: 1px;
+  padding: 6px 12px;
+  border-bottom: 1px solid rgb(150 180 230 / 8%);
+  border-left: 3px solid var(--mando);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.mando__pendientes time {
+  color: var(--mando);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mando__accesos {
+  display: grid;
+  gap: 5px;
+  padding: 8px 10px 12px;
+}
+
+.mando__accesos button {
+  padding: 6px 9px;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: rgb(120 170 255 / 6%);
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mando__accesos button:hover {
+  border-color: var(--acento);
+  background: rgb(120 170 255 / 13%);
+}
+
+/* ── Barra superior: en pantallas de menos de 1700 px, más apretada ──────────── */
+.mapa__barra--partida {
+  min-height: var(--barra-alto);
+  border-bottom-color: var(--linea);
+  background: linear-gradient(180deg, var(--panel-1), var(--panel-2));
+}
+
+@media (max-width: 1740px) {
+  .mapa__barra--partida,
+  .partida-barra {
+    gap: 7px;
+  }
+
+  .mapa__barra--partida .partida-barra__pais {
+    gap: 7px;
+    padding: 4px 9px 4px 6px;
+  }
+
+  .mapa__barra--partida .partida-barra__nombre {
+    max-width: 92px;
+    font-size: 13px;
+  }
+
+  .mapa__barra--partida .partida-barra__dato {
+    padding: 6px 7px;
+  }
+
+  .mapa__barra--partida .partida-barra__dato > .icono,
+  .mapa__barra--partida .partida-barra__medidor,
+  .mapa__barra--partida .reloj {
+    display: none;
+  }
+
+  .mapa__barra--partida .partida-barra__valor {
+    font-size: 13px;
+  }
+
+  .mapa__barra--partida .partida-barra__etiqueta {
+    font-size: 9.5px;
+  }
+
+  .mapa__barra--partida .partida-barra__linea {
+    gap: 4px;
+  }
+
+  .mapa__barra--partida .tiempo {
+    gap: 0;
+    padding: 2px;
+  }
+
+  .mapa__barra--partida .tiempo__boton {
+    min-width: 28px;
+    height: 30px;
+    padding: 0 5px;
+    font-size: 12px;
+  }
+
+  .mapa__barra--partida .mapa__volver {
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+/* ── El mapa, a la derecha del carril (y del despacho) ───────────────────────── */
+.mapa .leyenda {
+  bottom: calc(var(--franja-alto, 0px) + 10px + env(safe-area-inset-bottom));
+  left: calc(max(var(--carril), var(--tapado, 0px)) + 10px);
+  transition: left 160ms ease-out;
+}

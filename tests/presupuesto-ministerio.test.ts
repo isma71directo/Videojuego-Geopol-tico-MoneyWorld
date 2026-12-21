@@ -7,7 +7,8 @@ import type { ConjuntoPaises } from '../src/datos/paises';
 import type { CambioPresupuesto, Ministerio } from '../src/sim/presupuesto';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
 import { presupuestoMinisterio } from '../src/ui/presupuesto-ministerio';
-import { abrirElemento, elementoDeMinisterio, ponerContenidoPestana } from '../src/ui/secciones';
+import { abrirElemento } from '../src/ui/despacho';
+import { elementoDeMinisterio, ponerContenidoPestana } from '../src/ui/secciones';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(

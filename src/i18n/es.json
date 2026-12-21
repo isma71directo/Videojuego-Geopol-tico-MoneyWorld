@@ -433,7 +433,6 @@
       "llega": "Se llena en la Fase {n} · {fase} (v{version})",
       "sinFase": "Todavía no tiene fase en la hoja de ruta: está en el diseño (GDD, sección 6.4) y se planificará más adelante.",
       "vacia": "Esta parte de la ventana todavía está vacía: así se ve dónde irá cada cosa.",
-      "cerrarSubbarra": "Cerrar {apartado}",
       "apartados": {
         "gobierno": "Gobierno",
         "ministerios": "Ministerios",
@@ -1591,6 +1590,38 @@
         "aranceles": "Aranceles",
         "turistica": "Tasa turística",
         "financiera": "Tasa financiera"
+      }
+    },
+    "despacho": {
+      "cerrar": "Cerrar el despacho",
+      "lista": "Ministerios y secciones",
+      "lateral": "Situación del país",
+      "atajo": "{apartado} (tecla {tecla})",
+      "pais": "Tu país",
+      "pendientes": "Pendiente de entrar en vigor",
+      "sinPendientes": "Nada pendiente.",
+      "masPendientes": "Y {n} más.",
+      "accesos": "Ir a",
+      "indicadores": {
+        "crecimiento": "Crecimiento",
+        "paro": "Paro",
+        "precios": "Precios",
+        "saldo": "Saldo",
+        "deuda": "Deuda",
+        "tesoreria": "Tesorería",
+        "popularidad": "Popularidad"
+      },
+      "tendencias": {
+        "sube": "Subiendo",
+        "baja": "Bajando",
+        "igual": "Estable"
+      },
+      "ayudas": {
+        "crecimiento": "Cuánto ha crecido la economía en el último año.",
+        "paro": "Quienes buscan trabajo y no lo encuentran.",
+        "precios": "Cuánto suben los precios al año.",
+        "saldo": "Lo que ingresa el Estado menos lo que gasta en un año. En negativo, se endeuda.",
+        "deuda": "Todo lo que debe el Estado."
       }
     }
   },

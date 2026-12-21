@@ -1,27 +1,48 @@
 // @vitest-environment happy-dom
-/** Barra de secciones del mapa, sub-barras y ventanas (ajustes f7-a2 y f7-a4). */
+/** Las secciones del gobierno y el despacho central (ajuste f7-a4 y Fase 22). */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import roadmapJson from '../roadmap.json';
 import { NOMBRES_ICONOS } from '../src/av/iconos';
 import { t } from '../src/i18n';
-import { cerrarVentanas, ventanasAbiertas } from '../src/ui/componentes/ventana';
+import type { ConjuntoPaises } from '../src/datos/paises';
+import {
+  INDICADORES,
+  indicadoresDe,
+  panelAccesos,
+  panelIndicadores,
+  panelPendientes,
+  tendenciaDe,
+} from '../src/ui/cuadro-mando';
+import {
+  abrirElemento,
+  cerrarDespacho,
+  crearCarril,
+  despachoAbierto,
+  prepararDespacho,
+} from '../src/ui/despacho';
 import {
   APARTADOS,
   MINISTERIOS,
   NOMBRES_FASES,
   PREFIJO_MINISTERIO,
   SECCIONES,
-  abrirElemento,
   contenidoPestana,
-  crearBarraSecciones,
   etiquetaConAtajo,
   iconoElemento,
   ministerioDe,
   nombreElemento,
   pestanasDe,
+  ponerContenidoPestana,
   tituloElemento,
   versionDeFase,
 } from '../src/ui/secciones';
+import { paisCompleto } from './ayudas/pais-completo';
+
+const paises = JSON.parse(
+  readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
+) as ConjuntoPaises;
 
 interface FaseRoadmap {
   id: string;
@@ -140,121 +161,187 @@ describe('secciones: configuración (ajuste f7-a4)', () => {
   });
 });
 
-describe('barra, sub-barras y ventanas (ajuste f7-a4)', () => {
-  let barraActual: ReturnType<typeof crearBarraSecciones> | null = null;
+describe('el despacho central (tarea f22-t1)', () => {
+  let carrilActual: ReturnType<typeof crearCarril> | null = null;
   afterEach(() => {
-    barraActual?.destruir();
-    barraActual = null;
-    cerrarVentanas();
+    carrilActual?.destruir();
+    carrilActual = null;
+    cerrarDespacho(true);
+    prepararDespacho({});
+    ponerContenidoPestana('ministerio-sanidad', 'presupuesto', null);
     document.body.replaceChildren();
   });
 
-  function barra(): ReturnType<typeof crearBarraSecciones> {
-    barraActual = crearBarraSecciones();
-    document.body.appendChild(barraActual.elemento);
-    return barraActual;
+  function carril(): ReturnType<typeof crearCarril> {
+    carrilActual = crearCarril();
+    document.body.appendChild(carrilActual.elemento);
+    return carrilActual;
   }
-  const subbarra = (): HTMLElement => document.querySelector('.secciones__sub')!;
+  const apartado = (id: string): HTMLButtonElement =>
+    document.querySelector<HTMLButtonElement>(`[data-apartado="${id}"]`)!;
   const elementos = (): HTMLButtonElement[] => [
-    ...document.querySelectorAll<HTMLButtonElement>('.secciones__elemento'),
+    ...document.querySelectorAll<HTMLButtonElement>('.despacho__elemento'),
   ];
-
-  it('un clic en un apartado abre su sub-barra; otro clic la cierra', () => {
-    const secciones = barra();
-    const botones = document.querySelectorAll<HTMLButtonElement>('.secciones__apartado');
-    expect(botones).toHaveLength(8);
-    const ministerios = document.querySelector<HTMLButtonElement>('[data-apartado="ministerios"]')!;
-    expect(subbarra().hidden).toBe(true);
-    ministerios.click();
-    expect(secciones.abierto).toBe('ministerios');
-    expect(subbarra().hidden).toBe(false);
-    expect(ministerios.getAttribute('aria-expanded')).toBe('true');
-    expect(elementos()).toHaveLength(19);
-    expect(subbarra().querySelector('.secciones__sub-titulo')!.textContent).toBe('Ministerios');
-    ministerios.click();
-    expect(secciones.abierto).toBeNull();
-    expect(subbarra().hidden).toBe(true);
-  });
-
-  it('elegir un ministerio abre su ventana y la sub-barra sigue abierta para abrir más', () => {
-    const secciones = barra();
-    secciones.alternarApartado('ministerios', false);
+  const elegir = (id: string): void =>
     elementos()
-      .find((b) => b.dataset.elemento === 'ministerio-sanidad')!
+      .find((b) => b.dataset.elemento === id)!
       .click();
-    const ventana = ventanasAbiertas().find((v) => v.id === 'seccion-ministerio-sanidad')!;
-    expect(ventana).toBeDefined();
-    const pestanas = [...ventana.elemento.querySelectorAll('[role="tab"]')].map((p) =>
-      p.textContent?.trim(),
-    );
-    expect(pestanas).toEqual(['Resumen', 'Presupuesto', 'Leyes', 'Acciones', 'Infraestructuras']);
-    expect(ventana.elemento.querySelector('.seccion__fase')!.textContent).toBe(
-      'Se llena en la Fase 29 · Consejo de Ministros (v0.30.0)',
-    );
-    expect(secciones.abierto).toBe('ministerios');
+
+  it('un clic en un apartado abre el despacho con su lista; otro clic lo cierra', () => {
+    carril();
+    expect(document.querySelectorAll('.carril__apartado')).toHaveLength(8);
+    expect(despachoAbierto()).toBeNull();
+    apartado('ministerios').click();
+    expect(despachoAbierto()!.actual).toBe('ministerio-economia');
+    expect(apartado('ministerios').getAttribute('aria-pressed')).toBe('true');
+    expect(elementos()).toHaveLength(19);
+    expect(document.querySelector('.despacho__apartado')!.textContent).toBe('Ministerios');
+    apartado('ministerios').click();
+    expect(despachoAbierto()).toBeNull();
+    expect(apartado('ministerios').getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('con el teclado: la letra abre la sub-barra, las flechas la recorren y Escape la cierra', () => {
-    const secciones = barra();
-    expect(secciones.alTeclear(tecla(document.body, 'g'))).toBe(true);
-    expect(secciones.abierto).toBe('gobierno');
+  it('todo se abre en el mismo despacho y se llega a todo desde el carril y la lista', () => {
+    carril();
+    const vistos: string[] = [];
+    for (const { id } of APARTADOS) {
+      apartado(id).click();
+      for (const elemento of elementos().map((b) => b.dataset.elemento!)) {
+        elegir(elemento);
+        expect(document.querySelectorAll('.despacho')).toHaveLength(1);
+        expect(despachoAbierto()!.actual).toBe(elemento);
+        expect(document.querySelector('.despacho__titulo')!.textContent).toBe(
+          tituloElemento(elemento),
+        );
+        vistos.push(elemento);
+      }
+    }
+    expect(vistos).toEqual(todosLosElementos());
+    expect(abrirElemento('no-existe')).toBeNull();
+  });
+
+  it('se abre por la pestaña que ya tiene contenido y recuerda lo último que se miró', () => {
+    ponerContenidoPestana('ministerio-sanidad', 'presupuesto', () => {
+      const p = document.createElement('p');
+      p.textContent = 'El presupuesto de verdad';
+      return p;
+    });
+    carril();
+    const despacho = abrirElemento('ministerio-sanidad')!;
+    const pestana = (): string =>
+      despacho.elemento.querySelector('[role="tab"][aria-selected="true"]')!.textContent!.trim();
+    expect(pestana()).toBe('Presupuesto');
+    expect(despacho.cuerpo.textContent).toContain('El presupuesto de verdad');
+    // Las que aún no tienen nada, más apagadas.
+    expect(despacho.elemento.querySelectorAll('.pestanas__pestana--vacia')).toHaveLength(4);
+    [...despacho.elemento.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+      .find((b) => b.textContent!.includes('Leyes'))!
+      .click();
+    apartado('economia').click();
+    apartado('ministerios').click();
+    expect(despachoAbierto()!.actual).toBe('ministerio-sanidad');
+    expect(pestana()).toBe('Leyes');
+    // Y se puede ir a una pestaña concreta.
+    abrirElemento('ministerio-sanidad', 'acciones');
+    expect(pestana()).toBe('Acciones');
+  });
+
+  it('con el teclado: la letra abre el despacho, las flechas recorren la lista y Escape lo cierra', () => {
+    const c = carril();
+    apartado('gobierno').focus();
+    expect(c.alTeclear(tecla(document.body, 'g'))).toBe(true);
+    expect(despachoAbierto()!.actual).toBe('presidencia');
     expect(document.activeElement).toBe(elementos()[0]);
-    tecla(document.activeElement!, 'ArrowRight');
+    tecla(document.activeElement!, 'ArrowDown');
     expect(document.activeElement).toBe(elementos()[1]);
     tecla(document.activeElement!, 'End');
     expect(document.activeElement).toBe(elementos()[3]);
     tecla(document.activeElement!, 'Escape');
-    expect(secciones.abierto).toBeNull();
-    expect(document.activeElement).toBe(document.querySelector('[data-apartado="gobierno"]'));
+    expect(despachoAbierto()).toBeNull();
     // Otra letra cambia de apartado; la misma lo cierra.
-    secciones.alTeclear(tecla(document.body, 'j'));
-    expect(secciones.abierto).toBe('ejercito');
-    secciones.alTeclear(tecla(document.body, 'J'));
-    expect(secciones.abierto).toBeNull();
-    // Con Ctrl, otra letra o escribiendo en un campo, no hace nada.
-    expect(secciones.alTeclear(tecla(document.body, 'g', { ctrlKey: true }))).toBe(false);
-    expect(secciones.alTeclear(tecla(document.body, 'x'))).toBe(false);
+    c.alTeclear(tecla(document.body, 'j'));
+    expect(despachoAbierto()!.actual).toBe('fuerzas');
+    c.alTeclear(tecla(document.body, 'v'));
+    expect(despachoAbierto()!.actual).toBe('investigacion');
+    c.alTeclear(tecla(document.body, 'V'));
+    expect(despachoAbierto()).toBeNull();
+    // Con Ctrl, otra letra o escribiendo en un campo, no hace nada; con un deslizador, sí.
+    expect(c.alTeclear(tecla(document.body, 'g', { ctrlKey: true }))).toBe(false);
+    expect(c.alTeclear(tecla(document.body, 'x'))).toBe(false);
     const campo = document.createElement('input');
     document.body.appendChild(campo);
-    expect(secciones.alTeclear(tecla(campo, 'g'))).toBe(false);
+    expect(c.alTeclear(tecla(campo, 'g'))).toBe(false);
+    campo.type = 'range';
+    expect(c.alTeclear(tecla(campo, 'g'))).toBe(true);
   });
 
-  it('Investigación, que solo tiene un elemento, abre su ventana sin sub-barra', () => {
-    const secciones = barra();
-    secciones.alTeclear(tecla(document.body, 'v'));
-    expect(secciones.abierto).toBeNull();
-    expect(ventanasAbiertas().map((v) => v.id)).toContain('seccion-investigacion');
+  it('avisa del mapa que tapa, enseña el lateral y sus accesos llevan a cada sitio', () => {
+    const tapados: number[] = [];
+    prepararDespacho({
+      alCambiar: (tapado) => tapados.push(tapado),
+      lateral: (elemento) => [panelAccesos(elemento)],
+    });
+    carril();
+    abrirElemento('presupuesto');
+    const accesos = (): string[] =>
+      [...document.querySelectorAll<HTMLElement>('.mando__accesos button')].map(
+        (b) => b.dataset.ir!,
+      );
+    expect(accesos()).toContain('impuestos');
+    expect(accesos()).not.toContain('presupuesto');
+    document.querySelector<HTMLButtonElement>('[data-ir="ministerio-economia/deuda"]')!.click();
+    expect(despachoAbierto()!.actual).toBe('ministerio-economia');
+    expect(
+      document.querySelector('.despacho [role="tab"][aria-selected="true"]')!.textContent,
+    ).toContain('Deuda y Tesoro');
+    cerrarDespacho();
+    expect(tapados.at(-1)).toBe(0);
   });
 
-  it('un clic en el mapa cierra la sub-barra; uno en una ventana, no', () => {
-    const secciones = barra();
-    secciones.alternarApartado('politica', false);
-    const ventana = abrirElemento('leyes')!;
-    ventana.elemento.dispatchEvent(new Event('pointerdown', { bubbles: true }));
-    expect(secciones.abierto).toBe('politica');
-    const mapa = document.createElement('div');
-    document.body.appendChild(mapa);
-    mapa.dispatchEvent(new Event('pointerdown', { bubbles: true }));
-    expect(secciones.abierto).toBeNull();
-  });
-
-  it('cada elemento se abre una vez y el Consejo de Ministros enlaza con cada ministerio', () => {
-    for (const elemento of todosLosElementos()) {
-      const ventana = abrirElemento(elemento)!;
-      expect(ventana, elemento).not.toBeNull();
-      expect(abrirElemento(elemento)).toBe(ventana);
-    }
-    expect(ventanasAbiertas()).toHaveLength(todosLosElementos().length);
-    expect(abrirElemento('no-existe')).toBeNull();
-    cerrarVentanas();
-    const consejo = contenidoPestana('consejo', { id: 'ministerios', fase: 29 });
-    document.body.appendChild(consejo);
-    const tarjetas = consejo.querySelectorAll<HTMLButtonElement>('.seccion__ministerios button');
+  it('el Consejo de Ministros lleva a cada ministerio', () => {
+    abrirElemento('consejo');
+    const tarjetas = document.querySelectorAll<HTMLButtonElement>('.seccion__ministerios button');
     expect(tarjetas).toHaveLength(20);
     tarjetas[1]!.click();
-    expect(ventanasAbiertas().map((v) => v.id)).toEqual(['seccion-ministerio-economia']);
+    expect(despachoAbierto()!.actual).toBe('ministerio-economia');
     // Las secciones de una sola pestaña no llevan barra de pestañas.
-    expect(abrirElemento('poblacion')!.elemento.querySelector('[role="tablist"]')).toBeNull();
+    expect(abrirElemento('poblacion')!.cuerpo.querySelector('[role="tablist"]')).toBeNull();
     expect(SECCIONES.has('poblacion')).toBe(true);
+  });
+});
+
+describe('las cifras del país (tareas f22-t1 y f22-t2)', () => {
+  it('cada cifra dice cómo va y si eso es bueno o malo', () => {
+    expect(tendenciaDe([0.2, 0.2, 0.2, 0.25], 0.001)).toBe('sube');
+    expect(tendenciaDe([0.2], 0.001)).toBe('igual');
+    const pais = paisCompleto(paises, 'ESP', 1, { jugador: true });
+    pais.avanzar(12);
+    const datos = { ...pais, tesoreria: 4e10, popularidad: 40 };
+    const lista = indicadoresDe(datos);
+    expect(lista.map((i) => i.id)).toEqual([...INDICADORES]);
+    const paro = lista.find((i) => i.id === 'paro')!;
+    expect(paro.valor).toMatch(/^\d+,\d %$/);
+    if (paro.tendencia !== 'igual')
+      expect(paro.tono).toBe(paro.tendencia === 'sube' ? 'mal' : 'bien');
+    // España empieza con un déficit grande y su deuda crece.
+    expect(lista.find((i) => i.id === 'saldo')!.valor).toMatch(/^−[\d.]+ M\$$/);
+    expect(lista.find((i) => i.id === 'deuda')).toMatchObject({ tendencia: 'sube', tono: 'mal' });
+    const panel = panelIndicadores(datos);
+    expect(panel.querySelectorAll('.mando__fila')).toHaveLength(INDICADORES.length);
+    expect(panel.textContent).not.toContain('PIB');
+  });
+
+  it('lo pendiente sale con su día, lo más próximo primero', () => {
+    expect(panelPendientes([]).textContent).toContain('Nada pendiente');
+    const panel = panelPendientes([
+      { cambio: { tipo: 'quitarImpuesto', impuesto: 'alcohol' }, desde: '2010-06-01' },
+      {
+        cambio: { tipo: 'puestos', ministerio: 'sanidad', cantidad: 1000 },
+        desde: '2010-03-01',
+      },
+    ]);
+    const filas = [...panel.querySelectorAll('li')].map((li) => li.textContent!);
+    expect(filas[0]).toContain('Sanidad');
+    expect(filas[1]).toContain('Alcohol');
   });
 });
