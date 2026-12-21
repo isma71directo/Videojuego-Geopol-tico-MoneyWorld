@@ -914,6 +914,13 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Corrupción:** reduce la eficacia del gasto (una parte se pierde), provoca escándalos que afectan a ministros y partidos, y se combate con fiscalía, tribunales y transparencia.
 - **Servicios de inteligencia (fase posterior):** espionaje, contraespionaje, operaciones encubiertas, robo de tecnología, desestabilización y ciberataques.
 
+### 6.21 bis Calidad de los servicios (v0.23.0)
+
+- Cada ministerio tiene un servicio de **0 a 100**. Empieza en el que dan las instituciones del país en 2010 (de unos 20 a unos 85).
+- **Va hacia el que da su gasto:** puestos (cuentan más que los sueldos), mantenimiento, programas e inversión, por trabajador y sin los precios. Con un 30 % menos, pierde más de 5 puntos el primer año; con un 30 % más, gana menos y más despacio.
+- **Lo que hoy es bueno, mañana es normal:** si el gasto no sube con los precios y con parte del crecimiento de la renta, empeora.
+- Con él se responde a las catástrofes (sección 6.23): bomberos y policía (Interior), hospitales (Sanidad), carreteras (Transportes)…
+
 ### 6.22 Medio ambiente y desastres
 
 - **Emisiones de CO₂** por país (energía, industria, transporte, agricultura) y **contaminación local** (afecta a la sanidad).
@@ -946,6 +953,12 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - detrás y al lado, el mapa. Abajo, las noticias (Fase 23).
 
 Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, avisos). El diseño es propio: se toma del género la densidad de datos y el estar todo a un clic, no sus gráficos.
+
+**El despacho (v0.23.0)**
+- El carril abre el despacho en un apartado (clic o letra: G, I, P, E, U, J, V y N); otro clic o Escape lo cierra. En la partida lleva abajo el sonido, las capas y el buscador.
+- Cada sección se abre por la primera pestaña que ya tiene contenido y recuerda la última que se miró; las vacías se ven apagadas.
+- En la lista, cada ministerio lleva la calidad de su servicio. A la derecha: las cifras del país con su tendencia, lo decidido que aún no vale con su día y los accesos a Presupuesto, Impuestos, Deuda, Economía y Efectos.
+- La barra superior enseña las mismas cifras con el despacho cerrado.
 
 **Pantallas**
 1. **Inicio:** nueva partida, cargar, ajustes, enlace a la Hoja de ruta, versión del juego.

@@ -7,6 +7,28 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.23.0 - 2026-12-22
+
+Fase 22: despacho central (decisión del jugador: una interfaz más de simulador de PC).
+
+### Añadido
+
+- **Despacho central:** todo el gobierno en una sola ventana grande. A la izquierda, los 8 apartados
+  siempre a la vista y la lista de ministerios; en el centro, lo elegido con sus pestañas; a la
+  derecha, el cuadro de mando del país, lo que está en camino y los accesos directos.
+- **Cifras del país en la barra superior:** crecimiento, paro, precios, saldo, deuda, tesorería y
+  popularidad, con cómo va cada una.
+- **Calidad de los servicios** de cada ministerio, de 0 a 100. Depende de lo que se gasta y de con
+  cuánta gente; recortar se nota antes que gastar más.
+- **Resumen de cada ministerio** y **Consejo de Ministros** con todos.
+
+### Cambiado
+
+- La barra de apartados de abajo pasa a un carril a la izquierda, y las ventanas de cada sección, al
+  despacho. Las teclas son las mismas.
+- El mapa deja el país a la vista fuera de lo que tapa el despacho.
+- Las partidas guardadas pasan al formato 11.
+
 ## 0.22.0 - 2026-12-22
 
 Fase 21: impuestos (decisiones del jugador: ventana propia; IRPF por tramos editables; cada cambio

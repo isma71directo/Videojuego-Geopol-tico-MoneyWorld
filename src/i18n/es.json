@@ -1598,8 +1598,8 @@
       "lateral": "Situación del país",
       "atajo": "{apartado} (tecla {tecla})",
       "pais": "Tu país",
-      "pendientes": "Pendiente de entrar en vigor",
-      "sinPendientes": "Nada pendiente.",
+      "pendientes": "En camino",
+      "sinPendientes": "Nada decidido por aplicar.",
       "masPendientes": "Y {n} más.",
       "accesos": "Ir a",
       "indicadores": {
@@ -1622,6 +1622,38 @@
         "precios": "Cuánto suben los precios al año.",
         "saldo": "Lo que ingresa el Estado menos lo que gasta en un año. En negativo, se endeuda.",
         "deuda": "Todo lo que debe el Estado."
+      }
+    },
+    "servicios": {
+      "titulo": "Calidad del servicio",
+      "sobre100": "sobre 100",
+      "niveles": {
+        "muyBuena": "muy buena",
+        "buena": "buena",
+        "regular": "regular",
+        "mala": "mala",
+        "muyMala": "muy mala"
+      },
+      "va": {
+        "sube": "Con lo que gasta, va mejorando hacia {nota}. Tarda un par de años en notarse del todo.",
+        "baja": "Con lo que gasta, va empeorando hacia {nota}. Para evitarlo, dale más presupuesto.",
+        "igual": "Con lo que gasta, se mantiene."
+      },
+      "gasto": "Gasta al año",
+      "delGasto": "{parte} del gasto del Estado",
+      "empleados": "Empleados públicos",
+      "sueldo": "Sueldo medio",
+      "enQue": "En qué lo gasta",
+      "mide": "Se nota en: {indicadores}.",
+      "cambiar": "Cambiar su presupuesto",
+      "consejo": "Los ministerios",
+      "consejoNota": "Cómo funciona cada ministerio y lo que cuesta. Pulsa uno para verlo.",
+      "columnas": {
+        "ministerio": "Ministerio",
+        "servicio": "Servicio",
+        "gasto": "Gasto",
+        "delTotal": "Total",
+        "empleados": "Empleados"
       }
     }
   },
@@ -1865,7 +1897,9 @@
       "negociacionRuptura": "Negociación: ruptura",
       "impuestoSube": "Impuestos: subir",
       "impuestoBaja": "Impuestos: bajar",
-      "impuestoAprobado": "Impuestos: aprobados"
+      "impuestoAprobado": "Impuestos: aprobados",
+      "despachoAbrir": "Despacho: abrir",
+      "despachoIr": "Despacho: cambiar de sección"
     },
     "economia": {
       "titulo": "Economía de un país",

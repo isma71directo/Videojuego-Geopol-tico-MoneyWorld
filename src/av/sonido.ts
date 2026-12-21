@@ -56,7 +56,9 @@ export type Efecto =
   | 'negociacionRuptura'
   | 'impuestoSube'
   | 'impuestoBaja'
-  | 'impuestoAprobado';
+  | 'impuestoAprobado'
+  | 'despachoAbrir'
+  | 'despachoIr';
 
 /** Efectos de interfaz: cortos, suaves y en tonos que no cansan. */
 export const EFECTOS: Record<Efecto, readonly Nota[]> = {
@@ -314,6 +316,16 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 200, volumen: 0.1 },
     { forma: 'triangle', inicio: 0, duracion: 0.28, frecuencia: 233.1, volumen: 0.12 },
     { forma: 'triangle', inicio: 0, duracion: 0.28, frecuencia: 220, volumen: 0.08 },
+  ],
+  // El despacho (tarea f22-t3): la puerta que se abre y, al cambiar de sección, una carpeta.
+  despachoAbrir: [
+    { forma: 'ruido', inicio: 0, duracion: 0.14, frecuencia: 420, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.03, duracion: 0.16, frecuencia: 196, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.12, duracion: 0.16, frecuencia: 587.3, volumen: 0.05 },
+  ],
+  despachoIr: [
+    { forma: 'ruido', inicio: 0, duracion: 0.06, frecuencia: 1900, volumen: 0.06 },
+    { forma: 'triangle', inicio: 0.02, duracion: 0.07, frecuencia: 392, volumen: 0.05 },
   ],
   // Los impuestos (tarea f21-t4): al subirlos, dos monedas que caen en la hucha; al bajarlos, una
   // que sale; al aprobarlos, la caja registradora (el cajón y la campanilla).

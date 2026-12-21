@@ -1,0 +1,163 @@
+/**
+ * La calidad de los servicios de cada ministerio (tarea f22-t2), de 0 a 100: hospitales, colegios,
+ * bomberos, juzgados, carreteras… Con ella se responde a las catástrofes (Fase 23).
+ *
+ * - Empieza en la que dan las instituciones del país en 2010.
+ * - Va hacia la que da lo que se gasta: puestos, mantenimiento, programas e inversión, por
+ *   habitante y descontando los precios. Recortar se nota antes que gastar más.
+ * - Lo que hoy es bueno, mañana es normal: sin gastar algo más cada año, empeora poco a poco.
+ *
+ * Motor puro, sin interfaz; parámetros en src/sim/config/servicios.json.
+ */
+import { crearAzar } from './azar';
+import config from './config/servicios.json';
+import { calidadDelGobierno } from './gestion';
+import type { EconomiaPais } from './economia';
+import type { Sistema } from './motor';
+import type { EstadoPais, Partida } from './partida';
+import { MINISTERIOS, salarioMedio, type Ministerio, type PresupuestoPais } from './presupuesto';
+
+export interface ServiciosPais {
+  /** La calidad de ahora, de 0 a 100. */
+  calidad: Record<Ministerio, number>;
+  /** La de 2010 (o la de cuando se empezó a contar) y el esfuerzo que la daba. */
+  base: Record<Ministerio, number>;
+  esfuerzo: Record<Ministerio, number>;
+  /** El sueldo medio real y la renta por trabajador de entonces. */
+  sueldo: number;
+  renta: number;
+}
+
+export type NivelServicio = 'muyBuena' | 'buena' | 'regular' | 'mala' | 'muyMala';
+
+const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
+const acotar = (n: number): number => entre(n, config.minimo, config.maximo);
+
+export function nivelServicio(calidad: number): NivelServicio {
+  const { niveles } = config;
+  if (calidad >= niveles.muyBuena) return 'muyBuena';
+  if (calidad >= niveles.buena) return 'buena';
+  if (calidad >= niveles.regular) return 'regular';
+  return calidad >= niveles.mala ? 'mala' : 'muyMala';
+}
+
+type EconomiaParaServicios = Pick<EconomiaPais, 'nivelPrecios' | 'pib' | 'paro'>;
+type PresupuestoParaServicios = Pick<PresupuestoPais, 'ministerios' | 'empleados' | 'activos'>;
+
+/** Lo que se gasta de verdad en un ministerio por trabajador, sin los precios. */
+function esfuerzoDe(
+  presupuesto: PresupuestoParaServicios,
+  economia: EconomiaParaServicios,
+  ministerio: Ministerio,
+  sueldo: number,
+): number {
+  const gasto = presupuesto.ministerios[ministerio];
+  const { partidas, puestos } = config;
+  const real = (dinero: number): number =>
+    Math.max(0, dinero) / economia.nivelPrecios / presupuesto.activos;
+  // Los puestos cuentan más que lo que cobra cada uno.
+  const plantilla = (Math.max(0, presupuesto.empleados[ministerio]) * sueldo) / presupuesto.activos;
+  const personal = Math.pow(plantilla, puestos) * Math.pow(real(gasto.personal), 1 - puestos);
+  return (
+    partidas.personal * personal +
+    partidas.mantenimiento * real(gasto.mantenimiento) +
+    partidas.programas * real(gasto.programas) +
+    partidas.inversion * real(gasto.inversion)
+  );
+}
+
+const rentaDe = (
+  presupuesto: Pick<PresupuestoPais, 'activos'>,
+  economia: EconomiaParaServicios,
+): number => economia.pib / presupuesto.activos;
+
+/** Los servicios de un país al empezar: los que dan sus instituciones (de 0 a 1). */
+export function serviciosIniciales(
+  id: string,
+  instituciones: number,
+  presupuesto: PresupuestoParaServicios,
+  economia: EconomiaParaServicios,
+): ServiciosPais {
+  const sueldo = salarioMedio(presupuesto, economia as EconomiaPais) / economia.nivelPrecios;
+  // Cada ministerio, algo mejor o peor que los demás; siempre igual en el mismo país.
+  const azar = crearAzar([...id].reduce((n, letra) => n * 31 + letra.charCodeAt(0), 7));
+  const base = {} as Record<Ministerio, number>;
+  const esfuerzo = {} as Record<Ministerio, number>;
+  for (const m of MINISTERIOS) {
+    const nota = config.base + config.instituciones * instituciones;
+    base[m] = acotar(nota + (azar.siguiente() * 2 - 1) * config.variedad);
+    esfuerzo[m] = esfuerzoDe(presupuesto, economia, m, sueldo);
+  }
+  return {
+    calidad: { ...base },
+    base,
+    esfuerzo,
+    sueldo,
+    renta: rentaDe(presupuesto, economia),
+  };
+}
+
+/** La calidad a la que lleva lo que se gasta ahora en un ministerio. */
+export function calidadObjetivo(
+  servicios: ServiciosPais,
+  presupuesto: PresupuestoParaServicios,
+  economia: EconomiaParaServicios,
+  ministerio: Ministerio,
+): number {
+  const antes = servicios.esfuerzo[ministerio];
+  if (antes <= 0) return servicios.base[ministerio];
+  const exigencia = Math.pow(
+    Math.max(1, rentaDe(presupuesto, economia) / servicios.renta),
+    config.exigencia,
+  );
+  const ahora = esfuerzoDe(presupuesto, economia, ministerio, servicios.sueldo) / exigencia;
+  const falta = 100 - servicios.base[ministerio];
+  return acotar(100 - falta * Math.pow(antes / Math.max(ahora, antes * 0.05), config.respuesta));
+}
+
+/** Un mes: cada servicio se acerca a la calidad que da su gasto. */
+export function avanzarServicios(
+  servicios: ServiciosPais,
+  presupuesto: PresupuestoParaServicios,
+  economia: EconomiaParaServicios,
+): void {
+  for (const m of MINISTERIOS) {
+    const objetivo = calidadObjetivo(servicios, presupuesto, economia, m);
+    const falta = objetivo - servicios.calidad[m];
+    servicios.calidad[m] = acotar(
+      servicios.calidad[m] + falta * (falta < 0 ? config.desgaste : config.mejora),
+    );
+  }
+}
+
+/** Da a un país los servicios que le corresponden, si puede tenerlos. */
+export function estrenarServicios(id: string, estado: EstadoPais): void {
+  const { presupuesto, economia, mercado } = estado;
+  if (!presupuesto || !economia) return;
+  presupuesto.servicios = serviciosIniciales(
+    id,
+    calidadDelGobierno(id, mercado),
+    presupuesto,
+    economia,
+  );
+}
+
+/** Da los servicios a los países de una partida guardada antes de la v0.23 (al cargarla). */
+export function completarServicios(partida: Pick<Partida, 'paises'>): void {
+  for (const [id, estado] of Object.entries(partida.paises)) {
+    if (!estado.presupuesto?.servicios) estrenarServicios(id, estado);
+  }
+}
+
+/** Sistema de los servicios: cada mes, después de Hacienda. */
+export const sistemaServicios: Sistema = (pasos, partida) => {
+  for (const paso of pasos) {
+    if (paso.ritmo !== 'mensual') continue;
+    for (const [id, estado] of Object.entries(partida.paises)) {
+      if (!estado.presupuesto || !estado.economia) continue;
+      // (Si a una partida antigua le faltaban, desde este mes.)
+      if (!estado.presupuesto.servicios) estrenarServicios(id, estado);
+      else avanzarServicios(estado.presupuesto.servicios, estado.presupuesto, estado.economia);
+    }
+  }
+};

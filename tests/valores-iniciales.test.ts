@@ -6,6 +6,8 @@ import type { ConjuntoGobiernos } from '../src/datos/gobiernos';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import config from '../src/sim/config/inicio.json';
 import { crearPartida, FECHA_INICIO, paisesJugables } from '../src/sim/partida';
+import { calidadDelGobierno } from '../src/sim/gestion';
+import { serviciosIniciales } from '../src/sim/servicios';
 import { economiaInicial, nivelDe } from '../src/sim/economia';
 import { presupuestoInicial } from '../src/sim/presupuesto';
 import { mercadoInicial } from '../src/sim/deuda';
@@ -197,10 +199,17 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       economia,
       presupuesto,
     );
+    // Y la calidad de sus servicios (Fase 22), con las instituciones que da ese mercado.
+    const servicios = serviciosIniciales(
+      'ESP',
+      calidadDelGobierno('ESP', mercado),
+      presupuesto,
+      economia,
+    );
     expect(partida.paises.ESP).toEqual({
       ...valoresIniciales(espana.datos, gobiernos.paises.ESP, FECHA_INICIO),
       economia,
-      presupuesto,
+      presupuesto: { ...presupuesto, servicios },
       mercado,
     });
     // Sin los gobiernos (si no se han podido cargar): sin desgaste ni régimen.

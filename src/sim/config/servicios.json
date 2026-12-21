@@ -1,0 +1,19 @@
+{
+  "$comentario": "La calidad de los servicios de cada ministerio, de 0 a 100 (tarea f22-t2). Empieza en «base» + «instituciones» × la calidad de las instituciones del país (de 0 a 1), con hasta «variedad» puntos más o menos según el ministerio. Después depende de lo que se gasta: el esfuerzo real por habitante, frente al de 2010.",
+  "base": 16,
+  "instituciones": 72,
+  "variedad": 7,
+  "$comentarioEsfuerzo": "Cuánto cuenta cada partida en el esfuerzo. El personal cuenta más por los puestos («puestos») que por los sueldos.",
+  "partidas": { "personal": 1, "mantenimiento": 1.2, "programas": 0.5, "inversion": 0.7 },
+  "puestos": 0.75,
+  "$comentarioExigencia": "Lo que hoy es bueno, mañana es normal: lo que hay que gastar para mantener la calidad sube con esta parte del crecimiento de la renta por trabajador.",
+  "exigencia": 0.5,
+  "$comentarioRitmo": "La calidad va hacia la que da el esfuerzo de ahora: lo que falta se reduce «desgaste» al mes cuando empeora (se nota antes) y «mejora» al mes cuando mejora. «respuesta»: cuánto se aparta lo que falta para 100 cuando cambia el esfuerzo.",
+  "respuesta": 1.2,
+  "mejora": 0.04,
+  "desgaste": 0.08,
+  "minimo": 3,
+  "maximo": 98,
+  "$comentarioNiveles": "Desde qué nota es muy buena, buena, regular o mala; por debajo, muy mala.",
+  "niveles": { "muyBuena": 80, "buena": 65, "regular": 45, "mala": 28 }
+}

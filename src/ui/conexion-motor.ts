@@ -12,6 +12,7 @@ import { sistemaPresupuesto } from '../sim/presupuesto';
 import { sistemaMercado } from '../sim/deuda';
 import { sistemaGobiernos } from '../sim/gestion';
 import { sistemaHacienda } from '../sim/hacienda';
+import { sistemaServicios } from '../sim/servicios';
 import { sistemaAcreedores } from '../sim/acreedores';
 
 export interface ConexionMotor {
@@ -73,6 +74,7 @@ export function conectarMotor(opciones: OpcionesConexion = {}): ConexionMotor {
         sistemaMercado,
         sistemaAcreedores,
         sistemaHacienda,
+        sistemaServicios,
         sistemaAlertas,
       ],
     }),

@@ -182,6 +182,9 @@ export const MIGRACIONES: Record<number, (partida: Datos) => Datos> = {
   // 9 → 10 (Fase 21): los impuestos de cada país. Se completan al cargar (completarPresupuesto): con
   // los tipos de 2010, recaudan lo mismo que recaudaba la partida.
   9: (partida) => ({ ...partida, formato: 10 }),
+  // 10 → 11 (Fase 22): la calidad de los servicios de cada ministerio. Se completa al
+  // cargar (completarServicios).
+  10: (partida) => ({ ...partida, formato: 11 }),
 };
 
 /** Lleva una partida de cualquier formato anterior al actual. */

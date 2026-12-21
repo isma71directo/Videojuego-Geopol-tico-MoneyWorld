@@ -74,7 +74,7 @@
     "presidencia": {
       "icono": "estrella",
       "pestanas": {
-        "resumen": 29,
+        "resumen": 22,
         "presupuesto": 19,
         "acciones": 65
       }
@@ -82,7 +82,7 @@
     "consejo": {
       "icono": "ministros",
       "pestanas": {
-        "ministerios": 29,
+        "ministerios": 22,
         "asesores": 30
       }
     },
@@ -351,7 +351,7 @@
     }
   },
   "pestanasMinisterio": {
-    "resumen": 29,
+    "resumen": 22,
     "presupuesto": 19,
     "leyes": 70,
     "acciones": null,
@@ -363,6 +363,7 @@
     "19": "Presupuesto jugable",
     "20": "Deuda y Tesoro jugables",
     "21": "Impuestos: modelo y tipos",
+    "22": "Despacho central",
     "25": "Impuestos: efectos y simulador",
     "26": "Banco central y pantalla de Economía",
     "29": "Consejo de Ministros",

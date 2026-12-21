@@ -31,6 +31,12 @@ import {
 } from './despacho';
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
+import {
+  consejoMinistros,
+  estadoServicio,
+  refrescarResumenes,
+  resumenMinisterio,
+} from './resumen-ministerio';
 import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
@@ -467,6 +473,7 @@ export function abrirPantallaMapa(
           refrescarPresupuestosMinisterio();
           refrescarDeudaTesoro();
           refrescarImpuestos();
+          refrescarResumenes();
           refrescarLateral();
           void guardarAutomatico(mensaje.partida);
         } else if (mensaje.peticion !== undefined) {
@@ -696,8 +703,16 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           }).elemento,
       ),
     );
+    const propia = () => fuentePresupuesto(partida.jugador.paisId);
+    ponerContenidoPestana('consejo', 'ministerios', () => consejoMinistros(propia).elemento);
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.
     for (const ministerio of MINISTERIOS) {
+      // Y su resumen (tarea f22-t2).
+      ponerContenidoPestana(
+        elementoDeMinisterio(ministerio),
+        'resumen',
+        () => resumenMinisterio(ministerio, propia).elemento,
+      );
       ponerContenidoPestana(
         elementoDeMinisterio(ministerio),
         'presupuesto',
@@ -746,6 +761,24 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : []),
         panelAccesos(elementoAbierto),
       ];
+    },
+    nota: (elementoLista) => {
+      const ministerio = MINISTERIOS.find((m) => elementoDeMinisterio(m) === elementoLista);
+      const servicio =
+        partida && ministerio
+          ? estadoServicio(fuentePresupuesto(partida.jugador.paisId), ministerio)
+          : null;
+      return servicio
+        ? el(
+            'span',
+            {
+              class: 'despacho__nota',
+              'data-nivel': servicio.nivel,
+              title: t('juego.servicios.titulo'),
+            },
+            Math.round(servicio.calidad),
+          )
+        : null;
     },
     // Lo que tapa el despacho no cuenta como mapa: el país del jugador queda a la vista.
     alCambiar: (tapado) => {
@@ -1183,9 +1216,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);
+      ponerContenidoPestana(elementoDeMinisterio(ministerio), 'resumen', null);
     }
     ponerContenidoPestana(elementoDeMinisterio('economia'), 'deuda', null);
     ponerContenidoPestana('impuestos', 'impuestos', null);
+    ponerContenidoPestana('consejo', 'ministerios', null);
     // Las ventanas de las secciones no siguen abiertas fuera del mapa.
     cerrarVentanas();
     desconectar();

@@ -36,6 +36,7 @@ import {
   type ValorImpuesto,
 } from './impuestos';
 import type { Sistema } from './motor';
+import type { ServiciosPais } from './servicios';
 import type { EstadoPais, Partida as PartidaJuego } from './partida';
 
 /** Los ingresos, por tipo. */
@@ -188,6 +189,8 @@ export interface PresupuestoPais {
   revalorizacion: number | null;
   /** El presupuesto en vigor: el año en que se aprobó y si está prorrogado (Fase 19). */
   aprobado: { anio: number; prorrogado: boolean };
+  /** La calidad de los servicios de cada ministerio (tarea f22-t2). */
+  servicios?: ServiciosPais;
   /** Cómo era al empezar, para llevar a la economía lo que se decide (Fase 19). */
   referencia: ReferenciaPresupuesto;
   /**

@@ -12,6 +12,7 @@ import { t } from '../i18n';
 import { semillaNueva } from '../sim/azar';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
+import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
 import {
   ErrorGuardado,
@@ -362,6 +363,7 @@ export async function cambiarDePartida(
       // Se sigue sin economía o sin presupuesto.
     }
   }
+  completarServicios(partida);
   opciones.alCargar(partida, ranura);
   return true;
 }

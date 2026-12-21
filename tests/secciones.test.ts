@@ -332,7 +332,7 @@ describe('las cifras del país (tareas f22-t1 y f22-t2)', () => {
   });
 
   it('lo pendiente sale con su día, lo más próximo primero', () => {
-    expect(panelPendientes([]).textContent).toContain('Nada pendiente');
+    expect(panelPendientes([]).textContent).toContain('Nada decidido');
     const panel = panelPendientes([
       { cambio: { tipo: 'quitarImpuesto', impuesto: 'alcohol' }, desde: '2010-06-01' },
       {

@@ -47,6 +47,8 @@ export interface Despacho {
 export interface EntornoDespacho {
   /** Los paneles del lateral para lo que está a la vista. */
   lateral?: (elemento: string) => Hijo[];
+  /** La nota de un elemento de la lista (la calidad de su servicio), si la tiene. */
+  nota?: (elemento: string) => HTMLElement | null;
   /** Se abre o se cierra: el ancho que tapa del mapa, en píxeles (0 al cerrarse). */
   alCambiar?: (tapado: number) => void;
 }
@@ -195,7 +197,15 @@ function crearDespacho(): NonNullable<typeof abierto> {
   );
 
   const botones = (): HTMLButtonElement[] => [...lista.querySelectorAll('button')];
+  const pintarNotas = (): void => {
+    for (const boton of botones()) {
+      boton.querySelector('.despacho__nota')?.remove();
+      const nota = entorno.nota?.(boton.dataset.elemento!);
+      if (nota) boton.append(nota);
+    }
+  };
   const pintarLateral = (): void => {
+    pintarNotas();
     const hijos = entorno.lateral?.(actual) ?? [];
     lateral.hidden = hijos.length === 0;
     elemento.classList.toggle('despacho--sin-lateral', lateral.hidden);
@@ -221,7 +231,7 @@ function crearDespacho(): NonNullable<typeof abierto> {
           );
           boton.addEventListener('click', () => {
             if (id === actual) return;
-            sonar('pestana');
+            sonar('despachoIr');
             ir(id);
           });
           return el('li', {}, boton);
@@ -249,7 +259,7 @@ function crearDespacho(): NonNullable<typeof abierto> {
     const destino = (evento.target as Element).closest<HTMLElement>('[data-ir]')?.dataset.ir;
     if (!destino) return;
     const [id, pestana] = destino.split('/');
-    sonar('pestana');
+    sonar('despachoIr');
     abrirElemento(id!, pestana);
   });
   elemento.addEventListener('keydown', (evento) => {
@@ -277,7 +287,7 @@ function crearDespacho(): NonNullable<typeof abierto> {
   cerrarBoton.addEventListener('click', () => cerrar());
   window.addEventListener('resize', alCambiarPantalla);
   document.body.appendChild(elemento);
-  sonar('abrirVentana');
+  sonar('despachoAbrir');
   void animar(elemento, FOTOGRAMAS_DESPACHO, DURACIONES.abrirVentana);
   // Cuando ya se sabe cuánto mide.
   queueMicrotask(() => {
@@ -363,7 +373,7 @@ export function crearCarril(herramientas: readonly HTMLElement[] = []): Carril {
       cerrarDespacho();
       return;
     }
-    if (aLaVista) sonar('menu');
+    if (aLaVista) sonar('despachoIr');
     const despacho = abrirElemento(ultimoDe.get(id) ?? apartado.elementos[0]!);
     if (conFoco) {
       despacho?.elemento.querySelector<HTMLElement>('[aria-current="page"]')?.focus();

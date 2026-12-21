@@ -191,7 +191,7 @@
 .despacho__elemento {
   position: relative;
   display: grid;
-  grid-template-columns: 18px 1fr;
+  grid-template-columns: 18px 1fr auto;
   gap: 9px;
   align-items: center;
   width: 100%;
@@ -533,4 +533,35 @@
   bottom: calc(var(--franja-alto, 0px) + 10px + env(safe-area-inset-bottom));
   left: calc(max(var(--carril), var(--tapado, 0px)) + 10px);
   transition: left 160ms ease-out;
+}
+
+/* ── La ficha y las ventanas de la partida, con el mismo estilo (tarea f22-t3) ── */
+.mapa--partida .panel-pais,
+.ventana,
+.aviso-suceso__caja,
+.leyenda {
+  --radio: 6px;
+  --radio-pequeno: 4px;
+  border-color: rgb(150 180 230 / 24%);
+  border-top: 2px solid var(--mando);
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+
+.ventana__cabecera {
+  background: linear-gradient(180deg, #1b2840, #152036);
+}
+
+/* La lista entra al cambiar de apartado. */
+@media (prefers-reduced-motion: no-preference) {
+  .despacho__elemento {
+    animation: mando-entrar 200ms ease-out backwards;
+  }
+}
+
+@keyframes mando-entrar {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
 }

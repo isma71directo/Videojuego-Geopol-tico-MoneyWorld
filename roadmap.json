@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.22.0",
-  "actualizado": "2026-12-21T23:24:20Z",
-  "faseActiva": "fase-22",
+  "versionActual": "0.23.0",
+  "actualizado": "2026-12-21T23:27:46Z",
+  "faseActiva": "fase-23",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f22-t1 hecha: el despacho central (carril de apartados, lista, centro con pestañas y cuadro de mando), con el mapa detrás, y las cifras del país en la barra superior.",
-    "siguientePaso": "f22-t2: resumen de cada ministerio y calidad de los servicios.",
+    "resumen": "Fase 22 cerrada (v0.23.0): despacho central, cifras del país en la barra superior, calidad de los servicios de cada ministerio, sus resúmenes y el Consejo de Ministros.",
+    "siguientePaso": "f23-t1: catástrofes, crisis, protestas y accidentes en el motor.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1326,27 +1326,27 @@
       "dependeDe": ["fase-21"],
       "hechoCuando": "Todo el gobierno se lleva desde el despacho",
       "pruebaJugador": "Abrir el despacho, pasar de un ministerio a otro y cambiar un presupuesto sin cerrar nada",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f22-t1",
           "titulo": "Despacho: a la izquierda, los apartados y ministerios; en el centro, sus pestañas y mandos; a la derecha, indicadores y acciones; el mapa, detrás",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/5b6160b"
         },
         {
           "id": "f22-t2",
           "titulo": "Barra superior con las cifras del país (PIB, paro, precios, déficit y deuda) y cómo van; resumen de cada ministerio con lo que gasta, su personal y su servicio",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f22-t3",
           "titulo": "Audiovisual: estilo de despacho (paneles, medidores, cifras), animaciones y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]
@@ -1360,13 +1360,13 @@
       "dependeDe": ["fase-22"],
       "hechoCuando": "Cada subida o bajada de un país se explica por sus sucesos y decisiones",
       "pruebaJugador": "Vivir una catástrofe, gastar más en ella, mandar ayuda a otro país y ver en la ficha de otros por qué les va bien o mal",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f23-t1",
           "titulo": "Sucesos en el motor: catástrofes según la geografía, crisis, protestas y accidentes; daños en la población, las infraestructuras y la economía según los servicios de cada país",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
@@ -5045,6 +5045,17 @@
         "Crear impuestos que el país no tiene (tasa de carbono, lujo, patrimonio…), que tardan 6 meses en ponerse en marcha, y quitar los que sí",
         "La IA también sube y baja sus impuestos, según su déficit y su gestión",
         "Iconos de cada impuesto y sonidos al subirlos, bajarlos y aprobarlos"
+      ]
+    },
+    {
+      "version": "0.23.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Despacho central (decisión del jugador): todo el gobierno en una sola ventana grande, con los apartados siempre a la vista a la izquierda, los ministerios en una lista y el cuadro de mando del país a la derecha",
+        "La barra superior enseña el crecimiento, el paro, los precios, el saldo, la deuda, la tesorería y la popularidad, y cómo va cada uno",
+        "Calidad de los servicios de cada ministerio, de 0 a 100: baja si se recorta (o si no se sube lo bastante) y mejora poco a poco si se gasta más",
+        "Resumen de cada ministerio y Consejo de Ministros con todos: su servicio, lo que gasta y su gente",
+        "Lo decidido que aún no vale se ve siempre en el despacho, con su día"
       ]
     }
   ]

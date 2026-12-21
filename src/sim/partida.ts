@@ -10,6 +10,7 @@ import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
 import { presupuestoInicial, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
 import { crearAzar } from './azar';
+import { estrenarServicios } from './servicios';
 import { estrenarGobierno, type GobiernoIa } from './gestion';
 import type { PresupuestoDecidido } from './hacienda';
 import type { Suceso } from './sucesos';
@@ -35,7 +36,7 @@ import {
  *  - 9: v0.21.x: la deuda por emisiones y el Tesoro (Fase 20).
  *  - 10: v0.22.0 en adelante: los impuestos de cada país (Fase 21).
  */
-export const FORMATO_PARTIDA = 10;
+export const FORMATO_PARTIDA = 11;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
@@ -178,6 +179,7 @@ export function crearPartida(
   const azar = crearAzar(opciones.semilla);
   for (const [id, estado] of Object.entries(estados)) {
     if (id !== opciones.paisId) estrenarGobierno(id, estado, FECHA_INICIO, azar);
+    estrenarServicios(id, estado);
   }
   return {
     formato: FORMATO_PARTIDA,

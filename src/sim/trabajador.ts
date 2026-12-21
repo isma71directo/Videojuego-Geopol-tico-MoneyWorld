@@ -11,6 +11,7 @@ import { sistemaGobiernos } from './gestion';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
 import { sistemaHacienda } from './hacienda';
+import { sistemaServicios } from './servicios';
 import { sistemaAcreedores } from './acreedores';
 
 /** Lo que se usa del ámbito del worker (sin depender de los tipos de la ventana). */
@@ -27,6 +28,7 @@ const sistemas = [
   sistemaMercado,
   sistemaAcreedores,
   sistemaHacienda,
+  sistemaServicios,
   sistemaAlertas,
 ];
 const bucle = arrancarBucle(crearMotor({ ahora: () => performance.now(), sistemas }), {
