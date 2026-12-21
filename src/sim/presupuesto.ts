@@ -941,6 +941,15 @@ function completarEmpleo(
   completarTesoro(presupuesto);
 }
 
+/** Lo que gana de media al año quien trabaja (dólares): la mitad del PIB, entre los ocupados. */
+export function salarioMedio(
+  presupuesto: Pick<PresupuestoPais, 'activos'>,
+  economia: Pick<EconomiaPais, 'pib' | 'nivelPrecios' | 'paro'>,
+): number {
+  const ocupados = presupuesto.activos * (1 - economia.paro);
+  return ocupados > 0 ? (pibNominal(economia) * 0.5) / ocupados : 1;
+}
+
 /** La base de cada ingreso entre el PIB. */
 const pesosDelPib = (bases: Record<Ingreso, number>, pib: number): Record<Ingreso, number> =>
   Object.fromEntries(INGRESOS.map((i) => [i, pib > 0 ? bases[i] / pib : 0])) as Record<

@@ -89,6 +89,16 @@ import pensiones from './iconos/pensiones.svg?raw';
 import prima from './iconos/prima.svg?raw';
 import rating from './iconos/rating.svg?raw';
 import tesoreria from './iconos/tesoreria.svg?raw';
+import capital from './iconos/capital.svg?raw';
+import patrimonio from './iconos/patrimonio.svg?raw';
+import carburantes from './iconos/carburantes.svg?raw';
+import tabaco from './iconos/tabaco.svg?raw';
+import alcohol from './iconos/alcohol.svg?raw';
+import refresco from './iconos/refresco.svg?raw';
+import residuos from './iconos/residuos.svg?raw';
+import aduana from './iconos/aduana.svg?raw';
+import maleta from './iconos/maleta.svg?raw';
+import billete from './iconos/billete.svg?raw';
 import ejercito from './iconos/ejercito.svg?raw';
 import mas from './iconos/mas.svg?raw';
 import ministros from './iconos/ministros.svg?raw';
@@ -215,6 +225,17 @@ const ICONOS = {
   prima,
   // Tesoro (tarea f20-t1).
   tesoreria,
+  // Impuestos (tarea f21-t4).
+  capital,
+  patrimonio,
+  carburantes,
+  tabaco,
+  alcohol,
+  refresco,
+  residuos,
+  aduana,
+  maleta,
+  billete,
   // Regímenes políticos (tarea f8-t3).
   'regimen-parlamentario': regimenParlamentario,
   'regimen-presidencial': regimenPresidencial,

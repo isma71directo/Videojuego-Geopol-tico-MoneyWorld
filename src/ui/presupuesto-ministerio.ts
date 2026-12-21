@@ -53,6 +53,8 @@ export interface OpcionesPresupuestoMinisterio {
   fuente: FuenteEditor;
   /** Manda cambios del presupuesto (al motor). */
   ordenar: (cambios: CambioPresupuesto[]) => void;
+  /** Abre Gobierno › Impuestos (solo en Economía y Hacienda). */
+  abrirImpuestos?: () => void;
 }
 
 export interface PresupuestoMinisterio {
@@ -350,6 +352,12 @@ export function presupuestoMinisterio(
       aviso.textContent = t('juego.ministerioPresupuesto.ordenado', { n: cambios.length });
     });
 
+    const impuestos: HTMLElement[] = [];
+    if (opciones.abrirImpuestos) {
+      const abrir = el('button', { class: 'boton', type: 'button' }, t('juego.impuestos.abrir'));
+      abrir.addEventListener('click', opciones.abrirImpuestos);
+      impuestos.push(el('div', {}, abrir));
+    }
     const lista = listaDePendientes(
       pendientesDe(presupuesto, actual.fecha).filter(({ cambio }) => tocaA(cambio, m)),
     );
@@ -374,6 +382,7 @@ export function presupuestoMinisterio(
           sueldo: dolares(sueldo),
         }),
       ),
+      ...impuestos,
       el('h3', { class: 'panel-pais__apartado' }, t('juego.ministerioPresupuesto.personal')),
       el(
         'div',
