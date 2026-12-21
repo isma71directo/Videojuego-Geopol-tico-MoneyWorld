@@ -643,6 +643,10 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **IRPF por tramos:** cada tramo empieza en unas veces el sueldo medio, así que se actualiza solo con los sueldos. El tipo medio sale de cómo se reparten los sueldos en el país.
 - **Curva de Laffer suave:** cada impuesto tiene un tipo medio con el que más recauda (más bajo en los países pobres); por encima se evade más y se trabaja y se compra menos, y recauda menos. En 2010, ningún país lo ha pasado.
 - **Los ingresos del presupuesto** siguen en siete categorías, que ahora salen de sus impuestos: la economía, la deuda y las crisis no cambian. El ajuste de un rescate sube los tipos de verdad.
+- **Cambiarlos (tarea f21-t2):** el IVA, los especiales, los verdes, los aranceles y las tasas valen el mes siguiente; el IRPF, el capital, el patrimonio, sociedades y las cotizaciones, el 1 de enero. Crear uno tarda 6 meses y al estrenarse recauda el 40 % de lo suyo, hasta cobrarlo todo al año. Quitarlo vale cuando le toque.
+- **Subir los que pagan los hogares frena el consumo** y, con él, la economía (el resto de los efectos, en la Fase 22).
+- **Economía sumergida:** la de cada nivel de renta (13 % del PIB en los ricos, 40 % en los pobres), más si se aprieta con los impuestos y menos con un buen gobierno.
+- **La IA, cada enero:** con un déficit del 5 % del PIB o más, un buen gobierno sube todos sus impuestos un 2 % (salvo los que ya rozan su máximo); con superávit los baja un 1 %; uno malo los baja un 1 % cada año, tenga el déficit que tenga.
 - **Partidas guardadas:** formato 10; las de la v0.21 reciben sus impuestos al cargar y recaudan lo mismo.
 
 ### 6.4 Ministerios

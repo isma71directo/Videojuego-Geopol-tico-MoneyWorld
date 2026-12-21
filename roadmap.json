@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.21.2",
-  "actualizado": "2026-12-21T22:45:39Z",
+  "actualizado": "2026-12-21T22:49:51Z",
   "faseActiva": "fase-21",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "v0.21.2 hecha y f21-t1 hecha: 17 impuestos en el motor con sus tipos de 2010, IRPF por tramos y curva de Laffer suave; cada país recauda lo mismo que en 2010; partidas en formato 10.",
-    "siguientePaso": "f21-t2: cambiar los impuestos (cuándo vale cada uno, crear y quitar con plazo, economía sumergida, la IA).",
+    "resumen": "f21-t2 hecha: cambiar, crear y quitar impuestos (cada uno vale cuando le toca), economía sumergida y la IA subiendo o bajando los suyos según su déficit y su gestión.",
+    "siguientePaso": "f21-t3: ventana Gobierno › Impuestos.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1292,20 +1292,20 @@
           "titulo": "Los impuestos de la sección 6.3 en el motor, con sus parámetros y sus tipos de 2010, el IRPF por tramos y la curva de Laffer suave",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/5568e0f"
         },
         {
           "id": "f21-t2",
           "titulo": "Cambiar los impuestos: cuándo vale cada cambio, crear y quitar con su plazo, economía sumergida, y la IA también los usa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f21-t3",
           "titulo": "Ventana Gobierno › Impuestos: subir y bajar cada uno viendo lo que recauda en dinero y en %, los tramos del IRPF, crear y quitar, y los cambios pendientes",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

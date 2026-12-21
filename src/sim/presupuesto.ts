@@ -27,7 +27,14 @@ import {
 } from './economia';
 import type { FuenteAyuda, Propuesta } from './acreedores';
 import type { MercadoDeuda } from './deuda';
-import { impuestosIniciales, tiposDeLosImpuestos, type ImpuestosPais } from './impuestos';
+import {
+  avanzarEstrenos,
+  impuestosIniciales,
+  tiposDeLosImpuestos,
+  type Impuesto,
+  type ImpuestosPais,
+  type ValorImpuesto,
+} from './impuestos';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida as PartidaJuego } from './partida';
 
@@ -115,6 +122,10 @@ export type CambioPresupuesto =
   | { tipo: 'pensiones'; revalorizacion: number | null }
   | { tipo: 'prestacion'; prestacionParado: number }
   /** Tesoro (tarea f20-t1): emitir a mano, recomprar deuda o cambiar el Tesoro automático. */
+  // Los impuestos (tarea f21-t2): cambiar uno, crearlo o quitarlo.
+  | { tipo: 'impuesto'; impuesto: Impuesto; valor: ValorImpuesto }
+  | { tipo: 'crearImpuesto'; impuesto: Impuesto; valor: ValorImpuesto }
+  | { tipo: 'quitarImpuesto'; impuesto: Impuesto }
   // Con los acreedores (tarea f20-t3): un acuerdo de la negociación y pedir ayuda.
   | { tipo: 'acuerdo'; propuesta: Propuesta }
   | { tipo: 'ayuda'; fuente: FuenteAyuda; prestamista: string | null }
@@ -792,6 +803,7 @@ export function avanzarPresupuesto(
   const pib = pibNominal(economia);
   // Ingresos: el tipo efectivo por su base de ahora.
   const bases = basesDeIngresos(economia);
+  avanzarEstrenos(presupuesto.impuestos);
   presupuesto.tipos = tiposDeLosImpuestos(presupuesto.impuestos);
   for (const i of INGRESOS) presupuesto.ingresos[i] = presupuesto.tipos[i] * bases[i];
   // Los ministerios no cambian hasta que se decida otro presupuesto (Fase 19; los recortes de una

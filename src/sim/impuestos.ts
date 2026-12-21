@@ -76,7 +76,19 @@ export interface ImpuestosPais extends ParametrosImpuestos {
   resto: Record<Ingreso, number>;
   /** Cómo de desiguales son los sueldos (para el tipo medio del IRPF). */
   desigualdad: number;
+  /** Los recién creados: los meses que faltan para que recauden todo lo suyo (tarea f21-t2). */
+  estreno: Partial<Record<Impuesto, number>>;
+  /** Lo que se perdía de media en 2010 (para la economía sumergida). */
+  perdida2010: number;
 }
+
+/** Los parámetros de un impuesto: los tramos, sus tipos o su único tipo. */
+export type ValorImpuesto =
+  | ParametrosImpuestos['irpf']
+  | ParametrosImpuestos['sociedades']
+  | ParametrosImpuestos['iva']
+  | ParametrosImpuestos['cotizaciones']
+  | number;
 
 /** Sueldos (en veces el medio) de grupos iguales de trabajadores, de menos a más. */
 function sueldosPorGrupo(desigualdad: number): number[] {
@@ -154,7 +166,9 @@ export function tipoEfectivoDe(
   parametros: ParametrosImpuestos = i,
 ): number {
   if (!i.activos[impuesto]) return 0;
+  const restante = (i.estreno[impuesto] ?? 0) / config.mesesEstreno;
   return (
+    (1 - (1 - config.parteEstreno) * restante) *
     i.rendimiento[impuesto] *
     rinde(tipoMedio(impuesto, parametros, i.desigualdad), i.picos[impuesto])
   );
@@ -268,18 +282,152 @@ export function impuestosIniciales(
     }
     resto[categoria] = Math.max(0, tipos[categoria] * (1 - total * escala));
   }
-  return { ...parametros, activos, rendimiento, picos, resto, desigualdad };
+  const impuestos: ImpuestosPais = {
+    ...parametros,
+    activos,
+    rendimiento,
+    picos,
+    resto,
+    desigualdad,
+    estreno: {},
+    perdida2010: 0,
+  };
+  impuestos.perdida2010 = perdidaMedia(impuestos);
+  return impuestos;
 }
 
-/** Sube (o baja) todos los tipos por igual: lo que hace el ajuste de un rescate. */
-export function multiplicarTipos(i: ImpuestosPais, factor: number): void {
+/**
+ * Sube (o baja) todos los tipos por igual: lo que hace el ajuste de un rescate y la IA. Con `tope`,
+ * no sube los que ya pasan de esa parte de su pico (subirlos apenas daría dinero).
+ */
+export function multiplicarTipos(i: ImpuestosPais, factor: number, tope = Infinity): void {
   const por = (n: number, maximo: number): number => Math.min(maximo, Math.max(0, n * factor));
-  for (const tramo of i.irpf) tramo.tipo = por(tramo.tipo, DEFINICIONES.irpf.maximo);
+  const cabe = (k: Impuesto): boolean =>
+    factor <= 1 || tipoMedio(k, i, i.desigualdad) < tope * i.picos[k];
+  if (cabe('irpf')) {
+    for (const tramo of i.irpf) tramo.tipo = por(tramo.tipo, DEFINICIONES.irpf.maximo);
+  }
   for (const grupo of ['sociedades', 'iva', 'cotizaciones'] as const) {
+    if (!cabe(grupo)) continue;
     const tipos = i[grupo] as Record<string, number>;
     for (const k of Object.keys(tipos)) tipos[k] = por(tipos[k]!, DEFINICIONES[grupo].maximo);
   }
   for (const k of Object.keys(i.simples) as ImpuestoSimple[]) {
-    i.simples[k] = por(i.simples[k], DEFINICIONES[k].maximo);
+    if (cabe(k)) i.simples[k] = por(i.simples[k], DEFINICIONES[k].maximo);
   }
+}
+
+// ── Cambiar los impuestos (tarea f21-t2) ──
+
+const entre = (n: unknown, maximo: number): number =>
+  typeof n === 'number' && Number.isFinite(n) ? Math.min(maximo, Math.max(0, n)) : 0;
+
+/** Los parámetros de un impuesto (una copia). */
+export function valorDelImpuesto(i: ParametrosImpuestos, k: Impuesto): ValorImpuesto {
+  if (k === 'irpf' || k === 'sociedades' || k === 'iva' || k === 'cotizaciones') {
+    return structuredClone(i[k]);
+  }
+  return i.simples[k];
+}
+
+/** Los parámetros con un impuesto cambiado, dentro de sus límites (sin tocar los de antes). */
+export function conImpuesto(
+  i: ParametrosImpuestos,
+  k: Impuesto,
+  valor: ValorImpuesto,
+): ParametrosImpuestos {
+  const { maximo } = DEFINICIONES[k];
+  const nuevo: ParametrosImpuestos = {
+    irpf: i.irpf,
+    sociedades: i.sociedades,
+    iva: i.iva,
+    cotizaciones: i.cotizaciones,
+    simples: { ...i.simples },
+  };
+  if (k === 'irpf') {
+    if (!Array.isArray(valor)) return nuevo;
+    // Los tramos, en orden y sin dos que empiecen en el mismo sueldo.
+    const tramos = valor
+      .map((t) => ({ desde: entre(t.desde, 100), tipo: entre(t.tipo, maximo) }))
+      .sort((a, b) => a.desde - b.desde)
+      .filter((t, n, todos) => n === 0 || t.desde > todos[n - 1]!.desde)
+      .slice(0, MAXIMO_TRAMOS);
+    nuevo.irpf = tramos;
+  } else if (k === 'sociedades' || k === 'iva' || k === 'cotizaciones') {
+    if (typeof valor !== 'object' || Array.isArray(valor)) return nuevo;
+    const dados = valor as Record<string, unknown>;
+    const antes = i[k] as Record<string, number>;
+    (nuevo as unknown as Record<string, unknown>)[k] = Object.fromEntries(
+      Object.keys(antes).map((x) => [x, x in dados ? entre(dados[x], maximo) : antes[x]]),
+    );
+  } else {
+    nuevo.simples[k] = entre(valor, maximo);
+  }
+  return nuevo;
+}
+
+/** Cambia un impuesto que ya existe. */
+export function cambiarImpuesto(i: ImpuestosPais, k: Impuesto, valor: ValorImpuesto): void {
+  Object.assign(i, conImpuesto(i, k, valor));
+}
+
+/** Estrena un impuesto nuevo: al principio recauda solo una parte. */
+export function crearImpuesto(i: ImpuestosPais, k: Impuesto, valor: ValorImpuesto): void {
+  if (!i.activos[k]) i.estreno[k] = config.mesesEstreno;
+  i.activos[k] = true;
+  cambiarImpuesto(i, k, valor);
+}
+
+export function quitarImpuesto(i: ImpuestosPais, k: Impuesto): void {
+  i.activos[k] = false;
+  delete i.estreno[k];
+}
+
+/** Pasa un mes para los impuestos recién creados. */
+export function avanzarEstrenos(i: ImpuestosPais): void {
+  for (const k of Object.keys(i.estreno) as Impuesto[]) {
+    const quedan = i.estreno[k]! - 1;
+    if (quedan > 0) i.estreno[k] = quedan;
+    else delete i.estreno[k];
+  }
+}
+
+/** Meses que tarda en ponerse en marcha un impuesto nuevo. */
+export const MESES_CREAR = config.mesesCrear;
+
+/** Lo que se pierde de media en los impuestos que más se evaden: trabajo y consumo. */
+function perdidaMedia(i: ImpuestosPais): number {
+  const cuentan = (['irpf', 'iva', 'cotizaciones'] as const).filter((k) => i.activos[k]);
+  if (cuentan.length === 0) return 0;
+  return (
+    cuentan.reduce((t, k) => t + perdida(tipoMedio(k, i, i.desigualdad), i.picos[k]), 0) /
+    cuentan.length
+  );
+}
+
+/** La economía sumergida de un país, en tanto por uno de su PIB. */
+export function economiaSumergida(
+  i: ImpuestosPais,
+  nivel: NivelRenta,
+  gestion: number | undefined,
+): number {
+  const s = config.sumergida;
+  const total =
+    s[nivel] +
+    s.porPresion * (perdidaMedia(i) - i.perdida2010) -
+    s.porGestion * ((gestion ?? 0.5) - 0.5);
+  return Math.min(s.maximo, Math.max(s.minimo, total));
+}
+
+/** Lo que hace la IA con sus impuestos cada enero (Fase 21), según su déficit y su gestión. */
+export function impuestosDeLaIa(
+  i: ImpuestosPais,
+  deficit: number,
+  gestion: 'buena' | 'regular' | 'mala',
+): void {
+  const { ia } = config;
+  if (gestion === 'mala') multiplicarTipos(i, 1 - ia.populista);
+  else if (gestion === 'buena' && deficit >= ia.deficitSubir) {
+    multiplicarTipos(i, 1 + ia.subida, ia.topePico);
+  } else if (gestion === 'buena' && deficit < 0) multiplicarTipos(i, 1 - ia.bajada);
 }

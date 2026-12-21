@@ -3,15 +3,23 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
+import config from '../src/sim/config/impuestos.json';
 import { completarMercado } from '../src/sim/deuda';
 import { completarEconomia, pibNominal } from '../src/sim/economia';
 import { desempaquetar, JUEGO } from '../src/sim/guardado';
+import { fechaDeAplicacion, haciendaDelMes } from '../src/sim/hacienda';
 import {
+  avanzarEstrenos,
+  conImpuesto,
+  crearImpuesto,
   cuotaIrpf,
   DEFINICIONES,
+  economiaSumergida,
   IMPUESTOS,
+  impuestosDeLaIa,
   multiplicarTipos,
   parametrosDe2010,
+  quitarImpuesto,
   rinde,
   tipoEfectivoDe,
   tipoMedio,
@@ -24,8 +32,9 @@ import {
   faltaPresupuesto,
   INGRESOS,
   totalIngresos,
+  type CambioPresupuesto,
 } from '../src/sim/presupuesto';
-import { paisCompleto } from './ayudas/pais-completo';
+import { paisCompleto, type PaisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(
   readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
@@ -121,6 +130,102 @@ describe('subir un impuesto (Fase 21)', () => {
     expect(impuestos.irpf.at(-1)!.tipo).toBeCloseTo(tramo * 1.1, 10);
     multiplicarTipos(impuestos, 100);
     expect(impuestos.iva.general).toBe(DEFINICIONES.iva.maximo);
+  });
+});
+
+describe('cambiar, crear y quitar impuestos (tarea f21-t2)', () => {
+  /** Un país del jugador, y un mes de Hacienda con unos cambios. */
+  const delJugador = (id: string) => paisCompleto(paises, id, 1, { jugador: true });
+  const mes = (p: PaisCompleto, fecha: string, cambios?: CambioPresupuesto[]): void => {
+    haciendaDelMes(p.presupuesto, p.economia, p.mercado, {
+      esJugador: true,
+      fecha,
+      cambios,
+      estado: p.estado,
+    });
+  };
+
+  it('cada cambio vale según su impuesto: el IVA, el mes siguiente; el IRPF, en enero; uno nuevo, a los 6 meses', () => {
+    const iva: CambioPresupuesto = {
+      tipo: 'impuesto',
+      impuesto: 'iva',
+      valor: { general: 18, reducido: 8, superreducido: 4 },
+    };
+    const irpf: CambioPresupuesto = { tipo: 'impuesto', impuesto: 'irpf', valor: [] };
+    const lujo: CambioPresupuesto = { tipo: 'crearImpuesto', impuesto: 'lujo', valor: 10 };
+    expect(fechaDeAplicacion(iva, '2010-06-10', 'alto')).toBe('2010-07-01');
+    expect(fechaDeAplicacion(irpf, '2010-06-10', 'alto')).toBe('2011-01-01');
+    expect(fechaDeAplicacion(lujo, '2010-06-10', 'alto')).toBe('2011-01-01');
+    expect(fechaDeAplicacion(lujo, '2010-02-10', 'alto')).toBe('2010-09-01');
+    const espana = delJugador('ESP');
+    mes(espana, '2010-07-01', [iva, irpf]);
+    expect(espana.presupuesto.impuestos.iva.general).toBe(18);
+    expect(espana.presupuesto.impuestos.irpf.length).toBeGreaterThan(0);
+    mes(espana, '2011-01-01');
+    expect(espana.presupuesto.impuestos.irpf).toEqual([]);
+  });
+
+  it('un impuesto nuevo no recauda hasta que acaba su plazo, y al principio recauda menos', () => {
+    const espana = delJugador('ESP');
+    const { impuestos } = espana.presupuesto;
+    expect(impuestos.activos.azucaradas).toBe(false);
+    expect(tipoEfectivoDe('azucaradas', impuestos)).toBe(0);
+    crearImpuesto(impuestos, 'azucaradas', 20);
+    const alEstrenarse = tipoEfectivoDe('azucaradas', impuestos);
+    for (let i = 0; i < 12; i++) avanzarEstrenos(impuestos);
+    const alAnio = tipoEfectivoDe('azucaradas', impuestos);
+    expect(alEstrenarse).toBeGreaterThan(0);
+    expect(alEstrenarse).toBeCloseTo(alAnio * config.parteEstreno, 10);
+    expect(impuestos.estreno).toEqual({});
+    quitarImpuesto(impuestos, 'azucaradas');
+    expect(tipoEfectivoDe('azucaradas', impuestos)).toBe(0);
+  });
+
+  it('lo que no tiene sentido no se aplica: tipos negativos, de más o tramos desordenados', () => {
+    const { impuestos } = delJugador('ESP').presupuesto;
+    const iva = conImpuesto(impuestos, 'iva', { general: 900, reducido: -5 } as never).iva;
+    expect(iva).toEqual({ general: DEFINICIONES.iva.maximo, reducido: 0, superreducido: 4 });
+    const { irpf } = conImpuesto(impuestos, 'irpf', [
+      { desde: 2, tipo: 45 },
+      { desde: 0.4, tipo: 20 },
+      { desde: 2, tipo: 50 },
+    ]);
+    expect(irpf.map((t) => t.desde)).toEqual([0.4, 2]);
+    // Y el impuesto de verdad no se toca hasta que se aplica.
+    expect(impuestos.iva.general).toBe(16);
+  });
+
+  it('subir impuestos frena el consumo (y la economía); y la economía sumergida crece con la presión', () => {
+    const sube = delJugador('ESP');
+    const igual = delJugador('ESP');
+    mes(sube, '2010-02-01', [
+      {
+        tipo: 'impuesto',
+        impuesto: 'iva',
+        valor: { general: 30, reducido: 25, superreducido: 20 },
+      },
+    ]);
+    sube.avanzar(12);
+    igual.avanzar(12);
+    expect(totalIngresos(sube.presupuesto)).toBeGreaterThan(totalIngresos(igual.presupuesto));
+    expect(sube.economia.pib).toBeLessThan(igual.economia.pib * 0.995);
+    const sumergida = (p: PaisCompleto) =>
+      economiaSumergida(p.presupuesto.impuestos, p.economia.nivelRenta, undefined);
+    expect(sumergida(sube)).toBeGreaterThan(sumergida(igual) + 0.02);
+    expect(sumergida(delJugador('NGA'))).toBeGreaterThan(sumergida(igual));
+  });
+
+  it('la IA: con un déficit alto, un buen gobierno sube impuestos; uno malo los baja, sin mirar el déficit', () => {
+    const tras = (deficit: number, gestion: 'buena' | 'regular' | 'mala') => {
+      const { impuestos } = paisCompleto(paises, 'ESP').presupuesto;
+      impuestosDeLaIa(impuestos, deficit, gestion);
+      return impuestos.iva.general;
+    };
+    expect(tras(0.09, 'buena')).toBeGreaterThan(16);
+    expect(tras(0.09, 'regular')).toBe(16);
+    expect(tras(0.09, 'mala')).toBeLessThan(16);
+    expect(tras(-0.02, 'buena')).toBeLessThan(16);
+    expect(tras(0.02, 'buena')).toBe(16);
   });
 });
 

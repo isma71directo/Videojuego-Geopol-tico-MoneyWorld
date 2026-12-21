@@ -1380,7 +1380,10 @@
       "acuerdo": "Acuerdo con los acreedores: {propuesta}",
       "ayuda": "Ayuda: {fuente}",
       "pendientes": "Cambios pendientes",
-      "desde": "desde el {fecha}"
+      "desde": "desde el {fecha}",
+      "impuesto": "{impuesto}: {valor}",
+      "crearImpuesto": "Impuesto nuevo, {impuesto}: {valor}",
+      "quitarImpuesto": "Se quita: {impuesto}"
     },
     "ministerioPresupuesto": {
       "titulo": "Presupuesto del ministerio",
@@ -1501,6 +1504,28 @@
       "sinObjetivo": "Sin objetivo de déficit.",
       "retirada": "Se retiró la {fuente} el {fecha} por no cumplir el objetivo de déficit.",
       "sinOfertas": "Nadie ofrece ayuda ahora: con los mercados cerrados manda el rescate o el impago, y una ayuda que se retiró tarda dos años en volver."
+    },
+    "impuestos": {
+      "deA": "de {primero} a {ultimo}",
+      "nombres": {
+        "irpf": "IRPF",
+        "capital": "Rentas del capital",
+        "patrimonio": "Patrimonio y sucesiones",
+        "sociedades": "Sociedades",
+        "cotizaciones": "Cotizaciones sociales",
+        "iva": "IVA",
+        "carburantes": "Carburantes",
+        "electricidad": "Electricidad",
+        "tabaco": "Tabaco",
+        "alcohol": "Alcohol",
+        "azucaradas": "Bebidas azucaradas",
+        "lujo": "Lujo",
+        "carbono": "Tasa de carbono",
+        "residuos": "Residuos",
+        "aranceles": "Aranceles",
+        "turistica": "Tasa turística",
+        "financiera": "Tasa financiera"
+      }
     }
   },
   "hojaDeRuta": {
