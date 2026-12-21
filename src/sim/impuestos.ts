@@ -11,6 +11,7 @@
 import config from './config/impuestos.json';
 import type { NivelRenta } from './economia';
 import type { Ingreso } from './presupuesto';
+import type { Postura } from './decisiones-ia';
 
 export const IMPUESTOS = [
   'irpf',
@@ -409,25 +410,22 @@ function perdidaMedia(i: ImpuestosPais): number {
 export function economiaSumergida(
   i: ImpuestosPais,
   nivel: NivelRenta,
-  gestion: number | undefined,
+  /** El servicio de Economía y Hacienda (de 0 a 100): con más inspección, menos. */
+  servicio: number,
 ): number {
   const s = config.sumergida;
   const total =
     s[nivel] +
     s.porPresion * (perdidaMedia(i) - i.perdida2010) -
-    s.porGestion * ((gestion ?? 0.5) - 0.5);
+    s.porServicio * (servicio / 100 - 0.5);
   return Math.min(s.maximo, Math.max(s.minimo, total));
 }
 
-/** Lo que hace la IA con sus impuestos cada enero (Fase 21), según su déficit y su gestión. */
-export function impuestosDeLaIa(
-  i: ImpuestosPais,
-  deficit: number,
-  gestion: 'buena' | 'regular' | 'mala',
-): void {
+/** Lo que hace la IA con sus impuestos cada enero (Fase 21), según su déficit y su postura. */
+export function impuestosDeLaIa(i: ImpuestosPais, deficit: number, postura: Postura): void {
   const { ia } = config;
-  if (gestion === 'mala') multiplicarTipos(i, 1 - ia.populista);
-  else if (gestion === 'buena' && deficit >= ia.deficitSubir) {
+  if (postura === 'derroche') multiplicarTipos(i, 1 - ia.populista);
+  else if (postura === 'prudente' && deficit >= ia.deficitSubir) {
     multiplicarTipos(i, 1 + ia.subida, ia.topePico);
-  } else if (gestion === 'buena' && deficit < 0) multiplicarTipos(i, 1 - ia.bajada);
+  } else if (postura === 'prudente' && deficit < 0) multiplicarTipos(i, 1 - ia.bajada);
 }

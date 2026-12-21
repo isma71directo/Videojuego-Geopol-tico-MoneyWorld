@@ -38,7 +38,6 @@
  * alta resta inversión y confianza de las empresas; la deflación frena el consumo.
  */
 import config from './config/economia.json';
-import configGestion from './config/gestion.json';
 import type { Sistema } from './motor';
 import type { TipoAlerta } from './alertas';
 import type { Partida } from './partida';
@@ -118,8 +117,6 @@ export interface EconomiaPais {
   desequilibrio: DesequilibrioEconomia;
   /** Cuánto se aparta el PIB del camino de su producción por la demanda (tanto por uno). */
   brechaDemanda: number;
-  /** Cómo gestiona su gobierno, de 0 a 1 (ajuste f20-a4); sin ella, en el país del jugador. */
-  gestion?: number;
   /** PIB potencial: lo que producirían su capital, su trabajo y su productividad. */
   pibPotencial: number;
   sectores: Record<Sector, SectorEconomia>;
@@ -391,24 +388,10 @@ export function durezaDe(dificultad: string | undefined): number {
 
 /** Crecimiento anual de la productividad de un sector de un país. */
 function crecimientoProductividad(
-  economia: Pick<EconomiaPais, 'crecimientoProductividad' | 'gestion'>,
+  economia: Pick<EconomiaPais, 'crecimientoProductividad'>,
   sector: Sector,
 ): number {
-  return (
-    economia.crecimientoProductividad +
-    config.productividadSector[sector] +
-    efectoDeLaGestion(economia.gestion)
-  );
-}
-
-/**
- * Lo que suma o resta al año a la productividad la gestión del gobierno (ajuste f20-a4): una mala
- * la desgasta mucho más deprisa de lo que una buena la empuja. Sin gestión (el jugador), nada.
- */
-export function efectoDeLaGestion(gestion: number | undefined): number {
-  if (gestion === undefined) return 0;
-  const diferencia = gestion - configGestion.centro;
-  return diferencia * (diferencia < 0 ? configGestion.desgaste : configGestion.empuje);
+  return economia.crecimientoProductividad + config.productividadSector[sector];
 }
 
 /** Inversión que acumula capital, en tanto por uno del PIB. */

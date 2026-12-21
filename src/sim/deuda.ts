@@ -12,6 +12,7 @@
 import type { AyudaDeuda, NegociacionDeuda } from './acreedores';
 import config from './config/deuda.json';
 import { durezaDe, pibNominal, type EconomiaPais } from './economia';
+import { anotarDecision } from './decisiones-ia';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
 import {
@@ -380,6 +381,7 @@ export const sistemaMercado: Sistema = (pasos, partida) => {
       0,
     );
     const ratingAntes = mercado.rating;
+    const programaAntes = mercado.programa?.tipo;
     avanzarMercado(id, mercado, economia, presupuesto, contagio, dureza);
     const esJugador = id === partida.jugador.paisId;
     const decision = esJugador ? partida.decisiones?.[CLAVE_CRISIS] : undefined;
@@ -390,6 +392,13 @@ export const sistemaMercado: Sistema = (pasos, partida) => {
       decision: SALIDAS_CRISIS.find((salida) => salida === decision),
       dureza,
     });
+    // El rescate o el impago quedan en el historial del país (Fase 23).
+    const programa = mercado.programa?.tipo;
+    if (programa !== programaAntes && (programa === 'fmi' || programa === 'impago')) {
+      anotarDecision(partida, id, programa === 'fmi' ? 'rescate' : 'impago', {
+        fecha: partida.fecha,
+      });
+    }
     // Al jugador se le pregunta qué hacer (la partida se para), una hora después.
     if (aviso) {
       const { fecha, hora } = momentoDe(horaAbsoluta(partida) + 1);

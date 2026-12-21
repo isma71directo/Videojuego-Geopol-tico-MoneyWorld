@@ -10,9 +10,8 @@ import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
 import { presupuestoInicial, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
 import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
-import { crearAzar } from './azar';
 import { estrenarServicios } from './servicios';
-import { estrenarGobierno, type GobiernoIa } from './gestion';
+import type { LeyEnMarcha, Postura } from './decisiones-ia';
 import type { PresupuestoDecidido } from './hacienda';
 import type { Suceso } from './sucesos';
 import { avanzarHoras, HUSO_UTC, type Huso, type Paso } from './reloj';
@@ -37,7 +36,7 @@ import {
  *  - 9: v0.21.x: la deuda por emisiones y el Tesoro (Fase 20).
  *  - 10: v0.22.0 en adelante: los impuestos de cada país (Fase 21).
  */
-export const FORMATO_PARTIDA = 11;
+export const FORMATO_PARTIDA = 12;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
@@ -103,8 +102,10 @@ export interface EstadoPais extends ValoresIniciales {
   presupuesto: PresupuestoPais | null;
   /** El mercado de su deuda: prima de riesgo y rating (Fase 18); null sin presupuesto. */
   mercado: MercadoDeuda | null;
-  /** El gobierno de la IA y cómo gestiona (ajuste f20-a4); el del jugador es el jugador. */
-  gobierno?: GobiernoIa;
+  /** Las leyes de la IA que aún no se sabe cómo han salido (Fase 23). */
+  leyes?: LeyEnMarcha[];
+  /** Cómo hizo la IA su último presupuesto. */
+  postura?: Postura;
   /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
   historial?: Acontecimiento[];
   enCurso?: EnCurso[];
@@ -185,12 +186,7 @@ export function crearPartida(
   const estados = Object.fromEntries(
     paisesJugables(paises).map((id) => [id, estadoInicial(id, paises[id]!, gobiernos[id])]),
   );
-  // Cada país de la IA empieza con su gobierno, distinto en cada partida (ajuste f20-a4).
-  const azar = crearAzar(opciones.semilla);
-  for (const [id, estado] of Object.entries(estados)) {
-    if (id !== opciones.paisId) estrenarGobierno(id, estado, FECHA_INICIO, azar);
-    estrenarServicios(id, estado);
-  }
+  for (const [id, estado] of Object.entries(estados)) estrenarServicios(id, estado);
   return {
     formato: FORMATO_PARTIDA,
     id: idDePartida(opciones.semilla),

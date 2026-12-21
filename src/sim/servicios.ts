@@ -11,7 +11,7 @@
  */
 import { crearAzar } from './azar';
 import config from './config/servicios.json';
-import { calidadDelGobierno } from './gestion';
+import { institucionesDe2010 } from './instituciones';
 import type { EconomiaPais } from './economia';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
@@ -111,8 +111,10 @@ export function calidadObjetivo(
     config.exigencia,
   );
   const ahora = esfuerzoDe(presupuesto, economia, ministerio, servicios.sueldo) / exigencia;
-  const falta = 100 - servicios.base[ministerio];
-  return acotar(100 - falta * Math.pow(antes / Math.max(ahora, antes * 0.05), config.respuesta));
+  const base = servicios.base[ministerio];
+  const parte = Math.pow(ahora / antes, config.respuesta);
+  // Con menos, se queda en una parte de lo que era; con más, se acerca a 100 (cada vez cuesta más).
+  return acotar(parte < 1 ? base * parte : 100 - (100 - base) / parte);
 }
 
 /** Un mes: cada servicio se acerca a la calidad que da su gasto. */
@@ -136,7 +138,7 @@ export function estrenarServicios(id: string, estado: EstadoPais): void {
   if (!presupuesto || !economia) return;
   presupuesto.servicios = serviciosIniciales(
     id,
-    calidadDelGobierno(id, mercado),
+    institucionesDe2010(id, mercado),
     presupuesto,
     economia,
   );

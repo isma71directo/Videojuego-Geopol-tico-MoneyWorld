@@ -694,18 +694,18 @@
   "mesesCrear": 6,
   "mesesEstreno": 12,
   "parteEstreno": 0.4,
-  "$comentarioSumergida": "Economía sumergida (en tanto por uno del PIB): la de cada nivel de renta, más «porPresion» × lo que se pierde de media en los impuestos del trabajo y el consumo por encima de lo que se perdía en 2010, y menos o más «porGestion» × lo que la gestión de su gobierno se aparta de 0,5.",
+  "$comentarioSumergida": "Economía sumergida (en tanto por uno del PIB): la de cada nivel de renta, más «porPresion» × lo que se pierde de media en los impuestos del trabajo y el consumo por encima de lo que se perdía en 2010, y menos o más «porServicio» × lo que el servicio de Economía y Hacienda se aparta de 50.",
   "sumergida": {
     "alto": 0.13,
     "medio-alto": 0.27,
     "medio-bajo": 0.35,
     "bajo": 0.4,
     "porPresion": 0.6,
-    "porGestion": 0.1,
+    "porServicio": 0.1,
     "minimo": 0.04,
     "maximo": 0.65
   },
-  "$comentarioIa": "La IA (Fase 21), cada enero y fuera de una crisis: con un déficit de «deficitSubir» del PIB o más, un gobierno que gestiona bien sube todos sus impuestos «subida» (sin pasar de «topePico» de su pico); con superávit los baja «bajada»; uno que gestiona mal los baja «populista» cada año, tenga el déficit que tenga.",
+  "$comentarioIa": "La IA (Fase 21), cada enero y fuera de una crisis: con un déficit de «deficitSubir» del PIB o más, un gobierno prudente sube todos sus impuestos «subida» (sin pasar de «topePico» de su pico); con superávit los baja «bajada»; uno electoralista los baja «populista», tenga el déficit que tenga.",
   "ia": {
     "deficitSubir": 0.05,
     "subida": 0.02,

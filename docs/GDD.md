@@ -430,15 +430,14 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - con uno del 3 % al 5 %, lo sube con la inflación;
   - con menos (con margen), lo sube con la economía: inflación y crecimiento potencial, para que mantenga su peso;
   - con superávit, con la economía y un 2 % más.
-- **No todos los gobiernos de la IA gestionan igual (ajuste f20-a4; decisión del jugador, 22/12/2026: no todos los países tienen que mejorar, y algunos no deberían salvo que intervenga otro país, el jugador o un suceso).** Parámetros en `src/sim/config/gestion.json`:
-  - **Gestión**, de 0 a 1: la calidad de las instituciones de 2010 (riqueza, estabilidad y retoques a mano) más el azar de la partida. Cambia con cada gobierno, cada 2 años y medio a 5 (provisional hasta las elecciones).
-  - **Buena** (0,55 o más): sigue las reglas de arriba y la productividad avanza algo más.
-  - **Regular:** deja pasar los déficits; el gasto sube con los precios.
-  - **Mala** (menos de 0,35): gasta cada año un 2 % más de lo que crece la economía, tenga el déficit que tenga, y la productividad se desgasta hasta un 6 % al año. No cumple los objetivos de una ayuda.
-  - **La intervención de otros:** mientras dura un rescate del FMI o una ayuda con condiciones, el país gestiona 0,25 mejor (hasta 0,6). Al acabar, vuelve a depender de su gobierno. La ayuda directa del jugador a otro país llega con las relaciones internacionales; los sucesos, con la Fase 30.
-  - El país del jugador no tiene gestión: la pone el jugador.
-  - En diez años, un 20 % de los países empobrece, un 12 % se queda igual y el resto mejora, y cambia de una partida a otra. Antes mejoraban casi todos y todas las partidas salían iguales.
-  - Se ve en la ficha de cada país, en Economía: «Gestión del gobierno».
+- **Los gobiernos de la IA deciden, y no siempre aciertan (v0.24.0; decisión del jugador, 22/12/2026: que a un país le vaya mal por lo que decide y lo que le pasa, no porque el juego lo diga).** Sustituye a la «gestión» fija de la v0.21.2. Parámetros en `src/sim/config/decisiones-ia.json`.
+  - **Leyes:** 22 tipos, cada uno de su ministerio, algo más de una al año por país. Cuestan dinero, gustan más o menos y a los 4–12 meses se ve cómo han salido: **bien** (el país produce más, el servicio mejora), **a medias** o **mal** (produce menos, el servicio empeora). Algunas acaban en huelga.
+  - **De qué depende:** del servicio de su ministerio (que sube y baja con lo que se gasta), de lo arriesgada que sea (fijar precios o nacionalizar suele salir peor) y de la suerte. Con malos servicios acierta 1 de cada 5 y falla la mitad; con buenos, al revés. Nadie está condenado ni a salvo.
+  - **Presupuesto de cada enero:** prudente (las reglas de arriba), laxo (deja pasar el déficit) o electoralista (gasta un 2 % más de lo que crece y baja impuestos). Con peor servicio de Economía, más años de los malos.
+  - **La intervención de otros:** mientras dura un rescate del FMI o una ayuda con condiciones, el país se equivoca menos y su presupuesto es prudente.
+  - Las instituciones de 2010 (riqueza, estabilidad y retoques a mano) solo dan los servicios del primer día.
+  - En diez años, un 12 % de los países empobrece, un 8 % se queda igual y el resto mejora, y cuáles son cambia de una partida a otra.
+  - En el país del jugador decide el jugador.
 - **Sin intervención (2010–2018):**
   - con los presupuestos de la IA, si todos gobernaran bien (v0.21.1), los déficits de 2018 son creíbles: España 6 %, Irlanda 6 %, Portugal 6 %, EE. UU. 4 %, Reino Unido 3,5 %, Francia 3,5 %, Italia 2,5 % y Alemania con superávit;
   - Grecia deja de pagar en 2012 y Portugal pide el fondo de rescate del euro en 2015. Irlanda y España ya no caen: en la v0.20 lo hacían porque su déficit crecía sin freno.

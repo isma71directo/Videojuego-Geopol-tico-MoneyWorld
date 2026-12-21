@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
-import { calidadDelGobierno } from '../src/sim/gestion';
+import { institucionesDe2010 } from '../src/sim/instituciones';
 import { crearPartida } from '../src/sim/partida';
 import { MINISTERIOS, PARTIDAS, type Ministerio } from '../src/sim/presupuesto';
 import {
@@ -26,7 +26,7 @@ function conServicios(id: string) {
   const { presupuesto, economia } = pais;
   presupuesto.servicios = serviciosIniciales(
     id,
-    calidadDelGobierno(id, pais.mercado),
+    institucionesDe2010(id, pais.mercado),
     presupuesto,
     economia,
   );

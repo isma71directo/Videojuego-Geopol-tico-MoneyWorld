@@ -210,22 +210,22 @@ describe('cambiar, crear y quitar impuestos (tarea f21-t2)', () => {
     expect(totalIngresos(sube.presupuesto)).toBeGreaterThan(totalIngresos(igual.presupuesto));
     expect(sube.economia.pib).toBeLessThan(igual.economia.pib * 0.995);
     const sumergida = (p: PaisCompleto) =>
-      economiaSumergida(p.presupuesto.impuestos, p.economia.nivelRenta, undefined);
+      economiaSumergida(p.presupuesto.impuestos, p.economia.nivelRenta, 50);
     expect(sumergida(sube)).toBeGreaterThan(sumergida(igual) + 0.02);
     expect(sumergida(delJugador('NGA'))).toBeGreaterThan(sumergida(igual));
   });
 
   it('la IA: con un déficit alto, un buen gobierno sube impuestos; uno malo los baja, sin mirar el déficit', () => {
-    const tras = (deficit: number, gestion: 'buena' | 'regular' | 'mala') => {
+    const tras = (deficit: number, postura: 'prudente' | 'laxo' | 'derroche') => {
       const { impuestos } = paisCompleto(paises, 'ESP').presupuesto;
-      impuestosDeLaIa(impuestos, deficit, gestion);
+      impuestosDeLaIa(impuestos, deficit, postura);
       return impuestos.iva.general;
     };
-    expect(tras(0.09, 'buena')).toBeGreaterThan(16);
-    expect(tras(0.09, 'regular')).toBe(16);
-    expect(tras(0.09, 'mala')).toBeLessThan(16);
-    expect(tras(-0.02, 'buena')).toBeLessThan(16);
-    expect(tras(0.02, 'buena')).toBe(16);
+    expect(tras(0.09, 'prudente')).toBeGreaterThan(16);
+    expect(tras(0.09, 'laxo')).toBe(16);
+    expect(tras(0.09, 'derroche')).toBeLessThan(16);
+    expect(tras(-0.02, 'prudente')).toBeLessThan(16);
+    expect(tras(0.02, 'prudente')).toBe(16);
   });
 });
 

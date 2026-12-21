@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.23.0",
-  "actualizado": "2026-12-21T23:37:48Z",
+  "actualizado": "2026-12-21T23:44:33Z",
   "faseActiva": "fase-23",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f23-t1 hecha: catástrofes, accidentes, crisis, protestas y buenas noticias en todos los países, según su geografía y sus servicios.",
-    "siguientePaso": "f23-t2: decisiones y leyes de la IA; quitar la gestión fija.",
+    "resumen": "f23-t2 hecha: la IA aprueba leyes que salen bien, a medias o mal, y cada enero decide su presupuesto; ya no hay gestión fija.",
+    "siguientePaso": "f23-t3: responder a una catástrofe y ayudar a otros países.",
     "pendienteDelJugador": ["Probar la v0.23.0 (PR #44)"]
   },
   "etapas": [
@@ -1367,20 +1367,20 @@
           "titulo": "Sucesos en el motor: catástrofes según la geografía, crisis, protestas y accidentes; daños en la población, las infraestructuras y la economía según los servicios de cada país",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/df05eae"
         },
         {
           "id": "f23-t2",
           "titulo": "Decisiones y leyes de la IA que pueden salir bien o mal; adiós a la gestión fija de cada gobierno",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f23-t3",
           "titulo": "Responder a una catástrofe (gastar más, pedir ayuda) y ayudar a otros países con dinero o efectivos; la IA hace lo mismo",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

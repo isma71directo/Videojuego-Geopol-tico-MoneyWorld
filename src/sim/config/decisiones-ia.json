@@ -1,0 +1,214 @@
+{
+  "$comentario": "Lo que deciden los gobiernos de la IA (tarea f23-t2). Aprueban «leyesAlAnio» leyes al año (como mucho «enMarcha» a la vez) y a los «mesesResultado» meses se ve cómo ha salido cada una. Nota = «base» + «porServicio» × el servicio de su ministerio (de 0 a 1) + «riesgo» de la ley + «azar» (desviación típica) + «tutela» si lo vigila el FMI o quien le ayuda. Con «bien» o más sale bien; por debajo de «mal», mal.",
+  "leyesAlAnio": 1.2,
+  "enMarcha": 3,
+  "mesesResultado": [4, 12],
+  "nota": {
+    "base": 0.18,
+    "porServicio": 0.55,
+    "azar": 0.24,
+    "tutela": 0.12,
+    "bien": 0.55,
+    "mal": 0.35
+  },
+  "$comentarioEfectos": "Lo que cambia la productividad en total (tanto por uno) a lo largo de «meses» meses, la popularidad al saberse y el servicio de su ministerio (puntos).",
+  "resultados": {
+    "bien": {
+      "productividad": 0.009,
+      "meses": 36,
+      "popularidad": 2,
+      "servicio": 4
+    },
+    "regular": {
+      "productividad": 0.001,
+      "meses": 24,
+      "popularidad": 0,
+      "servicio": 0
+    },
+    "mal": {
+      "productividad": -0.028,
+      "meses": 24,
+      "popularidad": -3,
+      "servicio": -4
+    }
+  },
+  "$comentarioLeyes": "«peso»: cuánto se elige; con «cuando», más si hay paro, inflación o malos servicios. «coste»: tanto por uno del PIB (negativo: ingresa). «protesta»: probabilidad de que acabe en huelga.",
+  "leyes": {
+    "reformaEducativa": {
+      "ministerio": "educacion",
+      "peso": 1.2,
+      "riesgo": 0,
+      "coste": 0.001,
+      "popularidad": 0.5
+    },
+    "reformaSanitaria": {
+      "ministerio": "sanidad",
+      "peso": 1.2,
+      "riesgo": 0,
+      "coste": 0.0015,
+      "popularidad": 0.5
+    },
+    "reformaLaboral": {
+      "ministerio": "trabajo",
+      "peso": 1,
+      "riesgo": 0,
+      "coste": 0,
+      "popularidad": -1.5,
+      "cuando": "paro",
+      "protesta": 0.4
+    },
+    "planInfraestructuras": {
+      "ministerio": "transportes",
+      "peso": 1.4,
+      "riesgo": 0,
+      "coste": 0.003,
+      "popularidad": 1
+    },
+    "leyAnticorrupcion": {
+      "ministerio": "justicia",
+      "peso": 1,
+      "riesgo": -0.05,
+      "coste": 0.0002,
+      "popularidad": 1.5
+    },
+    "privatizaciones": {
+      "ministerio": "economia",
+      "peso": 0.8,
+      "riesgo": -0.05,
+      "coste": -0.002,
+      "popularidad": -1.5,
+      "protesta": 0.3
+    },
+    "nacionalizaciones": {
+      "ministerio": "industria",
+      "peso": 0.3,
+      "riesgo": -0.25,
+      "coste": 0.002,
+      "popularidad": 1.5,
+      "cuando": "malServicio"
+    },
+    "controlPrecios": {
+      "ministerio": "economia",
+      "peso": 0.3,
+      "riesgo": -0.3,
+      "coste": 0,
+      "popularidad": 1.5,
+      "cuando": "inflacion"
+    },
+    "ayudasIndustria": {
+      "ministerio": "industria",
+      "peso": 1,
+      "riesgo": -0.05,
+      "coste": 0.0015,
+      "popularidad": 0.5
+    },
+    "planVivienda": {
+      "ministerio": "vivienda",
+      "peso": 1,
+      "riesgo": 0,
+      "coste": 0.001,
+      "popularidad": 1
+    },
+    "reformaAgraria": {
+      "ministerio": "agricultura",
+      "peso": 1,
+      "riesgo": -0.05,
+      "coste": 0.001,
+      "popularidad": 0.5
+    },
+    "planEnergetico": {
+      "ministerio": "energia",
+      "peso": 1,
+      "riesgo": 0,
+      "coste": 0.002,
+      "popularidad": 0.5
+    },
+    "planCiencia": {
+      "ministerio": "ciencia",
+      "peso": 0.7,
+      "riesgo": 0.05,
+      "coste": 0.001,
+      "popularidad": 0.5
+    },
+    "planDigital": {
+      "ministerio": "telecomunicaciones",
+      "peso": 0.7,
+      "riesgo": 0.05,
+      "coste": 0.0005,
+      "popularidad": 0.5
+    },
+    "obrasFaraonicas": {
+      "ministerio": "presidencia",
+      "peso": 0.35,
+      "riesgo": -0.3,
+      "coste": 0.005,
+      "popularidad": 1,
+      "cuando": "malServicio"
+    },
+    "acuerdoComercial": {
+      "ministerio": "exteriores",
+      "peso": 1,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": 0.5
+    },
+    "planTurismo": {
+      "ministerio": "cultura",
+      "peso": 0.7,
+      "riesgo": 0.05,
+      "coste": 0.0005,
+      "popularidad": 0.5
+    },
+    "menosTramites": {
+      "ministerio": "territorial",
+      "peso": 1,
+      "riesgo": 0.05,
+      "coste": 0.0002,
+      "popularidad": 0.5
+    },
+    "leyAmbiental": {
+      "ministerio": "medioambiente",
+      "peso": 0.7,
+      "riesgo": 0,
+      "coste": 0.0005,
+      "popularidad": 0.5
+    },
+    "reformaPolicial": {
+      "ministerio": "interior",
+      "peso": 0.8,
+      "riesgo": 0,
+      "coste": 0.001,
+      "popularidad": 0.5
+    },
+    "leyIgualdad": {
+      "ministerio": "igualdad",
+      "peso": 0.6,
+      "riesgo": 0.1,
+      "coste": 0.0003,
+      "popularidad": 1
+    },
+    "compraArmas": {
+      "ministerio": "defensa",
+      "peso": 0.6,
+      "riesgo": -0.15,
+      "coste": 0.002,
+      "popularidad": 0
+    }
+  },
+  "$comentarioCuando": "Con «paro» o «inflacion» por encima de lo normal, esas leyes se eligen «porParo» o «porInflacion» veces más por cada diez puntos; las de «malServicio», más cuanto peor es el servicio.",
+  "porParo": 1.5,
+  "porInflacion": 6,
+  "malServicio": 28,
+  "$comentarioPresupuesto": "Cada enero, cómo hace el presupuesto (hacienda.ts): «derroche» (gasta «extra» más de lo que crece y baja los impuestos), «laxo» (deja pasar el déficit) o prudente. La probabilidad de derroche y de laxo, con un servicio de Economía de 0 y lo que baja por cada punto.",
+  "presupuesto": {
+    "derroche": 0.72,
+    "derrocheBaja": 0.0092,
+    "laxo": 0.62,
+    "laxoBaja": 0.0052,
+    "extra": 0.02,
+    "popularidad": {
+      "austeridad": -3,
+      "electoralista": 2
+    }
+  }
+}

@@ -16,7 +16,7 @@
  * enero; una extraordinaria, el mes siguiente; los puestos nuevos, cuando acaba la oposición (y
  * sacan gente del paro); los despidos, el mes siguiente (vuelven al paro, con indemnización).
  */
-import configGestion from './config/gestion.json';
+import configIa from './config/decisiones-ia.json';
 import config from './config/presupuesto.json';
 import {
   aplicarAcuerdo,
@@ -28,7 +28,7 @@ import {
 } from './acreedores';
 import { ALERTAS_GRAVES } from './alertas';
 import { empezarSalida, UMBRAL_CIERRE, type MercadoDeuda } from './deuda';
-import { nivelGestion } from './gestion';
+import { anotarDecision, type Postura, type TipoDecision } from './decisiones-ia';
 import {
   cambiarImpuesto,
   crearImpuesto,
@@ -118,11 +118,15 @@ export function aprobarPresupuesto(
  * - con un déficit moderado, lo sube con la inflación;
  * - con margen, lo sube con la economía (inflación y crecimiento: mantiene su peso);
  * - con superávit, con la economía y algo más.
+ *
+ * Todo eso, si es prudente; uno electoralista gasta más de lo que crece y uno laxo deja pasar el
+ * déficit (la postura de cada año, en src/sim/decisiones-ia.ts).
  */
 export function presupuestoDeLaIa(
   presupuesto: PresupuestoPais,
   economia: EconomiaPais,
   mercado: MercadoDeuda | null,
+  postura: Postura = 'prudente',
 ): PresupuestoDecidido {
   const pib = pibNominal(economia);
   const deficit = pib > 0 ? -saldo(presupuesto) / pib : 0;
@@ -132,18 +136,16 @@ export function presupuestoDeLaIa(
   let revalorizacion: number | null = null;
   // (Con una ayuda que pide bajar el déficit, la IA recorta hasta cumplirlo: tarea f20-t3.)
   const objetivo = ayudaActiva(mercado?.ayuda) ? mercado!.ayuda!.objetivoDeficit : null;
-  // No todos los gobiernos gestionan igual (ajuste f20-a4).
-  const gestion = economia.gestion === undefined ? 'buena' : nivelGestion(economia.gestion);
   if (
     (mercado && mercado.prima >= h.ia.cercaDelCierre * UMBRAL_CIERRE) ||
     (objetivo !== null && deficit > objetivo)
   ) {
     factor = 1 - h.ia.recorte;
     revalorizacion = 0;
-  } else if (gestion === 'mala') {
+  } else if (postura === 'derroche') {
     // Derrocha: gasta más de lo que crece la economía, tenga el déficit que tenga.
-    factor = conLaEconomia + configGestion.derroche;
-  } else if (gestion === 'regular' && deficit >= h.ia.deficitMargen) {
+    factor = conLaEconomia + configIa.presupuesto.extra;
+  } else if (postura === 'laxo' && deficit >= h.ia.deficitMargen) {
     // Lo deja pasar: el gasto sube con los precios y ya se verá.
     factor = 1 + inflacion;
   } else if (deficit >= h.ia.deficitMuyAlto) {
@@ -325,6 +327,8 @@ export interface AvisoTesoro {
   tesoreriaBaja: boolean;
   /** Se ha retirado la ayuda por no cumplir el objetivo de déficit (tarea f20-t3). */
   ayudaRetirada: boolean;
+  /** Si la IA ha aprobado un presupuesto de recortes o electoralista. */
+  decision?: TipoDecision | null;
 }
 
 /**
@@ -348,6 +352,8 @@ export function haciendaDelMes(
     estado?: { tesoreria: number };
     /** Lo que le ofrecen hoy para pedir ayuda (tarea f20-t3; si la ha pedido). */
     ofertas?: readonly OfertaAyuda[];
+    /** Cómo hace la IA el presupuesto este año (Fase 23). */
+    postura?: Postura;
   },
 ): AvisoTesoro {
   const aviso: AvisoTesoro = { impago: false, tesoreriaBaja: false, ayudaRetirada: false };
@@ -378,7 +384,15 @@ export function haciendaDelMes(
   }
   // Enero: el presupuesto del año.
   if (fecha.slice(5, 7) === '01') {
-    presupuestoDeEnero(presupuesto, economia, mercado, opciones.esJugador, ahora, anio);
+    aviso.decision = presupuestoDeEnero(
+      presupuesto,
+      economia,
+      mercado,
+      opciones.esJugador,
+      opciones.postura ?? 'prudente',
+      ahora,
+      anio,
+    );
   }
   const estado = opciones.estado;
   // Llega el tramo de la ayuda (y, en enero, con el presupuesto del año ya aprobado, se mira si
@@ -408,10 +422,12 @@ function presupuestoDeEnero(
   economia: EconomiaPais,
   mercado: MercadoDeuda | null,
   esJugador: boolean,
+  postura: Postura,
   ahora: readonly CambioProgramado[],
   anio: number,
-): void {
+): TipoDecision | null {
   const enCrisis = Boolean(mercado?.programa);
+  let decision: TipoDecision | null = null;
   // Las subidas anuales que valen hoy son el presupuesto del año.
   const anual = ahora.some(
     ({ cambio }) =>
@@ -419,18 +435,19 @@ function presupuestoDeEnero(
   );
   if (!esJugador && !enCrisis) {
     const pib = pibNominal(economia);
-    impuestosDeLaIa(
-      presupuesto.impuestos,
-      pib > 0 ? -saldo(presupuesto) / pib : 0,
-      economia.gestion === undefined ? 'buena' : nivelGestion(economia.gestion),
-    );
-    aprobarPresupuesto(presupuesto, presupuestoDeLaIa(presupuesto, economia, mercado), anio);
+    impuestosDeLaIa(presupuesto.impuestos, pib > 0 ? -saldo(presupuesto) / pib : 0, postura);
+    const nuevo = presupuestoDeLaIa(presupuesto, economia, mercado, postura);
+    const gasto = nuevo.ministerios.sanidad.personal / presupuesto.ministerios.sanidad.personal;
+    if (gasto <= 1) decision = 'austeridad';
+    else if (postura === 'derroche') decision = 'electoralista';
+    aprobarPresupuesto(presupuesto, nuevo, anio);
   } else if (anual) {
     presupuesto.aprobado = { anio, prorrogado: false };
   } else if (presupuesto.aprobado.anio < anio) {
     presupuesto.aprobado.prorrogado = true;
   }
   if (!enCrisis) revalorizarPensiones(presupuesto, economia);
+  return decision;
 }
 
 /** ¿Pide ayuda este mes? (Un cambio «ayuda» que vale hoy, ya pendiente o recién ordenado.) */
@@ -473,11 +490,21 @@ export const sistemaHacienda: Sistema = (pasos, partida) => {
         decidido: esJugador ? decidido : undefined,
         cambios: esJugador ? cambios : undefined,
         estado,
+        postura: estado.postura,
         // (Solo si pide ayuda este mes: lo que le ofrecen hoy.)
         ofertas: pideAyuda(presupuesto, esJugador ? cambios : undefined, paso.fecha)
           ? ofertasDeAyuda(id, partida.paises, paso.fecha)
           : undefined,
       });
+      if (aviso.decision) {
+        anotarDecision(partida, id, aviso.decision, {
+          fecha: paso.fecha,
+          popularidad:
+            configIa.presupuesto.popularidad[
+              aviso.decision as keyof typeof configIa.presupuesto.popularidad
+            ],
+        });
+      }
       // Al jugador se le avisa (tareas f20-t1 y f20-t3): sin tesorería (grave), con poca o si le
       // retiran la ayuda.
       if (!esJugador || !(aviso.impago || aviso.tesoreriaBaja || aviso.ayudaRetirada)) continue;

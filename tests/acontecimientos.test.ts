@@ -148,6 +148,18 @@ describe('el daño (tarea f23-t1)', () => {
     expect(espana.popularidad).toBeCloseTo(popularidad, 6);
   });
 
+  it('varios a la vez no se pisan: cada enfado se va olvidando', () => {
+    const partida = nueva();
+    const espana = partida.paises.ESP!;
+    const { popularidad } = espana;
+    for (const tipo of ['huelga', 'corrupcion', 'apagon'] as const) {
+      ocurrir(partida, previsto({ tipo, intensidad: 2 }));
+    }
+    expect(espana.popularidad).toBeLessThan(popularidad - 3);
+    for (let mes = 0; mes < 24; mes++) avanzarEnCurso(espana);
+    expect(espana.popularidad).toBeCloseTo(popularidad, 6);
+  });
+
   it('una buena noticia ayuda: más capital y popularidad, sin coste', () => {
     const partida = nueva();
     const espana = partida.paises.ESP!;

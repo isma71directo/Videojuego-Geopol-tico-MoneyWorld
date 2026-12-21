@@ -1285,14 +1285,7 @@
       "nota": "PIB real en dólares de 2010.",
       "graficoPreciosTitulo": "Paro e inflación desde enero de 2010 (%)",
       "sinDatos": "Sin datos para su economía.",
-      "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 26.",
-      "gestion": "Gestión del gobierno",
-      "gestionNiveles": {
-        "buena": "Buena",
-        "regular": "Regular",
-        "mala": "Mala"
-      },
-      "gestionAyuda": "Cómo gobierna: con una buena gestión, el país corrige sus cuentas y avanza; con una mala, gasta de más y se desgasta. Cambia con cada gobierno, y mejora algo mientras lo tutelan el FMI o el fondo de rescate del euro."
+      "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 26."
     },
     "decisiones": {
       "crisisDeuda": {
@@ -1832,6 +1825,136 @@
           "nombre": "Avance científico",
           "titular": "Un equipo de {lugar} logra un avance científico",
           "texto": "Las empresas ya trabajan para llevarlo al mercado."
+        },
+        "reformaEducativa": {
+          "nombre": "Reforma educativa",
+          "titular": "{pais} reforma la educación",
+          "texto": "Cambia los planes de estudio y contrata profesores."
+        },
+        "reformaSanitaria": {
+          "nombre": "Reforma sanitaria",
+          "titular": "{pais} reforma la sanidad",
+          "texto": "Reorganiza los hospitales y los centros de salud."
+        },
+        "reformaLaboral": {
+          "nombre": "Reforma laboral",
+          "titular": "{pais} cambia las leyes del trabajo",
+          "texto": "Abarata contratar y despedir."
+        },
+        "planInfraestructuras": {
+          "nombre": "Plan de infraestructuras",
+          "titular": "{pais} lanza un gran plan de infraestructuras",
+          "texto": "Carreteras, puertos y ferrocarriles nuevos."
+        },
+        "leyAnticorrupcion": {
+          "nombre": "Ley contra la corrupción",
+          "titular": "{pais} aprueba una ley contra la corrupción",
+          "texto": "Más controles en los contratos del Estado y penas más duras."
+        },
+        "privatizaciones": {
+          "nombre": "Privatizaciones",
+          "titular": "{pais} vende empresas públicas",
+          "texto": "El Estado ingresa dinero y deja la gestión a empresas privadas."
+        },
+        "nacionalizaciones": {
+          "nombre": "Nacionalizaciones",
+          "titular": "{pais} nacionaliza grandes empresas",
+          "texto": "El Estado se queda con empresas de sectores clave."
+        },
+        "controlPrecios": {
+          "nombre": "Control de precios",
+          "titular": "{pais} fija los precios de productos básicos",
+          "texto": "Pone un tope a lo que cuestan la comida y el combustible."
+        },
+        "ayudasIndustria": {
+          "nombre": "Ayudas a la industria",
+          "titular": "{pais} reparte ayudas a la industria",
+          "texto": "Subvenciona fábricas para que inviertan y contraten."
+        },
+        "planVivienda": {
+          "nombre": "Plan de vivienda",
+          "titular": "{pais} lanza un plan de vivienda pública",
+          "texto": "Construye pisos a precios asequibles."
+        },
+        "reformaAgraria": {
+          "nombre": "Reforma agraria",
+          "titular": "{pais} reforma el campo",
+          "texto": "Reparte tierras y cambia las ayudas a los agricultores."
+        },
+        "planEnergetico": {
+          "nombre": "Plan energético",
+          "titular": "{pais} aprueba un plan de energía",
+          "texto": "Construye centrales y refuerza la red eléctrica."
+        },
+        "planCiencia": {
+          "nombre": "Plan de ciencia",
+          "titular": "{pais} apuesta por la ciencia",
+          "texto": "Más dinero para universidades y laboratorios."
+        },
+        "planDigital": {
+          "nombre": "Plan digital",
+          "titular": "{pais} extiende internet por todo el país",
+          "texto": "Lleva redes rápidas a pueblos y ciudades."
+        },
+        "obrasFaraonicas": {
+          "nombre": "Obras faraónicas",
+          "titular": "{pais} empieza unas obras faraónicas",
+          "texto": "Palacios, estadios y aeropuertos que quizá nadie use."
+        },
+        "acuerdoComercial": {
+          "nombre": "Acuerdo comercial",
+          "titular": "{pais} firma un acuerdo comercial",
+          "texto": "Baja los aranceles con sus vecinos."
+        },
+        "planTurismo": {
+          "nombre": "Plan de turismo",
+          "titular": "{pais} lanza un plan de turismo",
+          "texto": "Promociona el país y rehabilita sus monumentos."
+        },
+        "menosTramites": {
+          "nombre": "Menos trámites",
+          "titular": "{pais} quita trámites a las empresas",
+          "texto": "Abrir un negocio debería costar días y no meses."
+        },
+        "leyAmbiental": {
+          "nombre": "Ley ambiental",
+          "titular": "{pais} aprueba una ley ambiental",
+          "texto": "Pone límites a la contaminación y protege los ríos."
+        },
+        "reformaPolicial": {
+          "nombre": "Reforma de la policía",
+          "titular": "{pais} reforma la policía",
+          "texto": "Más formación, más agentes y más controles."
+        },
+        "leyIgualdad": {
+          "nombre": "Ley de igualdad",
+          "titular": "{pais} aprueba una ley de igualdad",
+          "texto": "Persigue la discriminación en el trabajo y amplía las ayudas."
+        },
+        "compraArmas": {
+          "nombre": "Compra de armamento",
+          "titular": "{pais} compra armamento",
+          "texto": "Renueva aviones, barcos y carros de combate."
+        },
+        "austeridad": {
+          "nombre": "Presupuesto de recortes",
+          "titular": "{pais} aprueba un presupuesto de recortes",
+          "texto": "Baja el gasto para reducir el déficit. Los servicios lo notarán."
+        },
+        "electoralista": {
+          "nombre": "Presupuesto electoralista",
+          "titular": "{pais} aprueba un presupuesto electoralista",
+          "texto": "Gasta más de lo que crece y baja los impuestos sin saber cómo pagarlo."
+        },
+        "rescate": {
+          "nombre": "Rescate del FMI",
+          "titular": "{pais} pide un rescate al FMI",
+          "texto": "Recibe dinero a cambio de recortes y de subir los impuestos."
+        },
+        "impago": {
+          "nombre": "Impago de la deuda",
+          "titular": "{pais} deja de pagar su deuda",
+          "texto": "Los mercados le cierran la puerta y solo puede gastar lo que recauda."
         }
       },
       "clases": {
@@ -1839,7 +1962,8 @@
         "accidente": "Accidente",
         "crisis": "Crisis",
         "protesta": "Protesta",
-        "oportunidad": "Buena noticia"
+        "oportunidad": "Buena noticia",
+        "decision": "Decisión"
       },
       "intensidad": {
         "1": "leve",
@@ -1857,7 +1981,18 @@
         "pib": "PIB",
         "popularidad": "Popularidad"
       },
-      "puntos": "{puntos} puntos"
+      "puntos": "{puntos} puntos",
+      "resultados": {
+        "espera": "Se verá cómo sale en unos meses.",
+        "bien": "Ha salido bien: el país crece más y el servicio mejora.",
+        "regular": "Ha salido a medias: apenas se nota.",
+        "mal": "Ha salido mal: el país crece menos y el servicio empeora."
+      },
+      "titularResultado": {
+        "bien": "{ley}: sale bien en {pais}",
+        "regular": "{ley}: se queda a medias en {pais}",
+        "mal": "{ley}: sale mal en {pais}"
+      }
     }
   },
   "hojaDeRuta": {

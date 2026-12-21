@@ -496,7 +496,11 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       }),
     );
     const lista = listaDePendientes(pendientes);
-    const sumergida = economiaSumergida(impuestos, nivel, economia.gestion);
+    const sumergida = economiaSumergida(
+      impuestos,
+      nivel,
+      presupuesto.servicios?.calidad.economia ?? 50,
+    );
     elemento.replaceChildren(
       el(
         'dl',

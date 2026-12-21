@@ -13,6 +13,7 @@
  * Motor puro, sin interfaz; parámetros en src/sim/config/acontecimientos.json.
  */
 import type { Azar } from './azar';
+import type { ResultadoLey, TipoDecision } from './decisiones-ia';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
 import { cambiarConfianza, golpear, pibNominal, type EconomiaPais } from './economia';
@@ -57,9 +58,17 @@ export interface DefinicionTipo {
 
 export const DEFINICION = config.tipos as unknown as Record<TipoAcontecimiento, DefinicionTipo>;
 
+/** Algo que ha pasado o que ha decidido un gobierno (src/sim/decisiones-ia.ts). */
+export type TipoHecho = TipoAcontecimiento | TipoDecision;
+export type ClaseHecho = Clase | 'decision';
+
+export function claseDe(tipo: TipoHecho): ClaseHecho {
+  return DEFINICION[tipo as TipoAcontecimiento]?.clase ?? 'decision';
+}
+
 export interface Acontecimiento {
   id: string;
-  tipo: TipoAcontecimiento;
+  tipo: TipoHecho;
   pais: string;
   fecha: string;
   /** En qué parte del país (de 0 a 1; la pantalla lo lleva a una ciudad). */
@@ -74,6 +83,10 @@ export interface Acontecimiento {
   /** Lo que cambia el PIB (tanto por uno) y la popularidad (puntos) al momento. */
   pib: number;
   popularidad: number;
+  /** En una ley: cuándo se sabrá cómo ha salido; y, al saberse, cuándo se aprobó y cómo salió. */
+  resuelve?: string;
+  aprobada?: string;
+  resultado?: ResultadoLey;
 }
 
 /** Lo que falta por pasar este mes. */
@@ -122,7 +135,7 @@ export function tamanoDe(habitantes: number): number {
   return entre(Math.pow(habitantes / config.poblacionReferencia, exponente), minimo, maximo);
 }
 
-type PaisConDatos = EstadoPais & { economia: EconomiaPais; presupuesto: PresupuestoPais };
+export type PaisConDatos = EstadoPais & { economia: EconomiaPais; presupuesto: PresupuestoPais };
 export const conDatos = (estado: EstadoPais | undefined): estado is PaisConDatos =>
   Boolean(estado?.economia && estado.presupuesto);
 
@@ -233,6 +246,17 @@ export function impactoDe(
   };
 }
 
+/** Suma puntos a la popularidad de un país; se van olvidando en unos meses. */
+export function cambiarPopularidad(estado: EstadoPais, de: string, puntos: number): void {
+  if (puntos === 0) return;
+  estado.popularidad = entre(estado.popularidad + puntos, 0, 100);
+  const meses = config.mesesPopularidad;
+  estado.enCurso = [
+    ...(estado.enCurso ?? []),
+    { de, meses, productividad: 0, capital: 0, popularidad: -puntos / meses },
+  ];
+}
+
 /** Anota algo en el historial de un país (los más antiguos se olvidan). */
 export function anotar(partida: Partida, hecho: Acontecimiento): void {
   const estado = partida.paises[hecho.pais];
@@ -265,7 +289,6 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
     Math.max(0, danos) * config.publico +
     (d.costePib ?? 0) * pibNominal(economia) * config.intensidad.peso[previsto.intensidad - 1]!;
   estado.tesoreria -= coste;
-  estado.popularidad = entre(estado.popularidad + impacto.popularidad, 0, 100);
   const hecho: Acontecimiento = {
     ...previsto,
     id: `h${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
@@ -280,34 +303,21 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
   const servicio = servicioDe(estado, d.ministerio) / 100;
   const rehecho =
     impacto.capital > 0 ? impacto.capital * (config.reparar + config.porServicio * servicio) : 0;
-  estado.enCurso = [
-    ...(estado.enCurso ?? []),
+  const nuevos: EnCurso[] = [
+    { de: hecho.id, meses, productividad: impacto.golpe / meses, capital: 0, popularidad: 0 },
     {
       de: hecho.id,
-      meses,
-      productividad: impacto.golpe / meses,
-      capital: 0,
+      meses: config.mesesReparar,
+      productividad: 0,
+      capital: rehecho / config.mesesReparar,
       popularidad: 0,
     },
-    {
-      de: hecho.id,
-      meses: config.mesesPopularidad,
-      productividad: 0,
-      capital: 0,
-      popularidad: -impacto.popularidad / config.mesesPopularidad,
-    },
-    ...(rehecho > 0
-      ? [
-          {
-            de: hecho.id,
-            meses: config.mesesReparar,
-            productividad: 0,
-            capital: rehecho / config.mesesReparar,
-            popularidad: 0,
-          },
-        ]
-      : []),
-  ].filter((e) => e.productividad !== 0 || e.capital !== 0 || e.popularidad !== 0);
+  ];
+  estado.enCurso = [
+    ...(estado.enCurso ?? []),
+    ...nuevos.filter((e) => e.productividad !== 0 || e.capital !== 0),
+  ];
+  cambiarPopularidad(estado, hecho.id, impacto.popularidad);
   anotar(partida, hecho);
   return hecho;
 }
@@ -325,7 +335,7 @@ export function avanzarEnCurso(estado: EstadoPais): void {
 
 /** ¿Es lo bastante importante para parar la partida del jugador? */
 export const esImportante = (hecho: Pick<Acontecimiento, 'intensidad' | 'tipo'>): boolean =>
-  hecho.intensidad >= 3 && DEFINICION[hecho.tipo].clase !== 'oportunidad';
+  hecho.intensidad >= 3 && claseDe(hecho.tipo) !== 'oportunidad';
 
 /** Avisa al jugador de algo que ha pasado en su país, una hora después. */
 function avisar(partida: Partida, hecho: Acontecimiento): void {

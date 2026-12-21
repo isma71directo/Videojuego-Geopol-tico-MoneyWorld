@@ -324,11 +324,6 @@ describe('en la partida (tarea f15-t2)', () => {
     completarPresupuesto(cargada, paises.paises);
     completarMercado(cargada, paises.paises);
     completarServicios(cargada);
-    // (El gobierno de cada país de la IA llega el primer mes: ajuste f20-a4.)
-    for (const estado of Object.values(partida.paises)) {
-      delete estado.gobierno;
-      delete estado.economia?.gestion;
-    }
     expect(cargada).toEqual(partida);
   });
 

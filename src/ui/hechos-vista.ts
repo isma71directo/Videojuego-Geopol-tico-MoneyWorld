@@ -4,7 +4,7 @@
  */
 import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
-import { DEFINICION, type Acontecimiento } from '../sim/acontecimientos';
+import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import { el } from './dom';
 
 /** Lo que hace falta de una ciudad para poner un suceso en ella. */
@@ -54,6 +54,12 @@ export function lugarDe(hecho: Pick<Acontecimiento, 'pais' | 'lugar'>): Lugar | 
 /** «Inundaciones en Valencia». */
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
+  if (hecho.resultado) {
+    return t(`juego.hechos.titularResultado.${hecho.resultado}`, {
+      ley: t(`juego.hechos.tipos.${hecho.tipo}.nombre`),
+      pais,
+    });
+  }
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
@@ -98,16 +104,22 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
 
 /** Lo que ha pasado, con palabras y con sus cifras. */
 export function detalleDe(hecho: Acontecimiento): string {
-  const buena = DEFINICION[hecho.tipo].clase === 'oportunidad';
+  const clase = claseDe(hecho.tipo);
+  const conGravedad = clase !== 'oportunidad' && clase !== 'decision';
   return [
     t(`juego.hechos.tipos.${hecho.tipo}.texto`),
-    ...(buena
-      ? []
-      : [
+    ...(conGravedad
+      ? [
           t('juego.hechos.gravedad', {
             nivel: t(`juego.hechos.intensidad.${hecho.intensidad}`),
           }),
-        ]),
+        ]
+      : []),
+    ...(hecho.resultado
+      ? [t(`juego.hechos.resultados.${hecho.resultado}`)]
+      : hecho.resuelve
+        ? [t('juego.hechos.resultados.espera')]
+        : []),
     cifrasDe(hecho)
       .map((c) => `${c.nombre}: ${c.valor}`)
       .join(' · '),
