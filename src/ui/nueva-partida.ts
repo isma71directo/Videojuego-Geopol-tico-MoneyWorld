@@ -338,7 +338,7 @@ export function abrirPantallaNuevaPartida(
         'div',
         { class: `panel-pais__fila nueva-partida__inicio nueva-partida__inicio--${clase}` },
         el('dt', {}, titulo),
-        el('dd', { class: 'es-estimado', title: nota }, `${valor}*`),
+        el('dd', { title: nota }, valor),
       );
     return [
       el(
@@ -378,7 +378,6 @@ export function abrirPantallaNuevaPartida(
             ),
           ),
         ),
-        el('p', { class: 'nueva-partida__nota' }, t('juego.nuevaPartida.resumen.provisional')),
       ),
     ];
   }

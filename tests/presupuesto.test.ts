@@ -29,7 +29,7 @@ const jugables = Object.values(paises.paises).filter((p) => p.jugable);
 const presupuestoDe = (id: string): PresupuestoPais => {
   const pais = paises.paises[id]!;
   const economia = economiaInicial(pais.datos, pais.nivelRenta);
-  return presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia)!;
+  return presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia, id)!;
 };
 /** En % del PIB de 2010. */
 const pib = (id: string, valor: number) => (valor / paises.paises[id]!.datos.pib!) * 100;

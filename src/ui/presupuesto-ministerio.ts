@@ -2,7 +2,7 @@
  * La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3; decisiones del jugador: como en Power
  * & Revolution, en cifras y en porcentajes, y cada cambio vale cuando le toca).
  *
- * - El presupuesto del ministerio, sus empleados públicos (estimados) y su sueldo medio.
+ * - El presupuesto del ministerio, sus empleados públicos y su sueldo medio.
  * - Personal: puestos nuevos (empiezan cuando acaba la oposición) o despidos (el mes siguiente,
  *   con indemnización), y la subida de los sueldos.
  * - Inversión, compras y mantenimiento, y programas: en % y en dinero.
@@ -53,6 +53,8 @@ export interface OpcionesPresupuestoMinisterio {
   fuente: FuenteEditor;
   /** Manda cambios del presupuesto (al motor). */
   ordenar: (cambios: CambioPresupuesto[]) => void;
+  /** Abre Gobierno › Impuestos (solo en Economía y Hacienda). */
+  abrirImpuestos?: () => void;
 }
 
 export interface PresupuestoMinisterio {
@@ -350,6 +352,12 @@ export function presupuestoMinisterio(
       aviso.textContent = t('juego.ministerioPresupuesto.ordenado', { n: cambios.length });
     });
 
+    const impuestos: HTMLElement[] = [];
+    if (opciones.abrirImpuestos) {
+      const abrir = el('button', { class: 'boton', type: 'button' }, t('juego.impuestos.abrir'));
+      abrir.addEventListener('click', opciones.abrirImpuestos);
+      impuestos.push(el('div', {}, abrir));
+    }
     const lista = listaDePendientes(
       pendientesDe(presupuesto, actual.fecha).filter(({ cambio }) => tocaA(cambio, m)),
     );
@@ -374,6 +382,7 @@ export function presupuestoMinisterio(
           sueldo: dolares(sueldo),
         }),
       ),
+      ...impuestos,
       el('h3', { class: 'panel-pais__apartado' }, t('juego.ministerioPresupuesto.personal')),
       el(
         'div',
@@ -398,7 +407,6 @@ export function presupuestoMinisterio(
       total,
       el('div', { class: 'presupuesto-editable__pie' }, aplicar, aviso),
       pendientes,
-      el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.ministerioPresupuesto.nota')),
     );
     pintarPuestos();
     pintarTotal();

@@ -131,7 +131,7 @@ describe('la economía en vivo (tarea f15-t3)', () => {
     });
     document.body.append(...(conPartida as Node[]));
     expect(document.querySelector('.panel-pais .economia, .economia')).not.toBeNull();
-    expect(document.body.textContent).toContain('Datos de 2010');
+    expect(document.body.textContent).toContain('El país en 2010');
     document.body.replaceChildren();
     const sinPartida = contenidoPanel(espana, paises, () => undefined, { pestana: 'economia' });
     document.body.append(...(sinPartida as Node[]));

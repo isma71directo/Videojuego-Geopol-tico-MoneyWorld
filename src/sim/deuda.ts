@@ -24,6 +24,7 @@ import {
   ponerTiposDelTesoro,
   type PresupuestoPais,
 } from './presupuesto';
+import { multiplicarTipos } from './impuestos';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { programar } from './sucesos';
 
@@ -520,6 +521,8 @@ function subirImpuestos(presupuesto: PresupuestoPais, subida: number): void {
     presupuesto.tipos[i] *= factor;
     presupuesto.ingresos[i] *= factor;
   }
+  // Son los tipos de los impuestos los que suben (Fase 21).
+  multiplicarTipos(presupuesto.impuestos, factor);
 }
 
 /**

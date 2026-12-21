@@ -53,7 +53,10 @@ export type Efecto =
   | 'negociacionAcuerdo'
   | 'negociacionContraoferta'
   | 'negociacionRechazo'
-  | 'negociacionRuptura';
+  | 'negociacionRuptura'
+  | 'impuestoSube'
+  | 'impuestoBaja'
+  | 'impuestoAprobado';
 
 /** Efectos de interfaz: cortos, suaves y en tonos que no cansan. */
 export const EFECTOS: Record<Efecto, readonly Nota[]> = {
@@ -311,6 +314,22 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 200, volumen: 0.1 },
     { forma: 'triangle', inicio: 0, duracion: 0.28, frecuencia: 233.1, volumen: 0.12 },
     { forma: 'triangle', inicio: 0, duracion: 0.28, frecuencia: 220, volumen: 0.08 },
+  ],
+  // Los impuestos (tarea f21-t4): al subirlos, dos monedas que caen en la hucha; al bajarlos, una
+  // que sale; al aprobarlos, la caja registradora (el cajón y la campanilla).
+  impuestoSube: [
+    { forma: 'sine', inicio: 0, duracion: 0.07, frecuencia: 1568, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.07, duracion: 0.12, frecuencia: 2093, volumen: 0.07 },
+  ],
+  impuestoBaja: [
+    { forma: 'sine', inicio: 0, duracion: 0.06, frecuencia: 1568, volumen: 0.06 },
+    { forma: 'sine', inicio: 0.06, duracion: 0.12, frecuencia: 1174.7, volumen: 0.06 },
+  ],
+  impuestoAprobado: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 500, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.02, duracion: 0.06, frecuencia: 261.6, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.08, duracion: 0.22, frecuencia: 2093, volumen: 0.08 },
+    { forma: 'sine', inicio: 0.08, duracion: 0.2, frecuencia: 2637, volumen: 0.05 },
   ],
   // Deslizadores del presupuesto (tarea f19-t4): al soltarlos, un tono corto que sube o baja,
   // según se haya subido o bajado el gasto.

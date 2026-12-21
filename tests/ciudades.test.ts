@@ -18,7 +18,7 @@ import {
 import { prepararFiguras, type TopologiaMapa } from '../src/map/geometria';
 import { crearProyeccion } from '../src/map/proyeccion';
 import { cajasSeSolapan } from '../src/map/rotulos';
-import { origenDePoblacion, subtituloCiudad, textoPoblacion } from '../src/ui/ficha-ciudad';
+import { subtituloCiudad, textoPoblacion } from '../src/ui/ficha-ciudad';
 import { paisEnPunto } from '../src/map/seleccion';
 
 const leer = <T>(ruta: string): T =>
@@ -78,17 +78,17 @@ describe('datos de capitales y ciudades', () => {
     expect(fuera).toEqual([]);
   });
 
-  it('guarda la población de 2010 o la más cercana, con su fuente y su año', () => {
-    const conDato = ciudades.filter((c) => c.poblacion !== null);
-    // Las capitales de provincia pequeñas añadidas de Wikidata tienen menos datos de población.
-    expect(conDato.length / ciudades.length).toBeGreaterThan(0.85);
-    for (const ciudad of conDato) {
-      expect(ciudad.origenPoblacion, ciudad.nombre).toMatch(/^(WD:(\d{4}|sin-fecha)|ONU:2010)$/);
-      expect(ciudad.poblacion!, ciudad.nombre).toBeGreaterThan(0);
+  it('todas las ciudades tienen población (la que falta, inventada: ajuste f20-a3)', () => {
+    for (const ciudad of ciudades) {
+      expect(ciudad.origenPoblacion, ciudad.nombre).toMatch(
+        /^(WD:(\d{4}|sin-fecha)|ONU:2010|INV)$/,
+      );
+      expect(ciudad.poblacion, ciudad.nombre).toBeGreaterThan(0);
     }
-    for (const ciudad of ciudades.filter((c) => c.poblacion === null)) {
-      expect(ciudad.origenPoblacion).toBeNull();
-    }
+    const inventadas = ciudades.filter((c) => c.origenPoblacion === 'INV');
+    expect(inventadas.length / ciudades.length).toBeLessThan(0.15);
+    // Son ciudades pequeñas: ninguna inventada pasa de 250.000 habitantes.
+    for (const c of inventadas) expect(c.poblacion!, c.nombre).toBeLessThanOrEqual(250_000);
     // Ejemplos de España con su dato de 2010 (Wikidata).
     expect(buscar('Zaragoza')).toMatchObject({ origenPoblacion: 'WD:2010' });
     expect(buscar('Madrid')!.poblacion).toBeGreaterThan(3_000_000);
@@ -224,18 +224,9 @@ describe('ficha de la ciudad (ajuste f4-a4)', () => {
     expect(ciudadEnPunto(lista, 105, 100)?.ciudad.nombre).toBe('Utebo');
   });
 
-  it('muestra la población con su año y su fuente', () => {
-    expect(textoPoblacion(base, false)).toBe('675.121 (2010)');
-    expect(textoPoblacion({ ...base, poblacion: 3_273_049 }, true)).toBe('3,3 millones (2010)');
-    expect(textoPoblacion({ ...base, poblacion: null, origenPoblacion: null }, false)).toBe(
-      'Sin dato',
-    );
-    expect(origenDePoblacion('WD:2008')).toEqual({
-      fuente: 'Wikidata (población del municipio)',
-      anio: 2008,
-    });
-    expect(origenDePoblacion('ONU:2010')?.fuente).toBe('Naciones Unidas (aglomeración urbana)');
-    expect(origenDePoblacion('WD:sin-fecha')?.anio).toBeNull();
+  it('muestra la población, sin el año ni la fuente (ajuste f20-a3)', () => {
+    expect(textoPoblacion(base, false)).toBe('675.121');
+    expect(textoPoblacion({ ...base, poblacion: 3_273_049 }, true)).toBe('3,3 millones');
   });
 
   it('dice si es la capital y de qué país', () => {

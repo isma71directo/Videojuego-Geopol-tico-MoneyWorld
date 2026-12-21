@@ -12,6 +12,7 @@ import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, porcentaje, puntosConSigno } from '../compartido/formato';
 import { t } from '../i18n';
+import { nivelGestion } from '../sim/gestion';
 import {
   ahorroNacional,
   crecimientoInteranual,
@@ -146,7 +147,7 @@ function filaParo(economia: EconomiaPais): HTMLElement {
 
 /** Índice de confianza con su comparación con lo normal: «104 (+4)». */
 const textoConfianza = (valor: number): string =>
-  `${Math.round(valor)} (${puntosConSigno(valor - 100)})*`;
+  `${Math.round(valor)} (${puntosConSigno(valor - 100)})`;
 
 /** Cómo se dibuja un bloque: el ancho del gráfico (más estrecho en la ficha). */
 export interface OpcionesBloque {
@@ -185,6 +186,17 @@ function contenido(
       porcentaje(crecimientoPotencial(economia) * 100),
       t('juego.economia.potencialAyuda'),
     ),
+    ...(economia.gestion === undefined
+      ? []
+      : [
+          fila(
+            'gobierno',
+            t('juego.economia.gestion'),
+            t(`juego.economia.gestionNiveles.${nivelGestion(economia.gestion)}`),
+            t('juego.economia.gestionAyuda'),
+            nivelGestion(economia.gestion) === 'mala' ? 'economia__baja' : undefined,
+          ),
+        ]),
     filaParo(economia),
     fila(
       'inflacion',
@@ -200,14 +212,12 @@ function contenido(
       t('juego.economia.confianzaConsumidores'),
       textoConfianza(economia.confianzaConsumidores),
       t('juego.economia.confianzaAyuda'),
-      'es-estimado',
     ),
     fila(
       'empresas',
       t('juego.economia.confianzaEmpresas'),
       textoConfianza(economia.confianzaEmpresas),
       t('juego.economia.confianzaAyuda'),
-      'es-estimado',
     ),
     fila(
       'consumo',

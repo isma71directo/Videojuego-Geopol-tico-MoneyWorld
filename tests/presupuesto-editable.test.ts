@@ -53,7 +53,7 @@ describe('Gobierno › Presupuesto, la vista general (ajuste f19-a2)', () => {
     // Un único deslizador: el ajuste general (los de cada ministerio, en su ventana).
     expect(editor.elemento.querySelectorAll('input[type=range]')).toHaveLength(1);
     expect(editor.elemento.querySelectorAll('[data-ministerio]')).toHaveLength(MINISTERIOS.length);
-    expect(texto).toMatch(/empleados\*/);
+    expect(texto).toMatch(/empleados/);
   });
 
   it('un clic en un ministerio abre su ventana', () => {

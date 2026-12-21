@@ -39,6 +39,7 @@ import { distintivoRating } from '../src/ui/rating';
 import { editorPresupuesto } from '../src/ui/presupuesto-editable';
 import { presupuestoMinisterio } from '../src/ui/presupuesto-ministerio';
 import { deudaTesoro } from '../src/ui/deuda-tesoro';
+import { vistaImpuestos } from '../src/ui/impuestos-vista';
 import { ofertasDeAyuda } from '../src/sim/acreedores';
 import { ponerNombresDePaises } from '../src/ui/cambios-presupuesto';
 import { fechaDelMes, haciendaDelMes } from '../src/sim/hacienda';
@@ -462,7 +463,9 @@ function economia(conjunto: ConjuntoPaises): HTMLElement {
   const empezar = (): void => {
     const pais = conjunto.paises[paisId];
     actual = pais ? economiaInicial(pais.datos, pais.nivelRenta) : null;
-    presupuesto = pais ? presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), actual) : null;
+    presupuesto = pais
+      ? presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), actual, paisId)
+      : null;
     estado.tesoreria = presupuesto
       ? Object.values(presupuesto.ingresos).reduce((a, b) => a + b, 0) / 12
       : 0;
@@ -525,6 +528,15 @@ function economia(conjunto: ConjuntoPaises): HTMLElement {
           : [],
     });
   let tesoro = crearTesoro();
+  // Y Gobierno › Impuestos (tarea f21-t3).
+  const crearImpuestos = () =>
+    vistaImpuestos({
+      fuente: fuentePresupuesto,
+      ordenar: (cambios) => {
+        pendientes.push(...cambios);
+      },
+    });
+  let impuestos = crearImpuestos();
   const contenedor = el(
     'div',
     { class: 'galeria__economia' },
@@ -533,6 +545,7 @@ function economia(conjunto: ConjuntoPaises): HTMLElement {
     editor.elemento,
     ministerio.elemento,
     tesoro.elemento,
+    impuestos.elemento,
   );
   /** Rehace los bloques (con sus gráficos animados) al cambiar de país o volver a 2010. */
   const rehacer = (): void => {
@@ -542,12 +555,14 @@ function economia(conjunto: ConjuntoPaises): HTMLElement {
     editor = crearEditor();
     ministerio = crearMinisterio();
     tesoro = crearTesoro();
+    impuestos = crearImpuestos();
     contenedor.replaceChildren(
       bloque.elemento,
       bloqueP.elemento,
       editor.elemento,
       ministerio.elemento,
       tesoro.elemento,
+      impuestos.elemento,
     );
   };
   const boton = (texto: string, hacer: () => void): HTMLButtonElement => {
@@ -601,6 +616,7 @@ function economia(conjunto: ConjuntoPaises): HTMLElement {
         editor.actualizar();
         ministerio.actualizar();
         tesoro.actualizar();
+        impuestos.actualizar();
       }),
       boton(t('galeria.economia.reiniciar'), () => {
         empezar();

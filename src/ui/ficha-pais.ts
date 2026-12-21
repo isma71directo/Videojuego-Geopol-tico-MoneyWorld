@@ -14,7 +14,7 @@ import {
   type ConjuntoGobiernos,
   type Persona,
 } from '../datos/gobiernos';
-import { esEstimado, type ConjuntoPaises, type PaisDatos } from '../datos/paises';
+import type { ConjuntoPaises, PaisDatos } from '../datos/paises';
 import { t } from '../i18n';
 import type { CapaDatos } from '../map/capas';
 import { el, type Hijo } from './dom';
@@ -51,15 +51,11 @@ export function estatusPais(pais: PaisDatos, conjunto: ConjuntoPaises): string |
   return null;
 }
 
-/** Valor ya formateado y si es estimado (o null si no hay dato). */
-export function valorCampo(
-  pais: PaisDatos,
-  campo: string,
-  formato: Formato,
-): { texto: string; estimado: boolean } | null {
+/** Valor ya formateado (o null si no lo tiene). */
+export function valorCampo(pais: PaisDatos, campo: string, formato: Formato): string | null {
   const valor = pais.datos[campo];
   if (valor === null || valor === undefined) return null;
-  return { texto: formato(valor), estimado: esEstimado(pais.origen[campo]) };
+  return formato(valor);
 }
 
 function nombreCampo(campo: string, conjunto: ConjuntoPaises): string {
@@ -82,22 +78,14 @@ export function contenidoRecuadro(
     ? el(
         'span',
         { class: 'ficha__dato ficha__dato--capa' },
-        `${nombreCapa(capa)}: ${
-          datoCapa
-            ? `${datoCapa.texto}${datoCapa.estimado ? '*' : ''}`
-            : t('juego.mapa.pais.sinDato')
-        }`,
+        `${nombreCapa(capa)}: ${datoCapa ?? t('juego.mapa.pais.sinDato')}`,
       )
     : null;
   const campos = CAMPOS_RECUADRO.filter(([campo]) => campo !== capa?.campo);
   const lineas = campos.map(([campo, formato]) => {
     const valor = valorCampo(pais, campo, formato);
     return valor
-      ? el(
-          'span',
-          { class: 'ficha__dato' },
-          `${nombreCampo(campo, conjunto)}: ${valor.texto}${valor.estimado ? '*' : ''}`,
-        )
+      ? el('span', { class: 'ficha__dato' }, `${nombreCampo(campo, conjunto)}: ${valor}`)
       : null;
   });
   const estatus = estatusPais(pais, conjunto);
@@ -190,54 +178,25 @@ export interface OpcionesFicha {
 }
 
 /** Fila «nombre: valor» de un dato, con su explicación al pasar el ratón o con el foco. */
-function filaDato(
-  pais: PaisDatos,
-  conjunto: ConjuntoPaises,
-  campo: string,
-  estimados: Set<string>,
-): HTMLElement {
+function filaDato(pais: PaisDatos, conjunto: ConjuntoPaises, campo: string): HTMLElement {
   const valor = valorCampo(pais, campo, formatoDe(campo));
-  if (valor?.estimado) estimados.add(campo);
   const nombre = el('dt', { tabindex: 0 }, nombreCampo(campo, conjunto));
   const definicion = conjunto.campos[campo];
   conInformacion(nombre, () => [
     el('strong', {}, definicion?.nombre ?? nombreCampo(campo, conjunto)),
     el('br'),
-    definicion?.unidad ? `${definicion.unidad} · ` : '',
-    textoOrigen(pais.origen[campo], conjunto),
+    definicion?.unidad ?? '',
   ]);
   return el(
     'div',
     { class: 'panel-pais__fila' },
     nombre,
-    el(
-      'dd',
-      { class: valor?.estimado ? 'es-estimado' : undefined },
-      valor ? `${valor.texto}${valor.estimado ? '*' : ''}` : t('juego.mapa.pais.sinDato'),
-    ),
+    el('dd', {}, valor ?? t('juego.mapa.pais.sinDato')),
   );
 }
 
 function filaTexto(nombre: string, valor: string): HTMLElement {
   return el('div', { class: 'panel-pais__fila' }, el('dt', {}, nombre), el('dd', {}, valor));
-}
-
-/** «Banco Mundial, World Development Indicators (2010)», «Estimación: …»… */
-export function textoOrigen(origen: string | undefined, conjunto: ConjuntoPaises): string {
-  if (!origen) return t('juego.mapa.pais.fuentes.sinDato');
-  const [fuente, detalle] = origen.split(':') as [string, string | undefined];
-  if (fuente === 'EST') {
-    const metodo =
-      conjunto.metodosEstimacion[detalle ?? ''] ??
-      (detalle?.startsWith('anio-')
-        ? conjunto.metodosEstimacion['anio-AAAA']?.replace('(el indicado)', detalle.slice(5))
-        : undefined);
-    return t('juego.mapa.pais.fuentes.estimacion', { metodo: metodo ?? detalle ?? '' });
-  }
-  if (fuente === 'DER') return conjunto.fuentes.DER ?? 'Derivado';
-  const nombre = conjunto.fuentes[fuente] ?? fuente;
-  if (detalle === 'ausente') return `${nombre}: ${t('juego.mapa.pais.fuentes.ausente')}`;
-  return detalle ? `${nombre} (${detalle})` : nombre;
 }
 
 /** Retrato ilustrado (busto) de quien ocupa un cargo (tareas f8-t3 y f8-t4). */
@@ -356,7 +315,6 @@ function pestanaResumen(
   pais: PaisDatos,
   conjunto: ConjuntoPaises,
   gobiernos: ConjuntoGobiernos | null | undefined,
-  estimados: Set<string>,
   fondo: string,
 ): Hijo[] {
   return [
@@ -367,16 +325,12 @@ function pestanaResumen(
       filaTexto(t('juego.mapa.pais.capital'), pais.capital),
       filaTexto(t('juego.mapa.pais.region'), pais.regionNombre),
       filaTexto(t('juego.mapa.pais.nivelRenta'), t('juego.mapa.pais.renta.' + pais.nivelRenta)),
-      ...CAMPOS_RESUMEN.map((campo) => filaDato(pais, conjunto, campo, estimados)),
+      ...CAMPOS_RESUMEN.map((campo) => filaDato(pais, conjunto, campo)),
     ),
   ];
 }
 
-function pestanaEconomia(
-  pais: PaisDatos,
-  conjunto: ConjuntoPaises,
-  estimados: Set<string>,
-): Hijo[] {
+function pestanaEconomia(pais: PaisDatos, conjunto: ConjuntoPaises): Hijo[] {
   const sectores = SECTORES.map(([campo, nombre], color) => ({
     etiqueta: t(`juego.mapa.pais.sectores.${nombre}`),
     valor: pais.datos[campo] ?? 0,
@@ -387,14 +341,11 @@ function pestanaEconomia(
     valor: campos.reduce((suma, campo) => suma + (pais.datos[campo] ?? 0), 0),
     color,
   }));
-  for (const campo of [...SECTORES.map(([c]) => c), ...FUENTES_ELECTRICAS.flatMap(([c]) => c)]) {
-    if (esEstimado(pais.origen[campo]) && (pais.datos[campo] ?? 0) > 0) estimados.add(campo);
-  }
   return [
     el(
       'dl',
       { class: 'panel-pais__datos' },
-      ...CAMPOS_ECONOMIA.map((campo) => filaDato(pais, conjunto, campo, estimados)),
+      ...CAMPOS_ECONOMIA.map((campo) => filaDato(pais, conjunto, campo)),
     ),
     sectores.some((p) => p.valor > 0)
       ? barraDePartes({
@@ -409,73 +360,12 @@ function pestanaEconomia(
   ];
 }
 
-function pestanaSociedad(
-  pais: PaisDatos,
-  conjunto: ConjuntoPaises,
-  estimados: Set<string>,
-): Hijo[] {
+function pestanaSociedad(pais: PaisDatos, conjunto: ConjuntoPaises): Hijo[] {
   return [
     el(
       'dl',
       { class: 'panel-pais__datos' },
-      ...CAMPOS_SOCIEDAD.map((campo) => filaDato(pais, conjunto, campo, estimados)),
-    ),
-  ];
-}
-
-/** Explicación legible de dónde sale el régimen. */
-function textoRegimen(fuente: string): string {
-  const [tipo, ...resto] = fuente.split(': ');
-  const detalle = resto.join(': ');
-  if (tipo === 'manual') return t('juego.mapa.pais.fuentes.regimenManual', { motivo: detalle });
-  if (tipo === 'wikidata') return t('juego.mapa.pais.fuentes.regimenWikidata', { forma: detalle });
-  if (tipo === 'regla') return t('juego.mapa.pais.fuentes.regimenRegla', { regla: detalle });
-  return fuente;
-}
-
-function pestanaFuentes(
-  pais: PaisDatos,
-  conjunto: ConjuntoPaises,
-  gobiernos: ConjuntoGobiernos | null | undefined,
-): Hijo[] {
-  // Los datos de la ficha agrupados por su fuente.
-  const campos = [...new Set([...CAMPOS_RESUMEN, ...CAMPOS_ECONOMIA, ...CAMPOS_SOCIEDAD])];
-  const porFuente = new Map<string, string[]>();
-  for (const campo of campos) {
-    if (pais.datos[campo] === null || pais.datos[campo] === undefined) continue;
-    const texto = textoOrigen(pais.origen[campo], conjunto);
-    porFuente.set(texto, [...(porFuente.get(texto) ?? []), nombreCampo(campo, conjunto)]);
-  }
-  const gobierno = gobiernos?.paises[pais.id];
-  return [
-    el(
-      'ul',
-      { class: 'ficha-fuentes' },
-      ...[...porFuente].map(([fuente, nombres]) =>
-        el('li', {}, el('strong', {}, fuente), el('span', {}, nombres.join(', '))),
-      ),
-      gobierno
-        ? el(
-            'li',
-            {},
-            el('strong', {}, t('juego.mapa.pais.fuentes.gobierno')),
-            el(
-              'span',
-              {},
-              gobierno.fuente === 'wikidata'
-                ? t('juego.mapa.pais.fuentes.cargosWikidata')
-                : t('juego.mapa.pais.fuentes.cargosManual'),
-            ),
-          )
-        : null,
-      gobierno?.regimen
-        ? el(
-            'li',
-            {},
-            el('strong', {}, t('juego.mapa.pais.regimen')),
-            el('span', {}, textoRegimen(gobierno.regimenFuente)),
-          )
-        : null,
+      ...CAMPOS_SOCIEDAD.map((campo) => filaDato(pais, conjunto, campo)),
     ),
   ];
 }
@@ -493,59 +383,35 @@ export function contenidoPanel(
     '×',
   );
   cerrar.addEventListener('click', alCerrar);
-  const estimados = new Set<string>();
-  const nota = el('p', { class: 'panel-pais__pie', hidden: true }, t('juego.mapa.pais.estimado'));
-  // Cada pestaña se crea al abrirla: la nota de estimados se enseña si alguna los tiene.
-  const conNota = (contenido: Hijo[]): Hijo[] => {
-    nota.hidden = estimados.size === 0;
-    return contenido;
-  };
   const pestanas = crearPestanas(
     [
       {
         id: 'resumen',
         titulo: t('juego.mapa.pais.pestanas.resumen'),
         contenido: () =>
-          conNota(
-            pestanaResumen(
-              pais,
-              conjunto,
-              opciones.gobiernos,
-              estimados,
-              opciones.colorPais ?? '#3a4a66',
-            ),
-          ),
+          pestanaResumen(pais, conjunto, opciones.gobiernos, opciones.colorPais ?? '#3a4a66'),
       },
       {
         id: 'economia',
         titulo: t('juego.mapa.pais.pestanas.economia'),
-        contenido: () =>
-          conNota([
-            ...(opciones.economiaEnVivo
-              ? [
-                  // En la ficha, estrecha, el gráfico se dibuja más estrecho para que se lea.
-                  bloqueEconomia(opciones.economiaEnVivo, { anchoGrafico: 340 }).elemento,
-                  ...(opciones.presupuestoEnVivo
-                    ? [
-                        bloquePresupuesto(opciones.presupuestoEnVivo, { anchoGrafico: 340 })
-                          .elemento,
-                      ]
-                    : []),
-                  el('h3', { class: 'panel-pais__apartado' }, t('juego.economia.datos2010')),
-                ]
-              : []),
-            ...pestanaEconomia(pais, conjunto, estimados),
-          ]),
+        contenido: () => [
+          ...(opciones.economiaEnVivo
+            ? [
+                // En la ficha, estrecha, el gráfico se dibuja más estrecho para que se lea.
+                bloqueEconomia(opciones.economiaEnVivo, { anchoGrafico: 340 }).elemento,
+                ...(opciones.presupuestoEnVivo
+                  ? [bloquePresupuesto(opciones.presupuestoEnVivo, { anchoGrafico: 340 }).elemento]
+                  : []),
+                el('h3', { class: 'panel-pais__apartado' }, t('juego.economia.datos2010')),
+              ]
+            : []),
+          ...pestanaEconomia(pais, conjunto),
+        ],
       },
       {
         id: 'sociedad',
         titulo: t('juego.mapa.pais.pestanas.sociedad'),
-        contenido: () => conNota(pestanaSociedad(pais, conjunto, estimados)),
-      },
-      {
-        id: 'fuentes',
-        titulo: t('juego.mapa.pais.pestanas.fuentes'),
-        contenido: () => pestanaFuentes(pais, conjunto, opciones.gobiernos),
+        contenido: () => pestanaSociedad(pais, conjunto),
       },
     ],
     {
@@ -566,7 +432,5 @@ export function contenidoPanel(
     estatus ? el('p', { class: 'panel-pais__estatus' }, estatus) : null,
     pais.jugable ? null : el('p', { class: 'panel-pais__estatus' }, t('juego.mapa.pais.noJugable')),
     pestanas.elemento,
-    el('p', { class: 'panel-pais__pie' }, t('juego.mapa.pais.datos2010')),
-    nota,
   ];
 }

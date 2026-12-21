@@ -79,9 +79,6 @@ export const ICONO_MINISTERIO = Object.fromEntries(
   ]),
 ) as Record<Ministerio, NombreIcono>;
 
-/** Los ministerios con datos reales de 2010 (los demás, estimados). */
-const CON_DATOS: ReadonlySet<Ministerio> = new Set(['sanidad', 'educacion', 'defensa']);
-
 /** Los grandes bloques del gasto, para la barra (los demás ministerios, juntos). */
 const GRUPOS_GASTO = [
   'pensiones',
@@ -283,7 +280,8 @@ function contenido(vista: Vista, opciones: OpcionesPresupuesto, primera: boolean
     })),
     formato: (v) => porcentaje(v),
   });
-  const restoMinisterios = MINISTERIOS.filter((m) => !CON_DATOS.has(m)).reduce(
+  const conSuParte: readonly Ministerio[] = ['sanidad', 'educacion', 'defensa'];
+  const restoMinisterios = MINISTERIOS.filter((m) => !conSuParte.includes(m)).reduce(
     (total, m) => total + gastoMinisterio(presupuesto, m),
     0,
   );
@@ -380,7 +378,6 @@ function contenido(vista: Vista, opciones: OpcionesPresupuesto, primera: boolean
     }
     partes.push(tablaMinisterios(presupuesto));
   }
-  partes.push(el('p', { class: 'panel-pais__pie economia__nota' }, t('juego.presupuesto.nota')));
   return partes;
 }
 
@@ -391,7 +388,6 @@ function tablaMinisterios(presupuesto: PresupuestoPais): HTMLElement {
   const parte = (valor: number) => porcentaje(gastado > 0 ? (valor / gastado) * 100 : 0);
   for (const m of MINISTERIOS) {
     const nombre = t(`juego.secciones.ministerios.${m}.nombre`);
-    const estimado = !CON_DATOS.has(m);
     lista.append(
       el(
         'details',
@@ -403,11 +399,10 @@ function tablaMinisterios(presupuesto: PresupuestoPais): HTMLElement {
           el('span', { class: 'presupuesto__nombre' }, nombre),
           el(
             'span',
-            { class: estimado ? 'presupuesto__valor es-estimado' : 'presupuesto__valor' },
+            { class: 'presupuesto__valor' },
             t('juego.presupuesto.ministerioValor', {
               dinero: dolares(gastoMinisterio(presupuesto, m)),
               parte: parte(gastoMinisterio(presupuesto, m)),
-              marca: estimado ? '*' : '',
             }),
           ),
         ),
@@ -420,7 +415,6 @@ function tablaMinisterios(presupuesto: PresupuestoPais): HTMLElement {
               t(`juego.presupuesto.partidas.${p}`),
               dolares(presupuesto.ministerios[m][p]),
               t(`juego.presupuesto.partidas.${p}Ayuda`),
-              'es-estimado',
             ),
           ),
         ),

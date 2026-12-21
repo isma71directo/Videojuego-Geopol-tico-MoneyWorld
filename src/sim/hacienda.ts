@@ -16,6 +16,7 @@
  * enero; una extraordinaria, el mes siguiente; los puestos nuevos, cuando acaba la oposición (y
  * sacan gente del paro); los despidos, el mes siguiente (vuelven al paro, con indemnización).
  */
+import configGestion from './config/gestion.json';
 import config from './config/presupuesto.json';
 import {
   aplicarAcuerdo,
@@ -27,6 +28,16 @@ import {
 } from './acreedores';
 import { ALERTAS_GRAVES } from './alertas';
 import { empezarSalida, UMBRAL_CIERRE, type MercadoDeuda } from './deuda';
+import { nivelGestion } from './gestion';
+import {
+  cambiarImpuesto,
+  crearImpuesto,
+  DEFINICIONES,
+  IMPUESTOS,
+  impuestosDeLaIa,
+  MESES_CREAR,
+  quitarImpuesto,
+} from './impuestos';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { programar } from './sucesos';
 import { crecimientoPotencial, pibNominal, type EconomiaPais, type NivelRenta } from './economia';
@@ -121,12 +132,20 @@ export function presupuestoDeLaIa(
   let revalorizacion: number | null = null;
   // (Con una ayuda que pide bajar el déficit, la IA recorta hasta cumplirlo: tarea f20-t3.)
   const objetivo = ayudaActiva(mercado?.ayuda) ? mercado!.ayuda!.objetivoDeficit : null;
+  // No todos los gobiernos gestionan igual (ajuste f20-a4).
+  const gestion = economia.gestion === undefined ? 'buena' : nivelGestion(economia.gestion);
   if (
     (mercado && mercado.prima >= h.ia.cercaDelCierre * UMBRAL_CIERRE) ||
     (objetivo !== null && deficit > objetivo)
   ) {
     factor = 1 - h.ia.recorte;
     revalorizacion = 0;
+  } else if (gestion === 'mala') {
+    // Derrocha: gasta más de lo que crece la economía, tenga el déficit que tenga.
+    factor = conLaEconomia + configGestion.derroche;
+  } else if (gestion === 'regular' && deficit >= h.ia.deficitMargen) {
+    // Lo deja pasar: el gasto sube con los precios y ya se verá.
+    factor = 1 + inflacion;
   } else if (deficit >= h.ia.deficitMuyAlto) {
     // Congelar no basta: las pensiones, el paro y los intereses siguen subiendo y, sin inflación,
     // el gasto no pierde peso (ajuste f20-a2). Recorta hasta que, descontados los precios, el gasto
@@ -169,6 +188,10 @@ function sumarMesesA(dia: string, meses: number): string {
   return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, '0')}-01`;
 }
 
+/** El 1 de enero que toca desde `base` (él mismo, si ya lo es). */
+const proximoEnero = (base: string): string =>
+  base.slice(5, 7) === '01' ? base : `${Number(base.slice(0, 4)) + 1}-01-01`;
+
 /**
  * El día en que empieza a valer un cambio cuyo primer mes posible es `base` (el 1 del mes
  * siguiente a la orden): una subida anual, el siguiente 1 de enero; los puestos nuevos, cuando
@@ -176,10 +199,16 @@ function sumarMesesA(dia: string, meses: number): string {
  */
 export function desdeCuando(cambio: CambioPresupuesto, base: string, nivel: NivelRenta): string {
   if ((cambio.tipo === 'partida' || cambio.tipo === 'sueldos') && cambio.cuando === 'anio') {
-    return base.slice(5, 7) === '01' ? base : `${Number(base.slice(0, 4)) + 1}-01-01`;
+    return proximoEnero(base);
   }
   if (cambio.tipo === 'puestos' && cambio.cantidad > 0) {
     return sumarMesesA(base, h.mesesOposicion[nivel]);
+  }
+  // Los impuestos (tarea f21-t2): el IVA y los especiales, el mes siguiente; la renta, sociedades y
+  // patrimonio, en enero; uno nuevo tarda unos meses en ponerse en marcha.
+  if (cambio.tipo === 'crearImpuesto') return sumarMesesA(base, MESES_CREAR);
+  if (cambio.tipo === 'impuesto' || cambio.tipo === 'quitarImpuesto') {
+    return DEFINICIONES[cambio.impuesto]?.cuando === 'enero' ? proximoEnero(base) : base;
   }
   return base;
 }
@@ -251,6 +280,16 @@ export function aplicarCambio(
   if (cambio.tipo === 'pensiones') {
     presupuesto.revalorizacion =
       cambio.revalorizacion === null ? null : cifra(cambio.revalorizacion, LIMITES_REVALORIZACION);
+    return;
+  }
+  if (cambio.tipo === 'impuesto' || cambio.tipo === 'crearImpuesto') {
+    if (!IMPUESTOS.includes(cambio.impuesto)) return;
+    const aplicar = cambio.tipo === 'impuesto' ? cambiarImpuesto : crearImpuesto;
+    aplicar(presupuesto.impuestos, cambio.impuesto, cambio.valor);
+    return;
+  }
+  if (cambio.tipo === 'quitarImpuesto') {
+    if (IMPUESTOS.includes(cambio.impuesto)) quitarImpuesto(presupuesto.impuestos, cambio.impuesto);
     return;
   }
   if (cambio.tipo === 'prestacion') {
@@ -379,6 +418,12 @@ function presupuestoDeEnero(
       (cambio.tipo === 'partida' || cambio.tipo === 'sueldos') && cambio.cuando === 'anio',
   );
   if (!esJugador && !enCrisis) {
+    const pib = pibNominal(economia);
+    impuestosDeLaIa(
+      presupuesto.impuestos,
+      pib > 0 ? -saldo(presupuesto) / pib : 0,
+      economia.gestion === undefined ? 'buena' : nivelGestion(economia.gestion),
+    );
     aprobarPresupuesto(presupuesto, presupuestoDeLaIa(presupuesto, economia, mercado), anio);
   } else if (anual) {
     presupuesto.aprobado = { anio, prorrogado: false };

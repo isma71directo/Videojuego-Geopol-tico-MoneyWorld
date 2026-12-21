@@ -1,5 +1,6 @@
 /** Pantalla de inicio del juego (GDD, sección 7, pantalla 1). */
 import { numeroDeFase, type Roadmap } from '../compartido/roadmap';
+import { URL_CREDITOS } from '../compartido/proyecto';
 import { VERSION, etiquetaVersion } from '../compartido/version';
 import { t } from '../i18n';
 import { guardarAjuste, leerAjuste } from './ajustes';
@@ -374,7 +375,12 @@ export function crearPantallaInicio(opciones: OpcionesInicio = {}): PantallaInic
         'p',
         { class: 'inicio__version' },
         el('strong', {}, t('juego.inicio.version', { version: VERSION })),
-        ` · ${t('juego.inicio.nombreProvisional')}`,
+        ` · ${t('juego.inicio.nombreProvisional')} · `,
+        el(
+          'a',
+          { href: URL_CREDITOS, target: '_blank', rel: 'noopener' },
+          t('juego.inicio.creditos'),
+        ),
       ),
       faseActiva,
     ),

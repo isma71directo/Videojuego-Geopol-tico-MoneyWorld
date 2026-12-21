@@ -6,6 +6,7 @@ import { dolares, enteros, porcentaje, puntos } from '../compartido/formato';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { t } from '../i18n';
 import type { FuenteAyuda, Propuesta } from '../sim/acreedores';
+import { DEFINICIONES, type Impuesto, type ValorImpuesto } from '../sim/impuestos';
 import type { CambioPresupuesto, CambioProgramado, Ministerio } from '../sim/presupuesto';
 import { el } from './dom';
 
@@ -46,6 +47,32 @@ export function textoFuente(fuente: FuenteAyuda, prestamista: string | null): st
   });
 }
 
+/** Los cambios que son de los impuestos (Fase 21). */
+export const ES_DE_IMPUESTOS: ReadonlySet<CambioPresupuesto['tipo']> = new Set([
+  'impuesto',
+  'crearImpuesto',
+  'quitarImpuesto',
+]);
+
+const DECIMALES = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 });
+/** Un tipo con su unidad: «21 %», «25 $/t». */
+export const textoTipo = (impuesto: Impuesto, tipo: number): string =>
+  `${DECIMALES.format(tipo)} ${DEFINICIONES[impuesto].unidad}`;
+
+/** Los tipos de un impuesto en palabras: «21 %, 10 % y 4 %», «de 19 % a 45 %». */
+export function textoValorImpuesto(impuesto: Impuesto, valor: ValorImpuesto): string {
+  if (typeof valor === 'number') return textoTipo(impuesto, valor);
+  if (Array.isArray(valor)) {
+    if (valor.length === 0) return textoTipo(impuesto, 0);
+    const primero = textoTipo(impuesto, valor[0]!.tipo);
+    const ultimo = textoTipo(impuesto, valor.at(-1)!.tipo);
+    return valor.length === 1 ? primero : t('juego.impuestos.deA', { primero, ultimo });
+  }
+  return Object.values(valor)
+    .map((tipo) => textoTipo(impuesto, tipo))
+    .join(' · ');
+}
+
 /** Un cambio en palabras: «Sanidad: programas +10,0 % (subida anual)». */
 export function describirCambio(cambio: CambioPresupuesto): string {
   switch (cambio.tipo) {
@@ -82,6 +109,13 @@ export function describirCambio(cambio: CambioPresupuesto): string {
       return t('juego.cambios.recompra', { dinero: dolares(cambio.importe) });
     case 'tesoro':
       return t(cambio.automatico ? 'juego.cambios.tesoroAutomatico' : 'juego.cambios.tesoroManual');
+    case 'impuesto':
+    case 'crearImpuesto':
+    case 'quitarImpuesto':
+      return t(`juego.cambios.${cambio.tipo}`, {
+        impuesto: t(`juego.impuestos.nombres.${cambio.impuesto}`),
+        valor: 'valor' in cambio ? textoValorImpuesto(cambio.impuesto, cambio.valor) : '',
+      });
     case 'acuerdo':
       return t('juego.cambios.acuerdo', { propuesta: textoPropuesta(cambio.propuesta) });
     case 'ayuda':
@@ -103,7 +137,8 @@ export function tocaA(cambio: CambioPresupuesto, ministerio: Ministerio): boolea
     cambio.tipo === 'recompra' ||
     cambio.tipo === 'tesoro' ||
     cambio.tipo === 'acuerdo' ||
-    cambio.tipo === 'ayuda'
+    cambio.tipo === 'ayuda' ||
+    ES_DE_IMPUESTOS.has(cambio.tipo)
   ) {
     return ministerio === 'economia';
   }

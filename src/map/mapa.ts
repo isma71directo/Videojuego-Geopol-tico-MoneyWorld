@@ -22,7 +22,7 @@ import {
   zoomRelativo,
   type Camara,
 } from './camara';
-import { superficieKm2, type ColorRegion, type Coloreado } from './capas';
+import { superficieKm2, type Coloreado } from './capas';
 import { mezclarHex } from './rampas';
 import { coloresDelMapa } from './colores';
 import { cajasSeCruzan, prepararFiguras, type Figura, type TopologiaMapa } from './geometria';
@@ -232,8 +232,6 @@ export class MapaMundo {
   private readonly proyeccion = crearProyeccion();
   /** Capa de datos activa (Fase 6); null es la capa política, con un color por país. */
   private coloreado: Coloreado | null = null;
-  /** Rayado de los datos estimados, con el mismo tamaño en pantalla a cualquier zoom. */
-  private rayado: CanvasPattern | null = null;
   /** Cambio de capa en curso: colores y opacidad de antes y cuándo empezó (tarea f6-t4). */
   private cambioCapa: { desde: Map<string, string>; opacidad: number; inicio: number } | null =
     null;
@@ -242,7 +240,7 @@ export class MapaMundo {
   /** Momento en que se seleccionó el país que se ve levantado. */
   private inicioElevacion = 0;
   /** Color de cada región en la capa activa (se calcula la primera vez que se dibuja). */
-  private coloresRegion = new Map<string, ColorRegion | null>();
+  private coloresRegion = new Map<string, string | null>();
   /** Superficie de cada región en km² (para la densidad de población por región). */
   private readonly superficiesRegion = new Map<string, number>();
 
@@ -909,43 +907,12 @@ export class MapaMundo {
     }
   }
 
-  /** Rayado fino en diagonal (datos estimados), con el mismo tamaño en pantalla a cualquier zoom. */
-  private patronRayado(camara: Camara): CanvasPattern | null {
-    if (!this.rayado) {
-      const lado = 7;
-      const tesela = document.createElement('canvas');
-      tesela.width = tesela.height = lado;
-      const pincel = tesela.getContext('2d')!;
-      pincel.strokeStyle = 'rgba(8, 12, 22, 0.5)';
-      pincel.lineWidth = 1.3;
-      pincel.beginPath();
-      // Tres tramos para que la diagonal siga sin cortes de una tesela a la siguiente.
-      for (const d of [-lado, 0, lado]) {
-        pincel.moveTo(d, lado);
-        pincel.lineTo(d + lado, 0);
-      }
-      pincel.stroke();
-      this.rayado = this.ctx.createPattern(tesela, 'repeat');
-    }
-    this.rayado?.setTransform(new DOMMatrix([1 / camara.k, 0, 0, 1 / camara.k, 0, 0]));
-    return this.rayado;
-  }
-
-  /** Rayado sobre los países cuyo dato de la capa es una estimación. */
-  private rayarEstimados(nivel: Nivel, paises: Figura[], capa: Coloreado, camara: Camara): void {
-    const rayados = paises.filter((figura) => capa.rayados.has(figura.id));
-    const patron = rayados.length > 0 ? this.patronRayado(camara) : null;
-    if (!patron) return;
-    this.ctx.fillStyle = patron;
-    for (const figura of rayados) this.ctx.fill(this.camino(nivel, figura));
-  }
-
   /**
    * En las capas por región (riqueza y población), cada región de los países que se ven con
    * regiones toma el color de su propio dato, con el mismo fundido con que aparecen sus
    * fronteras. Las regiones sin dato dejan ver el color de su país.
    */
-  private pintarRegionesCapa(nivel: Nivel, paises: Figura[], capa: Coloreado, camara: Camara) {
+  private pintarRegionesCapa(nivel: Nivel, paises: Figura[], capa: Coloreado): void {
     const regiones = this.regiones;
     const colorRegion = capa.region;
     if (!regiones || !colorRegion) return;
@@ -955,7 +922,6 @@ export class MapaMundo {
       if (!opacidad) continue;
       ctx.save();
       ctx.clip(this.camino(nivel, figura));
-      const rayadas: RegionMapa[] = [];
       for (const region of regiones.porPais.get(figura.id) ?? []) {
         let color = this.coloresRegion.get(region.id);
         if (color === undefined) {
@@ -964,15 +930,8 @@ export class MapaMundo {
         }
         if (!color) continue;
         ctx.globalAlpha = opacidad * this.opacidadPaises() * this.avanceRegiones;
-        ctx.fillStyle = color.color;
+        ctx.fillStyle = color;
         ctx.fill(this.caminoRegion(region));
-        if (color.rayado) rayadas.push(region);
-      }
-      ctx.globalAlpha = opacidad;
-      const patron = rayadas.length > 0 ? this.patronRayado(camara) : null;
-      if (patron) {
-        ctx.fillStyle = patron;
-        for (const region of rayadas) ctx.fill(this.caminoRegion(region));
       }
       ctx.restore();
     }
@@ -1541,16 +1500,14 @@ export class MapaMundo {
           ctx.fillStyle = antes ? mezclarHex(antes, color, avance) : color;
           ctx.fill(this.camino(nivel, figura));
         }
-        // El rayado y las regiones de la capa nueva aparecen con el cambio de capa.
-        ctx.globalAlpha = avance;
-        if (capa) this.rayarEstimados(nivel, paises, capa, camara);
         ctx.globalAlpha = 1;
         // En las capas de datos, los tonos de las regiones sugerirían diferencias que no hay;
         // las capas por región dan a cada región el color de su propio dato.
         if (!capa) this.tintarRegiones(nivel, paises);
         else {
+          // Las regiones de la capa nueva aparecen con el cambio de capa.
           this.avanceRegiones = avance;
-          this.pintarRegionesCapa(nivel, paises, capa, camara);
+          this.pintarRegionesCapa(nivel, paises, capa);
         }
         // Lagos antes del relieve, para que también tengan su sombreado.
         const z = zoomWeb(camara.k);

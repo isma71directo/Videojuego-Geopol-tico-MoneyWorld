@@ -32,6 +32,7 @@ import {
 } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
+import { refrescarImpuestos, vistaImpuestos } from './impuestos-vista';
 import { ponerNombresDePaises } from './cambios-presupuesto';
 import { ofertasDeAyuda } from '../sim/acreedores';
 import { MINISTERIOS } from '../sim/presupuesto';
@@ -445,6 +446,7 @@ export function abrirPantallaMapa(
           refrescarEditoresPresupuesto();
           refrescarPresupuestosMinisterio();
           refrescarDeudaTesoro();
+          refrescarImpuestos();
           void guardarAutomatico(mensaje.partida);
         } else if (mensaje.peticion !== undefined) {
           esperando.get(mensaje.peticion)?.(mensaje.partida);
@@ -680,9 +682,22 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             ministerio,
             fuente: () => fuentePresupuesto(partida.jugador.paisId),
             ordenar: (cambios) => motor?.enviar({ tipo: 'cambiosPresupuesto', cambios }),
+            // (Los impuestos se deciden en su ventana; Economía y Hacienda la abre: tarea f21-t3.)
+            abrirImpuestos:
+              ministerio === 'economia' ? () => abrirElemento('impuestos') : undefined,
           }).elemento,
       );
     }
+    // Gobierno › Impuestos (tarea f21-t3).
+    ponerContenidoPestana(
+      'impuestos',
+      'impuestos',
+      () =>
+        vistaImpuestos({
+          fuente: () => fuentePresupuesto(partida.jugador.paisId),
+          ordenar: (cambios) => motor?.enviar({ tipo: 'cambiosPresupuesto', cambios }),
+        }).elemento,
+    );
     // Economía y Hacienda › Deuda y Tesoro (tarea f20-t2).
     ponerContenidoPestana(
       elementoDeMinisterio('economia'),
@@ -787,12 +802,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     mapa.capa = coloreado;
     reemplazar(
       leyenda,
-      ...contenidoLeyenda(
-        capa,
-        coloreado.rayados.size > 0,
-        mapa.hayPaisesSinDatos(coloreado),
-        coloreado.sinDatos,
-      ),
+      ...contenidoLeyenda(capa, mapa.hayPaisesSinDatos(coloreado), coloreado.sinDatos),
     );
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.
@@ -1131,6 +1141,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);
     }
     ponerContenidoPestana(elementoDeMinisterio('economia'), 'deuda', null);
+    ponerContenidoPestana('impuestos', 'impuestos', null);
     // Las ventanas de las secciones no siguen abiertas fuera del mapa.
     cerrarVentanas();
     desconectar();

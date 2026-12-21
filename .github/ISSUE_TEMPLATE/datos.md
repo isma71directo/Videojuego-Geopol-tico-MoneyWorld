@@ -1,6 +1,6 @@
 ---
 name: Datos
-about: Un dato real del juego es incorrecto o falta
+about: Un dato del juego es incorrecto o falta
 title: '[Datos] '
 labels: datos
 ---

@@ -1,13 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.21.1",
-  "actualizado": "2026-12-21T22:17:05Z",
-  "faseActiva": "fase-21",
+  "versionActual": "0.22.0",
+  "actualizado": "2026-12-21T22:53:36Z",
+  "faseActiva": "fase-22",
   "ultimaSesion": {
-    "fecha": "2026-12-21",
-    "resumen": "v0.21.1 en el PR #42 (los déficits de la IA y el rescate de Irlanda). Fase 21 concretada con el jugador: ventana Gobierno › Impuestos, IRPF por tramos editables, cada cambio vale según su impuesto, y crear y quitar impuestos con un plazo.",
-    "siguientePaso": "Cuando el PR #42 esté fusionado: f21-t1, los impuestos en el motor con los tipos de 2010 y el IRPF por tramos.",
-    "pendienteDelJugador": ["Probar la v0.21.1 en el PC (ver el PR #42) y fusionarlo"]
+    "fecha": "2026-12-22",
+    "resumen": "Fase 21 cerrada (v0.22.0): 17 impuestos con sus tipos de 2010, IRPF por tramos, curva de Laffer, crear y quitar impuestos, la IA los usa y la ventana Gobierno › Impuestos. El mismo PR trae la v0.21.2: el juego no dice qué datos son reales y no todos los países mejoran.",
+    "siguientePaso": "Cuando el jugador fusione el PR y lo pruebe: presentar el plan de la Fase 22 (impuestos: efectos y simulador) y preguntarle las decisiones de diseño.",
+    "pendienteDelJugador": [
+      "Probar la v0.22.0 en el PC (ver «Prueba en el PC» del PR) y fusionarlo"
+    ]
   },
   "etapas": [
     {
@@ -1255,6 +1257,24 @@
           "estado": "hecha",
           "fecha": "2026-12-21",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/c823f4e"
+        },
+        {
+          "id": "f20-a3",
+          "titulo": "El juego ya no dice qué datos son reales, cuáles se inventan ni de dónde salen: sin asteriscos, pestañas «Fuentes», rayado del mapa ni notas; y los huecos, rellenos",
+          "version": "0.21.2",
+          "origen": "Mensaje del jugador tras fusionar la v0.21.1: es un videojuego, los datos se pueden inventar y no hace falta indicarlo",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/6d102cd"
+        },
+        {
+          "id": "f20-a4",
+          "titulo": "No todos los países mejoran: cada gobierno de la IA gobierna mejor o peor, y los mal gobernados se estancan o empeoran salvo que alguien intervenga",
+          "version": "0.21.2",
+          "origen": "Mensaje del jugador tras fusionar la v0.21.1: la IA no tiene por qué mejorar siempre",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/fdebfb4"
         }
       ]
     },
@@ -1267,35 +1287,35 @@
       "dependeDe": ["fase-20"],
       "hechoCuando": "Todos los impuestos recaudan y se pueden cambiar",
       "pruebaJugador": "Revisar los impuestos de España en 2010 y subir el IVA",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f21-t1",
-          "titulo": "Los impuestos de la sección 6.3 en el motor, con sus parámetros y los tipos de 2010 (reales de la OCDE donde los haya; el resto, estimados), y el IRPF por tramos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Los impuestos de la sección 6.3 en el motor, con sus parámetros y sus tipos de 2010, el IRPF por tramos y la curva de Laffer suave",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/5568e0f"
         },
         {
           "id": "f21-t2",
-          "titulo": "Recaudación con curva de Laffer suave, economía sumergida y evasión; cuándo vale cada cambio; crear y quitar impuestos con su plazo; la IA también los usa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Cambiar los impuestos: cuándo vale cada cambio, crear y quitar con su plazo, economía sumergida, y la IA también los usa",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/42d41db"
         },
         {
           "id": "f21-t3",
           "titulo": "Ventana Gobierno › Impuestos: subir y bajar cada uno viendo lo que recauda en dinero y en %, los tramos del IRPF, crear y quitar, y los cambios pendientes",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/dd8d2ac"
         },
         {
           "id": "f21-t4",
           "titulo": "Audiovisual: iconos de cada impuesto y sus sonidos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/dd8d2ac"
         }
       ]
     },
@@ -4512,6 +4532,12 @@
       "titulo": "Acciones del Ministerio de Cultura y Deporte (GDD 6.4: eventos, patrimonio, candidaturas olímpicas): están en el diseño pero ninguna fase las incluye todavía",
       "origen": "Detectado al crear las ventanas de los ministerios (ajuste f7-a4)",
       "faseAsignada": null
+    },
+    {
+      "id": "idea-5",
+      "titulo": "El jugador puede intervenir en otros países: un país en apuros le pide un préstamo o ayuda, y aceptarla o no cambia su rumbo (y las relaciones)",
+      "origen": "Mensaje del jugador tras fusionar la v0.21.1: algunos países no deberían mejorar salvo intervención de otras IA o del jugador",
+      "faseAsignada": "fase-51"
     }
   ],
   "historial": [
@@ -4885,6 +4911,26 @@
       "cambios": [
         "Los gobiernos de la IA corrigen los déficits muy altos: desde el 7 % del PIB recortan de verdad y congelan las pensiones, a costa de crecimiento y empleo. España ya no pasa del 9,5 % al 13 %: baja al 6 % en 2018",
         "El rescate de los bancos irlandeses de 2010 (dato de Eurostat) ya no se repite cada año: Irlanda empieza con un déficit del 10,8 % del PIB y no del 32,2 %"
+      ]
+    },
+    {
+      "version": "0.21.2",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "No todos los países mejoran: cada gobierno de la IA gestiona bien, regular o mal, distinto en cada partida. Los mal gobernados se endeudan y empobrecen salvo que los tutelen desde fuera; se ve en la ficha de cada país",
+        "El juego ya no dice qué datos son reales o inventados ni de dónde salen: sin asteriscos, pestañas «Fuentes», rayado del mapa ni notas; y todas las ciudades tienen población"
+      ]
+    },
+    {
+      "version": "0.22.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Ventana Gobierno › Impuestos (decisión del jugador): 17 impuestos con lo que recauda cada uno, en dinero y en % del total; subirlos y bajarlos viendo al momento cuánto dinero entra y desde cuándo",
+        "IRPF por tramos editables (tipo y sueldo desde el que se aplica cada uno), con un ajuste general para todos",
+        "Subir un impuesto recauda más hasta un punto y luego menos; con mucha presión crece la economía sumergida, y subir los de los hogares frena la economía",
+        "Crear impuestos que el país no tiene (tasa de carbono, lujo, patrimonio…), que tardan 6 meses en ponerse en marcha, y quitar los que sí",
+        "La IA también sube y baja sus impuestos, según su déficit y su gestión",
+        "Iconos de cada impuesto y sonidos al subirlos, bajarlos y aprobarlos"
       ]
     }
   ]

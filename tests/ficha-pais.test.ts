@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { ConjuntoGobiernos } from '../src/datos/gobiernos';
 import type { ConjuntoPaises } from '../src/datos/paises';
-import { contenidoPanel, textoOrigen } from '../src/ui/ficha-pais';
+import { contenidoPanel } from '../src/ui/ficha-pais';
 import { el } from '../src/ui/dom';
 
 const leer = <T>(ruta: string): T => JSON.parse(readFileSync(resolve(ruta), 'utf8')) as T;
@@ -36,13 +36,12 @@ const abrir = (f: HTMLElement, titulo: string): HTMLElement => {
 describe('ficha de país (tarea f8-t2)', () => {
   afterEach(() => document.body.replaceChildren());
 
-  it('tiene cuatro pestañas: Resumen, Economía, Sociedad y Fuentes', () => {
+  it('tiene tres pestañas: Resumen, Economía y Sociedad (sin fuentes: ajuste f20-a3)', () => {
     const f = ficha('ESP');
     expect(pestanas(f).map((p) => p.textContent?.trim())).toEqual([
       'Resumen',
       'Economía',
       'Sociedad',
-      'Fuentes',
     ]);
     expect(f.querySelector('#panel-pais-titulo')!.textContent).toBe('España');
   });
@@ -76,13 +75,11 @@ describe('ficha de país (tarea f8-t2)', () => {
     expect(ficha('ESP', { gobiernos: null }).textContent).toContain('Cargando el gobierno');
   });
 
-  it('economía y sociedad muestran sus datos y los estimados llevan asterisco', () => {
+  it('economía y sociedad muestran sus datos, sin decir cuáles son estimados (ajuste f20-a3)', () => {
     const f = ficha('SOL');
     const economia = abrir(f, 'Economía');
     expect(economia.textContent).toContain('Paro');
-    expect(economia.querySelectorAll('.es-estimado').length).toBeGreaterThan(0);
-    // La nota de estimados aparece al haberlos.
-    expect(f.querySelector<HTMLElement>('.panel-pais__pie[hidden]')).toBeNull();
+    expect(f.textContent).not.toMatch(/\*|[Ee]stimaci|Sin dato|Fuentes/);
     const sociedad = abrir(f, 'Sociedad');
     expect(sociedad.textContent).toContain('Esperanza de vida');
     // España: sectores y mix eléctrico con su barra de partes.
@@ -95,13 +92,6 @@ describe('ficha de país (tarea f8-t2)', () => {
     expect(espana.textContent).toMatch(/Gasto público45,8 %/);
   });
 
-  it('la pestaña de fuentes dice de dónde sale cada dato, los cargos y el régimen', () => {
-    const fuentes = abrir(ficha('TUR'), 'Fuentes');
-    expect(fuentes.textContent).toContain('Banco Mundial');
-    expect(fuentes.textContent).toContain('Jefes de Estado y de Gobierno');
-    expect(fuentes.textContent).toContain('Corrección a mano');
-  });
-
   it('recuerda la pestaña elegida', () => {
     let elegida = '';
     const f = ficha('JPN', {
@@ -109,23 +99,16 @@ describe('ficha de país (tarea f8-t2)', () => {
       alCambiarPestana: (id: string) => (elegida = id),
     });
     expect(f.querySelector('[aria-selected="true"]')!.textContent?.trim()).toBe('Sociedad');
-    abrir(f, 'Fuentes');
-    expect(elegida).toBe('fuentes');
+    abrir(f, 'Economía');
+    expect(elegida).toBe('economia');
   });
 
-  it('textos de las fuentes', () => {
-    expect(textoOrigen('BM:2010', conjunto)).toContain('(2010)');
-    expect(textoOrigen('EST:mediana-grupo', conjunto)).toMatch(/^Estimación/);
-    expect(textoOrigen('EST:anio-2022', conjunto)).toContain('2022');
-    expect(textoOrigen(undefined, conjunto)).toBe('Sin dato');
-  });
-
-  // Recorre los 223 países con sus cuatro pestañas: tarda unos 5 s, así que tiene un límite propio
+  // Recorre los 223 países con sus tres pestañas: tarda unos 5 s, así que tiene un límite propio
   // más amplio (con el ordenador cargado se pasaba de los 5 s por defecto).
   it('todos los países tienen ficha sin errores', { timeout: 30_000 }, () => {
     for (const id of Object.keys(conjunto.paises)) {
       const f = ficha(id);
-      for (const titulo of ['Economía', 'Sociedad', 'Fuentes']) abrir(f, titulo);
+      for (const titulo of ['Economía', 'Sociedad']) abrir(f, titulo);
       expect(f.textContent, id).not.toMatch(/juego\.mapa\./);
       document.body.replaceChildren();
     }

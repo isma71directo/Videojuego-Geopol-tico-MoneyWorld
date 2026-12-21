@@ -183,7 +183,7 @@
       "origenSuperficie": "WD",
       "capital": "Mahmude Raqi",
       "origenCapital": "NE",
-      "ciudades": [["Mahmude Raqi",null,"region"]],
+      "ciudades": [["Mahmude Raqi",64000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -203,7 +203,7 @@
       "origenSuperficie": "WD",
       "capital": "Mehtar Lam",
       "origenCapital": "NE",
-      "ciudades": [["Mehtar Lam",null,"region"]],
+      "ciudades": [["Mehtar Lam",250000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["piedras-preciosas",1,["Jegdalek"],"USGS"]]
@@ -233,7 +233,7 @@
       "origenSuperficie": "WD",
       "capital": "Zaranj",
       "origenCapital": "NE",
-      "ciudades": [["Zaranj",null,"region"],["Zaranj",null,"region"]],
+      "ciudades": [["Zaranj",180000,"region"],["Zaranj",180000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -243,7 +243,7 @@
       "origenSuperficie": "WD",
       "capital": "Parun",
       "origenCapital": "NE",
-      "ciudades": [["Parun",null,"region"]],
+      "ciudades": [["Parun",11000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["piedras-preciosas",2,["Kulam deposit","Nilaw-Kolum"],"USGS"],["litio",1,["Pasghushta"],"USGS"],["niobio-tantalio",1,["Pasghushta"],"USGS"]]
@@ -253,7 +253,7 @@
       "origenSuperficie": "WD",
       "capital": "Sharan",
       "origenCapital": "NE",
-      "ciudades": [["Sharan",null,"region"],["Zareh Sharan",null,""]],
+      "ciudades": [["Sharan",52000,"region"],["Zareh Sharan",47000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -343,7 +343,7 @@
       "origenSuperficie": "WD",
       "capital": "Qalat",
       "origenCapital": "NE",
-      "ciudades": [["Qalat",null,"region"]],
+      "ciudades": [["Qalat",50000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",1,["Kundalyan"],"USGS"],["molibdeno",1,["Kundalyan"],"USGS"],["oro",1,["Kundalyan"],"USGS"]]
@@ -963,7 +963,7 @@
       "origenSuperficie": "WD",
       "capital": "Mendoza",
       "origenCapital": "NE",
-      "ciudades": [["San Rafael",215020,""],["Mendoza",114822,"region"],["San Martín",null,""]],
+      "ciudades": [["San Rafael",215020,""],["Mendoza",114822,"region"],["San Martín",110000,""]],
       "sectores": [0.08,0.412,0.508],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",3,["Paramillos","Paramillos Sur","San Jorge"],"USGS"],["oro",2,["Paramillos Sur","San Jorge"],"USGS"],["caliza",1,["Cerro Pelado"],"USGS"],["potasa",1,["Rio Colorado"],"USGS"],["sal",1,["Rio Colorado"],"USGS"]]
@@ -1199,8 +1199,8 @@
       "recursos": []
     },
     "ASM-islas-swain": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 40,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -1209,8 +1209,8 @@
       "recursos": []
     },
     "ASM-manu-s": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 40,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -1229,8 +1229,8 @@
       "recursos": []
     },
     "ASM-oriental": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 40,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -1239,8 +1239,8 @@
       "recursos": []
     },
     "ASM-rose-atoll": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 40,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -1323,7 +1323,7 @@
       "origenSuperficie": "WD",
       "capital": "Freetown",
       "origenCapital": "NE",
-      "ciudades": [["Freetown",null,"region"]],
+      "ciudades": [["Freetown",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -1349,8 +1349,8 @@
       "recursos": [["cobre",4,["Coppin Gap","Agnew/Leinster","Kambalda"],"USGS"],["gas",4,["Gorgon gas project","Super Nova gas field","Nova gas field"],"WD"],["tierras-raras",4,["Mount Weld","Cataby","Coojarloo"],"USGS"],["circonio",3,["Cataby","Coojarloo","Eneabba"],"USGS"],["hierro",3,["Koolanooka","Mt Whaleback","Mt. Newman"],"USGS"],["niquel",3,["Agnew/Leinster","Kambalda","Mt Keith"],"USGS"],["titanio",3,["Cataby","Coojarloo","Eneabba"],"USGS"],["bauxita",2,["Mitchel Plateau","Mount Saddleback"],"USGS"],["carbon",2,["Griffin Coal","Premier Coal Mine"],"WD"],["amianto",1,["Three Springs"],"USGS"],["diamantes",1,["Argyle"],"USGS"],["fosfatos",1,["Mount Weld"],"USGS"],["litio",1,["Greenbushes"],"USGS"],["molibdeno",1,["Coppin Gap"],"USGS"],["oro",1,["Kalgoorlie"],"USGS"],["sal",1,["Lake Macleod"],"USGS"],["talco",1,["Three Springs"],"USGS"],["yeso",1,["Lake Macleod"],"USGS"]]
     },
     "AUS-isla-de-lord-howe": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 640193,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -1533,7 +1533,7 @@
       "origenSuperficie": "WD",
       "capital": "Bregenz",
       "origenCapital": "NE",
-      "ciudades": [["Bregenz",null,"region"]],
+      "ciudades": [["Bregenz",34000,"region"]],
       "sectores": [0.006,0.391,0.604],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -1933,7 +1933,7 @@
       "origenSuperficie": "WD",
       "capital": "Natitingou",
       "origenCapital": "NE",
-      "ciudades": [["Natitingou",null,"region"]],
+      "ciudades": [["Natitingou",100000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -1953,7 +1953,7 @@
       "origenSuperficie": "WD",
       "capital": "Parakou",
       "origenCapital": "NE",
-      "ciudades": [["Parakou",null,"region"]],
+      "ciudades": [["Parakou",67000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2023,7 +2023,7 @@
       "origenSuperficie": "WD",
       "capital": "Pobè",
       "origenCapital": "NE",
-      "ciudades": [["Pobè",null,"region"]],
+      "ciudades": [["Pobè",82000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2033,7 +2033,7 @@
       "origenSuperficie": "WD",
       "capital": "Abomey",
       "origenCapital": "NE",
-      "ciudades": [["Abomey",null,"region"]],
+      "ciudades": [["Abomey",97000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2043,7 +2043,7 @@
       "origenSuperficie": "WD",
       "capital": "Dédougou",
       "origenCapital": "WD",
-      "ciudades": [["Dédougou",38862,"region"],["Tougan",null,""],["Nouna",null,""],["Solenzo",null,""],["Boromo",null,""],["Toma",null,""]],
+      "ciudades": [["Dédougou",38862,"region"],["Tougan",37000,""],["Nouna",37000,""],["Solenzo",37000,""],["Boromo",37000,""],["Toma",37000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["antimonio",1,["Poura"],"USGS"],["cobre",1,["Poura"],"USGS"],["oro",1,["Poura"],"USGS"],["plata",1,["Poura"],"USGS"]]
@@ -2053,7 +2053,7 @@
       "origenSuperficie": "WD",
       "capital": "Banfora",
       "origenCapital": "WD",
-      "ciudades": [["Banfora",97137,"region"],["Sindou",null,""]],
+      "ciudades": [["Banfora",97137,"region"],["Sindou",88000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2073,7 +2073,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Tenkodogo",
       "origenCapital": "WD",
-      "ciudades": [["Tenkodogo",44491,"region"],["Koupéla",28151,""],["Ouargaye",null,""]],
+      "ciudades": [["Tenkodogo",44491,"region"],["Koupéla",28151,""],["Ouargaye",27000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2083,7 +2083,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Kaya",
       "origenCapital": "WD",
-      "ciudades": [["Kaya",54365,"region"],["Kongoussi",25172,""],["Boulsa",null,""]],
+      "ciudades": [["Kaya",54365,"region"],["Kongoussi",25172,""],["Boulsa",24000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2093,7 +2093,7 @@
       "origenSuperficie": "WD",
       "capital": "Koudougou",
       "origenCapital": "WD",
-      "ciudades": [["Léo",33717,""],["Réo",28446,""],["Sapouy",null,""]],
+      "ciudades": [["Léo",33717,""],["Réo",28446,""],["Sapouy",27000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["plata",1,["Perkoa"],"USGS"],["zinc",1,["Perkoa"],"USGS"]]
@@ -2103,7 +2103,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Manga",
       "origenCapital": "WD",
-      "ciudades": [["Manga",28612,"region"],["Pô",null,""],["Kombissiri",null,""]],
+      "ciudades": [["Manga",28612,"region"],["Pô",27000,""],["Kombissiri",27000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2113,7 +2113,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Fada N'Gourma",
       "origenCapital": "WD",
-      "ciudades": [["Fada N'Gourma",41785,"region"],["Diapaga",null,""],["Pama",null,""],["Gayéri",null,""],["Bogandé",null,""]],
+      "ciudades": [["Fada N'Gourma",41785,"region"],["Diapaga",40000,""],["Pama",40000,""],["Gayéri",40000,""],["Bogandé",40000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["fosfatos",1,["Kodjari"],"USGS"]]
@@ -2123,7 +2123,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Bobo-Dioulasso",
       "origenCapital": "WD",
-      "ciudades": [["Bobo-Dioulasso",555128,"region"],["Houndé",39458,""],["Orodara",null,""]],
+      "ciudades": [["Bobo-Dioulasso",555128,"region"],["Houndé",39458,""],["Orodara",37000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",1,["Gurio"],"USGS"]]
@@ -2133,7 +2133,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Ziniaré",
       "origenCapital": "WD",
-      "ciudades": [["Zorgho",21787,""],["Ziniaré",null,"region"],["Boussé",null,""]],
+      "ciudades": [["Zorgho",21787,""],["Ziniaré",21000,"region"],["Boussé",21000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2153,7 +2153,7 @@
       "origenSuperficie": "WD",
       "capital": "Dori",
       "origenCapital": "WD",
-      "ciudades": [["Dori",21078,"region"],["Gorom-Gorom",null,""],["Djibo",null,""],["Sebba",null,""]],
+      "ciudades": [["Dori",21078,"region"],["Gorom-Gorom",20000,""],["Djibo",20000,""],["Sebba",20000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["manganeso",1,["Tambao"],"USGS"],["oro",1,["Sebba"],"USGS"]]
@@ -2163,7 +2163,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Gaoua",
       "origenCapital": "WD",
-      "ciudades": [["Gaoua",25104,"region"],["Batié",null,""],["Dano",null,""],["Diébougou",null,""]],
+      "ciudades": [["Gaoua",25104,"region"],["Batié",24000,""],["Dano",24000,""],["Diébougou",24000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2213,7 +2213,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Rajshahi",
       "origenCapital": "NE",
-      "ciudades": [["Rajshahi",448087,"region"],["Pabna",175982,""],["Nawabganj",null,""]],
+      "ciudades": [["Rajshahi",448087,"region"],["Pabna",175982,""],["Nawabganj",170000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2223,7 +2223,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Rangpur",
       "origenCapital": "NE",
-      "ciudades": [["Rangpur",294265,"region"],["Saidpur",null,""]],
+      "ciudades": [["Rangpur",294265,"region"],["Saidpur",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["carbon",1,["Barapukuria coal mine"],"WD"]]
@@ -2583,7 +2583,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Sandy Point",
       "origenCapital": "NE",
-      "ciudades": [["Sandy Point",null,"region"]],
+      "ciudades": [["Sandy Point",1300,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2613,7 +2613,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Q14212925",
       "origenCapital": "NE",
-      "ciudades": [["Q14212925",null,"region"]],
+      "ciudades": [["Q14212925",2000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2629,8 +2629,8 @@
       "recursos": []
     },
     "BHS-black-point": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 334,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -2683,7 +2683,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Governor's Harbour",
       "origenCapital": "NE",
-      "ciudades": [["Governor's Harbour",null,"region"]],
+      "ciudades": [["Governor's Harbour",1600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2723,7 +2723,7 @@
       "origenSuperficie": "WD",
       "capital": "George Town",
       "origenCapital": "NE",
-      "ciudades": [["George Town",null,"region"]],
+      "ciudades": [["George Town",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2769,8 +2769,8 @@
       "recursos": []
     },
     "BHS-isla-de-moore": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 334,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -2849,8 +2849,8 @@
       "recursos": []
     },
     "BHS-spanish-wells": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 18,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -2863,7 +2863,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Eight Mile Rock",
       "origenCapital": "NE",
-      "ciudades": [["Eight Mile Rock",null,"region"]],
+      "ciudades": [["Eight Mile Rock",1500,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -2953,7 +2953,7 @@
       "origenSuperficie": "WD",
       "capital": "Široki Brijeg",
       "origenCapital": "NE",
-      "ciudades": [["Široki Brijeg",null,"region"]],
+      "ciudades": [["Široki Brijeg",8000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3179,8 +3179,8 @@
       "recursos": []
     },
     "BMU-ciudad-de-hamilton": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 5,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -3189,8 +3189,8 @@
       "recursos": []
     },
     "BMU-ciudad-de-saint-george": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 5,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -3249,8 +3249,8 @@
       "recursos": []
     },
     "BMU-sandys": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 5,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -3403,7 +3403,7 @@
       "origenSuperficie": "WD",
       "capital": "Macapá",
       "origenCapital": "NE",
-      "ciudades": [["Macapá",398204,"region"],["Vila Velha",null,""]],
+      "ciudades": [["Macapá",398204,"region"],["Vila Velha",41000,""]],
       "sectores": [0.026,0.077,0.898],
       "origenSectores": "DOSE:2010",
       "recursos": [["arcillas",1,["Felipe Mine (Jari)"],"USGS"],["bauxita",1,["Jari"],"USGS"],["manganeso",1,["Serro do Navio/Amapá"],"USGS"]]
@@ -3413,7 +3413,7 @@
       "origenSuperficie": "WD",
       "capital": "Manaos",
       "origenCapital": "NE",
-      "ciudades": [["Manaos",1802014,"region"],["Natal",null,""]],
+      "ciudades": [["Manaos",1802014,"region"],["Natal",120000,""]],
       "sectores": [0.044,0.427,0.529],
       "origenSectores": "DOSE:2010",
       "recursos": [["niobio-tantalio",2,["Morro dos Seis Lagos","Seis Lagoas"],"USGS"],["tierras-raras",2,["Morro dos Seis Lagos","Seis Lagoas"],"USGS"],["bauxita",1,["Amazon Valley"],"USGS"],["berilio",1,["Morro dos Seis Lagos"],"USGS"],["estano",1,["Pitinga"],"USGS"],["petroleo",1,["Provincia Petrolera de Urucu"],"WD"],["potasa",1,["Nova Olinda"],"USGS"],["sal",1,["Nova Olinda"],"USGS"]]
@@ -3793,7 +3793,7 @@
       "origenSuperficie": "WD",
       "capital": "Tutong",
       "origenCapital": "NE",
-      "ciudades": [["Tutong",null,"region"]],
+      "ciudades": [["Tutong",9000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3803,7 +3803,7 @@
       "origenSuperficie": "WD",
       "capital": "Jakar",
       "origenCapital": "NE",
-      "ciudades": [["Jakar",null,"region"]],
+      "ciudades": [["Jakar",1900,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3813,7 +3813,7 @@
       "origenSuperficie": "WD",
       "capital": "Tsimasham",
       "origenCapital": "NE",
-      "ciudades": [["Tsimasham",null,"region"]],
+      "ciudades": [["Tsimasham",13000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3823,7 +3823,7 @@
       "origenSuperficie": "WD",
       "capital": "Dagana",
       "origenCapital": "NE",
-      "ciudades": [["Dagana",null,"region"]],
+      "ciudades": [["Dagana",2300,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3833,7 +3833,7 @@
       "origenSuperficie": "WD",
       "capital": "Dzong Gasa",
       "origenCapital": "NE",
-      "ciudades": [["Dzong Gasa",null,"region"]],
+      "ciudades": [["Dzong Gasa",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3853,7 +3853,7 @@
       "origenSuperficie": "WD",
       "capital": "Haa",
       "origenCapital": "NE",
-      "ciudades": [["Haa",null,"region"]],
+      "ciudades": [["Haa",2300,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3893,7 +3893,7 @@
       "origenSuperficie": "WD",
       "capital": "Pemagatshel",
       "origenCapital": "NE",
-      "ciudades": [["Pemagatshel",null,"region"]],
+      "ciudades": [["Pemagatshel",2800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["yeso",1,["Khothakpa"],"USGS"]]
@@ -3903,7 +3903,7 @@
       "origenSuperficie": "WD",
       "capital": "Punakha",
       "origenCapital": "NE",
-      "ciudades": [["Punakha",null,"region"]],
+      "ciudades": [["Punakha",2200,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3913,7 +3913,7 @@
       "origenSuperficie": "WD",
       "capital": "Samdrup Jongkhar",
       "origenCapital": "NE",
-      "ciudades": [["Samdrup Jongkhar",null,"region"]],
+      "ciudades": [["Samdrup Jongkhar",5000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3943,7 +3943,7 @@
       "origenSuperficie": "WD",
       "capital": "Trashigang",
       "origenCapital": "NE",
-      "ciudades": [["Trashigang",null,"region"]],
+      "ciudades": [["Trashigang",11000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3953,7 +3953,7 @@
       "origenSuperficie": "WD",
       "capital": "Trashiyangtse",
       "origenCapital": "NE",
-      "ciudades": [["Trashiyangtse",null,"region"]],
+      "ciudades": [["Trashiyangtse",3100,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -3993,7 +3993,7 @@
       "origenSuperficie": "WD",
       "capital": "Zhemgang",
       "origenCapital": "NE",
-      "ciudades": [["Zhemgang",null,"region"]],
+      "ciudades": [["Zhemgang",3700,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -4009,8 +4009,8 @@
       "recursos": [["carbon",3,["Mmamabula","Morupule Colliery","Morupule Coal Mine"],"WD"],["cobre",2,["Matsitama","Pikwe (Phikwe, Selebi-Phikwe - Selebi-Pakwe)"],"USGS"],["diamantes",2,["Letlhakane","Orapa"],"USGS"],["carbonato-sodio",1,["Sua Pan"],"USGS"],["cobalto",1,["Pikwe (Phikwe, Selebi-Phikwe - Selebi-Pakwe)"],"USGS"],["niquel",1,["Pikwe (Phikwe, Selebi-Phikwe - Selebi-Pakwe)"],"USGS"],["sal",1,["Sua Pan"],"USGS"]]
     },
     "BWA-ciudad-del-sowa": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 37782,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -4023,7 +4023,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Francistown",
       "origenCapital": "NE",
-      "ciudades": [["Francistown",null,"region"]],
+      "ciudades": [["Francistown",19000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",1,["Shashe (Map Nora, Sashe)"],"USGS"]]
@@ -4043,7 +4043,7 @@
       "origenSuperficie": "WD",
       "capital": "Ghanzi",
       "origenCapital": "NE",
-      "ciudades": [["Ghanzi",null,"region"]],
+      "ciudades": [["Ghanzi",4600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -4063,7 +4063,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Tsabong",null,""]],
+      "ciudades": [["Tsabong",1700,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -4089,8 +4089,8 @@
       "recursos": [["arcillas",1,["Dikolakolane"],"USGS"]]
     },
     "BWA-lobatse": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 6158,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -4113,14 +4113,14 @@
       "origenSuperficie": "WD",
       "capital": "Kasane",
       "origenCapital": "NE",
-      "ciudades": [["Maun",57067,""],["Kasane",null,"region"]],
+      "ciudades": [["Maun",57067,""],["Kasane",13000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",1,["Lake Ngami"],"USGS"]]
     },
     "BWA-selebi-phikwe": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10557,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -4133,7 +4133,7 @@
       "origenSuperficie": "WD",
       "capital": "Lobatse",
       "origenCapital": "NE",
-      "ciudades": [["Lobatse",29007,"region"],["Ramotswa",null,""]],
+      "ciudades": [["Lobatse",29007,"region"],["Ramotswa",23000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["manganeso",1,["Ramotswa"],"USGS"],["oro",1,["Map Nora / Tati/Golden Eagle"],"USGS"]]
@@ -4143,7 +4143,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Kanye",null,""]],
+      "ciudades": [["Kanye",9800,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["manganeso",2,["Kgwakgwe","Lobatse"],"USGS"],["diamantes",1,["Jwaneng"],"USGS"],["plata",1,["Ranaka Quartz Vein"],"USGS"]]
@@ -4713,7 +4713,7 @@
       "origenSuperficie": "EST:superficie-mapa",
       "capital": "Saint Helier",
       "origenCapital": "pais",
-      "ciudades": [["Saint Helier",33500,"pais"],["Saint Peter Port",null,"pais"]],
+      "ciudades": [["Saint Helier",33500,"pais"],["Saint Peter Port",20000,"pais"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -4883,7 +4883,7 @@
       "origenSuperficie": "WD",
       "capital": "Chongqing",
       "origenCapital": "NE",
-      "ciudades": [["Chongqing",28846170,"region"],["Wanzhou",null,""]],
+      "ciudades": [["Chongqing",28846170,"region"],["Wanzhou",250000,""]],
       "sectores": [0.086,0.55,0.364],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",1,["OmeiHsien"],"USGS"],["estano",1,["Yuxhia"],"USGS"],["sal",1,["Weixi"],"USGS"]]
@@ -4999,8 +4999,8 @@
       "recursos": [["barita",1,["Gongxi"],"USGS"],["carbon",1,["Changdeshi Chifeng Mekuang"],"WD"],["cobre",1,["JiuquiWan"],"USGS"],["estano",1,["Shizhuyuan"],"USGS"],["wolframio",1,["Yaogangxian"],"USGS"]]
     },
     "CHN-islas-paracelso": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 293382,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -5013,7 +5013,7 @@
       "origenSuperficie": "WD",
       "capital": "Nankín",
       "origenCapital": "NE",
-      "ciudades": [["Nankín",8187800,"region"],["Changzhou",5278121,""],["Shuyang",null,""]],
+      "ciudades": [["Nankín",8187800,"region"],["Changzhou",5278121,""],["Shuyang",250000,""]],
       "sectores": [0.061,0.525,0.414],
       "origenSectores": "DOSE:2010",
       "recursos": [["arcillas",1,["Xuzhou"],"USGS"],["carbon",1,["Xuzhou"],"USGS"],["sal",1,["Jintan"],"USGS"]]
@@ -5433,7 +5433,7 @@
       "origenSuperficie": "WD",
       "capital": "Bamenda",
       "origenCapital": "NE",
-      "ciudades": [["Bamenda",348766,"region"],["Kumbo",null,""]],
+      "ciudades": [["Bamenda",348766,"region"],["Kumbo",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -5483,7 +5483,7 @@
       "origenSuperficie": "WD",
       "capital": "Bandundu",
       "origenCapital": "NE",
-      "ciudades": [["Kikwit",397737,""],["Bandundu",null,"region"]],
+      "ciudades": [["Kikwit",397737,""],["Bandundu",250000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -5493,7 +5493,7 @@
       "origenSuperficie": "WD",
       "capital": "Mbandaka",
       "origenCapital": "NE",
-      "ciudades": [["Mbandaka",470307,"region"],["Bumba",103328,""],["Gemena",null,""]],
+      "ciudades": [["Mbandaka",470307,"region"],["Bumba",103328,""],["Gemena",98000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -5503,7 +5503,7 @@
       "origenSuperficie": "WD",
       "capital": "Kananga",
       "origenCapital": "NE",
-      "ciudades": [["Kananga",1971704,"region"],["Tshikapa",1006387,""],["Ilebo",null,""]],
+      "ciudades": [["Kananga",1971704,"region"],["Tshikapa",1006387,""],["Ilebo",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["diamantes",1,["Tshikapa area"],"USGS"]]
@@ -5513,7 +5513,7 @@
       "origenSuperficie": "WD",
       "capital": "Mbuji-Mayi",
       "origenCapital": "NE",
-      "ciudades": [["Mbuji-Mayi",1559073,"region"],["Gandajika",146217,""],["Mwene-Ditu",null,""]],
+      "ciudades": [["Mbuji-Mayi",1559073,"region"],["Gandajika",146217,""],["Mwene-Ditu",140000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["diamantes",1,["Mbuji Mayi"],"USGS"]]
@@ -5523,7 +5523,7 @@
       "origenSuperficie": "WD",
       "capital": "Lubumbashi",
       "origenCapital": "NE",
-      "ciudades": [["Lubumbashi",1158051,"region"],["Likasi",422535,""],["Kolwezi",418000,""],["Kalemie",146974,""],["Kipushi",null,""],["Kongolo",null,""],["Kamina",null,""],["Kaniama",null,""]],
+      "ciudades": [["Lubumbashi",1158051,"region"],["Likasi",422535,""],["Kolwezi",418000,""],["Kalemie",146974,""],["Kipushi",140000,""],["Kongolo",140000,""],["Kamina",140000,""],["Kaniama",140000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",17,["Kinsenda","Kov","Dikuluwe"],"USGS"],["cobalto",15,["Dikuluwe","Kakanda","Kambove"],"USGS"],["estano",5,["Kitotolo","Manono","Bukena"],"USGS"],["niobio-tantalio",5,["Kitotolo","Manono","Bukena"],"USGS"],["litio",2,["Kitotolo","Manono"],"USGS"],["molibdeno",2,["Mitwaba (Kiswa)","Shinkolobwe (Shinkolobowe, Signal, Kasolo)"],"USGS"],["oro",2,["Mutoshi (Ruwe)","Shinkolobwe (Shinkolobowe, Signal, Kasolo)"],"USGS"],["platino",2,["Mutoshi (Ruwe)","Shinkolobwe (Shinkolobowe, Signal, Kasolo)"],"USGS"],["uranio",2,["Musoshi","Shinkolobwe (Shinkolobowe, Signal, Kasolo)"],"USGS"],["zinc",2,["Kolwezi","Kipushi"],"USGS"],["diamantes",1,["Talala"],"USGS"],["manganeso",1,["Kisenge (Kamata, Kapolo)"],"USGS"],["niquel",1,["Shinkolobwe (Shinkolobowe, Signal, Kasolo)"],"USGS"],["plata",1,["Kipushi"],"USGS"],["plomo",1,["Kipushi"],"USGS"],["vanadio",1,["Mutoshi (Ruwe)"],"USGS"]]
@@ -5543,7 +5543,7 @@
       "origenSuperficie": "WD",
       "capital": "Goma",
       "origenCapital": "NE",
-      "ciudades": [["Goma",249862,"region"],["Beni",232000,""],["Butembo",217625,""],["Buluko",null,""]],
+      "ciudades": [["Goma",249862,"region"],["Beni",232000,""],["Butembo",217625,""],["Buluko",210000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["niobio-tantalio",3,["Lueshe","Bingo","Bishasha (Mumba and Kasangura deposits)"],"USGS"],["estano",1,["Bishasha (Mumba and Kasangura deposits)"],"USGS"],["fosfatos",1,["Bingo"],"USGS"],["litio",1,["Bishasha (Mumba and Kasangura deposits)"],"USGS"],["oro",1,["Bishasha (Mumba and Kasangura deposits)"],"USGS"],["wolframio",1,["Bishasha (Mumba and Kasangura deposits)"],"USGS"]]
@@ -5553,7 +5553,7 @@
       "origenSuperficie": "WD",
       "capital": "Bukavu",
       "origenCapital": "NE",
-      "ciudades": [["Bukavu",707053,"region"],["Uvira",null,""]],
+      "ciudades": [["Bukavu",707053,"region"],["Uvira",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["estano",2,["Miluba","Minerga"],"USGS"]]
@@ -5563,7 +5563,7 @@
       "origenSuperficie": "WD",
       "capital": "Matadi",
       "origenCapital": "NE",
-      "ciudades": [["Matadi",306053,"region"],["Moanda",90812,""],["Mbanza-Ngungu",null,""],["Boma",null,""]],
+      "ciudades": [["Matadi",306053,"region"],["Moanda",90812,""],["Mbanza-Ngungu",86000,""],["Boma",86000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -5583,7 +5583,7 @@
       "origenSuperficie": "WD",
       "capital": "Kisangani",
       "origenCapital": "NE",
-      "ciudades": [["Kisangani",935977,"region"],["Wamba",null,""],["Isiro",null,""]],
+      "ciudades": [["Kisangani",935977,"region"],["Wamba",250000,""],["Isiro",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",1,["Kilo-Moto"],"USGS"]]
@@ -5673,7 +5673,7 @@
       "origenSuperficie": "WD",
       "capital": "Djambala",
       "origenCapital": "NE",
-      "ciudades": [["Djambala",null,"region"]],
+      "ciudades": [["Djambala",45000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -5953,7 +5953,7 @@
       "origenSuperficie": "WD",
       "capital": "Mocoa",
       "origenCapital": "NE",
-      "ciudades": [["Mocoa",null,"region"]],
+      "ciudades": [["Mocoa",34000,"region"]],
       "sectores": [0.041,0.582,0.377],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",1,["Mocoa"],"USGS"],["molibdeno",1,["Mocoa"],"USGS"],["petroleo",1,["Acae"],"WD"]]
@@ -6063,7 +6063,7 @@
       "origenSuperficie": "WD",
       "capital": "Fomboni",
       "origenCapital": "NE",
-      "ciudades": [["Fomboni",null,"region"]],
+      "ciudades": [["Fomboni",31000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -6079,8 +6079,8 @@
       "recursos": []
     },
     "CPV-brava": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 183,
+      "origenSuperficie": "INV",
       "capital": "Nova Sintra",
       "origenCapital": "NE",
       "ciudades": [["Nova Sintra",1049,"region"]],
@@ -6103,7 +6103,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Igreja",
       "origenCapital": "NE",
-      "ciudades": [["Igreja",null,"region"]],
+      "ciudades": [["Igreja",3900,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -6123,7 +6123,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Porto Novo",
       "origenCapital": "NE",
-      "ciudades": [["Porto Novo",null,"region"]],
+      "ciudades": [["Porto Novo",3000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -6143,7 +6143,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Ribeira Brava",
       "origenCapital": "NE",
-      "ciudades": [["Ribeira Brava",null,"region"]],
+      "ciudades": [["Ribeira Brava",1500,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -6509,8 +6509,8 @@
       "recursos": []
     },
     "CUB-territorios-de-ultramar": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 6261,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -6913,7 +6913,7 @@
       "origenSuperficie": "WD",
       "capital": "Arta",
       "origenCapital": "NE",
-      "ciudades": [["Arta",null,"region"]],
+      "ciudades": [["Arta",20000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -6963,7 +6963,7 @@
       "origenSuperficie": "WD",
       "capital": "Wesley",
       "origenCapital": "NE",
-      "ciudades": [["Wesley",null,"region"]],
+      "ciudades": [["Wesley",1100,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -7103,7 +7103,7 @@
       "origenSuperficie": "WD",
       "capital": "Sorø",
       "origenCapital": "NE",
-      "ciudades": [["Sorø",null,"region"]],
+      "ciudades": [["Sorø",150000,"region"]],
       "sectores": [0.02,0.213,0.768],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -7443,7 +7443,7 @@
       "origenSuperficie": "WD",
       "capital": "Aïn Defla",
       "origenCapital": "NE",
-      "ciudades": [["Aïn Defla",null,"region"]],
+      "ciudades": [["Aïn Defla",110000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",3,["Fondouk","Rouina","Zaccar"],"USGS"]]
@@ -7703,7 +7703,7 @@
       "origenSuperficie": "WD",
       "capital": "Mila",
       "origenCapital": "NE",
-      "ciudades": [["Mila",null,"region"]],
+      "ciudades": [["Mila",120000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",1,["Sidi Marouf"],"USGS"],["plomo",1,["M'Cid Aiaba"],"USGS"],["zinc",1,["M'Cid Aiaba"],"USGS"]]
@@ -7763,7 +7763,7 @@
       "origenSuperficie": "WD",
       "capital": "Oum El Bouaghi",
       "origenCapital": "NE",
-      "ciudades": [["Oum El Bouaghi",null,"region"]],
+      "ciudades": [["Oum El Bouaghi",110000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["barita",1,["Ain Mimoun"],"USGS"],["sulfato-sodio",1,["Sidi Bouziane"],"USGS"]]
@@ -8873,7 +8873,7 @@
       "origenSuperficie": "WD",
       "capital": "Bahir Dar",
       "origenCapital": "NE",
-      "ciudades": [["Bahir Dar",243300,"region"],["Gondar",207044,""],["Dese",187900,""],["Debre Markos",null,""]],
+      "ciudades": [["Bahir Dar",243300,"region"],["Gondar",207044,""],["Dese",187900,""],["Debre Markos",180000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -8933,7 +8933,7 @@
       "origenSuperficie": "WD",
       "capital": "Adís Abeba",
       "origenCapital": "NE",
-      "ciudades": [["Adís Abeba",3384569,"pais"],["Adama",324000,""],["Giyon",37878,""],["Shashamane",null,""]],
+      "ciudades": [["Adís Abeba",3384569,"pais"],["Adama",324000,""],["Giyon",37878,""],["Shashamane",36000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",6,["Adola Alluvial Deposits","Tulu Kami","Tulu Kapi"],"USGS"],["niquel",3,["Yubdo","Budussa Mountain","Sidamo"],"USGS"],["plata",3,["Yubdo","Adola","Lega Dembi"],"USGS"],["carbonato-sodio",2,["Lake Abiyata","Lake Shala"],"USGS"],["cromo",2,["Yubdo","Budussa Mountain"],"USGS"],["otros-minerales",2,["Lake Abiyata","Lake Shala"],"USGS"],["cobre",1,["Sidamo"],"USGS"],["hierro",1,["Yubdo"],"USGS"],["niobio-tantalio",1,["Kenticha"],"USGS"],["platino",1,["Yubdo"],"USGS"]]
@@ -8959,8 +8959,8 @@
       "recursos": [["cobre",2,["Asmaradebara","Asmera Nippon"],"USGS"],["plomo",1,["Asmera Nippon"],"USGS"],["zinc",1,["Asmera Nippon"],"USGS"]]
     },
     "FIN-brando": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -8979,8 +8979,8 @@
       "recursos": [["cobre",1,["Outokumpu district"],"USGS"],["niquel",1,["Vuonos/Keretti"],"USGS"],["oro",1,["Pampalo"],"USGS"]]
     },
     "FIN-eckero": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9009,8 +9009,8 @@
       "recursos": []
     },
     "FIN-foglo": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9049,8 +9049,8 @@
       "recursos": [["wolframio",1,["Lapeenranta"],"USGS"]]
     },
     "FIN-kokar": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9059,8 +9059,8 @@
       "recursos": []
     },
     "FIN-kumlinge": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9099,8 +9099,8 @@
       "recursos": []
     },
     "FIN-lumparland": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9109,8 +9109,8 @@
       "recursos": []
     },
     "FIN-mariehamn": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9209,8 +9209,8 @@
       "recursos": [["niquel",2,["Enonkoski","Kotalahti"],"USGS"]]
     },
     "FIN-sottunga": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9239,8 +9239,8 @@
       "recursos": []
     },
     "FIN-vardo": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10479,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -9263,7 +9263,7 @@
       "origenSuperficie": "WD",
       "capital": "Levuka",
       "origenCapital": "NE",
-      "ciudades": [["Levuka",null,"region"]],
+      "ciudades": [["Levuka",26000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -9293,7 +9293,7 @@
       "origenSuperficie": "WD",
       "capital": "Motusa",
       "origenCapital": "NE",
-      "ciudades": [["Motusa",null,"region"]],
+      "ciudades": [["Motusa",17000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -9593,7 +9593,7 @@
       "origenSuperficie": "WD",
       "capital": "Weno",
       "origenCapital": "NE",
-      "ciudades": [["Weno",null,"region"]],
+      "ciudades": [["Weno",7600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -9623,7 +9623,7 @@
       "origenSuperficie": "WD",
       "capital": "Colonia",
       "origenCapital": "NE",
-      "ciudades": [["Colonia",null,"region"]],
+      "ciudades": [["Colonia",1900,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -9763,7 +9763,7 @@
       "origenSuperficie": "WD",
       "capital": "Londres",
       "origenCapital": "NE",
-      "ciudades": [["Londres",8416535,"pais"],["Hounslow",103337,""],["Sutton",58880,""],["Ilford",null,""]],
+      "ciudades": [["Londres",8416535,"pais"],["Hounslow",103337,""],["Sutton",58880,""],["Ilford",56000,""]],
       "sectores": [0.007,0.192,0.801],
       "origenSectores": "DOSE:2010:conjunto",
       "recursos": []
@@ -9833,7 +9833,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Jamestown",
       "origenCapital": "WD",
-      "ciudades": [["Georgetown",479,""],["Puerto Grytvyken",null,""]],
+      "ciudades": [["Puerto Grytvyken",800,""],["Georgetown",479,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -10233,7 +10233,7 @@
       "origenSuperficie": "WD",
       "capital": "Dabola",
       "origenCapital": "NE",
-      "ciudades": [["Dabola",38617,"region"],["Faranah",null,""],["Dinguiraye",null,""],["Kissidougou",null,""]],
+      "ciudades": [["Dabola",38617,"region"],["Kissidougou",37000,""],["Faranah",31000,""],["Dinguiraye",10000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -10293,7 +10293,7 @@
       "origenSuperficie": "WD",
       "capital": "Forécariah",
       "origenCapital": "NE",
-      "ciudades": [["Forécariah",23010,"region"],["Kindia",null,""],["Télimélé",null,""]],
+      "ciudades": [["Forécariah",23010,"region"],["Kindia",22000,""],["Télimélé",22000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["bauxita",2,["Bauxite","Kindia"],"USGS"]]
@@ -10323,7 +10323,7 @@
       "origenSuperficie": "WD",
       "capital": "Labé",
       "origenCapital": "NE",
-      "ciudades": [["Labé",107695,"region"],["Tougué",32975,""],["Mali",null,""]],
+      "ciudades": [["Labé",107695,"region"],["Tougué",32975,""],["Mali",22000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -10353,7 +10353,7 @@
       "origenSuperficie": "WD",
       "capital": "Pita",
       "origenCapital": "NE",
-      "ciudades": [["Pita",15000,"region"],["Dalaba",null,""],["Mamou",null,""]],
+      "ciudades": [["Pita",15000,"region"],["Dalaba",14000,""],["Mamou",14000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -10363,7 +10363,7 @@
       "origenSuperficie": "WD",
       "capital": "Nzérékoré",
       "origenCapital": "NE",
-      "ciudades": [["Nzérékoré",280256,"region"],["Gueckedou",221715,""],["Macenta",43900,""],["Beyla",null,""],["Yomou",null,""]],
+      "ciudades": [["Nzérékoré",280256,"region"],["Gueckedou",221715,""],["Macenta",43900,""],["Beyla",41000,""],["Yomou",35000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -10433,7 +10433,7 @@
       "origenSuperficie": "WD",
       "capital": "Mansa Konko",
       "origenCapital": "NE",
-      "ciudades": [["Mansa Konko",null,"region"]],
+      "ciudades": [["Mansa Konko",48000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -10453,7 +10453,7 @@
       "origenSuperficie": "WD",
       "capital": "Basse Santa Su",
       "origenCapital": "NE",
-      "ciudades": [["Basse Santa Su",null,"region"]],
+      "ciudades": [["Basse Santa Su",94000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -10543,7 +10543,7 @@
       "origenSuperficie": "WD",
       "capital": "Buba",
       "origenCapital": "NE",
-      "ciudades": [["Buba",7898,"region"],["Fulacunda",null,""]],
+      "ciudades": [["Buba",7898,"region"],["Fulacunda",5100,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -11133,7 +11133,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Mabaruma",null,""]],
+      "ciudades": [["Mabaruma",1200,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -11153,7 +11153,7 @@
       "origenSuperficie": "WD",
       "capital": "Paradise",
       "origenCapital": "NE",
-      "ciudades": [["Paradise",null,"region"]],
+      "ciudades": [["Paradise",28000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -11183,7 +11183,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Nueva Ámsterdam",null,""]],
+      "ciudades": [["Nueva Ámsterdam",3200,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["bauxita",1,["Kwakwani (Bermine)"],"USGS"]]
@@ -11203,7 +11203,7 @@
       "origenSuperficie": "WD",
       "capital": "Mahdia",
       "origenCapital": "NE",
-      "ciudades": [["Mahdia",null,"region"]],
+      "ciudades": [["Mahdia",2000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",1,["Omai"],"USGS"]]
@@ -11673,7 +11673,7 @@
       "origenSuperficie": "WD",
       "capital": "Gospić",
       "origenCapital": "NE",
-      "ciudades": [["Gospić",null,"region"]],
+      "ciudades": [["Gospić",6800,"region"]],
       "sectores": [0.129,0.251,0.62],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -12193,7 +12193,7 @@
       "origenSuperficie": "WD",
       "capital": "Mamuju",
       "origenCapital": "NE",
-      "ciudades": [["Mamuju",278764,"region"],["Majene",null,""]],
+      "ciudades": [["Mamuju",278764,"region"],["Majene",100000,""]],
       "sectores": [0.436,0.185,0.379],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -12263,7 +12263,7 @@
       "origenSuperficie": "WD",
       "capital": "Semarang",
       "origenCapital": "NE",
-      "ciudades": [["Semarang",1555984,"region"],["Surakarta",552118,""],["Pekalongan",298386,""],["Tegal",275789,""],["Cilacap",null,""]],
+      "ciudades": [["Semarang",1555984,"region"],["Surakarta",552118,""],["Pekalongan",298386,""],["Tegal",275789,""],["Cilacap",250000,""]],
       "sectores": [0.16,0.472,0.368],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -12283,7 +12283,7 @@
       "origenSuperficie": "WD",
       "capital": "Surabaya",
       "origenCapital": "NE",
-      "ciudades": [["Surabaya",3009286,"region"],["Jember",2430185,""],["Malang",866118,""],["Kediri",252000,""],["Pasuruan",186262,""],["Sumenep",null,""],["Tuban",null,""]],
+      "ciudades": [["Surabaya",3009286,"region"],["Jember",2430185,""],["Malang",866118,""],["Kediri",252000,""],["Pasuruan",186262,""],["Sumenep",180000,""],["Tuban",180000,""]],
       "sectores": [0.135,0.446,0.419],
       "origenSectores": "DOSE:2010",
       "recursos": [["petroleo",1,["Menara Jara Lidah-kulon"],"WD"]]
@@ -12353,7 +12353,7 @@
       "origenSuperficie": "WD",
       "capital": "Jayapura",
       "origenCapital": "NE",
-      "ciudades": [["Jayapura",315872,"region"],["Biak",null,""]],
+      "ciudades": [["Jayapura",315872,"region"],["Biak",250000,""]],
       "sectores": [0.105,0.63,0.264],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",1,["Grasberg"],"USGS"],["oro",1,["Grasberg"],"USGS"],["plata",1,["Grasberg"],"USGS"]]
@@ -12503,7 +12503,7 @@
       "origenSuperficie": "WD",
       "capital": "Damán",
       "origenCapital": "NE",
-      "ciudades": [["Silvassa",21890,""],["Damán",null,"region"]],
+      "ciudades": [["Silvassa",21890,""],["Damán",21000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -12593,7 +12593,7 @@
       "origenSuperficie": "WD",
       "capital": "Bangalore",
       "origenCapital": "NE",
-      "ciudades": [["Bangalore",9621551,"region"],["Shimoga",null,""]],
+      "ciudades": [["Bangalore",9621551,"region"],["Shimoga",250000,""]],
       "sectores": [0.18,0.287,0.534],
       "origenSectores": "DOSE:2010",
       "recursos": [["hierro",4,["Bababudan","Chiknayakanhalli","Chitaldrug area"],"USGS"],["oro",1,["Kolar"],"USGS"]]
@@ -12633,7 +12633,7 @@
       "origenSuperficie": "WD",
       "capital": "Bombay",
       "origenCapital": "NE",
-      "ciudades": [["Bombay",12442373,"region"],["Pune",3115431,""],["Nagpur",2405665,""],["Nashik",1486053,""],["Aurangabad",1175116,""],["Solapur",1057000,""],["Sangli",436639,""],["Kalyan",null,""]],
+      "ciudades": [["Bombay",12442373,"region"],["Pune",3115431,""],["Nagpur",2405665,""],["Nashik",1486053,""],["Aurangabad",1175116,""],["Solapur",1057000,""],["Sangli",436639,""],["Kalyan",250000,""]],
       "sectores": [0.123,0.297,0.58],
       "origenSectores": "DOSE:2010",
       "recursos": [["carbon",7,["Rohna Coal Mine","Pipla Coal Mine","Sasti colliery"],"WD"],["bauxita",2,["Kolhapur area","Udgiri-Dhangarwadi"],"USGS"]]
@@ -12703,7 +12703,7 @@
       "origenSuperficie": "WD",
       "capital": "Puducherry",
       "origenCapital": "NE",
-      "ciudades": [["Puducherry",null,"region"]],
+      "ciudades": [["Puducherry",120000,"region"]],
       "sectores": [0.059,0.454,0.488],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -12783,7 +12783,7 @@
       "origenSuperficie": "WD",
       "capital": "Cavan",
       "origenCapital": "NE",
-      "ciudades": [["Cavan",null,"region"]],
+      "ciudades": [["Cavan",8900,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -12903,7 +12903,7 @@
       "origenSuperficie": "WD",
       "capital": "Portlaoise",
       "origenCapital": "NE",
-      "ciudades": [["Portlaoise",null,"region"]],
+      "ciudades": [["Portlaoise",9300,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -12913,7 +12913,7 @@
       "origenSuperficie": "WD",
       "capital": "Carrick-on-Shannon",
       "origenCapital": "NE",
-      "ciudades": [["Carrick-on-Shannon",null,"region"]],
+      "ciudades": [["Carrick-on-Shannon",4600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -12933,7 +12933,7 @@
       "origenSuperficie": "WD",
       "capital": "Longford",
       "origenCapital": "NE",
-      "ciudades": [["Longford",null,"region"]],
+      "ciudades": [["Longford",3200,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -12963,7 +12963,7 @@
       "origenSuperficie": "WD",
       "capital": "Navan",
       "origenCapital": "NE",
-      "ciudades": [["Navan",null,"region"]],
+      "ciudades": [["Navan",19000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["zinc",1,["Tara (Navan)"],"USGS"]]
@@ -12973,7 +12973,7 @@
       "origenSuperficie": "WD",
       "capital": "Monaghan",
       "origenCapital": "NE",
-      "ciudades": [["Monaghan",null,"region"]],
+      "ciudades": [["Monaghan",8000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -12993,7 +12993,7 @@
       "origenSuperficie": "WD",
       "capital": "Roscommon",
       "origenCapital": "NE",
-      "ciudades": [["Roscommon",null,"region"]],
+      "ciudades": [["Roscommon",10000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -13063,7 +13063,7 @@
       "origenSuperficie": "WD",
       "capital": "Wicklow Town",
       "origenCapital": "NE",
-      "ciudades": [["Wicklow Town",null,"region"]],
+      "ciudades": [["Wicklow Town",11000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -13423,7 +13423,7 @@
       "origenSuperficie": "WD",
       "capital": "Nasiriya",
       "origenCapital": "NE",
-      "ciudades": [["Nasiriya",860200,"region"],["Ash Shatrah",null,""]],
+      "ciudades": [["Nasiriya",860200,"region"],["Ash Shatrah",220000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["petroleo",3,["Garraf Oil Field","al Kati'ah oilfield"],"WD"]]
@@ -13903,7 +13903,7 @@
       "origenSuperficie": "WD",
       "capital": "May Pen",
       "origenCapital": "NE",
-      "ciudades": [["May Pen",null,"region"]],
+      "ciudades": [["May Pen",44000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14003,7 +14003,7 @@
       "origenSuperficie": "WD",
       "capital": "Port Maria",
       "origenCapital": "NE",
-      "ciudades": [["Port Maria",null,"region"]],
+      "ciudades": [["Port Maria",22000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14023,7 +14023,7 @@
       "origenSuperficie": "WD",
       "capital": "Falmouth",
       "origenCapital": "NE",
-      "ciudades": [["Falmouth",null,"region"]],
+      "ciudades": [["Falmouth",11000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14123,7 +14123,7 @@
       "origenSuperficie": "WD",
       "capital": "Madaba",
       "origenCapital": "NE",
-      "ciudades": [["Madaba",null,"region"]],
+      "ciudades": [["Madaba",16000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14353,7 +14353,7 @@
       "origenSuperficie": "WD",
       "capital": "Turgai",
       "origenCapital": "NE",
-      "ciudades": [["Kostanái",214961,""],["Roudny",109659,""],["Turgai",null,"region"]],
+      "ciudades": [["Kostanái",214961,""],["Roudny",109659,""],["Turgai",100000,"region"]],
       "sectores": [0.172,0.356,0.472],
       "origenSectores": "DOSE:2010",
       "recursos": [["hierro",5,["Aleshinskoe","Ayatskoe","Kacharskoe"],"USGS"],["bauxita",4,["Ajatskoe 1","Koktauskoe","Krasnooktjabr'skoe"],"USGS"],["molibdeno",2,["Dorozhilovskoe","Smirnovskoe"],"USGS"],["amianto",1,["Dzhetygarinskoe 1"],"USGS"],["circonio",1,["Kundybai"],"USGS"],["niquel",1,["Kundybajskoe, Shevchenkovskoe"],"USGS"],["talco",1,["Dzhetygarinskoe 2"],"USGS"],["tierras-raras",1,["Kundybajskoe"],"USGS"]]
@@ -14583,7 +14583,7 @@
       "origenSuperficie": "WD",
       "capital": "Sisophon",
       "origenCapital": "NE",
-      "ciudades": [["Sisophon",null,"region"]],
+      "ciudades": [["Sisophon",90000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14663,7 +14663,7 @@
       "origenSuperficie": "WD",
       "capital": "Chbar Mon",
       "origenCapital": "NE",
-      "ciudades": [["Chbar Mon",null,"region"]],
+      "ciudades": [["Chbar Mon",160000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14713,7 +14713,7 @@
       "origenSuperficie": "WD",
       "capital": "Samraong",
       "origenCapital": "NE",
-      "ciudades": [["Samraong",null,"region"]],
+      "ciudades": [["Samraong",33000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14733,7 +14733,7 @@
       "origenSuperficie": "WD",
       "capital": "Preah Wijía",
       "origenCapital": "NE",
-      "ciudades": [["Preah Wijía",null,"region"]],
+      "ciudades": [["Preah Wijía",31000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",1,["Phnom Deck"],"USGS"]]
@@ -14753,7 +14753,7 @@
       "origenSuperficie": "WD",
       "capital": "Pursat",
       "origenCapital": "NE",
-      "ciudades": [["Pursat",null,"region"]],
+      "ciudades": [["Pursat",80000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14763,7 +14763,7 @@
       "origenSuperficie": "WD",
       "capital": "Banlung",
       "origenCapital": "NE",
-      "ciudades": [["Banlung",17000,"region"],["Lumphat",null,""]],
+      "ciudades": [["Banlung",17000,"region"],["Lumphat",16000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14803,7 +14803,7 @@
       "origenSuperficie": "WD",
       "capital": "Svay Rieng",
       "origenCapital": "NE",
-      "ciudades": [["Svay Rieng",null,"region"]],
+      "ciudades": [["Svay Rieng",46000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14863,7 +14863,7 @@
       "origenSuperficie": "WD",
       "capital": "Market Shop",
       "origenCapital": "NE",
-      "ciudades": [["Market Shop",null,"region"]],
+      "ciudades": [["Market Shop",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -14883,7 +14883,7 @@
       "origenSuperficie": "WD",
       "capital": "Dieppe Bay",
       "origenCapital": "NE",
-      "ciudades": [["Dieppe Bay",null,"region"]],
+      "ciudades": [["Dieppe Bay",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15103,7 +15103,7 @@
       "origenSuperficie": "WD",
       "capital": "Muan",
       "origenCapital": "NE",
-      "ciudades": [["Gwangju",1501557,""],["Yeosu",273761,""],["Mokpo",214534,""],["Muan",null,"region"]],
+      "ciudades": [["Gwangju",1501557,""],["Yeosu",273761,""],["Mokpo",214534,""],["Muan",160000,"region"]],
       "sectores": [0.084,0.522,0.394],
       "origenSectores": "DOSE:2010",
       "recursos": [["otros-minerales",1,["Wando"],"USGS"]]
@@ -15143,7 +15143,7 @@
       "origenSuperficie": "WD",
       "capital": "Hawalli",
       "origenCapital": "NE",
-      "ciudades": [["Hawalli",null,"region"]],
+      "ciudades": [["Hawalli",57000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["petroleo",1,[],"WD"]]
@@ -15213,7 +15213,7 @@
       "origenSuperficie": "WD",
       "capital": "Pakxan",
       "origenCapital": "NE",
-      "ciudades": [["Pakxan",null,"region"]],
+      "ciudades": [["Pakxan",64000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15233,7 +15233,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Sam Nư̄a",null,""]],
+      "ciudades": [["Sam Nư̄a",38000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15273,7 +15273,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Mư̄ang Sai",null,""]],
+      "ciudades": [["Mư̄ang Sai",45000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15293,7 +15293,7 @@
       "origenSuperficie": "WD",
       "capital": "Vientián",
       "origenCapital": "NE",
-      "ciudades": [["Vientián",783000,"pais"],["Phonhong",null,""]],
+      "ciudades": [["Vientián",783000,"pais"],["Phonhong",57000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",1,["Pha Lek"],"USGS"],["potasa",1,["Vientiane Plain"],"USGS"]]
@@ -15303,7 +15303,7 @@
       "origenSuperficie": "WD",
       "capital": "Sainyabuli",
       "origenCapital": "NE",
-      "ciudades": [["Sainyabuli",null,"region"],["Sainyabuli",null,"region"]],
+      "ciudades": [["Sainyabuli",46000,"region"],["Sainyabuli",46000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15313,7 +15313,7 @@
       "origenSuperficie": "WD",
       "capital": "Salavan",
       "origenCapital": "NE",
-      "ciudades": [["Salavan",null,"region"]],
+      "ciudades": [["Salavan",60000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15443,7 +15443,7 @@
       "origenSuperficie": "WD",
       "capital": "Bopolu",
       "origenCapital": "NE",
-      "ciudades": [["Bopolu",null,"region"]],
+      "ciudades": [["Bopolu",17000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",1,["Wologisi (Wologosi)"],"USGS"]]
@@ -15453,7 +15453,7 @@
       "origenSuperficie": "WD",
       "capital": "Buchanan",
       "origenCapital": "NE",
-      "ciudades": [["Buchanan",null,"region"]],
+      "ciudades": [["Buchanan",47000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15463,7 +15463,7 @@
       "origenSuperficie": "WD",
       "capital": "Robertsport",
       "origenCapital": "NE",
-      "ciudades": [["Robertsport",null,"region"]],
+      "ciudades": [["Robertsport",17000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",2,["Bea Mountain","Mano River"],"USGS"]]
@@ -15473,7 +15473,7 @@
       "origenSuperficie": "WD",
       "capital": "Zwedru",
       "origenCapital": "NE",
-      "ciudades": [["Zwedru",null,"region"]],
+      "ciudades": [["Zwedru",16000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15493,7 +15493,7 @@
       "origenSuperficie": "WD",
       "capital": "Voinjama",
       "origenCapital": "NE",
-      "ciudades": [["Voinjama",null,"region"]],
+      "ciudades": [["Voinjama",52000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15503,7 +15503,7 @@
       "origenSuperficie": "WD",
       "capital": "Kakata",
       "origenCapital": "NE",
-      "ciudades": [["Kakata",null,"region"]],
+      "ciudades": [["Kakata",25000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15513,7 +15513,7 @@
       "origenSuperficie": "WD",
       "capital": "Harper",
       "origenCapital": "NE",
-      "ciudades": [["Harper",null,"region"]],
+      "ciudades": [["Harper",14000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15543,7 +15543,7 @@
       "origenSuperficie": "WD",
       "capital": "Fish Town",
       "origenCapital": "NE",
-      "ciudades": [["Fish Town",null,"region"]],
+      "ciudades": [["Fish Town",12000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15553,7 +15553,7 @@
       "origenSuperficie": "WD",
       "capital": "River Cess",
       "origenCapital": "NE",
-      "ciudades": [["River Cess",null,"region"]],
+      "ciudades": [["River Cess",13000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15613,7 +15613,7 @@
       "origenSuperficie": "WD",
       "capital": "Hun",
       "origenCapital": "NE",
-      "ciudades": [["Hun",null,"region"]],
+      "ciudades": [["Hun",45000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["petroleo",4,["Sarir field","Khalifah Oil Field","Khuff Oil Field"],"WD"],["azufre",1,["El Asruj (El Aswad)"],"USGS"]]
@@ -15743,7 +15743,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Sabha",
       "origenCapital": "NE",
-      "ciudades": [["Sabha",null,"region"]],
+      "ciudades": [["Sabha",29000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -15773,7 +15773,7 @@
       "origenSuperficie": "WD",
       "capital": "Awbari",
       "origenCapital": "NE",
-      "ciudades": [["Awbari",null,"region"]],
+      "ciudades": [["Awbari",28000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["petroleo",1,["El Sharara oil field"],"WD"]]
@@ -15813,7 +15813,7 @@
       "origenSuperficie": "WD",
       "capital": "Choiseul",
       "origenCapital": "NE",
-      "ciudades": [["Choiseul",null,"region"]],
+      "ciudades": [["Choiseul",820,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -16053,7 +16053,7 @@
       "origenSuperficie": "WD",
       "capital": "Colombo",
       "origenCapital": "NE",
-      "ciudades": [["Colombo",752993,"pais"],["Sri Jayawardenapura Kotte",115826,""],["Moratuwa",null,""]],
+      "ciudades": [["Colombo",752993,"pais"],["Sri Jayawardenapura Kotte",115826,""],["Moratuwa",100000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -16123,7 +16123,7 @@
       "origenSuperficie": "WD",
       "capital": "Kilinochchi",
       "origenCapital": "NE",
-      "ciudades": [["Kilinochchi",null,"region"]],
+      "ciudades": [["Kilinochchi",120000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -16133,7 +16133,7 @@
       "origenSuperficie": "WD",
       "capital": "Curunégala",
       "origenCapital": "NE",
-      "ciudades": [["Curunégala",null,"region"]],
+      "ciudades": [["Curunégala",130000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -16213,7 +16213,7 @@
       "origenSuperficie": "WD",
       "capital": "Polonnaruwa",
       "origenCapital": "NE",
-      "ciudades": [["Polonnaruwa",null,"region"]],
+      "ciudades": [["Polonnaruwa",86000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["piedras-preciosas",1,["Elahera"],"USGS"]]
@@ -16223,7 +16223,7 @@
       "origenSuperficie": "WD",
       "capital": "Puttalam",
       "origenCapital": "NE",
-      "ciudades": [["Puttalam",null,"region"]],
+      "ciudades": [["Puttalam",63000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -16233,7 +16233,7 @@
       "origenSuperficie": "WD",
       "capital": "Ratnapura",
       "origenCapital": "NE",
-      "ciudades": [["Ratnapura",null,"region"]],
+      "ciudades": [["Ratnapura",74000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["piedras-preciosas",1,["Ratnapura"],"USGS"]]
@@ -16283,7 +16283,7 @@
       "origenSuperficie": "WD",
       "capital": "Hlotse",
       "origenCapital": "NE",
-      "ciudades": [["Hlotse",null,"region"]],
+      "ciudades": [["Hlotse",34000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -16333,7 +16333,7 @@
       "origenSuperficie": "WD",
       "capital": "Qacha's Nek",
       "origenCapital": "NE",
-      "ciudades": [["Qacha's Nek",null,"region"]],
+      "ciudades": [["Qacha's Nek",13000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -17113,7 +17113,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Toliara",null,""]],
+      "ciudades": [["Toliara",49000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["titanio",1,["Toliara"],"USGS"]]
@@ -17173,7 +17173,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Antsiranana",null,""]],
+      "ciudades": [["Antsiranana",150000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -17183,7 +17183,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Fianarantsoa",null,""]],
+      "ciudades": [["Fianarantsoa",44000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cromo",1,["Valozoro"],"USGS"],["niquel",1,["Valozoro"],"USGS"]]
@@ -17269,21 +17269,21 @@
       "recursos": []
     },
     "MDV-atolon-alif-alif": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Rasdhoo",
       "origenCapital": "NE",
-      "ciudades": [["Rasdhoo",null,"region"]],
+      "ciudades": [["Rasdhoo",2200,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-alif-dhaal": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Mahibadhoo",
       "origenCapital": "NE",
-      "ciudades": [["Mahibadhoo",null,"region"]],
+      "ciudades": [["Mahibadhoo",2600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -17299,8 +17299,8 @@
       "recursos": []
     },
     "MDV-atolon-dhaalu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Kudahuvadhoo",
       "origenCapital": "NE",
       "ciudades": [["Kudahuvadhoo",3580,"region"]],
@@ -17309,48 +17309,48 @@
       "recursos": []
     },
     "MDV-atolon-faafu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Magoodhoo",
       "origenCapital": "NE",
-      "ciudades": [["Magoodhoo",null,"region"]],
+      "ciudades": [["Magoodhoo",2800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-gaafu-alif": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Villingili",
       "origenCapital": "NE",
-      "ciudades": [["Villingili",null,"region"]],
+      "ciudades": [["Villingili",2000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-gaafu-dhaalu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Thinadhoo",
       "origenCapital": "NE",
-      "ciudades": [["Thinadhoo",null,"region"]],
+      "ciudades": [["Thinadhoo",2500,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-gnaviyani": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Fuvammulah",
       "origenCapital": "NE",
-      "ciudades": [["Fuvammulah",null,"region"]],
+      "ciudades": [["Fuvammulah",1800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-haa-alif": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Dhiddhoo",
       "origenCapital": "NE",
       "ciudades": [["Dhiddhoo",2424,"region"]],
@@ -17359,8 +17359,8 @@
       "recursos": []
     },
     "MDV-atolon-haa-dhaalu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Kulhudhuffushi",
       "origenCapital": "NE",
       "ciudades": [["Kulhudhuffushi",6998,"region"]],
@@ -17373,24 +17373,24 @@
       "origenSuperficie": "WD",
       "capital": "Thulusdhoo",
       "origenCapital": "NE",
-      "ciudades": [["Malé",103693,"pais"],["Thulusdhoo",null,"region"]],
+      "ciudades": [["Malé",103693,"pais"],["Thulusdhoo",2100,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-laamu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Fonadhoo",
       "origenCapital": "NE",
-      "ciudades": [["Fonadhoo",null,"region"]],
+      "ciudades": [["Fonadhoo",3300,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-lhaviyani": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Naifaru",
       "origenCapital": "NE",
       "ciudades": [["Naifaru",5082,"region"]],
@@ -17399,61 +17399,61 @@
       "recursos": []
     },
     "MDV-atolon-meemu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Muli",
       "origenCapital": "NE",
-      "ciudades": [["Muli",null,"region"]],
+      "ciudades": [["Muli",3400,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-noonu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Manadhoo",
       "origenCapital": "NE",
-      "ciudades": [["Manadhoo",null,"region"]],
+      "ciudades": [["Manadhoo",3300,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-raa": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Ungoofaaru",
       "origenCapital": "NE",
-      "ciudades": [["Ungoofaaru",null,"region"]],
+      "ciudades": [["Ungoofaaru",1600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-shaviyani": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Funadhoo",
       "origenCapital": "NE",
-      "ciudades": [["Funadhoo",null,"region"]],
+      "ciudades": [["Funadhoo",1700,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-thaa": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Veymandoo",
       "origenCapital": "NE",
-      "ciudades": [["Veymandoo",null,"region"]],
+      "ciudades": [["Veymandoo",1900,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
     },
     "MDV-atolon-vaavu": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 14,
+      "origenSuperficie": "INV",
       "capital": "Felidhoo",
       "origenCapital": "NE",
-      "ciudades": [["Felidhoo",null,"region"]],
+      "ciudades": [["Felidhoo",2700,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -17473,7 +17473,7 @@
       "origenSuperficie": "WD",
       "capital": "Hithadhoo",
       "origenCapital": "NE",
-      "ciudades": [["Hithadhoo",null,"region"]],
+      "ciudades": [["Hithadhoo",810,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -17763,7 +17763,7 @@
       "origenSuperficie": "WD",
       "capital": "Tlaxcala",
       "origenCapital": "NE",
-      "ciudades": [["Tlaxcala",null,"region"]],
+      "ciudades": [["Tlaxcala",100000,"region"]],
       "sectores": [0.038,0.397,0.565],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -17799,8 +17799,8 @@
       "recursos": [["zinc",11,["Concepcion del Oro District","Francisco I. Madero","Fresnillo/Proano"],"USGS"],["plata",10,["Concepcion del Oro District","Fresnillo/Proano","La Colorada (district)"],"USGS"],["plomo",10,["Concepcion del Oro District","Francisco I. Madero","Fresnillo/Proano"],"USGS"],["cobre",6,["Concepcion del Oro District","Francisco I. Madero","Fresnillo/Proano"],"USGS"],["oro",6,["Concepcion del Oro District","Francisco I. Madero","Fresnillo/Proano"],"USGS"],["estroncio",1,["Bermejillo North and South"],"USGS"],["hierro",1,["La Carmen"],"USGS"],["otros-minerales",1,["La Blanca"],"USGS"]]
     },
     "MHL-cadena-ralik": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 90,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -17903,7 +17903,7 @@
       "origenSuperficie": "WD",
       "capital": "Kangaba",
       "origenCapital": "NE",
-      "ciudades": [["Bamako",1810366,"pais"],["Kangaba",null,"region"]],
+      "ciudades": [["Bamako",1810366,"pais"],["Kangaba",250000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -17923,7 +17923,7 @@
       "origenSuperficie": "WD",
       "capital": "Kayes",
       "origenCapital": "NE",
-      "ciudades": [["Kayes",null,"region"]],
+      "ciudades": [["Kayes",250000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["bauxita",1,["Western Mali Bauxites"],"USGS"]]
@@ -17963,7 +17963,7 @@
       "origenSuperficie": "WD",
       "capital": "Segú",
       "origenCapital": "NE",
-      "ciudades": [["Segú",133501,"region"],["San",null,""]],
+      "ciudades": [["Segú",133501,"region"],["San",130000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -17983,14 +17983,14 @@
       "origenSuperficie": "WD",
       "capital": "Sikasso",
       "origenCapital": "NE",
-      "ciudades": [["Sikasso",213977,"region"],["Koutiala",null,""]],
+      "ciudades": [["Sikasso",213977,"region"],["Koutiala",200000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["litio",1,["Sinsinkourou"],"USGS"]]
     },
     "MLT-gozo": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 107,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -18023,7 +18023,7 @@
       "origenSuperficie": "WD",
       "capital": "Pathein",
       "origenCapital": "NE",
-      "ciudades": [["Pathein",287071,"region"],["Hinthada",null,""]],
+      "ciudades": [["Pathein",287071,"region"],["Hinthada",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18033,7 +18033,7 @@
       "origenSuperficie": "WD",
       "capital": "Pegu",
       "origenCapital": "NE",
-      "ciudades": [["Pegu",284179,"region"],["Pyay",134861,""],["Taungoo",110000,""],["Letpadan",null,""]],
+      "ciudades": [["Pegu",284179,"region"],["Pyay",134861,""],["Taungoo",110000,""],["Letpadan",100000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18073,7 +18073,7 @@
       "origenSuperficie": "WD",
       "capital": "Mawlamyaing",
       "origenCapital": "NE",
-      "ciudades": [["Mawlamyaing",289388,"region"],["Mudon",null,""]],
+      "ciudades": [["Mawlamyaing",289388,"region"],["Mudon",170000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18103,7 +18103,7 @@
       "origenSuperficie": "WD",
       "capital": "Magway",
       "origenCapital": "NE",
-      "ciudades": [["Yenangyaung",null,""],["Pakokku",null,""],["Magway",null,"region"]],
+      "ciudades": [["Pakokku",250000,""],["Magway",250000,"region"],["Yenangyaung",130000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18303,7 +18303,7 @@
       "origenSuperficie": "WD",
       "capital": "Plužine",
       "origenCapital": "NE",
-      "ciudades": [["Plužine",null,"region"]],
+      "ciudades": [["Plužine",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18443,7 +18443,7 @@
       "origenSuperficie": "WD",
       "capital": "Mandalgobi",
       "origenCapital": "NE",
-      "ciudades": [["Mandalgobi",null,"region"]],
+      "ciudades": [["Mandalgobi",5100,"region"]],
       "sectores": [0.561,0.108,0.331],
       "origenSectores": "DOSE:2010",
       "recursos": [["carbon",2,["Ovdog Hudag coal mine","Tevshiin Govi coal mine"],"WD"]]
@@ -18473,7 +18473,7 @@
       "origenSuperficie": "WD",
       "capital": "Chinggis",
       "origenCapital": "NE",
-      "ciudades": [["Chinggis",null,"region"]],
+      "ciudades": [["Chinggis",9600,"region"]],
       "sectores": [0.586,0.118,0.296],
       "origenSectores": "DOSE:2010",
       "recursos": [["fluorita",4,["Berkh 1","Bor Undur","Bor-Undur"],"USGS"],["plata",2,["Mongon Ondor","Mungon-Ondur"],"USGS"],["estano",1,["Mungon-Ondur"],"USGS"],["molibdeno",1,["Ondortsagan"],"USGS"],["plomo",1,["Mungon-Ondur"],"USGS"],["wolframio",1,["Ondortsagan"],"USGS"],["zinc",1,["Mungon-Ondur"],"USGS"]]
@@ -18773,7 +18773,7 @@
       "origenSuperficie": "WD",
       "capital": "Kaédi",
       "origenCapital": "NE",
-      "ciudades": [["Kaédi",null,"region"]],
+      "ciudades": [["Kaédi",54000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18783,7 +18783,7 @@
       "origenSuperficie": "WD",
       "capital": "Sélibaby",
       "origenCapital": "NE",
-      "ciudades": [["Sélibaby",null,"region"]],
+      "ciudades": [["Sélibaby",32000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18793,7 +18793,7 @@
       "origenSuperficie": "WD",
       "capital": "Aiún el Atrús",
       "origenCapital": "NE",
-      "ciudades": [["Aiún el Atrús",null,"region"]],
+      "ciudades": [["Aiún el Atrús",39000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -18843,7 +18843,7 @@
       "origenSuperficie": "WD",
       "capital": "Zuérate",
       "origenCapital": "NE",
-      "ciudades": [["Zuérate",null,"region"],["F'dérik",null,""]],
+      "ciudades": [["Zuérate",7700,"region"],["F'dérik",4000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",4,["F'Derik (Zouerate District)","Guelb El Rhein (Zouerate District)","Rouessa (Zouerate District)"],"USGS"]]
@@ -18973,7 +18973,7 @@
       "origenSuperficie": "WD",
       "capital": "Poudre d'Or",
       "origenCapital": "NE",
-      "ciudades": [["Poudre d'Or",null,"region"]],
+      "ciudades": [["Poudre d'Or",13000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19033,7 +19033,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Chikwawa",
       "origenCapital": "NE",
-      "ciudades": [["Chikwawa",null,"region"]],
+      "ciudades": [["Chikwawa",74000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19043,7 +19043,7 @@
       "origenSuperficie": "WD",
       "capital": "Chiradzulu",
       "origenCapital": "NE",
-      "ciudades": [["Chiradzulu",null,"region"]],
+      "ciudades": [["Chiradzulu",110000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19053,7 +19053,7 @@
       "origenSuperficie": "WD",
       "capital": "Karonga",
       "origenCapital": "NE",
-      "ciudades": [["Karonga",42555,"region"],["Chitipa",null,""]],
+      "ciudades": [["Karonga",42555,"region"],["Chitipa",40000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19063,7 +19063,7 @@
       "origenSuperficie": "WD",
       "capital": "Dedza",
       "origenCapital": "NE",
-      "ciudades": [["Dedza",null,"region"]],
+      "ciudades": [["Dedza",110000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19073,7 +19073,7 @@
       "origenSuperficie": "WD",
       "capital": "Dowa",
       "origenCapital": "NE",
-      "ciudades": [["Dowa",null,"region"]],
+      "ciudades": [["Dowa",58000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19083,7 +19083,7 @@
       "origenSuperficie": "WD",
       "capital": "Kasungu",
       "origenCapital": "NE",
-      "ciudades": [["Kasungu",null,"region"]],
+      "ciudades": [["Kasungu",61000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19093,7 +19093,7 @@
       "origenSuperficie": "WD",
       "capital": "Likoma",
       "origenCapital": "NE",
-      "ciudades": [["Likoma",null,"region"]],
+      "ciudades": [["Likoma",69000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19133,7 +19133,7 @@
       "origenSuperficie": "WD",
       "capital": "Mchinji",
       "origenCapital": "NE",
-      "ciudades": [["Mchinji",null,"region"]],
+      "ciudades": [["Mchinji",100000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19153,7 +19153,7 @@
       "origenSuperficie": "WD",
       "capital": "Mwanza",
       "origenCapital": "NE",
-      "ciudades": [["Mwanza",null,"region"]],
+      "ciudades": [["Mwanza",73000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19183,7 +19183,7 @@
       "origenSuperficie": "WD",
       "capital": "Nkhata Bay",
       "origenCapital": "NE",
-      "ciudades": [["Nkhata Bay",null,"region"]],
+      "ciudades": [["Nkhata Bay",78000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19193,7 +19193,7 @@
       "origenSuperficie": "WD",
       "capital": "Nkhotakota",
       "origenCapital": "NE",
-      "ciudades": [["Nkhotakota",null,"region"]],
+      "ciudades": [["Nkhotakota",52000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19203,7 +19203,7 @@
       "origenSuperficie": "WD",
       "capital": "Nsanje",
       "origenCapital": "NE",
-      "ciudades": [["Nsanje",null,"region"]],
+      "ciudades": [["Nsanje",48000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19223,7 +19223,7 @@
       "origenSuperficie": "WD",
       "capital": "Ntchisi",
       "origenCapital": "NE",
-      "ciudades": [["Ntchisi",null,"region"]],
+      "ciudades": [["Ntchisi",49000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19233,7 +19233,7 @@
       "origenSuperficie": "WD",
       "capital": "Phalombe",
       "origenCapital": "NE",
-      "ciudades": [["Phalombe",null,"region"]],
+      "ciudades": [["Phalombe",97000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["fosfatos",1,["Tundulu"],"USGS"],["niobio-tantalio",1,["Tundulu"],"USGS"],["tierras-raras",1,["Tundulu"],"USGS"]]
@@ -19243,7 +19243,7 @@
       "origenSuperficie": "WD",
       "capital": "Rumphi",
       "origenCapital": "NE",
-      "ciudades": [["Rumphi",null,"region"]],
+      "ciudades": [["Rumphi",74000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19253,7 +19253,7 @@
       "origenSuperficie": "WD",
       "capital": "Salima",
       "origenCapital": "NE",
-      "ciudades": [["Salima",null,"region"]],
+      "ciudades": [["Salima",55000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19283,7 +19283,7 @@
       "origenSuperficie": "WD",
       "capital": "Johor Bahru",
       "origenCapital": "NE",
-      "ciudades": [["Johor Bahru",497097,"region"],["Muar",357148,""],["Batu Pahat",null,""],["Kluang",null,""]],
+      "ciudades": [["Johor Bahru",497097,"region"],["Muar",357148,""],["Batu Pahat",250000,""],["Kluang",250000,""]],
       "sectores": [0.127,0.386,0.487],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -19293,7 +19293,7 @@
       "origenSuperficie": "WD",
       "capital": "Alor Setar",
       "origenCapital": "NE",
-      "ciudades": [["Alor Setar",217000,"region"],["Sungai Petani",null,""]],
+      "ciudades": [["Alor Setar",217000,"region"],["Sungai Petani",110000,""]],
       "sectores": [0.125,0.329,0.546],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -19353,7 +19353,7 @@
       "origenSuperficie": "WD",
       "capital": "Kuantan",
       "origenCapital": "NE",
-      "ciudades": [["Kuantan",607778,"region"],["Kuala Lipis",null,""]],
+      "ciudades": [["Kuantan",607778,"region"],["Kuala Lipis",51000,""]],
       "sectores": [0.206,0.286,0.507],
       "origenSectores": "DOSE:2010",
       "recursos": [["estano",2,["Bukit/Sungai","Pahang/Selangor"],"USGS"]]
@@ -19373,7 +19373,7 @@
       "origenSuperficie": "WD",
       "capital": "Ipoh",
       "origenCapital": "NE",
-      "ciudades": [["Ipoh",866772,"region"],["Taiping",null,""],["Teluk Intan",null,""]],
+      "ciudades": [["Ipoh",866772,"region"],["Teluk Intan",250000,""],["Taiping",110000,""]],
       "sectores": [0.152,0.213,0.635],
       "origenSectores": "DOSE:2010",
       "recursos": [["estano",1,["Kinta Valley"],"USGS"]]
@@ -19723,7 +19723,7 @@
       "origenSuperficie": "WD",
       "capital": "Bauchi",
       "origenCapital": "NE",
-      "ciudades": [["Bauchi",493730,"region"],["Azare",null,""]],
+      "ciudades": [["Bauchi",493730,"region"],["Azare",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -19953,7 +19953,7 @@
       "origenSuperficie": "WD",
       "capital": "Akure",
       "origenCapital": "NE",
-      "ciudades": [["Akure",847903,"region"],["Ondo",358430,""],["Owo",222262,""],["Ikare",null,""]],
+      "ciudades": [["Akure",847903,"region"],["Ondo",358430,""],["Owo",222262,""],["Ikare",200000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20033,7 +20033,7 @@
       "origenSuperficie": "WD",
       "capital": "Damaturu",
       "origenCapital": "NE",
-      "ciudades": [["Nguru",150699,""],["Damaturu",88014,"region"],["Gashua",null,""]],
+      "ciudades": [["Nguru",150699,""],["Damaturu",88014,"region"],["Gashua",84000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20063,7 +20063,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Bluefields",null,""]],
+      "ciudades": [["Bluefields",44000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20073,7 +20073,7 @@
       "origenSuperficie": "WD",
       "capital": "Boaco",
       "origenCapital": "NE",
-      "ciudades": [["Boaco",null,"region"]],
+      "ciudades": [["Boaco",25000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20083,7 +20083,7 @@
       "origenSuperficie": "WD",
       "capital": "Jinotepe",
       "origenCapital": "NE",
-      "ciudades": [["Jinotepe",null,"region"]],
+      "ciudades": [["Jinotepe",29000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20103,7 +20103,7 @@
       "origenSuperficie": "WD",
       "capital": "Juigalpa",
       "origenCapital": "NE",
-      "ciudades": [["Juigalpa",null,"region"]],
+      "ciudades": [["Juigalpa",16000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20133,7 +20133,7 @@
       "origenSuperficie": "WD",
       "capital": "Jinotega",
       "origenCapital": "NE",
-      "ciudades": [["Jinotega",null,"region"]],
+      "ciudades": [["Jinotega",44000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20153,7 +20153,7 @@
       "origenSuperficie": "WD",
       "capital": "Somoto",
       "origenCapital": "NE",
-      "ciudades": [["Somoto",null,"region"]],
+      "ciudades": [["Somoto",22000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20193,7 +20193,7 @@
       "origenSuperficie": "WD",
       "capital": "Ocotal",
       "origenCapital": "NE",
-      "ciudades": [["Ocotal",null,"region"]],
+      "ciudades": [["Ocotal",36000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20213,7 +20213,7 @@
       "origenSuperficie": "WD",
       "capital": "Rivas",
       "origenCapital": "NE",
-      "ciudades": [["Rivas",null,"region"]],
+      "ciudades": [["Rivas",31000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20353,7 +20353,7 @@
       "origenSuperficie": "WD",
       "capital": "Arendal",
       "origenCapital": "NE",
-      "ciudades": [["Arendal",null,"region"]],
+      "ciudades": [["Arendal",19000,"region"]],
       "sectores": [0.012,0.271,0.717],
       "origenSectores": "DOSE:2010",
       "recursos": [["niquel",1,["Flatt"],"USGS"]]
@@ -20363,7 +20363,7 @@
       "origenSuperficie": "WD",
       "capital": "Drammen",
       "origenCapital": "NE",
-      "ciudades": [["Drammen",null,"region"]],
+      "ciudades": [["Drammen",40000,"region"]],
       "sectores": [0.013,0.325,0.663],
       "origenSectores": "DOSE:2010",
       "recursos": [["plata",1,["Kongsberg"],"USGS"]]
@@ -20399,8 +20399,8 @@
       "recursos": []
     },
     "NOR-isla-bouvet": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 17392,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -20483,7 +20483,7 @@
       "origenSuperficie": "WD",
       "capital": "Hermansverk",
       "origenCapital": "NE",
-      "ciudades": [["Hermansverk",null,"region"]],
+      "ciudades": [["Hermansverk",13000,"region"]],
       "sectores": [0.069,0.349,0.582],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -20613,7 +20613,7 @@
       "origenSuperficie": "WD",
       "capital": "Jumla",
       "origenCapital": "NE",
-      "ciudades": [["Jumla",null,"region"]],
+      "ciudades": [["Jumla",250000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20633,7 +20633,7 @@
       "origenSuperficie": "WD",
       "capital": "Bhimdatta",
       "origenCapital": "NE",
-      "ciudades": [["Bhimdatta",104599,"region"],["Dadeldhura",null,""]],
+      "ciudades": [["Bhimdatta",104599,"region"],["Dadeldhura",59000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20663,7 +20663,7 @@
       "origenSuperficie": "WD",
       "capital": "Tulsipur",
       "origenCapital": "NE",
-      "ciudades": [["Tulsipur",51537,"region"],["Salyan",null,""]],
+      "ciudades": [["Tulsipur",51537,"region"],["Salyan",49000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20683,7 +20683,7 @@
       "origenSuperficie": "WD",
       "capital": "Dipayal Silgadhi",
       "origenCapital": "NE",
-      "ciudades": [["Dhangarhi",101970,""],["Dipayal Silgadhi",null,"region"]],
+      "ciudades": [["Dhangarhi",101970,""],["Dipayal Silgadhi",97000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -20833,7 +20833,7 @@
       "origenSuperficie": "WD",
       "capital": "Auckland",
       "origenCapital": "NE",
-      "ciudades": [["Auckland",1467800,"region"],["North Shore City",205605,""],["Waitakere",null,""],["Manukau",null,""]],
+      "ciudades": [["Auckland",1467800,"region"],["North Shore City",205605,""],["Manukau",120000,""],["Waitakere",70000,""]],
       "sectores": [0.003,0.214,0.783],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -20919,8 +20919,8 @@
       "recursos": []
     },
     "NZL-islas-kermadec": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10532,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -20929,8 +20929,8 @@
       "recursos": []
     },
     "NZL-islas-snares": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10532,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -20939,8 +20939,8 @@
       "recursos": []
     },
     "NZL-islas-tres-reyes": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10532,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -21039,8 +21039,8 @@
       "recursos": []
     },
     "NZL-tokelau": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 10532,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [["Atafu",541,""]],
@@ -21093,7 +21093,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Rustaq",null,""]],
+      "ciudades": [["Rustaq",28000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21123,7 +21123,7 @@
       "origenSuperficie": "WD",
       "capital": "Haima",
       "origenCapital": "NE",
-      "ciudades": [["Haima",null,"region"]],
+      "ciudades": [["Haima",5600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["petroleo",9,["Qarn Alam","Mahjūr","Musallim"],"WD"]]
@@ -21173,7 +21173,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Ibra",null,""]],
+      "ciudades": [["Ibra",20000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21303,7 +21303,7 @@
       "origenSuperficie": "WD",
       "capital": "Bocas del Toro",
       "origenCapital": "NE",
-      "ciudades": [["Bocas del Toro",null,"region"],["Llano Tugrí",null,""]],
+      "ciudades": [["Bocas del Toro",13000,"region"],["Llano Tugrí",5400,""]],
       "sectores": [0.18,0.057,0.763],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -21323,7 +21323,7 @@
       "origenSuperficie": "WD",
       "capital": "Unión Chocó",
       "origenCapital": "NE",
-      "ciudades": [["Unión Chocó",null,"region"]],
+      "ciudades": [["Unión Chocó",1900,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21333,7 +21333,7 @@
       "origenSuperficie": "WD",
       "capital": "Gaigirgordub",
       "origenCapital": "NE",
-      "ciudades": [["Gaigirgordub",null,"region"]],
+      "ciudades": [["Gaigirgordub",5600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21833,7 +21833,7 @@
       "origenSuperficie": "WD",
       "capital": "Ngetkib",
       "origenCapital": "NE",
-      "ciudades": [["Ngetkib",null,"region"]],
+      "ciudades": [["Ngetkib",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21843,7 +21843,7 @@
       "origenSuperficie": "WD",
       "capital": "Ngeremasch",
       "origenCapital": "NE",
-      "ciudades": [["Ngeremasch",null,"region"]],
+      "ciudades": [["Ngeremasch",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21853,7 +21853,7 @@
       "origenSuperficie": "WD",
       "capital": "Hatohobei",
       "origenCapital": "NE",
-      "ciudades": [["Hatohobei",null,"region"]],
+      "ciudades": [["Hatohobei",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21883,7 +21883,7 @@
       "origenSuperficie": "WD",
       "capital": "Ngerulmud",
       "origenCapital": "NE",
-      "ciudades": [["Ngerulmud",null,"pais"]],
+      "ciudades": [["Ngerulmud",800,"pais"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21903,7 +21903,7 @@
       "origenSuperficie": "WD",
       "capital": "Mengellang",
       "origenCapital": "NE",
-      "ciudades": [["Mengellang",null,"region"]],
+      "ciudades": [["Mengellang",800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -21993,7 +21993,7 @@
       "origenSuperficie": "WD",
       "capital": "Arawa",
       "origenCapital": "NE",
-      "ciudades": [["Arawa",38200,"region"],["Buka",null,""]],
+      "ciudades": [["Arawa",38200,"region"],["Buka",34000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",1,["Bougainville"],"USGS"],["molibdeno",1,["Bougainville"],"USGS"]]
@@ -22013,7 +22013,7 @@
       "origenSuperficie": "WD",
       "capital": "Wabag",
       "origenCapital": "NE",
-      "ciudades": [["Wabag",null,"region"]],
+      "ciudades": [["Wabag",60000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",1,["Porgera/Waruwari"],"USGS"],["plata",1,["Porgera/Waruwari"],"USGS"]]
@@ -22023,7 +22023,7 @@
       "origenSuperficie": "WD",
       "capital": "Kerema",
       "origenCapital": "NE",
-      "ciudades": [["Kerema",null,"region"]],
+      "ciudades": [["Kerema",68000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["gas",1,["Elk-Antelope"],"WD"]]
@@ -22033,7 +22033,7 @@
       "origenSuperficie": "WD",
       "capital": "Madang",
       "origenCapital": "NE",
-      "ciudades": [["Madang",null,"region"]],
+      "ciudades": [["Madang",60000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",1,["Yandera"],"USGS"],["oro",1,["Yandera"],"USGS"],["plata",1,["Yandera"],"USGS"]]
@@ -22043,7 +22043,7 @@
       "origenSuperficie": "WD",
       "capital": "Lorengau",
       "origenCapital": "NE",
-      "ciudades": [["Lorengau",null,"region"]],
+      "ciudades": [["Lorengau",66000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22053,7 +22053,7 @@
       "origenSuperficie": "WD",
       "capital": "Alotau",
       "origenCapital": "NE",
-      "ciudades": [["Alotau",null,"region"]],
+      "ciudades": [["Alotau",71000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22073,7 +22073,7 @@
       "origenSuperficie": "WD",
       "capital": "Rabaul",
       "origenCapital": "NE",
-      "ciudades": [["Rabaul",7024,"region"],["Kokopo",null,""]],
+      "ciudades": [["Rabaul",7024,"region"],["Kokopo",6700,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22083,7 +22083,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Kimbe",null,""]],
+      "ciudades": [["Kimbe",44000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22113,7 +22113,7 @@
       "origenSuperficie": "WD",
       "capital": "Popondetta",
       "origenCapital": "NE",
-      "ciudades": [["Popondetta",null,"region"]],
+      "ciudades": [["Popondetta",48000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22133,7 +22133,7 @@
       "origenSuperficie": "WD",
       "capital": "Vanimo",
       "origenCapital": "NE",
-      "ciudades": [["Vanimo",null,"region"]],
+      "ciudades": [["Vanimo",42000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",1,["Frieda River"],"USGS"],["oro",1,["Frieda River"],"USGS"],["plata",1,["Frieda River"],"USGS"]]
@@ -22143,7 +22143,7 @@
       "origenSuperficie": "WD",
       "capital": "Wewak",
       "origenCapital": "NE",
-      "ciudades": [["Wewak",null,"region"]],
+      "ciudades": [["Wewak",40000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22153,7 +22153,7 @@
       "origenSuperficie": "WD",
       "capital": "Kundiawa",
       "origenCapital": "NE",
-      "ciudades": [["Kundiawa",null,"region"],["Kundiawa",null,"region"]],
+      "ciudades": [["Kundiawa",49000,"region"],["Kundiawa",49000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22163,7 +22163,7 @@
       "origenSuperficie": "WD",
       "capital": "Mendi",
       "origenCapital": "NE",
-      "ciudades": [["Mendi",null,"region"]],
+      "ciudades": [["Mendi",48000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["gas",1,["Hides gas field"],"WD"],["petroleo",1,["Hides gas field"],"WD"]]
@@ -22433,7 +22433,7 @@
       "origenSuperficie": "WD",
       "capital": "Pyongsong",
       "origenCapital": "NE",
-      "ciudades": [["Namp'o",366815,""],["Sunchon",297317,""],["Pyongsong",236583,"region"],["Sin-Ni",null,""]],
+      "ciudades": [["Namp'o",366815,""],["Sunchon",297317,""],["Pyongsong",236583,"region"],["Sin-Ni",220000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",1,["Geumdeogsan"],"USGS"]]
@@ -22473,7 +22473,7 @@
       "origenSuperficie": "WD",
       "capital": "Aveiro",
       "origenCapital": "NE",
-      "ciudades": [["Aveiro",null,"region"]],
+      "ciudades": [["Aveiro",78000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22493,7 +22493,7 @@
       "origenSuperficie": "WD",
       "capital": "Beja",
       "origenCapital": "NE",
-      "ciudades": [["Beja",null,"region"]],
+      "ciudades": [["Beja",150000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["zinc",2,["Aljustrel","Nueves-Corvo"],"USGS"]]
@@ -22513,7 +22513,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Bragança",
       "origenCapital": "NE",
-      "ciudades": [["Bragança",null,"region"]],
+      "ciudades": [["Bragança",31000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22523,7 +22523,7 @@
       "origenSuperficie": "WD",
       "capital": "Castelo Branco",
       "origenCapital": "NE",
-      "ciudades": [["Castelo Branco",null,"region"]],
+      "ciudades": [["Castelo Branco",39000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",1,["Panasqueira"],"USGS"]]
@@ -22543,7 +22543,7 @@
       "origenSuperficie": "WD",
       "capital": "Évora",
       "origenCapital": "NE",
-      "ciudades": [["Évora",null,"region"]],
+      "ciudades": [["Évora",35000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22553,7 +22553,7 @@
       "origenSuperficie": "WD",
       "capital": "Faro",
       "origenCapital": "NE",
-      "ciudades": [["Faro",null,"region"]],
+      "ciudades": [["Faro",48000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22563,7 +22563,7 @@
       "origenSuperficie": "WD",
       "capital": "Guarda",
       "origenCapital": "NE",
-      "ciudades": [["Guarda",null,"region"]],
+      "ciudades": [["Guarda",31000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["litio",1,["Guarda"],"USGS"]]
@@ -22573,7 +22573,7 @@
       "origenSuperficie": "WD",
       "capital": "Leiria",
       "origenCapital": "NE",
-      "ciudades": [["Leiria",null,"region"]],
+      "ciudades": [["Leiria",120000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["carbon",1,["Guimarota"],"WD"]]
@@ -22623,7 +22623,7 @@
       "origenSuperficie": "WD",
       "capital": "Santarém",
       "origenCapital": "NE",
-      "ciudades": [["Santarém",null,"region"]],
+      "ciudades": [["Santarém",35000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22643,7 +22643,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Viana do Castelo",
       "origenCapital": "NE",
-      "ciudades": [["Viana do Castelo",null,"region"]],
+      "ciudades": [["Viana do Castelo",37000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22653,7 +22653,7 @@
       "origenSuperficie": "WD",
       "capital": "Vila Real",
       "origenCapital": "NE",
-      "ciudades": [["Vila Real",null,"region"]],
+      "ciudades": [["Vila Real",28000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22663,7 +22663,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Viseu",
       "origenCapital": "NE",
-      "ciudades": [["Viseu",null,"region"]],
+      "ciudades": [["Viseu",58000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22673,7 +22673,7 @@
       "origenSuperficie": "WD",
       "capital": "Fuerte Olimpo",
       "origenCapital": "NE",
-      "ciudades": [["Fuerte Olimpo",4445,"region"],["Mayor Pablo Lagerenza",null,""]],
+      "ciudades": [["Fuerte Olimpo",4445,"region"],["Mayor Pablo Lagerenza",800,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22713,7 +22713,7 @@
       "origenSuperficie": "WD",
       "capital": "Filadelfia",
       "origenCapital": "NE",
-      "ciudades": [["Filadelfia",18210,"region"],["Mariscal José Félix Estigarribia",15219,""],["General Eugenio Alejandrino Garay",null,""]],
+      "ciudades": [["Filadelfia",18210,"region"],["Mariscal José Félix Estigarribia",15219,""],["General Eugenio Alejandrino Garay",2000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -22869,8 +22869,8 @@
       "recursos": []
     },
     "PYF-islas-australes": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 694,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -22983,7 +22983,7 @@
       "origenSuperficie": "WD",
       "capital": "Umm Salal Mohammed",
       "origenCapital": "NE",
-      "ciudades": [["Umm Salal Mohammed",null,"region"]],
+      "ciudades": [["Umm Salal Mohammed",22000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23333,7 +23333,7 @@
       "origenSuperficie": "WD",
       "capital": "Dammam",
       "origenCapital": "NE",
-      "ciudades": [["Dammam",903312,"region"],["Hofuf",660788,""],["Qatif",524182,""],["Hafar Al-Batin",389993,""],["Jubail",378949,""],["Al-Mubarraz",null,""]],
+      "ciudades": [["Dammam",903312,"region"],["Hofuf",660788,""],["Qatif",524182,""],["Hafar Al-Batin",389993,""],["Jubail",378949,""],["Al-Mubarraz",250000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["petroleo",31,["Shaybah","Campo Ghawar","Khurais oil field"],"WD"],["gas",1,["Safaniya Oil Field"],"WD"]]
@@ -23363,7 +23363,7 @@
       "origenSuperficie": "WD",
       "capital": "Sakaka",
       "origenCapital": "NE",
-      "ciudades": [["Sakaka",150257,"region"],["An Nabk",null,""]],
+      "ciudades": [["Sakaka",150257,"region"],["An Nabk",39000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["fosfatos",3,["Al Amud","Thaniyat","West Thaniyat"],"USGS"]]
@@ -23413,7 +23413,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Nyala",
       "origenCapital": "NE",
-      "ciudades": [["Nyala",492984,"region"],["Ed Daein",null,""]],
+      "ciudades": [["Nyala",492984,"region"],["Ed Daein",180000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",1,["Hofrat En Nahas"],"USGS"]]
@@ -23433,7 +23433,7 @@
       "origenSuperficie": "WD",
       "capital": "Yuba",
       "origenCapital": "NE",
-      "ciudades": [["Yuba",372410,"region"],["Yei",null,""]],
+      "ciudades": [["Yuba",372410,"region"],["Yei",40000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23473,7 +23473,7 @@
       "origenSuperficie": "WD",
       "capital": "El Manaqil",
       "origenCapital": "NE",
-      "ciudades": [["El Manaqil",99775,"region"],["Wad Madani",null,""]],
+      "ciudades": [["El Manaqil",99775,"region"],["Wad Madani",95000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23523,7 +23523,7 @@
       "origenSuperficie": "WD",
       "capital": "Kaduqli",
       "origenCapital": "NE",
-      "ciudades": [["Kaduqli",null,"region"]],
+      "ciudades": [["Kaduqli",130000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["petroleo",1,["Heglig Oil Field"],"WD"]]
@@ -23533,7 +23533,7 @@
       "origenSuperficie": "WD",
       "capital": "Rumbek",
       "origenCapital": "NE",
-      "ciudades": [["Rumbek",null,"region"]],
+      "ciudades": [["Rumbek",61000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23573,7 +23573,7 @@
       "origenSuperficie": "WD",
       "capital": "Dongola",
       "origenCapital": "NE",
-      "ciudades": [["Dongola",null,"region"]],
+      "ciudades": [["Dongola",180000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23583,7 +23583,7 @@
       "origenSuperficie": "WD",
       "capital": "Ad-Damir",
       "origenCapital": "NE",
-      "ciudades": [["Atbara",139768,""],["Shendi",null,""],["Ad-Damir",null,"region"]],
+      "ciudades": [["Atbara",139768,""],["Ad-Damir",130000,"region"],["Shendi",64000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23593,7 +23593,7 @@
       "origenSuperficie": "WD",
       "capital": "Singa",
       "origenCapital": "NE",
-      "ciudades": [["Sennar",143059,""],["Singa",null,"region"]],
+      "ciudades": [["Sennar",143059,""],["Singa",140000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23613,7 +23613,7 @@
       "origenSuperficie": "WD",
       "capital": "Kuajok",
       "origenCapital": "NE",
-      "ciudades": [["Kuajok",null,"region"]],
+      "ciudades": [["Kuajok",190000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23653,7 +23653,7 @@
       "origenSuperficie": "WD",
       "capital": "Kaffrine",
       "origenCapital": "NE",
-      "ciudades": [["Kaffrine",null,"region"]],
+      "ciudades": [["Kaffrine",88000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23693,7 +23693,7 @@
       "origenSuperficie": "WD",
       "capital": "Louga",
       "origenCapital": "NE",
-      "ciudades": [["Louga",null,"region"]],
+      "ciudades": [["Louga",75000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23703,7 +23703,7 @@
       "origenSuperficie": "WD",
       "capital": "Matam",
       "origenCapital": "NE",
-      "ciudades": [["Matam",null,"region"]],
+      "ciudades": [["Matam",69000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23813,7 +23813,7 @@
       "origenSuperficie": "WD",
       "capital": "Tulagi",
       "origenCapital": "NE",
-      "ciudades": [["Tulagi",null,"region"]],
+      "ciudades": [["Tulagi",8100,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23853,7 +23853,7 @@
       "origenSuperficie": "WD",
       "capital": "Buala",
       "origenCapital": "NE",
-      "ciudades": [["Buala",null,"region"]],
+      "ciudades": [["Buala",9200,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23863,7 +23863,7 @@
       "origenSuperficie": "WD",
       "capital": "Kirakira",
       "origenCapital": "NE",
-      "ciudades": [["Kirakira",null,"region"]],
+      "ciudades": [["Kirakira",6800,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -23893,7 +23893,7 @@
       "origenSuperficie": "WD",
       "capital": "Tigoa",
       "origenCapital": "NE",
-      "ciudades": [["Tigoa",null,"region"]],
+      "ciudades": [["Tigoa",8500,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24183,7 +24183,7 @@
       "origenSuperficie": "EST:superficie-mapa",
       "capital": "Hargeisa",
       "origenCapital": "pais",
-      "ciudades": [["Hargeisa",760000,"pais"],["Burao",350211,""],["Berbera",263000,""],["Erigabo",41000,""],["Las Anod",null,""]],
+      "ciudades": [["Hargeisa",760000,"pais"],["Burao",350211,""],["Berbera",263000,""],["Erigabo",41000,""],["Las Anod",39000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["niobio-tantalio",2,["Darreh Hos","Mur Bakayale"],"USGS"],["estano",1,["Dalan"],"USGS"],["fosfatos",1,["Mait Island Guano"],"USGS"]]
@@ -24193,7 +24193,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Xudur",
       "origenCapital": "NE",
-      "ciudades": [["Xudur",null,"region"]],
+      "ciudades": [["Xudur",150000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24213,7 +24213,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Baidoa",
       "origenCapital": "NE",
-      "ciudades": [["Baidoa",null,"region"]],
+      "ciudades": [["Baidoa",140000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24233,7 +24233,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Dusmareb",
       "origenCapital": "NE",
-      "ciudades": [["Dusmareb",null,"region"]],
+      "ciudades": [["Dusmareb",140000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24253,7 +24253,7 @@
       "origenSuperficie": "WD",
       "capital": "Beledweyne",
       "origenCapital": "NE",
-      "ciudades": [["Beledweyne",null,"region"]],
+      "ciudades": [["Beledweyne",180000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24263,7 +24263,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Bu'aale",
       "origenCapital": "NE",
-      "ciudades": [["Bu'aale",null,"region"]],
+      "ciudades": [["Bu'aale",120000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24273,7 +24273,7 @@
       "origenSuperficie": "WD",
       "capital": "Kismaayo",
       "origenCapital": "NE",
-      "ciudades": [["Kismaayo",166667,"region"],["Jamaame",null,""]],
+      "ciudades": [["Kismaayo",166667,"region"],["Jamaame",800,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24283,7 +24283,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Galcaio",
       "origenCapital": "NE",
-      "ciudades": [["Galcaio",null,"region"]],
+      "ciudades": [["Galcaio",83000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24293,7 +24293,7 @@
       "origenSuperficie": "WD",
       "capital": "Garowe",
       "origenCapital": "NE",
-      "ciudades": [["Garowe",null,"region"]],
+      "ciudades": [["Garowe",140000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24303,7 +24303,7 @@
       "origenSuperficie": "WD",
       "capital": "Jowhar",
       "origenCapital": "NE",
-      "ciudades": [["Jowhar",null,"region"]],
+      "ciudades": [["Jowhar",80000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24413,7 +24413,7 @@
       "origenSuperficie": "WD",
       "capital": "Požarevac",
       "origenCapital": "NE",
-      "ciudades": [["Požarevac",null,"region"]],
+      "ciudades": [["Požarevac",23000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["carbon",5,["Kostolac coal mine","Kovin","Jasenovac"],"WD"],["petroleo",1,["Sirakovo"],"WD"]]
@@ -24443,7 +24443,7 @@
       "origenSuperficie": "WD",
       "capital": "Šabac",
       "origenCapital": "NE",
-      "ciudades": [["Šabac",null,"region"]],
+      "ciudades": [["Šabac",66000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24483,7 +24483,7 @@
       "origenSuperficie": "WD",
       "capital": "Pirot",
       "origenCapital": "NE",
-      "ciudades": [["Pirot",null,"region"]],
+      "ciudades": [["Pirot",11000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24493,7 +24493,7 @@
       "origenSuperficie": "WD",
       "capital": "Smederevo",
       "origenCapital": "NE",
-      "ciudades": [["Smederevo",null,"region"]],
+      "ciudades": [["Smederevo",37000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24523,7 +24523,7 @@
       "origenSuperficie": "WD",
       "capital": "Sremska Mitrovica",
       "origenCapital": "NE",
-      "ciudades": [["Sremska Mitrovica",null,"region"]],
+      "ciudades": [["Sremska Mitrovica",72000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24543,7 +24543,7 @@
       "origenSuperficie": "WD",
       "capital": "Prokuplje",
       "origenCapital": "NE",
-      "ciudades": [["Prokuplje",null,"region"]],
+      "ciudades": [["Prokuplje",13000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -24553,7 +24553,7 @@
       "origenSuperficie": "WD",
       "capital": "Zaječar",
       "origenCapital": "NE",
-      "ciudades": [["Zaječar",null,"region"]],
+      "ciudades": [["Zaječar",12000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["carbon",14,["Vrška Čuka mine","Coal mine ''Soko''","Tresibaba"],"WD"]]
@@ -25133,7 +25133,7 @@
       "origenSuperficie": "WD",
       "capital": "Nhlangano",
       "origenCapital": "NE",
-      "ciudades": [["Nhlangano",null,"region"],["Hlatikulu",null,""]],
+      "ciudades": [["Nhlangano",33000,"region"],["Hlatikulu",15000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["hierro",1,["Gege"],"USGS"]]
@@ -25533,7 +25533,7 @@
       "origenSuperficie": "WD",
       "capital": "Tartus",
       "origenCapital": "NE",
-      "ciudades": [["Tartus",null,"region"]],
+      "ciudades": [["Tartus",150000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -25559,8 +25559,8 @@
       "recursos": []
     },
     "TCA-caicos-del-sur-y-caicos-del-este": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 158,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -25569,8 +25569,8 @@
       "recursos": []
     },
     "TCA-cayo-sal": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 158,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [],
@@ -25579,8 +25579,8 @@
       "recursos": []
     },
     "TCA-gran-turca": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 158,
+      "origenSuperficie": "INV",
       "capital": null,
       "origenCapital": null,
       "ciudades": [["Cockburn Town",4100,"pais"]],
@@ -25623,7 +25623,7 @@
       "origenSuperficie": "WD",
       "capital": "Faya-Largeau",
       "origenCapital": "NE",
-      "ciudades": [["Faya-Largeau",null,"region"]],
+      "ciudades": [["Faya-Largeau",9400,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -25643,7 +25643,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Fada",
       "origenCapital": "NE",
-      "ciudades": [["Fada",null,"region"]],
+      "ciudades": [["Fada",49000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -25653,7 +25653,7 @@
       "origenSuperficie": "WD",
       "capital": "Mongo",
       "origenCapital": "NE",
-      "ciudades": [["Mongo",null,"region"]],
+      "ciudades": [["Mongo",120000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -25703,7 +25703,7 @@
       "origenSuperficie": "WD",
       "capital": "Doba",
       "origenCapital": "NE",
-      "ciudades": [["Doba",null,"region"]],
+      "ciudades": [["Doba",160000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -25793,7 +25793,7 @@
       "origenSuperficie": "WD",
       "capital": "Bardaï",
       "origenCapital": "NE",
-      "ciudades": [["Bardaï",null,"region"]],
+      "ciudades": [["Bardaï",2700,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -25803,7 +25803,7 @@
       "origenSuperficie": "WD",
       "capital": "Biltine",
       "origenCapital": "NE",
-      "ciudades": [["Biltine",null,"region"]],
+      "ciudades": [["Biltine",93000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -25963,7 +25963,7 @@
       "origenSuperficie": "WD",
       "capital": "Juyand",
       "origenCapital": "NE",
-      "ciudades": [["Juyand",162825,"region"],["Istaravshan",57400,""],["Konibodom",50400,""],["Leninobod",null,""]],
+      "ciudades": [["Juyand",162825,"region"],["Istaravshan",57400,""],["Konibodom",50400,""],["Leninobod",19000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",3,["Chore","Jilau","Taror"],"USGS"],["antimonio",1,["Jezhikrut"],"USGS"],["mercurio",1,["Dzhizhikrut"],"USGS"],["molibdeno",1,["Dalnee"],"USGS"],["wolframio",1,["Chorukh-Dairon"],"USGS"]]
@@ -26323,7 +26323,7 @@
       "origenSuperficie": "WD",
       "capital": "Sangre Grande",
       "origenCapital": "NE",
-      "ciudades": [["Sangre Grande",null,"region"]],
+      "ciudades": [["Sangre Grande",10000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -26533,7 +26533,7 @@
       "origenSuperficie": "WD",
       "capital": "Siliana",
       "origenCapital": "NE",
-      "ciudades": [["Siliana",null,"region"]],
+      "ciudades": [["Siliana",43000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -27073,7 +27073,7 @@
       "origenSuperficie": "WD",
       "capital": "Wete",
       "origenCapital": "NE",
-      "ciudades": [["Wete",null,"region"]],
+      "ciudades": [["Wete",34000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -27083,7 +27083,7 @@
       "origenSuperficie": "WD",
       "capital": "Mkoani",
       "origenCapital": "NE",
-      "ciudades": [["Mkoani",null,"region"],["Chake Chake",null,""]],
+      "ciudades": [["Mkoani",17000,"region"],["Chake Chake",7700,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -27103,7 +27103,7 @@
       "origenSuperficie": "WD",
       "capital": "Sumbawanga",
       "origenCapital": "NE",
-      "ciudades": [["Mpanda",204338,""],["Sumbawanga",147483,"region"],["Kipili",null,""]],
+      "ciudades": [["Mpanda",204338,""],["Sumbawanga",147483,"region"],["Kipili",140000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",1,["Uruwira"],"USGS"],["plata",1,["Uruwira"],"USGS"]]
@@ -27173,7 +27173,7 @@
       "origenSuperficie": "WD",
       "capital": "Mkokotoni",
       "origenCapital": "NE",
-      "ciudades": [["Mkokotoni",null,"region"]],
+      "ciudades": [["Mkokotoni",32000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -27193,7 +27193,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Kampala",
       "origenCapital": "WD",
-      "ciudades": [["Kampala",1659600,"pais"],["Masaka",294166,""],["Mityana",105200,""],["Entebbe",69958,""],["Kanoni",27200,""],["Rakai",null,""],["Kalangala",null,""],["Nakasongola",null,""]],
+      "ciudades": [["Kampala",1659600,"pais"],["Masaka",294166,""],["Mityana",105200,""],["Entebbe",69958,""],["Kanoni",27200,""],["Rakai",26000,""],["Kalangala",26000,""],["Nakasongola",26000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["niobio-tantalio",2,["Gamba Hill Nampeyo","Sukulu Hills"],"USGS"],["caliza",1,["Sukulu Hills"],"USGS"],["circonio",1,["Sukulu Hills"],"USGS"],["fosfatos",1,["Sukulu Hills"],"USGS"],["hierro",1,["Sukulu Hills"],"USGS"],["litio",1,["Gamba Hill Nampeyo"],"USGS"]]
@@ -27203,7 +27203,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Gulu",
       "origenCapital": "WD",
-      "ciudades": [["Arua",384656,""],["Gulu",150306,"region"],["Lira",116500,""],["Abim",107966,""],["Kitgum",44604,""],["Adjumani",43022,""],["Kaabong",null,""],["Lamwo",null,""]],
+      "ciudades": [["Arua",384656,""],["Gulu",150306,"region"],["Lira",116500,""],["Abim",107966,""],["Kitgum",44604,""],["Adjumani",43022,""],["Kaabong",41000,""],["Lamwo",41000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cromo",1,["Nakiloro"],"USGS"]]
@@ -27213,7 +27213,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Mbarara",
       "origenCapital": "WD",
-      "ciudades": [["Kamwenge",336738,""],["Mbarara",264425,"region"],["Fort Portal",137549,""],["Hoima",39644,""],["Masindi",31488,""],["Ntungamo",null,""],["Isingiro",null,""],["Kabale",null,""]],
+      "ciudades": [["Kamwenge",336738,""],["Mbarara",264425,"region"],["Fort Portal",137549,""],["Hoima",39644,""],["Masindi",31488,""],["Ntungamo",30000,""],["Isingiro",30000,""],["Kabale",30000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobalto",1,["Kilembe"],"USGS"],["cobre",1,["Kilembe"],"USGS"],["wolframio",1,["Nyamalilo (Nyamulilo, Mpororo, Ruhiza, Rushunga, Nyamuliro, Bjordal)"],"USGS"]]
@@ -27223,7 +27223,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Mbale",586300,""],["Jinja",279184,""],["Pallisa",32681,""],["Tororo",null,""],["Mayuge",null,""],["Bukwa",null,""],["Busia",null,""],["Manafwa",null,""]],
+      "ciudades": [["Mbale",586300,""],["Jinja",279184,""],["Pallisa",32681,""],["Tororo",31000,""],["Mayuge",31000,""],["Bukwa",31000,""],["Busia",31000,""],["Manafwa",31000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["cobre",2,["Jinja","Bukusu"],"USGS"],["barita",1,["Bukusu"],"USGS"],["estroncio",1,["Bukusu"],"USGS"],["fluorita",1,["Bukusu"],"USGS"],["fosfatos",1,["Bukusu"],"USGS"]]
@@ -28333,14 +28333,14 @@
       "origenSuperficie": "WD",
       "capital": "Taskent",
       "origenCapital": "NE",
-      "ciudades": [["Taskent",2352900,"pais"],["Chirchiq",159400,""],["Olmaliq",141894,""],["Angren",126962,""],["Iskandar",null,""]],
+      "ciudades": [["Taskent",2352900,"pais"],["Chirchiq",159400,""],["Olmaliq",141894,""],["Angren",126962,""],["Iskandar",120000,""]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["carbon",1,["Angren mine"],"WD"],["cobre",1,["Kalmakyr"],"USGS"],["otros-minerales",1,["Aq-Tash"],"USGS"],["plata",1,["Kurganshinan"],"USGS"],["plomo",1,["Lashkerek"],"USGS"]]
     },
     "VAT-vaticano": {
-      "superficie": null,
-      "origenSuperficie": null,
+      "superficie": 9,
+      "origenSuperficie": "INV",
       "capital": "Ciudad del Vaticano",
       "origenCapital": "NE",
       "ciudades": [["Ciudad del Vaticano",466,"pais"]],
@@ -28353,7 +28353,7 @@
       "origenSuperficie": "WD",
       "capital": "Georgetown",
       "origenCapital": "NE",
-      "ciudades": [["Georgetown",null,"region"]],
+      "ciudades": [["Georgetown",3600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -28413,7 +28413,7 @@
       "origenSuperficie": "WD",
       "capital": "Puerto Ayacucho",
       "origenCapital": "NE",
-      "ciudades": [["Puerto Ayacucho",null,"region"]],
+      "ciudades": [["Puerto Ayacucho",21000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -28703,7 +28703,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Đà Lạt",406105,""],["Buôn Ma Thuột",340000,""],["Gia Nghia",null,""]],
+      "ciudades": [["Đà Lạt",406105,""],["Buôn Ma Thuột",340000,""],["Gia Nghia",250000,""]],
       "sectores": [0.48,0.145,0.375],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -28713,7 +28713,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Huế",652572,""],["Vinh",490000,""],["Thanh Hóa",393294,""],["Đồng Hới",160325,""],["Hà Tĩnh",null,""],["Đông Hà",null,""]],
+      "ciudades": [["Huế",652572,""],["Vinh",490000,""],["Thanh Hóa",393294,""],["Đồng Hới",160325,""],["Hà Tĩnh",150000,""],["Đông Hà",150000,""]],
       "sectores": [0.258,0.31,0.432],
       "origenSectores": "DOSE:2010",
       "recursos": [["circonio",2,["Ke Sung","Vinh Mi (Vinh My)"],"USGS"],["tierras-raras",2,["Ke Sung","Vinh Mi (Vinh My)"],"USGS"],["titanio",2,["Ke Sung","Vinh Mi (Vinh My)"],"USGS"],["hierro",1,["Thach Khe"],"USGS"]]
@@ -28723,7 +28723,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Đà Nẵng",887069,""],["Nha Trang",392279,""],["Quy Nhơn",311000,""],["Quảng Ngãi",260252,""],["Tuy Hòa",242840,""],["Pleiku",146073,""],["Cam Ranh",125311,""],["Kon Tum",null,""]],
+      "ciudades": [["Đà Nẵng",887069,""],["Nha Trang",392279,""],["Quy Nhơn",311000,""],["Quảng Ngãi",260252,""],["Tuy Hòa",242840,""],["Pleiku",146073,""],["Cam Ranh",125311,""],["Kon Tum",120000,""]],
       "sectores": [0.211,0.375,0.414],
       "origenSectores": "DOSE:2010",
       "recursos": [["circonio",1,["Mi Tho"],"USGS"],["tierras-raras",1,["Mi Tho"],"USGS"],["titanio",1,["Mi Tho"],"USGS"]]
@@ -28743,7 +28743,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Hải Phòng",2103500,""],["Bắc Ninh",520000,""],["Hải Dương",507469,""],["Thái Bình",268167,""],["Nam Định",193768,""],["Ninh Bình",null,""],["Vĩnh Yên",null,""],["Phủ Lý",null,""]],
+      "ciudades": [["Hải Phòng",2103500,""],["Bắc Ninh",520000,""],["Hải Dương",507469,""],["Thái Bình",268167,""],["Nam Định",193768,""],["Ninh Bình",180000,""],["Vĩnh Yên",180000,""],["Phủ Lý",180000,""]],
       "sectores": [0.182,0.45,0.368],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -28753,7 +28753,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Hanói",
       "origenCapital": "WD",
-      "ciudades": [["Hanói",7587800,"pais"],["Thái Nguyên",340403,""],["Viet Tri",277539,""],["Cẩm Phả",156000,""],["Sơn Tây",146856,""],["Lào Cai",130671,""],["Hà Giang",58408,""],["Lạng Sơn",null,""]],
+      "ciudades": [["Hanói",7587800,"pais"],["Thái Nguyên",340403,""],["Viet Tri",277539,""],["Cẩm Phả",156000,""],["Sơn Tây",146856,""],["Lào Cai",130671,""],["Hà Giang",58408,""],["Lạng Sơn",55000,""]],
       "sectores": [0.113,0.341,0.546],
       "origenSectores": "DOSE:2010",
       "recursos": [["carbon",2,["Charbonnages de Yên-Lâp","Société des charbonnages de Kebao"],"WD"],["cobre",1,["Sin Quyen"],"USGS"],["fosfatos",1,["Lao Cai Basin"],"USGS"],["oro",1,["Sin Quyen"],"USGS"],["tierras-raras",1,["Nam Xe"],"USGS"]]
@@ -28763,7 +28763,7 @@
       "origenSuperficie": "WD",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Hoa Binh",121309,""],["Điện Biên Phủ",70000,""],["Sơn La",null,""],["Luan Chau",null,""]],
+      "ciudades": [["Hoa Binh",121309,""],["Điện Biên Phủ",70000,""],["Sơn La",67000,""],["Luan Chau",67000,""]],
       "sectores": [0.29,0.409,0.301],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -28773,7 +28773,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": null,
       "origenCapital": null,
-      "ciudades": [["Ciudad Ho Chi Minh",8224400,""],["Bien Hoa",1104000,""],["Vũng Tàu",235606,""],["Phan Thiet",205333,""],["Đồng Xoài",95820,""],["Thủ Dầu Một",null,""],["Tay Ninh",null,""],["Phan Rang - Tháp Chàm",null,""]],
+      "ciudades": [["Ciudad Ho Chi Minh",8224400,""],["Bien Hoa",1104000,""],["Vũng Tàu",235606,""],["Phan Thiet",205333,""],["Đồng Xoài",95820,""],["Thủ Dầu Một",91000,""],["Tay Ninh",91000,""],["Phan Rang - Tháp Chàm",91000,""]],
       "sectores": [0.063,0.57,0.367],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -28793,7 +28793,7 @@
       "origenSuperficie": "WD",
       "capital": "Saratamata",
       "origenCapital": "NE",
-      "ciudades": [["Saratamata",null,"region"]],
+      "ciudades": [["Saratamata",6600,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -28863,7 +28863,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Lufilufi",
       "origenCapital": "NE",
-      "ciudades": [["Lufilufi",null,"region"]],
+      "ciudades": [["Lufilufi",2700,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -29263,7 +29263,7 @@
       "origenSuperficie": "WD",
       "capital": "Dhala",
       "origenCapital": "NE",
-      "ciudades": [["Dhala",null,"region"]],
+      "ciudades": [["Dhala",68000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -29403,7 +29403,7 @@
       "origenSuperficie": "WD",
       "capital": "Al-Jaby",
       "origenCapital": "NE",
-      "ciudades": [["Al-Jaby",null,"region"]],
+      "ciudades": [["Al-Jaby",44000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -29463,7 +29463,7 @@
       "origenSuperficie": "WD",
       "capital": "Bloemfontein",
       "origenCapital": "NE",
-      "ciudades": [["Bloemfontein",256185,"region"],["Welkom",null,""],["Kroonstad",null,""]],
+      "ciudades": [["Bloemfontein",256185,"region"],["Kroonstad",240000,""],["Welkom",120000,""]],
       "sectores": [0.05,0.312,0.638],
       "origenSectores": "DOSE:2010",
       "recursos": [["oro",19,["Erfdeel-Dankbaarheidfreegold S.","H.J.Joel","Jurgenshof"],"USGS"],["plata",12,["Virginia (Harmony, Merriespruit)","Western Holdings","Beatrix"],"USGS"],["uranio",12,["Beatrix","Harmony","St. Helena"],"USGS"],["platino",9,["Virginia (Harmony, Merriespruit)","Western Holdings","Freddies Consolidated"],"USGS"],["diamantes",5,["Bultfontein","Dutoitspan","Koffiefontein"],"USGS"],["azufre",3,["Unisel","President Brand","Loraine"],"USGS"]]
@@ -29473,7 +29473,7 @@
       "origenSuperficie": "WD",
       "capital": "Johannesburgo",
       "origenCapital": "NE",
-      "ciudades": [["Johannesburgo",4434827,"region"],["Pretoria",741651,"pais"],["Benoni",158777,""],["Vereeniging",99787,""],["Springs",null,""]],
+      "ciudades": [["Johannesburgo",4434827,"region"],["Pretoria",741651,"pais"],["Benoni",158777,""],["Vereeniging",99787,""],["Springs",95000,""]],
       "sectores": [0.005,0.264,0.731],
       "origenSectores": "DOSE:2010",
       "recursos": [["oro",53,["Benoni","Boksburg","Caritonville"],"USGS"],["platino",42,["Brakpan","Luipaardsvlei","Modderfontein"],"USGS"],["plata",29,["Van Ryn Deep","Crown (City Deep, Cons. Main Reef)","Dagga"],"USGS"],["uranio",8,["Elandsrand","Blyvooruitzicht","West Rand Consolidated"],"USGS"],["azufre",6,["Deelkraal","Western Areas and Elsburg Sections","Doornfontein"],"USGS"],["diamantes",2,["Premier","Roodepoort"],"USGS"],["caliza",1,["Mooiplaats"],"USGS"],["hierro",1,["Krokodilkraal 4261"],"USGS"]]
@@ -29483,7 +29483,7 @@
       "origenSuperficie": "WD",
       "capital": "Pietermaritzburg",
       "origenCapital": "NE",
-      "ciudades": [["Durban",595061,""],["Pietermaritzburg",null,"region"],["Vryheid",null,""]],
+      "ciudades": [["Durban",595061,""],["Pietermaritzburg",250000,"region"],["Vryheid",250000,""]],
       "sectores": [0.045,0.283,0.672],
       "origenSectores": "DOSE:2010",
       "recursos": [["circonio",4,["Richards Bay","Umgababa (Umkomaas, Usipingo)","North Natal Coast"],"USGS"],["carbon",2,["Burnside Colliery","Northfield Colliery"],"WD"],["tierras-raras",2,["Richards Bay","Umgababa (Umkomaas, Usipingo)"],"USGS"],["titanio",2,["Richards Bay","Umgababa (Umkomaas, Usipingo)"],"USGS"],["hierro",1,["Umgababa (Umkomaas, Usipingo)"],"USGS"]]
@@ -29493,7 +29493,7 @@
       "origenSuperficie": "WD",
       "capital": "Polokwane",
       "origenCapital": "NE",
-      "ciudades": [["Thohoyandou",69453,""],["Polokwane",null,"region"]],
+      "ciudades": [["Thohoyandou",69453,""],["Polokwane",66000,"region"]],
       "sectores": [0.029,0.391,0.58],
       "origenSectores": "DOSE:2010",
       "recursos": [["platino",28,["Zwartkop (Zwartklip, Langran, Elandskool)","Groothoek","Jagdlust"],"USGS"],["cobre",21,["Dorst Land 768","Campbell","Harper"],"USGS"],["cromo",15,["Dilokong","Eastern Bushveld: Steelpoort Sector","Grasvally"],"USGS"],["oro",15,["Consolidated Murchison Gravelotte","Consolidated Murchinson","Dorst Land 768"],"USGS"],["niquel",10,["Dorst Land 768","Tweefontein","Drenthe 778"],"USGS"],["hierro",9,["Groothoek","Jagdlust","Vergenoeg (Rust de Winter, Kromdraai)"],"USGS"],["plata",6,["Consolidated Murchinson","Groothoek","Jagdlust"],"USGS"],["fluorita",5,["Kromdraai","Saflor","Zwartkloof"],"USGS"],["antimonio",3,["Consolidated Murchison Gravelotte","Consolidated Murchinson","Murchison"],"USGS"],["estano",3,["Rooiberg (Leeuwpoort, Zanitplaats)","Union Tin","Zaaiplaats"],"USGS"],["fosfatos",3,["Phalaborwa (Palabora, Foskor)","Schiel (Venda)","Glenover"],"USGS"],["otros-minerales",3,["Phalaborwa (Palabora, Foskor)","Schiel (Venda)","Glenover"],"USGS"],["amianto",2,["Bridgewaterzoutpansberg","Penge"],"USGS"],["carbon",2,["Grootegeluk Coal Mine","Vele coal mine"],"WD"],["diamantes",2,["Venetia (K1 Pipe)","Welgevonden"],"USGS"],["grafito",2,["Gumbu","Malonga"],"USGS"],["plomo",2,["Merensky Reef","Union Tin"],"USGS"],["vanadio",2,["Mapochs","Northam"],"USGS"],["zinc",2,["Zaaiplaats","Maranda"],"USGS"],["circonio",1,["Phalaborwa (Palabora, Foskor)"],"USGS"],["cobalto",1,["Eastern Bushveld Sector: Merensky Reef"],"USGS"],["magnesio",1,["Nyala (Mopani)"],"USGS"],["manganeso",1,["Black Rock"],"USGS"],["mercurio",1,["Monarch Kop (Harrington Kop)"],"USGS"],["molibdeno",1,["Merensky Reef"],"USGS"],["tierras-raras",1,["Buffalo"],"USGS"],["titanio",1,["Mapochs"],"USGS"],["uranio",1,["Phalaborwa (Palabora, Foskor)"],"USGS"],["wolframio",1,["Zaaiplaats"],"USGS"]]
@@ -29503,7 +29503,7 @@
       "origenSuperficie": "WD",
       "capital": "Nelspruit",
       "origenCapital": "NE",
-      "ciudades": [["Nelspruit",58670,"region"],["Middelburg",null,""],["Bethal",null,""]],
+      "ciudades": [["Nelspruit",58670,"region"],["Middelburg",56000,""],["Bethal",56000,""]],
       "sectores": [0.032,0.482,0.486],
       "origenSectores": "DOSE:2010",
       "recursos": [["carbon",17,["Arnot coal mine","Albion Collieries","Bankfontein Colliery"],"WD"],["oro",11,["Barbrook","Poortje Section","Agnes (E. T. Cons)"],"USGS"],["platino",10,["Agnes (E. T. Cons)","Kinross","Leslie"],"USGS"],["plata",9,["Agnes (E. T. Cons)","Kinross","Leslie"],"USGS"],["amianto",5,["African Chrysotilediepgezet","Amianthus","Msauli"],"USGS"],["cobre",3,["Nkomati","Blaavwbank","Bien Venue"],"USGS"],["niquel",2,["Nkomati","Blaavwbank"],"USGS"],["azufre",1,["Barberton (Fairview, Sheba, New Consort, Agnes, Princeton Complex)"],"USGS"],["cromo",1,["Nkomati"],"USGS"],["diamantes",1,["Middlepunt"],"USGS"],["litio",1,["Piet Retief Witkop 507"],"USGS"],["magnesio",1,["Strathmore"],"USGS"],["niobio-tantalio",1,["Piet Retief Witkop 507"],"USGS"],["plomo",1,["Bien Venue"],"USGS"],["zinc",1,["Bien Venue"],"USGS"]]
@@ -29513,7 +29513,7 @@
       "origenSuperficie": "WD",
       "capital": "Mabato",
       "origenCapital": "NE",
-      "ciudades": [["Potchefstroom",148804,""],["Brits",null,""],["Rustemburgo",null,""],["Mabato",null,"region"],["Klerksdorp",null,""]],
+      "ciudades": [["Potchefstroom",148804,""],["Rustemburgo",140000,""],["Mabato",140000,"region"],["Klerksdorp",140000,""],["Brits",130000,""]],
       "sectores": [0.025,0.472,0.503],
       "origenSectores": "DOSE:2010",
       "recursos": [["platino",19,["Henry Gould","Kroondal (Booekenhoutfontein, Bultfontein, Rietfontein)","Marico"],"USGS"],["cromo",17,["Bathlako","Chroombronne","Kafferskraal 214"],"USGS"],["oro",10,["Klerksdorp","Vaal Reefs","Hartebeestfontein"],"USGS"],["plata",10,["Henry Gould","Kroondal (Booekenhoutfontein, Bultfontein, Rietfontein)","Marico"],"USGS"],["fluorita",7,["Kruidfontein","Rhenosterfontein","Slipfontein-Ruigtepoort"],"USGS"],["hierro",6,["Henry Gould","Kroondal (Booekenhoutfontein, Bultfontein, Rietfontein)","Marico"],"USGS"],["niquel",6,["Vlackfontein 902","Rustenburg (Amplats, Union Section, Amandelbult Section, RPM)","Western Bushveld"],"USGS"],["cobre",4,["Rustenburg (Amplats, Union Section, Amandelbult Section, RPM)","Bafokeng South","Impala"],"USGS"],["uranio",4,["Hartebeestfontein","Buffelsfontein","Stilfontein"],"USGS"],["manganeso",2,["Gopane (Gopani)","Western Transvaal Manganese"],"USGS"],["plomo",2,["Marico District","Pering"],"USGS"],["zinc",2,["Marico District","Pering"],"USGS"],["amianto",1,["Pomfret"],"USGS"],["azufre",1,["Stilfontein"],"USGS"],["diamantes",1,["Uitvalgrond"],"USGS"],["titanio",1,["Brits"],"USGS"],["vanadio",1,["Brits"],"USGS"]]
@@ -29533,7 +29533,7 @@
       "origenSuperficie": "WD",
       "capital": "Bhisho",
       "origenCapital": "NE",
-      "ciudades": [["East London",478676,""],["Puerto Elizabeth",312392,""],["Uitenhage",103639,""],["Mthatha",96114,""],["Queenstown",null,""],["Bhisho",null,"region"],["Qacha's Nek",null,""]],
+      "ciudades": [["East London",478676,""],["Puerto Elizabeth",312392,""],["Uitenhage",103639,""],["Mthatha",96114,""],["Queenstown",91000,""],["Bhisho",91000,"region"],["Qacha's Nek",91000,""]],
       "sectores": [0.016,0.198,0.786],
       "origenSectores": "DOSE:2010",
       "recursos": [["circonio",1,["Cape Morgan"],"USGS"],["cobre",1,["Insizwa"],"USGS"],["hierro",1,["Cape Morgan"],"USGS"],["niquel",1,["Insizwa"],"USGS"],["oro",1,["Insizwa"],"USGS"],["plata",1,["Insizwa"],"USGS"],["tierras-raras",1,["Cape Morgan"],"USGS"],["titanio",1,["Cape Morgan"],"USGS"]]
@@ -29733,7 +29733,7 @@
       "origenSuperficie": "WD",
       "capital": "Lupane",
       "origenCapital": "NE",
-      "ciudades": [["Lupane",null,"region"]],
+      "ciudades": [["Lupane",220000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": [["oro",2,["Dawn (Queens Group, Barberton, Czarina, Queen's Mine)","Isabella (Calcite 1)"],"USGS"],["estano",1,["Kamativi"],"USGS"],["niobio-tantalio",1,["Kamativi"],"USGS"],["wolframio",1,["Kamativi"],"USGS"]]

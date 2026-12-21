@@ -42,7 +42,7 @@ export function paisCompleto(
 ): PaisCompleto {
   const pais = paises.paises[id]!;
   const economia = economiaInicial(pais.datos, pais.nivelRenta)!;
-  const presupuesto = presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia)!;
+  const presupuesto = presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia, id)!;
   const mercado = mercadoInicial(id, pais.datos as never, pais.region, economia, presupuesto);
   const estado = { tesoreria: tesoreriaInicial(pais.datos as never) };
   const avanzar = (meses: number): void => {

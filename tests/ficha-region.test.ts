@@ -86,13 +86,12 @@ describe('actividad principal (tarea f9-t3)', () => {
 describe('ficha de región (tarea f9-t3)', () => {
   afterEach(() => document.body.replaceChildren());
 
-  it('tiene cuatro pestañas: Resumen, Economía, Ciudades y Fuentes', () => {
+  it('tiene tres pestañas: Resumen, Economía y Ciudades (sin fuentes: ajuste f20-a3)', () => {
     const f = ficha('ESP-cataluna');
     expect(pestanas(f).map((p) => p.textContent?.trim())).toEqual([
       'Resumen',
       'Economía',
       'Ciudades',
-      'Fuentes',
     ]);
     expect(f.querySelector('#panel-pais-titulo')!.textContent).toBe('Cataluña');
     expect(f.textContent).toContain('Región de España');
@@ -126,10 +125,11 @@ describe('ficha de región (tarea f9-t3)', () => {
     const antofagasta = abrir(ficha('CHL-antofagasta'), 'Economía');
     expect(antofagasta.querySelector('.ficha-recursos__tipo')!.textContent).toBe('Metales');
     document.body.replaceChildren();
-    // Nigeria no tiene DOSE: el reparto del país, y lo dice.
+    // Lagos usa el reparto de su país, y no hace falta decirlo.
     const lagos = abrir(ficha('NGA-lagos'), 'Economía');
-    expect(lagos.textContent).toContain('Sin dato de la región: reparto de Nigeria');
-    expect(lagos.textContent).toContain('No quiere decir que la región no tenga recursos');
+    expect(lagos.textContent).toContain('Valor añadido por sectores');
+    expect(lagos.textContent).toContain('Sin grandes yacimientos conocidos');
+    expect(lagos.textContent).not.toMatch(/Sin dato|Banco Mundial/);
   });
 
   it('ciudades: las principales con su población, y un clic va a ellas', () => {
@@ -143,13 +143,6 @@ describe('ficha de región (tarea f9-t3)', () => {
     expect(alIrACiudad).toHaveBeenCalledWith('Austin');
   });
 
-  it('fuentes de cada dato', () => {
-    const fuentes = abrir(ficha('ESP-cataluna'), 'Fuentes').textContent!;
-    expect(fuentes).toContain('DOSE (2010)');
-    expect(fuentes).toContain('USGS');
-    expect(fuentes).toContain('Wikidata');
-  });
-
   it('mientras se cargan los datos lo dice, y recuerda la pestaña elegida', () => {
     const f = ficha('ESP-cataluna', { economia: undefined });
     expect(f.textContent).toContain('Cargando la economía');
@@ -160,16 +153,17 @@ describe('ficha de región (tarea f9-t3)', () => {
       alCambiarPestana: (id: string) => (elegida = id),
     });
     expect(g.querySelector('[aria-selected="true"]')!.textContent?.trim()).toBe('Ciudades');
-    abrir(g, 'Fuentes');
-    expect(elegida).toBe('fuentes');
+    abrir(g, 'Economía');
+    expect(elegida).toBe('economia');
   });
 
   it('muchas regiones de todo el mundo, sin errores ni textos sin traducir', () => {
     const ids = Object.keys(economia.regiones).filter((_, i) => i % 9 === 0);
     for (const id of ids) {
       const f = ficha(id);
-      for (const titulo of ['Economía', 'Ciudades', 'Fuentes']) abrir(f, titulo);
+      for (const titulo of ['Economía', 'Ciudades']) abrir(f, titulo);
       expect(f.textContent, id).not.toMatch(/juego\.mapa\./);
+      expect(f.textContent, id).not.toMatch(/\*|Sin dato/);
       document.body.replaceChildren();
     }
   });

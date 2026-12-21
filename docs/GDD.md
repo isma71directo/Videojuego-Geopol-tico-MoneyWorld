@@ -208,7 +208,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Decisiones del jugador (17/11/2026, plan de la Fase 15):**
 - **Sectores:** siete ramas de actividad, con los datos reales de 2010 de la ONU (UNSD, *National Accounts – Analysis of Main Aggregates*): agricultura, ganadería y pesca; minería y energía; industria manufacturera; construcción; comercio, hostelería y turismo; transporte y comunicaciones; y otros servicios (finanzas, inmobiliaria, administración, educación, sanidad…). Cada una con su productividad, trabajo y capital.
-- **Sin azar en la economía:** no hay variaciones al azar mes a mes; la economía cambia por las decisiones que se toman (del jugador y de la IA): inversión, gasto, impuestos, servicios… Mientras esas decisiones no existan (presupuesto y deuda, Fases 19 y 20; impuestos, Fases 21 y 22), evoluciona según el modelo y según sus desequilibrios de 2010 (ajuste f15-a1). El azar de la partida está en las decisiones de la IA y en los sucesos, no en el PIB.
+- **Sin azar en la economía:** no hay variaciones al azar mes a mes (el azar decide cómo gobierna cada país de la IA: ajuste f20-a4); la economía cambia por las decisiones que se toman (del jugador y de la IA): inversión, gasto, impuestos, servicios… Mientras esas decisiones no existan (presupuesto y deuda, Fases 19 y 20; impuestos, Fases 21 y 22), evoluciona según el modelo y según sus desequilibrios de 2010 (ajuste f15-a1). El azar de la partida está en las decisiones de la IA y en los sucesos, no en el PIB.
 - **Arranque:** cada país empieza creciendo como creció de verdad en 2010 (muchos salían de la crisis de 2009) y el modelo lo lleva poco a poco a su crecimiento potencial.
 - **Dónde se ve:** en la pestaña Economía de la ficha de cada país (valores en vivo y gráfico desde el 1 de enero de 2010) y, para el país del jugador, en la ventana Economía › Economía (la pantalla completa de Economía llega en la Fase 23).
 
@@ -430,8 +430,17 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - con uno del 3 % al 5 %, lo sube con la inflación;
   - con menos (con margen), lo sube con la economía: inflación y crecimiento potencial, para que mantenga su peso;
   - con superávit, con la economía y un 2 % más.
+- **No todos los gobiernos de la IA gestionan igual (ajuste f20-a4; decisión del jugador, 22/12/2026: no todos los países tienen que mejorar, y algunos no deberían salvo que intervenga otro país, el jugador o un suceso).** Parámetros en `src/sim/config/gestion.json`:
+  - **Gestión**, de 0 a 1: la calidad de las instituciones de 2010 (riqueza, estabilidad y retoques a mano) más el azar de la partida. Cambia con cada gobierno, cada 2 años y medio a 5 (provisional hasta las elecciones).
+  - **Buena** (0,55 o más): sigue las reglas de arriba y la productividad avanza algo más.
+  - **Regular:** deja pasar los déficits; el gasto sube con los precios.
+  - **Mala** (menos de 0,35): gasta cada año un 2 % más de lo que crece la economía, tenga el déficit que tenga, y la productividad se desgasta hasta un 6 % al año. No cumple los objetivos de una ayuda.
+  - **La intervención de otros:** mientras dura un rescate del FMI o una ayuda con condiciones, el país gestiona 0,25 mejor (hasta 0,6). Al acabar, vuelve a depender de su gobierno. La ayuda directa del jugador a otro país llega con las relaciones internacionales; los sucesos, con la Fase 27.
+  - El país del jugador no tiene gestión: la pone el jugador.
+  - En diez años, un 20 % de los países empobrece, un 12 % se queda igual y el resto mejora, y cambia de una partida a otra. Antes mejoraban casi todos y todas las partidas salían iguales.
+  - Se ve en la ficha de cada país, en Economía: «Gestión del gobierno».
 - **Sin intervención (2010–2018):**
-  - con los presupuestos de la IA (v0.21.1), los déficits de 2018 son creíbles: España 6 %, Irlanda 6 %, Portugal 6 %, EE. UU. 4 %, Reino Unido 3,5 %, Francia 3,5 %, Italia 2,5 % y Alemania con superávit;
+  - con los presupuestos de la IA, si todos gobernaran bien (v0.21.1), los déficits de 2018 son creíbles: España 6 %, Irlanda 6 %, Portugal 6 %, EE. UU. 4 %, Reino Unido 3,5 %, Francia 3,5 %, Italia 2,5 % y Alemania con superávit;
   - Grecia deja de pagar en 2012 y Portugal pide el fondo de rescate del euro en 2015. Irlanda y España ya no caen: en la v0.20 lo hacían porque su déficit crecía sin freno.
   - Pendiente de calibrar: Letonia, con deflación y mucho paro, sigue sin salir de su crisis.
 
@@ -626,8 +635,26 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Del plan, sin preguntar:**
 - lo que recauda cada impuesto se enseña en dinero y en % del total, como el presupuesto;
-- los tipos de 2010 son los reales de la OCDE donde los publica (sociedades, IRPF y cotizaciones); los demás se estiman y se marcan. Para el IVA falta encontrar una fuente;
 - la IA también sube impuestos para bajar un déficit alto, además de recortar.
+
+**Los impuestos en el motor (tarea f21-t1; parámetros en `src/sim/config/impuestos.json`):**
+- **17 impuestos:** IRPF, rentas del capital, patrimonio y sucesiones, sociedades (general y pymes), cotizaciones (empresa y trabajador), IVA (general, reducido y superreducido), carburantes, electricidad, tabaco, alcohol, bebidas azucaradas, lujo, tasa de carbono, residuos, aranceles, tasa turística y tasa financiera. La tasa sobre tecnologías llega con ellas.
+- **Los tipos de 2010:** los de sociedades, de la OCDE (146 países); el IVA y el tipo máximo del IRPF, a mano en unos 100 países; lo demás, según el nivel de renta. Con ellos, cada país recauda justo lo que recaudó en 2010.
+- **IRPF por tramos:** cada tramo empieza en unas veces el sueldo medio, así que se actualiza solo con los sueldos. El tipo medio sale de cómo se reparten los sueldos en el país.
+- **Curva de Laffer suave:** cada impuesto tiene un tipo medio con el que más recauda (más bajo en los países pobres); por encima se evade más y se trabaja y se compra menos, y recauda menos. En 2010, ningún país lo ha pasado.
+- **Los ingresos del presupuesto** siguen en siete categorías, que ahora salen de sus impuestos: la economía, la deuda y las crisis no cambian. El ajuste de un rescate sube los tipos de verdad.
+- **Cambiarlos (tarea f21-t2):** el IVA, los especiales, los verdes, los aranceles y las tasas valen el mes siguiente; el IRPF, el capital, el patrimonio, sociedades y las cotizaciones, el 1 de enero. Crear uno tarda 6 meses y al estrenarse recauda el 40 % de lo suyo, hasta cobrarlo todo al año. Quitarlo vale cuando le toque.
+- **Subir los que pagan los hogares frena el consumo** y, con él, la economía (el resto de los efectos, en la Fase 22).
+- **Economía sumergida:** la de cada nivel de renta (13 % del PIB en los ricos, 40 % en los pobres), más si se aprieta con los impuestos y menos con un buen gobierno.
+- **La IA, cada enero:** con un déficit del 5 % del PIB o más, un buen gobierno sube todos sus impuestos un 2 % (salvo los que ya rozan su máximo); con superávit los baja un 1 %; uno malo los baja un 1 % cada año, tenga el déficit que tenga.
+- **La ventana Gobierno › Impuestos (tarea f21-t3):**
+  - arriba, lo que se recauda en total (en dinero y en % de los ingresos) y la economía sumergida;
+  - cada impuesto con lo que recauda y sus tipos; al abrirlo, sus deslizadores, lo que cambiaría la recaudación, desde qué día vale y un aviso si está cerca de su máximo o lo ha pasado;
+  - el IRPF, con un ajuste de todos los tramos a la vez (del −30 % al +30 %) y, en cada tramo, su tipo y el sueldo desde el que se aplica (hasta 6 tramos);
+  - los impuestos que el país no tiene, para crearlos, y un botón para quitar cada uno;
+  - abajo, siempre a la vista, lo que cambia en total y «Aprobar los cambios»;
+  - se abre también desde el Presupuesto del Ministerio de Economía y Hacienda.
+- **Partidas guardadas:** formato 10; las de la v0.21 reciben sus impuestos al cargar y recaudan lo mismo.
 
 ### 6.4 Ministerios
 
@@ -2497,7 +2524,7 @@ La Hoja de ruta muestra también el bloque **"Última sesión"** (qué se hizo, 
 4. **Hoja de ruta siempre al día:** marcar la tarea "en curso" al empezar y "hecha" al terminar, con fecha y enlace; añadir al historial lo nuevo de cada versión.
 5. **Motor puro y probado:** toda la lógica de simulación en `/src/sim`, sin dependencias de la interfaz, con tests en Vitest. No se fusiona nada con tests en rojo.
 6. **Parámetros fuera del código:** constantes de equilibrado en `/src/sim/config/*.json`.
-7. **Datos reproducibles:** todo dato real procede de un script en `/scripts` que indica fuente y año; los datos estimados se marcan.
+7. **Datos al servicio del juego (decisión del jugador, 22/12/2026):** es un videojuego. Se usan datos reales para que sea lo más realista posible (con un script en `/scripts` que los descarga) y lo que falte o no encaje se inventa con un valor creíble. En el juego no se indica qué es real y qué es inventado, ni de dónde sale. Las fuentes y sus licencias van en `docs/creditos.md`, con un enlace en el menú.
 8. **Pensado para PC:** probar cada pantalla en el navegador del PC a 1280 × 720 y a 1920 × 1080, con ratón y teclado. La Hoja de ruta y la galería siguen siendo usables en el móvil.
 9. **Compatibilidad de partidas:** si cambia el formato de guardado, incluir migración.
 10. **Versiones:** subir la versión (semver) al cerrar cada fase y actualizar `versionActual`.
@@ -2508,7 +2535,7 @@ La Hoja de ruta muestra también el bloque **"Última sesión"** (qué se hizo, 
 15. **Una fase, una rama y un PR:** trabajar cada fase en su rama. Al cerrarla, abrir el PR con un resumen en español de lo nuevo y la "Prueba en el PC" para que el jugador sepa qué comprobar.
 16. **Peticiones nuevas del jugador:** toda idea o corrección (mensaje o *issue*) se añade a `roadmap.json`: a la fase activa si es pequeña o un fallo; a los `ajustes` de una fase ya probada si cambia lo que esa fase entregó (sale en una versión de corrección, x.y.Z); a la fase que corresponda si es un sistema; o a `ideasPendientes` si no encaja. Avisar al jugador de dónde ha ido.
 17. **Prioridad de los fallos:** un fallo que rompa el juego publicado se corrige antes que cualquier tarea nueva.
-18. **Limitaciones de red:** si el entorno no puede acceder a una fuente de datos, explicarlo al jugador y proponer una alternativa; no inventar datos haciéndolos pasar por reales.
+18. **Limitaciones de red:** si el entorno no puede acceder a una fuente de datos, buscar otra o inventar valores creíbles (regla 7), sin parar el trabajo por ello.
 19. **Audiovisual en cada fase:** cada fase entrega su contenido audiovisual (gráficos, animación, sonido y, si procede, 3D) según la sección 7.1. Se crea con código o con material de licencia libre anotado en `/docs/creditos.md`; nunca se usa material sin licencia clara. El 3D se propone al jugador en el plan de la fase y siempre tiene alternativa en 2D.
 20. **Consecuencias probadas (pilar 9):** cada sistema llega con al menos un test de «si se hace mal, empeora» (p. ej. recortar la inversión hace caer el PIB; gastar sin ingresos dispara la deuda y los intereses) y ningún modelo da mejoras gratis por defecto.
 21. **Jugable en cada fase:** desde la Fase 19, cada fase entrega al menos una decisión del jugador con consecuencias que se ven. Si una fase solo trae un sistema automático, se junta con la que trae su decisión o se reordena; se revisa al preparar el plan de cada fase.
@@ -2584,6 +2611,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 21/12/2026 | El rescate de los bancos irlandeses de 2010 (21,4 % del PIB, Eurostat) cuenta como gasto de una sola vez: Irlanda empieza con el déficit de cada año (un 10,8 % del PIB) y no con el 32,2 % de aquel año; la deuda de 2010 ya lo incluye (ajuste f20-a1, v0.21.1) | Al simular el mundo hasta 2018: el gasto del rescate se repetía todos los años | 4, 6.2 |
 | 21/12/2026 | Un escalón más en los presupuestos de la IA (ajuste f20-a2, v0.21.1): con un déficit del 7 % del PIB o más, recorta un 5 % en términos reales y congela las pensiones. Del 5 % al 7 % sigue congelando, como decidió el jugador en la Fase 19. Bajar el déficit cuesta crecimiento y empleo (España, un 3 % menos de PIB en 2018) | Aviso al cerrar la v0.21.0, con el visto bueno del jugador: congelar no bastaba en los países sin inflación y su déficit crecía cada año | 6.2 |
 | 21/12/2026 | Fase 21 concretada con el jugador: los impuestos, en su ventana Gobierno › Impuestos (no en Presupuesto, como decía el plan); IRPF por tramos editables con un ajuste general; cada cambio vale según su impuesto (IVA, especiales y tasas, el mes siguiente; IRPF, sociedades y patrimonio, en enero); se pueden crear y quitar impuestos con un plazo de unos 6 meses | Plan de la Fase 21 aprobado por el jugador | 6.3, 9, 13 |
+| 22/12/2026 | Los datos, al servicio del juego: se usan datos reales para que sea realista, pero lo que falte se puede inventar, y en el juego no se indica qué es real, qué es inventado ni de dónde sale. Se quitan los asteriscos, las pestañas «Fuentes», el rayado del mapa, el año de cada población y las notas; las 489 ciudades sin población y las 55 regiones sin superficie reciben un valor creíble (ajuste f20-a3, v0.21.2). Los créditos, que piden las licencias, quedan enlazados en el menú | Decisión del jugador: «es un videojuego» | 4, 11 (reglas 7 y 18) |
+| 22/12/2026 | No todos los países mejoran (ajuste f20-a4, v0.21.2): cada gobierno de la IA tiene una gestión buena, regular o mala, que sale de sus instituciones y del azar de la partida y cambia cada pocos años. Los mal gobernados se endeudan y se desgastan, y solo mejoran algo mientras los tutelan el FMI o el fondo del euro | Decisión del jugador: «la IA no tiene por qué mejorar siempre»; cómo hacerlo lo dejó en manos del proyecto | 5, 6.2 |
 
 ---
 

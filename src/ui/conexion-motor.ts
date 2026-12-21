@@ -10,6 +10,7 @@ import { sistemaAlertas } from '../sim/alertas';
 import { sistemaEconomia } from '../sim/economia';
 import { sistemaPresupuesto } from '../sim/presupuesto';
 import { sistemaMercado } from '../sim/deuda';
+import { sistemaGobiernos } from '../sim/gestion';
 import { sistemaHacienda } from '../sim/hacienda';
 import { sistemaAcreedores } from '../sim/acreedores';
 
@@ -66,6 +67,7 @@ export function conectarMotor(opciones: OpcionesConexion = {}): ConexionMotor {
   const bucle = arrancarBucle(
     crearMotor({
       sistemas: [
+        sistemaGobiernos,
         sistemaEconomia,
         sistemaPresupuesto,
         sistemaMercado,
