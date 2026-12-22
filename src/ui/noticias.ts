@@ -50,22 +50,23 @@ export function importanciaDe(hecho: Acontecimiento, partida: Partida): number {
   const propio = partida.jugador.paisId;
   if (hecho.pais === propio || hecho.para?.pais === propio) return 9;
   // Lo que decide el banco central que fija los tipos del jugador, también.
-  if (hecho.banco && hecho.banco.id === bancoDelPais(propio)) return 9;
+  if (hecho.banco && hecho.banco.id === bancoDelPais(propio, partida)) return 9;
   const clase = claseDe(hecho.tipo);
-  const base =
-    hecho.tipo === 'impago' || hecho.tipo === 'rescate'
-      ? 5
-      : clase === 'decision'
-        ? hecho.tipo === 'ayudaExterior'
-          ? 1
-          : hecho.banco?.id === 'EUR' || hecho.banco?.id === 'USA'
-            ? 4
-            : hecho.tipo === 'impuestosRechazados' || hecho.votacion?.ley
-              ? 3
-              : 2
-        : clase === 'oportunidad'
-          ? hecho.intensidad - 1
-          : hecho.intensidad;
+  const base = ['impago', 'rescate', 'monedaHundida', 'salidaAprobada', 'salidaUnion'].includes(
+    hecho.tipo,
+  )
+    ? 5
+    : clase === 'decision'
+      ? hecho.tipo === 'ayudaExterior'
+        ? 1
+        : hecho.banco?.id === 'EUR' || hecho.banco?.id === 'USA' || hecho.tipo === 'corralito'
+          ? 4
+          : hecho.tipo === 'impuestosRechazados' || hecho.votacion?.ley
+            ? 3
+            : 2
+      : clase === 'oportunidad'
+        ? hecho.intensidad - 1
+        : hecho.intensidad;
   return (
     base +
     (regionDe(partida, hecho.pais) === regionDe(partida, propio) ? 1 : 0) +

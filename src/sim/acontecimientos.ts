@@ -21,6 +21,7 @@ import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
+import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
@@ -34,6 +35,8 @@ export type Clase = (typeof CLASES)[number];
 
 export type TipoAcontecimiento = keyof typeof config.tipos;
 export const TIPOS = Object.keys(config.tipos) as TipoAcontecimiento[];
+/** Los que pueden pasar por azar (una crisis de divisas empieza cuando faltan las reservas). */
+const AL_AZAR = TIPOS.filter((tipo) => config.tipos[tipo].frecuencia > 0);
 
 export interface DefinicionTipo {
   clase: Clase;
@@ -97,6 +100,8 @@ export interface Acontecimiento {
   votacion?: Votacion;
   /** En lo que decide un banco central: cuál y qué (src/sim/politica-monetaria.ts). */
   banco?: HechoBanco;
+  /** En lo que le pasa a una moneda: cuál y cuánto (src/sim/moneda.ts). */
+  moneda?: HechoMoneda;
   /** El dinero que ha creado (dólares). */
   dinero?: number;
   /** En una ayuda a otro país: a cuál y por qué. */
@@ -231,7 +236,7 @@ export function sortearMes(partida: Partida, fecha: string, azar: Azar): Previst
   const previstos: Previsto[] = [];
   for (const [pais, estado] of Object.entries(partida.paises)) {
     if (!conDatos(estado)) continue;
-    for (const tipo of TIPOS) {
+    for (const tipo of AL_AZAR) {
       if (!azar.probabilidad(probabilidadAlMes(tipo, pais, estado))) continue;
       previstos.push({
         tipo,

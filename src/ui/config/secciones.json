@@ -148,7 +148,8 @@
       "icono": "crecimiento",
       "pestanas": {
         "indicadores": 26,
-        "banco": 26
+        "banco": 26,
+        "moneda": 27
       }
     },
     "sectores": {
@@ -371,6 +372,7 @@
     "24": "Impuestos de cada ministerio y Parlamento",
     "25": "Impuestos: efectos y simulador",
     "26": "Banco central y pantalla de Economía",
+    "27": "Moneda y divisas",
     "29": "Consejo de Ministros",
     "30": "Asesores, noticias e informe del mes",
     "32": "Población por región",

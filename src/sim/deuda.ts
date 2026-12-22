@@ -28,6 +28,7 @@ import {
 } from './presupuesto';
 import { multiplicarTipos } from './impuestos';
 import { horaAbsoluta, momentoDe } from './reloj';
+import { bancoDelPais, type ConMonedas } from './uniones';
 import { programar } from './sucesos';
 
 /** Lo que mira el mercado de un país. */
@@ -50,19 +51,22 @@ export interface Fundamentos {
   deficitExterior: number;
   /** Intereses de la deuda sobre los ingresos públicos (tanto por uno). */
   carga: number;
+  /** Ha dejado de compartir la moneda durante la partida (tarea f27-t3). */
+  propia?: boolean;
 }
 
 const r = config.riesgo;
-const SIN_MONEDA_PROPIA: ReadonlySet<string> = new Set(config.sinMonedaPropia);
 
-/** ¿Tiene el país moneda propia (y banco central que la respalde)? Provisional hasta la Fase 27. */
-export function tieneMonedaPropia(id: string): boolean {
-  return !SIN_MONEDA_PROPIA.has(id);
-}
+/**
+ * ¿Debía el país en 2010 en una moneda que no puede crear? El euro: a quien lo usa, o está atado a él
+ * sin margen, nadie le compra la deuda si los mercados se cierran. (Las demás monedas compartidas
+ * las respaldan sus socios o el país que las emite.)
+ */
+export const tieneMonedaPropia = (id: string): boolean => bancoDelPais(id, {}) !== 'EUR';
 
 /** El riesgo de un país (el logaritmo de su prima). */
 export function riesgoPais(f: Fundamentos): number {
-  const sin = tieneMonedaPropia(f.id) ? 0 : 1;
+  const sin = f.propia || tieneMonedaPropia(f.id) ? 0 : 1;
   return (
     r.constante +
     r.renta * Math.log(Math.max(r.rentaCorte, f.pibPerCapita) / r.rentaReferencia) +
@@ -231,6 +235,7 @@ export function fundamentosAhora(
     deficit: pib > 0 ? -saldo(presupuesto) / pib : 0,
     deficitExterior: mercado.deficitExterior,
     carga: ingresos > 0 ? presupuesto.transversales.intereses / ingresos : 0,
+    ...(economia.monetaria?.propia ? { propia: true } : {}),
   };
 }
 
@@ -307,15 +312,18 @@ function vulnerabilidad(f: Fundamentos): number {
   );
 }
 
+const enElEuro = (id: string, partida: ConMonedas): boolean => bancoDelPais(id, partida) === 'EUR';
+
 /** Lo que un país en apuros contagia a otro (de 0 a 1, antes de su vulnerabilidad). */
 export function presionDeContagio(
   desde: { id: string; region: string; prima: number },
   hacia: { id: string; region: string },
+  partida: ConMonedas = {},
 ): number {
   if (desde.id === hacia.id || desde.prima <= c.umbral) return 0;
   const presion = Math.min(1, (desde.prima - c.umbral) / c.escala);
   const vinculo =
-    (!tieneMonedaPropia(desde.id) && !tieneMonedaPropia(hacia.id) ? c.mismaMoneda : 0) +
+    (enElEuro(desde.id, partida) && enElEuro(hacia.id, partida) ? c.mismaMoneda : 0) +
     (desde.region && desde.region === hacia.region ? c.mismaRegion : 0);
   return presion * vinculo;
 }
@@ -397,7 +405,7 @@ export const sistemaMercado: Sistema = (pasos, partida) => {
     const { mercado, economia, presupuesto } = estado;
     if (!mercado || !economia || !presupuesto) continue;
     const contagio = enApuros.reduce(
-      (total, desde) => total + presionDeContagio(desde, { id, region: mercado.region }),
+      (total, desde) => total + presionDeContagio(desde, { id, region: mercado.region }, partida),
       0,
     );
     const ratingAntes = mercado.rating;

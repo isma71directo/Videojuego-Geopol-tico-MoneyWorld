@@ -39,6 +39,8 @@
  */
 import monetario from './config/banco-central.json';
 import config from './config/economia.json';
+import moneda from './config/moneda.json';
+import type { SectorExterior } from './moneda';
 import type { Sistema } from './motor';
 import type { TipoAlerta } from './alertas';
 import type { Partida } from './partida';
@@ -112,6 +114,8 @@ export interface PoliticaMonetaria {
   /** Objetivo de inflación (%) y credibilidad (de 0 a 1) con la que atrae a la esperada. */
   objetivo: number;
   credibilidad: number;
+  /** El país ha dejado de compartir la moneda y tiene la suya (src/sim/salida-union.ts). */
+  propia?: true;
 }
 
 export interface EconomiaPais {
@@ -187,6 +191,8 @@ export interface EconomiaPais {
   primaReferencia: number;
   /** Los tipos de interés de su banco central y lo que hacen (Fase 26, src/sim/banco-central.ts). */
   monetaria?: PoliticaMonetaria;
+  /** Lo cara que es su moneda y lo que eso le hace (Fase 27, src/sim/moneda.ts). */
+  exterior?: SectorExterior;
   /**
    * Alertas en que está ahora (tarea f16-t4; solo las del país del jugador). Sin ellas, aún no
    * se ha mirado: la primera vez se anotan sin avisar.
@@ -610,10 +616,53 @@ function brechaDe(economia: Pick<EconomiaPais, 'demanda' | 'demandaReferencia'>)
     (demanda.consumo -
       ref.consumo +
       (demanda.inversion - ref.inversion) +
-      (demanda.consumoPublico - ref.consumoPublico))
+      (demanda.consumoPublico - ref.consumoPublico) +
+      // Lo que se vende fuera, menos lo que se compra (Fase 27).
+      (demanda.exportaciones - ref.exportaciones) -
+      (demanda.importaciones - ref.importaciones))
   );
 }
 
+const com = moneda.comercio;
+
+/**
+ * Las exportaciones y las importaciones con la moneda de ahora (Fase 27): más barata, se vende más
+ * fuera y se compra menos, con retraso. De lo que se exporta, una parte es a su vez importada: solo
+ * cuenta lo que se produce en el país.
+ */
+function comercioCon(
+  economia: EconomiaPais,
+): Pick<DemandaEconomia, 'exportaciones' | 'importaciones'> {
+  const { exportaciones, importaciones } = economia.demandaBase;
+  const notado = recortar(economia.exterior?.notado ?? 0, [-com.limite, com.limite]);
+  const propio = 1 / (1 + importaciones);
+  // (Los antiguos socios de una unión compran menos a quien se fue de un día para otro.)
+  const vende = Math.exp(-com.exportaciones * notado) * (1 - (economia.exterior?.roces ?? 0));
+  return {
+    exportaciones: exportaciones * (1 + propio * (vende - 1)),
+    importaciones: importaciones * (1 + propio * (Math.exp(com.importaciones * notado) - 1)),
+  };
+}
+
+/** Lo que queda de la inversión con los controles de capital (1 = no hay). */
+const inversionConControles = (economia: EconomiaPais): number =>
+  moneda.controles.niveles[economia.exterior?.controles ?? 0]!.inversion;
+
+/** Lo que queda del consumo cuando lo importado se encarece (o se abarata), y con un corralito. */
+function consumoConLaMoneda(economia: EconomiaPais): number {
+  const { importaciones } = economia.demandaBase;
+  const real = recortar(economia.exterior?.real ?? 0, [-com.limite, com.limite]);
+  const controles = moneda.controles.niveles[economia.exterior?.controles ?? 0]!.consumo;
+  return controles * (1 + (com.renta * real * importaciones) / (1 + importaciones));
+}
+
+const CLAVES_DEMANDA = [
+  'consumo',
+  'inversion',
+  'consumoPublico',
+  'exportaciones',
+  'importaciones',
+] as const;
 const confianza = config.confianza;
 const credito = config.credito;
 
@@ -655,14 +704,17 @@ export function demandaConConfianza(economia: EconomiaPais): DemandaEconomia {
   const conParo = 1 - (p.consumoPorPunto * paroCiclico(economia) * 100) / 100;
   return {
     ...base,
+    ...comercioCon(economia),
     consumo:
       base.consumo *
+      consumoConLaMoneda(economia) *
       conParo *
       (1 - mon.consumo * freno) *
       consumoConDeflacion(economia.inflacion) *
       (1 + (confianza.efectoConsumo * (economia.confianzaConsumidores - 100)) / 100),
     inversion:
       inversionBase *
+      inversionConControles(economia) *
       inversionConInflacion(economia.inflacion) *
       (1 + (confianza.efectoInversion * (economia.confianzaEmpresas - 100)) / 100),
   };
@@ -745,7 +797,7 @@ export function avanzarMes(economia: EconomiaPais): void {
   // La economía se adapta poco a poco a la demanda nueva (la brecha se va cerrando).
   const adaptar = 1 - Math.pow(0.5, 1 / d.mesesAdaptacion);
   const ref = economia.demandaReferencia;
-  for (const clave of ['consumo', 'inversion', 'consumoPublico'] as const) {
+  for (const clave of CLAVES_DEMANDA) {
     ref[clave] += (economia.demanda[clave] - ref[clave]) * adaptar;
   }
   economia.brechaDemanda = brechaDe(economia);

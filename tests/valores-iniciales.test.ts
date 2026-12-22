@@ -209,8 +209,12 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
     );
     expect(partida.paises.ESP).toEqual({
       ...valoresIniciales(espana.datos, gobiernos.paises.ESP, FECHA_INICIO),
-      // (Con los tipos de interés de su banco central, Fase 26.)
-      economia: { ...economia, monetaria: expect.objectContaining({ tipo: 1, objetivo: 2 }) },
+      // (Con los tipos de interés de su banco central, Fase 26, y su moneda, Fase 27: debe en euros.)
+      economia: {
+        ...economia,
+        monetaria: expect.objectContaining({ tipo: 1, objetivo: 2 }),
+        exterior: { real: 0, notado: 0, deficit2010: mercado!.deficitExterior, deudaDivisas: 0 },
+      },
       // (Y su desigualdad y sus empresas, Fase 25.)
       presupuesto: {
         ...presupuesto,

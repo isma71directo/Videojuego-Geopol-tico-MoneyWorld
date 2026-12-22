@@ -8,6 +8,7 @@ import { crearMotor, type MensajeMotor, type OrdenMotor } from './motor';
 import { sistemaAcontecimientos } from './acontecimientos';
 import { sistemaAlertas } from './alertas';
 import { sistemaBancoCentral } from './politica-monetaria';
+import { sistemaMoneda } from './sistema-moneda';
 import { sistemaEconomia } from './economia';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
@@ -28,6 +29,7 @@ const sistemas = [
   sistemaDecisiones,
   sistemaAcontecimientos,
   sistemaBancoCentral,
+  sistemaMoneda,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

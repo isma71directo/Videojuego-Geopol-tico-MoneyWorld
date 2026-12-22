@@ -10,7 +10,7 @@ para el proyecto. Los retratos se dibujan con código: son interpretaciones, nun
 
 | Fuente | Qué aporta | Condiciones |
 | --- | --- | --- |
-| [Banco Mundial, World Development Indicators](https://data.worldbank.org) | Población, PIB, paro, inflación, gasto público, composición de los ingresos y del gasto públicos (a partir de las estadísticas de finanzas públicas del FMI), sociedad y desigualdad | CC BY 4.0 |
+| [Banco Mundial, World Development Indicators](https://data.worldbank.org) | Población, PIB, paro, inflación, gasto público, composición de los ingresos y del gasto públicos (a partir de las estadísticas de finanzas públicas del FMI), tipo de cambio, reservas de divisas y deuda exterior, sociedad y desigualdad | CC BY 4.0 |
 | [OCDE, Financial market (tipos de interés a largo plazo)](https://data-explorer.oecd.org) | Tipo de interés del bono público a 10 años de 2008–2010 (40 países) | CC BY 4.0 |
 | [OCDE, Corporate income tax rates](https://data-explorer.oecd.org) | Tipo del impuesto de sociedades de 2010 (146 países) | CC BY 4.0 |
 | [Eurostat, cuentas de las administraciones públicas (gov_10a_main)](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table) | Gasto público extraordinario de 2010: rescates bancarios y otras operaciones de una sola vez (24 países) | CC BY 4.0 |

@@ -22,14 +22,22 @@ import { sumarMeses } from './efectos';
 import { institucionesDe2010 } from './instituciones';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos } from './presupuesto';
+import { bancoDelPais, esUnion, miembrosDe, papelDe, UNIONES, type Union } from './uniones';
+
+export {
+  bancoDelPais,
+  esUnion,
+  miembrosDe,
+  papelDe,
+  unionDelPais,
+  UNIONES,
+  type Papel,
+  type Union,
+} from './uniones';
 
 /** Cómo es un gobernador: qué le preocupa más. */
 export type Perfil = keyof typeof config.perfiles;
 export const PERFILES = Object.keys(config.perfiles) as Perfil[];
-
-/** Las uniones monetarias, por su moneda. */
-export type Union = keyof typeof config.uniones;
-export const UNIONES = Object.keys(config.uniones) as Union[];
 
 /** Lo que vota un miembro: subir (1), mantener (0) o bajar (−1). */
 export type Sentido = -1 | 0 | 1;
@@ -75,31 +83,6 @@ export type Bancos = Record<string, BancoCentral>;
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const aPaso = (n: number): number => Math.round(n / config.paso) * config.paso;
-
-// ── De quién es la moneda ──
-
-const unionDe = new Map<string, Union>(
-  UNIONES.flatMap((union) => config.uniones[union].miembros.map((id) => [id, union] as const)),
-);
-const sigueA = new Map<string, string>(
-  Object.entries(config.siguen).flatMap(([banco, ids]) => ids.map((id) => [id, banco] as const)),
-);
-
-/** La unión monetaria a la que pertenece un país (con voto), o null. */
-export const unionDelPais = (pais: string): Union | null => unionDe.get(pais) ?? null;
-
-export const miembrosDe = (union: Union): readonly string[] => config.uniones[union].miembros;
-
-export const esUnion = (banco: string): banco is Union => banco in config.uniones;
-
-/** Qué papel tiene un país en su política monetaria. */
-export type Papel = 'propio' | 'union' | 'sigue';
-
-/** El banco central que fija los tipos de un país («ESP» → «EUR»). */
-export const bancoDelPais = (pais: string): string => unionDe.get(pais) ?? sigueA.get(pais) ?? pais;
-
-export const papelDe = (pais: string): Papel =>
-  unionDe.has(pais) ? 'union' : sigueA.has(pais) ? 'sigue' : 'propio';
 
 // ── Al empezar ──
 
@@ -196,7 +179,7 @@ export function ponerBancos(
     });
   }
   for (const [pais, estado] of conEconomia(partida)) {
-    if (papelDe(pais) !== 'propio') continue;
+    if (papelDe(pais, partida) !== 'propio') continue;
     const independiente =
       !config.sinIndependencia.includes(pais) &&
       !config.regimenesSinIndependencia.includes(regimenes[pais]?.regimen ?? '');
@@ -212,7 +195,7 @@ export function ponerBancos(
   }
   partida.bancos = bancos;
   for (const [pais, estado] of conEconomia(partida)) {
-    const banco = bancos[bancoDelPais(pais)];
+    const banco = bancos[bancoDelPais(pais, partida)];
     if (!banco) continue;
     const { economia } = estado;
     const neutral = config.neutral[economia.nivelRenta];
@@ -259,7 +242,7 @@ const situacionDelPais = (economia: EconomiaPais): Situacion => ({
 
 /** Lo que pesa cada miembro de una unión: su economía (tanto por uno, sin el comité ejecutivo). */
 export function pesosDe(partida: Partida, union: Union): Record<string, number> {
-  const pares = miembrosDe(union).flatMap((id) => {
+  const pares = miembrosDe(union, partida).flatMap((id) => {
     const economia = partida.paises[id]?.economia;
     return economia ? [[id, pibNominal(economia)] as const] : [];
   });
@@ -561,7 +544,7 @@ export function preverMes(
   economia: EconomiaPais,
   fecha: string,
 ): void {
-  const propio = papelDe(pais) === 'propio';
+  const propio = economia.monetaria?.propia ?? papelDe(pais, {}) === 'propio';
   if (propio) {
     reunirBanco(banco, situacionDelPais(economia), fecha, banco.independiente);
     avanzarCredibilidad(banco, economia.inflacion * 100);

@@ -15,7 +15,8 @@ import {
   type FotoImpuestos,
 } from './efectos-impuestos';
 import { haciendaDelMes, type PresupuestoDecidido } from './hacienda';
-import type { Partida } from './partida';
+import { cambioPara, preverMoneda, type CambioPrevisto, type Moneda } from './moneda';
+import type { EstadoPais, Partida } from './partida';
 import {
   avanzarPresupuesto,
   saldo,
@@ -60,6 +61,11 @@ export interface MesPrevisto extends FotoImpuestos {
   tipo: number | null;
   tipoMercado: number | null;
   empresas: number;
+  /** Lo que se vende y se compra fuera (dólares de 2010 al año). */
+  exportaciones: number;
+  importaciones: number;
+  /** Su moneda, si es solo suya (Fase 27). */
+  moneda: Pick<Moneda, 'regimen' | 'reservas' | 'valor'> | null;
   /** De qué impuestos sale lo que se recauda (dinero al año). */
   grupos: Record<string, number>;
   /** La probabilidad de una protesta en un año, con lo que hay ese mes (sin los datos, null). */
@@ -102,6 +108,17 @@ export interface OpcionesPrevision {
   popularidad?: number;
   /** Su banco central (Fase 26); sin él, los tipos de interés no se mueven. */
   banco?: BancoCentral;
+  /** Su moneda (Fase 27); sin ella, el comercio no cambia. */
+  cambio?: CambioPrevisto;
+  /**
+   * Lo que pasa al empezar cada mes (0, el primero): puede cambiar el país y darle otro banco u otra
+   * moneda (salir de una unión, tarea f27-t3).
+   */
+  cadaMes?: (
+    mes: number,
+    pais: Pick<PaisParaPrever, 'economia' | 'presupuesto' | 'mercado'>,
+    usa: { banco: BancoCentral | null; cambio: CambioPrevisto | null },
+  ) => { banco: BancoCentral; cambio: CambioPrevisto } | undefined;
 }
 
 /**
@@ -117,7 +134,8 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   const presupuesto = structuredClone(pais.presupuesto);
   const mercado = pais.mercado ? structuredClone(pais.mercado) : null;
   const estado = { tesoreria: pais.tesoreria };
-  const banco = opciones.banco ? structuredClone(opciones.banco) : null;
+  let banco = opciones.banco ? structuredClone(opciones.banco) : null;
+  let cambio = opciones.cambio ? structuredClone(opciones.cambio) : null;
   let cerrado = mercado?.cerrado ?? false;
   const dias = diasUnoSiguientes(opciones.fecha, opciones.meses ?? MESES_PREVISION);
   const foto = (fecha: string): MesPrevisto => {
@@ -133,13 +151,25 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
       tipo: economia.monetaria?.tipo ?? null,
       tipoMercado: mercado?.tipoMercado ?? null,
       empresas: presupuesto.efectos?.empresas ?? 1,
+      exportaciones: economia.pib * economia.demanda.exportaciones,
+      importaciones: economia.pib * economia.demanda.importaciones,
+      moneda: cambio?.propia
+        ? {
+            regimen: cambio.moneda.regimen,
+            reservas: cambio.moneda.reservas,
+            valor: cambio.moneda.valor,
+          }
+        : null,
       grupos: recaudacionPorGrupo(presupuesto, economia),
       protestas: conDatos(estado) ? riesgoDeProtestas(id, estado) : null,
     };
   };
   const meses = [foto(opciones.fecha)];
   dias.forEach((dia, k) => {
+    const nuevo = opciones.cadaMes?.(k, { economia, presupuesto, mercado }, { banco, cambio });
+    if (nuevo) ({ banco, cambio } = nuevo);
     if (banco) preverMes(id, banco, economia, dia);
+    if (cambio) preverMoneda({ economia, presupuesto, mercado } as EstadoPais, cambio);
     avanzarMes(economia);
     avanzarPresupuesto(presupuesto, economia, estado);
     if (mercado) {
@@ -191,6 +221,7 @@ export function recordarPrevision(partida: Partida): void {
     {
       fecha: partida.fecha,
       cambios: partida.cambiosPresupuesto,
+      cambio: cambioPara(partida, paisId),
       meses: MESES_RECORDADOS,
       dureza: durezaDe(partida.opciones.dificultad),
     },

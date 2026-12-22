@@ -46,6 +46,7 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
         opciones: { dificultad: 'normal', eventosHistoricos: true },
         paises: partida.paises,
         bancos: partida.bancos,
+        monedas: partida.monedas,
         efectos: [],
         agenda: [],
       });

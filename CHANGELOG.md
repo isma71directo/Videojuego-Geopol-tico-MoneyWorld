@@ -7,6 +7,32 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.28.0 - 2026-12-22
+
+Fase 27: moneda y divisas.
+
+### Añadido
+
+- **Una moneda para cada país**, con su tipo de cambio, su régimen (flotante o fija al dólar o al euro) y
+  sus reservas. Que se abarate ayuda a exportar, pero sube los precios y encarece la deuda en divisas.
+- **Economía › Moneda**, con lo que cambiaría en un año y lo que cuesta antes de decidir:
+  - Devaluar o revaluar, cambiar de régimen, comprar o vender reservas y limitar la salida de dinero,
+    hasta el corralito.
+  - Mantener una moneda más cara de lo que indica el mercado gasta reservas y acaba en crisis.
+- **Crisis de divisas:** un suceso con plazo y cinco salidas (subir los tipos, devaluar, limitar la salida
+  de dinero, pedir ayuda al FMI o defender el cambio), cada una con su coste y su riesgo. Sin una
+  decisión, la moneda se hunde.
+- **Dejar el euro u otra moneda compartida:** pactada, con votación en el Parlamento y un año de
+  preparación, o inmediata, con corralito y peor relación con los socios.
+- La IA usa las mismas reglas: unos gobiernos devalúan a tiempo y otros se quedan sin reservas.
+- **Monedas dibujadas** con su símbolo, gráficos del valor de la moneda y de las reservas, 3 sonidos y un
+  icono nuevos.
+- La ficha de cada país muestra su moneda y su tipo de cambio.
+
+### Cambiado
+
+- Las partidas guardadas pasan al formato 16. Las anteriores se convierten solas al abrirlas.
+
 ## 0.27.0 - 2026-12-22
 
 Fase 26: el banco central y la pantalla de Economía.

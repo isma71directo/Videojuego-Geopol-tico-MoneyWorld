@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { faltanBancos, ponerBancos } from '../src/sim/banco-central';
+import { faltanMonedas, ponerMonedas } from '../src/sim/moneda';
 import {
   avanzarMes,
   baseParaCrecer,
@@ -307,6 +308,7 @@ describe('en la partida (tarea f15-t2)', () => {
       ...structuredClone(partida),
       formato: 2,
       bancos: undefined,
+      monedas: undefined,
       paises: Object.fromEntries(
         Object.entries(partida.paises).map(([id, { tesoreria, popularidad }]) => [
           id,
@@ -334,6 +336,9 @@ describe('en la partida (tarea f15-t2)', () => {
     // (Y los bancos centrales, Fase 26.)
     expect(faltanBancos(cargada)).toBe(true);
     ponerBancos(cargada);
+    // (Y sus monedas, Fase 27.)
+    expect(faltanMonedas(cargada)).toBe(true);
+    ponerMonedas(cargada, paises.paises);
     expect(cargada).toEqual(partida);
   });
 

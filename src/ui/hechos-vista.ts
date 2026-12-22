@@ -12,6 +12,7 @@ import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
 import { el } from './dom';
 import { elBancoInicial } from './nombres-banco';
+import { codigoDelBanco, nombreMoneda } from './nombres-moneda';
 
 /** Lo que hace falta de una ciudad para poner un suceso en ella. */
 export interface Lugar {
@@ -68,6 +69,7 @@ export function titularDe(hecho: Acontecimiento): string {
   }
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     ...datosDelBanco(hecho),
+    ...datosDeLaMoneda(hecho),
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
     destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
@@ -84,6 +86,18 @@ const datosDelBanco = ({ banco }: Acontecimiento): Record<string, string> =>
         Banco: elBancoInicial(banco.id),
         tipo: banco.tipo === undefined ? '' : textoTipo(banco.tipo),
         perfil: banco.perfil ? t(`juego.banco.perfiles.${banco.perfil}.nombre`).toLowerCase() : '',
+      }
+    : {};
+
+const sinSigno = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+/** Lo que hace falta para contar lo que le pasa a una moneda (Fase 27). */
+const datosDeLaMoneda = ({ moneda }: Acontecimiento): Record<string, string> =>
+  moneda
+    ? {
+        caida: `${sinSigno.format(Math.abs(moneda.caida ?? 0) * 100)} %`,
+        ancla: moneda.ancla ? t(`juego.moneda.anclas.${moneda.ancla}`) : '',
+        antigua: nombreMoneda(codigoDelBanco(moneda.de ?? moneda.id)),
+        nueva: moneda.de ? nombreMoneda(codigoDelBanco(moneda.id)) : '',
       }
     : {};
 
@@ -161,6 +175,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   apagon: 'energia',
   ciberataque: 'telecomunicaciones',
   crisisBancaria: 'billete',
+  crisisMoneda: 'divisas',
   crisisVivienda: 'vivienda',
   crisisExportaciones: 'comercio',
   crisisAlimentaria: 'agricultura',
@@ -193,6 +208,18 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   bancoIntervenido: 'banco',
   bancoIndependiente: 'banco',
   leyBancoRechazada: 'parlamento',
+  monedaHundida: 'divisas',
+  monedaDevaluada: 'divisas',
+  monedaRevaluada: 'divisas',
+  monedaFlota: 'divisas',
+  monedaFija: 'divisas',
+  controlesCapital: 'billete',
+  corralito: 'billete',
+  controlesFin: 'billete',
+  salidaAprobada: 'parlamento',
+  salidaRechazada: 'parlamento',
+  salidaCancelada: 'divisas',
+  salidaUnion: 'divisas',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -220,7 +247,10 @@ export function lineasDe(hecho: Acontecimiento): string[] {
   const clase = claseDe(hecho.tipo);
   const conGravedad = clase !== 'oportunidad' && clase !== 'decision';
   return [
-    t(`juego.hechos.tipos.${hecho.tipo}.texto`, datosDelBanco(hecho)),
+    t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
+      ...datosDelBanco(hecho),
+      ...datosDeLaMoneda(hecho),
+    }),
     ...(conGravedad
       ? [
           t('juego.hechos.gravedad', {

@@ -246,6 +246,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
         meses: PLAZOS_SIMULADOR.at(-1),
         dureza: d.dureza,
         banco: d.banco,
+        cambio: d.cambio,
         popularidad: d.popularidad,
       },
     ).meses;

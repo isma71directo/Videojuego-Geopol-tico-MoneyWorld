@@ -30,6 +30,7 @@ import { sumarDias, sumarMeses } from './efectos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
+import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
 import type { Ministerio } from './presupuesto';
 
@@ -61,6 +62,20 @@ export const DECISIONES_HACIENDA = {
   bancoIntervenido: 'economia',
   bancoIndependiente: 'economia',
   leyBancoRechazada: 'economia',
+  // La moneda (src/sim/moneda.ts y politica-cambiaria.ts).
+  monedaHundida: 'economia',
+  monedaDevaluada: 'economia',
+  monedaRevaluada: 'economia',
+  monedaFlota: 'economia',
+  monedaFija: 'economia',
+  controlesCapital: 'economia',
+  corralito: 'economia',
+  controlesFin: 'economia',
+  // Dejar de compartir la moneda (src/sim/salida-union.ts).
+  salidaAprobada: 'economia',
+  salidaRechazada: 'economia',
+  salidaCancelada: 'economia',
+  salidaUnion: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 
@@ -150,6 +165,7 @@ export function anotarDecision(
     /** El dinero creado (dólares). */
     dinero?: number;
     banco?: HechoBanco;
+    moneda?: HechoMoneda;
   },
 ): Acontecimiento {
   const estado = partida.paises[pais]!;
@@ -169,6 +185,7 @@ export function anotarDecision(
     ...(datos.votacion ? { votacion: datos.votacion } : {}),
     ...(datos.dinero ? { dinero: Math.round(datos.dinero) } : {}),
     ...(datos.banco ? { banco: datos.banco } : {}),
+    ...(datos.moneda ? { moneda: datos.moneda } : {}),
   };
   cambiarPopularidad(estado, hecho.id, hecho.popularidad);
   anotar(partida, hecho);
