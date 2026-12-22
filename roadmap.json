@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.28.0",
-  "actualizado": "2026-12-22T09:34:11Z",
+  "actualizado": "2026-12-22T09:51:48Z",
   "faseActiva": "fase-28",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "v0.28.0 fusionada. Fase 28 (bancos, bolsa y crisis) concretada con el jugador: bancos con nombre propio y cinco salidas con plazo para cada uno, regulación y banca pública, dinero del Estado en bolsa, y protegerse del contagio o ayudar.",
-    "siguientePaso": "Tarea f28-t1: motor de los bancos, precio de la vivienda y regulación del crédito.",
+    "siguientePaso": "f28-t2: crisis de cada banco, con cinco salidas y un plazo, y el contagio a otros países",
     "pendienteDelJugador": ["Probar la v0.28.0"]
   },
   "etapas": [
@@ -1592,15 +1592,15 @@
         {
           "id": "f28-t1",
           "titulo": "Motor de los bancos: de tres a cinco por país, con capital, créditos, hipotecas y dinero en otros países; precio de la vivienda y burbujas; regular el capital y las hipotecas, también la IA",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f28-t2",
           "titulo": "Crisis banco a banco, un suceso con plazo (inyectar dinero público, nacionalizar, vender a otro banco, que paguen accionistas y grandes depositantes o dejarlo caer); contagio según la exposición, y protegerse o ayudar al país en crisis",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

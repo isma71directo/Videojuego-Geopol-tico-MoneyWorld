@@ -318,7 +318,7 @@
     "crisisVivienda": {
       "clase": "crisis",
       "ministerio": "vivienda",
-      "frecuencia": 0.04,
+      "frecuencia": 0,
       "general": 1,
       "prevencion": 0.6,
       "capital": 0.003,

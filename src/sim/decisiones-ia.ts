@@ -76,6 +76,9 @@ export const DECISIONES_HACIENDA = {
   salidaRechazada: 'economia',
   salidaCancelada: 'economia',
   salidaUnion: 'economia',
+  // La regulación de los bancos (src/sim/regulacion.ts).
+  creditoFrenado: 'economia',
+  creditoLiberado: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 
@@ -166,6 +169,7 @@ export function anotarDecision(
     dinero?: number;
     banco?: HechoBanco;
     moneda?: HechoMoneda;
+    regulacion?: Acontecimiento['regulacion'];
   },
 ): Acontecimiento {
   const estado = partida.paises[pais]!;
@@ -186,6 +190,7 @@ export function anotarDecision(
     ...(datos.dinero ? { dinero: Math.round(datos.dinero) } : {}),
     ...(datos.banco ? { banco: datos.banco } : {}),
     ...(datos.moneda ? { moneda: datos.moneda } : {}),
+    ...(datos.regulacion ? { regulacion: datos.regulacion } : {}),
   };
   cambiarPopularidad(estado, hecho.id, hecho.popularidad);
   anotar(partida, hecho);

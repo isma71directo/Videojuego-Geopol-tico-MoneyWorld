@@ -610,6 +610,10 @@
           "moneda": {
             "titulo": "Moneda",
             "texto": "El tipo de cambio, las reservas de divisas y lo que puede decidir el Gobierno sobre la moneda del país."
+          },
+          "bancos": {
+            "titulo": "Bancos",
+            "texto": "Los bancos del país, el crédito, el precio de la vivienda y lo que el Gobierno exige a los bancos."
           }
         }
       },
@@ -2435,6 +2439,16 @@
           "nombre": "Salida de la moneda común",
           "titular": "{pais} deja el {antigua}",
           "texto": "La nueva moneda del país es: {nueva}. Suben los precios de lo importado y pesa más la deuda en la moneda antigua, pero el país vuelve a decidir sus tipos de interés y el valor de su moneda."
+        },
+        "creditoFrenado": {
+          "nombre": "Normas más estrictas para los bancos",
+          "titular": "{pais} {medida}",
+          "texto": "{que}. Habrá menos crédito y se construirá menos, pero los bancos resistirán mejor una crisis."
+        },
+        "creditoLiberado": {
+          "nombre": "Normas más permisivas para los bancos",
+          "titular": "{pais} {medida}",
+          "texto": "{que}. Habrá más crédito y se construirá más, pero crece el riesgo de una burbuja y los bancos resistirán peor una crisis."
         }
       },
       "clases": {
@@ -3152,10 +3166,85 @@
         "frenteAlDolar": "Valor frente al dólar",
         "frenteAlEuro": "Valor frente al euro",
         "indice": "Enero 2010 = 100",
-        "dato": "Valor",
         "reservas": "Miles de millones $",
         "peligro": "Riesgo de crisis"
       }
+    },
+    "bancos": {
+      "titulo": "Bancos",
+      "ver": "Ver los bancos",
+      "credito": "Crédito",
+      "creditoNota": "a empresas y familias",
+      "enUnAnio": "{n} en un año",
+      "menosDeUno": "Menos del 1 %",
+      "capital": "Capital de los bancos",
+      "exigido": "por cada 100 prestados; se exige un {n}",
+      "impagos": "Impagos",
+      "impagosNota": "de lo prestado no se está devolviendo",
+      "vivienda": "Vivienda",
+      "cara": "cuesta un {n} % más de lo que vale",
+      "barata": "cuesta un {n} % menos de lo que vale",
+      "enSuPrecio": "cuesta lo que vale",
+      "cayendo": "la burbuja ha estallado: el precio seguirá bajando",
+      "estallido": "Riesgo de estallido",
+      "estallidoNota": "de la burbuja de la vivienda, en un año",
+      "lista": "Los bancos del país",
+      "tabla": {
+        "nombre": "Banco",
+        "prestado": "Prestado",
+        "capital": "Capital",
+        "impagos": "Impagos",
+        "beneficio": "Resultado anual"
+      },
+      "estados": {
+        "solido": "Sólido",
+        "justo": "Ajustado",
+        "debil": "Débil",
+        "apuros": "En apuros"
+      },
+      "regulacion": {
+        "titulo": "Normas para los bancos",
+        "capital": {
+          "titulo": "Capital mínimo",
+          "ayuda": "Dinero propio que cada banco debe guardar por cada 100 prestados",
+          "cambio": "El capital mínimo pasa del {antes} al {ahora}",
+          "nota": "Al subirlo, la exigencia crece un punto al año. Con más capital, los bancos cubren mejor los impagos, pero prestan menos mientras lo reúnen.",
+          "sube": "exige más capital a sus bancos",
+          "baja": "exige menos capital a sus bancos"
+        },
+        "hipotecas": {
+          "titulo": "Financiación de la vivienda",
+          "ayuda": "Parte del precio de una vivienda que se puede pagar con una hipoteca",
+          "cambio": "La parte de la vivienda que se puede financiar pasa del {antes} al {ahora}",
+          "nota": "Con un límite más alto, se compra y se construye más, pero suben los precios y los impagos.",
+          "sube": "permite hipotecas por una parte mayor de la vivienda",
+          "baja": "limita las hipotecas"
+        }
+      },
+      "espera": "Se podrá volver a cambiar a partir del {fecha}.",
+      "probar": "Al mover un mando se muestra lo que cambiaría en dos años.",
+      "aplicar": "Aprobar las nuevas normas",
+      "prevision": {
+        "titulo": "Dentro de dos años",
+        "medida": "Medida",
+        "sin": "Sin cambios",
+        "con": "Con la decisión",
+        "cambia": "Diferencia",
+        "credito": "Crédito",
+        "pib": "Economía",
+        "paro": "Paro",
+        "vivienda": "Precio de la vivienda (2010 = 100)",
+        "estallido": "Riesgo de estallido en un año"
+      },
+      "evolucion": {
+        "titulo": "Evolución",
+        "vivienda": "Precio de la vivienda",
+        "indice": "Enero de 2010 = 100, sin la subida general de los precios",
+        "credito": "Crédito a empresas y familias",
+        "creditoUnidad": "Dólares, sin la subida de los precios"
+      },
+      "efectos": "Si los bancos pierden capital por los impagos, prestan menos: se invierte menos, sube el paro y aumentan los impagos. Una burbuja no se deshace sola: cuanto más tiempo crece, más probable es que estalle.",
+      "exigidoSube": "por cada 100 prestados; se exige un {n}, que subirá hasta el {hasta}"
     }
   },
   "hojaDeRuta": {

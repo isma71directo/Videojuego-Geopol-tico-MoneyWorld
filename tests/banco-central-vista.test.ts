@@ -60,7 +60,12 @@ beforeAll(() => {
 
 describe('Economía › Banco central (tarea f26-t2)', () => {
   it('es la segunda pestaña de Economía', () => {
-    expect(pestanasDe('economia').map(({ id }) => id)).toEqual(['indicadores', 'banco', 'moneda']);
+    expect(pestanasDe('economia').map(({ id }) => id)).toEqual([
+      'indicadores',
+      'banco',
+      'moneda',
+      'bancos',
+    ]);
   });
 
   it('zona euro: se pide un cambio, se ve la votación y se busca el apoyo de los demás', () => {

@@ -206,6 +206,9 @@ export const MIGRACIONES: Record<number, (partida: Datos) => Datos> = {
   // 15 → 16 (Fase 27): las monedas y las reservas. Se ponen al cargar (ponerMonedas), con las reservas
   // de 2010 y el valor que corresponde a los precios de entonces: a nadie le cambia la economía.
   15: (partida) => ({ ...partida, formato: 16 }),
+  // 16 → 17 (Fase 28): los bancos y la vivienda. Se ponen al cargar (ponerBanca), con el crédito de
+  // 2010 llevado a la economía de entonces: a nadie le cambia al cargar.
+  16: (partida) => ({ ...partida, formato: 17 }),
 };
 
 /** Lleva una partida de cualquier formato anterior al actual. */

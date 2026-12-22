@@ -9,6 +9,7 @@ import { sistemaAcontecimientos } from './acontecimientos';
 import { sistemaAlertas } from './alertas';
 import { sistemaBancoCentral } from './politica-monetaria';
 import { sistemaMoneda } from './sistema-moneda';
+import { sistemaBanca } from './sistema-banca';
 import { sistemaEconomia } from './economia';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
@@ -30,6 +31,7 @@ const sistemas = [
   sistemaAcontecimientos,
   sistemaBancoCentral,
   sistemaMoneda,
+  sistemaBanca,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

@@ -23,6 +23,7 @@ import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
+import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
 import { horaAbsoluta, momentoDe } from './reloj';
@@ -35,7 +36,8 @@ export type Clase = (typeof CLASES)[number];
 
 export type TipoAcontecimiento = keyof typeof config.tipos;
 export const TIPOS = Object.keys(config.tipos) as TipoAcontecimiento[];
-/** Los que pueden pasar por azar (una crisis de divisas empieza cuando faltan las reservas). */
+/** Los que pueden pasar por azar (una crisis de divisas empieza cuando faltan las reservas; la de la
+ * vivienda, cuando estalla una burbuja). */
 const AL_AZAR = TIPOS.filter((tipo) => config.tipos[tipo].frecuencia > 0);
 
 export interface DefinicionTipo {
@@ -102,6 +104,8 @@ export interface Acontecimiento {
   banco?: HechoBanco;
   /** En lo que le pasa a una moneda: cuál y cuánto (src/sim/moneda.ts). */
   moneda?: HechoMoneda;
+  /** Al cambiar la regulación de los bancos: qué se cambia y de cuánto a cuánto (%). */
+  regulacion?: { que: ClaveRegulacion; antes: number; ahora: number };
   /** El dinero que ha creado (dólares). */
   dinero?: number;
   /** En una ayuda a otro país: a cuál y por qué. */

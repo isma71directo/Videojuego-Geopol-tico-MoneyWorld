@@ -1,0 +1,116 @@
+/* Economía › Bancos (Fase 28). */
+.bancos .bancos__fichas {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bancos .bancos__fichas > :last-child {
+  grid-column: 1 / -1;
+}
+
+.bancos__tabla td {
+  white-space: nowrap;
+}
+
+.bancos__nombre {
+  display: block;
+}
+
+.bancos__capital {
+  font-variant-numeric: tabular-nums;
+}
+
+/* La barra del capital: la raya marca el exigido. */
+.bancos__barra {
+  position: relative;
+  display: block;
+  inline-size: 84px;
+  block-size: 5px;
+  margin: 3px 0 0 auto;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.bancos__barra > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--hecha);
+  transition: inline-size 400ms ease;
+}
+
+.bancos__barra > i {
+  position: absolute;
+  inset-block: -2px;
+  inline-size: 2px;
+  background: var(--texto);
+}
+
+.bancos__barra[data-estado='justo'] > span {
+  background: var(--en-curso);
+}
+
+.bancos__barra:is([data-estado='debil'], [data-estado='apuros']) > span {
+  background: var(--peligro);
+}
+
+.bancos__estado {
+  color: var(--texto-suave);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.bancos__estado::before {
+  content: '';
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--hecha);
+}
+
+.bancos__estado[data-estado='justo']::before {
+  background: var(--en-curso);
+}
+
+.bancos__estado[data-estado='debil']::before {
+  border-radius: 0;
+  background: var(--peligro);
+  rotate: 45deg;
+}
+
+.bancos__estado[data-estado='apuros']::before {
+  block-size: 0;
+  inline-size: 0;
+  border: 5px solid transparent;
+  border-block-end: 9px solid var(--peligro);
+  border-block-start: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.bancos__regulacion {
+  display: grid;
+  gap: 14px 24px;
+  align-items: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bancos__barra > span {
+    transition: none;
+  }
+}
+
+@container banco (min-width: 600px) {
+  .bancos .bancos__fichas {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .bancos .bancos__fichas > :last-child {
+    grid-column: auto;
+  }
+
+  .bancos__regulacion {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}

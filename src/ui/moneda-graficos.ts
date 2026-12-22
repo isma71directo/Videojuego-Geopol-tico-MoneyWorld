@@ -7,19 +7,15 @@ import { t } from '../i18n';
 import config from '../sim/config/moneda.json';
 import { importacionesAlMes, type Moneda } from '../sim/moneda';
 import type { Partida } from '../sim/partida';
-import { graficoLineas } from './componentes/graficos';
+import { tarjetaGrafico, type Puntos } from './componentes/tarjeta-grafico';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
-import { textoMes } from './economia-en-vivo';
-import { icono, type NombreIcono } from '../av/iconos';
-import { marcasDelPeriodo, PERIODOS, type Periodo } from './indicadores-vista';
+import { PERIODOS, type Periodo } from './indicadores-vista';
 import { cambioEscrito } from './nombres-moneda';
 import './estilos/indicadores.css';
 
 /** Lo elegido, que se conserva al cerrar y volver a abrir la ventana. */
 let periodo: Periodo = 'todo';
-
-type Puntos = (readonly [number, number])[];
 
 /** Lo que ha valido una moneda, en % de lo que valía en enero de 2010 (el dólar, frente al euro). */
 export function valorMesAMes(partida: Partida, banco: string, ahora: number): Puntos {
@@ -29,30 +25,6 @@ export function valorMesAMes(partida: Partida, banco: string, ahora: number): Pu
     const sube = cambio2010 / porDolar;
     return [desde + i, 100 * (banco === 'USA' ? 1 / sube : sube)] as const;
   });
-}
-
-function tarjeta(
-  imagen: NombreIcono,
-  titulo: string,
-  unidad: string,
-  puntos: Puntos,
-  marcas: number,
-  opciones: Partial<Parameters<typeof graficoLineas>[0]>,
-): HTMLElement {
-  return el(
-    'article',
-    { class: 'indicador' },
-    el('h4', { class: 'indicador__nombre moneda__grafico' }, icono(imagen), el('span', {}, titulo)),
-    graficoLineas({
-      titulo: unidad,
-      series: [{ nombre: t('juego.moneda.evolucion.dato'), puntos }],
-      etiquetas: false,
-      formatoX: textoMes,
-      nombreX: t('juego.economia.mes'),
-      marcasX: marcasDelPeriodo(puntos[0]?.[0] ?? 0, puntos.at(-1)?.[0] ?? 0, marcas),
-      ...opciones,
-    }),
-  );
 }
 
 /** `motivo`: qué se anima, el último tramo («mes»), el gráfico entero («eleccion») o nada (null). */
@@ -114,7 +86,7 @@ export function graficosMoneda(
     el(
       'div',
       { class: 'indicadores__rejilla' },
-      tarjeta(
+      tarjetaGrafico(
         'divisas',
         t(`juego.moneda.evolucion.${banco === 'USA' ? 'frenteAlEuro' : 'frenteAlDolar'}`),
         t('juego.moneda.evolucion.indice'),
@@ -132,7 +104,7 @@ export function graficosMoneda(
           },
         },
       ),
-      tarjeta(
+      tarjetaGrafico(
         'lingote',
         t('juego.moneda.reservas'),
         t('juego.moneda.evolucion.reservas'),

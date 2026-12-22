@@ -33,7 +33,9 @@ import {
   type AccionBanco,
   type PoliticaMonetariaPropia,
 } from './politica-monetaria';
+import type { Banca } from './banca';
 import type { Monedas } from './moneda';
+import { regular, type AccionRegular } from './regulacion';
 import { decidirSalida, type AccionUnion, type Salidas } from './salida-union';
 import type { MonedasPropias } from './uniones';
 import { decidirMoneda, type AccionMoneda } from './politica-cambiaria';
@@ -47,6 +49,9 @@ import {
   type Velocidad,
 } from './reloj';
 import { horasHastaSiguiente, programar, type Suceso } from './sucesos';
+
+/** Lo que el jugador puede decidir sobre los bancos de su país. */
+export type AccionBanca = AccionRegular;
 
 /** Órdenes que la pantalla manda al motor. */
 export type OrdenMotor =
@@ -84,6 +89,8 @@ export type OrdenMotor =
   | { tipo: 'bancoCentral'; accion: AccionBanco }
   /** Lo que decide sobre su moneda (tarea f27-t2), al momento. */
   | { tipo: 'moneda'; accion: AccionMoneda | AccionUnion }
+  /** Lo que decide sobre los bancos del país (Fase 28), al momento. */
+  | { tipo: 'banca'; accion: AccionBanca }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -143,8 +150,16 @@ export interface BancoMotor {
   propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia' | 'mercado'>;
 }
 
+/** Cómo quedan los bancos del país del jugador después de decidir algo sobre ellos (Fase 28). */
+export interface BancaMotor {
+  tipo: 'banca';
+  banca: Banca;
+  propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia'>;
+}
+
 /** Lo que el motor cuenta a la pantalla. */
-export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor | BancoMotor;
+export type MensajeMotor =
+  EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor | BancoMotor | BancaMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
 export function horasHastaElMesSiguiente(partida: Pick<Partida, 'fecha' | 'hora'>): number {
@@ -234,6 +249,20 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         monedasPropias: partida.monedasPropias,
         salidas: partida.salidas,
         propio: { tesoreria, popularidad, economia, mercado },
+      },
+    ]);
+  };
+
+  /** Los bancos del país del jugador, para la pantalla. */
+  const banca = (): BancaMotor[] => {
+    const propio = partida?.paises[partida.jugador.paisId];
+    if (!propio?.banca) return [];
+    const { tesoreria, popularidad, economia } = propio;
+    return structuredClone([
+      {
+        tipo: 'banca' as const,
+        banca: propio.banca,
+        propio: { tesoreria, popularidad, economia },
       },
     ]);
   };
@@ -350,6 +379,10 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
             : decidirMoneda(partida, paisId, accion);
         if (!hecho) return [];
         return [...banco(), ...noticias()];
+      }
+      if (orden.tipo === 'banca') {
+        if (!partida || !regular(partida, partida.jugador.paisId, orden.accion)) return [];
+        return [...banca(), ...noticias()];
       }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];

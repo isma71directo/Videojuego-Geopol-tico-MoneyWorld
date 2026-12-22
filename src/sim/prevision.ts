@@ -6,6 +6,7 @@
  */
 import { conDatos, riesgoDeProtestas } from './acontecimientos';
 import { preverMes, type BancoCentral } from './banco-central';
+import { mesDeLaBanca, riesgoDeEstallido, sumar, prestadoEnCasa, type Banca } from './banca';
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
 import { avanzarMes, durezaDe, pibNominal, type EconomiaPais } from './economia';
 import {
@@ -66,6 +67,11 @@ export interface MesPrevisto extends FotoImpuestos {
   importaciones: number;
   /** Su moneda, si es solo suya (Fase 27). */
   moneda: Pick<Moneda, 'regimen' | 'reservas' | 'valor'> | null;
+  /** El crédito de sus bancos (dólares de 2010), el precio de la vivienda (2010 = 100) y el riesgo de
+   * que estalle una burbuja en un año (tanto por uno); sin bancos, null. */
+  credito: number | null;
+  vivienda: number | null;
+  estallido: number | null;
   /** De qué impuestos sale lo que se recauda (dinero al año). */
   grupos: Record<string, number>;
   /** La probabilidad de una protesta en un año, con lo que hay ese mes (sin los datos, null). */
@@ -108,6 +114,8 @@ export interface OpcionesPrevision {
   popularidad?: number;
   /** Su banco central (Fase 26); sin él, los tipos de interés no se mueven. */
   banco?: BancoCentral;
+  /** Sus bancos (Fase 28); sin ellos, el crédito sigue como está. */
+  banca?: Banca;
   /** Su moneda (Fase 27); sin ella, el comercio no cambia. */
   cambio?: CambioPrevisto;
   /**
@@ -136,6 +144,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   const estado = { tesoreria: pais.tesoreria };
   let banco = opciones.banco ? structuredClone(opciones.banco) : null;
   let cambio = opciones.cambio ? structuredClone(opciones.cambio) : null;
+  const banca = opciones.banca ? structuredClone(opciones.banca) : null;
   let cerrado = mercado?.cerrado ?? false;
   const dias = diasUnoSiguientes(opciones.fecha, opciones.meses ?? MESES_PREVISION);
   const foto = (fecha: string): MesPrevisto => {
@@ -160,6 +169,9 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
             valor: cambio.moneda.valor,
           }
         : null,
+      credito: banca ? sumar(banca.bancos, prestadoEnCasa) : null,
+      vivienda: banca ? 100 * banca.vivienda.precio : null,
+      estallido: banca ? riesgoDeEstallido(banca, economia) : null,
       grupos: recaudacionPorGrupo(presupuesto, economia),
       protestas: conDatos(estado) ? riesgoDeProtestas(id, estado) : null,
     };
@@ -170,6 +182,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
     if (nuevo) ({ banco, cambio } = nuevo);
     if (banco) preverMes(id, banco, economia, dia);
     if (cambio) preverMoneda({ economia, presupuesto, mercado } as EstadoPais, cambio);
+    if (banca) mesDeLaBanca(banca, economia);
     avanzarMes(economia);
     avanzarPresupuesto(presupuesto, economia, estado);
     if (mercado) {
@@ -222,6 +235,7 @@ export function recordarPrevision(partida: Partida): void {
       fecha: partida.fecha,
       cambios: partida.cambiosPresupuesto,
       cambio: cambioPara(partida, paisId),
+      banca: estado.banca,
       meses: MESES_RECORDADOS,
       dureza: durezaDe(partida.opciones.dificultad),
     },

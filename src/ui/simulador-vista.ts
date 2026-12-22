@@ -247,6 +247,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
         dureza: d.dureza,
         banco: d.banco,
         cambio: d.cambio,
+        banca: d.banca,
         popularidad: d.popularidad,
       },
     ).meses;

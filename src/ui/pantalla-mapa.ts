@@ -68,6 +68,7 @@ import {
   refrescarBancoCentral,
   vistaBancoCentral,
 } from './banco-central-vista';
+import { refrescarBancos, vistaBancos } from './bancos-vista';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
@@ -515,7 +516,11 @@ export function abrirPantallaMapa(
     if (velocidadMotor > 0) animacion = requestAnimationFrame(animar);
   };
   // Los sucesos de cada país se cuentan con su nombre y sus ciudades (Fase 23).
-  ponerContexto({ nombreDe, ciudades: () => mapa.listaCiudades });
+  ponerContexto({
+    nombreDe,
+    ciudades: () => mapa.listaCiudades,
+    capitalDe: (id) => conjunto?.paises[id]?.capital ?? undefined,
+  });
   if (motor && partida) {
     prepararRespuestas({
       partida,
@@ -559,6 +564,7 @@ export function abrirPantallaMapa(
           refrescarParlamento();
           refrescarBancoCentral();
           refrescarMoneda();
+          refrescarBancos();
           refrescarIndicadores();
           if (capa && esCampoVivo(capa.campo)) pintarCapa();
           refrescarResumenes();
@@ -581,6 +587,15 @@ export function abrirPantallaMapa(
         barraPartida?.actualizar(partida);
         refrescarBancoCentral();
         refrescarMoneda();
+        refrescarLateral();
+        return;
+      }
+      if (mensaje.tipo === 'banca') {
+        // Lo que acaba de decidir sobre sus bancos (Fase 28).
+        const propio = partida.paises[partida.jugador.paisId]!;
+        Object.assign(propio, mensaje.propio, { banca: mensaje.banca });
+        barraPartida?.actualizar(partida);
+        refrescarBancos();
         refrescarLateral();
         return;
       }
@@ -931,6 +946,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       // Para las previsiones (tarea f26-t1): el banco central que fija sus tipos.
       banco: partida.bancos?.[bancoDelPais(id, partida)],
       cambio: cambioPara(partida, id),
+      banca: partida.paises[id]?.banca,
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
@@ -956,6 +972,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       vistaMoneda({
         partida,
         decidir: (accion) => motor?.enviar({ tipo: 'moneda', accion }),
+      }),
+    );
+    // Economía › Bancos (tarea f28-t1).
+    ponerContenidoPestana('economia', 'bancos', () =>
+      vistaBancos({
+        partida,
+        decidir: (accion) => motor?.enviar({ tipo: 'banca', accion }),
       }),
     );
     // Gobierno › Presupuesto (tarea f17-t4): el del país del jugador, en vivo; con la Fase 19, el
@@ -1607,6 +1630,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('economia', 'indicadores', null);
     ponerContenidoPestana('economia', 'banco', null);
     ponerContenidoPestana('economia', 'moneda', null);
+    ponerContenidoPestana('economia', 'bancos', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

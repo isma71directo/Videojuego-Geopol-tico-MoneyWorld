@@ -37,6 +37,7 @@
  * de Phillips), sin un ancla que la arregle sola hasta el banco central (Fase 26). Una inflación
  * alta resta inversión y confianza de las empresas; la deflación frena el consumo.
  */
+import banca from './config/banca.json';
 import monetario from './config/banco-central.json';
 import config from './config/economia.json';
 import moneda from './config/moneda.json';
@@ -118,6 +119,14 @@ export interface PoliticaMonetaria {
   propia?: true;
 }
 
+/** Lo que el crédito y la vivienda le hacen a la economía (Fase 28): lo pone cada mes su banca. */
+export interface SectorCredito {
+  /** Crédito que dan los bancos por encima (o por debajo) de lo normal, al año (tanto por uno). */
+  oferta: number;
+  /** Lo que cambia al año el precio de la vivienda sin la subida general (tanto por uno). */
+  vivienda: number;
+}
+
 export interface EconomiaPais {
   /** PIB real al ritmo de un año, en dólares de 2010. */
   pib: number;
@@ -191,6 +200,8 @@ export interface EconomiaPais {
   primaReferencia: number;
   /** Los tipos de interés de su banco central y lo que hacen (Fase 26, src/sim/banco-central.ts). */
   monetaria?: PoliticaMonetaria;
+  /** El crédito de sus bancos y el precio de su vivienda (Fase 28, src/sim/banca.ts). */
+  credito?: SectorCredito;
   /** Lo cara que es su moneda y lo que eso le hace (Fase 27, src/sim/moneda.ts). */
   exterior?: SectorExterior;
   /**
@@ -694,6 +705,8 @@ function inversionConCredito(
 
 export function demandaConConfianza(economia: EconomiaPais): DemandaEconomia {
   const base = economia.demandaBase;
+  // Lo que los bancos prestan de más o de menos, y lo que valen las casas (tarea f28-t1).
+  const { oferta, vivienda } = economia.credito ?? { oferta: 0, vivienda: 0 };
   // Con la prima de riesgo más alta que en 2010, el crédito se encarece (tarea f18-t2).
   const freno = economia.monetaria?.efecto ?? 0;
   // … y con los tipos de interés altos se invierte y se consume menos (tarea f26-t1).
@@ -711,11 +724,13 @@ export function demandaConConfianza(economia: EconomiaPais): DemandaEconomia {
       conParo *
       (1 - mon.consumo * freno) *
       consumoConDeflacion(economia.inflacion) *
+      (1 + banca.efecto.consumo * oferta + banca.efecto.vivienda * vivienda) *
       (1 + (confianza.efectoConsumo * (economia.confianzaConsumidores - 100)) / 100),
     inversion:
       inversionBase *
       inversionConControles(economia) *
       inversionConInflacion(economia.inflacion) *
+      (1 + banca.efecto.inversion * oferta) *
       (1 + (confianza.efectoInversion * (economia.confianzaEmpresas - 100)) / 100),
   };
 }
@@ -858,6 +873,31 @@ export function perderEmpresas(economia: EconomiaPais, parte: number, empleos: n
     productividad: 0,
     trabajo: (1 - economia.paroEstructural) / (1 - antes) - 1,
   });
+}
+
+/**
+ * Un sector pierde una parte de lo que hace (tarea f28-t1): se destruye capital y los que trabajaban
+ * en él se quedan en paro; `queda` es la parte de ellos que no encuentra trabajo en otra cosa.
+ */
+export function golpearSector(
+  economia: EconomiaPais,
+  sector: Sector,
+  parte: number,
+  queda: number,
+): void {
+  const { sectores } = economia;
+  const potencial = (): number => SECTORES.reduce((t, s) => t + produccion(sectores[s]), 0);
+  const antes = potencial();
+  const suyo = sectores[sector];
+  const ocupados = SECTORES.reduce((t, s) => t + sectores[s].trabajo, 0);
+  const pierden = ocupados > 0 ? ((suyo.trabajo * parte) / ocupados) * (1 - economia.paro) : 0;
+  suyo.trabajo *= 1 - parte;
+  suyo.capital *= 1 - parte / 2;
+  economia.paro = Math.min(p.maximo, economia.paro + pierden);
+  economia.paroEstructural = Math.min(p.maximo, economia.paroEstructural + pierden * queda);
+  const factor = antes > 0 ? potencial() / antes : 1;
+  economia.pib *= factor;
+  economia.pibPotencial *= factor;
 }
 
 /** Suma puntos a la confianza de los consumidores y de las empresas, dentro de sus límites. */

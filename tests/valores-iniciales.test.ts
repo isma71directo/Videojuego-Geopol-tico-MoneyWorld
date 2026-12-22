@@ -214,6 +214,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
         ...economia,
         monetaria: expect.objectContaining({ tipo: 1, objetivo: 2 }),
         exterior: { real: 0, notado: 0, deficit2010: mercado!.deficitExterior, deudaDivisas: 0 },
+        // (Y el crédito de sus bancos, Fase 28: en 2010, ni más ni menos de lo normal.)
+        credito: { oferta: 0, vivienda: 0 },
       },
       // (Y su desigualdad y sus empresas, Fase 25.)
       presupuesto: {
@@ -224,7 +226,10 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       mercado,
       // Y su Parlamento (Fase 24).
       camara: { escanos: 350, mayoria: -0.01, vota: true, cansancio: 0 },
+      // Y sus bancos (Fase 28).
+      banca: partida.paises.ESP!.banca,
     });
+    expect(partida.paises.ESP!.banca!.bancos).toHaveLength(5);
     // Sin los gobiernos (si no se han podido cargar): sin desgaste ni régimen.
     const sinGobiernos = crearPartida(
       { paisId: 'ESP', dificultad: 'normal', eventosHistoricos: true, semilla: 1 },

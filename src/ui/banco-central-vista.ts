@@ -541,6 +541,7 @@ function preverTipos(partida: Partida, banco: BancoCentral, tipo?: number): MesP
       popularidad,
       banco: tipo === undefined ? banco : { ...banco, tipo },
       cambio: cambioPara(partida, pais),
+      banca: partida.paises[pais]!.banca,
     },
   ).meses;
 }

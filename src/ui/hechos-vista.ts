@@ -26,6 +26,7 @@ export interface Lugar {
 interface Contexto {
   nombreDe: (pais: string) => string;
   ciudades: () => readonly Lugar[];
+  capitalDe?: (pais: string) => string | undefined;
 }
 
 let contexto: Contexto = { nombreDe: (pais) => pais, ciudades: () => [] };
@@ -70,6 +71,7 @@ export function titularDe(hecho: Acontecimiento): string {
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
+    ...datosDeLaRegulacion(hecho),
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
     destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
@@ -101,8 +103,24 @@ const datosDeLaMoneda = ({ moneda }: Acontecimiento): Record<string, string> =>
       }
     : {};
 
-/** El nombre de un país, como lo da la pantalla. */
+/** Lo que hace falta para contar un cambio en la regulación de los bancos (Fase 28). */
+const datosDeLaRegulacion = ({ regulacion }: Acontecimiento): Record<string, string> =>
+  regulacion
+    ? {
+        medida: t(
+          `juego.bancos.regulacion.${regulacion.que}.${regulacion.ahora > regulacion.antes ? 'sube' : 'baja'}`,
+        ),
+        que: t(`juego.bancos.regulacion.${regulacion.que}.cambio`, {
+          antes: `${sinSigno.format(regulacion.antes)} %`,
+          ahora: `${sinSigno.format(regulacion.ahora)} %`,
+        }),
+      }
+    : {};
+
+/** El nombre de un país y el de su capital, como los da la pantalla. */
 export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
+export const capitalDe = (pais: string): string =>
+  contexto.capitalDe?.(pais) ?? contexto.nombreDe(pais);
 
 const signo = new Intl.NumberFormat('es-ES', {
   signDisplay: 'exceptZero',
@@ -220,6 +238,8 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   salidaRechazada: 'parlamento',
   salidaCancelada: 'divisas',
   salidaUnion: 'divisas',
+  creditoFrenado: 'banco',
+  creditoLiberado: 'banco',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -250,6 +270,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
     t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
       ...datosDelBanco(hecho),
       ...datosDeLaMoneda(hecho),
+      ...datosDeLaRegulacion(hecho),
     }),
     ...(conGravedad
       ? [
