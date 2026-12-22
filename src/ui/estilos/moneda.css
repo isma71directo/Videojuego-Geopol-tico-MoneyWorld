@@ -1,15 +1,68 @@
 /* Economía › Moneda (Fase 27). Usa los bloques de Economía › Banco central. */
-.moneda__simbolo {
-  display: grid;
-  place-items: center;
-  min-width: 64px;
-  height: 64px;
-  padding: 0 12px;
-  border: 2px solid var(--acento);
-  border-radius: 32px;
-  color: var(--acento);
-  font-size: 26px;
+/* La moneda dibujada (tarea f27-t4). */
+.moneda-dibujada {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.moneda-dibujada__canto {
+  fill: none;
+  stroke: #8a6a22;
+  stroke-width: 4;
+  stroke-dasharray: 2.2 1.3;
+}
+
+.moneda-dibujada__cara {
+  fill: #e0b04c;
+}
+
+.moneda-dibujada__borde {
+  fill: #cf9c36;
+  stroke: #9a7526;
+  stroke-width: 1.4;
+}
+
+.moneda-dibujada__brillo {
+  fill: none;
+  stroke: #f7dc93;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.moneda-dibujada__simbolo {
+  fill: #3a2a08;
+  font-family: var(--fuente);
   font-weight: 700;
+}
+
+.moneda__evolucion .indicadores__mandos .panel-pais__apartado {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.moneda__grafico {
+  margin: 0;
+  cursor: default;
+}
+
+.moneda__evolucion .grafico__cabecera {
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+.moneda__evolucion .grafico__cabecera > * {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.moneda__evolucion .grafico__alternar {
+  padding: 0;
+  white-space: nowrap;
 }
 
 .moneda .banco__nombre {
@@ -129,7 +182,7 @@
     text-align: left;
   }
 
-  .moneda__simbolo {
+  .moneda .moneda-dibujada {
     grid-row: span 3;
     align-self: center;
   }

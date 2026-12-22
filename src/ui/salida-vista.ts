@@ -142,7 +142,8 @@ export function panelSalida(
     );
     b.addEventListener('click', () => {
       borrador.modo = null;
-      sonar('presupuestoAprobado');
+      // (La inmediata suena al estrenar la moneda: pantalla-mapa.ts.)
+      if (accion.tipo !== 'salir' || accion.modo !== 'inmediata') sonar('presupuestoAprobado');
       decidir(accion);
     });
     return b;

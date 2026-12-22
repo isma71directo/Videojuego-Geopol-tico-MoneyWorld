@@ -39,9 +39,11 @@ import {
   cambioDeValor,
   codigoDelBanco,
   nombreMoneda,
-  simboloMoneda,
+  simboloDibujado,
   textoCambio,
 } from './nombres-moneda';
+import { girarMoneda, monedaDibujada } from './componentes/moneda-dibujada';
+import { graficosMoneda } from './moneda-graficos';
 import { panelSalida } from './salida-vista';
 import './estilos/banco-central.css';
 import './estilos/moneda.css';
@@ -87,6 +89,8 @@ const nombreRegimen = ({ ancla }: Pick<Moneda, 'ancla'>): string =>
 /** Hasta cuándo se mira si las reservas alcanzan. */
 const MESES_AVISO = 36;
 
+/** Un cambio de valor que se nota de un vistazo. */
+const SALTO = 0.03;
 /** Menos de un 1 % arriba o abajo no se nota. */
 const POCO = 0.01;
 
@@ -112,7 +116,13 @@ function fichaReal(real: number): HTMLElement {
   );
 }
 
-function cabecera(partida: Partida, banco: string, moneda: Moneda, real: number): HTMLElement {
+function cabecera(
+  partida: Partida,
+  banco: string,
+  moneda: Moneda,
+  real: number,
+  dibujo: SVGSVGElement,
+): HTMLElement {
   const monedas = partida.monedas!;
   const codigo = codigoDelBanco(banco);
   const enUnAnio = cambioDeValor(monedas, banco, 12);
@@ -128,7 +138,7 @@ function cabecera(partida: Partida, banco: string, moneda: Moneda, real: number)
     el(
       'div',
       { class: 'banco__tipo' },
-      el('span', { class: 'moneda__simbolo', 'aria-hidden': 'true' }, simboloMoneda(codigo)),
+      dibujo,
       el('p', { class: 'banco__nombre' }, nombreMoneda(codigo)),
       el('strong', { class: 'moneda__cambio' }, textoCambio(monedas, banco)),
       el(
@@ -354,7 +364,13 @@ function panelDecisiones(
       );
       aplicar.addEventListener('click', () => {
         borrador.accion = null;
-        sonar('presupuestoAprobado');
+        sonar(
+          elegida.tipo !== 'mover'
+            ? 'presupuestoAprobado'
+            : elegida.cambio < 0
+              ? 'monedaBaja'
+              : 'monedaSube',
+        );
         decidir(elegida);
       });
       pie.push(el('div', { class: 'banco__pie' }, aplicar));
@@ -520,6 +536,8 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
   const elemento = el('section', { class: 'banco moneda', 'aria-label': t('juego.moneda.titulo') });
   const borrador: Borrador = { accion: null };
   const salida: { modo: ModoSalida | null } = { modo: null };
+  let dibujo = monedaDibujada('');
+  let antes: { banco: string; valor: number; meses: number } | null = null;
   let moviendo = false;
   let pendiente = false;
 
@@ -539,15 +557,25 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
       return;
     }
     const sin = banco === pais ? preverDecision(partida, pais, null, MESES_AVISO) : [];
+    const simbolo = simboloDibujado(codigoDelBanco(banco));
+    if (dibujo.dataset.simbolo !== simbolo) dibujo = monedaDibujada(simbolo);
+    // (Solo se dibuja el último tramo de los gráficos cuando llega un mes nuevo.)
+    const { meses } = estado.economia;
+    const motivo = antes?.meses === meses - 1 ? 'mes' : 'eleccion';
     const aviso = avisoReservas(sin);
     elemento.replaceChildren(
-      cabecera(partida, banco, moneda, estado.economia.exterior?.real ?? 0),
+      cabecera(partida, banco, moneda, estado.economia.exterior?.real ?? 0, dibujo),
       ...(aviso ? [aviso] : []),
       banco === pais
         ? panelDecisiones(partida, moneda, borrador, mover, sin, decidir)
         : panelSalida(partida, pais, salida, decidir),
+      graficosMoneda(partida, banco, motivo, () => pintar()),
       nota(t('juego.moneda.efectos')),
     );
+    // La moneda gira al estrenarla o cuando su valor cambia de golpe.
+    if (antes && antes.banco !== banco) girarMoneda(dibujo, 2);
+    else if (antes && Math.abs(moneda.valor - antes.valor) > SALTO) girarMoneda(dibujo);
+    antes = { banco, valor: moneda.valor, meses };
   };
   function mover(si: boolean): void {
     moviendo = si;

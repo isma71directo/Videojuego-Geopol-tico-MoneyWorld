@@ -5,6 +5,7 @@ import type { Partida } from '../sim/partida';
 import { bancoDelPais, esUnion, papelDe } from '../sim/uniones';
 import { cambioPorDolar, codigoDe, type Monedas } from '../sim/moneda';
 import { t } from '../i18n';
+import simbolos from './config/simbolos-moneda.json';
 
 /** El código de la moneda que emite un banco («EUR» es el del euro; «ARG», el del peso argentino). */
 export function codigoDelBanco(banco: string): string {
@@ -36,17 +37,26 @@ export function nombreMoneda(codigo: string): string {
   return nombre === codigo ? t('juego.moneda.nacional') : nombre.replace(/ \(\d{4}.*\)$/, '');
 }
 
-/** El símbolo de una moneda, o su código si no tiene uno propio. */
+const propios: Record<string, string> = simbolos.texto;
+
+/** El símbolo que lleva la moneda dibujada: el peso mexicano, «$». */
+export const simboloDibujado = (codigo: string): string => propios[codigo] ?? delNavegador(codigo);
+
+/** Cómo se escribe una moneda en una cifra: su símbolo, o su código si no tiene uno propio. */
 export function simboloMoneda(codigo: string): string {
+  const simbolo = simboloDibujado(codigo);
+  // (El dólar es el «$» de todo el juego: los demás pesos y dólares llevan su código.)
+  return simbolo === '$' && codigo !== 'USD' ? codigo : simbolo;
+}
+
+function delNavegador(codigo: string): string {
   try {
     const partes = new Intl.NumberFormat('es-ES', {
       style: 'currency',
       currency: codigo,
       currencyDisplay: 'narrowSymbol',
     }).formatToParts(1);
-    const simbolo = partes.find((p) => p.type === 'currency')?.value ?? codigo;
-    // (El dólar es el «$» de todo el juego: los demás pesos y dólares llevan su código.)
-    return simbolo === '$' && codigo !== 'USD' ? codigo : simbolo;
+    return partes.find((p) => p.type === 'currency')?.value ?? codigo;
   } catch {
     return codigo;
   }
@@ -59,9 +69,12 @@ const numero = (n: number): string => (n >= 1000 ? grandes : cifras).format(n);
 /** «1 $ = 5,622 EGP»; con una moneda que vale más que el dólar, al revés: «1 € = 1,326 $». */
 export function textoCambio(monedas: Monedas, banco: string): string {
   // (El dólar, frente al euro.)
-  const cual = banco === 'USA' ? 'EUR' : banco;
-  const simbolo = simboloMoneda(codigoDelBanco(cual));
-  const porDolar = cambioPorDolar(monedas, cual);
+  return cambioEscrito(banco, cambioPorDolar(monedas, banco === 'USA' ? 'EUR' : banco));
+}
+
+/** Lo mismo, con el cambio que se diga (el de otro mes, para los gráficos). */
+export function cambioEscrito(banco: string, porDolar: number): string {
+  const simbolo = simboloMoneda(codigoDelBanco(banco === 'USA' ? 'EUR' : banco));
   return porDolar < 1
     ? t('juego.moneda.cambio', { a: simbolo, n: numero(1 / porDolar), b: '$' })
     : t('juego.moneda.cambio', { a: '$', n: numero(porDolar), b: simbolo });

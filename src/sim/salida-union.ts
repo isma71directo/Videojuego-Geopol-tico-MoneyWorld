@@ -106,6 +106,8 @@ function estrenarMoneda(
     ancla: null,
     equilibrio: 0 - entre(porDeficit * deficit, -maximo, maximo),
     reservas: Math.round(que.reservas * deja.reservas),
+    // (Lo que valía la antigua sigue contando, porque se cambia una por una; sus reservas, no.)
+    serieReservas: [Math.round(que.reservas * deja.reservas)],
     flujo: 0,
     controles: que.controles as NivelControles,
     intervenido: 0,

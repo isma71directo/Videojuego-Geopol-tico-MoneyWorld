@@ -202,7 +202,7 @@ function contenido(
         : undefined,
     ),
     ...(moneda
-      ? [fila('billete', t('juego.moneda.ficha.nombre'), moneda, t('juego.moneda.ficha.ayuda'))]
+      ? [fila('divisas', t('juego.moneda.ficha.nombre'), moneda, t('juego.moneda.ficha.ayuda'))]
       : []),
     fila(
       'confianza',

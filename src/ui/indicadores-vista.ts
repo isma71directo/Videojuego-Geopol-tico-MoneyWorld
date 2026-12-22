@@ -44,8 +44,8 @@ export interface OpcionesIndicadores {
 }
 
 /** Los años que se ven; null, todos. */
-const PERIODOS = { uno: 12, cinco: 60, todo: null } as const;
-type Periodo = keyof typeof PERIODOS;
+export const PERIODOS = { uno: 12, cinco: 60, todo: null } as const;
+export type Periodo = keyof typeof PERIODOS;
 
 /** Lo elegido, que se conserva al cerrar y volver a abrir la ventana. */
 const elegido: { otro: string | null; periodo: Periodo; ampliado: Indicador | null } = {

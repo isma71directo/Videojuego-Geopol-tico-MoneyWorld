@@ -3146,6 +3146,15 @@
         "retirarNota": "No cuesta popularidad, pero no se puede volver a proponer hasta dentro de {meses} meses.",
         "quedarse": "Cancelar la salida",
         "quedarseNota": "El dinero deja de salir, pero cuesta {popularidad} de popularidad."
+      },
+      "evolucion": {
+        "titulo": "Evolución",
+        "frenteAlDolar": "Valor frente al dólar",
+        "frenteAlEuro": "Valor frente al euro",
+        "indice": "Enero de 2010 = 100",
+        "dato": "Valor",
+        "reservas": "Miles de millones $",
+        "peligro": "Riesgo de crisis"
       }
     }
   },
@@ -3377,7 +3386,8 @@
       "tipoSube": "Suben los tipos",
       "tipoBaja": "Bajan los tipos",
       "ampliar": "Ampliar",
-      "reducir": "Reducir"
+      "reducir": "Reducir",
+      "divisas": "Moneda y divisas"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -3457,7 +3467,10 @@
       "pasaMaximo": "Impuestos: pasado el máximo",
       "tiposSuben": "Banco central: suben los tipos",
       "tiposBajan": "Banco central: bajan los tipos",
-      "dineroNuevo": "Banco central: dinero nuevo"
+      "dineroNuevo": "Banco central: dinero nuevo",
+      "monedaBaja": "Moneda: pierde valor",
+      "monedaSube": "Moneda: gana valor",
+      "monedaNueva": "Moneda: se estrena otra"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -3636,6 +3649,13 @@
       "nota": "El medidor de los tipos de interés: la aguja va del tipo anterior al nuevo y el triángulo marca el que recomienda la situación del país.",
       "tiposSuben": "Subir un punto",
       "tiposBajan": "Bajar un punto"
+    },
+    "monedas": {
+      "titulo": "Monedas",
+      "nota": "Cada país tiene su moneda, dibujada con código, con su símbolo. Gira con su sonido cuando pierde o gana valor de golpe y al estrenar otra.",
+      "monedaBaja": "Devaluar",
+      "monedaSube": "Revaluar",
+      "monedaNueva": "Estrenar moneda"
     }
   }
 }

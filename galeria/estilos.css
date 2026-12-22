@@ -185,6 +185,25 @@
   margin-top: 14px;
 }
 
+.galeria__monedas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 14px 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.galeria__monedas li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.galeria__monedas span::first-letter {
+  text-transform: uppercase;
+}
+
 .galeria__sonidos .icono {
   width: 20px;
   height: 20px;

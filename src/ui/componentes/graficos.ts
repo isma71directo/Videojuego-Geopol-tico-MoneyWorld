@@ -204,6 +204,10 @@ export function graficoLineas(opciones: OpcionesLineas): HTMLElement {
       ),
     ),
   );
+  // (El nombre de cada referencia, en el lado donde las líneas pasan más lejos de ella.)
+  const lejos = (valor: number, i: number): number =>
+    Math.min(...series.map((s) => Math.abs((s.puntos.at(i)?.[1] ?? Infinity) - valor)));
+  const aLaIzquierda = (valor: number): boolean => lejos(valor, 0) > lejos(valor, -1);
   const lineasReferencia = referencias.map((r) =>
     svg(
       'g',
@@ -219,9 +223,9 @@ export function graficoLineas(opciones: OpcionesLineas): HTMLElement {
         'text',
         {
           class: 'grafico__referencia-texto',
-          x: ancho - margen.der - 4,
+          x: aLaIzquierda(r.valor) ? margen.izq + 4 : ancho - margen.der - 4,
           y: y(r.valor) - 5,
-          'text-anchor': 'end',
+          'text-anchor': aLaIzquierda(r.valor) ? 'start' : 'end',
         },
         r.etiqueta,
       ),

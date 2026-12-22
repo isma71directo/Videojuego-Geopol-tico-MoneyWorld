@@ -63,6 +63,9 @@ export type Efecto =
   | 'tiposSuben'
   | 'tiposBajan'
   | 'dineroNuevo'
+  | 'monedaBaja'
+  | 'monedaSube'
+  | 'monedaNueva'
   | 'despachoAbrir'
   | 'despachoIr'
   | 'alertaCatastrofe'
@@ -485,6 +488,31 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       { forma: 'triangle', inicio, duracion: 0.05, frecuencia: 146.8, volumen: 0.1 },
     ]),
     { forma: 'sine', inicio: 0.2, duracion: 0.09, frecuencia: 2637, volumen: 0.05 },
+  ],
+  // La moneda (tarea f27-t4): dos tintineos que caen y un golpe sordo si pierde valor, dos que
+  // suben si lo gana, y el golpe de un cuño con su eco metálico al estrenar otra.
+  monedaBaja: [
+    { forma: 'sine', inicio: 0, duracion: 0.09, frecuencia: 2093, volumen: 0.08 },
+    { forma: 'sine', inicio: 0.08, duracion: 0.1, frecuencia: 1568, volumen: 0.08 },
+    {
+      forma: 'triangle',
+      inicio: 0.16,
+      duracion: 0.13,
+      frecuencia: 330,
+      frecuenciaFinal: 165,
+      volumen: 0.16,
+    },
+  ],
+  monedaSube: [
+    { forma: 'sine', inicio: 0, duracion: 0.09, frecuencia: 1568, volumen: 0.08 },
+    { forma: 'sine', inicio: 0.08, duracion: 0.18, frecuencia: 2093, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.08, duracion: 0.16, frecuencia: 523.3, volumen: 0.08 },
+  ],
+  monedaNueva: [
+    { forma: 'ruido', inicio: 0, duracion: 0.06, frecuencia: 380, volumen: 0.2 },
+    { forma: 'triangle', inicio: 0, duracion: 0.1, frecuencia: 130.8, volumen: 0.18 },
+    { forma: 'sine', inicio: 0.05, duracion: 0.24, frecuencia: 1760, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.05, duracion: 0.2, frecuencia: 2637, volumen: 0.05 },
   ],
   // Deslizadores del presupuesto (tarea f19-t4): al soltarlos, un tono corto que sube o baja,
   // según se haya subido o bajado el gasto.

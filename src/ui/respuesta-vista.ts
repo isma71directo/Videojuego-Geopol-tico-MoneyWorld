@@ -33,6 +33,7 @@ import {
   type AyudaExterior,
 } from '../sim/respuestas';
 import { crearDeslizador } from './componentes/deslizador';
+import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { posicionEnCascada } from './componentes/geometria';
 import { despachoAbierto } from './despacho';
@@ -329,6 +330,7 @@ function crisisPropia(hecho: Acontecimiento): Hijo[] {
       ),
     );
     boton.addEventListener('click', () => {
+      if (salida === 'devaluar') sonar('monedaBaja');
       enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion: salida } });
     });
     return el('li', {}, boton);

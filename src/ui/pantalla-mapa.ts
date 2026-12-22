@@ -714,7 +714,7 @@ export function abrirPantallaMapa(
       'salidaUnion',
     ];
     if (!suyo || !seCuentan.includes(hecho.tipo)) return;
-    if (hecho.moneda) reproducir('aviso');
+    if (hecho.moneda) reproducir(hecho.tipo === 'salidaUnion' ? 'monedaNueva' : 'monedaBaja');
     else if (hecho.tipo !== 'gobernadorNuevo') {
       reproducir(hecho.tipo as 'tiposSuben' | 'tiposBajan');
     }

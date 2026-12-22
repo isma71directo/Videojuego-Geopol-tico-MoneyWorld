@@ -9,11 +9,13 @@ import es from '../src/i18n/es.json';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { decidirMoneda, type AccionMoneda } from '../src/sim/politica-cambiaria';
 import { decidirSalida, type AccionUnion } from '../src/sim/salida-union';
+import { valorMesAMes } from '../src/ui/moneda-graficos';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from '../src/ui/moneda-vista';
 import {
   cambioDeValor,
   monedaEnUnaLinea,
   nombreMoneda,
+  simboloDibujado,
   simboloMoneda,
   textoCambio,
 } from '../src/ui/nombres-moneda';
@@ -70,7 +72,7 @@ describe('los nombres de las monedas', () => {
   });
 
   it('el cambio se lee en el sentido que da un número mayor que uno', () => {
-    expect(textoCambio(original.monedas!, 'EGY')).toBe('1 $ = 5,622 EGP');
+    expect(textoCambio(original.monedas!, 'EGY')).toBe('1 $ = 5,622 E£');
     expect(textoCambio(original.monedas!, 'EUR')).toMatch(/^1 € = 1,3\d* \$$/);
     expect(textoCambio(original.monedas!, 'USA')).toMatch(/^1 € = 1,3/);
     expect(cambioDeValor(original.monedas!, 'EGY', 12)).toBeNull();
@@ -78,7 +80,7 @@ describe('los nombres de las monedas', () => {
   });
 
   it('en la ficha de un país, en una línea', () => {
-    expect(monedaEnUnaLinea(original, 'EGY')).toBe('Libra egipcia · 1 $ = 5,622 EGP');
+    expect(monedaEnUnaLinea(original, 'EGY')).toBe('Libra egipcia · 1 $ = 5,622 E£');
     expect(monedaEnUnaLinea(original, 'EST')).toBe('Corona estonia · atada al euro');
     expect(monedaEnUnaLinea({}, 'EGY')).toBeUndefined();
   });
@@ -151,8 +153,8 @@ describe('la pestaña Moneda', () => {
     const { elemento } = abrir('ESP');
     expect(elemento.textContent).toContain('comparte el euro con otros 15 países');
     expect(elemento.querySelector('input')).toBeNull();
-    const botones = [...elemento.querySelectorAll('button')].map((b) => b.textContent);
-    expect(botones).toEqual(['Salida pactada', 'Salida inmediata']);
+    const suyos = elemento.querySelectorAll('.moneda__salida button');
+    expect([...suyos].map((b) => b.textContent)).toEqual(['Salida pactada', 'Salida inmediata']);
     expect(abrir('ECU').elemento.textContent).toContain('usa el dólar estadounidense');
   });
 
@@ -173,6 +175,35 @@ describe('la pestaña Moneda', () => {
     pulsar('Retirar la ley');
     expect(pendientesDeLaMoneda(partida)).toHaveLength(0);
     expect(elemento.textContent).toContain('No se puede volver a proponer');
+  });
+
+  it('la moneda lleva su símbolo dibujado, y otro al estrenar moneda', () => {
+    const { elemento, pulsar } = abrir('ESP');
+    const simbolo = () => elemento.querySelector('.moneda-dibujada text')!.textContent;
+    expect(simbolo()).toBe('€');
+    pulsar('Salida inmediata');
+    pulsar('Dejar la moneda común hoy');
+    expect(simbolo()).toBe('₧');
+    // (El peso mexicano lleva «$» dibujado, pero su código en las cifras.)
+    expect(simboloDibujado('MXN')).toBe('$');
+    expect(simboloMoneda('MXN')).toBe('MXN');
+  });
+
+  it('los gráficos: baja si pierde valor, y las reservas avisan solo con una moneda fija', () => {
+    const { elemento } = abrir('EGY');
+    expect(elemento.querySelectorAll('.moneda__evolucion .grafico')).toHaveLength(2);
+    expect(elemento.querySelectorAll('.grafico__referencia')).toHaveLength(1);
+    expect(abrir('GBR').elemento.querySelector('.grafico__referencia')).toBeNull();
+    const partida = structuredClone(original);
+    partida.monedas!.EGY!.serie = [5, 5, 10];
+    partida.monedas!.EUR!.serie = [0.8, 0.8, 0.4];
+    expect(valorMesAMes(partida, 'EGY', 7)).toEqual([
+      [5, 100],
+      [6, 100],
+      [7, 50],
+    ]);
+    // El dólar, frente al euro: vale la mitad de euros.
+    expect(valorMesAMes(partida, 'USA', 2).at(-1)).toEqual([2, 50]);
   });
 
   it('las monedas antiguas tienen su nombre en el juego: los navegadores no los traen', () => {

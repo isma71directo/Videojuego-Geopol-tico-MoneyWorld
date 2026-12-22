@@ -37,6 +37,9 @@ import { bloqueEconomia } from '../src/ui/economia-en-vivo';
 import { crearMedidorTipos } from '../src/ui/componentes/medidor-tipos';
 import { textoTipo } from '../src/compartido/formato';
 import '../src/ui/estilos/banco-central.css';
+import '../src/ui/estilos/moneda.css';
+import { girarMoneda, monedaDibujada } from '../src/ui/componentes/moneda-dibujada';
+import { nombreMoneda, simboloDibujado } from '../src/ui/nombres-moneda';
 import { bloquePresupuesto } from '../src/ui/presupuesto-en-vivo';
 import { distintivoRating } from '../src/ui/rating';
 import { editorPresupuesto } from '../src/ui/presupuesto-editable';
@@ -360,6 +363,41 @@ function bancoCentral(): HTMLElement {
     medidor.elemento,
     cifra,
     el('ul', { class: 'galeria__sonidos' }, boton(-1), boton(1)),
+  );
+}
+
+/** Las monedas con su símbolo (tarea f27-t4), que giran con su sonido. */
+function monedas(): HTMLElement {
+  const ejemplos = ['EUR', 'USD', 'GBP', 'JPY', 'CHF', 'BRL', 'INR', 'RUB', 'TRY', 'EGP', 'ARS'];
+  const antiguas = ['ESP', 'DEM', 'FRF', 'ITL', 'GRD', 'PTE'];
+  const piezas = [...ejemplos, ...antiguas].map((codigo) => ({
+    codigo,
+    dibujo: monedaDibujada(simboloDibujado(codigo)),
+  }));
+  const boton = (efecto: 'monedaBaja' | 'monedaSube' | 'monedaNueva'): HTMLElement => {
+    const b = el('button', { class: 'boton', type: 'button' }, t(`galeria.monedas.${efecto}`));
+    b.addEventListener('click', () => {
+      for (const { dibujo } of piezas) girarMoneda(dibujo, efecto === 'monedaNueva' ? 2 : 1);
+      sonido.activar();
+      sonido.reproducir(efecto);
+    });
+    return el('li', {}, b);
+  };
+  return seccion(
+    t('galeria.monedas.titulo'),
+    t('galeria.monedas.nota'),
+    el(
+      'ul',
+      { class: 'galeria__monedas' },
+      ...piezas.map(({ codigo, dibujo }) =>
+        el('li', {}, dibujo, el('span', {}, nombreMoneda(codigo))),
+      ),
+    ),
+    el(
+      'ul',
+      { class: 'galeria__sonidos' },
+      ...(['monedaBaja', 'monedaSube', 'monedaNueva'] as const).map(boton),
+    ),
   );
 }
 
@@ -1044,6 +1082,7 @@ async function iniciar(): Promise<void> {
       parlamento(conjunto),
       simulador(conjunto),
       bancoCentral(),
+      monedas(),
       guardarCargar(conjunto),
       economia(conjunto),
       retratos(gobiernos, conjunto),
