@@ -20,9 +20,11 @@ import {
 } from '../src/sim/impuestos';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
 import {
+  basesDeIngresos,
   completarPresupuesto,
   faltaPresupuesto,
   INGRESOS,
+  llevarALaEconomia,
   MINISTERIOS,
   totalIngresos,
 } from '../src/sim/presupuesto';
@@ -75,6 +77,18 @@ describe('los impuestos de cada ministerio (tarea f24-t1)', () => {
     // La televisión pública la paga cada casa en el Reino Unido, no en España.
     expect(espana.activos.radiotelevision).toBeFalsy();
     expect(pais('GBR').presupuesto.impuestos.activos.radiotelevision).toBe(true);
+  });
+
+  it('las casas y los coches pagan en España lo que se espera, y nadie recauda más por eso', () => {
+    const p = pais('ESP');
+    const bases = basesDeIngresos(p.economia);
+    const recauda = (k: Impuesto) =>
+      tipoEfectivoDe(k, p.presupuesto.impuestos) * bases[DEFINICIONES[k].categoria];
+    expect(recauda('bienesInmuebles')).toBeGreaterThan(5e9);
+    expect(recauda('circulacion')).toBeGreaterThan(1e9);
+    expect(recauda('matriculacion')).toBeGreaterThan(1e9);
+    const { pib, ingresosPublicosPib } = paises.paises.ESP!.datos as Record<string, number>;
+    expect(totalIngresos(p.presupuesto) / (pib! * (ingresosPublicosPib! / 100))).toBeCloseTo(1, 1);
   });
 
   it('sin petróleo no se puede cobrar un canon por él', () => {
@@ -180,5 +194,37 @@ describe('partidas guardadas de la v0.24 (tarea f24-t1)', () => {
     const { impuestos } = cargada.paises.ESP!.presupuesto!;
     expect(impuestos.activos.bienesInmuebles).toBe(true);
     expect(efectoEnServicio(impuestos, 'sanidad')).toBe(0);
+  });
+
+  it('si sus «otros impuestos» eran casi nada, se reparten sin cambiar el total ni la economía', () => {
+    const p = pais('ESP');
+    const { presupuesto, economia } = p;
+    const { impuestos, referencia } = presupuesto;
+    // Como en la v0.24: España, con un 0,03 % de sus ingresos en «otros impuestos».
+    for (const k of IMPUESTOS) {
+      if (!DEFINICIONES[k].en2010) continue;
+      impuestos.resto[DEFINICIONES[k].categoria] += tipoEfectivoDe(k, impuestos);
+      for (const campo of ['activos', 'rendimiento', 'picos', 'simples'] as const) {
+        delete (impuestos[campo] as Record<string, unknown>)[k];
+      }
+    }
+    impuestos.activos = { ...impuestos.activos, residuos: false };
+    impuestos.resto.otrosImpuestos = 0.0001;
+    referencia.tipos = tiposDeLosImpuestos(impuestos);
+    presupuesto.tipos = { ...referencia.tipos };
+    const bases = basesDeIngresos(economia);
+    for (const i of INGRESOS) presupuesto.ingresos[i] = presupuesto.tipos[i] * bases[i];
+    delete referencia.cargas;
+    const antes = totalIngresos(presupuesto);
+    const iva = impuestos.iva.general;
+    completarPresupuesto({ paises: { ESP: { presupuesto, economia } } } as never, paises.paises);
+    expect(totalIngresos(presupuesto)).toBeCloseTo(antes, -4);
+    expect(impuestos.iva.general).toBe(iva);
+    const casas = tipoEfectivoDe('bienesInmuebles', impuestos) * bases.otrosImpuestos;
+    expect(casas).toBeGreaterThan(3e9);
+    // La economía no nota nada al cargar.
+    const consumo = economia.demandaBase.consumo;
+    llevarALaEconomia(presupuesto, economia);
+    expect(economia.demandaBase.consumo).toBeCloseTo(consumo, 6);
   });
 });

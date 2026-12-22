@@ -778,6 +778,10 @@
           "deuda": {
             "titulo": "Deuda y Tesoro",
             "texto": "La tesorería, el calendario de vencimientos, emitir y recomprar deuda, el Tesoro automático y la negociación con los acreedores."
+          },
+          "impuestos": {
+            "titulo": "Impuestos y tasas",
+            "texto": "Los impuestos, las tasas y las multas de este ministerio: lo que recauda cada uno, quién lo paga y cambiarlos."
           }
         }
       },
@@ -1723,7 +1727,7 @@
         "multa": "Multa"
       },
       "pagadores": {
-        "todos": "todo el mundo",
+        "todos": "todos",
         "trabajadores": "los trabajadores",
         "familias": "las familias",
         "conductores": "los conductores",
@@ -1741,6 +1745,29 @@
         "grandesEmpresas": "las grandes empresas",
         "bancos": "los bancos",
         "extranjeros": "los extranjeros"
+      },
+      "delMinisterio": "Impuestos y tasas del ministerio",
+      "totalMinisterio": "Recaudan los de este ministerio",
+      "cubre": "De lo que gasta el ministerio, cubren",
+      "cubreNota": "El dinero va al mismo sitio que el resto de los impuestos: el presupuesto lo reparte.",
+      "loPagan": "Pagan {quien}.",
+      "y": "y",
+      "buscar": "Buscar un impuesto",
+      "ninguno": "No hay ninguno así.",
+      "servicioCambia": "Servicio de {ministerio}: {puntos} puntos, poco a poco.",
+      "servicioMejora": "Subirlo mejora el servicio de {ministerio}.",
+      "servicioEmpeora": "Subirlo empeora el servicio de {ministerio}.",
+      "filtros": {
+        "ministerio": "Ministerio",
+        "clase": "Clase",
+        "pagador": "Quién lo paga",
+        "ver": "Cuáles ver",
+        "todosMinisterios": "Todos los ministerios",
+        "todasClases": "Todas las clases",
+        "todosPagadores": "Lo pague quien lo pague",
+        "todos": "Todos",
+        "tengo": "Los que tienes",
+        "crear": "Los que puedes crear"
       }
     },
     "despacho": {
@@ -1805,7 +1832,8 @@
         "gasto": "Gasto",
         "delTotal": "Total",
         "empleados": "Empleados"
-      }
+      },
+      "recauda": "Recauda con sus tasas"
     },
     "hechos": {
       "tipos": {

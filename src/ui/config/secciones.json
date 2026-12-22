@@ -353,6 +353,7 @@
   "pestanasMinisterio": {
     "resumen": 22,
     "presupuesto": 19,
+    "impuestos": 24,
     "leyes": 70,
     "acciones": null,
     "infraestructuras": 38
@@ -365,6 +366,7 @@
     "21": "Impuestos: modelo y tipos",
     "22": "Despacho central",
     "23": "Catástrofes, crisis y decisiones",
+    "24": "Impuestos de cada ministerio y Parlamento",
     "25": "Impuestos: efectos y simulador",
     "26": "Banco central y pantalla de Economía",
     "29": "Consejo de Ministros",

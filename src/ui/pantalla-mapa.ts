@@ -868,6 +868,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           }).elemento,
       );
     }
+    // Los impuestos y las tasas de cada ministerio (tarea f24-t2).
+    for (const ministerio of MINISTERIOS) {
+      ponerContenidoPestana(
+        elementoDeMinisterio(ministerio),
+        'impuestos',
+        () => vistaImpuestos({ ministerio, fuente: propia, ordenar: ordenarCambios }).elemento,
+      );
+    }
     // Gobierno › Impuestos (tarea f21-t3).
     ponerContenidoPestana(
       'impuestos',
@@ -1386,6 +1394,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'resumen', null);
+      ponerContenidoPestana(elementoDeMinisterio(ministerio), 'impuestos', null);
     }
     ponerContenidoPestana(elementoDeMinisterio('economia'), 'deuda', null);
     ponerContenidoPestana('impuestos', 'impuestos', null);

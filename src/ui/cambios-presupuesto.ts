@@ -131,14 +131,17 @@ export function tocaA(cambio: CambioPresupuesto, ministerio: Ministerio): boolea
     return cambio.ministerio === 'todos' || cambio.ministerio === ministerio;
   }
   if (cambio.tipo === 'puestos') return cambio.ministerio === ministerio;
+  // Cada impuesto es de su ministerio (tarea f24-t2), y todos los lleva Hacienda.
+  if ('impuesto' in cambio) {
+    return ministerio === 'economia' || DEFINICIONES[cambio.impuesto].ministerio === ministerio;
+  }
   // La deuda y el Tesoro son de Economía y Hacienda.
   if (
     cambio.tipo === 'emision' ||
     cambio.tipo === 'recompra' ||
     cambio.tipo === 'tesoro' ||
     cambio.tipo === 'acuerdo' ||
-    cambio.tipo === 'ayuda' ||
-    ES_DE_IMPUESTOS.has(cambio.tipo)
+    cambio.tipo === 'ayuda'
   ) {
     return ministerio === 'economia';
   }

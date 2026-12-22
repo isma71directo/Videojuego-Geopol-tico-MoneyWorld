@@ -1,7 +1,112 @@
 /* La ventana Gobierno › Impuestos (Fase 21). */
 .impuestos {
+  container: impuestos / inline-size;
   display: grid;
   gap: 10px;
+}
+
+.impuestos__cabecera,
+.impuestos__lista {
+  display: grid;
+  gap: 10px;
+}
+
+/* Los filtros (tarea f24-t2), siempre a la vista al bajar. */
+.impuestos__filtros {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px 0;
+  background: var(--panel-2, var(--superficie));
+}
+
+.impuestos__buscar,
+.impuestos__elegir {
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+}
+
+.impuestos__buscar {
+  grid-column: 1 / -1;
+}
+
+.impuestos .panel-pais__apartado {
+  margin-top: 4px;
+  padding-top: 8px;
+  font-size: 11.5px;
+}
+
+/* Filas bajas: caben más a la vez. */
+.impuestos .presupuesto__resumen {
+  padding: 3px 2px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.impuestos .impuestos__tipos {
+  font-size: 11.5px;
+}
+
+.impuestos .presupuesto-editable__resumen,
+.impuestos .presupuesto-ministerio__nota {
+  margin: 0;
+}
+
+.impuestos__paga {
+  display: none;
+  color: var(--texto-suave);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Con sitio, los filtros en una fila y quién paga cada uno. */
+@container impuestos (min-width: 560px) {
+  .impuestos__filtros {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .impuestos__paga {
+    display: block;
+  }
+}
+
+.impuestos__ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.impuestos__ficha span {
+  padding: 2px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 3px;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.impuestos__servicio {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.impuestos__servicio[data-signo='mas'] {
+  color: var(--hecha);
+}
+
+.impuestos__servicio[data-signo='menos'] {
+  color: var(--peligro);
 }
 
 .impuestos__grupo {

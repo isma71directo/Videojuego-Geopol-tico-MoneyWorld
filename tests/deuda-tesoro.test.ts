@@ -61,6 +61,7 @@ describe('la pestaña «Deuda y Tesoro» (tarea f20-t2)', () => {
       'resumen',
       'presupuesto',
       'deuda',
+      'impuestos',
       'leyes',
       'acciones',
     ]);

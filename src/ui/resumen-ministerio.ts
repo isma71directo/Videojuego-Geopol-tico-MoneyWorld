@@ -13,6 +13,7 @@ import {
   totalGastos,
   type Ministerio,
 } from '../sim/presupuesto';
+import { recaudaMinisterio } from '../sim/presupuesto';
 import { calidadObjetivo, nivelServicio, type NivelServicio } from '../sim/servicios';
 import { listaDePendientes, tocaA } from './cambios-presupuesto';
 import { barraDePartes } from './componentes/graficos';
@@ -180,6 +181,15 @@ export function resumenMinisterio(ministerio: Ministerio, fuente: FuenteEditor):
           t('juego.servicios.sueldo'),
           `${enteros(Math.round(sueldoMedio(presupuesto, ministerio)))} $`,
         ),
+        // Lo que entra por sus impuestos y sus tasas (tarea f24-t2).
+        ...(actual.economia
+          ? [
+              dato(
+                t('juego.servicios.recauda'),
+                dolares(recaudaMinisterio(presupuesto, actual.economia, ministerio)),
+              ),
+            ]
+          : []),
       ),
       barraDePartes({
         titulo: t('juego.servicios.enQue'),

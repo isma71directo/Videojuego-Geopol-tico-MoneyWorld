@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.24.0",
-  "actualizado": "2026-12-22T00:20:44Z",
+  "actualizado": "2026-12-22T00:27:37Z",
   "faseActiva": "fase-24",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f24-t1 hecha: 79 impuestos, tasas, recargos, copagos, cánones y multas, cada uno de un ministerio; los pagan los hogares o las empresas y algunos cambian el servicio.",
-    "siguientePaso": "f24-t2: pestaña «Impuestos y tasas» en cada ministerio y filtros en Gobierno › Impuestos.",
+    "resumen": "f24-t2 hecha: cada ministerio tiene su pestaña «Impuestos y tasas» y Gobierno › Impuestos se filtra por nombre, ministerio, clase y quién paga.",
+    "siguientePaso": "f24-t3: votación sencilla de los impuestos en el Parlamento.",
     "pendienteDelJugador": ["Probar la v0.23.0 y la v0.24.0 (PR #44)"]
   },
   "etapas": [
@@ -1408,20 +1408,20 @@
           "titulo": "Muchos más impuestos, tasas y recargos en el motor, cada uno con su ministerio",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/2f33444"
         },
         {
           "id": "f24-t2",
           "titulo": "Pestaña «Impuestos y tasas» en cada ministerio y filtros en Gobierno › Impuestos",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f24-t3",
           "titulo": "Votación sencilla en el Parlamento: cuenta la popularidad, cuánto sube y a quién afecta; si sale que no, no se aplica",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

@@ -3,6 +3,8 @@
   "$comentarioExtraordinario": "Gasto de una sola vez (ajuste f20-a1; dato real de Eurostat, scripts/datos/28-eurostat-extraordinario.ts): si en 2010 las transferencias de capital extraordinarias llegaron al menos a «minimoExtraordinario» % del PIB, fue un rescate (en 2010 solo Irlanda: 21,4 %, el de sus bancos) y no cuenta en el presupuesto de cada año; la deuda de 2010 ya lo incluye. Lo que no llega se deja: son operaciones pequeñas que se repiten.",
   "minimoExtraordinario": 5,
   "$comentarioRenta": "Parte de los impuestos sobre la renta que pagan las personas (el resto, las sociedades), por nivel de renta (estimado: el Banco Mundial no los separa).",
+  "$comentarioMinimoOtros": "Qué parte de los ingresos son, como poco, «otros impuestos» (viviendas, coches, seguros, herencias… que muchas veces cobran los ayuntamientos y las regiones), en los países con IRPF o IVA (tarea f24-t2). Lo que falte sale de las demás categorías por igual: el total no cambia.",
+  "minimoOtros": { "alto": 0.07, "medio-alto": 0.05, "medio-bajo": 0.035, "bajo": 0.025 },
   "rentaPersonas": {
     "bajo": 0.35,
     "medio-bajo": 0.4,

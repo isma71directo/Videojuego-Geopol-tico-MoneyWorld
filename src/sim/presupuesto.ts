@@ -31,8 +31,12 @@ import {
   avanzarEstrenos,
   ampliarImpuestos,
   cargasDe,
+  DEFINICIONES,
+  delMinisterio,
+  deLaCategoria,
   impuestosIniciales,
   PROPENSION_INVERSION,
+  tipoEfectivoDe,
   tiposDeLosImpuestos,
   type Cargas,
   type Impuesto,
@@ -395,6 +399,7 @@ export function presupuestoInicial(
     otrosImpuestos: dato(datos, 'ingresosOtrosImpuestos') ?? 0,
     otrosIngresos: dato(datos, 'ingresosOtros') ?? 0,
   } satisfies Record<Ingreso, number>);
+  ponerMinimoDeOtros(ingresos, nivel);
 
   // ── Lo que se gastó una sola vez (ajuste f20-a1) ──
   // Un rescate bancario como el de Irlanda en 2010 no se repite cada año: ya está en la deuda. Las
@@ -929,6 +934,9 @@ export function completarPresupuesto(
     } else if (estado.presupuesto && !estado.presupuesto.referencia.cargas) {
       // Y las tasas de cada ministerio (partidas anteriores a la v0.25).
       const { bases, pib } = basesDe(estado.presupuesto, estado.economia);
+      if (estado.economia) {
+        repartirOtros(estado.presupuesto, bases, nivelDe(pais?.nivelRenta));
+      }
       ampliarImpuestos(
         estado.presupuesto.impuestos,
         id,
@@ -1001,12 +1009,71 @@ export function salarioMedio(
   return ocupados > 0 ? (pibNominal(economia) * 0.5) / ocupados : 1;
 }
 
+/** Lo que recaudan al año los impuestos y las tasas de un ministerio (tarea f24-t2). */
+export function recaudaMinisterio(
+  presupuesto: Pick<PresupuestoPais, 'impuestos'>,
+  economia: EconomiaPais,
+  ministerio: Ministerio,
+): number {
+  const bases = basesDeIngresos(economia);
+  return delMinisterio(ministerio).reduce(
+    (t, k) => t + tipoEfectivoDe(k, presupuesto.impuestos) * bases[DEFINICIONES[k].categoria],
+    0,
+  );
+}
+
 /** La base de cada ingreso entre el PIB. */
 const pesosDelPib = (bases: Record<Ingreso, number>, pib: number): Record<Ingreso, number> =>
   Object.fromEntries(INGRESOS.map((i) => [i, pib > 0 ? bases[i] / pib : 0])) as Record<
     Ingreso,
     number
   >;
+
+/**
+ * Las viviendas, los coches o los seguros pagan impuestos en todas partes (tarea f24-t2): si los
+ * «otros impuestos» de un país se quedan cortos, el resto de las categorías les da lo que falta y el
+ * total no cambia. Devuelve por cuánto se quedan las demás (1: no hacía falta).
+ */
+function ponerMinimoDeOtros(ingresos: Record<Ingreso, number>, nivel: NivelRenta): number {
+  const total = suma(INGRESOS.map((i) => ingresos[i]));
+  const minimo = total * config.minimoOtros[nivel];
+  const conImpuestos = ingresos.rentaPersonas + ingresos.consumo > total * 0.1;
+  // (Con un margen: si ya lo tiene, los decimales no cuentan.)
+  if (!conImpuestos || ingresos.otrosImpuestos >= minimo * 0.999) return 1;
+  const factor = (total - minimo) / (total - ingresos.otrosImpuestos);
+  for (const i of INGRESOS) ingresos[i] *= factor;
+  ingresos.otrosImpuestos = minimo;
+  return factor;
+}
+
+/** Lo mismo en una partida anterior a la v0.25: sin cambiar ni un tipo, y con la misma referencia. */
+function repartirOtros(
+  presupuesto: PresupuestoPais,
+  bases: Record<Ingreso, number>,
+  nivel: NivelRenta,
+): void {
+  const { impuestos, referencia } = presupuesto;
+  const tipos = tiposDeLosImpuestos(impuestos);
+  const ingresos = Object.fromEntries(INGRESOS.map((i) => [i, tipos[i] * bases[i]])) as Record<
+    Ingreso,
+    number
+  >;
+  const antes = ingresos.otrosImpuestos;
+  const factor = ponerMinimoDeOtros(ingresos, nivel);
+  if (factor === 1) return;
+  for (const i of INGRESOS) {
+    if (i === 'otrosImpuestos') continue;
+    impuestos.resto[i] *= factor;
+    for (const k of deLaCategoria(i)) {
+      if (impuestos.rendimiento[k] !== undefined) impuestos.rendimiento[k] *= factor;
+    }
+    referencia.tipos[i] *= factor;
+    referencia.ingresos[i] *= factor;
+  }
+  impuestos.resto.otrosImpuestos += (ingresos.otrosImpuestos - antes) / bases.otrosImpuestos;
+  presupuesto.tipos = tiposDeLosImpuestos(impuestos);
+  for (const i of INGRESOS) presupuesto.ingresos[i] = presupuesto.tipos[i] * bases[i];
+}
 
 /** Las bases de los ingresos de una partida guardada (sin economía, todo sobre lo que ingresa). */
 function basesDe(

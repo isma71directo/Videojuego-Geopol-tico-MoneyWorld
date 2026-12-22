@@ -6,10 +6,22 @@ import { describe, expect, it } from 'vitest';
 import { NOMBRES_ICONOS } from '../src/av/iconos';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { t } from '../src/i18n';
-import { IMPUESTOS, tiposDeLosImpuestos } from '../src/sim/impuestos';
-import { basesDeIngresos, totalIngresos, type CambioPresupuesto } from '../src/sim/presupuesto';
+import { DEFINICIONES, delMinisterio, IMPUESTOS, tiposDeLosImpuestos } from '../src/sim/impuestos';
+import {
+  basesDeIngresos,
+  MINISTERIOS,
+  recaudaMinisterio,
+  totalIngresos,
+  type CambioPresupuesto,
+  type Ministerio,
+} from '../src/sim/presupuesto';
 import { sonidosDeComponentes } from '../src/ui/componentes/sonidos';
-import { ICONO_IMPUESTO, recaudacionCon, vistaImpuestos } from '../src/ui/impuestos-vista';
+import {
+  ICONO_IMPUESTO,
+  propuestaDe,
+  recaudacionCon,
+  vistaImpuestos,
+} from '../src/ui/impuestos-vista';
 import { pestanasDe } from '../src/ui/secciones';
 import { paisCompleto } from './ayudas/pais-completo';
 
@@ -18,12 +30,13 @@ const paises = JSON.parse(
 ) as ConjuntoPaises;
 
 /** La ventana de un país, lo que ordena y sus mandos. */
-function ventana(id = 'ESP', fecha = '2010-05-15') {
+function ventana(id = 'ESP', fecha = '2010-05-15', ministerio?: Ministerio) {
   const pais = paisCompleto(paises, id, 1, { jugador: true });
   const ordenados: CambioPresupuesto[][] = [];
   const vista = vistaImpuestos({
     fuente: () => ({ presupuesto: pais.presupuesto, economia: pais.economia, fecha }),
     ordenar: (cambios) => ordenados.push(cambios),
+    ministerio,
   });
   document.body.replaceChildren(vista.elemento);
   const raiz = vista.elemento;
@@ -48,7 +61,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
   it('cada impuesto, con lo que recauda en dinero y en % del total, y sus tipos', () => {
     const { raiz, impuesto, pais } = ventana();
     expect(pestanasDe('impuestos')[0]).toEqual({ id: 'impuestos', fase: 21 });
-    expect(impuesto('iva').textContent).toMatch(/IVA16 % · 7 % · 4 %[\d.]+ M\$ · \d+,\d %/);
+    expect(impuesto('iva').textContent).toMatch(/IVA16 % · 7 % · 4 %todos[\d.]+ M\$ · \d+,\d %/);
     expect(impuesto('irpf').textContent).toContain('de 19,5 % a 43 %');
     expect(raiz.textContent).toMatch(/Recaudas en impuestos[\d.]+ M\$ · 9\d,\d %/);
     expect(raiz.textContent).toContain('Economía sumergida13,0 %');
@@ -172,6 +185,119 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
       );
     } finally {
       sonidosDeComponentes(null);
+    }
+  });
+});
+
+describe('los impuestos de cada ministerio y los filtros (tarea f24-t2)', () => {
+  const vistos = (raiz: Element) =>
+    [...raiz.querySelectorAll<HTMLElement>('[data-impuesto]')].map((d) => d.dataset.impuesto!);
+  const filtrar = (raiz: Element, n: number, valor: string) => {
+    const control = raiz.querySelectorAll<HTMLSelectElement>('.impuestos__elegir')[n]!;
+    control.value = valor;
+    control.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  it('cada ministerio tiene su pestaña, solo con los suyos, y cambia lo mismo que Hacienda', () => {
+    for (const m of MINISTERIOS) {
+      if (m === 'presidencia') continue;
+      expect(pestanasDe(`ministerio-${m}`).map((p) => p.id)).toContain('impuestos');
+    }
+    const { raiz, abrir, mover, boton, ordenados, pais, impuesto } = ventana(
+      'ESP',
+      '2010-05-15',
+      'sanidad',
+    );
+    expect(vistos(raiz).sort()).toEqual(['alcohol', 'copagoSanitario', 'tabaco']);
+    expect(raiz.querySelector('.impuestos__filtros')).toBeNull();
+    expect(raiz.textContent).toContain('Recaudan los de este ministerio');
+    expect(boton('Bebidas azucaradas')).toBeDefined();
+    expect(boton('Peajes')).toBeUndefined();
+    abrir('copagoSanitario');
+    const servicio = () => impuesto('copagoSanitario').querySelector('.impuestos__servicio')!;
+    expect(servicio().textContent).toBe('Subirlo empeora el servicio de Sanidad.');
+    mover('copagoSanitario', 0, 40);
+    // Se avisa antes de aprobarlo de lo que le hace al servicio.
+    expect(servicio().textContent).toMatch(/Servicio de Sanidad: −\d,\d puntos/);
+    boton('Aprobar los cambios').click();
+    expect(ordenados[0]).toEqual([{ tipo: 'impuesto', impuesto: 'copagoSanitario', valor: 40 }]);
+    // Y también se ve en Hacienda, pero no en otro ministerio.
+    const enCamino = (ministerio?: Ministerio) => {
+      const vista = vistaImpuestos({
+        fuente: () => ({
+          presupuesto: pais.presupuesto,
+          economia: pais.economia,
+          fecha: '2010-05-15',
+        }),
+        ordenar: () => undefined,
+        ministerio,
+      });
+      return vista.elemento.querySelector('.cambios-pendientes')?.textContent ?? '';
+    };
+    expect(enCamino()).toContain('Copago sanitario');
+    expect(enCamino('economia')).toContain('Copago sanitario');
+    expect(enCamino('interior')).toBe('');
+  });
+
+  it('lo que recaudan todos los ministerios es lo que recaudan todos los impuestos', () => {
+    const { pais } = ventana();
+    const { impuestos } = pais.presupuesto;
+    const bases = basesDeIngresos(pais.economia);
+    const tipos = tiposDeLosImpuestos(impuestos);
+    const total = Object.entries(bases).reduce(
+      (s, [k, b]) => s + b * (tipos[k as never] - impuestos.resto[k as never]),
+      0,
+    );
+    const suma = MINISTERIOS.reduce(
+      (s, m) => s + recaudaMinisterio(pais.presupuesto, pais.economia, m),
+      0,
+    );
+    expect(suma / total).toBeCloseTo(1, 10);
+    expect(MINISTERIOS.flatMap(delMinisterio)).toHaveLength(IMPUESTOS.length);
+  });
+
+  it('se filtran por nombre (sin mirar las tildes), ministerio, clase, quién paga y los que se tienen', () => {
+    const { raiz, vista, boton } = ventana();
+    const todos = vistos(raiz).length;
+    expect(todos).toBeGreaterThan(35);
+    const buscar = raiz.querySelector<HTMLInputElement>('.impuestos__buscar')!;
+    const escribir = (texto: string) => {
+      buscar.value = texto;
+      buscar.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    escribir('MATRICULACION');
+    expect(vistos(raiz)).toEqual(['matriculacion']);
+    // Al ponerse al día cada mes, el filtro y lo escrito siguen ahí.
+    vista.actualizar();
+    expect(raiz.querySelector('.impuestos__buscar')).toBe(buscar);
+    expect(vistos(raiz)).toEqual(['matriculacion']);
+    escribir('zzz');
+    expect(raiz.textContent).toContain('No hay ninguno así.');
+    escribir('');
+    filtrar(raiz, 0, 'transportes');
+    expect(
+      vistos(raiz).every((k) => DEFINICIONES[k as never]['ministerio'] === 'transportes'),
+    ).toBe(true);
+    filtrar(raiz, 0, '');
+    filtrar(raiz, 1, 'multa');
+    expect(vistos(raiz)).toEqual(['multasTrafico']);
+    expect(boton('Multas a grandes empresas')).toBeDefined();
+    filtrar(raiz, 1, '');
+    filtrar(raiz, 2, 'conductores');
+    expect(vistos(raiz)).toEqual(expect.arrayContaining(['carburantes', 'peajes']));
+    filtrar(raiz, 2, '');
+    filtrar(raiz, 3, 'crear');
+    expect(vistos(raiz)).toEqual([]);
+    boton('Envases de plástico').click();
+    expect(vistos(raiz)).toEqual(['plasticos']);
+    filtrar(raiz, 3, 'tengo');
+    expect(raiz.textContent).not.toContain('Impuestos que no tienes');
+  });
+
+  it('lo que se propone al crear uno es un tipo razonable', () => {
+    for (const k of IMPUESTOS) {
+      expect(propuestaDe(k), k).toBeGreaterThan(0);
+      expect(propuestaDe(k), k).toBeLessThan(DEFINICIONES[k].pico / 2);
     }
   });
 });

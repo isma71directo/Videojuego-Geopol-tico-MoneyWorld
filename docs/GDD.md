@@ -661,6 +661,8 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Cada uno sabe quién lo paga** (trabajadores, familias, conductores, jubilados, empresas, bancos, extranjeros…). Nada es gratis: lo que pagan de más los hogares sale de su consumo; lo que pagan las empresas, de su inversión.
 - **Algunos cambian el servicio de su ministerio:** un copago más caro deja a gente sin ir al médico (Sanidad baja); los del tabaco y el alcohol evitan enfermos; unas multas serias bajan los accidentes. Se cuenta lo que cambia desde 2010, hasta 20 puntos por ministerio.
 - **Partidas guardadas:** formato 13; las anteriores reciben las tasas al cargar y recaudan lo mismo.
+- **Dónde se ven (tarea f24-t2):** en la pestaña «Impuestos y tasas» de cada ministerio, solo los suyos, con lo que recaudan y qué parte de su gasto cubren; y en Gobierno › Impuestos, todos, con filtros por nombre, ministerio, clase, quién los paga y los que se tienen o se pueden crear. Al mover uno se ve quién lo paga, cuánto dinero cambia y lo que le hace al servicio de su ministerio. El resumen de cada ministerio dice lo que recauda.
+- **Un mínimo de «otros impuestos»** (viviendas, coches, seguros, herencias): entre el 2,5 % de los ingresos en los países pobres y el 7 % en los ricos, porque muchos los cobran los ayuntamientos y las regiones. Lo que falte sale de las demás categorías y el total de cada país no cambia.
 
 ### 6.4 Ministerios
 

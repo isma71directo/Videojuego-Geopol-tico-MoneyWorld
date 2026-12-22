@@ -120,10 +120,11 @@ describe('secciones: configuración (ajuste f7-a4)', () => {
     expect(tituloElemento('ministerio-sanidad')).toBe('Ministerio de Sanidad');
   });
 
-  it('cada ministerio: resumen, presupuesto, leyes, acciones e infraestructuras si las tiene', () => {
+  it('cada ministerio: resumen, presupuesto, impuestos, leyes, acciones e infraestructuras si las tiene', () => {
     expect(pestanasDe('ministerio-sanidad').map((p) => p.id)).toEqual([
       'resumen',
       'presupuesto',
+      'impuestos',
       'leyes',
       'acciones',
       'infraestructuras',
@@ -233,7 +234,7 @@ describe('el despacho central (tarea f22-t1)', () => {
     expect(pestana()).toBe('Presupuesto');
     expect(despacho.cuerpo.textContent).toContain('El presupuesto de verdad');
     // Las que aún no tienen nada, más apagadas.
-    expect(despacho.elemento.querySelectorAll('.pestanas__pestana--vacia')).toHaveLength(4);
+    expect(despacho.elemento.querySelectorAll('.pestanas__pestana--vacia')).toHaveLength(5);
     [...despacho.elemento.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
       .find((b) => b.textContent!.includes('Leyes'))!
       .click();

@@ -8,6 +8,8 @@
  *   deslizadores y lo que recaudaría, con un aviso cuando subirlo más ya no compensa.
  * - Los que el país no tiene se pueden crear.
  * - Lo aprobado queda pendiente, cada cosa con el día en que vale.
+ * - Con filtros (tarea f24-t2): por nombre, por ministerio, por clase, por quién lo paga y los que se
+ *   tienen o se pueden crear. Y, en cada ministerio, la misma vista solo con los suyos.
  */
 import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
@@ -18,14 +20,18 @@ import {
   conImpuesto,
   DEFINICIONES,
   economiaSumergida,
+  GRUPOS,
   IMPUESTOS,
   MAXIMO_TRAMOS,
   picoDe,
   sePuedeCrear,
+  servicioDe,
   tipoEfectivoDe,
   tipoMedio,
   tiposDeLosImpuestos,
   valorDelImpuesto,
+  type ClaseImpuesto,
+  type GrupoPagador,
   type Impuesto,
   type ImpuestosPais,
   type ParametrosImpuestos,
@@ -34,16 +40,20 @@ import {
 } from '../sim/impuestos';
 import {
   basesDeIngresos,
+  gastoMinisterio,
   INGRESOS,
+  MINISTERIOS,
   salarioMedio,
   type CambioPresupuesto,
   type Ingreso,
+  type Ministerio,
 } from '../sim/presupuesto';
 import {
   ES_DE_IMPUESTOS,
   listaDePendientes,
   textoTipo,
   textoValorImpuesto,
+  tocaA,
 } from './cambios-presupuesto';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
@@ -161,6 +171,8 @@ export interface OpcionesImpuestos {
   fuente: FuenteEditor;
   /** Manda los cambios (al motor). */
   ordenar: (cambios: CambioPresupuesto[]) => void;
+  /** Solo los de un ministerio (su pestaña «Impuestos y tasas»). */
+  ministerio?: Ministerio;
 }
 export interface VistaImpuestos {
   readonly elemento: HTMLElement;
@@ -222,14 +234,149 @@ export function recaudacionCon(
   );
 }
 
+const nombreMinisterio = (m: Ministerio): string => t(`juego.secciones.ministerios.${m}.nombre`);
+const conSigno = (n: number): string =>
+  `${n > 0 ? '+' : '−'}${Math.abs(n).toLocaleString('es-ES', { maximumFractionDigits: 1 })}`;
+
+/** «las familias y las pymes»: quién paga un impuesto. */
+export const pagadoresDe = (k: Impuesto): string =>
+  DEFINICIONES[k].afecta
+    .map((g) => t(`juego.impuestos.pagadores.${g}`))
+    .join(` ${t('juego.impuestos.y')} `);
+
+/** Con qué tipo se propone uno nuevo: la cuarta parte del que más recauda, redondeado. */
+export function propuestaDe(k: Impuesto): number {
+  const cuarta = DEFINICIONES[k].pico / 4;
+  const paso = cuarta >= 5 ? 1 : cuarta >= 1 ? 0.5 : 0.1;
+  return Math.max(paso, Math.round(Math.round(cuarta / paso) * paso * 10) / 10);
+}
+
+/** De qué clase es, quién lo paga y (en la ventana general) de qué ministerio. */
+function fichaDe(k: Impuesto, conMinisterio: boolean): HTMLElement {
+  const { clase, ministerio } = DEFINICIONES[k];
+  return el(
+    'p',
+    { class: 'impuestos__ficha' },
+    el('span', {}, t(`juego.impuestos.clases.${clase}`)),
+    el('span', {}, t('juego.impuestos.loPagan', { quien: pagadoresDe(k) })),
+    conMinisterio ? el('span', {}, nombreMinisterio(ministerio)) : null,
+  );
+}
+
+/** Los filtros de Gobierno › Impuestos (tarea f24-t2). */
+export interface Filtro {
+  texto: string;
+  ministerio: Ministerio | '';
+  clase: ClaseImpuesto | '';
+  pagador: GrupoPagador | '';
+  ver: 'todos' | 'tengo' | 'crear';
+}
+const CLASES: readonly ClaseImpuesto[] = [
+  'impuesto',
+  'tasa',
+  'recargo',
+  'copago',
+  'canon',
+  'multa',
+];
+/** Sin tildes ni mayúsculas, para buscar. */
+const llano = (texto: string): string =>
+  texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+export function pasaElFiltro(k: Impuesto, filtro: Filtro): boolean {
+  const d = DEFINICIONES[k];
+  return (
+    (!filtro.ministerio || d.ministerio === filtro.ministerio) &&
+    (!filtro.clase || d.clase === filtro.clase) &&
+    (!filtro.pagador || d.afecta.includes(filtro.pagador)) &&
+    (!filtro.texto ||
+      llano(`${t(`juego.impuestos.nombres.${k}`)} ${t(`juego.impuestos.ayudas.${k}`)}`).includes(
+        llano(filtro.texto),
+      ))
+  );
+}
+
+function crearFiltros(filtro: Filtro, alCambiar: () => void): HTMLElement {
+  const buscar = el('input', {
+    type: 'search',
+    class: 'impuestos__buscar',
+    placeholder: t('juego.impuestos.buscar'),
+    'aria-label': t('juego.impuestos.buscar'),
+  });
+  buscar.addEventListener('input', () => {
+    filtro.texto = buscar.value.trim();
+    alCambiar();
+  });
+  // (Las teclas del juego no se mezclan con lo que se escribe.)
+  buscar.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape') evento.stopPropagation();
+  });
+  const elegir = <C extends 'ministerio' | 'clase' | 'pagador' | 'ver'>(
+    campo: C,
+    opciones: readonly (readonly [string, string])[],
+  ): HTMLSelectElement => {
+    const lista = el(
+      'select',
+      { class: 'impuestos__elegir', 'aria-label': t(`juego.impuestos.filtros.${campo}`) },
+      ...opciones.map(([valor, texto]) => el('option', { value: valor }, texto)),
+    );
+    lista.addEventListener('change', () => {
+      filtro[campo] = lista.value as Filtro[C];
+      alCambiar();
+    });
+    return lista;
+  };
+  return el(
+    'div',
+    { class: 'impuestos__filtros', role: 'search' },
+    buscar,
+    elegir('ministerio', [
+      ['', t('juego.impuestos.filtros.todosMinisterios')],
+      ...MINISTERIOS.map((m) => [m, nombreMinisterio(m)] as const),
+    ]),
+    elegir('clase', [
+      ['', t('juego.impuestos.filtros.todasClases')],
+      ...CLASES.map((c) => [c, t(`juego.impuestos.clases.${c}`)] as const),
+    ]),
+    elegir('pagador', [
+      ['', t('juego.impuestos.filtros.todosPagadores')],
+      ...(Object.keys(GRUPOS) as GrupoPagador[]).map(
+        (g) =>
+          [
+            g,
+            t('juego.impuestos.loPagan', { quien: t(`juego.impuestos.pagadores.${g}`) }),
+          ] as const,
+      ),
+    ]),
+    elegir('ver', [
+      ['todos', t('juego.impuestos.filtros.todos')],
+      ['tengo', t('juego.impuestos.filtros.tengo')],
+      ['crear', t('juego.impuestos.filtros.crear')],
+    ]),
+  );
+}
+
 export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
+  const { ministerio } = opciones;
   const elemento = el('section', {
     class: 'impuestos',
-    'aria-label': t('juego.impuestos.titulo'),
+    'aria-label': t(ministerio ? 'juego.impuestos.delMinisterio' : 'juego.impuestos.titulo'),
   });
+  /** Los que enseña: todos, o los de su ministerio. */
+  const propios = IMPUESTOS.filter((k) => !ministerio || DEFINICIONES[k].ministerio === ministerio);
+  // Partes fijas: al ponerse al día cada mes, los filtros no se tocan (se puede estar escribiendo).
+  const cabecera = el('div', { class: 'impuestos__cabecera' });
+  const cuerpoLista = el('div', { class: 'impuestos__lista' });
+  const pie = el('div', { class: 'presupuesto-editable__pie impuestos__pie' });
   const borrador: Borrador = new Map();
   const abiertos = new Set<Impuesto>();
   const aviso = el('p', { class: 'presupuesto-editable__aviso', role: 'status' });
+
+  const filtro: Filtro = { texto: '', ministerio: '', clase: '', pagador: '', ver: 'todos' };
+  const filtros = ministerio ? null : crearFiltros(filtro, () => pintar());
 
   const pintar = (): void => {
     const actual = opciones.fuente();
@@ -240,6 +387,9 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         el('p', { class: 'economia__vacio' }, t('juego.presupuesto.sinDatos')),
       );
       return;
+    }
+    if (!cabecera.isConnected || cabecera.parentElement !== elemento) {
+      elemento.replaceChildren(cabecera, ...(filtros ? [filtros] : []), cuerpoLista, pie);
     }
     const { impuestos } = presupuesto;
     const bases = basesDeIngresos(economia);
@@ -261,7 +411,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       formatearFechaLarga(fechaDeAplicacion(cambio, actual.fecha, nivel));
 
     // ── Resumen, siempre a la vista ──
-    const enImpuestos = IMPUESTOS.reduce((total, k) => total + ahora(k), 0);
+    const enImpuestos = propios.reduce((total, k) => total + ahora(k), 0);
     const cambioTotal = el('strong', { class: 'impuestos__cambio' });
     const aprobar = el(
       'button',
@@ -430,6 +580,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       const tipos = el('span', { class: 'impuestos__tipos' });
       const efecto = el('p', { class: 'impuestos__efecto' });
       const consejo = el('p', { class: 'impuestos__consejo' });
+      const servicio = el('p', { class: 'impuestos__servicio' });
       const cuerpo = el('div', { class: 'impuestos__cuerpo' });
       const pintarFila = (): void => {
         const valor = valorDe(k);
@@ -453,6 +604,25 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         const parametros: ParametrosImpuestos =
           valor === null ? impuestos : conImpuesto(impuestos, k, valor);
         const medio = valor === null ? 0 : tipoMedio(k, parametros, impuestos.desigualdad);
+        // Lo que le hace al servicio de su ministerio, frente a lo de ahora (tarea f24-t2).
+        const deAhora = servicioDe(k, impuestos);
+        const conEsto =
+          valor === null ? 0 : servicioDe(k, { ...impuestos, activos: { [k]: true } }, parametros);
+        const cambioServicio = conEsto - deAhora;
+        servicio.hidden = !DEFINICIONES[k].servicio;
+        servicio.dataset.signo =
+          cambioServicio > 0.05 ? 'mas' : cambioServicio < -0.05 ? 'menos' : 'igual';
+        servicio.textContent = t(
+          Math.abs(cambioServicio) > 0.05
+            ? 'juego.impuestos.servicioCambia'
+            : DEFINICIONES[k].servicio! > 0
+              ? 'juego.impuestos.servicioMejora'
+              : 'juego.impuestos.servicioEmpeora',
+          {
+            ministerio: nombreMinisterio(DEFINICIONES[k].ministerio),
+            puntos: conSigno(cambioServicio),
+          },
+        );
         const cerca = medio / picoDe(impuestos, k);
         consejo.hidden = cerca < CERCA_DEL_PICO;
         consejo.dataset.pasado = String(cerca >= 1);
@@ -486,8 +656,10 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         });
         cuerpo.replaceChildren(
           el('p', { class: 'presupuesto-ministerio__nota' }, t(`juego.impuestos.ayudas.${k}`)),
+          fichaDe(k, !ministerio),
           ...(valorDe(k) === null ? [] : mandos(k, poner)),
           efecto,
+          servicio,
           consejo,
           el('div', { class: 'impuestos__acciones' }, quitar),
         );
@@ -500,6 +672,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           { class: 'presupuesto__resumen' },
           icono(ICONO_IMPUESTO[k]),
           el('span', { class: 'presupuesto__nombre' }, t(`juego.impuestos.nombres.${k}`), tipos),
+          el('span', { class: 'impuestos__paga' }, pagadoresDe(k)),
           cifra,
         ),
         cuerpo,
@@ -520,8 +693,12 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
     };
 
     const tiene = (k: Impuesto): boolean => impuestos.activos[k] || borrador.has(k);
-    const grupos = [...new Set(IMPUESTOS.map((k) => DEFINICIONES[k].grupo))].map((grupo) => {
-      const suyos = IMPUESTOS.filter((k) => DEFINICIONES[k].grupo === grupo && tiene(k));
+    const visibles = propios.filter((k) => pasaElFiltro(k, filtro));
+    const grupos = [...new Set(visibles.map((k) => DEFINICIONES[k].grupo))].map((grupo) => {
+      const suyos =
+        filtro.ver === 'crear'
+          ? visibles.filter((k) => DEFINICIONES[k].grupo === grupo && borrador.has(k))
+          : visibles.filter((k) => DEFINICIONES[k].grupo === grupo && tiene(k));
       return suyos.length === 0
         ? null
         : el(
@@ -531,16 +708,17 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
             ...suyos.map(fila),
           );
     });
-    const pendientes = pendientesDe(presupuesto, actual.fecha).filter(({ cambio }) =>
-      ES_DE_IMPUESTOS.has(cambio.tipo),
+    const pendientes = pendientesDe(presupuesto, actual.fecha).filter(
+      ({ cambio }) =>
+        ES_DE_IMPUESTOS.has(cambio.tipo) && (!ministerio || tocaA(cambio, ministerio)),
     );
     const enCamino = new Set(
       pendientes.flatMap(({ cambio }) =>
         cambio.tipo === 'crearImpuesto' ? [cambio.impuesto] : [],
       ),
     );
-    const faltan = IMPUESTOS.filter(
-      (k) => !tiene(k) && !enCamino.has(k) && sePuedeCrear(impuestos, k),
+    const faltan = visibles.filter(
+      (k) => filtro.ver !== 'tengo' && !tiene(k) && !enCamino.has(k) && sePuedeCrear(impuestos, k),
     );
     const crear = el(
       'ul',
@@ -548,13 +726,17 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       ...faltan.map((k) => {
         const boton = el(
           'button',
-          { type: 'button', class: 'boton boton--pequeno' },
+          {
+            type: 'button',
+            class: 'boton boton--pequeno',
+            title: `${t(`juego.impuestos.ayudas.${k}`)} ${t('juego.impuestos.loPagan', { quien: pagadoresDe(k) })}`,
+          },
           icono(ICONO_IMPUESTO[k]),
           t(`juego.impuestos.nombres.${k}`),
         );
         boton.addEventListener('click', () => {
           sonar('impuestoSube');
-          borrador.set(k, PROPUESTA[k] ?? DEFINICIONES[k].pico / 4);
+          borrador.set(k, PROPUESTA[k] ?? propuestaDe(k));
           abiertos.add(k);
           pintar();
         });
@@ -567,20 +749,32 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       nivel,
       presupuesto.servicios?.calidad.economia ?? 50,
     );
-    elemento.replaceChildren(
+    const gasto = ministerio ? gastoMinisterio(presupuesto, ministerio) : 0;
+    cabecera.replaceChildren(
       el(
         'dl',
         { class: 'presupuesto-editable__resumen' },
         dato(
-          t('juego.impuestos.total'),
+          t(ministerio ? 'juego.impuestos.totalMinisterio' : 'juego.impuestos.total'),
           t('juego.impuestos.recauda', {
             dinero: dolares(enImpuestos),
             parte: porcentaje(ingresos > 0 ? (enImpuestos / ingresos) * 100 : 0),
           }),
         ),
-        dato(t('juego.impuestos.sumergida'), porcentaje(sumergida * 100)),
+        ministerio
+          ? dato(
+              t('juego.impuestos.cubre'),
+              porcentaje(gasto > 0 ? (enImpuestos / gasto) * 100 : 0),
+            )
+          : dato(t('juego.impuestos.sumergida'), porcentaje(sumergida * 100)),
       ),
-      el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.impuestos.sumergidaNota')),
+      el(
+        'p',
+        { class: 'presupuesto-ministerio__nota' },
+        t(ministerio ? 'juego.impuestos.cubreNota' : 'juego.impuestos.sumergidaNota'),
+      ),
+    );
+    cuerpoLista.replaceChildren(
       ...grupos.filter((g) => g !== null),
       ...(faltan.length > 0
         ? [
@@ -589,9 +783,12 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
             crear,
           ]
         : []),
+      ...(visibles.length === 0 || (grupos.every((g) => g === null) && faltan.length === 0)
+        ? [el('p', { class: 'economia__vacio' }, t('juego.impuestos.ninguno'))]
+        : []),
       ...(lista ? [lista] : []),
-      el('div', { class: 'presupuesto-editable__pie impuestos__pie' }, cambioTotal, aprobar, aviso),
     );
+    pie.replaceChildren(cambioTotal, aprobar, aviso);
     pintarResumen();
   };
 
