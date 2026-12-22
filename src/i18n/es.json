@@ -2548,6 +2548,46 @@
           "nombre": "Se van bancos extranjeros",
           "titular": "Los bancos extranjeros se van de {pais}",
           "texto": "Se ha ido el {parte} % de lo que ocupaban. Se pierden empleos y recaudación."
+        },
+        "ministroNombrado": {
+          "nombre": "Nuevo ministro",
+          "titular": "Nombramiento en el Gobierno de {pais}: {ministerio}",
+          "texto": "Toma posesión {entra}. Necesitará unos meses para hacerse con el ministerio."
+        },
+        "ministroCesado": {
+          "nombre": "Cambio de ministro",
+          "titular": "Cambio en el Gobierno de {pais}: {ministerio}",
+          "texto": "Deja el cargo {sale}. Le sustituye {entra}, que necesitará unos meses para hacerse con el ministerio."
+        },
+        "ministroDimite": {
+          "nombre": "Dimisión de un ministro",
+          "titular": "{Cargo} dimite en {pais}",
+          "texto": "Deja el cargo {sale}. El ministerio queda en manos de un interino hasta que se nombre a otra persona."
+        },
+        "nombramientoRechazado": {
+          "nombre": "Nombramiento rechazado",
+          "titular": "El Parlamento de {pais} rechaza un nombramiento: {ministerio}",
+          "texto": "No se confirma a {entra}. El ministerio queda en manos de un interino."
+        },
+        "remodelacion": {
+          "nombre": "Remodelación del Gobierno",
+          "titular": "{pais} remodela su Gobierno: {cuantos} ministerios",
+          "texto": "Entran: {entra}."
+        },
+        "filtracion": {
+          "nombre": "Filtración a la prensa",
+          "titular": "Filtración en el Gobierno de {pais}: {ministerio}",
+          "texto": "La prensa publica lo que se ha tratado en el Consejo de Ministros. La información procede de {sale}."
+        },
+        "escandaloMinistro": {
+          "nombre": "Escándalo de un ministro",
+          "titular": "{Cargo}, en el centro de un escándalo en {pais}",
+          "texto": "La prensa investiga a {sale}. Mientras siga en el cargo, el Gobierno pierde popularidad cada mes."
+        },
+        "conspiracion": {
+          "nombre": "Conspiración en el Gobierno",
+          "titular": "Se descubre una conspiración en el Gobierno de {pais}",
+          "texto": "Varios ministros preparaban un relevo en el poder y han sido apartados: {sale}. Sus ministerios quedan en manos de interinos."
         }
       },
       "clases": {
@@ -2836,7 +2876,8 @@
         "prestigio": "Prestigio del banco central",
         "precios": "Inflación por encima del objetivo",
         "union": "Temor a dejar la moneda común",
-        "crisis": "Paro y prima de riesgo altos"
+        "crisis": "Paro y prima de riesgo altos",
+        "gobierno": "Composición y unidad del Gobierno"
       },
       "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
@@ -3659,6 +3700,25 @@
       "comprarAprobar": "Comprar acciones",
       "venderAprobar": "Vender acciones",
       "efectos": "La bolsa sigue a la economía, a los tipos de interés y a la confianza en el país. Cuando cae mucho, empresas y familias pierden confianza y gastan menos."
+    },
+    "gobierno": {
+      "cargos": {
+        "ministro": {
+          "h": "ministro",
+          "m": "ministra"
+        },
+        "secretario": {
+          "h": "secretario",
+          "m": "secretaria"
+        },
+        "de": "{puesto} de {ministerio}",
+        "dePresidencia": "{puesto} de la Presidencia",
+        "conNombre": "{nombre}, {cargo}",
+        "articulo": {
+          "h": "El {cargo}",
+          "m": "La {cargo}"
+        }
+      }
     }
   },
   "hojaDeRuta": {

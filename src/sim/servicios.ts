@@ -27,6 +27,8 @@ export interface ServiciosPais {
   /** El sueldo medio real y la renta por trabajador de entonces. */
   sueldo: number;
   renta: number;
+  /** Lo que rinde el dinero de cada ministerio con su ministro, frente al del principio (Fase 29). */
+  rendimiento?: Record<Ministerio, number>;
 }
 
 export type NivelServicio = 'muyBuena' | 'buena' | 'regular' | 'mala' | 'muyMala';
@@ -114,7 +116,9 @@ export function calidadObjetivo(
     Math.max(1, rentaDe(presupuesto, economia) / servicios.renta),
     config.exigencia,
   );
-  const ahora = esfuerzoDe(presupuesto, economia, ministerio, servicios.sueldo) / exigencia;
+  const ahora =
+    (esfuerzoDe(presupuesto, economia, ministerio, servicios.sueldo) / exigencia) *
+    (servicios.rendimiento?.[ministerio] ?? 1);
   const base = servicios.base[ministerio];
   const parte = Math.pow(ahora / antes, config.respuesta);
   // Con menos, se queda en una parte de lo que era; con más, se acerca a 100 (cada vez cuesta más).

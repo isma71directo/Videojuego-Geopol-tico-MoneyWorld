@@ -1,0 +1,283 @@
+{
+  "$comentario": "Nombres y apellidos con los que se inventan los ministros de cada país (tarea f29-t1; src/sim/personas.ts), por grupos de países. «mujeres»: parte de mujeres entre ellos en 2010. «orden»: el apellido va delante. Las personas son inventadas.",
+  "grupos": {
+    "hispana": {
+      "paises": "ESP AND MEX GTM HND SLV NIC CRI PAN CUB DOM COL VEN ECU PER BOL PRY URY ARG CHL PRI GNQ GIB",
+      "mujeres": 0.34,
+      "dosApellidos": true,
+      "hombre": "Alejandro Andrés Antonio Carlos Diego Eduardo Enrique Ernesto Fernando Francisco Gonzalo Héctor Ignacio Javier Joaquín Jorge Julio Luis Manuel Mario Miguel Pablo Rafael Ramón Ricardo Roberto Sergio Tomás Vicente",
+      "mujer": "Adriana Alicia Ana Beatriz Carmen Carolina Claudia Cristina Elena Gabriela Gloria Inés Irene Isabel Julia Laura Lucía Marta Mercedes Mónica Patricia Pilar Raquel Rosa Silvia Sofía Teresa Verónica",
+      "apellidos": "Aguilar Arroyo Bravo Cabrera Campos Cano Carrasco Castaño Cortés Delgado Durán Espinosa Ferrer Fuentes Gallego Garrido Herrera Ibáñez Lozano Marín Medina Molina Montero Navarro Ortega Pardo Peña Quintana Robles Salinas Santos Serrano Soler Valdés Vega Villalba"
+    },
+    "portuguesa": {
+      "paises": "PRT BRA AGO MOZ CPV GNB STP TLS",
+      "mujeres": 0.28,
+      "hombre": "Afonso Álvaro António Artur Bernardo Caetano Duarte Edson Fábio Filipe Gustavo Henrique João Jorge Leandro Luís Marcelo Mateus Nuno Paulo Pedro Rodrigo Rui Tiago Vasco",
+      "mujer": "Adriana Alice Amélia Beatriz Carla Catarina Cecília Clara Fernanda Helena Inês Joana Leonor Luísa Márcia Margarida Marta Patrícia Renata Rita Sandra Sofia Teresa Vera",
+      "apellidos": "Almeida Amaral Antunes Azevedo Barbosa Barros Cardoso Carvalho Correia Esteves Faria Fonseca Freitas Guimarães Lopes Machado Magalhães Matos Moreira Neves Pacheco Pinheiro Queirós Ramos Ribeiro Sampaio Tavares Teixeira Vieira"
+    },
+    "inglesa": {
+      "paises": "GBR IRL USA CAN AUS NZL IMN CHI BMU GUM",
+      "mujeres": 0.3,
+      "hombre": "Adam Alan Andrew Brian Charles Colin Craig Daniel David Edward Frank George Graham Henry Ian James Keith Kevin Mark Martin Matthew Neil Oliver Patrick Peter Philip Richard Robert Simon Stephen Thomas",
+      "mujer": "Alison Amanda Anne Barbara Carol Catherine Christine Claire Deborah Diane Elizabeth Emma Fiona Helen Jane Janet Jennifer Julia Karen Laura Linda Margaret Nicola Rachel Rebecca Ruth Sarah Susan",
+      "apellidos": "Ashworth Barnes Bennett Bradley Carter Chapman Coleman Crawford Dawson Doyle Ellis Fletcher Foster Gallagher Gibson Hamilton Harper Hartley Hughes Lawson Marshall Mason Morrison Murray Palmer Porter Quinn Reynolds Shaw Spencer Turner Walsh Webster Whitfield"
+    },
+    "francesa": {
+      "paises": "FRA BEL LUX MCO GRL NCL PYF MAF HTI",
+      "mujeres": 0.32,
+      "hombre": "Alain Antoine Bernard Christian Christophe Denis Didier Étienne Fabrice François Frédéric Gérard Guillaume Henri Jacques Jean Laurent Louis Marc Mathieu Michel Nicolas Olivier Pascal Philippe Pierre Rémy Thierry Vincent",
+      "mujer": "Agnès Anne Brigitte Camille Caroline Catherine Céline Claire Corinne Élisabeth Florence Françoise Hélène Isabelle Juliette Laurence Marie Martine Monique Nathalie Sabine Sandrine Sophie Sylvie Valérie Véronique",
+      "apellidos": "Allard Aubert Barbier Beaumont Bertrand Blanchard Boucher Carpentier Chevalier Clément Colin Delacroix Deschamps Dubois Dumont Faure Fontaine Garnier Gauthier Giraud Lambert Leclerc Lefebvre Marchand Mercier Moreau Perrin Renaud Rousseau Vasseur"
+    },
+    "italiana": {
+      "paises": "ITA SMR",
+      "mujeres": 0.26,
+      "hombre": "Alberto Alessandro Andrea Antonio Carlo Claudio Daniele Davide Enrico Fabio Federico Franco Giacomo Giancarlo Giorgio Giovanni Lorenzo Luca Marco Massimo Matteo Paolo Pietro Riccardo Roberto Sandro Stefano Vincenzo",
+      "mujer": "Alessandra Anna Barbara Beatrice Carla Chiara Cristina Daniela Elena Elisa Federica Francesca Giulia Ilaria Laura Lucia Maria Monica Paola Raffaella Roberta Sara Serena Silvia Simona Stefania Valeria",
+      "apellidos": "Barbieri Basile Bellini Benedetti Bianchi Caputo Caruso Cattaneo Colombo Conti Costa Damiani Fabbri Farina Ferrari Fontana Galli Gentile Greco Lombardi Mancini Mariani Marino Martinelli Moretti Pellegrini Rinaldi Rizzo Santoro Vitale"
+    },
+    "alemana": {
+      "paises": "DEU AUT CHE LIE",
+      "mujeres": 0.34,
+      "hombre": "Andreas Bernd Christian Dieter Dirk Erich Ernst Felix Franz Georg Hans Heinrich Holger Jens Jörg Jürgen Karl Klaus Lukas Manfred Markus Martin Michael Peter Ralf Rainer Stefan Thomas Ulrich Uwe Werner Wolfgang",
+      "mujer": "Andrea Anja Annette Barbara Birgit Brigitte Christa Claudia Doris Elke Eva Gabriele Heike Helga Ingrid Julia Karin Katrin Marion Martina Monika Petra Renate Sabine Silke Susanne Ulrike Ute",
+      "apellidos": "Albrecht Bachmann Bauer Baumann Beck Berger Brandt Dietrich Engel Fischer Frank Friedrich Graf Haas Hartmann Hofmann Huber Keller Kraus Lang Lindner Lorenz Ludwig Neumann Pfeiffer Richter Roth Schreiber Schuster Seidel Vogel Winkler Ziegler"
+    },
+    "neerlandesa": {
+      "paises": "NLD ABW ANT SUR",
+      "mujeres": 0.32,
+      "hombre": "Arjen Bart Bas Cornelis Daan Dirk Erik Frank Gerard Hans Henk Jaap Jan Jeroen Johan Kees Maarten Marcel Pieter Rob Ruud Sander Thijs Wim Willem",
+      "mujer": "Anja Annemarie Carla Els Esther Femke Ingrid Irene Janneke Karin Liesbeth Linda Marieke Marja Marloes Mirjam Petra Saskia Sylvia Wilma Yvonne",
+      "apellidos": "Bakker Blom Boer Bosman Brouwer Dekker Dijkstra Groot Hendriks Hoekstra Hofman Jansen Kok Koster Kuiper Meijer Mulder Postma Prins Schouten Smit Timmer Verbeek Vermeer Visser Vos Willems Wolters"
+    },
+    "nordica": {
+      "paises": "SWE NOR DNK ISL FRO FIN",
+      "mujeres": 0.46,
+      "hombre": "Anders Bengt Carl Christian Erik Fredrik Gunnar Hans Henrik Jan Jens Johan Jonas Karl Kristian Lars Magnus Mikael Morten Niels Nils Ole Per Peter Rolf Stefan Sven Thomas Torben",
+      "mujer": "Anna Anne Astrid Birgitta Camilla Cecilia Charlotte Elin Eva Hanna Hanne Helena Inger Ingrid Karin Katrine Kirsten Kristina Lena Linda Lise Maria Marit Mette Pernille Sigrid Solveig",
+      "apellidos": "Andersson Berg Berglund Bergström Dahl Eklund Eriksen Forsberg Friis Haugen Holm Holmberg Jensen Johansen Karlsson Knudsen Larsen Lindberg Lindqvist Lund Madsen Nilsen Nordin Nyström Olsen Sandberg Sørensen Strand Sundberg Vestergaard Winther"
+    },
+    "baltica": {
+      "paises": "EST LVA LTU",
+      "mujeres": 0.24,
+      "hombre": "Aivars Andris Andrus Arvydas Edgars Gintaras Hannes Indrek Jānis Jonas Jüri Kaspars Kęstutis Marek Mart Mindaugas Normunds Raimonds Rein Tomas Toomas Urmas Vytautas",
+      "mujer": "Agnese Aušra Daiva Dace Eha Ilze Inga Ineta Jolanta Katrin Kristīne Laima Liina Maris Rasa Rita Sandra Tiina Ülle Vaida",
+      "apellidos": "Balodis Bērziņš Butkus Jansons Kalniņš Kask Kazlauskas Krūmiņš Kuusk Laurinaitis Lepik Liepiņš Mägi Morkūnas Ozols Petrauskas Raud Rebane Saar Sepp Stankevičius Tamm Urbonas Vītols Žukauskas"
+    },
+    "polaca": {
+      "paises": "POL CZE SVK",
+      "mujeres": 0.22,
+      "hombre": "Adam Aleksander Andrzej František Grzegorz Jakub Jan Janusz Jerzy Jiří Josef Karel Krzysztof Ladislav Leszek Marek Martin Michal Milan Miroslav Pavel Peter Piotr Stanisław Tomáš Václav Wojciech Zdeněk",
+      "mujer": "Agnieszka Alena Anna Barbara Dagmar Elżbieta Ewa Hana Helena Ivana Jana Joanna Katarzyna Lenka Lucie Magdalena Małgorzata Marie Monika Petra Renata Teresa Věra Zuzana",
+      "apellidos": "Baran Benda Blaha Chmiel Czech Dudek Fiala Gajda Górski Horák Jurek Kania Kolář Król Kubiak Lis Malec Marek Mazur Nowak Pavlík Pospíšil Rybák Sikora Šimek Sobczak Urban Wójcik Zając Žák"
+    },
+    "rusa": {
+      "paises": "RUS BLR UKR MDA PMR ABK SOL",
+      "mujeres": 0.16,
+      "hombre": "Aleksandr Alekséi Anatoli Andréi Antón Borís Denís Dmitri Evgueni Guennadi Grigori Ígor Iliá Kiril Leonid Maksim Mijaíl Nikita Nikolái Oleg Pável Román Ruslán Serguéi Stanislav Valentín Valeri Víktor Vitali Yuri",
+      "mujer": "Aliona Anastasia Anna Antonina Ekaterina Elena Galina Inna Irina Larisa Lidia Liudmila Marina Nadezhda Natalia Nina Oksana Olga Svetlana Tamara Tatiana Valentina Vera Zinaída",
+      "apellidos": "Baránnik Bondar Boyko Chernenko Didenko Fomenko Gavrilenko Goncharenko Hrytsenko Karpenko Klimenko Kovalchuk Kravchuk Lisenko Loboda Marchuk Melnik Moroz Oliynyk Panchuk Petrenko Radchuk Savchuk Sereda Shapoval Sidorenko Tkachuk Vasilenko Voronko Yurchuk Zakrevski"
+    },
+    "balcanica": {
+      "paises": "HRV SRB BIH SVN MKD MNE BGR",
+      "mujeres": 0.2,
+      "hombre": "Aleksandar Ante Boris Bojan Branko Damir Darko Davor Dejan Dragan Goran Igor Ivan Ivica Marko Milan Miloš Miroslav Nenad Nikola Petar Predrag Saša Slobodan Stefan Tomislav Vladimir Zoran",
+      "mujer": "Ana Andrea Biljana Branka Danijela Dragana Gordana Ivana Jasna Jelena Katarina Ljiljana Maja Marija Milena Mirjana Nataša Nevena Sanja Snežana Tatjana Vesna Zorica",
+      "apellidos": "Babić Blagojević Bogdanov Božić Dimitrov Đorđević Filipović Georgiev Horvat Ilić Ivanković Janković Jurić Knežević Kolarov Kovač Krstić Lazarević Lukić Marić Matić Nikolov Novak Pavlović Perić Petković Popović Radović Savić Simić Stojanov Tomić Vidović Vuković"
+    },
+    "rumana": {
+      "paises": "ROU",
+      "mujeres": 0.2,
+      "hombre": "Adrian Alexandru Andrei Bogdan Călin Cătălin Constantin Cristian Dan Dorin Florin Gabriel Gheorghe Horia Ion Liviu Marian Mihai Mircea Nicolae Octavian Ovidiu Radu Sorin Ștefan Valentin Vasile Victor",
+      "mujer": "Adina Alina Ana Andreea Carmen Corina Cristina Daniela Doina Elena Gabriela Ioana Irina Laura Luminița Maria Mihaela Mirela Monica Raluca Roxana Simona Viorica",
+      "apellidos": "Albu Barbu Bălan Chirilă Ciobanu Constantinescu Cozma Dinu Dobre Dragomir Enache Filip Gheorghiu Ionescu Lupu Manole Marinescu Mocanu Moldovan Munteanu Neagu Nistor Olteanu Pavel Radu Rusu Stan Stoica Toma Tudor Ursu Vlad"
+    },
+    "griega": {
+      "paises": "GRC CYP",
+      "mujeres": 0.16,
+      "hombre": "Aléxandros Andréas Anastásios Antónis Aristídis Charálambos Christos Dimitris Evángelos Giorgos Grigoris Ilías Ioannis Konstantinos Lefteris Manolis Michalis Nikos Panagiotis Pavlos Petros Sotiris Spyros Stavros Thanasis Vassilis",
+      "mujer": "Alexandra Anastasia Angeliki Anna Chrysoula Despina Eftychia Eleni Eva Georgia Ioanna Irini Katerina Maria Marina Panagiota Sofia Stella Vasiliki Zoe",
+      "apellidos": "Alexiou Anagnostou Antoniou Athanasiou Charalambous Christou Dimitriou Economou Fotiou Georgiadis Ioannou Kalogeropoulos Karras Konstantinou Kyriakou Lambrou Makris Nikolaou Oikonomidis Panagiotou Papanikolaou Pappas Stavrou Theodorou Vasiliou Vlachos"
+    },
+    "hungara": {
+      "paises": "HUN",
+      "mujeres": 0.12,
+      "apellidoDelante": true,
+      "hombre": "András Attila Balázs Béla Csaba Dániel Endre Ferenc Gábor Gergely György Imre István János József Károly László Levente Miklós Péter Sándor Tamás Tibor Zoltán Zsolt",
+      "mujer": "Ágnes Andrea Anikó Anna Edit Erika Erzsébet Éva Ildikó Judit Júlia Katalin Krisztina Mária Mónika Orsolya Rita Zsuzsanna",
+      "apellidos": "Balogh Bíró Bodnár Boros Farkas Fazekas Fekete Fodor Hegedűs Horváth Juhász Katona Kiss Kocsis Lakatos Molnár Németh Orosz Pál Rácz Sipos Somogyi Szabó Szalai Takács Varga Vass Vincze"
+    },
+    "albanesa": {
+      "paises": "ALB XKX",
+      "mujeres": 0.14,
+      "hombre": "Agim Alban Arben Ardian Artan Besnik Bujar Dritan Edmond Fatmir Flamur Gjergj Ilir Kujtim Luan Petrit Sokol Spartak Valon Visar",
+      "mujer": "Albana Anila Arta Blerta Elira Entela Flutura Ilire Lindita Majlinda Mimoza Mirela Teuta Valbona Vjosa",
+      "apellidos": "Bardhi Berisa Çela Dervishi Doko Gashi Gjoka Hoti Kola Krasniqi Leka Marku Muka Ndreu Pasha Prifti Shala Shehu Toska Zeka"
+    },
+    "turca": {
+      "paises": "TUR CYN AZE TKM UZB KAZ KGZ",
+      "mujeres": 0.12,
+      "hombre": "Ahmet Ali Altan Aydın Bülent Cemal Erdal Erkan Fikret Hakan Halil Hasan İbrahim İlhan Kemal Mehmet Metin Murat Mustafa Nuri Okan Orhan Osman Rauf Salih Selim Serdar Tarık Timur Yusuf",
+      "mujer": "Aylin Ayşe Canan Defne Elif Emine Esra Fatma Gül Güler Leyla Meral Nermin Nilüfer Nuray Selma Sevgi Şebnem Yasemin Zehra",
+      "apellidos": "Aksoy Aslan Aydemir Başaran Bozkurt Can Çelik Çetin Demirci Doğan Duman Ergin Güneş Işık Kaplan Karaca Keskin Kılıç Koç Korkmaz Özkan Polat Sönmez Şahin Taş Tekin Toprak Turan Ünal Yalçın Yıldız"
+    },
+    "caucasica": {
+      "paises": "GEO ARM SOS",
+      "mujeres": 0.12,
+      "hombre": "Aram Armen Ashot Avtandil David Davit Gagik Giga Giorgi Hovhannes Irakli Karen Levan Nikoloz Otar Ruben Samvel Tigran Vahan Vakhtang Vazgen Zaza Zurab",
+      "mujer": "Ana Anahit Eka Gayane Hasmik Ketevan Khatuna Lusine Manana Mariam Nana Nino Ruzan Salome Tamar",
+      "apellidos": "Abashidze Avetisyan Beridze Chkheidze Dolidze Gabunia Gevorgyan Grigoryan Harutyunyan Hovsepyan Japaridze Kapanadze Khachatryan Lomidze Manukyan Mkrtchyan Petrosyan Tsereteli Vardanyan Zakaryan"
+    },
+    "arabe": {
+      "paises": "MAR DZA TUN LBY EGY SDN MRT JOR LBN SYR IRQ PSE SAU YEM OMN ARE QAT BHR KWT DJI COM",
+      "mujeres": 0.09,
+      "hombre": "Abdelaziz Abdelkader Adel Ahmad Ali Amin Anwar Fahd Faruk Fuad Hasan Hisham Husein Ibrahim Ismail Jaled Jamal Karim Majid Mahmud Mansur Marwan Mustafá Nabil Naser Omar Rashid Said Salim Samir Tarek Walid Yusuf Ziad",
+      "mujer": "Aisha Amal Amina Asma Dalal Fátima Hanan Huda Iman Jadiya Karima Laila Leila Lubna Maha Mariam Nabila Nadia Najat Rania Salma Samira Suad Wafa Zainab",
+      "apellidos": "Al-Amin Al-Bakri Al-Hadi Al-Jatib Al-Masri Al-Najjar Al-Qadi Al-Rashidi Al-Sharif Al-Tamimi Awad Bakir Barakat Benali Daher Darwish Fares Haddad Hamdan Hamdi Jalil Kamal Mansur Mursi Nasser Qasim Rahal Saad Saleh Shahin Tahir Yassin Zaki"
+    },
+    "persa": {
+      "paises": "IRN AFG TJK",
+      "mujeres": 0.06,
+      "hombre": "Abbas Ahmad Alí Amir Behruz Bijan Dariush Ebrahim Farhad Faridun Gholam Hamid Hosein Jamshid Kambiz Karim Majid Mansur Masud Mehdí Mohsen Morteza Naser Parviz Reza Said Yavad",
+      "mujer": "Azar Farideh Fátima Leila Mahnaz Maryam Mina Nahid Nasrin Parvin Shahla Shirín Simín Zahra Zohreh",
+      "apellidos": "Afshar Alaví Amirí Ansarí Azizí Bahramí Darvish Ebadí Farahaní Ghasemí Golestaní Hakimí Jafarí Kaviani Kermaní Mirzaí Moradí Nazarí Nikpur Rahimí Sadeghí Sharifí Shirazí Tabrizí Yazdí Zamaní"
+    },
+    "hebrea": {
+      "paises": "ISR",
+      "mujeres": 0.18,
+      "hombre": "Amir Amos Avi Boaz Dan David Eitan Eli Gad Gideon Haim Ilan Meir Micha Moshe Nir Oded Ofer Ron Shaul Uri Uzi Yaakov Yair Yossi Zvi",
+      "mujer": "Ayelet Dafna Dalia Efrat Galit Hana Ilana Limor Michal Miriam Naomi Orly Ruth Sara Tamar Yael",
+      "apellidos": "Alon Amir Ashkenazi Avraham Azoulay Ben-David Carmi Eitan Friedman Gal Golan Harel Katz Klein Levi Malka Mizrahi Rosen Segal Shapira Sharabi Tal Yosef Zohar"
+    },
+    "india": {
+      "paises": "IND NPL LKA BTN MUS FJI GUY TTO",
+      "mujeres": 0.12,
+      "hombre": "Ajay Amit Anand Anil Arun Ashok Deepak Dinesh Gopal Harish Jagdish Kamal Kiran Madhav Mahesh Mohan Naresh Prakash Pranav Rajesh Rakesh Ramesh Ravi Sanjay Shankar Subhash Sunil Suresh Vijay Vinod",
+      "mujer": "Anita Anjali Aruna Asha Deepa Geeta Kavita Lakshmi Lata Madhuri Meena Neeta Padma Priya Radha Rekha Renuka Savita Shanta Sunita Sushila Usha Vandana",
+      "apellidos": "Acharya Agarwal Bhatia Bose Chandra Chauhan Das Desai Deshmukh Dixit Ghosh Gupta Iyer Jain Joshi Kapoor Kulkarni Kumar Malhotra Mehta Menon Mishra Nair Pandey Patel Pillai Prasad Rao Reddy Saxena Sen Sharma Shetty Verma Yadav"
+    },
+    "surasiatica": {
+      "paises": "PAK BGD MDV",
+      "mujeres": 0.1,
+      "hombre": "Abdul Ahsan Akbar Anwar Asad Aslam Faisal Habib Hafiz Hamid Imtiaz Iqbal Jahangir Kamal Karim Khalid Mahmud Mustafa Nadim Rahim Rashid Sajid Salman Shahid Tariq Wasim Zafar",
+      "mujer": "Amina Ayesha Bushra Farzana Fatima Hina Jahanara Nasreen Nazma Rehana Rubina Saira Samina Shabnam Shireen Tahira Yasmin",
+      "apellidos": "Ahmed Akhtar Ali Ansari Baig Butt Chaudhry Farooqi Haider Hasan Hossain Islam Kabir Khan Malik Mirza Mondal Qureshi Rahman Raza Sarkar Shah Sheikh Siddiqui Talukdar"
+    },
+    "china": {
+      "paises": "CHN TWN HKG MAC SGP",
+      "mujeres": 0.12,
+      "apellidoDelante": true,
+      "hombre": "Bo Chao Dong Fang Gang Guowei Hai Hui Jian Jianguo Jun Kai Lei Liang Ming Peng Qiang Rong Shan Tao Wei Weimin Xin Yang Yong Zhigang Zhiyong",
+      "mujer": "Fang Hong Hua Jing Juan Li Lin Mei Min Na Ping Qin Xia Xiaoyan Xiuying Yan Yanping Ying Yu Yun",
+      "apellidos": "Bai Cai Cao Chen Cheng Ding Dong Fan Fang Feng Gao Gu Guo Han He Huang Jia Jin Lei Lin Liu Lu Luo Ma Meng Pan Qian Qiu Ren Shen Shi Song Sun Tan Tang Tian Wang Wei Wu Xia Xiao Xie Xu Yan Yang Yao Ye Yin Yu Yuan Zhang Zhao Zheng Zhou Zhu"
+    },
+    "coreana": {
+      "paises": "KOR PRK",
+      "mujeres": 0.12,
+      "apellidoDelante": true,
+      "hombre": "Byung-ho Chang-min Chul-soo Dong-hyun Dong-wook Hyun-woo In-ho Jae-hoon Jin-woo Jong-min Joon-ho Kwang-soo Kyung-ho Min-ho Sang-hoon Seung-ho Sung-min Tae-ho Yong-soo Young-ho Young-jin",
+      "mujer": "Eun-ju Eun-young Hye-jin Hyun-sook Ji-young Jung-ah Kyung-hee Mi-kyung Mi-sook Min-ji Soo-jin Soon-hee Sun-young Young-ae Yun-hee",
+      "apellidos": "Ahn Bae Baek Cha Cho Choi Chung Gong Hahn Han Heo Hong Hwang Im Jang Jeon Jung Kang Kwon Lim Min Nam Noh Oh Ryu Seo Shim Shin Song Yang Yoo Yoon"
+    },
+    "japonesa": {
+      "paises": "JPN",
+      "mujeres": 0.12,
+      "hombre": "Akira Daisuke Hajime Haruo Hideki Hiroshi Isamu Junichi Kazuo Ken Kenji Koji Makoto Masaru Minoru Mitsuo Naoki Noboru Osamu Satoshi Shigeru Shinji Takashi Tetsuya Toru Yasuo Yoshio Yutaka",
+      "mujer": "Akiko Chie Emiko Fumiko Haruko Hiroko Junko Kazuko Keiko Kumiko Mariko Michiko Naomi Noriko Reiko Sachiko Yoko Yoshiko Yuko Yumi",
+      "apellidos": "Aoki Endo Fujii Fujita Goto Hara Hasegawa Hayashi Ikeda Inoue Ishii Ito Kato Kimura Kondo Kudo Maeda Matsuda Matsumoto Miura Mori Murakami Nakajima Nakamura Nishimura Ogawa Okada Ono Saito Sakamoto Sasaki Shimizu Sugiyama Takagi Takahashi Ueda Wada Watanabe Yamada Yamaguchi"
+    },
+    "vietnamita": {
+      "paises": "VNM",
+      "mujeres": 0.12,
+      "apellidoDelante": true,
+      "hombre": "Anh Bình Cường Dũng Đức Hải Hiếu Hoàng Hùng Khánh Long Minh Nam Phong Quang Sơn Thắng Thành Tuấn Việt",
+      "mujer": "Chi Hà Hạnh Hoa Hồng Hương Lan Liên Linh Loan Mai Nga Ngọc Phương Thảo Thu Thủy Trang Tuyết Yến",
+      "apellidos": "Bùi Cao Châu Đặng Đinh Đỗ Đoàn Dương Hà Hoàng Huỳnh Lâm Lê Lương Lý Mai Ngô Nguyễn Phạm Phan Phùng Tạ Tô Trần Trịnh Trương Võ Vũ"
+    },
+    "indochina": {
+      "paises": "THA LAO KHM MMR",
+      "mujeres": 0.1,
+      "hombre": "Anan Aung Bounmy Chai Chamroeun Chatchai Kyaw Khamphan Kittisak Myint Niran Phichit Prasert Rithy Samnang Sokha Somphong Surachai Thawat Tun Vichai Wichit Zaw",
+      "mujer": "Aye Bopha Chanthou Khin Malee Mya Nilar Pensri Ratana Sokunthea Somjai Srey Suda Thida Wilai",
+      "apellidos": "Aung Bounyang Chaiyasit Charoen Chea Htun Kham Khin Kongsuk Lwin Maung Meas Naing Oo Phommachanh Prak Rattanakorn Saetang Seng Sisavath Soe Sombun Sok Sopha Srisai Suwan Tep Thongchai Vongsa Win"
+    },
+    "malaya": {
+      "paises": "IDN MYS BRN",
+      "mujeres": 0.14,
+      "hombre": "Abdul Adi Agus Ahmad Amir Azman Bambang Budi Darmawan Dedi Eko Faisal Hadi Hamzah Hendra Idris Imran Iskandar Ismail Kamal Nizam Rahmat Rizal Rudi Slamet Sutrisno Tono Yusof Zainal",
+      "mujer": "Aminah Azizah Dewi Endang Fatimah Fitri Indah Kartini Lestari Mariam Nurul Puspita Ratna Rohani Siti Sri Wati Yanti Zaleha",
+      "apellidos": "Abdullah Alatas Aziz Bakar Basri Effendi Gunawan Hamid Harahap Hartono Hasibuan Hidayat Jamil Kurniawan Kusuma Lubis Mansor Nasution Osman Pratama Purnomo Putra Rahman Salleh Santoso Saputra Setiawan Siregar Suryadi Sutanto Wahyudi Wibowo Wijaya Zakaria"
+    },
+    "filipina": {
+      "paises": "PHL MNP PLW",
+      "mujeres": 0.28,
+      "hombre": "Alberto Antonio Arturo Benjamin Carlos Danilo Eduardo Emilio Ernesto Felipe Gregorio Jaime Jose Leandro Manuel Mariano Ramon Renato Ricardo Roberto Rodolfo Teodoro Victor",
+      "mujer": "Aurora Carmelita Consuelo Cristina Elena Esperanza Felicia Josefina Leticia Lourdes Luz Maria Milagros Patricia Remedios Rosario Teresita",
+      "apellidos": "Abad Alcantara Bautista Bernardo Buenaventura Castillo Concepcion Cordero Cruz Dizon Domingo Enriquez Fajardo Gatchalian Hilario Lim Lopez Magsino Manalo Mendoza Mercado Ocampo Pangilinan Panganiban Reyes Rivera Salonga Santiago Tolentino Valencia Villanueva Zamora"
+    },
+    "mongola": {
+      "paises": "MNG",
+      "mujeres": 0.12,
+      "hombre": "Altangerel Bat-Erdene Bold Chuluun Dorj Enkhbat Ganbaatar Gansukh Munkhbat Naran Otgonbayar Sükhbaatar Temüjin Tömör Tsogt Zorig",
+      "mujer": "Altantsetseg Bolormaa Enkhtuya Narantuya Oyuun Saran Sarangerel Solongo Tsetseg Uyanga",
+      "apellidos": "Ariunbold Baatar Batmunkh Chimed Damdin Erdene Gombo Jargal Luvsan Myagmar Nyam Purev Sharav Tseren"
+    },
+    "africanaOccidental": {
+      "paises": "NGA GHA GMB SLE LBR",
+      "mujeres": 0.18,
+      "hombre": "Abiodun Adewale Babatunde Chidi Chukwuma Emeka Femi Godwin Ibrahim Ikenna Joseph Kofi Kojo Kwabena Kwame Kwasi Lamin Musa Nnamdi Obinna Olumide Samuel Segun Sunday Tunde Yakubu Yaw",
+      "mujer": "Abena Adwoa Akosua Ama Amina Chioma Efua Folake Funmilayo Grace Hauwa Ifeoma Kadiatu Ngozi Nkechi Patience Ronke Yetunde Zainab",
+      "apellidos": "Abubakar Acheampong Adebayo Adeyemi Agyeman Akinola Amoah Ansah Appiah Asante Balogun Bangura Boateng Conteh Danso Eze Gyamfi Ibekwe Ibrahim Jallow Kamara Koroma Mensah Musa Nwosu Obi Ogunleye Okafor Okeke Okoro Oladipo Owusu Sanni Sarpong Sesay"
+    },
+    "africanaFrancofona": {
+      "paises": "SEN MLI BFA NER GIN CIV TGO BEN TCD CMR CAF GAB COG COD BDI RWA MDG",
+      "mujeres": 0.18,
+      "hombre": "Abdoulaye Adama Amadou Aristide Aubin Bakary Boubacar Célestin Cheikh Désiré Émile Étienne Fidèle Gaston Hamidou Idrissa Issa Joseph Justin Lucien Mamadou Moussa Ousmane Pascal Prosper Saliou Seydou Souleymane Théodore Youssouf",
+      "mujer": "Aïssata Aminata Awa Béatrice Bintou Clémentine Espérance Fatou Fatoumata Henriette Joséphine Kadiatou Mariam Marie Marthe Nafissatou Odette Pauline Rokia Salimata Thérèse Véronique",
+      "apellidos": "Bamba Barry Camara Cissé Cissokho Coulibaly Dembélé Diakité Diallo Diarra Diop Fall Fofana Gueye Kaboré Kasongo Keita Koné Konaté Kouassi Kouyaté Mbemba Mboma Ndiaye Ngoma Niang Nkoulou Ouédraogo Sanogo Sarr Sawadogo Seck Sidibé Sow Tall Traoré Yao Zongo"
+    },
+    "africanaOriental": {
+      "paises": "KEN TZA UGA",
+      "mujeres": 0.2,
+      "hombre": "Amos Bakari Charles Daudi David Elijah Emmanuel Francis Geoffrey Hamisi Isaac James John Joseph Juma Moses Musa Nathan Omari Patrick Paul Peter Rashidi Samuel Simon Stephen Wilson",
+      "mujer": "Agnes Akinyi Anna Asha Beatrice Charity Esther Florence Fatuma Grace Halima Jane Joyce Judith Margaret Mary Mercy Neema Rehema Rose Sarah Wanjiru",
+      "apellidos": "Achieng Barasa Chege Kamau Karanja Kariuki Katumba Kimani Kiprono Kiptoo Lubega Lukwago Macharia Makori Masanja Mbugua Mugisha Musoke Mushi Mutua Mwakyusa Mwangi Ndege Njoroge Nyambura Ochieng Odhiambo Okello Omondi Otieno Ssemakula Wafula"
+    },
+    "etiope": {
+      "paises": "ETH ERI SOM",
+      "mujeres": 0.12,
+      "hombre": "Abebe Abraham Alemayehu Asfaw Bekele Berhane Dawit Fikru Getachew Girma Habtamu Haile Kebede Mulugeta Samuel Solomon Tadesse Tekle Tesfaye Yohannes Yonas Zerihun",
+      "mujer": "Abeba Almaz Aster Bethlehem Eleni Genet Hirut Meseret Mulu Rahel Selam Senait Tigist Tsehay Zewditu",
+      "apellidos": "Abate Alemu Assefa Ayele Belay Beyene Demissie Desta Gebre Gebremariam Hailu Kassa Kidane Lemma Mengesha Negash Seyoum Tamrat Tefera Teklu Tessema Wolde Worku Zewde"
+    },
+    "africanaAustral": {
+      "paises": "ZAF ZWE ZMB MWI BWA NAM LSO SWZ SYC",
+      "mujeres": 0.3,
+      "hombre": "Andile Bongani Brighton Chanda Clement Dumisani Farai George Joseph Kagiso Lungile Mandla Michael Mpho Petrus Sipho Tendai Themba Tshepo Vusi Zwelakhe",
+      "mujer": "Boitumelo Chipo Dineo Lerato Lindiwe Mavis Memory Naledi Nomsa Nomvula Palesa Precious Rudo Ruth Sibongile Thandi Thandeka Zanele",
+      "apellidos": "Banda Botha Chirwa Dhlamini Dlamini Dube Hlongwane Khoza Khumalo Mabuza Mahlangu Masuku Mhlongo Mkhize Mokoena Moloi Moyo Mthembu Mulenga Ncube Ndlovu Ngwenya Nkosi Nyathi Phiri Pretorius Radebe Shabangu Sithole Tembo Tshabalala Venter Zulu Zwane"
+    },
+    "caribe": {
+      "paises": "JAM BHS BRB ATG DMA GRD KNA LCA VCT BLZ CYM TCA VGB VIR",
+      "mujeres": 0.26,
+      "hombre": "Alvin Anthony Basil Cedric Clive Courtney Delroy Derrick Desmond Donovan Earl Errol Everton Glenroy Horace Kenneth Leroy Lloyd Neville Percival Ralston Rupert Trevor Vernon Winston",
+      "mujer": "Beverley Camille Cynthia Denise Doreen Gloria Heather Hyacinth Jacqueline Joan Joyce Marcia Maxine Norma Olivia Paulette Sandra Sharon Sonia Yvonne",
+      "apellidos": "Alleyne Bailey Beckford Blackwood Brathwaite Browne Campbell Charles Clarke Cumberbatch Daley Francis Gittens Grant Henry Joseph Lewin Lindo McKenzie Morgan Nelson Phillips Pinnock Reid Richards Samuels Sinclair Stewart Thomas Wallace Williams"
+    },
+    "pacifica": {
+      "paises": "PNG SLB VUT WSM TON KIR NRU TUV MHL FSM ASM",
+      "mujeres": 0.08,
+      "hombre": "Alapati Anote Benjamin Charles David Fereti Iosefa Isikeli James John Joseph Leo Manasseh Michael Moses Peter Pita Sam Semisi Sione Tevita Thomas Timothy Viliami",
+      "mujer": "Ana Fetu Grace Hilda Lesieli Lola Mary Mele Moana Rose Ruth Salote Sina Teuila Vaiola",
+      "apellidos": "Aiono Alofa Faleolo Fatialofa Fifita Finau Folau Kaltak Kapi Kila Kuli Laulu Leavasa Mahina Maki Matai Moala Molisa Pala Peniata Tamate Tapueluelu Taumoepeau Teo Tofa Tua Vaea Wari Yama"
+    },
+    "maltesa": {
+      "paises": "MLT",
+      "mujeres": 0.14,
+      "hombre": "Alfred Anthony Carmelo Charles Dominic Edwin Emanuel Francis George Joseph Karl Louis Mario Michael Noel Paul Tonio Victor",
+      "mujer": "Anna Carmen Dolores Helena Josette Maria Marlene Miriam Rita Sandra Theresa",
+      "apellidos": "Attard Azzopardi Bartolo Borg Bugeja Buttigieg Calleja Camilleri Cassar Cauchi Debono Farrugia Galea Grech Micallef Mifsud Pace Portelli Sammut Scerri Spiteri Vella Zammit"
+    }
+  }
+}

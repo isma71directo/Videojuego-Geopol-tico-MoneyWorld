@@ -850,6 +850,15 @@ Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealt
   - Los países con reglas propias las tienen: en Suiza, por ejemplo, el Parlamento elige a los siete miembros del Gobierno y no se les puede cesar.
 - **Desde Presidencia**, si el sistema lo permite: remodelar varios ministerios a la vez, fusionarlos o suprimirlos, hacer campañas para explicar una medida y marcar uno o dos ministerios prioritarios. Ninguna es gratis.
 
+**Cómo funciona (Fase 29, `src/sim/ministros.ts`, `personas.ts` y `sistema-politico.ts`):**
+- **Cada ministro** tiene un perfil (experto, persona de confianza, figura popular, peso del partido, de otro partido o de la empresa; en los regímenes cerrados, cuadro del partido, familia real, militar o clérigo), y de 0 a 100 su competencia, su lealtad y su imagen, además de sus ideas. El nombre, el sexo, la edad y el retrato salen de un número, siempre los mismos, con los nombres propios de cada país.
+- **Competencia:** el dinero de su ministerio rinde hasta un 15 % más o un 15 % menos, y las leyes de su ministerio salen mejor o peor. Los primeros seis meses en el puesto rinde menos y con los años aprende. En 2010 nadie nota el cambio: la calidad de entonces ya cuenta los ministros de entonces.
+- **Lealtad:** depende del perfil, de lo popular que sea el Gobierno y de los recortes en su ministerio. Uno poco leal filtra lo que se habla o dimite. En los regímenes cerrados, un Gobierno poco leal conspira.
+- **Imagen:** baja cuando algo sale mal en su ministerio (menos si es bueno) y sube cuando funciona. Cualquiera puede verse en un escándalo, más si viene de la empresa o si la Justicia funciona mal: mientras siga en el puesto, el Gobierno pierde popularidad cada mes.
+- **Cesar y nombrar:** cesar a uno con buena imagen cuesta popularidad y lealtad de los demás; al que se culpa de algo o está en un escándalo, la recupera. Más de cuatro cambios en un año cuestan más. Los candidatos cambian cada trimestre, no por volver a mirar. Los ministros de otros partidos dan votos en el Parlamento; los expertos, no.
+- **Confirmación:** en Estados Unidos, Nigeria o Liberia vota el Senado, y en Filipinas, Ghana o Sierra Leona, el Parlamento. Si lo rechazan, el puesto queda en manos de un interino.
+- **La IA** hace lo mismo: cubre los puestos vacíos, cesa a quien le perjudica y remodela de vez en cuando. Cuanto mejor funciona su Presidencia, más elige por competencia y menos por lealtad.
+
 ### 6.5 Infraestructuras
 
 Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o capacidad, estado de conservación (0–100 %, se degrada si no se mantiene), coste de construcción, plazo, coste anual de mantenimiento y empleo generado.
@@ -1754,9 +1763,9 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Objetivo:** gobernar desde los ministerios.
 **Tareas**
 1. Motor de los ministros: competencia, lealtad, ideología y perfil; ocho candidatos por ministerio según el sistema del país; nombrar y cesar con sus consecuencias, y lo que cambian en su ministerio. También la IA.
-2. Lo que puede hacer el Consejo según el sistema y las leyes de cada país: decretos leyes u órdenes, remodelar el Gobierno, fusionar o suprimir ministerios, campañas y prioridades.
-3. Pantalla del Consejo de Ministros: los ministerios de la sección 6.4 con su presupuesto, sus indicadores y sus alertas, y las propuestas de los ministros, que se aceptan o se rechazan.
-4. **Audiovisual:** retratos genéricos de los ministros y sonidos (los iconos de los ministerios llegaron antes, en la v0.8.2).
+2. Propuestas de los ministros y cómo se aprueban según el sistema y las leyes de cada país (acuerdo del Consejo, decreto ley, vía de urgencia, orden ejecutiva, decreto o proyecto de ley); choques entre ministros.
+3. Lo que se hace desde Presidencia, si el sistema lo permite: remodelar el Gobierno, fusionar o suprimir ministerios, campañas y ministerios prioritarios.
+4. Pantalla del Consejo de Ministros: el orden del día con las propuestas, los ministerios de la sección 6.4 con su ministro, su presupuesto y sus alertas, y Presidencia. **Audiovisual:** retratos genéricos de los ministros y sonidos (los iconos de los ministerios llegaron antes, en la v0.8.2).
 
 (Concretada con el jugador el 22/12/2026: sección 6.4.)
 

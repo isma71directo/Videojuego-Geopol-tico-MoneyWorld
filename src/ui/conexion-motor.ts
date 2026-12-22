@@ -7,6 +7,7 @@
 import { arrancarBucle } from '../sim/bucle';
 import { crearMotor, type MensajeMotor, type OrdenMotor } from '../sim/motor';
 import { sistemaAcontecimientos } from '../sim/acontecimientos';
+import { sistemaMinistros } from '../sim/ministros';
 import { sistemaAlertas } from '../sim/alertas';
 import { sistemaBancoCentral } from '../sim/politica-monetaria';
 import { sistemaBanca } from '../sim/sistema-banca';
@@ -75,6 +76,7 @@ export function conectarMotor(opciones: OpcionesConexion = {}): ConexionMotor {
       sistemas: [
         sistemaDecisiones,
         sistemaAcontecimientos,
+        sistemaMinistros,
         sistemaBancoCentral,
         sistemaMoneda,
         sistemaBanca,

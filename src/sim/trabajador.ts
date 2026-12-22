@@ -6,6 +6,7 @@
 import { arrancarBucle } from './bucle';
 import { crearMotor, type MensajeMotor, type OrdenMotor } from './motor';
 import { sistemaAcontecimientos } from './acontecimientos';
+import { sistemaMinistros } from './ministros';
 import { sistemaAlertas } from './alertas';
 import { sistemaBancoCentral } from './politica-monetaria';
 import { sistemaMoneda } from './sistema-moneda';
@@ -29,6 +30,7 @@ const ambito = self as unknown as {
 const sistemas = [
   sistemaDecisiones,
   sistemaAcontecimientos,
+  sistemaMinistros,
   sistemaBancoCentral,
   sistemaMoneda,
   sistemaBanca,

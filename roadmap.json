@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.29.1",
-  "actualizado": "2026-12-22T12:58:16Z",
+  "actualizado": "2026-12-22T14:27:56Z",
   "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Cerrada la v0.29.1: acuerdos de crédito, el Estado como socio de los bancos y centro financiero. PR abierto.",
-    "siguientePaso": "Cuando se fusione el PR de la v0.29.1, empezar la Fase 29 (Consejo de Ministros) por f29-t1.",
-    "pendienteDelJugador": ["Probar la v0.29.1 en el PC y fusionar su PR"]
+    "resumen": "Empezada la Fase 29 (Consejo de Ministros), dividida en 5 tareas.",
+    "siguientePaso": "Empezar f29-t2 (propuestas de los ministros y cómo se aprueban).",
+    "pendienteDelJugador": []
   },
   "etapas": [
     {
@@ -1657,32 +1657,32 @@
       "dependeDe": ["fase-28"],
       "hechoCuando": "Todo lo construido hasta ahora se maneja desde los ministerios",
       "pruebaJugador": "Abrir el Consejo de Ministros, cesar a un ministro, elegir a otro y aceptar o rechazar una propuesta; comparar lo que se puede hacer con España y con Estados Unidos",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f29-t1",
           "titulo": "Motor de los ministros: competencia, lealtad, ideología y perfil; ocho candidatos por ministerio según el sistema del país; nombrar y cesar con sus consecuencias, también la IA",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f29-t2",
-          "titulo": "Lo que puede hacer el Consejo según el sistema y las leyes de cada país: decretos leyes u órdenes, remodelar el Gobierno, fusionar o suprimir ministerios, campañas y prioridades",
+          "titulo": "Propuestas de los ministros y cómo se aprueban según el sistema y las leyes de cada país (acuerdo del Consejo, decreto ley, orden ejecutiva, decreto o proyecto de ley); choques entre ministros",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f29-t3",
-          "titulo": "Pantalla del Consejo de Ministros: los ministerios con su presupuesto, sus indicadores y sus alertas, y las propuestas de los ministros, que se aceptan o se rechazan",
+          "titulo": "Lo que se hace desde Presidencia, si el sistema lo permite: remodelar el Gobierno, fusionar o suprimir ministerios, campañas y ministerios prioritarios",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f29-t4",
-          "titulo": "Audiovisual: retratos genéricos de los ministros y sonidos (los iconos de los ministerios llegaron en la v0.8.2)",
+          "titulo": "Audiovisual: pantalla del Consejo de Ministros (orden del día con las propuestas, los ministerios con su ministro, su presupuesto y sus alertas, y Presidencia), retratos genéricos de los ministros y sonidos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""

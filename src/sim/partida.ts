@@ -23,6 +23,7 @@ import {
   type PresupuestoPais,
 } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
+import { ponerGabinetes, type Gabinete } from './ministros';
 import { camaraInicial, type Camara } from './parlamento';
 import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
 import { estrenarEfectos } from './efectos-impuestos';
@@ -151,6 +152,8 @@ export interface EstadoPais extends ValoresIniciales {
   postura?: Postura;
   /** Su Parlamento (tarea f24-t3); las partidas anteriores a la v0.25 lo reciben al cargar. */
   camara?: Camara;
+  /** Sus ministros (Fase 29); las partidas anteriores a la v0.30 lo reciben al cargar. */
+  gabinete?: Gabinete;
   /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
   historial?: Acontecimiento[];
   enCurso?: EnCurso[];
@@ -257,6 +260,7 @@ export function crearPartida(
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);
   ponerBolsas(partida, paises);
+  ponerGabinetes(partida, gobiernos);
   return partida;
 }
 

@@ -27,6 +27,7 @@ import config from './config/decisiones-ia.json';
 import type { MercadoDeuda } from './deuda';
 import { pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
+import { notaDelMinistro } from './ministros';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
@@ -102,6 +103,15 @@ export const DECISIONES_HACIENDA = {
   // El centro financiero (src/sim/centro-financiero.ts).
   centroFinanciero: 'economia',
   centroHuye: 'economia',
+  // Los cambios en el Gobierno (src/sim/ministros.ts).
+  ministroNombrado: 'presidencia',
+  ministroCesado: 'presidencia',
+  ministroDimite: 'presidencia',
+  nombramientoRechazado: 'presidencia',
+  remodelacion: 'presidencia',
+  filtracion: 'presidencia',
+  escandaloMinistro: 'presidencia',
+  conspiracion: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 
@@ -140,6 +150,8 @@ export function resultadoDe(
   servicio: number,
   vigilado: boolean,
   azar: Azar,
+  /** Lo que suma o resta quien la lleva (src/sim/ministros.ts). */
+  extra = 0,
 ): ResultadoLey {
   const { nota } = config;
   const puntos =
@@ -147,6 +159,7 @@ export function resultadoDe(
     (nota.porServicio * servicio) / 100 +
     LEY[tipo].riesgo +
     (vigilado ? nota.tutela : 0) +
+    extra +
     nota.azar * azar.normal();
   if (puntos >= nota.bien) return 'bien';
   return puntos < nota.mal ? 'mal' : 'regular';
@@ -193,6 +206,9 @@ export function anotarDecision(
     banco?: HechoBanco;
     moneda?: HechoMoneda;
     regulacion?: Acontecimiento['regulacion'];
+    ministros?: Acontecimiento['ministros'];
+    /** De 1 a 5 (sin decirlo, 3 en lo de Hacienda y 2 en las leyes). */
+    intensidad?: number;
   },
 ): Acontecimiento {
   const estado = partida.paises[pais]!;
@@ -202,7 +218,7 @@ export function anotarDecision(
     pais,
     fecha: datos.fecha,
     lugar: 0,
-    intensidad: tipo in DECISIONES_HACIENDA ? 3 : 2,
+    intensidad: datos.intensidad ?? (tipo in DECISIONES_HACIENDA ? 3 : 2),
     fallecidos: 0,
     danos: 0,
     coste: Math.round(datos.coste ?? 0),
@@ -214,6 +230,7 @@ export function anotarDecision(
     ...(datos.banco ? { banco: datos.banco } : {}),
     ...(datos.moneda ? { moneda: datos.moneda } : {}),
     ...(datos.regulacion ? { regulacion: datos.regulacion } : {}),
+    ...(datos.ministros ? { ministros: datos.ministros } : {}),
   };
   cambiarPopularidad(estado, hecho.id, hecho.popularidad);
   anotar(partida, hecho);
@@ -273,6 +290,7 @@ export function resolverLey(
     servicioDe(estado, ministerio),
     tutelado(estado.mercado),
     azar,
+    notaDelMinistro(estado, ministerio, fecha),
   );
   const efecto = config.resultados[resultado];
   estado.enCurso = [

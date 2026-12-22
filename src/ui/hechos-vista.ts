@@ -12,6 +12,7 @@ import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
 import { el } from './dom';
 import { elBancoInicial } from './nombres-banco';
+import { datosDelGobierno } from './nombres-gobierno';
 import { nombreDelBanco } from './nombres-bancos';
 import { codigoDelBanco, nombreMoneda } from './nombres-moneda';
 
@@ -73,6 +74,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
+    ...datosDelGobierno(hecho.pais, hecho.ministros),
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
     entidad: entidadDe(hecho),
@@ -307,6 +309,14 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   accionesCompradas: 'bolsa',
   accionesVendidas: 'bolsa',
   desplomeBolsa: 'bolsa',
+  ministroNombrado: 'ministros',
+  ministroCesado: 'ministros',
+  ministroDimite: 'ministros',
+  nombramientoRechazado: 'ministros',
+  remodelacion: 'ministros',
+  filtracion: 'megafono',
+  escandaloMinistro: 'megafono',
+  conspiracion: 'candado',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -344,6 +354,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       ...datosDelBanco(hecho),
       ...datosDeLaMoneda(hecho),
       ...datosDeLaRegulacion(hecho),
+      ...datosDelGobierno(hecho.pais, hecho.ministros),
       entidad: entidadDe(hecho),
       destino: destinoDe(hecho),
       sector: sectorDe(hecho),

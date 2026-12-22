@@ -34,6 +34,7 @@ import {
 import { completarMercado, sistemaMercado } from '../src/sim/deuda';
 import { paisCompleto } from './ayudas/pais-completo';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { faltanGabinetes, ponerGabinetes } from '../src/sim/ministros';
 import { completarCamaras } from '../src/sim/parlamento';
 import { completarEfectos } from '../src/sim/efectos-impuestos';
 import { completarServicios } from '../src/sim/servicios';
@@ -346,6 +347,9 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerBanca(cargada, paises.paises);
     expect(faltanBolsas(cargada)).toBe(true);
     ponerBolsas(cargada, paises.paises);
+    // (Y sus ministros, Fase 29.)
+    expect(faltanGabinetes(cargada)).toBe(true);
+    ponerGabinetes(cargada, {});
     expect(cargada).toEqual(partida);
   });
 

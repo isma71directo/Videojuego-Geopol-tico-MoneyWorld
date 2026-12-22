@@ -21,6 +21,7 @@ import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
+import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
 import type { ClaveRegulacion } from './regulacion';
@@ -109,6 +110,8 @@ export interface Acontecimiento {
   regulacion?: { que: ClaveRegulacion; antes: number; ahora: number };
   /** En un desplome de la bolsa: lo que ha caído (tanto por uno). */
   bolsa?: { cae: number };
+  /** En los cambios del Gobierno: quién sale y quién entra (src/sim/ministros.ts). */
+  ministros?: CambioDeMinistro[];
   /** En la crisis de un banco: cuál es (su número en el país). */
   entidad?: number;
   /** Los países cuyos bancos pierden dinero por esto, y cuánto (dólares). */
