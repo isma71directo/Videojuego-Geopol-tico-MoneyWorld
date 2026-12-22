@@ -843,6 +843,7 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 **Parlamento**
 - Desde la v0.25.0 (Fase 24) vota los impuestos, sin partidos todavía: una sola cámara con los escaños de 2010 (sección 6.3).
 - Una o dos cámaras, con escaños por partido.
+- **Tramitación con plazos (petición del jugador del 22/12/2026; Fase 64):** nada se vota al momento. Una propuesta se registra, se debate y se vota en una fecha fijada, que se ve en «En camino». Hasta ese día los apoyos pueden cambiar por lo que pase en el país y el Gobierno puede retirarla. Cuánto dura cada paso, si hay vía de urgencia y qué ocurre con los decretos se decide con el jugador en el plan de la fase. Hasta entonces, los impuestos se votan al momento (v0.25.0).
 - **Votaciones de leyes y presupuestos:** cada diputado vota según su partido, su ideología, la presión de su base y los acuerdos. El jugador negocia apoyos (concesiones, cargos, inversiones en regiones).
 - **Coaliciones:** gobierno en coalición o en minoría con apoyos puntuales.
 - **Moción de censura** (incluida la constructiva), **cuestión de confianza**, **disolución** y elecciones anticipadas.
@@ -1997,11 +1998,12 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Objetivo:** el parlamento vota.
 **Tareas**
 1. Una o dos cámaras con los escaños de cada partido (desde la Fase 24 hay una, sin partidos).
-2. Votación de leyes y presupuestos: disciplina de partido, ideología, presión y acuerdos.
-3. **Audiovisual:** el hemiciclo por partidos (el recuento escaño a escaño ya está desde la Fase 24).
+2. Tramitación con plazos: los impuestos, las leyes y los presupuestos se registran, se debaten y se votan en una fecha fijada; hasta entonces los apoyos pueden cambiar y el Gobierno puede retirar la propuesta (sección 6.15).
+3. Votación de leyes y presupuestos: disciplina de partido, ideología, presión y acuerdos.
+4. **Audiovisual:** el hemiciclo por partidos (el recuento escaño a escaño ya está desde la Fase 24).
 
-**Tests:** un gobierno en minoría no aprueba los presupuestos sin apoyos.
-**Prueba en el PC:** ver el hemiciclo de España y votar los presupuestos.
+**Tests:** un gobierno en minoría no aprueba los presupuestos sin apoyos; ninguna propuesta se vota antes de su fecha.
+**Prueba en el PC:** presentar los presupuestos en España, seguir su tramitación y ver la votación en el hemiciclo.
 **Hecho cuando:** el presupuesto y las leyes dependen del parlamento.
 
 #### Fase 65 — v0.66.0 · Parlamento: negociación y confianza
@@ -2726,6 +2728,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Catástrofes, crisis y decisiones (v0.24.0): la «gestión» fija de la v0.21.2 desaparece. A cada país le va según lo que le pasa (36 sucesos) y lo que decide su gobierno (22 leyes, presupuestos y respuestas), y queda en su historial. El jugador responde gastando más, pidiendo ayuda o negociando, y ayuda a otros con dinero y efectivos. | 6.22, 6.23, 7, 9 |
 | 22/12/2026 | Impuestos de cada ministerio y Parlamento (v0.25.0): de 17 a 79 impuestos, tasas, recargos y copagos, cada uno con su ministerio. Se cambian desde el ministerio, desde Gobierno › Impuestos o desde Política › Parlamento, y se votan: cuentan la popularidad, cuánto suben y a quién. Sin partidos ni negociación hasta las fases 63 a 65. | Decisión del jugador |
 | 22/12/2026 | Efectos de los impuestos y simulador (v0.26.0): los impuestos mueven los precios, la desigualdad (Gini) y las empresas, que se van si pagan mucho más que al empezar; suceso con decisión «una gran empresa amenaza con irse»; el simulador compara hacerlo con no hacerlo y, después, lo previsto con lo que pasa. La Fase 51 añade los demás motivos para que una empresa se vaya (salarios, energía y riesgo político) | Plan de la Fase 25, con el criterio del jugador de que a un país le vaya mal por sus decisiones | 6.3, 6.9, 9 |
+| 22/12/2026 | Las votaciones del Parlamento llevan su tiempo: tramitación con plazos y fecha de votación para impuestos, leyes y presupuestos, en la Fase 64 | Mensaje del jugador tras fusionar la v0.26.0 | 6.15, 9 |
 
 ---
 
