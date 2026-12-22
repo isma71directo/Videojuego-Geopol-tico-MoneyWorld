@@ -11,6 +11,8 @@ import { formatearFechaHora, formatearFechaLarga } from '../compartido/fechas';
 import { t } from '../i18n';
 import { semillaNueva } from '../sim/azar';
 import { faltanBancos, ponerBancos } from '../sim/banco-central';
+import { faltaBanca, ponerBanca } from '../sim/banca';
+import { faltanBolsas, ponerBolsas } from '../sim/bolsa';
 import { faltanMonedas, ponerMonedas } from '../sim/moneda';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
 import { completarCamaras, faltanCamaras } from '../sim/parlamento';
@@ -392,6 +394,22 @@ export async function cambiarDePartida(
       () => ({}),
     );
     ponerMonedas(partida, paises);
+  }
+  if (faltaBanca(partida)) {
+    // Guardada antes de la v0.29.0: sus bancos y el precio de su vivienda (tarea f28-t1).
+    const paises = await cargarDatosPaises().then(
+      (datos) => datos.paises,
+      () => ({}),
+    );
+    ponerBanca(partida, paises);
+  }
+  if (faltanBolsas(partida)) {
+    // … y sus bolsas (tarea f28-t3).
+    const paises = await cargarDatosPaises().then(
+      (datos) => datos.paises,
+      () => ({}),
+    );
+    ponerBolsas(partida, paises);
   }
   opciones.alCargar(partida, ranura);
   return true;

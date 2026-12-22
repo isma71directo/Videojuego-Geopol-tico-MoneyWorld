@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   camaraInicial,
   copiasVisibles,
+  enlacesVisibles,
   desplazar,
   envolverX,
   limitar,
@@ -124,6 +125,17 @@ describe('cámara del mapa', () => {
     expect(copiasVisibles(enElPacifico)).toEqual([-ANCHO_MUNDO, 0]);
     const enEuropa = zoomEn(limitar({ ...pc, cx: ANCHO_MUNDO / 2 }), 4, 640, 400);
     expect(copiasVisibles(enEuropa)).toEqual([0]);
+  });
+
+  it('las líneas entre dos países van por el lado más corto, y solo las que se ven (tarea f28-t4)', () => {
+    const mundo = { ...camaraInicial(1280, 720), cx: 512, cy: 256, k: 1.25 };
+    // De América (x = 200) a Japón (x = 900): por el Pacífico, hacia la izquierda.
+    const [primera] = enlacesVisibles(mundo, [200, 200], [900, 210]);
+    expect(primera![1][0] - primera![0][0]).toBeCloseTo((900 - 200 - ANCHO_MUNDO) * 1.25, 5);
+    // De España a Alemania, muy cerca: una sola vez; y ninguna si la cámara mira a otro lado.
+    const cerca = { ...mundo, cx: 520, k: 20 };
+    expect(enlacesVisibles(cerca, [505, 256], [530, 250])).toHaveLength(1);
+    expect(enlacesVisibles({ ...cerca, cx: 800 }, [505, 256], [530, 250])).toEqual([]);
   });
 });
 

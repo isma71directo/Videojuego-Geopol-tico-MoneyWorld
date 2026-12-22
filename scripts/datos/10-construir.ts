@@ -38,6 +38,7 @@ const entradas: Entradas = {
     gobernanza: archivo('bm-gobernanza'),
     desigualdad: archivo('bm-desigualdad'),
     divisas: archivo('bm-divisas'),
+    bancos: archivo('bm-bancos'),
     extraordinario: archivo('eurostat-extraordinario'),
     energia: archivo('owid-energia'),
     emisiones: archivo('owid-emisiones'),

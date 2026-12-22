@@ -16,6 +16,7 @@ export type Archivo =
   | 'gobernanza'
   | 'desigualdad'
   | 'divisas'
+  | 'bancos'
   | 'extraordinario'
   | 'energia'
   | 'emisiones'
@@ -33,6 +34,7 @@ export const SIGLA: Record<Archivo, string> = {
   gobernanza: 'BM',
   desigualdad: 'BM',
   divisas: 'BM',
+  bancos: 'BM',
   extraordinario: 'Eurostat',
   energia: 'OWID',
   emisiones: 'OWID',
@@ -512,6 +514,55 @@ export const CAMPOS: Campo[] = [
     agregacion: 'suma',
     respaldo: 'ninguno',
     limites: [0, 1e13],
+  },
+  // Fase 28: los bancos y la bolsa (32-bancos.ts). Lo que falta lo pone el juego (src/sim/config/banca.json).
+  {
+    clave: 'creditoPrivadoPib',
+    nombre: 'Crédito al sector privado',
+    unidad: '% del PIB',
+    grupo: 'economia',
+    fuentes: [{ archivo: 'bancos', indicador: 'creditoPrivadoPib' }],
+    anios: [2009, 2010, 2008, 2011],
+    agregacion: 'media-pib',
+    respaldo: 'ninguno',
+    limites: [0, 400],
+    habitual: [1, 250],
+  },
+  {
+    clave: 'capitalBancos',
+    nombre: 'Capital de los bancos',
+    unidad: '% de sus activos',
+    grupo: 'economia',
+    fuentes: [{ archivo: 'bancos', indicador: 'capitalBancos' }],
+    anios: [2009, 2010, 2008, 2011],
+    agregacion: 'media-pib',
+    respaldo: 'ninguno',
+    limites: [-20, 60],
+    habitual: [2, 30],
+  },
+  {
+    clave: 'morosidadBancos',
+    nombre: 'Créditos que no se pagan',
+    unidad: '% de los créditos',
+    grupo: 'economia',
+    fuentes: [{ archivo: 'bancos', indicador: 'morosidadBancos' }],
+    anios: [2009, 2010, 2008, 2011],
+    agregacion: 'media-pib',
+    respaldo: 'ninguno',
+    limites: [0, 80],
+    habitual: [0, 40],
+  },
+  {
+    clave: 'capitalizacionBolsaPib',
+    nombre: 'Valor en bolsa de las empresas del país',
+    unidad: '% del PIB',
+    grupo: 'economia',
+    fuentes: [{ archivo: 'bancos', indicador: 'capitalizacionBolsaPib' }],
+    anios: [2009, 2010, 2008, 2011],
+    agregacion: 'media-pib',
+    respaldo: 'ninguno',
+    limites: [0, 2000],
+    habitual: [0, 300],
   },
   {
     clave: 'poblacionMayor65',

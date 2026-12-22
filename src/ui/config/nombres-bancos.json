@@ -1,0 +1,154 @@
+{
+  "$comentario": "Los nombres de los bancos de cada país, del mayor al menor (Fase 28). Todos son inventados: ningún banco de verdad aparece en el juego. Los países sin lista usan las formas comunes con el nombre de su capital.",
+  "comunes": [
+    "Crédito Comercial de {capital}",
+    "Unión Mercantil de {capital}",
+    "Caja de Ahorros de {capital}",
+    "Banca Agraria de {capital}",
+    "Banca Industrial de {capital}",
+    "Crédito Popular de {capital}"
+  ],
+  "paises": {
+    "ARG": ["Banco Pampa Austral", "Banco Ñandú", "Crédito del Litoral", "Caja Quebracho"],
+    "ARE": ["Banco Halcón del Golfo", "Banco Oasis Liwa", "Crédito Al Dhafra", "Banco Duna Roja"],
+    "AUS": [
+      "Eucla Bank",
+      "Murrumbidgee Trust",
+      "Coral & Tasman Bank",
+      "Wattle Savings",
+      "Wombat Mutual"
+    ],
+    "AUT": ["Donauau Bank", "Tauernkredit", "Wienerwald Bank", "Murtaler Landkasse"],
+    "BEL": ["Banque Semois", "Scheldekrediet", "Crédit Hautes Fagnes", "Duinenkas"],
+    "BRA": [
+      "Banco Mantiqueira",
+      "Banco Ipê Amarelo",
+      "Banco Arapongas",
+      "Caixa Veredas",
+      "Crédito Serra Azul"
+    ],
+    "CAN": [
+      "Great Bear Bank",
+      "Northern Maple Trust",
+      "Banque Saguenay",
+      "Selkirk Savings",
+      "Caribou Mutual"
+    ],
+    "CHE": ["Alpstein Bank", "Banque des Rochers", "Tellkredit", "Banca Verzasca"],
+    "CHL": ["Banco Copihue", "Banco Cordillera Austral", "Crédito Maule", "Caja Reloncaví"],
+    "CHN": [
+      "Banco Río Perla",
+      "Banco Popular de Jade",
+      "Banco Montaña Amarilla",
+      "Banco Nueva Aurora",
+      "Banco Grulla Blanca"
+    ],
+    "COL": ["Banco Sumapaz", "Banca Frailejón", "Crédito Andes y Caribe", "Caja Orinoquia"],
+    "CYP": ["Banco Troodos", "Banco Akamas", "Crédito Pafos"],
+    "CZE": ["Banka Vyšehrad", "Šumava Kredit", "Banka Lužnice", "Beskydy Spořitelna"],
+    "DEU": [
+      "Havelbank",
+      "Rheingau Bank",
+      "Alpenvorland Kredit",
+      "Nordheide Landkasse",
+      "Spessart Bank"
+    ],
+    "DNK": ["Storstrøm Bank", "Vesterhav Bank", "Havfrue Kredit", "Klitkassen"],
+    "EGY": ["Banco Loto del Nilo", "Banco Sinaí Oriental", "Crédito del Delta", "Banco Ibis"],
+    "ESP": [
+      "Banco Peñalara",
+      "Banca Gredos",
+      "Crédito Finisterre",
+      "Caja Alcarria",
+      "Banco Alcaraván"
+    ],
+    "FIN": ["Saimaa Pankki", "Revontuli Pankki", "Itämeri Luotto", "Järvi Säästö"],
+    "FRA": [
+      "Banque Vauclair",
+      "Crédit Armorique",
+      "Société Belledonne",
+      "Caisse Vercors",
+      "Banque Camargue"
+    ],
+    "GBR": [
+      "Albion & Severn Bank",
+      "Thornbury Bank",
+      "Strathmoor Bank",
+      "Greyfriars Building Society",
+      "Penhallow Bank"
+    ],
+    "GRC": ["Trapeza Kyklades", "Meteora Bank", "Olympias Credit", "Banco Tesalia"],
+    "HKG": ["Banco Puerto Fragante", "Dragon Peak Bank", "Junco Rojo Trust", "Banco Lantau"],
+    "HUN": ["Pannónia Kredit", "Banco Bakony", "Tisza Bank", "Bükk Takarék"],
+    "IDN": ["Bank Garudaya", "Bank Merapi", "Bank Kenanga", "Bank Rakyat Laut"],
+    "IND": [
+      "Banco Himadri",
+      "Banco Ashvattha",
+      "Banco Nilgiri",
+      "Banco Loto de Oro",
+      "Crédito Malabar"
+    ],
+    "IRL": ["Shannonmore Bank", "Banc Connemara", "Liffey & Western Bank", "Tara Mutual"],
+    "ISL": ["Jökull Banki", "Geysir Banki", "Norðurljós Sjóður"],
+    "ISR": ["Banco Carmel", "Banco Néguev", "Banco Olivo", "Crédito Galil"],
+    "ITA": [
+      "Banca Appenninica",
+      "Credito Tirreno",
+      "Banca Montefosco",
+      "Cassa Valtorta",
+      "Banca Laguna"
+    ],
+    "JPN": ["Banco Akebono", "Banco Seiran", "Banco Fujikawa", "Banco Kazemori", "Banco Toyohara"],
+    "KOR": [
+      "Banco Saebyeok",
+      "Banco Baekdu",
+      "Banco Mugunghwa",
+      "Banco Cheongsol",
+      "Banco Dongmyeong"
+    ],
+    "LUX": ["Banque Mullerthal", "Crédit Éislek", "Banque Alzette", "Caisse Moselle"],
+    "MEX": [
+      "Banco Sierra Madre",
+      "Banco Quetzal",
+      "Crédito del Altiplano",
+      "Banca Jacaranda",
+      "Caja Cempasúchil"
+    ],
+    "NGA": ["Harmattan Bank", "Iroko Bank", "Kainji Trust", "Banco Costa de Palma"],
+    "NLD": ["Merwede Bank", "Oranjekade Bank", "Zuiderland Krediet", "Waddenkas"],
+    "NOR": ["Fjordlys Bank", "Vestkyst Kreditt", "Nordavind Bank", "Polarkassen"],
+    "NZL": ["Kauri Bank", "Aoraki Trust", "Moana Savings", "Kea Mutual"],
+    "PER": [
+      "Banco Vicuña",
+      "Banco Cordillera Blanca",
+      "Crédito Costa Norte",
+      "Caja Amazonas y Sierra"
+    ],
+    "POL": ["Bank Mazowia", "Kredyt Tatrzański", "Bank Bursztyn", "Bank Żubr"],
+    "PRT": ["Banco Mondego", "Crédito Arrábida", "Banco Farol do Sul", "Caixa Serra da Estrela"],
+    "ROU": ["Banca Carpaților", "Banca Dunărea Mare", "Credit Bucegi", "Casa Zimbrul"],
+    "RUS": ["Banco Zaria", "Banco Taigá", "Crédito del Neva", "Banco Altái", "Banco Kama y Volga"],
+    "SAU": ["Banco Palma y Desierto", "Banco Nafud", "Crédito del Hiyaz", "Banco Asir"],
+    "SGP": ["Merlion Straits Bank", "Orquídea Trust", "Temasek Quay Bank", "Banco Estrecho Azul"],
+    "SWE": ["Mälarviken Bank", "Norrsken Bank", "Öresund Kredit", "Dalakassan"],
+    "THA": ["Banco Loto Blanco", "Banco Chao Phraya", "Banco Elefante de Oro", "Crédito Isán"],
+    "TUR": ["Anadolu Güneş Bankası", "Boğaziçi Kredi", "Kapadokya Bankası", "Ege Yıldızı"],
+    "TWN": [
+      "Banco Montaña de Jade",
+      "Banco Alishan",
+      "Crédito Formosa del Sur",
+      "Banco Orquídea Mariposa"
+    ],
+    "UKR": ["Dniprovski Bank", "Banco Karpaty", "Crédito Girasol", "Banco Polissia"],
+    "USA": [
+      "Old Harbor National Bank",
+      "Federal Atlantic Trust",
+      "Redwood & Sierra Bank",
+      "Cumberland Crown Bank",
+      "Prairie Star Savings"
+    ],
+    "VEN": ["Banco Orinoco Sur", "Banco Araguaney", "Crédito Lacustre", "Caja Roraima"],
+    "VNM": ["Banco Río Rojo", "Banco Loto de Halong", "Crédito del Mekong", "Banco Tigre Azul"],
+    "ZAF": ["Protea Bank", "Drakensberg Trust", "Karoo Savings", "Baobab Mutual"]
+  }
+}

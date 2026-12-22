@@ -1,0 +1,279 @@
+/* Economía › Bancos (Fase 28). */
+.bancos .bancos__fichas {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bancos .bancos__fichas > :last-child {
+  grid-column: 1 / -1;
+}
+
+.bancos .bancos__fichas strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.bancos .banco__tabla td {
+  white-space: nowrap;
+}
+
+.bancos .bancos__tabla :is(th, td) {
+  padding-inline: 3px;
+}
+
+.bancos__quien {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.bancos__quien .emblema-banco {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.bancos__nombre {
+  display: block;
+}
+
+.bancos__capital {
+  font-variant-numeric: tabular-nums;
+}
+
+/* La barra del capital: la raya marca el exigido. */
+.bancos__barra {
+  position: relative;
+  display: block;
+  inline-size: 58px;
+  block-size: 5px;
+  margin: 3px 0 0 auto;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.bancos__barra > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--hecha);
+  transition: inline-size 400ms ease;
+}
+
+.bancos__barra > i {
+  position: absolute;
+  inset-block: -2px;
+  inline-size: 2px;
+  background: var(--texto);
+}
+
+.bancos__barra[data-estado='justo'] > span {
+  background: var(--en-curso);
+}
+
+.bancos__barra:is([data-estado='debil'], [data-estado='apuros']) > span {
+  background: var(--peligro);
+}
+
+.bancos__estado {
+  color: var(--texto-suave);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.bancos__estado::before {
+  content: '';
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--hecha);
+}
+
+.bancos__estado[data-estado='justo']::before {
+  background: var(--en-curso);
+}
+
+.bancos__estado[data-estado='debil']::before {
+  border-radius: 0;
+  background: var(--peligro);
+  rotate: 45deg;
+}
+
+.bancos__estado[data-estado='apuros']::before {
+  block-size: 0;
+  inline-size: 0;
+  border: 5px solid transparent;
+  border-block-end: 9px solid var(--peligro);
+  border-block-start: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.bancos__regulacion {
+  display: grid;
+  gap: 14px 24px;
+  align-items: start;
+}
+
+/* Un banco en crisis lleva a su ventana. */
+.bancos .bancos__decidir {
+  display: block;
+  margin-block-start: 4px;
+  padding: 3px 10px;
+  border-color: var(--peligro);
+  font-size: 12px;
+}
+
+/* (En estrecho, «del Estado» pasa a otra línea.) */
+.bancos .bancos__tabla .bancos__estado {
+  white-space: normal;
+}
+
+.bancos .bancos__exterior .bancos__acciones {
+  white-space: normal;
+}
+
+.bancos .bancos__vender {
+  display: block;
+  margin-block-start: 4px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.bancos__publica {
+  margin-block-start: 8px;
+}
+
+/* Economía › Bolsa. */
+.bolsa__valor {
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bolsa__desplome {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--peligro);
+}
+
+.bolsa__otro {
+  margin-block-start: 10px;
+}
+
+.bolsa__otro select {
+  padding: 7px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--panel, #101a2e);
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+}
+
+/* El dinero en otros países y lo que se puede hacer. */
+.bancos__exterior td small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.bancos__acciones .boton {
+  margin: 2px 0 2px 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.bancos .bancos__preparado td {
+  padding: 10px 12px;
+  background: rgb(120 170 255 / 6%);
+  text-align: left;
+  white-space: normal;
+}
+
+.bancos__preparado .banco__pie {
+  margin-block-start: 8px;
+}
+
+.bancos__estado:is([data-estado='crisis'], [data-estado='impago'])::before {
+  block-size: 0;
+  inline-size: 0;
+  border: 5px solid transparent;
+  border-block-end: 9px solid var(--peligro);
+  border-block-start: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.bancos__prestamos {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  list-style: none;
+}
+
+.bancos__prestamos li {
+  display: flex;
+  gap: 12px;
+}
+
+.bancos__prestamos strong {
+  margin-inline-start: auto;
+}
+
+/* Las salidas de la crisis de un banco: las mismas cinco cifras, una debajo de otra. */
+.respuesta__opciones--banco .salida-banco__cifras {
+  display: grid;
+  grid-template-columns: 1.25fr 0.8fr 0.95fr 0.95fr 1.25fr;
+  gap: 4px 10px;
+  margin-block-start: 5px;
+}
+
+.salida-banco__cifras small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 11px;
+}
+
+.salida-banco__cifras b {
+  color: var(--texto);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.salida-banco__cifras [data-tono='mal'] b {
+  color: var(--peligro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bancos__barra > span {
+    transition: none;
+  }
+}
+
+@container banco (min-width: 600px) {
+  .bancos .bancos__fichas {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .bancos .bancos__fichas > :last-child {
+    grid-column: auto;
+  }
+
+  .bancos__barra {
+    inline-size: 84px;
+  }
+
+  .bancos__quien .emblema-banco {
+    inline-size: 32px;
+    block-size: 32px;
+  }
+
+  .bancos__regulacion {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}

@@ -36,6 +36,7 @@ import {
   pestanasDe,
   ponerContenidoPestana,
   tituloElemento,
+  tituloPestana,
   versionDeFase,
 } from '../src/ui/secciones';
 import { paisCompleto } from './ayudas/pais-completo';
@@ -115,6 +116,7 @@ describe('secciones: configuración (ajuste f7-a4)', () => {
       for (const pestana of pestanas) {
         const texto = contenidoPestana(elemento, pestana).querySelector('.seccion__texto')!;
         expect(existe(texto.textContent!, pestana.id), `${elemento}.${pestana.id}`).toBe(true);
+        expect(tituloPestana(elemento, pestana.id), elemento).not.toContain('juego.');
       }
     }
     expect(tituloElemento('ministerio-sanidad')).toBe('Ministerio de Sanidad');

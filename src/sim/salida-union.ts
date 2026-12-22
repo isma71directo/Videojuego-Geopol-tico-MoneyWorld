@@ -376,6 +376,7 @@ export function preverSalida(
       popularidad,
       banco: deja.banco,
       cambio: cambioPara(partida, pais),
+      banca: estado.banca,
       cadaMes: (k, suyo, usa) => {
         if (faltan === null || !que) return undefined;
         if (k < faltan) {

@@ -149,7 +149,9 @@
       "pestanas": {
         "indicadores": 26,
         "banco": 26,
-        "moneda": 27
+        "moneda": 27,
+        "bancos": 28,
+        "bolsa": 28
       }
     },
     "sectores": {
@@ -373,6 +375,7 @@
     "25": "Impuestos: efectos y simulador",
     "26": "Banco central y pantalla de Economía",
     "27": "Moneda y divisas",
+    "28": "Bancos, bolsa y crisis",
     "29": "Consejo de Ministros",
     "30": "Asesores, noticias e informe del mes",
     "32": "Población por región",

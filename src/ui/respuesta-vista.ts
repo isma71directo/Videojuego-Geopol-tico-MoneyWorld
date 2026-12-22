@@ -32,7 +32,15 @@ import {
   seElige,
   type AyudaExterior,
 } from '../sim/respuestas';
+import {
+  balanceDelBanco,
+  crisisAjena,
+  crisisDelBanco,
+  listaDeContagio,
+} from './crisis-bancaria-vista';
+import { balanceDelDesplome, desplomePropio } from './desplome-vista';
 import { crearDeslizador } from './componentes/deslizador';
+import { emblemaBanco } from './componentes/emblema-banco';
 import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { posicionEnCascada } from './componentes/geometria';
@@ -56,6 +64,8 @@ export interface FuenteRespuestas {
   enviar: (orden: OrdenMotor) => void;
   /** Lleva el mapa a donde ha pasado. */
   verEnElMapa?: (hecho: Acontecimiento) => void;
+  /** Dibuja en el mapa el contagio de una crisis. */
+  verContagio?: (hecho: Acontecimiento) => void;
 }
 
 let fuente: FuenteRespuestas | null = null;
@@ -449,6 +459,8 @@ function emergenciaAjena(hecho: Acontecimiento): Hijo[] {
 /** Cómo ha acabado: lo que se ha salvado, lo que ha costado y quién ha ayudado. */
 function balance(hecho: Acontecimiento): Hijo[] {
   const emergencia = hecho.emergencia!;
+  if (hecho.tipo === 'crisisBancaria') return balanceDelBanco(hecho);
+  if (hecho.tipo === 'desplomeBolsa') return balanceDelDesplome(hecho);
   if (hecho.tipo === 'crisisMoneda') {
     const { opcion, hundida } = emergencia;
     return [
@@ -519,6 +531,12 @@ function verEnElMapa(hecho: Acontecimiento): HTMLElement | null {
   return boton;
 }
 
+/** Dibuja el contagio en el mapa y cierra la ventana, que lo taparía. */
+function verContagio(hecho: Acontecimiento): void {
+  abierta?.ventana.cerrar(true);
+  fuente!.verContagio!(hecho);
+}
+
 /** El contenido de la ventana de un hecho. */
 export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   const estado = fuente!.partida.paises[hecho.pais] as PaisConDatos;
@@ -527,20 +545,39 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   return el(
     'div',
     { class: 'respuesta', 'data-hecho': hecho.id },
-    el('p', { class: 'respuesta__que' }, `${lineasDe(hecho).join(' ')}`),
+    el(
+      'div',
+      { class: 'respuesta__cabecera' },
+      // (Si es de un banco, con su emblema: en crisis, roto.)
+      hecho.entidad === undefined
+        ? null
+        : emblemaBanco(hecho.pais, hecho.entidad, 48, hecho.tipo === 'crisisBancaria'),
+      el('p', { class: 'respuesta__que' }, `${lineasDe(hecho).join(' ')}`),
+    ),
     cifrasDe(hecho).length > 0 ? fichasDe(hecho) : null,
     accion ? plazo(hecho) : null,
     ...(accion === 'responder'
       ? hecho.tipo === 'crisisMoneda'
         ? crisisPropia(hecho)
-        : protesta
-          ? eleccionPropia(hecho, estado)
-          : emergenciaPropia(hecho, estado)
+        : hecho.tipo === 'crisisBancaria'
+          ? crisisDelBanco(fuente!.partida, hecho, (opcion) =>
+              fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
+            )
+          : hecho.tipo === 'desplomeBolsa'
+            ? desplomePropio(fuente!.partida, hecho, (opcion) =>
+                fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
+              )
+            : protesta
+              ? eleccionPropia(hecho, estado)
+              : emergenciaPropia(hecho, estado)
       : accion === 'ayudar'
         ? emergenciaAjena(hecho)
         : hecho.emergencia?.cerrada
           ? balance(hecho)
-          : []),
+          : hecho.tipo === 'crisisBancaria' && estaAbierta(hecho)
+            ? crisisAjena(hecho)
+            : []),
+    listaDeContagio(hecho, fuente!.verContagio && verContagio),
     verEnElMapa(hecho),
   );
 }

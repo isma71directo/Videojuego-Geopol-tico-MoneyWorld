@@ -21,7 +21,9 @@ import { salirDeLaUnion } from '../src/sim/salida-union';
 import { cerrarAlertasEconomicas, mostrarAlertaEconomica } from '../src/ui/alerta-economica';
 import { mostrarAvisoSuceso } from '../src/ui/aviso-suceso';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
-import { ponerContexto } from '../src/ui/hechos-vista';
+import { ponerContexto, titularDe } from '../src/ui/hechos-vista';
+import { mesDeLasBolsas } from '../src/sim/bolsa';
+import { empezarCrisisBancarias, SALIDAS_BANCO } from '../src/sim/crisis-bancaria';
 import {
   abrirRespuesta,
   accionPosible,
@@ -39,6 +41,7 @@ const pocos = Object.fromEntries(
 
 let partida: Partida;
 let ordenes: OrdenMotor[];
+let contagios: string[] = [];
 const pasa = (tipo: TipoAcontecimiento, pais = 'ESP', intensidad = 4) => {
   const hecho = ocurrir(partida, { tipo, pais, fecha: '2010-01-01', lugar: 0, intensidad })!;
   abrirEmergencia(partida.paises[pais]! as PaisConDatos, hecho);
@@ -61,7 +64,12 @@ beforeEach(() => {
   );
   ordenes = [];
   ponerContexto({ nombreDe: (id) => pocos[id]?.nombre ?? id, ciudades: () => [] });
-  prepararRespuestas({ partida, enviar: (orden) => ordenes.push(orden) });
+  contagios = [];
+  prepararRespuestas({
+    partida,
+    enviar: (orden) => ordenes.push(orden),
+    verContagio: ({ id }) => contagios.push(id),
+  });
 });
 afterEach(() => {
   cerrarVentanas();
@@ -153,6 +161,64 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     refrescarRespuesta([hecho]);
     expect(cuerpo.textContent).toContain('sin una decisión');
     expect(cuerpo.textContent).toContain('se ha hundido');
+  });
+
+  it('en la crisis de un banco, cada salida enseña lo que cuesta en las mismas cinco cifras', () => {
+    const { banca } = partida.paises.ESP!;
+    banca!.bancos[1]!.capital *= 0.2;
+    empezarCrisisBancarias(partida, 'ESP', partida.fecha, crearAzar(1));
+    const hecho = partida.paises.ESP!.historial!.find((h) => h.tipo === 'crisisBancaria')!;
+    expect(titularDe(hecho)).toBe('Banca Gredos se queda sin capital (España)');
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    const botones = [...cuerpo.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
+    expect(botones.map((b) => b.dataset.opcion).sort()).toEqual([...SALIDAS_BANCO].sort());
+    for (const b of botones) {
+      expect([...b.querySelectorAll('small')].map((x) => x.textContent)).toEqual([
+        'Dinero',
+        'Deuda',
+        'Empleos',
+        'Popularidad',
+        'Riesgo de pánico',
+      ]);
+    }
+    expect(cuerpo.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+    botones.at(-1)!.click();
+    expect(ordenes).toEqual([
+      { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'caer' } },
+    ]);
+    responder(partida, 'ESP', hecho.id, { opcion: 'caer' }, crearAzar(1));
+    refrescarRespuesta([hecho]);
+    expect(cuerpo.textContent).toContain('El Gobierno ha dejado que caiga');
+    expect(cuerpo.textContent).toContain('Pérdidas de los bancos de otros países');
+    // Con el emblema del banco, roto; y el contagio se ve en el mapa, sin la ventana delante.
+    expect(cuerpo.querySelector('.emblema-banco[data-roto]')).not.toBeNull();
+    const boton = [...cuerpo.querySelectorAll('button')].find(
+      (b) => b.textContent!.trim() === 'Ver el contagio en el mapa',
+    )!;
+    boton.click();
+    expect(contagios).toEqual([hecho.id]);
+    expect(document.contains(cuerpo)).toBe(false);
+  });
+
+  it('en un desplome de la bolsa se comparan las cuatro medidas', () => {
+    const { bolsa } = partida.paises.ESP!;
+    Object.assign(bolsa!, { indice: 0.7, serie: [1000, 700] });
+    mesDeLasBolsas(partida, '2010-02-01', crearAzar(1));
+    const hecho = partida.paises.ESP!.historial!.find((h) => h.tipo === 'desplomeBolsa')!;
+    expect(titularDe(hecho)).toBe('Se desploma la bolsa de España');
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    expect(cuerpo.querySelectorAll('[data-opcion]')).toHaveLength(4);
+    expect(cuerpo.textContent).toMatch(/han perdido un \d+ % de su valor/);
+    expect(cuerpo.textContent).toMatch(/Caerá aún−\d+ %/);
+    expect(cuerpo.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+    cuerpo.querySelector<HTMLButtonElement>('[data-opcion="suspender"]')!.click();
+    expect(ordenes).toEqual([
+      { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'suspender' } },
+    ]);
+    responder(partida, 'ESP', hecho.id, { opcion: 'suspender' }, crearAzar(1));
+    refrescarRespuesta([hecho]);
+    expect(cuerpo.textContent).toContain('El Gobierno ha suspendido la sesión');
+    expect(cuerpo.textContent).toMatch(/La medida (no )?ha calmado/);
   });
 
   it('a otro país se le mandan dinero y efectivos; a sus protestas, no', () => {

@@ -40,6 +40,9 @@ import '../src/ui/estilos/banco-central.css';
 import '../src/ui/estilos/moneda.css';
 import { girarMoneda, monedaDibujada } from '../src/ui/componentes/moneda-dibujada';
 import { nombreMoneda, simboloDibujado } from '../src/ui/nombres-moneda';
+import { emblemaBanco } from '../src/ui/componentes/emblema-banco';
+import { crearContagio } from '../src/ui/contagio-mapa';
+import { bancosConNombre, nombreDelBanco } from '../src/ui/nombres-bancos';
 import { bloquePresupuesto } from '../src/ui/presupuesto-en-vivo';
 import { distintivoRating } from '../src/ui/rating';
 import { editorPresupuesto } from '../src/ui/presupuesto-editable';
@@ -54,6 +57,7 @@ import { barrasPorGrupo } from '../src/ui/simulador-vista';
 import { conCambios, recaudacionPorGrupo } from '../src/sim/efectos-impuestos';
 import type { ValorImpuesto } from '../src/sim/impuestos';
 import type { Acontecimiento } from '../src/sim/acontecimientos';
+import type { Partida } from '../src/sim/partida';
 import type { Votacion } from '../src/sim/parlamento';
 import { ofertasDeAyuda } from '../src/sim/acreedores';
 import { ponerNombresDePaises } from '../src/ui/cambios-presupuesto';
@@ -399,6 +403,90 @@ function monedas(): HTMLElement {
       ...(['monedaBaja', 'monedaSube', 'monedaNueva'] as const).map(boton),
     ),
   );
+}
+
+/** Los emblemas de los bancos de unos cuantos países (tarea f28-t4), y uno en crisis. */
+function emblemas(conjunto: ConjuntoPaises): HTMLElement {
+  const paises = ['ESP', 'USA', 'CHN', 'BRA', 'GBR', 'JPN', 'EGY', 'NZL', 'KEN'];
+  return seccion(
+    t('galeria.emblemas.titulo'),
+    t('galeria.emblemas.nota'),
+    ...paises.map((id) =>
+      el(
+        'div',
+        { class: 'galeria__banco-pais' },
+        el('h3', {}, conjunto.paises[id]?.nombre ?? id),
+        el(
+          'ul',
+          { class: 'galeria__monedas' },
+          ...[0, 1, 2, 3, 4]
+            .slice(0, bancosConNombre(id))
+            .map((i) =>
+              el(
+                'li',
+                {},
+                emblemaBanco(id, i, 56, id === 'ESP' && i === 3),
+                el('span', {}, nombreDelBanco(id, i)),
+              ),
+            ),
+        ),
+      ),
+    ),
+  );
+}
+
+/** El contagio de una crisis (tarea f28-t4), sobre unos puntos en lugar del mapa del juego. */
+function contagio(conjunto: ConjuntoPaises): HTMLElement {
+  const sitios: Record<string, readonly [number, number]> = {
+    GRC: [68, 78],
+    FRA: [33, 45],
+    DEU: [48, 30],
+    GBR: [24, 22],
+    ITA: [51, 62],
+    ESP: [17, 74],
+    CYP: [90, 86],
+  };
+  const lienzo = el('div', { class: 'galeria__contagio', role: 'img' });
+  lienzo.setAttribute('aria-label', t('galeria.contagio.alt'));
+  const punto = (id: string): [number, number] => {
+    const [x, y] = sitios[id]!;
+    return [(x * lienzo.clientWidth) / 100, (y * lienzo.clientHeight) / 100];
+  };
+  const hecho = {
+    id: 'galeria',
+    pais: 'GRC',
+    tipo: 'impago',
+    fecha: '2012-03-09',
+    contagia: [
+      { pais: 'FRA', dinero: 3.1e10 },
+      { pais: 'DEU', dinero: 1.9e10 },
+      { pais: 'GBR', dinero: 9e9 },
+      { pais: 'CYP', dinero: 6e9 },
+      { pais: 'ITA', dinero: 3.5e9 },
+      { pais: 'ESP', dinero: 1.1e9 },
+    ],
+  } as unknown as Acontecimiento;
+  const partida = { fecha: hecho.fecha, jugador: { paisId: 'FRA' }, paises: {} };
+  const capa = crearContagio(
+    { enlacesEnPantalla: (_, pais) => [[punto('GRC'), punto(pais)]] },
+    partida as unknown as Partida,
+    () => ({ nombre: '', pais: 'GRC', lat: 0, lon: 0 }),
+  );
+  lienzo.append(
+    ...Object.entries(sitios).map(([id, [x, y]]) =>
+      el('span', { style: `left: ${x}%; top: ${y}%` }, conjunto.paises[id]?.nombre ?? id),
+    ),
+    capa.elemento,
+  );
+  const boton = el('button', { class: 'boton', type: 'button' }, t('galeria.contagio.ver'));
+  boton.addEventListener('click', () => {
+    sonido.activar();
+    sonido.reproducir('contagio');
+    capa.mostrar(hecho);
+  });
+  // (Cuando ya tiene tamaño, y otra vez si cambia.)
+  new ResizeObserver(() => capa.mostrar(hecho)).observe(lienzo);
+  return seccion(t('galeria.contagio.titulo'), t('galeria.contagio.nota'), lienzo, boton);
 }
 
 /** La curva de un impuesto y de dónde sale el dinero (tarea f25-t3), con el IVA de España. */
@@ -1083,6 +1171,8 @@ async function iniciar(): Promise<void> {
       simulador(conjunto),
       bancoCentral(),
       monedas(),
+      emblemas(conjunto),
+      contagio(conjunto),
       guardarCargar(conjunto),
       economia(conjunto),
       retratos(gobiernos, conjunto),

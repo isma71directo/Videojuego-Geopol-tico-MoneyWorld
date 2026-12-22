@@ -343,6 +343,7 @@ export function preverDecision(
       popularidad,
       banco,
       cambio,
+      banca: estado.banca,
     },
   ).meses;
 }

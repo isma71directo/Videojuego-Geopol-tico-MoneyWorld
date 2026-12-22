@@ -1,0 +1,135 @@
+{
+  "$comentario": "Las crisis de los bancos, uno a uno (tarea f28-t2; decisiones del jugador, 22/12/2026, GDD 6.1). Un banco entra en crisis al quedarse con menos de la mitad del capital exigido («estado.debil» de banca.json). La intensidad depende de lo que ha prestado frente a la economía («intensidad»: por cada escalón, un punto más desde 2).",
+  "intensidad": [0.1, 0.25, 0.5],
+  "$comentarioGrande": "Desde qué intensidad es un banco grande: en otros países, su crisis sigue abierta hasta el plazo, por si alguien le presta el dinero.",
+  "grande": 4,
+  "$comentarioSalidas": "Lo que trae cada salida. El agujero es lo que falta para volver a tener «reflotar» veces el capital exigido. «parte»: cuánto del agujero pone el Estado. «popularidad»: lo que se pierde siempre, por cada 1 % de la economía que cuesta (o que pierden los ahorradores) y por el tamaño del banco (la parte del crédito del país, de 0 a 1). «confianza»: siempre y por el tamaño. «empleo»: qué parte de su plantilla se va a la calle. «panico»: probabilidad de que los clientes de los demás bancos retiren su dinero. «riesgo»: cuánto arriesga después: más, quien sabe que lo rescatan; menos, con otros gestores.",
+  "reflotar": 1.4,
+  "salidas": {
+    "inyectar": {
+      "parte": 1,
+      "popularidad": [1, 0.7, 0],
+      "confianza": [0.5, 2],
+      "empleo": 0,
+      "panico": 0.03,
+      "riesgo": 1.05
+    },
+    "nacionalizar": {
+      "parte": 1,
+      "popularidad": [0.4, 0.4, 0],
+      "confianza": [1.5, 5],
+      "empleo": 0.05,
+      "panico": 0.05,
+      "riesgo": 0.8
+    },
+    "vender": {
+      "parte": 0.35,
+      "popularidad": [0.3, 0.6, 2],
+      "confianza": [0.5, 2],
+      "empleo": 0.35,
+      "panico": 0.04
+    },
+    "accionistas": {
+      "parte": 0,
+      "popularidad": [0.8, 0.5, 2],
+      "confianza": [2, 12],
+      "empleo": 0.1,
+      "panico": 0.3,
+      "riesgo": 0.8
+    },
+    "caer": {
+      "parte": 0,
+      "popularidad": [1, 0.5, 8],
+      "confianza": [2, 16],
+      "empleo": 1,
+      "panico": 0.5
+    }
+  },
+  "$comentarioPopularidad": "Lo máximo que se puede perder con una sola decisión.",
+  "popularidadMaxima": 9,
+  "$comentarioEmpleo": "Los que trabajan en los bancos, de cada persona ocupada, y qué parte de los despedidos no encuentra otro trabajo.",
+  "empleoDeLaBanca": 0.022,
+  "aParoEstructural": 0.15,
+  "$comentarioVender": "Lo mínimo con lo que puede quedar quien compra (veces el capital exigido).",
+  "compradorMinimo": 0.9,
+  "$comentarioCaer": "Al caer, el Estado paga los ahorros garantizados: «depositos» de lo prestado y «agujero» de lo que falta si el capital es negativo (con la garantía total, por «conGarantia»). «pasa»: la parte de sus créditos que se quedan los demás; el resto desaparece. «interbancario»: lo que pierden los demás bancos por lo que le habían prestado (de lo que prestaba).",
+  "caer": {
+    "depositos": 0.012,
+    "agujero": 0.5,
+    "conGarantia": 2,
+    "pasa": 0.7,
+    "interbancario": 0.02
+  },
+  "$comentarioPanico": "El pánico es más probable cuanto mayor es el banco («base» + «porTamano») y mucho menos con todos los ahorros garantizados. Cada banco pierde «capital» de lo que ha prestado (por lo que arriesga), y todos dejan de prestar («oferta»).",
+  "panico": {
+    "base": 0.6,
+    "porTamano": 1.6,
+    "conGarantia": 0.3,
+    "maximo": 0.9,
+    "capital": 0.007,
+    "oferta": 0.04,
+    "confianza": 5,
+    "popularidad": 1.5
+  },
+  "$comentarioGarantia": "Garantizar todos los ahorros: los mercados cuentan que el Estado puede tener que pagarlos y piden más prima («prima» puntos por cada vez que el crédito vale lo que la economía, como mucho «maximo»). Al quitarla se pierde «confianza».",
+  "garantia": {
+    "prima": 0.35,
+    "maximo": 1.5,
+    "confianza": 3,
+    "meses": 3
+  },
+  "$comentarioContagio": "Lo que pierden los bancos de fuera del dinero que tenían en un país (tanto por uno): cuando cae un banco o pagan sus acreedores (por su tamaño), cuando el país deja de pagar y cuando se hunde su moneda (por lo que cae). Se cuenta si es al menos «contar» del capital de los bancos, y es noticia desde «noticia».",
+  "contagio": {
+    "caer": 0.25,
+    "accionistas": 0.08,
+    "panico": 0.02,
+    "impago": 0.12,
+    "monedaHundida": 0.12,
+    "contar": 0.005,
+    "noticia": 0.08,
+    "maximo": 8,
+    "confianza": 12
+  },
+  "$comentarioExposicion": "Reducir a la mitad el dinero que los bancos tienen en un país: se vende con pérdidas (más si ese país está en crisis) y allí falta el crédito. Se puede repetir pasados «meses» meses.",
+  "exposicion": {
+    "parte": 0.5,
+    "perdida": 0.04,
+    "perdidaEnCrisis": 0.18,
+    "meses": 3,
+    "ofertaMaxima": 0.05
+  },
+  "$comentarioPrestamo": "Prestar dinero a un país para que salve a sus bancos: como mucho el agujero de sus bancos y «maximo» de la economía propia. Lo devuelve en «meses» meses con un interés del «tipo» %; si deja de pagar, se pierde «perdida» de lo que quede.",
+  "prestamo": {
+    "maximo": 0.02,
+    "minimo": 1000000,
+    "tipo": 3,
+    "meses": 60,
+    "perdida": 0.6,
+    "popularidad": 1.2,
+    "confianza": 3
+  },
+  "$comentarioNuevo": "Con menos de «minimo» bancos en un país, cada «meses» meses de media abre uno nuevo, que se queda con «parte» del crédito.",
+  "nuevo": {
+    "minimo": 3,
+    "meses": 48,
+    "parte": 0.12
+  },
+  "$comentarioIa": "Lo que elige cada gobierno: el peso de cada salida («base» y «porServicio», según lo bueno que sea su Ministerio de Economía, de 0 a 1). Sin nadie que le preste, las que cuestan dinero pesan «sinDinero»; a un banco pequeño (menos de «pequeno» del crédito) lo deja caer más («dejaPequeno»). Las medidas, por probabilidad al mes.",
+  "ia": {
+    "inyectar": [1.4, -0.3],
+    "nacionalizar": [0.7, 0.5],
+    "vender": [0.6, 1.4],
+    "accionistas": [0.3, 0.7],
+    "caer": [0.8, -0.6],
+    "sinDinero": 0.25,
+    "pequeno": 0.15,
+    "dejaPequeno": 2.5,
+    "garantia": 0.35,
+    "quitarGarantia": 0.03,
+    "exposicion": 0.06,
+    "exposicionDesde": 0.06,
+    "prestar": 0.12,
+    "prestarDesde": 0.01,
+    "prestarDeficit": 0.04
+  }
+}

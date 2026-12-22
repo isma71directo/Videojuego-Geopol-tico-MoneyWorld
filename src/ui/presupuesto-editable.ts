@@ -17,6 +17,7 @@ import type { Efecto } from '../av/sonido';
 import { t } from '../i18n';
 import type { BancoCentral } from '../sim/banco-central';
 import type { CambioPrevisto } from '../sim/moneda';
+import type { Banca } from '../sim/banca';
 import type { MercadoDeuda } from '../sim/deuda';
 import type { EconomiaPais } from '../sim/economia';
 import { diaUnoSiguiente, fechaDeAplicacion } from '../sim/hacienda';
@@ -63,6 +64,8 @@ export type FuenteEditor = () => {
   banco?: BancoCentral;
   /** Su moneda, para prever el comercio y los precios (Fase 27). */
   cambio?: CambioPrevisto;
+  /** Sus bancos (Fase 28). */
+  banca?: Banca;
 } | null;
 
 export interface OpcionesEditor {
@@ -365,6 +368,7 @@ export function editorPresupuesto(opciones: OpcionesEditor): EditorPresupuesto {
       dureza: actual.dureza,
       banco: actual.banco,
       cambio: actual.cambio,
+      banca: actual.banca,
     });
     const conEste = prever(id, pais, {
       fecha: actual.fecha,
@@ -372,6 +376,7 @@ export function editorPresupuesto(opciones: OpcionesEditor): EditorPresupuesto {
       dureza: actual.dureza,
       banco: actual.banco,
       cambio: actual.cambio,
+      banca: actual.banca,
     });
     prevision.replaceChildren(
       el('h3', { class: 'panel-pais__apartado' }, t('juego.hacienda.previsionTitulo')),

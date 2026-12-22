@@ -33,7 +33,9 @@ import {
   type AccionBanco,
   type PoliticaMonetariaPropia,
 } from './politica-monetaria';
+import type { Banca } from './banca';
 import type { Monedas } from './moneda';
+import { decidirBanca, type AccionBanca } from './politica-bancaria';
 import { decidirSalida, type AccionUnion, type Salidas } from './salida-union';
 import type { MonedasPropias } from './uniones';
 import { decidirMoneda, type AccionMoneda } from './politica-cambiaria';
@@ -84,6 +86,8 @@ export type OrdenMotor =
   | { tipo: 'bancoCentral'; accion: AccionBanco }
   /** Lo que decide sobre su moneda (tarea f27-t2), al momento. */
   | { tipo: 'moneda'; accion: AccionMoneda | AccionUnion }
+  /** Lo que decide sobre los bancos del país (Fase 28), al momento. */
+  | { tipo: 'banca'; accion: AccionBanca }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -143,8 +147,21 @@ export interface BancoMotor {
   propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia' | 'mercado'>;
 }
 
+/** Cómo quedan los bancos del país del jugador después de decidir algo sobre ellos (Fase 28). */
+export interface BancaMotor {
+  tipo: 'banca';
+  banca: Banca;
+  propio: Pick<
+    EstadoPais,
+    'tesoreria' | 'popularidad' | 'economia' | 'prestamos' | 'bolsa' | 'cartera'
+  >;
+  /** El otro país al que afecta (al sacar dinero de él, prestárselo o invertir en su bolsa). */
+  otro?: { pais: string } & Pick<EstadoPais, 'banca' | 'bolsa'>;
+}
+
 /** Lo que el motor cuenta a la pantalla. */
-export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor | BancoMotor;
+export type MensajeMotor =
+  EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor | BancoMotor | BancaMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
 export function horasHastaElMesSiguiente(partida: Pick<Partida, 'fecha' | 'hora'>): number {
@@ -234,6 +251,22 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         monedasPropias: partida.monedasPropias,
         salidas: partida.salidas,
         propio: { tesoreria, popularidad, economia, mercado },
+      },
+    ]);
+  };
+
+  /** Los bancos del país del jugador, para la pantalla. */
+  const banca = (otro?: string): BancaMotor[] => {
+    const propio = partida?.paises[partida.jugador.paisId];
+    if (!propio?.banca) return [];
+    const { tesoreria, popularidad, economia, prestamos, bolsa, cartera } = propio;
+    const { banca: suya, bolsa: suBolsa } = partida!.paises[otro ?? ''] ?? {};
+    return structuredClone([
+      {
+        tipo: 'banca' as const,
+        banca: propio.banca,
+        propio: { tesoreria, popularidad, economia, prestamos, bolsa, cartera },
+        ...(otro ? { otro: { pais: otro, banca: suya, bolsa: suBolsa } } : {}),
       },
     ]);
   };
@@ -351,13 +384,21 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!hecho) return [];
         return [...banco(), ...noticias()];
       }
+      if (orden.tipo === 'banca') {
+        if (!partida || !decidirBanca(partida, partida.jugador.paisId, orden.accion)) return [];
+        return [...banca('pais' in orden.accion ? orden.accion.pais : undefined), ...noticias()];
+      }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];
         const { paisId } = partida.jugador;
         responder(partida, paisId, orden.hecho, orden.respuesta, azar);
-        // (Una crisis de divisas cambia también la moneda y los tipos.)
-        const deDivisas = hechoDe(partida, paisId, orden.hecho)?.tipo === 'crisisMoneda';
-        return [...(deDivisas ? banco() : []), ...noticias()];
+        // (Una crisis de divisas cambia también la moneda y los tipos; la de un banco, los bancos.)
+        const tipo = hechoDe(partida, paisId, orden.hecho)?.tipo;
+        return [
+          ...(tipo === 'crisisMoneda' ? banco() : []),
+          ...(tipo === 'crisisBancaria' || tipo === 'desplomeBolsa' ? banca() : []),
+          ...noticias(),
+        ];
       }
       if (orden.tipo === 'ayudar') {
         if (!partida) return [];

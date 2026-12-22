@@ -12,6 +12,7 @@ import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
 import { el } from './dom';
 import { elBancoInicial } from './nombres-banco';
+import { nombreDelBanco } from './nombres-bancos';
 import { codigoDelBanco, nombreMoneda } from './nombres-moneda';
 
 /** Lo que hace falta de una ciudad para poner un suceso en ella. */
@@ -26,6 +27,7 @@ export interface Lugar {
 interface Contexto {
   nombreDe: (pais: string) => string;
   ciudades: () => readonly Lugar[];
+  capitalDe?: (pais: string) => string | undefined;
 }
 
 let contexto: Contexto = { nombreDe: (pais) => pais, ciudades: () => [] };
@@ -70,14 +72,26 @@ export function titularDe(hecho: Acontecimiento): string {
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
+    ...datosDeLaRegulacion(hecho),
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
-    destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
+    entidad: entidadDe(hecho),
+    destino: destinoDe(hecho),
+    cae: caeDe(hecho),
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
       : '',
   });
 }
+
+/** El otro país de un hecho y, en la crisis de un banco, cómo se llama. */
+const destinoDe = ({ para }: Acontecimiento): string => (para ? contexto.nombreDe(para.pais) : '');
+const entidadDe = ({ pais, entidad }: Acontecimiento): string =>
+  entidad === undefined ? contexto.nombreDe(pais) : nombreDelBanco(pais, entidad);
+
+/** Lo que ha caído la bolsa en un desplome. */
+const caeDe = ({ bolsa }: Acontecimiento): string =>
+  bolsa ? `${Math.round(100 * bolsa.cae)} %` : '';
 
 /** Lo que hace falta para contar lo que decide un banco central (Fase 26). */
 const datosDelBanco = ({ banco }: Acontecimiento): Record<string, string> =>
@@ -101,8 +115,24 @@ const datosDeLaMoneda = ({ moneda }: Acontecimiento): Record<string, string> =>
       }
     : {};
 
-/** El nombre de un país, como lo da la pantalla. */
+/** Lo que hace falta para contar un cambio en la regulación de los bancos (Fase 28). */
+const datosDeLaRegulacion = ({ regulacion }: Acontecimiento): Record<string, string> =>
+  regulacion
+    ? {
+        medida: t(
+          `juego.bancos.regulacion.${regulacion.que}.${regulacion.ahora > regulacion.antes ? 'sube' : 'baja'}`,
+        ),
+        que: t(`juego.bancos.regulacion.${regulacion.que}.cambio`, {
+          antes: `${sinSigno.format(regulacion.antes)} %`,
+          ahora: `${sinSigno.format(regulacion.ahora)} %`,
+        }),
+      }
+    : {};
+
+/** El nombre de un país y el de su capital, como los da la pantalla. */
 export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
+export const capitalDe = (pais: string): string =>
+  contexto.capitalDe?.(pais) ?? contexto.nombreDe(pais);
 
 const signo = new Intl.NumberFormat('es-ES', {
   signDisplay: 'exceptZero',
@@ -117,6 +147,22 @@ export interface Cifra {
   tono: 'bien' | 'mal' | 'neutro';
 }
 
+/** Cómo se llama el dinero de cada hecho (por defecto, el que crea un banco central). */
+const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
+  contagio: ['dineroPerdido', 'mal'],
+  prestamoPerdido: ['dineroPerdido', 'mal'],
+  exposicionReducida: ['dineroSacado', 'neutro'],
+  prestamoBancos: ['dineroPrestado', 'neutro'],
+  bancaPublica: ['dineroPublico', 'neutro'],
+  bancaPublicaMenos: ['dineroPublico', 'neutro'],
+  accionesCompradas: ['dineroInvertido', 'neutro'],
+  accionesVendidas: ['dineroCobrado', 'neutro'],
+  bancoVendido: ['dineroCobrado', 'neutro'],
+};
+
+/** En lo que se vende, los «daños» son lo que se ha perdido. */
+const VENTAS: readonly TipoHecho[] = ['accionesVendidas', 'bancoVendido'];
+
 /** Las cifras de un suceso (solo las que cuentan algo). */
 export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   const cifras: Cifra[] = [];
@@ -124,7 +170,10 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
     cifras.push({ id, nombre: t(`juego.hechos.datos.${id}`), valor, tono });
   };
   if (hecho.fallecidos > 0) poner('fallecidos', enteros(hecho.fallecidos), 'mal');
-  if (hecho.danos >= 1e6) poner('danos', dolares(hecho.danos), 'mal');
+  if (hecho.danos >= 1e6) {
+    const id = VENTAS.includes(hecho.tipo) ? 'perdida' : 'danos';
+    poner(id, dolares(hecho.danos), 'mal');
+  }
   if (hecho.danos <= -1e6) poner('ganancia', dolares(-hecho.danos), 'bien');
   if (hecho.coste >= 1e6) poner('coste', dolares(hecho.coste), 'mal');
   if (Math.abs(hecho.pib) >= 0.0005) {
@@ -137,7 +186,10 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   if (v?.aprobada && Math.abs(v.dinero) >= 1e6) {
     poner('recauda', dineroConSigno(v.dinero), v.dinero > 0 ? 'bien' : 'mal');
   }
-  if (hecho.dinero) poner('dineroCreado', dolares(hecho.dinero), 'neutro');
+  if (hecho.dinero) {
+    const [id, tono] = DINERO[hecho.tipo] ?? ['dineroCreado', 'neutro'];
+    poner(id, dolares(hecho.dinero), tono);
+  }
   if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
     const { de, tipo } = hecho.banco;
     poner('tipo', `${textoTipo(de)} → ${textoTipo(tipo)}`, 'neutro');
@@ -220,6 +272,20 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   salidaRechazada: 'parlamento',
   salidaCancelada: 'divisas',
   salidaUnion: 'divisas',
+  creditoFrenado: 'banco',
+  creditoLiberado: 'banco',
+  contagio: 'banco',
+  exposicionReducida: 'banco',
+  garantiaAhorros: 'banco',
+  garantiaRetirada: 'banco',
+  prestamoBancos: 'banco',
+  prestamoPerdido: 'banco',
+  bancaPublica: 'banco',
+  bancaPublicaMenos: 'banco',
+  bancoVendido: 'banco',
+  accionesCompradas: 'bolsa',
+  accionesVendidas: 'bolsa',
+  desplomeBolsa: 'bolsa',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -242,6 +308,12 @@ export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
   oportunidad: 'alertaBuenaNoticia',
 };
 
+/** Los que suenan de otra manera que los de su clase (tarea f28-t4). */
+export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
+  crisisBancaria: 'alertaBanco',
+  desplomeBolsa: 'alertaBolsa',
+};
+
 /** Lo que ha pasado, con palabras (sin cifras). */
 export function lineasDe(hecho: Acontecimiento): string[] {
   const clase = claseDe(hecho.tipo);
@@ -250,7 +322,28 @@ export function lineasDe(hecho: Acontecimiento): string[] {
     t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
       ...datosDelBanco(hecho),
       ...datosDeLaMoneda(hecho),
+      ...datosDeLaRegulacion(hecho),
+      entidad: entidadDe(hecho),
+      destino: destinoDe(hecho),
+      cae: caeDe(hecho),
     }),
+    // (Tras un desplome, la medida que se ha tomado.)
+    ...(hecho.tipo === 'desplomeBolsa' && hecho.emergencia?.opcion
+      ? [t(`juego.respuesta.bolsa.decidido.${hecho.emergencia.opcion}`)]
+      : []),
+    // (En la crisis de un banco, lo que se ha decidido.)
+    ...(hecho.tipo === 'crisisBancaria' && hecho.emergencia?.cerrada
+      ? [
+          hecho.emergencia.prestamo
+            ? t('juego.respuesta.banco.salvado', {
+                pais: contexto.nombreDe(hecho.emergencia.prestamo),
+              })
+            : hecho.emergencia.opcion
+              ? t(`juego.respuesta.banco.decidido.${hecho.emergencia.opcion}`)
+              : t('juego.respuesta.banco.vencida'),
+          ...(hecho.emergencia.panico ? [t('juego.respuesta.banco.panico')] : []),
+        ]
+      : []),
     ...(conGravedad
       ? [
           t('juego.hechos.gravedad', {

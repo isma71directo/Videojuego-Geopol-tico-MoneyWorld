@@ -47,6 +47,7 @@ import cristales from './iconos/cristales.svg?raw';
 import gema from './iconos/gema.svg?raw';
 import lingote from './iconos/lingote.svg?raw';
 import banco from './iconos/banco.svg?raw';
+import bolsa from './iconos/bolsa.svg?raw';
 import ampliar from './iconos/ampliar.svg?raw';
 import reducir from './iconos/reducir.svg?raw';
 import tipoSube from './iconos/tipoSube.svg?raw';
@@ -173,6 +174,7 @@ const ICONOS = {
   uranio,
   lingote,
   banco,
+  bolsa,
   tipoSube,
   tipoBaja,
   ampliar,

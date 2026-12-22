@@ -34,6 +34,7 @@ import { abrirMenuContextual, menuAbierto, SEPARADOR, type OpcionMenu } from './
 import { cerrarVentanas } from './componentes/ventana';
 import {
   abrirElemento,
+  cerrarDespacho,
   crearCarril,
   prepararDespacho,
   refrescarElemento,
@@ -41,7 +42,7 @@ import {
 } from './despacho';
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
-import { lugarDe, ponerContexto, SONIDO_CLASE } from './hechos-vista';
+import { lugarDe, ponerContexto, SONIDO_CLASE, SONIDO_TIPO } from './hechos-vista';
 import {
   consejoMinistros,
   estadoServicio,
@@ -68,6 +69,8 @@ import {
   refrescarBancoCentral,
   vistaBancoCentral,
 } from './banco-central-vista';
+import { refrescarBancos, vistaBancos } from './bancos-vista';
+import { refrescarBolsa, vistaBolsa } from './bolsa-vista';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
@@ -100,6 +103,7 @@ import {
   vistaNoticias,
   type FranjaNoticias,
 } from './noticias';
+import { crearContagio } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
@@ -515,7 +519,11 @@ export function abrirPantallaMapa(
     if (velocidadMotor > 0) animacion = requestAnimationFrame(animar);
   };
   // Los sucesos de cada país se cuentan con su nombre y sus ciudades (Fase 23).
-  ponerContexto({ nombreDe, ciudades: () => mapa.listaCiudades });
+  ponerContexto({
+    nombreDe,
+    ciudades: () => mapa.listaCiudades,
+    capitalDe: (id) => conjunto?.paises[id]?.capital ?? undefined,
+  });
   if (motor && partida) {
     prepararRespuestas({
       partida,
@@ -531,6 +539,19 @@ export function abrirPantallaMapa(
             ? { tipo: 'ciudad', nombre: lugar.nombre, pais: lugar.pais }
             : { tipo: 'pais', id: hecho.pais },
         );
+      },
+      verContagio: (hecho) => {
+        const lugar = lugarDe(hecho);
+        if (!lugar || !hecho.contagia) return;
+        // Con el mapa a la vista: ni el despacho ni la ficha del país delante.
+        cerrarDespacho(true);
+        mapa.seleccionar(null);
+        contagio?.mostrar(hecho);
+        mapa.encuadrarEnlaces(
+          lugar,
+          hecho.contagia.map(({ pais }) => pais),
+        );
+        reproducir('contagio');
       },
     });
     motor.alRecibir = (mensaje) => {
@@ -559,6 +580,8 @@ export function abrirPantallaMapa(
           refrescarParlamento();
           refrescarBancoCentral();
           refrescarMoneda();
+          refrescarBancos();
+          refrescarBolsa();
           refrescarIndicadores();
           if (capa && esCampoVivo(capa.campo)) pintarCapa();
           refrescarResumenes();
@@ -581,6 +604,19 @@ export function abrirPantallaMapa(
         barraPartida?.actualizar(partida);
         refrescarBancoCentral();
         refrescarMoneda();
+        refrescarLateral();
+        return;
+      }
+      if (mensaje.tipo === 'banca') {
+        // Lo que acaba de decidir sobre sus bancos (Fase 28).
+        const propio = partida.paises[partida.jugador.paisId]!;
+        Object.assign(propio, mensaje.propio, { banca: mensaje.banca });
+        const { otro } = mensaje;
+        const suyo = otro && partida.paises[otro.pais];
+        if (suyo) Object.assign(suyo, { banca: otro.banca, bolsa: otro.bolsa });
+        barraPartida?.actualizar(partida);
+        refrescarBancos();
+        refrescarBolsa();
         refrescarLateral();
         return;
       }
@@ -609,7 +645,7 @@ export function abrirPantallaMapa(
           refrescarBancoCentral();
           refrescarMoneda();
           refrescarIndicadores();
-          marcas?.refrescar();
+          refrescarMarcas();
           refrescarLateral();
         };
         const votacion = mensaje.hechos.find(
@@ -743,6 +779,8 @@ export function abrirPantallaMapa(
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
   function sonidoDe({ alerta, hecho }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
+    const propio = hecho && SONIDO_TIPO[hecho.tipo];
+    if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);
     return clase && clase !== 'decision' ? SONIDO_CLASE[clase] : 'aviso';
   }
@@ -931,6 +969,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       // Para las previsiones (tarea f26-t1): el banco central que fija sus tipos.
       banco: partida.bancos?.[bancoDelPais(id, partida)],
       cambio: cambioPara(partida, id),
+      banca: partida.paises[id]?.banca,
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
@@ -956,6 +995,22 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       vistaMoneda({
         partida,
         decidir: (accion) => motor?.enviar({ tipo: 'moneda', accion }),
+      }),
+    );
+    // Economía › Bancos (tarea f28-t1).
+    ponerContenidoPestana('economia', 'bancos', () =>
+      vistaBancos({
+        partida,
+        decidir: (accion) => motor?.enviar({ tipo: 'banca', accion }),
+        atender: (hecho) => abrirRespuesta(partida.jugador.paisId, hecho),
+      }),
+    );
+    // Economía › Bolsa (tarea f28-t3).
+    ponerContenidoPestana('economia', 'bolsa', () =>
+      vistaBolsa({
+        partida,
+        decidir: (accion) => motor?.enviar({ tipo: 'banca', accion }),
+        atender: (hecho) => abrirRespuesta(partida.jugador.paisId, hecho),
       }),
     );
     // Gobierno › Presupuesto (tarea f17-t4): el del país del jugador, en vivo; con la Fase 19, el
@@ -1154,6 +1209,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // Las noticias (tarea f23-t4): la franja de abajo y las marcas en el mapa.
   const marcas = partida ? crearMarcas(mapa, partida, abrirNoticia) : null;
   if (marcas) lienzo.after(marcas.elemento);
+  // El contagio de una crisis (tarea f28-t4), entre el mapa y las marcas.
+  const contagio = partida ? crearContagio(mapa, partida) : null;
+  if (contagio) lienzo.after(contagio.elemento);
+  function refrescarMarcas(): void {
+    marcas?.refrescar();
+    if (contagio?.refrescar().length) reproducir('contagio');
+  }
   let franja: FranjaNoticias | null = null;
   function ponerNoticias(): void {
     if (!partida || !elemento.isConnected) return;
@@ -1164,7 +1226,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     });
     elemento.append(franja.elemento);
     document.body.classList.add('con-franja');
-    marcas?.refrescar();
+    refrescarMarcas();
   }
   if (partida) mapa.paisJugador = partida.jugador.paisId;
   // Ajustes se abre también en la partida (tarea f14-t2): lo que se cambia se nota al momento.
@@ -1186,6 +1248,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   }
   mapa.alDibujar = ({ fps, msUltimo, nivel }) => {
     marcas?.colocar();
+    contagio?.colocar();
     if (!medidor.hidden) medidor.textContent = `${fps} fps · ${msUltimo.toFixed(1)} ms · ${nivel}`;
   };
   const alternarMedidor = (evento: KeyboardEvent): void => {
@@ -1482,7 +1545,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       if (partida) mapa.irA({ tipo: 'pais', id: partida.jugador.paisId });
       // Con las ciudades ya cargadas se sabe dónde está la capital: la noche, en su sitio.
       moverNoche(fraccionActual());
-      marcas?.refrescar();
+      refrescarMarcas();
     })
     .catch(() => {
       estado.textContent = t('juego.mapa.error');
@@ -1607,6 +1670,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('economia', 'indicadores', null);
     ponerContenidoPestana('economia', 'banco', null);
     ponerContenidoPestana('economia', 'moneda', null);
+    ponerContenidoPestana('economia', 'bancos', null);
+    ponerContenidoPestana('economia', 'bolsa', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);
