@@ -194,6 +194,9 @@ export const MIGRACIONES: Record<number, (partida: Datos) => Datos> = {
     }
     return { ...partida, formato: 12 };
   },
+  // 12 → 13 (Fase 24): las tasas de cada ministerio. Se completan al cargar (completarPresupuesto):
+  // salen de lo que no era de ningún impuesto, y se recauda lo mismo.
+  12: (partida) => ({ ...partida, formato: 13 }),
 };
 
 /** Lleva una partida de cualquier formato anterior al actual. */

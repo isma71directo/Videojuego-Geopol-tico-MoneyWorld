@@ -105,15 +105,22 @@ describe('las leyes de la IA (tarea f23-t2)', () => {
         productividad: enMarcha.reduce((t, e) => t + e.productividad, 0),
       };
     };
-    const semillas = Array.from({ length: 40 }, (_, i) => i + 1);
-    const mal = semillas.map((s) => tras(15, s)).find((r) => r.resultado === 'mal')!;
+    /** La primera semilla (de 40) con la que sale así. */
+    const conResultado = (nota: number, resultado: string) => {
+      for (let semilla = 1; semilla <= 40; semilla++) {
+        const visto = tras(nota, semilla);
+        if (visto.resultado === resultado) return visto;
+      }
+      throw new Error(`Nunca sale ${resultado}`);
+    };
+    const mal = conResultado(15, 'mal');
     expect(mal.productividad).toBeLessThan(0);
     expect(mal.estado.presupuesto.servicios!.calidad.transportes).toBeLessThan(15);
     // En el historial queda una sola vez, con su resultado.
     expect(mal.estado.historial!.filter((h) => h.tipo === 'planInfraestructuras')).toMatchObject([
       { resultado: 'mal', aprobada: '2010-03-01' },
     ]);
-    const bien = semillas.map((s) => tras(85, s)).find((r) => r.resultado === 'bien')!;
+    const bien = conResultado(85, 'bien');
     expect(bien.productividad).toBeGreaterThan(0);
     expect(bien.estado.presupuesto.servicios!.calidad.transportes).toBeGreaterThan(85);
   });

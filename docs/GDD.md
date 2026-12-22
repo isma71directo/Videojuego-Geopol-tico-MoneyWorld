@@ -637,7 +637,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - la IA también sube impuestos para bajar un déficit alto, además de recortar.
 
 **Los impuestos en el motor (tarea f21-t1; parámetros en `src/sim/config/impuestos.json`):**
-- **17 impuestos:** IRPF, rentas del capital, patrimonio y sucesiones, sociedades (general y pymes), cotizaciones (empresa y trabajador), IVA (general, reducido y superreducido), carburantes, electricidad, tabaco, alcohol, bebidas azucaradas, lujo, tasa de carbono, residuos, aranceles, tasa turística y tasa financiera. La tasa sobre tecnologías llega con ellas.
+- **17 impuestos (79 desde la Fase 24):** IRPF, rentas del capital, patrimonio y sucesiones, sociedades (general y pymes), cotizaciones (empresa y trabajador), IVA (general, reducido y superreducido), carburantes, electricidad, tabaco, alcohol, bebidas azucaradas, lujo, tasa de carbono, residuos, aranceles, tasa turística y tasa financiera. La tasa sobre tecnologías llega con ellas.
 - **Los tipos de 2010:** los de sociedades, de la OCDE (146 países); el IVA y el tipo máximo del IRPF, a mano en unos 100 países; lo demás, según el nivel de renta. Con ellos, cada país recauda justo lo que recaudó en 2010.
 - **IRPF por tramos:** cada tramo empieza en unas veces el sueldo medio, así que se actualiza solo con los sueldos. El tipo medio sale de cómo se reparten los sueldos en el país.
 - **Curva de Laffer suave:** cada impuesto tiene un tipo medio con el que más recauda (más bajo en los países pobres); por encima se evade más y se trabaja y se compra menos, y recauda menos. En 2010, ningún país lo ha pasado.
@@ -654,6 +654,13 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - abajo, siempre a la vista, lo que cambia en total y «Aprobar los cambios»;
   - se abre también desde el Presupuesto del Ministerio de Economía y Hacienda.
 - **Partidas guardadas:** formato 10; las de la v0.21 reciben sus impuestos al cargar y recaudan lo mismo.
+
+**Los impuestos de cada ministerio (Fase 24; decisión del jugador del 22/12/2026: «muchísimos más impuestos», con tasas e impuestos especiales en cada ministerio, que se vean desde el propio ministerio y desde el Parlamento):**
+- **79 en total (tarea f24-t1),** cada uno de un ministerio y de una clase: impuesto, tasa, recargo, copago, canon o multa. Todos los ministerios tienen al menos dos. Ejemplos: copago sanitario y comida basura (Sanidad); tasas universitarias, comedor y recargo para la formación (Educación); multas de tráfico y pasaportes (Interior); tasas judiciales y multas a grandes empresas (Justicia); peajes, matriculación y billetes de avión (Transportes); bienes inmuebles, compraventa y viviendas vacías (Vivienda); canon del petróleo y beneficios extra de las energéticas (Energía); agua y plásticos (Medio Ambiente).
+- **En 2010** cada país ya cobra los suyos (unos 40 en los ricos), y recauda lo mismo que recaudó. El canon del petróleo solo lo tiene quien tiene petróleo.
+- **Cada uno sabe quién lo paga** (trabajadores, familias, conductores, jubilados, empresas, bancos, extranjeros…). Nada es gratis: lo que pagan de más los hogares sale de su consumo; lo que pagan las empresas, de su inversión.
+- **Algunos cambian el servicio de su ministerio:** un copago más caro deja a gente sin ir al médico (Sanidad baja); los del tabaco y el alcohol evitan enfermos; unas multas serias bajan los accidentes. Se cuenta lo que cambia desde 2010, hasta 20 puntos por ministerio.
+- **Partidas guardadas:** formato 13; las anteriores reciben las tasas al cargar y recaudan lo mismo.
 
 ### 6.4 Ministerios
 
@@ -1504,7 +1511,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 #### Fase 25 — v0.26.0 · Impuestos: efectos y simulador
 **Objetivo:** ver qué pasa al cambiar los impuestos.
 **Tareas**
-1. Efectos en consumo, inversión, inflación, desigualdad (Gini) y deslocalización.
+1. Efectos en la inflación, la desigualdad (Gini) y la deslocalización (el consumo y la inversión ya los notan desde la Fase 24).
 2. Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»).
 3. **Audiovisual:** curva de Laffer animada y simulador visual de la recaudación.
 

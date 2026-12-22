@@ -15,6 +15,7 @@ import { institucionesDe2010 } from './instituciones';
 import type { EconomiaPais } from './economia';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
+import { efectoEnServicio } from './impuestos';
 import { MINISTERIOS, salarioMedio, type Ministerio, type PresupuestoPais } from './presupuesto';
 
 export interface ServiciosPais {
@@ -42,7 +43,8 @@ export function nivelServicio(calidad: number): NivelServicio {
 }
 
 type EconomiaParaServicios = Pick<EconomiaPais, 'nivelPrecios' | 'pib' | 'paro'>;
-type PresupuestoParaServicios = Pick<PresupuestoPais, 'ministerios' | 'empleados' | 'activos'>;
+type PresupuestoParaServicios = Pick<PresupuestoPais, 'ministerios' | 'empleados' | 'activos'> &
+  Partial<Pick<PresupuestoPais, 'impuestos'>>;
 
 /** Lo que se gasta de verdad en un ministerio por trabajador, sin los precios. */
 function esfuerzoDe(
@@ -105,7 +107,9 @@ export function calidadObjetivo(
   ministerio: Ministerio,
 ): number {
   const antes = servicios.esfuerzo[ministerio];
-  if (antes <= 0) return servicios.base[ministerio];
+  // Lo que cambian sus tasas y copagos (tarea f24-t1).
+  const tasas = presupuesto.impuestos ? efectoEnServicio(presupuesto.impuestos, ministerio) : 0;
+  if (antes <= 0) return acotar(servicios.base[ministerio] + tasas);
   const exigencia = Math.pow(
     Math.max(1, rentaDe(presupuesto, economia) / servicios.renta),
     config.exigencia,
@@ -114,7 +118,7 @@ export function calidadObjetivo(
   const base = servicios.base[ministerio];
   const parte = Math.pow(ahora / antes, config.respuesta);
   // Con menos, se queda en una parte de lo que era; con más, se acerca a 100 (cada vez cuesta más).
-  return acotar(parte < 1 ? base * parte : 100 - (100 - base) / parte);
+  return acotar((parte < 1 ? base * parte : 100 - (100 - base) / parte) + tasas);
 }
 
 /** Un mes: cada servicio se acerca a la calidad que da su gasto. */

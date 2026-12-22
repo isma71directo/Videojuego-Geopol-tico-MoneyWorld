@@ -20,6 +20,8 @@ import {
   economiaSumergida,
   IMPUESTOS,
   MAXIMO_TRAMOS,
+  picoDe,
+  sePuedeCrear,
   tipoEfectivoDe,
   tipoMedio,
   tiposDeLosImpuestos,
@@ -69,6 +71,68 @@ export const ICONO_IMPUESTO: Record<Impuesto, NombreIcono> = {
   aranceles: 'aduana',
   turistica: 'maleta',
   financiera: 'billete',
+  sucesiones: 'ahorro',
+  solidaridad: 'igualdad',
+  recargoRegional: 'regiones',
+  recargoDefensa: 'ejercito',
+  fichajes: 'trofeo',
+  banca: 'hacienda',
+  seguros: 'confianza',
+  farmaceuticas: 'sanidad',
+  grandesSuperficies: 'comercio',
+  mineria: 'carbon',
+  digitales: 'telecomunicaciones',
+  espectro: 'telecomunicaciones',
+  innovacion: 'investigacion',
+  patentes: 'ciencia',
+  multasEmpresas: 'ley',
+  seguridadPrivada: 'interior',
+  formacion: 'educacion',
+  horasExtra: 'calendario',
+  temporales: 'trabajo',
+  brecha: 'igualdad',
+  comidaBasura: 'consumo',
+  juego: 'billete',
+  loteria: 'estrella',
+  espectaculos: 'cultura',
+  copiaPrivada: 'cultura',
+  telefonia: 'telecomunicaciones',
+  gasNatural: 'gas',
+  energeticas: 'energia',
+  hidrocarburos: 'petroleo',
+  bienesInmuebles: 'vivienda',
+  transmisiones: 'vivienda',
+  viviendasVacias: 'ciudad',
+  plusvaliaSuelo: 'construccion',
+  alquilerTuristico: 'maleta',
+  matriculacion: 'transportes',
+  circulacion: 'transportes',
+  peajes: 'infraestructuras',
+  aereo: 'avion',
+  portuarias: 'exportar',
+  multasTrafico: 'interior',
+  cochesContaminantes: 'emisiones',
+  plasticos: 'residuos',
+  agua: 'ola',
+  pesticidas: 'plaga',
+  ganaderia: 'agricultura',
+  tierras: 'agricultura',
+  pesca: 'ola',
+  exportaciones: 'exportar',
+  exportacionArmas: 'equipamiento',
+  remesas: 'billete',
+  visados: 'mundo',
+  consulares: 'diplomacia',
+  copagoSanitario: 'sanidad',
+  dependencia: 'pensiones',
+  tasasUniversitarias: 'educacion',
+  comedores: 'educacion',
+  tasasJudiciales: 'justicia',
+  actosJuridicos: 'informe',
+  documentos: 'personal',
+  museos: 'cultura',
+  tasasMunicipales: 'ciudad',
+  radiotelevision: 'sonido',
 };
 
 /** Con qué tipo se propone cada impuesto que se crea. */
@@ -389,7 +453,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         const parametros: ParametrosImpuestos =
           valor === null ? impuestos : conImpuesto(impuestos, k, valor);
         const medio = valor === null ? 0 : tipoMedio(k, parametros, impuestos.desigualdad);
-        const cerca = medio / impuestos.picos[k];
+        const cerca = medio / picoDe(impuestos, k);
         consejo.hidden = cerca < CERCA_DEL_PICO;
         consejo.dataset.pasado = String(cerca >= 1);
         consejo.textContent = t(
@@ -475,7 +539,9 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         cambio.tipo === 'crearImpuesto' ? [cambio.impuesto] : [],
       ),
     );
-    const faltan = IMPUESTOS.filter((k) => !tiene(k) && !enCamino.has(k));
+    const faltan = IMPUESTOS.filter(
+      (k) => !tiene(k) && !enCamino.has(k) && sePuedeCrear(impuestos, k),
+    );
     const crear = el(
       'ul',
       { class: 'impuestos__nuevos' },

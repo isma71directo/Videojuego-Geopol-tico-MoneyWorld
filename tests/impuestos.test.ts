@@ -19,7 +19,9 @@ import {
   impuestosDeLaIa,
   multiplicarTipos,
   parametrosDe2010,
+  picoDe,
   quitarImpuesto,
+  rendimientoDe,
   rinde,
   tipoEfectivoDe,
   tipoMedio,
@@ -65,10 +67,10 @@ describe('los impuestos de 2010 (tarea f21-t1)', () => {
       }
       for (const k of IMPUESTOS) {
         const { impuestos } = presupuesto;
-        expect(Number.isFinite(impuestos.rendimiento[k]), `${id} ${k}`).toBe(true);
+        expect(Number.isFinite(rendimientoDe(impuestos, k)), `${id} ${k}`).toBe(true);
         // Nadie empieza por encima de su pico: subir un poco siempre recauda más.
         expect(tipoMedio(k, impuestos, impuestos.desigualdad), `${id} ${k}`).toBeLessThan(
-          impuestos.picos[k],
+          picoDe(impuestos, k),
         );
       }
     }
@@ -168,7 +170,7 @@ describe('cambiar, crear y quitar impuestos (tarea f21-t2)', () => {
   it('un impuesto nuevo no recauda hasta que acaba su plazo, y al principio recauda menos', () => {
     const espana = delJugador('ESP');
     const { impuestos } = espana.presupuesto;
-    expect(impuestos.activos.azucaradas).toBe(false);
+    expect(impuestos.activos.azucaradas).toBeFalsy();
     expect(tipoEfectivoDe('azucaradas', impuestos)).toBe(0);
     crearImpuesto(impuestos, 'azucaradas', 20);
     const alEstrenarse = tipoEfectivoDe('azucaradas', impuestos);

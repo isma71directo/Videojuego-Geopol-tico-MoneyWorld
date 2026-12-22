@@ -1,6 +1,9 @@
 /**
- * Los impuestos (Fase 21; GDD 6.3). Cada uno tiene sus parámetros (tramos, tipos) y recauda según su
- * tipo medio con una curva de Laffer suave: subirlo recauda más hasta un punto y luego menos.
+ * Los impuestos (Fases 21 y 24; GDD 6.3), con las tasas, los copagos y las multas de cada
+ * ministerio. Cada uno tiene sus parámetros (tramos, tipos) y recauda según su tipo medio con una
+ * curva de Laffer suave: subirlo recauda más hasta un punto y luego menos. Lo que pagan de más los
+ * hogares sale de su consumo; lo que pagan las empresas, de su inversión; y algunas tasas cambian
+ * el servicio de su ministerio.
  *
  * Los ingresos del presupuesto siguen en siete categorías (renta, sociedades, consumo…): el tipo
  * efectivo de cada una sale de los impuestos que tiene dentro, así que la economía, la deuda y las
@@ -10,33 +13,23 @@
  */
 import config from './config/impuestos.json';
 import type { NivelRenta } from './economia';
-import type { Ingreso } from './presupuesto';
+import type { Ingreso, Ministerio } from './presupuesto';
 import type { Postura } from './decisiones-ia';
 
-export const IMPUESTOS = [
-  'irpf',
-  'capital',
-  'patrimonio',
-  'sociedades',
-  'cotizaciones',
-  'iva',
-  'carburantes',
-  'electricidad',
-  'tabaco',
-  'alcohol',
-  'azucaradas',
-  'lujo',
-  'carbono',
-  'residuos',
-  'aranceles',
-  'turistica',
-  'financiera',
-] as const;
-export type Impuesto = (typeof IMPUESTOS)[number];
+/** Todos, en el orden en que se enseñan. Se añade uno en el JSON (y sus textos y su icono). */
+export type Impuesto = keyof typeof config.impuestos;
+export const IMPUESTOS = Object.keys(config.impuestos) as Impuesto[];
 /** Los que tienen parámetros propios; los demás, un solo tipo. */
 export type ImpuestoSimple = Exclude<Impuesto, 'irpf' | 'sociedades' | 'cotizaciones' | 'iva'>;
 
+export type ClaseImpuesto = 'impuesto' | 'tasa' | 'recargo' | 'copago' | 'canon' | 'multa';
+/** Los grupos que pagan (tarea f24-t1). */
+export type GrupoPagador = keyof typeof config.grupos;
+
 export interface DefinicionImpuesto {
+  /** De qué ministerio es: en su pestaña se ve y se cambia. */
+  ministerio: Ministerio;
+  clase: ClaseImpuesto;
   categoria: Ingreso;
   grupo: string;
   /** Tipo medio con el que más recauda (%), en un país rico. */
@@ -44,10 +37,20 @@ export interface DefinicionImpuesto {
   maximo: number;
   /** Desde cuándo vale un cambio: el mes siguiente o el 1 de enero. */
   cuando: 'mes' | 'enero';
+  /** Lo que recaudaría en % del PIB por punto (0: solo lo tiene quien ya lo tenía). */
   nuevo: number;
   unidad: string;
+  /** Quién lo paga. */
+  afecta: GrupoPagador[];
+  /** Puntos de calidad del servicio de su ministerio, al ir de 0 a su pico. */
+  servicio?: number;
+  en2010?: { tipos: number[]; parte: number; paises?: string[] };
 }
-export const DEFINICIONES = config.impuestos as Record<Impuesto, DefinicionImpuesto>;
+export const DEFINICIONES = config.impuestos as unknown as Record<Impuesto, DefinicionImpuesto>;
+export const GRUPOS = config.grupos as Record<
+  GrupoPagador,
+  { voto: number; hogares: number; empresas: number }
+>;
 export const MAXIMO_TRAMOS = config.maximoTramos;
 
 /** Un tramo del IRPF: desde cuántas veces el sueldo medio, y a qué tipo (%). */
@@ -63,16 +66,20 @@ export interface ParametrosImpuestos {
   sociedades: { general: number; pymes: number };
   iva: { general: number; reducido: number; superreducido: number };
   cotizaciones: { empresa: number; trabajador: number };
-  simples: Record<ImpuestoSimple, number>;
+  /** (Los que no están, a 0.) */
+  simples: Partial<Record<ImpuestoSimple, number>>;
 }
 
 export interface ImpuestosPais extends ParametrosImpuestos {
   /** Los que existen (los demás se pueden crear). */
-  activos: Record<Impuesto, boolean>;
-  /** Lo que recauda cada uno por cada punto, sobre la base de su categoría. */
-  rendimiento: Record<Impuesto, number>;
-  /** El tipo medio con el que más recauda cada uno en este país (%). */
-  picos: Record<Impuesto, number>;
+  activos: Partial<Record<Impuesto, boolean>>;
+  /** Lo que recauda cada uno de los de 2010 por cada punto (de los demás, `rendimientoDe`). */
+  rendimiento: Partial<Record<Impuesto, number>>;
+  /** El tipo medio con el que más recauda, si no es el de su nivel de renta (`picoDe`). */
+  picos: Partial<Record<Impuesto, number>>;
+  /** El nivel de renta y lo que pesa cada base en el PIB, para los que se creen. */
+  nivel: NivelRenta;
+  pesos: Record<Ingreso, number>;
   /** Lo que recauda cada categoría aparte de estos impuestos (tipo efectivo; no se decide). */
   resto: Record<Ingreso, number>;
   /** Cómo de desiguales son los sueldos (para el tipo medio del IRPF). */
@@ -81,7 +88,27 @@ export interface ImpuestosPais extends ParametrosImpuestos {
   estreno: Partial<Record<Impuesto, number>>;
   /** Lo que se perdía de media en 2010 (para la economía sumergida). */
   perdida2010: number;
+  /** Lo que sus tasas quitaban o daban al servicio de cada ministerio en 2010 (tarea f24-t1). */
+  servicios2010: Partial<Record<Ministerio, number>>;
 }
+
+/** El tipo medio con el que más recauda un impuesto en un país (%). */
+export const picoDe = (i: Pick<ImpuestosPais, 'picos' | 'nivel'>, k: Impuesto): number =>
+  i.picos[k] ?? DEFINICIONES[k].pico * config.picoPorNivel[i.nivel];
+
+/** Lo que recauda un impuesto por cada punto, sobre la base de su categoría. */
+export const rendimientoDe = (
+  i: Pick<ImpuestosPais, 'rendimiento' | 'pesos'>,
+  k: Impuesto,
+): number =>
+  i.rendimiento[k] ??
+  DEFINICIONES[k].nuevo / 100 / Math.max(0.05, i.pesos[DEFINICIONES[k].categoria]);
+
+/** ¿Se puede crear en un país que no lo tiene? (No, si no hay de qué: petróleo.) */
+export const sePuedeCrear = (
+  i: Pick<ImpuestosPais, 'rendimiento' | 'pesos'>,
+  k: Impuesto,
+): boolean => rendimientoDe(i, k) > 0;
 
 /** Los parámetros de un impuesto: los tramos, sus tipos o su único tipo. */
 export type ValorImpuesto =
@@ -92,7 +119,11 @@ export type ValorImpuesto =
   | number;
 
 /** Sueldos (en veces el medio) de grupos iguales de trabajadores, de menos a más. */
-function sueldosPorGrupo(desigualdad: number): number[] {
+const sueldosVistos = new Map<number, readonly number[]>();
+function sueldosPorGrupo(desigualdad: number): readonly number[] {
+  // (Hay una desigualdad por nivel de renta: se calcula una vez.)
+  const vistos = sueldosVistos.get(desigualdad);
+  if (vistos) return vistos;
   // Los centros de 20 grupos de una lognormal de media 1 (con la inversa de la normal de Acklam,
   // simplificada: basta con esta precisión).
   const grupos = 20;
@@ -109,7 +140,9 @@ function sueldosPorGrupo(desigualdad: number): number[] {
     Math.exp(desigualdad * inversa((i + 0.5) / grupos)),
   );
   const media = sueldos.reduce((a, b) => a + b, 0) / grupos;
-  return sueldos.map((s) => s / media);
+  const relativos = sueldos.map((s) => s / media);
+  sueldosVistos.set(desigualdad, relativos);
+  return relativos;
 }
 
 /** Lo que paga de IRPF un sueldo (los dos, en veces el medio). */
@@ -148,7 +181,7 @@ export function tipoMedio(
     case 'cotizaciones':
       return p.cotizaciones.empresa + p.cotizaciones.trabajador;
     default:
-      return p.simples[impuesto];
+      return p.simples[impuesto] ?? 0;
   }
 }
 
@@ -170,14 +203,85 @@ export function tipoEfectivoDe(
   const restante = (i.estreno[impuesto] ?? 0) / config.mesesEstreno;
   return (
     (1 - (1 - config.parteEstreno) * restante) *
-    i.rendimiento[impuesto] *
-    rinde(tipoMedio(impuesto, parametros, i.desigualdad), i.picos[impuesto])
+    rendimientoDe(i, impuesto) *
+    rinde(tipoMedio(impuesto, parametros, i.desigualdad), picoDe(i, impuesto))
   );
 }
 
 /** Los impuestos de cada categoría de ingresos. */
+const porCategoria = new Map<Ingreso, Impuesto[]>();
+for (const k of IMPUESTOS) {
+  const { categoria } = DEFINICIONES[k];
+  porCategoria.set(categoria, [...(porCategoria.get(categoria) ?? []), k]);
+}
 export const deLaCategoria = (categoria: Ingreso): readonly Impuesto[] =>
-  IMPUESTOS.filter((k) => DEFINICIONES[k].categoria === categoria);
+  porCategoria.get(categoria) ?? [];
+
+/** Los que son de un ministerio (tarea f24-t1). */
+export const delMinisterio = (ministerio: Ministerio): readonly Impuesto[] =>
+  IMPUESTOS.filter((k) => DEFINICIONES[k].ministerio === ministerio);
+
+const pagan = {} as Record<Impuesto, { hogares: number; empresas: number }>;
+for (const k of IMPUESTOS) {
+  const { afecta } = DEFINICIONES[k];
+  const media = (campo: 'hogares' | 'empresas'): number =>
+    afecta.reduce((t, g) => t + GRUPOS[g][campo], 0) / afecta.length;
+  pagan[k] = { hogares: media('hogares'), empresas: media('empresas') };
+}
+/** Qué parte de un impuesto sale de los hogares y cuál de las empresas. */
+export const quienPaga = (k: Impuesto): { hogares: number; empresas: number } => pagan[k];
+
+/** Lo que pagan los hogares y las empresas en cada categoría (tipo efectivo sobre su base). */
+export type Cargas = Record<'hogares' | 'empresas', Partial<Record<Ingreso, number>>>;
+export const PROPENSION_INVERSION = config.propensionInversion;
+
+/** Lo que cargan ahora los impuestos de `categorias` a los hogares y a las empresas. */
+export function cargasDe(i: ImpuestosPais, categorias: readonly Ingreso[]): Cargas {
+  const cargas: Cargas = { hogares: {}, empresas: {} };
+  for (const categoria of categorias) {
+    let hogares = 0;
+    let empresas = 0;
+    for (const k of deLaCategoria(categoria)) {
+      const tipo = tipoEfectivoDe(k, i);
+      if (tipo === 0) continue;
+      const paga = quienPaga(k);
+      hogares += tipo * paga.hogares;
+      empresas += tipo * paga.empresas;
+    }
+    cargas.hogares[categoria] = hogares;
+    cargas.empresas[categoria] = empresas;
+  }
+  return cargas;
+}
+
+/** Los puntos que un impuesto da o quita al servicio de su ministerio, con un tipo. */
+export const servicioDe = (
+  k: Impuesto,
+  i: ImpuestosPais,
+  parametros: ParametrosImpuestos = i,
+): number =>
+  i.activos[k] && DEFINICIONES[k].servicio
+    ? DEFINICIONES[k].servicio * Math.min(1.5, tipoMedio(k, parametros) / picoDe(i, k))
+    : 0;
+
+const conServicio = new Map<Ministerio, Impuesto[]>();
+for (const k of IMPUESTOS) {
+  const { ministerio, servicio } = DEFINICIONES[k];
+  if (servicio) conServicio.set(ministerio, [...(conServicio.get(ministerio) ?? []), k]);
+}
+const sumaServicio = (i: ImpuestosPais, ministerio: Ministerio): number =>
+  (conServicio.get(ministerio) ?? []).reduce((t, k) => t + servicioDe(k, i), 0);
+
+/**
+ * Lo que las tasas de un ministerio cambian su servicio frente a 2010 (tarea f24-t1): un copago más
+ * caro deja a gente sin ir al médico; un impuesto al tabaco evita enfermos.
+ */
+export function efectoEnServicio(i: ImpuestosPais, ministerio: Ministerio): number {
+  const cambio = sumaServicio(i, ministerio) - (i.servicios2010?.[ministerio] ?? 0);
+  return Math.min(config.maximoServicio, Math.max(-config.maximoServicio, cambio));
+}
+const serviciosDeAhora = (i: ImpuestosPais): Partial<Record<Ministerio, number>> =>
+  Object.fromEntries([...conServicio.keys()].map((m) => [m, sumaServicio(i, m)]));
 
 /** El tipo efectivo de cada categoría de ingresos, con los impuestos de ahora. */
 export function tiposDeLosImpuestos(i: ImpuestosPais): Record<Ingreso, number> {
@@ -188,6 +292,17 @@ export function tiposDeLosImpuestos(i: ImpuestosPais): Record<Ingreso, number> {
     ]),
   ) as Record<Ingreso, number>;
 }
+
+/** El orden de los tipos de «en2010». */
+const NIVELES: readonly NivelRenta[] = ['alto', 'medio-alto', 'medio-bajo', 'bajo'];
+
+/** Qué parte de lo que recaudaba su categoría en 2010 era de un impuesto. */
+const parteDe2010 = (k: Impuesto): number =>
+  (config.repartos as Record<string, Record<string, number>>)[DEFINICIONES[k].categoria]?.[k] ??
+  DEFINICIONES[k].en2010?.parte ??
+  0;
+/** Las categorías en las que queda una parte que no es de ningún impuesto. */
+const CON_RESTO: readonly Ingreso[] = ['otrosImpuestos', 'otrosIngresos'];
 
 /** Los parámetros de 2010 de un país: los suyos o los de su nivel de renta. */
 export function parametrosDe2010(id: string, nivel: NivelRenta): ParametrosImpuestos {
@@ -210,6 +325,16 @@ export function parametrosDe2010(id: string, nivel: NivelRenta): ParametrosImpue
   const [empresa, trabajador] = base.cotizaciones as [number, number];
   const tiene = (k: keyof typeof config.con): number =>
     config.con[k].includes(id) ? config.extra2010[k] : 0;
+  // Las tasas de cada ministerio (tarea f24-t1). Quien no cobra ni IRPF ni IVA, solo tasas.
+  const conImpuestos = maximo > 0 || iva[0]! > 0;
+  const suyas: Partial<Record<ImpuestoSimple, number>> = {};
+  for (const k of IMPUESTOS) {
+    const { en2010, clase } = DEFINICIONES[k];
+    if (!en2010 || (en2010.paises && !en2010.paises.includes(id))) continue;
+    if (clase === 'impuesto' && !conImpuestos) continue;
+    const tipo = en2010.tipos[NIVELES.indexOf(nivel)]!;
+    if (tipo > 0) suyas[k as ImpuestoSimple] = tipo;
+  }
   return {
     irpf: maximo > 0 ? irpf : [],
     sociedades: { general, pymes: redondo(general * config.descuentoPymes) },
@@ -233,6 +358,7 @@ export function parametrosDe2010(id: string, nivel: NivelRenta): ParametrosImpue
       aranceles: base.aranceles,
       turistica: tiene('turistica'),
       financiera: 0,
+      ...suyas,
     },
   };
 }
@@ -250,51 +376,77 @@ export function impuestosIniciales(
 ): ImpuestosPais {
   const parametros = parametrosDe2010(id, nivel);
   const desigualdad = config.desigualdad[nivel];
-  const medios = Object.fromEntries(
-    IMPUESTOS.map((k) => [k, tipoMedio(k, parametros, desigualdad)]),
-  ) as Record<Impuesto, number>;
-  const picos = Object.fromEntries(
-    IMPUESTOS.map((k) => [
-      k,
-      Math.max(DEFINICIONES[k].pico * config.picoPorNivel[nivel], medios[k] / config.margenPico),
-    ]),
-  ) as Record<Impuesto, number>;
-  const activos = {} as Record<Impuesto, boolean>;
-  const rendimiento = {} as Record<Impuesto, number>;
-  const resto = Object.fromEntries(Object.keys(tipos).map((c) => [c, 0])) as Record<
-    Ingreso,
-    number
-  >;
-  for (const categoria of Object.keys(tipos) as Ingreso[]) {
-    const reparto = ((config.repartos as Record<string, Record<string, number>>)[categoria] ??
-      {}) as Partial<Record<Impuesto, number>>;
-    const suyos = deLaCategoria(categoria);
-    const existentes = suyos.filter(
-      (k) => (reparto[k] ?? 0) > 0 && medios[k] > 0 && tipos[categoria] > 0,
-    );
-    const total = existentes.reduce((t, k) => t + reparto[k]!, 0);
-    // En «otros impuestos» queda una parte fija; en las demás, todo es de sus impuestos.
-    const escala = categoria === 'otrosImpuestos' ? 1 : total > 0 ? 1 / total : 0;
-    for (const k of suyos) {
-      activos[k] = existentes.includes(k);
-      rendimiento[k] = activos[k]
-        ? (tipos[categoria] * reparto[k]! * escala) / rinde(medios[k], picos[k])
-        : DEFINICIONES[k].nuevo / 100 / Math.max(0.05, pesoDelPib[categoria]);
-    }
-    resto[categoria] = Math.max(0, tipos[categoria] * (1 - total * escala));
-  }
   const impuestos: ImpuestosPais = {
     ...parametros,
-    activos,
-    rendimiento,
-    picos,
-    resto,
+    activos: {},
+    rendimiento: {},
+    picos: {},
+    nivel,
+    pesos: { ...pesoDelPib },
+    resto: Object.fromEntries(Object.keys(tipos).map((c) => [c, 0])) as Record<Ingreso, number>,
     desigualdad,
     estreno: {},
     perdida2010: 0,
+    servicios2010: {},
   };
+  for (const categoria of Object.keys(tipos) as Ingreso[]) {
+    const existentes = deLaCategoria(categoria).filter(
+      (k) =>
+        parteDe2010(k) > 0 && tipoMedio(k, parametros, desigualdad) > 0 && tipos[categoria] > 0,
+    );
+    const total = existentes.reduce((t, k) => t + parteDe2010(k), 0);
+    // En las de «CON_RESTO» queda una parte fija; en las demás, todo es de sus impuestos.
+    const escala = CON_RESTO.includes(categoria)
+      ? Math.min(1, 0.98 / Math.max(total, 0.01))
+      : total > 0
+        ? 1 / total
+        : 0;
+    for (const k of existentes)
+      estrenar2010(impuestos, k, tipos[categoria] * parteDe2010(k) * escala);
+    impuestos.resto[categoria] = Math.max(0, tipos[categoria] * (1 - total * escala));
+  }
+  impuestos.servicios2010 = serviciosDeAhora(impuestos);
   impuestos.perdida2010 = perdidaMedia(impuestos);
   return impuestos;
+}
+
+/** Un impuesto que ya existía en 2010: su pico y lo que rinde, para que recaude `efectivo`. */
+function estrenar2010(i: ImpuestosPais, k: Impuesto, efectivo: number): void {
+  const medio = tipoMedio(k, i, i.desigualdad);
+  const minimo = medio / config.margenPico;
+  if (minimo > picoDe(i, k)) i.picos[k] = minimo;
+  i.activos[k] = true;
+  i.rendimiento[k] = efectivo / rinde(medio, picoDe(i, k));
+}
+
+/**
+ * Los de una partida anterior a la v0.25 (tarea f24-t1): las tasas que ya se cobraban salen de lo
+ * que no era de ningún impuesto, así que cada categoría recauda lo mismo que antes.
+ */
+export function ampliarImpuestos(
+  i: ImpuestosPais,
+  id: string,
+  nivel: NivelRenta,
+  pesoDelPib: Record<Ingreso, number>,
+): void {
+  i.nivel = nivel;
+  i.pesos = { ...pesoDelPib };
+  const { simples } = parametrosDe2010(id, nivel);
+  const ahora = tiposDeLosImpuestos(i);
+  for (const categoria of CON_RESTO) {
+    const nuevos = deLaCategoria(categoria).filter(
+      (k) => DEFINICIONES[k].en2010 && !(k in i.activos) && (simples[k as ImpuestoSimple] ?? 0) > 0,
+    );
+    const total = nuevos.reduce((t, k) => t + parteDe2010(k), 0) * ahora[categoria];
+    if (total <= 0 || i.resto[categoria] <= 0) continue;
+    const escala = Math.min(1, (0.98 * i.resto[categoria]) / total);
+    for (const k of nuevos) {
+      i.simples[k as ImpuestoSimple] = simples[k as ImpuestoSimple]!;
+      estrenar2010(i, k, ahora[categoria] * parteDe2010(k) * escala);
+    }
+    i.resto[categoria] -= total * escala;
+  }
+  i.servicios2010 = serviciosDeAhora(i);
 }
 
 /**
@@ -304,7 +456,7 @@ export function impuestosIniciales(
 export function multiplicarTipos(i: ImpuestosPais, factor: number, tope = Infinity): void {
   const por = (n: number, maximo: number): number => Math.min(maximo, Math.max(0, n * factor));
   const cabe = (k: Impuesto): boolean =>
-    factor <= 1 || tipoMedio(k, i, i.desigualdad) < tope * i.picos[k];
+    factor <= 1 || tipoMedio(k, i, i.desigualdad) < tope * picoDe(i, k);
   if (cabe('irpf')) {
     for (const tramo of i.irpf) tramo.tipo = por(tramo.tipo, DEFINICIONES.irpf.maximo);
   }
@@ -314,7 +466,7 @@ export function multiplicarTipos(i: ImpuestosPais, factor: number, tope = Infini
     for (const k of Object.keys(tipos)) tipos[k] = por(tipos[k]!, DEFINICIONES[grupo].maximo);
   }
   for (const k of Object.keys(i.simples) as ImpuestoSimple[]) {
-    if (cabe(k)) i.simples[k] = por(i.simples[k], DEFINICIONES[k].maximo);
+    if (cabe(k)) i.simples[k] = por(i.simples[k]!, DEFINICIONES[k].maximo);
   }
 }
 
@@ -328,7 +480,7 @@ export function valorDelImpuesto(i: ParametrosImpuestos, k: Impuesto): ValorImpu
   if (k === 'irpf' || k === 'sociedades' || k === 'iva' || k === 'cotizaciones') {
     return structuredClone(i[k]);
   }
-  return i.simples[k];
+  return i.simples[k] ?? 0;
 }
 
 /** Los parámetros con un impuesto cambiado, dentro de sus límites (sin tocar los de antes). */
@@ -401,7 +553,7 @@ function perdidaMedia(i: ImpuestosPais): number {
   const cuentan = (['irpf', 'iva', 'cotizaciones'] as const).filter((k) => i.activos[k]);
   if (cuentan.length === 0) return 0;
   return (
-    cuentan.reduce((t, k) => t + perdida(tipoMedio(k, i, i.desigualdad), i.picos[k]), 0) /
+    cuentan.reduce((t, k) => t + perdida(tipoMedio(k, i, i.desigualdad), picoDe(i, k)), 0) /
     cuentan.length
   );
 }

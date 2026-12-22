@@ -34,9 +34,12 @@ import {
  *  - 7: v0.19.0: el mercado de la deuda de cada país (Fase 18).
  *  - 8: v0.20.x: el presupuesto en dinero y fijo hasta que se decida (Fase 19).
  *  - 9: v0.21.x: la deuda por emisiones y el Tesoro (Fase 20).
- *  - 10: v0.22.0 en adelante: los impuestos de cada país (Fase 21).
+ *  - 10: v0.22.0: los impuestos de cada país (Fase 21).
+ *  - 11: v0.23.0: la calidad de los servicios de cada ministerio (Fase 22).
+ *  - 12: v0.24.0: sucesos y decisiones, sin gestión fija (Fase 23).
+ *  - 13: v0.25.0 en adelante: las tasas de cada ministerio (Fase 24).
  */
-export const FORMATO_PARTIDA = 12;
+export const FORMATO_PARTIDA = 13;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */

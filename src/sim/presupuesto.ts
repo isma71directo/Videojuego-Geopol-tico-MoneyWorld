@@ -29,8 +29,12 @@ import type { FuenteAyuda, Propuesta } from './acreedores';
 import type { MercadoDeuda } from './deuda';
 import {
   avanzarEstrenos,
+  ampliarImpuestos,
+  cargasDe,
   impuestosIniciales,
+  PROPENSION_INVERSION,
   tiposDeLosImpuestos,
+  type Cargas,
   type Impuesto,
   type ImpuestosPais,
   type ValorImpuesto,
@@ -213,6 +217,8 @@ export interface ReferenciaPresupuesto {
   inversion: number;
   /** Programas, pensiones y prestaciones por desempleo (con el paro de referencia). */
   transferencias: number;
+  /** Lo que cargaban a los hogares y a las empresas los demás impuestos (tarea f24-t1). */
+  cargas?: Cargas;
   /** Paro de referencia (tanto por uno). */
   paro: number;
   /** Tipo efectivo de cada ingreso y lo que recaudaba. */
@@ -500,6 +506,7 @@ export function presupuestoInicial(
     serie: { ingresos: [], gastos: [], deuda: [] },
   };
   presupuesto.referencia = referenciaDe(presupuesto, economia, pib);
+  presupuesto.referencia.cargas = cargasDe(presupuesto.impuestos, OTRAS_CARGAS);
   anotarMes(presupuesto, pib);
   return presupuesto;
 }
@@ -625,13 +632,31 @@ export function llevarALaEconomia(presupuesto: PresupuestoPais, economia: Econom
       total + (ref.tipos[i] > 0 ? ref.ingresos[i] * (presupuesto.tipos[i] / ref.tipos[i] - 1) : 0),
     0,
   );
+  // Y los que no van en esas categorías (tarea f24-t1): los hogares gastan menos; las empresas,
+  // invierten menos.
+  const deMas = { hogares: 0, empresas: 0 };
+  if (ref.cargas && presupuesto.impuestos) {
+    const bases = basesDeIngresos(economia);
+    const ahora = cargasDe(presupuesto.impuestos, OTRAS_CARGAS);
+    for (const quien of ['hogares', 'empresas'] as const) {
+      for (const i of OTRAS_CARGAS) {
+        deMas[quien] += delPotencial(
+          ((ahora[quien][i] ?? 0) - (ref.cargas[quien][i] ?? 0)) * bases[i],
+        );
+      }
+    }
+  }
+  demanda.inversion = Math.max(0, demanda.inversion - PROPENSION_INVERSION * deMas.empresas);
   const masTransferencias =
     delPotencial(transferencias(presupuesto, ref.paro)) - ref.transferencias;
   demanda.consumo = Math.max(
     0,
-    ref.demanda.consumo + h.propensionConsumo * (masTransferencias - impuestos),
+    ref.demanda.consumo + h.propensionConsumo * (masTransferencias - impuestos - deMas.hogares),
   );
 }
+
+/** Las categorías cuyos impuestos se miran uno a uno para saber quién los paga. */
+const OTRAS_CARGAS = INGRESOS.filter((i) => !(h.impuestosHogares as Ingreso[]).includes(i));
 
 /** Lo que se redondea cada dato de las series (en % del PIB). */
 const redondear = (valor: number): number => Math.round(valor * 1e3) / 1e3;
@@ -892,12 +917,27 @@ export function completarPresupuesto(
       completarEmpleo(estado.presupuesto, estado.economia, pais);
     } else if (estado.presupuesto && !estado.presupuesto.vencimientos) {
       completarTesoro(estado.presupuesto);
-    } else if (!estado.presupuesto || estado.presupuesto.impuestos) {
+    } else if (
+      !estado.presupuesto ||
+      (estado.presupuesto.impuestos && estado.presupuesto.referencia.cargas)
+    ) {
       continue;
     }
     // Los impuestos (partidas de la v0.21 o anteriores).
     if (estado.presupuesto && !estado.presupuesto.impuestos) {
       completarImpuestos(id, estado.presupuesto, estado.economia, nivelDe(pais?.nivelRenta));
+    } else if (estado.presupuesto && !estado.presupuesto.referencia.cargas) {
+      // Y las tasas de cada ministerio (partidas anteriores a la v0.25).
+      const { bases, pib } = basesDe(estado.presupuesto, estado.economia);
+      ampliarImpuestos(
+        estado.presupuesto.impuestos,
+        id,
+        nivelDe(pais?.nivelRenta),
+        pesosDelPib(bases, pib),
+      );
+    }
+    if (estado.presupuesto && !estado.presupuesto.referencia.cargas) {
+      estado.presupuesto.referencia.cargas = cargasDe(estado.presupuesto.impuestos, OTRAS_CARGAS);
     }
     // Lo nuevo del Tesoro, con los tipos que pide hoy el mercado (si ya lo tiene).
     if (estado.presupuesto && estado.mercado) {
@@ -968,6 +1008,18 @@ const pesosDelPib = (bases: Record<Ingreso, number>, pib: number): Record<Ingres
     number
   >;
 
+/** Las bases de los ingresos de una partida guardada (sin economía, todo sobre lo que ingresa). */
+function basesDe(
+  presupuesto: PresupuestoPais,
+  economia: EconomiaPais | null | undefined,
+): { bases: Record<Ingreso, number>; pib: number } {
+  const pib = economia ? pibNominal(economia) : totalIngresos(presupuesto);
+  const bases = economia
+    ? basesDeIngresos(economia)
+    : (Object.fromEntries(INGRESOS.map((i) => [i, pib])) as Record<Ingreso, number>);
+  return { bases, pib };
+}
+
 /** Lo que la tarea f21-t1 añadió: los impuestos, con lo que recauda hoy cada categoría. */
 function completarImpuestos(
   id: string,
@@ -975,10 +1027,7 @@ function completarImpuestos(
   economia: EconomiaPais | null | undefined,
   nivel: NivelRenta,
 ): void {
-  const pib = economia ? pibNominal(economia) : totalIngresos(presupuesto);
-  const bases = economia
-    ? basesDeIngresos(economia)
-    : (Object.fromEntries(INGRESOS.map((i) => [i, pib])) as Record<Ingreso, number>);
+  const { bases, pib } = basesDe(presupuesto, economia);
   presupuesto.impuestos = impuestosIniciales(id, nivel, presupuesto.tipos, pesosDelPib(bases, pib));
 }
 
@@ -997,9 +1046,9 @@ export function faltaPresupuesto(partida: Pick<PartidaJuego, 'paises'>): boolean
     (estado) =>
       estado.presupuesto === undefined ||
       (estado.presupuesto !== null &&
-        (!estado.presupuesto.referencia ||
+        (!estado.presupuesto.referencia?.cargas ||
+          !estado.presupuesto.impuestos ||
           !estado.presupuesto.empleados ||
-          !estado.presupuesto.vencimientos ||
-          !estado.presupuesto.impuestos)),
+          !estado.presupuesto.vencimientos)),
   );
 }
