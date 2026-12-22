@@ -1,13 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.27.0",
-  "actualizado": "2026-12-22T09:15:44Z",
-  "faseActiva": "fase-27",
+  "versionActual": "0.28.0",
+  "actualizado": "2026-12-22T09:17:11Z",
+  "faseActiva": "fase-28",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "v0.27.0 fusionada. Fase 27 (moneda y divisas) concretada con el jugador: régimen, valor y reservas; controles de capital; crisis de divisas con decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares.",
-    "siguientePaso": "Cerrar la v0.28.0 y abrir su solicitud de cambio.",
-    "pendienteDelJugador": ["Probar la v0.27.0"]
+    "resumen": "Fase 27 terminada (v0.28.0): monedas, regímenes, reservas, controles de capital, crisis de divisas y salida del euro pactada o inmediata, con monedas dibujadas, gráficos y sonidos.",
+    "siguientePaso": "Preparar con el jugador el plan de la Fase 28 (bancos, bolsa y crisis).",
+    "pendienteDelJugador": [
+      "Probar la v0.27.0",
+      "Revisar y fusionar la solicitud de cambio de la v0.28.0, y probarla en el PC"
+    ]
   },
   "etapas": [
     {
@@ -1546,7 +1549,7 @@
       "dependeDe": ["fase-26"],
       "hechoCuando": "Cada país tiene su régimen de moneda y se puede cambiar",
       "pruebaJugador": "Devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses; con España, salir del euro y seguir los precios, la prima de riesgo y el paro",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f27-t1",
@@ -1574,7 +1577,7 @@
           "titulo": "Audiovisual: símbolos de las monedas, gráfico del tipo de cambio y sonidos",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/0fd82916c0bc3c3409e2604214312b775b8c4eca"
         }
       ]
     },
@@ -5153,6 +5156,17 @@
         "Pantalla de Economía con seis gráficos mes a mes desde 2010, que se amplían y se comparan con los de otro país",
         "El mapa enseña los datos de la partida en crecimiento, paro, inflación y deuda, y estrena la capa de tipos de interés",
         "Medidor animado de los tipos, gráficos que avanzan cada mes y sonidos propios cuando suben o bajan"
+      ]
+    },
+    {
+      "version": "0.28.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Cada país tiene su moneda, con su tipo de cambio, su régimen y sus reservas, que influyen en el comercio, los precios y la deuda",
+        "Economía › Moneda: devaluar o revaluar, dejarla flotar o atarla al dólar o al euro, comprar y vender reservas y limitar la salida de dinero, hasta el corralito",
+        "Crisis de divisas cuando se acaban las reservas: hay un plazo para subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o defender el cambio",
+        "Salir del euro o de otra moneda compartida, con un acuerdo votado en el Parlamento o de un día para otro",
+        "Monedas dibujadas con su símbolo, gráficos del tipo de cambio y de las reservas y sonidos propios"
       ]
     }
   ]

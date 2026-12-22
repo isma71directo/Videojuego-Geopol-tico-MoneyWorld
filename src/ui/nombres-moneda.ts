@@ -82,13 +82,13 @@ export function cambioEscrito(banco: string, porDolar: number): string {
 
 /**
  * Lo que ha ganado (o perdido) una moneda frente al dólar en los últimos `meses` meses (tanto por
- * uno), o desde el principio si no se dice; null, si aún no hay tantos.
+ * uno), o desde enero de 2010 si no se dice; null, si aún no hay tantos.
  */
 export function cambioDeValor(monedas: Monedas, banco: string, meses?: number): number | null {
   // (El dólar, frente al euro: lo que pierde uno lo gana el otro.)
   const cual = banco === 'USA' ? 'EUR' : banco;
-  const { serie } = monedas[cual]!;
-  const antes = meses === undefined ? serie[0] : serie[serie.length - 1 - meses];
+  const { serie, cambio2010 } = monedas[cual]!;
+  const antes = meses === undefined ? cambio2010 : serie[serie.length - 1 - meses];
   if (!antes) return null;
   const sube = antes / cambioPorDolar(monedas, cual) - 1;
   return banco === 'USA' ? 1 / (1 + sube) - 1 : sube;

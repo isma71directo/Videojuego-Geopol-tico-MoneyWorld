@@ -541,7 +541,7 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
   let moviendo = false;
   let pendiente = false;
 
-  const pintar = (): void => {
+  const pintar = (otroPeriodo = false): void => {
     // (Con el mando en la mano no se rehace nada: se pone al día al soltarlo.)
     if (moviendo) {
       pendiente = true;
@@ -559,9 +559,10 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
     const sin = banco === pais ? preverDecision(partida, pais, null, MESES_AVISO) : [];
     const simbolo = simboloDibujado(codigoDelBanco(banco));
     if (dibujo.dataset.simbolo !== simbolo) dibujo = monedaDibujada(simbolo);
-    // (Solo se dibuja el último tramo de los gráficos cuando llega un mes nuevo.)
+    // (Los gráficos se dibujan enteros al abrir; con un mes nuevo, solo el último tramo; y si no
+    // hay nada nuevo que dibujar, se quedan quietos.)
     const { meses } = estado.economia;
-    const motivo = antes?.meses === meses - 1 ? 'mes' : 'eleccion';
+    const motivo = !antes || otroPeriodo ? 'eleccion' : antes.meses === meses ? null : 'mes';
     const aviso = avisoReservas(sin);
     elemento.replaceChildren(
       cabecera(partida, banco, moneda, estado.economia.exterior?.real ?? 0, dibujo),
@@ -569,7 +570,7 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
       banco === pais
         ? panelDecisiones(partida, moneda, borrador, mover, sin, decidir)
         : panelSalida(partida, pais, salida, decidir),
-      graficosMoneda(partida, banco, motivo, () => pintar()),
+      graficosMoneda(partida, banco, motivo, () => pintar(true)),
       nota(t('juego.moneda.efectos')),
     );
     // La moneda gira al estrenarla o cuando su valor cambia de golpe.

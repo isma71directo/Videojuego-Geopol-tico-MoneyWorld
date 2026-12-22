@@ -195,13 +195,16 @@ describe('la pestaña Moneda', () => {
     expect(elemento.querySelectorAll('.grafico__referencia')).toHaveLength(1);
     expect(abrir('GBR').elemento.querySelector('.grafico__referencia')).toBeNull();
     const partida = structuredClone(original);
-    partida.monedas!.EGY!.serie = [5, 5, 10];
-    partida.monedas!.EUR!.serie = [0.8, 0.8, 0.4];
+    Object.assign(partida.monedas!.EGY!, { cambio2010: 5, serie: [5, 5, 10] });
+    Object.assign(partida.monedas!.EUR!, { cambio2010: 0.8, serie: [0.8, 0.8, 0.4] });
     expect(valorMesAMes(partida, 'EGY', 7)).toEqual([
       [5, 100],
       [6, 100],
       [7, 50],
     ]);
+    // (Una partida de otra versión empieza su serie más tarde, pero cuenta desde 2010.)
+    partida.monedas!.EGY!.serie = [10];
+    expect(valorMesAMes(partida, 'EGY', 7)).toEqual([[7, 50]]);
     // El dólar, frente al euro: vale la mitad de euros.
     expect(valorMesAMes(partida, 'USA', 2).at(-1)).toEqual([2, 50]);
   });
