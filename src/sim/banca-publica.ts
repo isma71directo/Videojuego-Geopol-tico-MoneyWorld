@@ -11,6 +11,7 @@ import { conDatos, servicioDe } from './acontecimientos';
 import type { Azar } from './azar';
 import type { Banca, Banco } from './banca';
 import config from './config/banca-publica.json';
+import { creditoAcordado } from './credito-dirigido';
 import { anotarDecision } from './decisiones-ia';
 import type { EconomiaPais } from './economia';
 import { sumarMeses } from './efectos';
@@ -34,9 +35,9 @@ const enCasa = (b: Pick<Banco, 'creditos' | 'hipotecas'>): number => b.creditos 
 const privado = (banca: Pick<Banca, 'bancos'>): number =>
   banca.bancos.reduce((t, b) => t + enCasa(b), 0);
 
-/** Todo lo prestado en el país: por sus bancos y por la banca pública (dólares de 2010). */
-export const creditoDelPais = (banca: Pick<Banca, 'bancos' | 'publica'>): number =>
-  privado(banca) + (banca.publica?.creditos ?? 0);
+/** Todo lo prestado en el país: por sus bancos, con los acuerdos, y por la banca pública (dólares de 2010). */
+export const creditoDelPais = (banca: Pick<Banca, 'bancos' | 'publica' | 'acuerdos'>): number =>
+  privado(banca) + (banca.publica?.creditos ?? 0) + creditoAcordado(banca);
 
 /** La parte del crédito del país que quiere dar la banca pública (tanto por uno). */
 export function parteDecidida(banca: Banca, economia: Pick<EconomiaPais, 'pib'>): number {

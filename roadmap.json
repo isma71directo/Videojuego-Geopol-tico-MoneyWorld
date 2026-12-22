@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.29.0",
-  "actualizado": "2026-12-22T12:32:13Z",
+  "actualizado": "2026-12-22T12:40:34Z",
   "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "El jugador ha fusionado la v0.29.0 y ha respondido al plan: bancos que también ayudan (v0.29.1) y Consejo de Ministros según el sistema de cada país (Fase 29). Las decisiones están en el GDD (6.1 y 6.4).",
-    "siguientePaso": "Ajuste f28-a1 (acuerdos de crédito); después f28-a2 y f28-a3, cerrar la v0.29.1 con su PR y empezar la Fase 29.",
+    "resumen": "Hecho el ajuste f28-a1 (acuerdos de crédito para un sector) de la v0.29.1. Las decisiones del jugador sobre los bancos y el Consejo de Ministros están en el GDD (6.1 y 6.4).",
+    "siguientePaso": "Ajuste f28-a2 (socio de los bancos) y f28-a3 (centro financiero); después, cerrar la v0.29.1 con su PR y empezar la Fase 29.",
     "pendienteDelJugador": ["Nada por ahora"]
   },
   "etapas": [
@@ -1624,7 +1624,7 @@
           "titulo": "Acuerdos de crédito: préstamos baratos de los bancos para un sector, con intereses y avales que paga el Estado",
           "version": "0.29.1",
           "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
@@ -1633,8 +1633,8 @@
           "titulo": "Socio de los bancos: comprar una parte de un banco sano, cobrar sus beneficios y decidir si presta más o guarda más capital",
           "version": "0.29.1",
           "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

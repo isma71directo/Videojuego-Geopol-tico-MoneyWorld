@@ -77,6 +77,7 @@ export function titularDe(hecho: Acontecimiento): string {
     lugar: lugarDe(hecho)?.nombre ?? pais,
     entidad: entidadDe(hecho),
     destino: destinoDe(hecho),
+    sector: sectorDe(hecho),
     cae: caeDe(hecho),
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
@@ -88,6 +89,10 @@ export function titularDe(hecho: Acontecimiento): string {
 const destinoDe = ({ para }: Acontecimiento): string => (para ? contexto.nombreDe(para.pais) : '');
 const entidadDe = ({ pais, entidad }: Acontecimiento): string =>
   entidad === undefined ? contexto.nombreDe(pais) : nombreDelBanco(pais, entidad);
+
+/** El sector de un acuerdo de crédito. */
+const sectorDe = ({ sector }: Acontecimiento): string =>
+  sector ? t(`juego.bancos.acuerdos.elSector.${sector}`) : '';
 
 /** Lo que ha caído la bolsa en un desplome. */
 const caeDe = ({ bolsa }: Acontecimiento): string =>
@@ -158,6 +163,7 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   accionesCompradas: ['dineroInvertido', 'neutro'],
   accionesVendidas: ['dineroCobrado', 'neutro'],
   bancoVendido: ['dineroCobrado', 'neutro'],
+  acuerdoCredito: ['prestanAlAnio', 'neutro'],
 };
 
 /** En lo que se vende, los «daños» son lo que se ha perdido. */
@@ -190,6 +196,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
     const [id, tono] = DINERO[hecho.tipo] ?? ['dineroCreado', 'neutro'];
     poner(id, dolares(hecho.dinero), tono);
   }
+  if (hecho.empleos) poner('empleos', enteros(hecho.empleos), hecho.empleos > 0 ? 'bien' : 'mal');
   if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
     const { de, tipo } = hecho.banco;
     poner('tipo', `${textoTipo(de)} → ${textoTipo(tipo)}`, 'neutro');
@@ -283,6 +290,8 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   bancaPublica: 'banco',
   bancaPublicaMenos: 'banco',
   bancoVendido: 'banco',
+  acuerdoCredito: 'banco',
+  acuerdoTerminado: 'banco',
   accionesCompradas: 'bolsa',
   accionesVendidas: 'bolsa',
   desplomeBolsa: 'bolsa',
@@ -325,6 +334,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       ...datosDeLaRegulacion(hecho),
       entidad: entidadDe(hecho),
       destino: destinoDe(hecho),
+      sector: sectorDe(hecho),
       cae: caeDe(hecho),
     }),
     // (Tras un desplome, la medida que se ha tomado.)

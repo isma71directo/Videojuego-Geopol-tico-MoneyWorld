@@ -17,6 +17,7 @@
  */
 import { creditoDelPais, mesDeLaPublica, type BancaPublica } from './banca-publica';
 import config from './config/banca.json';
+import { mesDeLosAcuerdos, type AcuerdoCredito } from './credito-dirigido';
 import {
   crecimientoInteranual,
   crecimientoPotencial,
@@ -88,6 +89,8 @@ export interface Banca {
   desde: { capital?: string; hipotecas?: string; publica?: string };
   /** El banco del Estado que presta cuando los demás no lo hacen (tarea f28-t3). */
   publica?: BancaPublica;
+  /** Los préstamos acordados con los bancos para un sector (ajuste f28-a1). */
+  acuerdos?: AcuerdoCredito[];
   /** Desde cuándo garantiza el Estado todos los ahorros (tarea f28-t2). */
   garantia?: string;
   /** Desde cuándo se puede volver a sacar dinero de cada país. */
@@ -529,12 +532,14 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
   mesDeLaVivienda(banca, economia, media('creditos'));
   const reparten = sumar(bancos, (b) => mesDelBanco(b, banca, economia, impagos, demanda));
   const publica = mesDeLaPublica(banca, economia, oferta, impagos.creditos);
+  const acuerdos = mesDeLosAcuerdos(banca, economia, total, impagos.creditos);
   banca.serieCredito.push(redondear(creditoDelPais(banca)));
   // Lo que nota la economía, con un poco de retraso.
   const ef = config.efecto;
   const nota = (economia.credito ??= { oferta: 0, vivienda: 0 });
   const [minimo, maximo] = ef.limites as [number, number];
-  nota.oferta += ef.retraso * (entre(oferta + publica.oferta, minimo, maximo) - nota.oferta);
+  nota.oferta +=
+    ef.retraso * (entre(oferta + publica.oferta + acuerdos.oferta, minimo, maximo) - nota.oferta);
   nota.vivienda += ef.retraso * (banca.vivienda.ritmo - justo - nota.vivienda);
-  return reparten + publica.estado;
+  return reparten + publica.estado + acuerdos.estado;
 }

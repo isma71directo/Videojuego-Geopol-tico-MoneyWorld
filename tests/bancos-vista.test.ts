@@ -42,6 +42,10 @@ function abrir(preparar?: (partida: Partida) => void) {
   return { partida, elemento, decidir, mover, atender, pulsar };
 }
 
+/** El botón de aprobar las normas (el primer panel con mandos). */
+const aprobarNormas = (elemento: HTMLElement): HTMLButtonElement | null =>
+  elemento.querySelector('.bancos__regulacion')!.querySelector('.boton--principal');
+
 beforeEach(() => {
   document.body.replaceChildren();
   ponerContexto({
@@ -80,7 +84,7 @@ describe('Economía › Bancos', () => {
 
   it('al mover un mando se ve lo que cambiaría, y no se aplica hasta aprobarlo', () => {
     const { elemento, partida, decidir, mover } = abrir();
-    const boton = (): HTMLButtonElement | null => elemento.querySelector('.boton--principal');
+    const boton = (): HTMLButtonElement | null => aprobarNormas(elemento);
     expect(boton()).toBeNull();
     mover('hipotecas', 70);
     const fila = elemento.querySelector('[data-medida="credito"]')!;
@@ -100,9 +104,9 @@ describe('Economía › Bancos', () => {
   it('si el mando vuelve a su sitio, no hay nada que aprobar', () => {
     const { elemento, mover } = abrir();
     mover('capital', 8);
-    expect(elemento.querySelector('.boton--principal')).not.toBeNull();
+    expect(aprobarNormas(elemento)).not.toBeNull();
     mover('capital', original.paises.ESP!.banca!.regulacion.capital);
-    expect(elemento.querySelector('.boton--principal')).toBeNull();
+    expect(aprobarNormas(elemento)).toBeNull();
   });
 
   it('un banco en crisis lleva a su ventana; el que es del Estado, lo dice', () => {
@@ -165,5 +169,36 @@ describe('Economía › Bancos', () => {
       delete p.paises.ESP!.banca;
     });
     expect(elemento.querySelector('.economia__vacio')).not.toBeNull();
+  });
+
+  it('un acuerdo de crédito: se elige el sector, se ve lo que cambia y, al firmarlo, lo que hace', () => {
+    const { elemento, decidir, mover, pulsar, partida } = abrir();
+    elemento.querySelector<HTMLButtonElement>('[data-sector="agricultura"]')!.click();
+    expect(
+      elemento.querySelector('[data-sector="agricultura"]')!.getAttribute('aria-pressed'),
+    ).toBe('true');
+    const panel = () => elemento.querySelector('[data-medida="sector"]')!;
+    const antes = panel().textContent;
+    mover('acuerdo-dinero', 20);
+    mover('acuerdo-aval', 80);
+    expect(panel().textContent).not.toBe(antes);
+    expect(panel().querySelector('[data-tono="bien"]')).not.toBeNull();
+    expect(
+      elemento.querySelector('[data-medida="costeAcuerdos"] [data-tono="mal"]'),
+    ).not.toBeNull();
+    pulsar('Firmar el acuerdo');
+    expect(decidir.mock.lastCall![0]).toMatchObject({
+      tipo: 'acordar',
+      sector: 'agricultura',
+      aval: 0.8,
+    });
+    const vigor = elemento.querySelector('[data-acuerdo="agricultura"]')!;
+    expect(vigor.textContent).toContain('quedan 24 meses');
+    expect(elemento.textContent).toContain('Este sector ya tiene un acuerdo en vigor');
+    expect(titularDe(partida.paises.ESP!.historial!.at(-1)!)).toBe(
+      'España acuerda préstamos baratos para la agricultura y la pesca',
+    );
+    pulsar('Terminar el acuerdo');
+    expect(partida.paises.ESP!.banca!.acuerdos![0]!.meses).toBe(0);
   });
 });

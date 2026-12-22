@@ -12,6 +12,7 @@ import { mesDeLasBolsas } from './bolsa';
 import config from './config/banca.json';
 import { contagiarSucesos } from './contagio';
 import { abrirBanco, empezarCrisisBancarias } from './crisis-bancaria';
+import { acordarComoIa, anotarFinal } from './credito-dirigido';
 import { golpearSector } from './economia';
 import { sumarMeses } from './efectos';
 import { cobrarDividendos, invertirComoIa } from './inversion';
@@ -54,8 +55,10 @@ export const sistemaBanca: Sistema = (pasos, partida, azar) => {
       const { banca, economia } = estado;
       if (!banca || !economia) continue;
       if (pais !== partida.jugador.paisId) regularComoIa(partida, pais, azar);
+      const acuerdos = banca.acuerdos?.filter((a) => a.meses > 0) ?? [];
       // (Lo que ganan o pierden los bancos públicos es del Estado.)
       estado.tesoreria += mesDeLaBanca(banca, economia) * economia.nivelPrecios;
+      for (const a of acuerdos) if (a.meses === 0) anotarFinal(partida, pais, paso.fecha, a);
       cobrarPrestamos(partida, pais, paso.fecha);
       if (banca.garantia && estado.mercado && conDatos(estado)) {
         estado.mercado.recargo = Math.max(estado.mercado.recargo, primaDeLaGarantia(estado));
@@ -69,6 +72,7 @@ export const sistemaBanca: Sistema = (pasos, partida, azar) => {
       if (pais === partida.jugador.paisId) continue;
       protegerComoIa(partida, pais, azar);
       publicaComoIa(partida, pais, azar);
+      acordarComoIa(partida, pais, azar);
       invertirComoIa(partida, pais, azar);
     }
     mesDeLasBolsas(partida, paso.fecha, azar);

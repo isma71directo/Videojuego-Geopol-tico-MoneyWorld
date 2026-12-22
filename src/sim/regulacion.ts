@@ -12,6 +12,7 @@ import { bancoDelPais } from './banco-central';
 import { burbujaDe, estadoDe, riesgoDeEstallido, type Regulacion } from './banca';
 import { ponerMeta } from './banca-publica';
 import config from './config/banca.json';
+import { ponerAcuerdo, type PropuestaAcuerdo } from './credito-dirigido';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, durezaDe, paroCiclico } from './economia';
 import { sumarMeses } from './efectos';
@@ -85,6 +86,12 @@ export function regular(partida: Partida, pais: string, accion: AccionRegular): 
   return true;
 }
 
+/** Lo que se puede probar: otras normas, otra parte de banca pública o un acuerdo de crédito. */
+export type PropuestaBancos = Partial<Regulacion> & {
+  publica?: number;
+  acuerdo?: PropuestaAcuerdo;
+};
+
 /** Los meses que se prevén de un cambio de la regulación. */
 export const MESES_REGULACION = 24;
 
@@ -92,7 +99,7 @@ export const MESES_REGULACION = 24;
 export function preverRegulacion(
   partida: Partida,
   pais: string,
-  propuesta: (Partial<Regulacion> & { publica?: number }) | null,
+  propuesta: PropuestaBancos | null,
   meses = MESES_REGULACION,
 ): MesPrevisto[] {
   const estado = partida.paises[pais];
@@ -100,8 +107,9 @@ export function preverRegulacion(
   const { presupuesto, mercado, tesoreria, popularidad } = estado;
   const economia = structuredClone(estado.economia);
   const banca = structuredClone(estado.banca);
-  const { publica, ...normas } = propuesta ?? {};
+  const { publica, acuerdo, ...normas } = propuesta ?? {};
   if (publica !== undefined) ponerMeta(banca, economia, publica);
+  if (acuerdo) ponerAcuerdo(banca, economia, acuerdo, servicioDe(estado, 'economia'));
   for (const [que, valor] of Object.entries(normas) as [ClaveRegulacion, number][]) {
     const nuevo = ajustar(que, valor);
     cambiarConfianza(economia, costeDeRegular(que, nuevo - banca.regulacion[que]).confianza);

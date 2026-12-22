@@ -10,6 +10,12 @@ import type { Azar } from './azar';
 import { decidirPublica } from './banca-publica';
 import { cortarCredito, prestadoEnCasa, sumar } from './banca';
 import config from './config/crisis-bancaria.json';
+import {
+  acordar,
+  terminarAcuerdo,
+  type PropuestaAcuerdo,
+  type SectorCredito,
+} from './credito-dirigido';
 import { dineroEn, quitarDe } from './contagio';
 import { agujeroDe, bancaEnApuros, cerrarConPrestamo } from './crisis-bancaria';
 import { anotarDecision } from './decisiones-ia';
@@ -39,6 +45,9 @@ export type AccionBanca =
   | { tipo: 'prestar'; pais: string; dinero: number }
   /** Qué parte del crédito del país da la banca pública (tanto por uno; 0, la cierra). */
   | { tipo: 'publica'; parte: number }
+  /** Acordar préstamos baratos para un sector, o dejar de pedirlos. */
+  | ({ tipo: 'acordar' } & PropuestaAcuerdo)
+  | { tipo: 'terminarAcuerdo'; sector: SectorCredito }
   /** Vender en la bolsa un banco nacionalizado. */
   | { tipo: 'venderBanco'; banco: number }
   /** Comprar (positivo) o vender (negativo) acciones de un país, en dólares. */
@@ -103,6 +112,10 @@ export function decidirBanca(partida: Partida, pais: string, accion: AccionBanca
       return prestar(partida, pais, accion.pais, accion.dinero);
     case 'publica':
       return decidirPublica(partida, pais, accion.parte);
+    case 'acordar':
+      return acordar(partida, pais, accion);
+    case 'terminarAcuerdo':
+      return terminarAcuerdo(partida, pais, accion.sector);
     case 'venderBanco':
       return venderBanco(partida, pais, accion.banco);
     case 'invertir':

@@ -31,6 +31,7 @@ import {
   preverRegulacion,
   type ClaveRegulacion,
 } from '../sim/regulacion';
+import { borradorAcuerdo, panelAcuerdos } from './bancos-acuerdos';
 import { panelExterior, panelGarantia, type PreparadoFuera } from './bancos-exterior';
 import { graficosBancos } from './bancos-graficos';
 import { comparacion } from './bancos-prevision';
@@ -357,6 +358,7 @@ export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTML
   const elemento = el('section', { class: 'banco bancos', 'aria-label': t('juego.bancos.titulo') });
   const borrador: Partial<Regulacion> = {};
   const publica: { parte?: number } = {};
+  const acuerdo = borradorAcuerdo();
   let enVenta: number | null = null;
   let preparado: PreparadoFuera | null = null;
   let dibujados: number | null = null;
@@ -400,6 +402,7 @@ export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTML
         ),
       ),
       panelRegulacion(partida, banca, borrador, mover, decidir),
+      panelAcuerdos(partida, banca, acuerdo, mover, () => pintar(), decidir),
       panelPublica(partida, banca, publica, mover, decidir),
       panelExterior(
         partida,

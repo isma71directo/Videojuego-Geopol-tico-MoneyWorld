@@ -900,6 +900,41 @@ export function golpearSector(
   economia.pibPotencial *= factor;
 }
 
+/**
+ * Un sector recibe dinero para maquinaria (dólares de 2010; negativo, la pierde) y contrata a parados:
+ * `empleo` es la parte que se cubre de los puestos que le corresponden (ajuste f28-a1). Devuelve los
+ * empleos que se crean.
+ */
+export function invertirEnSector(
+  economia: EconomiaPais,
+  sector: Sector,
+  dinero: number,
+  empleo: number,
+): number {
+  const { sectores } = economia;
+  const suyo = sectores[sector];
+  if (!(suyo.capital > 0) || !(suyo.trabajo > 0) || dinero === 0) return 0;
+  const potencial = (): number => SECTORES.reduce((t, s) => t + produccion(sectores[s]), 0);
+  const antes = potencial();
+  const parte = recortar(dinero / suyo.capital, [-0.2, 0.2]);
+  const ocupados = SECTORES.reduce((t, s) => t + sectores[s].trabajo, 0);
+  const activos = ocupados / (1 - economia.paroEstructural);
+  // (Nadie contrata a más parados de los que hay.)
+  const quedan = Math.max(0, economia.paroEstructural - p.minimo) * activos;
+  const puestos = Math.min(parte * empleo * suyo.trabajo, quedan);
+  economia.paroEstructural -= puestos / activos;
+  economia.paro = recortar(economia.paro - puestos / activos, [
+    Math.min(p.minimo, economia.paro),
+    p.maximo,
+  ]);
+  suyo.capital *= 1 + parte;
+  suyo.trabajo += puestos;
+  const factor = antes > 0 ? potencial() / antes : 1;
+  economia.pib *= factor;
+  economia.pibPotencial *= factor;
+  return puestos;
+}
+
 /** Suma puntos a la confianza de los consumidores y de las empresas, dentro de sus límites. */
 export function cambiarConfianza(economia: EconomiaPais, puntos: number): void {
   const limites = [confianza.minimo, confianza.maximo] as const;

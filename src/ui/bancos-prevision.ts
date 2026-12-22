@@ -1,6 +1,7 @@
 /** Lo que cambiaría en dos años con una decisión sobre los bancos, frente a no tomarla (Fase 28). */
 import { dolares, porcentaje, puntosConSigno } from '../compartido/formato';
 import { t } from '../i18n';
+import type { SectorCredito } from '../sim/credito-dirigido';
 import type { MesPrevisto } from '../sim/prevision';
 import { MESES_REGULACION } from '../sim/regulacion';
 import { el } from './dom';
@@ -17,6 +18,13 @@ export const FILAS_NORMAS: readonly Fila[] = [
 export const FILAS_PUBLICA: readonly Fila[] = [
   ...FILAS_NORMAS.slice(0, 3),
   ['costePublica', (m) => m.bancaPublica, 'gasto', false],
+];
+
+/** Con un acuerdo de crédito: lo que produce el sector, y lo que cuesta. */
+export const filasDelAcuerdo = (sector: SectorCredito): readonly Fila[] => [
+  ['sector', (m) => m.sectores[sector], 'dinero', true],
+  ...FILAS_NORMAS.slice(1, 3),
+  ['costeAcuerdos', (m) => m.acuerdos, 'gasto', false],
 ];
 
 const unDecimal = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });

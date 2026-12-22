@@ -115,6 +115,10 @@
   align-items: start;
 }
 
+.bancos__regulacion > * {
+  min-inline-size: 0;
+}
+
 /* Un banco en crisis lleva a su ventana. */
 .bancos .bancos__decidir {
   display: block;
@@ -276,4 +280,67 @@
   .bancos__regulacion {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   }
+}
+
+/* Acuerdos de crédito (ajuste f28-a1). */
+.bancos__sectores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 6px;
+  margin-block: 8px 12px;
+}
+
+.bancos__sector {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-block-size: 38px;
+  padding: 4px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+}
+
+.bancos__sector .icono,
+.bancos__acuerdo .icono {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--texto-suave);
+}
+
+.bancos__sector:hover {
+  background: rgb(255 255 255 / 6%);
+}
+
+.bancos__sector[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, transparent);
+}
+
+.bancos__acuerdo {
+  margin-block-start: 12px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--borde);
+}
+
+.bancos__acuerdo h4 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.bancos__acuerdo h4 > span {
+  margin-inline-start: auto;
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 400;
 }

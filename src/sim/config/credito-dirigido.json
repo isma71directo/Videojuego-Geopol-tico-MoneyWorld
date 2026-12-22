@@ -1,0 +1,53 @@
+{
+  "$comentario": "Los acuerdos de crédito (ajuste f28-a1; decisión del jugador, 22/12/2026, GDD 6.1): el Gobierno acuerda con los bancos préstamos baratos para un sector. Paga una parte de los intereses y avala una parte de lo prestado. Un sector con más dinero compra maquinaria y contrata, pero con mucho aval los bancos miran menos a quién prestan, y lo que no se devuelve lo paga el Estado.",
+  "$comentarioLimites": "Lo más que se puede acordar al año (tanto por uno de la economía), en cuántos pasos se elige, los meses que dura, cuántos acuerdos pueden estar prestando a la vez y el aval más alto.",
+  "maximo": 0.02,
+  "pasos": 20,
+  "meses": 24,
+  "aLaVez": 2,
+  "avalMaximo": 0.9,
+  "pasoAval": 0.1,
+  "minimo": 1000000,
+  "$comentarioPrestan": "Qué parte de lo que se les pide prestan los bancos: sin aval, «sinAval»; con él, más. Los bancos sin capital suficiente no participan.",
+  "sinAval": 0.3,
+  "porAval": 0.9,
+  "$comentarioAcierto": "Qué parte se dedica a algo nuevo y que funciona (lo demás se habría hecho igual o no sirve): depende de la calidad del Ministerio de Economía y baja si el sector recibe mucho dinero de golpe.",
+  "acierto": [0.2, 0.62],
+  "saturacion": 4,
+  "$comentarioDesvia": "Con poco paro y con crédito de sobra, el dinero y los trabajadores salen de los demás sectores: «desvia» es la parte que se les quita. Con el paro por encima del segundo valor de «paroLibre», o si falta tanto crédito como «faltaTotal» (al año), no se les quita nada.",
+  "desvia": 0.8,
+  "paroLibre": [0.05, 0.18],
+  "faltaTotal": 0.03,
+  "$comentarioDevolver": "Los años que tardan en devolverse, los intereses que paga el Estado al año, el margen de los bancos y lo que se pierde de cada préstamo que no se devuelve.",
+  "anios": 6,
+  "intereses": 0.032,
+  "ganancia": 0.006,
+  "perdida": 0.6,
+  "$comentarioRiesgo": "Cuántas veces los impagos de un préstamo normal: según el sector y lo que se avala.",
+  "riesgoPorAval": 2,
+  "riesgo": {
+    "agricultura": 1.1,
+    "mineriaEnergia": 1,
+    "manufactura": 1,
+    "construccion": 1.6,
+    "comercio": 1.3,
+    "transporte": 1.1
+  },
+  "$comentarioEmpleo": "De los puestos que corresponden a la maquinaria nueva, los que se crean de verdad.",
+  "empleo": {
+    "agricultura": 0.35,
+    "mineriaEnergia": 0.2,
+    "manufactura": 0.5,
+    "construccion": 0.8,
+    "comercio": 0.7,
+    "transporte": 0.45
+  },
+  "ia": {
+    "$comentario": "La IA lo usa cuando hay paro o crece poco; los gobiernos que gestionan mal avalan de más.",
+    "alMes": 0.02,
+    "paro": 0.01,
+    "crecimiento": 0.01,
+    "parte": [0.25, 0.8],
+    "aval": [0.4, 0.9]
+  }
+}

@@ -16,7 +16,7 @@ import type { Azar } from './azar';
 import type { ResultadoLey, TipoDecision } from './decisiones-ia';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
-import { cambiarConfianza, golpear, pibNominal, type EconomiaPais } from './economia';
+import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector } from './economia';
 import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
@@ -114,6 +114,9 @@ export interface Acontecimiento {
   contagia?: { pais: string; dinero: number }[];
   /** El dinero que ha creado, sacado, prestado o perdido (dólares). */
   dinero?: number;
+  /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
+  sector?: Sector;
+  empleos?: number;
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };
 }
