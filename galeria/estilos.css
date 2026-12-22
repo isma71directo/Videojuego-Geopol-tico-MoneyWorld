@@ -510,3 +510,15 @@
   padding: 12px 0;
   font-size: 16px;
 }
+
+.galeria__simulador {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+}
+
+/* (Los nombres largos no ensanchan la página en el móvil.) */
+.galeria__iconos span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

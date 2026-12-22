@@ -45,6 +45,7 @@ import {
 } from './impuestos';
 import type { Sistema } from './motor';
 import type { ServiciosPais } from './servicios';
+import type { EfectosImpuestos } from './efectos-impuestos';
 import type { EstadoPais, Partida as PartidaJuego } from './partida';
 
 /** Los ingresos, por tipo. */
@@ -199,6 +200,8 @@ export interface PresupuestoPais {
   aprobado: { anio: number; prorrogado: boolean };
   /** La calidad de los servicios de cada ministerio (tarea f22-t2). */
   servicios?: ServiciosPais;
+  /** Lo que los impuestos hacen a los precios, la desigualdad y las empresas (tarea f25-t1). */
+  efectos?: EfectosImpuestos;
   /** Cómo era al empezar, para llevar a la economía lo que se decide (Fase 19). */
   referencia: ReferenciaPresupuesto;
   /**
@@ -569,7 +572,7 @@ function porPartidas(presupuesto: PresupuestoPais): Record<Partida, number> {
 }
 
 /** Las transferencias a los hogares por decisión (la prestación, con el paro de referencia). */
-function transferencias(presupuesto: PresupuestoPais, paroReferencia: number): number {
+export function transferencias(presupuesto: PresupuestoPais, paroReferencia: number): number {
   return (
     porPartidas(presupuesto).programas +
     presupuesto.transversales.pensiones +

@@ -7,6 +7,37 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.26.0 - 2026-12-22
+
+Fase 25: lo que hacen los impuestos y el simulador.
+
+### Añadido
+
+- **Simulador** en Gobierno › Impuestos: se prueban cambios sin aprobarlos y se comparan con no tocar
+  nada, a 6 meses, un año o dos (recaudación, saldo, deuda, economía, paro, precios, desigualdad,
+  empresas y protestas, con su gráfico). Lo mismo que se prueba se lleva al Parlamento o se descarta.
+- Botón **«Simular»** en la ventana de impuestos y en la pestaña de cada ministerio.
+- **Lo que previste y lo que ha pasado:** al aprobar unos impuestos, el simulador compara cada mes la
+  previsión con la realidad.
+- **Precios:** el IVA, los especiales y las tasas acaban en los precios. Subirlos los empuja; bajarlos
+  los baja, pero menos.
+- **Desigualdad:** cada país tiene su índice de Gini. Sube si pagan más los que menos tienen, con más
+  paro o con menos ayudas; con más desigualdad hay más protestas.
+- **Empresas que se van** con su capital y sus empleos si pagan mucho más que antes, y que llegan, más
+  despacio, si pagan menos.
+- Suceso con decisión: **una gran empresa amenaza con irse**. La IA decide igual.
+- **La curva de cada impuesto:** lo que recaudaría con cada tipo y dónde está su máximo.
+- 3 sonidos y 2 iconos nuevos.
+
+### Corregido
+
+- Los filtros de la ventana de impuestos quedaban medio tapados por las pestañas al bajar.
+- La galería se salía de la pantalla en el móvil.
+
+### Cambiado
+
+- Las partidas guardadas pasan al formato 14.
+
 ## 0.25.0 - 2026-12-22
 
 Fase 24: impuestos de cada ministerio y Parlamento (decisión del jugador: muchísimos más impuestos, que

@@ -26,6 +26,7 @@ import { ayudar, responder, type Respuesta } from './respuestas';
 import type { PresupuestoDecidido } from './hacienda';
 import type { CambioPresupuesto } from './presupuesto';
 import { avanzarPartida, type Partida } from './partida';
+import { recordarPrevision } from './prevision';
 import {
   horaAbsoluta,
   horasQueTocan,
@@ -275,7 +276,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       }
       if (orden.tipo === 'votarImpuestos') {
         if (!partida || !azar) return [];
-        votarImpuestos(partida, structuredClone(orden.cambios), azar);
+        const hecho = votarImpuestos(partida, structuredClone(orden.cambios), azar);
+        if (hecho?.votacion?.aprobada) recordarPrevision(partida);
         return noticias();
       }
       if (orden.tipo === 'negociar') {

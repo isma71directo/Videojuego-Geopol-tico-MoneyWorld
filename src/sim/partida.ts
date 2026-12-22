@@ -16,6 +16,7 @@ import {
 import { mercadoInicial, type MercadoDeuda } from './deuda';
 import { camaraInicial, type Camara } from './parlamento';
 import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
+import { estrenarEfectos } from './efectos-impuestos';
 import { estrenarServicios } from './servicios';
 import type { LeyEnMarcha, Postura } from './decisiones-ia';
 import type { PresupuestoDecidido } from './hacienda';
@@ -43,9 +44,11 @@ import {
  *  - 10: v0.22.0: los impuestos de cada país (Fase 21).
  *  - 11: v0.23.0: la calidad de los servicios de cada ministerio (Fase 22).
  *  - 12: v0.24.0: sucesos y decisiones, sin gestión fija (Fase 23).
- *  - 13: v0.25.0 en adelante: las tasas de cada ministerio (Fase 24).
+ *  - 13: v0.25.0: las tasas de cada ministerio (Fase 24).
+ *  - 14: v0.26.0 en adelante: lo que los impuestos hacen a los precios, la desigualdad y las
+ *    empresas (Fase 25).
  */
-export const FORMATO_PARTIDA = 13;
+export const FORMATO_PARTIDA = 14;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
@@ -206,7 +209,10 @@ export function crearPartida(
   const estados = Object.fromEntries(
     paisesJugables(paises).map((id) => [id, estadoInicial(id, paises[id]!, gobiernos[id])]),
   );
-  for (const [id, estado] of Object.entries(estados)) estrenarServicios(id, estado);
+  for (const [id, estado] of Object.entries(estados)) {
+    estrenarServicios(id, estado);
+    estrenarEfectos(estado, paises[id]!.datos.gini);
+  }
   return {
     formato: FORMATO_PARTIDA,
     id: idDePartida(opciones.semilla),

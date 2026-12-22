@@ -1517,7 +1517,7 @@
       "total": "Recaudas en impuestos",
       "recauda": "{dinero} · {parte}",
       "sumergida": "Economía sumergida",
-      "sumergidaNota": "Lo que se produce y se cobra sin pagar impuestos. Crece si aprietas mucho con los del trabajo y el consumo.",
+      "sumergidaNota": "Lo que se produce y se cobra sin pagar impuestos. Crece si aprietas mucho con los del trabajo y el consumo. Los impuestos también mueven los precios, la desigualdad y las empresas: al preparar un cambio verás cuánto.",
       "sinCambios": "Sin cambios preparados",
       "conCambios": "Con estos cambios: {dinero} al año",
       "ordenado": "Aprobado: cada cambio vale en su fecha.",
@@ -1775,7 +1775,131 @@
         "todos": "Todos",
         "tengo": "Los que tienes",
         "crear": "Los que puedes crear"
+      },
+      "desigualdad": "Desigualdad (0: todos igual; 100: todo para uno)",
+      "desigualdadValor": "{gini} · {cambio} desde que empezaste",
+      "empresas": "Empresas que han llegado o se han ido",
+      "empresasValor": "{cambio} %",
+      "consecuencias": {
+        "titulo": "Lo que traerá",
+        "precios": "Precios {valor} %",
+        "desigualdad": "Desigualdad {valor}",
+        "empresas": "Empresas {valor} %",
+        "ayudas": {
+          "precios": "Lo que se paga al comprar acaba en los precios: subirlo los empuja durante unos meses; bajarlo los baja, pero menos.",
+          "desigualdad": "Sube si pagan más los que menos tienen y baja si pagan más los que más tienen. Con más desigualdad hay más protestas.",
+          "empresas": "Si pagan mucho más que antes, se van a otro país y se llevan sus empleos. Si pagan menos, llegan, pero más despacio."
+        }
+      },
+      "curva": {
+        "titulo": "Lo que recauda según el tipo",
+        "media": "tipo medio",
+        "maximo": "Máximo",
+        "hoy": "Hoy",
+        "nuevo": "Con esto",
+        "punto": "Con un {tipo}: {dinero} al año",
+        "consejo": "Lo máximo sería {dinero} al año, con un {tipo} de media. A partir de ahí se evade más y se recauda menos.",
+        "sinMaximo": "En todo lo que se puede subir, cuanto más alto, más recauda.",
+        "pasado": "Se ha pasado del máximo ({tipo} de media): si lo bajas, recauda más.",
+        "leer": "{nombre}: hoy {hoy}; con lo que preparas {nuevo}; máximo {maximo}."
       }
+    },
+    "simulador": {
+      "titulo": "Simulador de impuestos",
+      "probar": "Simular",
+      "nota": "Prueba cambios sin aprobarlos: no pasa nada de verdad hasta que los lleves al Parlamento.",
+      "anadir": "Probar otro impuesto…",
+      "crear": "{nombre} (crearlo)",
+      "ideas": {
+        "ivaSube": "IVA +1 punto",
+        "ivaBaja": "IVA −1 punto",
+        "irpfSube": "IRPF +10 %",
+        "sociedadesSube": "Sociedades +5 puntos",
+        "cotizacionesBaja": "Cotizaciones −2 puntos",
+        "patrimonioSube": "Patrimonio +0,5 puntos"
+      },
+      "noHay": "no existe",
+      "deA": "{antes} → {despues}",
+      "desde": "Valdría desde el {fecha}.",
+      "mueve": "Muévelo para ver qué pasaría.",
+      "dejar": "No probarlo",
+      "dejarDe": "No probar {nombre}",
+      "suprimir": "Probar a quitarlo",
+      "noSuprimir": "No quitarlo",
+      "resultado": "Qué pasaría",
+      "cuando": "Dentro de cuánto",
+      "plazos": {
+        "6": "6 meses",
+        "12": "1 año",
+        "24": "2 años"
+      },
+      "dentroDe": {
+        "6": "Dentro de 6 meses",
+        "12": "Dentro de un año",
+        "24": "Dentro de dos años"
+      },
+      "fraseSin": "{cuando}, sin tocar nada, recaudarás {dinero} al año. Elige un impuesto para ver la diferencia.",
+      "fraseMas": "{cuando} recaudarás {dinero} al año: {diferencia} más que sin tocar nada.",
+      "fraseMenos": "{cuando} recaudarás {dinero} al año: {diferencia} menos que sin tocar nada.",
+      "fraseTarde": "{cuando} aún no se notará: lo que pruebas vale desde el {fecha}. Mira más adelante.",
+      "sin": "Sin tocar nada",
+      "con": "Con esto",
+      "cambia": "Cambia",
+      "igual": "igual",
+      "medidas": {
+        "recaudacion": {
+          "nombre": "Recaudación",
+          "ayuda": "Lo que recaudan al año todos los impuestos."
+        },
+        "saldo": {
+          "nombre": "Saldo",
+          "ayuda": "Lo que entra menos lo que se gasta, al año. En negativo, hay que pedirlo prestado."
+        },
+        "deuda": {
+          "nombre": "Deuda",
+          "ayuda": "Todo lo que se debe ese día."
+        },
+        "pib": {
+          "nombre": "Economía",
+          "ayuda": "Lo que habrá crecido la economía desde hoy, sin contar los precios."
+        },
+        "paro": {
+          "nombre": "Paro",
+          "ayuda": "De quienes quieren trabajar, los que no encuentran empleo."
+        },
+        "precios": {
+          "nombre": "Precios",
+          "ayuda": "Lo que habrán subido los precios desde hoy."
+        },
+        "desigualdad": {
+          "nombre": "Desigualdad",
+          "ayuda": "De 0 (todos igual) a 100 (todo para uno). Con más desigualdad hay más protestas."
+        },
+        "empresas": {
+          "nombre": "Empresas",
+          "ayuda": "Las empresas que habrán llegado o (en negativo) se habrán ido desde hoy."
+        },
+        "protestas": {
+          "nombre": "Protestas",
+          "ayuda": "La probabilidad de que haya una protesta en un año, con el país como estará entonces."
+        }
+      },
+      "descartar": "Descartar",
+      "aprobado": "Aprobado. Abajo irás viendo si se cumple lo previsto.",
+      "aviso": "Cuenta con que no pase nada más. Una catástrofe, una crisis en otro país u otra decisión tuya lo cambiarían.",
+      "paso": {
+        "titulo": "Lo que previste y lo que ha pasado",
+        "espera": "El {fecha} aprobaste unos impuestos. Cada mes verás aquí si se cumple lo previsto.",
+        "van": "Aprobaste unos impuestos el {fecha} y han pasado {meses}.",
+        "unMes": "un mes",
+        "meses": "{n} meses",
+        "previsto": "Previsto",
+        "real": "Ahora",
+        "diferencia": "Diferencia",
+        "porQue": "La diferencia viene de lo que ha pasado después: sucesos, otros países u otras decisiones."
+      },
+      "grupos": "De dónde saldría el dinero",
+      "gruposResto": "Los demás"
     },
     "despacho": {
       "cerrar": "Cerrar el despacho",
@@ -1968,6 +2092,11 @@
           "nombre": "Cierre de empresas",
           "titular": "Grandes empresas cierran en {pais}",
           "texto": "Varias fábricas echan el cierre y dejan a miles de personas sin trabajo."
+        },
+        "traslado": {
+          "nombre": "Una gran empresa amenaza con irse",
+          "titular": "Una gran empresa de {lugar} amenaza con irse de {pais}",
+          "texto": "Dice que en otro país pagaría menos impuestos. Si se va, se lleva sus empleos."
         },
         "manifestaciones": {
           "nombre": "Manifestaciones",
@@ -2270,7 +2399,9 @@
         "cuesta": "Cuesta {dinero}",
         "popularidad": "popularidad {puntos}",
         "servicio": "{ministerio} {puntos}",
-        "riesgo": "{parte} de que acabe en: {tipo}"
+        "riesgo": "{parte} de que acabe en: {tipo}",
+        "cobra": "Recuperas {dinero}",
+        "repite": "{parte} de que se repita"
       },
       "opciones": {
         "negociar": "Negociar",
@@ -2279,7 +2410,11 @@
         "reprimir": "Mandar a la policía",
         "investigar": "Investigar hasta el final",
         "destituir": "Destituir a los implicados",
-        "tapar": "Tapar el escándalo"
+        "tapar": "Tapar el escándalo",
+        "pactar": "Negociar ayudas a cambio de que se quede",
+        "pagar": "Darle todo lo que pide",
+        "dejar": "Dejar que se vaya",
+        "plantarse": "Exigirle que devuelva las ayudas"
       },
       "cerrada": {
         "titulo": "Cómo ha acabado",
@@ -2581,7 +2716,9 @@
       "vaca": "Vaca",
       "reloj-arena": "Reloj de arena",
       "coche-humo": "Coche que contamina",
-      "venta-casa": "Casa que se vende"
+      "venta-casa": "Casa que se vende",
+      "traslado": "Traslado de una empresa",
+      "simulador": "Simulador"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -2655,7 +2792,10 @@
       "votacionEmpieza": "Parlamento: empieza la votación",
       "votoCuenta": "Parlamento: un voto más",
       "votacionGanada": "Parlamento: votación ganada",
-      "votacionPerdida": "Parlamento: votación perdida"
+      "votacionPerdida": "Parlamento: votación perdida",
+      "cajaSube": "Simulador: entra más dinero",
+      "cajaBaja": "Simulador: entra menos dinero",
+      "pasaMaximo": "Impuestos: pasado el máximo"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -2824,6 +2964,10 @@
       "nota": "El hemiciclo y el recuento de una votación, con sus sonidos.",
       "ganar": "Votación ganada",
       "perder": "Votación perdida"
+    },
+    "simulador": {
+      "titulo": "Simulador de impuestos",
+      "nota": "Lo que recauda el IVA según el tipo y de dónde sale el dinero: al mover los mandos, el punto recorre la curva y las barras cambian."
     }
   }
 }

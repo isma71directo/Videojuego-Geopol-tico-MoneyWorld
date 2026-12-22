@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.25.0",
-  "actualizado": "2026-12-22T00:52:25Z",
-  "faseActiva": "fase-25",
+  "versionActual": "0.26.0",
+  "actualizado": "2026-12-22T06:24:19Z",
+  "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 24 cerrada (v0.25.0): 79 impuestos repartidos por ministerios, votación en el Parlamento y recuento animado.",
-    "siguientePaso": "Fase 25 (v0.26.0): efectos de los impuestos en la inflación, la desigualdad y la deslocalización, y simulador.",
-    "pendienteDelJugador": ["Probar la v0.23.0, la v0.24.0 y la v0.25.0 y fusionar el PR #44"]
+    "resumen": "Fase 25 cerrada (v0.26.0): efectos de los impuestos en precios, desigualdad y empresas, simulador y curva de cada impuesto.",
+    "siguientePaso": "Fase 26 (v0.27.0): banco central y pantalla de Economía. Presentar antes el plan y las dudas de diseño.",
+    "pendienteDelJugador": ["Probar la v0.26.0 y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1442,28 +1442,28 @@
       "dependeDe": ["fase-24"],
       "hechoCuando": "Todos los impuestos funcionan y el simulador acierta de forma aproximada",
       "pruebaJugador": "Subir el IVA y el IRPF y comparar la previsión con el resultado real a 6 meses",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f25-t1",
           "titulo": "Efectos en la inflación, la desigualdad (Gini) y la deslocalización (el consumo y la inversión ya los notan desde la Fase 24)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/795d2dd"
         },
         {
           "id": "f25-t2",
           "titulo": "Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/df9a375"
         },
         {
           "id": "f25-t3",
           "titulo": "Audiovisual: curva de Laffer animada y simulador visual de la recaudación",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/1d51373"
         }
       ]
     },
@@ -1476,7 +1476,7 @@
       "dependeDe": ["fase-25"],
       "hechoCuando": "La política monetaria funciona y se ve en los gráficos",
       "pruebaJugador": "Subir los tipos en un país sin banco central independiente y ver el efecto en 12 meses en la pantalla de Economía",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f26-t1",
@@ -2365,7 +2365,7 @@
       "tareas": [
         {
           "id": "f51-t1",
-          "titulo": "Inversión extranjera directa y deslocalización",
+          "titulo": "Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -5079,6 +5079,17 @@
         "Donde no se vota se gobierna por decreto, que siempre sale pero molesta casi el doble",
         "La IA también lleva sus subidas al Parlamento, a veces las pierde, y crea impuestos nuevos",
         "El recuento se ve escaño a escaño, con sus sonidos, y cada impuesto tiene su icono"
+      ]
+    },
+    {
+      "version": "0.26.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Simulador en Gobierno › Impuestos: prueba cambios sin aprobarlos y compáralos con no tocar nada, a 6 meses, un año o dos",
+        "Si convence, los mismos cambios se llevan al Parlamento; después el juego compara lo previsto con lo que pasa",
+        "Los impuestos mueven los precios, la desigualdad y las empresas, que se van si pagan mucho más que antes",
+        "Suceso nuevo: una gran empresa amenaza con irse, y decides si negociar, darle lo que pide, dejarla o plantarte",
+        "Cada impuesto enseña su curva: lo que recaudaría con cada tipo y a partir de dónde ya no compensa subirlo"
       ]
     }
   ]

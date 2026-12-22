@@ -8,6 +8,7 @@ import config from '../src/sim/config/inicio.json';
 import { crearPartida, FECHA_INICIO, paisesJugables } from '../src/sim/partida';
 import { institucionesDe2010 } from '../src/sim/instituciones';
 import { serviciosIniciales } from '../src/sim/servicios';
+import { efectosIniciales } from '../src/sim/efectos-impuestos';
 import { economiaInicial, nivelDe } from '../src/sim/economia';
 import { presupuestoInicial } from '../src/sim/presupuesto';
 import { mercadoInicial } from '../src/sim/deuda';
@@ -209,7 +210,12 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
     expect(partida.paises.ESP).toEqual({
       ...valoresIniciales(espana.datos, gobiernos.paises.ESP, FECHA_INICIO),
       economia,
-      presupuesto: { ...presupuesto, servicios },
+      // (Y su desigualdad y sus empresas, Fase 25.)
+      presupuesto: {
+        ...presupuesto,
+        servicios,
+        efectos: efectosIniciales(espana.datos.gini, presupuesto, economia),
+      },
       mercado,
       // Y su Parlamento (Fase 24).
       camara: { escanos: 350, mayoria: -0.01, vota: true, cansancio: 0 },

@@ -12,6 +12,7 @@ import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
 import { sistemaHacienda } from './hacienda';
+import { sistemaEfectos } from './efectos-impuestos';
 import { sistemaServicios } from './servicios';
 import { sistemaAcreedores } from './acreedores';
 
@@ -30,6 +31,7 @@ const sistemas = [
   sistemaMercado,
   sistemaAcreedores,
   sistemaHacienda,
+  sistemaEfectos,
   sistemaServicios,
   sistemaAlertas,
 ];

@@ -14,6 +14,7 @@ export type Archivo =
   | 'presupuesto'
   | 'ocde'
   | 'gobernanza'
+  | 'desigualdad'
   | 'extraordinario'
   | 'energia'
   | 'emisiones'
@@ -29,6 +30,7 @@ export const SIGLA: Record<Archivo, string> = {
   presupuesto: 'BM',
   ocde: 'OCDE',
   gobernanza: 'BM',
+  desigualdad: 'BM',
   extraordinario: 'Eurostat',
   energia: 'OWID',
   emisiones: 'OWID',
@@ -516,6 +518,21 @@ export const CAMPOS: Campo[] = [
     agregacion: 'media-poblacion',
     respaldo: 'mediana',
     limites: PORCENTAJE,
+  },
+  {
+    clave: 'gini',
+    nombre: 'Desigualdad (índice de Gini)',
+    unidad: 'de 0 (todos igual) a 100',
+    grupo: 'sociedad',
+    // Se mide pocas veces: el año más cercano a 2010 (30-desigualdad.ts).
+    fuentes: [{ archivo: 'desigualdad', indicador: 'gini' }],
+    anios: Array.from({ length: 29 }, (_, i) => 1995 + i).sort(
+      (a, b) => Math.abs(a - 2010) - Math.abs(b - 2010) || a - b,
+    ),
+    agregacion: 'media-poblacion',
+    respaldo: 'mediana',
+    limites: [15, 75],
+    habitual: [24, 62],
   },
   {
     clave: 'accesoElectricidad',

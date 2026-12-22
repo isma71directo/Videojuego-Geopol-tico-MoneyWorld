@@ -9,12 +9,7 @@ import { ocurrir, type PaisConDatos, type TipoAcontecimiento } from '../src/sim/
 import { crearAzar } from '../src/sim/azar';
 import type { OrdenMotor } from '../src/sim/motor';
 import { crearPartida, type Partida } from '../src/sim/partida';
-import {
-  abrirEmergencia,
-  cerrarEmergencia,
-  OPCIONES_PROTESTA,
-  responder,
-} from '../src/sim/respuestas';
+import { abrirEmergencia, cerrarEmergencia, OPCIONES, responder } from '../src/sim/respuestas';
 import { cerrarAlertasEconomicas, mostrarAlertaEconomica } from '../src/ui/alerta-economica';
 import { mostrarAvisoSuceso } from '../src/ui/aviso-suceso';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
@@ -113,7 +108,7 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     const hecho = pasa('huelga', 'ESP', 3);
     const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
     const botones = [...cuerpo.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
-    expect(botones.map((b) => b.dataset.opcion)).toEqual([...OPCIONES_PROTESTA.huelga]);
+    expect(botones.map((b) => b.dataset.opcion)).toEqual([...OPCIONES.huelga]);
     expect(botones[1]!.textContent).toContain('Cuesta');
     expect(botones[3]!.textContent).toContain('35 % de que acabe en: disturbios');
     botones[0]!.click();

@@ -197,6 +197,9 @@ export const MIGRACIONES: Record<number, (partida: Datos) => Datos> = {
   // 12 → 13 (Fase 24): las tasas de cada ministerio. Se completan al cargar (completarPresupuesto):
   // salen de lo que no era de ningún impuesto, y se recauda lo mismo.
   12: (partida) => ({ ...partida, formato: 13 }),
+  // 13 → 14 (Fase 25): la desigualdad y las empresas de cada país. Se completan al cargar
+  // (completarEfectos), con los impuestos que tenga entonces como punto de partida.
+  13: (partida) => ({ ...partida, formato: 14 }),
 };
 
 /** Lleva una partida de cualquier formato anterior al actual. */

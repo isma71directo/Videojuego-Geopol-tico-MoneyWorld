@@ -1,0 +1,69 @@
+{
+  "$comentario": "Lo que los impuestos hacen a los precios, a la desigualdad y a las empresas (tarea f25-t1). Todo se mide frente a como era al empezar la partida: sin decisiones, no cambia nada por los impuestos.",
+  "$comentarioPrecios": "«traslado»: qué parte de un impuesto acaba en los precios, según su grupo; al bajarlo, solo la parte «bajada» de eso (los precios suben más deprisa de lo que bajan). Lo nuevo se va notando durante unos meses (economia.json, «mesesTraslado»).",
+  "precios": {
+    "traslado": {
+      "renta": 0,
+      "consumo": 0.8,
+      "especiales": 0.8,
+      "energia": 0.7,
+      "transporte": 0.5,
+      "servicios": 0.5,
+      "exterior": 0.5,
+      "verdes": 0.5,
+      "campo": 0.4,
+      "empresas": 0.15,
+      "trabajo": 0.15,
+      "vivienda": 0.1
+    },
+    "bajada": 0.6,
+    "consumoMinimo": 0.35
+  },
+  "$comentarioDesigualdad": "El índice de Gini (0: todos igual; 100: todo para uno) va hacia el de 2010 más lo que cambian los impuestos («reparto»: puntos por cada 1 % del PIB que paga cada grupo; el IRPF, con sus tramos, sobre los sueldos, que pesan «pesoSueldos»), el paro («porParo», por punto) y lo que se gasta en pensiones, paro y ayudas («porAyudas», por cada 1 % del PIB). Cada mes se acerca una parte («ritmo»).",
+  "desigualdad": {
+    "sinDato": 38,
+    "reparto": {
+      "todos": 0.25,
+      "trabajadores": 0.1,
+      "familias": 0.25,
+      "conductores": 0.15,
+      "jubilados": 0.5,
+      "enfermos": 0.6,
+      "propietarios": -0.2,
+      "estudiantes": 0.4,
+      "consumidores": 0.45,
+      "pymes": 0,
+      "empresas": -0.1,
+      "agricultores": 0.15,
+      "viajeros": -0.1,
+      "ahorradores": -0.45,
+      "rentasAltas": -0.9,
+      "grandesEmpresas": -0.25,
+      "bancos": -0.25,
+      "extranjeros": 0
+    },
+    "pesoSueldos": 1.6,
+    "porParo": 0.12,
+    "porAyudas": -0.5,
+    "ritmo": 0.08,
+    "minimo": 18,
+    "maximo": 72
+  },
+  "$comentarioEmpresas": "Las empresas (1: las de 2010) se van cuando pagan más de lo que pagaban: por cada 1 % del PIB de más por encima de «tolerancia», se acaba yendo la parte «salida»; por cada 1 % de menos, llega la parte «llegada». Cada mes, una parte («ritmoSalida» y «ritmoLlegada»: se van antes de lo que vuelven). Se llevan su capital y dejan en paro a «empleos» por cada parte que se va.",
+  "empresas": {
+    "tolerancia": 0.1,
+    "salida": 0.035,
+    "llegada": 0.02,
+    "ritmoSalida": 0.07,
+    "ritmoLlegada": 0.025,
+    "empleos": 0.25,
+    "minimo": 0.55,
+    "maximo": 1.12
+  },
+  "$comentarioTentacion": "Cuánto cambia la probabilidad de que una gran empresa amenace con irse, de que cierren empresas o de que llegue una inversión por cada 1 % del PIB de más que pagan, y entre qué límites.",
+  "tentacion": {
+    "traslado": { "porPunto": 3, "limites": [0.3, 8] },
+    "cierreEmpresas": { "porPunto": 0.5, "limites": [0.6, 3] },
+    "inversion": { "porPunto": -0.4, "limites": [0.3, 2] }
+  }
+}

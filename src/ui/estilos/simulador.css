@@ -1,0 +1,418 @@
+/* Gobierno › Impuestos › Simulador (Fase 25). */
+.simulador {
+  container: simulador / inline-size;
+}
+
+.simulador__cuerpo,
+.simulador__mesa,
+.simulador__resultado {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Con sitio, lo que se prueba a la izquierda y lo que pasaría a la derecha. */
+@container simulador (min-width: 760px) {
+  .simulador__cuerpo {
+    grid-template-columns: minmax(300px, 2fr) 3fr;
+    gap: 24px;
+  }
+}
+
+.simulador__nota,
+.simulador__desde {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.simulador .panel-pais__apartado {
+  margin: 0;
+}
+
+.simulador__ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulador__ideas .boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.simulador__ideas .icono {
+  width: 16px;
+  height: 16px;
+}
+
+.simulador__impuesto {
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--acento);
+  border-radius: 4px;
+}
+
+.simulador__impuesto > .presupuesto__resumen {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.simulador__impuesto .impuestos__cuerpo {
+  padding: 4px 10px 10px;
+}
+
+.simulador__impuesto .presupuesto__valor[data-tono='bien'],
+.simulador__fila [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.simulador__impuesto .presupuesto__valor[data-tono='mal'],
+.simulador__fila [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.simulador__acciones,
+.simulador__plazos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* (Opaca: tapa lo de abajo al pasar por debajo.) */
+.simulador__cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 6px 0;
+  background: var(--panel-2, var(--superficie));
+}
+
+.simulador__cuando {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.simulador__cuando .panel-pais__apartado {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.simulador__plazos [aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 20%, transparent);
+}
+
+.simulador__frase {
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--acento);
+  background: color-mix(in srgb, var(--acento) 10%, transparent);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.simulador__filas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulador__fila {
+  display: grid;
+  grid-template-columns: 18px minmax(84px, 1.2fr) 1.1fr 1.1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 5px 6px;
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.simulador__fila {
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.simulador__fila--titulos {
+  padding-bottom: 2px;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  cursor: default;
+}
+
+.simulador__fila:not(.simulador__fila--titulos):hover {
+  background: color-mix(in srgb, var(--acento) 8%, transparent);
+}
+
+.simulador__fila[aria-pressed='true'] {
+  box-shadow: inset 3px 0 0 var(--acento);
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+}
+
+.simulador__fila .icono {
+  width: 16px;
+  height: 16px;
+  color: var(--texto-suave);
+}
+
+.simulador__nombre {
+  text-align: left;
+}
+
+.simulador__fila [data-tono='igual'] {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.simulador__paso {
+  display: grid;
+  gap: 6px;
+}
+
+.simulador__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador__tabla th,
+.simulador__tabla td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--borde);
+  font-weight: 400;
+  text-align: right;
+}
+
+.simulador__tabla tbody th {
+  text-align: left;
+}
+
+.simulador__tabla thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+/* ── La curva de un impuesto (tarea f25-t3) ── */
+/* (Los colores de «sin tocar nada» y «con esto», como en los gráficos: COLORES_SERIES.) */
+.curva {
+  --curva-hoy: #3987e5;
+  --curva-nuevo: #d95926;
+
+  display: grid;
+  gap: 4px;
+  max-width: 520px;
+  margin: 0;
+}
+
+.curva__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.curva__muestra {
+  color: var(--texto-suave);
+}
+
+.curva__muestra::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--curva-nuevo);
+}
+
+.curva__muestra--hoy::before {
+  background: var(--curva-hoy);
+}
+
+.curva__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+.curva__linea {
+  fill: none;
+  stroke: var(--texto-suave);
+  stroke-width: 2;
+}
+
+.curva__zona {
+  fill: color-mix(in srgb, var(--acento) 14%, transparent);
+}
+
+.curva__zona--pasada {
+  fill: color-mix(in srgb, var(--peligro) 16%, transparent);
+}
+
+.curva__maximo {
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.curva__etiquetas text,
+.curva__lectura {
+  fill: var(--texto-suave);
+  font-size: 11px;
+}
+
+.curva__lectura,
+.curva__etiquetas .curva__maximo-texto {
+  fill: var(--texto);
+}
+
+.curva__punto {
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.curva__punto circle {
+  stroke: var(--superficie);
+  stroke-width: 2;
+}
+
+.curva__punto--hoy circle {
+  fill: var(--curva-hoy);
+}
+
+.curva__punto--nuevo circle {
+  fill: var(--curva-nuevo);
+}
+
+.curva__punto--pasado circle {
+  stroke: var(--peligro);
+}
+
+.curva__consejo {
+  color: var(--texto-suave);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.curva__consejo[data-pasado='true'] {
+  color: var(--peligro);
+}
+
+/* (En su ventana ya hay un aviso cuando se acerca al máximo o se pasa.) */
+.impuestos__cuerpo:has(.impuestos__consejo:not([hidden])) .curva__consejo {
+  display: none;
+}
+
+/* ── De dónde sale el dinero ── */
+.simulador__reparto {
+  display: grid;
+  gap: 6px;
+}
+
+.simulador__grupos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulador__grupo {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(76px, auto);
+  gap: 2px 8px;
+  align-items: baseline;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador__grupo strong {
+  text-align: right;
+}
+
+.simulador__grupo [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.simulador__grupo [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.simulador__barras {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 2px;
+}
+
+.simulador__barra {
+  display: block;
+  height: 6px;
+  min-width: 1px;
+  border-radius: 0 3px 3px 0;
+  transition: width 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.simulador__barra[hidden] {
+  display: none;
+}
+
+/* ── Las monedas que entran o salen ── */
+.simulador__monedas {
+  position: absolute;
+  inset: auto 0 10px;
+  height: 0;
+  pointer-events: none;
+}
+
+.simulador__moneda {
+  position: absolute;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #b98a1e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a3, #f2c14e 60%);
+}
+
+.impuestos__simular {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.impuestos__simular .icono {
+  width: 16px;
+  height: 16px;
+}
+
+.impuestos__simular[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curva__punto,
+  .simulador__barra {
+    transition: none;
+  }
+}

@@ -4,9 +4,17 @@
  * presupuesto, mercado de la deuda y Hacienda, por ese orden) sobre una copia del país, sin el
  * contagio de los demás. Motor puro.
  */
+import { conDatos, riesgoDeProtestas } from './acontecimientos';
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
-import { avanzarMes, pibNominal, type EconomiaPais } from './economia';
+import { avanzarMes, durezaDe, pibNominal, type EconomiaPais } from './economia';
+import {
+  avanzarEfectos,
+  fotoDeLosImpuestos,
+  recaudacionPorGrupo,
+  type FotoImpuestos,
+} from './efectos-impuestos';
 import { haciendaDelMes, type PresupuestoDecidido } from './hacienda';
+import type { Partida } from './partida';
 import {
   avanzarPresupuesto,
   saldo,
@@ -37,6 +45,27 @@ export interface Prevision {
   cerrado: boolean;
 }
 
+/** Un mes de la previsión (tarea f25-t2): lo que se vería ese día 1. */
+export interface MesPrevisto extends FotoImpuestos {
+  fecha: string;
+  /** Dinero al año, y la deuda. */
+  saldo: number;
+  deuda: number;
+  /** La economía sin contar la subida de los precios (dólares al año). */
+  pib: number;
+  empresas: number;
+  /** De qué impuestos sale lo que se recauda (dinero al año). */
+  grupos: Record<string, number>;
+  /** La probabilidad de una protesta en un año, con lo que hay ese mes (sin los datos, null). */
+  protestas: number | null;
+}
+
+/** Lo que se prevé: cómo acaba y cada mes, desde hoy (el primero) hasta el último. */
+export interface Simulacion {
+  final: Prevision;
+  meses: MesPrevisto[];
+}
+
 /** Los meses que se prevén. */
 export const MESES_PREVISION = 12;
 
@@ -56,28 +85,46 @@ export function diasUnoSiguientes(fecha: string, meses: number): string[] {
   return dias;
 }
 
+export interface OpcionesPrevision {
+  fecha: string;
+  decidido?: PresupuestoDecidido;
+  /** Cambios de los ministerios ordenados hoy (ajuste f19-a1), cada uno cuando le toca. */
+  cambios?: readonly CambioPresupuesto[];
+  meses?: number;
+  dureza?: number;
+  /** La popularidad de hoy (para el riesgo de protestas). */
+  popularidad?: number;
+}
+
 /**
  * Prevé `meses` meses de un país (el del jugador) desde `fecha`: con `decidido`, como si se
  * aprobara hoy (vale desde el día 1 del mes siguiente); sin él, sin cambiar nada.
  */
-export function prever(
-  id: string,
-  pais: PaisParaPrever,
-  opciones: {
-    fecha: string;
-    decidido?: PresupuestoDecidido;
-    /** Cambios de los ministerios ordenados hoy (ajuste f19-a1), cada uno cuando le toca. */
-    cambios?: readonly CambioPresupuesto[];
-    meses?: number;
-    dureza?: number;
-  },
-): Prevision {
+export const prever = (id: string, pais: PaisParaPrever, opciones: OpcionesPrevision): Prevision =>
+  simular(id, pais, opciones).final;
+
+/** Lo mismo que `prever`, mes a mes (tarea f25-t2: el simulador de impuestos). */
+export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrevision): Simulacion {
   const economia = structuredClone(pais.economia);
   const presupuesto = structuredClone(pais.presupuesto);
   const mercado = pais.mercado ? structuredClone(pais.mercado) : null;
   const estado = { tesoreria: pais.tesoreria };
   let cerrado = mercado?.cerrado ?? false;
   const dias = diasUnoSiguientes(opciones.fecha, opciones.meses ?? MESES_PREVISION);
+  const foto = (fecha: string): MesPrevisto => {
+    const estado = { economia, presupuesto, popularidad: opciones.popularidad ?? 50 } as never;
+    return {
+      fecha,
+      ...fotoDeLosImpuestos(presupuesto, economia),
+      saldo: saldo(presupuesto),
+      deuda: presupuesto.deuda,
+      pib: economia.pib,
+      empresas: presupuesto.efectos?.empresas ?? 1,
+      grupos: recaudacionPorGrupo(presupuesto, economia),
+      protestas: conDatos(estado) ? riesgoDeProtestas(id, estado) : null,
+    };
+  };
+  const meses = [foto(opciones.fecha)];
   dias.forEach((dia, k) => {
     avanzarMes(economia);
     avanzarPresupuesto(presupuesto, economia, estado);
@@ -96,8 +143,10 @@ export function prever(
       cambios: k === 0 ? opciones.cambios : undefined,
       estado,
     });
+    avanzarEfectos(presupuesto, economia);
+    meses.push(foto(dia));
   });
-  return {
+  const final: Prevision = {
     ingresos: totalIngresos(presupuesto),
     gastos: totalGastos(presupuesto),
     saldo: saldo(presupuesto),
@@ -106,5 +155,40 @@ export function prever(
     prima: mercado?.prima ?? null,
     rating: mercado?.rating ?? null,
     cerrado,
+  };
+  return { final, meses };
+}
+
+/** Los meses que se recuerdan de lo previsto al aprobar unos impuestos, para compararlo después. */
+export const MESES_RECORDADOS = 24;
+
+/**
+ * Al aprobar unos impuestos, guarda lo que se prevé con ellos (tarea f25-t2): el simulador lo
+ * compara cada mes con lo que pasa de verdad.
+ */
+export function recordarPrevision(partida: Partida): void {
+  const { paisId } = partida.jugador;
+  const estado = partida.paises[paisId];
+  if (!estado?.presupuesto?.efectos || !estado.economia) return;
+  const { economia, presupuesto, mercado, tesoreria } = estado;
+  const { meses } = simular(
+    paisId,
+    { economia, presupuesto, mercado: mercado ?? null, tesoreria },
+    {
+      fecha: partida.fecha,
+      cambios: partida.cambiosPresupuesto,
+      meses: MESES_RECORDADOS,
+      dureza: durezaDe(partida.opciones.dificultad),
+    },
+  );
+  estado.presupuesto.efectos.prevista = {
+    fecha: partida.fecha,
+    previsto: meses.map(({ recaudacion, precios, paro, gini }) => ({
+      recaudacion,
+      precios,
+      paro,
+      gini,
+    })),
+    real: [fotoDeLosImpuestos(presupuesto, economia)],
   };
 }

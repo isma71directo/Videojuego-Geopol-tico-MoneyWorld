@@ -1378,7 +1378,7 @@
     "LBY"
   ],
   "maximoTramos": 6,
-  "$comentarioRentas": "Reparto de los sueldos para calcular el tipo medio del IRPF: una lognormal con esta desviación por nivel de renta (más alta, más desigual).",
+  "$comentarioRentas": "Reparto de los sueldos para calcular el tipo medio del IRPF: una lognormal con esta desviación por nivel de renta (más alta, más desigual). Los sueldos son «pesoSueldosPib» del PIB.",
   "desigualdad": {
     "alto": 0.62,
     "medio-alto": 0.8,
@@ -1886,6 +1886,7 @@
     }
   },
   "propensionInversion": 0.4,
+  "pesoSueldosPib": 0.5,
   "$comentarioServicio": "Hasta cuántos puntos pueden cambiar entre todas las tasas el servicio de un ministerio.",
   "maximoServicio": 20
 }

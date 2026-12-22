@@ -120,6 +120,12 @@ export function anotarOrdenados(
   }
 }
 
+/** Los cambios ordenados este mes que el motor aún no ha programado. */
+export const ordenadosEnElMes = (fecha: string): CambioPresupuesto[] =>
+  ordenadosEsteMes.mes === fecha.slice(0, 7)
+    ? ordenadosEsteMes.cambios.map(({ cambio }) => cambio)
+    : [];
+
 /** Los cambios pendientes: los del presupuesto y los ordenados este mes. */
 export function pendientesDe(presupuesto: PresupuestoPais, fecha: string): CambioProgramado[] {
   const deEsteMes = ordenadosEsteMes.mes === fecha.slice(0, 7) ? ordenadosEsteMes.cambios : [];

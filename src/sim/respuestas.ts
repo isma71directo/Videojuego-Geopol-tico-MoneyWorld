@@ -32,13 +32,16 @@ export interface AyudaExterior {
   efectivos: number;
 }
 
-export const OPCIONES_PROTESTA = {
+/** Lo que no se arregla con dinero de más, sino eligiendo qué hacer: las protestas y quien amenaza. */
+export const OPCIONES = {
   manifestaciones: ['negociar', 'ceder', 'nada', 'reprimir'],
   huelga: ['negociar', 'ceder', 'nada', 'reprimir'],
   disturbios: ['negociar', 'ceder', 'nada', 'reprimir'],
   corrupcion: ['investigar', 'destituir', 'nada', 'tapar'],
+  // Una gran empresa amenaza con irse (tarea f25-t1).
+  traslado: ['pactar', 'pagar', 'dejar', 'plantarse'],
 } as const;
-export type OpcionProtesta = (typeof OPCIONES_PROTESTA)[keyof typeof OPCIONES_PROTESTA][number];
+export type Opcion = (typeof OPCIONES)[keyof typeof OPCIONES][number];
 
 /** Lo que queda por decidir de algo que ha pasado. */
 export interface Emergencia {
@@ -52,7 +55,7 @@ export interface Emergencia {
   pedida: boolean;
   ayudas: AyudaExterior[];
   /** Lo que ha decidido ante una protesta. */
-  opcion?: OpcionProtesta;
+  opcion?: Opcion;
   /** Al cerrarse: a cuántos se ha salvado. */
   salvados?: number;
   cerrada?: boolean;
@@ -63,7 +66,7 @@ export interface Respuesta {
   /** Dinero de más, en dólares. */
   extra?: number;
   pedirAyuda?: boolean;
-  opcion?: OpcionProtesta;
+  opcion?: Opcion;
 }
 
 interface EfectoOpcion {
@@ -79,33 +82,36 @@ const entre = (n: number, min: number, max: number): number => Math.min(max, Mat
 const pesoDe = (hecho: Acontecimiento): number =>
   configHechos.intensidad.peso[hecho.intensidad - 1]!;
 
-/** Las opciones ante una protesta; ninguna si no lo es. */
-export function opcionesDe(hecho: Pick<Acontecimiento, 'tipo'>): readonly OpcionProtesta[] {
-  return OPCIONES_PROTESTA[hecho.tipo as keyof typeof OPCIONES_PROTESTA] ?? [];
+/** Entre qué se puede elegir ante algo; nada, si lo que hace falta es dinero. */
+export function opcionesDe(hecho: Pick<Acontecimiento, 'tipo'>): readonly Opcion[] {
+  return OPCIONES[hecho.tipo as keyof typeof OPCIONES] ?? [];
 }
+
+export const seElige = (hecho: Pick<Acontecimiento, 'tipo'>): boolean =>
+  opcionesDe(hecho).length > 0;
 
 export function efectoOpcion(
   hecho: Pick<Acontecimiento, 'tipo'>,
-  opcion: OpcionProtesta,
+  opcion: Opcion,
 ): EfectoOpcion | null {
-  const deTipo = (config.protestas as Record<string, Record<string, unknown>>)[hecho.tipo];
+  const deTipo = (config.opciones as Record<string, Record<string, unknown>>)[hecho.tipo];
   return (deTipo?.[opcion] as EfectoOpcion | undefined) ?? null;
 }
 
-/** Lo que cuesta una respuesta a una protesta, en dólares. */
+/** Lo que cuesta una respuesta de las que se eligen, en dólares (negativo: se cobra). */
 export function costeOpcion(
   estado: Pick<PaisConDatos, 'economia'>,
   hecho: Acontecimiento,
-  opcion: OpcionProtesta,
+  opcion: Opcion,
 ): number {
   return (efectoOpcion(hecho, opcion)?.coste ?? 0) * pibNominal(estado.economia) * pesoDe(hecho);
 }
 
-/** Lo que trae una respuesta a una protesta (para enseñarlo antes de elegir). */
+/** Lo que trae una respuesta (para enseñarlo antes de elegir). */
 export function preverOpcion(
   estado: Pick<PaisConDatos, 'economia'>,
   hecho: Acontecimiento,
-  opcion: OpcionProtesta,
+  opcion: Opcion,
 ): {
   coste: number;
   popularidad: number;
@@ -132,18 +138,18 @@ export const estaAbierta = (hecho: Acontecimiento | undefined): boolean =>
 export function abrirEmergencia(estado: PaisConDatos, hecho: Acontecimiento): void {
   const clase = claseDe(hecho.tipo);
   if (hecho.intensidad < config.desde || clase === 'oportunidad' || clase === 'decision') return;
-  const protesta = clase === 'protesta';
+  const elegir = seElige(hecho);
   const { economia, presupuesto } = estado;
   const d = DEFINICION[hecho.tipo as TipoAcontecimiento];
   const parado = (-hecho.pib * pibNominal(economia) * (d.meses ?? 6)) / 24;
   const renta = pibNominal(economia) / presupuesto.activos;
-  const necesidad = protesta
+  const necesidad = elegir
     ? 0
     : Math.max(hecho.danos, parado, hecho.fallecidos * config.porFallecido * renta);
   hecho.emergencia = {
-    limite: sumarDias(hecho.fecha, protesta ? config.dias.protesta : config.dias.emergencia),
+    limite: sumarDias(hecho.fecha, elegir ? config.dias.elegir : config.dias.emergencia),
     necesidad: Math.round(necesidad),
-    enPeligro: protesta ? 0 : Math.round(hecho.fallecidos * config.enPeligro),
+    enPeligro: elegir ? 0 : Math.round(hecho.fallecidos * config.enPeligro),
     extra: 0,
     pedida: false,
     ayudas: [],
@@ -250,9 +256,9 @@ export function responder(
   const hecho = hechoDe(partida, pais, id);
   if (!conDatos(estado) || !hecho || !estaAbierta(hecho)) return false;
   const emergencia = hecho.emergencia!;
-  if (claseDe(hecho.tipo) === 'protesta') {
+  if (seElige(hecho)) {
     if (!respuesta.opcion || !opcionesDe(hecho).includes(respuesta.opcion)) return false;
-    responderProtesta(partida, estado, hecho, respuesta.opcion, azar);
+    elegirOpcion(partida, estado, hecho, respuesta.opcion, azar);
     contar(partida, hecho);
     return true;
   }
@@ -274,11 +280,11 @@ export function responder(
   return true;
 }
 
-function responderProtesta(
+function elegirOpcion(
   partida: Partida,
   estado: PaisConDatos,
   hecho: Acontecimiento,
-  opcion: OpcionProtesta,
+  opcion: Opcion,
   azar: Azar,
 ): void {
   const emergencia = hecho.emergencia!;
@@ -303,7 +309,7 @@ function responderProtesta(
       {
         tipo: efecto.deriva,
         pais: hecho.pais,
-        fecha: sumarDias(hecho.fecha, config.dias.protesta + azar.entero(2, 20)),
+        fecha: sumarDias(hecho.fecha, config.dias.elegir + azar.entero(2, 20)),
         lugar: hecho.lugar,
         intensidad: entre(hecho.intensidad + azar.entero(-1, 1), 1, 5),
       },
@@ -406,7 +412,7 @@ export function preverAyuda(
   const otro = partida.paises[a.pais];
   const hecho = hechoDe(partida, a.pais, a.hecho);
   if (!conDatos(propio) || !conDatos(otro) || !hecho || de === a.pais) return null;
-  if (!estaAbierta(hecho) || claseDe(hecho.tipo) === 'protesta') return null;
+  if (!estaAbierta(hecho) || seElige(hecho)) return null;
   const emergencia = hecho.emergencia!;
   const { maximo, coste } = efectivosDisponibles(propio);
   const dinero = Math.max(0, a.dinero);
@@ -485,8 +491,9 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
   const estado = partida.paises[hecho.pais];
   if (!conDatos(estado) || !estaAbierta(hecho)) return;
   const emergencia = hecho.emergencia!;
-  if (claseDe(hecho.tipo) === 'protesta') {
-    responderProtesta(partida, estado, hecho, 'nada', azar);
+  if (seElige(hecho)) {
+    // (Quien calla, otorga: la opción de no hacer nada es siempre la tercera.)
+    elegirOpcion(partida, estado, hecho, opcionesDe(hecho)[2]!, azar);
     contar(partida, hecho);
     return;
   }
@@ -510,14 +517,9 @@ export function responderIa(partida: Partida, hecho: Acontecimiento, azar: Azar)
   const estado = partida.paises[hecho.pais];
   if (!conDatos(estado) || !estaAbierta(hecho)) return;
   const servicio = servicioDe(estado, DEFINICION[hecho.tipo as TipoAcontecimiento].ministerio);
-  if (claseDe(hecho.tipo) === 'protesta') {
+  if (seElige(hecho)) {
     // Con buenas instituciones negocia o investiga; con malas, reprime, tapa o no hace nada.
-    const [buena, segunda, nada, mala] = opcionesDe(hecho) as [
-      OpcionProtesta,
-      OpcionProtesta,
-      OpcionProtesta,
-      OpcionProtesta,
-    ];
+    const [buena, segunda, nada, mala] = opcionesDe(hecho) as [Opcion, Opcion, Opcion, Opcion];
     const suerte = azar.siguiente() + (servicio - 50) / 120;
     const opcion = suerte > 0.65 ? buena : suerte > 0.45 ? segunda : suerte > 0.25 ? nada : mala;
     responder(partida, hecho.pais, hecho.id, { opcion }, azar);

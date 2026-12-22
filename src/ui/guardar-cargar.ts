@@ -13,6 +13,7 @@ import { semillaNueva } from '../sim/azar';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
 import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
+import { completarEfectos, faltanEfectos } from '../sim/efectos-impuestos';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
 import {
@@ -365,6 +366,15 @@ export async function cambiarDePartida(
     }
   }
   completarServicios(partida);
+  if (faltanEfectos(partida)) {
+    // Guardada antes de la v0.26.0: su desigualdad y sus empresas (tarea f25-t1). Sin los datos de
+    // los países, empieza con una desigualdad normal.
+    const paises = await cargarDatosPaises().then(
+      (datos) => datos.paises,
+      () => ({}),
+    );
+    completarEfectos(partida, paises);
+  }
   if (faltanCamaras(partida)) {
     // Guardada antes de la v0.25.0: el Parlamento de cada país, según su régimen (tarea f24-t3).
     completarCamaras(partida, await regimenesDe2010());

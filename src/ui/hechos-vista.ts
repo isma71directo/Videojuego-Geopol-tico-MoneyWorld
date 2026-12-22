@@ -148,6 +148,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   crisisExportaciones: 'comercio',
   crisisAlimentaria: 'agricultura',
   cierreEmpresas: 'empresas',
+  traslado: 'traslado',
   manifestaciones: 'megafono',
   huelga: 'megafono',
   disturbios: 'incendio',

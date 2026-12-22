@@ -355,3 +355,9 @@
   height: 16px;
   color: var(--texto-suave);
 }
+
+/* En una pantalla estrecha, la tabla se desplaza sola en lugar de ensanchar la página. */
+.presupuesto-editable__prevision {
+  min-width: 0;
+  overflow-x: auto;
+}

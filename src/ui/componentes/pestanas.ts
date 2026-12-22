@@ -15,6 +15,9 @@ import { indiceConTecla } from './geometria';
 import { sonar } from './sonidos';
 import '../estilos/componentes.css';
 
+/** Lo recibe el contenido de una pestaña cada vez que se vuelve a ella (tarea f25-t2). */
+export const PESTANA_A_LA_VISTA = 'pestana-a-la-vista';
+
 export interface Pestana {
   id: string;
   titulo: string;
@@ -98,7 +101,8 @@ export function crearPestanas(
   const seleccionarIndice = (i: number, conFoco: boolean, porJugador = false): void => {
     if (i < 0 || i >= pestanas.length) return;
     const anterior = activa;
-    if (!creadas.has(i)) {
+    const nueva = !creadas.has(i);
+    if (nueva) {
       anadir(paneles[i]!, ...pestanas[i]!.contenido());
       creadas.add(i);
     }
@@ -111,6 +115,9 @@ export function crearPestanas(
     activa = i;
     if (conFoco) botones[i]!.focus();
     colocarRaya(true);
+    if (cambia && !nueva) {
+      for (const hijo of paneles[i]!.children) hijo.dispatchEvent(new Event(PESTANA_A_LA_VISTA));
+    }
     if (cambia) {
       void animar(paneles[i]!, FOTOGRAMAS.pestana(i > anterior ? 1 : -1), DURACIONES.pestana);
       if (porJugador) sonar('pestana');
