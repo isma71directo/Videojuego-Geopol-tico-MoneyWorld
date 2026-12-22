@@ -73,6 +73,10 @@ export type Efecto =
   | 'alertaCrisis'
   | 'alertaProtesta'
   | 'alertaBuenaNoticia'
+  | 'alertaBanco'
+  | 'alertaBolsa'
+  | 'contagio'
+  | 'campanaBolsa'
   | 'pidenAyuda'
   | 'ayudaEnviada'
   | 'votacionEmpieza'
@@ -488,6 +492,37 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       { forma: 'triangle', inicio, duracion: 0.05, frecuencia: 146.8, volumen: 0.1 },
     ]),
     { forma: 'sine', inicio: 0.2, duracion: 0.09, frecuencia: 2637, volumen: 0.05 },
+  ],
+  // Los bancos y la bolsa (tarea f28-t4): la puerta de una caja fuerte que se cierra y dos notas
+  // graves; los precios que caen escalón a escalón; tres golpes que se alejan, cada vez más flojos; y
+  // la campana de la sesión.
+  alertaBanco: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 210, volumen: 0.24 },
+    { forma: 'triangle', inicio: 0, duracion: 0.3, frecuencia: 110, volumen: 0.2 },
+    { forma: 'sine', inicio: 0.03, duracion: 0.4, frecuencia: 1244.5, volumen: 0.04 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.22, frecuencia: 261.6, volumen: 0.15 },
+    { forma: 'triangle', inicio: 0.58, duracion: 0.32, frecuencia: 196, volumen: 0.16 },
+  ],
+  alertaBolsa: [
+    ...[987.8, 830.6, 740, 622.3, 493.9, 415.3].map((frecuencia, i): Nota => ({
+      forma: 'triangle',
+      inicio: i * 0.09,
+      duracion: 0.08,
+      frecuencia,
+      volumen: 0.12,
+    })),
+    { forma: 'triangle', inicio: 0.56, duracion: 0.32, frecuencia: 146.8, volumen: 0.2 },
+    { forma: 'ruido', inicio: 0.56, duracion: 0.2, frecuencia: 160, volumen: 0.14 },
+  ],
+  contagio: [
+    { forma: 'sine', inicio: 0, duracion: 0.09, frecuencia: 415.3, volumen: 0.18 },
+    { forma: 'sine', inicio: 0.1, duracion: 0.09, frecuencia: 370, volumen: 0.12 },
+    { forma: 'sine', inicio: 0.2, duracion: 0.09, frecuencia: 311.1, volumen: 0.07 },
+  ],
+  campanaBolsa: [
+    { forma: 'sine', inicio: 0, duracion: 0.28, frecuencia: 1046.5, volumen: 0.14 },
+    { forma: 'sine', inicio: 0, duracion: 0.2, frecuencia: 2511.6, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0, duracion: 0.02, frecuencia: 3000, volumen: 0.05 },
   ],
   // La moneda (tarea f27-t4): dos tintineos que caen y un golpe sordo si pierde valor, dos que
   // suben si lo gana, y el golpe de un cuño con su eco metálico al estrenar otra.

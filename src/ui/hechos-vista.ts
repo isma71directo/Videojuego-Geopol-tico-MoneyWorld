@@ -308,6 +308,12 @@ export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
   oportunidad: 'alertaBuenaNoticia',
 };
 
+/** Los que suenan de otra manera que los de su clase (tarea f28-t4). */
+export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
+  crisisBancaria: 'alertaBanco',
+  desplomeBolsa: 'alertaBolsa',
+};
+
 /** Lo que ha pasado, con palabras (sin cifras). */
 export function lineasDe(hecho: Acontecimiento): string[] {
   const clase = claseDe(hecho.tipo);

@@ -193,7 +193,7 @@ function preparar(
       boton(
         t(`${c}.${compra ? 'comprarAprobar' : 'venderAprobar'}`),
         () => {
-          sonar('presupuestoAprobado');
+          sonar('campanaBolsa');
           const accion = { tipo: 'invertir', pais, dinero: dinero() } as const;
           cerrar();
           decidir(accion);

@@ -1,0 +1,39 @@
+/* El emblema de un banco (tarea f28-t4). */
+.emblema-banco {
+  flex: none;
+}
+
+.emblema-banco__fondo {
+  stroke: #e9cf8b;
+  stroke-width: 1.6;
+}
+
+.emblema-banco__lleno {
+  fill: #fdf6e3;
+}
+
+.emblema-banco__linea {
+  fill: none;
+  stroke: #fdf6e3;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.emblema-banco__hueco {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Un banco en crisis: sin color y con una grieta. */
+.emblema-banco[data-roto] {
+  filter: grayscale(0.85) brightness(0.85);
+}
+
+.emblema-banco__grieta {
+  fill: none;
+  stroke: #0b1322;
+  stroke-width: 2.6;
+  stroke-linejoin: bevel;
+}

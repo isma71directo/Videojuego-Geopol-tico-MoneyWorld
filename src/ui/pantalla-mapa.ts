@@ -34,6 +34,7 @@ import { abrirMenuContextual, menuAbierto, SEPARADOR, type OpcionMenu } from './
 import { cerrarVentanas } from './componentes/ventana';
 import {
   abrirElemento,
+  cerrarDespacho,
   crearCarril,
   prepararDespacho,
   refrescarElemento,
@@ -41,7 +42,7 @@ import {
 } from './despacho';
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
-import { lugarDe, ponerContexto, SONIDO_CLASE } from './hechos-vista';
+import { lugarDe, ponerContexto, SONIDO_CLASE, SONIDO_TIPO } from './hechos-vista';
 import {
   consejoMinistros,
   estadoServicio,
@@ -102,6 +103,7 @@ import {
   vistaNoticias,
   type FranjaNoticias,
 } from './noticias';
+import { crearContagio } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
@@ -538,6 +540,19 @@ export function abrirPantallaMapa(
             : { tipo: 'pais', id: hecho.pais },
         );
       },
+      verContagio: (hecho) => {
+        const lugar = lugarDe(hecho);
+        if (!lugar || !hecho.contagia) return;
+        // Con el mapa a la vista: ni el despacho ni la ficha del país delante.
+        cerrarDespacho(true);
+        mapa.seleccionar(null);
+        contagio?.mostrar(hecho);
+        mapa.encuadrarEnlaces(
+          lugar,
+          hecho.contagia.map(({ pais }) => pais),
+        );
+        reproducir('contagio');
+      },
     });
     motor.alRecibir = (mensaje) => {
       if (mensaje.tipo === 'suceso') {
@@ -630,7 +645,7 @@ export function abrirPantallaMapa(
           refrescarBancoCentral();
           refrescarMoneda();
           refrescarIndicadores();
-          marcas?.refrescar();
+          refrescarMarcas();
           refrescarLateral();
         };
         const votacion = mensaje.hechos.find(
@@ -764,6 +779,8 @@ export function abrirPantallaMapa(
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
   function sonidoDe({ alerta, hecho }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
+    const propio = hecho && SONIDO_TIPO[hecho.tipo];
+    if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);
     return clase && clase !== 'decision' ? SONIDO_CLASE[clase] : 'aviso';
   }
@@ -1192,6 +1209,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // Las noticias (tarea f23-t4): la franja de abajo y las marcas en el mapa.
   const marcas = partida ? crearMarcas(mapa, partida, abrirNoticia) : null;
   if (marcas) lienzo.after(marcas.elemento);
+  // El contagio de una crisis (tarea f28-t4), entre el mapa y las marcas.
+  const contagio = partida ? crearContagio(mapa, partida) : null;
+  if (contagio) lienzo.after(contagio.elemento);
+  function refrescarMarcas(): void {
+    marcas?.refrescar();
+    if (contagio?.refrescar().length) reproducir('contagio');
+  }
   let franja: FranjaNoticias | null = null;
   function ponerNoticias(): void {
     if (!partida || !elemento.isConnected) return;
@@ -1202,7 +1226,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     });
     elemento.append(franja.elemento);
     document.body.classList.add('con-franja');
-    marcas?.refrescar();
+    refrescarMarcas();
   }
   if (partida) mapa.paisJugador = partida.jugador.paisId;
   // Ajustes se abre también en la partida (tarea f14-t2): lo que se cambia se nota al momento.
@@ -1224,6 +1248,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   }
   mapa.alDibujar = ({ fps, msUltimo, nivel }) => {
     marcas?.colocar();
+    contagio?.colocar();
     if (!medidor.hidden) medidor.textContent = `${fps} fps · ${msUltimo.toFixed(1)} ms · ${nivel}`;
   };
   const alternarMedidor = (evento: KeyboardEvent): void => {
@@ -1520,7 +1545,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       if (partida) mapa.irA({ tipo: 'pais', id: partida.jugador.paisId });
       // Con las ciudades ya cargadas se sabe dónde está la capital: la noche, en su sitio.
       moverNoche(fraccionActual());
-      marcas?.refrescar();
+      refrescarMarcas();
     })
     .catch(() => {
       estado.textContent = t('juego.mapa.error');

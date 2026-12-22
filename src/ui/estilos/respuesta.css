@@ -5,6 +5,12 @@
   font-size: 13px;
 }
 
+.respuesta__cabecera {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
 .respuesta__que,
 .respuesta__nota,
 .respuesta__plazo {

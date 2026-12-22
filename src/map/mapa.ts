@@ -17,6 +17,8 @@ import {
   interpolarCamara,
   zoomEn,
   copiasVisibles,
+  enlacesVisibles,
+  saltoHasta,
   mundoAPantalla,
   limitar,
   rectanguloVisible,
@@ -489,6 +491,49 @@ export class MapaMundo {
     return copiasVisibles(camara)
       .map((copia) => mundoAPantalla(camara, mundo[0] + copia, mundo[1]))
       .filter(([x, y]) => x > -20 && y > -20 && x < camara.ancho + 20 && y < camara.alto + 20);
+  }
+
+  /** El punto de un país en el mundo (el de su rótulo). */
+  private centroDe(pais: string): readonly [number, number] | null {
+    const figura = this.mundo?.figuras.paises.find((f) => f.id === pais);
+    if (!figura) return null;
+    const [x0, y0, x1, y1] = figura.caja;
+    return figura.etiqueta ?? [(x0 + x1) / 2, (y0 + y1) / 2];
+  }
+
+  /**
+   * Las líneas de un punto a un país (tarea f28-t4), en la pantalla: una por cada vez que se ve el
+   * mundo, y por el lado más corto (de Estados Unidos a Japón, por el Pacífico).
+   */
+  enlacesEnPantalla(
+    desde: { lat: number; lon: number },
+    pais: string,
+  ): [[number, number], [number, number]][] {
+    const a = this.proyeccion([desde.lon, desde.lat]);
+    const b = this.centroDe(pais);
+    if (!a || !b) return [];
+    return enlacesVisibles(this.camara, a, b);
+  }
+
+  /** Encuadra un punto y varios países a la vez, sin seleccionar ninguno (tarea f28-t4). */
+  encuadrarEnlaces(desde: { lat: number; lon: number }, paises: readonly string[]): void {
+    const a = this.proyeccion([desde.lon, desde.lat]);
+    if (!a) return;
+    const puntos = paises.flatMap((pais) => {
+      const b = this.centroDe(pais);
+      return b ? [[a[0] + saltoHasta(a[0], b[0]), b[1]] as const] : [];
+    });
+    const xs = [a[0], ...puntos.map(([x]) => x)];
+    const ys = [a[1], ...puntos.map(([, y]) => y)];
+    const caja = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as const;
+    // (Con aire alrededor: las curvas suben más que sus extremos.)
+    const aire = Math.max(12, 0.12 * (caja[2] - caja[0]));
+    this.volarA(
+      this.encuadrarALaVista(
+        [caja[0] - aire, caja[1] - 1.5 * aire, caja[2] + aire, caja[3] + aire],
+        0.06,
+      ),
+    );
   }
 
   /** Ciudades del mapa (para el buscador). */

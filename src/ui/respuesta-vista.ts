@@ -40,6 +40,7 @@ import {
 } from './crisis-bancaria-vista';
 import { balanceDelDesplome, desplomePropio } from './desplome-vista';
 import { crearDeslizador } from './componentes/deslizador';
+import { emblemaBanco } from './componentes/emblema-banco';
 import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { posicionEnCascada } from './componentes/geometria';
@@ -63,6 +64,8 @@ export interface FuenteRespuestas {
   enviar: (orden: OrdenMotor) => void;
   /** Lleva el mapa a donde ha pasado. */
   verEnElMapa?: (hecho: Acontecimiento) => void;
+  /** Dibuja en el mapa el contagio de una crisis. */
+  verContagio?: (hecho: Acontecimiento) => void;
 }
 
 let fuente: FuenteRespuestas | null = null;
@@ -528,6 +531,12 @@ function verEnElMapa(hecho: Acontecimiento): HTMLElement | null {
   return boton;
 }
 
+/** Dibuja el contagio en el mapa y cierra la ventana, que lo taparía. */
+function verContagio(hecho: Acontecimiento): void {
+  abierta?.ventana.cerrar(true);
+  fuente!.verContagio!(hecho);
+}
+
 /** El contenido de la ventana de un hecho. */
 export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   const estado = fuente!.partida.paises[hecho.pais] as PaisConDatos;
@@ -536,7 +545,15 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   return el(
     'div',
     { class: 'respuesta', 'data-hecho': hecho.id },
-    el('p', { class: 'respuesta__que' }, `${lineasDe(hecho).join(' ')}`),
+    el(
+      'div',
+      { class: 'respuesta__cabecera' },
+      // (Si es de un banco, con su emblema: en crisis, roto.)
+      hecho.entidad === undefined
+        ? null
+        : emblemaBanco(hecho.pais, hecho.entidad, 48, hecho.tipo === 'crisisBancaria'),
+      el('p', { class: 'respuesta__que' }, `${lineasDe(hecho).join(' ')}`),
+    ),
     cifrasDe(hecho).length > 0 ? fichasDe(hecho) : null,
     accion ? plazo(hecho) : null,
     ...(accion === 'responder'
@@ -560,7 +577,7 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
           : hecho.tipo === 'crisisBancaria' && estaAbierta(hecho)
             ? crisisAjena(hecho)
             : []),
-    listaDeContagio(hecho),
+    listaDeContagio(hecho, fuente!.verContagio && verContagio),
     verEnElMapa(hecho),
   );
 }

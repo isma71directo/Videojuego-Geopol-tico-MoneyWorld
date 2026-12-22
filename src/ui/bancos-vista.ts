@@ -36,6 +36,7 @@ import { graficosBancos } from './bancos-graficos';
 import { comparacion } from './bancos-prevision';
 import { panelPublica, ventaDeBanco } from './bancos-publica';
 import { crearDeslizador } from './componentes/deslizador';
+import { emblemaBanco } from './componentes/emblema-banco';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import { conSigno } from './hechos-vista';
@@ -173,21 +174,32 @@ function tablaBancos(
           el(
             'th',
             { scope: 'row' },
-            el('span', { class: 'bancos__nombre' }, nombreDelBanco(pais, b.id)),
             el(
-              'span',
-              { class: 'bancos__estado', 'data-estado': estado },
-              [
-                t(`juego.bancos.estados.${b.crisis ? 'apuros' : estado}`),
-                b.publico === undefined ? '' : t('juego.bancos.publico'),
-              ]
-                .filter(Boolean)
-                .join(' · '),
+              'div',
+              { class: 'bancos__quien' },
+              emblemaBanco(pais, b.id, 30, b.crisis !== undefined),
+              el(
+                'div',
+                {},
+                el('span', { class: 'bancos__nombre' }, nombreDelBanco(pais, b.id)),
+                el(
+                  'span',
+                  { class: 'bancos__estado', 'data-estado': estado },
+                  [
+                    t(`juego.bancos.estados.${b.crisis ? 'apuros' : estado}`),
+                    b.publico === undefined ? '' : t('juego.bancos.publico'),
+                  ]
+                    .filter(Boolean)
+                    .join(' · '),
+                ),
+                b.crisis && atender ? botonDecidir(b.crisis, atender) : null,
+                b.publico !== undefined && !b.crisis
+                  ? botonVender(preverVentaDeBanco(partida, pais, b.id) !== null, () =>
+                      alVender(b.id),
+                    )
+                  : null,
+              ),
             ),
-            b.crisis && atender ? botonDecidir(b.crisis, atender) : null,
-            b.publico !== undefined && !b.crisis
-              ? botonVender(preverVentaDeBanco(partida, pais, b.id) !== null, () => alVender(b.id))
-              : null,
           ),
           el('td', {}, dolares(prestado(b) * nivelPrecios)),
           el(

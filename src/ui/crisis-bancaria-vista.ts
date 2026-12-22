@@ -3,6 +3,7 @@
  * que cuesta en dinero, deuda, empleos, popularidad y riesgo de pánico; y, al decidir, cómo ha acabado.
  * Lo calcula y lo aplica el motor (src/sim/crisis-bancaria.ts).
  */
+import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
@@ -116,8 +117,18 @@ export const crisisAjena = (hecho: Acontecimiento): Hijo[] => [
 ];
 
 /** Quién pierde fuera por la crisis, y cuánto. */
-export function listaDeContagio(hecho: Acontecimiento): HTMLElement | null {
+export function listaDeContagio(
+  hecho: Acontecimiento,
+  ver?: (hecho: Acontecimiento) => void,
+): HTMLElement | null {
   if (!hecho.contagia?.length) return null;
+  const boton = el(
+    'button',
+    { class: 'respuesta__mapa', type: 'button' },
+    icono('mundo'),
+    t(`${c}.verContagio`),
+  );
+  boton.addEventListener('click', () => ver?.(hecho));
   return el(
     'section',
     { class: 'respuesta__apartado' },
@@ -129,6 +140,7 @@ export function listaDeContagio(hecho: Acontecimiento): HTMLElement | null {
         el('li', {}, el('span', {}, nombrePais(pais)), el('strong', {}, `−${dolares(dinero)}`)),
       ),
     ),
+    ver ? boton : null,
   );
 }
 

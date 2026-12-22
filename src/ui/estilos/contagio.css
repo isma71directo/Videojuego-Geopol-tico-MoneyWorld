@@ -1,0 +1,127 @@
+/* El contagio de una crisis en el mapa (tarea f28-t4). */
+.contagio {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.contagio [hidden] {
+  display: none;
+}
+
+.contagio :is(.contagio__linea, .contagio__flujo) {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.contagio__linea {
+  stroke: #ff6f61;
+  opacity: 0.55;
+}
+
+.contagio__flujo {
+  stroke: #ffe1dc;
+  stroke-dasharray: 0.04 0.21;
+  opacity: 0;
+}
+
+.contagio__punto {
+  fill: #ff6f61;
+  stroke: #0b1322;
+  stroke-width: 1.5;
+}
+
+.contagio__onda {
+  fill: none;
+  stroke: #ff6f61;
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.contagio__cifra {
+  fill: #ffe1dc;
+  stroke: rgb(8 14 26 / 88%);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.contagio [data-propio] .contagio__linea {
+  opacity: 0.95;
+}
+
+.contagio [data-propio] .contagio__cifra {
+  fill: #fff;
+  font-size: 14px;
+}
+
+.contagio [data-sin-cifra] .contagio__cifra {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* La línea sale del país en crisis… */
+  .contagio__linea {
+    stroke-dasharray: 1;
+    animation: contagio-llegar var(--viaje) ease-in-out var(--turno) backwards;
+  }
+
+  /* …el dinero que se pierde corre por ella unos segundos… */
+  .contagio__flujo {
+    animation: contagio-correr 1.6s linear calc(var(--turno) + var(--viaje)) 5;
+  }
+
+  /* …y al llegar, el golpe y la cifra. */
+  .contagio__llegada > :is(.contagio__punto, .contagio__cifra) {
+    animation: contagio-aparecer 260ms ease-out calc(var(--turno) + var(--viaje)) backwards;
+  }
+
+  .contagio__onda {
+    animation: contagio-onda 900ms ease-out calc(var(--turno) + var(--viaje)) 3;
+  }
+}
+
+@keyframes contagio-llegar {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes contagio-correr {
+  from {
+    opacity: 0.9;
+    stroke-dashoffset: 0.25;
+  }
+
+  to {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes contagio-aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes contagio-onda {
+  from {
+    opacity: 0.9;
+    scale: 0.4;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}

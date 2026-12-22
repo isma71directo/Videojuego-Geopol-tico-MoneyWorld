@@ -41,6 +41,7 @@ const pocos = Object.fromEntries(
 
 let partida: Partida;
 let ordenes: OrdenMotor[];
+let contagios: string[] = [];
 const pasa = (tipo: TipoAcontecimiento, pais = 'ESP', intensidad = 4) => {
   const hecho = ocurrir(partida, { tipo, pais, fecha: '2010-01-01', lugar: 0, intensidad })!;
   abrirEmergencia(partida.paises[pais]! as PaisConDatos, hecho);
@@ -63,7 +64,12 @@ beforeEach(() => {
   );
   ordenes = [];
   ponerContexto({ nombreDe: (id) => pocos[id]?.nombre ?? id, ciudades: () => [] });
-  prepararRespuestas({ partida, enviar: (orden) => ordenes.push(orden) });
+  contagios = [];
+  prepararRespuestas({
+    partida,
+    enviar: (orden) => ordenes.push(orden),
+    verContagio: ({ id }) => contagios.push(id),
+  });
 });
 afterEach(() => {
   cerrarVentanas();
@@ -184,6 +190,14 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     refrescarRespuesta([hecho]);
     expect(cuerpo.textContent).toContain('El Gobierno ha dejado que caiga');
     expect(cuerpo.textContent).toContain('Pérdidas de los bancos de otros países');
+    // Con el emblema del banco, roto; y el contagio se ve en el mapa, sin la ventana delante.
+    expect(cuerpo.querySelector('.emblema-banco[data-roto]')).not.toBeNull();
+    const boton = [...cuerpo.querySelectorAll('button')].find(
+      (b) => b.textContent!.trim() === 'Ver el contagio en el mapa',
+    )!;
+    boton.click();
+    expect(contagios).toEqual([hecho.id]);
+    expect(document.contains(cuerpo)).toBe(false);
   });
 
   it('en un desplome de la bolsa se comparan las cuatro medidas', () => {

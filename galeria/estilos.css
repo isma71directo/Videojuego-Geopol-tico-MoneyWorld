@@ -204,6 +204,29 @@
   text-transform: uppercase;
 }
 
+.galeria__banco-pais h3 {
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+
+.galeria__contagio {
+  position: relative;
+  block-size: 380px;
+  margin-block: 14px 12px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: radial-gradient(circle at 60% 40%, #1c3654, #0e1b2e);
+}
+
+.galeria__contagio span {
+  position: absolute;
+  padding-block-end: 10px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  translate: -50% -100%;
+}
+
 .galeria__sonidos .icono {
   width: 20px;
   height: 20px;

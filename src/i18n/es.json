@@ -2707,7 +2707,8 @@
           "caer": "El Gobierno ha dejado que caiga."
         },
         "salvado": "Lo ha salvado un préstamo de {pais}.",
-        "ajena": "El Gobierno de {pais} tiene hasta el {fecha} para decidir. Hasta entonces se le puede prestar dinero, o retirar el que tengan allí los bancos propios, en Economía › Bancos."
+        "ajena": "El Gobierno de {pais} tiene hasta el {fecha} para decidir. Hasta entonces se le puede prestar dinero, o retirar el que tengan allí los bancos propios, en Economía › Bancos.",
+        "verContagio": "Ver el contagio en el mapa"
       },
       "bolsa": {
         "situacion": "Los precios siguen cayendo porque muchos inversores venden por miedo. Se compara lo que puede caer todavía con cada medida.",
@@ -3805,7 +3806,11 @@
       "dineroNuevo": "Banco central: dinero nuevo",
       "monedaBaja": "Moneda: pierde valor",
       "monedaSube": "Moneda: gana valor",
-      "monedaNueva": "Moneda: se estrena otra"
+      "monedaNueva": "Moneda: se estrena otra",
+      "alertaBanco": "Alerta: crisis de un banco",
+      "alertaBolsa": "Alerta: desplome de la bolsa",
+      "contagio": "Contagio de una crisis",
+      "campanaBolsa": "Compra o venta de acciones"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -3991,6 +3996,16 @@
       "monedaBaja": "Devaluar",
       "monedaSube": "Revaluar",
       "monedaNueva": "Estrenar moneda"
+    },
+    "emblemas": {
+      "titulo": "Emblemas de los bancos",
+      "nota": "Cada banco tiene el suyo, con un símbolo que tiene que ver con su nombre. Durante una crisis, pierde el color y se agrieta."
+    },
+    "contagio": {
+      "titulo": "Contagio de una crisis",
+      "nota": "En el mapa, desde el país en crisis salen líneas hacia los que pierden dinero en ella, más gruesas cuanto más pierden.",
+      "ver": "Ver otra vez",
+      "alt": "Líneas desde Grecia hasta Francia, Alemania, Reino Unido, Italia, España y Chipre"
     }
   }
 }

@@ -105,6 +105,33 @@ export function copiasVisibles(camara: Camara): number[] {
   return copias;
 }
 
+/** De un punto a otro por el lado más corto del mundo: cuánto hay que moverse en horizontal. */
+export function saltoHasta(desde: number, hasta: number): number {
+  const dx = hasta - desde;
+  return dx - Math.round(dx / ANCHO_MUNDO) * ANCHO_MUNDO;
+}
+
+/** Las líneas entre dos puntos del mundo que se ven en la pantalla: una por cada vez que se repite. */
+export function enlacesVisibles(
+  camara: Camara,
+  a: readonly [number, number],
+  b: readonly [number, number],
+): [[number, number], [number, number]][] {
+  const salto = saltoHasta(a[0], b[0]);
+  const vistas = copiasVisibles(camara);
+  const copias = [vistas[0]! - ANCHO_MUNDO, ...vistas, vistas.at(-1)! + ANCHO_MUNDO];
+  return copias.flatMap((copia): [[number, number], [number, number]][] => {
+    const p = mundoAPantalla(camara, a[0] + copia, a[1]);
+    const q = mundoAPantalla(camara, a[0] + salto + copia, b[1]);
+    const seVe =
+      Math.max(p[0], q[0]) > 0 &&
+      Math.min(p[0], q[0]) < camara.ancho &&
+      Math.max(p[1], q[1]) > 0 &&
+      Math.min(p[1], q[1]) < camara.alto;
+    return seVe ? [[p, q]] : [];
+  });
+}
+
 /** Zoom relativo a la vista más alejada (1 = mundo entero). */
 export function zoomRelativo(camara: Camara): number {
   return camara.k / zoomMinimo(camara.ancho, camara.alto);

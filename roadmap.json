@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.28.0",
-  "actualizado": "2026-12-22T11:17:52Z",
+  "actualizado": "2026-12-22T11:27:03Z",
   "faseActiva": "fase-28",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 28 en marcha. Hechas f28-t1 (bancos de cada país, crédito, vivienda y normas), f28-t2 (crisis de cada banco con plazo y cinco salidas, contagio a otros países, retirar dinero, garantizar los ahorros y prestar a un país en crisis) y f28-t3 (pestaña Economía › Bolsa, desplomes con cuatro medidas, dinero del Estado en bolsas de cualquier país, venta de bancos nacionalizados y banca pública).",
-    "siguientePaso": "Hacer la f28-t4 (audiovisual de la Fase 28: el contagio de una crisis animado en el mapa, emblemas de los bancos y sonidos) y cerrar la versión 0.29.0 con su PR.",
+    "resumen": "Fase 28 en marcha. Hechas f28-t1 (bancos de cada país, crédito, vivienda y normas), f28-t2 (crisis de cada banco con plazo y cinco salidas, contagio a otros países, retirar dinero, garantizar los ahorros y prestar a un país en crisis), f28-t3 (pestaña Economía › Bolsa, desplomes con cuatro medidas, dinero del Estado en bolsas de cualquier país, venta de bancos nacionalizados y banca pública) y f28-t4 (contagio animado en el mapa, emblemas de los bancos y sonidos).",
+    "siguientePaso": "Cerrar la versión 0.29.0 y abrir su PR.",
     "pendienteDelJugador": ["Probar la v0.28.0"]
   },
   "etapas": [
@@ -1608,12 +1608,12 @@
           "titulo": "Banca pública y bolsa: el índice de cada país, las medidas en una caída, el dinero del Estado en bolsa y la venta de los bancos nacionalizados",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/f5d6ca8d26aee094a24f576f305bd9dfb51851d4"
         },
         {
           "id": "f28-t4",
           "titulo": "Audiovisual: contagio animado en el mapa, emblemas de los bancos, gráficos de la bolsa y de la vivienda y sonidos",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }
