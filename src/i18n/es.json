@@ -2366,6 +2366,11 @@
           "nombre": "Ley del banco central rechazada",
           "titular": "El Parlamento rechaza la ley del banco central ({pais})",
           "texto": "La ley no se aplica y el Gobierno pierde popularidad."
+        },
+        "monedaHundida": {
+          "nombre": "Hundimiento de la moneda",
+          "titular": "Se hunde la moneda de {pais}",
+          "texto": "El país se queda sin reservas para defenderla y la moneda pierde un {caida}. Suben los precios de lo importado y pesa más la deuda en divisas."
         }
       },
       "clases": {

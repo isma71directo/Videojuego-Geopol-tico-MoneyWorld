@@ -15,6 +15,7 @@ export type Archivo =
   | 'ocde'
   | 'gobernanza'
   | 'desigualdad'
+  | 'divisas'
   | 'extraordinario'
   | 'energia'
   | 'emisiones'
@@ -31,6 +32,7 @@ export const SIGLA: Record<Archivo, string> = {
   ocde: 'OCDE',
   gobernanza: 'BM',
   desigualdad: 'BM',
+  divisas: 'BM',
   extraordinario: 'Eurostat',
   energia: 'OWID',
   emisiones: 'OWID',
@@ -476,6 +478,40 @@ export const CAMPOS: Campo[] = [
     agregacion: 'media-poblacion',
     respaldo: 'mediana',
     limites: [-100, 100],
+  },
+  // Fase 27: la moneda (31-divisas.ts). Lo que falta lo pone el juego (src/sim/config/moneda.json).
+  {
+    clave: 'tipoCambio',
+    nombre: 'Tipo de cambio oficial',
+    unidad: 'moneda local por dólar',
+    grupo: 'economia',
+    fuentes: [{ archivo: 'divisas', indicador: 'tipoCambio' }],
+    agregacion: 'media-pib',
+    respaldo: 'ninguno',
+    limites: [0.1, 1e11],
+  },
+  {
+    clave: 'reservasDivisas',
+    nombre: 'Reservas de divisas y oro',
+    unidad: 'dólares',
+    grupo: 'economia',
+    fuentes: [{ archivo: 'divisas', indicador: 'reservasDivisas' }],
+    // El cierre de 2009: con ellas empieza 2010.
+    anios: [2009, 2010, 2008, 2011],
+    agregacion: 'suma',
+    respaldo: 'ninguno',
+    limites: [0, 1e13],
+  },
+  {
+    clave: 'deudaExteriorPublica',
+    nombre: 'Deuda exterior pública',
+    unidad: 'dólares',
+    grupo: 'estado',
+    fuentes: [{ archivo: 'divisas', indicador: 'deudaExteriorPublica' }],
+    anios: [2009, 2010, 2008, 2011],
+    agregacion: 'suma',
+    respaldo: 'ninguno',
+    limites: [0, 1e13],
   },
   {
     clave: 'poblacionMayor65',

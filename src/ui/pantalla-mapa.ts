@@ -14,6 +14,7 @@ import { datoVivo, esCampoVivo } from '../sim/historial';
 import { compararCon, refrescarIndicadores, vistaIndicadores } from './indicadores-vista';
 import type { MapaMundo, Objetivo, RegionSenalada } from '../map/mapa';
 import { bancoDelPais } from '../sim/banco-central';
+import { cambioPara } from '../sim/moneda';
 import { durezaDe } from '../sim/economia';
 import { FECHA_INICIO, HORA_INICIO, type Partida } from '../sim/partida';
 import { conectarGestos } from '../map/gestos';
@@ -541,6 +542,7 @@ export function abrirPantallaMapa(
         if (mensaje.motivo === 'mes') {
           partida.paises = mensaje.partida.paises;
           partida.bancos = mensaje.partida.bancos;
+          partida.monedas = mensaje.partida.monedas;
           partida.politicaMonetaria = mensaje.partida.politicaMonetaria;
           // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
           partida.fecha = mensaje.partida.fecha;
@@ -900,6 +902,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       camara: estado?.camara,
       // Para las previsiones (tarea f26-t1): el banco central que fija sus tipos.
       banco: partida.bancos?.[bancoDelPais(id)],
+      cambio: cambioPara(partida, id),
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */

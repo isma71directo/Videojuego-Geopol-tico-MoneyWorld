@@ -21,6 +21,7 @@ import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
+import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
@@ -97,6 +98,8 @@ export interface Acontecimiento {
   votacion?: Votacion;
   /** En lo que decide un banco central: cuál y qué (src/sim/politica-monetaria.ts). */
   banco?: HechoBanco;
+  /** En lo que le pasa a una moneda: cuál y cuánto (src/sim/moneda.ts). */
+  moneda?: HechoMoneda;
   /** El dinero que ha creado (dólares). */
   dinero?: number;
   /** En una ayuda a otro país: a cuál y por qué. */

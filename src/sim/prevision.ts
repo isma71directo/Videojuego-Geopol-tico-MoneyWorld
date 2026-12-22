@@ -15,7 +15,8 @@ import {
   type FotoImpuestos,
 } from './efectos-impuestos';
 import { haciendaDelMes, type PresupuestoDecidido } from './hacienda';
-import type { Partida } from './partida';
+import { cambioPara, preverMoneda, type CambioPrevisto } from './moneda';
+import type { EstadoPais, Partida } from './partida';
 import {
   avanzarPresupuesto,
   saldo,
@@ -102,6 +103,8 @@ export interface OpcionesPrevision {
   popularidad?: number;
   /** Su banco central (Fase 26); sin él, los tipos de interés no se mueven. */
   banco?: BancoCentral;
+  /** Su moneda (Fase 27); sin ella, el comercio no cambia. */
+  cambio?: CambioPrevisto;
 }
 
 /**
@@ -118,6 +121,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   const mercado = pais.mercado ? structuredClone(pais.mercado) : null;
   const estado = { tesoreria: pais.tesoreria };
   const banco = opciones.banco ? structuredClone(opciones.banco) : null;
+  const cambio = opciones.cambio ? structuredClone(opciones.cambio) : null;
   let cerrado = mercado?.cerrado ?? false;
   const dias = diasUnoSiguientes(opciones.fecha, opciones.meses ?? MESES_PREVISION);
   const foto = (fecha: string): MesPrevisto => {
@@ -140,6 +144,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   const meses = [foto(opciones.fecha)];
   dias.forEach((dia, k) => {
     if (banco) preverMes(id, banco, economia, dia);
+    if (cambio) preverMoneda({ economia, presupuesto, mercado } as EstadoPais, cambio);
     avanzarMes(economia);
     avanzarPresupuesto(presupuesto, economia, estado);
     if (mercado) {
@@ -191,6 +196,7 @@ export function recordarPrevision(partida: Partida): void {
     {
       fecha: partida.fecha,
       cambios: partida.cambiosPresupuesto,
+      cambio: cambioPara(partida, paisId),
       meses: MESES_RECORDADOS,
       dureza: durezaDe(partida.opciones.dificultad),
     },

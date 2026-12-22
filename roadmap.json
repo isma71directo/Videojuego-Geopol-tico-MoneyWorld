@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.27.0",
-  "actualizado": "2026-12-22T08:31:36Z",
+  "actualizado": "2026-12-22T08:42:27Z",
   "faseActiva": "fase-27",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "v0.27.0 fusionada. Fase 27 (moneda y divisas) concretada con el jugador: régimen, valor y reservas; controles de capital; crisis de divisas con decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares.",
-    "siguientePaso": "Tarea f27-t1: motor de las monedas en src/sim (regímenes de 2010, cambio de mercado, reservas y sus efectos).",
+    "siguientePaso": "Tarea f27-t2: pestaña Economía › Moneda (régimen, devaluar o revaluar, reservas y controles de capital) y decisiones de la IA.",
     "pendienteDelJugador": ["Probar la v0.27.0"]
   },
   "etapas": [
@@ -1551,15 +1551,15 @@
         {
           "id": "f27-t1",
           "titulo": "Motor de las monedas: régimen de 2010 de cada país, cambio de mercado y reservas, con efecto en el comercio, los precios y la deuda en divisas",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f27-t2",
           "titulo": "Decisiones del jugador en Economía › Moneda: régimen, devaluar o revaluar, comprar y vender reservas y controles de capital; la IA, con las mismas reglas",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {

@@ -2,7 +2,7 @@
  * Cómo se cuenta lo que pasa en el mundo (Fase 23): el titular con su ciudad, lo que ha pasado y
  * sus cifras. Lo usan los avisos, las noticias y el historial de cada país.
  */
-import { dineroConSigno, dolares, enteros, textoTipo } from '../compartido/formato';
+import { dineroConSigno, dolares, enteros, porcentaje, textoTipo } from '../compartido/formato';
 import { t } from '../i18n';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import type { Efecto } from '../av/sonido';
@@ -68,6 +68,7 @@ export function titularDe(hecho: Acontecimiento): string {
   }
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     ...datosDelBanco(hecho),
+    ...datosDeLaMoneda(hecho),
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
     destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
@@ -86,6 +87,10 @@ const datosDelBanco = ({ banco }: Acontecimiento): Record<string, string> =>
         perfil: banco.perfil ? t(`juego.banco.perfiles.${banco.perfil}.nombre`).toLowerCase() : '',
       }
     : {};
+
+/** Lo que hace falta para contar lo que le pasa a una moneda (Fase 27). */
+const datosDeLaMoneda = ({ moneda }: Acontecimiento): Record<string, string> =>
+  moneda ? { caida: porcentaje(Math.abs(moneda.caida) * 100) } : {};
 
 /** El nombre de un país, como lo da la pantalla. */
 export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
@@ -193,6 +198,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   bancoIntervenido: 'banco',
   bancoIndependiente: 'banco',
   leyBancoRechazada: 'parlamento',
+  monedaHundida: 'billete',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {

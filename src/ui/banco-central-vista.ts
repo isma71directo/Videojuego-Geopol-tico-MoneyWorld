@@ -46,6 +46,7 @@ import {
 import { simular, type MesPrevisto } from '../sim/prevision';
 import type { DecisionPendiente } from './cuadro-mando';
 import { crearDeslizador } from './componentes/deslizador';
+import { cambioPara } from '../sim/moneda';
 import { graficoLineas } from './componentes/graficos';
 import { crearMedidorTipos, type MedidorTipos } from './componentes/medidor-tipos';
 import { sonar } from './componentes/sonidos';
@@ -539,6 +540,7 @@ function preverTipos(partida: Partida, banco: BancoCentral, tipo?: number): MesP
       dureza: durezaDe(partida.opciones.dificultad),
       popularidad,
       banco: tipo === undefined ? banco : { ...banco, tipo },
+      cambio: cambioPara(partida, pais),
     },
   ).meses;
 }

@@ -6,6 +6,7 @@
  * migraciones (src/sim/guardado.ts) cada vez que cambia el formato.
  */
 import { ponerBancos, type Bancos } from './banco-central';
+import { ponerMonedas, type Monedas } from './moneda';
 import type { PoliticaMonetariaPropia } from './politica-monetaria';
 import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
@@ -48,9 +49,10 @@ import {
  *  - 12: v0.24.0: sucesos y decisiones, sin gestión fija (Fase 23).
  *  - 13: v0.25.0: las tasas de cada ministerio (Fase 24).
  *  - 14: v0.26.x: lo que los impuestos hacen a los precios, la desigualdad y las empresas (Fase 25).
- *  - 15: v0.27.0 en adelante: los bancos centrales y los tipos de interés (Fase 26).
+ *  - 15: v0.27.0: los bancos centrales y los tipos de interés (Fase 26).
+ *  - 16: v0.28.0 en adelante: las monedas, las reservas y el comercio con ellas (Fase 27).
  */
-export const FORMATO_PARTIDA = 15;
+export const FORMATO_PARTIDA = 16;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
@@ -92,6 +94,8 @@ export interface Partida {
   paises: Record<string, EstadoPais>;
   /** Los bancos centrales, por país o por unión monetaria (Fase 26); se ponen al empezar o cargar. */
   bancos?: Bancos;
+  /** Las monedas, por el banco que las emite (Fase 27); se ponen al empezar o al cargar. */
+  monedas?: Monedas;
   /** Lo que el jugador tiene decidido sobre los tipos de interés (tarea f26-t2). */
   politicaMonetaria?: PoliticaMonetariaPropia;
   /** Efectos en curso o por empezar (tarea f13-t1): cambian los datos de los países. */
@@ -233,6 +237,7 @@ export function crearPartida(
     paises: estados,
   };
   ponerBancos(partida, gobiernos);
+  ponerMonedas(partida, paises);
   return partida;
 }
 

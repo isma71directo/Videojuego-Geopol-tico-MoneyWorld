@@ -37,6 +37,7 @@ const entradas: Entradas = {
     ocde: archivo('ocde-tipos'),
     gobernanza: archivo('bm-gobernanza'),
     desigualdad: archivo('bm-desigualdad'),
+    divisas: archivo('bm-divisas'),
     extraordinario: archivo('eurostat-extraordinario'),
     energia: archivo('owid-energia'),
     emisiones: archivo('owid-emisiones'),
