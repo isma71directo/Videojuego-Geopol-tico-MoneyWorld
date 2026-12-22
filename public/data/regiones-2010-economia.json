@@ -2611,9 +2611,9 @@
     "BHS-andros-sur": {
       "superficie": 958,
       "origenSuperficie": "EST:mapa",
-      "capital": "Q14212925",
+      "capital": "Kemp's Bay",
       "origenCapital": "NE",
-      "ciudades": [["Q14212925",2000,"region"]],
+      "ciudades": [["Kemp's Bay",2000,"region"]],
       "sectores": null,
       "origenSectores": null,
       "recursos": []
@@ -9743,7 +9743,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Cardiff",
       "origenCapital": "WD",
-      "ciudades": [["Cardiff",361469,"region"],["Swansea",246700,""],["Wrexham",61603,""],["Merthyr Tudful",43820,""],["Q634054",14723,""],["Carmarthen",14185,""],["Aberystwyth",13040,""],["Haverfordwest",12042,""]],
+      "ciudades": [["Cardiff",361469,"region"],["Swansea",246700,""],["Wrexham",61603,""],["Merthyr Tudful",43820,""],["Conwy",14723,""],["Carmarthen",14185,""],["Aberystwyth",13040,""],["Haverfordwest",12042,""]],
       "sectores": [0.012,0.227,0.761],
       "origenSectores": "DOSE:2010",
       "recursos": [["carbon",514,["Tower Colliery","Ferndale Colliery","Albion Colliery"],"WD"]]
@@ -21663,7 +21663,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Cebú",
       "origenCapital": "WD",
-      "ciudades": [["Cebú",866171,"region"],["Q873377",120883,""],["Tagbilaran",96792,""],["Siquijor",25231,""]],
+      "ciudades": [["Cebú",866171,"region"],["Dumaguete",120883,""],["Tagbilaran",96792,""],["Siquijor",25231,""]],
       "sectores": [0.084,0.349,0.567],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",1,["Atlas"],"USGS"],["gas",1,["Alegria oil field"],"WD"],["oro",1,["Atlas"],"USGS"],["petroleo",1,["Alegria oil field"],"WD"],["plata",1,["Atlas"],"USGS"]]
@@ -21693,7 +21693,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Calambá",
       "origenCapital": "WD",
-      "ciudades": [["Pásay",392869,""],["Batangas",305607,""],["Q63145",301624,""],["San Pablo",248890,""],["Santa Cruz",110943,""]],
+      "ciudades": [["Pásay",392869,""],["Batangas",305607,""],["Imus",301624,""],["San Pablo",248890,""],["Santa Cruz",110943,""]],
       "sectores": [0.067,0.63,0.304],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",1,["Taysan"],"USGS"],["oro",1,["Taysan"],"USGS"],["plata",1,["Taysan"],"USGS"]]
@@ -21723,7 +21723,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Manila",
       "origenCapital": "NE",
-      "ciudades": [["Ciudad Quezón",2761720,""],["Manila",1652171,"pais"],["Q104125",246392,""]],
+      "ciudades": [["Ciudad Quezón",2761720,""],["Manila",1652171,"pais"],["Lucena",246392,""]],
       "sectores": [0.003,0.185,0.812],
       "origenSectores": "DOSE:2010",
       "recursos": []
@@ -21733,7 +21733,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "San Fernando",
       "origenCapital": "WD",
-      "ciudades": [["Dagupán",163676,""],["San Fernando",114963,"region"],["Laoag",104904,""],["Q235004",49747,""]],
+      "ciudades": [["Dagupán",163676,""],["San Fernando",114963,"region"],["Laoag",104904,""],["Vigan",49747,""]],
       "sectores": [0.269,0.28,0.451],
       "origenSectores": "DOSE:2010",
       "recursos": [["cromo",1,["Acoje"],"USGS"]]
@@ -21753,7 +21753,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Calapán",
       "origenCapital": "WD",
-      "ciudades": [["Puerto Princesa",222673,""],["Calapán",124173,"region"],["Q107011",52892,""],["Mamburao",39237,""],["Romblón",37995,""]],
+      "ciudades": [["Puerto Princesa",222673,""],["Calapán",124173,"region"],["Boac",52892,""],["Mamburao",39237,""],["Romblón",37995,""]],
       "sectores": [0.246,0.389,0.365],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",2,["Marcopper","Rio Tuba"],"USGS"],["cobalto",1,["Rio Tuba"],"USGS"],["niquel",1,["Rio Tuba"],"USGS"],["oro",1,["Marcopper"],"USGS"],["plata",1,["Marcopper"],"USGS"]]
@@ -21813,7 +21813,7 @@
       "origenSuperficie": "EST:mapa",
       "capital": "Tuguegarao",
       "origenCapital": "WD",
-      "ciudades": [["Tuguegarao",138865,"region"],["Q50179",135174,""],["Bayombong",57416,""],["Cabarroguis",29395,""],["Basco",7907,""]],
+      "ciudades": [["Tuguegarao",138865,"region"],["Ilagan",135174,""],["Bayombong",57416,""],["Cabarroguis",29395,""],["Basco",7907,""]],
       "sectores": [0.389,0.13,0.481],
       "origenSectores": "DOSE:2010",
       "recursos": [["cobre",1,["San Fabian"],"USGS"],["oro",1,["San Fabian"],"USGS"]]
@@ -27701,9 +27701,9 @@
     "USA-alaska": {
       "superficie": 1717856,
       "origenSuperficie": "WD",
-      "capital": "Q29445",
+      "capital": "Juneau",
       "origenCapital": "NE",
-      "ciudades": [["Q29445",31385,"region"]],
+      "ciudades": [["Juneau",31385,"region"]],
       "sectores": [0.007,0.371,0.622],
       "origenSectores": "DOSE:2010",
       "recursos": [["oro",11,["Pebble Copper (Pebble Beach)","Taurus","Donlin Creek"],"USGS"],["petroleo",7,["Bahía Prudhoe","Kuparuk River oil field","Badami Oil Field"],"WD"],["cobre",5,["Kennecott","Bond Creek - Orange Hill","Pebble Copper (Pebble Beach)"],"USGS"],["plata",5,["Taurus","Arctic Camp","Greens Creek"],"USGS"],["zinc",4,["Arctic Camp","Greens Creek","Lik - Su"],"USGS"],["plomo",3,["Greens Creek","Lik - Su","Red Dog"],"USGS"],["molibdeno",2,["Taurus","Quartz Hill"],"USGS"],["amianto",1,["Eagle (Slate Creek)"],"USGS"],["fosfatos",1,["Lisburne Group"],"USGS"]]

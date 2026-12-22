@@ -8,6 +8,7 @@ import { anotarDecision } from '../src/sim/decisiones-ia';
 import { valorDelImpuesto } from '../src/sim/impuestos';
 import { votarImpuestos, type Votacion } from '../src/sim/parlamento';
 import { crearPartida } from '../src/sim/partida';
+import { sonidosDeComponentes } from '../src/ui/componentes/sonidos';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
 import { cifrasDe, titularDe } from '../src/ui/hechos-vista';
 import {
@@ -120,13 +121,54 @@ describe('el resultado de una votación', () => {
       popularidad: -3.4,
       votacion,
     });
-    const { elemento } = mostrarVotacion(hecho, 'alto');
+    const { elemento } = mostrarVotacion(hecho, 'alto').ventana;
     expect(elemento.textContent).toContain('Se rechaza por 190 a 150');
     expect(elemento.textContent).toContain('10 se abstienen');
     expect(elemento.textContent).toContain('Tabaco: 90 %');
     expect(elemento.textContent).toContain('Popularidad: −3,4 puntos');
     // Lo rechazado no vale desde ningún día.
     expect(elemento.querySelector('.votacion__cambios small')).toBeNull();
+    cerrarVentanas();
+  });
+
+  it('el recuento enciende los escaños poco a poco y al final dice el resultado (tarea f24-t4)', async () => {
+    const partida = nueva();
+    const hecho = anotarDecision(partida, 'ESP', 'impuestosRechazados', {
+      fecha: '2010-03-04',
+      popularidad: -3.4,
+      votacion,
+    });
+    const suena: string[] = [];
+    sonidosDeComponentes((efecto) => suena.push(efecto));
+    // Un navegador que anima, con el tiempo en la mano.
+    const fotogramas: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => fotogramas.push(f));
+    const ahora = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    const animate = vi.fn(() => ({ finished: Promise.resolve(), cancel: vi.fn() }));
+    Object.assign(HTMLElement.prototype, { animate });
+    const { ventana, fin } = mostrarVotacion(hecho, 'alto', { contar: true });
+    const vistos = () => ventana.elemento.querySelectorAll('[data-visto]').length;
+    expect(ventana.elemento.textContent).toContain('Votando…');
+    expect(vistos()).toBe(0);
+    fotogramas.shift()!(1800);
+    expect(vistos()).toBeGreaterThan(150);
+    expect(vistos()).toBeLessThan(200);
+    expect(ventana.elemento.textContent).not.toContain('Se rechaza');
+    fotogramas.shift()!(2700);
+    await fin;
+    expect(vistos()).toBe(350);
+    expect(ventana.elemento.textContent).toContain('Se rechaza por 190 a 150');
+    expect(suena).toContain('votacionEmpieza');
+    expect(suena).toContain('votoCuenta');
+    expect(suena.at(-1)).toBe('votacionPerdida');
+    // Si se cierra a medias, no se queda esperando.
+    const otra = mostrarVotacion(hecho, 'alto', { contar: true });
+    otra.ventana.cerrar(true);
+    await otra.fin;
+    delete (HTMLElement.prototype as { animate?: unknown }).animate;
+    ahora.mockRestore();
+    vi.unstubAllGlobals();
+    sonidosDeComponentes(null);
     cerrarVentanas();
   });
 

@@ -65,7 +65,11 @@ export type Efecto =
   | 'alertaProtesta'
   | 'alertaBuenaNoticia'
   | 'pidenAyuda'
-  | 'ayudaEnviada';
+  | 'ayudaEnviada'
+  | 'votacionEmpieza'
+  | 'votoCuenta'
+  | 'votacionGanada'
+  | 'votacionPerdida';
 
 /** Efectos de interfaz: cortos, suaves y en tonos que no cansan. */
 export const EFECTOS: Record<Efecto, readonly Nota[]> = {
@@ -394,6 +398,34 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       volumen: 0.1,
     },
     { forma: 'sine', inicio: 0.1, duracion: 0.18, frecuencia: 784, volumen: 0.07 },
+  ],
+  // El Parlamento (tarea f24-t4): dos golpes de mazo al empezar, un toque por cada tanda de votos y,
+  // al final, aplausos con dos notas que suben o un murmullo con dos que bajan.
+  votacionEmpieza: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 420, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0, duracion: 0.08, frecuencia: 196, volumen: 0.14 },
+    { forma: 'ruido', inicio: 0.16, duracion: 0.05, frecuencia: 420, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.16, duracion: 0.1, frecuencia: 196, volumen: 0.14 },
+  ],
+  votoCuenta: [{ forma: 'sine', inicio: 0, duracion: 0.04, frecuencia: 1046.5, volumen: 0.04 }],
+  votacionGanada: [
+    { forma: 'ruido', inicio: 0, duracion: 0.06, frecuencia: 1800, volumen: 0.08 },
+    { forma: 'ruido', inicio: 0.08, duracion: 0.06, frecuencia: 2200, volumen: 0.08 },
+    { forma: 'ruido', inicio: 0.16, duracion: 0.08, frecuencia: 1900, volumen: 0.07 },
+    { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 523.3, volumen: 0.11 },
+    { forma: 'sine', inicio: 0.1, duracion: 0.19, frecuencia: 784, volumen: 0.11 },
+  ],
+  votacionPerdida: [
+    {
+      forma: 'ruido',
+      inicio: 0,
+      duracion: 0.28,
+      frecuencia: 420,
+      frecuenciaFinal: 260,
+      volumen: 0.1,
+    },
+    { forma: 'triangle', inicio: 0, duracion: 0.12, frecuencia: 311.1, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.12, duracion: 0.17, frecuencia: 233.1, volumen: 0.12 },
   ],
   // Los impuestos (tarea f21-t4): al subirlos, dos monedas que caen en la hucha; al bajarlos, una
   // que sale; al aprobarlos, la caja registradora (el cajón y la campanilla).

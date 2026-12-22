@@ -2356,7 +2356,11 @@
       "balanceSi": "{dinero} al año. Popularidad: {puntos}.",
       "balanceNo": "Habría dado {dinero} al año. Popularidad: {puntos}.",
       "perdida": "El Parlamento ha dicho que no: nada cambia. Prueba con menos subida o con más apoyo.",
-      "votacion": "Parlamento · {pais}"
+      "votando": "Votando…",
+      "votacionTitulo": "Parlamento · {pais}",
+      "decretoTitulo": "Impuestos por decreto · {pais}",
+      "ultimosDecretos": "Últimos decretos",
+      "ningunDecreto": "Todavía no has cambiado ningún impuesto."
     }
   },
   "hojaDeRuta": {
@@ -2553,7 +2557,31 @@
       "avion": "Avión",
       "megafono": "Protestas",
       "ayuda": "Ayuda",
-      "trofeo": "Triunfo deportivo"
+      "trofeo": "Triunfo deportivo",
+      "torre": "Torre eléctrica",
+      "botella": "Botella",
+      "llave": "Llave",
+      "dado": "Dado",
+      "envio": "Envío de dinero",
+      "brecha": "Brecha",
+      "pastilla": "Pastilla",
+      "cursor": "Cursor",
+      "telefono": "Teléfono",
+      "semaforo": "Semáforo",
+      "cubiertos": "Cubiertos",
+      "pizarra": "Pizarra",
+      "entrada": "Entrada",
+      "disco": "Disco",
+      "candado": "Casa cerrada",
+      "coche": "Coche",
+      "matricula": "Matrícula",
+      "ancla": "Ancla",
+      "pez": "Pez",
+      "gota": "Gota",
+      "vaca": "Vaca",
+      "reloj-arena": "Reloj de arena",
+      "coche-humo": "Coche que contamina",
+      "venta-casa": "Casa que se vende"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -2623,7 +2651,11 @@
       "alertaProtesta": "Suceso: protesta",
       "alertaBuenaNoticia": "Suceso: buena noticia",
       "pidenAyuda": "Un país pide ayuda",
-      "ayudaEnviada": "Ayuda enviada"
+      "ayudaEnviada": "Ayuda enviada",
+      "votacionEmpieza": "Parlamento: empieza la votación",
+      "votoCuenta": "Parlamento: un voto más",
+      "votacionGanada": "Parlamento: votación ganada",
+      "votacionPerdida": "Parlamento: votación perdida"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -2786,6 +2818,12 @@
       "escala": "Todas las notas",
       "bajar": "Bajar la nota",
       "subir": "Subir la nota"
+    },
+    "parlamento": {
+      "titulo": "Parlamento",
+      "nota": "El hemiciclo y el recuento de una votación, con sus sonidos.",
+      "ganar": "Votación ganada",
+      "perder": "Votación perdida"
     }
   }
 }

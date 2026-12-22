@@ -70,6 +70,18 @@
     "PAN|Ciudad de Colón": "Colón",
     "KHM|Ciudad de Battambang": "Battambang"
   },
+  "nombresWikidata": {
+    "_nota": "Capitales de provincia que en Wikidata no tienen nombre ni en español ni en inglés: identificador → nombre que se usa.",
+    "Q14212925": "Kemp's Bay",
+    "Q634054": "Conwy",
+    "Q873377": "Dumaguete",
+    "Q104125": "Lucena",
+    "Q63145": "Imus",
+    "Q235004": "Vigan",
+    "Q107011": "Boac",
+    "Q50179": "Ilagan",
+    "Q29445": "Juneau"
+  },
   "excluir": {
     "_nota": "Lugares de Natural Earth que no se usan por ser erróneos: «país|nombre de Natural Earth» → motivo.",
     "DZA|Arak": "Oasis del Sáhara con la población de Arak (Irán): no es una ciudad de más de 100 000 habitantes.",

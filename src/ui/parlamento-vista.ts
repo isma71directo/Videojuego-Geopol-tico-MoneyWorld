@@ -16,7 +16,9 @@ import { preverVotacion, type Camara, type PrevisionVoto, type Votacion } from '
 import type { Partida } from '../sim/partida';
 import { describirCambio } from './cambios-presupuesto';
 import { posicionEnCascada } from './componentes/geometria';
+import { reducirMovimiento } from './componentes/animacion';
 import { conInformacion } from './componentes/info';
+import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { el, type Hijo } from './dom';
 import { conSigno, nombrePais, titularDe } from './hechos-vista';
@@ -259,24 +261,109 @@ export function contenidoVotacion(
 }
 
 const ANCHO_VOTACION = 440;
+/** Cuánto dura el recuento, en milisegundos. */
+const RECUENTO_MS = 1600;
+/** Cada cuánto suena un voto (en partes del recuento). */
+const TOQUES = 10;
 
-/** Abre el resultado de una votación, en el centro. */
+/**
+ * El recuento (tarea f24-t4): los escaños se encienden desde los dos lados mientras suben los
+ * contadores, y al final se dice el resultado. Donde no se anima, sale todo a la vez.
+ */
+export function recontar(raiz: HTMLElement, v: Votacion): { fin: Promise<void>; acabar(): void } {
+  let resolver: () => void = () => undefined;
+  const fin = new Promise<void>((resolve) => (resolver = resolve));
+  let acabado = false;
+  const reserva: { id?: ReturnType<typeof setTimeout> } = {};
+  const asientos = (lado: Lado): Element[] => [
+    ...raiz.querySelectorAll(`.hemiciclo [data-lado="${lado}"]`),
+  ];
+  // (Los votos en contra, desde la derecha.)
+  const porLado = { favor: asientos('favor'), duda: asientos('duda'), contra: asientos('contra') };
+  porLado.contra.reverse();
+  const reparto = repartoDe(v);
+  const cifras = Object.fromEntries(
+    LADOS.map((lado) => [lado, raiz.querySelector(`.votos__leyenda [data-lado="${lado}"] strong`)]),
+  ) as Record<Lado, Element | null>;
+  const poner = (parte: number): void => {
+    for (const lado of LADOS) {
+      const n = Math.round(reparto[lado] * parte);
+      for (const asiento of porLado[lado].slice(0, n)) asiento.setAttribute('data-visto', '');
+      const cifra = cifras[lado];
+      if (cifra) cifra.textContent = enteros(n);
+    }
+  };
+  const acabar = (): void => {
+    if (acabado) return;
+    acabado = true;
+    clearTimeout(reserva.id);
+    poner(1);
+    delete raiz.dataset.contando;
+    const resultado = raiz.querySelector('.votacion__resultado');
+    if (resultado) resultado.textContent = resultadoDe(v);
+    if (!v.decreto) sonar(v.aprobada ? 'votacionGanada' : 'votacionPerdida');
+    resolver();
+  };
+  const seAnima = !v.decreto && typeof raiz.animate === 'function' && !reducirMovimiento();
+  if (!seAnima) {
+    acabar();
+    return { fin, acabar };
+  }
+  raiz.dataset.contando = '';
+  raiz.querySelector('.votacion__resultado')!.textContent = t('juego.parlamento.votando');
+  poner(0);
+  sonar('votacionEmpieza');
+  // (Con la pestaña del navegador escondida no hay fotogramas: acaba igual.)
+  reserva.id = setTimeout(acabar, RECUENTO_MS + 600);
+  const inicio = performance.now();
+  let toques = 1;
+  const paso = (ahora: number): void => {
+    if (acabado) return;
+    const parte = Math.min(1, Math.max(0, (ahora - inicio) / RECUENTO_MS));
+    if (parte >= 1) {
+      acabar();
+      return;
+    }
+    poner(parte);
+    if (parte * TOQUES >= toques) {
+      toques++;
+      sonar('votoCuenta');
+    }
+    requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+  return { fin, acabar };
+}
+
+/**
+ * Abre el resultado de una votación, en el centro. Con `contar`, se ve el recuento; `fin` se cumple
+ * cuando se sabe el resultado (o si se cierra antes).
+ */
 export function mostrarVotacion(
   hecho: Acontecimiento,
   nivel?: Parameters<typeof fechaDeAplicacion>[2],
-): Ventana {
+  { contar = false } = {},
+): { ventana: Ventana; fin: Promise<void> } {
   const pantalla = { ancho: window.innerWidth, alto: window.innerHeight };
-  return abrirVentana({
+  const contenido = el('div', { class: 'votacion' }, ...contenidoVotacion(hecho, nivel));
+  let recuento: ReturnType<typeof recontar> | null = null;
+  const ventana = abrirVentana({
     id: 'votacion',
-    titulo: t('juego.parlamento.votacion', { pais: nombrePais(hecho.pais) }),
-    icono: 'parlamento',
+    titulo: t(`juego.parlamento.${hecho.votacion?.decreto ? 'decreto' : 'votacion'}Titulo`, {
+      pais: nombrePais(hecho.pais),
+    }),
+    icono: hecho.votacion?.decreto ? 'impuestos' : 'parlamento',
     ancho: ANCHO_VOTACION,
     posicion: {
       x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),
       y: posicionEnCascada(0, pantalla, ANCHO_VOTACION).y,
     },
-    contenido: [el('div', { class: 'votacion' }, ...contenidoVotacion(hecho, nivel))],
+    contenido: [contenido],
+    alCerrar: () => recuento?.acabar(),
   });
+  ventana.cuerpo.replaceChildren(contenido);
+  if (contar) recuento = recontar(contenido, hecho.votacion!);
+  return { ventana, fin: recuento?.fin ?? Promise.resolve() };
 }
 
 // ── Política › Parlamento ──
@@ -343,9 +430,17 @@ export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento
           ]
         : [el('p', { class: 'parlamento__entrada' }, t('juego.parlamento.sinVoto'))]),
       boton,
-      el('h3', { class: 'panel-pais__apartado' }, t('juego.parlamento.ultimas')),
+      el(
+        'h3',
+        { class: 'panel-pais__apartado' },
+        t(`juego.parlamento.${camara.vota ? 'ultimas' : 'ultimosDecretos'}`),
+      ),
       votaciones.length === 0
-        ? el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.parlamento.ninguna'))
+        ? el(
+            'p',
+            { class: 'presupuesto-ministerio__nota' },
+            t(`juego.parlamento.${camara.vota ? 'ninguna' : 'ningunDecreto'}`),
+          )
         : el('ul', { class: 'parlamento__ultimas' }, ...votaciones.map((h) => fila(h, abrir))),
     );
   };

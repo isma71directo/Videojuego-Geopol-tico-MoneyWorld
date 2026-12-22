@@ -14,6 +14,10 @@
   margin: 0 auto;
 }
 
+.hemiciclo circle {
+  transition: fill 0.18s ease-out;
+}
+
 .hemiciclo [data-lado='favor'] {
   fill: var(--voto-favor);
 }
@@ -209,6 +213,25 @@
 .parlamento__ultimas [data-aprobada='false'] strong,
 .votacion__resultado[data-aprobada='false'] {
   color: var(--peligro);
+}
+
+/* El recuento (tarea f24-t4): los que aún no han votado, apagados; el balance, al final. */
+.votacion[data-contando] .hemiciclo circle:not([data-visto]) {
+  fill: var(--borde);
+}
+
+.votacion[data-contando] .votacion__balance {
+  visibility: hidden;
+}
+
+.votacion[data-contando] .votacion__resultado {
+  color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hemiciclo circle {
+    transition: none;
+  }
 }
 
 /* El resultado. */

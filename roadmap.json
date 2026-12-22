@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.24.0",
-  "actualizado": "2026-12-22T00:41:46Z",
+  "actualizado": "2026-12-22T00:52:25Z",
   "faseActiva": "fase-24",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f24-t3 hecha: los impuestos se votan en el Parlamento (o salen por decreto donde no se vota); la IA también vota los suyos.",
-    "siguientePaso": "f24-t4: animación y sonidos de la votación, iconos de los impuestos nuevos y cerrar la v0.25.0.",
+    "resumen": "f24-t4 hecha: el recuento de la votación se ve diputado a diputado con sus sonidos, y cada impuesto tiene su icono.",
+    "siguientePaso": "Cerrar la v0.25.0 y actualizar el PR #44.",
     "pendienteDelJugador": ["Probar la v0.23.0 y la v0.24.0 (PR #44)"]
   },
   "etapas": [
@@ -1422,12 +1422,12 @@
           "titulo": "Votación sencilla en el Parlamento: cuenta la popularidad, cuánto sube y a quién afecta; si sale que no, no se aplica",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/b7d913f"
         },
         {
           "id": "f24-t4",
           "titulo": "Audiovisual: el hemiciclo con los votos, iconos de los impuestos nuevos y sonidos de la votación",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }

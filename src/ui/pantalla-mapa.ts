@@ -550,14 +550,22 @@ export function abrirPantallaMapa(
           contarEmergencia(hecho, antes);
         }
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
-        barraPartida?.actualizar(partida);
-        for (const hecho of mensaje.hechos) contarVotacion(hecho);
-        refrescarRespuesta(mensaje.hechos);
-        franja?.llegan(mensaje.hechos);
-        refrescarNoticias();
-        refrescarParlamento();
-        marcas?.refrescar();
-        refrescarLateral();
+        const contar = (): void => {
+          if (!elemento.isConnected) return;
+          barraPartida?.actualizar(partida);
+          refrescarRespuesta(mensaje.hechos);
+          franja?.llegan(mensaje.hechos);
+          refrescarNoticias();
+          refrescarParlamento();
+          marcas?.refrescar();
+          refrescarLateral();
+        };
+        const votacion = mensaje.hechos.find(
+          (h) => h.votacion && h.pais === partida.jugador.paisId,
+        );
+        // (Una votación propia se cuenta cuando acaba el recuento: antes no se sabe el resultado.)
+        if (votacion) void contarVotacion(votacion).then(contar);
+        else contar();
         return;
       }
       // Un día nuevo o efectos distintos cambian lo que dice «Efectos en curso» (tarea f13-t2).
@@ -587,14 +595,12 @@ export function abrirPantallaMapa(
     if (enPrueba) programarPrueba(motor, partida);
   }
   /** El resultado de una votación propia: queda pendiente lo aprobado y se enseña (tarea f24-t3). */
-  function contarVotacion(hecho: Acontecimiento): void {
-    if (!partida || !hecho.votacion || hecho.pais !== partida.jugador.paisId) return;
-    const nivel = partida.paises[hecho.pais]?.economia?.nivelRenta;
-    if (nivel && hecho.votacion.aprobada) {
-      anotarOrdenados(hecho.fecha, nivel, hecho.votacion.cambios);
-    }
-    impuestosVotados(hecho.votacion);
-    abrirVotacion(hecho);
+  async function contarVotacion(hecho: Acontecimiento): Promise<void> {
+    const votacion = hecho.votacion!;
+    const nivel = partida?.paises[hecho.pais]?.economia?.nivelRenta;
+    if (nivel && votacion.aprobada) anotarOrdenados(hecho.fecha, nivel, votacion.cambios);
+    await mostrarVotacion(hecho, nivel, { contar: true }).fin;
+    impuestosVotados(votacion);
   }
   function abrirVotacion(hecho: Acontecimiento): void {
     // (Desde cuándo vale cada cambio, solo en el propio: la IA los aplica en enero.)

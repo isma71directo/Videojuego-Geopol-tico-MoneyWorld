@@ -72,6 +72,7 @@ interface Manual {
   asignarPais: Record<string, string>;
   /** Capitales de provincia de Wikidata que no se usan (datos erróneos o de otro país). */
   capitalesExcluidas: Record<string, string>;
+  nombresWikidata: Record<string, string>;
 }
 type Lugar = Feature<Point, Record<string, string | number | null>>;
 
@@ -99,6 +100,7 @@ const sinNotas = <T>(tabla: Record<string, T | string>): Map<string, T> =>
 const capitalesNE = sinNotas<string>(manual.capitalesNE);
 const capitalesWikidata = sinNotas<string[]>(manual.capitalesWikidata);
 const nombresCorregidos = sinNotas<string>(manual.nombres);
+const nombresWikidata = sinNotas<string>(manual.nombresWikidata);
 const excluidos = sinNotas<string>(manual.excluir);
 const asignarPais = sinNotas<string>(manual.asignarPais);
 const capitalesExcluidas = sinNotas<string>(manual.capitalesExcluidas);
@@ -334,7 +336,9 @@ function limpiarNombreUnidad(nombre: string): string {
  */
 function nombreDeCapital(capital: CapitalUnidad, nombreUnidad: string): string {
   const raro = /[āēīōūḥṭṣḍẓġ]/u;
-  let nombre = capital.es ?? capital.en ?? capital.qid;
+  let nombre = capital.es ?? capital.en ?? nombresWikidata.get(capital.qid);
+  // (Nunca un identificador en el mapa: se le pone nombre en la tabla manual.)
+  if (!nombre) throw new Error(`Falta el nombre de ${capital.qid} en manual/ciudades-2010.json`);
   if (raro.test(nombre) && capital.en && !raro.test(capital.en)) nombre = capital.en;
   nombre = nombre.replace(/ \([^)]*\)$/u, '');
   const sinCiudad = nombre.replace(/^Ciudad de /u, '');

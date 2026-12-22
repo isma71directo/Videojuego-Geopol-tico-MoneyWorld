@@ -234,7 +234,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
       expect(t(`juego.impuestos.nombres.${k}`)).not.toContain('juego.');
       expect(t(`juego.impuestos.ayudas.${k}`)).not.toContain('juego.');
     }
-    expect(new Set(Object.values(ICONO_IMPUESTO)).size).toBeGreaterThan(IMPUESTOS.length / 2);
+    expect(new Set(Object.values(ICONO_IMPUESTO)).size).toBe(IMPUESTOS.length);
     const sonidos: string[] = [];
     sonidosDeComponentes((efecto) => sonidos.push(efecto));
     try {

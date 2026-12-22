@@ -275,6 +275,16 @@ describe('nombres de las ciudades (ajuste f4-a5)', () => {
     expect(raros.map((c) => c.nombre)).toEqual([]);
   });
 
+  it('ninguna ciudad se llama como un identificador', () => {
+    expect(ciudades.filter((c) => /^Q\d+$/.test(c.nombre))).toEqual([]);
+    expect(buscar('Juneau')?.capitalDe).toBe('Alaska');
+    const regiones = readFileSync(
+      new URL('../public/data/regiones-2010-economia.json', import.meta.url),
+      'utf8',
+    );
+    expect(regiones).not.toMatch(/"Q\d+"/);
+  });
+
   it('no incluye los lugares erróneos de Natural Earth', () => {
     expect(ciudades.some((c) => c.pais === 'DZA' && c.nombre === 'Arak')).toBe(false);
     expect(ciudades.some((c) => c.pais === 'SAU' && c.nombre.startsWith('Al Ḥ'))).toBe(false);

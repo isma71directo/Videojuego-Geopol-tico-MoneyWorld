@@ -2,6 +2,30 @@
  * Iconos vectoriales de los indicadores y de la interfaz (GDD, sección 7.1). Son SVG propios, dibujados con
  * trazo y `currentColor`, así que toman el color del texto que los rodea.
  */
+import relojArena from './iconos/reloj-arena.svg?raw';
+import torre from './iconos/torre.svg?raw';
+import cocheHumo from './iconos/coche-humo.svg?raw';
+import botella from './iconos/botella.svg?raw';
+import llave from './iconos/llave.svg?raw';
+import dado from './iconos/dado.svg?raw';
+import envio from './iconos/envio.svg?raw';
+import brecha from './iconos/brecha.svg?raw';
+import pastilla from './iconos/pastilla.svg?raw';
+import cursor from './iconos/cursor.svg?raw';
+import telefono from './iconos/telefono.svg?raw';
+import semaforo from './iconos/semaforo.svg?raw';
+import cubiertos from './iconos/cubiertos.svg?raw';
+import pizarra from './iconos/pizarra.svg?raw';
+import entrada from './iconos/entrada.svg?raw';
+import disco from './iconos/disco.svg?raw';
+import ventaCasa from './iconos/venta-casa.svg?raw';
+import candado from './iconos/candado.svg?raw';
+import coche from './iconos/coche.svg?raw';
+import matricula from './iconos/matricula.svg?raw';
+import ancla from './iconos/ancla.svg?raw';
+import pez from './iconos/pez.svg?raw';
+import gota from './iconos/gota.svg?raw';
+import vaca from './iconos/vaca.svg?raw';
 import terremoto from './iconos/terremoto.svg?raw';
 import ola from './iconos/ola.svg?raw';
 import huracan from './iconos/huracan.svg?raw';
@@ -213,6 +237,31 @@ const ICONOS = {
   cargar,
   ajustes,
   // Exportar e importar la partida (tarea f14-t3).
+  // Los impuestos de cada ministerio (tarea f24-t4).
+  'reloj-arena': relojArena,
+  torre,
+  'coche-humo': cocheHumo,
+  botella,
+  llave,
+  dado,
+  envio,
+  brecha,
+  pastilla,
+  cursor,
+  telefono,
+  semaforo,
+  cubiertos,
+  pizarra,
+  entrada,
+  disco,
+  'venta-casa': ventaCasa,
+  candado,
+  coche,
+  matricula,
+  ancla,
+  pez,
+  gota,
+  vaca,
   exportar,
   importar,
   // Indicador de guardado (tarea f14-t4).
