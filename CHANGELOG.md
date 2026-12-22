@@ -7,6 +7,36 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.25.0 - 2026-12-22
+
+Fase 24: impuestos de cada ministerio y Parlamento (decisión del jugador: muchísimos más impuestos, que
+se vean desde cada ministerio y desde el Parlamento).
+
+### Añadido
+
+- **De 17 a 79 impuestos**, tasas, recargos y copagos, cada uno con su ministerio, quién lo paga y lo
+  que recauda: turismo, plásticos, peajes, tasas universitarias, copago sanitario, multas…
+- Pestaña **«Impuestos y tasas» en cada ministerio**, con lo que recauda y qué parte de su gasto cubre;
+  y buscador y filtros en Gobierno › Impuestos.
+- **Votación en el Parlamento:** antes de votar se ve cuántos están a favor, en contra y dudando, la
+  probabilidad de que salga y la popularidad que se juega. Si se pierde, no cambia nada y baja la
+  popularidad.
+- **Decretos** en los regímenes de partido único, monarquías absolutas, juntas y teocracias: siempre
+  salen, pero molestan casi el doble.
+- **Política › Parlamento:** el hemiciclo, por qué votan así, las últimas votaciones y todos los
+  impuestos.
+- **La IA vota sus subidas**, a veces las pierde, y crea impuestos nuevos.
+- Recuento escaño a escaño, 4 sonidos y 24 iconos nuevos.
+
+### Corregido
+
+- Nueve capitales de provincia (Juneau, Conwy, Vigan…) salían en el mapa con un código en lugar de su
+  nombre.
+
+### Cambiado
+
+- Las partidas guardadas pasan al formato 13.
+
 ## 0.24.0 - 2026-12-22
 
 Fase 23: catástrofes, crisis y decisiones (decisión del jugador: que a un país le vaya mal por lo que

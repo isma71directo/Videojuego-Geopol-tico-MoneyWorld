@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.24.0",
+  "versionActual": "0.25.0",
   "actualizado": "2026-12-22T00:52:25Z",
-  "faseActiva": "fase-24",
+  "faseActiva": "fase-25",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f24-t4 hecha: el recuento de la votación se ve diputado a diputado con sus sonidos, y cada impuesto tiene su icono.",
-    "siguientePaso": "Cerrar la v0.25.0 y actualizar el PR #44.",
-    "pendienteDelJugador": ["Probar la v0.23.0 y la v0.24.0 (PR #44)"]
+    "resumen": "Fase 24 cerrada (v0.25.0): 79 impuestos repartidos por ministerios, votación en el Parlamento y recuento animado.",
+    "siguientePaso": "Fase 25 (v0.26.0): efectos de los impuestos en la inflación, la desigualdad y la deslocalización, y simulador.",
+    "pendienteDelJugador": ["Probar la v0.23.0, la v0.24.0 y la v0.25.0 y fusionar el PR #44"]
   },
   "etapas": [
     {
@@ -1401,7 +1401,7 @@
       "dependeDe": ["fase-23"],
       "hechoCuando": "Cada ministerio tiene sus impuestos y tasas, y los cambios se votan",
       "pruebaJugador": "Subir una tasa desde Sanidad, ver el impuesto en el Parlamento y ganar o perder la votación",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f24-t1",
@@ -1429,7 +1429,7 @@
           "titulo": "Audiovisual: el hemiciclo con los votos, iconos de los impuestos nuevos y sonidos de la votación",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/1cac353"
         }
       ]
     },
@@ -1442,7 +1442,7 @@
       "dependeDe": ["fase-24"],
       "hechoCuando": "Todos los impuestos funcionan y el simulador acierta de forma aproximada",
       "pruebaJugador": "Subir el IVA y el IRPF y comparar la previsión con el resultado real a 6 meses",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f25-t1",
@@ -2828,7 +2828,7 @@
       "tareas": [
         {
           "id": "f64-t1",
-          "titulo": "Una o dos cámaras con los escaños de 2010",
+          "titulo": "Una o dos cámaras con los escaños de cada partido (desde la Fase 24 hay una, sin partidos)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2842,7 +2842,7 @@
         },
         {
           "id": "f64-t3",
-          "titulo": "Audiovisual: hemiciclo animado con la votación escaño a escaño y sonidos de la votación",
+          "titulo": "Audiovisual: el hemiciclo por partidos (el recuento escaño a escaño ya está desde la Fase 24)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -5067,6 +5067,18 @@
         "Mandar dinero, policías y bomberos a otros países; quien recibe ayuda se acuerda",
         "Los gobiernos de la IA aprueban leyes que salen bien, a medias o mal, hacen presupuestos prudentes o electoralistas y responden a lo que les pasa",
         "Franja de noticias, Informes › Noticias con filtros, chinchetas en el mapa e historial de cada país con lo que le ha cambiado el último año"
+      ]
+    },
+    {
+      "version": "0.25.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "De 17 a 79 impuestos, tasas, recargos y copagos, repartidos por los ministerios: turismo, plásticos, peajes, tasas universitarias, copago sanitario, multas…",
+        "Pestaña «Impuestos y tasas» en cada ministerio; en Gobierno › Impuestos y en Política › Parlamento están todos, con buscador y filtros",
+        "Los impuestos se votan en el Parlamento: antes se ve cómo irían los votos y la probabilidad de que salga; si se pierde, nada cambia y baja la popularidad",
+        "Donde no se vota se gobierna por decreto, que siempre sale pero molesta casi el doble",
+        "La IA también lleva sus subidas al Parlamento, a veces las pierde, y crea impuestos nuevos",
+        "El recuento se ve escaño a escaño, con sus sonidos, y cada impuesto tiene su icono"
       ]
     }
   ]
