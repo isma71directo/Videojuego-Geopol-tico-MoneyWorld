@@ -5,7 +5,7 @@
  *  - Siete sectores, con los datos reales de 2010 de la ONU. Cada uno produce según
  *    productividad × capital^α × trabajo^(1 − α).
  *  - Sin azar: la economía cambia por las decisiones (inversión, gasto, impuestos, servicios…).
- *    Mientras no las haya (presupuesto y deuda, Fases 19 y 20; impuestos, Fases 21 y 22),
+ *    Mientras no las haya (presupuesto y deuda, Fases 19 y 20; impuestos, Fases 21 y 25),
  *    evoluciona según el modelo.
  *  - Arranque: cada país crece en 2010 como creció de verdad, y esa diferencia con su crecimiento
  *    potencial se apaga poco a poco.
@@ -34,11 +34,10 @@
  *
  * Inflación (tarea f16-t2; persistente, decisión del jugador): cada país arrastra la suya (las
  * expectativas); baja si el paro está por encima del estructural y sube si está por debajo (curva
- * de Phillips), sin un ancla que la arregle sola hasta el banco central (Fase 23). Una inflación
+ * de Phillips), sin un ancla que la arregle sola hasta el banco central (Fase 26). Una inflación
  * alta resta inversión y confianza de las empresas; la deflación frena el consumo.
  */
 import config from './config/economia.json';
-import configGestion from './config/gestion.json';
 import type { Sistema } from './motor';
 import type { TipoAlerta } from './alertas';
 import type { Partida } from './partida';
@@ -118,8 +117,6 @@ export interface EconomiaPais {
   desequilibrio: DesequilibrioEconomia;
   /** Cuánto se aparta el PIB del camino de su producción por la demanda (tanto por uno). */
   brechaDemanda: number;
-  /** Cómo gestiona su gobierno, de 0 a 1 (ajuste f20-a4); sin ella, en el país del jugador. */
-  gestion?: number;
   /** PIB potencial: lo que producirían su capital, su trabajo y su productividad. */
   pibPotencial: number;
   sectores: Record<Sector, SectorEconomia>;
@@ -391,24 +388,10 @@ export function durezaDe(dificultad: string | undefined): number {
 
 /** Crecimiento anual de la productividad de un sector de un país. */
 function crecimientoProductividad(
-  economia: Pick<EconomiaPais, 'crecimientoProductividad' | 'gestion'>,
+  economia: Pick<EconomiaPais, 'crecimientoProductividad'>,
   sector: Sector,
 ): number {
-  return (
-    economia.crecimientoProductividad +
-    config.productividadSector[sector] +
-    efectoDeLaGestion(economia.gestion)
-  );
-}
-
-/**
- * Lo que suma o resta al año a la productividad la gestión del gobierno (ajuste f20-a4): una mala
- * la desgasta mucho más deprisa de lo que una buena la empuja. Sin gestión (el jugador), nada.
- */
-export function efectoDeLaGestion(gestion: number | undefined): number {
-  if (gestion === undefined) return 0;
-  const diferencia = gestion - configGestion.centro;
-  return diferencia * (diferencia < 0 ? configGestion.desgaste : configGestion.empuje);
+  return economia.crecimientoProductividad + config.productividadSector[sector];
 }
 
 /** Inversión que acumula capital, en tanto por uno del PIB. */
@@ -709,6 +692,40 @@ export function avanzarMes(economia: EconomiaPais): void {
   economia.serie.push(Math.round(economia.pib));
   avanzarParo(economia);
   avanzarInflacion(economia);
+}
+
+/**
+ * Un golpe a la economía (o un empujón) por algo que ha pasado (tarea f23-t1): cambia en tanto por
+ * uno el capital, la productividad y el trabajo de todos los sectores, y con ellos el PIB y su
+ * potencial. Devuelve el valor del capital destruido (negativo, si se gana), en dólares de 2010.
+ */
+export function golpear(
+  economia: EconomiaPais,
+  cambio: { capital: number; productividad: number; trabajo: number },
+): number {
+  const { sectores } = economia;
+  const potencial = (): number => SECTORES.reduce((t, s) => t + produccion(sectores[s]), 0);
+  const antes = potencial();
+  let destruido = 0;
+  for (const s of SECTORES) {
+    const sector = sectores[s];
+    destruido -= sector.capital * cambio.capital;
+    sector.capital *= 1 + cambio.capital;
+    sector.productividad *= 1 + cambio.productividad;
+    sector.trabajo *= 1 + cambio.trabajo;
+  }
+  const factor = antes > 0 ? potencial() / antes : 1;
+  economia.pib *= factor;
+  economia.pibPotencial *= factor;
+  for (const s of SECTORES) sectores[s].valor *= factor;
+  return destruido;
+}
+
+/** Suma puntos a la confianza de los consumidores y de las empresas, dentro de sus límites. */
+export function cambiarConfianza(economia: EconomiaPais, puntos: number): void {
+  const limites = [confianza.minimo, confianza.maximo] as const;
+  economia.confianzaConsumidores = recortar(economia.confianzaConsumidores + puntos, limites);
+  economia.confianzaEmpresas = recortar(economia.confianzaEmpresas + puntos, limites);
 }
 
 /** Crecimiento del PIB en los últimos 12 meses (tanto por uno), o null si aún no hay un año. */

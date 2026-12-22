@@ -40,6 +40,10 @@ import { editorPresupuesto } from '../src/ui/presupuesto-editable';
 import { presupuestoMinisterio } from '../src/ui/presupuesto-ministerio';
 import { deudaTesoro } from '../src/ui/deuda-tesoro';
 import { vistaImpuestos } from '../src/ui/impuestos-vista';
+import { ponerContexto } from '../src/ui/hechos-vista';
+import { mostrarVotacion } from '../src/ui/parlamento-vista';
+import type { Acontecimiento } from '../src/sim/acontecimientos';
+import type { Votacion } from '../src/sim/parlamento';
 import { ofertasDeAyuda } from '../src/sim/acreedores';
 import { ponerNombresDePaises } from '../src/ui/cambios-presupuesto';
 import { fechaDelMes, haciendaDelMes } from '../src/sim/hacienda';
@@ -316,6 +320,54 @@ function alertasEconomicas(): HTMLElement {
         return el('li', {}, boton);
       }),
     ),
+  );
+}
+
+/** El recuento de una votación (tarea f24-t4), ganada y perdida, con sus sonidos. */
+function parlamento(conjunto: ConjuntoPaises): HTMLElement {
+  ponerContexto({ nombreDe: (id) => conjunto.paises[id]?.nombre ?? id, ciudades: () => [] });
+  const muestra = (aprobada: boolean): Acontecimiento => {
+    const votacion: Votacion = {
+      escanos: 350,
+      aFavor: aprobada ? 186 : 148,
+      enContra: aprobada ? 158 : 197,
+      abstenciones: aprobada ? 6 : 5,
+      aprobada,
+      cambios: [{ tipo: 'impuesto', impuesto: 'tabaco', valor: aprobada ? 80 : 95 }],
+      dinero: aprobada ? 4.1e8 : 1.7e9,
+    };
+    return {
+      id: `galeria-votacion-${aprobada}`,
+      tipo: aprobada ? 'impuestosAprobados' : 'impuestosRechazados',
+      pais: 'ESP',
+      fecha: '2010-01-01',
+      lugar: 0,
+      intensidad: 1,
+      fallecidos: 0,
+      danos: 0,
+      coste: 0,
+      pib: 0,
+      popularidad: aprobada ? -0.4 : -3.2,
+      votacion,
+    };
+  };
+  const boton = (aprobada: boolean): HTMLElement => {
+    const b = el(
+      'button',
+      { class: 'boton', type: 'button' },
+      icono('parlamento'),
+      t(`galeria.parlamento.${aprobada ? 'ganar' : 'perder'}`),
+    );
+    b.addEventListener('click', () => {
+      sonido.activar();
+      mostrarVotacion(muestra(aprobada), undefined, { contar: true });
+    });
+    return el('li', {}, b);
+  };
+  return seccion(
+    t('galeria.parlamento.titulo'),
+    t('galeria.parlamento.nota'),
+    el('ul', { class: 'galeria__sonidos' }, boton(true), boton(false)),
   );
 }
 
@@ -914,6 +966,7 @@ async function iniciar(): Promise<void> {
       avisoPausa(),
       alertasEconomicas(),
       ratingDeuda(),
+      parlamento(conjunto),
       guardarCargar(conjunto),
       economia(conjunto),
       retratos(gobiernos, conjunto),

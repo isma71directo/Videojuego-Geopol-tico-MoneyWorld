@@ -15,12 +15,8 @@ import {
   sonidoDeNegociacion,
   vencimientosPorAnio,
 } from '../src/ui/deuda-tesoro';
-import {
-  abrirElemento,
-  elementoDeMinisterio,
-  pestanasDe,
-  ponerContenidoPestana,
-} from '../src/ui/secciones';
+import { abrirElemento } from '../src/ui/despacho';
+import { elementoDeMinisterio, pestanasDe, ponerContenidoPestana } from '../src/ui/secciones';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(
@@ -65,6 +61,7 @@ describe('la pestaña «Deuda y Tesoro» (tarea f20-t2)', () => {
       'resumen',
       'presupuesto',
       'deuda',
+      'impuestos',
       'leyes',
       'acciones',
     ]);

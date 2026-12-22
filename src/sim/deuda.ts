@@ -7,11 +7,12 @@
  * política, su inflación, su deuda, su déficit, su déficit exterior y lo que se le van los
  * ingresos en intereses; sin moneda propia (el euro), la deuda y el déficit pesan más. La prima
  * es e elevada al riesgo; el tipo de mercado, un tipo base (provisional hasta el banco central de
- * la Fase 23) más la inflación esperada y la prima; y el rating, según la prima. Motor puro.
+ * la Fase 26) más la inflación esperada y la prima; y el rating, según la prima. Motor puro.
  */
 import type { AyudaDeuda, NegociacionDeuda } from './acreedores';
 import config from './config/deuda.json';
 import { durezaDe, pibNominal, type EconomiaPais } from './economia';
+import { anotarDecision } from './decisiones-ia';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
 import {
@@ -53,7 +54,7 @@ export interface Fundamentos {
 const r = config.riesgo;
 const SIN_MONEDA_PROPIA: ReadonlySet<string> = new Set(config.sinMonedaPropia);
 
-/** ¿Tiene el país moneda propia (y banco central que la respalde)? Provisional hasta la Fase 24. */
+/** ¿Tiene el país moneda propia (y banco central que la respalde)? Provisional hasta la Fase 27. */
 export function tieneMonedaPropia(id: string): boolean {
   return !SIN_MONEDA_PROPIA.has(id);
 }
@@ -380,6 +381,7 @@ export const sistemaMercado: Sistema = (pasos, partida) => {
       0,
     );
     const ratingAntes = mercado.rating;
+    const programaAntes = mercado.programa?.tipo;
     avanzarMercado(id, mercado, economia, presupuesto, contagio, dureza);
     const esJugador = id === partida.jugador.paisId;
     const decision = esJugador ? partida.decisiones?.[CLAVE_CRISIS] : undefined;
@@ -390,6 +392,13 @@ export const sistemaMercado: Sistema = (pasos, partida) => {
       decision: SALIDAS_CRISIS.find((salida) => salida === decision),
       dureza,
     });
+    // El rescate o el impago quedan en el historial del país (Fase 23).
+    const programa = mercado.programa?.tipo;
+    if (programa !== programaAntes && (programa === 'fmi' || programa === 'impago')) {
+      anotarDecision(partida, id, programa === 'fmi' ? 'rescate' : 'impago', {
+        fecha: partida.fecha,
+      });
+    }
     // Al jugador se le pregunta qué hacer (la partida se para), una hora después.
     if (aviso) {
       const { fecha, hora } = momentoDe(horaAbsoluta(partida) + 1);

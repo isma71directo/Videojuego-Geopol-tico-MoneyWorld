@@ -19,7 +19,9 @@ import {
   impuestosDeLaIa,
   multiplicarTipos,
   parametrosDe2010,
+  picoDe,
   quitarImpuesto,
+  rendimientoDe,
   rinde,
   tipoEfectivoDe,
   tipoMedio,
@@ -65,10 +67,10 @@ describe('los impuestos de 2010 (tarea f21-t1)', () => {
       }
       for (const k of IMPUESTOS) {
         const { impuestos } = presupuesto;
-        expect(Number.isFinite(impuestos.rendimiento[k]), `${id} ${k}`).toBe(true);
+        expect(Number.isFinite(rendimientoDe(impuestos, k)), `${id} ${k}`).toBe(true);
         // Nadie empieza por encima de su pico: subir un poco siempre recauda más.
         expect(tipoMedio(k, impuestos, impuestos.desigualdad), `${id} ${k}`).toBeLessThan(
-          impuestos.picos[k],
+          picoDe(impuestos, k),
         );
       }
     }
@@ -168,7 +170,7 @@ describe('cambiar, crear y quitar impuestos (tarea f21-t2)', () => {
   it('un impuesto nuevo no recauda hasta que acaba su plazo, y al principio recauda menos', () => {
     const espana = delJugador('ESP');
     const { impuestos } = espana.presupuesto;
-    expect(impuestos.activos.azucaradas).toBe(false);
+    expect(impuestos.activos.azucaradas).toBeFalsy();
     expect(tipoEfectivoDe('azucaradas', impuestos)).toBe(0);
     crearImpuesto(impuestos, 'azucaradas', 20);
     const alEstrenarse = tipoEfectivoDe('azucaradas', impuestos);
@@ -210,22 +212,22 @@ describe('cambiar, crear y quitar impuestos (tarea f21-t2)', () => {
     expect(totalIngresos(sube.presupuesto)).toBeGreaterThan(totalIngresos(igual.presupuesto));
     expect(sube.economia.pib).toBeLessThan(igual.economia.pib * 0.995);
     const sumergida = (p: PaisCompleto) =>
-      economiaSumergida(p.presupuesto.impuestos, p.economia.nivelRenta, undefined);
+      economiaSumergida(p.presupuesto.impuestos, p.economia.nivelRenta, 50);
     expect(sumergida(sube)).toBeGreaterThan(sumergida(igual) + 0.02);
     expect(sumergida(delJugador('NGA'))).toBeGreaterThan(sumergida(igual));
   });
 
   it('la IA: con un déficit alto, un buen gobierno sube impuestos; uno malo los baja, sin mirar el déficit', () => {
-    const tras = (deficit: number, gestion: 'buena' | 'regular' | 'mala') => {
+    const tras = (deficit: number, postura: 'prudente' | 'laxo' | 'derroche') => {
       const { impuestos } = paisCompleto(paises, 'ESP').presupuesto;
-      impuestosDeLaIa(impuestos, deficit, gestion);
+      impuestosDeLaIa(impuestos, deficit, postura);
       return impuestos.iva.general;
     };
-    expect(tras(0.09, 'buena')).toBeGreaterThan(16);
-    expect(tras(0.09, 'regular')).toBe(16);
-    expect(tras(0.09, 'mala')).toBeLessThan(16);
-    expect(tras(-0.02, 'buena')).toBeLessThan(16);
-    expect(tras(0.02, 'buena')).toBe(16);
+    expect(tras(0.09, 'prudente')).toBeGreaterThan(16);
+    expect(tras(0.09, 'laxo')).toBe(16);
+    expect(tras(0.09, 'derroche')).toBeLessThan(16);
+    expect(tras(-0.02, 'prudente')).toBeLessThan(16);
+    expect(tras(0.02, 'prudente')).toBe(16);
   });
 });
 

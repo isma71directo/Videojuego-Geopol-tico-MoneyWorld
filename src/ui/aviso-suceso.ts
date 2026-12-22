@@ -16,6 +16,8 @@ export interface OpcionesAviso {
   suceso: Suceso;
   /** «Seguir»: la partida vuelve a correr. */
   alSeguir: () => void;
+  /** Lo que se puede hacer ante ello (tarea f23-t3); la partida se queda en pausa. */
+  accion?: { texto: string; alPulsar: () => void };
   /** «Quedarse en pausa» (o Escape). */
   alCerrar?: () => void;
 }
@@ -62,10 +64,20 @@ export function mostrarAvisoSuceso(opciones: OpcionesAviso): AvisoSuceso {
   const focoAntes = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const seguir = el(
     'button',
-    { class: 'boton boton--principal aviso-suceso__seguir', type: 'button' },
+    {
+      class: `boton${opciones.accion ? '' : ' boton--principal'} aviso-suceso__seguir`,
+      type: 'button',
+    },
     icono('seguir'),
     t('juego.sucesos.seguir'),
   );
+  const responder = opciones.accion
+    ? el(
+        'button',
+        { class: 'boton boton--principal aviso-suceso__accion', type: 'button' },
+        opciones.accion.texto,
+      )
+    : null;
   const quedarse = el(
     'button',
     { class: 'boton aviso-suceso__cerrar', type: 'button' },
@@ -97,8 +109,12 @@ export function mostrarAvisoSuceso(opciones: OpcionesAviso): AvisoSuceso {
       ),
     ),
     el('p', { class: 'aviso-suceso__texto' }, suceso.texto),
-    el('div', { class: 'aviso-suceso__botones' }, quedarse, seguir),
-    el('p', { class: 'aviso-suceso__ayuda' }, t('juego.sucesos.ayuda')),
+    el('div', { class: 'aviso-suceso__botones' }, quedarse, seguir, responder),
+    el(
+      'p',
+      { class: 'aviso-suceso__ayuda' },
+      t(opciones.accion ? 'juego.sucesos.ayudaAccion' : 'juego.sucesos.ayuda'),
+    ),
   );
   caja.setAttribute('aria-labelledby', `aviso-${suceso.id}`);
   const anillo = el('div', { class: 'aviso-suceso__anillo', 'aria-hidden': 'true' });
@@ -114,7 +130,7 @@ export function mostrarAvisoSuceso(opciones: OpcionesAviso): AvisoSuceso {
     } else if (evento.key === 'Enter' && evento.target === document.body) {
       evento.preventDefault();
       evento.stopPropagation();
-      cerrarCon(opciones.alSeguir);
+      cerrarCon(opciones.accion?.alPulsar ?? opciones.alSeguir);
     } else if (!elemento.contains(evento.target as Node)) {
       // Las teclas del mapa (espacio, velocidades, atajos) no actúan detrás del aviso.
       evento.stopPropagation();
@@ -132,6 +148,7 @@ export function mostrarAvisoSuceso(opciones: OpcionesAviso): AvisoSuceso {
     accion?.();
   };
   seguir.addEventListener('click', () => cerrarCon(opciones.alSeguir));
+  responder?.addEventListener('click', () => cerrarCon(opciones.accion!.alPulsar));
   // Lo que se teclea dentro del aviso tampoco llega a los atajos de la pantalla.
   elemento.addEventListener('keydown', (evento) => evento.stopPropagation());
   quedarse.addEventListener('click', () => cerrarCon(opciones.alCerrar));
@@ -146,7 +163,7 @@ export function mostrarAvisoSuceso(opciones: OpcionesAviso): AvisoSuceso {
     const pausa = caja.querySelector('.aviso-suceso__etiqueta .icono');
     if (pausa) void animar(pausa, FOTOGRAMAS_PARPADEO, DURACION_LATIDO, 'ease-in-out');
   });
-  seguir.focus({ preventScroll: true });
+  (responder ?? seguir).focus({ preventScroll: true });
 
   const aviso: AvisoSuceso = { elemento, cerrar: () => cerrarCon() };
   abierto = aviso;

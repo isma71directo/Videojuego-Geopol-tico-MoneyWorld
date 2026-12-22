@@ -1,158 +1,1237 @@
 {
-  "$comentario": "Impuestos (Fase 21; decisiones del jugador: ventana Gobierno › Impuestos; IRPF por tramos editables; cada cambio vale según su impuesto; crear y quitar con un plazo). Cada impuesto va en una de las categorías de ingresos del presupuesto y recauda su base (la de la categoría) × su «rendimiento» × R(t), con t su tipo medio y R(t) = t × exp(−(t / pico)³ / 3): sube con el tipo hasta «pico» y luego baja, porque se evade más y se trabaja y se compra menos (curva de Laffer suave). El rendimiento sale de lo que recaudó en 2010. El pico es menor en los países pobres («picoPorNivel»), y nunca menor que el tipo de 2010 entre «margenPico». «maximo» es hasta dónde se puede subir; «cuando», desde cuándo vale un cambio; «nuevo», lo que recaudaría en % del PIB por cada punto si no existía.",
+  "$comentario": "Impuestos, tasas, recargos, copagos, cánones y multas (Fases 21 y 24). Cada uno es de un ministerio («ministerio»), va en una de las categorías de ingresos del presupuesto y recauda su base (la de la categoría) × su «rendimiento» × R(t), con t su tipo medio y R(t) = t × exp(−(t / pico)³ / 3): sube con el tipo hasta «pico» y luego baja, porque se evade más y se trabaja y se compra menos (curva de Laffer suave). El rendimiento sale de lo que recaudó en 2010. El pico es menor en los países pobres («picoPorNivel»), y nunca menor que el tipo de 2010 entre «margenPico». «maximo» es hasta dónde se puede subir; «cuando», desde cuándo vale un cambio; «nuevo», lo que recaudaría en % del PIB por cada punto si no existía (con 0, solo lo tiene quien ya lo tenía). «afecta»: qué grupos lo pagan. «servicio»: los puntos de calidad que gana o pierde el servicio de su ministerio al ir de 0 a su pico (se cuenta lo que cambia desde 2010). «en2010»: su tipo en 2010 por nivel de renta (alto, medio-alto, medio-bajo, bajo), qué parte de su categoría recaudaba y, si no era en todas partes, en qué países.",
   "impuestos": {
     "irpf": {
+      "ministerio": "economia",
+      "clase": "impuesto",
       "categoria": "rentaPersonas",
       "grupo": "renta",
       "pico": 36,
       "maximo": 75,
       "cuando": "enero",
       "nuevo": 0.3,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["trabajadores"]
     },
     "capital": {
+      "ministerio": "economia",
+      "clase": "impuesto",
       "categoria": "rentaPersonas",
       "grupo": "renta",
       "pico": 34,
       "maximo": 60,
       "cuando": "enero",
       "nuevo": 0.03,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["ahorradores"]
     },
     "patrimonio": {
+      "ministerio": "economia",
+      "clase": "impuesto",
       "categoria": "rentaPersonas",
       "grupo": "renta",
       "pico": 2.6,
       "maximo": 6,
       "cuando": "enero",
       "nuevo": 0.3,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["rentasAltas"]
     },
-    "sociedades": {
-      "categoria": "rentaSociedades",
-      "grupo": "empresas",
-      "pico": 38,
-      "maximo": 60,
+    "sucesiones": {
+      "ministerio": "economia",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "renta",
+      "pico": 30,
+      "maximo": 70,
       "cuando": "enero",
-      "nuevo": 0.1,
-      "unidad": "%"
+      "nuevo": 0.015,
+      "unidad": "%",
+      "afecta": ["familias", "rentasAltas"],
+      "en2010": {
+        "tipos": [10, 5, 3, 0],
+        "parte": 0.03
+      }
     },
-    "cotizaciones": {
-      "categoria": "cotizaciones",
-      "grupo": "trabajo",
-      "pico": 52,
-      "maximo": 50,
+    "solidaridad": {
+      "ministerio": "igualdad",
+      "clase": "recargo",
+      "categoria": "rentaPersonas",
+      "grupo": "renta",
+      "pico": 9,
+      "maximo": 25,
+      "cuando": "enero",
+      "nuevo": 0.035,
+      "unidad": "%",
+      "afecta": ["rentasAltas"]
+    },
+    "recargoRegional": {
+      "ministerio": "territorial",
+      "clase": "recargo",
+      "categoria": "rentaPersonas",
+      "grupo": "renta",
+      "pico": 5,
+      "maximo": 12,
+      "cuando": "enero",
+      "nuevo": 0.28,
+      "unidad": "%",
+      "afecta": ["trabajadores"]
+    },
+    "recargoDefensa": {
+      "ministerio": "defensa",
+      "clase": "recargo",
+      "categoria": "rentaPersonas",
+      "grupo": "renta",
+      "pico": 5,
+      "maximo": 12,
       "cuando": "enero",
       "nuevo": 0.3,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["trabajadores"]
+    },
+    "fichajes": {
+      "ministerio": "cultura",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "renta",
+      "pico": 25,
+      "maximo": 60,
+      "cuando": "enero",
+      "nuevo": 0.001,
+      "unidad": "%",
+      "afecta": ["rentasAltas"]
     },
     "iva": {
+      "ministerio": "economia",
+      "clase": "impuesto",
       "categoria": "consumo",
       "grupo": "consumo",
       "pico": 30,
       "maximo": 40,
       "cuando": "mes",
       "nuevo": 0.35,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["todos"]
     },
-    "carburantes": {
+    "lujo": {
+      "ministerio": "economia",
+      "clase": "impuesto",
       "categoria": "consumo",
-      "grupo": "especiales",
-      "pico": 68,
-      "maximo": 90,
-      "cuando": "mes",
-      "nuevo": 0.028,
-      "unidad": "%"
-    },
-    "electricidad": {
-      "categoria": "consumo",
-      "grupo": "especiales",
+      "grupo": "consumo",
       "pico": 26,
       "maximo": 60,
       "cuando": "mes",
+      "nuevo": 0.01,
+      "unidad": "%",
+      "afecta": ["rentasAltas"]
+    },
+    "espectaculos": {
+      "ministerio": "cultura",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "consumo",
+      "pico": 22,
+      "maximo": 50,
+      "cuando": "mes",
+      "nuevo": 0.005,
+      "unidad": "%",
+      "afecta": ["familias"],
+      "servicio": -4,
+      "en2010": {
+        "tipos": [6, 8, 8, 10],
+        "parte": 0.015
+      }
+    },
+    "copiaPrivada": {
+      "ministerio": "cultura",
+      "clase": "canon",
+      "categoria": "otrosImpuestos",
+      "grupo": "consumo",
+      "pico": 10,
+      "maximo": 25,
+      "cuando": "mes",
+      "nuevo": 0.006,
+      "unidad": "%",
+      "afecta": ["consumidores"],
+      "servicio": 3,
+      "en2010": {
+        "tipos": [4, 4, 4, 4],
+        "parte": 0.004,
+        "paises": [
+          "ESP",
+          "FRA",
+          "DEU",
+          "ITA",
+          "NLD",
+          "BEL",
+          "AUT",
+          "PRT",
+          "GRC",
+          "FIN",
+          "SWE",
+          "DNK",
+          "POL",
+          "HUN",
+          "CZE",
+          "LTU",
+          "LVA",
+          "EST",
+          "CAN"
+        ]
+      }
+    },
+    "telefonia": {
+      "ministerio": "telecomunicaciones",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "consumo",
+      "pico": 22,
+      "maximo": 50,
+      "cuando": "mes",
+      "nuevo": 0.015,
+      "unidad": "%",
+      "afecta": ["todos"],
+      "servicio": -4
+    },
+    "sociedades": {
+      "ministerio": "economia",
+      "clase": "impuesto",
+      "categoria": "rentaSociedades",
+      "grupo": "empresas",
+      "pico": 38,
+      "maximo": 60,
+      "cuando": "enero",
+      "nuevo": 0.1,
+      "unidad": "%",
+      "afecta": ["empresas"]
+    },
+    "financiera": {
+      "ministerio": "economia",
+      "clase": "tasa",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 0.45,
+      "maximo": 2,
+      "cuando": "mes",
+      "nuevo": 1.4,
+      "unidad": "%",
+      "afecta": ["ahorradores", "bancos"]
+    },
+    "banca": {
+      "ministerio": "economia",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 35,
+      "maximo": 70,
+      "cuando": "enero",
+      "nuevo": 0.012,
+      "unidad": "%",
+      "afecta": ["bancos"]
+    },
+    "seguros": {
+      "ministerio": "economia",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 22,
+      "maximo": 50,
+      "cuando": "mes",
+      "nuevo": 0.03,
+      "unidad": "%",
+      "afecta": ["familias", "pymes"],
+      "en2010": {
+        "tipos": [6, 4, 3, 2],
+        "parte": 0.04
+      }
+    },
+    "farmaceuticas": {
+      "ministerio": "sanidad",
+      "clase": "tasa",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 20,
+      "maximo": 40,
+      "cuando": "enero",
+      "nuevo": 0.012,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "servicio": -4
+    },
+    "grandesSuperficies": {
+      "ministerio": "industria",
+      "clase": "tasa",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 6,
+      "maximo": 15,
+      "cuando": "enero",
+      "nuevo": 0.05,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"]
+    },
+    "mineria": {
+      "ministerio": "industria",
+      "clase": "canon",
+      "categoria": "otrosIngresos",
+      "grupo": "empresas",
+      "pico": 35,
+      "maximo": 70,
+      "cuando": "enero",
+      "nuevo": 0.004,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "en2010": {
+        "tipos": [8, 8, 10, 10],
+        "parte": 0.12,
+        "paises": [
+          "CHL",
+          "PER",
+          "BWA",
+          "COD",
+          "ZMB",
+          "GIN",
+          "MNG",
+          "ZAF",
+          "NAM",
+          "MRT",
+          "PNG",
+          "AUS",
+          "SLE",
+          "LBR",
+          "GHA",
+          "BOL",
+          "JAM",
+          "SUR",
+          "GUY",
+          "NER",
+          "TZA",
+          "KGZ",
+          "UZB"
+        ]
+      }
+    },
+    "digitales": {
+      "ministerio": "telecomunicaciones",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 9,
+      "maximo": 25,
+      "cuando": "enero",
+      "nuevo": 0.012,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"]
+    },
+    "espectro": {
+      "ministerio": "telecomunicaciones",
+      "clase": "canon",
+      "categoria": "otrosIngresos",
+      "grupo": "empresas",
+      "pico": 14,
+      "maximo": 30,
+      "cuando": "enero",
       "nuevo": 0.02,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "servicio": -6,
+      "en2010": {
+        "tipos": [2, 2, 3, 3],
+        "parte": 0.015
+      }
+    },
+    "innovacion": {
+      "ministerio": "ciencia",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 6,
+      "maximo": 15,
+      "cuando": "enero",
+      "nuevo": 0.05,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "servicio": 5
+    },
+    "patentes": {
+      "ministerio": "ciencia",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "empresas",
+      "pico": 110,
+      "maximo": 200,
+      "cuando": "mes",
+      "nuevo": 0.0003,
+      "unidad": "% del coste",
+      "afecta": ["empresas"],
+      "servicio": -5,
+      "en2010": {
+        "tipos": [70, 50, 40, 30],
+        "parte": 0.002
+      }
+    },
+    "multasEmpresas": {
+      "ministerio": "justicia",
+      "clase": "multa",
+      "categoria": "otrosIngresos",
+      "grupo": "empresas",
+      "pico": 8,
+      "maximo": 20,
+      "cuando": "mes",
+      "nuevo": 0.015,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "servicio": 4
+    },
+    "seguridadPrivada": {
+      "ministerio": "interior",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "empresas",
+      "pico": 25,
+      "maximo": 50,
+      "cuando": "mes",
+      "nuevo": 0.004,
+      "unidad": "%",
+      "afecta": ["empresas"]
+    },
+    "cotizaciones": {
+      "ministerio": "trabajo",
+      "clase": "impuesto",
+      "categoria": "cotizaciones",
+      "grupo": "trabajo",
+      "pico": 52,
+      "maximo": 50,
+      "cuando": "enero",
+      "nuevo": 0.3,
+      "unidad": "%",
+      "afecta": ["trabajadores", "empresas"]
+    },
+    "formacion": {
+      "ministerio": "educacion",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "trabajo",
+      "pico": 3,
+      "maximo": 6,
+      "cuando": "enero",
+      "nuevo": 0.25,
+      "unidad": "%",
+      "afecta": ["empresas"],
+      "servicio": 5
+    },
+    "horasExtra": {
+      "ministerio": "trabajo",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "trabajo",
+      "pico": 35,
+      "maximo": 100,
+      "cuando": "enero",
+      "nuevo": 0.006,
+      "unidad": "%",
+      "afecta": ["empresas"]
+    },
+    "temporales": {
+      "ministerio": "trabajo",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "trabajo",
+      "pico": 20,
+      "maximo": 50,
+      "cuando": "enero",
+      "nuevo": 0.015,
+      "unidad": "%",
+      "afecta": ["pymes", "empresas"]
+    },
+    "brecha": {
+      "ministerio": "igualdad",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "trabajo",
+      "pico": 4,
+      "maximo": 10,
+      "cuando": "enero",
+      "nuevo": 0.03,
+      "unidad": "%",
+      "afecta": ["empresas"],
+      "servicio": 5
     },
     "tabaco": {
+      "ministerio": "sanidad",
+      "clase": "impuesto",
       "categoria": "consumo",
       "grupo": "especiales",
       "pico": 80,
       "maximo": 95,
       "cuando": "mes",
       "nuevo": 0.009,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["consumidores"],
+      "servicio": 4
     },
     "alcohol": {
+      "ministerio": "sanidad",
+      "clase": "impuesto",
       "categoria": "consumo",
       "grupo": "especiales",
       "pico": 48,
       "maximo": 80,
       "cuando": "mes",
       "nuevo": 0.008,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["consumidores"],
+      "servicio": 3
     },
     "azucaradas": {
+      "ministerio": "sanidad",
+      "clase": "impuesto",
       "categoria": "consumo",
       "grupo": "especiales",
       "pico": 32,
       "maximo": 60,
       "cuando": "mes",
       "nuevo": 0.004,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["consumidores"],
+      "servicio": 2
     },
-    "lujo": {
-      "categoria": "consumo",
+    "comidaBasura": {
+      "ministerio": "sanidad",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
       "grupo": "especiales",
+      "pico": 28,
+      "maximo": 60,
+      "cuando": "mes",
+      "nuevo": 0.006,
+      "unidad": "%",
+      "afecta": ["consumidores"],
+      "servicio": 3
+    },
+    "juego": {
+      "ministerio": "economia",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "especiales",
+      "pico": 45,
+      "maximo": 80,
+      "cuando": "mes",
+      "nuevo": 0.008,
+      "unidad": "%",
+      "afecta": ["consumidores"],
+      "en2010": {
+        "tipos": [20, 20, 15, 10],
+        "parte": 0.04
+      }
+    },
+    "loteria": {
+      "ministerio": "presidencia",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "especiales",
+      "pico": 42,
+      "maximo": 70,
+      "cuando": "mes",
+      "nuevo": 0.012,
+      "unidad": "%",
+      "afecta": ["consumidores"],
+      "en2010": {
+        "tipos": [30, 30, 30, 30],
+        "parte": 0.03
+      }
+    },
+    "carburantes": {
+      "ministerio": "energia",
+      "clase": "impuesto",
+      "categoria": "consumo",
+      "grupo": "energia",
+      "pico": 68,
+      "maximo": 90,
+      "cuando": "mes",
+      "nuevo": 0.028,
+      "unidad": "%",
+      "afecta": ["conductores"]
+    },
+    "electricidad": {
+      "ministerio": "energia",
+      "clase": "impuesto",
+      "categoria": "consumo",
+      "grupo": "energia",
       "pico": 26,
       "maximo": 60,
       "cuando": "mes",
-      "nuevo": 0.01,
-      "unidad": "%"
+      "nuevo": 0.02,
+      "unidad": "%",
+      "afecta": ["todos"]
+    },
+    "gasNatural": {
+      "ministerio": "energia",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "energia",
+      "pico": 30,
+      "maximo": 60,
+      "cuando": "mes",
+      "nuevo": 0.012,
+      "unidad": "%",
+      "afecta": ["familias"],
+      "en2010": {
+        "tipos": [5, 3, 2, 0],
+        "parte": 0.02
+      }
+    },
+    "energeticas": {
+      "ministerio": "energia",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "energia",
+      "pico": 45,
+      "maximo": 90,
+      "cuando": "enero",
+      "nuevo": 0.006,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "servicio": -6
+    },
+    "hidrocarburos": {
+      "ministerio": "energia",
+      "clase": "canon",
+      "categoria": "otrosIngresos",
+      "grupo": "energia",
+      "pico": 72,
+      "maximo": 95,
+      "cuando": "enero",
+      "nuevo": 0,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "en2010": {
+        "tipos": [55, 55, 50, 50],
+        "parte": 0.45,
+        "paises": [
+          "SAU",
+          "ARE",
+          "KWT",
+          "QAT",
+          "BHR",
+          "OMN",
+          "IRN",
+          "IRQ",
+          "LBY",
+          "DZA",
+          "NGA",
+          "AGO",
+          "GNQ",
+          "GAB",
+          "COG",
+          "TCD",
+          "SDN",
+          "VEN",
+          "ECU",
+          "TTO",
+          "NOR",
+          "RUS",
+          "KAZ",
+          "AZE",
+          "TKM",
+          "BRN",
+          "YEM",
+          "MEX",
+          "TLS"
+        ]
+      }
+    },
+    "bienesInmuebles": {
+      "ministerio": "vivienda",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "vivienda",
+      "pico": 3.2,
+      "maximo": 8,
+      "cuando": "enero",
+      "nuevo": 0.8,
+      "unidad": "%",
+      "afecta": ["propietarios"],
+      "en2010": {
+        "tipos": [0.7, 0.4, 0.25, 0.15],
+        "parte": 0.24
+      }
+    },
+    "transmisiones": {
+      "ministerio": "vivienda",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "vivienda",
+      "pico": 12,
+      "maximo": 30,
+      "cuando": "mes",
+      "nuevo": 0.06,
+      "unidad": "%",
+      "afecta": ["familias"],
+      "servicio": -4,
+      "en2010": {
+        "tipos": [6, 4, 4, 5],
+        "parte": 0.09
+      }
+    },
+    "viviendasVacias": {
+      "ministerio": "vivienda",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "vivienda",
+      "pico": 6,
+      "maximo": 15,
+      "cuando": "enero",
+      "nuevo": 0.04,
+      "unidad": "%",
+      "afecta": ["propietarios"],
+      "servicio": 6
+    },
+    "plusvaliaSuelo": {
+      "ministerio": "vivienda",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "vivienda",
+      "pico": 35,
+      "maximo": 70,
+      "cuando": "mes",
+      "nuevo": 0.006,
+      "unidad": "%",
+      "afecta": ["propietarios"]
+    },
+    "alquilerTuristico": {
+      "ministerio": "vivienda",
+      "clase": "tasa",
+      "categoria": "otrosImpuestos",
+      "grupo": "vivienda",
+      "pico": 22,
+      "maximo": 50,
+      "cuando": "mes",
+      "nuevo": 0.004,
+      "unidad": "%",
+      "afecta": ["propietarios", "viajeros"],
+      "servicio": 4
+    },
+    "matriculacion": {
+      "ministerio": "transportes",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "transporte",
+      "pico": 28,
+      "maximo": 100,
+      "cuando": "mes",
+      "nuevo": 0.012,
+      "unidad": "%",
+      "afecta": ["conductores"],
+      "en2010": {
+        "tipos": [10, 12, 15, 20],
+        "parte": 0.05
+      }
+    },
+    "circulacion": {
+      "ministerio": "transportes",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "transporte",
+      "pico": 4,
+      "maximo": 10,
+      "cuando": "enero",
+      "nuevo": 0.15,
+      "unidad": "%",
+      "afecta": ["conductores"],
+      "en2010": {
+        "tipos": [1, 0.8, 0.5, 0.3],
+        "parte": 0.07
+      }
+    },
+    "peajes": {
+      "ministerio": "transportes",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "transporte",
+      "pico": 75,
+      "maximo": 120,
+      "cuando": "mes",
+      "nuevo": 0.004,
+      "unidad": "% del coste",
+      "afecta": ["conductores"],
+      "servicio": 4,
+      "en2010": {
+        "tipos": [25, 20, 15, 10],
+        "parte": 0.03
+      }
+    },
+    "aereo": {
+      "ministerio": "transportes",
+      "clase": "tasa",
+      "categoria": "otrosImpuestos",
+      "grupo": "transporte",
+      "pico": 18,
+      "maximo": 50,
+      "cuando": "mes",
+      "nuevo": 0.012,
+      "unidad": "%",
+      "afecta": ["viajeros"],
+      "en2010": {
+        "tipos": [4, 3, 2, 2],
+        "parte": 0.02
+      }
+    },
+    "portuarias": {
+      "ministerio": "transportes",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "transporte",
+      "pico": 110,
+      "maximo": 200,
+      "cuando": "mes",
+      "nuevo": 0.0012,
+      "unidad": "% del coste",
+      "afecta": ["empresas"],
+      "en2010": {
+        "tipos": [70, 70, 60, 60],
+        "parte": 0.025
+      }
+    },
+    "multasTrafico": {
+      "ministerio": "interior",
+      "clase": "multa",
+      "categoria": "otrosIngresos",
+      "grupo": "transporte",
+      "pico": 120,
+      "maximo": 300,
+      "cuando": "mes",
+      "nuevo": 0.0012,
+      "unidad": "% del sueldo de un día",
+      "afecta": ["conductores"],
+      "servicio": 5,
+      "en2010": {
+        "tipos": [40, 40, 40, 40],
+        "parte": 0.02
+      }
     },
     "carbono": {
+      "ministerio": "medioambiente",
+      "clase": "impuesto",
       "categoria": "otrosImpuestos",
       "grupo": "verdes",
       "pico": 130,
       "maximo": 200,
       "cuando": "mes",
       "nuevo": 0.016,
-      "unidad": "$/t"
+      "unidad": "$/t",
+      "afecta": ["empresas", "todos"],
+      "servicio": 6
     },
     "residuos": {
+      "ministerio": "medioambiente",
+      "clase": "impuesto",
       "categoria": "otrosImpuestos",
       "grupo": "verdes",
       "pico": 30,
       "maximo": 60,
       "cuando": "mes",
       "nuevo": 0.006,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["empresas", "todos"],
+      "servicio": 4
+    },
+    "cochesContaminantes": {
+      "ministerio": "medioambiente",
+      "clase": "recargo",
+      "categoria": "otrosImpuestos",
+      "grupo": "verdes",
+      "pico": 25,
+      "maximo": 60,
+      "cuando": "mes",
+      "nuevo": 0.004,
+      "unidad": "%",
+      "afecta": ["conductores"],
+      "servicio": 5
+    },
+    "plasticos": {
+      "ministerio": "medioambiente",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "verdes",
+      "pico": 45,
+      "maximo": 100,
+      "cuando": "mes",
+      "nuevo": 0.003,
+      "unidad": "%",
+      "afecta": ["todos", "empresas"],
+      "servicio": 4
+    },
+    "agua": {
+      "ministerio": "medioambiente",
+      "clase": "canon",
+      "categoria": "otrosIngresos",
+      "grupo": "verdes",
+      "pico": 90,
+      "maximo": 150,
+      "cuando": "mes",
+      "nuevo": 0.003,
+      "unidad": "% del coste",
+      "afecta": ["todos"],
+      "servicio": 4,
+      "en2010": {
+        "tipos": [50, 35, 20, 10],
+        "parte": 0.03
+      }
+    },
+    "pesticidas": {
+      "ministerio": "agricultura",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "campo",
+      "pico": 35,
+      "maximo": 80,
+      "cuando": "mes",
+      "nuevo": 0.002,
+      "unidad": "%",
+      "afecta": ["agricultores"],
+      "servicio": -4
+    },
+    "ganaderia": {
+      "ministerio": "agricultura",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "campo",
+      "pico": 18,
+      "maximo": 40,
+      "cuando": "enero",
+      "nuevo": 0.004,
+      "unidad": "%",
+      "afecta": ["agricultores"],
+      "servicio": -3
+    },
+    "tierras": {
+      "ministerio": "agricultura",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "campo",
+      "pico": 4,
+      "maximo": 10,
+      "cuando": "enero",
+      "nuevo": 0.03,
+      "unidad": "%",
+      "afecta": ["propietarios"],
+      "servicio": 5
+    },
+    "pesca": {
+      "ministerio": "agricultura",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "campo",
+      "pico": 120,
+      "maximo": 200,
+      "cuando": "mes",
+      "nuevo": 0.0002,
+      "unidad": "% del coste",
+      "afecta": ["agricultores"],
+      "servicio": 3,
+      "en2010": {
+        "tipos": [40, 30, 20, 10],
+        "parte": 0.002
+      }
     },
     "aranceles": {
+      "ministerio": "industria",
+      "clase": "impuesto",
       "categoria": "aranceles",
       "grupo": "exterior",
       "pico": 38,
       "maximo": 100,
       "cuando": "mes",
       "nuevo": 0.12,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["todos", "empresas"]
     },
     "turistica": {
+      "ministerio": "cultura",
+      "clase": "tasa",
       "categoria": "otrosImpuestos",
-      "grupo": "tasas",
+      "grupo": "exterior",
       "pico": 14,
       "maximo": 30,
       "cuando": "mes",
       "nuevo": 0.02,
-      "unidad": "%"
+      "unidad": "%",
+      "afecta": ["viajeros", "extranjeros"]
     },
-    "financiera": {
+    "exportaciones": {
+      "ministerio": "industria",
+      "clase": "impuesto",
       "categoria": "otrosImpuestos",
-      "grupo": "tasas",
-      "pico": 0.45,
-      "maximo": 2,
+      "grupo": "exterior",
+      "pico": 28,
+      "maximo": 60,
       "cuando": "mes",
-      "nuevo": 1.4,
-      "unidad": "%"
+      "nuevo": 0.08,
+      "unidad": "%",
+      "afecta": ["agricultores", "empresas"],
+      "servicio": -6,
+      "en2010": {
+        "tipos": [23, 23, 23, 23],
+        "parte": 0.2,
+        "paises": ["ARG"]
+      }
+    },
+    "exportacionArmas": {
+      "ministerio": "defensa",
+      "clase": "tasa",
+      "categoria": "otrosImpuestos",
+      "grupo": "exterior",
+      "pico": 25,
+      "maximo": 60,
+      "cuando": "mes",
+      "nuevo": 0.003,
+      "unidad": "%",
+      "afecta": ["grandesEmpresas"],
+      "servicio": -3
+    },
+    "remesas": {
+      "ministerio": "exteriores",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "exterior",
+      "pico": 8,
+      "maximo": 25,
+      "cuando": "mes",
+      "nuevo": 0.02,
+      "unidad": "%",
+      "afecta": ["extranjeros", "trabajadores"]
+    },
+    "visados": {
+      "ministerio": "exteriores",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "exterior",
+      "pico": 160,
+      "maximo": 300,
+      "cuando": "mes",
+      "nuevo": 0.0003,
+      "unidad": "% del coste",
+      "afecta": ["extranjeros", "viajeros"],
+      "en2010": {
+        "tipos": [100, 90, 80, 70],
+        "parte": 0.003
+      }
+    },
+    "consulares": {
+      "ministerio": "exteriores",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "exterior",
+      "pico": 130,
+      "maximo": 250,
+      "cuando": "mes",
+      "nuevo": 0.0002,
+      "unidad": "% del coste",
+      "afecta": ["viajeros"],
+      "servicio": -4,
+      "en2010": {
+        "tipos": [60, 60, 60, 60],
+        "parte": 0.002
+      }
+    },
+    "copagoSanitario": {
+      "ministerio": "sanidad",
+      "clase": "copago",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 55,
+      "maximo": 100,
+      "cuando": "mes",
+      "nuevo": 0.018,
+      "unidad": "% del coste",
+      "afecta": ["enfermos", "jubilados"],
+      "servicio": -15,
+      "en2010": {
+        "tipos": [8, 12, 25, 40],
+        "parte": 0.05
+      }
+    },
+    "dependencia": {
+      "ministerio": "igualdad",
+      "clase": "copago",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 60,
+      "maximo": 100,
+      "cuando": "mes",
+      "nuevo": 0.003,
+      "unidad": "% del coste",
+      "afecta": ["jubilados"],
+      "servicio": -10,
+      "en2010": {
+        "tipos": [20, 10, 5, 0],
+        "parte": 0.008
+      }
+    },
+    "tasasUniversitarias": {
+      "ministerio": "educacion",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 65,
+      "maximo": 100,
+      "cuando": "enero",
+      "nuevo": 0.01,
+      "unidad": "% del coste",
+      "afecta": ["estudiantes"],
+      "servicio": -12,
+      "en2010": {
+        "tipos": [20, 15, 15, 20],
+        "parte": 0.04
+      }
+    },
+    "comedores": {
+      "ministerio": "educacion",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 80,
+      "maximo": 100,
+      "cuando": "enero",
+      "nuevo": 0.003,
+      "unidad": "% del coste",
+      "afecta": ["familias"],
+      "servicio": -6,
+      "en2010": {
+        "tipos": [50, 30, 20, 10],
+        "parte": 0.01
+      }
+    },
+    "tasasJudiciales": {
+      "ministerio": "justicia",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 70,
+      "maximo": 150,
+      "cuando": "mes",
+      "nuevo": 0.0015,
+      "unidad": "% del coste",
+      "afecta": ["familias", "pymes"],
+      "servicio": -10,
+      "en2010": {
+        "tipos": [15, 15, 15, 15],
+        "parte": 0.015
+      }
+    },
+    "actosJuridicos": {
+      "ministerio": "justicia",
+      "clase": "impuesto",
+      "categoria": "otrosImpuestos",
+      "grupo": "servicios",
+      "pico": 2.5,
+      "maximo": 6,
+      "cuando": "mes",
+      "nuevo": 0.25,
+      "unidad": "%",
+      "afecta": ["familias", "pymes"],
+      "en2010": {
+        "tipos": [1, 0.8, 0.7, 0.6],
+        "parte": 0.05
+      }
+    },
+    "documentos": {
+      "ministerio": "interior",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 140,
+      "maximo": 250,
+      "cuando": "mes",
+      "nuevo": 0.0006,
+      "unidad": "% del coste",
+      "afecta": ["todos"],
+      "en2010": {
+        "tipos": [80, 70, 60, 50],
+        "parte": 0.012
+      }
+    },
+    "museos": {
+      "ministerio": "cultura",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 95,
+      "maximo": 150,
+      "cuando": "mes",
+      "nuevo": 0.0004,
+      "unidad": "% del coste",
+      "afecta": ["familias", "viajeros"],
+      "servicio": -6,
+      "en2010": {
+        "tipos": [30, 15, 10, 5],
+        "parte": 0.003
+      }
+    },
+    "tasasMunicipales": {
+      "ministerio": "territorial",
+      "clase": "tasa",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 100,
+      "maximo": 160,
+      "cuando": "enero",
+      "nuevo": 0.006,
+      "unidad": "% del coste",
+      "afecta": ["todos"],
+      "en2010": {
+        "tipos": [55, 35, 20, 10],
+        "parte": 0.06
+      }
+    },
+    "radiotelevision": {
+      "ministerio": "presidencia",
+      "clase": "canon",
+      "categoria": "otrosIngresos",
+      "grupo": "servicios",
+      "pico": 100,
+      "maximo": 130,
+      "cuando": "enero",
+      "nuevo": 0.0018,
+      "unidad": "% del coste",
+      "afecta": ["todos"],
+      "en2010": {
+        "tipos": [75, 70, 60, 50],
+        "parte": 0.03,
+        "paises": [
+          "GBR",
+          "DEU",
+          "FRA",
+          "ITA",
+          "SWE",
+          "NOR",
+          "DNK",
+          "FIN",
+          "AUT",
+          "CHE",
+          "IRL",
+          "ISL",
+          "CZE",
+          "SVK",
+          "POL",
+          "SVN",
+          "HRV",
+          "SRB",
+          "BIH",
+          "ALB",
+          "ROU",
+          "GRC",
+          "JPN",
+          "KOR",
+          "ISR",
+          "ZAF",
+          "NAM",
+          "GHA",
+          "PAK",
+          "MUS"
+        ]
+      }
     }
   },
   "picoPorNivel": {
@@ -183,9 +1262,9 @@
       "alcohol": 0.07
     },
     "otrosImpuestos": {
-      "residuos": 0.12,
-      "turistica": 0.1,
-      "carbono": 0.2
+      "residuos": 0.06,
+      "turistica": 0.05,
+      "carbono": 0.12
     },
     "aranceles": {
       "aranceles": 1
@@ -694,23 +1773,119 @@
   "mesesCrear": 6,
   "mesesEstreno": 12,
   "parteEstreno": 0.4,
-  "$comentarioSumergida": "Economía sumergida (en tanto por uno del PIB): la de cada nivel de renta, más «porPresion» × lo que se pierde de media en los impuestos del trabajo y el consumo por encima de lo que se perdía en 2010, y menos o más «porGestion» × lo que la gestión de su gobierno se aparta de 0,5.",
+  "$comentarioSumergida": "Economía sumergida (en tanto por uno del PIB): la de cada nivel de renta, más «porPresion» × lo que se pierde de media en los impuestos del trabajo y el consumo por encima de lo que se perdía en 2010, y menos o más «porServicio» × lo que el servicio de Economía y Hacienda se aparta de 50.",
   "sumergida": {
     "alto": 0.13,
     "medio-alto": 0.27,
     "medio-bajo": 0.35,
     "bajo": 0.4,
     "porPresion": 0.6,
-    "porGestion": 0.1,
+    "porServicio": 0.1,
     "minimo": 0.04,
     "maximo": 0.65
   },
-  "$comentarioIa": "La IA (Fase 21), cada enero y fuera de una crisis: con un déficit de «deficitSubir» del PIB o más, un gobierno que gestiona bien sube todos sus impuestos «subida» (sin pasar de «topePico» de su pico); con superávit los baja «bajada»; uno que gestiona mal los baja «populista» cada año, tenga el déficit que tenga.",
+  "$comentarioIa": "La IA (Fase 21), cada enero y fuera de una crisis: con un déficit de «deficitSubir» del PIB o más, un gobierno prudente sube todos sus impuestos «subida» (sin pasar de «topePico» de su pico); con superávit los baja «bajada»; uno electoralista los baja «populista», tenga el déficit que tenga.",
   "ia": {
     "deficitSubir": 0.05,
     "subida": 0.02,
     "bajada": 0.01,
     "populista": 0.01,
     "topePico": 0.85
-  }
+  },
+  "$comentarioGrupos": "Los grupos que pagan: «voto», cuánto pesa su enfado (de 0 a 1); «hogares» y «empresas», qué parte de lo que pagan sale del consumo de los hogares o de la inversión de las empresas (lo que falta lo pagan los de fuera, o sale de lo que se ahorraba). «propensionInversion»: lo que baja la inversión por cada dólar de más que pagan las empresas.",
+  "grupos": {
+    "todos": {
+      "voto": 1,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "trabajadores": {
+      "voto": 0.9,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "familias": {
+      "voto": 0.8,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "conductores": {
+      "voto": 0.75,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "jubilados": {
+      "voto": 0.7,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "enfermos": {
+      "voto": 0.7,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "propietarios": {
+      "voto": 0.6,
+      "hogares": 0.8,
+      "empresas": 0
+    },
+    "estudiantes": {
+      "voto": 0.5,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "consumidores": {
+      "voto": 0.45,
+      "hogares": 1,
+      "empresas": 0
+    },
+    "pymes": {
+      "voto": 0.5,
+      "hogares": 0.3,
+      "empresas": 0.7
+    },
+    "empresas": {
+      "voto": 0.4,
+      "hogares": 0,
+      "empresas": 1
+    },
+    "agricultores": {
+      "voto": 0.4,
+      "hogares": 0.4,
+      "empresas": 0.6
+    },
+    "viajeros": {
+      "voto": 0.3,
+      "hogares": 0.8,
+      "empresas": 0
+    },
+    "ahorradores": {
+      "voto": 0.3,
+      "hogares": 0.4,
+      "empresas": 0.2
+    },
+    "rentasAltas": {
+      "voto": 0.2,
+      "hogares": 0.4,
+      "empresas": 0.2
+    },
+    "grandesEmpresas": {
+      "voto": 0.2,
+      "hogares": 0,
+      "empresas": 1
+    },
+    "bancos": {
+      "voto": 0.1,
+      "hogares": 0,
+      "empresas": 1
+    },
+    "extranjeros": {
+      "voto": 0.05,
+      "hogares": 0,
+      "empresas": 0
+    }
+  },
+  "propensionInversion": 0.4,
+  "$comentarioServicio": "Hasta cuántos puntos pueden cambiar entre todas las tasas el servicio de un ministerio.",
+  "maximoServicio": 20
 }

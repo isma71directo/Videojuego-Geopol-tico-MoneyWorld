@@ -175,6 +175,8 @@ export interface OpcionesFicha {
   economiaEnVivo?: FuenteEconomia;
   /** Y su presupuesto (tarea f17-t4), debajo de la economía. */
   presupuestoEnVivo?: FuentePresupuesto;
+  /** Y lo que le pasa y decide (tarea f23-t4), en su pestaña. */
+  historial?: () => HTMLElement;
 }
 
 /** Fila «nombre: valor» de un dato, con su explicación al pasar el ratón o con el foco. */
@@ -413,6 +415,15 @@ export function contenidoPanel(
         titulo: t('juego.mapa.pais.pestanas.sociedad'),
         contenido: () => pestanaSociedad(pais, conjunto),
       },
+      ...(opciones.historial
+        ? [
+            {
+              id: 'historial',
+              titulo: t('juego.mapa.pais.pestanas.historial'),
+              contenido: () => [opciones.historial!()],
+            },
+          ]
+        : []),
     ],
     {
       etiqueta: t('juego.mapa.pais.pestanas.etiqueta', { pais: pais.nombre }),

@@ -5,6 +5,7 @@
  * si son importantes y la pausa automática está activada (decisión del jugador), para el tiempo
  * justo en ese momento. Motor puro, sin interfaz.
  */
+import type { Acontecimiento } from './acontecimientos';
 import type { AlertaEconomica } from './alertas';
 import { horaAbsoluta } from './reloj';
 
@@ -24,6 +25,8 @@ export interface Suceso {
   origen: OrigenSuceso;
   /** Si es una alerta económica (tarea f16-t4): la pantalla pone el título y el texto. */
   alerta?: AlertaEconomica;
+  /** Si es algo que ha pasado en el país (Fase 23): la pantalla pone el título y el texto. */
+  hecho?: Acontecimiento;
   /**
    * Si pide una decisión al jugador (tarea f18-t3): la partida se para siempre y la pantalla le
    * pregunta; lo que elija vuelve al motor con la orden «decidir» y esta `clave`.

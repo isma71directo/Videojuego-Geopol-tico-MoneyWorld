@@ -89,7 +89,11 @@ describe('la economía en vivo (tarea f15-t3)', () => {
     const e = economiaDe('ESP');
     expect(crecimientoVisible(e)).toBeNull();
     meses(e, 3);
-    expect(crecimientoVisible(e)).toMatchObject({ desdeInicio: true });
+    // (Lo que lleva, sin estirarlo a un año.)
+    expect(crecimientoVisible(e)).toEqual({
+      valor: e.serie.at(-1)! / e.serie[0]! - 1,
+      desdeInicio: true,
+    });
     meses(e, 10);
     expect(crecimientoVisible(e)).toMatchObject({ desdeInicio: false });
     expect(textoMes(0)).toBe('ene 2010');
@@ -144,7 +148,7 @@ describe('la economía en vivo (tarea f15-t3)', () => {
       'Francia',
     );
     expect(ventana.textContent).toContain('Francia');
-    expect(ventana.textContent).toContain('Fase 23');
+    expect(ventana.textContent).toContain('Fase 26');
     const vacia = contenidoVentanaEconomia(() => ({ economia: null, fecha: '2010-01-01' }), 'X');
     expect(vacia.textContent).toContain('Sin datos para su economía');
   });

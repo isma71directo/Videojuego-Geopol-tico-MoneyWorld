@@ -7,10 +7,17 @@
  */
 import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
-import { presupuestoInicial, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
+import {
+  habitantesDe,
+  presupuestoInicial,
+  type CambioPresupuesto,
+  type PresupuestoPais,
+} from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
-import { crearAzar } from './azar';
-import { estrenarGobierno, type GobiernoIa } from './gestion';
+import { camaraInicial, type Camara } from './parlamento';
+import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
+import { estrenarServicios } from './servicios';
+import type { LeyEnMarcha, Postura } from './decisiones-ia';
 import type { PresupuestoDecidido } from './hacienda';
 import type { Suceso } from './sucesos';
 import { avanzarHoras, HUSO_UTC, type Huso, type Paso } from './reloj';
@@ -33,15 +40,18 @@ import {
  *  - 7: v0.19.0: el mercado de la deuda de cada país (Fase 18).
  *  - 8: v0.20.x: el presupuesto en dinero y fijo hasta que se decida (Fase 19).
  *  - 9: v0.21.x: la deuda por emisiones y el Tesoro (Fase 20).
- *  - 10: v0.22.0 en adelante: los impuestos de cada país (Fase 21).
+ *  - 10: v0.22.0: los impuestos de cada país (Fase 21).
+ *  - 11: v0.23.0: la calidad de los servicios de cada ministerio (Fase 22).
+ *  - 12: v0.24.0: sucesos y decisiones, sin gestión fija (Fase 23).
+ *  - 13: v0.25.0 en adelante: las tasas de cada ministerio (Fase 24).
  */
-export const FORMATO_PARTIDA = 10;
+export const FORMATO_PARTIDA = 13;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
 export const HORA_INICIO = 0;
 
-/** Dificultades del GDD (sección 13): sus efectos llegan en la Fase 103. */
+/** Dificultades del GDD (sección 13): sus efectos llegan en la Fase 106. */
 export const DIFICULTADES = ['facil', 'normal', 'realista'] as const;
 export type Dificultad = (typeof DIFICULTADES)[number];
 
@@ -79,6 +89,14 @@ export interface Partida {
   efectos: Efecto[];
   /** Sucesos programados, por orden (tarea f13-t3). */
   agenda: Suceso[];
+  /** Lo que pasará este mes en el mundo, por orden (Fase 23). */
+  previstos?: Previsto[];
+  /** Lo que acaba de pasar y aún no se ha contado a la pantalla. */
+  noticias?: Acontecimiento[];
+  /** Lo que aún se puede atender, con su plazo. */
+  emergencias?: { pais: string; hecho: string; limite: string }[];
+  /** Para dar a cada acontecimiento su identificador. */
+  contadorHechos?: number;
   /** Lo que ha decidido el jugador y aún no ha usado ningún sistema (tarea f18-t3). */
   decisiones?: Record<string, string>;
   /** El presupuesto que ha mandado el jugador y aún no se ha aplicado (Fase 19). */
@@ -95,8 +113,17 @@ export interface EstadoPais extends ValoresIniciales {
   presupuesto: PresupuestoPais | null;
   /** El mercado de su deuda: prima de riesgo y rating (Fase 18); null sin presupuesto. */
   mercado: MercadoDeuda | null;
-  /** El gobierno de la IA y cómo gestiona (ajuste f20-a4); el del jugador es el jugador. */
-  gobierno?: GobiernoIa;
+  /** Los países que le han ayudado, y cuántas veces. */
+  ayudadoPor?: Record<string, number>;
+  /** Las leyes de la IA que aún no se sabe cómo han salido (Fase 23). */
+  leyes?: LeyEnMarcha[];
+  /** Cómo hizo la IA su último presupuesto. */
+  postura?: Postura;
+  /** Su Parlamento (tarea f24-t3); las partidas anteriores a la v0.25 lo reciben al cargar. */
+  camara?: Camara;
+  /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
+  historial?: Acontecimiento[];
+  enCurso?: EnCurso[];
 }
 
 /** Cómo empieza un país el 1 de enero de 2010: valores iniciales, economía y presupuesto. */
@@ -115,6 +142,11 @@ function estadoInicial(
       economia && presupuesto
         ? mercadoInicial(id, pais.datos, pais.region, economia, presupuesto)
         : null,
+    camara: camaraInicial(
+      id,
+      economia && presupuesto ? habitantesDe({ economia, presupuesto }) : 0,
+      gobierno?.regimen,
+    ),
   };
 }
 
@@ -174,11 +206,7 @@ export function crearPartida(
   const estados = Object.fromEntries(
     paisesJugables(paises).map((id) => [id, estadoInicial(id, paises[id]!, gobiernos[id])]),
   );
-  // Cada país de la IA empieza con su gobierno, distinto en cada partida (ajuste f20-a4).
-  const azar = crearAzar(opciones.semilla);
-  for (const [id, estado] of Object.entries(estados)) {
-    if (id !== opciones.paisId) estrenarGobierno(id, estado, FECHA_INICIO, azar);
-  }
+  for (const [id, estado] of Object.entries(estados)) estrenarServicios(id, estado);
   return {
     formato: FORMATO_PARTIDA,
     id: idDePartida(opciones.semilla),

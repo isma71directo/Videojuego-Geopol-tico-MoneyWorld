@@ -5,12 +5,14 @@
  */
 import { arrancarBucle } from './bucle';
 import { crearMotor, type MensajeMotor, type OrdenMotor } from './motor';
+import { sistemaAcontecimientos } from './acontecimientos';
 import { sistemaAlertas } from './alertas';
 import { sistemaEconomia } from './economia';
-import { sistemaGobiernos } from './gestion';
+import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
 import { sistemaHacienda } from './hacienda';
+import { sistemaServicios } from './servicios';
 import { sistemaAcreedores } from './acreedores';
 
 /** Lo que se usa del ámbito del worker (sin depender de los tipos de la ventana). */
@@ -21,12 +23,14 @@ const ambito = self as unknown as {
 
 // Los sistemas de la simulación (tarea f15-t2: la economía; f16-t4: sus alertas, después).
 const sistemas = [
-  sistemaGobiernos,
+  sistemaDecisiones,
+  sistemaAcontecimientos,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,
   sistemaAcreedores,
   sistemaHacienda,
+  sistemaServicios,
   sistemaAlertas,
 ];
 const bucle = arrancarBucle(crearMotor({ ahora: () => performance.now(), sistemas }), {

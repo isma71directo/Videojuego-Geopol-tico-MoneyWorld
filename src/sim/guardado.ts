@@ -182,6 +182,21 @@ export const MIGRACIONES: Record<number, (partida: Datos) => Datos> = {
   // 9 → 10 (Fase 21): los impuestos de cada país. Se completan al cargar (completarPresupuesto): con
   // los tipos de 2010, recaudan lo mismo que recaudaba la partida.
   9: (partida) => ({ ...partida, formato: 10 }),
+  // 10 → 11 (Fase 22): la calidad de los servicios de cada ministerio. Se completa al
+  // cargar (completarServicios).
+  10: (partida) => ({ ...partida, formato: 11 }),
+  // 11 → 12 (Fase 23): los gobiernos de la IA ya no tienen una gestión fija; lo que les pasa y lo que
+  // deciden se anota desde ahora.
+  11: (partida) => {
+    for (const estado of Object.values((partida.paises ?? {}) as Record<string, Datos>)) {
+      delete estado.gobierno;
+      if (estado.economia) delete (estado.economia as Datos).gestion;
+    }
+    return { ...partida, formato: 12 };
+  },
+  // 12 → 13 (Fase 24): las tasas de cada ministerio. Se completan al cargar (completarPresupuesto):
+  // salen de lo que no era de ningún impuesto, y se recauda lo mismo.
+  12: (partida) => ({ ...partida, formato: 13 }),
 };
 
 /** Lleva una partida de cualquier formato anterior al actual. */

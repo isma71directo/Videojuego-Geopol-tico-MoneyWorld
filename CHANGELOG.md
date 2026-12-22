@@ -7,6 +7,85 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.25.0 - 2026-12-22
+
+Fase 24: impuestos de cada ministerio y Parlamento (decisión del jugador: muchísimos más impuestos, que
+se vean desde cada ministerio y desde el Parlamento).
+
+### Añadido
+
+- **De 17 a 79 impuestos**, tasas, recargos y copagos, cada uno con su ministerio, quién lo paga y lo
+  que recauda: turismo, plásticos, peajes, tasas universitarias, copago sanitario, multas…
+- Pestaña **«Impuestos y tasas» en cada ministerio**, con lo que recauda y qué parte de su gasto cubre;
+  y buscador y filtros en Gobierno › Impuestos.
+- **Votación en el Parlamento:** antes de votar se ve cuántos están a favor, en contra y dudando, la
+  probabilidad de que salga y la popularidad que se juega. Si se pierde, no cambia nada y baja la
+  popularidad.
+- **Decretos** en los regímenes de partido único, monarquías absolutas, juntas y teocracias: siempre
+  salen, pero molestan casi el doble.
+- **Política › Parlamento:** el hemiciclo, por qué votan así, las últimas votaciones y todos los
+  impuestos.
+- **La IA vota sus subidas**, a veces las pierde, y crea impuestos nuevos.
+- Recuento escaño a escaño, 4 sonidos y 24 iconos nuevos.
+
+### Corregido
+
+- Nueve capitales de provincia (Juneau, Conwy, Vigan…) salían en el mapa con un código en lugar de su
+  nombre.
+
+### Cambiado
+
+- Las partidas guardadas pasan al formato 13.
+
+## 0.24.0 - 2026-12-22
+
+Fase 23: catástrofes, crisis y decisiones (decisión del jugador: que a un país le vaya mal por lo que
+decide y lo que le pasa, no porque el juego lo diga).
+
+### Añadido
+
+- **36 sucesos** en todos los países, también en el del jugador: catástrofes, accidentes, crisis,
+  protestas y buenas noticias. Dependen de la geografía, del servicio que los previene y del
+  malestar, y hacen más daño con malos servicios.
+- **Responder:** gastar más en una catástrofe, viendo antes lo que se consigue, y pedir ayuda a
+  otros países; negociar, ceder, no hacer nada o mandar a la policía ante una protesta; investigar o
+  tapar la corrupción.
+- **Ayudar a otros países** con dinero, policías y bomberos, que mientras tanto faltan en casa.
+- **Decisiones de la IA:** 22 leyes que a los meses salen bien, a medias o mal; presupuestos
+  prudentes, laxos o electoralistas; y las mismas respuestas que el jugador.
+- **Noticias:** franja abajo, Informes › Noticias con filtros, chinchetas en el mapa, historial en la
+  ficha de cada país, 15 iconos y 7 sonidos nuevos.
+- Con `?prueba` en la dirección, en enero de 2010 pasan un terremoto, una protesta y una catástrofe
+  en otro país.
+
+### Cambiado
+
+- Desaparece la «gestión» fija de cada gobierno: ahora cuentan sus decisiones.
+- El crecimiento del primer año es el que se lleva desde enero, sin estirarlo a un año.
+- Las partidas guardadas pasan al formato 12.
+
+## 0.23.0 - 2026-12-22
+
+Fase 22: despacho central (decisión del jugador: una interfaz más de simulador de PC).
+
+### Añadido
+
+- **Despacho central:** todo el gobierno en una sola ventana grande. A la izquierda, los 8 apartados
+  siempre a la vista y la lista de ministerios; en el centro, lo elegido con sus pestañas; a la
+  derecha, el cuadro de mando del país, lo que está en camino y los accesos directos.
+- **Cifras del país en la barra superior:** crecimiento, paro, precios, saldo, deuda, tesorería y
+  popularidad, con cómo va cada una.
+- **Calidad de los servicios** de cada ministerio, de 0 a 100. Depende de lo que se gasta y de con
+  cuánta gente; recortar se nota antes que gastar más.
+- **Resumen de cada ministerio** y **Consejo de Ministros** con todos.
+
+### Cambiado
+
+- La barra de apartados de abajo pasa a un carril a la izquierda, y las ventanas de cada sección, al
+  despacho. Las teclas son las mismas.
+- El mapa deja el país a la vista fuera de lo que tapa el despacho.
+- Las partidas guardadas pasan al formato 11.
+
 ## 0.22.0 - 2026-12-22
 
 Fase 21: impuestos (decisiones del jugador: ventana propia; IRPF por tramos editables; cada cambio

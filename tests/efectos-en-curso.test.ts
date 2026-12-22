@@ -7,14 +7,14 @@ import type { ConjuntoPaises } from '../src/datos/paises';
 import { crearEfecto, type DefinicionEfecto, type Efecto } from '../src/sim/efectos';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { crearBarraPartida } from '../src/ui/barra-partida';
-import { cerrarVentanas } from '../src/ui/componentes/ventana';
 import {
   contenidoEfectosEnCurso,
   lineasEfectosDato,
   textoCambio,
   textoFechas,
 } from '../src/ui/efectos-en-curso';
-import { abrirElemento, ponerContenido, refrescarElemento } from '../src/ui/secciones';
+import { abrirElemento, cerrarDespacho, refrescarElemento } from '../src/ui/despacho';
+import { ponerContenido } from '../src/ui/secciones';
 import config from '../src/ui/config/secciones.json';
 import { el } from '../src/ui/dom';
 
@@ -42,7 +42,7 @@ const efecto = (cambios: Partial<DefinicionEfecto> = {}, hoy = '2010-01-01', id 
   );
 
 afterEach(() => {
-  cerrarVentanas();
+  cerrarDespacho(true);
   ponerContenido('efectos', null);
   document.body.replaceChildren();
 });
@@ -132,7 +132,7 @@ describe('ventana «Efectos en curso» de Informes (tarea f13-t2)', () => {
     expect(ventana.elemento.textContent).toContain('Efecto de prueba');
     // Sin contenido de verdad, el aviso de su fase.
     ponerContenido('efectos', null);
-    cerrarVentanas();
+    cerrarDespacho(true);
     expect(abrirElemento('efectos')!.elemento.textContent).toContain('Fase 13');
   });
 });

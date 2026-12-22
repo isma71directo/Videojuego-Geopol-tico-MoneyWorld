@@ -1,0 +1,108 @@
+{
+  "$comentario": "Cómo se responde a lo que pasa (tarea f23-t3). «dias»: los que hay para responder. «necesidad»: el dinero que haría falta (los daños; o lo que se deja de producir y los fallecidos por «porFallecido» veces la renta por trabajador, si es más). Con dinero de más se rehace antes lo destruido, vuelve antes la producción y se salva a parte de los que siguen en peligro («enPeligro» × los fallecidos del primer día).",
+  "dias": { "emergencia": 30, "protesta": 12 },
+  "desde": 2,
+  "porFallecido": 12,
+  "enPeligro": 0.6,
+  "$comentarioSalvar": "Parte de los que siguen en peligro que se salva: «base» + «porServicio» × el servicio (de 0 a 1) + «porDinero» × la parte de la necesidad cubierta + «porEfectivos» × los efectivos de fuera (con «mitad» por persona en peligro, la mitad; cada vez ayudan menos), hasta «maximo».",
+  "salvar": {
+    "base": 0.1,
+    "porServicio": 0.35,
+    "porDinero": 0.4,
+    "porEfectivos": 0.45,
+    "mitad": 2,
+    "maximo": 0.95
+  },
+  "eficacia": { "base": 0.5, "porServicio": 0.5 },
+  "acorta": 0.6,
+  "mesesObras": 18,
+  "$comentarioPopularidad": "Al cerrarse, la gente juzga: con la parte «esperado» de la necesidad cubierta no pasa nada; con nada, pierde «porNada» puntos, y con todo gana «porTodo» (por el peso de su intensidad).",
+  "popularidad": { "esperado": 0.25, "porNada": -1.6, "porTodo": 2.2 },
+  "$comentarioAyuda": "La ayuda de otros países: cuántos la dan («donantes» + la intensidad), cuánto (tanto por uno del PIB del que ayuda, por la intensidad) y con cuántos efectivos (parte de su personal de Interior, por la intensidad). Entre todos, como mucho «tope» de la necesidad. Los vecinos de región y quienes recibieron ayuda antes la dan más.",
+  "ayuda": {
+    "desde": 4,
+    "donantes": 1,
+    "porPib": 0.00002,
+    "tope": 0.45,
+    "topeDonante": 0.12,
+    "efectivos": 0.0005,
+    "maximoEfectivos": 4000,
+    "region": 3,
+    "gratitud": 5
+  },
+  "$comentarioEnviar": "Cuando ayuda el jugador: cada efectivo cuesta «meses» meses de sueldo por «plus», y mientras está fuera falta en Interior («porServicio» puntos por cada uno por ciento de la plantilla). Gusta («popularidad» puntos, según lo que se cubra entre todos los envíos) salvo con un déficit mayor que «deficit» o una emergencia propia abierta: entonces enfada («enCasa» puntos, enteros si se manda «enfado» del PIB).",
+  "enviar": {
+    "meses": 2,
+    "plus": 1.6,
+    "porServicio": 1.2,
+    "popularidad": 1.5,
+    "deficit": 0.07,
+    "enCasa": -1.5,
+    "enfado": 0.0005,
+    "maximoEfectivos": 0.04
+  },
+  "$comentarioIa": "Lo que gasta de más la IA: «base» de la necesidad por el servicio de su ministerio (de 0 a 1) × 2 y por el azar; con los mercados cerrados o un déficit mayor que «deficit», la cuarta parte.",
+  "ia": { "base": 0.3, "deficit": 0.06 },
+  "$comentarioProtestas": "Las respuestas a cada protesta: «coste» (tanto por uno del PIB), «popularidad», cuánto «acorta» lo que dura, puntos de servicio de un ministerio y el riesgo de que acabe en algo peor.",
+  "protestas": {
+    "manifestaciones": {
+      "negociar": {
+        "coste": 0.0003,
+        "popularidad": 1.2,
+        "acorta": 0.4,
+        "riesgo": 0.06,
+        "deriva": "huelga"
+      },
+      "ceder": { "coste": 0.001, "popularidad": 2.6, "acorta": 0.8 },
+      "nada": { "popularidad": -0.6, "riesgo": 0.18, "deriva": "huelga" },
+      "reprimir": { "popularidad": -2.4, "acorta": 0.6, "riesgo": 0.35, "deriva": "disturbios" }
+    },
+    "huelga": {
+      "negociar": {
+        "coste": 0.0006,
+        "popularidad": 1.2,
+        "acorta": 0.4,
+        "riesgo": 0.08,
+        "deriva": "manifestaciones"
+      },
+      "ceder": { "coste": 0.002, "popularidad": 2.4, "acorta": 0.8 },
+      "nada": { "popularidad": -1, "riesgo": 0.2, "deriva": "manifestaciones" },
+      "reprimir": { "popularidad": -3, "acorta": 0.6, "riesgo": 0.35, "deriva": "disturbios" }
+    },
+    "disturbios": {
+      "negociar": {
+        "coste": 0.0008,
+        "popularidad": 1.5,
+        "acorta": 0.4,
+        "riesgo": 0.15,
+        "deriva": "disturbios"
+      },
+      "ceder": { "coste": 0.0025, "popularidad": 1.5, "acorta": 0.8 },
+      "nada": { "popularidad": -2, "riesgo": 0.4, "deriva": "disturbios" },
+      "reprimir": {
+        "coste": 0.0002,
+        "popularidad": -1.5,
+        "acorta": 0.7,
+        "riesgo": 0.2,
+        "deriva": "disturbios"
+      }
+    },
+    "corrupcion": {
+      "investigar": {
+        "coste": 0.0001,
+        "popularidad": 1.8,
+        "acorta": 0.3,
+        "servicio": { "justicia": 3 }
+      },
+      "destituir": { "popularidad": 1.2, "acorta": 0.3 },
+      "nada": { "popularidad": -1, "servicio": { "justicia": -2 } },
+      "tapar": {
+        "popularidad": 0.8,
+        "acorta": 0.5,
+        "servicio": { "justicia": -3 },
+        "riesgo": 0.5,
+        "deriva": "corrupcion"
+      }
+    }
+  }
+}

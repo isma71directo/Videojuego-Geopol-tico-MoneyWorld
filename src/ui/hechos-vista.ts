@@ -1,0 +1,237 @@
+/**
+ * Cómo se cuenta lo que pasa en el mundo (Fase 23): el titular con su ciudad, lo que ha pasado y
+ * sus cifras. Lo usan los avisos, las noticias y el historial de cada país.
+ */
+import { dineroConSigno, dolares, enteros } from '../compartido/formato';
+import { t } from '../i18n';
+import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
+import type { Efecto } from '../av/sonido';
+import type { NombreIcono } from '../av/iconos';
+import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
+import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
+import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
+import { el } from './dom';
+
+/** Lo que hace falta de una ciudad para poner un suceso en ella. */
+export interface Lugar {
+  nombre: string;
+  pais: string;
+  lat: number;
+  lon: number;
+  poblacion?: number | null;
+}
+
+interface Contexto {
+  nombreDe: (pais: string) => string;
+  ciudades: () => readonly Lugar[];
+}
+
+let contexto: Contexto = { nombreDe: (pais) => pais, ciudades: () => [] };
+let porPais: Map<string, Lugar[]> | null = null;
+
+/** La pantalla dice cómo se llama cada país y qué ciudades hay. */
+export function ponerContexto(nuevo: Contexto): void {
+  contexto = nuevo;
+  porPais = null;
+}
+
+/** La ciudad de un suceso: siempre la misma; las grandes salen más. */
+export function lugarDe(hecho: Pick<Acontecimiento, 'pais' | 'lugar'>): Lugar | null {
+  if (!porPais?.size) {
+    porPais = new Map();
+    for (const ciudad of contexto.ciudades()) {
+      const suyas = porPais.get(ciudad.pais);
+      if (suyas) suyas.push(ciudad);
+      else porPais.set(ciudad.pais, [ciudad]);
+    }
+  }
+  const ciudades = porPais.get(hecho.pais);
+  if (!ciudades?.length) return null;
+  const peso = (c: Lugar): number => Math.sqrt(Math.max(5000, c.poblacion ?? 0));
+  let resto = hecho.lugar * ciudades.reduce((total, c) => total + peso(c), 0);
+  for (const ciudad of ciudades) {
+    resto -= peso(ciudad);
+    if (resto <= 0) return ciudad;
+  }
+  return ciudades.at(-1)!;
+}
+
+/** «Inundaciones en Valencia». */
+export function titularDe(hecho: Acontecimiento): string {
+  const pais = contexto.nombreDe(hecho.pais);
+  if (hecho.resultado) {
+    return t(`juego.hechos.titularResultado.${hecho.resultado}`, {
+      ley: t(`juego.hechos.tipos.${hecho.tipo}.nombre`),
+      pais,
+    });
+  }
+  return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
+    pais,
+    lugar: lugarDe(hecho)?.nombre ?? pais,
+    destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
+    impuesto: hecho.votacion?.cambios[0]
+      ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
+      : '',
+  });
+}
+
+/** El nombre de un país, como lo da la pantalla. */
+export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
+
+const signo = new Intl.NumberFormat('es-ES', {
+  signDisplay: 'exceptZero',
+  maximumFractionDigits: 1,
+});
+export const conSigno = (n: number): string => signo.format(n).replace('-', '−');
+
+export interface Cifra {
+  id: string;
+  nombre: string;
+  valor: string;
+  tono: 'bien' | 'mal' | 'neutro';
+}
+
+/** Las cifras de un suceso (solo las que cuentan algo). */
+export function cifrasDe(hecho: Acontecimiento): Cifra[] {
+  const cifras: Cifra[] = [];
+  const poner = (id: string, valor: string, tono: Cifra['tono']): void => {
+    cifras.push({ id, nombre: t(`juego.hechos.datos.${id}`), valor, tono });
+  };
+  if (hecho.fallecidos > 0) poner('fallecidos', enteros(hecho.fallecidos), 'mal');
+  if (hecho.danos >= 1e6) poner('danos', dolares(hecho.danos), 'mal');
+  if (hecho.danos <= -1e6) poner('ganancia', dolares(-hecho.danos), 'bien');
+  if (hecho.coste >= 1e6) poner('coste', dolares(hecho.coste), 'mal');
+  if (Math.abs(hecho.pib) >= 0.0005) {
+    poner('pib', `${conSigno(hecho.pib * 100)} %`, hecho.pib < 0 ? 'mal' : 'bien');
+  }
+  const v = hecho.votacion;
+  if (v && !v.decreto) {
+    poner('votos', `${enteros(v.aFavor)} – ${enteros(v.enContra)}`, v.aprobada ? 'bien' : 'mal');
+  }
+  if (v?.aprobada && Math.abs(v.dinero) >= 1e6) {
+    poner('recauda', dineroConSigno(v.dinero), v.dinero > 0 ? 'bien' : 'mal');
+  }
+  if (Math.abs(hecho.popularidad) >= 0.05) {
+    poner(
+      'popularidad',
+      t('juego.hechos.puntos', { puntos: conSigno(hecho.popularidad) }),
+      hecho.popularidad < 0 ? 'mal' : 'bien',
+    );
+  }
+  return cifras;
+}
+
+/** El icono de lo que pasa; las leyes llevan el de su ministerio. */
+const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
+  terremoto: 'terremoto',
+  tsunami: 'ola',
+  huracan: 'huracan',
+  inundacion: 'inundacion',
+  sequia: 'sol',
+  incendio: 'incendio',
+  volcan: 'volcan',
+  deslizamiento: 'deslizamiento',
+  calor: 'sol',
+  frio: 'nieve',
+  epidemia: 'virus',
+  plaga: 'plaga',
+  accidenteTren: 'transportes',
+  accidenteAereo: 'avion',
+  accidenteIndustrial: 'industria',
+  accidenteMinero: 'pico',
+  accidenteNuclear: 'uranio',
+  vertido: 'petroleo',
+  apagon: 'energia',
+  ciberataque: 'telecomunicaciones',
+  crisisBancaria: 'billete',
+  crisisVivienda: 'vivienda',
+  crisisExportaciones: 'comercio',
+  crisisAlimentaria: 'agricultura',
+  cierreEmpresas: 'empresas',
+  manifestaciones: 'megafono',
+  huelga: 'megafono',
+  disturbios: 'incendio',
+  corrupcion: 'justicia',
+  inversion: 'inversion',
+  yacimiento: 'gema',
+  cosecha: 'agricultura',
+  turismo: 'maleta',
+  deporte: 'trofeo',
+  avance: 'ciencia',
+  ayudaExterior: 'ayuda',
+  rescate: 'deuda',
+  impago: 'deuda',
+  impuestosAprobados: 'parlamento',
+  impuestosRechazados: 'parlamento',
+  impuestosDecreto: 'impuestos',
+  impuestoNuevo: 'impuestos',
+};
+
+export function iconoDe(tipo: TipoHecho): NombreIcono {
+  return (
+    ICONOS[tipo] ??
+    ICONO_MINISTERIO[
+      LEY[tipo as TipoLey]?.ministerio ??
+        DECISIONES_HACIENDA[tipo as keyof typeof DECISIONES_HACIENDA] ??
+        'presidencia'
+    ]
+  );
+}
+
+/** El sonido de cada clase de suceso propio. */
+export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
+  catastrofe: 'alertaCatastrofe',
+  accidente: 'alertaAccidente',
+  crisis: 'alertaCrisis',
+  protesta: 'alertaProtesta',
+  oportunidad: 'alertaBuenaNoticia',
+};
+
+/** Lo que ha pasado, con palabras (sin cifras). */
+export function lineasDe(hecho: Acontecimiento): string[] {
+  const clase = claseDe(hecho.tipo);
+  const conGravedad = clase !== 'oportunidad' && clase !== 'decision';
+  return [
+    t(`juego.hechos.tipos.${hecho.tipo}.texto`),
+    ...(conGravedad
+      ? [
+          t('juego.hechos.gravedad', {
+            nivel: t(`juego.hechos.intensidad.${hecho.intensidad}`),
+          }),
+        ]
+      : []),
+    ...(hecho.resultado
+      ? [t(`juego.hechos.resultados.${hecho.resultado}`)]
+      : hecho.resuelve
+        ? [t('juego.hechos.resultados.espera')]
+        : []),
+  ];
+}
+
+/** Lo que ha pasado, con palabras y con sus cifras. */
+export function detalleDe(hecho: Acontecimiento): string {
+  return [
+    ...lineasDe(hecho),
+    cifrasDe(hecho)
+      .map((c) => `${c.nombre}: ${c.valor}`)
+      .join(' · '),
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+/** Las cifras, en fichas. */
+export function fichasDe(hecho: Acontecimiento): HTMLElement {
+  return el(
+    'dl',
+    { class: 'fichas hecho__cifras' },
+    ...cifrasDe(hecho).map((c) =>
+      el(
+        'div',
+        { class: 'fichas__dato', 'data-tono': c.tono },
+        el('dt', {}, c.nombre),
+        el('dd', {}, el('strong', {}, c.valor)),
+      ),
+    ),
+  );
+}

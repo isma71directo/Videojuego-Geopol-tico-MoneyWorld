@@ -1,15 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.22.0",
-  "actualizado": "2026-12-21T22:53:36Z",
-  "faseActiva": "fase-22",
+  "versionActual": "0.25.0",
+  "actualizado": "2026-12-22T00:52:25Z",
+  "faseActiva": "fase-25",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 21 cerrada (v0.22.0): 17 impuestos con sus tipos de 2010, IRPF por tramos, curva de Laffer, crear y quitar impuestos, la IA los usa y la ventana Gobierno › Impuestos. El mismo PR trae la v0.21.2: el juego no dice qué datos son reales y no todos los países mejoran.",
-    "siguientePaso": "Cuando el jugador fusione el PR y lo pruebe: presentar el plan de la Fase 22 (impuestos: efectos y simulador) y preguntarle las decisiones de diseño.",
-    "pendienteDelJugador": [
-      "Probar la v0.22.0 en el PC (ver «Prueba en el PC» del PR) y fusionarlo"
-    ]
+    "resumen": "Fase 24 cerrada (v0.25.0): 79 impuestos repartidos por ministerios, votación en el Parlamento y recuento animado.",
+    "siguientePaso": "Fase 25 (v0.26.0): efectos de los impuestos en la inflación, la desigualdad y la deslocalización, y simulador.",
+    "pendienteDelJugador": ["Probar la v0.23.0, la v0.24.0 y la v0.25.0 y fusionar el PR #44"]
   },
   "etapas": [
     {
@@ -1323,33 +1321,33 @@
       "id": "fase-22",
       "etapa": "B",
       "version": "0.23.0",
-      "nombre": "Impuestos: efectos y simulador",
-      "objetivo": "Ver qué pasa al cambiar los impuestos",
+      "nombre": "Despacho central",
+      "objetivo": "Llevar el gobierno desde una sola ventana grande, con más datos a la vista y menos clics",
       "dependeDe": ["fase-21"],
-      "hechoCuando": "Todos los impuestos funcionan y el simulador acierta de forma aproximada",
-      "pruebaJugador": "Subir el IVA y el IRPF y comparar la previsión con el resultado real a 6 meses",
-      "estado": "pendiente",
+      "hechoCuando": "Todo el gobierno se lleva desde el despacho",
+      "pruebaJugador": "Abrir el despacho, pasar de un ministerio a otro y cambiar un presupuesto sin cerrar nada",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f22-t1",
-          "titulo": "Efectos en consumo, inversión, inflación, desigualdad (Gini) y deslocalización",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Despacho: a la izquierda, los apartados y ministerios; en el centro, sus pestañas y mandos; a la derecha, indicadores y acciones; el mapa, detrás",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/5b6160b"
         },
         {
           "id": "f22-t2",
-          "titulo": "Pantalla «Impuestos» con simulador («si subes el IVA un punto, recaudarás X»)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Barra superior con las cifras del país (PIB, paro, precios, déficit y deuda) y cómo van; resumen de cada ministerio con lo que gasta, su personal y su servicio",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/f1d17d6"
         },
         {
           "id": "f22-t3",
-          "titulo": "Audiovisual: curva de Laffer animada y simulador visual de la recaudación",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Audiovisual: estilo de despacho (paneles, medidores, cifras), animaciones y sonidos",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/f1d17d6"
         }
       ]
     },
@@ -1357,40 +1355,40 @@
       "id": "fase-23",
       "etapa": "B",
       "version": "0.24.0",
-      "nombre": "Banco central y pantalla de Economía",
-      "objetivo": "Política monetaria, y ver la economía con gráficos para decidirla",
+      "nombre": "Catástrofes, crisis y decisiones",
+      "objetivo": "Que a los países les vaya bien o mal por lo que pasa y por lo que deciden, no porque sí",
       "dependeDe": ["fase-22"],
-      "hechoCuando": "La política monetaria funciona y se ve en los gráficos",
-      "pruebaJugador": "Subir los tipos en un país sin banco central independiente y ver el efecto en 12 meses en la pantalla de Economía",
-      "estado": "pendiente",
+      "hechoCuando": "Cada subida o bajada de un país se explica por sus sucesos y decisiones",
+      "pruebaJugador": "Vivir una catástrofe, gastar más en ella, mandar ayuda a otro país y ver en la ficha de otros por qué les va bien o mal",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f23-t1",
-          "titulo": "Banco central (independiente o no) con regla tipo Taylor; el jugador decide los tipos si no es independiente",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Sucesos en el motor: catástrofes según la geografía, crisis, protestas y accidentes; daños en la población, las infraestructuras y la economía según los servicios de cada país",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/df05eae"
         },
         {
           "id": "f23-t2",
-          "titulo": "Zona euro: el BCE decide para los 16 miembros de 2010",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Decisiones y leyes de la IA que pueden salir bien o mal; adiós a la gestión fija de cada gobierno",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/414109f"
         },
         {
           "id": "f23-t3",
-          "titulo": "Pantalla «Economía» con el historial mensual de indicadores, gráficos y capa del mapa con crecimiento e inflación en tiempo real",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Responder a una catástrofe (gastar más, pedir ayuda) y ayudar a otros países con dinero o efectivos; la IA hace lo mismo",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/2a012e6"
         },
         {
           "id": "f23-t4",
-          "titulo": "Audiovisual: visualización de los tipos de interés y gráficos históricos animados",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Audiovisual: noticias en una franja, marcas en el mapa, historial de cada país e iconos y sonidos de cada suceso",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/a031d12"
         }
       ]
     },
@@ -1398,33 +1396,40 @@
       "id": "fase-24",
       "etapa": "B",
       "version": "0.25.0",
-      "nombre": "Moneda y divisas",
-      "objetivo": "Tipos de cambio y regímenes de moneda",
+      "nombre": "Impuestos de cada ministerio y Parlamento",
+      "objetivo": "Muchos más impuestos y tasas, repartidos por ministerios y votados en el Parlamento",
       "dependeDe": ["fase-23"],
-      "hechoCuando": "Cada país tiene su régimen de moneda y se puede cambiar",
-      "pruebaJugador": "Devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses",
-      "estado": "pendiente",
+      "hechoCuando": "Cada ministerio tiene sus impuestos y tasas, y los cambios se votan",
+      "pruebaJugador": "Subir una tasa desde Sanidad, ver el impuesto en el Parlamento y ganar o perder la votación",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f24-t1",
-          "titulo": "Regímenes de moneda (flotante, fijo y unión monetaria); devaluar y revaluar",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Muchos más impuestos, tasas y recargos en el motor, cada uno con su ministerio",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/2f33444"
         },
         {
           "id": "f24-t2",
-          "titulo": "Reservas de divisas y controles de capital",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Pestaña «Impuestos y tasas» en cada ministerio y filtros en Gobierno › Impuestos",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/ab16018"
         },
         {
           "id": "f24-t3",
-          "titulo": "Audiovisual: símbolos de las monedas y gráfico del tipo de cambio",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Votación sencilla en el Parlamento: cuenta la popularidad, cuánto sube y a quién afecta; si sale que no, no se aplica",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/b7d913f"
+        },
+        {
+          "id": "f24-t4",
+          "titulo": "Audiovisual: el hemiciclo con los votos, iconos de los impuestos nuevos y sonidos de la votación",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/1cac353"
         }
       ]
     },
@@ -1432,30 +1437,30 @@
       "id": "fase-25",
       "etapa": "B",
       "version": "0.26.0",
-      "nombre": "Bancos, bolsa y crisis",
-      "objetivo": "Crisis financieras con contagio",
+      "nombre": "Impuestos: efectos y simulador",
+      "objetivo": "Ver qué pasa al cambiar los impuestos",
       "dependeDe": ["fase-24"],
-      "hechoCuando": "Puede producirse una crisis financiera y contagiarse",
-      "pruebaJugador": "Seguir en el mapa el contagio de una crisis en una partida de prueba y decidir si rescatar a los bancos",
-      "estado": "pendiente",
+      "hechoCuando": "Todos los impuestos funcionan y el simulador acierta de forma aproximada",
+      "pruebaJugador": "Subir el IVA y el IRPF y comparar la previsión con el resultado real a 6 meses",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f25-t1",
-          "titulo": "Sistema bancario simplificado: solvencia, crédito y rescates (el jugador decide si rescata a sus bancos)",
+          "titulo": "Efectos en la inflación, la desigualdad (Gini) y la deslocalización (el consumo y la inversión ya los notan desde la Fase 24)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f25-t2",
-          "titulo": "Bolsa e índice de precios de la vivienda; burbujas y crisis con contagio",
+          "titulo": "Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f25-t3",
-          "titulo": "Audiovisual: animación del contagio de una crisis en el mapa",
+          "titulo": "Audiovisual: curva de Laffer animada y simulador visual de la recaudación",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1466,30 +1471,37 @@
       "id": "fase-26",
       "etapa": "B",
       "version": "0.27.0",
-      "nombre": "Consejo de Ministros",
-      "objetivo": "Gobernar desde los ministerios",
+      "nombre": "Banco central y pantalla de Economía",
+      "objetivo": "Política monetaria, y ver la economía con gráficos para decidirla",
       "dependeDe": ["fase-25"],
-      "hechoCuando": "Todo lo construido hasta ahora se maneja desde los ministerios",
-      "pruebaJugador": "Abrir el Consejo de Ministros y cesar a un ministro",
+      "hechoCuando": "La política monetaria funciona y se ve en los gráficos",
+      "pruebaJugador": "Subir los tipos en un país sin banco central independiente y ver el efecto en 12 meses en la pantalla de Economía",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f26-t1",
-          "titulo": "Ministerios de la sección 6.4 con presupuesto, indicadores y alertas (las acciones se irán añadiendo en cada fase)",
+          "titulo": "Banco central (independiente o no) con regla tipo Taylor; el jugador decide los tipos si no es independiente",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f26-t2",
-          "titulo": "Ministros: competencia, ideología y lealtad; nombrar y cesar",
+          "titulo": "Zona euro: el BCE decide para los 16 miembros de 2010",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f26-t3",
-          "titulo": "Audiovisual: retratos genéricos de los ministros (los iconos de los ministerios llegaron en la v0.8.2)",
+          "titulo": "Pantalla «Economía» con el historial mensual de indicadores, gráficos y capa del mapa con crecimiento e inflación en tiempo real",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f26-t4",
+          "titulo": "Audiovisual: visualización de los tipos de interés y gráficos históricos animados",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1500,37 +1512,30 @@
       "id": "fase-27",
       "etapa": "B",
       "version": "0.28.0",
-      "nombre": "Asesores, noticias e informe del mes",
-      "objetivo": "Estar informado sin tener que buscar",
+      "nombre": "Moneda y divisas",
+      "objetivo": "Tipos de cambio y regímenes de moneda",
       "dependeDe": ["fase-26"],
-      "hechoCuando": "El jugador se entera de lo importante sin buscarlo",
-      "pruebaJugador": "Leer el informe del mes y aplicar la propuesta de un asesor",
+      "hechoCuando": "Cada país tiene su régimen de moneda y se puede cambiar",
+      "pruebaJugador": "Devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f27-t1",
-          "titulo": "Asesores: avisos con propuestas de medidas",
+          "titulo": "Regímenes de moneda (flotante, fijo y unión monetaria); devaluar y revaluar",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f27-t2",
-          "titulo": "Centro de notificaciones y teletipo de noticias",
+          "titulo": "Reservas de divisas y controles de capital",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f27-t3",
-          "titulo": "Panel «Informe del mes»",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f27-t4",
-          "titulo": "Audiovisual: teletipo animado, sonidos de notificación e ilustración del informe del mes",
+          "titulo": "Audiovisual: símbolos de las monedas y gráfico del tipo de cambio",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1541,30 +1546,30 @@
       "id": "fase-28",
       "etapa": "B",
       "version": "0.29.0",
-      "nombre": "Demografía",
-      "objetivo": "Población viva",
+      "nombre": "Bancos, bolsa y crisis",
+      "objetivo": "Crisis financieras con contagio",
       "dependeDe": ["fase-27"],
-      "hechoCuando": "La demografía evoluciona de forma creíble",
-      "pruebaJugador": "Ver la pirámide de Japón y la de Nigeria",
+      "hechoCuando": "Puede producirse una crisis financiera y contagiarse",
+      "pruebaJugador": "Seguir en el mapa el contagio de una crisis en una partida de prueba y decidir si rescatar a los bancos",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f28-t1",
-          "titulo": "Pirámide de edades, natalidad, mortalidad y envejecimiento",
+          "titulo": "Sistema bancario simplificado: solvencia, crédito y rescates (el jugador decide si rescata a sus bancos)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f28-t2",
-          "titulo": "Migración entre países según la renta, la seguridad y las leyes",
+          "titulo": "Bolsa e índice de precios de la vivienda; burbujas y crisis con contagio",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f28-t3",
-          "titulo": "Audiovisual: pirámide de población animada",
+          "titulo": "Audiovisual: animación del contagio de una crisis en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1575,30 +1580,30 @@
       "id": "fase-29",
       "etapa": "B",
       "version": "0.30.0",
-      "nombre": "Población por región",
-      "objetivo": "La población se reparte y se mueve dentro de cada país",
+      "nombre": "Consejo de Ministros",
+      "objetivo": "Gobernar desde los ministerios",
       "dependeDe": ["fase-28"],
-      "hechoCuando": "La población de cada región evoluciona",
-      "pruebaJugador": "Ver en la capa de población cómo crecen las capitales en 5 años",
+      "hechoCuando": "Todo lo construido hasta ahora se maneja desde los ministerios",
+      "pruebaJugador": "Abrir el Consejo de Ministros y cesar a un ministro",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f29-t1",
-          "titulo": "Población por región y urbanización",
+          "titulo": "Ministerios de la sección 6.4 con presupuesto, indicadores y alertas (las acciones se irán añadiendo en cada fase)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f29-t2",
-          "titulo": "Pantalla de población y capa del mapa",
+          "titulo": "Ministros: competencia, ideología y lealtad; nombrar y cesar",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f29-t3",
-          "titulo": "Audiovisual: flujos migratorios animados en el mapa",
+          "titulo": "Audiovisual: retratos genéricos de los ministros (los iconos de los ministerios llegaron en la v0.8.2)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1607,32 +1612,39 @@
     },
     {
       "id": "fase-30",
-      "etapa": "C",
+      "etapa": "B",
       "version": "0.31.0",
-      "nombre": "Mercado laboral",
-      "objetivo": "Salarios, contratos y protección por desempleo (6.13)",
+      "nombre": "Asesores, noticias e informe del mes",
+      "objetivo": "Estar informado sin tener que buscar",
       "dependeDe": ["fase-29"],
-      "hechoCuando": "El mercado laboral responde a las leyes y al salario mínimo",
-      "pruebaJugador": "Subir el salario mínimo y ver el paro al cabo de un año",
+      "hechoCuando": "El jugador se entera de lo importante sin buscarlo",
+      "pruebaJugador": "Leer el informe del mes y aplicar la propuesta de un asesor",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f30-t1",
-          "titulo": "Salario mínimo y medio, jornada, despido, temporalidad, convenios colectivos y poder sindical",
+          "titulo": "Asesores: avisos con propuestas de medidas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f30-t2",
-          "titulo": "Prestación por desempleo, renta mínima y dependencia",
+          "titulo": "Centro de notificaciones (las noticias ya están desde la Fase 23)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f30-t3",
-          "titulo": "Audiovisual: iconos del mercado laboral y de las prestaciones",
+          "titulo": "Panel «Informe del mes»",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f30-t4",
+          "titulo": "Audiovisual: sonidos de notificación e ilustración del informe del mes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1641,32 +1653,32 @@
     },
     {
       "id": "fase-31",
-      "etapa": "C",
+      "etapa": "B",
       "version": "0.32.0",
-      "nombre": "Pensiones y huelgas",
-      "objetivo": "Sistema de pensiones y primeros conflictos laborales",
+      "nombre": "Demografía",
+      "objetivo": "Población viva",
       "dependeDe": ["fase-30"],
-      "hechoCuando": "El sistema de pensiones responde a la demografía y a las reformas",
-      "pruebaJugador": "Reformar las pensiones y ver la proyección a 20 años",
+      "hechoCuando": "La demografía evoluciona de forma creíble",
+      "pruebaJugador": "Ver la pirámide de Japón y la de Nigeria",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f31-t1",
-          "titulo": "Pensiones: reparto o capitalización, edad de jubilación, fondo de reserva y sostenibilidad según la demografía",
+          "titulo": "Pirámide de edades, natalidad, mortalidad y envejecimiento",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f31-t2",
-          "titulo": "Huelgas sectoriales y generales (versión básica; se amplía en la Fase 58) y acciones del Ministerio de Trabajo",
+          "titulo": "Migración entre países según la renta, la seguridad y las leyes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f31-t3",
-          "titulo": "Audiovisual: gráfico de la proyección de las pensiones y animación y sonido de las huelgas",
+          "titulo": "Audiovisual: pirámide de población animada",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1675,39 +1687,32 @@
     },
     {
       "id": "fase-32",
-      "etapa": "C",
+      "etapa": "B",
       "version": "0.33.0",
-      "nombre": "Sanidad",
-      "objetivo": "Sistema sanitario (6.11)",
+      "nombre": "Población por región",
+      "objetivo": "La población se reparte y se mueve dentro de cada país",
       "dependeDe": ["fase-31"],
-      "hechoCuando": "La sanidad responde al gasto con retrasos realistas",
-      "pruebaJugador": "Recortar la sanidad un 20 % y observar los avisos del asesor",
+      "hechoCuando": "La población de cada región evoluciona",
+      "pruebaJugador": "Ver en la capa de población cómo crecen las capitales en 5 años",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f32-t1",
-          "titulo": "Indicadores: esperanza de vida, mortalidad infantil, personal, camas y listas de espera",
+          "titulo": "Población por región y urbanización",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f32-t2",
-          "titulo": "Modelos público universal, mixto y privado; copago",
+          "titulo": "Pantalla de población y capa del mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f32-t3",
-          "titulo": "Personal sanitario: formación (se enlaza con la educación en la Fase 34) y emigración",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f32-t4",
-          "titulo": "Audiovisual: iconos sanitarios",
+          "titulo": "Audiovisual: flujos migratorios animados en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1718,30 +1723,30 @@
       "id": "fase-33",
       "etapa": "C",
       "version": "0.34.0",
-      "nombre": "Epidemias",
-      "objetivo": "Brotes que se extienden entre países",
+      "nombre": "Mercado laboral",
+      "objetivo": "Salarios, contratos y protección por desempleo (6.13)",
       "dependeDe": ["fase-32"],
-      "hechoCuando": "Las epidemias se propagan y se pueden contener",
-      "pruebaJugador": "En una partida de prueba con una epidemia, seguirla en el mapa y vacunar",
+      "hechoCuando": "El mercado laboral responde a las leyes y al salario mínimo",
+      "pruebaJugador": "Subir el salario mínimo y ver el paro al cabo de un año",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f33-t1",
-          "titulo": "Epidemias básicas con contagio entre países según el comercio y los viajes",
+          "titulo": "Salario mínimo y medio, jornada, despido, temporalidad, convenios colectivos y poder sindical",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f33-t2",
-          "titulo": "Acciones: contratar personal, vacunación, cuarentenas y campañas de prevención",
+          "titulo": "Prestación por desempleo, renta mínima y dependencia",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f33-t3",
-          "titulo": "Audiovisual: animación de la propagación en el mapa y sonidos de alerta sanitaria",
+          "titulo": "Audiovisual: iconos del mercado laboral y de las prestaciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1752,37 +1757,30 @@
       "id": "fase-34",
       "etapa": "C",
       "version": "0.35.0",
-      "nombre": "Educación",
-      "objetivo": "Sistema educativo (6.12)",
+      "nombre": "Pensiones y huelgas",
+      "objetivo": "Sistema de pensiones y primeros conflictos laborales",
       "dependeDe": ["fase-33"],
-      "hechoCuando": "La educación alimenta la economía a largo plazo",
-      "pruebaJugador": "Comparar la calidad educativa de varios países en una capa del mapa",
+      "hechoCuando": "El sistema de pensiones responde a la demografía y a las reformas",
+      "pruebaJugador": "Reformar las pensiones y ver la proyección a 20 años",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f34-t1",
-          "titulo": "Niveles educativos, escolarización, abandono, calidad y universitarios",
+          "titulo": "Pensiones: reparto o capitalización, edad de jubilación, fondo de reserva y sostenibilidad según la demografía",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f34-t2",
-          "titulo": "Profesorado, becas, tasas y acciones del Ministerio de Educación",
+          "titulo": "Huelgas sectoriales y generales (versión básica; se amplía en la Fase 61) y acciones del Ministerio de Trabajo",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f34-t3",
-          "titulo": "Efectos con retraso en la productividad, el paro estructural y los investigadores",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f34-t4",
-          "titulo": "Audiovisual: iconos de los niveles educativos y gráficos de los efectos con retraso",
+          "titulo": "Audiovisual: gráfico de la proyección de las pensiones y animación y sonido de las huelgas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1793,37 +1791,37 @@
       "id": "fase-35",
       "etapa": "C",
       "version": "0.36.0",
-      "nombre": "Infraestructuras",
-      "objetivo": "Infraestructuras por región que envejecen (6.5)",
+      "nombre": "Sanidad",
+      "objetivo": "Sistema sanitario (6.11)",
       "dependeDe": ["fase-34"],
-      "hechoCuando": "Cada región tiene sus infraestructuras de 2010",
-      "pruebaJugador": "Ver los hospitales y colegios de varias regiones de España",
+      "hechoCuando": "La sanidad responde al gasto con retrasos realistas",
+      "pruebaJugador": "Recortar la sanidad un 20 % y observar los avisos del asesor",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f35-t1",
-          "titulo": "Modelo genérico de infraestructura: tipo, capacidad, estado, coste, plazo, mantenimiento y empleo",
+          "titulo": "Indicadores: esperanza de vida, mortalidad infantil, personal, camas y listas de espera",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f35-t2",
-          "titulo": "Infraestructuras iniciales de 2010 estimadas por región (hospitales, colegios, universidades, prisiones y comisarías)",
+          "titulo": "Modelos público universal, mixto y privado; copago",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f35-t3",
-          "titulo": "Degradación sin mantenimiento",
+          "titulo": "Personal sanitario: formación (se enlaza con la educación en la Fase 37) y emigración",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f35-t4",
-          "titulo": "Audiovisual: iconos de cada tipo de infraestructura",
+          "titulo": "Audiovisual: iconos sanitarios",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1834,30 +1832,30 @@
       "id": "fase-36",
       "etapa": "C",
       "version": "0.37.0",
-      "nombre": "Obras",
-      "objetivo": "Construir y mantener infraestructuras",
+      "nombre": "Epidemias",
+      "objetivo": "Brotes que se extienden entre países",
       "dependeDe": ["fase-35"],
-      "hechoCuando": "Las obras se construyen, cuestan y afectan a los indicadores regionales",
-      "pruebaJugador": "Construir un hospital en una región y seguirlo hasta su inauguración",
+      "hechoCuando": "Las epidemias se propagan y se pueden contener",
+      "pruebaJugador": "En una partida de prueba con una epidemia, seguirla en el mapa y vacunar",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f36-t1",
-          "titulo": "Cola de obras por ministerio, prioridades y retrasos por falta de presupuesto o corrupción",
+          "titulo": "Epidemias básicas con contagio entre países según el comercio y los viajes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f36-t2",
-          "titulo": "Pantalla «Infraestructuras» y capa del mapa",
+          "titulo": "Acciones: contratar personal, vacunación, cuarentenas y campañas de prevención",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f36-t3",
-          "titulo": "Audiovisual: animación de la obra en curso y de la inauguración, sonidos de construcción y, si aporta al juego, maquetas 3D sencillas de los edificios en la ficha de región",
+          "titulo": "Audiovisual: animación de la propagación en el mapa y sonidos de alerta sanitaria",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1868,30 +1866,37 @@
       "id": "fase-37",
       "etapa": "C",
       "version": "0.38.0",
-      "nombre": "Transporte",
-      "objetivo": "Redes de transporte",
+      "nombre": "Educación",
+      "objetivo": "Sistema educativo (6.12)",
       "dependeDe": ["fase-36"],
-      "hechoCuando": "El transporte influye en la economía regional",
-      "pruebaJugador": "Ver la red de alta velocidad de España en 2010 en la capa de transporte",
+      "hechoCuando": "La educación alimenta la economía a largo plazo",
+      "pruebaJugador": "Comparar la calidad educativa de varios países en una capa del mapa",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f37-t1",
-          "titulo": "Carreteras, autopistas, ferrocarril convencional y de alta velocidad, metro, puertos y aeropuertos por región",
+          "titulo": "Niveles educativos, escolarización, abandono, calidad y universitarios",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f37-t2",
-          "titulo": "Índice de conectividad regional (productividad, turismo y comercio) y conexiones entre regiones y con otros países",
+          "titulo": "Profesorado, becas, tasas y acciones del Ministerio de Educación",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f37-t3",
-          "titulo": "Audiovisual: trazado de las redes en el mapa con tráfico animado, iconos de cada medio y capa de transporte",
+          "titulo": "Efectos con retraso en la productividad, el paro estructural y los investigadores",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f37-t4",
+          "titulo": "Audiovisual: iconos de los niveles educativos y gráficos de los efectos con retraso",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1902,30 +1907,37 @@
       "id": "fase-38",
       "etapa": "C",
       "version": "0.39.0",
-      "nombre": "Energía: centrales y demanda",
-      "objetivo": "Producir la electricidad que se consume (6.6)",
+      "nombre": "Infraestructuras",
+      "objetivo": "Infraestructuras por región que envejecen (6.5)",
       "dependeDe": ["fase-37"],
-      "hechoCuando": "Cada país produce su electricidad de 2010",
-      "pruebaJugador": "Ver el mix eléctrico de Francia y el de Polonia",
+      "hechoCuando": "Cada región tiene sus infraestructuras de 2010",
+      "pruebaJugador": "Ver los hospitales y colegios de varias regiones de España",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f38-t1",
-          "titulo": "Centrales por tipo y región con su capacidad y su factor de carga (datos de 2010)",
+          "titulo": "Modelo genérico de infraestructura: tipo, capacidad, estado, coste, plazo, mantenimiento y empleo",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f38-t2",
-          "titulo": "Demanda eléctrica por sectores y hogares",
+          "titulo": "Infraestructuras iniciales de 2010 estimadas por región (hospitales, colegios, universidades, prisiones y comisarías)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f38-t3",
-          "titulo": "Audiovisual: iconos de las centrales por tipo y gráfico del mix eléctrico",
+          "titulo": "Degradación sin mantenimiento",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f38-t4",
+          "titulo": "Audiovisual: iconos de cada tipo de infraestructura",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1936,30 +1948,30 @@
       "id": "fase-39",
       "etapa": "C",
       "version": "0.40.0",
-      "nombre": "Red eléctrica, precios y apagones",
-      "objetivo": "La electricidad llega o no llega",
+      "nombre": "Obras",
+      "objetivo": "Construir y mantener infraestructuras",
       "dependeDe": ["fase-38"],
-      "hechoCuando": "La energía limita y encarece la economía de forma realista",
-      "pruebaJugador": "Cerrar todas las nucleares y observar el resultado en un año",
+      "hechoCuando": "Las obras se construyen, cuestan y afectan a los indicadores regionales",
+      "pruebaJugador": "Construir un hospital en una región y seguirlo hasta su inauguración",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f39-t1",
-          "titulo": "Red de transporte entre regiones e interconexiones internacionales",
+          "titulo": "Cola de obras por ministerio, prioridades y retrasos por falta de presupuesto o corrupción",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f39-t2",
-          "titulo": "Precios mayorista y minorista; apagones",
+          "titulo": "Pantalla «Infraestructuras» y capa del mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f39-t3",
-          "titulo": "Audiovisual: animación del flujo eléctrico en la red y efecto visual y sonoro de los apagones",
+          "titulo": "Audiovisual: animación de la obra en curso y de la inauguración, sonidos de construcción y, si aporta al juego, maquetas 3D sencillas de los edificios en la ficha de región",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1970,30 +1982,30 @@
       "id": "fase-40",
       "etapa": "C",
       "version": "0.41.0",
-      "nombre": "Combustibles y pantalla de Energía",
-      "objetivo": "Petróleo y gas, y gestión desde el Ministerio de Energía",
+      "nombre": "Transporte",
+      "objetivo": "Redes de transporte",
       "dependeDe": ["fase-39"],
-      "hechoCuando": "La energía se gestiona por completo desde su ministerio",
-      "pruebaJugador": "Construir una central y ver el cambio en el mix y en el precio",
+      "hechoCuando": "El transporte influye en la economía regional",
+      "pruebaJugador": "Ver la red de alta velocidad de España en 2010 en la capa de transporte",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f40-t1",
-          "titulo": "Combustibles: petróleo y gas producidos o importados, gasoductos, gas natural licuado y reservas estratégicas",
+          "titulo": "Carreteras, autopistas, ferrocarril convencional y de alta velocidad, metro, puertos y aeropuertos por región",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f40-t2",
-          "titulo": "Pantalla «Energía» (mix, demanda, red y precios), capa del mapa y acciones del Ministerio de Energía",
+          "titulo": "Índice de conectividad regional (productividad, turismo y comercio) y conexiones entre regiones y con otros países",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f40-t3",
-          "titulo": "Audiovisual: gráficos animados de la pantalla de Energía y, si aporta al juego, maqueta 3D de cada tipo de central",
+          "titulo": "Audiovisual: trazado de las redes en el mapa con tráfico animado, iconos de cada medio y capa de transporte",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2004,30 +2016,30 @@
       "id": "fase-41",
       "etapa": "C",
       "version": "0.42.0",
-      "nombre": "Telecomunicaciones",
-      "objetivo": "Red y telecomunicaciones (6.7)",
+      "nombre": "Energía: centrales y demanda",
+      "objetivo": "Producir la electricidad que se consume (6.6)",
       "dependeDe": ["fase-40"],
-      "hechoCuando": "Las telecomunicaciones influyen en la economía",
-      "pruebaJugador": "Desplegar fibra en una región y comprobar el efecto",
+      "hechoCuando": "Cada país produce su electricidad de 2010",
+      "pruebaJugador": "Ver el mix eléctrico de Francia y el de Polonia",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f41-t1",
-          "titulo": "Fibra, 3G/4G, centros de datos, ciberseguridad y control de internet",
+          "titulo": "Centrales por tipo y región con su capacidad y su factor de carga (datos de 2010)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f41-t2",
-          "titulo": "Efectos en la productividad de los servicios, el sector TIC, la educación y los jóvenes",
+          "titulo": "Demanda eléctrica por sectores y hogares",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f41-t3",
-          "titulo": "Audiovisual: iconos de telecomunicaciones y animación del despliegue de cobertura en el mapa",
+          "titulo": "Audiovisual: iconos de las centrales por tipo y gráfico del mix eléctrico",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2038,30 +2050,30 @@
       "id": "fase-42",
       "etapa": "C",
       "version": "0.43.0",
-      "nombre": "Vivienda y agua",
-      "objetivo": "Completar los servicios básicos",
+      "nombre": "Red eléctrica, precios y apagones",
+      "objetivo": "La electricidad llega o no llega",
       "dependeDe": ["fase-41"],
-      "hechoCuando": "Todos los ministerios de servicios tienen contenido real",
-      "pruebaJugador": "Construir vivienda pública y ver el precio del alquiler",
+      "hechoCuando": "La energía limita y encarece la economía de forma realista",
+      "pruebaJugador": "Cerrar todas las nucleares y observar el resultado en un año",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f42-t1",
-          "titulo": "Vivienda: precio, vivienda pública, regulación del alquiler y sinhogarismo",
+          "titulo": "Red de transporte entre regiones e interconexiones internacionales",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f42-t2",
-          "titulo": "Agua: presas, depuradoras, desaladoras, regadíos y estrés hídrico",
+          "titulo": "Precios mayorista y minorista; apagones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f42-t3",
-          "titulo": "Audiovisual: iconos de vivienda y agua",
+          "titulo": "Audiovisual: animación del flujo eléctrico en la red y efecto visual y sonoro de los apagones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2070,32 +2082,32 @@
     },
     {
       "id": "fase-43",
-      "etapa": "D",
+      "etapa": "C",
       "version": "0.44.0",
-      "nombre": "Recursos naturales",
-      "objetivo": "Recursos con reservas y producción (6.8)",
+      "nombre": "Combustibles y pantalla de Energía",
+      "objetivo": "Petróleo y gas, y gestión desde el Ministerio de Energía",
       "dependeDe": ["fase-42"],
-      "hechoCuando": "Cada país tiene sus recursos de 2010",
-      "pruebaJugador": "Ver en la capa de recursos dónde están el petróleo y el litio",
+      "hechoCuando": "La energía se gestiona por completo desde su ministerio",
+      "pruebaJugador": "Construir una central y ver el cambio en el mix y en el precio",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f43-t1",
-          "titulo": "Reservas y producción por país y región (datos de 2010), completando la producción de hierro, níquel y tierras raras que faltó en la Fase 1",
+          "titulo": "Combustibles: petróleo y gas producidos o importados, gasoductos, gas natural licuado y reservas estratégicas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f43-t2",
-          "titulo": "Agotamiento, exploración y descubrimientos",
+          "titulo": "Pantalla «Energía» (mix, demanda, red y precios), capa del mapa y acciones del Ministerio de Energía",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f43-t3",
-          "titulo": "Audiovisual: iconos de los 18 recursos y capa de recursos en el mapa",
+          "titulo": "Audiovisual: gráficos animados de la pantalla de Energía y, si aporta al juego, maqueta 3D de cada tipo de central",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2104,32 +2116,32 @@
     },
     {
       "id": "fase-44",
-      "etapa": "D",
+      "etapa": "C",
       "version": "0.45.0",
-      "nombre": "Precios mundiales de los recursos",
-      "objetivo": "Mercado mundial de recursos",
+      "nombre": "Telecomunicaciones",
+      "objetivo": "Red y telecomunicaciones (6.7)",
       "dependeDe": ["fase-43"],
-      "hechoCuando": "Los recursos generan ingresos y dependencias reales",
-      "pruebaJugador": "Como Arabia Saudí, reducir la producción de petróleo y ver el precio",
+      "hechoCuando": "Las telecomunicaciones influyen en la economía",
+      "pruebaJugador": "Desplegar fibra en una región y comprobar el efecto",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f44-t1",
-          "titulo": "Precios mundiales por oferta y demanda, con volatilidad",
+          "titulo": "Fibra, 3G/4G, centros de datos, ciberseguridad y control de internet",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f44-t2",
-          "titulo": "Acciones: licencias, regalías, nacionalización, prohibición de exportar y reservas estratégicas",
+          "titulo": "Efectos en la productividad de los servicios, el sector TIC, la educación y los jóvenes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f44-t3",
-          "titulo": "Audiovisual: gráfico de precios mundiales en movimiento y animación de los descubrimientos",
+          "titulo": "Audiovisual: iconos de telecomunicaciones y animación del despliegue de cobertura en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2138,32 +2150,32 @@
     },
     {
       "id": "fase-45",
-      "etapa": "D",
+      "etapa": "C",
       "version": "0.46.0",
-      "nombre": "Sectores productivos",
-      "objetivo": "La economía dividida en unos 28 sectores (6.9)",
+      "nombre": "Vivienda y agua",
+      "objetivo": "Completar los servicios básicos",
       "dependeDe": ["fase-44"],
-      "hechoCuando": "El PIB es la suma de sectores interconectados",
-      "pruebaJugador": "Ver los sectores más grandes de Alemania y de Arabia Saudí",
+      "hechoCuando": "Todos los ministerios de servicios tienen contenido real",
+      "pruebaJugador": "Construir vivienda pública y ver el precio del alquiler",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f45-t1",
-          "titulo": "Sectores con producción, empleo, salarios, productividad e inversión",
+          "titulo": "Vivienda: precio, vivienda pública, regulación del alquiler y sinhogarismo",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f45-t2",
-          "titulo": "Insumos entre sectores (tabla simplificada), de recursos y de energía",
+          "titulo": "Agua: presas, depuradoras, desaladoras, regadíos y estrés hídrico",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f45-t3",
-          "titulo": "Audiovisual: iconos de los 28 sectores",
+          "titulo": "Audiovisual: iconos de vivienda y agua",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2174,30 +2186,30 @@
       "id": "fase-46",
       "etapa": "D",
       "version": "0.47.0",
-      "nombre": "Política industrial",
-      "objetivo": "Actuar sobre cada sector",
+      "nombre": "Recursos naturales",
+      "objetivo": "Recursos con reservas y producción (6.8)",
       "dependeDe": ["fase-45"],
-      "hechoCuando": "El jugador puede impulsar cualquier sector",
-      "pruebaJugador": "Lanzar un plan para el sector automoción y seguir su empleo",
+      "hechoCuando": "Cada país tiene sus recursos de 2010",
+      "pruebaJugador": "Ver en la capa de recursos dónde están el petróleo y el litio",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f46-t1",
-          "titulo": "Subvenciones y planes industriales por sector",
+          "titulo": "Reservas y producción por país y región (datos de 2010), completando la producción de hierro, níquel y tierras raras que faltó en la Fase 1",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f46-t2",
-          "titulo": "Pantalla de sectores dentro de «Economía»",
+          "titulo": "Agotamiento, exploración y descubrimientos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f46-t3",
-          "titulo": "Audiovisual: diagrama animado de los insumos entre sectores",
+          "titulo": "Audiovisual: iconos de los 18 recursos y capa de recursos en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2208,30 +2220,30 @@
       "id": "fase-47",
       "etapa": "D",
       "version": "0.48.0",
-      "nombre": "Empresas",
-      "objetivo": "Empresas agregadas, públicas y privadas",
+      "nombre": "Precios mundiales de los recursos",
+      "objetivo": "Mercado mundial de recursos",
       "dependeDe": ["fase-46"],
-      "hechoCuando": "El Estado puede ser empresario",
-      "pruebaJugador": "Nacionalizar el sector eléctrico y ver el impacto en el presupuesto y los precios",
+      "hechoCuando": "Los recursos generan ingresos y dependencias reales",
+      "pruebaJugador": "Como Arabia Saudí, reducir la producción de petróleo y ver el precio",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f47-t1",
-          "titulo": "Empresas agregadas por sector y país (públicas y privadas)",
+          "titulo": "Precios mundiales por oferta y demanda, con volatilidad",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f47-t2",
-          "titulo": "Nacionalizar, privatizar, rescatar y crear empresas públicas",
+          "titulo": "Acciones: licencias, regalías, nacionalización, prohibición de exportar y reservas estratégicas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f47-t3",
-          "titulo": "Audiovisual: emblemas genéricos de empresas por sector (sin logotipos reales)",
+          "titulo": "Audiovisual: gráfico de precios mundiales en movimiento y animación de los descubrimientos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2242,30 +2254,30 @@
       "id": "fase-48",
       "etapa": "D",
       "version": "0.49.0",
-      "nombre": "Inversión extranjera y fusiones",
-      "objetivo": "Las empresas responden al entorno",
+      "nombre": "Sectores productivos",
+      "objetivo": "La economía dividida en unos 28 sectores (6.9)",
       "dependeDe": ["fase-47"],
-      "hechoCuando": "Las empresas responden al entorno y al gobierno",
-      "pruebaJugador": "Bajar el impuesto de sociedades y ver llegar inversión extranjera",
+      "hechoCuando": "El PIB es la suma de sectores interconectados",
+      "pruebaJugador": "Ver los sectores más grandes de Alemania y de Arabia Saudí",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f48-t1",
-          "titulo": "Inversión extranjera directa y deslocalización",
+          "titulo": "Sectores con producción, empleo, salarios, productividad e inversión",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f48-t2",
-          "titulo": "Autorizar o bloquear fusiones (básico)",
+          "titulo": "Insumos entre sectores (tabla simplificada), de recursos y de energía",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f48-t3",
-          "titulo": "Audiovisual: animación en el mapa de inversiones, nacionalizaciones y deslocalizaciones",
+          "titulo": "Audiovisual: iconos de los 28 sectores",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2276,30 +2288,30 @@
       "id": "fase-49",
       "etapa": "D",
       "version": "0.50.0",
-      "nombre": "Comercio: flujos",
-      "objetivo": "Flujos comerciales entre países (6.10)",
+      "nombre": "Política industrial",
+      "objetivo": "Actuar sobre cada sector",
       "dependeDe": ["fase-48"],
-      "hechoCuando": "El comercio conecta las economías del mundo",
-      "pruebaJugador": "Ver en el mapa los principales socios de España",
+      "hechoCuando": "El jugador puede impulsar cualquier sector",
+      "pruebaJugador": "Lanzar un plan para el sector automoción y seguir su empleo",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f49-t1",
-          "titulo": "Matriz de comercio bilateral inicial (datos de 2010 o modelo de gravedad)",
+          "titulo": "Subvenciones y planes industriales por sector",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f49-t2",
-          "titulo": "Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones",
+          "titulo": "Pantalla de sectores dentro de «Economía»",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f49-t3",
-          "titulo": "Audiovisual: líneas animadas de los flujos comerciales en el mapa",
+          "titulo": "Audiovisual: diagrama animado de los insumos entre sectores",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2310,37 +2322,30 @@
       "id": "fase-50",
       "etapa": "D",
       "version": "0.51.0",
-      "nombre": "Comercio: política comercial",
-      "objetivo": "Aranceles, tratados y sanciones",
+      "nombre": "Empresas",
+      "objetivo": "Empresas agregadas, públicas y privadas",
       "dependeDe": ["fase-49"],
-      "hechoCuando": "La política comercial tiene efectos visibles",
-      "pruebaJugador": "Poner aranceles a China y ver los precios, las exportaciones y su reacción",
+      "hechoCuando": "El Estado puede ser empresario",
+      "pruebaJugador": "Nacionalizar el sector eléctrico y ver el impacto en el presupuesto y los precios",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f50-t1",
-          "titulo": "Aranceles por categoría, cuotas y subvenciones a la exportación",
+          "titulo": "Empresas agregadas por sector y país (públicas y privadas)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f50-t2",
-          "titulo": "Tratados de libre comercio y uniones aduaneras; embargos y sanciones",
+          "titulo": "Nacionalizar, privatizar, rescatar y crear empresas públicas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f50-t3",
-          "titulo": "Pantalla «Comercio» con los socios principales y las dependencias",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f50-t4",
-          "titulo": "Audiovisual: iconos de los bienes comerciados",
+          "titulo": "Audiovisual: emblemas genéricos de empresas por sector (sin logotipos reales)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2351,37 +2356,30 @@
       "id": "fase-51",
       "etapa": "D",
       "version": "0.52.0",
-      "nombre": "Relaciones internacionales",
-      "objetivo": "Relaciones entre países (6.19)",
+      "nombre": "Inversión extranjera y fusiones",
+      "objetivo": "Las empresas responden al entorno",
       "dependeDe": ["fase-50"],
-      "hechoCuando": "Las relaciones de 2010 son reconocibles",
-      "pruebaJugador": "Ver en la capa de relaciones los aliados de EE. UU. y los de Rusia",
+      "hechoCuando": "Las empresas responden al entorno y al gobierno",
+      "pruebaJugador": "Bajar el impuesto de sociedades y ver llegar inversión extranjera",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f51-t1",
-          "titulo": "Relaciones bilaterales iniciales de 2010 (afinidad, alianzas y conflictos conocidos)",
+          "titulo": "Inversión extranjera directa y deslocalización",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f51-t2",
-          "titulo": "Imagen internacional",
+          "titulo": "Autorizar o bloquear fusiones (básico)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f51-t3",
-          "titulo": "Pantalla «Diplomacia» y capa de relaciones en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f51-t4",
-          "titulo": "Audiovisual: animación de los cambios de relación en el mapa",
+          "titulo": "Audiovisual: animación en el mapa de inversiones, nacionalizaciones y deslocalizaciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2392,30 +2390,30 @@
       "id": "fase-52",
       "etapa": "D",
       "version": "0.53.0",
-      "nombre": "Acciones diplomáticas",
-      "objetivo": "Hacer diplomacia",
+      "nombre": "Comercio: flujos",
+      "objetivo": "Flujos comerciales entre países (6.10)",
       "dependeDe": ["fase-51"],
-      "hechoCuando": "La diplomacia tiene consecuencias económicas y políticas",
-      "pruebaJugador": "Mejorar las relaciones con un país mediante visitas y un tratado",
+      "hechoCuando": "El comercio conecta las economías del mundo",
+      "pruebaJugador": "Ver en el mapa los principales socios de España",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f52-t1",
-          "titulo": "Embajadas, visitas oficiales y cumbres",
+          "titulo": "Matriz de comercio bilateral inicial (datos de 2010 o modelo de gravedad)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f52-t2",
-          "titulo": "Tratados, ayuda, préstamos, sanciones, expulsión de diplomáticos y reconocimiento de Estados",
+          "titulo": "Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f52-t3",
-          "titulo": "Audiovisual: iconos de las acciones, escenas ilustradas de visitas y cumbres y sonidos de firma de tratados",
+          "titulo": "Audiovisual: líneas animadas de los flujos comerciales en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2426,30 +2424,37 @@
       "id": "fase-53",
       "etapa": "D",
       "version": "0.54.0",
-      "nombre": "Organizaciones internacionales",
-      "objetivo": "El orden internacional de 2010",
+      "nombre": "Comercio: política comercial",
+      "objetivo": "Aranceles, tratados y sanciones",
       "dependeDe": ["fase-52"],
-      "hechoCuando": "Las organizaciones existen y votan",
-      "pruebaJugador": "Proponer sanciones en el Consejo de Seguridad y ver el veto",
+      "hechoCuando": "La política comercial tiene efectos visibles",
+      "pruebaJugador": "Poner aranceles a China y ver los precios, las exportaciones y su reacción",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f53-t1",
-          "titulo": "ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010",
+          "titulo": "Aranceles por categoría, cuotas y subvenciones a la exportación",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f53-t2",
-          "titulo": "Votaciones, adhesiones, salidas y expulsiones",
+          "titulo": "Tratados de libre comercio y uniones aduaneras; embargos y sanciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f53-t3",
-          "titulo": "Audiovisual: emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada",
+          "titulo": "Pantalla «Comercio» con los socios principales y las dependencias",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f53-t4",
+          "titulo": "Audiovisual: iconos de los bienes comerciados",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2460,30 +2465,37 @@
       "id": "fase-54",
       "etapa": "D",
       "version": "0.55.0",
-      "nombre": "Organizaciones: beneficios y obligaciones",
-      "objetivo": "Pertenecer a una organización tiene consecuencias",
+      "nombre": "Relaciones internacionales",
+      "objetivo": "Relaciones entre países (6.19)",
       "dependeDe": ["fase-53"],
-      "hechoCuando": "Las organizaciones influyen en las decisiones de los países",
-      "pruebaJugador": "Ver la capa de alianzas y solicitar la entrada en una organización",
+      "hechoCuando": "Las relaciones de 2010 son reconocibles",
+      "pruebaJugador": "Ver en la capa de relaciones los aliados de EE. UU. y los de Rusia",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f54-t1",
-          "titulo": "Beneficios y obligaciones (fondos de la UE, defensa colectiva, cuotas de la OPEP y normas de la OMC)",
+          "titulo": "Relaciones bilaterales iniciales de 2010 (afinidad, alianzas y conflictos conocidos)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f54-t2",
-          "titulo": "Capa de alianzas en el mapa",
+          "titulo": "Imagen internacional",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f54-t3",
-          "titulo": "Audiovisual: animación de adhesiones y salidas en el mapa",
+          "titulo": "Pantalla «Diplomacia» y capa de relaciones en el mapa",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f54-t4",
+          "titulo": "Audiovisual: animación de los cambios de relación en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2492,32 +2504,32 @@
     },
     {
       "id": "fase-55",
-      "etapa": "E",
+      "etapa": "D",
       "version": "0.56.0",
-      "nombre": "Grupos sociales",
-      "objetivo": "La población se divide en grupos con intereses (6.14)",
+      "nombre": "Acciones diplomáticas",
+      "objetivo": "Hacer diplomacia",
       "dependeDe": ["fase-54"],
-      "hechoCuando": "Cada decisión tiene ganadores y perdedores visibles",
-      "pruebaJugador": "Subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran",
+      "hechoCuando": "La diplomacia tiene consecuencias económicas y políticas",
+      "pruebaJugador": "Mejorar las relaciones con un país mediante visitas y un tratado",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f55-t1",
-          "titulo": "Grupos sociales con tamaño estimado por país, prioridades e ideología media",
+          "titulo": "Embajadas, visitas oficiales y cumbres",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f55-t2",
-          "titulo": "Satisfacción de cada grupo calculada a partir de todos los sistemas anteriores",
+          "titulo": "Tratados, ayuda, préstamos, sanciones, expulsión de diplomáticos y reconocimiento de Estados",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f55-t3",
-          "titulo": "Audiovisual: iconos de los 17 grupos sociales",
+          "titulo": "Audiovisual: iconos de las acciones, escenas ilustradas de visitas y cumbres y sonidos de firma de tratados",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2526,39 +2538,32 @@
     },
     {
       "id": "fase-56",
-      "etapa": "E",
+      "etapa": "D",
       "version": "0.57.0",
-      "nombre": "Opinión pública",
-      "objetivo": "Popularidad y temas de preocupación",
+      "nombre": "Organizaciones internacionales",
+      "objetivo": "El orden internacional de 2010",
       "dependeDe": ["fase-55"],
-      "hechoCuando": "El gobierno tiene una popularidad que responde a su gestión",
-      "pruebaJugador": "Ver cómo cambia la popularidad tras una medida impopular",
+      "hechoCuando": "Las organizaciones existen y votan",
+      "pruebaJugador": "Proponer sanciones en el Consejo de Seguridad y ver el veto",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f56-t1",
-          "titulo": "Temas de preocupación con peso cambiante",
+          "titulo": "ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f56-t2",
-          "titulo": "Popularidad del gobierno y del líder; valoración de los ministros",
+          "titulo": "Votaciones, adhesiones, salidas y expulsiones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f56-t3",
-          "titulo": "Pantalla «Sociedad» con grupos y temas",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f56-t4",
-          "titulo": "Audiovisual: gráficos animados de satisfacción y de temas de preocupación",
+          "titulo": "Audiovisual: emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2567,32 +2572,32 @@
     },
     {
       "id": "fase-57",
-      "etapa": "E",
+      "etapa": "D",
       "version": "0.58.0",
-      "nombre": "Medios de comunicación",
-      "objetivo": "Lo que se cuenta influye en lo que se piensa",
+      "nombre": "Organizaciones: beneficios y obligaciones",
+      "objetivo": "Pertenecer a una organización tiene consecuencias",
       "dependeDe": ["fase-56"],
-      "hechoCuando": "Los medios reflejan y amplifican lo que pasa",
-      "pruebaJugador": "Leer las portadas del día tras una decisión importante",
+      "hechoCuando": "Las organizaciones influyen en las decisiones de los países",
+      "pruebaJugador": "Ver la capa de alianzas y solicitar la entrada en una organización",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f57-t1",
-          "titulo": "Libertad de prensa, medios públicos y privados y propaganda en los regímenes autoritarios",
+          "titulo": "Beneficios y obligaciones (fondos de la UE, defensa colectiva, cuotas de la OPEP y normas de la OMC)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f57-t2",
-          "titulo": "Efecto de los medios en la opinión pública",
+          "titulo": "Capa de alianzas en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f57-t3",
-          "titulo": "Audiovisual: portadas de prensa y cabeceras de televisión generadas",
+          "titulo": "Audiovisual: animación de adhesiones y salidas en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2603,30 +2608,30 @@
       "id": "fase-58",
       "etapa": "E",
       "version": "0.59.0",
-      "nombre": "Protestas y estabilidad",
-      "objetivo": "La sociedad puede presionar al gobierno",
+      "nombre": "Grupos sociales",
+      "objetivo": "La población se divide en grupos con intereses (6.14)",
       "dependeDe": ["fase-57"],
-      "hechoCuando": "La sociedad puede presionar al gobierno",
-      "pruebaJugador": "Provocar una huelga general y negociar su fin",
+      "hechoCuando": "Cada decisión tiene ganadores y perdedores visibles",
+      "pruebaJugador": "Subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f58-t1",
-          "titulo": "Manifestaciones, huelgas (ampliación de la Fase 31), disturbios y revueltas",
+          "titulo": "Grupos sociales con tamaño estimado por país, prioridades e ideología media",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f58-t2",
-          "titulo": "Gestión de las protestas (diálogo, concesiones, policía y represión, con consecuencias) y estabilidad del régimen (6.14)",
+          "titulo": "Satisfacción de cada grupo calculada a partir de todos los sistemas anteriores",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f58-t3",
-          "titulo": "Audiovisual: animación de las protestas en el mapa y ambiente sonoro sintetizado de manifestación",
+          "titulo": "Audiovisual: iconos de los 17 grupos sociales",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2637,30 +2642,37 @@
       "id": "fase-59",
       "etapa": "E",
       "version": "0.60.0",
-      "nombre": "Partidos políticos",
-      "objetivo": "Los partidos de 2010 (6.15)",
+      "nombre": "Opinión pública",
+      "objetivo": "Popularidad y temas de preocupación",
       "dependeDe": ["fase-58"],
-      "hechoCuando": "El panorama político de 2010 es reconocible",
-      "pruebaJugador": "Revisar los partidos de España, Reino Unido y Alemania en 2010",
+      "hechoCuando": "El gobierno tiene una popularidad que responde a su gestión",
+      "pruebaJugador": "Ver cómo cambia la popularidad tras una medida impopular",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f59-t1",
-          "titulo": "Ideología en 4 ejes",
+          "titulo": "Temas de preocupación con peso cambiante",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f59-t2",
-          "titulo": "Partidos reales de 2010 en unos 40 países (datos con fuente) y plantilla genérica para el resto",
+          "titulo": "Popularidad del gobierno y del líder; valoración de los ministros",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f59-t3",
-          "titulo": "Audiovisual: emblemas de los partidos a partir de su color y sus siglas (sin logotipos registrados)",
+          "titulo": "Pantalla «Sociedad» con grupos y temas",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f59-t4",
+          "titulo": "Audiovisual: gráficos animados de satisfacción y de temas de preocupación",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2671,30 +2683,30 @@
       "id": "fase-60",
       "etapa": "E",
       "version": "0.61.0",
-      "nombre": "Líderes y vida de los partidos",
-      "objetivo": "Personajes políticos",
+      "nombre": "Medios de comunicación",
+      "objetivo": "Lo que se cuenta influye en lo que se piensa",
       "dependeDe": ["fase-59"],
-      "hechoCuando": "Los partidos tienen líderes y pueden cambiar",
-      "pruebaJugador": "Abrir la pantalla de partidos y comparar a sus líderes",
+      "hechoCuando": "Los medios reflejan y amplifican lo que pasa",
+      "pruebaJugador": "Leer las portadas del día tras una decisión importante",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f60-t1",
-          "titulo": "Líderes y personajes con carisma, competencia, edad, ideología y escándalos",
+          "titulo": "Libertad de prensa, medios públicos y privados y propaganda en los regímenes autoritarios",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f60-t2",
-          "titulo": "Fundar, fusionar, dividir e ilegalizar partidos; pantalla «Partidos»",
+          "titulo": "Efecto de los medios en la opinión pública",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f60-t3",
-          "titulo": "Audiovisual: retratos genéricos de los líderes y brújula ideológica animada",
+          "titulo": "Audiovisual: portadas de prensa y cabeceras de televisión generadas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2705,30 +2717,30 @@
       "id": "fase-61",
       "etapa": "E",
       "version": "0.62.0",
-      "nombre": "Parlamento: votaciones",
-      "objetivo": "El parlamento vota",
+      "nombre": "Protestas y estabilidad",
+      "objetivo": "La sociedad puede presionar al gobierno",
       "dependeDe": ["fase-60"],
-      "hechoCuando": "El presupuesto y las leyes dependen del parlamento",
-      "pruebaJugador": "Ver el hemiciclo de España y votar los presupuestos",
+      "hechoCuando": "La sociedad puede presionar al gobierno",
+      "pruebaJugador": "Provocar una huelga general y negociar su fin",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f61-t1",
-          "titulo": "Una o dos cámaras con los escaños de 2010",
+          "titulo": "Manifestaciones, huelgas (ampliación de la Fase 34), disturbios y revueltas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f61-t2",
-          "titulo": "Votación de leyes y presupuestos: disciplina de partido, ideología, presión y acuerdos",
+          "titulo": "Gestión de las protestas (diálogo, concesiones, policía y represión, con consecuencias) y estabilidad del régimen (6.14)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f61-t3",
-          "titulo": "Audiovisual: hemiciclo animado con la votación escaño a escaño y sonidos de la votación",
+          "titulo": "Audiovisual: animación de las protestas en el mapa y ambiente sonoro sintetizado de manifestación",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2739,30 +2751,30 @@
       "id": "fase-62",
       "etapa": "E",
       "version": "0.63.0",
-      "nombre": "Parlamento: negociación y confianza",
-      "objetivo": "Negociar y sobrevivir en el parlamento",
+      "nombre": "Partidos políticos",
+      "objetivo": "Los partidos de 2010 (6.15)",
       "dependeDe": ["fase-61"],
-      "hechoCuando": "Se puede gobernar en minoría negociando",
-      "pruebaJugador": "Negociar los presupuestos con un partido regional",
+      "hechoCuando": "El panorama político de 2010 es reconocible",
+      "pruebaJugador": "Revisar los partidos de España, Reino Unido y Alemania en 2010",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f62-t1",
-          "titulo": "Negociación de apoyos (concesiones, inversiones regionales y cargos)",
+          "titulo": "Ideología en 4 ejes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f62-t2",
-          "titulo": "Coaliciones, gobiernos en minoría, moción de censura, cuestión de confianza y disolución",
+          "titulo": "Partidos reales de 2010 en unos 40 países (datos con fuente) y plantilla genérica para el resto",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f62-t3",
-          "titulo": "Audiovisual: escena ilustrada de la negociación y animación de la moción de censura",
+          "titulo": "Audiovisual: emblemas de los partidos a partir de su color y sus siglas (sin logotipos registrados)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2773,30 +2785,30 @@
       "id": "fase-63",
       "etapa": "E",
       "version": "0.64.0",
-      "nombre": "Sistemas electorales",
-      "objetivo": "Cómo se reparten los escaños",
+      "nombre": "Líderes y vida de los partidos",
+      "objetivo": "Personajes políticos",
       "dependeDe": ["fase-62"],
-      "hechoCuando": "Cada país tiene su sistema y su calendario electoral",
-      "pruebaJugador": "Ver la fecha de las próximas elecciones de varios países",
+      "hechoCuando": "Los partidos tienen líderes y pueden cambiar",
+      "pruebaJugador": "Abrir la pantalla de partidos y comparar a sus líderes",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f63-t1",
-          "titulo": "Sistemas D'Hondt, Sainte-Laguë, mayoritario, a dos vueltas, mixto y presidencial; barreras y circunscripciones",
+          "titulo": "Líderes y personajes con carisma, competencia, edad, ideología y escándalos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f63-t2",
-          "titulo": "Calendario electoral real (próximas elecciones desde 2010)",
+          "titulo": "Fundar, fusionar, dividir e ilegalizar partidos; pantalla «Partidos»",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f63-t3",
-          "titulo": "Audiovisual: capa de circunscripciones en el mapa",
+          "titulo": "Audiovisual: retratos genéricos de los líderes y brújula ideológica animada",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2807,30 +2819,30 @@
       "id": "fase-64",
       "etapa": "E",
       "version": "0.65.0",
-      "nombre": "Voto y encuestas",
-      "objetivo": "Saber cómo votaría la gente",
+      "nombre": "Parlamento: votaciones",
+      "objetivo": "El parlamento vota",
       "dependeDe": ["fase-63"],
-      "hechoCuando": "Las encuestas reflejan la gestión",
-      "pruebaJugador": "Seguir las encuestas durante 6 meses de gestión",
+      "hechoCuando": "El presupuesto y las leyes dependen del parlamento",
+      "pruebaJugador": "Ver el hemiciclo de España y votar los presupuestos",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f64-t1",
-          "titulo": "Modelo de voto (6.15)",
+          "titulo": "Una o dos cámaras con los escaños de cada partido (desde la Fase 24 hay una, sin partidos)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f64-t2",
-          "titulo": "Encuestas semanales con margen de error",
+          "titulo": "Votación de leyes y presupuestos: disciplina de partido, ideología, presión y acuerdos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f64-t3",
-          "titulo": "Audiovisual: gráfico animado de las encuestas",
+          "titulo": "Audiovisual: el hemiciclo por partidos (el recuento escaño a escaño ya está desde la Fase 24)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2841,30 +2853,30 @@
       "id": "fase-65",
       "etapa": "E",
       "version": "0.66.0",
-      "nombre": "Campaña y noche electoral",
-      "objetivo": "Ganar o perder el poder en las urnas",
+      "nombre": "Parlamento: negociación y confianza",
+      "objetivo": "Negociar y sobrevivir en el parlamento",
       "dependeDe": ["fase-64"],
-      "hechoCuando": "Se pueden ganar y perder elecciones en España y en 3 países más de prueba",
-      "pruebaJugador": "Jugar hasta las elecciones generales españolas de 2011",
+      "hechoCuando": "Se puede gobernar en minoría negociando",
+      "pruebaJugador": "Negociar los presupuestos con un partido regional",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f65-t1",
-          "titulo": "Campaña: presupuesto, mítines por región, debates y promesas",
+          "titulo": "Negociación de apoyos (concesiones, inversiones regionales y cargos)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f65-t2",
-          "titulo": "Noche electoral con resultados en el mapa por circunscripción; derrota del jugador al perder (de momento, fin de partida)",
+          "titulo": "Coaliciones, gobiernos en minoría, moción de censura, cuestión de confianza y disolución",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f65-t3",
-          "titulo": "Audiovisual: recuento animado, sintonía y sonidos propios y carteles de campaña generados",
+          "titulo": "Audiovisual: escena ilustrada de la negociación y animación de la moción de censura",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2875,37 +2887,30 @@
       "id": "fase-66",
       "etapa": "E",
       "version": "0.67.0",
-      "nombre": "Leyes: catálogo",
-      "objetivo": "Catálogo de leyes (6.16)",
+      "nombre": "Sistemas electorales",
+      "objetivo": "Cómo se reparten los escaños",
       "dependeDe": ["fase-65"],
-      "hechoCuando": "Cada país tiene su situación legal de 2010",
-      "pruebaJugador": "Buscar las leyes vigentes en España en 2010",
+      "hechoCuando": "Cada país tiene su sistema y su calendario electoral",
+      "pruebaJugador": "Ver la fecha de las próximas elecciones de varios países",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f66-t1",
-          "titulo": "Formato de ley con opciones, efectos y reacciones",
+          "titulo": "Sistemas D'Hondt, Sainte-Laguë, mayoritario, a dos vueltas, mixto y presidencial; barreras y circunscripciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f66-t2",
-          "titulo": "Situación legal inicial de cada país en 2010 (leyes clave, con fuente cuando se pueda)",
+          "titulo": "Calendario electoral real (próximas elecciones desde 2010)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f66-t3",
-          "titulo": "Catálogo inicial de unas 60 leyes de todas las categorías",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f66-t4",
-          "titulo": "Audiovisual: iconos de las categorías de leyes",
+          "titulo": "Audiovisual: capa de circunscripciones en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2916,37 +2921,30 @@
       "id": "fase-67",
       "etapa": "E",
       "version": "0.68.0",
-      "nombre": "Leyes: aprobación",
-      "objetivo": "Cambiar las leyes",
+      "nombre": "Voto y encuestas",
+      "objetivo": "Saber cómo votaría la gente",
       "dependeDe": ["fase-66"],
-      "hechoCuando": "Las leyes cambian el país de forma visible",
-      "pruebaJugador": "Aprobar una reforma laboral y ver sus efectos en 6 meses",
+      "hechoCuando": "Las encuestas reflejan la gestión",
+      "pruebaJugador": "Seguir las encuestas durante 6 meses de gestión",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f67-t1",
-          "titulo": "Mayorías y referéndums; leyes constitucionales",
+          "titulo": "Modelo de voto (6.15)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f67-t2",
-          "titulo": "Gobierno por decreto en los regímenes autoritarios",
+          "titulo": "Encuestas semanales con margen de error",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f67-t3",
-          "titulo": "Pantalla «Leyes» con buscador, filtros y previsión de votos, e historial de las leyes aprobadas y derogadas en la partida (petición del jugador)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f67-t4",
-          "titulo": "Audiovisual: animación de la aprobación y la derogación de una ley",
+          "titulo": "Audiovisual: gráfico animado de las encuestas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2957,30 +2955,30 @@
       "id": "fase-68",
       "etapa": "E",
       "version": "0.69.0",
-      "nombre": "Regímenes políticos",
-      "objetivo": "Distintos sistemas políticos",
+      "nombre": "Campaña y noche electoral",
+      "objetivo": "Ganar o perder el poder en las urnas",
       "dependeDe": ["fase-67"],
-      "hechoCuando": "Cada régimen funciona con sus reglas",
-      "pruebaJugador": "Jugar con un régimen autoritario y gobernar por decreto",
+      "hechoCuando": "Se pueden ganar y perder elecciones en España y en 3 países más de prueba",
+      "pruebaJugador": "Jugar hasta las elecciones generales españolas de 2011",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f68-t1",
-          "titulo": "Regímenes de 2010 (parlamentario, presidencial, monarquías, partido único, junta y teocracia) con los poderes del jugador en cada uno",
+          "titulo": "Campaña: presupuesto, mítines por región, debates y promesas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f68-t2",
-          "titulo": "Lealtad del ejército y de las élites",
+          "titulo": "Noche electoral con resultados en el mapa por circunscripción; derrota del jugador al perder (de momento, fin de partida)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f68-t3",
-          "titulo": "Audiovisual: iconos de los regímenes en la ficha y en la interfaz",
+          "titulo": "Audiovisual: recuento animado, sintonía y sonidos propios y carteles de campaña generados",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -2991,30 +2989,37 @@
       "id": "fase-69",
       "etapa": "E",
       "version": "0.70.0",
-      "nombre": "Cambios de régimen",
-      "objetivo": "Los regímenes pueden caer y transformarse",
+      "nombre": "Leyes: catálogo",
+      "objetivo": "Catálogo de leyes (6.16)",
       "dependeDe": ["fase-68"],
-      "hechoCuando": "Los regímenes pueden caer y transformarse",
-      "pruebaJugador": "Como un régimen autoritario, reprimir protestas y vigilar la lealtad del ejército",
+      "hechoCuando": "Cada país tiene su situación legal de 2010",
+      "pruebaJugador": "Buscar las leyes vigentes en España en 2010",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f69-t1",
-          "titulo": "Golpes de Estado, revoluciones y transiciones democráticas",
+          "titulo": "Formato de ley con opciones, efectos y reacciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f69-t2",
-          "titulo": "Cambio de régimen por reforma constitucional",
+          "titulo": "Situación legal inicial de cada país en 2010 (leyes clave, con fuente cuando se pueda)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f69-t3",
-          "titulo": "Audiovisual: secuencias ilustradas, con sonido, de golpe de Estado, revolución y transición",
+          "titulo": "Catálogo inicial de unas 60 leyes de todas las categorías",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f69-t4",
+          "titulo": "Audiovisual: iconos de las categorías de leyes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3025,30 +3030,37 @@
       "id": "fase-70",
       "etapa": "E",
       "version": "0.71.0",
-      "nombre": "Autonomía regional",
-      "objetivo": "El país por dentro (6.17, parte 1)",
+      "nombre": "Leyes: aprobación",
+      "objetivo": "Cambiar las leyes",
       "dependeDe": ["fase-69"],
-      "hechoCuando": "Cada región tiene su nivel de autonomía y su financiación",
-      "pruebaJugador": "Revisar las comunidades autónomas españolas y negociar su financiación",
+      "hechoCuando": "Las leyes cambian el país de forma visible",
+      "pruebaJugador": "Aprobar una reforma laboral y ver sus efectos en 6 meses",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f70-t1",
-          "titulo": "Nivel de autonomía por región y competencias transferidas",
+          "titulo": "Mayorías y referéndums; leyes constitucionales",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f70-t2",
-          "titulo": "Financiación regional y agravios",
+          "titulo": "Gobierno por decreto en los regímenes autoritarios",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f70-t3",
-          "titulo": "Audiovisual: banderas de las principales regiones (licencia libre y script reproducible)",
+          "titulo": "Pantalla «Leyes» con buscador, filtros y previsión de votos, e historial de las leyes aprobadas y derogadas en la partida (petición del jugador)",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f70-t4",
+          "titulo": "Audiovisual: animación de la aprobación y la derogación de una ley",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3059,30 +3071,30 @@
       "id": "fase-71",
       "etapa": "E",
       "version": "0.72.0",
-      "nombre": "Gobiernos y elecciones regionales",
-      "objetivo": "Las regiones tienen vida política propia",
+      "nombre": "Regímenes políticos",
+      "objetivo": "Distintos sistemas políticos",
       "dependeDe": ["fase-70"],
-      "hechoCuando": "Las regiones tienen vida política propia",
-      "pruebaJugador": "Seguir unas elecciones autonómicas en España",
+      "hechoCuando": "Cada régimen funciona con sus reglas",
+      "pruebaJugador": "Jugar con un régimen autoritario y gobernar por decreto",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f71-t1",
-          "titulo": "Gobiernos y parlamentos regionales en los países descentralizados",
+          "titulo": "Regímenes de 2010 (parlamentario, presidencial, monarquías, partido único, junta y teocracia) con los poderes del jugador en cada uno",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f71-t2",
-          "titulo": "Elecciones regionales; pantalla «Regiones»",
+          "titulo": "Lealtad del ejército y de las élites",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f71-t3",
-          "titulo": "Audiovisual: mapa animado de los resultados regionales",
+          "titulo": "Audiovisual: iconos de los regímenes en la ficha y en la interfaz",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3093,30 +3105,30 @@
       "id": "fase-72",
       "etapa": "E",
       "version": "0.73.0",
-      "nombre": "Independentismo",
-      "objetivo": "Movimientos de secesión (6.17, parte 2)",
+      "nombre": "Cambios de régimen",
+      "objetivo": "Los regímenes pueden caer y transformarse",
       "dependeDe": ["fase-71"],
-      "hechoCuando": "Los movimientos de 2010 existen y reaccionan",
-      "pruebaJugador": "Ver Escocia, Cataluña y Quebec en la capa de independentismo",
+      "hechoCuando": "Los regímenes pueden caer y transformarse",
+      "pruebaJugador": "Como un régimen autoritario, reprimir protestas y vigilar la lealtad del ejército",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f72-t1",
-          "titulo": "Identidad, apoyo a la independencia y apoyo exterior por región, con los movimientos de 2010",
+          "titulo": "Golpes de Estado, revoluciones y transiciones democráticas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f72-t2",
-          "titulo": "Acciones del gobierno central (diálogo, referéndum, intervención de la autonomía, ilegalización y represión) y capa de independentismo",
+          "titulo": "Cambio de régimen por reforma constitucional",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f72-t3",
-          "titulo": "Audiovisual: banderas de los movimientos de 2010",
+          "titulo": "Audiovisual: secuencias ilustradas, con sonido, de golpe de Estado, revolución y transición",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3127,30 +3139,30 @@
       "id": "fase-73",
       "etapa": "E",
       "version": "0.74.0",
-      "nombre": "Referéndums y nuevos países",
-      "objetivo": "Pueden nacer países nuevos",
+      "nombre": "Autonomía regional",
+      "objetivo": "El país por dentro (6.17, parte 1)",
       "dependeDe": ["fase-72"],
-      "hechoCuando": "Pueden nacer países nuevos en la partida",
-      "pruebaJugador": "Autorizar un referéndum en Escocia y seguir el proceso",
+      "hechoCuando": "Cada región tiene su nivel de autonomía y su financiación",
+      "pruebaJugador": "Revisar las comunidades autónomas españolas y negociar su financiación",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f73-t1",
-          "titulo": "Referéndum pactado o unilateral, declaración unilateral y reconocimiento internacional",
+          "titulo": "Nivel de autonomía por región y competencias transferidas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f73-t2",
-          "titulo": "Creación de un país nuevo en el mapa con su parte de población, deuda, ejército, infraestructuras, recursos y partidos; apoyar movimientos en otros países",
+          "titulo": "Financiación regional y agravios",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f73-t3",
-          "titulo": "Audiovisual: animación del nacimiento de un país en el mapa (nueva frontera y bandera) y secuencia del referéndum",
+          "titulo": "Audiovisual: banderas de las principales regiones (licencia libre y script reproducible)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3159,32 +3171,32 @@
     },
     {
       "id": "fase-74",
-      "etapa": "F",
+      "etapa": "E",
       "version": "0.75.0",
-      "nombre": "Árboles tecnológicos: importación",
-      "objetivo": "Cargar las ~2.500 tecnologías del jugador (6.18)",
+      "nombre": "Gobiernos y elecciones regionales",
+      "objetivo": "Las regiones tienen vida política propia",
       "dependeDe": ["fase-73"],
-      "hechoCuando": "Todo el árbol está cargado y validado",
-      "pruebaJugador": "Revisar el informe y corregir los errores que señale en los documentos",
+      "hechoCuando": "Las regiones tienen vida política propia",
+      "pruebaJugador": "Seguir unas elecciones autonómicas en España",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f74-t1",
-          "titulo": "Script que lee los .docx de /fuentes/arboles/ (formato de 01_Energia.docx) y genera un JSON por rama",
+          "titulo": "Gobiernos y parlamentos regionales en los países descentralizados",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f74-t2",
-          "titulo": "Validación (identificadores únicos, prerrequisitos existentes, sin ciclos y costes completos) e informe de errores en /docs/tecnologias-informe.md",
+          "titulo": "Elecciones regionales; pantalla «Regiones»",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f74-t3",
-          "titulo": "Audiovisual: iconos de las 10 ramas",
+          "titulo": "Audiovisual: mapa animado de los resultados regionales",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3193,32 +3205,32 @@
     },
     {
       "id": "fase-75",
-      "etapa": "F",
+      "etapa": "E",
       "version": "0.76.0",
-      "nombre": "Tecnologías: efectos y punto de partida",
-      "objetivo": "Cada tecnología hace algo y cada país empieza con las suyas",
+      "nombre": "Independentismo",
+      "objetivo": "Movimientos de secesión (6.17, parte 2)",
       "dependeDe": ["fase-74"],
-      "hechoCuando": "Todas las tecnologías tienen efectos y estado inicial",
-      "pruebaJugador": "Comparar las tecnologías iniciales de EE. UU. y de Chad",
+      "hechoCuando": "Los movimientos de 2010 existen y reaccionan",
+      "pruebaJugador": "Ver Escocia, Cataluña y Quebec en la capa de independentismo",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f75-t1",
-          "titulo": "Asignación de efectos a cada tecnología (propuesta automática por categoría, revisable por el jugador)",
+          "titulo": "Identidad, apoyo a la independencia y apoyo exterior por región, con los movimientos de 2010",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f75-t2",
-          "titulo": "Estado inicial de 2010 de cada país según su nivel tecnológico",
+          "titulo": "Acciones del gobierno central (diálogo, referéndum, intervención de la autonomía, ilegalización y represión) y capa de independentismo",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f75-t3",
-          "titulo": "Audiovisual: iconos de las categorías de tecnología, generados de forma sistemática",
+          "titulo": "Audiovisual: banderas de los movimientos de 2010",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3227,39 +3239,32 @@
     },
     {
       "id": "fase-76",
-      "etapa": "F",
+      "etapa": "E",
       "version": "0.77.0",
-      "nombre": "Investigación",
-      "objetivo": "Investigar",
+      "nombre": "Referéndums y nuevos países",
+      "objetivo": "Pueden nacer países nuevos",
       "dependeDe": ["fase-75"],
-      "hechoCuando": "Se investiga con recursos reales",
-      "pruebaJugador": "Poner tres tecnologías en cola y ver avanzar la primera",
+      "hechoCuando": "Pueden nacer países nuevos en la partida",
+      "pruebaJugador": "Autorizar un referéndum en Escocia y seguir el proceso",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f76-t1",
-          "titulo": "Puntos de investigación por rama (I+D público y privado, investigadores, centros y universidades)",
+          "titulo": "Referéndum pactado o unilateral, declaración unilateral y reconocimiento internacional",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f76-t2",
-          "titulo": "Cola de proyectos y prioridades; consumo de dinero, personal, recursos e instalaciones",
+          "titulo": "Creación de un país nuevo en el mapa con su parte de población, deuda, ejército, infraestructuras, recursos y partidos; apoyar movimientos en otros países",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f76-t3",
-          "titulo": "Difusión, licencias y cooperación",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
-        },
-        {
-          "id": "f76-t4",
-          "titulo": "Audiovisual: efecto visual y sonoro al completar una tecnología",
+          "titulo": "Audiovisual: animación del nacimiento de un país en el mapa (nueva frontera y bandera) y secuencia del referéndum",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3270,30 +3275,30 @@
       "id": "fase-77",
       "etapa": "F",
       "version": "0.78.0",
-      "nombre": "Árbol de investigación",
-      "objetivo": "Ver y notar la tecnología",
+      "nombre": "Árboles tecnológicos: importación",
+      "objetivo": "Cargar las ~2.500 tecnologías del jugador (6.18)",
       "dependeDe": ["fase-76"],
-      "hechoCuando": "La tecnología transforma la economía y desbloquea contenido",
-      "pruebaJugador": "Investigar una tecnología energética y ver el efecto en el mix",
+      "hechoCuando": "Todo el árbol está cargado y validado",
+      "pruebaJugador": "Revisar el informe y corregir los errores que señale en los documentos",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f77-t1",
-          "titulo": "Aplicación de los efectos (desbloqueos y mejoras)",
+          "titulo": "Script que lee los .docx de /fuentes/arboles/ (formato de 01_Energia.docx) y genera un JSON por rama",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f77-t2",
-          "titulo": "Pantalla «Investigación» con el árbol navegable y zoom",
+          "titulo": "Validación (identificadores únicos, prerrequisitos existentes, sin ciclos y costes completos) e informe de errores en /docs/tecnologias-informe.md",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f77-t3",
-          "titulo": "Audiovisual: árbol tecnológico animado",
+          "titulo": "Audiovisual: iconos de las 10 ramas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3304,30 +3309,30 @@
       "id": "fase-78",
       "etapa": "F",
       "version": "0.79.0",
-      "nombre": "Fuerzas armadas",
-      "objetivo": "Ejércitos de 2010 (6.20, parte 1)",
+      "nombre": "Tecnologías: efectos y punto de partida",
+      "objetivo": "Cada tecnología hace algo y cada país empieza con las suyas",
       "dependeDe": ["fase-77"],
-      "hechoCuando": "Cada país tiene sus fuerzas armadas de 2010",
-      "pruebaJugador": "Ver las fuerzas armadas de varios países",
+      "hechoCuando": "Todas las tecnologías tienen efectos y estado inicial",
+      "pruebaJugador": "Comparar las tecnologías iniciales de EE. UU. y de Chad",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f78-t1",
-          "titulo": "Efectivos, presupuesto, preparación, moral y experiencia por país (datos reales y estimaciones)",
+          "titulo": "Asignación de efectos a cada tecnología (propuesta automática por categoría, revisable por el jugador)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f78-t2",
-          "titulo": "Reclutamiento: profesional, servicio obligatorio y reservistas",
+          "titulo": "Estado inicial de 2010 de cada país según su nivel tecnológico",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f78-t3",
-          "titulo": "Audiovisual: insignias de cada rama de las fuerzas armadas",
+          "titulo": "Audiovisual: iconos de las categorías de tecnología, generados de forma sistemática",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3338,30 +3343,37 @@
       "id": "fase-79",
       "etapa": "F",
       "version": "0.80.0",
-      "nombre": "Equipamiento militar",
-      "objetivo": "Comprar y fabricar armamento",
+      "nombre": "Investigación",
+      "objetivo": "Investigar",
       "dependeDe": ["fase-78"],
-      "hechoCuando": "Cada país tiene un ejército gestionable",
-      "pruebaJugador": "Comprar aviones a un aliado y ver el coste y el plazo",
+      "hechoCuando": "Se investiga con recursos reales",
+      "pruebaJugador": "Poner tres tecnologías en cola y ver avanzar la primera",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f79-t1",
-          "titulo": "Catálogo de equipamiento por tipo y generación tecnológica",
+          "titulo": "Puntos de investigación por rama (I+D público y privado, investigadores, centros y universidades)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f79-t2",
-          "titulo": "Compra a otros países y fabricación propia; pantalla «Ejército»",
+          "titulo": "Cola de proyectos y prioridades; consumo de dinero, personal, recursos e instalaciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f79-t3",
-          "titulo": "Audiovisual: siluetas vectoriales del equipamiento y, si aporta al juego, modelos 3D en su ficha",
+          "titulo": "Difusión, licencias y cooperación",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f79-t4",
+          "titulo": "Audiovisual: efecto visual y sonoro al completar una tecnología",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3372,30 +3384,30 @@
       "id": "fase-80",
       "etapa": "F",
       "version": "0.81.0",
-      "nombre": "Unidades en el mapa",
-      "objetivo": "Fuerzas visibles y desplegables",
+      "nombre": "Árbol de investigación",
+      "objetivo": "Ver y notar la tecnología",
       "dependeDe": ["fase-79"],
-      "hechoCuando": "Las fuerzas se mueven por el mapa",
-      "pruebaJugador": "Desplegar una flota y mover tropas entre regiones",
+      "hechoCuando": "La tecnología transforma la economía y desbloquea contenido",
+      "pruebaJugador": "Investigar una tecnología energética y ver el efecto en el mix",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f80-t1",
-          "titulo": "Agrupaciones (brigadas o divisiones, flotas y escuadrones) en el mapa",
+          "titulo": "Aplicación de los efectos (desbloqueos y mejoras)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f80-t2",
-          "titulo": "Movimiento por regiones y rutas marítimas y aéreas",
+          "titulo": "Pantalla «Investigación» con el árbol navegable y zoom",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f80-t3",
-          "titulo": "Audiovisual: símbolos militares estándar y animación de movimientos y rutas",
+          "titulo": "Audiovisual: árbol tecnológico animado",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3406,30 +3418,30 @@
       "id": "fase-81",
       "etapa": "F",
       "version": "0.82.0",
-      "nombre": "Bases y logística",
-      "objetivo": "Abastecer a las tropas",
+      "nombre": "Fuerzas armadas",
+      "objetivo": "Ejércitos de 2010 (6.20, parte 1)",
       "dependeDe": ["fase-80"],
-      "hechoCuando": "Las fuerzas se mueven por el mapa con lógica",
-      "pruebaJugador": "Abrir una base en un país aliado",
+      "hechoCuando": "Cada país tiene sus fuerzas armadas de 2010",
+      "pruebaJugador": "Ver las fuerzas armadas de varios países",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f81-t1",
-          "titulo": "Bases propias y en el extranjero por acuerdo",
+          "titulo": "Efectivos, presupuesto, preparación, moral y experiencia por país (datos reales y estimaciones)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f81-t2",
-          "titulo": "Suministro y logística según el transporte (Fase 37); capa militar del mapa",
+          "titulo": "Reclutamiento: profesional, servicio obligatorio y reservistas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f81-t3",
-          "titulo": "Audiovisual: sonidos de despliegue e indicadores de suministro",
+          "titulo": "Audiovisual: insignias de cada rama de las fuerzas armadas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3440,30 +3452,30 @@
       "id": "fase-82",
       "etapa": "F",
       "version": "0.83.0",
-      "nombre": "Guerra: declaración y frentes",
-      "objetivo": "Empezar y seguir una guerra",
+      "nombre": "Equipamiento militar",
+      "objetivo": "Comprar y fabricar armamento",
       "dependeDe": ["fase-81"],
-      "hechoCuando": "Se puede declarar la guerra cumpliendo sus requisitos",
-      "pruebaJugador": "Ver la guerra de Afganistán en curso al empezar",
+      "hechoCuando": "Cada país tiene un ejército gestionable",
+      "pruebaJugador": "Comprar aviones a un aliado y ver el coste y el plazo",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f82-t1",
-          "titulo": "Causas de guerra y declaración (parlamento, opinión pública, ONU y alianzas)",
+          "titulo": "Catálogo de equipamiento por tipo y generación tecnológica",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f82-t2",
-          "titulo": "Guerras en curso en 2010 (Afganistán e Irak)",
+          "titulo": "Compra a otros países y fabricación propia; pantalla «Ejército»",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f82-t3",
-          "titulo": "Audiovisual: pantalla de guerra con frentes y bajas",
+          "titulo": "Audiovisual: siluetas vectoriales del equipamiento y, si aporta al juego, modelos 3D en su ficha",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3474,30 +3486,30 @@
       "id": "fase-83",
       "etapa": "F",
       "version": "0.84.0",
-      "nombre": "Combate",
-      "objetivo": "Conflictos armados (6.20, parte 2)",
+      "nombre": "Unidades en el mapa",
+      "objetivo": "Fuerzas visibles y desplegables",
       "dependeDe": ["fase-82"],
-      "hechoCuando": "Se puede librar una guerra completa",
-      "pruebaJugador": "Iniciar un conflicto limitado y seguirlo en el mapa",
+      "hechoCuando": "Las fuerzas se mueven por el mapa",
+      "pruebaJugador": "Desplegar una flota y mover tropas entre regiones",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f83-t1",
-          "titulo": "Combate por región: modelo tipo Lanchester con terreno, tecnología, aire, suministro y moral",
+          "titulo": "Agrupaciones (brigadas o divisiones, flotas y escuadrones) en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f83-t2",
-          "titulo": "Bombardeos e impacto en infraestructuras y población",
+          "titulo": "Movimiento por regiones y rutas marítimas y aéreas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f83-t3",
-          "titulo": "Audiovisual: animaciones de combate y bombardeo, líneas de frente, sonido de combate sintetizado y, si aporta al juego, vista 3D de un combate",
+          "titulo": "Audiovisual: símbolos militares estándar y animación de movimientos y rutas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3508,30 +3520,30 @@
       "id": "fase-84",
       "etapa": "F",
       "version": "0.85.0",
-      "nombre": "Ocupación e insurgencia",
-      "objetivo": "Lo que pasa después de ganar",
+      "nombre": "Bases y logística",
+      "objetivo": "Abastecer a las tropas",
       "dependeDe": ["fase-83"],
-      "hechoCuando": "La ocupación tiene costes",
-      "pruebaJugador": "Ocupar una región y ver la resistencia",
+      "hechoCuando": "Las fuerzas se mueven por el mapa con lógica",
+      "pruebaJugador": "Abrir una base en un país aliado",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f84-t1",
-          "titulo": "Ocupación de regiones, resistencia e insurgencia",
+          "titulo": "Bases propias y en el extranjero por acuerdo",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f84-t2",
-          "titulo": "Refugiados y reconstrucción",
+          "titulo": "Suministro y logística según el transporte (Fase 40); capa militar del mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f84-t3",
-          "titulo": "Audiovisual: flujos de refugiados en el mapa",
+          "titulo": "Audiovisual: sonidos de despliegue e indicadores de suministro",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3542,30 +3554,30 @@
       "id": "fase-85",
       "etapa": "F",
       "version": "0.86.0",
-      "nombre": "Paz y fronteras",
-      "objetivo": "Cerrar los conflictos",
+      "nombre": "Guerra: declaración y frentes",
+      "objetivo": "Empezar y seguir una guerra",
       "dependeDe": ["fase-84"],
-      "hechoCuando": "Las guerras terminan y cambian el mapa",
-      "pruebaJugador": "Firmar una paz con cesión territorial",
+      "hechoCuando": "Se puede declarar la guerra cumpliendo sus requisitos",
+      "pruebaJugador": "Ver la guerra de Afganistán en curso al empezar",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f85-t1",
-          "titulo": "Alto el fuego, armisticio, negociación y tratados de paz (anexión, retirada, reparaciones, cambio de régimen o independencia)",
+          "titulo": "Causas de guerra y declaración (parlamento, opinión pública, ONU y alianzas)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f85-t2",
-          "titulo": "Cambio de fronteras en el mapa",
+          "titulo": "Guerras en curso en 2010 (Afganistán e Irak)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f85-t3",
-          "titulo": "Audiovisual: animación del cambio de fronteras y escena ilustrada de la firma de la paz",
+          "titulo": "Audiovisual: pantalla de guerra con frentes y bajas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3576,30 +3588,30 @@
       "id": "fase-86",
       "etapa": "F",
       "version": "0.87.0",
-      "nombre": "Interior y justicia",
-      "objetivo": "Seguridad interior (6.21, parte 1)",
+      "nombre": "Combate",
+      "objetivo": "Conflictos armados (6.20, parte 2)",
       "dependeDe": ["fase-85"],
-      "hechoCuando": "La seguridad interior responde a las decisiones",
-      "pruebaJugador": "Aumentar la policía y ver la criminalidad al cabo de un año",
+      "hechoCuando": "Se puede librar una guerra completa",
+      "pruebaJugador": "Iniciar un conflicto limitado y seguirlo en el mapa",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f86-t1",
-          "titulo": "Criminalidad, policía y prisiones",
+          "titulo": "Combate por región: modelo tipo Lanchester con terreno, tecnología, aire, suministro y moral",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f86-t2",
-          "titulo": "Independencia judicial y acciones de Interior y Justicia",
+          "titulo": "Bombardeos e impacto en infraestructuras y población",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f86-t3",
-          "titulo": "Audiovisual: iconos de seguridad y justicia",
+          "titulo": "Audiovisual: animaciones de combate y bombardeo, líneas de frente, sonido de combate sintetizado y, si aporta al juego, vista 3D de un combate",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3610,30 +3622,30 @@
       "id": "fase-87",
       "etapa": "F",
       "version": "0.88.0",
-      "nombre": "Corrupción y terrorismo",
-      "objetivo": "Seguridad interior (6.21, parte 2)",
+      "nombre": "Ocupación e insurgencia",
+      "objetivo": "Lo que pasa después de ganar",
       "dependeDe": ["fase-86"],
-      "hechoCuando": "La seguridad interior influye en la política y la economía",
-      "pruebaJugador": "Lanzar un plan anticorrupción y ver los escándalos que destapa",
+      "hechoCuando": "La ocupación tiene costes",
+      "pruebaJugador": "Ocupar una región y ver la resistencia",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f87-t1",
-          "titulo": "Corrupción: pérdidas de gasto, escándalos y lucha anticorrupción",
+          "titulo": "Ocupación de regiones, resistencia e insurgencia",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f87-t2",
-          "titulo": "Grupos terroristas activos en 2010 y atentados",
+          "titulo": "Refugiados y reconstrucción",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f87-t3",
-          "titulo": "Audiovisual: tratamiento visual y sonoro sobrio de atentados y escándalos",
+          "titulo": "Audiovisual: flujos de refugiados en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3644,30 +3656,30 @@
       "id": "fase-88",
       "etapa": "F",
       "version": "0.89.0",
-      "nombre": "Emisiones y clima",
-      "objetivo": "El planeta reacciona (6.22, parte 1)",
+      "nombre": "Paz y fronteras",
+      "objetivo": "Cerrar los conflictos",
       "dependeDe": ["fase-87"],
-      "hechoCuando": "Las emisiones calientan el planeta",
-      "pruebaJugador": "Ver la capa de emisiones y la temperatura al cabo de 10 años",
+      "hechoCuando": "Las guerras terminan y cambian el mapa",
+      "pruebaJugador": "Firmar una paz con cesión territorial",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f88-t1",
-          "titulo": "Emisiones por sector y país; contaminación local y su efecto en la salud",
+          "titulo": "Alto el fuego, armisticio, negociación y tratados de paz (anexión, retirada, reparaciones, cambio de régimen o independencia)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f88-t2",
-          "titulo": "Clima global simplificado",
+          "titulo": "Cambio de fronteras en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f88-t3",
-          "titulo": "Audiovisual: capa ambiental y de temperatura global",
+          "titulo": "Audiovisual: animación del cambio de fronteras y escena ilustrada de la firma de la paz",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3678,30 +3690,30 @@
       "id": "fase-89",
       "etapa": "F",
       "version": "0.90.0",
-      "nombre": "Desastres y acuerdos climáticos",
-      "objetivo": "El planeta reacciona (6.22, parte 2)",
+      "nombre": "Interior y justicia",
+      "objetivo": "Seguridad interior (6.21, parte 1)",
       "dependeDe": ["fase-88"],
-      "hechoCuando": "El medio ambiente es un factor más del juego",
-      "pruebaJugador": "Sufrir un desastre y gestionar la reconstrucción",
+      "hechoCuando": "La seguridad interior responde a las decisiones",
+      "pruebaJugador": "Aumentar la policía y ver la criminalidad al cabo de un año",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f89-t1",
-          "titulo": "Desastres naturales con probabilidades según la geografía real",
+          "titulo": "Criminalidad, policía y prisiones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f89-t2",
-          "titulo": "Ayuda internacional y acuerdos climáticos",
+          "titulo": "Independencia judicial y acciones de Interior y Justicia",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f89-t3",
-          "titulo": "Audiovisual: animaciones de cada tipo de desastre en el mapa y sonidos de desastre",
+          "titulo": "Audiovisual: iconos de seguridad y justicia",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3710,32 +3722,32 @@
     },
     {
       "id": "fase-90",
-      "etapa": "G",
+      "etapa": "F",
       "version": "0.91.0",
-      "nombre": "IA: personalidad y economía",
-      "objetivo": "Los países no jugadores se gobiernan solos (6.24, parte 1)",
+      "nombre": "Corrupción y terrorismo",
+      "objetivo": "Seguridad interior (6.21, parte 2)",
       "dependeDe": ["fase-89"],
-      "hechoCuando": "Los países no jugadores gestionan su economía",
-      "pruebaJugador": "Observar cómo gestiona Francia su presupuesto durante 2 años",
+      "hechoCuando": "La seguridad interior influye en la política y la economía",
+      "pruebaJugador": "Lanzar un plan anticorrupción y ver los escándalos que destapa",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f90-t1",
-          "titulo": "Personalidad de cada país (régimen, ideología e historia)",
+          "titulo": "Corrupción: pérdidas de gasto, escándalos y lucha anticorrupción",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f90-t2",
-          "titulo": "Decisiones mensuales: presupuesto, impuestos, obras y energía",
+          "titulo": "Grupos terroristas activos en 2010 y atentados",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f90-t3",
-          "titulo": "Audiovisual: iconos de las personalidades de los países y resumen visual de sus decisiones",
+          "titulo": "Audiovisual: tratamiento visual y sonoro sobrio de atentados y escándalos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3744,32 +3756,32 @@
     },
     {
       "id": "fase-91",
-      "etapa": "G",
+      "etapa": "F",
       "version": "0.92.0",
-      "nombre": "IA: leyes y crisis",
-      "objetivo": "Los países no jugadores hacen política",
+      "nombre": "Emisiones y clima",
+      "objetivo": "El planeta reacciona (6.22, parte 1)",
       "dependeDe": ["fase-90"],
-      "hechoCuando": "Los países no jugadores se gobiernan de forma creíble",
-      "pruebaJugador": "Observar cómo gestiona Francia una crisis",
+      "hechoCuando": "Las emisiones calientan el planeta",
+      "pruebaJugador": "Ver la capa de emisiones y la temperatura al cabo de 10 años",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f91-t1",
-          "titulo": "Leyes coherentes con su gobierno",
+          "titulo": "Emisiones por sector y país; contaminación local y su efecto en la salud",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f91-t2",
-          "titulo": "Reacción a las crisis (paro, deuda y protestas)",
+          "titulo": "Clima global simplificado",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f91-t3",
-          "titulo": "Audiovisual: noticias ilustradas de las decisiones de otros gobiernos",
+          "titulo": "Audiovisual: capa ambiental y de temperatura global",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3778,32 +3790,32 @@
     },
     {
       "id": "fase-92",
-      "etapa": "G",
+      "etapa": "F",
       "version": "0.93.0",
-      "nombre": "IA: diplomacia y comercio",
-      "objetivo": "Los países actúan en el mundo (6.24, parte 2)",
+      "nombre": "Desastres y acuerdos climáticos",
+      "objetivo": "El planeta reacciona (6.22, parte 2)",
       "dependeDe": ["fase-91"],
-      "hechoCuando": "El mundo responde con lógica al jugador",
-      "pruebaJugador": "Sancionar a un país y ver su respuesta",
+      "hechoCuando": "El medio ambiente es un factor más del juego",
+      "pruebaJugador": "Sufrir un desastre y gestionar la reconstrucción",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f92-t1",
-          "titulo": "Diplomacia, comercio y tratados según sus intereses",
+          "titulo": "El clima cambia la frecuencia de las catástrofes de la Fase 23 (sequías, inundaciones, olas de calor)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f92-t2",
-          "titulo": "Reacción a las acciones del jugador",
+          "titulo": "Acuerdos climáticos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f92-t3",
-          "titulo": "Audiovisual: animaciones en el mapa de las reacciones diplomáticas",
+          "titulo": "Audiovisual: animaciones de cada tipo de desastre en el mapa y sonidos de desastre",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3814,30 +3826,30 @@
       "id": "fase-93",
       "etapa": "G",
       "version": "0.94.0",
-      "nombre": "IA: ejército y organizaciones",
-      "objetivo": "Los países se defienden y se alían",
+      "nombre": "IA: personalidad y economía",
+      "objetivo": "Los países no jugadores se gobiernan solos (6.24, parte 1)",
       "dependeDe": ["fase-92"],
-      "hechoCuando": "Los demás países usan el ejército y las organizaciones con lógica",
-      "pruebaJugador": "Amenazar a un vecino y ver la reacción de sus aliados",
+      "hechoCuando": "Los países no jugadores gestionan su economía",
+      "pruebaJugador": "Observar cómo gestiona Francia su presupuesto durante 2 años",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f93-t1",
-          "titulo": "Decisiones militares: rearme, alianzas, intervenciones y guerras con motivo, capacidad y apoyo",
+          "titulo": "Personalidad de cada país (régimen, ideología e historia)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f93-t2",
-          "titulo": "Uso de las organizaciones internacionales",
+          "titulo": "Decisiones mensuales: presupuesto, impuestos, obras y energía",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f93-t3",
-          "titulo": "Audiovisual: animaciones en el mapa de los movimientos militares de los demás países",
+          "titulo": "Audiovisual: iconos de las personalidades de los países y resumen visual de sus decisiones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3848,30 +3860,30 @@
       "id": "fase-94",
       "etapa": "G",
       "version": "0.95.0",
-      "nombre": "Motor de eventos",
-      "objetivo": "Imprevistos (6.23)",
+      "nombre": "IA: leyes y crisis",
+      "objetivo": "Los países no jugadores hacen política",
       "dependeDe": ["fase-93"],
-      "hechoCuando": "Los eventos ocurren y se pueden responder",
-      "pruebaJugador": "Filtrar el teletipo por un país",
+      "hechoCuando": "Los países no jugadores se gobiernan de forma creíble",
+      "pruebaJugador": "Observar cómo gestiona Francia una crisis",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f94-t1",
-          "titulo": "Motor de eventos: condiciones, probabilidad, opciones y efectos",
+          "titulo": "Leyes coherentes con su gobierno",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f94-t2",
-          "titulo": "Teletipo de noticias mundial filtrable por país y tema",
+          "titulo": "Reacción a las crisis (paro, deuda y protestas)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f94-t3",
-          "titulo": "Audiovisual: sintonía de noticias y sonidos según la gravedad",
+          "titulo": "Audiovisual: noticias ilustradas de las decisiones de otros gobiernos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3882,30 +3894,30 @@
       "id": "fase-95",
       "etapa": "G",
       "version": "0.96.0",
-      "nombre": "Catálogo de eventos",
-      "objetivo": "Partidas con sorpresas",
+      "nombre": "IA: diplomacia y comercio",
+      "objetivo": "Los países actúan en el mundo (6.24, parte 2)",
       "dependeDe": ["fase-94"],
-      "hechoCuando": "Las partidas tienen sorpresas variadas",
-      "pruebaJugador": "Jugar un año y responder a varios eventos",
+      "hechoCuando": "El mundo responde con lógica al jugador",
+      "pruebaJugador": "Sancionar a un país y ver su respuesta",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f95-t1",
-          "titulo": "Unos 50 eventos económicos y sociales",
+          "titulo": "Diplomacia, comercio y tratados según sus intereses",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f95-t2",
-          "titulo": "Unos 50 eventos políticos, militares y naturales",
+          "titulo": "Reacción a las acciones del jugador",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f95-t3",
-          "titulo": "Audiovisual: ilustración o icono propio para cada evento",
+          "titulo": "Audiovisual: animaciones en el mapa de las reacciones diplomáticas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3916,30 +3928,30 @@
       "id": "fase-96",
       "etapa": "G",
       "version": "0.97.0",
-      "nombre": "Eventos históricos",
-      "objetivo": "Historia opcional desde 2010",
+      "nombre": "IA: ejército y organizaciones",
+      "objetivo": "Los países se defienden y se alían",
       "dependeDe": ["fase-95"],
-      "hechoCuando": "Los eventos históricos ocurren sin forzar resultados",
-      "pruebaJugador": "Jugar con y sin eventos históricos y comparar",
+      "hechoCuando": "Los demás países usan el ejército y las organizaciones con lógica",
+      "pruebaJugador": "Amenazar a un vecino y ver la reacción de sus aliados",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f96-t1",
-          "titulo": "Eventos históricos condicionados: rescates del euro, Primavera Árabe, Fukushima, Sudán del Sur, Crimea, etc",
+          "titulo": "Decisiones militares: rearme, alianzas, intervenciones y guerras con motivo, capacidad y apoyo",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f96-t2",
-          "titulo": "Opción de activarlos o desactivarlos al crear la partida",
+          "titulo": "Uso de las organizaciones internacionales",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f96-t3",
-          "titulo": "Audiovisual: ilustraciones propias de los eventos históricos (sin fotografías reales) y secuencias especiales para los más importantes",
+          "titulo": "Audiovisual: animaciones en el mapa de los movimientos militares de los demás países",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3950,30 +3962,30 @@
       "id": "fase-97",
       "etapa": "G",
       "version": "0.98.0",
-      "nombre": "Credibilidad histórica",
-      "objetivo": "El periodo 2010–2015 se parece a la realidad",
+      "nombre": "Motor de eventos",
+      "objetivo": "Imprevistos (6.23)",
       "dependeDe": ["fase-96"],
-      "hechoCuando": "El modo histórico funciona sin forzar resultados",
-      "pruebaJugador": "Ver el gráfico de la partida frente a la realidad para España",
+      "hechoCuando": "Los eventos ocurren y se pueden responder",
+      "pruebaJugador": "Filtrar el teletipo por un país",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f97-t1",
-          "titulo": "Tests de credibilidad 2010–2015 frente al histórico real",
+          "titulo": "Motor de eventos: condiciones, probabilidad, opciones y efectos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f97-t2",
-          "titulo": "Ajuste de parámetros en /src/sim/config/",
+          "titulo": "Teletipo de noticias mundial filtrable por país y tema",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f97-t3",
-          "titulo": "Audiovisual: gráfico que compara la partida con la historia real",
+          "titulo": "Audiovisual: sintonía de noticias y sonidos según la gravedad",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3984,30 +3996,30 @@
       "id": "fase-98",
       "etapa": "G",
       "version": "0.99.0",
-      "nombre": "Comparador y clasificaciones",
-      "objetivo": "Entender el mundo de un vistazo",
+      "nombre": "Catálogo de eventos",
+      "objetivo": "Partidas con sorpresas",
       "dependeDe": ["fase-97"],
-      "hechoCuando": "El jugador puede comparar países con facilidad",
-      "pruebaJugador": "Comparar España con Italia en 10 indicadores",
+      "hechoCuando": "Las partidas tienen sorpresas variadas",
+      "pruebaJugador": "Jugar un año y responder a varios eventos",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f98-t1",
-          "titulo": "Comparador de países con gráficos",
+          "titulo": "Unos 50 eventos económicos y sociales",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f98-t2",
-          "titulo": "Clasificaciones mundiales (PIB, potencia militar, felicidad, tecnología…)",
+          "titulo": "Unos 50 eventos políticos, militares y naturales",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f98-t3",
-          "titulo": "Audiovisual: gráficos comparativos animados y opción de guardar un gráfico como imagen",
+          "titulo": "Audiovisual: ilustración o icono propio para cada evento",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4018,30 +4030,30 @@
       "id": "fase-99",
       "etapa": "G",
       "version": "0.100.0",
-      "nombre": "Informes e historial de la partida",
-      "objetivo": "Recordar lo que ha pasado",
+      "nombre": "Eventos históricos",
+      "objetivo": "Historia opcional desde 2010",
       "dependeDe": ["fase-98"],
-      "hechoCuando": "El jugador puede analizar el mundo con facilidad",
-      "pruebaJugador": "Revisar el informe anual y la línea de tiempo al cabo de 3 años",
+      "hechoCuando": "Los eventos históricos ocurren sin forzar resultados",
+      "pruebaJugador": "Jugar con y sin eventos históricos y comparar",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f99-t1",
-          "titulo": "Informe anual del país",
+          "titulo": "Eventos históricos condicionados: rescates del euro, Primavera Árabe, Fukushima, Sudán del Sur, Crimea, etc",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f99-t2",
-          "titulo": "Historial de la partida (línea de tiempo con los hechos clave)",
+          "titulo": "Opción de activarlos o desactivarlos al crear la partida",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f99-t3",
-          "titulo": "Audiovisual: línea de tiempo ilustrada de la partida",
+          "titulo": "Audiovisual: ilustraciones propias de los eventos históricos (sin fotografías reales) y secuencias especiales para los más importantes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4050,32 +4062,32 @@
     },
     {
       "id": "fase-100",
-      "etapa": "H",
+      "etapa": "G",
       "version": "0.101.0",
-      "nombre": "Tutorial",
-      "objetivo": "Aprender a jugar jugando",
+      "nombre": "Credibilidad histórica",
+      "objetivo": "El periodo 2010–2015 se parece a la realidad",
       "dependeDe": ["fase-99"],
-      "hechoCuando": "Un jugador nuevo entiende lo básico en 15 minutos",
-      "pruebaJugador": "Hacer el tutorial completo",
+      "hechoCuando": "El modo histórico funciona sin forzar resultados",
+      "pruebaJugador": "Ver el gráfico de la partida frente a la realidad para España",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f100-t1",
-          "titulo": "Guion del tutorial: primeros pasos y conceptos clave",
+          "titulo": "Tests de credibilidad 2010–2015 frente al histórico real",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f100-t2",
-          "titulo": "Tutorial interactivo por pasos",
+          "titulo": "Ajuste de parámetros en /src/sim/config/",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f100-t3",
-          "titulo": "Audiovisual: animaciones guiadas y resaltados del tutorial",
+          "titulo": "Audiovisual: gráfico que compara la partida con la historia real",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4084,32 +4096,32 @@
     },
     {
       "id": "fase-101",
-      "etapa": "H",
+      "etapa": "G",
       "version": "0.102.0",
-      "nombre": "Ayuda y enciclopedia",
-      "objetivo": "Resolver dudas sin salir del juego",
+      "nombre": "Comparador y clasificaciones",
+      "objetivo": "Entender el mundo de un vistazo",
       "dependeDe": ["fase-100"],
-      "hechoCuando": "Todo indicador se explica en el propio juego",
-      "pruebaJugador": "Consultar qué afecta al paro desde su tooltip",
+      "hechoCuando": "El jugador puede comparar países con facilidad",
+      "pruebaJugador": "Comparar España con Italia en 10 indicadores",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f101-t1",
-          "titulo": "Tooltips en todos los indicadores («qué es» y «qué lo afecta»)",
+          "titulo": "Comparador de países con gráficos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f101-t2",
-          "titulo": "Enciclopedia del juego",
+          "titulo": "Clasificaciones mundiales (PIB, potencia militar, felicidad, tecnología…)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f101-t3",
-          "titulo": "Audiovisual: ilustraciones de la enciclopedia",
+          "titulo": "Audiovisual: gráficos comparativos animados y opción de guardar un gráfico como imagen",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4118,32 +4130,32 @@
     },
     {
       "id": "fase-102",
-      "etapa": "H",
+      "etapa": "G",
       "version": "0.103.0",
-      "nombre": "Equilibrado",
-      "objetivo": "Un mundo estable y creíble a largo plazo",
+      "nombre": "Informes e historial de la partida",
+      "objetivo": "Recordar lo que ha pasado",
       "dependeDe": ["fase-101"],
-      "hechoCuando": "Ningún país diverge de forma absurda",
-      "pruebaJugador": "Jugar 10 años a ×8 y revisar el mundo",
+      "hechoCuando": "El jugador puede analizar el mundo con facilidad",
+      "pruebaJugador": "Revisar el informe anual y la línea de tiempo al cabo de 3 años",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f102-t1",
-          "titulo": "Partidas automáticas de 20 años con distintas semillas",
+          "titulo": "Informe anual del país",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f102-t2",
-          "titulo": "Ajuste de parámetros en /src/sim/config/",
+          "titulo": "Historial de la partida (línea de tiempo con los hechos clave)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f102-t3",
-          "titulo": "Audiovisual: mezcla y niveles de sonido y ritmo de las animaciones",
+          "titulo": "Audiovisual: línea de tiempo ilustrada de la partida",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4154,30 +4166,30 @@
       "id": "fase-103",
       "etapa": "H",
       "version": "0.104.0",
-      "nombre": "Dificultad y revisión final",
-      "objetivo": "Elegir el reto y comprobarlo todo",
+      "nombre": "Tutorial",
+      "objetivo": "Aprender a jugar jugando",
       "dependeDe": ["fase-102"],
-      "hechoCuando": "La dificultad se nota y todo lo anterior se sigue cumpliendo",
-      "pruebaJugador": "Jugar el mismo año en Fácil y en Realista",
+      "hechoCuando": "Un jugador nuevo entiende lo básico en 15 minutos",
+      "pruebaJugador": "Hacer el tutorial completo",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f103-t1",
-          "titulo": "Niveles de dificultad",
+          "titulo": "Guion del tutorial: primeros pasos y conceptos clave",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f103-t2",
-          "titulo": "Revisión de todos los «Hecho cuando» anteriores",
+          "titulo": "Tutorial interactivo por pasos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f103-t3",
-          "titulo": "Audiovisual: revisión de la coherencia visual de todo el juego",
+          "titulo": "Audiovisual: animaciones guiadas y resaltados del tutorial",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4188,30 +4200,30 @@
       "id": "fase-104",
       "etapa": "H",
       "version": "0.105.0",
-      "nombre": "Rendimiento",
-      "objetivo": "Fluido en un PC de gama media",
+      "nombre": "Ayuda y enciclopedia",
+      "objetivo": "Resolver dudas sin salir del juego",
       "dependeDe": ["fase-103"],
-      "hechoCuando": "Una partida de 10 años va fluida",
-      "pruebaJugador": "Jugar 10 años a ×8 sin tirones",
+      "hechoCuando": "Todo indicador se explica en el propio juego",
+      "pruebaJugador": "Consultar qué afecta al paro desde su tooltip",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f104-t1",
-          "titulo": "Optimización para PC de gama media (gráficos integrados) y niveles de calidad Bajo, Medio y Alto",
+          "titulo": "Tooltips en todos los indicadores («qué es» y «qué lo afecta»)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f104-t2",
-          "titulo": "Pruebas automáticas de rendimiento con tiempos máximos",
+          "titulo": "Enciclopedia del juego",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f104-t3",
-          "titulo": "Audiovisual: optimización del peso y de la carga de los recursos audiovisuales y modo sin animaciones",
+          "titulo": "Audiovisual: ilustraciones de la enciclopedia",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4222,30 +4234,30 @@
       "id": "fase-105",
       "etapa": "H",
       "version": "0.106.0",
-      "nombre": "App instalable y accesibilidad",
-      "objetivo": "Instalar el juego y que todo el mundo pueda jugarlo",
+      "nombre": "Equilibrado",
+      "objetivo": "Un mundo estable y creíble a largo plazo",
       "dependeDe": ["fase-104"],
-      "hechoCuando": "Se instala en el PC y funciona sin conexión",
-      "pruebaJugador": "Instalar el juego en el PC y abrirlo sin conexión",
+      "hechoCuando": "Ningún país diverge de forma absurda",
+      "pruebaJugador": "Jugar 10 años a ×8 y revisar el mundo",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f105-t1",
-          "titulo": "PWA: instalable en el PC como una aplicación y jugable sin conexión",
+          "titulo": "Partidas automáticas de 20 años con distintas semillas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f105-t2",
-          "titulo": "Accesibilidad: contraste, tamaño de texto y lectores de pantalla en los menús",
+          "titulo": "Ajuste de parámetros en /src/sim/config/",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f105-t3",
-          "titulo": "Audiovisual: alternativa visual para todo sonido, iconos y pantalla de arranque de la app instalada",
+          "titulo": "Audiovisual: mezcla y niveles de sonido y ritmo de las animaciones",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4256,30 +4268,30 @@
       "id": "fase-106",
       "etapa": "H",
       "version": "0.107.0",
-      "nombre": "Más leyes",
-      "objetivo": "Contenido completo: leyes",
+      "nombre": "Dificultad y revisión final",
+      "objetivo": "Elegir el reto y comprobarlo todo",
       "dependeDe": ["fase-105"],
-      "hechoCuando": "Hay unas 150 leyes",
-      "pruebaJugador": "Buscar leyes de varias categorías y aprobar alguna nueva",
+      "hechoCuando": "La dificultad se nota y todo lo anterior se sigue cumpliendo",
+      "pruebaJugador": "Jugar el mismo año en Fácil y en Realista",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f106-t1",
-          "titulo": "Ampliar el catálogo a unas 150 leyes",
+          "titulo": "Niveles de dificultad",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f106-t2",
-          "titulo": "Revisar el equilibrio de las leyes nuevas",
+          "titulo": "Revisión de todos los «Hecho cuando» anteriores",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f106-t3",
-          "titulo": "Audiovisual: iconos e ilustraciones que falten de las leyes nuevas",
+          "titulo": "Audiovisual: revisión de la coherencia visual de todo el juego",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4290,29 +4302,131 @@
       "id": "fase-107",
       "etapa": "H",
       "version": "0.108.0",
-      "nombre": "Más partidos, eventos y textos",
-      "objetivo": "Contenido completo",
+      "nombre": "Rendimiento",
+      "objetivo": "Fluido en un PC de gama media",
       "dependeDe": ["fase-106"],
-      "hechoCuando": "Se cumplen los objetivos de contenido del GDD",
-      "pruebaJugador": "Escuchar cómo cambia la música en una crisis",
+      "hechoCuando": "Una partida de 10 años va fluida",
+      "pruebaJugador": "Jugar 10 años a ×8 sin tirones",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f107-t1",
-          "titulo": "Partidos reales en más países",
+          "titulo": "Optimización para PC de gama media (gráficos integrados) y niveles de calidad Bajo, Medio y Alto",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f107-t2",
-          "titulo": "Más eventos y revisión de textos",
+          "titulo": "Pruebas automáticas de rendimiento con tiempos máximos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f107-t3",
+          "titulo": "Audiovisual: optimización del peso y de la carga de los recursos audiovisuales y modo sin animaciones",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        }
+      ]
+    },
+    {
+      "id": "fase-108",
+      "etapa": "H",
+      "version": "0.109.0",
+      "nombre": "App instalable y accesibilidad",
+      "objetivo": "Instalar el juego y que todo el mundo pueda jugarlo",
+      "dependeDe": ["fase-107"],
+      "hechoCuando": "Se instala en el PC y funciona sin conexión",
+      "pruebaJugador": "Instalar el juego en el PC y abrirlo sin conexión",
+      "estado": "pendiente",
+      "tareas": [
+        {
+          "id": "f108-t1",
+          "titulo": "PWA: instalable en el PC como una aplicación y jugable sin conexión",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f108-t2",
+          "titulo": "Accesibilidad: contraste, tamaño de texto y lectores de pantalla en los menús",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f108-t3",
+          "titulo": "Audiovisual: alternativa visual para todo sonido, iconos y pantalla de arranque de la app instalada",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        }
+      ]
+    },
+    {
+      "id": "fase-109",
+      "etapa": "H",
+      "version": "0.110.0",
+      "nombre": "Más leyes",
+      "objetivo": "Contenido completo: leyes",
+      "dependeDe": ["fase-108"],
+      "hechoCuando": "Hay unas 150 leyes",
+      "pruebaJugador": "Buscar leyes de varias categorías y aprobar alguna nueva",
+      "estado": "pendiente",
+      "tareas": [
+        {
+          "id": "f109-t1",
+          "titulo": "Ampliar el catálogo a unas 150 leyes",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f109-t2",
+          "titulo": "Revisar el equilibrio de las leyes nuevas",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f109-t3",
+          "titulo": "Audiovisual: iconos e ilustraciones que falten de las leyes nuevas",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        }
+      ]
+    },
+    {
+      "id": "fase-110",
+      "etapa": "H",
+      "version": "0.111.0",
+      "nombre": "Más partidos, eventos y textos",
+      "objetivo": "Contenido completo",
+      "dependeDe": ["fase-109"],
+      "hechoCuando": "Se cumplen los objetivos de contenido del GDD",
+      "pruebaJugador": "Escuchar cómo cambia la música en una crisis",
+      "estado": "pendiente",
+      "tareas": [
+        {
+          "id": "f110-t1",
+          "titulo": "Partidos reales en más países",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f110-t2",
+          "titulo": "Más eventos y revisión de textos",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f110-t3",
           "titulo": "Audiovisual: música ambiental según la situación (paz, crisis o guerra) y pantalla de créditos",
           "estado": "pendiente",
           "fecha": null,
@@ -4326,7 +4440,7 @@
       "version": "1.0.0",
       "nombre": "Lanzamiento",
       "objetivo": "Juego completo como Jefe de Gobierno",
-      "dependeDe": ["fase-107"],
+      "dependeDe": ["fase-110"],
       "hechoCuando": "Se cumple toda la lista de comprobación del lanzamiento",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4519,7 +4633,7 @@
       "id": "idea-2",
       "titulo": "Completar los recursos de 2010 que la fuente de la Fase 1 no da: producción por país de hierro, níquel y tierras raras, y reservas minerales de 2010 (solo se publican desde 2022)",
       "origen": "Fase 1, tarea f1-t3",
-      "faseAsignada": "fase-43"
+      "faseAsignada": "fase-46"
     },
     {
       "id": "idea-3",
@@ -4535,9 +4649,9 @@
     },
     {
       "id": "idea-5",
-      "titulo": "El jugador puede intervenir en otros países: un país en apuros le pide un préstamo o ayuda, y aceptarla o no cambia su rumbo (y las relaciones)",
+      "titulo": "El jugador presta dinero a otros países en apuros, y aceptarlo o no cambia su rumbo y las relaciones (la ayuda con dinero y efectivos en las catástrofes ya está desde la Fase 23)",
       "origen": "Mensaje del jugador tras fusionar la v0.21.1: algunos países no deberían mejorar salvo intervención de otras IA o del jugador",
-      "faseAsignada": "fase-51"
+      "faseAsignada": "fase-54"
     }
   ],
   "historial": [
@@ -4931,6 +5045,40 @@
         "Crear impuestos que el país no tiene (tasa de carbono, lujo, patrimonio…), que tardan 6 meses en ponerse en marcha, y quitar los que sí",
         "La IA también sube y baja sus impuestos, según su déficit y su gestión",
         "Iconos de cada impuesto y sonidos al subirlos, bajarlos y aprobarlos"
+      ]
+    },
+    {
+      "version": "0.23.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Despacho central (decisión del jugador): todo el gobierno en una sola ventana grande, con los apartados siempre a la vista a la izquierda, los ministerios en una lista y el cuadro de mando del país a la derecha",
+        "La barra superior enseña el crecimiento, el paro, los precios, el saldo, la deuda, la tesorería y la popularidad, y cómo va cada uno",
+        "Calidad de los servicios de cada ministerio, de 0 a 100: baja si se recorta (o si no se sube lo bastante) y mejora poco a poco si se gasta más",
+        "Resumen de cada ministerio y Consejo de Ministros con todos: su servicio, lo que gasta y su gente",
+        "Lo decidido que aún no vale se ve siempre en el despacho, con su día"
+      ]
+    },
+    {
+      "version": "0.24.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "A ningún país le va mal porque sí (decisión del jugador): 36 sucesos (catástrofes, accidentes, crisis, protestas y buenas noticias) que dependen de su geografía, sus servicios y su malestar",
+        "Ante una catástrofe se decide cuánto más gastar, con lo que se consigue a la vista, y se pide ayuda; ante una protesta, negociar, ceder, no hacer nada o mandar a la policía",
+        "Mandar dinero, policías y bomberos a otros países; quien recibe ayuda se acuerda",
+        "Los gobiernos de la IA aprueban leyes que salen bien, a medias o mal, hacen presupuestos prudentes o electoralistas y responden a lo que les pasa",
+        "Franja de noticias, Informes › Noticias con filtros, chinchetas en el mapa e historial de cada país con lo que le ha cambiado el último año"
+      ]
+    },
+    {
+      "version": "0.25.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "De 17 a 79 impuestos, tasas, recargos y copagos, repartidos por los ministerios: turismo, plásticos, peajes, tasas universitarias, copago sanitario, multas…",
+        "Pestaña «Impuestos y tasas» en cada ministerio; en Gobierno › Impuestos y en Política › Parlamento están todos, con buscador y filtros",
+        "Los impuestos se votan en el Parlamento: antes se ve cómo irían los votos y la probabilidad de que salga; si se pierde, nada cambia y baja la popularidad",
+        "Donde no se vota se gobierna por decreto, que siempre sale pero molesta casi el doble",
+        "La IA también lleva sus subidas al Parlamento, a veces las pierde, y crea impuestos nuevos",
+        "El recuento se ve escaño a escaño, con sus sonidos, y cada impuesto tiene su icono"
       ]
     }
   ]

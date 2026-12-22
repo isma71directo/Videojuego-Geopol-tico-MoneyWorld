@@ -17,6 +17,7 @@ import {
   interpolarCamara,
   zoomEn,
   copiasVisibles,
+  mundoAPantalla,
   limitar,
   rectanguloVisible,
   zoomRelativo,
@@ -480,6 +481,16 @@ export class MapaMundo {
     this.vista = camaraInicial(this.camara.ancho, this.camara.alto);
   }
 
+  /** Dónde cae un punto del mundo en la pantalla (tarea f23-t4): en ninguna parte, una o varias. */
+  puntosEnPantalla(lat: number, lon: number): [number, number][] {
+    const mundo = this.proyeccion([lon, lat]);
+    if (!mundo) return [];
+    const { camara } = this;
+    return copiasVisibles(camara)
+      .map((copia) => mundoAPantalla(camara, mundo[0] + copia, mundo[1]))
+      .filter(([x, y]) => x > -20 && y > -20 && x < camara.ancho + 20 && y < camara.alto + 20);
+  }
+
   /** Ciudades del mapa (para el buscador). */
   get listaCiudades(): readonly Ciudad[] {
     return this.ciudades.map(({ ciudad }) => ciudad);
@@ -521,6 +532,49 @@ export class MapaMundo {
     this.animacion = requestAnimationFrame(paso);
   }
 
+  /**
+   * Los píxeles del mapa que tapan los paneles por la izquierda (el despacho, tarea f22-t1): lo que
+   * se busca queda en el centro de lo que se ve.
+   */
+  tapadoIzquierda = 0;
+  /** Y por la derecha (la ficha del país), si queda sitio. */
+  tapadoDerecha = 0;
+
+  /** De qué píxel a qué píxel se ve el mapa (la ficha solo cuenta si queda sitio sin ella). */
+  private get libre(): { desde: number; hasta: number } {
+    const { ancho } = this.camara;
+    const desde = Math.min(this.tapadoIzquierda, Math.max(0, ancho - 200));
+    const hasta = ancho - this.tapadoDerecha;
+    return { desde, hasta: hasta - desde >= 260 ? hasta : ancho };
+  }
+
+  /** Encuadra una caja del mundo en la parte del mapa que se ve. */
+  private encuadrarALaVista(
+    caja: readonly [number, number, number, number],
+    margen: number,
+  ): Camara {
+    const camara = this.camara;
+    const libre = this.libre.hasta - this.libre.desde;
+    const vista = encuadrar({ ...camara, ancho: libre }, caja, margen);
+    return this.aLaVista({ ...vista, ancho: camara.ancho });
+  }
+
+  /** La misma cámara, con su centro en el centro de lo que se ve. */
+  private aLaVista(camara: Camara): Camara {
+    const { desde, hasta } = this.libre;
+    return { ...camara, cx: camara.cx - ((desde + hasta) / 2 - camara.ancho / 2) / camara.k };
+  }
+
+  /** Mueve el mapa si un país queda detrás del despacho; sin seleccionarlo ni cambiar el zoom. */
+  descubrirPais(id: string): void {
+    const etiqueta = this.mundo?.figuras.paises.find((f) => f.id === id)?.etiqueta;
+    if (!etiqueta) return;
+    const camara = this.camara;
+    const x = (etiqueta[0] - camara.cx) * camara.k + camara.ancho / 2;
+    if (x > this.libre.desde + 40 && x < this.libre.hasta - 40) return;
+    this.volarA(this.aLaVista({ ...camara, cx: etiqueta[0], cy: etiqueta[1] }));
+  }
+
   /** Va hasta un país, una región o una ciudad y lo selecciona (buscador, tarea f9-t2). */
   irA(destino: DestinoMapa, alLlegar?: () => void): void {
     const llegar = (): void => {
@@ -540,7 +594,7 @@ export class MapaMundo {
         const [ex] = figura.etiqueta;
         caja = [ex - ANCHO_MUNDO * 0.2, caja[1], ex + ANCHO_MUNDO * 0.2, caja[3]];
       }
-      this.volarA(encuadrar(camara, caja, 0.16), () => {
+      this.volarA(this.encuadrarALaVista(caja, 0.16), () => {
         this.seleccionar(destino.id);
         llegar();
       });
@@ -555,7 +609,7 @@ export class MapaMundo {
       // Si la caja cruza el antimeridiano, una caja pequeña alrededor de la etiqueta.
       const caja: [number, number, number, number] =
         lon0 <= lon1 ? [a[0], a[1], b[0], b[1]] : [centro[0] - 20, a[1], centro[0] + 20, b[1]];
-      this.volarA(encuadrar(camara, caja, 0.2), () => {
+      this.volarA(this.encuadrarALaVista(caja, 0.2), () => {
         if (this.regiones) {
           this.seleccionarRegion(destino.id);
           llegar();
@@ -575,7 +629,7 @@ export class MapaMundo {
     // Lo bastante cerca para que se vea su nombre (y nunca más lejos de lo que ya estaba).
     const zoomWebDestino = Math.max(zoomDeAparicion(encontrada.ciudad) + 0.6, 5.2);
     const k = Math.max(camara.k, (256 * 2 ** zoomWebDestino) / ANCHO_MUNDO);
-    this.volarA({ ...camara, cx: encontrada.x, cy: encontrada.y, k }, () => {
+    this.volarA(this.aLaVista({ ...camara, cx: encontrada.x, cy: encontrada.y, k }), () => {
       this.seleccionarCiudad(encontrada.ciudad);
       llegar();
     });

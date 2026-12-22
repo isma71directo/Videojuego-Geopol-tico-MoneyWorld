@@ -1,0 +1,269 @@
+/* El Parlamento (tarea f24-t3): el hemiciclo, la previsión de una votación y su resultado. */
+.hemiciclo,
+.votos,
+.votos__leyenda {
+  --voto-favor: var(--acento);
+  --voto-duda: var(--pendiente);
+  --voto-contra: var(--peligro);
+}
+
+.hemiciclo {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.hemiciclo circle {
+  transition: fill 0.18s ease-out;
+}
+
+.hemiciclo [data-lado='favor'] {
+  fill: var(--voto-favor);
+}
+
+.hemiciclo [data-lado='duda'] {
+  fill: var(--voto-duda);
+}
+
+.hemiciclo [data-lado='contra'] {
+  fill: var(--voto-contra);
+}
+
+.votos__leyenda {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 440px;
+  margin: 0 auto;
+  width: 100%;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.votos__leyenda strong {
+  color: var(--texto);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.votos__leyenda li::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--voto-duda);
+}
+
+.votos__leyenda [data-lado='favor']::before {
+  background: var(--voto-favor);
+}
+
+.votos__leyenda [data-lado='contra']::before {
+  background: var(--voto-contra);
+}
+
+/* La previsión, en el pie de la ventana de impuestos. */
+.impuestos__votos {
+  flex: 1 1 100%;
+}
+
+.impuestos__votos:empty {
+  display: none;
+}
+
+.votos {
+  display: grid;
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.votos__titulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.votos [data-signo='mas'],
+.votos__factores [data-signo='mas'] dd {
+  color: var(--hecha);
+}
+
+.votos [data-signo='menos'],
+.votos__factores [data-signo='menos'] dd {
+  color: var(--peligro);
+}
+
+.votos__si-no {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.votos__barra {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+
+.votos__barra span {
+  flex: 1 1 0;
+  border-radius: 2px;
+  background: var(--voto-duda);
+}
+
+.votos__barra [data-lado='favor'] {
+  background: var(--voto-favor);
+}
+
+.votos__barra [data-lado='contra'] {
+  background: var(--voto-contra);
+}
+
+/* La mitad de la cámara. */
+.votos__barra::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--texto);
+}
+
+.votos__factores {
+  display: grid;
+  margin: 0;
+  font-size: 13px;
+}
+
+.votos__factores > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.votos__factores dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Política › Parlamento. */
+.parlamento,
+.votacion {
+  display: grid;
+  gap: 12px;
+}
+
+.parlamento__entrada {
+  margin: 0;
+  font-size: 14px;
+}
+
+.parlamento > .boton {
+  justify-self: start;
+}
+
+.parlamento .panel-pais__apartado {
+  margin-top: 0;
+}
+
+.parlamento__ultimas {
+  display: grid;
+}
+
+.parlamento__ultimas button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  padding: 7px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parlamento__ultimas button:hover {
+  background: var(--superficie-2);
+}
+
+.parlamento__ultimas time {
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.parlamento__ultimas [data-aprobada='true'] strong,
+.votacion__resultado[data-aprobada='true'] {
+  color: var(--hecha);
+}
+
+.parlamento__ultimas [data-aprobada='false'] strong,
+.votacion__resultado[data-aprobada='false'] {
+  color: var(--peligro);
+}
+
+/* El recuento (tarea f24-t4): los que aún no han votado, apagados; el balance, al final. */
+.votacion[data-contando] .hemiciclo circle:not([data-visto]) {
+  fill: var(--borde);
+}
+
+.votacion[data-contando] .votacion__balance {
+  visibility: hidden;
+}
+
+.votacion[data-contando] .votacion__resultado {
+  color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hemiciclo circle {
+    transition: none;
+  }
+}
+
+/* El resultado. */
+.votacion__resultado {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.votacion__cambios {
+  display: grid;
+  gap: 4px;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 13.5px;
+}
+
+.votacion__cambios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.votacion__cambios small {
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.votacion__balance {
+  margin: 0;
+  font-size: 13.5px;
+}

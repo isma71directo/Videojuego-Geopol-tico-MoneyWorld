@@ -122,6 +122,31 @@
   white-space: nowrap;
 }
 
+/* El nombre de la cifra, encima de su valor (Fase 22). */
+.partida-barra__cifra {
+  display: grid;
+  gap: 1px;
+}
+
+.partida-barra__etiqueta {
+  color: var(--texto-suave);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.partida-barra__linea {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.partida-barra__linea .flecha {
+  margin-left: 4px;
+}
+
 .partida-barra__dato + .partida-barra__dato {
   box-shadow: -1px 0 0 rgb(255 255 255 / 8%);
 }
@@ -181,15 +206,6 @@
   .partida-barra__nombre {
     max-width: 360px;
   }
-}
-
-/* Herramientas del mapa en la partida (tarea f11-t3): en una fila debajo de la barra superior,
-   a la izquierda, para que la barra quede para la partida. */
-.mapa__herramientas--partida {
-  position: absolute;
-  top: calc(68px + env(safe-area-inset-top));
-  left: calc(10px + env(safe-area-inset-left));
-  margin-left: 0;
 }
 
 /* Controles del tiempo (tarea f11-t3): pausa y ×1, ×2, ×4 y ×8. */
@@ -315,7 +331,7 @@
 /* Debajo de la barra superior de la partida. */
 .mapa--partida .panel-pais {
   top: calc(68px + env(safe-area-inset-top));
-  max-height: calc(100% - 154px);
+  max-height: calc(100% - 78px - var(--franja-alto, 0px));
 }
 
 .mapa--partida .mapa__fps {
@@ -441,8 +457,7 @@
   right: calc(10px + env(safe-area-inset-right));
   /* Más ancho desde la ficha con pestañas (tarea f8-t2). */
   width: 340px;
-  /* Termina encima de la barra de secciones (ajuste f7-a4). */
-  max-height: calc(100% - 142px);
+  max-height: calc(100% - 66px - var(--franja-alto, 0px));
   overflow-y: auto;
   padding: 14px 16px;
   border: 1px solid var(--borde);
@@ -650,9 +665,7 @@
 /* Leyenda de la capa del mapa, abajo a la izquierda (tarea f6-t1). */
 .leyenda {
   position: absolute;
-  /* Encima de la barra de secciones (ajuste f7-a4). */
-  bottom: calc(86px + env(safe-area-inset-bottom));
-  left: calc(10px + env(safe-area-inset-left));
+  /* (Su sitio, según el despacho, en despacho.css.) */
   min-width: 190px;
   max-width: 260px;
   padding: 10px 12px;

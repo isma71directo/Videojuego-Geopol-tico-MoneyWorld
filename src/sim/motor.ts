@@ -11,6 +11,7 @@
  * - Guardar (tarea f14-t2): con la orden «instantanea» manda una copia de la partida, y al empezar
  *   cada mes (el día 1 a las 00:00 en punto) manda otra para el guardado automático.
  */
+import type { Acontecimiento } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
 import {
   crearEfecto,
@@ -20,6 +21,8 @@ import {
   type Efecto,
 } from './efectos';
 import { negociar, type AccionNegociacion } from './acreedores';
+import { votarImpuestos, type Camara } from './parlamento';
+import { ayudar, responder, type Respuesta } from './respuestas';
 import type { PresupuestoDecidido } from './hacienda';
 import type { CambioPresupuesto } from './presupuesto';
 import { avanzarPartida, type Partida } from './partida';
@@ -61,8 +64,14 @@ export type OrdenMotor =
   | { tipo: 'presupuesto'; presupuesto: PresupuestoDecidido }
   /** Cambios del presupuesto de los ministerios (ajuste f19-a1): cada uno vale cuando le toca. */
   | { tipo: 'cambiosPresupuesto'; cambios: CambioPresupuesto[] }
+  /** Llevar unos impuestos al Parlamento (tarea f24-t3): se vota al momento. */
+  | { tipo: 'votarImpuestos'; cambios: CambioPresupuesto[] }
   /** Negociar con los acreedores (tarea f20-t3): se responde al momento. */
   | { tipo: 'negociar'; accion: AccionNegociacion }
+  /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
+  | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
+  /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
+  | { tipo: 'ayudar'; pais: string; hecho: string; dinero: number; efectivos: number }
   | { tipo: 'terminar' };
 
 /** El estado de la partida que necesita la pantalla. */
@@ -95,8 +104,17 @@ export interface PartidaMotor {
   peticion?: number;
 }
 
+/** Lo que acaba de pasar en el mundo (Fase 23), por orden. */
+export interface NoticiasMotor {
+  tipo: 'noticias';
+  /** Los nuevos y los que han cambiado (con el mismo identificador). */
+  hechos: Acontecimiento[];
+  /** La tesorería, la popularidad y el Parlamento del jugador después de ellos. */
+  propio: { tesoreria: number; popularidad: number; camara?: Camara };
+}
+
 /** Lo que el motor cuenta a la pantalla. */
-export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor;
+export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
 export function horasHastaElMesSiguiente(partida: Pick<Partida, 'fecha' | 'hora'>): number {
@@ -157,6 +175,19 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           },
         ]
       : [];
+
+  /** Lo que ha pasado desde la última vez, para la pantalla. */
+  const noticias = (): NoticiasMotor[] => {
+    if (!partida?.noticias?.length) return [];
+    // (Cada uno, una vez: como ha quedado.)
+    const hechos = structuredClone([
+      ...new Map(partida.noticias.map((hecho) => [hecho.id, hecho])).values(),
+    ]);
+    delete partida.noticias;
+    const { tesoreria, popularidad, camara } = partida.paises[partida.jugador.paisId]!;
+    const propio = { tesoreria, popularidad, ...(camara ? { camara: { ...camara } } : {}) };
+    return [{ tipo: 'noticias', hechos, propio }];
+  };
 
   /** Avanza la partida unas horas y atiende los pasos de la simulación. */
   const avanzarTramo = (horas: number): void => {
@@ -242,6 +273,11 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         };
         return [];
       }
+      if (orden.tipo === 'votarImpuestos') {
+        if (!partida || !azar) return [];
+        votarImpuestos(partida, structuredClone(orden.cambios), azar);
+        return noticias();
+      }
       if (orden.tipo === 'negociar') {
         if (!partida) return [];
         const pais = partida.paises[partida.jugador.paisId];
@@ -249,6 +285,17 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           negociar(pais.mercado, pais.presupuesto, structuredClone(orden.accion), partida.fecha);
         }
         return [];
+      }
+      if (orden.tipo === 'responder') {
+        if (!partida || !azar) return [];
+        responder(partida, partida.jugador.paisId, orden.hecho, orden.respuesta, azar);
+        return noticias();
+      }
+      if (orden.tipo === 'ayudar') {
+        if (!partida) return [];
+        const { pais, hecho, dinero, efectivos } = orden;
+        ayudar(partida, partida.jugador.paisId, { pais, hecho, dinero, efectivos });
+        return noticias();
       }
       if (orden.tipo === 'programar') {
         if (!partida) return [];
@@ -291,6 +338,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (hastaMes <= tramo) tramo = hastaMes;
         avanzarTramo(tramo);
         quedan -= tramo;
+        mensajes.push(...noticias());
         if (tramo === hastaMes) {
           mensajes.push({ tipo: 'partida', partida: structuredClone(partida), motivo: 'mes' });
         }

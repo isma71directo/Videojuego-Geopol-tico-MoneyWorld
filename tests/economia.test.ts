@@ -30,6 +30,8 @@ import {
 import { completarMercado, sistemaMercado } from '../src/sim/deuda';
 import { paisCompleto } from './ayudas/pais-completo';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { completarCamaras } from '../src/sim/parlamento';
+import { completarServicios } from '../src/sim/servicios';
 
 const paises = JSON.parse(
   readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
@@ -322,11 +324,9 @@ describe('en la partida (tarea f15-t2)', () => {
     // (Y su presupuesto y el mercado de su deuda, como al cargarla en la pantalla: Fases 17 y 18.)
     completarPresupuesto(cargada, paises.paises);
     completarMercado(cargada, paises.paises);
-    // (El gobierno de cada país de la IA llega el primer mes: ajuste f20-a4.)
-    for (const estado of Object.values(partida.paises)) {
-      delete estado.gobierno;
-      delete estado.economia?.gestion;
-    }
+    completarServicios(cargada);
+    // (Y su Parlamento, Fase 24.)
+    completarCamaras(cargada, {});
     expect(cargada).toEqual(partida);
   });
 
