@@ -3,7 +3,15 @@ import type { ConjuntoGobiernos } from '../datos/gobiernos';
 import type { ConjuntoPaises } from '../datos/paises';
 import type { ConjuntoEconomiaRegiones } from '../datos/regiones-economia';
 import { t } from '../i18n';
-import { capaPorId, colorearCapa, colorearRegiones, type CapaDatos } from '../map/capas';
+import {
+  capaPorId,
+  colorearCapa,
+  colorearRegiones,
+  type CapaDatos,
+  type DatosVivos,
+} from '../map/capas';
+import { datoVivo, esCampoVivo } from '../sim/historial';
+import { compararCon, refrescarIndicadores, vistaIndicadores } from './indicadores-vista';
 import type { MapaMundo, Objetivo, RegionSenalada } from '../map/mapa';
 import { bancoDelPais } from '../sim/banco-central';
 import { durezaDe } from '../sim/economia';
@@ -59,7 +67,7 @@ import {
   refrescarBancoCentral,
   vistaBancoCentral,
 } from './banco-central-vista';
-import { contenidoVentanaEconomia, refrescarEconomiaEnVivo } from './economia-en-vivo';
+import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
 import {
   editorPresupuesto,
@@ -270,6 +278,7 @@ export function abrirPantallaMapa(
       lienzo.focus({ preventScroll: true });
     },
     () => reproducir('boton'),
+    partida !== null,
   );
   // Buscador (tarea f9-t2): lupa y tecla B, en una ventana en el centro (decisión del jugador).
   /** Punto y caja (en grados) de cada región, para ir hasta ella antes de cargar sus fronteras. */
@@ -543,6 +552,8 @@ export function abrirPantallaMapa(
           refrescarImpuestos();
           refrescarParlamento();
           refrescarBancoCentral();
+          refrescarIndicadores();
+          if (capa && esCampoVivo(capa.campo)) pintarCapa();
           refrescarResumenes();
           refrescarLateral();
           void guardarAutomatico(mensaje.partida);
@@ -584,6 +595,7 @@ export function abrirPantallaMapa(
           refrescarNoticias();
           refrescarParlamento();
           refrescarBancoCentral();
+          refrescarIndicadores();
           marcas?.refrescar();
           refrescarLateral();
         };
@@ -872,15 +884,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     motor?.enviar({ tipo: 'votarImpuestos', cambios });
   // Economía › Economía (tarea f15-t3): la del país del jugador, en vivo.
   if (partida) {
-    ponerContenidoPestana('economia', 'indicadores', () =>
-      contenidoVentanaEconomia(
-        () => ({
-          economia: partida.paises[partida.jugador.paisId]?.economia ?? null,
-          fecha: partida.fecha,
-        }),
-        nombreDe(partida.jugador.paisId),
-      ),
-    );
+    ponerContenidoPestana('economia', 'indicadores', () => vistaIndicadores({ partida }));
     // Economía › Banco central (tarea f26-t2).
     ponerContenidoPestana('economia', 'banco', () =>
       vistaBancoCentral({
@@ -1149,6 +1153,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     new URLSearchParams(location.search).get('capa') ?? leerAjuste('capaMapa'),
   );
   selector.marcar(capa?.id ?? POLITICA);
+  /** Los datos de la partida que ya no son los de 2010 (tarea f26-t3). */
+  const vivos: DatosVivos = (campo, pais) =>
+    partida?.paises[pais.id]?.economia && esCampoVivo(campo)
+      ? datoVivo(partida, pais.id, campo, pais.datos.crecimientoPib ?? 0)
+      : undefined;
   const pintarCapa = (): void => {
     if (!capa || !conjunto) {
       mapa.capa = null;
@@ -1160,12 +1169,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     }
     // Las capas por región necesitan los datos de las regiones; al llegar, se vuelve a pintar.
     if (capa.porRegion) cargarDatosRegiones();
-    const coloreado = colorearCapa(capa, conjunto.paises);
+    const coloreado = colorearCapa(capa, conjunto.paises, vivos);
     if (datosRegiones) coloreado.region = colorearRegiones(capa, datosRegiones.regiones);
     mapa.capa = coloreado;
     reemplazar(
       leyenda,
-      ...contenidoLeyenda(capa, mapa.hayPaisesSinDatos(coloreado), coloreado.sinDatos),
+      ...contenidoLeyenda(
+        capa,
+        mapa.hayPaisesSinDatos(coloreado),
+        coloreado.sinDatos,
+        partida && esCampoVivo(capa.campo) ? partida.fecha : undefined,
+      ),
     );
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.
@@ -1242,8 +1256,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         ...(objetivo.tipo === 'ciudad'
           ? contenidoRecuadroCiudad(objetivo.ciudad, conjunto)
           : objetivo.tipo === 'region'
-            ? contenidoRecuadroRegion(objetivo.region, conjunto, datosDe(objetivo.region), capa)
-            : contenidoRecuadro(pais!, conjunto!, capa)),
+            ? contenidoRecuadroRegion(
+                objetivo.region,
+                conjunto,
+                datosDe(objetivo.region),
+                capa,
+                vivos,
+              )
+            : contenidoRecuadro(pais!, conjunto!, capa, vivos)),
       );
       recuadroDe = clave;
     }
@@ -1310,6 +1330,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
+                    ...(pais!.id !== partida.jugador.paisId
+                      ? {
+                          comparar: {
+                            con: conjunto!.paises[partida.jugador.paisId]!.nombre,
+                            alPulsar: () => {
+                              compararCon(pais!.id);
+                              abrirElemento('economia', 'indicadores');
+                            },
+                          },
+                        }
+                      : {}),
                   }
                 : {}),
             })),

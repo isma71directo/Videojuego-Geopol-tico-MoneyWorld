@@ -138,11 +138,15 @@ export interface OpcionesLineas {
    * cambios pequeños (p. ej. el PIB mes a mes, tarea f15-t3).
    */
   desdeCero?: boolean;
+  /** Con el eje ajustado, lo menos que se ve por encima y por debajo de los valores. */
+  aireMinimo?: number;
   /**
    * Líneas horizontales de referencia, discontinuas y con su nombre (p. ej. la prima a la que
    * se cierran los mercados, tarea f18-t4). El eje vertical llega siempre hasta ellas.
    */
   referencias?: readonly { valor: number; etiqueta: string }[];
+  /** El nombre de cada serie junto a su último punto (por defecto, sí; sin él hay más dibujo). */
+  etiquetas?: boolean;
 }
 
 export function graficoLineas(opciones: OpcionesLineas): HTMLElement {
@@ -160,12 +164,15 @@ export function graficoLineas(opciones: OpcionesLineas): HTMLElement {
   const [minimoY, maximoY] = [Math.min(...ys), Math.max(...ys)];
   // Ajustado a los valores, con un poco de aire (y algo de alto si todos son iguales).
   const aire = Math.max((maximoY - minimoY) * 0.15, Math.abs(maximoY) * 0.01, 1e-9);
+  const conAire = Math.max(aire, opciones.aireMinimo ?? 0);
+  // En un gráfico bajo caben menos marcas.
+  const cuantasY = alto < 150 ? 3 : 5;
   const marcasY =
     opciones.desdeCero === false
-      ? marcasBonitas(minimoY - aire, maximoY + aire, 5)
-      : marcasBonitas(Math.min(0, ...ys), maximoY, 5);
+      ? marcasBonitas(minimoY - conAire, maximoY + conAire, cuantasY)
+      : marcasBonitas(Math.min(0, ...ys), maximoY, cuantasY);
   const etiquetaEje = formatoEje(marcasY);
-  const directas = series.length <= 4;
+  const directas = series.length <= 4 && opciones.etiquetas !== false;
   const margen = { izq: 46, der: directas ? 92 : 14, arr: 10, aba: 26 };
   const x = escalaLineal([xs[0]!, xs.at(-1)!], [margen.izq, ancho - margen.der]);
   const y = escalaLineal([marcasY[0]!, marcasY.at(-1)!], [alto - margen.aba, margen.arr]);

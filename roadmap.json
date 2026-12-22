@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.26.1",
-  "actualizado": "2026-12-22T07:53:37Z",
+  "actualizado": "2026-12-22T08:02:20Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "Fase 26 en marcha: motor de los bancos centrales (tipos, credibilidad, uniones monetarias e IA) y pestaña Economía › Banco central con las decisiones del jugador: influir en el BCE, presionar, nombrar y reformar, o fijar tipos, objetivo y crear dinero.",
-    "siguientePaso": "Tarea f26-t3: pestaña Economía › Indicadores con el historial mensual (PIB, paro, inflación, tipos, deuda y saldo), comparación con otro país y capas del mapa de crecimiento, inflación y tipos.",
+    "siguientePaso": "Tarea f26-t4: indicador animado de los tipos, gráficos que avanzan mes a mes, sonidos de subidas y bajadas y su galería; después, cerrar la v0.27.0.",
     "pendienteDelJugador": ["Probar la v0.26.1"]
   },
   "etapas": [
@@ -1519,20 +1519,20 @@
           "titulo": "Decisiones del jugador en Economía › Banco central: influir en el BCE; presionar, nombrar al gobernador y reformar el banco; o fijar tipos y objetivo de inflación y crear dinero",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/393d47f9c42f39328af5d49321cda90aced81778"
         },
         {
           "id": "f26-t3",
           "titulo": "Pantalla «Economía» con el historial mensual, gráficos comparados con otro país y capas del mapa con crecimiento, inflación y tipos en tiempo real",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f26-t4",
           "titulo": "Audiovisual: visualización de los tipos de interés, gráficos históricos animados y sonidos del banco central",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]

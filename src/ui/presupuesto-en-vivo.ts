@@ -14,6 +14,7 @@ import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, porcentaje, puntos } from '../compartido/formato';
 import { t } from '../i18n';
 import { UMBRAL_CIERRE, type MercadoDeuda, type Rating } from '../sim/deuda';
+import { pibNominalPorMes } from '../sim/historial';
 import { pibNominal, type EconomiaPais } from '../sim/economia';
 import {
   gastoMinisterio,
@@ -125,25 +126,6 @@ function fila(
 /** «36,4 % del PIB» (en las ayudas: para comparar con otros países). */
 const delPib = (valor: number, pib: number): string =>
   t('juego.presupuesto.delPib', { valor: porcentaje(pib > 0 ? (valor / pib) * 100 : 0) });
-
-/**
- * El PIB nominal de cada uno de los últimos `meses` meses (dólares al año): el real de cada mes por
- * el nivel de precios de entonces, que se reconstruye hacia atrás con la inflación de cada mes.
- */
-export function pibNominalPorMes(
-  economia: Pick<EconomiaPais, 'serie' | 'serieInflacion' | 'nivelPrecios'>,
-  meses: number,
-): number[] {
-  const { serie, serieInflacion } = economia;
-  const resultado: number[] = new Array<number>(meses).fill(0);
-  let precios = economia.nivelPrecios;
-  for (let k = 0; k < meses; k++) {
-    const i = Math.max(0, serie.length - 1 - k);
-    resultado[meses - 1 - k] = (serie[i] ?? 0) * precios;
-    precios /= Math.pow(1 + (serieInflacion[i] ?? 0), 1 / 12);
-  }
-  return resultado;
-}
 
 /** Cómo se dibuja un bloque: entero (en la ventana) o resumido (en la ficha). */
 export interface OpcionesPresupuesto {

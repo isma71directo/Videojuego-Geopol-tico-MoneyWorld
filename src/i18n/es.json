@@ -359,19 +359,23 @@
         },
         "crecimiento": {
           "nombre": "Crecimiento",
-          "unidad": "Crecimiento del PIB real en 2010"
+          "unidad": "Crecimiento del PIB real en 2010",
+          "unidadViva": "PIB real en los últimos 12 meses"
         },
         "paro": {
           "nombre": "Paro",
-          "unidad": "Porcentaje de la población activa"
+          "unidad": "Porcentaje de la población activa",
+          "unidadViva": "Porcentaje de la población activa"
         },
         "deuda": {
           "nombre": "Deuda pública",
-          "unidad": "Porcentaje del PIB"
+          "unidad": "Porcentaje del PIB",
+          "unidadViva": "Porcentaje del PIB"
         },
         "inflacion": {
           "nombre": "Inflación",
-          "unidad": "Subida de los precios en 2010"
+          "unidad": "Subida de los precios en 2010",
+          "unidadViva": "Subida anual de los precios"
         },
         "petroleo": {
           "nombre": "Reservas de petróleo",
@@ -401,7 +405,13 @@
           "menu": "Capas del mapa"
         },
         "porRegiones": "De cerca se muestra también por regiones.",
-        "regionesDensidad": "La superficie de las regiones se mide en el mapa."
+        "regionesDensidad": "La superficie de las regiones se mide en el mapa.",
+        "tipos": {
+          "nombre": "Tipos de interés",
+          "unidad": "Tipo del banco central",
+          "unidadViva": "Tipo que fija el banco central de cada país"
+        },
+        "alDia": "A {fecha}"
       },
       "menu": {
         "etiqueta": "Acciones del mapa",
@@ -1303,8 +1313,7 @@
       "milesDeMillones": "{valor} mil M$",
       "nota": "PIB real en dólares de 2010.",
       "graficoPreciosTitulo": "Paro e inflación desde enero de 2010 (%)",
-      "sinDatos": "La economía de este país no está disponible.",
-      "ventanaNota": "La pantalla completa de Economía y el banco central llegarán en la Fase 26."
+      "sinDatos": "La economía de este país no está disponible."
     },
     "decisiones": {
       "crisisDeuda": {
@@ -2800,6 +2809,52 @@
         },
         "tipo": "Tipo de interés: {tipo}"
       }
+    },
+    "indicadores": {
+      "titulo": "Indicadores económicos",
+      "comparar": "Comparar con",
+      "compararCon": "Comparar con {pais}",
+      "periodo": "Periodo",
+      "periodos": {
+        "uno": "1 año",
+        "cinco": "5 años",
+        "todo": "Desde 2010"
+      },
+      "nombres": {
+        "pib": "PIB",
+        "paro": "Paro",
+        "inflacion": "Inflación",
+        "tipos": "Tipos de interés",
+        "deuda": "Deuda pública",
+        "saldo": "Saldo público"
+      },
+      "unidades": {
+        "propia": {
+          "pib": "Miles de millones $ (de 2010)",
+          "paro": "% de la población activa",
+          "inflacion": "Subida anual de los precios (%)",
+          "tipos": "Tipo del banco central (%)",
+          "deuda": "Miles de millones $",
+          "saldo": "Miles de millones $ al año"
+        },
+        "comparable": {
+          "pib": "Enero de 2010 = 100",
+          "paro": "% de la población activa",
+          "inflacion": "Subida anual de los precios (%)",
+          "tipos": "Tipo del banco central (%)",
+          "deuda": "% de los ingresos del Estado",
+          "saldo": "% de los ingresos del Estado"
+        }
+      },
+      "puntos": "{n} puntos",
+      "igual": "Sin cambios",
+      "enUnAnio": "Variación en los últimos 12 meses (o desde enero de 2010, si aún no ha transcurrido un año)",
+      "ampliar": "Ampliar el gráfico",
+      "reducir": "Reducir el gráfico",
+      "empieza": "Los gráficos añaden un dato cada mes de la partida.",
+      "detalle": "Otros datos",
+      "sectoresDe": "Producción por sectores · {pais}",
+      "sinComparar": "Comparar con…"
     }
   },
   "hojaDeRuta": {
@@ -3028,7 +3083,9 @@
       "velocidadMuyRapida": "Velocidad muy rápida",
       "banco": "Banco central",
       "tipoSube": "Suben los tipos",
-      "tipoBaja": "Bajan los tipos"
+      "tipoBaja": "Bajan los tipos",
+      "ampliar": "Ampliar",
+      "reducir": "Reducir"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

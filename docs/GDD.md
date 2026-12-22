@@ -277,6 +277,12 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - *Banco del Gobierno:* cada punto que suben los tipos resta 1,6 de popularidad; bajarlos suma 0,6. Cambiar el objetivo resta credibilidad y solo se puede hacer una vez al año.
 - **Comprobado (tres mundos, de 2010 a 2020):** la inflación mediana pasa del 3 al 4,5 % y nueve de cada diez países no llegan al 10 %; India baja del 12 al 8 % en diez años, Pakistán sube del 13 al 19 % y Venezuela acaba entre el 20 y el 40 %, según lo que decidan sus gobiernos.
 
+**La pantalla de Economía (Fase 26, Economía › Indicadores):**
+- Seis gráficos con un valor por mes desde enero de 2010: PIB, paro, inflación, tipos de interés, deuda y saldo. Cada uno lleva su cifra de ahora y lo que ha cambiado en 12 meses, se ve a 1 año, a 5 años o desde 2010 y se amplía con un clic.
+- **Comparación con otro país**, desde la propia pantalla o desde la ficha de ese país («Comparar con…»). Para que no cuente el tamaño, el PIB se compara con enero de 2010 = 100, y la deuda y el saldo, en % de los ingresos del Estado (nunca en % del PIB).
+- Debajo, el resto de los datos (crecimiento potencial, confianza, consumo, inversión y ahorro) y la producción por sectores, también lado a lado.
+- **Capas del mapa al día:** crecimiento, paro, inflación, deuda y la nueva de tipos de interés enseñan los datos de la partida y no los de 2010; la leyenda dice de qué día son.
+
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
 ### 6.2 Presupuesto y deuda

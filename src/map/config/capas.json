@@ -71,6 +71,14 @@
       }
     },
     {
+      "id": "tipos",
+      "campo": "tipoInteres",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [1, 3, 5, 8, 12, 20],
+      "rampa": { "tipo": "secuencial", "desde": [0.45, 0.1, 310], "hasta": [0.92, 0.15, 455] }
+    },
+    {
       "id": "petroleo",
       "grupo": "recursos",
       "campo": "reservasPetroleo",

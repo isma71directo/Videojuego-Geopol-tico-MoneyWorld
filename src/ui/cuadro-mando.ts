@@ -13,7 +13,7 @@ import { describirCambio } from './cambios-presupuesto';
 import { minigrafico } from './componentes/graficos';
 import { el } from './dom';
 import { crecimientoVisible } from './economia-en-vivo';
-import { pibNominalPorMes } from './presupuesto-en-vivo';
+import { pibNominalPorMes } from '../sim/historial';
 import { nombreElemento, tituloPestana } from './secciones';
 
 export const INDICADORES = [

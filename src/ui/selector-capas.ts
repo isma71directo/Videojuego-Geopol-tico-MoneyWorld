@@ -22,6 +22,7 @@ const ICONO_CAPA: Record<string, NombreIcono> = {
   paro: 'paro',
   deuda: 'deuda',
   inflacion: 'inflacion',
+  tipos: 'banco',
   petroleo: 'petroleo',
   gas: 'gas',
   carbon: 'carbon',
@@ -34,15 +35,19 @@ export interface OpcionCapa {
   separadorAntes: boolean;
 }
 
-/** Opciones del desplegable, en orden: la capa política y después las de datos. */
-export function opcionesCapas(): OpcionCapa[] {
+/**
+ * Opciones del desplegable, en orden: la capa política y después las de datos (los tipos de interés,
+ * solo en una partida).
+ */
+export function opcionesCapas(enPartida = true): OpcionCapa[] {
+  const capas = CAPAS.filter((capa) => enPartida || !capa.soloPartida);
   return [
     { id: POLITICA, icono: 'politica', separadorAntes: false },
-    ...CAPAS.map((capa, i) => ({
+    ...capas.map((capa, i) => ({
       id: capa.id,
       icono: ICONO_CAPA[capa.id] ?? 'capas',
       // Raya antes de la primera capa de datos y antes de la primera de recursos.
-      separadorAntes: i === 0 || (capa.grupo === 'recursos' && CAPAS[i - 1]?.grupo !== 'recursos'),
+      separadorAntes: i === 0 || (capa.grupo === 'recursos' && capas[i - 1]?.grupo !== 'recursos'),
     })),
   ];
 }
@@ -68,8 +73,9 @@ export function crearSelectorCapas(
   inicial: string,
   alElegir: (id: string) => void,
   alAbrir: () => void = () => undefined,
+  enPartida = true,
 ): SelectorCapas {
-  const opciones = opcionesCapas();
+  const opciones = opcionesCapas(enPartida);
   const nombre = el('span', { class: 'capas__nombre' });
   const boton = el(
     'button',

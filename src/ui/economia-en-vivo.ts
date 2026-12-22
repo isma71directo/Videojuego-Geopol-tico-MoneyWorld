@@ -1,6 +1,6 @@
 /**
- * La economía en vivo (tarea f15-t3, decisión del jugador: en la pestaña Economía de la ficha de
- * cada país y, para el del jugador, en la ventana Economía › Economía). El PIB real y su
+ * La economía en vivo (tarea f15-t3), en la pestaña Economía de la ficha de cada país (la del
+ * jugador tiene además su pantalla: src/ui/indicadores-vista.ts). El PIB real y su
  * crecimiento, el PIB nominal, el paro y la inflación (tarea f16-t3), la confianza de
  * consumidores y empresas, el consumo, la inversión y el ahorro, la producción de los siete
  * sectores y los gráficos del PIB y del paro y la inflación desde el 1 de enero de 2010.
@@ -323,15 +323,4 @@ export function bloqueEconomia(
   bloque.actualizar();
   bloques.add(bloque);
   return bloque;
-}
-
-/** Contenido de la ventana Economía › Economía: la del país del jugador. */
-export function contenidoVentanaEconomia(fuente: FuenteEconomia, nombrePais: string): HTMLElement {
-  return el(
-    'div',
-    { class: 'economia-ventana' },
-    el('h3', { class: 'economia-ventana__titulo' }, nombrePais),
-    bloqueEconomia(fuente).elemento,
-    el('p', { class: 'panel-pais__pie' }, t('juego.economia.ventanaNota')),
-  );
 }

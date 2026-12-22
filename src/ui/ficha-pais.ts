@@ -16,7 +16,7 @@ import {
 } from '../datos/gobiernos';
 import type { ConjuntoPaises, PaisDatos } from '../datos/paises';
 import { t } from '../i18n';
-import type { CapaDatos } from '../map/capas';
+import { valorPais, type CapaDatos, type DatosVivos } from '../map/capas';
 import { el, type Hijo } from './dom';
 import { icono } from '../av/iconos';
 import { rasgosDe, svgRetrato, tono } from '../av/retratos';
@@ -72,8 +72,10 @@ export function contenidoRecuadro(
   pais: PaisDatos,
   conjunto: ConjuntoPaises,
   capa: CapaDatos | null = null,
+  vivos?: DatosVivos,
 ): Hijo[] {
-  const datoCapa = capa ? valorCampo(pais, capa.campo, (v) => textoValorCapa(capa, v)) : null;
+  const valorCapa = capa ? valorPais(capa, pais, vivos) : null;
+  const datoCapa = capa && valorCapa !== null ? textoValorCapa(capa, valorCapa) : null;
   const lineaCapa = capa
     ? el(
         'span',
@@ -175,6 +177,8 @@ export interface OpcionesFicha {
   economiaEnVivo?: FuenteEconomia;
   /** Y su presupuesto (tarea f17-t4), debajo de la economía. */
   presupuestoEnVivo?: FuentePresupuesto;
+  /** Para compararlo con el propio (cómo se llama y qué hacer): tarea f26-t3. */
+  comparar?: { con: string; alPulsar: () => void };
   /** Y lo que le pasa y decide (tarea f23-t4), en su pestaña. */
   historial?: () => HTMLElement;
 }
@@ -372,6 +376,18 @@ function pestanaSociedad(pais: PaisDatos, conjunto: ConjuntoPaises): Hijo[] {
   ];
 }
 
+/** Lleva a Economía › Indicadores, con este país al lado del propio (tarea f26-t3). */
+function botonComparar({ con, alPulsar }: NonNullable<OpcionesFicha['comparar']>): HTMLElement {
+  const boton = el(
+    'button',
+    { type: 'button', class: 'boton boton--pequeno panel-pais__comparar' },
+    icono('potencial'),
+    t('juego.indicadores.compararCon', { pais: con }),
+  );
+  boton.addEventListener('click', alPulsar);
+  return boton;
+}
+
 /** Contenido del panel lateral del país seleccionado (tarea f8-t2): cabecera y pestañas. */
 export function contenidoPanel(
   pais: PaisDatos,
@@ -400,6 +416,7 @@ export function contenidoPanel(
           ...(opciones.economiaEnVivo
             ? [
                 // En la ficha, estrecha, el gráfico se dibuja más estrecho para que se lea.
+                opciones.comparar ? botonComparar(opciones.comparar) : null,
                 bloqueEconomia(opciones.economiaEnVivo, { anchoGrafico: 340 }).elemento,
                 ...(opciones.presupuestoEnVivo
                   ? [bloquePresupuesto(opciones.presupuestoEnVivo, { anchoGrafico: 340 }).elemento]

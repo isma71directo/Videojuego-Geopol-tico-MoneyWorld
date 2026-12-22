@@ -17,7 +17,7 @@ import {
   type TipoRecurso,
 } from '../datos/regiones-economia';
 import { t } from '../i18n';
-import { valorPais, valorRegion, type CapaDatos } from '../map/capas';
+import { valorPais, valorRegion, type CapaDatos, type DatosVivos } from '../map/capas';
 import type { RegionSenalada } from '../map/mapa';
 import { el, type Hijo } from './dom';
 import { barraDePartes } from './componentes/graficos';
@@ -60,6 +60,7 @@ export function lineaCapaRegion(
   paises: ConjuntoPaises | null,
   datos: DatosRegion | null,
   capa: CapaDatos,
+  vivos?: DatosVivos,
 ): string {
   if (capa.porRegion) {
     const valor = valorRegion(capa, datos, region.superficie);
@@ -67,7 +68,7 @@ export function lineaCapaRegion(
     return `${nombreCapa(capa)}: ${texto}`;
   }
   const pais = paises?.paises[region.pais];
-  const valor = pais ? valorPais(capa, pais) : null;
+  const valor = pais ? valorPais(capa, pais, vivos) : null;
   const texto = valor === null ? t('juego.mapa.region.sinDato') : textoValorCapa(capa, valor);
   return `${nombreCapa(capa)} (${nombrePais(region, paises)}): ${texto}`;
 }
@@ -78,6 +79,7 @@ export function contenidoRecuadroRegion(
   paises: ConjuntoPaises | null,
   datos: DatosRegion | null,
   capa: CapaDatos | null = null,
+  vivos?: DatosVivos,
 ): Hijo[] {
   // Con una capa por región, su dato va arriba y no se repite debajo.
   const enCapa = capa?.porRegion ? capa.campo : null;
@@ -98,7 +100,7 @@ export function contenidoRecuadroRegion(
       ? el(
           'span',
           { class: 'ficha__dato ficha__dato--capa' },
-          lineaCapaRegion(region, paises, datos, capa),
+          lineaCapaRegion(region, paises, datos, capa, vivos),
         )
       : null,
     datos?.poblacion && enCapa !== 'poblacion'

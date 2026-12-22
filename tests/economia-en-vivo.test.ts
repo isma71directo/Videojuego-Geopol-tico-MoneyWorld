@@ -14,7 +14,6 @@ import {
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
 import {
   bloqueEconomia,
-  contenidoVentanaEconomia,
   crecimientoVisible,
   refrescarEconomiaEnVivo,
   textoMes,
@@ -140,17 +139,6 @@ describe('la economía en vivo (tarea f15-t3)', () => {
     const sinPartida = contenidoPanel(espana, paises, () => undefined, { pestana: 'economia' });
     document.body.append(...(sinPartida as Node[]));
     expect(document.querySelector('.economia')).toBeNull();
-  });
-
-  it('la ventana Economía › Economía es la del país del jugador, con la nota de las próximas fases', () => {
-    const ventana = contenidoVentanaEconomia(
-      () => ({ economia: economiaDe('FRA'), fecha: '2010-01-01' }),
-      'Francia',
-    );
-    expect(ventana.textContent).toContain('Francia');
-    expect(ventana.textContent).toContain('Fase 26');
-    const vacia = contenidoVentanaEconomia(() => ({ economia: null, fecha: '2010-01-01' }), 'X');
-    expect(vacia.textContent).toContain('La economía de este país no está disponible');
   });
 });
 

@@ -4,6 +4,7 @@
  * (rayado) y «sin datos». También da el texto del dato de la capa para la ficha del país.
  */
 import { dolaresPorPersona, enteros, personas, porcentaje } from '../compartido/formato';
+import { formatearFechaLarga } from '../compartido/fechas';
 import { entradasLeyenda, type CapaDatos, type EntradaLeyenda } from '../map/capas';
 import { t } from '../i18n';
 import { el, type Hijo } from './dom';
@@ -74,6 +75,8 @@ export function contenidoLeyenda(
   capa: CapaDatos,
   haySinDatos: boolean,
   colorSinDatos: string,
+  /** La fecha de la partida, si sus datos son los de ahora (tarea f26-t3). */
+  fecha?: string,
 ): Hijo[] {
   const lineas = entradasLeyenda(capa).map((entrada) =>
     el('li', { class: 'leyenda__linea' }, muestra('', entrada.color), textoEntrada(capa, entrada)),
@@ -90,10 +93,20 @@ export function contenidoLeyenda(
   ].filter((linea) => linea !== null);
   return [
     el('h2', { class: 'leyenda__titulo', id: 'leyenda-titulo' }, nombreCapa(capa)),
-    el('p', { class: 'leyenda__unidad' }, t(`juego.mapa.capas.${capa.id}.unidad`)),
+    el(
+      'p',
+      { class: 'leyenda__unidad' },
+      t(`juego.mapa.capas.${capa.id}.${fecha ? 'unidadViva' : 'unidad'}`),
+    ),
     el('ul', { class: 'leyenda__lista' }, ...lineas),
     extras.length > 0 ? el('ul', { class: 'leyenda__lista leyenda__extras' }, ...extras) : null,
-    el('p', { class: 'leyenda__pie' }, t('juego.mapa.capas.datos2010')),
+    el(
+      'p',
+      { class: 'leyenda__pie' },
+      fecha
+        ? t('juego.mapa.capas.alDia', { fecha: formatearFechaLarga(fecha) })
+        : t('juego.mapa.capas.datos2010'),
+    ),
     capa.porRegion
       ? el(
           'p',

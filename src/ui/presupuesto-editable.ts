@@ -37,7 +37,8 @@ import { animar } from './componentes/animacion';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
-import { ICONO_MINISTERIO, pibNominalPorMes } from './presupuesto-en-vivo';
+import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
+import { pibNominalPorMes } from '../sim/historial';
 import { textoRating } from './rating';
 import './estilos/presupuesto.css';
 
