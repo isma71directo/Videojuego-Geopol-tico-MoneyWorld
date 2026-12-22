@@ -1,13 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.29.1",
-  "actualizado": "2026-12-22T14:59:20Z",
-  "faseActiva": "fase-29",
+  "versionActual": "0.30.0",
+  "actualizado": "2026-12-22T15:02:31Z",
+  "faseActiva": "fase-30",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Empezada la Fase 29 (Consejo de Ministros), dividida en 5 tareas.",
-    "siguientePaso": "Cerrar la Fase 29: versión 0.30.0, registro de cambios y PR.",
-    "pendienteDelJugador": []
+    "resumen": "Fase 29 terminada (v0.30.0): ministros con propuestas y desacuerdos, nombrar y cesar entre ocho candidatos, formas de aprobar según el sistema de cada país y acciones de Presidencia.",
+    "siguientePaso": "Fusionar el PR de la v0.30.0 y empezar la Fase 30: asesores, noticias e informe del mes.",
+    "pendienteDelJugador": [
+      "Fusionar el PR de la v0.30.0",
+      "Probar el Consejo de Ministros con España y con Estados Unidos"
+    ]
   },
   "etapas": [
     {
@@ -1657,7 +1660,7 @@
       "dependeDe": ["fase-28"],
       "hechoCuando": "Todo lo construido hasta ahora se maneja desde los ministerios",
       "pruebaJugador": "Abrir el Consejo de Ministros, cesar a un ministro, elegir a otro y aceptar o rechazar una propuesta; comparar lo que se puede hacer con España y con Estados Unidos",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f29-t1",
@@ -1685,7 +1688,7 @@
           "titulo": "Audiovisual: pantalla del Consejo de Ministros (orden del día con las propuestas, los ministerios con su ministro, su presupuesto y sus alertas, y Presidencia), retratos genéricos de los ministros y sonidos",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/b08ada15e59f3f34fafc684b0417850ff6e09ed2"
         }
       ]
     },
@@ -5229,6 +5232,18 @@
         "Acuerdos de crédito: préstamos baratos durante dos años para un sector, con intereses y avales que paga el Estado",
         "Socio de los bancos: comprar hasta el 49 % de un banco, cobrar sus beneficios y, con un 30 %, decidir si presta más o guarda capital",
         "Centro financiero: ofrecer ventajas a los bancos de otros países, que traen empleo y se van deprisa si se pierde la confianza; los países compiten entre sí"
+      ]
+    },
+    {
+      "version": "0.30.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Consejo de Ministros: los 20 ministerios tienen un ministro con nombre, retrato, competencia, lealtad e imagen, que influye en lo que rinde el dinero de su ministerio",
+        "Nombrar y cesar: ocho candidatos por ministerio y, antes de aprobar el cambio, lo que pasaría con la popularidad, la lealtad de los demás, los votos y el rendimiento",
+        "Orden del día: los ministros traen propuestas que se aprueban o se rechazan, con su coste y cómo pueden salir; también discuten entre ellos y se les puede pedir una propuesta",
+        "Lo que puede hacer cada Gobierno depende de su sistema y sus leyes: acuerdos, decretos leyes, vía de urgencia, órdenes ejecutivas, decretos o proyectos de ley",
+        "Presidencia: ministerios prioritarios, campañas del Gobierno, unión de ministerios y remodelaciones",
+        "La IA usa las mismas reglas: sus ministros aciertan, se equivocan, dimiten y protagonizan escándalos"
       ]
     }
   ]

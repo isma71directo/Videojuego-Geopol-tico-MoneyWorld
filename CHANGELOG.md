@@ -7,6 +7,36 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.30.0 - 2026-12-22
+
+Fase 29: Consejo de Ministros.
+
+### Añadido
+
+- **Ministros** (Gobierno › Consejo de Ministros › Ministros): cada ministerio tiene uno, con nombre,
+  retrato, perfil, ideología, competencia, lealtad e imagen. Con uno competente, el dinero de su
+  ministerio rinde más y sus leyes salen mejor; con poca lealtad, filtra información o dimite.
+- **Nombrar y cesar:** ocho candidatos por ministerio, que se renuevan cada trimestre. Se pueden preparar
+  varios cambios y ver antes lo que pasaría con la popularidad, la lealtad de los demás, los votos y el
+  rendimiento. Los recién llegados rinden menos durante seis meses. Con cuatro cambios o más es una
+  remodelación del Gobierno.
+- **Orden del día:** los ministros traen propuestas (62 medidas, 40 nuevas), con su coste, la popularidad
+  que dan o quitan y la probabilidad de que salgan bien, a medias o mal. Se aprueban o se rechazan, se
+  puede pedir una a un ministerio y hay desacuerdos entre ministros que resolver.
+- **Cada sistema, sus reglas:** acuerdos del Consejo, decretos leyes que el Parlamento confirma después
+  (en 30 días en España, en 60 en Italia), vía de urgencia (Reino Unido, Alemania), órdenes ejecutivas que los tribunales pueden
+  suspender (Estados Unidos), decretos (China) y proyectos de ley. El Senado de Estados Unidos confirma a
+  los ministros; en Suiza no se les puede cesar.
+- **Presidencia › Acciones:** uno o dos ministerios prioritarios, campañas para explicar lo que hace un
+  ministerio o una ley que se va a votar, y unir o separar ministerios.
+- **Resumen de cada ministerio:** su ministro y sus propuestas.
+- La IA nombra, cesa, propone y se equivoca con las mismas reglas.
+- Retratos de los ministros y sonidos de propuesta, desacuerdo, nombramiento, campaña y escándalo.
+
+### Corregido
+
+- Los retratos genéricos de Asia oriental ya no salen con el pelo rubio o pelirrojo.
+
 ## 0.29.1 - 2026-12-22
 
 Ajustes de la Fase 28: los bancos también sirven para ganar.
