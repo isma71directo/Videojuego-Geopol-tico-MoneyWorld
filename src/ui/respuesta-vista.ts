@@ -8,7 +8,7 @@ import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
-import { claseDe, type Acontecimiento, type PaisConDatos } from '../sim/acontecimientos';
+import type { Acontecimiento, PaisConDatos } from '../sim/acontecimientos';
 import { pibNominal } from '../sim/economia';
 import type { OrdenMotor } from '../sim/motor';
 import type { Partida } from '../sim/partida';
@@ -22,6 +22,7 @@ import {
   preverAyuda,
   preverOpcion,
   preverRespuesta,
+  seElige,
   type AyudaExterior,
 } from '../sim/respuestas';
 import { crearDeslizador } from './componentes/deslizador';
@@ -62,7 +63,7 @@ export function prepararRespuestas(nueva: FuenteRespuestas | null): void {
 export function accionPosible(hecho: Acontecimiento): 'responder' | 'ayudar' | null {
   if (!fuente || !estaAbierta(hecho)) return null;
   if (hecho.pais === fuente.partida.jugador.paisId) return 'responder';
-  return claseDe(hecho.tipo) === 'protesta' ? null : 'ayudar';
+  return seElige(hecho) ? null : 'ayudar';
 }
 
 /** Un tanto por ciento sin decimales. */
@@ -217,8 +218,8 @@ function emergenciaPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
   ];
 }
 
-/** Lo que se puede hacer con una protesta propia, con lo que trae cada cosa. */
-function protestaPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
+/** Entre qué se elige ante una protesta o una amenaza propias, con lo que trae cada cosa. */
+function eleccionPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
   return [
     apartado(
       t('juego.respuesta.protesta.titulo'),
@@ -235,9 +236,11 @@ function protestaPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
               'span',
               {},
               [
-                previsto.coste > 0
-                  ? t('juego.respuesta.protesta.cuesta', { dinero: dolares(previsto.coste) })
-                  : t('juego.respuesta.protesta.gratis'),
+                previsto.coste === 0
+                  ? t('juego.respuesta.protesta.gratis')
+                  : t(`juego.respuesta.protesta.${previsto.coste > 0 ? 'cuesta' : 'cobra'}`, {
+                      dinero: dolares(Math.abs(previsto.coste)),
+                    }),
                 t('juego.respuesta.protesta.popularidad', {
                   puntos: conSigno(previsto.popularidad),
                 }),
@@ -249,10 +252,13 @@ function protestaPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
                 ),
                 ...(previsto.deriva && previsto.riesgo > 0
                   ? [
-                      t('juego.respuesta.protesta.riesgo', {
-                        parte: redondo(previsto.riesgo * 100),
-                        tipo: t(`juego.hechos.tipos.${previsto.deriva}.nombre`).toLowerCase(),
-                      }),
+                      t(
+                        `juego.respuesta.protesta.${previsto.deriva === hecho.tipo ? 'repite' : 'riesgo'}`,
+                        {
+                          parte: redondo(previsto.riesgo * 100),
+                          tipo: t(`juego.hechos.tipos.${previsto.deriva}.nombre`).toLowerCase(),
+                        },
+                      ),
                     ]
                   : []),
               ].join(' · '),
@@ -366,7 +372,7 @@ function emergenciaAjena(hecho: Acontecimiento): Hijo[] {
 /** Cómo ha acabado: lo que se ha salvado, lo que ha costado y quién ha ayudado. */
 function balance(hecho: Acontecimiento): Hijo[] {
   const emergencia = hecho.emergencia!;
-  if (claseDe(hecho.tipo) === 'protesta') {
+  if (seElige(hecho)) {
     return emergencia.opcion
       ? [
           nota(
@@ -427,7 +433,7 @@ function verEnElMapa(hecho: Acontecimiento): HTMLElement | null {
 export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   const estado = fuente!.partida.paises[hecho.pais] as PaisConDatos;
   const accion = accionPosible(hecho);
-  const protesta = claseDe(hecho.tipo) === 'protesta';
+  const protesta = seElige(hecho);
   return el(
     'div',
     { class: 'respuesta', 'data-hecho': hecho.id },
@@ -436,7 +442,7 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
     accion ? plazo(hecho) : null,
     ...(accion === 'responder'
       ? protesta
-        ? protestaPropia(hecho, estado)
+        ? eleccionPropia(hecho, estado)
         : emergenciaPropia(hecho, estado)
       : accion === 'ayudar'
         ? emergenciaAjena(hecho)

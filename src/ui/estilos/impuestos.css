@@ -229,3 +229,35 @@
 .impuestos__cambio[data-signo='menos'] {
   color: var(--peligro);
 }
+
+/* Lo que traerán los cambios: precios, desigualdad y empresas (tarea f25-t1). */
+.impuestos__traera:empty {
+  display: none;
+}
+
+.impuestos__pie .impuestos__traera {
+  flex: 1 1 100%;
+}
+
+.impuestos__consecuencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.impuestos__consecuencias li {
+  padding: 2px 8px;
+  border-left: 3px solid var(--peligro);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--peligro) 12%, transparent);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.impuestos__consecuencias li[data-tono='bien'] {
+  border-left-color: var(--hecha);
+  background: color-mix(in srgb, var(--hecha) 12%, transparent);
+}

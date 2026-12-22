@@ -10,6 +10,7 @@ import {
   mercadoInicial,
   type MercadoDeuda,
 } from '../../src/sim/deuda';
+import { avanzarEfectos, efectosIniciales } from '../../src/sim/efectos-impuestos';
 import { avanzarMes, economiaInicial, nivelDe, type EconomiaPais } from '../../src/sim/economia';
 import { fechaDelMes, haciendaDelMes } from '../../src/sim/hacienda';
 import {
@@ -43,6 +44,7 @@ export function paisCompleto(
   const pais = paises.paises[id]!;
   const economia = economiaInicial(pais.datos, pais.nivelRenta)!;
   const presupuesto = presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia, id)!;
+  presupuesto.efectos = efectosIniciales(pais.datos.gini, presupuesto, economia);
   const mercado = mercadoInicial(id, pais.datos as never, pais.region, economia, presupuesto);
   const estado = { tesoreria: tesoreriaInicial(pais.datos as never) };
   const avanzar = (meses: number): void => {
@@ -56,6 +58,7 @@ export function paisCompleto(
         fecha: fechaDelMes(economia.meses),
         estado,
       });
+      avanzarEfectos(presupuesto, economia);
     }
   };
   return {

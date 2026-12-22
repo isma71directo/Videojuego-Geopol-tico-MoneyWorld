@@ -34,7 +34,7 @@
     "jugador": 60,
     "resto": 12
   },
-  "$comentarioMalestar": "Las protestas dependen del malestar (1 = normal): el paro por encima de «paro», los precios por encima de «precios», la popularidad por debajo de «popularidad» y los servicios que empeoran por los recortes.",
+  "$comentarioMalestar": "Las protestas dependen del malestar (1 = normal): el paro por encima de «paro», los precios por encima de «precios», la popularidad por debajo de «popularidad», los servicios que empeoran por los recortes y lo que haya subido la desigualdad (puntos de Gini).",
   "malestar": {
     "paro": 0.08,
     "porParo": 5,
@@ -43,6 +43,7 @@
     "popularidad": 42,
     "porPopularidad": 0.03,
     "porRecortes": 0.12,
+    "porDesigualdad": 0.08,
     "minimo": 0.3,
     "maximo": 4
   },
@@ -352,6 +353,19 @@
       "confianza": -4,
       "popularidad": -2,
       "meses": 18
+    },
+    "traslado": {
+      "clase": "crisis",
+      "ministerio": "industria",
+      "frecuencia": 0.15,
+      "general": 1,
+      "prevencion": 0.5,
+      "capital": 0,
+      "golpe": 0.0003,
+      "fallecidos": 0,
+      "confianza": -1,
+      "popularidad": -0.4,
+      "meses": 3
     },
     "manifestaciones": {
       "clase": "protesta",

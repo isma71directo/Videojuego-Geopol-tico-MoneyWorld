@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.25.0",
-  "actualizado": "2026-12-22T00:52:25Z",
+  "actualizado": "2026-12-22T06:04:37Z",
   "faseActiva": "fase-25",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 24 cerrada (v0.25.0): 79 impuestos repartidos por ministerios, votación en el Parlamento y recuento animado.",
-    "siguientePaso": "Fase 25 (v0.26.0): efectos de los impuestos en la inflación, la desigualdad y la deslocalización, y simulador.",
-    "pendienteDelJugador": ["Probar la v0.23.0, la v0.24.0 y la v0.25.0 y fusionar el PR #44"]
+    "resumen": "Fase 25, primera parte: los impuestos mueven los precios, la desigualdad (Gini) y las empresas, y una gran empresa puede amenazar con irse.",
+    "siguientePaso": "f25-t2: el simulador en Gobierno › Impuestos.",
+    "pendienteDelJugador": ["Probar la v0.25.0 (ya publicada)"]
   },
   "etapas": [
     {
@@ -1447,15 +1447,15 @@
         {
           "id": "f25-t1",
           "titulo": "Efectos en la inflación, la desigualdad (Gini) y la deslocalización (el consumo y la inversión ya los notan desde la Fase 24)",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f25-t2",
           "titulo": "Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»)",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
@@ -2365,7 +2365,7 @@
       "tareas": [
         {
           "id": "f51-t1",
-          "titulo": "Inversión extranjera directa y deslocalización",
+          "titulo": "Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""

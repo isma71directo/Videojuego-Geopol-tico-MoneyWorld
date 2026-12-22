@@ -158,6 +158,11 @@ export interface EconomiaPais {
   /** Inflación de cada mes desde el 1 de enero de 2010 (tanto por uno, para los gráficos). */
   serieInflacion: number[];
   /**
+   * Lo que aún falta por notarse en los precios de los impuestos que han cambiado (tanto por uno;
+   * tarea f25-t1, src/sim/efectos-impuestos.ts).
+   */
+  preciosPendientes?: number;
+  /**
    * La prima de riesgo del país (puntos) tal como pesa en el crédito, y la de 2010 (tarea
    * f18-t2): si pasa de la de 2010, el crédito se encarece. La pone el mercado de deuda.
    */
@@ -356,12 +361,20 @@ export function pibNominal(economia: Pick<EconomiaPais, 'pib' | 'nivelPrecios'>)
  * estructural (curva de Phillips); la esperada la sigue con retraso, sin ancla.
  */
 function avanzarInflacion(economia: EconomiaPais): void {
+  // Los impuestos que han cambiado empujan los precios una vez, repartido en unos meses.
+  const pendientes = economia.preciosPendientes ?? 0;
+  const esteMes = pendientes / inf.mesesTraslado;
+  if (pendientes !== 0) {
+    economia.preciosPendientes = Math.abs(pendientes) < 1e-6 ? 0 : pendientes - esteMes;
+  }
   economia.inflacion = recortar(
-    economia.inflacionEsperada - inf.pendiente * paroCiclico(economia),
+    economia.inflacionEsperada - inf.pendiente * paroCiclico(economia) + esteMes * 12,
     [inf.minimo, inf.maximo],
   );
   const seguir = 1 - Math.pow(0.5, 1 / inf.mesesExpectativas);
-  economia.inflacionEsperada += (economia.inflacion - economia.inflacionEsperada) * seguir;
+  // (De ese empujón, solo una parte se queda en lo que se espera.)
+  const vista = economia.inflacion - (1 - inf.contagioImpuestos) * esteMes * 12;
+  economia.inflacionEsperada += (vista - economia.inflacionEsperada) * seguir;
   economia.nivelPrecios *= Math.pow(1 + economia.inflacion, 1 / 12);
   economia.serieInflacion.push(redondearInflacion(economia.inflacion));
 }
@@ -719,6 +732,26 @@ export function golpear(
   economia.pibPotencial *= factor;
   for (const s of SECTORES) sectores[s].valor *= factor;
   return destruido;
+}
+
+/**
+ * Se va una parte de las empresas (negativa: llegan; tarea f25-t1), con su capital y con «empleos»
+ * puestos por cada parte. Los que se quedan sin trabajo no encuentran otro enseguida: el paro
+ * estructural sube.
+ */
+export function perderEmpresas(economia: EconomiaPais, parte: number, empleos: number): void {
+  const antes = economia.paroEstructural;
+  const cambio = parte * empleos * (1 - antes);
+  economia.paroEstructural = recortar(antes + cambio, [Math.min(p.minimo, antes), p.maximo]);
+  economia.paro = recortar(economia.paro + (economia.paroEstructural - antes), [
+    Math.min(p.minimo, economia.paro),
+    p.maximo,
+  ]);
+  golpear(economia, {
+    capital: -parte,
+    productividad: 0,
+    trabajo: (1 - economia.paroEstructural) / (1 - antes) - 1,
+  });
 }
 
 /** Suma puntos a la confianza de los consumidores y de las empresas, dentro de sus límites. */

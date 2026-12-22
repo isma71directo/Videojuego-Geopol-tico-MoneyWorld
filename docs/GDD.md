@@ -151,6 +151,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 | DOSE (Wenz y otros, Zenodo, CC BY 4.0) y Wikidata | PIB y población de 2010 por regiones | Datos de cada región (Fase 5); donde falten, se reparten los del país y se marcan como estimados |
 | FMI, Fiscal Monitor (vía DataMapper) | Ingresos y gasto de las administraciones públicas de 2010 (% del PIB) | Tesorería inicial provisional (Fase 10) y, más adelante, presupuesto |
 | Banco Mundial (API WDI y, si su servidor no responde, la descarga en CSV de cada indicador), a partir de las estadísticas de finanzas públicas del FMI | De qué se nutren los ingresos (renta, IVA y consumos, cotizaciones, aranceles, otros) y en qué se va el gasto (sueldos, compras, intereses, transferencias, inversión pública) de 2010, gasto sanitario público y población de 65 años o más (`scripts/datos/26-bm-presupuesto.ts`) | Presupuesto (Fase 17): las partes se reparten sobre los totales del FMI; lo que falta se estima con la mediana de la región y el nivel de renta |
+| Banco Mundial (API WDI o, si no responde, su descarga en CSV) | Índice de Gini del año más cercano a 2010 en 170 países (`scripts/datos/30-desigualdad.ts`) | Desigualdad (Fase 25): los demás, la mediana de su región y su nivel de renta |
 | OCDE (Financial market, SDMX) y Banco Mundial (Worldwide Governance Indicators) | Tipo de interés del bono público a 10 años de 2010 (40 países) y estabilidad política y ausencia de violencia (`scripts/datos/27-riesgo-pais.ts`) | Deuda, prima de riesgo y rating (Fase 18): calibran la fórmula de la prima; esos 40 países empiezan con su tipo real |
 | Eurostat (cuentas de las administraciones públicas, gov_10a_main, partida D99PAY) | Gasto público extraordinario de 2010: rescates bancarios y otras operaciones de una sola vez, en 24 países (`scripts/datos/28-eurostat-extraordinario.ts`) | Presupuesto (ajuste f20-a1): lo que no se repite cada año no cuenta en el presupuesto de partida. Solo Irlanda llega al mínimo del 5 % del PIB (21,4 %) |
 | DOSE (sectores) | Peso de la agricultura, la industria y los servicios en la economía de cada región en 2010 | Actividad económica principal en la ficha de región (Fase 9); donde no hay dato, se dice |
@@ -643,7 +644,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Curva de Laffer suave:** cada impuesto tiene un tipo medio con el que más recauda (más bajo en los países pobres); por encima se evade más y se trabaja y se compra menos, y recauda menos. En 2010, ningún país lo ha pasado.
 - **Los ingresos del presupuesto** siguen en siete categorías, que ahora salen de sus impuestos: la economía, la deuda y las crisis no cambian. El ajuste de un rescate sube los tipos de verdad.
 - **Cambiarlos (tarea f21-t2):** el IVA, los especiales, los verdes, los aranceles y las tasas valen el mes siguiente; el IRPF, el capital, el patrimonio, sociedades y las cotizaciones, el 1 de enero. Crear uno tarda 6 meses y al estrenarse recauda el 40 % de lo suyo, hasta cobrarlo todo al año. Quitarlo vale cuando le toque.
-- **Subir los que pagan los hogares frena el consumo** y, con él, la economía (el resto de los efectos, en la Fase 25).
+- **Subir los que pagan los hogares frena el consumo** y, con él, la economía (el resto de los efectos, más abajo).
 - **Economía sumergida:** la de cada nivel de renta (13 % del PIB en los ricos, 40 % en los pobres), más si se aprieta con los impuestos y menos con un buen gobierno.
 - **La IA, cada enero:** con un déficit del 5 % del PIB o más, un buen gobierno sube todos sus impuestos un 2 % (salvo los que ya rozan su máximo); con superávit los baja un 1 %; uno malo los baja un 1 % cada año, tenga el déficit que tenga.
 - **La ventana Gobierno › Impuestos (tarea f21-t3):**
@@ -670,6 +671,14 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - **Sin votación:** en los regímenes de partido único, las monarquías absolutas, las juntas militares y las teocracias se gobierna por decreto. Siempre sale, pero la misma subida molesta casi el doble.
   - **La IA también vota:** cada enero, la subida de un gobierno prudente con déficit pasa por su Parlamento y a veces la pierde; otros años crea un impuesto nuevo. Las dos cosas son noticia.
   - **Política › Parlamento** tiene el hemiciclo (cómo votarían hoy y por qué, y las últimas votaciones) y todos los impuestos. Los partidos, las dos cámaras, las leyes y la negociación llegan con las fases 63 a 65.
+
+**Lo que hacen los impuestos además de recaudar (tarea f25-t1; parámetros en `src/sim/config/efectos-impuestos.json`).** Del plan, sin preguntar, con el criterio del jugador de que a un país le vaya mal por sus decisiones. Todo se mide frente a como era al empezar: si nadie decide nada, los impuestos no cambian nada.
+- **Precios:** lo que se paga al comprar (IVA, especiales, energía, peajes, tasas) acaba en los precios. Subirlo los empuja una vez, repartido en unos 8 meses, y una cuarta parte se queda en lo que la gente espera que suban. Bajarlo los baja, pero solo un 60 % de eso.
+- **Desigualdad:** cada país empieza con su índice de Gini de 2010 (0: todos igual; 100: todo para uno). Sube si pagan más los que menos tienen (IVA, copagos, un IRPF con los tramos planos), con más paro y si las ayudas pierden peso; baja si pagan más los que más tienen (patrimonio, rentas altas, tramos altos). Cuanta más desigualdad que al empezar, más protestas.
+- **Empresas que se van:** si pagan mucho más que al empezar, se marchan poco a poco con su capital y sus empleos: baja el PIB y sube el paro. Si pagan menos, llegan, pero menos y más despacio, y mientras tanto se recauda menos.
+- **Decisión del jugador, «una gran empresa amenaza con irse»:** pasa de vez en cuando y mucho más si las empresas pagan más que antes. Se elige entre negociar ayudas a cambio de que se quede, darle todo lo que pide (cara, y otras lo intentan), dejar que se vaya o exigirle que devuelva las ayudas (gusta, pero casi seguro que cierra). Tiene el plazo y las reglas de las protestas, y la IA decide igual.
+- **Dónde se ve:** en Gobierno › Impuestos, arriba, la desigualdad y las empresas de ahora; y al mover cualquier impuesto, lo que hará a los precios, a la desigualdad y a las empresas cuando se note del todo, junto a los votos y el dinero.
+- **Partidas guardadas:** formato 14; las anteriores empiezan a contar desde que se cargan.
 
 ### 6.4 Ministerios
 
@@ -761,7 +770,7 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Fase 1:** empresas agregadas por sector y país (públicas y privadas).
 - **Fase 2:** grandes empresas reales con nombre (2010) con sede, sector, facturación, beneficios, empleados y presencia internacional.
 - **Acciones:** nacionalizar o privatizar, subvencionar, rescatar, atraer inversión extranjera (incentivos fiscales), crear empresas públicas, autorizar o bloquear fusiones, sancionar a empresas extranjeras.
-- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado.
+- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); lo demás, con la Fase 51.
 
 ### 6.10 Comercio
 
@@ -964,7 +973,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Protestas:** negociar, ceder, no hacer nada o mandar a la policía; ante la corrupción, investigar, destituir, no hacer nada o taparla. Cada una tiene su coste, su popularidad y su riesgo de acabar peor, y se ven antes de elegir.
 - **Ayudar a otros:** los países con algo muy grave piden ayuda. El jugador manda dinero de su tesorería y policías y bomberos de Interior, que faltan en casa. Gusta según lo que cubra (igual de una vez que en trozos), salvo con mucho déficit o con una emergencia propia abierta: entonces enfada.
 - **La IA hace lo mismo** con las mismas reglas: gasta según la calidad de su servicio y sus cuentas (con mucho déficit o rescatada, la cuarta parte), y en las protestas acierta más con buenos servicios.
-- Con `?prueba` en la dirección, en enero de 2010 pasan un terremoto y una protesta en el país del jugador y una catástrofe en otro.
+- Con `?prueba` en la dirección, en enero de 2010 pasan un terremoto, una protesta y la amenaza de una gran empresa en el país del jugador y una catástrofe en otro.
 
 ### 6.24 IA de los demás países
 
@@ -1827,11 +1836,11 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 #### Fase 51 — v0.52.0 · Inversión extranjera y fusiones
 **Objetivo:** las empresas responden al entorno.
 **Tareas**
-1. Inversión extranjera directa y deslocalización.
+1. Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25).
 2. Autorizar o bloquear fusiones (básico).
 3. **Audiovisual:** animación en el mapa de inversiones, nacionalizaciones y deslocalizaciones.
 
-**Tests:** subir mucho el impuesto de sociedades provoca deslocalización.
+**Tests:** con la energía cara o con riesgo político, se van más empresas.
 **Prueba en el PC:** bajar el impuesto de sociedades y ver llegar inversión extranjera.
 **Hecho cuando:** las empresas responden al entorno y al gobierno.
 

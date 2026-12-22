@@ -18,6 +18,7 @@ import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
 import { cambiarConfianza, golpear, pibNominal, type EconomiaPais } from './economia';
 import { sumarDias } from './efectos';
+import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
@@ -151,11 +152,14 @@ export const conDatos = (estado: EstadoPais | undefined): estado is PaisConDatos
 export const servicioDe = (estado: EstadoPais, ministerio: Ministerio): number =>
   estado.presupuesto?.servicios?.calidad[ministerio] ?? 50;
 
-/** El malestar de un país (1 = normal): paro, precios, popularidad y recortes que se notan. */
+/**
+ * El malestar de un país (1 = normal): paro, precios, popularidad, recortes que se notan y una
+ * desigualdad mayor que al empezar (tarea f25-t1).
+ */
 export function malestar(estado: PaisConDatos): number {
   const m = config.malestar;
   const { economia, presupuesto, popularidad } = estado;
-  const { servicios } = presupuesto;
+  const { servicios, efectos } = presupuesto;
   const recortes = servicios
     ? (['sanidad', 'educacion', 'trabajo'] as const).reduce(
         (t, k) => t + servicios.calidad[k] - calidadObjetivo(servicios, presupuesto, economia, k),
@@ -167,7 +171,8 @@ export function malestar(estado: PaisConDatos): number {
       m.porParo * Math.max(0, economia.paro - m.paro) +
       m.porPrecios * Math.max(0, economia.inflacion - m.precios) +
       m.porPopularidad * (m.popularidad - popularidad) +
-      m.porRecortes * Math.max(0, recortes),
+      m.porRecortes * Math.max(0, recortes) +
+      m.porDesigualdad * (efectos ? efectos.gini - efectos.base.gini : 0),
     m.minimo,
     m.maximo,
   );
@@ -191,7 +196,9 @@ export function probabilidadAlMes(
       ? tamanoDe(habitantesDe(estado))
       : 1) *
     Math.exp(((definicion.prevencion ?? 0) * (50 - servicio)) / 30) *
-    (definicion.clase === 'protesta' ? malestar(estado) : 1);
+    (definicion.clase === 'protesta' ? malestar(estado) : 1) *
+    // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
+    tentacion(tipo, estado.presupuesto);
   return Math.min(0.5, alAnio / 12);
 }
 

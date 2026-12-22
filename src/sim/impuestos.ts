@@ -185,6 +185,28 @@ export function tipoMedio(
   }
 }
 
+/**
+ * Cómo de desiguales quedan los sueldos (Gini, de 0 a 1) después del IRPF que se paga de verdad
+ * (tarea f25-t1): con tramos altos para los sueldos altos, menos; con un tipo único, igual.
+ */
+export function desigualdadTrasIrpf(i: ImpuestosPais): number {
+  const sueldos = sueldosPorGrupo(i.desigualdad);
+  // Lo que se recauda frente a lo que saldría de aplicar los tramos a todos los sueldos.
+  const medio = tipoMedio('irpf', i, i.desigualdad);
+  const pagado = i.activos.irpf
+    ? Math.min(
+        1,
+        (100 * tipoEfectivoDe('irpf', i) * i.pesos.rentaPersonas) /
+          Math.max(1e-9, medio * config.pesoSueldosPib),
+      )
+    : 0;
+  const netos = sueldos.map((s) => s - pagado * cuotaIrpf(s, i.irpf));
+  const total = netos.reduce((a, b) => a + b, 0);
+  const n = netos.length;
+  if (total <= 0) return 0;
+  return (2 * netos.reduce((t, x, k) => t + (k + 1) * x, 0)) / (n * total) - (n + 1) / n;
+}
+
 /** La parte del tipo que se pierde por evasión y porque se trabaja y se compra menos (de 0 a 1). */
 export const perdida = (tipo: number, pico: number): number =>
   pico > 0 ? 1 - Math.exp(-((Math.max(0, tipo) / pico) ** 3) / 3) : 1;

@@ -15,6 +15,7 @@ import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, dolaresPorPersona, porcentaje } from '../compartido/formato';
 import { t } from '../i18n';
+import { consecuenciasDe, type Consecuencias } from '../sim/efectos-impuestos';
 import { fechaDeAplicacion } from '../sim/hacienda';
 import {
   conImpuesto,
@@ -232,8 +233,10 @@ export function cambiosDelBorrador(
 }
 
 const nombreMinisterio = (m: Ministerio): string => t(`juego.secciones.ministerios.${m}.nombre`);
-const conSigno = (n: number): string =>
-  `${n > 0 ? '+' : '−'}${Math.abs(n).toLocaleString('es-ES', { maximumFractionDigits: 1 })}`;
+const conSigno = (n: number): string => {
+  const cifra = Math.abs(n).toLocaleString('es-ES', { maximumFractionDigits: 1 });
+  return cifra === '0' ? cifra : `${n > 0 ? '+' : '−'}${cifra}`;
+};
 
 /** «las familias y las pymes»: quién paga un impuesto. */
 export const pagadoresDe = (k: Impuesto): string =>
@@ -250,6 +253,33 @@ function fichaDe(k: Impuesto, conMinisterio: boolean): HTMLElement {
     el('span', {}, t(`juego.impuestos.clases.${clase}`)),
     el('span', {}, t('juego.impuestos.loPagan', { quien: pagadoresDe(k) })),
     conMinisterio ? el('span', {}, nombreMinisterio(ministerio)) : null,
+  );
+}
+
+/** Desde cuánto se enseña cada consecuencia, y si más es mejor (tarea f25-t1). */
+const CONSECUENCIAS = [
+  ['precios', 0.05, false],
+  ['desigualdad', 0.05, false],
+  ['empresas', 0.1, true],
+] as const satisfies readonly (readonly [keyof Consecuencias, number, boolean])[];
+
+/** Lo que traerán los cambios a los precios, a la desigualdad y a las empresas, en fichas. */
+export function fichasDeConsecuencias(c: Consecuencias): HTMLElement | null {
+  const visibles = CONSECUENCIAS.filter(([clave, desde]) => Math.abs(c[clave]) >= desde);
+  if (visibles.length === 0) return null;
+  return el(
+    'ul',
+    { class: 'impuestos__consecuencias', 'aria-label': t('juego.impuestos.consecuencias.titulo') },
+    ...visibles.map(([clave, , masEsMejor]) =>
+      el(
+        'li',
+        {
+          'data-tono': c[clave] > 0 === masEsMejor ? 'bien' : 'mal',
+          title: t(`juego.impuestos.consecuencias.ayudas.${clave}`),
+        },
+        t(`juego.impuestos.consecuencias.${clave}`, { valor: conSigno(c[clave]) }),
+      ),
+    ),
   );
 }
 
@@ -381,7 +411,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
     if (!cabecera.isConnected || cabecera.parentElement !== elemento) {
       elemento.replaceChildren(cabecera, ...(filtros ? [filtros] : []), cuerpoLista, pie);
     }
-    const { impuestos } = presupuesto;
+    const { impuestos, efectos } = presupuesto;
     const bases = basesDeIngresos(economia);
     const nivel = economia.nivelRenta;
     // (Con los impuestos de hoy: los del presupuesto son los del mes pasado.)
@@ -414,6 +444,8 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
     );
     // Cómo se votaría (tarea f24-t3).
     const votos = el('div', { class: 'impuestos__votos' });
+    // Y lo que traería (tarea f25-t1).
+    const traera = el('div', { class: 'impuestos__traera' });
     const pintarResumen = (): void => {
       const cambios = cambiosDelBorrador(borrador, impuestos);
       const diferencia = cambios.reduce((total, c) => {
@@ -426,6 +458,8 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           : t('juego.impuestos.conCambios', { dinero: conMas(diferencia) });
       cambioTotal.dataset.signo = diferencia > 0 ? 'mas' : diferencia < 0 ? 'menos' : 'igual';
       aprobar.disabled = cambios.length === 0;
+      const fichas = fichasDeConsecuencias(consecuenciasDe(presupuesto, economia, cambios));
+      traera.replaceChildren(...(fichas ? [fichas] : []));
       const { camara, popularidad } = actual;
       const prevision =
         cambios.length > 0 && camara
@@ -583,6 +617,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       const tipos = el('span', { class: 'impuestos__tipos' });
       const efecto = el('p', { class: 'impuestos__efecto' });
       const consejo = el('p', { class: 'impuestos__consejo' });
+      const trae = el('div', { class: 'impuestos__traera' });
       const servicio = el('p', { class: 'impuestos__servicio' });
       const cuerpo = el('div', { class: 'impuestos__cuerpo' });
       const pintarFila = (): void => {
@@ -604,6 +639,10 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
               fecha: fechaDe(cambio),
             })
           : t('juego.impuestos.sinEfecto');
+        const fichas = cambia
+          ? fichasDeConsecuencias(consecuenciasDe(presupuesto, economia, [cambio]))
+          : null;
+        trae.replaceChildren(...(fichas ? [fichas] : []));
         const parametros: ParametrosImpuestos =
           valor === null ? impuestos : conImpuesto(impuestos, k, valor);
         const medio = valor === null ? 0 : tipoMedio(k, parametros, impuestos.desigualdad);
@@ -662,6 +701,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           fichaDe(k, !ministerio),
           ...(valorDe(k) === null ? [] : mandos(k, poner)),
           efecto,
+          trae,
           servicio,
           consejo,
           el('div', { class: 'impuestos__acciones' }, quitar),
@@ -770,6 +810,23 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
               porcentaje(gasto > 0 ? (enImpuestos / gasto) * 100 : 0),
             )
           : dato(t('juego.impuestos.sumergida'), porcentaje(sumergida * 100)),
+        ...(efectos && !ministerio
+          ? [
+              dato(
+                t('juego.impuestos.desigualdad'),
+                t('juego.impuestos.desigualdadValor', {
+                  gini: efectos.gini.toLocaleString('es-ES', { maximumFractionDigits: 1 }),
+                  cambio: conSigno(efectos.gini - efectos.base.gini),
+                }),
+              ),
+              dato(
+                t('juego.impuestos.empresas'),
+                t('juego.impuestos.empresasValor', {
+                  cambio: conSigno((efectos.empresas - 1) * 100),
+                }),
+              ),
+            ]
+          : []),
       ),
       el(
         'p',
@@ -791,7 +848,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         : []),
       ...(lista ? [lista] : []),
     );
-    pie.replaceChildren(votos, cambioTotal, aprobar, aviso);
+    pie.replaceChildren(votos, traera, cambioTotal, aprobar, aviso);
     pintarResumen();
   };
 

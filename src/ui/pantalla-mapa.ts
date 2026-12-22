@@ -137,8 +137,8 @@ function programarPrueba(motor: ConexionMotor, partida: Partida): void {
 }
 
 /**
- * Y para probar las respuestas (tarea f23-t3), sin esperar a que pasen: un terremoto y una protesta
- * en el país del jugador y una catástrofe muy grave en otro, que pide ayuda.
+ * Y para probar las respuestas (tarea f23-t3), sin esperar a que pasen: un terremoto, una protesta y
+ * una empresa que amenaza con irse (f25-t1) en el país del jugador y una catástrofe muy grave en otro, que pide ayuda.
  */
 function sucesosDePrueba(partida: Partida): void {
   const { paisId } = partida.jugador;
@@ -146,6 +146,7 @@ function sucesosDePrueba(partida: Partida): void {
   partida.previstos = [
     { tipo: 'terremoto', pais: paisId, fecha: '2010-01-05', lugar: 0.4, intensidad: 4 },
     { tipo: 'manifestaciones', pais: paisId, fecha: '2010-01-08', lugar: 0, intensidad: 3 },
+    { tipo: 'traslado', pais: paisId, fecha: '2010-01-10', lugar: 0.3, intensidad: 3 },
     { tipo: 'terremoto', pais: lejos, fecha: '2010-01-12', lugar: 0.2, intensidad: 5 },
   ];
 }

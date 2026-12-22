@@ -6,6 +6,7 @@
  */
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
 import { avanzarMes, pibNominal, type EconomiaPais } from './economia';
+import { avanzarEfectos } from './efectos-impuestos';
 import { haciendaDelMes, type PresupuestoDecidido } from './hacienda';
 import {
   avanzarPresupuesto,
@@ -96,6 +97,7 @@ export function prever(
       cambios: k === 0 ? opciones.cambios : undefined,
       estado,
     });
+    avanzarEfectos(presupuesto, economia);
   });
   return {
     ingresos: totalIngresos(presupuesto),

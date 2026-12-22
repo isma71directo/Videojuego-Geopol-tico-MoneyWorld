@@ -1,6 +1,6 @@
 {
   "$comentario": "Cómo se responde a lo que pasa (tarea f23-t3). «dias»: los que hay para responder. «necesidad»: el dinero que haría falta (los daños; o lo que se deja de producir y los fallecidos por «porFallecido» veces la renta por trabajador, si es más). Con dinero de más se rehace antes lo destruido, vuelve antes la producción y se salva a parte de los que siguen en peligro («enPeligro» × los fallecidos del primer día).",
-  "dias": { "emergencia": 30, "protesta": 12 },
+  "dias": { "emergencia": 30, "elegir": 12 },
   "desde": 2,
   "porFallecido": 12,
   "enPeligro": 0.6,
@@ -43,8 +43,31 @@
   },
   "$comentarioIa": "Lo que gasta de más la IA: «base» de la necesidad por el servicio de su ministerio (de 0 a 1) × 2 y por el azar; con los mercados cerrados o un déficit mayor que «deficit», la cuarta parte.",
   "ia": { "base": 0.3, "deficit": 0.06 },
-  "$comentarioProtestas": "Las respuestas a cada protesta: «coste» (tanto por uno del PIB), «popularidad», cuánto «acorta» lo que dura, puntos de servicio de un ministerio y el riesgo de que acabe en algo peor.",
-  "protestas": {
+  "$comentarioOpciones": "Las respuestas a cada protesta (y a una empresa que amenaza con irse): «coste» (tanto por uno del PIB), «popularidad», cuánto «acorta» lo que dura, puntos de servicio de un ministerio y el riesgo de que acabe en algo peor.",
+  "opciones": {
+    "traslado": {
+      "pactar": {
+        "coste": 0.0004,
+        "popularidad": 0.6,
+        "acorta": 0.6,
+        "riesgo": 0.15,
+        "deriva": "cierreEmpresas"
+      },
+      "pagar": {
+        "coste": 0.0014,
+        "popularidad": -1.2,
+        "acorta": 1,
+        "riesgo": 0.3,
+        "deriva": "traslado"
+      },
+      "dejar": { "popularidad": -0.8, "riesgo": 0.6, "deriva": "cierreEmpresas" },
+      "plantarse": {
+        "coste": -0.0002,
+        "popularidad": 1.4,
+        "riesgo": 0.85,
+        "deriva": "cierreEmpresas"
+      }
+    },
     "manifestaciones": {
       "negociar": {
         "coste": 0.0003,

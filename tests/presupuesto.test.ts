@@ -6,6 +6,7 @@ import type { ConjuntoPaises } from '../src/datos/paises';
 import { economiaInicial, nivelDe } from '../src/sim/economia';
 import { desempaquetar, empaquetar, JUEGO } from '../src/sim/guardado';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { completarEfectos } from '../src/sim/efectos-impuestos';
 import { completarServicios } from '../src/sim/servicios';
 import {
   completarPresupuesto,
@@ -167,7 +168,9 @@ describe('en la partida (tarea f17-t2)', () => {
     const partida = nueva();
     // (El Tesoro, con los tipos que pide el mercado de la deuda al empezar: tarea f20-t1.)
     // (Y los servicios, con las instituciones del país: tarea f22-t2.)
-    const { tesoro, servicios, ...presupuesto } = partida.paises.ESP!.presupuesto!;
+    // (Y su desigualdad, tarea f25-t1.)
+    const { tesoro, servicios, efectos, ...presupuesto } = partida.paises.ESP!.presupuesto!;
+    expect(efectos!.gini).toBe(paises.paises.ESP!.datos.gini);
     expect(servicios!.calidad.sanidad).toBeGreaterThan(50);
     const { tesoro: tesoroDe2010, ...de2010 } = presupuestoDe('ESP');
     expect(presupuesto).toEqual(de2010);
@@ -197,6 +200,7 @@ describe('en la partida (tarea f17-t2)', () => {
     completarPresupuesto(cargada, paises.paises);
     expect(faltaPresupuesto(cargada)).toBe(false);
     completarServicios(cargada);
+    completarEfectos(cargada, paises.paises);
     expect(cargada).toEqual(partida);
   });
 });

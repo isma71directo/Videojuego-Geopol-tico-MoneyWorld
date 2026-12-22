@@ -1517,7 +1517,7 @@
       "total": "Recaudas en impuestos",
       "recauda": "{dinero} · {parte}",
       "sumergida": "Economía sumergida",
-      "sumergidaNota": "Lo que se produce y se cobra sin pagar impuestos. Crece si aprietas mucho con los del trabajo y el consumo.",
+      "sumergidaNota": "Lo que se produce y se cobra sin pagar impuestos. Crece si aprietas mucho con los del trabajo y el consumo. Los impuestos también mueven los precios, la desigualdad y las empresas: al preparar un cambio verás cuánto.",
       "sinCambios": "Sin cambios preparados",
       "conCambios": "Con estos cambios: {dinero} al año",
       "ordenado": "Aprobado: cada cambio vale en su fecha.",
@@ -1775,6 +1775,21 @@
         "todos": "Todos",
         "tengo": "Los que tienes",
         "crear": "Los que puedes crear"
+      },
+      "desigualdad": "Desigualdad (0: todos igual; 100: todo para uno)",
+      "desigualdadValor": "{gini} · {cambio} desde que empezaste",
+      "empresas": "Empresas que han llegado o se han ido",
+      "empresasValor": "{cambio} %",
+      "consecuencias": {
+        "titulo": "Lo que traerá",
+        "precios": "Precios {valor} %",
+        "desigualdad": "Desigualdad {valor}",
+        "empresas": "Empresas {valor} %",
+        "ayudas": {
+          "precios": "Lo que se paga al comprar acaba en los precios: subirlo los empuja durante unos meses; bajarlo los baja, pero menos.",
+          "desigualdad": "Sube si pagan más los que menos tienen y baja si pagan más los que más tienen. Con más desigualdad hay más protestas.",
+          "empresas": "Si pagan mucho más que antes, se van a otro país y se llevan sus empleos. Si pagan menos, llegan, pero más despacio."
+        }
       }
     },
     "despacho": {
@@ -1968,6 +1983,11 @@
           "nombre": "Cierre de empresas",
           "titular": "Grandes empresas cierran en {pais}",
           "texto": "Varias fábricas echan el cierre y dejan a miles de personas sin trabajo."
+        },
+        "traslado": {
+          "nombre": "Una gran empresa amenaza con irse",
+          "titular": "Una gran empresa de {lugar} amenaza con irse de {pais}",
+          "texto": "Dice que en otro país pagaría menos impuestos. Si se va, se lleva sus empleos."
         },
         "manifestaciones": {
           "nombre": "Manifestaciones",
@@ -2270,7 +2290,9 @@
         "cuesta": "Cuesta {dinero}",
         "popularidad": "popularidad {puntos}",
         "servicio": "{ministerio} {puntos}",
-        "riesgo": "{parte} de que acabe en: {tipo}"
+        "riesgo": "{parte} de que acabe en: {tipo}",
+        "cobra": "Recuperas {dinero}",
+        "repite": "{parte} de que se repita"
       },
       "opciones": {
         "negociar": "Negociar",
@@ -2279,7 +2301,11 @@
         "reprimir": "Mandar a la policía",
         "investigar": "Investigar hasta el final",
         "destituir": "Destituir a los implicados",
-        "tapar": "Tapar el escándalo"
+        "tapar": "Tapar el escándalo",
+        "pactar": "Negociar ayudas a cambio de que se quede",
+        "pagar": "Darle todo lo que pide",
+        "dejar": "Dejar que se vaya",
+        "plantarse": "Exigirle que devuelva las ayudas"
       },
       "cerrada": {
         "titulo": "Cómo ha acabado",
