@@ -2691,7 +2691,6 @@
       },
       "pedir": "Petición para la próxima reunión",
       "unionNota": "{banco} fija un único tipo para sus {n} miembros. Cada país vota según lo que conviene a su economía; el voto propio pesa un {peso} y para mover los tipos hace falta más de la mitad.",
-      "conviene": "Tipo que convendría a la economía propia ({pais}): {tipo}.",
       "peticiones": {
         "subir": "Pedir una subida",
         "mantener": "Pedir que no cambien",
@@ -2808,7 +2807,12 @@
           "bajar": "Reclamación pública de una bajada de los tipos"
         },
         "tipo": "Tipo de interés: {tipo}"
-      }
+      },
+      "recomendado": "Recomendado: {tipo}",
+      "recomendadoAyuda": "Tipo que corresponde a la inflación y al paro actuales del país",
+      "medidor": "Tipo de interés: {tipo}",
+      "medidorRecomendado": "Tipo de interés: {tipo}. Recomendado: {recomendado}",
+      "ver": "Ver el banco central"
     },
     "indicadores": {
       "titulo": "Indicadores económicos",
@@ -3162,7 +3166,10 @@
       "votacionPerdida": "Parlamento: votación perdida",
       "cajaSube": "Simulador: entra más dinero",
       "cajaBaja": "Simulador: entra menos dinero",
-      "pasaMaximo": "Impuestos: pasado el máximo"
+      "pasaMaximo": "Impuestos: pasado el máximo",
+      "tiposSuben": "Banco central: suben los tipos",
+      "tiposBajan": "Banco central: bajan los tipos",
+      "dineroNuevo": "Banco central: dinero nuevo"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -3335,6 +3342,12 @@
     "simulador": {
       "titulo": "Simulador de impuestos",
       "nota": "Recaudación del IVA según el tipo y origen de los ingresos: al mover los controles, el punto recorre la curva y las barras cambian."
+    },
+    "banco": {
+      "titulo": "Banco central",
+      "nota": "El medidor de los tipos de interés: la aguja va del tipo anterior al nuevo y el triángulo marca el que recomienda la situación del país.",
+      "tiposSuben": "Subir un punto",
+      "tiposBajan": "Bajar un punto"
     }
   }
 }

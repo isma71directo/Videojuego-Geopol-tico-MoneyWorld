@@ -585,6 +585,7 @@ export function abrirPantallaMapa(
             ? historial.map((h) => (h === antes ? hecho : h))
             : [...historial, hecho];
           contarEmergencia(hecho, antes);
+          if (!antes) contarBanco(hecho);
         }
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
         const contar = (): void => {
@@ -684,6 +685,32 @@ export function abrirPantallaMapa(
       },
     );
   }
+  /**
+   * El banco que fija los tipos del jugador los cambia, estrena gobernador o crea dinero: una tarjeta
+   * con su sonido, que lleva a Economía › Banco central (tarea f26-t4).
+   */
+  function contarBanco(hecho: Acontecimiento): void {
+    if (!partida || hecho.banco?.id !== bancoDelPais(partida.jugador.paisId)) return;
+    if (!['tiposSuben', 'tiposBajan', 'gobernadorNuevo'].includes(hecho.tipo)) return;
+    if (hecho.tipo !== 'gobernadorNuevo') reproducir(hecho.tipo as 'tiposSuben' | 'tiposBajan');
+    mostrarAlertaEconomica(
+      {
+        id: `banco-${hecho.id}`,
+        titulo: '',
+        texto: '',
+        fecha: hecho.fecha,
+        hora: partida.hora,
+        importante: false,
+        origen: 'economia',
+        hecho,
+      },
+      verBanco,
+    );
+  }
+  const verBanco = {
+    texto: t('juego.banco.ver'),
+    alPulsar: () => void abrirElemento('economia', 'banco'),
+  };
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
   function sonidoDe({ alerta, hecho }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
@@ -704,6 +731,7 @@ export function abrirPantallaMapa(
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
   function accionDe({ hecho }: Suceso): { texto: string; alPulsar: () => void } | undefined {
+    if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
     return {
       texto: t('juego.respuesta.responder'),

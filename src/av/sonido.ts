@@ -60,6 +60,9 @@ export type Efecto =
   | 'cajaSube'
   | 'cajaBaja'
   | 'pasaMaximo'
+  | 'tiposSuben'
+  | 'tiposBajan'
+  | 'dineroNuevo'
   | 'despachoAbrir'
   | 'despachoIr'
   | 'alertaCatastrofe'
@@ -461,6 +464,27 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
   pasaMaximo: [
     { forma: 'triangle', inicio: 0, duracion: 0.12, frecuencia: 392, volumen: 0.1 },
     { forma: 'triangle', inicio: 0.12, duracion: 0.17, frecuencia: 293.7, volumen: 0.1 },
+  ],
+  // El banco central (tarea f26-t4): tres campanas que suben, o que bajan, y la prensa que imprime
+  // billetes (tres golpes de rodillo y una moneda).
+  tiposSuben: [
+    { forma: 'triangle', inicio: 0, duracion: 0.11, frecuencia: 293.7, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.08, duracion: 0.11, frecuencia: 370, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.16, duracion: 0.13, frecuencia: 440, volumen: 0.13 },
+    { forma: 'sine', inicio: 0.16, duracion: 0.13, frecuencia: 880, volumen: 0.06 },
+  ],
+  tiposBajan: [
+    { forma: 'triangle', inicio: 0, duracion: 0.11, frecuencia: 440, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.08, duracion: 0.11, frecuencia: 370, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.16, duracion: 0.13, frecuencia: 293.7, volumen: 0.13 },
+    { forma: 'sine', inicio: 0.16, duracion: 0.13, frecuencia: 587.3, volumen: 0.06 },
+  ],
+  dineroNuevo: [
+    ...[0, 0.07, 0.14].flatMap((inicio): Nota[] => [
+      { forma: 'ruido', inicio, duracion: 0.05, frecuencia: 900, volumen: 0.1 },
+      { forma: 'triangle', inicio, duracion: 0.05, frecuencia: 146.8, volumen: 0.1 },
+    ]),
+    { forma: 'sine', inicio: 0.2, duracion: 0.09, frecuencia: 2637, volumen: 0.05 },
   ],
   // Deslizadores del presupuesto (tarea f19-t4): al soltarlos, un tono corto que sube o baja,
   // según se haya subido o bajado el gasto.

@@ -15,6 +15,10 @@
   align-items: center;
 }
 
+.banco .banco__fichas {
+  grid-template-columns: 1fr 1fr;
+}
+
 .banco__tipo {
   display: grid;
   gap: 2px;
@@ -45,7 +49,6 @@
 
 .banco__ultimo,
 .banco__nota,
-.banco__conviene,
 .banco__resultado,
 .banco__decidido {
   margin: 0;
@@ -58,7 +61,6 @@
   color: var(--texto-suave);
 }
 
-.banco__conviene,
 .banco__resultado {
   font-size: 13.5px;
   font-weight: 600;
@@ -120,10 +122,70 @@
   .banco__perfiles {
     grid-template-columns: repeat(3, 1fr);
   }
+}
 
-  .banco__fichas {
-    grid-template-columns: 1fr 1fr;
-  }
+/* El medidor de los tipos (tarea f26-t4). */
+.medidor-tipos {
+  display: block;
+  width: 164px;
+  overflow: visible;
+}
+
+.medidor-tipos__fondo,
+.medidor-tipos__relleno {
+  fill: none;
+  stroke: rgb(255 255 255 / 10%);
+}
+
+.medidor-tipos__relleno {
+  stroke: var(--acento);
+  stroke-dasharray: 1;
+}
+
+.medidor-tipos__escala line {
+  stroke: var(--texto-suave);
+  stroke-width: 1.2;
+}
+
+.medidor-tipos__escala text {
+  fill: var(--texto-suave);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.medidor-tipos__aguja,
+.medidor-tipos__sombra {
+  transform-origin: 90px 90px;
+}
+
+.medidor-tipos__aguja {
+  fill: var(--texto);
+}
+
+.medidor-tipos__sombra {
+  stroke: var(--texto-suave);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.5;
+}
+
+.medidor-tipos__recomendado {
+  fill: var(--en-curso);
+}
+
+.banco__recomendado {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  cursor: help;
+}
+
+.banco__recomendado::before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  border: 5px solid transparent;
+  border-top: 8px solid var(--en-curso);
+  border-bottom: 0;
 }
 
 /* Los mandos de cada Gobierno. */

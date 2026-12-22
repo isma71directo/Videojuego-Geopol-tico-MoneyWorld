@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.26.1",
-  "actualizado": "2026-12-22T08:02:20Z",
+  "actualizado": "2026-12-22T08:07:28Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "Fase 26 en marcha: motor de los bancos centrales (tipos, credibilidad, uniones monetarias e IA) y pestaña Economía › Banco central con las decisiones del jugador: influir en el BCE, presionar, nombrar y reformar, o fijar tipos, objetivo y crear dinero.",
-    "siguientePaso": "Tarea f26-t4: indicador animado de los tipos, gráficos que avanzan mes a mes, sonidos de subidas y bajadas y su galería; después, cerrar la v0.27.0.",
+    "siguientePaso": "Cerrar la v0.27.0: versión, historial, registro de cambios y PR.",
     "pendienteDelJugador": ["Probar la v0.26.1"]
   },
   "etapas": [
@@ -1526,12 +1526,12 @@
           "titulo": "Pantalla «Economía» con el historial mensual, gráficos comparados con otro país y capas del mapa con crecimiento, inflación y tipos en tiempo real",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/cf4c82165aadc0075d3196452d70f770fecacfbf"
         },
         {
           "id": "f26-t4",
           "titulo": "Audiovisual: visualización de los tipos de interés, gráficos históricos animados y sonidos del banco central",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }

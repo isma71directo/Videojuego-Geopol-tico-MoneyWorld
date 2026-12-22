@@ -131,7 +131,10 @@ export interface OpcionesLineas {
   animado?: boolean;
   /** Valores de x con etiqueta en el eje (por defecto, unas ocho repartidas). */
   marcasX?: readonly number[];
-  /** El punto final late una vez (al llegar un dato nuevo, tarea f15-t4). */
+  /**
+   * Ha llegado un dato nuevo: el último tramo se dibuja, y el punto final avanza por él y late una
+   * vez (tareas f15-t4 y f26-t4).
+   */
   latido?: boolean;
   /**
    * El eje vertical empieza en 0 (por defecto). Sin él, se ajusta a los valores, para ver
@@ -236,17 +239,30 @@ export function graficoLineas(opciones: OpcionesLineas): HTMLElement {
       formatoX(v),
     ),
   );
-  const lineas = series.map((serie, i) =>
-    svg('path', {
-      class: opciones.animado ? 'grafico__linea grafico__linea--dibujar' : 'grafico__linea',
-      // Con largo 1, la animación no depende de lo larga que sea la línea.
-      ...(opciones.animado ? { pathLength: 1 } : {}),
-      d: serie.puntos
-        .map(([px, py], j) => `${j ? 'L' : 'M'}${x(px).toFixed(1)},${y(py).toFixed(1)}`)
-        .join(''),
-      stroke: COLORES_SERIES[i]!,
-    }),
-  );
+  const trazo = (puntos: Serie['puntos']): string =>
+    puntos.map(([px, py], j) => `${j ? 'L' : 'M'}${x(px).toFixed(1)},${y(py).toFixed(1)}`).join('');
+  const lineas = series.flatMap((serie, i) => {
+    const avanza = opciones.latido && !opciones.animado && serie.puntos.length > 1;
+    return [
+      svg('path', {
+        class: opciones.animado ? 'grafico__linea grafico__linea--dibujar' : 'grafico__linea',
+        // Con largo 1, la animación no depende de lo larga que sea la línea.
+        ...(opciones.animado ? { pathLength: 1 } : {}),
+        d: trazo(avanza ? serie.puntos.slice(0, -1) : serie.puntos),
+        stroke: COLORES_SERIES[i]!,
+      }),
+      ...(avanza
+        ? [
+            svg('path', {
+              class: 'grafico__tramo',
+              pathLength: 1,
+              d: trazo(serie.puntos.slice(-2)),
+              stroke: COLORES_SERIES[i]!,
+            }),
+          ]
+        : []),
+    ];
+  });
   // Fin de cada serie: un punto y, con pocas series que no se pisan, su nombre al lado.
   const finales = series.map((serie) => serie.puntos.at(-1)!);
   const separadas = finales
@@ -255,6 +271,8 @@ export function graficoLineas(opciones: OpcionesLineas): HTMLElement {
     .every((v, i, lista) => i === 0 || v - lista[i - 1]! >= 14);
   const extremos = series.map((serie, i) => {
     const [px, py] = finales[i]!;
+    // De dónde viene el punto cuando avanza un mes.
+    const [ax, ay] = serie.puntos.at(-2) ?? [px, py];
     return svg(
       'g',
       {},
@@ -270,6 +288,11 @@ export function graficoLineas(opciones: OpcionesLineas): HTMLElement {
         cy: y(py),
         r: 4,
         fill: COLORES_SERIES[i]!,
+        ...(opciones.latido
+          ? {
+              style: `--desde-x: ${(x(ax) - x(px)).toFixed(1)}px; --desde-y: ${(y(ay) - y(py)).toFixed(1)}px`,
+            }
+          : {}),
       }),
       directas && separadas
         ? svg(

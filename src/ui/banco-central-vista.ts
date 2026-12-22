@@ -47,6 +47,7 @@ import { simular, type MesPrevisto } from '../sim/prevision';
 import type { DecisionPendiente } from './cuadro-mando';
 import { crearDeslizador } from './componentes/deslizador';
 import { graficoLineas } from './componentes/graficos';
+import { crearMedidorTipos, type MedidorTipos } from './componentes/medidor-tipos';
 import { sonar } from './componentes/sonidos';
 import { el, type Hijo } from './dom';
 import { textoMes } from './economia-en-vivo';
@@ -100,7 +101,26 @@ const nivelDeCredibilidad = (n: number): string =>
     `juego.banco.niveles.${n < 0.25 ? 'muyBaja' : n < 0.45 ? 'baja' : n < 0.65 ? 'media' : n < 0.85 ? 'alta' : 'muyAlta'}`,
   );
 
-function cabecera(partida: Partida, id: string, banco: BancoCentral, eco: EconomiaPais): Hijo[] {
+/** El tipo que pide la situación del país (en una unión, el que le conviene a él). */
+function recomendadoPara(partida: Partida, banco: BancoCentral): number | null {
+  const pais = partida.jugador.paisId;
+  const mando = mandoDe(partida, pais);
+  if (mando === 'union') {
+    return Math.max(0, banco.tipo + deseoDelMiembro(partida, unionDelPais(pais)!, pais));
+  }
+  const situacion = mando === 'sigue' ? null : situacionDe(partida, pais);
+  return situacion && Math.max(0, tipoDeLaRegla(banco, situacion));
+}
+
+function cabecera(
+  partida: Partida,
+  id: string,
+  banco: BancoCentral,
+  eco: EconomiaPais,
+  medidor: MedidorTipos,
+): Hijo[] {
+  const recomendado = recomendadoPara(partida, banco);
+  medidor.poner({ tipo: banco.tipo, recomendado });
   const reunion = proximaReunion(partida.fecha);
   const dias = diasEntre(partida.fecha, reunion);
   const { perfil, hasta } = banco.gobernador;
@@ -110,7 +130,15 @@ function cabecera(partida: Partida, id: string, banco: BancoCentral, eco: Econom
       'div',
       { class: 'banco__tipo' },
       el('p', { class: 'banco__nombre' }, icono('banco'), nombreBanco(id)),
+      medidor.elemento,
       el('strong', { class: 'banco__cifra' }, textoTipo(banco.tipo)),
+      recomendado === null
+        ? null
+        : el(
+            'p',
+            { class: 'banco__recomendado', title: t('juego.banco.recomendadoAyuda') },
+            t('juego.banco.recomendado', { tipo: textoTipo(recomendado) }),
+          ),
       el('p', { class: 'banco__ultimo' }, ultimoCambio(banco)),
     ),
     el(
@@ -216,7 +244,6 @@ function panelUnion(
   const resultado = resultadoDeLaVotacion(prevista);
   const pesos = pesosDe(partida, union);
   const delMiembro = (1 - config.uniones[union].ejecutivo) * (pesos[propio] ?? 0);
-  const conviene = Math.max(0, banco.tipo + deseoDelMiembro(partida, union, propio));
 
   const peticiones = el(
     'div',
@@ -291,11 +318,6 @@ function panelUnion(
         n: Object.keys(pesos).length,
         peso: porcentaje(delMiembro * 100),
       }),
-    ),
-    el(
-      'p',
-      { class: 'banco__conviene' },
-      t('juego.banco.conviene', { pais: nombrePais(propio), tipo: textoTipo(conviene) }),
     ),
     peticiones,
     barraDeVotos(prevista),
@@ -612,6 +634,7 @@ function panelGobierno(
   estado: EstadoPais,
   banco: BancoCentral,
   borrador: Borrador,
+  medidor: MedidorTipos,
   alMover: (moviendo: boolean) => void,
   decidir: (accion: AccionBanco) => void,
 ): HTMLElement {
@@ -619,6 +642,7 @@ function panelGobierno(
   const politica = politicaDe(partida);
   const reunion = formatearFechaLarga(proximaReunion(partida.fecha));
   const sin = preverTipos(partida, banco);
+  const recomendado = recomendadoPara(partida, banco);
   const tabla = el('div', { class: 'banco__panel' });
   const graficos = el('div', { class: 'banco__panel' });
 
@@ -643,6 +667,7 @@ function panelGobierno(
       ? t('juego.banco.fijar.coste', { puntos: conSigno(puntos), fecha: reunion })
       : t('juego.banco.fijar.sinMover');
     fijar.disabled = tipo === (enMarcha ?? banco.tipo);
+    medidor.poner({ tipo: banco.tipo, prueba: cambia ? tipo : null, recomendado });
     const con = cambia ? preverTipos(partida, banco, tipo) : null;
     tabla.replaceChildren(apartado(t('juego.banco.prevision')), comparacion(sin, con));
     graficos.replaceChildren(graficoPrevision(sin, con));
@@ -708,7 +733,7 @@ function panelGobierno(
   const crear = boton(t('juego.banco.dinero.boton'), () => {
     const importe = (mandoDinero.valor / 100) * posible;
     borrador.dinero = 0;
-    sonar('cajaSube');
+    sonar('dineroNuevo');
     decidir({ tipo: 'dinero', importe });
   });
   const probarDinero = (parte: number): void => {
@@ -848,6 +873,8 @@ export function pendientesDelBanco(partida: Partida): DecisionPendiente[] {
 export function vistaBancoCentral({ partida, decidir }: OpcionesBanco): HTMLElement {
   const elemento = el('section', { class: 'banco', 'aria-label': t('juego.banco.titulo') });
   const borrador: Borrador = { tipo: null, objetivo: null, dinero: 0 };
+  // (Se crea una vez: la aguja va del tipo de antes al nuevo.)
+  const medidor = crearMedidorTipos({ tipo: 0 });
   let moviendo = false;
   let pendiente = false;
   let primera = true;
@@ -870,7 +897,7 @@ export function vistaBancoCentral({ partida, decidir }: OpcionesBanco): HTMLElem
     }
     let panel: HTMLElement;
     if (mando === 'gobierno') {
-      panel = panelGobierno(partida, estado, banco, borrador, mover, decidir);
+      panel = panelGobierno(partida, estado, banco, borrador, medidor, mover, decidir);
     } else if (mando === 'union') panel = panelUnion(partida, unionDelPais(pais)!, banco, decidir);
     else if (mando === 'independiente') panel = panelIndependiente(partida, estado, banco, decidir);
     else {
@@ -885,7 +912,7 @@ export function vistaBancoCentral({ partida, decidir }: OpcionesBanco): HTMLElem
       el(
         'div',
         { class: 'banco__cabecera' },
-        ...(cabecera(partida, id, banco, estado.economia) as Node[]),
+        ...(cabecera(partida, id, banco, estado.economia, medidor) as Node[]),
       ),
       panel,
       apartado(t('juego.banco.evolucion')),

@@ -34,6 +34,9 @@ import { ALERTAS_GRAVES, TIPOS_ALERTA, type TipoAlerta } from '../src/sim/alerta
 import { filaGuardado, etiquetaGuardado } from '../src/ui/guardar-cargar';
 import { crearIndicadorGuardado } from '../src/ui/indicador-guardado';
 import { bloqueEconomia } from '../src/ui/economia-en-vivo';
+import { crearMedidorTipos } from '../src/ui/componentes/medidor-tipos';
+import { textoTipo } from '../src/compartido/formato';
+import '../src/ui/estilos/banco-central.css';
 import { bloquePresupuesto } from '../src/ui/presupuesto-en-vivo';
 import { distintivoRating } from '../src/ui/rating';
 import { editorPresupuesto } from '../src/ui/presupuesto-editable';
@@ -329,7 +332,37 @@ function alertasEconomicas(): HTMLElement {
   );
 }
 
-/** El recuento de una votación (tarea f24-t4), ganada y perdida, con sus sonidos. */
+/** El medidor de los tipos de interés (tarea f26-t4), que sube y baja con su sonido. */
+function bancoCentral(): HTMLElement {
+  let tipo = 1;
+  const medidor = crearMedidorTipos({ tipo, recomendado: 2.25 });
+  const cifra = el('strong', {}, textoTipo(tipo));
+  const boton = (sentido: 1 | -1): HTMLElement => {
+    const efecto = sentido === 1 ? 'tiposSuben' : 'tiposBajan';
+    const b = el(
+      'button',
+      { class: 'boton', type: 'button' },
+      icono(sentido === 1 ? 'tipoSube' : 'tipoBaja'),
+      t(`galeria.banco.${efecto}`),
+    );
+    b.addEventListener('click', () => {
+      tipo = Math.max(0, tipo + sentido);
+      cifra.textContent = textoTipo(tipo);
+      medidor.poner({ tipo, recomendado: 2.25 });
+      sonido.activar();
+      sonido.reproducir(efecto);
+    });
+    return el('li', {}, b);
+  };
+  return seccion(
+    t('galeria.banco.titulo'),
+    t('galeria.banco.nota'),
+    medidor.elemento,
+    cifra,
+    el('ul', { class: 'galeria__sonidos' }, boton(-1), boton(1)),
+  );
+}
+
 /** La curva de un impuesto y de dónde sale el dinero (tarea f25-t3), con el IVA de España. */
 function simulador(conjunto: ConjuntoPaises): HTMLElement {
   const espana = conjunto.paises.ESP!;
@@ -365,6 +398,7 @@ function simulador(conjunto: ConjuntoPaises): HTMLElement {
   );
 }
 
+/** El recuento de una votación (tarea f24-t4), ganada y perdida, con sus sonidos. */
 function parlamento(conjunto: ConjuntoPaises): HTMLElement {
   ponerContexto({ nombreDe: (id) => conjunto.paises[id]?.nombre ?? id, ciudades: () => [] });
   const muestra = (aprobada: boolean): Acontecimiento => {
@@ -1009,6 +1043,7 @@ async function iniciar(): Promise<void> {
       ratingDeuda(),
       parlamento(conjunto),
       simulador(conjunto),
+      bancoCentral(),
       guardarCargar(conjunto),
       economia(conjunto),
       retratos(gobiernos, conjunto),
