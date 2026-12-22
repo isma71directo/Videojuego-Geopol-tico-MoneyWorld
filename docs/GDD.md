@@ -1622,9 +1622,8 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Tareas**
 1. Motor de las monedas: régimen de 2010 de cada país, cambio de mercado y reservas, con efecto en el comercio, los precios y la deuda en divisas.
 2. Lo que decide el jugador, en Economía › Moneda: régimen, devaluar o revaluar, comprar y vender reservas y controles de capital. La IA decide con las mismas reglas.
-3. Crisis de divisas: un suceso con plazo cuando se agotan las reservas (subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o aguantar).
-4. Salir del euro o de otra unión monetaria, de forma pactada o inmediata.
-5. **Audiovisual:** símbolos de las monedas, gráfico del tipo de cambio y sonidos.
+3. Crisis de divisas: un suceso con plazo cuando se agotan las reservas (subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o aguantar). Y salir del euro o de otra unión monetaria, de forma pactada o inmediata.
+4. **Audiovisual:** símbolos de las monedas, gráfico del tipo de cambio y sonidos.
 
 (Concretada con el jugador el 22/12/2026: sección 6.1.)
 
@@ -2795,7 +2794,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Tres velocidades con una, dos y tres flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64: más rápido y más fácil de elegir | Mensaje del jugador: acelerar el tiempo y quitar ×8, o tres velocidades con flechas | 5, 7, 13 |
 | 22/12/2026 | Lenguaje más correcto y con trato impersonal en todo el juego: guía de redacción (7.2), unos 600 textos reescritos y un test que la vigila | Mensaje del jugador tras fusionar la v0.26.0: más correcto y menos coloquial, sin llegar a ser técnico | 7.2, 13 |
 | 22/12/2026 | Fase 26 concretada con el jugador: en la zona euro se influye en el BCE (petición y apoyos, con votos según la economía); con un banco independiente se presiona, se nombra al gobernador o se reforma su ley en el Parlamento; si lo controla el Gobierno, tipos, objetivo de inflación y crear dinero. Reunión mensual con fecha; salir del euro, en la Fase 27 | Plan de la Fase 26 aprobado por el jugador | 6.1, 9, 13 |
-| 22/12/2026 | Fase 27 concretada con el jugador: régimen de moneda, valor y reservas en manos del Gobierno; controles de capital; crisis de divisas como suceso con plazo y decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares, con el tipo de cambio aparte. La fase pasa a 5 tareas | Plan de la Fase 27 aprobado por el jugador | 6.1, 9, 13 |
+| 22/12/2026 | Fase 27 concretada con el jugador: régimen de moneda, valor y reservas en manos del Gobierno; controles de capital; crisis de divisas como suceso con plazo y decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares, con el tipo de cambio aparte. La fase pasa a 4 tareas | Plan de la Fase 27 aprobado por el jugador | 6.1, 9, 13 |
 
 ---
 
