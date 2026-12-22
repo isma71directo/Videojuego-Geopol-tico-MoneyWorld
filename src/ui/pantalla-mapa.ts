@@ -68,7 +68,7 @@ import {
   refrescarBancoCentral,
   vistaBancoCentral,
 } from './banco-central-vista';
-import { refrescarMoneda, vistaMoneda } from './moneda-vista';
+import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -545,6 +545,8 @@ export function abrirPantallaMapa(
           partida.paises = mensaje.partida.paises;
           partida.bancos = mensaje.partida.bancos;
           partida.monedas = mensaje.partida.monedas;
+          partida.monedasPropias = mensaje.partida.monedasPropias;
+          partida.salidas = mensaje.partida.salidas;
           partida.politicaMonetaria = mensaje.partida.politicaMonetaria;
           // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
           partida.fecha = mensaje.partida.fecha;
@@ -573,6 +575,8 @@ export function abrirPantallaMapa(
         partida.politicaMonetaria = mensaje.politica;
         partida.bancos = { ...partida.bancos, [mensaje.id]: mensaje.banco };
         if (mensaje.monedas) partida.monedas = mensaje.monedas;
+        partida.monedasPropias = mensaje.monedasPropias;
+        partida.salidas = mensaje.salidas;
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
         barraPartida?.actualizar(partida);
         refrescarBancoCentral();
@@ -699,10 +703,18 @@ export function abrirPantallaMapa(
    */
   function contarBanco(hecho: Acontecimiento): void {
     if (!partida) return;
-    const suyo = (hecho.moneda ?? hecho.banco)?.id === bancoDelPais(partida.jugador.paisId);
-    const seCuentan = ['tiposSuben', 'tiposBajan', 'gobernadorNuevo', 'monedaHundida'];
+    const { paisId } = partida.jugador;
+    const suyo =
+      hecho.pais === paisId || (hecho.moneda ?? hecho.banco)?.id === bancoDelPais(paisId, partida);
+    const seCuentan = [
+      'tiposSuben',
+      'tiposBajan',
+      'gobernadorNuevo',
+      'monedaHundida',
+      'salidaUnion',
+    ];
     if (!suyo || !seCuentan.includes(hecho.tipo)) return;
-    if (hecho.tipo === 'monedaHundida') reproducir('aviso');
+    if (hecho.moneda) reproducir('aviso');
     else if (hecho.tipo !== 'gobernadorNuevo') {
       reproducir(hecho.tipo as 'tiposSuben' | 'tiposBajan');
     }
@@ -917,7 +929,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       popularidad: estado?.popularidad,
       camara: estado?.camara,
       // Para las previsiones (tarea f26-t1): el banco central que fija sus tipos.
-      banco: partida.bancos?.[bancoDelPais(id)],
+      banco: partida.bancos?.[bancoDelPais(id, partida)],
       cambio: cambioPara(partida, id),
     };
   };
@@ -1079,10 +1091,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       return [
         panelIndicadores(datosCuadro(partida)),
         panelEmergencias(),
-        panelPendientes(
-          propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : [],
-          pendientesDelBanco(partida),
-        ),
+        panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : [], [
+          ...pendientesDelBanco(partida),
+          ...pendientesDeLaMoneda(partida),
+        ]),
         panelAccesos(elementoAbierto),
       ];
     },
@@ -1381,7 +1393,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     economiaEnVivo: () => ({
                       economia: partida.paises[pais!.id]?.economia ?? null,
                       fecha: partida.fecha,
-                      moneda: monedaEnUnaLinea(partida.monedas, pais!.id),
+                      moneda: monedaEnUnaLinea(partida, pais!.id),
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),

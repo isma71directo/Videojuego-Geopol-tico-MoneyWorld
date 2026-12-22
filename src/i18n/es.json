@@ -2091,6 +2091,11 @@
           "titular": "Crisis bancaria en {pais}",
           "texto": "Varios bancos no pueden devolver los depósitos y se interrumpe el crédito."
         },
+        "crisisMoneda": {
+          "nombre": "Crisis de divisas",
+          "titular": "Crisis de divisas en {pais}",
+          "texto": "Los inversores cambian la moneda del país por dólares y el banco central se queda sin reservas para mantener su valor."
+        },
         "crisisVivienda": {
           "nombre": "Crisis de la vivienda",
           "titular": "Se desploma el mercado de la vivienda en {pais}",
@@ -2410,6 +2415,26 @@
           "nombre": "Fin de los controles",
           "titular": "{pais} levanta los límites a la salida de dinero",
           "texto": "El dinero retenido vuelve a moverse y parte de él sale del país."
+        },
+        "salidaAprobada": {
+          "nombre": "Salida de la moneda común aprobada",
+          "titular": "{pais} prepara su salida del {antigua}",
+          "texto": "La salida se prepara durante un año. Hasta entonces, hogares y empresas sacan su dinero del país."
+        },
+        "salidaRechazada": {
+          "nombre": "Salida de la moneda común rechazada",
+          "titular": "El Parlamento rechaza dejar el {antigua} ({pais})",
+          "texto": "El país sigue compartiendo la moneda y el Gobierno pierde popularidad."
+        },
+        "salidaCancelada": {
+          "nombre": "Salida de la moneda común cancelada",
+          "titular": "{pais} renuncia a dejar el {antigua}",
+          "texto": "El dinero deja de salir del país, pero el Gobierno pierde popularidad por el cambio de rumbo."
+        },
+        "salidaUnion": {
+          "nombre": "Salida de la moneda común",
+          "titular": "{pais} deja el {antigua}",
+          "texto": "La nueva moneda del país es: {nueva}. Suben los precios de lo importado y pesa más la deuda en la moneda antigua, pero el país vuelve a decidir sus tipos de interés y el valor de su moneda."
         }
       },
       "clases": {
@@ -2524,7 +2549,12 @@
         "pactar": "Negociar ayudas a cambio de su permanencia",
         "pagar": "Aceptar todas sus exigencias",
         "dejar": "Permitir su marcha",
-        "plantarse": "Exigir la devolución de las ayudas"
+        "plantarse": "Exigir la devolución de las ayudas",
+        "subirTipos": "Subir los tipos de interés",
+        "devaluar": "Devaluar la moneda",
+        "aguantar": "Defender el cambio con las reservas",
+        "limitar": "Limitar la salida de dinero",
+        "fmi": "Pedir ayuda al FMI"
       },
       "cerrada": {
         "titulo": "Balance final",
@@ -2533,7 +2563,26 @@
         "puesto": "Gasto adicional",
         "ayuda": "Ayuda exterior"
       },
-      "abiertas": "Emergencias abiertas"
+      "abiertas": "Emergencias abiertas",
+      "divisas": {
+        "quedan": "Quedan {reservas} en reservas ({meses} meses de importaciones) y la moneda es un {cara} más cara de lo que indica el mercado.",
+        "sinDecidir": "Sin una decisión antes del plazo, decide el mercado y la moneda se hunde.",
+        "cambio": "pierde un {n} de su valor",
+        "tipo": "tipos al {n}",
+        "nivel1": "sale la mitad del dinero, la inversión baja un {n}",
+        "nivel2": "los bancos limitan las retiradas, la inversión baja un {n}",
+        "reservas": "reservas {n}",
+        "prestamo": "préstamo al Estado de {n} a cambio de reducir el déficit",
+        "confianza": "confianza {n}",
+        "riesgo": "riesgo de hundirse: {n}",
+        "imposible": {
+          "limitar": "Ya hay un corralito en vigor.",
+          "fmi": "El FMI no concede otro préstamo en este momento."
+        },
+        "vencida": "El plazo terminó sin una decisión.",
+        "hundida": "Aun así, la moneda se ha hundido y desde ahora flota.",
+        "resiste": "La moneda ha resistido."
+      }
     },
     "noticias": {
       "franja": "Últimas noticias",
@@ -2594,7 +2643,9 @@
         "cansancio": "Subidas y derrotas recientes",
         "reforma": "Postura ante la ley",
         "prestigio": "Prestigio del banco central",
-        "precios": "Inflación por encima del objetivo"
+        "precios": "Inflación por encima del objetivo",
+        "union": "Temor a dejar la moneda común",
+        "crisis": "Paro y prima de riesgo altos"
       },
       "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
@@ -2788,7 +2839,8 @@
         "espera": "No se puede presentar otra ley del banco central hasta el {fecha}.",
         "nombres": {
           "bancoIndependiente": "Ley de independencia del banco central",
-          "bancoIntervenido": "Ley que quita la independencia al banco central"
+          "bancoIntervenido": "Ley que quita la independencia al banco central",
+          "salidaUnion": "Ley para dejar de compartir la moneda"
         }
       },
       "fijar": {
@@ -2917,7 +2969,39 @@
         "PRB": "rublo transnistrio",
         "XOF": "franco CFA (África Occidental)",
         "XAF": "franco CFA (África Central)",
-        "XCD": "dólar del Caribe Oriental"
+        "XCD": "dólar del Caribe Oriental",
+        "BYR": "rublo bielorruso",
+        "EEK": "corona estonia",
+        "LTL": "litas lituano",
+        "LVL": "lats letón",
+        "MRO": "uguiya",
+        "STD": "dobra",
+        "VEF": "bolívar venezolano",
+        "ZMK": "kwacha zambiano",
+        "ATS": "chelín austriaco",
+        "BEF": "franco belga",
+        "CYP": "libra chipriota",
+        "DEM": "marco alemán",
+        "ESP": "peseta española",
+        "FIM": "marco finlandés",
+        "FRF": "franco francés",
+        "GRD": "dracma griego",
+        "IEP": "libra irlandesa",
+        "ITL": "lira italiana",
+        "LUF": "franco luxemburgués",
+        "MTL": "lira maltesa",
+        "NLG": "florín neerlandés",
+        "PTE": "escudo portugués",
+        "SKK": "corona eslovaca",
+        "SIT": "tólar esloveno",
+        "ADP": "peseta andorrana",
+        "ECS": "sucre ecuatoriano",
+        "SVC": "colón salvadoreño",
+        "PAB": "balboa panameño",
+        "ZWL": "dólar zimbabuense",
+        "GDD": "dólar granadino",
+        "GWP": "peso de Guinea-Bisáu",
+        "MLF": "franco maliense"
       },
       "cambio": "1 {a} = {n} {b}",
       "unAnio": "{n} en 12 meses",
@@ -3004,13 +3088,15 @@
         "paro": "Paro",
         "pib": "PIB",
         "deuda": "Deuda pública",
-        "reservas": "Reservas"
+        "reservas": "Reservas",
+        "interes": "Interés de la deuda nueva"
       },
       "coste": "Coste inmediato",
       "costes": {
         "popularidad": "Popularidad",
         "confianza": "Confianza",
-        "credibilidad": "Credibilidad"
+        "credibilidad": "Credibilidad",
+        "prima": "Prima de riesgo"
       },
       "sinCoste": "Sin coste inmediato",
       "caeria": "Aun así, las reservas se agotarían en {fecha} y la moneda caería.",
@@ -3023,6 +3109,43 @@
       "ficha": {
         "nombre": "Moneda",
         "ayuda": "El tipo de cambio de su moneda frente al dólar y lo que ha cambiado desde enero de 2010."
+      },
+      "nacional": "moneda nacional",
+      "pendientes": {
+        "tramite": "Votación: dejar el {moneda}",
+        "transicion": "El país deja el {moneda}"
+      },
+      "salida": {
+        "titulo": "Dejar el {moneda}",
+        "como": "Cómo salir",
+        "probar": "Con una moneda propia, el Gobierno decide los tipos de interés y puede devaluar. Al principio la economía empeora. Al elegir una opción se muestra lo que cambiaría.",
+        "modos": {
+          "pactada": {
+            "nombre": "Salida pactada",
+            "nota": "La vota el Parlamento y se prepara durante {meses} meses. Mientras tanto sale dinero del país: la confianza cambia {confianza} puntos cada mes. Los socios la aceptan.",
+            "aplicar": "Presentar la ley en el Parlamento",
+            "decretar": "Decretar la salida pactada"
+          },
+          "inmediata": {
+            "nombre": "Salida inmediata",
+            "nota": "Se decreta de un día para otro. Los bancos cierran y empieza un corralito, el pánico es mayor y los antiguos socios compran menos durante años.",
+            "aplicar": "Dejar la moneda común hoy"
+          }
+        },
+        "consecuencias": "Frente a seguir como ahora",
+        "nueva": "La nueva moneda sería: {nueva}. Perdería un {caida} de su valor el primer día.",
+        "nuevaSube": "La nueva moneda sería: {nueva}. Ganaría un {caida} de valor el primer día.",
+        "a12": "Al año de salir",
+        "a36": "A los tres años",
+        "coste": "Coste el día de la salida",
+        "tramite": "La ley para dejar el {moneda} está presentada: el Parlamento la vota el {fecha}.",
+        "tramiteDecreto": "El decreto para dejar el {moneda} entra en vigor el {fecha}.",
+        "transicion": "La salida está aprobada: el país deja el {moneda} el {fecha}. Hasta entonces sale dinero cada mes.",
+        "espera": "No se puede volver a proponer una salida pactada hasta el {fecha}.",
+        "retirar": "Retirar la ley",
+        "retirarNota": "No cuesta popularidad, pero no se puede volver a proponer hasta dentro de {meses} meses.",
+        "quedarse": "Cancelar la salida",
+        "quedarseNota": "El dinero deja de salir, pero cuesta {popularidad} de popularidad."
       }
     }
   },

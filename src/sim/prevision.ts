@@ -110,6 +110,15 @@ export interface OpcionesPrevision {
   banco?: BancoCentral;
   /** Su moneda (Fase 27); sin ella, el comercio no cambia. */
   cambio?: CambioPrevisto;
+  /**
+   * Lo que pasa al empezar cada mes (0, el primero): puede cambiar el país y darle otro banco u otra
+   * moneda (salir de una unión, tarea f27-t3).
+   */
+  cadaMes?: (
+    mes: number,
+    pais: Pick<PaisParaPrever, 'economia' | 'presupuesto' | 'mercado'>,
+    usa: { banco: BancoCentral | null; cambio: CambioPrevisto | null },
+  ) => { banco: BancoCentral; cambio: CambioPrevisto } | undefined;
 }
 
 /**
@@ -125,8 +134,8 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   const presupuesto = structuredClone(pais.presupuesto);
   const mercado = pais.mercado ? structuredClone(pais.mercado) : null;
   const estado = { tesoreria: pais.tesoreria };
-  const banco = opciones.banco ? structuredClone(opciones.banco) : null;
-  const cambio = opciones.cambio ? structuredClone(opciones.cambio) : null;
+  let banco = opciones.banco ? structuredClone(opciones.banco) : null;
+  let cambio = opciones.cambio ? structuredClone(opciones.cambio) : null;
   let cerrado = mercado?.cerrado ?? false;
   const dias = diasUnoSiguientes(opciones.fecha, opciones.meses ?? MESES_PREVISION);
   const foto = (fecha: string): MesPrevisto => {
@@ -157,6 +166,8 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   };
   const meses = [foto(opciones.fecha)];
   dias.forEach((dia, k) => {
+    const nuevo = opciones.cadaMes?.(k, { economia, presupuesto, mercado }, { banco, cambio });
+    if (nuevo) ({ banco, cambio } = nuevo);
     if (banco) preverMes(id, banco, economia, dia);
     if (cambio) preverMoneda({ economia, presupuesto, mercado } as EstadoPais, cambio);
     avanzarMes(economia);

@@ -16,11 +16,11 @@
  * El dinero de cada país se cuenta al cambio de enero de 2010. Motor puro, sin interfaz; parámetros en
  * src/sim/config/moneda.json.
  */
-import { bancoDelPais, esUnion, miembrosDe } from './banco-central';
 import config from './config/moneda.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, pibNominal, tipoReal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
+import { bancoDelPais, esUnion, miembrosDe, papelDe, type ConMonedas } from './uniones';
 
 export type Regimen = 'flotante' | 'fija';
 /** El banco de la moneda a la que se ata una fija: el dólar o el euro. */
@@ -35,6 +35,8 @@ export interface HechoMoneda {
   caida?: number;
   /** A qué queda atada. */
   ancla?: Ancla;
+  /** Al dejar de compartirla: de qué banco era la antigua. */
+  de?: string;
 }
 
 /** Controles de capital: ninguno, límite a la salida de dinero o corralito. */
@@ -72,7 +74,9 @@ export interface Moneda {
   /** Lo que se ha comprado (o vendido) este mes (dólares). */
   intervenido: number;
   /** Desde cuándo se puede volver a cambiar cada cosa. */
-  desde: { regimen?: string; mover?: string; controles?: string };
+  desde: { regimen?: string; mover?: string; controles?: string; crisis?: string };
+  /** La crisis de divisas que está abierta (src/sim/crisis-divisas.ts). */
+  crisis?: string;
   /** Unidades por dólar y reservas de cada mes desde que empezó la partida (para los gráficos). */
   serie: number[];
   serieReservas: number[];
@@ -93,6 +97,8 @@ export interface SectorExterior {
   deudaDivisas: number;
   /** Los controles de capital en vigor (sin ellos, no está). */
   controles?: NivelControles;
+  /** Parte de las exportaciones que se pierde por la mala relación con los antiguos socios. */
+  roces?: number;
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -107,12 +113,14 @@ export interface PaisParaMoneda {
 export const codigoDe = (pais: string): string =>
   (config.codigos as Record<string, string>)[pais] ?? 'USD';
 
-export const monedaDelPais = (partida: Pick<Partida, 'monedas'>, pais: string): Moneda | null =>
-  partida.monedas?.[bancoDelPais(pais)] ?? null;
+export const monedaDelPais = (
+  partida: Pick<Partida, 'monedas' | 'monedasPropias'>,
+  pais: string,
+): Moneda | null => partida.monedas?.[bancoDelPais(pais, partida)] ?? null;
 
 /** Los países que usan la moneda de un banco y cuentan para ella (los de su unión, o el suyo). */
-const paisesDe = (banco: string): readonly string[] =>
-  esUnion(banco) ? miembrosDe(banco) : [banco];
+const paisesDe = (banco: string, partida: ConMonedas): readonly string[] =>
+  esUnion(banco) ? miembrosDe(banco, partida) : [banco];
 
 /** Unidades por dólar, ahora. */
 export function cambioPorDolar(monedas: Monedas, banco: string): number {
@@ -126,7 +134,7 @@ export const enDolares = (monedas: Monedas, banco: string): number =>
 
 /** Lo que importa al mes una moneda (dólares). */
 export function importacionesAlMes(partida: Partida, banco: string): number {
-  const total = paisesDe(banco).reduce((suma, id) => {
+  const total = paisesDe(banco, partida).reduce((suma, id) => {
     const economia = partida.paises[id]?.economia;
     return suma + (economia ? pibNominal(economia) * economia.demanda.importaciones : 0);
   }, 0);
@@ -186,7 +194,7 @@ export function mundoDe(partida: Partida): Mundo {
 function dentroDe(partida: Partida, banco: string): Mundo | null {
   let peso = 0;
   const dentro: Mundo = { precios: 0, empuje: 0 };
-  for (const id of paisesDe(banco)) {
+  for (const id of paisesDe(banco, partida)) {
     const economia = partida.paises[id]?.economia;
     if (!economia) continue;
     peso += economia.pib;
@@ -214,7 +222,7 @@ export function deudaEnDivisas(
   datos: PaisParaMoneda['datos'],
 ): number {
   // (En una unión, o con la moneda de otro, se debe en la propia.)
-  if (bancoDelPais(pais) !== pais || pais === 'USA') return 0;
+  if (papelDe(pais, {}) !== 'propio' || pais === 'USA') return 0;
   const { porRenta, maximo, parteDeLaExterior } = config.deuda;
   const { deudaExteriorPublica: exterior, deudaPib, pib } = datos;
   if (!exterior || !deudaPib || !pib) return porRenta[economia.nivelRenta];
@@ -238,7 +246,7 @@ export function ponerMonedas(
   const monedas: Monedas = {};
   for (const banco of Object.keys(partida.bancos ?? {})) {
     // (El cambio de una unión es el de cualquiera de sus miembros.)
-    const suyos = paisesDe(banco);
+    const suyos = paisesDe(banco, partida);
     const sabido = (config.cambio as Record<string, number>)[banco];
     const cambio2010 =
       sabido ?? suyos.map((id) => paises[id]?.datos.tipoCambio).find((c) => c && c > 0) ?? 1;
@@ -273,7 +281,7 @@ export function ponerMonedas(
     };
   }
   for (const [banco, moneda] of Object.entries(monedas)) {
-    const suyas = paisesDe(banco).map(
+    const suyas = paisesDe(banco, partida).map(
       (id) =>
         paises[id]?.datos.reservasDivisas ?? (config.reservas as Record<string, number>)[id] ?? 0,
     );
@@ -314,7 +322,7 @@ export function flujoDeReservas(moneda: Moneda, pib: number, meses: number): num
 
 /** El PIB (dólares de ahora al año) de los países de una moneda. */
 export function pibDe(partida: Partida, banco: string): number {
-  const total = paisesDe(banco).reduce((suma, id) => {
+  const total = paisesDe(banco, partida).reduce((suma, id) => {
     const economia = partida.paises[id]?.economia;
     return suma + (economia ? pibNominal(economia) : 0);
   }, 0);
@@ -324,7 +332,7 @@ export function pibDe(partida: Partida, banco: string): number {
 /** El país que da la cara por una moneda en las noticias. */
 const paisDeLaMoneda = (partida: Partida, banco: string): string | null =>
   esUnion(banco)
-    ? (miembrosDe(banco).find((id) => partida.paises[id]) ?? null)
+    ? (miembrosDe(banco, partida).find((id) => partida.paises[id]) ?? null)
     : partida.paises[banco]
       ? banco
       : null;
@@ -345,7 +353,7 @@ function soltarMoneda(moneda: Moneda): number {
 export function hundirMoneda(partida: Partida, banco: string, fecha: string): void {
   const c = config.caida;
   const caida = soltarMoneda(partida.monedas![banco]!);
-  for (const id of paisesDe(banco)) {
+  for (const id of paisesDe(banco, partida)) {
     const estado = partida.paises[id];
     if (!estado?.economia) continue;
     cambiarConfianza(estado.economia, -c.confianza);
@@ -376,7 +384,9 @@ function avanzarMoneda(partida: Partida, banco: string, mundo: Mundo, fecha: str
   const meses = mesesDeReservas(partida, banco);
   moneda.flujo = flujoDeReservas(moneda, pibDe(partida, banco), meses);
   moneda.reservas = Math.max(0, moneda.reservas + moneda.flujo);
-  if (moneda.flujo < 0 && mesesDeReservas(partida, banco) < config.reservasMes.mesesMinimo) {
+  // (Con una crisis abierta, primero decide el Gobierno.)
+  const agotadas = mesesDeReservas(partida, banco) < config.reservasMes.mesesMinimo;
+  if (moneda.flujo < 0 && agotadas && !moneda.crisis) {
     hundirMoneda(partida, banco, fecha);
   }
 }
@@ -388,6 +398,10 @@ export function notarLaMoneda(estado: EstadoPais, moneda: Moneda, mundo: Mundo):
   if (!economia || !exterior) return;
   if (moneda.controles > 0) exterior.controles = moneda.controles;
   else delete exterior.controles;
+  if (exterior.roces) {
+    exterior.roces *= Math.pow(0.5, 1 / config.salida.mesesRoces);
+    if (exterior.roces < 0.002) delete exterior.roces;
+  }
   const real = moneda.valor + Math.log(economia.nivelPrecios) - mundo.precios;
   const sube = real - exterior.real;
   exterior.real = real;
@@ -428,13 +442,13 @@ export interface CambioPrevisto {
 
 /** La moneda de un país para una previsión, o undefined si no tiene. */
 export function cambioPara(partida: Partida, pais: string): CambioPrevisto | undefined {
-  const banco = bancoDelPais(pais);
+  const banco = bancoDelPais(pais, partida);
   const moneda = partida.monedas?.[banco];
   if (!moneda) return undefined;
   const manda = moneda.ancla ?? banco;
   let peso = 0;
   let baja = 0;
-  for (const id of paisesDe(manda)) {
+  for (const id of paisesDe(manda, partida)) {
     const economia = partida.paises[id]?.economia;
     if (!economia) continue;
     peso += economia.pib;

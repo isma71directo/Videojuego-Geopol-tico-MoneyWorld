@@ -5,9 +5,11 @@ import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import config from '../src/sim/config/moneda.json';
+import es from '../src/i18n/es.json';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { decidirMoneda, type AccionMoneda } from '../src/sim/politica-cambiaria';
-import { refrescarMoneda, vistaMoneda } from '../src/ui/moneda-vista';
+import { decidirSalida, type AccionUnion } from '../src/sim/salida-union';
+import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from '../src/ui/moneda-vista';
 import {
   cambioDeValor,
   monedaEnUnaLinea,
@@ -29,8 +31,10 @@ function abrir(paisId: string, preparar?: (partida: Partida) => void) {
   const partida = structuredClone(original);
   partida.jugador = { ...partida.jugador, paisId };
   preparar?.(partida);
-  const decidir = vi.fn((accion: AccionMoneda) => {
-    decidirMoneda(partida, paisId, accion);
+  const decidir = vi.fn((accion: AccionMoneda | AccionUnion) => {
+    if (accion.tipo === 'salir' || accion.tipo === 'quedarse') {
+      decidirSalida(partida, paisId, accion);
+    } else decidirMoneda(partida, paisId, accion);
     refrescarMoneda();
   });
   const elemento = vistaMoneda({ partida, decidir });
@@ -74,9 +78,9 @@ describe('los nombres de las monedas', () => {
   });
 
   it('en la ficha de un país, en una línea', () => {
-    expect(monedaEnUnaLinea(original.monedas, 'EGY')).toBe('Libra egipcia · 1 $ = 5,622 EGP');
-    expect(monedaEnUnaLinea(original.monedas, 'EST')).toBe('Corona estonia · atada al euro');
-    expect(monedaEnUnaLinea(undefined, 'EGY')).toBeUndefined();
+    expect(monedaEnUnaLinea(original, 'EGY')).toBe('Libra egipcia · 1 $ = 5,622 EGP');
+    expect(monedaEnUnaLinea(original, 'EST')).toBe('Corona estonia · atada al euro');
+    expect(monedaEnUnaLinea({}, 'EGY')).toBeUndefined();
   });
 });
 
@@ -143,11 +147,48 @@ describe('la pestaña Moneda', () => {
     expect(elemento.querySelector('.boton--principal')).toBeNull();
   });
 
-  it('quien comparte la moneda no tiene mandos', () => {
+  it('quien comparte la moneda no tiene mandos: solo puede dejar de compartirla', () => {
     const { elemento } = abrir('ESP');
-    expect(elemento.textContent).toContain('comparte el euro con otros');
-    expect(elemento.querySelector('input, button')).toBeNull();
+    expect(elemento.textContent).toContain('comparte el euro con otros 15 países');
+    expect(elemento.querySelector('input')).toBeNull();
+    const botones = [...elemento.querySelectorAll('button')].map((b) => b.textContent);
+    expect(botones).toEqual(['Salida pactada', 'Salida inmediata']);
     expect(abrir('ECU').elemento.textContent).toContain('usa el dólar estadounidense');
+  });
+
+  it('salir del euro: antes de decidirlo se ve la moneda nueva, los votos y lo que cambia', () => {
+    const { elemento, pulsar, decidir, partida } = abrir('ESP');
+    pulsar('Salida pactada');
+    const panel = elemento.querySelector<HTMLElement>('.moneda__consecuencias')!;
+    expect(panel.hidden).toBe(false);
+    expect(panel.textContent).toContain('peseta española');
+    expect(panel.textContent).toMatch(/Perdería un \d+ % de su valor/);
+    expect(panel.querySelector('.votos')).not.toBeNull();
+    expect(panel.querySelector('[data-medida="pib"] td')!.getAttribute('data-tono')).toBe('mal');
+    expect(decidir).not.toHaveBeenCalled();
+    pulsar('Presentar la ley en el Parlamento');
+    expect(decidir).toHaveBeenCalledWith({ tipo: 'salir', modo: 'pactada' });
+    expect(elemento.textContent).toContain('el Parlamento la vota el 1 de marzo de 2010');
+    expect(pendientesDeLaMoneda(partida)).toHaveLength(1);
+    pulsar('Retirar la ley');
+    expect(pendientesDeLaMoneda(partida)).toHaveLength(0);
+    expect(elemento.textContent).toContain('No se puede volver a proponer');
+  });
+
+  it('las monedas antiguas tienen su nombre en el juego: los navegadores no los traen', () => {
+    for (const codigo of [...Object.values(config.codigosPropios), 'EEK', 'LTL', 'VEF', 'ZMK']) {
+      expect(es.juego.moneda.nombres, codigo).toHaveProperty(codigo);
+    }
+  });
+
+  it('salida inmediata: la pestaña pasa a tener todos los mandos de la moneda nueva', () => {
+    const { elemento, pulsar } = abrir('ESP');
+    pulsar('Salida inmediata');
+    expect(elemento.querySelector('.votos')).toBeNull();
+    pulsar('Dejar la moneda común hoy');
+    expect(elemento.querySelector('.banco__nombre')!.textContent).toBe('peseta española');
+    expect(elemento.querySelector('.deslizador__control')).not.toBeNull();
+    expect(elemento.textContent).toContain('Corralito');
   });
 
   it('el dólar no se ata a nada', () => {

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.27.0",
-  "actualizado": "2026-12-22T08:53:43Z",
+  "actualizado": "2026-12-22T09:10:55Z",
   "faseActiva": "fase-27",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "v0.27.0 fusionada. Fase 27 (moneda y divisas) concretada con el jugador: régimen, valor y reservas; controles de capital; crisis de divisas con decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares.",
-    "siguientePaso": "Tarea f27-t3: crisis de divisas (suceso con plazo) y salida del euro, pactada o inmediata.",
+    "siguientePaso": "Tarea f27-t4: símbolos de las monedas, gráfico del tipo de cambio y de las reservas, y sonidos. Después, cerrar la v0.28.0 y abrir su solicitud de cambio.",
     "pendienteDelJugador": ["Probar la v0.27.0"]
   },
   "etapas": [
@@ -1560,20 +1560,20 @@
           "titulo": "Decisiones del jugador en Economía › Moneda: régimen, devaluar o revaluar, comprar y vender reservas y controles de capital; la IA, con las mismas reglas",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/a31b482d1f44fe6b47e535cd1cc089ef31b20e12"
         },
         {
           "id": "f27-t3",
           "titulo": "Crisis de divisas, un suceso con plazo cuando se agotan las reservas (subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o aguantar), y salida del euro o de otra unión monetaria, pactada o inmediata",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f27-t4",
           "titulo": "Audiovisual: símbolos de las monedas, gráfico del tipo de cambio y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]

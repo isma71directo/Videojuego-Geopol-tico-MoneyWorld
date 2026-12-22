@@ -23,7 +23,7 @@ import {
 } from './efectos';
 import { negociar, type AccionNegociacion } from './acreedores';
 import { votarImpuestos, type Camara } from './parlamento';
-import { ayudar, responder, type Respuesta } from './respuestas';
+import { ayudar, hechoDe, responder, type Respuesta } from './respuestas';
 import type { PresupuestoDecidido } from './hacienda';
 import type { CambioPresupuesto } from './presupuesto';
 import { avanzarPartida, type EstadoPais, type Partida } from './partida';
@@ -34,6 +34,8 @@ import {
   type PoliticaMonetariaPropia,
 } from './politica-monetaria';
 import type { Monedas } from './moneda';
+import { decidirSalida, type AccionUnion, type Salidas } from './salida-union';
+import type { MonedasPropias } from './uniones';
 import { decidirMoneda, type AccionMoneda } from './politica-cambiaria';
 import { recordarPrevision } from './prevision';
 import {
@@ -81,7 +83,7 @@ export type OrdenMotor =
   /** Lo que decide sobre su banco central y los tipos de interés (tarea f26-t2). */
   | { tipo: 'bancoCentral'; accion: AccionBanco }
   /** Lo que decide sobre su moneda (tarea f27-t2), al momento. */
-  | { tipo: 'moneda'; accion: AccionMoneda }
+  | { tipo: 'moneda'; accion: AccionMoneda | AccionUnion }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -135,6 +137,9 @@ export interface BancoMotor {
   banco: BancoCentral;
   /** Las monedas, que también cambian con lo que se decide (Fase 27). */
   monedas?: Monedas;
+  /** Quién ha dejado de compartir la suya y quién lo prepara (tarea f27-t3). */
+  monedasPropias?: MonedasPropias;
+  salidas?: Salidas;
   propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia' | 'mercado'>;
 }
 
@@ -217,7 +222,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   /** El banco central del jugador, para la pantalla. */
   const banco = (): BancoMotor[] => {
     if (!partida?.bancos) return [];
-    const id = bancoDelPais(partida.jugador.paisId);
+    const id = bancoDelPais(partida.jugador.paisId, partida);
     const { tesoreria, popularidad, economia, mercado } = partida.paises[partida.jugador.paisId]!;
     return structuredClone([
       {
@@ -226,6 +231,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         id,
         banco: partida.bancos[id]!,
         monedas: partida.monedas,
+        monedasPropias: partida.monedasPropias,
+        salidas: partida.salidas,
         propio: { tesoreria, popularidad, economia, mercado },
       },
     ]);
@@ -334,13 +341,23 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         return [...banco(), ...noticias()];
       }
       if (orden.tipo === 'moneda') {
-        if (!partida || !decidirMoneda(partida, partida.jugador.paisId, orden.accion)) return [];
+        if (!partida) return [];
+        const { paisId } = partida.jugador;
+        const { accion } = orden;
+        const hecho =
+          accion.tipo === 'salir' || accion.tipo === 'quedarse'
+            ? decidirSalida(partida, paisId, accion)
+            : decidirMoneda(partida, paisId, accion);
+        if (!hecho) return [];
         return [...banco(), ...noticias()];
       }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];
-        responder(partida, partida.jugador.paisId, orden.hecho, orden.respuesta, azar);
-        return noticias();
+        const { paisId } = partida.jugador;
+        responder(partida, paisId, orden.hecho, orden.respuesta, azar);
+        // (Una crisis de divisas cambia también la moneda y los tipos.)
+        const deDivisas = hechoDe(partida, paisId, orden.hecho)?.tipo === 'crisisMoneda';
+        return [...(deDivisas ? banco() : []), ...noticias()];
       }
       if (orden.tipo === 'ayudar') {
         if (!partida) return [];
@@ -390,7 +407,11 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         avanzarTramo(tramo);
         quedan -= tramo;
         const nuevas = noticias();
-        mensajes.push(...nuevas);
+        // (Si cambia la moneda del jugador, la pantalla la necesita para contarlo.)
+        const cambiaLaMoneda = nuevas.some(({ hechos }) =>
+          hechos.some((h) => h.moneda && h.pais === partida!.jugador.paisId),
+        );
+        mensajes.push(...(cambiaLaMoneda ? banco() : []), ...nuevas);
         // Una votación propia que llega en su fecha para el tiempo, como los sucesos importantes.
         const vota = nuevas.some(({ hechos }) =>
           hechos.some((h) => h.votacion && h.pais === partida!.jugador.paisId),

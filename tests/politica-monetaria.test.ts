@@ -124,7 +124,7 @@ describe('influir en el BCE', () => {
     const partida = con('ESP');
     const { tipo } = partida.bancos!.EUR!;
     decidir(partida, { tipo: 'pedir', sentido: -1 });
-    for (const pais of miembrosDe('EUR')) decidir(partida, { tipo: 'apoyo', pais }, si);
+    for (const pais of miembrosDe('EUR', {})) decidir(partida, { tipo: 'apoyo', pais }, si);
     expect(partida.bancos!.EUR!.tipo).toBe(tipo);
     const { popularidad } = partida.paises.ESP!;
     reunion(partida);

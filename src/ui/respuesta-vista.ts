@@ -6,10 +6,17 @@
  */
 import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dineroConSigno, dolares, enteros } from '../compartido/formato';
+import { dineroConSigno, dolares, enteros, textoTipo } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento, PaisConDatos } from '../sim/acontecimientos';
+import {
+  frenoDe,
+  preverDivisas,
+  SALIDAS_CRISIS,
+  type PrevisionDivisas,
+} from '../sim/crisis-divisas';
 import { pibNominal } from '../sim/economia';
+import { desalineacion, mesesDeReservas } from '../sim/moneda';
 import type { OrdenMotor } from '../sim/motor';
 import type { Partida } from '../sim/partida';
 import { MINISTERIOS } from '../sim/presupuesto';
@@ -68,6 +75,7 @@ export function accionPosible(hecho: Acontecimiento): 'responder' | 'ayudar' | n
 
 /** Un tanto por ciento sin decimales. */
 const redondo = (valor: number): string => `${enteros(Math.round(valor))} %`;
+const unDecimal = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
 const DIA = 86_400_000;
 const pasosDinero = 50;
 const ANCHO = 520;
@@ -274,6 +282,73 @@ function eleccionPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
   ];
 }
 
+/** Lo que trae cada salida de una crisis de divisas (tarea f27-t3). */
+function loQueTrae(p: PrevisionDivisas): string {
+  const c = 'juego.respuesta.divisas';
+  return [
+    p.cambio === undefined ? '' : t(`${c}.cambio`, { n: redondo(-p.cambio * 100) }),
+    p.tipo === undefined ? '' : t(`${c}.tipo`, { n: textoTipo(p.tipo) }),
+    p.nivel === undefined
+      ? ''
+      : t(`${c}.nivel${p.nivel}`, { n: redondo(frenoDe(p.nivel).inversion * 100) }),
+    p.reservas === undefined
+      ? ''
+      : t(`${c}.reservas`, {
+          n: `${p.reservas > 0 ? '+' : ''}${dineroConSigno(p.reservas)}`,
+        }),
+    p.prestamo === undefined ? '' : t(`${c}.prestamo`, { n: dolares(p.prestamo) }),
+    Math.abs(p.popularidad) < 0.05
+      ? ''
+      : t('juego.respuesta.protesta.popularidad', { puntos: conSigno(p.popularidad) }),
+    Math.abs(p.confianza) < 0.05 ? '' : t(`${c}.confianza`, { n: conSigno(p.confianza) }),
+    t(`${c}.riesgo`, { n: redondo(p.riesgo * 100) }),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/** Una crisis de divisas propia: las reservas que quedan y entre qué se elige. */
+function crisisPropia(hecho: Acontecimiento): Hijo[] {
+  const { partida, enviar } = fuente!;
+  const { paisId } = partida.jugador;
+  const moneda = partida.monedas![paisId]!;
+  const salidas = SALIDAS_CRISIS.map((salida) => {
+    const previsto = preverDivisas(partida, paisId, salida);
+    const nombre =
+      salida === 'limitar' && previsto?.nivel === 2
+        ? t('juego.moneda.aplicar.controles.2')
+        : t(`juego.respuesta.opciones.${salida}`);
+    const boton = el(
+      'button',
+      { type: 'button', 'data-opcion': salida, disabled: previsto === null },
+      el('strong', {}, nombre),
+      el(
+        'span',
+        {},
+        previsto ? loQueTrae(previsto) : t(`juego.respuesta.divisas.imposible.${salida}`),
+      ),
+    );
+    boton.addEventListener('click', () => {
+      enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion: salida } });
+    });
+    return el('li', {}, boton);
+  });
+  return [
+    apartado(
+      t('juego.respuesta.protesta.titulo'),
+      nota(
+        t('juego.respuesta.divisas.quedan', {
+          reservas: dolares(moneda.reservas),
+          meses: unDecimal.format(mesesDeReservas(partida, paisId)),
+          cara: redondo((Math.exp(Math.max(0, desalineacion(moneda))) - 1) * 100),
+        }),
+      ),
+      el('ul', { class: 'respuesta__opciones' }, ...salidas),
+      nota(t('juego.respuesta.divisas.sinDecidir')),
+    ),
+  ];
+}
+
 /** Mandar dinero y efectivos a la emergencia de otro país. */
 function emergenciaAjena(hecho: Acontecimiento): Hijo[] {
   const { partida, enviar } = fuente!;
@@ -372,6 +447,19 @@ function emergenciaAjena(hecho: Acontecimiento): Hijo[] {
 /** Cómo ha acabado: lo que se ha salvado, lo que ha costado y quién ha ayudado. */
 function balance(hecho: Acontecimiento): Hijo[] {
   const emergencia = hecho.emergencia!;
+  if (hecho.tipo === 'crisisMoneda') {
+    const { opcion, hundida } = emergencia;
+    return [
+      nota(
+        opcion
+          ? t('juego.respuesta.protesta.hecho', {
+              opcion: t(`juego.respuesta.opciones.${opcion}`).toLowerCase(),
+            })
+          : t('juego.respuesta.divisas.vencida'),
+      ),
+      nota(t(`juego.respuesta.divisas.${hundida ? 'hundida' : 'resiste'}`)),
+    ];
+  }
   if (seElige(hecho)) {
     return emergencia.opcion
       ? [
@@ -441,9 +529,11 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
     cifrasDe(hecho).length > 0 ? fichasDe(hecho) : null,
     accion ? plazo(hecho) : null,
     ...(accion === 'responder'
-      ? protesta
-        ? eleccionPropia(hecho, estado)
-        : emergenciaPropia(hecho, estado)
+      ? hecho.tipo === 'crisisMoneda'
+        ? crisisPropia(hecho)
+        : protesta
+          ? eleccionPropia(hecho, estado)
+          : emergenciaPropia(hecho, estado)
       : accion === 'ayudar'
         ? emergenciaAjena(hecho)
         : hecho.emergencia?.cerrada

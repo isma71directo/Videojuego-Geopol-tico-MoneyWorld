@@ -1,11 +1,27 @@
 /** Cómo se llama y cómo se escribe cada moneda (Fase 27): «libra egipcia», «EGP», «1 $ = 5,62 EGP». */
-import { bancoDelPais } from '../sim/banco-central';
+import configBanco from '../sim/config/banco-central.json';
+import config from '../sim/config/moneda.json';
+import type { Partida } from '../sim/partida';
+import { bancoDelPais, esUnion, papelDe } from '../sim/uniones';
 import { cambioPorDolar, codigoDe, type Monedas } from '../sim/moneda';
 import { t } from '../i18n';
 
 /** El código de la moneda que emite un banco («EUR» es el del euro; «ARG», el del peso argentino). */
-export const codigoDelBanco = (banco: string): string =>
-  ['EUR', 'XOF', 'XAF', 'XCD'].includes(banco) ? banco : codigoDe(banco);
+export function codigoDelBanco(banco: string): string {
+  if (esUnion(banco)) return banco;
+  // (Quien en 2010 usaba la de otros y ahora emite la suya.)
+  return papelDe(banco, {}) === 'propio' ? codigoDe(banco) : codigoAlSalir(banco);
+}
+
+/** La moneda que recupera un país al dejar de compartirla: la que tenía antes («ESP», la peseta). */
+export function codigoAlSalir(pais: string): string {
+  const antes: Record<string, string> = config.codigosPropios;
+  const codigo = codigoDe(pais);
+  // (Algunos ya tenían la suya, atada a otra sin margen: la corona estonia.)
+  const deOtros = esUnion(codigo) || monedaDeOtro.has(codigo);
+  return antes[pais] ?? (deOtros ? pais : codigo);
+}
+const monedaDeOtro = new Set(Object.keys(configBanco.siguen).map(codigoDe));
 
 const nombres = new Intl.DisplayNames('es', { type: 'currency' });
 
@@ -14,8 +30,10 @@ export function nombreMoneda(codigo: string): string {
   const clave = `juego.moneda.nombres.${codigo}`;
   const propio = t(clave);
   if (propio !== clave) return propio;
-  // (Los nombres de monedas antiguas llevan los años: «rublo bielorruso (2000–2016)».)
-  return (nombres.of(codigo) ?? codigo).replace(/ \(\d{4}.*\)$/, '');
+  // (Los navegadores no traen los de las monedas antiguas, como la peseta: están en es.json. Los de
+  // las que cambiaron después llevan los años: «leona sierraleonesa (1964–2022)».)
+  const nombre = nombres.of(codigo) ?? codigo;
+  return nombre === codigo ? t('juego.moneda.nacional') : nombre.replace(/ \(\d{4}.*\)$/, '');
 }
 
 /** El símbolo de una moneda, o su código si no tiene uno propio. */
@@ -64,13 +82,19 @@ export function cambioDeValor(monedas: Monedas, banco: string, meses?: number): 
 }
 
 /** La moneda de un país en una línea: «Libra egipcia · 1 $ = 5,622 EGP», para su ficha. */
-export function monedaEnUnaLinea(monedas: Monedas | undefined, pais: string): string | undefined {
-  const banco = bancoDelPais(pais);
+export function monedaEnUnaLinea(
+  partida: Pick<Partida, 'monedas' | 'monedasPropias'>,
+  pais: string,
+): string | undefined {
+  const { monedas } = partida;
+  const banco = bancoDelPais(pais, partida);
   if (!monedas?.[banco]) return undefined;
-  const nombre = nombreMoneda(codigoDe(pais));
+  // (La que emite su banco, si es el suyo; si no, la que usa el país.)
+  const codigo = banco === pais ? codigoDelBanco(banco) : codigoDe(pais);
+  const nombre = nombreMoneda(codigo);
   const inicial = nombre.charAt(0).toUpperCase() + nombre.slice(1);
   // (Las que siguen a otra sin margen, como la corona estonia, no tienen un cambio propio.)
-  const suya = codigoDe(pais) === codigoDelBanco(banco);
+  const suya = codigo === codigoDelBanco(banco);
   const detalle = suya
     ? textoCambio(monedas, banco)
     : t('juego.moneda.atada', { moneda: nombreMoneda(codigoDelBanco(banco)) });

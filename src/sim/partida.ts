@@ -8,6 +8,8 @@
 import { ponerBancos, type Bancos } from './banco-central';
 import { ponerMonedas, type Monedas } from './moneda';
 import type { PoliticaMonetariaPropia } from './politica-monetaria';
+import type { Salidas } from './salida-union';
+import type { MonedasPropias } from './uniones';
 import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
 import {
@@ -96,6 +98,9 @@ export interface Partida {
   bancos?: Bancos;
   /** Las monedas, por el banco que las emite (Fase 27); se ponen al empezar o al cargar. */
   monedas?: Monedas;
+  /** Los países que han dejado de compartir su moneda, y los que lo están preparando (f27-t3). */
+  monedasPropias?: MonedasPropias;
+  salidas?: Salidas;
   /** Lo que el jugador tiene decidido sobre los tipos de interés (tarea f26-t2). */
   politicaMonetaria?: PoliticaMonetariaPropia;
   /** Efectos en curso o por empezar (tarea f13-t1): cambian los datos de los países. */

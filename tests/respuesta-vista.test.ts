@@ -7,9 +7,17 @@ import type { ConjuntoPaises } from '../src/datos/paises';
 import { t } from '../src/i18n';
 import { ocurrir, type PaisConDatos, type TipoAcontecimiento } from '../src/sim/acontecimientos';
 import { crearAzar } from '../src/sim/azar';
+import { empezarCrisis, SALIDAS_CRISIS } from '../src/sim/crisis-divisas';
 import type { OrdenMotor } from '../src/sim/motor';
 import { crearPartida, type Partida } from '../src/sim/partida';
-import { abrirEmergencia, cerrarEmergencia, OPCIONES, responder } from '../src/sim/respuestas';
+import {
+  abrirEmergencia,
+  cerrarEmergencia,
+  cerrarVencidas,
+  OPCIONES,
+  responder,
+} from '../src/sim/respuestas';
+import { salirDeLaUnion } from '../src/sim/salida-union';
 import { cerrarAlertasEconomicas, mostrarAlertaEconomica } from '../src/ui/alerta-economica';
 import { mostrarAvisoSuceso } from '../src/ui/aviso-suceso';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
@@ -115,6 +123,36 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     expect(ordenes).toEqual([
       { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'negociar' } },
     ]);
+  });
+
+  it('en una crisis de divisas, cada salida dice lo que trae y el riesgo de que no baste', () => {
+    // (España, ya con su propia moneda, atada al euro y casi sin reservas.)
+    salirDeLaUnion(partida, 'ESP', 'pactada', partida.fecha);
+    const moneda = partida.monedas!.ESP!;
+    Object.assign(moneda, { regimen: 'fija', ancla: 'EUR', controles: 2, reservas: 5e9 });
+    moneda.mercado = moneda.valor - 0.2;
+    empezarCrisis(partida, 'ESP', partida.fecha, crearAzar(1));
+    const hecho = partida.paises.ESP!.historial!.find((h) => h.tipo === 'crisisMoneda')!;
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    expect(cuerpo.textContent).toContain('un 22 % más cara');
+    const botones = [...cuerpo.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
+    expect(botones.map((b) => b.dataset.opcion)).toEqual([...SALIDAS_CRISIS]);
+    expect(botones[0]!.textContent).toMatch(/tipos al [\d,]+ % · reservas \+/);
+    expect(botones[1]!.textContent).toContain('pierde un 20 % de su valor');
+    for (const b of botones.filter((x) => !x.disabled)) {
+      expect(b.textContent).toMatch(/riesgo de hundirse: \d+ %/);
+    }
+    // (Con un corralito no se puede limitar más.)
+    expect(botones[3]!.disabled).toBe(true);
+    expect(botones[3]!.textContent).toContain('Ya hay un corralito');
+    botones[1]!.click();
+    expect(ordenes).toEqual([
+      { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'devaluar' } },
+    ]);
+    cerrarVencidas(partida, hecho.emergencia!.limite, crearAzar(1));
+    refrescarRespuesta([hecho]);
+    expect(cuerpo.textContent).toContain('sin una decisión');
+    expect(cuerpo.textContent).toContain('se ha hundido');
   });
 
   it('a otro país se le mandan dinero y efectivos; a sus protestas, no', () => {

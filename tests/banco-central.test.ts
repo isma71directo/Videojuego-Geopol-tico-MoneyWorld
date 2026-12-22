@@ -50,11 +50,11 @@ const nueva = (): Partida => structuredClone(original);
 function conTipo(id: string, meses: number, cambio: number, retocar?: (b: BancoCentral) => void) {
   const partida = nueva();
   const { economia } = partida.paises[id]!;
-  const banco = partida.bancos![bancoDelPais(id)]!;
+  const banco = partida.bancos![bancoDelPais(id, {})]!;
   retocar?.(banco);
   ponerTipo(banco, banco.tipo + cambio, '2010-01-01');
   for (let m = 0; m < meses; m++) {
-    llevarTipos(economia!, banco, papelDe(id) !== 'propio');
+    llevarTipos(economia!, banco, papelDe(id, {}) !== 'propio');
     avanzarMes(economia!);
   }
   return economia!;
@@ -73,15 +73,15 @@ function avanzar(partida: Partida, meses: number, semilla = 5): void {
 
 describe('de quién es cada banco central', () => {
   it('los 16 países del euro de 2010 comparten el BCE, y nadie está en dos sitios', () => {
-    expect(miembrosDe('EUR')).toHaveLength(16);
+    expect(miembrosDe('EUR', {})).toHaveLength(16);
     for (const id of ['ESP', 'DEU', 'GRC', 'SVK']) {
-      expect(bancoDelPais(id)).toBe('EUR');
-      expect(papelDe(id)).toBe('union');
+      expect(bancoDelPais(id, {})).toBe('EUR');
+      expect(papelDe(id, {})).toBe('union');
     }
     // Estonia entra en 2011: en 2010 aún sigue al euro sin voto.
-    expect(papelDe('EST')).toBe('sigue');
+    expect(papelDe('EST', {})).toBe('sigue');
     const todos = [
-      ...UNIONES.flatMap((u) => [...miembrosDe(u)]),
+      ...UNIONES.flatMap((u) => [...miembrosDe(u, {})]),
       ...Object.values(config.siguen).flat(),
     ];
     expect(new Set(todos).size).toBe(todos.length);
@@ -89,20 +89,20 @@ describe('de quién es cada banco central', () => {
   });
 
   it('los que usan el dólar siguen a la Reserva Federal, y los demás tienen el suyo', () => {
-    expect(bancoDelPais('ECU')).toBe('USA');
-    expect(papelDe('ECU')).toBe('sigue');
-    expect(bancoDelPais('MEX')).toBe('MEX');
-    expect(papelDe('MEX')).toBe('propio');
+    expect(bancoDelPais('ECU', {})).toBe('USA');
+    expect(papelDe('ECU', {})).toBe('sigue');
+    expect(bancoDelPais('MEX', {})).toBe('MEX');
+    expect(papelDe('MEX', {})).toBe('propio');
     // (El que sigue a otro nunca sigue a uno que, a su vez, sigue a un tercero.)
     for (const banco of Object.keys(config.siguen))
-      expect(banco in config.uniones || papelDe(banco) === 'propio', banco).toBe(true);
+      expect(banco in config.uniones || papelDe(banco, {}) === 'propio', banco).toBe(true);
   });
 
   it('todos los países con economía tienen tipos, objetivo y credibilidad al empezar', () => {
     const { bancos, paises: estados } = nueva();
     for (const [id, { economia }] of Object.entries(estados)) {
       if (!economia) continue;
-      const banco = bancos![bancoDelPais(id)]!;
+      const banco = bancos![bancoDelPais(id, {})]!;
       expect(banco, id).toBeDefined();
       expect(economia.monetaria, id).toMatchObject({ tipo: banco.tipo, tipo2010: banco.tipo });
       expect(banco.tipo).toBeGreaterThanOrEqual(0);
@@ -249,7 +249,7 @@ describe('las uniones monetarias', () => {
     expect(resultadoDeLaVotacion({ subir: 0.5, bajar: 0.5 })).toBe(0);
     const partida = nueva();
     const { tipo } = partida.bancos!.EUR!;
-    const todos = Object.fromEntries(miembrosDe('EUR').map((id) => [id, -1 as const]));
+    const todos = Object.fromEntries(miembrosDe('EUR', {}).map((id) => [id, -1 as const]));
     const reunion = reunirUnion(partida, 'EUR', '2010-02-01', todos)!;
     expect(reunion.bajar).toBeGreaterThan(0.5);
     expect(partida.bancos!.EUR!.tipo).toBeLessThan(tipo);
@@ -259,7 +259,7 @@ describe('las uniones monetarias', () => {
   it('todos los miembros tienen el mismo tipo, aunque no les convenga a todos', () => {
     const partida = nueva();
     avanzar(partida, 30);
-    const tipos = miembrosDe('EUR').map((id) => partida.paises[id]!.economia!.monetaria!.tipo);
+    const tipos = miembrosDe('EUR', {}).map((id) => partida.paises[id]!.economia!.monetaria!.tipo);
     expect(new Set(tipos).size).toBe(1);
     expect(partida.paises.EST!.economia!.monetaria!.tipo).toBe(tipos[0]);
     // A Grecia (más inflación) le conviene más freno que a Irlanda (precios que bajan).

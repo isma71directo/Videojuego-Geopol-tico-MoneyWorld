@@ -1,4 +1,5 @@
 /** La moneda, las reservas y lo que le hacen a la economía (tarea f27-t1). */
+import { sistemaMoneda } from '../src/sim/sistema-moneda';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -29,7 +30,6 @@ import {
   decidirMoneda,
   impedimento,
   limitesDeReservas,
-  sistemaMoneda,
 } from '../src/sim/politica-cambiaria';
 import { crearPartida, FORMATO_PARTIDA, type Partida } from '../src/sim/partida';
 import { simular } from '../src/sim/prevision';
@@ -69,7 +69,7 @@ describe('las monedas de 2010', () => {
     for (const [id, { economia }] of Object.entries(original.paises)) {
       expect(config.codigos, id).toHaveProperty(id);
       if (!economia) continue;
-      expect(monedas![bancoDelPais(id)], id).toBeDefined();
+      expect(monedas![bancoDelPais(id, {})], id).toBeDefined();
       expect(economia.exterior, id).toMatchObject({ real: 0, notado: 0 });
     }
     expect(codigoDe('ESP')).toBe('EUR');
@@ -311,8 +311,9 @@ describe('lo que decide un Gobierno con su moneda (tarea f27-t2)', () => {
     decidirMoneda(devalua, 'EGY', { tipo: 'mover', cambio: -0.3 });
     pasar(aguanta, 24);
     pasar(devalua, 24);
-    expect(aguanta.monedas!.EGY!.regimen).toBe('flotante');
-    expect(devalua.monedas!.EGY!.regimen).toBe('fija');
+    // (La crisis se queda esperando a que el jugador decida: tests/crisis-divisas.test.ts.)
+    expect(aguanta.monedas!.EGY!.crisis).toBeTruthy();
+    expect(devalua.monedas!.EGY!.crisis).toBeUndefined();
     expect(devalua.monedas!.EGY!.reservas).toBeGreaterThan(aguanta.monedas!.EGY!.reservas);
   });
 

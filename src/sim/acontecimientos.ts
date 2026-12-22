@@ -35,6 +35,8 @@ export type Clase = (typeof CLASES)[number];
 
 export type TipoAcontecimiento = keyof typeof config.tipos;
 export const TIPOS = Object.keys(config.tipos) as TipoAcontecimiento[];
+/** Los que pueden pasar por azar (una crisis de divisas empieza cuando faltan las reservas). */
+const AL_AZAR = TIPOS.filter((tipo) => config.tipos[tipo].frecuencia > 0);
 
 export interface DefinicionTipo {
   clase: Clase;
@@ -234,7 +236,7 @@ export function sortearMes(partida: Partida, fecha: string, azar: Azar): Previst
   const previstos: Previsto[] = [];
   for (const [pais, estado] of Object.entries(partida.paises)) {
     if (!conDatos(estado)) continue;
-    for (const tipo of TIPOS) {
+    for (const tipo of AL_AZAR) {
       if (!azar.probabilidad(probabilidadAlMes(tipo, pais, estado))) continue;
       previstos.push({
         tipo,

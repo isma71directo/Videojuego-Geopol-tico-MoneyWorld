@@ -110,6 +110,17 @@
   white-space: nowrap;
 }
 
+/* Quien comparte la moneda: qué es y cómo dejarla; al lado (o debajo), lo que pasaría. */
+.moneda__salida {
+  display: grid;
+  gap: 14px 24px;
+  align-items: start;
+}
+
+.moneda__consecuencias[hidden] {
+  display: none;
+}
+
 @container banco (max-width: 599px) {
   .moneda .banco__tipo {
     grid-template-columns: auto 1fr;
@@ -129,6 +140,10 @@
 }
 
 @container banco (min-width: 600px) {
+  .moneda__salida:not(:has([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
   .moneda__decisiones {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     grid-template-rows: auto auto 1fr;

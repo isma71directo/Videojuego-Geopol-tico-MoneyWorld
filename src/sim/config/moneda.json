@@ -486,5 +486,147 @@
     "compra": 0.0025,
     "fijar": 0.006,
     "inflacionFijar": 0.1
+  },
+  "$comentarioCodigosPropios": "La moneda que recupera un país al dejar de compartirla (la que tenía antes, si la tuvo). El de los demás es el código del país.",
+  "codigosPropios": {
+    "AUT": "ATS",
+    "BEL": "BEF",
+    "CYP": "CYP",
+    "DEU": "DEM",
+    "ESP": "ESP",
+    "FIN": "FIM",
+    "FRA": "FRF",
+    "GRC": "GRD",
+    "IRL": "IEP",
+    "ITA": "ITL",
+    "LUX": "LUF",
+    "MLT": "MTL",
+    "NLD": "NLG",
+    "PRT": "PTE",
+    "SVK": "SKK",
+    "SVN": "SIT",
+    "AND": "ADP",
+    "ECU": "ECS",
+    "SLV": "SVC",
+    "PAN": "PAB",
+    "ZWE": "ZWL",
+    "GRD": "GDD",
+    "GNB": "GWP",
+    "MLI": "MLF"
+  },
+  "$comentarioCrisis": "Crisis de divisas (tarea f27-t3): empieza cuando a una moneda fija más cara que el mercado le quedan menos de «meses» meses de importaciones en reservas o se le acabarían en «mesesHastaAgotar» meses, y no antes de «espera» meses de la anterior. El riesgo de que la moneda se hunda aun así es el de cada salida × (0,6 + lo cara que es / «escala»). Subir los tipos: «porCara» puntos por cada 1 de más cara (entre «minimo» y «maximo»). El FMI presta «meses» meses de importaciones. Aguantar gasta «parte» de las reservas. «ia»: lo que pesa cada salida y lo que le suma un buen (o un mal) ministerio.",
+  "crisis": {
+    "meses": 2,
+    "mesesHastaAgotar": 4,
+    "espera": 6,
+    "escala": 0.25,
+    "limites": [0.03, 0.95],
+    "opciones": {
+      "subirTipos": {
+        "riesgo": 0.3,
+        "porCara": 25,
+        "minimo": 3,
+        "maximo": 10,
+        "confianza": 4,
+        "popularidad": 1.5,
+        "meses": 0.5
+      },
+      "devaluar": {
+        "riesgo": 0.06,
+        "margen": 0.02
+      },
+      "aguantar": {
+        "riesgo": 0.5,
+        "parte": 0.35
+      },
+      "limitar": {
+        "riesgo": [0.25, 0.08]
+      },
+      "fmi": {
+        "riesgo": 0.12,
+        "meses": 3,
+        "popularidad": 4,
+        "credibilidad": 0.05
+      }
+    },
+    "ia": {
+      "subirTipos": [0.3, 0],
+      "devaluar": [0.25, 0.5],
+      "aguantar": [0.35, -0.3],
+      "limitar": [0.3, -0.2],
+      "fmi": [0.1, 0.15]
+    }
+  },
+  "$comentarioSalida": "Dejar de compartir la moneda (tarea f27-t3). «ley»: los meses que tarda en votarse, los que pasan hasta poder proponerla otra vez y los votos que suma o resta. «transicion»: los meses de una salida pactada y lo que se pierde cada uno por la fuga de dinero. «modos»: lo que la moneda nueva cae por debajo del mercado, lo que se pierde de confianza, popularidad y producción («golpe», que se recupera en «mesesGolpe»), los puntos de prima, lo que sube la inflación esperada, la parte de la deuda que queda en la moneda antigua, la parte de las reservas que le toca, los controles con los que empieza y las exportaciones que se pierden por la mala relación con los socios («roces», la mitad cada «mesesRoces»). «equilibrio»: lo que el mercado baja (o sube) la moneda por cada 1 de déficit (o superávit) exterior. «contagio»: a los demás miembros, por lo que pesa quien se va. «ia»: cuándo lo haría un gobierno de la IA.",
+  "salida": {
+    "ley": {
+      "meses": 2,
+      "espera": 24,
+      "postura": -0.15,
+      "porPrima": 0.012,
+      "primaNormal": 4,
+      "primaMaximo": 0.12,
+      "porParo": 1,
+      "paroNormal": 0.12,
+      "paroMaximo": 0.12,
+      "popularidad": -2
+    },
+    "transicion": {
+      "meses": 12,
+      "confianza": 2.2,
+      "recargo": 0.35
+    },
+    "quedarse": {
+      "popularidad": -4,
+      "confianza": 5
+    },
+    "modos": {
+      "pactada": {
+        "exceso": 0.1,
+        "confianza": 6,
+        "recargo": 1.5,
+        "popularidad": -3,
+        "credibilidad": 0.45,
+        "esperada": 0.02,
+        "deudaDivisas": 0.4,
+        "reservas": 1,
+        "controles": 1,
+        "golpe": 0.012,
+        "mesesGolpe": 18,
+        "roces": 0.02,
+        "contagio": 0.6
+      },
+      "inmediata": {
+        "exceso": 0.24,
+        "confianza": 24,
+        "recargo": 5,
+        "popularidad": -9,
+        "credibilidad": 0.25,
+        "esperada": 0.06,
+        "deudaDivisas": 0.65,
+        "reservas": 0.5,
+        "controles": 2,
+        "golpe": 0.045,
+        "mesesGolpe": 24,
+        "roces": 0.12,
+        "contagio": 1.5
+      }
+    },
+    "mesesRoces": 24,
+    "equilibrio": {
+      "porDeficit": 1.5,
+      "maximo": 0.2
+    },
+    "contagio": {
+      "confianza": 18,
+      "recargo": 4
+    },
+    "ia": {
+      "prima": 11,
+      "popularidad": 32,
+      "paro": 0.17,
+      "alMes": 0.02,
+      "servicioPactada": 50
+    }
   }
 }

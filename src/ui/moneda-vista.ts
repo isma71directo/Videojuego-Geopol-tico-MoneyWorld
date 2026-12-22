@@ -7,7 +7,7 @@
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, porcentaje, puntosConSigno } from '../compartido/formato';
 import { t } from '../i18n';
-import { bancoDelPais, miembrosDe, unionDelPais } from '../sim/banco-central';
+import { bancoDelPais } from '../sim/banco-central';
 import config from '../sim/config/moneda.json';
 import {
   ANCLAS,
@@ -29,10 +29,12 @@ import {
   type Impedimento,
 } from '../sim/politica-cambiaria';
 import type { MesPrevisto } from '../sim/prevision';
+import type { AccionUnion, ModoSalida } from '../sim/salida-union';
 import { crearDeslizador, type Deslizador } from './componentes/deslizador';
+import type { DecisionPendiente } from './cuadro-mando';
 import { sonar } from './componentes/sonidos';
 import { el, type Hijo } from './dom';
-import { conSigno, nombrePais } from './hechos-vista';
+import { conSigno } from './hechos-vista';
 import {
   cambioDeValor,
   codigoDelBanco,
@@ -40,13 +42,14 @@ import {
   simboloMoneda,
   textoCambio,
 } from './nombres-moneda';
+import { panelSalida } from './salida-vista';
 import './estilos/banco-central.css';
 import './estilos/moneda.css';
 
 export interface OpcionesMoneda {
   partida: Partida;
   /** Manda al motor lo que se decide. */
-  decidir: (accion: AccionMoneda) => void;
+  decidir: (accion: AccionMoneda | AccionUnion) => void;
 }
 
 const vistas = new Set<{ elemento: HTMLElement; pintar: () => void }>();
@@ -501,22 +504,6 @@ function panelDecisiones(
   return panel;
 }
 
-/** Quien comparte la moneda con otros no decide sobre ella. */
-function panelCompartida(pais: string, banco: string): HTMLElement {
-  const union = unionDelPais(pais);
-  const datos = { pais: nombrePais(pais), moneda: nombreMoneda(codigoDelBanco(banco)) };
-  return el(
-    'div',
-    { class: 'banco__panel' },
-    apartado(t('juego.moneda.compartida.titulo')),
-    nota(
-      union
-        ? t('juego.moneda.compartida.union', { ...datos, n: miembrosDe(union).length - 1 })
-        : t('juego.moneda.compartida.sigue', datos),
-    ),
-  );
-}
-
 /** Cuándo se agotarán las reservas, si no se hace nada. */
 function avisoReservas(sin: readonly MesPrevisto[]): HTMLElement | null {
   const fecha = caidaPrevista(sin);
@@ -532,6 +519,7 @@ function avisoReservas(sin: readonly MesPrevisto[]): HTMLElement | null {
 export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
   const elemento = el('section', { class: 'banco moneda', 'aria-label': t('juego.moneda.titulo') });
   const borrador: Borrador = { accion: null };
+  const salida: { modo: ModoSalida | null } = { modo: null };
   let moviendo = false;
   let pendiente = false;
 
@@ -544,7 +532,7 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
     pendiente = false;
     const pais = partida.jugador.paisId;
     const estado: EstadoPais | undefined = partida.paises[pais];
-    const banco = bancoDelPais(pais);
+    const banco = bancoDelPais(pais, partida);
     const moneda = partida.monedas?.[banco];
     if (!estado?.economia || !estado.presupuesto || !moneda) {
       elemento.replaceChildren(el('p', { class: 'economia__vacio' }, t('juego.economia.sinDatos')));
@@ -557,7 +545,7 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
       ...(aviso ? [aviso] : []),
       banco === pais
         ? panelDecisiones(partida, moneda, borrador, mover, sin, decidir)
-        : panelCompartida(pais, banco),
+        : panelSalida(partida, pais, salida, decidir),
       nota(t('juego.moneda.efectos')),
     );
   };
@@ -568,4 +556,13 @@ export function vistaMoneda({ partida, decidir }: OpcionesMoneda): HTMLElement {
   pintar();
   vistas.add({ elemento, pintar });
   return elemento;
+}
+
+/** Lo que está en marcha y aún no vale, para el lateral del despacho (tarea f27-t3). */
+export function pendientesDeLaMoneda(partida: Partida): DecisionPendiente[] {
+  const { paisId } = partida.jugador;
+  const salida = partida.salidas?.[paisId];
+  if (!salida || salida.fase === 'espera') return [];
+  const moneda = nombreMoneda(codigoDelBanco(bancoDelPais(paisId, partida)));
+  return [{ desde: salida.fecha, texto: t(`juego.moneda.pendientes.${salida.fase}`, { moneda }) }];
 }

@@ -71,7 +71,7 @@ export function historialDe(
     case 'inflacion':
       return acabar(economia.serieInflacion.map((inflacion) => inflacion * 100));
     case 'tipos':
-      return acabar([...(partida.bancos?.[bancoDelPais(pais)]?.serie ?? [])]);
+      return acabar([...(partida.bancos?.[bancoDelPais(pais, partida)]?.serie ?? [])]);
     case 'deuda':
     case 'saldo': {
       const presupuesto = estado.presupuesto;
@@ -139,6 +139,6 @@ export function datoVivo(
     case 'deudaPib':
       return estado.presupuesto ? (estado.presupuesto.deuda / pibNominal(economia)) * 100 : null;
     case 'tipoInteres':
-      return partida.bancos?.[bancoDelPais(pais)]?.tipo ?? null;
+      return partida.bancos?.[bancoDelPais(pais, partida)]?.tipo ?? null;
   }
 }

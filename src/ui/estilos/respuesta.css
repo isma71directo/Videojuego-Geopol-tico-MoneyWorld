@@ -110,6 +110,13 @@
   background: rgb(120 170 255 / 14%);
 }
 
+.respuesta__opciones button:disabled {
+  border-color: var(--borde);
+  background: none;
+  opacity: 0.6;
+  cursor: default;
+}
+
 .respuesta__opciones span {
   color: var(--texto-suave);
   font-size: 12px;

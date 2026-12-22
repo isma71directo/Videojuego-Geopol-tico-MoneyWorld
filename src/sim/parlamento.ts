@@ -70,11 +70,13 @@ export interface Votacion {
   /** Lo que cambia la recaudación al año (en dólares). */
   dinero: number;
   /** Si se vota una ley y no unos impuestos: la del banco central (tarea f26-t2). */
-  ley?: LeyBanco;
+  ley?: LeyVotada;
 }
 
 /** Hacer independiente el banco central, o que dependa del Gobierno. */
 export type LeyBanco = 'bancoIndependiente' | 'bancoIntervenido';
+/** Las leyes que no son de impuestos. */
+export type LeyVotada = LeyBanco | 'salidaUnion';
 
 export type FactorVoto =
   | 'base'
@@ -86,7 +88,9 @@ export type FactorVoto =
   | 'cansancio'
   | 'reforma'
   | 'prestigio'
-  | 'precios';
+  | 'precios'
+  | 'union'
+  | 'crisis';
 
 /** Lo que se sabe antes de votar. */
 export interface PrevisionVoto {

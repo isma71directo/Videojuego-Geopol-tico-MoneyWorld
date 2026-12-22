@@ -107,7 +107,7 @@ function recomendadoPara(partida: Partida, banco: BancoCentral): number | null {
   const pais = partida.jugador.paisId;
   const mando = mandoDe(partida, pais);
   if (mando === 'union') {
-    return Math.max(0, banco.tipo + deseoDelMiembro(partida, unionDelPais(pais)!, pais));
+    return Math.max(0, banco.tipo + deseoDelMiembro(partida, unionDelPais(pais, partida)!, pais));
   }
   const situacion = mando === 'sigue' ? null : situacionDe(partida, pais);
   return situacion && Math.max(0, tipoDeLaRegla(banco, situacion));
@@ -890,7 +890,7 @@ export function vistaBancoCentral({ partida, decidir }: OpcionesBanco): HTMLElem
     pendiente = false;
     const pais = partida.jugador.paisId;
     const estado = partida.paises[pais];
-    const id = bancoDelPais(pais);
+    const id = bancoDelPais(pais, partida);
     const banco = partida.bancos?.[id];
     const mando = mandoDe(partida, pais);
     if (!estado?.economia || !estado.presupuesto || !banco || !mando) {
@@ -900,7 +900,8 @@ export function vistaBancoCentral({ partida, decidir }: OpcionesBanco): HTMLElem
     let panel: HTMLElement;
     if (mando === 'gobierno') {
       panel = panelGobierno(partida, estado, banco, borrador, medidor, mover, decidir);
-    } else if (mando === 'union') panel = panelUnion(partida, unionDelPais(pais)!, banco, decidir);
+    } else if (mando === 'union')
+      panel = panelUnion(partida, unionDelPais(pais, partida)!, banco, decidir);
     else if (mando === 'independiente') panel = panelIndependiente(partida, estado, banco, decidir);
     else {
       panel = el(

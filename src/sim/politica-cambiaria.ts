@@ -11,15 +11,13 @@
  */
 import { conDatos, servicioDe } from './acontecimientos';
 import type { Azar } from './azar';
-import { bancoDelPais, cambiarCredibilidad, esUnion } from './banco-central';
+import { bancoDelPais, cambiarCredibilidad } from './banco-central';
 import config from './config/moneda.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, durezaDe } from './economia';
 import { sumarMeses } from './efectos';
-import type { Sistema } from './motor';
 import {
   ANCLAS,
-  avanzarMonedas,
   cambioPara,
   controlesDe,
   desalineacion,
@@ -103,7 +101,7 @@ export function impedimento(
   accion: AccionMoneda,
 ): Impedimento | null {
   const moneda = partida.monedas?.[pais];
-  if (!moneda || bancoDelPais(pais) !== pais) return 'compartida';
+  if (!moneda || bancoDelPais(pais, partida) !== pais) return 'compartida';
   const { fecha } = partida;
   const cara = desalineacion(moneda);
   switch (accion.tipo) {
@@ -316,7 +314,7 @@ export function preverDecision(
   const { presupuesto, tesoreria, popularidad } = estado;
   const economia = structuredClone(estado.economia);
   const mercado = estado.mercado ? structuredClone(estado.mercado) : null;
-  const banco = structuredClone(partida.bancos?.[bancoDelPais(pais)]);
+  const banco = structuredClone(partida.bancos?.[bancoDelPais(pais, partida)]);
   const cambio = cambioPara(partida, pais);
   if (accion && cambio) {
     const pib = pibDe(partida, pais);
@@ -405,17 +403,3 @@ export function decidirMonedaComoIa(partida: Partida, pais: string, azar: Azar):
     decidir({ tipo: 'controles', nivel: 0 });
   }
 }
-
-/** Sistema de las monedas: cada mes, después de los tipos de interés y antes de la economía. */
-export const sistemaMoneda: Sistema = (pasos, partida, azar) => {
-  if (!partida.monedas) return;
-  for (const paso of pasos) {
-    if (paso.ritmo !== 'mensual') continue;
-    for (const [banco, moneda] of Object.entries(partida.monedas)) {
-      moneda.intervenido = 0;
-      if (esUnion(banco) || banco === partida.jugador.paisId) continue;
-      decidirMonedaComoIa(partida, banco, azar);
-    }
-    avanzarMonedas(partida, paso.fecha);
-  }
-};

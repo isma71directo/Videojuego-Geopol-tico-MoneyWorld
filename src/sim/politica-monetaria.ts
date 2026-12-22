@@ -122,9 +122,9 @@ export const proximaReunion = (fecha: string): string => sumarMeses(`${fecha.sli
 /** Quién decide los tipos de un país. */
 export type Mando = 'union' | 'sigue' | 'independiente' | 'gobierno';
 export function mandoDe(partida: Partida, pais: string): Mando | null {
-  const banco = partida.bancos?.[bancoDelPais(pais)];
+  const banco = partida.bancos?.[bancoDelPais(pais, partida)];
   if (!banco) return null;
-  const papel: Papel = papelDe(pais);
+  const papel: Papel = papelDe(pais, partida);
   if (papel !== 'propio') return papel;
   return banco.independiente ? 'independiente' : 'gobierno';
 }
@@ -309,7 +309,7 @@ export function popularidadDeLosTipos(cambio: number): number {
 export function decidirBanco(partida: Partida, accion: AccionBanco, azar: Azar): boolean {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais];
-  const banco = partida.bancos?.[bancoDelPais(pais)];
+  const banco = partida.bancos?.[bancoDelPais(pais, partida)];
   const mando = mandoDe(partida, pais);
   if (!banco || !conDatos(estado) || !mando) return false;
   const { fecha } = partida;
@@ -323,11 +323,11 @@ export function decidirBanco(partida: Partida, accion: AccionBanco, azar: Azar):
       return true;
     }
     case 'apoyo': {
-      const union = unionDelPais(pais);
+      const union = unionDelPais(pais, partida);
       const { peticion, apoyos } = politica;
       if (!union || peticion === null || accion.pais === pais || accion.pais in apoyos)
         return false;
-      if (!miembrosDe(union).includes(accion.pais)) return false;
+      if (!miembrosDe(union, partida).includes(accion.pais)) return false;
       const probabilidad = probabilidadDeApoyo(partida, union, accion.pais, peticion);
       apoyos[accion.pais] = azar.probabilidad(probabilidad);
       if (probabilidad < 1) politica.favores += 1;
@@ -411,12 +411,12 @@ export const costeDelObjetivo = (banco: BancoCentral, valor: number): number =>
 function paisDelBanco(partida: Partida, banco: string): string {
   if (!esUnion(banco)) return banco;
   const propio = partida.jugador.paisId;
-  return unionDelPais(propio) === banco ? propio : config.uniones[banco].sede;
+  return unionDelPais(propio, partida) === banco ? propio : config.uniones[banco].sede;
 }
 
 /** ¿Se cuenta en las noticias? Lo del jugador, lo de los grandes bancos y los golpes de timón. */
 const seCuenta = (partida: Partida, banco: string, cambio: number): boolean =>
-  banco === bancoDelPais(partida.jugador.paisId) ||
+  banco === bancoDelPais(partida.jugador.paisId, partida) ||
   config.noticias.bancos.includes(banco) ||
   Math.abs(cambio) >= config.noticias.cambio;
 
@@ -560,7 +560,7 @@ function mesDelBanco(
   desgastarAjuste(banco);
   relevo(partida, id, banco, fecha, azar);
   if (esUnion(id)) {
-    if (unionDelPais(propio) === id) reunionConPeticion(partida, id, fecha);
+    if (unionDelPais(propio, partida) === id) reunionConPeticion(partida, id, fecha);
     else reunirUnion(partida, id, fecha);
   } else if (id !== propio) {
     const estado = partida.paises[id];
@@ -611,8 +611,9 @@ export const sistemaBancoCentral: Sistema = (pasos, partida, azar) => {
       mesDelBanco(partida, id, banco, paso.fecha, azar);
     }
     for (const [pais, estado] of Object.entries(partida.paises)) {
-      const banco = partida.bancos[bancoDelPais(pais)];
-      if (banco && estado.economia) llevarTipos(estado.economia, banco, papelDe(pais) !== 'propio');
+      const banco = partida.bancos[bancoDelPais(pais, partida)];
+      if (banco && estado.economia)
+        llevarTipos(estado.economia, banco, papelDe(pais, partida) !== 'propio');
     }
     const politica = partida.politicaMonetaria;
     if (politica) {

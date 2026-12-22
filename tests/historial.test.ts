@@ -110,7 +110,7 @@ describe('capas del mapa al día (tarea f26-t3)', () => {
     expect(dato('paro')).toBe(economia!.paro * 100);
     expect(dato('inflacion')).toBe(economia!.inflacion * 100);
     expect(dato('deudaPib')).toBe((presupuesto!.deuda / pibNominal(economia!)) * 100);
-    expect(dato('tipoInteres')).toBe(partida.bancos![bancoDelPais('VEN')]!.tipo);
+    expect(dato('tipoInteres')).toBe(partida.bancos![bancoDelPais('VEN', {})]!.tipo);
     expect(dato('crecimientoPib')).toBeCloseTo(
       (economia!.serie.at(-1)! / economia!.serie.at(-13)! - 1) * 100,
       6,

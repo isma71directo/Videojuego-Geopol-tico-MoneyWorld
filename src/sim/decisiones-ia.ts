@@ -71,6 +71,11 @@ export const DECISIONES_HACIENDA = {
   controlesCapital: 'economia',
   corralito: 'economia',
   controlesFin: 'economia',
+  // Dejar de compartir la moneda (src/sim/salida-union.ts).
+  salidaAprobada: 'economia',
+  salidaRechazada: 'economia',
+  salidaCancelada: 'economia',
+  salidaUnion: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

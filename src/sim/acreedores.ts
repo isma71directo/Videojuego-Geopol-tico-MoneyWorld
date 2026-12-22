@@ -378,7 +378,8 @@ export function ofertasDeAyuda(
     });
   }
   // El fondo de rescate del euro, para sus miembros desde mayo de 2010.
-  if (fecha >= ay.eurozona.desde && esDelEuro(id, fecha) && !vetada('eurozona')) {
+  const esSocio = esDelEuro(id, fecha) && !economia.monetaria?.propia;
+  if (fecha >= ay.eurozona.desde && esSocio && !vetada('eurozona')) {
     ofertas.push({
       fuente: 'eurozona',
       prestamista: null,

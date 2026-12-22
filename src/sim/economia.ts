@@ -114,6 +114,8 @@ export interface PoliticaMonetaria {
   /** Objetivo de inflación (%) y credibilidad (de 0 a 1) con la que atrae a la esperada. */
   objetivo: number;
   credibilidad: number;
+  /** El país ha dejado de compartir la moneda y tiene la suya (src/sim/salida-union.ts). */
+  propia?: true;
 }
 
 export interface EconomiaPais {
@@ -634,8 +636,10 @@ function comercioCon(
   const { exportaciones, importaciones } = economia.demandaBase;
   const notado = recortar(economia.exterior?.notado ?? 0, [-com.limite, com.limite]);
   const propio = 1 / (1 + importaciones);
+  // (Los antiguos socios de una unión compran menos a quien se fue de un día para otro.)
+  const vende = Math.exp(-com.exportaciones * notado) * (1 - (economia.exterior?.roces ?? 0));
   return {
-    exportaciones: exportaciones * (1 + propio * (Math.exp(-com.exportaciones * notado) - 1)),
+    exportaciones: exportaciones * (1 + propio * (vende - 1)),
     importaciones: importaciones * (1 + propio * (Math.exp(com.importaciones * notado) - 1)),
   };
 }
