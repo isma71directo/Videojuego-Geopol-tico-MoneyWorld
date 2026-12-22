@@ -7,6 +7,37 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.29.0 - 2026-12-22
+
+Fase 28: bancos, bolsa y crisis.
+
+### Añadido
+
+- **De tres a cinco bancos en cada país**, con nombre y emblema propios. Prestan a empresas y familias,
+  sufren impagos y tienen dinero en otros países. El precio de la vivienda puede formar una burbuja.
+- **Economía › Bancos**, con lo que cambiaría en dos años antes de decidir:
+  - Capital mínimo de los bancos y límite de las hipotecas: con menos exigencia hay más crédito, pero las
+    crisis son peores.
+  - Banca pública, que presta cuando los demás no lo hacen, pero cuesta dinero.
+  - Retirar dinero de un país, garantizar los ahorros y prestar a un país con sus bancos en crisis.
+- **Crisis banco a banco**, con plazo y cinco salidas (aportar dinero, nacionalizar, vender, que paguen
+  accionistas y grandes depositantes o dejar que caiga). Ninguna es gratis.
+- **Contagio:** los bancos de otros países pierden lo que tenían allí. Se ve en el mapa, con líneas
+  animadas y la cifra de cada país.
+- **Economía › Bolsa:** el índice de cada país y las bolsas del mundo.
+  - En un desplome se puede comprar acciones, prohibir las apuestas a la baja, suspender la sesión o no
+    intervenir.
+  - El Estado puede invertir en la bolsa de cualquier país y ganar o perder dinero, también por el cambio
+    de moneda.
+  - Los bancos nacionalizados se venden en bolsa, con ganancia o con pérdida.
+- La IA usa las mismas reglas y herramientas.
+- **Emblemas de los bancos**, gráficos de la bolsa, del crédito y de la vivienda, 4 sonidos y 1 icono nuevos.
+
+### Cambiado
+
+- Las partidas guardadas pasan al formato 17. Las anteriores se convierten solas al abrirlas.
+- Empezar una partida es algo más rápido.
+
 ## 0.28.0 - 2026-12-22
 
 Fase 27: moneda y divisas.

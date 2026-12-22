@@ -1,13 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.28.0",
-  "actualizado": "2026-12-22T11:27:03Z",
-  "faseActiva": "fase-28",
+  "versionActual": "0.29.0",
+  "actualizado": "2026-12-22T11:30:40Z",
+  "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 28 en marcha. Hechas f28-t1 (bancos de cada país, crédito, vivienda y normas), f28-t2 (crisis de cada banco con plazo y cinco salidas, contagio a otros países, retirar dinero, garantizar los ahorros y prestar a un país en crisis), f28-t3 (pestaña Economía › Bolsa, desplomes con cuatro medidas, dinero del Estado en bolsas de cualquier país, venta de bancos nacionalizados y banca pública) y f28-t4 (contagio animado en el mapa, emblemas de los bancos y sonidos).",
-    "siguientePaso": "Cerrar la versión 0.29.0 y abrir su PR.",
-    "pendienteDelJugador": ["Probar la v0.28.0"]
+    "resumen": "Cerrada la Fase 28 (v0.29.0): bancos con nombre y emblema, crédito y vivienda, crisis de cada banco con cinco salidas, contagio animado en el mapa, banca pública, bolsa con desplomes e inversión del Estado.",
+    "siguientePaso": "Cuando el jugador fusione el PR de la v0.29.0, preparar el plan de la Fase 29 (Consejo de Ministros, v0.30.0): proponer opciones de diseño y concretarlas en el GDD antes de empezar.",
+    "pendienteDelJugador": [
+      "Probar y fusionar el PR de la v0.29.0",
+      "Responder a las preguntas de diseño de la Fase 29 (Consejo de Ministros)"
+    ]
   },
   "etapas": [
     {
@@ -1587,7 +1590,7 @@
       "dependeDe": ["fase-27"],
       "hechoCuando": "Puede producirse una crisis financiera y contagiarse",
       "pruebaJugador": "Seguir en el mapa el contagio de una crisis en una partida de prueba, decidir qué hacer con cada banco en apuros e invertir en la bolsa de otro país",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f28-t1",
@@ -1615,7 +1618,7 @@
           "titulo": "Audiovisual: contagio animado en el mapa, emblemas de los bancos, gráficos de la bolsa y de la vivienda y sonidos",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/505dc6a4b56306ee3b0a1bf935da27abaf77b5ed"
         }
       ]
     },
@@ -5171,6 +5174,18 @@
         "Crisis de divisas cuando se acaban las reservas: hay un plazo para subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o defender el cambio",
         "Salir del euro o de otra moneda compartida, con un acuerdo votado en el Parlamento o de un día para otro",
         "Monedas dibujadas con su símbolo, gráficos del tipo de cambio y de las reservas y sonidos propios"
+      ]
+    },
+    {
+      "version": "0.29.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Cada país tiene de tres a cinco bancos con nombre y emblema propios, que prestan, sufren impagos y pueden quedarse sin capital; el precio de la vivienda puede formar una burbuja y estallar",
+        "Economía › Bancos: capital exigido, límite de las hipotecas, banca pública, garantía de los ahorros, dinero en otros países y préstamos a países en crisis",
+        "Crisis banco a banco, con plazo y cinco salidas: aportar dinero, nacionalizar, vender, que paguen accionistas y grandes depositantes o dejar que caiga",
+        "El contagio a otros países se ve en el mapa, con lo que pierde cada uno",
+        "Economía › Bolsa: el índice de cada país, cuatro medidas en un desplome, inversión de dinero público en cualquier país y venta de los bancos nacionalizados",
+        "Emblemas de los bancos, gráficos de la bolsa y de la vivienda y cuatro sonidos nuevos"
       ]
     }
   ]
