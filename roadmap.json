@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.29.1",
-  "actualizado": "2026-12-22T14:45:29Z",
+  "actualizado": "2026-12-22T14:59:20Z",
   "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "Empezada la Fase 29 (Consejo de Ministros), dividida en 5 tareas.",
-    "siguientePaso": "Seguir con f29-t4 (la pantalla del Consejo de Ministros, retratos y sonidos).",
+    "siguientePaso": "Cerrar la Fase 29: versión 0.30.0, registro de cambios y PR.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1678,12 +1678,12 @@
           "titulo": "Lo que se hace desde Presidencia, si el sistema lo permite: remodelar el Gobierno, fusionar o suprimir ministerios, campañas y ministerios prioritarios",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/4eb1c067b847d97670d41e0ff5eeac46ba6b0146"
         },
         {
           "id": "f29-t4",
           "titulo": "Audiovisual: pantalla del Consejo de Ministros (orden del día con las propuestas, los ministerios con su ministro, su presupuesto y sus alertas, y Presidencia), retratos genéricos de los ministros y sonidos",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }

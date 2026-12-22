@@ -123,12 +123,20 @@ describe('motor de sonido', () => {
     expect(motor.activo).toBe(false);
   });
 
+  const OCASIONALES = [
+    'presupuestoAprobado',
+    'propuesta',
+    'desacuerdo',
+    'nombramiento',
+    'campana',
+    'escandalo',
+  ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {
       // Las alertas económicas (tarea f16-t4) llegan como mucho una vez al mes, y el presupuesto se
       // aprueba pocas veces al año (tarea f19-t4): pueden durar algo más que los efectos de cada
-      // clic, pero menos de un segundo.
-      const maximo = nombre.startsWith('alerta') || nombre === 'presupuestoAprobado' ? 0.9 : 0.3;
+      // clic, pero menos de un segundo. Lo mismo lo del Consejo de Ministros (tarea f29-t4).
+      const maximo = nombre.startsWith('alerta') || OCASIONALES.includes(nombre) ? 0.9 : 0.3;
       for (const nota of notas) {
         expect(nota.inicio + nota.duracion, nombre).toBeLessThanOrEqual(maximo);
         expect(nota.volumen, nombre).toBeLessThanOrEqual(0.25);

@@ -2,6 +2,7 @@
 .ministerio {
   display: grid;
   gap: 14px;
+  container-type: inline-size;
 }
 
 .ministerio__servicio {

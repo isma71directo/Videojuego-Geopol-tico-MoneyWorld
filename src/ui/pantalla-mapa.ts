@@ -43,13 +43,19 @@ import {
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
 import { lugarDe, ponerContexto, SONIDO_CLASE, SONIDO_TIPO } from './hechos-vista';
-import { ponerRegimenes } from './nombres-gobierno';
+import { ponerPaises } from './nombres-gobierno';
 import {
-  consejoMinistros,
-  estadoServicio,
-  refrescarResumenes,
-  resumenMinisterio,
-} from './resumen-ministerio';
+  olvidarConsejo,
+  ordenDelDia,
+  panelDelConsejo,
+  pendientesDelConsejo,
+  propio,
+} from './consejo-vista';
+import type { AccionGobierno } from '../sim/gobierno';
+import { olvidarNombramientos, vistaMinistros } from './ministros-vista';
+import { olvidarPresidencia, vistaPresidencia } from './presidencia-vista';
+import { refrescarResumenes } from './vista-refrescable';
+import { consejoMinistros, estadoServicio, resumenMinisterio } from './resumen-ministerio';
 import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
@@ -525,7 +531,13 @@ export function abrirPantallaMapa(
     ciudades: () => mapa.listaCiudades,
     capitalDe: (id) => conjunto?.paises[id]?.capital ?? undefined,
   });
-  ponerRegimenes((id) => partida?.paises[id]?.gabinete?.regimen);
+  ponerPaises((id) => ({
+    region: conjunto?.paises[id]?.region ?? '',
+    regimen: partida?.paises[id]?.gabinete?.regimen ?? null,
+  }));
+  olvidarConsejo();
+  olvidarNombramientos();
+  olvidarPresidencia();
   if (motor && partida) {
     prepararRespuestas({
       partida,
@@ -779,6 +791,14 @@ export function abrirPantallaMapa(
       hecho.moneda ? verMoneda : verBanco,
     );
   }
+  const verConsejo = {
+    texto: t('juego.consejo.ver'),
+    alPulsar: () => void abrirElemento('consejo', 'orden'),
+  };
+  const verMinistros = {
+    texto: t('juego.gobierno.verMinistros'),
+    alPulsar: () => void abrirElemento('consejo', 'ministros'),
+  };
   const verMoneda = {
     texto: t('juego.moneda.ver'),
     alPulsar: () => void abrirElemento('economia', 'moneda'),
@@ -809,6 +829,8 @@ export function abrirPantallaMapa(
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
   function accionDe({ hecho }: Suceso): { texto: string; alPulsar: () => void } | undefined {
+    if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
+    if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.moneda) return verMoneda;
     if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
@@ -1050,14 +1072,26 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Informes › Noticias (tarea f23-t4).
     ponerContenidoPestana('noticias', 'noticias', () => vistaNoticias(partida, abrirNoticia));
     const propia = () => fuentePresupuesto(partida.jugador.paisId);
-    ponerContenidoPestana('consejo', 'ministerios', () => consejoMinistros(propia).elemento);
+    // El Consejo de Ministros (Fase 29): el orden del día, los ministros y los ministerios.
+    const gobierno = {
+      partida,
+      decidir: (accion: AccionGobierno) => motor?.enviar({ tipo: 'gobierno', accion }),
+    };
+    ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
+    ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
+    ponerContenidoPestana(
+      'consejo',
+      'ministerios',
+      () => consejoMinistros(propia, () => propio(partida)).elemento,
+    );
+    ponerContenidoPestana('presidencia', 'acciones', () => vistaPresidencia(gobierno).elemento);
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.
     for (const ministerio of MINISTERIOS) {
       // Y su resumen (tarea f22-t2).
       ponerContenidoPestana(
         elementoDeMinisterio(ministerio),
         'resumen',
-        () => resumenMinisterio(ministerio, propia).elemento,
+        () => resumenMinisterio(ministerio, propia, gobierno).elemento,
       );
       ponerContenidoPestana(
         elementoDeMinisterio(ministerio),
@@ -1157,9 +1191,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       return [
         panelIndicadores(datosCuadro(partida)),
         panelEmergencias(),
+        panelDelConsejo(partida),
         panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : [], [
           ...pendientesDelBanco(partida),
           ...pendientesDeLaMoneda(partida),
+          ...pendientesDelConsejo(partida),
         ]),
         panelAccesos(elementoAbierto),
       ];

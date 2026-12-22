@@ -1227,6 +1227,8 @@ export interface DatosGenericos {
   edad: number | null;
   /** Identificador de la persona (para que salga siempre igual). */
   persona: string;
+  /** El tono de piel (de, a), si no es el más habitual en su país. */
+  tonoPiel?: readonly [number, number];
 }
 
 /**
@@ -1791,10 +1793,12 @@ export function rasgosGenericos(d: DatosGenericos): Rasgos {
   const sexo = d.sexo ?? 'h';
   const edad = d.edad ?? 58;
   const zona = ZONAS_PIEL.find(([paises]) => paises.includes(d.pais));
-  const [desde, hasta] = zona ? [zona[1], zona[2]] : (PIEL_REGION[d.region] ?? [1, 5]);
+  const [desde, hasta] =
+    d.tonoPiel ?? (zona ? [zona[1], zona[2]] : (PIEL_REGION[d.region] ?? [1, 5]));
   const piel = entre(azar, desde, hasta);
+  // (En Asia oriental la piel es clara, pero el pelo es moreno.)
   const colorPelo =
-    piel <= 1.4
+    piel <= 1.4 && !ASIA_ORIENTAL.includes(d.pais)
       ? conPeso(azar, {
           [COLORES_PELO.castano]: 30,
           [COLORES_PELO.castanoOscuro]: 25,

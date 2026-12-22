@@ -12,15 +12,20 @@ const SECRETARIOS: readonly string[] = ['USA', 'MEX', 'PHL', 'HND', 'PRI'];
 export const nombreMinisterio = (ministerio: Ministerio): string =>
   t(`juego.secciones.ministerios.${ministerio}.nombre`);
 
-let regimenDe: (pais: string) => string | null | undefined = () => null;
-/** La pantalla dice qué régimen tiene cada país: en los semipresidenciales hay primer ministro. */
-export function ponerRegimenes(de: typeof regimenDe): void {
-  regimenDe = de;
+interface DatosDelPais {
+  region: string;
+  regimen: string | null;
 }
+let datos: (pais: string) => DatosDelPais = () => ({ region: '', regimen: null });
+/** La pantalla da la región y el régimen de cada país: de ellos salen los cargos y los retratos. */
+export function ponerPaises(de: typeof datos): void {
+  datos = de;
+}
+export const datosDelPais = (pais: string): DatosDelPais => datos(pais);
 
 /** «ministra de Sanidad». */
 export function cargoDe(pais: string, ministerio: Ministerio, sexo: 'h' | 'm'): string {
-  if (ministerio === 'presidencia' && sistemaDe(pais, regimenDe(pais)).primerMinistro) {
+  if (ministerio === 'presidencia' && sistemaDe(pais, datos(pais).regimen).primerMinistro) {
     return t(`juego.gobierno.cargos.primerMinistro.${sexo}`);
   }
   const puesto = SECRETARIOS.includes(pais) ? 'secretario' : 'ministro';

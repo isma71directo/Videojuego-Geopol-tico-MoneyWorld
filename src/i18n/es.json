@@ -467,16 +467,24 @@
           },
           "acciones": {
             "titulo": "Acciones",
-            "texto": "Remodelar el gobierno, comunicación y cuestión de confianza ante el parlamento."
+            "texto": "Ministerios prioritarios, campañas, unión de ministerios y remodelaciones del Gobierno."
           }
         }
       },
       "consejo": {
         "titulo": "Consejo de Ministros",
         "pestanas": {
+          "orden": {
+            "titulo": "Orden del día",
+            "texto": "Las propuestas de los ministros, sus desacuerdos y lo que está pendiente de una votación."
+          },
+          "ministros": {
+            "titulo": "Ministros",
+            "texto": "Quién lleva cada ministerio, los candidatos y las remodelaciones del Gobierno."
+          },
           "ministerios": {
             "titulo": "Ministerios",
-            "texto": "Los 20 ministerios con su ministro, su presupuesto, sus indicadores clave y sus alertas. Se podrá nombrar y cesar ministros y crear, fusionar o suprimir ministerios."
+            "texto": "Los 20 ministerios con su ministro, su presupuesto, sus indicadores y sus alertas."
           },
           "asesores": {
             "titulo": "Asesores",
@@ -3987,6 +3995,159 @@
           "h": "primer ministro",
           "m": "primera ministra"
         }
+      },
+      "verMinistros": "Ver los ministros",
+      "medidores": {
+        "competencia": "Competencia",
+        "lealtad": "Lealtad",
+        "imagen": "Imagen"
+      },
+      "ayuda": {
+        "competencia": "Lo que rinde el dinero de su ministerio y cómo salen sus leyes.",
+        "lealtad": "Con poca lealtad aumentan las filtraciones y las dimisiones.",
+        "imagen": "Lo que opina la población. Cesar a un ministro bien valorado cuesta popularidad."
+      },
+      "perfiles": {
+        "tecnico": {
+          "h": "Experto independiente",
+          "m": "Experta independiente"
+        },
+        "confianza": {
+          "h": "Persona de confianza",
+          "m": "Persona de confianza"
+        },
+        "popular": {
+          "h": "Figura popular",
+          "m": "Figura popular"
+        },
+        "partido": {
+          "h": "Peso del partido",
+          "m": "Peso del partido"
+        },
+        "aliado": {
+          "h": "De otro partido",
+          "m": "De otro partido"
+        },
+        "empresa": {
+          "h": "Directivo de empresa",
+          "m": "Directiva de empresa"
+        },
+        "cuadro": {
+          "h": "Cuadro del partido",
+          "m": "Cuadro del partido"
+        },
+        "familia": {
+          "h": "De la familia gobernante",
+          "m": "De la familia gobernante"
+        },
+        "militar": {
+          "h": "Militar",
+          "m": "Militar"
+        },
+        "clerigo": {
+          "h": "Clérigo",
+          "m": "Autoridad religiosa"
+        },
+        "interino": {
+          "h": "Interino",
+          "m": "Interina"
+        }
+      },
+      "edad": "{n} años",
+      "ideas": {
+        "0": "izquierda",
+        "1": "centroizquierda",
+        "2": "centro",
+        "3": "centroderecha",
+        "4": "derecha"
+      },
+      "sinMinistro": "Puesto vacío",
+      "interino": "Lo dirige un interino hasta el nombramiento",
+      "avisos": {
+        "depende": {
+          "titulo": "Depende de {ministerio}",
+          "texto": "Lo dirige el ministro de otro ministerio."
+        },
+        "lleva": {
+          "titulo": "Lleva también {ministerio}",
+          "texto": "Dirige más de un ministerio."
+        },
+        "vacante": {
+          "titulo": "Vacante",
+          "texto": "Sin ministro, el ministerio rinde menos."
+        },
+        "prioridad": {
+          "titulo": "Prioritario",
+          "texto": "Su dinero rinde más y lo que ocurre en él cuenta más en la popularidad."
+        },
+        "escandalo": {
+          "titulo": "Escándalo",
+          "texto": "Mientras siga en el puesto, el Gobierno pierde popularidad cada mes."
+        },
+        "culpa": {
+          "titulo": "Se le culpa",
+          "texto": "La población le responsabiliza de algo reciente. Su cese devuelve popularidad."
+        },
+        "descontento": {
+          "titulo": "Descontento",
+          "texto": "Tiene poca lealtad: puede filtrar información o dimitir."
+        },
+        "novato": {
+          "titulo": "Recién llegado",
+          "texto": "Los primeros seis meses, su ministerio rinde menos."
+        }
+      },
+      "ministerios": "Ministerios",
+      "unidad": "Unidad del Gobierno",
+      "sobre100": "{n} sobre 100",
+      "riesgos": {
+        "filtracion": "Riesgo de filtración",
+        "dimision": "Riesgo de dimisión",
+        "escandalo": "Riesgo de escándalo",
+        "conspiracion": "Riesgo de conspiración"
+      },
+      "riesgosNota": "Es la probabilidad en el próximo año, con el Gobierno actual.",
+      "cambia": "Cambia",
+      "dinero": "Su dinero rendiría {n}",
+      "votos": "{n} votos en el Parlamento",
+      "confirman": "{n} de ser confirmado",
+      "preparados": "Cambios preparados",
+      "popularidad": "Popularidad",
+      "lealtadResto": "Lealtad de los demás",
+      "apoyos": "Votos en el Parlamento",
+      "confirmar": "Probabilidad de confirmación",
+      "porque": {
+        "titulo": "Popularidad:",
+        "imagen": "imagen de quien se va",
+        "culpa": "asume la culpa",
+        "escandalo": "fin del escándalo",
+        "entra": "imagen de quien llega",
+        "inestabilidad": "demasiados cambios",
+        "remodelacion": "remodelación",
+        "primerMinistro": "relevo del primer ministro"
+      },
+      "rinde": "El dinero rinde ahora {antes}; al llegar, {alLlegar}; a los seis meses, {despues}.",
+      "quitar": "Quitar el cambio en {ministerio}",
+      "remodelar": "Con {n} cambios o más a la vez es una remodelación: da un impulso de popularidad, como mucho una vez cada {meses} meses.",
+      "reciente": "Ya hubo una remodelación en los últimos {meses} meses. Otra de {n} cambios o más restaría popularidad.",
+      "aprobar": "Aprobar el nombramiento",
+      "aprobarVarios": "Aprobar los {n} nombramientos",
+      "descartar": "Descartar",
+      "vacanteNota": "El puesto está vacío. Un nombramiento no cuesta popularidad por el cese.",
+      "enElCargo": "En el cargo",
+      "desde": "desde el {fecha}",
+      "rindeHoy": "Rendimiento del dinero",
+      "candidatos": "Candidatos",
+      "candidatosNota": "La lista se renueva cada trimestre. Al elegir uno se prepara el cambio; no se aplica hasta aprobarlo.",
+      "noSePuede": "Las leyes del país no permiten cesar a los ministros. Solo se puede nombrar cuando el puesto queda vacío.",
+      "cambiar": "Cambiar de ministro",
+      "ver": "Ver los ministros",
+      "enLaLista": "{nombre}: competencia {competencia}, lealtad {lealtad}, imagen {imagen}",
+      "riesgosTexto": {
+        "filtracion": "Un ministro descontento filtra información a la prensa y baja la popularidad.",
+        "dimision": "Un ministro con muy poca lealtad deja el Gobierno.",
+        "escandalo": "Se descubre un caso que afecta a un ministro. Es más fácil si la Justicia funciona mal.",
+        "conspiracion": "Los ministros menos leales intentan apartar a quien gobierna."
       }
     },
     "consejo": {
@@ -4038,6 +4199,210 @@
         "apoyo": "El Gobierno da la razón a {ministerio}. {otro} acepta la decisión con malestar.",
         "acuerdo": "La mediación ha dado resultado: los dos ministerios ceden en parte.",
         "roto": "La mediación ha fracasado y el desacuerdo ha llegado a la prensa."
+      },
+      "ver": "Ver el orden del día",
+      "poderes": {
+        "nada": "Lo que puede hacer el Gobierno",
+        "acuerdo": {
+          "titulo": "Acuerdos",
+          "texto": "Lo que no necesita una ley se aprueba en el Consejo y vale desde el primer día."
+        },
+        "decretoLey": {
+          "titulo": "Decreto ley · {dias} días",
+          "texto": "Vale desde el primer día. El Parlamento lo confirma o lo anula en {dias} días."
+        },
+        "urgente": {
+          "titulo": "Vía de urgencia",
+          "texto": "El Parlamento vota la ley el mismo día, con menos apoyos y peor preparada."
+        },
+        "proyecto": {
+          "titulo": "Proyecto de ley",
+          "texto": "El Parlamento lo vota a los dos meses. Es la ley mejor preparada."
+        },
+        "orden": {
+          "titulo": "Orden ejecutiva",
+          "texto": "La firma el presidente sin votación. Tiene menos alcance que una ley y los tribunales pueden suspenderla."
+        },
+        "decreto": {
+          "titulo": "Decreto",
+          "texto": "Se aprueba sin votación. Lo que no gusta provoca un rechazo mayor."
+        },
+        "reservados": {
+          "titulo": "Decide el presidente",
+          "texto": "En estos ministerios el presidente decide por decreto: {ministerios}."
+        },
+        "cesar": {
+          "titulo": "Cesa y nombra ministros",
+          "texto": "Se puede cambiar a un ministro en cualquier momento."
+        },
+        "noCesar": {
+          "titulo": "No puede cesar ministros",
+          "texto": "Los ministros son elegidos por el Parlamento y no pueden ser cesados. Solo se cubren los puestos vacíos."
+        },
+        "confirma": {
+          "senado": {
+            "titulo": "El Senado confirma",
+            "texto": "Cada nombramiento se vota en el Senado. Si lo rechaza, el puesto queda vacío."
+          },
+          "parlamento": {
+            "titulo": "El Parlamento confirma",
+            "texto": "Cada nombramiento se vota en el Parlamento. Si lo rechaza, el puesto queda vacío."
+          }
+        },
+        "fusionar": {
+          "decreto": {
+            "titulo": "Une ministerios por decreto",
+            "texto": "El Gobierno decide cuántos ministerios hay, sin votación."
+          },
+          "ley": {
+            "titulo": "Une ministerios con una ley",
+            "texto": "Para unir dos ministerios hace falta que lo apruebe el Parlamento."
+          }
+        },
+        "noFusionar": {
+          "titulo": "Número fijo de ministerios",
+          "texto": "Las leyes del país fijan cuántos ministerios hay."
+        }
+      },
+      "vacantes": "Puestos sin ministro: {ministerios}. Mientras tanto, los dirige un interino.",
+      "propuestas": "Propuestas de los ministros",
+      "propuesta": "Propuesta del ministerio",
+      "sinPropuestas": "Ningún ministro ha presentado propuestas. Suelen llegar una o dos al mes.",
+      "comoAprobar": "Cómo aprobarla",
+      "hasta": "Hasta el {fecha}",
+      "vias": {
+        "acuerdo": {
+          "nombre": "Acuerdo del Consejo",
+          "breve": "Vale desde hoy",
+          "texto": "No necesita una ley: vale desde hoy.",
+          "boton": "Aprobar la propuesta"
+        },
+        "decretoLey": {
+          "nombre": "Decreto ley",
+          "breve": "Desde hoy; {n} de confirmarse",
+          "texto": "Vale desde hoy y se paga desde hoy. El Parlamento lo vota el {fecha}: si lo anula, deja de aplicarse y lo gastado no se recupera.",
+          "boton": "Aprobar el decreto ley"
+        },
+        "urgente": {
+          "nombre": "Vía de urgencia",
+          "breve": "Se vota hoy: {n}",
+          "texto": "El Parlamento vota hoy mismo. Al estar peor preparada, es algo más fácil que salga mal.",
+          "boton": "Presentar por la vía de urgencia"
+        },
+        "proyecto": {
+          "nombre": "Proyecto de ley",
+          "breve": "Se vota el {fecha}: {n}",
+          "texto": "El Parlamento lo vota el {fecha}. Hasta entonces no cuesta nada ni cambia nada. Al estar mejor preparado, es más fácil que salga bien.",
+          "boton": "Presentar el proyecto de ley"
+        },
+        "orden": {
+          "nombre": "Orden ejecutiva",
+          "breve": "Desde hoy, sin votación",
+          "texto": "Vale desde hoy, pero solo consigue una parte de lo que haría una ley. En tres meses, los tribunales pueden suspenderla ({suspende}).",
+          "boton": "Firmar la orden"
+        },
+        "decreto": {
+          "nombre": "Decreto",
+          "breve": "Vale desde hoy",
+          "texto": "Vale desde hoy, sin votación.",
+          "boton": "Aprobar por decreto"
+        }
+      },
+      "cuesta": "Coste",
+      "ahorra": "Ahorro",
+      "popularidadHoy": "Popularidad al aprobarla",
+      "suspenden": "Riesgo de suspensión",
+      "comoSale": "Resultado previsible en unos meses",
+      "resultados": {
+        "bien": "Bien: {n}",
+        "regular": "A medias: {n}",
+        "mal": "Mal: {n}"
+      },
+      "siSale": "Si sale…",
+      "asi": {
+        "bien": "Bien",
+        "regular": "A medias",
+        "mal": "Mal"
+      },
+      "efectos": {
+        "popularidad": "Popularidad",
+        "servicio": "Servicio",
+        "produccion": "Producción"
+      },
+      "rechazar": "Rechazar",
+      "rechazarNota": "El ministro pierde lealtad.",
+      "desacuerdos": "Desacuerdos entre ministros",
+      "choqueCorto": "Desacuerdo",
+      "lealtad": "Lealtad: {n}",
+      "apoyar": "Dar la razón",
+      "apoyarA": "Dar la razón a {ministerio}",
+      "mediar": "Mediar",
+      "mediarNota": "{n} de lograr un acuerdo",
+      "apoyarNota": "Quien recibe la razón gana lealtad y su ministerio mejora; el otro pierde más. Si la mediación fracasa, pierden los dos y se publica en la prensa. Sin respuesta antes del {fecha}, los dos quedan descontentos.",
+      "enTramite": "Pendiente de decisión",
+      "tramites": {
+        "decretoLey": "Decreto ley en vigor. Se confirma o se anula el {fecha}.",
+        "proyecto": "Proyecto de ley. Se vota el {fecha}.",
+        "orden": "Orden en vigor. Los tribunales deciden el {fecha} si la suspenden ({n})."
+      },
+      "explicar": "Campaña para explicarla: {votos} votos por {coste}",
+      "pendiente": "Votación: {ley}",
+      "pedir": "Pedir una propuesta",
+      "pedirA": "Ministerio",
+      "pedirBoton": "Pedir una propuesta",
+      "pedidas": "Se ha pedido una propuesta a: {ministerios}. Llegará el mes que viene.",
+      "pedirNota": "Se pueden pedir dos al mes. Rechazar una propuesta que se ha pedido resta el doble de lealtad.",
+      "lateral": "Consejo de Ministros",
+      "lateralNota": "{ministerio} · hasta el {fecha}",
+      "enBreve": "{dinero} · {n} de salir bien",
+      "enBreveAhorra": "Ahorra {dinero} · {n} de salir bien"
+    },
+    "presidencia": {
+      "calidad": "{n}",
+      "cuesta": "Coste",
+      "popularidad": "Popularidad",
+      "prioridades": {
+        "titulo": "Ministerios prioritarios",
+        "nota": "Hasta {n}. Su dinero rinde {rinde} y el de cada uno de los demás, {resto} por cada prioridad. Lo que sale bien o mal en ellos cuenta {cuenta} en la popularidad. La cifra es la calidad de su servicio, sobre 100.",
+        "fijar": "Fijar las prioridades",
+        "quitar": "Quitar las prioridades",
+        "meses": "No se podrán cambiar en {n} meses.",
+        "espera": "Se podrán cambiar desde el {fecha}."
+      },
+      "campanas": {
+        "titulo": "Campañas del Gobierno",
+        "nota": "Explican lo que hace un ministerio. Si el servicio funciona, dan popularidad; si funciona mal, el Gobierno la pierde. Cada campaña resta efecto a las siguientes. La cifra es la popularidad prevista.",
+        "vacante": "sin ministro",
+        "hecha": "reciente",
+        "imagen": "Imagen del ministro",
+        "cansancio": "Efecto perdido por las recientes",
+        "funciona": "{ministerio} tiene una calidad de {n} sobre 100: hay resultados que enseñar.",
+        "fracasa": "{ministerio} tiene una calidad de {n} sobre 100: la campaña se volvería contra el Gobierno.",
+        "hacer": "Hacer la campaña"
+      },
+      "uniones": {
+        "titulo": "Unión de ministerios",
+        "nota": "Un ministerio pasa a depender de otro, con el mismo ministro. Se ahorra personal, pero los dos rinden menos, sobre todo el primer año. La cifra son sus empleados.",
+        "nunca": "Las leyes del país fijan el número de ministerios: no se pueden unir ni separar.",
+        "depende": "Depende de {ministerio}",
+        "separar": "Volver a separarlo",
+        "separarDesde": "Se puede separar desde el {fecha}",
+        "espera": "El Parlamento rechazó la última unión. Se podrá presentar otra desde el {fecha}.",
+        "ninguno": "No quedan ministerios que se puedan unir.",
+        "puestos": "{n}",
+        "con": "Unir {ministerio} con",
+        "a": "Con {ministerio}",
+        "ahorro": "Ahorro al año",
+        "sobran": "Puestos que se suprimen",
+        "rinden": "Rendimiento de los dos",
+        "yLuego": "{antes} al empezar, {luego} después",
+        "votar": "Presentar en el Parlamento",
+        "decretar": "Aprobar la unión"
+      },
+      "remodelar": {
+        "titulo": "Remodelación del Gobierno",
+        "nota": "Cambiar {n} ministros o más a la vez da un impulso de popularidad, como mucho una vez cada {meses} meses. Los cambios se preparan en el Consejo de Ministros.",
+        "abrir": "Elegir los ministros"
       }
     }
   },
@@ -4346,6 +4711,11 @@
       "votoCuenta": "Parlamento: un voto más",
       "votacionGanada": "Parlamento: votación ganada",
       "votacionPerdida": "Parlamento: votación perdida",
+      "propuesta": "Consejo: propuesta de un ministro",
+      "desacuerdo": "Consejo: desacuerdo entre ministros",
+      "nombramiento": "Consejo: nombramiento",
+      "campana": "Presidencia: campaña",
+      "escandalo": "Consejo: escándalo",
       "cajaSube": "Simulador: entra más dinero",
       "cajaBaja": "Simulador: entra menos dinero",
       "pasaMaximo": "Impuestos: pasado el máximo",

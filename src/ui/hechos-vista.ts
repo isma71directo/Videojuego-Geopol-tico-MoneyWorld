@@ -362,6 +362,11 @@ export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
 export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   crisisBancaria: 'alertaBanco',
   desplomeBolsa: 'alertaBolsa',
+  propuesta: 'propuesta',
+  choque: 'desacuerdo',
+  filtracion: 'escandalo',
+  escandaloMinistro: 'escandalo',
+  ministroDimite: 'escandalo',
 };
 
 /** Lo que ha pasado, con palabras (sin cifras). */
