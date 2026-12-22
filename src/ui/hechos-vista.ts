@@ -5,6 +5,11 @@
 import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
+import type { Efecto } from '../av/sonido';
+import type { NombreIcono } from '../av/iconos';
+import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
+import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
+import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
 import { el } from './dom';
 
 /** Lo que hace falta de una ciudad para poner un suceso en ella. */
@@ -106,8 +111,70 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   return cifras;
 }
 
-/** Lo que ha pasado, con palabras y con sus cifras. */
-export function detalleDe(hecho: Acontecimiento): string {
+/** El icono de lo que pasa; las leyes llevan el de su ministerio. */
+const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
+  terremoto: 'terremoto',
+  tsunami: 'ola',
+  huracan: 'huracan',
+  inundacion: 'inundacion',
+  sequia: 'sol',
+  incendio: 'incendio',
+  volcan: 'volcan',
+  deslizamiento: 'deslizamiento',
+  calor: 'sol',
+  frio: 'nieve',
+  epidemia: 'virus',
+  plaga: 'plaga',
+  accidenteTren: 'transportes',
+  accidenteAereo: 'avion',
+  accidenteIndustrial: 'industria',
+  accidenteMinero: 'pico',
+  accidenteNuclear: 'uranio',
+  vertido: 'petroleo',
+  apagon: 'energia',
+  ciberataque: 'telecomunicaciones',
+  crisisBancaria: 'billete',
+  crisisVivienda: 'vivienda',
+  crisisExportaciones: 'comercio',
+  crisisAlimentaria: 'agricultura',
+  cierreEmpresas: 'empresas',
+  manifestaciones: 'megafono',
+  huelga: 'megafono',
+  disturbios: 'incendio',
+  corrupcion: 'justicia',
+  inversion: 'inversion',
+  yacimiento: 'gema',
+  cosecha: 'agricultura',
+  turismo: 'maleta',
+  deporte: 'trofeo',
+  avance: 'ciencia',
+  ayudaExterior: 'ayuda',
+  rescate: 'deuda',
+  impago: 'deuda',
+};
+
+export function iconoDe(tipo: TipoHecho): NombreIcono {
+  return (
+    ICONOS[tipo] ??
+    ICONO_MINISTERIO[
+      LEY[tipo as TipoLey]?.ministerio ??
+        DECISIONES_HACIENDA[tipo as keyof typeof DECISIONES_HACIENDA] ??
+        'presidencia'
+    ]
+  );
+}
+
+/** El sonido de cada clase de suceso propio. */
+export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
+  catastrofe: 'alertaCatastrofe',
+  accidente: 'alertaAccidente',
+  crisis: 'alertaCrisis',
+  protesta: 'alertaProtesta',
+  oportunidad: 'alertaBuenaNoticia',
+};
+
+/** Lo que ha pasado, con palabras (sin cifras). */
+export function lineasDe(hecho: Acontecimiento): string[] {
   const clase = claseDe(hecho.tipo);
   const conGravedad = clase !== 'oportunidad' && clase !== 'decision';
   return [
@@ -124,6 +191,13 @@ export function detalleDe(hecho: Acontecimiento): string {
       : hecho.resuelve
         ? [t('juego.hechos.resultados.espera')]
         : []),
+  ];
+}
+
+/** Lo que ha pasado, con palabras y con sus cifras. */
+export function detalleDe(hecho: Acontecimiento): string {
+  return [
+    ...lineasDe(hecho),
     cifrasDe(hecho)
       .map((c) => `${c.nombre}: ${c.valor}`)
       .join(' · '),

@@ -932,7 +932,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Eventos aleatorios:** crisis bancarias, escándalos de corrupción, accidentes industriales, epidemias, descubrimientos de recursos, avances tecnológicos, atentados, muerte o enfermedad de líderes, filtraciones.
 - **Eventos históricos opcionales** desde 2010 (ver sección 3), condicionados al estado real del mundo.
 - **Formato:** título, descripción, imagen o icono, condiciones de activación, probabilidad, opciones de respuesta y efectos de cada opción.
-- **Noticias:** un teletipo con lo que pasa en el mundo, filtrable por país y tema.
+- **Noticias (v0.24.0):** una franja abajo con lo importante (todo lo propio; de los demás, lo muy grave, lo grave de su región o de las 15 mayores economías y los impagos), Informes › Noticias con filtros por ámbito y por clase, chinchetas en el mapa que laten mientras se puede responder, y en la ficha de cada país su historial y lo que le han cambiado el último año sus sucesos y sus decisiones.
 
 **Lo que les pasa a los países (v0.24.0, decisión del jugador, 22/12/2026)**
 - **A ningún país le va mal porque sí:** cada subida o bajada viene de algo que ha pasado o que ha decidido su gobierno, y queda en su historial. Le pasa a todos, también al jugador.
@@ -1564,9 +1564,9 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Objetivo:** estar informado sin tener que buscar.
 **Tareas**
 1. Asesores: avisos con propuestas de medidas.
-2. Centro de notificaciones y teletipo de noticias.
+2. Centro de notificaciones (las noticias ya están desde la Fase 23).
 3. Panel «Informe del mes».
-4. **Audiovisual:** teletipo animado, sonidos de notificación e ilustración del informe del mes.
+4. **Audiovisual:** sonidos de notificación e ilustración del informe del mes.
 
 **Tests:** cada aviso de un asesor trae al menos una propuesta que se puede aplicar.
 **Prueba en el PC:** leer el informe del mes y aplicar la propuesta de un asesor.
@@ -2689,6 +2689,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Los datos, al servicio del juego: se usan datos reales para que sea realista, pero lo que falte se puede inventar, y en el juego no se indica qué es real, qué es inventado ni de dónde sale. Se quitan los asteriscos, las pestañas «Fuentes», el rayado del mapa, el año de cada población y las notas; las 489 ciudades sin población y las 55 regiones sin superficie reciben un valor creíble (ajuste f20-a3, v0.21.2). Los créditos, que piden las licencias, quedan enlazados en el menú | Decisión del jugador: «es un videojuego» | 4, 11 (reglas 7 y 18) |
 | 22/12/2026 | No todos los países mejoran (ajuste f20-a4, v0.21.2): cada gobierno de la IA tiene una gestión buena, regular o mala, que sale de sus instituciones y del azar de la partida y cambia cada pocos años. Los mal gobernados se endeudan y se desgastan, y solo mejoran algo mientras los tutelan el FMI o el fondo del euro | Decisión del jugador: «la IA no tiene por qué mejorar siempre»; cómo hacerlo lo dejó en manos del proyecto | 5, 6.2 |
 | 22/12/2026 | Tres fases nuevas y las demás, tres números más adelante: 22, despacho central; 23, catástrofes, crisis y decisiones; 24, impuestos de cada ministerio y Parlamento. Los desastres naturales, que iban con el clima, se adelantan | Mensaje del jugador tras fusionar la v0.22.0: que a los países les vaya mal por decisiones, catástrofes, crisis, manifestaciones o leyes y no porque lo decida el juego; muchos más impuestos, también en cada ministerio y en el Parlamento; interfaz más Power & Revolution | 6.3, 6.22, 6.23, 7, 9, 13 |
+| 22/12/2026 | Catástrofes, crisis y decisiones (v0.24.0): la «gestión» fija de la v0.21.2 desaparece. A cada país le va según lo que le pasa (36 sucesos) y lo que decide su gobierno (22 leyes, presupuestos y respuestas), y queda en su historial. El jugador responde gastando más, pidiendo ayuda o negociando, y ayuda a otros con dinero y efectivos. | 6.22, 6.23, 7, 9 |
 
 ---
 

@@ -26,6 +26,8 @@ export interface OpcionesVentana {
   /** Ancho en píxeles (por defecto, 420). El alto se ajusta al contenido. */
   ancho?: number;
   icono?: NombreIcono;
+  /** Dónde se abre si el jugador aún no la ha movido (por defecto, en cascada). */
+  posicion?: { x: number; y: number };
   alCerrar?: () => void;
 }
 
@@ -223,7 +225,10 @@ export function abrirVentana(
   abiertas.set(opciones.id, ventana);
   contenedor.appendChild(elemento);
   ventana.alFrente();
-  const inicial = leerPosicion(opciones.id) ?? posicionEnCascada(creadas++, pantalla(), ancho);
+  const inicial =
+    leerPosicion(opciones.id) ??
+    opciones.posicion ??
+    posicionEnCascada(creadas++, pantalla(), ancho);
   // Al abrirse, entera a la vista si cabe: sube lo que haga falta (después se puede bajar).
   const alto = elemento.offsetHeight;
   const sobra = inicial.y + alto - (pantalla().alto - MARGEN_PANTALLA);

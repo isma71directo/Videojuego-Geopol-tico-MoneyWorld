@@ -17,6 +17,7 @@ import {
   interpolarCamara,
   zoomEn,
   copiasVisibles,
+  mundoAPantalla,
   limitar,
   rectanguloVisible,
   zoomRelativo,
@@ -478,6 +479,16 @@ export class MapaMundo {
   verMundo(): void {
     this.detenerAnimacion();
     this.vista = camaraInicial(this.camara.ancho, this.camara.alto);
+  }
+
+  /** Dónde cae un punto del mundo en la pantalla (tarea f23-t4): en ninguna parte, una o varias. */
+  puntosEnPantalla(lat: number, lon: number): [number, number][] {
+    const mundo = this.proyeccion([lon, lat]);
+    if (!mundo) return [];
+    const { camara } = this;
+    return copiasVisibles(camara)
+      .map((copia) => mundoAPantalla(camara, mundo[0] + copia, mundo[1]))
+      .filter(([x, y]) => x > -20 && y > -20 && x < camara.ancho + 20 && y < camara.alto + 20);
   }
 
   /** Ciudades del mapa (para el buscador). */

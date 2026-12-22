@@ -13,7 +13,7 @@ import type { TipoAlerta } from '../sim/alertas';
 import type { Suceso } from '../sim/sucesos';
 import { animar, retirar } from './componentes/animacion';
 import { el } from './dom';
-import { detalleDe, titularDe } from './hechos-vista';
+import { detalleDe, iconoDe, titularDe } from './hechos-vista';
 import { claseDe } from '../sim/acontecimientos';
 import { textoRating } from './rating';
 import './estilos/alerta-economica.css';
@@ -138,7 +138,7 @@ export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAlerta): H
     el(
       'span',
       { class: 'alerta-economica__icono', 'aria-hidden': 'true' },
-      icono(tipo ? ICONO_ALERTA[tipo] : 'informe'),
+      icono(tipo ? ICONO_ALERTA[tipo] : suceso.hecho ? iconoDe(suceso.hecho.tipo) : 'informe'),
     ),
     el(
       'div',

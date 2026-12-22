@@ -31,7 +31,7 @@ import {
 } from './despacho';
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
-import { ponerContexto } from './hechos-vista';
+import { lugarDe, ponerContexto, SONIDO_CLASE } from './hechos-vista';
 import {
   consejoMinistros,
   estadoServicio,
@@ -67,7 +67,15 @@ import {
   prepararRespuestas,
   refrescarRespuesta,
 } from './respuesta-vista';
-import type { Acontecimiento } from '../sim/acontecimientos';
+import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
+import {
+  crearFranja,
+  historialPais,
+  refrescarNoticias,
+  vistaNoticias,
+  type FranjaNoticias,
+} from './noticias';
+import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
 import { crearControlTiempo } from './tiempo';
@@ -87,6 +95,8 @@ import { crearMapaDelJuego } from './mapa-del-juego';
 import type { EntradaBusqueda } from './busqueda';
 import { icono } from '../av/iconos';
 import { atenuarMusica, reproducir, silenciar, sonido } from './sonido';
+import type { Efecto } from '../av/sonido';
+import { animar as animarElemento } from './componentes/animacion';
 import './estilos/mapa.css';
 
 /** Modo de prueba (tarea f13-t3): «?prueba» en la dirección. */
@@ -480,7 +490,22 @@ export function abrirPantallaMapa(
   // Los sucesos de cada país se cuentan con su nombre y sus ciudades (Fase 23).
   ponerContexto({ nombreDe, ciudades: () => mapa.listaCiudades });
   if (motor && partida) {
-    prepararRespuestas({ partida, enviar: (orden) => motor.enviar(orden) });
+    prepararRespuestas({
+      partida,
+      enviar: (orden) => {
+        motor.enviar(orden);
+        if (orden.tipo === 'ayudar') reproducir('ayudaEnviada');
+        else if (orden.tipo === 'responder') reproducir('presupuestoAprobado');
+      },
+      verEnElMapa: (hecho) => {
+        const lugar = claseDe(hecho.tipo) === 'decision' ? null : lugarDe(hecho);
+        mapa.irA(
+          lugar
+            ? { tipo: 'ciudad', nombre: lugar.nombre, pais: lugar.pais }
+            : { tipo: 'pais', id: hecho.pais },
+        );
+      },
+    });
     motor.alRecibir = (mensaje) => {
       if (mensaje.tipo === 'suceso') {
         atenderSuceso(mensaje.suceso, mensaje.pausado);
@@ -524,6 +549,9 @@ export function abrirPantallaMapa(
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
         barraPartida?.actualizar(partida);
         refrescarRespuesta(mensaje.hechos);
+        franja?.llegan(mensaje.hechos);
+        refrescarNoticias();
+        marcas?.refrescar();
         refrescarLateral();
         return;
       }
@@ -570,22 +598,43 @@ export function abrirPantallaMapa(
       antes !== undefined &&
       !antes.emergencia?.cerrada;
     if (!pide && !acaba) return;
+    if (pide) reproducir('pidenAyuda');
     mostrarAlertaEconomica(
       {
         id: `${pide ? 'pide' : 'balance'}-${hecho.id}`,
         titulo: '',
         texto: '',
-        fecha: partida.fecha,
+        fecha: pide ? hecho.fecha : hecho.emergencia.limite,
         hora: partida.hora,
         importante: false,
         origen: 'evento',
         hecho,
       },
       {
-        etiqueta: t(pide ? 'juego.respuesta.pide' : 'juego.respuesta.balance'),
+        etiqueta: pide
+          ? t('juego.respuesta.pide', { pais: nombreDe(hecho.pais) })
+          : t('juego.respuesta.balance'),
         texto: t(pide ? 'juego.respuesta.ayudar' : 'juego.respuesta.ver'),
         alPulsar: () => abrirRespuesta(hecho.pais, hecho.id),
       },
+    );
+  }
+  /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
+  function sonidoDe({ alerta, hecho }: Suceso): Efecto {
+    if (alerta) return SONIDO_ALERTA[alerta.tipo];
+    const clase = hecho && claseDe(hecho.tipo);
+    return clase && clase !== 'decision' ? SONIDO_CLASE[clase] : 'aviso';
+  }
+  /** Con un terremoto o un volcán graves en casa, el mapa tiembla un instante (tarea f23-t4). */
+  function temblar({ hecho }: Suceso): void {
+    if (!hecho || hecho.intensidad < 3 || !['terremoto', 'volcan'].includes(hecho.tipo)) return;
+    const fuerza = hecho.intensidad - 1;
+    void animarElemento(
+      lienzo,
+      [0, 1, -0.8, 0.7, -0.5, 0.3, -0.15, 0].map((x, i) => ({
+        translate: `${x * fuerza}px ${(i % 2 ? -0.6 : 0.6) * Math.abs(x) * fuerza}px`,
+      })),
+      620,
     );
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
@@ -603,7 +652,8 @@ export function abrirPantallaMapa(
     const alerta = suceso.alerta;
     if (!pausado) {
       // Las que no paran, en la tarjeta de arriba a la derecha.
-      if (alerta) reproducir(SONIDO_ALERTA[alerta.tipo]);
+      if (alerta || suceso.hecho) reproducir(sonidoDe(suceso));
+      temblar(suceso);
       if (alerta || suceso.hecho) mostrarAlertaEconomica(suceso, accionDe(suceso));
       return;
     }
@@ -612,7 +662,8 @@ export function abrirPantallaMapa(
     barraPartida?.marcarPausa(true);
     atenuarMusica(true);
     // La campanada del aviso (tarea f13-t4), o el sonido de la alerta, en lugar del de la pausa.
-    reproducir(alerta ? SONIDO_ALERTA[alerta.tipo] : 'aviso');
+    reproducir(sonidoDe(suceso));
+    temblar(suceso);
     if (suceso.decision) {
       void decidir(suceso, suceso.decision);
       return;
@@ -791,6 +842,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           }).elemento,
       ),
     );
+    // Informes › Noticias (tarea f23-t4).
+    ponerContenidoPestana('noticias', 'noticias', () => vistaNoticias(partida, abrirNoticia));
     const propia = () => fuentePresupuesto(partida.jugador.paisId);
     ponerContenidoPestana('consejo', 'ministerios', () => consejoMinistros(propia).elemento);
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.
@@ -899,6 +952,25 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   document.body.appendChild(elemento);
 
   const mapa = crearMapaDelJuego(lienzo);
+  /** La ventana de una noticia. */
+  function abrirNoticia(hecho: Acontecimiento): void {
+    abrirRespuesta(hecho.pais, hecho.id);
+  }
+  // Las noticias (tarea f23-t4): la franja de abajo y las marcas en el mapa.
+  const marcas = partida ? crearMarcas(mapa, partida, abrirNoticia) : null;
+  if (marcas) lienzo.after(marcas.elemento);
+  let franja: FranjaNoticias | null = null;
+  function ponerNoticias(): void {
+    if (!partida || !elemento.isConnected) return;
+    franja?.elemento.remove();
+    franja = crearFranja(partida, {
+      abrir: abrirNoticia,
+      abrirTodas: () => abrirElemento('noticias'),
+    });
+    elemento.append(franja.elemento);
+    document.body.classList.add('con-franja');
+    marcas?.refrescar();
+  }
   if (partida) mapa.paisJugador = partida.jugador.paisId;
   // Ajustes se abre también en la partida (tarea f14-t2): lo que se cambia se nota al momento.
   const dejarDeEscucharAjustes = alCambiarAjuste((clave, valor) => {
@@ -918,6 +990,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     atenuarMusica(tiempo.velocidad === 0);
   }
   mapa.alDibujar = ({ fps, msUltimo, nivel }) => {
+    marcas?.colocar();
     if (!medidor.hidden) medidor.textContent = `${fps} fps · ${msUltimo.toFixed(1)} ms · ${nivel}`;
   };
   const alternarMedidor = (evento: KeyboardEvent): void => {
@@ -1111,6 +1184,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                       fecha: partida.fecha,
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
+                    historial: () => historialPais(partida, pais!.id, abrirNoticia),
                   }
                 : {}),
             })),
@@ -1155,6 +1229,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       pintarCapa();
       const propio = partida ? datos.paises[partida.jugador.paisId] : undefined;
       if (propio) barraPartida?.ponerNombrePais(propio.nombre, propio.capital);
+      // Con los nombres ya cargados, las noticias que trae la partida.
+      ponerNoticias();
     })
     .catch(() => {
       // Sin datos el mapa sigue funcionando; solo faltan las fichas.
@@ -1183,6 +1259,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       if (partida) mapa.irA({ tipo: 'pais', id: partida.jugador.paisId });
       // Con las ciudades ya cargadas se sabe dónde está la capital: la noche, en su sitio.
       moverNoche(fraccionActual());
+      marcas?.refrescar();
     })
     .catch(() => {
       estado.textContent = t('juego.mapa.error');
@@ -1302,6 +1379,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     prepararDespacho({});
     prepararRespuestas(null);
     ponerContenido('efectos', null);
+    ponerContenidoPestana('noticias', 'noticias', null);
+    document.body.classList.remove('con-franja');
     ponerContenido('economia', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {

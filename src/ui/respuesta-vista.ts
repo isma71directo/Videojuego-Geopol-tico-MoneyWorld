@@ -4,6 +4,7 @@
  * pide ayuda a otros países o se decide qué hacer con una protesta; en las de otros países se
  * mandan dinero y efectivos. Antes de decidir se ve qué se consigue: lo calcula el motor.
  */
+import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
@@ -25,8 +26,18 @@ import {
 } from '../sim/respuestas';
 import { crearDeslizador } from './componentes/deslizador';
 import { abrirVentana, type Ventana } from './componentes/ventana';
+import { posicionEnCascada } from './componentes/geometria';
+import { despachoAbierto } from './despacho';
 import { el, type Hijo } from './dom';
-import { conSigno, fichasDe, nombrePais, titularDe } from './hechos-vista';
+import {
+  cifrasDe,
+  conSigno,
+  fichasDe,
+  iconoDe,
+  lineasDe,
+  nombrePais,
+  titularDe,
+} from './hechos-vista';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
 import './estilos/ministerio.css';
 import './estilos/respuesta.css';
@@ -34,6 +45,8 @@ import './estilos/respuesta.css';
 export interface FuenteRespuestas {
   partida: Partida;
   enviar: (orden: OrdenMotor) => void;
+  /** Lleva el mapa a donde ha pasado. */
+  verEnElMapa?: (hecho: Acontecimiento) => void;
 }
 
 let fuente: FuenteRespuestas | null = null;
@@ -56,6 +69,7 @@ export function accionPosible(hecho: Acontecimiento): 'responder' | 'ayudar' | n
 const redondo = (valor: number): string => `${enteros(Math.round(valor))} %`;
 const DIA = 86_400_000;
 const pasosDinero = 50;
+const ANCHO = 520;
 /** Lo más que se puede mandar de una vez a otro país (tanto por uno del PIB propio). */
 const TOPE_DINERO = 0.003;
 
@@ -395,6 +409,20 @@ function balance(hecho: Acontecimiento): Hijo[] {
   ];
 }
 
+/** «Ver en el mapa»: donde ha pasado, o el país si es una decisión. */
+function verEnElMapa(hecho: Acontecimiento): HTMLElement | null {
+  const { verEnElMapa: ir } = fuente!;
+  if (!ir) return null;
+  const boton = el(
+    'button',
+    { class: 'respuesta__mapa', type: 'button' },
+    icono('mundo'),
+    t('juego.noticias.verMapa'),
+  );
+  boton.addEventListener('click', () => ir(hecho));
+  return boton;
+}
+
 /** El contenido de la ventana de un hecho. */
 export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   const estado = fuente!.partida.paises[hecho.pais] as PaisConDatos;
@@ -403,14 +431,8 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   return el(
     'div',
     { class: 'respuesta', 'data-hecho': hecho.id },
-    el(
-      'p',
-      { class: 'respuesta__que' },
-      `${t(`juego.hechos.tipos.${hecho.tipo}.texto`)} ${t('juego.hechos.gravedad', {
-        nivel: t(`juego.hechos.intensidad.${hecho.intensidad}`),
-      })}.`,
-    ),
-    fichasDe(hecho),
+    el('p', { class: 'respuesta__que' }, `${lineasDe(hecho).join(' ')}`),
+    cifrasDe(hecho).length > 0 ? fichasDe(hecho) : null,
     accion ? plazo(hecho) : null,
     ...(accion === 'responder'
       ? protesta
@@ -421,6 +443,7 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
         : hecho.emergencia?.cerrada
           ? balance(hecho)
           : []),
+    verEnElMapa(hecho),
   );
 }
 
@@ -429,12 +452,20 @@ export function abrirRespuesta(pais: string, id: string): Ventana | null {
   const hecho = fuente && hechoDe(fuente.partida, pais, id);
   if (!hecho) return null;
   abierta?.ventana.cerrar(true);
+  // Con el despacho abierto, a su lado (o lo más a la derecha que quepa), para no tapar la lista. Si
+  // no, siempre arriba: en cascada, la segunda bajaría hasta tapar la franja de noticias.
+  const despacho = despachoAbierto()?.elemento.getBoundingClientRect();
+  const pantalla = { ancho: window.innerWidth, alto: window.innerHeight };
+  const posicion = despacho
+    ? { x: Math.min(despacho.right + 12, pantalla.ancho - ANCHO - 12), y: despacho.top + 12 }
+    : posicionEnCascada(0, pantalla, ANCHO);
   const ventana = abrirVentana({
     id: 'respuesta',
     titulo: titularDe(hecho),
     contenido: [contenidoRespuesta(hecho)],
-    ancho: 520,
-    icono: 'interior',
+    ancho: ANCHO,
+    posicion,
+    icono: iconoDe(hecho.tipo),
     alCerrar: () => {
       if (abierta?.ventana === ventana) abierta = null;
     },

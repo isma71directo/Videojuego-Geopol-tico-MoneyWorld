@@ -7,6 +7,33 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.24.0 - 2026-12-22
+
+Fase 23: catástrofes, crisis y decisiones (decisión del jugador: que a un país le vaya mal por lo que
+decide y lo que le pasa, no porque el juego lo diga).
+
+### Añadido
+
+- **36 sucesos** en todos los países, también en el del jugador: catástrofes, accidentes, crisis,
+  protestas y buenas noticias. Dependen de la geografía, del servicio que los previene y del
+  malestar, y hacen más daño con malos servicios.
+- **Responder:** gastar más en una catástrofe, viendo antes lo que se consigue, y pedir ayuda a
+  otros países; negociar, ceder, no hacer nada o mandar a la policía ante una protesta; investigar o
+  tapar la corrupción.
+- **Ayudar a otros países** con dinero, policías y bomberos, que mientras tanto faltan en casa.
+- **Decisiones de la IA:** 22 leyes que a los meses salen bien, a medias o mal; presupuestos
+  prudentes, laxos o electoralistas; y las mismas respuestas que el jugador.
+- **Noticias:** franja abajo, Informes › Noticias con filtros, chinchetas en el mapa, historial en la
+  ficha de cada país, 15 iconos y 7 sonidos nuevos.
+- Con `?prueba` en la dirección, en enero de 2010 pasan un terremoto, una protesta y una catástrofe
+  en otro país.
+
+### Cambiado
+
+- Desaparece la «gestión» fija de cada gobierno: ahora cuentan sus decisiones.
+- El crecimiento del primer año es el que se lleva desde enero, sin estirarlo a un año.
+- Las partidas guardadas pasan al formato 12.
+
 ## 0.23.0 - 2026-12-22
 
 Fase 22: despacho central (decisión del jugador: una interfaz más de simulador de PC).

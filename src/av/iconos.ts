@@ -2,6 +2,21 @@
  * Iconos vectoriales de los indicadores y de la interfaz (GDD, sección 7.1). Son SVG propios, dibujados con
  * trazo y `currentColor`, así que toman el color del texto que los rodea.
  */
+import terremoto from './iconos/terremoto.svg?raw';
+import ola from './iconos/ola.svg?raw';
+import huracan from './iconos/huracan.svg?raw';
+import inundacion from './iconos/inundacion.svg?raw';
+import sol from './iconos/sol.svg?raw';
+import incendio from './iconos/incendio.svg?raw';
+import volcan from './iconos/volcan.svg?raw';
+import deslizamiento from './iconos/deslizamiento.svg?raw';
+import nieve from './iconos/nieve.svg?raw';
+import virus from './iconos/virus.svg?raw';
+import plaga from './iconos/plaga.svg?raw';
+import avion from './iconos/avion.svg?raw';
+import megafono from './iconos/megafono.svg?raw';
+import ayuda from './iconos/ayuda.svg?raw';
+import trofeo from './iconos/trofeo.svg?raw';
 import bateria from './iconos/bateria.svg?raw';
 import buscar from './iconos/buscar.svg?raw';
 import cristales from './iconos/cristales.svg?raw';
@@ -236,6 +251,22 @@ const ICONOS = {
   aduana,
   maleta,
   billete,
+  // Lo que pasa en el mundo (tarea f23-t4).
+  terremoto,
+  ola,
+  huracan,
+  inundacion,
+  sol,
+  incendio,
+  volcan,
+  deslizamiento,
+  nieve,
+  virus,
+  plaga,
+  avion,
+  megafono,
+  ayuda,
+  trofeo,
   // Regímenes políticos (tarea f8-t3).
   'regimen-parlamentario': regimenParlamentario,
   'regimen-presidencial': regimenPresidencial,

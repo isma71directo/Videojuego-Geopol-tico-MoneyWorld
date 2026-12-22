@@ -215,7 +215,7 @@
     "noticias": {
       "icono": "noticias",
       "pestanas": {
-        "noticias": 30
+        "noticias": 23
       }
     },
     "informe": {
@@ -364,6 +364,7 @@
     "20": "Deuda y Tesoro jugables",
     "21": "Impuestos: modelo y tipos",
     "22": "Despacho central",
+    "23": "Catástrofes, crisis y decisiones",
     "25": "Impuestos: efectos y simulador",
     "26": "Banco central y pantalla de Economía",
     "29": "Consejo de Ministros",

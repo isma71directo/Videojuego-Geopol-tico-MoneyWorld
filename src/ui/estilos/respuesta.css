@@ -38,7 +38,7 @@
 
 /* No tapa la barra de la partida: lo que no cabe se desplaza. */
 .ventana:has(.respuesta) {
-  max-height: calc(100vh - 78px);
+  max-height: calc(100vh - 82px - var(--franja-alto, 0px));
 }
 
 /* Sin huecos: las de la última fila se reparten el ancho. */
@@ -113,6 +113,29 @@
 .respuesta__opciones span {
   color: var(--texto-suave);
   font-size: 12px;
+}
+
+.respuesta__mapa {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-self: start;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--acento);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.respuesta__mapa:hover {
+  text-decoration: underline;
+}
+
+.respuesta__mapa .icono {
+  width: 15px;
+  height: 15px;
 }
 
 /* Las emergencias por atender, en el lateral del despacho. */

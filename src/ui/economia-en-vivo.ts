@@ -88,7 +88,8 @@ const etiquetaMarca =
 
 /**
  * Crecimiento que se enseña: el de los últimos 12 meses o, si aún no ha pasado un año, el que
- * lleva desde enero de 2010 al ritmo de un año. Null al empezar.
+ * lleva desde enero de 2010 (sin estirarlo a un año: un mal mes parecería un hundimiento). Null al
+ * empezar.
  */
 export function crecimientoVisible(
   economia: Pick<EconomiaPais, 'serie' | 'meses'>,
@@ -97,8 +98,7 @@ export function crecimientoVisible(
   if (interanual !== null) return { valor: interanual, desdeInicio: false };
   const { serie, meses } = economia;
   if (meses < 1 || serie.length < 2) return null;
-  const valor = Math.pow(serie.at(-1)! / serie[0]!, 12 / meses) - 1;
-  return { valor, desdeInicio: true };
+  return { valor: serie.at(-1)! / serie[0]! - 1, desdeInicio: true };
 }
 
 /** Icono de cada sector (tarea f15-t4). */

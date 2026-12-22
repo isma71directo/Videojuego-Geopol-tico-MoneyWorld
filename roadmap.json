@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.23.0",
-  "actualizado": "2026-12-21T23:57:45Z",
-  "faseActiva": "fase-23",
+  "versionActual": "0.24.0",
+  "actualizado": "2026-12-22T00:07:43Z",
+  "faseActiva": "fase-24",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "f23-t3 hecha: ante una catástrofe se gasta más y se pide ayuda; ante una protesta se decide qué hacer; y se mandan dinero y efectivos a otros países. La IA hace lo mismo.",
-    "siguientePaso": "f23-t4: franja de noticias, marcas en el mapa e historial de cada país; cerrar la v0.24.0.",
-    "pendienteDelJugador": ["Probar la v0.23.0 (PR #44)"]
+    "resumen": "Fase 23 cerrada (v0.24.0): catástrofes, crisis y decisiones, con respuestas del jugador, ayuda entre países y noticias.",
+    "siguientePaso": "Fase 24: impuestos y tasas de cada ministerio y votación en el Parlamento (f24-t1).",
+    "pendienteDelJugador": ["Probar la v0.23.0 y la v0.24.0 (PR #44)"]
   },
   "etapas": [
     {
@@ -1360,14 +1360,14 @@
       "dependeDe": ["fase-22"],
       "hechoCuando": "Cada subida o bajada de un país se explica por sus sucesos y decisiones",
       "pruebaJugador": "Vivir una catástrofe, gastar más en ella, mandar ayuda a otro país y ver en la ficha de otros por qué les va bien o mal",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f23-t1",
           "titulo": "Sucesos en el motor: catástrofes según la geografía, crisis, protestas y accidentes; daños en la población, las infraestructuras y la economía según los servicios de cada país",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/414109f"
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/df05eae"
         },
         {
           "id": "f23-t2",
@@ -1381,12 +1381,12 @@
           "titulo": "Responder a una catástrofe (gastar más, pedir ayuda) y ayudar a otros países con dinero o efectivos; la IA hace lo mismo",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/2a012e6"
         },
         {
           "id": "f23-t4",
           "titulo": "Audiovisual: noticias en una franja, marcas en el mapa, historial de cada país e iconos y sonidos de cada suceso",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }
@@ -1401,13 +1401,13 @@
       "dependeDe": ["fase-23"],
       "hechoCuando": "Cada ministerio tiene sus impuestos y tasas, y los cambios se votan",
       "pruebaJugador": "Subir una tasa desde Sanidad, ver el impuesto en el Parlamento y ganar o perder la votación",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f24-t1",
           "titulo": "Muchos más impuestos, tasas y recargos en el motor, cada uno con su ministerio",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
@@ -1630,7 +1630,7 @@
         },
         {
           "id": "f30-t2",
-          "titulo": "Centro de notificaciones y teletipo de noticias",
+          "titulo": "Centro de notificaciones (las noticias ya están desde la Fase 23)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -1644,7 +1644,7 @@
         },
         {
           "id": "f30-t4",
-          "titulo": "Audiovisual: teletipo animado, sonidos de notificación e ilustración del informe del mes",
+          "titulo": "Audiovisual: sonidos de notificación e ilustración del informe del mes",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -4649,7 +4649,7 @@
     },
     {
       "id": "idea-5",
-      "titulo": "El jugador puede intervenir en otros países: un país en apuros le pide un préstamo o ayuda, y aceptarla o no cambia su rumbo (y las relaciones)",
+      "titulo": "El jugador presta dinero a otros países en apuros, y aceptarlo o no cambia su rumbo y las relaciones (la ayuda con dinero y efectivos en las catástrofes ya está desde la Fase 23)",
       "origen": "Mensaje del jugador tras fusionar la v0.21.1: algunos países no deberían mejorar salvo intervención de otras IA o del jugador",
       "faseAsignada": "fase-54"
     }
@@ -5056,6 +5056,17 @@
         "Calidad de los servicios de cada ministerio, de 0 a 100: baja si se recorta (o si no se sube lo bastante) y mejora poco a poco si se gasta más",
         "Resumen de cada ministerio y Consejo de Ministros con todos: su servicio, lo que gasta y su gente",
         "Lo decidido que aún no vale se ve siempre en el despacho, con su día"
+      ]
+    },
+    {
+      "version": "0.24.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "A ningún país le va mal porque sí (decisión del jugador): 36 sucesos (catástrofes, accidentes, crisis, protestas y buenas noticias) que dependen de su geografía, sus servicios y su malestar",
+        "Ante una catástrofe se decide cuánto más gastar, con lo que se consigue a la vista, y se pide ayuda; ante una protesta, negociar, ceder, no hacer nada o mandar a la policía",
+        "Mandar dinero, policías y bomberos a otros países; quien recibe ayuda se acuerda",
+        "Los gobiernos de la IA aprueban leyes que salen bien, a medias o mal, hacen presupuestos prudentes o electoralistas y responden a lo que les pasa",
+        "Franja de noticias, Informes › Noticias con filtros, chinchetas en el mapa e historial de cada país con lo que le ha cambiado el último año"
       ]
     }
   ]

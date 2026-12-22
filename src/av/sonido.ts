@@ -58,7 +58,14 @@ export type Efecto =
   | 'impuestoBaja'
   | 'impuestoAprobado'
   | 'despachoAbrir'
-  | 'despachoIr';
+  | 'despachoIr'
+  | 'alertaCatastrofe'
+  | 'alertaAccidente'
+  | 'alertaCrisis'
+  | 'alertaProtesta'
+  | 'alertaBuenaNoticia'
+  | 'pidenAyuda'
+  | 'ayudaEnviada';
 
 /** Efectos de interfaz: cortos, suaves y en tonos que no cansan. */
 export const EFECTOS: Record<Efecto, readonly Nota[]> = {
@@ -326,6 +333,67 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
   despachoIr: [
     { forma: 'ruido', inicio: 0, duracion: 0.06, frecuencia: 1900, volumen: 0.06 },
     { forma: 'triangle', inicio: 0.02, duracion: 0.07, frecuencia: 392, volumen: 0.05 },
+  ],
+  // Lo que pasa (tarea f23-t4): la catástrofe retumba y deja dos avisos graves; el accidente, un
+  // golpe seco y una sirena corta; la crisis, tres notas que caen; la protesta, un silbato sobre un
+  // murmullo; la buena noticia, un arpegio que sube.
+  alertaCatastrofe: [
+    { forma: 'ruido', inicio: 0, duracion: 0.75, frecuencia: 130, volumen: 0.24 },
+    { forma: 'triangle', inicio: 0, duracion: 0.5, frecuencia: 146.8, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.28, duracion: 0.28, frecuencia: 311.1, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.58, duracion: 0.32, frecuencia: 233.1, volumen: 0.14 },
+  ],
+  alertaAccidente: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 320, volumen: 0.2 },
+    {
+      forma: 'triangle',
+      inicio: 0.14,
+      duracion: 0.24,
+      frecuencia: 587.3,
+      frecuenciaFinal: 784,
+      volumen: 0.1,
+    },
+    {
+      forma: 'triangle',
+      inicio: 0.4,
+      duracion: 0.26,
+      frecuencia: 784,
+      frecuenciaFinal: 587.3,
+      volumen: 0.1,
+    },
+  ],
+  alertaCrisis: [
+    { forma: 'triangle', inicio: 0, duracion: 0.2, frecuencia: 440, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.2, duracion: 0.2, frecuencia: 370, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.4, duracion: 0.42, frecuencia: 277.2, volumen: 0.16 },
+  ],
+  alertaProtesta: [
+    { forma: 'ruido', inicio: 0, duracion: 0.7, frecuencia: 760, volumen: 0.1 },
+    { forma: 'square', inicio: 0.06, duracion: 0.1, frecuencia: 1318.5, volumen: 0.03 },
+    { forma: 'square', inicio: 0.2, duracion: 0.1, frecuencia: 1318.5, volumen: 0.03 },
+    { forma: 'square', inicio: 0.34, duracion: 0.24, frecuencia: 1318.5, volumen: 0.03 },
+  ],
+  alertaBuenaNoticia: [
+    { forma: 'sine', inicio: 0, duracion: 0.2, frecuencia: 523.3, volumen: 0.12 },
+    { forma: 'sine', inicio: 0.1, duracion: 0.2, frecuencia: 659.3, volumen: 0.12 },
+    { forma: 'sine', inicio: 0.2, duracion: 0.2, frecuencia: 784, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.4, frecuencia: 1046.5, volumen: 0.1 },
+  ],
+  // Un país pide ayuda: una llamada de dos notas, como un timbre lejano; al mandarla, sale el avión.
+  pidenAyuda: [
+    { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 698.5, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.14, duracion: 0.15, frecuencia: 587.3, volumen: 0.1 },
+  ],
+  ayudaEnviada: [
+    {
+      forma: 'ruido',
+      inicio: 0,
+      duracion: 0.3,
+      frecuencia: 500,
+      frecuenciaFinal: 1600,
+      volumen: 0.1,
+    },
+    { forma: 'sine', inicio: 0.1, duracion: 0.18, frecuencia: 784, volumen: 0.07 },
   ],
   // Los impuestos (tarea f21-t4): al subirlos, dos monedas que caen en la hucha; al bajarlos, una
   // que sale; al aprobarlos, la caja registradora (el cajón y la campanilla).

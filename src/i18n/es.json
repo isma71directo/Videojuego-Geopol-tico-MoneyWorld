@@ -128,7 +128,8 @@
           "etiqueta": "Ficha de {pais}",
           "resumen": "Resumen",
           "economia": "Economía",
-          "sociedad": "Sociedad"
+          "sociedad": "Sociedad",
+          "historial": "Historial"
         },
         "sectores": {
           "titulo": "PIB por sectores",
@@ -1258,7 +1259,7 @@
       "inflacionAyuda": "Cuánto suben los precios al año al ritmo de este mes. Cada país arrastra la suya: baja con mucho paro y sube cuando falta (por ejemplo, si se gasta de más). Por encima del 10 % resta inversión y confianza de las empresas; con deflación (en negativo) se consume menos. El banco central, que la frena, llega en la Fase 26.",
       "crecimiento": "Crecimiento (12 meses)",
       "crecimientoDesde": "Crecimiento desde 2010 (anual)",
-      "crecimientoAyuda": "Cuánto ha crecido el PIB real en los últimos 12 meses (o, si aún no ha pasado un año, desde enero de 2010, al ritmo de un año). Empieza con el crecimiento de 2010 y se acerca poco a poco al potencial.",
+      "crecimientoAyuda": "Cuánto ha crecido el PIB real en los últimos 12 meses (o, si aún no ha pasado un año, desde enero de 2010). Empieza con el crecimiento de 2010 y se acerca poco a poco al potencial.",
       "potencial": "Crecimiento potencial",
       "potencialAyuda": "Lo que crecería el país con su inversión, su población y su productividad, sin el empuje (o el freno) de 2010 ni el de la confianza.",
       "confianzaConsumidores": "Confianza de los consumidores",
@@ -1611,7 +1612,7 @@
         "igual": "Estable"
       },
       "ayudas": {
-        "crecimiento": "Cuánto ha crecido la economía en el último año.",
+        "crecimiento": "Cuánto ha crecido la economía en el último año (en 2010, desde enero).",
         "paro": "Quienes buscan trabajo y no lo encuentran.",
         "precios": "Cuánto suben los precios al año.",
         "saldo": "Lo que ingresa el Estado menos lo que gasta en un año. En negativo, se endeuda.",
@@ -1978,7 +1979,7 @@
         "4": "muy grave",
         "5": "histórica"
       },
-      "gravedad": "Gravedad: {nivel}",
+      "gravedad": "Gravedad: {nivel}.",
       "datos": {
         "fallecidos": "Fallecidos",
         "danos": "Daños",
@@ -2004,7 +2005,7 @@
       "responder": "Responder",
       "ayudar": "Mandar ayuda",
       "ver": "Ver el balance",
-      "pide": "Un país pide ayuda",
+      "pide": "{pais} pide ayuda",
       "balance": "Balance de la emergencia",
       "plazo": "Puedes responder hasta el {fecha} ({dias}).",
       "dias": "quedan {n} días",
@@ -2075,6 +2076,34 @@
         "ayuda": "Ayuda de fuera"
       },
       "abiertas": "Emergencias abiertas"
+    },
+    "noticias": {
+      "franja": "Últimas noticias",
+      "todas": "Noticias",
+      "abrirTodas": "Ver todas las noticias",
+      "vacia": "De momento, todo está en calma.",
+      "ambito": "De dónde",
+      "ambitos": {
+        "importantes": "Lo importante",
+        "propio": "Tu país",
+        "region": "Tu región",
+        "mundo": "Todo el mundo"
+      },
+      "clase": "Qué",
+      "todasClases": "Todo",
+      "ninguna": "No hay noticias de eso.",
+      "mas": "Se ven las {n} más recientes.",
+      "verMapa": "Ver en el mapa",
+      "marca": "{titular}: ver qué ha pasado",
+      "historial": {
+        "titulo": "En el último año",
+        "sucesos": "Lo que le ha pasado",
+        "decisiones": "Lo que ha decidido",
+        "popularidad": "Popularidad",
+        "fallecidos": "Fallecidos",
+        "delPib": "{valor} % del PIB",
+        "vacio": "Todavía no le ha pasado nada que contar."
+      }
     }
   },
   "hojaDeRuta": {
@@ -2256,7 +2285,22 @@
       "residuos": "Residuos",
       "aduana": "Aranceles",
       "maleta": "Tasa turística",
-      "billete": "Tasa financiera"
+      "billete": "Tasa financiera",
+      "terremoto": "Terremoto",
+      "ola": "Tsunami",
+      "huracan": "Huracán",
+      "inundacion": "Inundación",
+      "sol": "Sequía y calor",
+      "incendio": "Incendio",
+      "volcan": "Volcán",
+      "deslizamiento": "Deslizamiento",
+      "nieve": "Frío y nieve",
+      "virus": "Epidemia",
+      "plaga": "Plaga",
+      "avion": "Avión",
+      "megafono": "Protestas",
+      "ayuda": "Ayuda",
+      "trofeo": "Triunfo deportivo"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -2319,7 +2363,14 @@
       "impuestoBaja": "Impuestos: bajar",
       "impuestoAprobado": "Impuestos: aprobados",
       "despachoAbrir": "Despacho: abrir",
-      "despachoIr": "Despacho: cambiar de sección"
+      "despachoIr": "Despacho: cambiar de sección",
+      "alertaCatastrofe": "Suceso: catástrofe",
+      "alertaAccidente": "Suceso: accidente",
+      "alertaCrisis": "Suceso: crisis",
+      "alertaProtesta": "Suceso: protesta",
+      "alertaBuenaNoticia": "Suceso: buena noticia",
+      "pidenAyuda": "Un país pide ayuda",
+      "ayudaEnviada": "Ayuda enviada"
     },
     "economia": {
       "titulo": "Economía de un país",
