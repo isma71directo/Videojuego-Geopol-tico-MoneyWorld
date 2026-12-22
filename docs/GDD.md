@@ -369,6 +369,11 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **En el mapa y en la pantalla (tarea f28-t4):** cuando una crisis se contagia, salen líneas desde el país en crisis hacia los que pierden dinero, más gruesas cuanto más pierden, con la cifra de cada uno; se ven unos veinte días o al pedirlo en la ventana de la crisis. Cada banco tiene su emblema (un símbolo relacionado con su nombre, sin repetir color ni forma en el país), que se agrieta durante una crisis. Sin 3D en esta fase.
 - **Los demás gobiernos** usan las mismas herramientas: abren una banca pública cuando falta crédito, invierten lo que les sobra y venden acciones o bancos si les urge el dinero.
 
+**Bancos que también ayudan (decisión del jugador, 22/12/2026, ajustes de la v0.29.1):** un banco sano tiene que dar algo que decidir, no solo problemas cuando va mal. Tres mecánicas nuevas en Economía › Bancos, todas con su coste y también para la IA:
+- **Acuerdos de crédito:** el Gobierno acuerda con los bancos préstamos baratos para un sector (industria, campo, vivienda y obras, comercio y pequeñas empresas…). El sector gana maquinaria y empleo. El Estado paga parte de los intereses y avala una parte: lo que no se devuelva de ella lo paga el Estado.
+- **Socio de los bancos:** el Estado compra una parte de un banco sano y cobra sus beneficios. Con una parte grande decide si el banco presta más o guarda más capital. Si el banco se hunde, se pierde lo invertido.
+- **Centro financiero:** con bancos sólidos, cuentas creíbles e impuestos moderados, el país atrae dinero y empleo de la banca extranjera. A cambio, sus bancos tienen más dinero fuera, así que las crisis de otros países golpean más, y el dinero se marcha deprisa si se pierde la confianza.
+
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
 ### 6.2 Presupuesto y deuda
@@ -830,6 +835,17 @@ Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealt
 | Cultura y Deporte | Satisfacción cultural, turismo | Eventos, patrimonio, candidaturas olímpicas |
 | Igualdad y Asuntos Sociales | Pobreza, Gini, dependencia | Rentas mínimas, ayudas |
 | Administraciones Territoriales | Tensión territorial, nivel de autonomía | Competencias, financiación regional, diálogo |
+
+**Decisiones del jugador (22/12/2026, plan de la Fase 29: Consejo de Ministros):**
+- **Los ministros influyen y traen propuestas.** La competencia de un ministro cambia lo que rinde el dinero de su ministerio; su lealtad, el riesgo de filtraciones o de dimisión. Cada cierto tiempo propone una medida, con su coste y sus efectos, que se acepta o se rechaza. Rechazarle muchas baja su lealtad. Todas las decisiones siguen siendo del jugador.
+- **Nombrar entre candidatos.** Unos ocho por ministerio, con perfiles distintos: expertos, personas de confianza, figuras populares y gente de otros partidos, cada uno con ventajas e inconvenientes a la vista. Cesar tiene un coste según el caso: a un buen ministro, resta popularidad; al responsable de una crisis, la recupera. El ministerio rinde menos los primeros meses.
+- **Lo que puede hacer el Consejo depende del sistema de cada país y de sus leyes:**
+  - *Parlamentario o monarquía parlamentaria (España, Alemania, Italia…):* el Consejo decide en grupo. Aprueba decretos leyes para lo urgente, que valen desde el primer día y que el Parlamento tiene que confirmar en un plazo; si no, se anulan. Remodela el Gobierno y sus ministerios.
+  - *Presidencial (Estados Unidos, Brasil, México…):* decide el presidente y los ministros le asesoran. En algunos países, el Senado confirma los nombramientos. Hay órdenes ejecutivas, con menos alcance que una ley.
+  - *Semipresidencial (Francia, Rusia…):* el presidente y el primer ministro se reparten las decisiones.
+  - *Partido único, monarquía absoluta, junta o teocracia:* se gobierna por decreto y sin votación, pero los ministros salen de un grupo cerrado (el partido, la familia real, el ejército o el clero) y su lealtad pesa mucho más.
+  - Los países con reglas propias las tienen: en Suiza, por ejemplo, el Parlamento elige a los siete miembros del Gobierno y no se les puede cesar.
+- **Desde Presidencia**, si el sistema lo permite: remodelar varios ministerios a la vez, fusionarlos o suprimirlos, hacer campañas para explicar una medida y marcar uno o dos ministerios prioritarios. Ninguna es gratis.
 
 ### 6.5 Infraestructuras
 
@@ -1729,15 +1745,24 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** seguir en el mapa el contagio de una crisis en una partida de prueba, decidir qué hacer con cada banco en apuros e invertir en la bolsa de otro país.
 **Hecho cuando:** puede producirse una crisis financiera y contagiarse.
 
+**Ajustes (v0.29.1, petición del jugador tras fusionar la v0.29.0: que los bancos no solo perjudiquen):** acuerdos de crédito con un sector, participar en un banco y centro financiero (sección 6.1).
+
 #### Fase 29 — v0.30.0 · Consejo de Ministros
 **Objetivo:** gobernar desde los ministerios.
 **Tareas**
-1. Ministerios de la sección 6.4 con presupuesto, indicadores y alertas (las acciones se irán añadiendo en cada fase).
-2. Ministros: competencia, ideología y lealtad; nombrar y cesar.
-3. **Audiovisual:** retratos genéricos de los ministros (los iconos de los ministerios llegaron antes, en la v0.8.2).
+1. Motor de los ministros: competencia, lealtad, ideología y perfil; ocho candidatos por ministerio según el sistema del país; nombrar y cesar con sus consecuencias, y lo que cambian en su ministerio. También la IA.
+2. Lo que puede hacer el Consejo según el sistema y las leyes de cada país: decretos leyes u órdenes, remodelar el Gobierno, fusionar o suprimir ministerios, campañas y prioridades.
+3. Pantalla del Consejo de Ministros: los ministerios de la sección 6.4 con su presupuesto, sus indicadores y sus alertas, y las propuestas de los ministros, que se aceptan o se rechazan.
+4. **Audiovisual:** retratos genéricos de los ministros y sonidos (los iconos de los ministerios llegaron antes, en la v0.8.2).
 
-**Tests:** cada ministerio tiene datos para todos los países.
-**Prueba en el PC:** abrir el Consejo de Ministros y cesar a un ministro.
+(Concretada con el jugador el 22/12/2026: sección 6.4.)
+
+**Tests:**
+- Cada ministerio tiene datos para todos los países.
+- Con un mal ministro, el mismo dinero rinde menos; cambiar de ministro a menudo empeora el ministerio.
+- Lo que el sistema de un país no permite no se puede hacer.
+
+**Prueba en el PC:** abrir el Consejo de Ministros, cesar a un ministro, elegir a otro y aceptar o rechazar una propuesta; comparar lo que se puede hacer con España y con Estados Unidos.
 **Hecho cuando:** todo lo construido hasta ahora se maneja desde los ministerios.
 
 #### Fase 30 — v0.31.0 · Asesores, noticias e informe del mes
@@ -2879,6 +2904,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Fase 26 concretada con el jugador: en la zona euro se influye en el BCE (petición y apoyos, con votos según la economía); con un banco independiente se presiona, se nombra al gobernador o se reforma su ley en el Parlamento; si lo controla el Gobierno, tipos, objetivo de inflación y crear dinero. Reunión mensual con fecha; salir del euro, en la Fase 27 | Plan de la Fase 26 aprobado por el jugador | 6.1, 9, 13 |
 | 22/12/2026 | Fase 27 concretada con el jugador: régimen de moneda, valor y reservas en manos del Gobierno; controles de capital; crisis de divisas como suceso con plazo y decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares, con el tipo de cambio aparte. La fase pasa a 4 tareas | Plan de la Fase 27 aprobado por el jugador | 6.1, 9, 13 |
 | 22/12/2026 | Fase 28 concretada con el jugador: bancos con nombre propio, con cinco salidas con plazo para cada uno; regulación del capital y de las hipotecas y banca pública; dinero del Estado en bolsa y medidas en las caídas; protegerse del contagio o ayudar. Las crisis bancaria y de la vivienda dejan de salir al azar. La fase pasa a 4 tareas | Plan de la Fase 28 aprobado por el jugador | 6.1, 9, 13 |
+| 22/12/2026 | Bancos que también ayudan: acuerdos de crédito con un sector, participar en un banco sano y centro financiero, en la v0.29.1 | Pregunta del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar | 6.1, 9, 13 |
+| 22/12/2026 | Fase 29 concretada con el jugador: los ministros influyen en su ministerio y traen propuestas; ocho candidatos por ministerio y un coste de cesar según el caso; lo que puede hacer el Consejo depende del sistema y las leyes de cada país. La fase pasa a 4 tareas | Respuestas del jugador al plan de la Fase 29 | 6.4, 9, 13 |
 
 ---
 
@@ -2938,6 +2965,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Banco central | Zona euro: influir en el BCE / solo decide el BCE / influir y salir del euro ya; independiente: presionar, nombrar y reformar / solo la ley / decide siempre el jugador; del Gobierno: tipos, objetivo y crear dinero / tipos y objetivo / solo tipos | **Decidido por el jugador (22/12/2026):** influir en el BCE; presionar, nombrar y reformar; tipos, objetivo de inflación y crear dinero |
 | Moneda y divisas | Moneda propia: régimen, valor y reservas / régimen y devaluar / solo devaluar; euro: salida pactada o inmediata / solo pactada / dejarla para la Unión Europea; sin reservas: crisis con decisiones / devaluación automática; cantidades: dólares y cambio aparte / elegir en Ajustes / moneda de cada país | **Decidido por el jugador (22/12/2026):** régimen, valor y reservas; salida pactada o inmediata; crisis con decisiones; dólares y cambio aparte |
 | Bancos, bolsa y crisis | Rescate: cinco salidas con plazo / rescatar o no / banco a banco; prevención: regular / regular y banca pública / solo tipos e impuestos; bolsa: medidas y venta de lo rescatado / invertir dinero público / solo un indicador; contagio: protegerse o ayudar / solo protegerse / solo observarlo | **Decidido por el jugador (22/12/2026):** cinco salidas con plazo, banco a banco; regular y tener banca pública; invertir dinero público; protegerse o ayudar |
+| Bancos que ayudan | Crédito dirigido / ser socio de los bancos / centro financiero / dejarlo como está | **Decidido por el jugador (22/12/2026):** las tres mecánicas, en la v0.29.1 |
+| Consejo de Ministros | Ministros: influyen y se les delega / influyen / influyen y traen propuestas; nombrar: cuatro candidatos y coste según el caso / lista con filtros / cambio rápido; Presidencia: remodelar, fusionar, campañas, prioridades | **Decidido por el jugador (22/12/2026):** influyen y traen propuestas; coste según el caso, con más candidatos (ocho); lo que se puede hacer depende del sistema y las leyes de cada país |
 
 ---
 
