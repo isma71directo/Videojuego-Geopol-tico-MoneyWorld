@@ -54,7 +54,7 @@ describe('alertas económicas en la pantalla (tarea f16-t4)', () => {
     vi.useFakeTimers();
     const tarjeta = mostrarAlertaEconomica(alerta('paro', 0.214));
     expect(document.querySelector('.alertas-economicas')).not.toBeNull();
-    expect(tarjeta.textContent).toContain('El paro se dispara');
+    expect(tarjeta.textContent).toContain('Fuerte aumento del paro');
     expect(tarjeta.textContent).toContain('21,4 %');
     expect(tarjeta.textContent).toContain('1 de junio de 2011');
     expect(tarjeta.querySelector('.icono')).not.toBeNull();

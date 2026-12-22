@@ -66,7 +66,8 @@ Los tests fallan si las tres cosas no coinciden.
 - `src/av/` y `public/av/` — sonido, animaciones, escenas 3D y recursos audiovisuales; sus fuentes y
   licencias se anotan en `docs/creditos.md`.
 - `src/compartido/` — código que usan las dos webs (versión, hoja de ruta, reporte de fallos).
-- `src/i18n/es.json` — todos los textos visibles; no se escriben textos sueltos en el código.
+- `src/i18n/es.json` — todos los textos visibles; no se escriben textos sueltos en el código. Se redactan
+  según la guía del GDD (7.2): trato impersonal, correcto y claro, sin coloquialismos.
 - `hoja-de-ruta/` — web independiente de la Hoja de ruta.
 - `.github/` — publicación en GitHub Pages y plantillas de _issue_ (`fallo`, `idea`, `datos`).
 

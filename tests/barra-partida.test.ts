@@ -61,7 +61,7 @@ describe('barra superior de la partida (tarea f10-t3)', () => {
     expect(pais.textContent).toBe('ESP');
     barra.ponerNombrePais('España');
     expect(pais.textContent).toBe('España');
-    expect(pais.getAttribute('aria-label')).toContain('Tu país: España');
+    expect(pais.getAttribute('aria-label')).toContain('País: España');
     expect(pais.querySelector('img')!.getAttribute('src')).toContain('ESP');
     pais.click();
     expect(alIrAlPais).toHaveBeenCalledOnce();
@@ -114,8 +114,8 @@ describe('ventana de confirmación (tarea f10-t3)', () => {
     const caja = ventana()!;
     expect(caja.getAttribute('role')).toBe('alertdialog');
     expect(caja.textContent).toContain('¿Salir al menú?');
-    expect(caja.textContent).toContain('No hay nada sin guardar');
-    expect(document.activeElement?.textContent).toBe('Seguir jugando');
+    expect(caja.textContent).toContain('No hay cambios sin guardar');
+    expect(document.activeElement?.textContent).toBe('Continuar la partida');
     expect(confirmacionAbierta()).toBe(true);
     // Escape no llega al mapa (que quitaría la selección).
     const delMapa = vi.fn();

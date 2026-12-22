@@ -75,7 +75,7 @@ describe('preguntar con varias respuestas (tarea f14-t2)', () => {
     titulo: '¿Guardar antes de salir?',
     texto: 'Se perderá lo no guardado.',
     respuestas: [
-      { id: 'cancelar', texto: 'Seguir jugando' },
+      { id: 'cancelar', texto: 'Continuar la partida' },
       { id: 'sinGuardar', texto: 'Salir sin guardar', estilo: 'peligro' },
       { id: 'guardar', texto: 'Guardar y salir', estilo: 'principal' },
     ] as const,
@@ -85,7 +85,7 @@ describe('preguntar con varias respuestas (tarea f14-t2)', () => {
     const respuesta = pedirEleccion(opciones);
     const botones = [...document.querySelectorAll<HTMLButtonElement>('.confirmacion button')];
     expect(botones.map((b) => b.textContent)).toEqual([
-      'Seguir jugando',
+      'Continuar la partida',
       'Salir sin guardar',
       'Guardar y salir',
     ]);

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.26.0",
-  "actualizado": "2026-12-22T07:02:41Z",
+  "actualizado": "2026-12-22T07:15:13Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "v0.26.1 en marcha: tres velocidades con flechas, hecho; en curso, el lenguaje más correcto y con trato impersonal (decisión del jugador). Los plazos de votación del Parlamento quedan en la Fase 64.",
-    "siguientePaso": "Terminar la v0.26.1 (f25-a1 y f25-a2) y abrir su PR; después, la Fase 26.",
+    "resumen": "v0.26.1 casi lista: tres velocidades con flechas y todos los textos del juego reescritos con un lenguaje más correcto y trato impersonal (guía en el GDD, 7.2). Los plazos de votación del Parlamento quedan en la Fase 64.",
+    "siguientePaso": "Cerrar la v0.26.1 y abrir su PR; después, presentar el plan de la Fase 26.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1472,7 +1472,7 @@
           "titulo": "Lenguaje más correcto y menos coloquial: guía de redacción y textos de Gobierno, Presupuesto, Deuda, Impuestos, Simulador, Parlamento y ministerios",
           "version": "0.26.1",
           "origen": "Mensaje del jugador tras fusionar la v0.26.0: un lenguaje más correcto y menos coloquial, sin llegar a ser técnico",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
@@ -1481,8 +1481,8 @@
           "titulo": "Lenguaje más correcto en sucesos, noticias, respuestas, alertas y decisiones, y en el resto de las pantallas",
           "version": "0.26.1",
           "origen": "Mensaje del jugador tras fusionar la v0.26.0: un lenguaje más correcto y menos coloquial, sin llegar a ser técnico",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
@@ -1492,7 +1492,7 @@
           "origen": "Mensaje del jugador: quiere acelerar el tiempo y quitar ×8, o tres velocidades con flechas",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/05e1f46"
         }
       ]
     },

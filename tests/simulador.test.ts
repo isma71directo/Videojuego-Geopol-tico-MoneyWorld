@@ -195,10 +195,10 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
 
   it('sin nada que probar enseña lo que pasará si no se toca nada', () => {
     const { raiz, boton, fila } = montar();
-    expect(raiz.querySelector('.simulador__frase')!.textContent).toContain('sin tocar nada');
+    expect(raiz.querySelector('.simulador__frase')!.textContent).toContain('sin cambios');
     expect(raiz.querySelectorAll('[data-medida]')).toHaveLength(Object.keys(MEDIDAS).length);
     expect(fila('recaudacion')[2]).toBe('—');
-    expect(boton('Llevar al Parlamento').disabled).toBe(true);
+    expect(boton('Presentar en el Parlamento').disabled).toBe(true);
     expect(boton('Descartar').disabled).toBe(true);
   });
 
@@ -212,7 +212,7 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
       general: antes.impuestos.iva.general + 2,
     });
     expect(raiz.querySelector('.simulador__frase')!.textContent).toMatch(
-      /^Dentro de un año recaudarás .+ más que sin tocar nada\.$/,
+      /^Dentro de un año, la recaudación sería de .+ más que sin cambios\.$/,
     );
     expect(fila('recaudacion')[3]).toMatch(/^\+/);
     expect(raiz.querySelector('[data-medida="precios"] strong')!.getAttribute('data-tono')).toBe(
@@ -221,7 +221,7 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
     expect(pais.presupuesto).toEqual(antes);
     expect(ordenar).not.toHaveBeenCalled();
     // Y se lleva al Parlamento lo mismo que se ha probado.
-    boton('Llevar al Parlamento').click();
+    boton('Presentar en el Parlamento').click();
     expect(ordenar).toHaveBeenCalledWith([
       { tipo: 'impuesto', impuesto: 'iva', valor: borrador.get('iva') },
     ]);
@@ -260,7 +260,7 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
     };
     elegir('tabaco');
     expect(borrador.size).toBe(0);
-    boton('Probar a quitarlo').click();
+    boton('Simular su supresión').click();
     expect(borrador.get('tabaco')).toBeNull();
     const nuevo = IMPUESTOS.find((k) => !pais.presupuesto.impuestos.activos[k])!;
     elegir(nuevo);
@@ -312,7 +312,7 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
       previsto,
       real: [mes(100e9), mes(101e9), mes(103.02e9)],
     });
-    expect(pasados.textContent).toContain('han pasado 2 meses');
+    expect(pasados.textContent).toContain('Tiempo transcurrido: 2 meses');
     expect(pasados.querySelector('tbody tr')!.textContent).toContain('+1 %');
   });
 });
@@ -328,7 +328,7 @@ describe('la curva y el reparto de la recaudación (tarea f25-t3)', () => {
     const curva = curvaImpuesto('sociedades', impuestos, 1e11);
     curva.poner(impuestos.sociedades);
     const consejo = () => curva.elemento.querySelector<HTMLElement>('.curva__consejo')!;
-    expect(consejo().textContent).toContain('Lo máximo sería');
+    expect(consejo().textContent).toContain('La recaudación máxima sería');
     curva.poner(sociedades(60));
     curva.poner(sociedades(62));
     expect(consejo().dataset.pasado).toBe('true');

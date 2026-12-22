@@ -843,7 +843,7 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 **Parlamento**
 - Desde la v0.25.0 (Fase 24) vota los impuestos, sin partidos todavía: una sola cámara con los escaños de 2010 (sección 6.3).
 - Una o dos cámaras, con escaños por partido.
-- **Tramitación con plazos (petición del jugador del 22/12/2026; Fase 64):** nada se vota al momento. Una propuesta se registra, se debate y se vota en una fecha fijada, que se ve en «En camino». Hasta ese día los apoyos pueden cambiar por lo que pase en el país y el Gobierno puede retirarla. Cuánto dura cada paso, si hay vía de urgencia y qué ocurre con los decretos se decide con el jugador en el plan de la fase. Hasta entonces, los impuestos se votan al momento (v0.25.0).
+- **Tramitación con plazos (petición del jugador del 22/12/2026; Fase 64):** nada se vota al momento. Una propuesta se registra, se debate y se vota en una fecha fijada, que se ve en «Decisiones pendientes». Hasta ese día los apoyos pueden cambiar por lo que pase en el país y el Gobierno puede retirarla. Cuánto dura cada paso, si hay vía de urgencia y qué ocurre con los decretos se decide con el jugador en el plan de la fase. Hasta entonces, los impuestos se votan al momento (v0.25.0).
 - **Votaciones de leyes y presupuestos:** cada diputado vota según su partido, su ideología, la presión de su base y los acuerdos. El jugador negocia apoyos (concesiones, cargos, inversiones en regiones).
 - **Coaliciones:** gobierno en coalición o en minoría con apoyos puntuales.
 - **Moción de censura** (incluida la constructiva), **cuestión de confianza**, **disolución** y elecciones anticipadas.
@@ -1067,6 +1067,18 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
 - Empieza tras la primera interacción del jugador, un clic o una tecla (los navegadores no permiten otra cosa), con un botón de silencio siempre a mano y volúmenes separados de música y efectos.
 - Ninguna información se da solo con sonido o solo con color: todo aviso sonoro tiene su equivalente visual.
 - Con «reducir movimiento» activado en el dispositivo, las animaciones se simplifican.
+
+### 7.2 Redacción de los textos
+
+Decisión del jugador (22/12/2026): un lenguaje correcto y claro, menos coloquial, sin llegar a ser técnico. Se aplica a todos los textos de `src/i18n/es.json` y a los que se añadan.
+
+- **Trato impersonal:** ni «tú» ni «usted». «Se puede elegir en el mapa», «Al pulsar un país se abre su ficha»; los botones, en infinitivo («Aprobar el gasto»). Se dice «el país» y «el Gobierno», no «tu país».
+- **Correcto y claro:** «la población» o «la ciudadanía», no «la gente»; «enviar», no «mandar»; «gasto adicional», no «dinero de más»; «el Parlamento rechaza», no «tumba». Sin frases hechas ni exclamaciones.
+- **Sin tecnicismos innecesarios:** si un término económico hace falta (prima de riesgo, amortización, índice de Gini), su ayuda lo explica con palabras corrientes.
+- **Primero la cifra, después la consecuencia:** «Los precios suben un 12 % al año. La inversión y la confianza de las empresas caen».
+- **Noticias con tono de prensa:** titular en presente, con el país o el lugar, y una frase que explica lo ocurrido.
+- **Breve:** debe caber a 1280 × 720. Ante la duda, la frase corta.
+- Un test (`tests/i18n.test.ts`) impide que vuelvan el tuteo y las expresiones coloquiales más comunes.
 
 ---
 
@@ -2730,6 +2742,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Efectos de los impuestos y simulador (v0.26.0): los impuestos mueven los precios, la desigualdad (Gini) y las empresas, que se van si pagan mucho más que al empezar; suceso con decisión «una gran empresa amenaza con irse»; el simulador compara hacerlo con no hacerlo y, después, lo previsto con lo que pasa. La Fase 51 añade los demás motivos para que una empresa se vaya (salarios, energía y riesgo político) | Plan de la Fase 25, con el criterio del jugador de que a un país le vaya mal por sus decisiones | 6.3, 6.9, 9 |
 | 22/12/2026 | Las votaciones del Parlamento llevan su tiempo: tramitación con plazos y fecha de votación para impuestos, leyes y presupuestos, en la Fase 64 | Mensaje del jugador tras fusionar la v0.26.0 | 6.15, 9 |
 | 22/12/2026 | Tres velocidades con una, dos y tres flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64: más rápido y más fácil de elegir | Mensaje del jugador: acelerar el tiempo y quitar ×8, o tres velocidades con flechas | 5, 7, 13 |
+| 22/12/2026 | Lenguaje más correcto y con trato impersonal en todo el juego: guía de redacción (7.2), unos 600 textos reescritos y un test que la vigila | Mensaje del jugador tras fusionar la v0.26.0: más correcto y menos coloquial, sin llegar a ser técnico | 7.2, 13 |
 
 ---
 
@@ -2785,6 +2798,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Interfaz del gobierno | Despacho central / paneles fijos con el mapa en medio / como antes, más densa | **Decidido por el jugador (22/12/2026):** despacho central: una ventana grande con todo el gobierno, el mapa detrás y las noticias abajo |
 | Catástrofes, crisis y protestas | A todos / solo a la IA de momento | **Decidido por el jugador (22/12/2026):** a todos. Cuentan los bomberos y servicios ya presupuestados y su calidad; se puede gastar más en cada catástrofe, pero siempre se pierden infraestructuras y población; se puede dar dinero y efectivos a otros países. La IA sufre lo mismo y toma las mismas decisiones |
 | Impuestos en el Parlamento | Votación sencilla ya / solo verlos / votar o por decreto | **Decidido por el jugador (22/12/2026):** votación sencilla ya; los partidos y la negociación, en sus fases |
+| Cómo se dirige el juego al jugador | Impersonal / de tú / de usted | **Decidido por el jugador (22/12/2026):** impersonal, con un lenguaje correcto y claro (sección 7.2) |
 
 ---
 

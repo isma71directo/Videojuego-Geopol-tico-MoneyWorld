@@ -91,7 +91,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     expect(pestanasDe('impuestos')[0]).toEqual({ id: 'impuestos', fase: 21 });
     expect(impuesto('iva').textContent).toMatch(/IVA16 % · 7 % · 4 %todos[\d.]+ M\$ · \d+,\d %/);
     expect(impuesto('irpf').textContent).toContain('de 19,5 % a 43 %');
-    expect(raiz.textContent).toMatch(/Recaudas en impuestos[\d.]+ M\$ · 9\d,\d %/);
+    expect(raiz.textContent).toMatch(/Recaudación por impuestos[\d.]+ M\$ · 9\d,\d %/);
     expect(raiz.textContent).toContain('Economía sumergida13,0 %');
     // Lo que suman es lo que entra en el presupuesto.
     const bases = basesDeIngresos(pais.economia);
@@ -102,12 +102,12 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
 
   it('subir el IVA: lo que recaudaría, desde cuándo, y se aprueba', () => {
     const { raiz, ordenados, abrir, mover, boton } = ventana();
-    expect(boton('Llevar al Parlamento').disabled).toBe(true);
+    expect(boton('Presentar en el Parlamento').disabled).toBe(true);
     const iva = abrir('iva');
     mover('iva', 0, 21);
-    expect(iva.textContent).toMatch(/\+[\d.]+ M\$ al año\. Vale desde el 1 de junio de 2010/);
+    expect(iva.textContent).toMatch(/\+[\d.]+ M\$ al año\. Entra en vigor el 1 de junio de 2010/);
     expect(raiz.textContent).toMatch(/Con estos cambios: \+[\d.]+ M\$ al año/);
-    boton('Llevar al Parlamento').click();
+    boton('Presentar en el Parlamento').click();
     expect(ordenados[0]).toEqual([
       {
         tipo: 'impuesto',
@@ -127,12 +127,12 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     expect(votos()).toBe('');
     abrir('iva');
     mover('iva', 0, 17);
-    expect(votos()).toMatch(/\d+ a favor · \d+ en contra · \d+ dudan100 % de que salga/);
+    expect(votos()).toMatch(/\d+ a favor · \d+ en contra · \d+ indecisosProbabilidad: 100 %/);
     expect(votos()).toMatch(
-      /Si sale: −[\d,]+ puntos de popularidad\. Si se pierde: −[\d,]+ puntos/,
+      /Si se aprueba: −[\d,]+ puntos de popularidad\. Si se rechaza: −[\d,]+ puntos/,
     );
     mover('iva', 0, 28);
-    expect(votos()).toContain('0 % de que salga');
+    expect(votos()).toContain('Probabilidad: 0 %');
   });
 
   it('si el Parlamento dice que no, nada cambia y lo preparado se queda para probar con menos', () => {
@@ -141,10 +141,10 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     });
     abrir('iva');
     mover('iva', 0, 28);
-    boton('Llevar al Parlamento').click();
+    boton('Presentar en el Parlamento').click();
     expect(ordenados).toHaveLength(1);
     expect(raiz.querySelector('.cambios-pendientes')).toBeNull();
-    expect(raiz.textContent).toContain('El Parlamento ha dicho que no');
+    expect(raiz.textContent).toContain('El Parlamento ha rechazado la propuesta');
     expect(raiz.textContent).toMatch(/Con estos cambios: \+/);
   });
 
@@ -179,8 +179,10 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     const desde = impuesto('irpf').querySelector<HTMLInputElement>('.impuestos__desde')!;
     desde.value = '20000';
     desde.dispatchEvent(new Event('change'));
-    expect(impuesto('irpf').textContent).toContain('Los primeros 20.000 $ de cada sueldo no pagan');
-    boton('Llevar al Parlamento').click();
+    expect(impuesto('irpf').textContent).toContain(
+      'Los primeros 20.000 $ de cada sueldo están exentos',
+    );
+    boton('Presentar en el Parlamento').click();
     const [cambio] = ordenados[0]!;
     expect(cambio).toMatchObject({ tipo: 'impuesto', impuesto: 'irpf' });
     expect((cambio as { valor: unknown[] }).valor).toHaveLength(6);
@@ -194,19 +196,19 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     const { abrir, boton, ordenados, impuesto, raiz } = ventana();
     boton('Tasa de carbono').click();
     expect(impuesto('carbono').textContent).toMatch(
-      /20 \$\/t.*Vale desde el 1 de diciembre de 2010/,
+      /20 \$\/t.*Entra en vigor el 1 de diciembre de 2010/,
     );
     abrir('alcohol');
-    boton('Quitar este impuesto', impuesto('alcohol')).click();
-    expect(impuesto('alcohol').textContent).toContain('Se quita');
-    boton('Llevar al Parlamento').click();
+    boton('Suprimir este impuesto', impuesto('alcohol')).click();
+    expect(impuesto('alcohol').textContent).toContain('Se suprime');
+    boton('Presentar en el Parlamento').click();
     expect(ordenados[0]).toEqual([
       { tipo: 'crearImpuesto', impuesto: 'carbono', valor: 20 },
       { tipo: 'quitarImpuesto', impuesto: 'alcohol' },
     ]);
     const pendientes = raiz.querySelector('.cambios-pendientes')!.textContent!;
-    expect(pendientes).toContain('Impuesto nuevo, Tasa de carbono: 20 $/t');
-    expect(pendientes).toContain('Se quita: Alcohol');
+    expect(pendientes).toContain('Nuevo impuesto, Tasa de carbono: 20 $/t');
+    expect(pendientes).toContain('Supresión del impuesto: Alcohol');
     // Ya pedido, no se ofrece otra vez.
     expect(boton('Tasa de carbono')).toBeUndefined();
   });
@@ -242,7 +244,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
       abrir('iva');
       mover('iva', 0, 21);
       mover('iva', 0, 10);
-      boton('Llevar al Parlamento').click();
+      boton('Presentar en el Parlamento').click();
       expect(sonidos).toEqual(
         expect.arrayContaining(['impuestoSube', 'impuestoBaja', 'impuestoAprobado']),
       );
@@ -273,16 +275,16 @@ describe('los impuestos de cada ministerio y los filtros (tarea f24-t2)', () => 
     );
     expect(vistos(raiz).sort()).toEqual(['alcohol', 'copagoSanitario', 'tabaco']);
     expect(raiz.querySelector('.impuestos__filtros')).toBeNull();
-    expect(raiz.textContent).toContain('Recaudan los de este ministerio');
+    expect(raiz.textContent).toContain('Recaudación de este ministerio');
     expect(boton('Bebidas azucaradas')).toBeDefined();
     expect(boton('Peajes')).toBeUndefined();
     abrir('copagoSanitario');
     const servicio = () => impuesto('copagoSanitario').querySelector('.impuestos__servicio')!;
-    expect(servicio().textContent).toBe('Subirlo empeora el servicio de Sanidad.');
+    expect(servicio().textContent).toBe('Aumentarlo empeora el servicio de Sanidad.');
     mover('copagoSanitario', 0, 40);
     // Se avisa antes de aprobarlo de lo que le hace al servicio.
     expect(servicio().textContent).toMatch(/Servicio de Sanidad: −\d,\d puntos/);
-    boton('Llevar al Parlamento').click();
+    boton('Presentar en el Parlamento').click();
     expect(ordenados[0]).toEqual([{ tipo: 'impuesto', impuesto: 'copagoSanitario', valor: 40 }]);
     // Y también se ve en Hacienda, pero no en otro ministerio.
     const enCamino = (ministerio?: Ministerio) => {
@@ -335,7 +337,7 @@ describe('los impuestos de cada ministerio y los filtros (tarea f24-t2)', () => 
     expect(raiz.querySelector('.impuestos__buscar')).toBe(buscar);
     expect(vistos(raiz)).toEqual(['matriculacion']);
     escribir('zzz');
-    expect(raiz.textContent).toContain('No hay ninguno así.');
+    expect(raiz.textContent).toContain('Ningún impuesto coincide con la búsqueda.');
     escribir('');
     filtrar(raiz, 0, 'transportes');
     expect(
@@ -344,7 +346,7 @@ describe('los impuestos de cada ministerio y los filtros (tarea f24-t2)', () => 
     filtrar(raiz, 0, '');
     filtrar(raiz, 1, 'multa');
     expect(vistos(raiz)).toEqual(['multasTrafico']);
-    expect(boton('Multas a grandes empresas')).toBeDefined();
+    expect(boton('Sanciones a grandes empresas')).toBeDefined();
     filtrar(raiz, 1, '');
     filtrar(raiz, 2, 'conductores');
     expect(vistos(raiz)).toEqual(expect.arrayContaining(['carburantes', 'peajes']));
@@ -354,7 +356,7 @@ describe('los impuestos de cada ministerio y los filtros (tarea f24-t2)', () => 
     boton('Envases de plástico').click();
     expect(vistos(raiz)).toEqual(['plasticos']);
     filtrar(raiz, 3, 'tengo');
-    expect(raiz.textContent).not.toContain('Impuestos que no tienes');
+    expect(raiz.textContent).not.toContain('Impuestos que no existen en el país');
   });
 
   it('lo que se propone al crear uno es un tipo razonable', () => {

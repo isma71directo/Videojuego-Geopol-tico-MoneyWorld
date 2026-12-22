@@ -105,10 +105,10 @@ describe('la pestaña «Deuda y Tesoro» (tarea f20-t2)', () => {
 
   it('emitir: cuánto, con qué reparto, sus intereses y el día de la subasta; y se ordena', () => {
     const { vista, ordenados, pais } = pestana();
-    expect(vista.elemento.textContent).toContain('Elige cuánto emitir');
-    escribir(campo(vista.elemento, 'Cuánto emitir'), 5000);
+    expect(vista.elemento.textContent).toContain('El dinero de la emisión entra en la tesorería');
+    escribir(campo(vista.elemento, 'Importe de la emisión'), 5000);
     expect(vista.elemento.textContent).toMatch(
-      /de intereses al año\. La subasta se hace el 1 de diciembre de 2010/,
+      /de intereses al año\. La subasta se celebra el 1 de diciembre de 2010/,
     );
     boton(vista.elemento, 'Emitir').click();
     expect(ordenados).toHaveLength(1);
@@ -134,7 +134,7 @@ describe('la pestaña «Deuda y Tesoro» (tarea f20-t2)', () => {
       otro.dispatchEvent(new Event('input', { bubbles: true }));
     }
     const resumen = vista.elemento.querySelector('.presupuesto-ministerio__total')!.textContent!;
-    expect(resumen).toContain('Reparto: 100,0 % letras');
+    expect(resumen).toContain('Reparto: 100,0 % en letras');
     const ahora = emisionCon(pais.presupuesto, { letras: 1, bonos5: 0, bonos10: 0 });
     expect(ahora.tipo).toBeLessThan(antes.tipo);
     expect(ahora.vida).toBe(1);
@@ -159,13 +159,13 @@ describe('la pestaña «Deuda y Tesoro» (tarea f20-t2)', () => {
 
   it('recomprar: no más de lo que hay en la tesorería, y avisa si se paga por encima de su valor', () => {
     const { vista, ordenados, pais } = pestana('DEU');
-    const gastar = campo(vista.elemento, 'Cuánto gastar');
+    const gastar = campo(vista.elemento, 'Importe de la recompra');
     escribir(gastar, 1e9);
     expect(Number(gastar.value) * 1e6).toBeLessThanOrEqual(pais.estado.tesoreria + 1e6);
     pais.presupuesto.tesoro.precioRecompra = 1.2;
     vista.actualizar();
-    escribir(campo(vista.elemento, 'Cuánto gastar'), 1000);
-    expect(vista.elemento.textContent).toContain('se paga por encima de lo que se debe');
+    escribir(campo(vista.elemento, 'Importe de la recompra'), 1000);
+    expect(vista.elemento.textContent).toContain('se paga más de lo que se debe');
     boton(vista.elemento, 'Recomprar').click();
     expect(ordenados[0]).toEqual([{ tipo: 'recompra', importe: 1e9 }]);
   });
@@ -246,32 +246,32 @@ describe('negociar y pedir ayuda en la pestaña (tarea f20-t3)', () => {
     expect(vista.elemento.textContent).toContain('los acreedores temen un impago');
     elegirQuita(vista.elemento, 50);
     expect(vista.elemento.textContent).toMatch(
-      /Propuesta: quita del 50,0 %\. A los acreedores les cuesta como una quita del 50,0 %/,
+      /Propuesta: una quita del 50,0 %\. Para los acreedores equivale a una quita del 50,0 %/,
     );
     boton(vista.elemento, 'Proponer (ronda 1 de 3)').click();
     const respuesta = vista.elemento.querySelector('.deuda-tesoro__respuesta')!;
     expect(respuesta.getAttribute('data-respuesta')).toBe('contraoferta');
     expect(respuesta.textContent).toMatch(
-      /no aceptan quita del 50,0 %, pero ofrecen quita del 2\d,0 %/,
+      /no aceptan una quita del 50,0 %, pero ofrecen una quita del 2\d,0 %/,
     );
     boton(vista.elemento, 'Aceptar la contraoferta').click();
     expect(vista.elemento.textContent).toMatch(
-      /Acuerdo con los acreedores: quita del 2\d,0 %\. Vale desde el mes que viene/,
+      /Acuerdo con los acreedores: una quita del 2\d,0 %\. Entra en vigor el próximo mes/,
     );
     expect(vista.elemento.textContent).toContain(
-      'No se puede volver a negociar hasta el 1 de junio de 2011',
+      'No se podrá negociar de nuevo hasta el 1 de junio de 2011',
     );
     expect(acciones.map((a) => a.tipo)).toEqual(['proponer', 'aceptar']);
     // Pendiente para el día 1.
     expect(pais.presupuesto.pendientes.at(-1)!.cambio.tipo).toBe('acuerdo');
     expect(vista.elemento.querySelector('.cambios-pendientes')!.textContent).toContain(
-      'Acuerdo con los acreedores: quita del',
+      'Acuerdo con los acreedores: una quita del',
     );
   });
 
   it('sin estar en apuros: lo rechazan todo y, a la tercera, se rompe', () => {
     const { vista, pais } = conAcreedores('DEU', 0.6);
-    expect(vista.elemento.textContent).toContain('no aceptarán perder nada');
+    expect(vista.elemento.textContent).toContain('no aceptarán ninguna pérdida');
     for (let ronda = 1; ronda <= 3; ronda++) {
       boton(vista.elemento, `Proponer (ronda ${ronda} de 3)`).click();
       if (ronda < 3) {
@@ -280,7 +280,7 @@ describe('negociar y pedir ayuda en la pestaña (tarea f20-t3)', () => {
         ).toBe('rechaza');
       }
     }
-    expect(vista.elemento.textContent).toContain('acabó sin acuerdo y la prima subió');
+    expect(vista.elemento.textContent).toContain('concluyó sin acuerdo y la prima aumentó');
     expect(pais.mercado.recargo).toBeGreaterThan(0);
     expect(boton(vista.elemento, 'Proponer (ronda 1 de 3)')).toBeUndefined();
   });
@@ -290,9 +290,11 @@ describe('negociar y pedir ayuda en la pestaña (tarea f20-t3)', () => {
     const ofertas = [...vista.elemento.querySelectorAll('.deuda-tesoro__ofertas li')];
     expect(ofertas.map((o) => o.getAttribute('data-fuente'))).toEqual(['fmi', 'eurozona']);
     expect(ofertas[1]!.textContent).toContain('Fondo de rescate del euro');
-    expect(ofertas[1]!.textContent).toMatch(/[\d.]+ M\$ al 4,5 %, a 10 años; llega en 24 meses/);
-    expect(ofertas[0]!.textContent).toContain('bajar el déficit 1,5 puntos del PIB cada enero');
-    boton(ofertas[1]!, 'Pedir').click();
+    expect(ofertas[1]!.textContent).toMatch(
+      /[\d.]+ M\$ al 4,5 %, a 10 años; se entrega en 24 meses/,
+    );
+    expect(ofertas[0]!.textContent).toContain('reducir el déficit 1,5 puntos del PIB cada enero');
+    boton(ofertas[1]!, 'Solicitar').click();
     expect(ordenados[0]).toEqual([{ tipo: 'ayuda', fuente: 'eurozona', prestamista: null }]);
     expect(vista.elemento.querySelector('.cambios-pendientes')!.textContent).toContain(
       'Ayuda: fondo de rescate del euro',
@@ -307,10 +309,10 @@ describe('negociar y pedir ayuda en la pestaña (tarea f20-t3)', () => {
     );
     vista.actualizar();
     expect(vista.elemento.textContent).toMatch(
-      /Fondo de rescate del euro: han llegado 0 \$ de [\d.]+ M\$/,
+      /Fondo de rescate del euro: se han recibido 0 \$ de [\d.]+ M\$/,
     );
     expect(vista.elemento.textContent).toMatch(
-      /Objetivo para el próximo enero: un déficit de como mucho [\d.]+ M\$ \([\d,]+ % del PIB\)/,
+      /Objetivo para el próximo enero: un déficit máximo de [\d.]+ M\$ \([\d,]+ % del PIB\)/,
     );
     expect(vista.elemento.querySelector('.deuda-tesoro__ofertas')).toBeNull();
   });
@@ -322,7 +324,7 @@ describe('audiovisual (tarea f20-t4)', () => {
     sonidosDeComponentes((efecto) => sonidos.push(efecto));
     try {
       const { vista } = pestana();
-      escribir(campo(vista.elemento, 'Cuánto emitir'), 2000);
+      escribir(campo(vista.elemento, 'Importe de la emisión'), 2000);
       boton(vista.elemento, 'Emitir').click();
       expect(sonidos).toContain('subasta');
       const base = { desde: '2010-06-01', ronda: 1, propuesta: null, acuerdo: null };

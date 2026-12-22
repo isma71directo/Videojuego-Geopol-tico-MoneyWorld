@@ -150,7 +150,7 @@ describe('la economía en vivo (tarea f15-t3)', () => {
     expect(ventana.textContent).toContain('Francia');
     expect(ventana.textContent).toContain('Fase 26');
     const vacia = contenidoVentanaEconomia(() => ({ economia: null, fecha: '2010-01-01' }), 'X');
-    expect(vacia.textContent).toContain('Sin datos para su economía');
+    expect(vacia.textContent).toContain('La economía de este país no está disponible');
   });
 });
 

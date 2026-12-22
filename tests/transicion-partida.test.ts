@@ -30,7 +30,7 @@ describe('transición al empezar una partida (tarea f10-t4)', () => {
     expect(tarjeta.textContent).toContain('1 de enero de 2010');
     expect(tarjeta.textContent).toContain('Al frente del Gobierno');
     expect(tarjeta.querySelector('img')!.getAttribute('src')).toContain('JPN');
-    expect(tarjeta.getAttribute('aria-label')).toBe('Empieza la partida con Japón');
+    expect(tarjeta.getAttribute('aria-label')).toBe('Comienza la partida con Japón');
     expect(alCubrir).not.toHaveBeenCalled();
     vi.advanceTimersByTime(TIEMPOS_TRANSICION.cubrir);
     expect(alCubrir).toHaveBeenCalledOnce();

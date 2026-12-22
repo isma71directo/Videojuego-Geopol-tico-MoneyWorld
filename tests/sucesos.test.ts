@@ -131,7 +131,7 @@ describe('pausa automática en el motor (tarea f13-t3)', () => {
 describe('aviso de la pausa automática (tarea f13-t3)', () => {
   const conId = { ...suceso(), id: 's1' };
 
-  it('dice qué ha pasado y cuándo; «Seguir» sigue y se cierra', () => {
+  it('dice qué ha pasado y cuándo; «Continuar» sigue y se cierra', () => {
     const alSeguir = vi.fn();
     const alCerrar = vi.fn();
     const aviso = mostrarAvisoSuceso({ suceso: conId, alSeguir, alCerrar });
@@ -139,7 +139,7 @@ describe('aviso de la pausa automática (tarea f13-t3)', () => {
     expect(aviso.elemento.textContent).toContain('Moción de censura');
     expect(aviso.elemento.textContent).toContain('3 de enero de 2010, 08:00');
     expect(aviso.elemento.querySelector('[role="alertdialog"]')).not.toBeNull();
-    expect(document.activeElement?.textContent).toContain('Seguir');
+    expect(document.activeElement?.textContent).toContain('Continuar');
     aviso.elemento.querySelector<HTMLButtonElement>('.aviso-suceso__seguir')!.click();
     expect(alSeguir).toHaveBeenCalledOnce();
     expect(alCerrar).not.toHaveBeenCalled();

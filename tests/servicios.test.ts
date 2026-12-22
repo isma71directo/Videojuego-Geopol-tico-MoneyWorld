@@ -117,7 +117,7 @@ describe('el resumen de un ministerio y el Consejo (tarea f22-t2)', () => {
     ).not.toBeNull();
     pais.gastar('sanidad', 0.6, 1);
     vista.actualizar();
-    expect(texto()).toContain('va empeorando');
+    expect(texto()).toContain('empeora hacia');
     expect(estadoServicio(fuente(), 'sanidad')!.tendencia).toBe('baja');
     expect(vista.elemento.querySelector('.medidor__marca')).not.toBeNull();
   });
@@ -136,7 +136,7 @@ describe('el resumen de un ministerio y el Consejo (tarea f22-t2)', () => {
     const pais = paisCompleto(paises, 'ESP');
     const fuente = () => ({ ...pais, fecha: '2010-03-01' });
     expect(estadoServicio(fuente(), 'sanidad')).toBeNull();
-    expect(resumenMinisterio('sanidad', fuente).elemento.textContent).toContain('Gasta al año');
+    expect(resumenMinisterio('sanidad', fuente).elemento.textContent).toContain('Gasto anual');
     expect(consejoMinistros(fuente).elemento.textContent).toContain('Sanidad');
   });
 });
