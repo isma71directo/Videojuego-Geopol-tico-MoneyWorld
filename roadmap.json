@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.26.1",
-  "actualizado": "2026-12-22T08:07:28Z",
-  "faseActiva": "fase-26",
+  "versionActual": "0.27.0",
+  "actualizado": "2026-12-22T08:10:26Z",
+  "faseActiva": "fase-27",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 26 en marcha: motor de los bancos centrales (tipos, credibilidad, uniones monetarias e IA) y pestaña Economía › Banco central con las decisiones del jugador: influir en el BCE, presionar, nombrar y reformar, o fijar tipos, objetivo y crear dinero.",
-    "siguientePaso": "Cerrar la v0.27.0: versión, historial, registro de cambios y PR.",
-    "pendienteDelJugador": ["Probar la v0.26.1"]
+    "resumen": "Fase 26 cerrada (v0.27.0): bancos centrales de todos los países con sus decisiones para el jugador, pantalla de Economía con el historial mensual, capas del mapa al día, medidor de los tipos y sonidos.",
+    "siguientePaso": "Fase 27 (moneda y divisas): concretar el plan con el jugador, incluida la salida del euro, y empezar por f27-t1.",
+    "pendienteDelJugador": ["Fusionar y probar la v0.27.0"]
   },
   "etapas": [
     {
@@ -1505,7 +1505,7 @@
       "dependeDe": ["fase-25"],
       "hechoCuando": "La política monetaria funciona y se ve en los gráficos",
       "pruebaJugador": "Con España, pedir al BCE una bajada de tipos; en un país sin banco central independiente, subir los tipos y ver el efecto en 12 meses en la pantalla de Economía",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f26-t1",
@@ -1533,7 +1533,7 @@
           "titulo": "Audiovisual: visualización de los tipos de interés, gráficos históricos animados y sonidos del banco central",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/d2fbc42448443ae8a36a52d4b59fcc75fe664d79"
         }
       ]
     },
@@ -5135,6 +5135,17 @@
         "Tiempo más rápido y tres velocidades con flechas: un año dura unos 29, 9 o 3 minutos, con las teclas 1, 2 y 3",
         "Todos los textos del juego, reescritos con un lenguaje más correcto y un trato impersonal",
         "A 1280 píxeles, la previsión del presupuesto y la lista de ministerios ya no se cortan"
+      ]
+    },
+    {
+      "version": "0.27.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Bancos centrales en todos los países, y el BCE para los 16 del euro: deciden los tipos de interés cada mes, y sus efectos tardan meses en notarse",
+        "Economía › Banco central: influir en el BCE y buscar apoyos; presionar al banco, nombrar a su gobernador o cambiar su ley; o fijar los tipos y el objetivo de inflación y crear dinero",
+        "Pantalla de Economía con seis gráficos mes a mes desde 2010, que se amplían y se comparan con los de otro país",
+        "El mapa enseña los datos de la partida en crecimiento, paro, inflación y deuda, y estrena la capa de tipos de interés",
+        "Medidor animado de los tipos, gráficos que avanzan cada mes y sonidos propios cuando suben o bajan"
       ]
     }
   ]

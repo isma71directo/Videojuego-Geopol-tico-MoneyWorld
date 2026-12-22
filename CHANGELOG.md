@@ -7,6 +7,34 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.27.0 - 2026-12-22
+
+Fase 26: el banco central y la pantalla de Economía.
+
+### Añadido
+
+- **Bancos centrales** en todos los países con datos económicos, y uno por cada unión monetaria (el
+  BCE, para los 16 miembros del euro). Se reúnen el día 1 de cada mes y deciden los tipos de interés.
+  Subirlos frena los precios, la inversión y el empleo, y encarece la deuda nueva; bajarlos hace lo
+  contrario. El efecto tarda meses. Los gobiernos de la IA deciden con las mismas reglas y se equivocan.
+- **Economía › Banco central**, con decisiones según el país:
+  - En la zona euro, pedir al BCE que suba, mantenga o baje los tipos y buscar el apoyo de otros
+    miembros. Cada país vota según su economía. Pedir sin éxito resta popularidad.
+  - Con un banco independiente, presionarlo, nombrar al gobernador cuando acaba su mandato o
+    sustituirlo antes, y cambiar su ley en el Parlamento.
+  - Con un banco que depende del Gobierno, fijar los tipos y el objetivo de inflación, y crear dinero.
+- **Economía › Indicadores:** seis gráficos con un valor por mes (PIB, paro, inflación, tipos, deuda y
+  saldo), a 1 año, 5 años o desde 2010, que se amplían y se comparan con los de otro país.
+- **Capa de tipos de interés** en el mapa.
+- **Medidor de los tipos** con aguja y tipo recomendado, tarjeta y sonidos propios cuando suben o bajan,
+  y sonido al crear dinero.
+
+### Cambiado
+
+- Las capas de crecimiento, paro, inflación y deuda enseñan los datos de la partida y no los de 2010.
+- Al empezar un mes, los gráficos dibujan solo el último tramo.
+- Las partidas guardadas pasan al formato 15. Las anteriores se convierten solas al abrirlas.
+
 ## 0.26.1 - 2026-12-22
 
 Versión de corrección de la Fase 25: el ritmo del tiempo y el lenguaje.
