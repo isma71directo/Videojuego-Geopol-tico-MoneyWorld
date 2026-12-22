@@ -2091,9 +2091,9 @@
           "texto": "Bancos, empresas y ministerios pierden el acceso a sus sistemas."
         },
         "crisisBancaria": {
-          "nombre": "Crisis bancaria",
-          "titular": "Crisis bancaria en {pais}",
-          "texto": "Varios bancos no pueden devolver los depósitos y se interrumpe el crédito."
+          "nombre": "Crisis de un banco",
+          "titular": "{entidad} se queda sin capital ({pais})",
+          "texto": "Los préstamos que no se devuelven han agotado casi todo su dinero propio."
         },
         "crisisMoneda": {
           "nombre": "Crisis de divisas",
@@ -2449,6 +2449,36 @@
           "nombre": "Normas más permisivas para los bancos",
           "titular": "{pais} {medida}",
           "texto": "{que}. Habrá más crédito y se construirá más, pero crece el riesgo de una burbuja y los bancos resistirán peor una crisis."
+        },
+        "contagio": {
+          "nombre": "Contagio de una crisis",
+          "titular": "Los bancos de {pais} pierden dinero en {destino}",
+          "texto": "Una parte de lo que tenían en {destino} no se recuperará. Con menos capital, prestarán menos."
+        },
+        "exposicionReducida": {
+          "nombre": "Retirada de dinero de otro país",
+          "titular": "Los bancos de {pais} se marchan de {destino}",
+          "texto": "Venden con pérdidas la mitad de lo que tenían en {destino}, donde habrá menos crédito."
+        },
+        "garantiaAhorros": {
+          "nombre": "Garantía de todos los ahorros",
+          "titular": "{pais} garantiza todos los ahorros",
+          "texto": "El pánico es menos probable, pero los mercados piden más interés al Estado, que tendría que pagar esos ahorros."
+        },
+        "garantiaRetirada": {
+          "nombre": "Fin de la garantía de los ahorros",
+          "titular": "{pais} deja de garantizar todos los ahorros",
+          "texto": "El Estado corre menos riesgo, pero los ahorradores pierden confianza."
+        },
+        "prestamoBancos": {
+          "nombre": "Préstamo a los bancos de otro país",
+          "titular": "{pais} presta dinero a {destino} para salvar a sus bancos",
+          "texto": "El dinero devuelve la solidez a los bancos de {destino}, que lo devolverá con intereses si puede pagar."
+        },
+        "prestamoPerdido": {
+          "nombre": "Préstamo que no se devuelve",
+          "titular": "{destino} no devuelve lo que le prestó {pais}",
+          "texto": "{destino} ha dejado de pagar sus deudas y solo se recupera una parte del préstamo."
         }
       },
       "clases": {
@@ -2477,7 +2507,10 @@
         "votos": "Votos",
         "recauda": "Recaudación anual",
         "tipo": "Tipo de interés",
-        "dineroCreado": "Dinero creado"
+        "dineroCreado": "Dinero creado",
+        "dineroPerdido": "Dinero perdido",
+        "dineroSacado": "Dinero retirado",
+        "dineroPrestado": "Dinero prestado"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -2568,7 +2601,12 @@
         "devaluar": "Devaluar la moneda",
         "aguantar": "Defender el cambio con las reservas",
         "limitar": "Limitar la salida de dinero",
-        "fmi": "Pedir ayuda al FMI"
+        "fmi": "Pedir ayuda al FMI",
+        "inyectar": "Aportar dinero público",
+        "nacionalizar": "Nacionalizarlo",
+        "vender": "Venderlo a otro banco",
+        "accionistas": "Que paguen sus accionistas y grandes depositantes",
+        "caer": "Dejar que caiga"
       },
       "cerrada": {
         "titulo": "Balance final",
@@ -2596,6 +2634,38 @@
         "vencida": "El plazo terminó sin una decisión.",
         "hundida": "Aun así, la moneda se ha hundido y desde ahora flota.",
         "resiste": "La moneda ha resistido."
+      },
+      "banco": {
+        "situacion": "Ha prestado {prestado}, el {tamano} del crédito del país. Su capital es del {capital} y se le exige un {exigido}. Para que vuelva a ser sólido faltan {falta}.",
+        "cifras": {
+          "coste": "Dinero",
+          "deuda": "Deuda",
+          "empleos": "Empleos",
+          "popularidad": "Popularidad",
+          "panico": "Riesgo de pánico"
+        },
+        "salidas": {
+          "inyectar": "El Estado cubre todas las pérdidas. El banco conserva su plantilla y sus dueños, que en adelante arriesgarán más.",
+          "nacionalizar": "El Estado cubre las pérdidas y se queda con el banco: suyos serán los beneficios y las pérdidas futuras.",
+          "vender": "Se lo queda {comprador}. El Estado cubre una parte de las pérdidas y se cierran oficinas.",
+          "accionistas": "Pierden {pagan}. No cuesta dinero público, pero otros ahorradores pueden desconfiar de sus bancos.",
+          "caer": "El Estado solo paga los ahorros garantizados. Desaparecen {credito} de crédito y pierden también los bancos que le habían prestado."
+        },
+        "sinComprador": "Ningún banco del país está en condiciones de comprarlo.",
+        "sinDecidir": "Sin una decisión antes del plazo, el banco cae.",
+        "vencida": "El plazo terminó sin una decisión y el banco ha caído.",
+        "panico": "Los clientes de otros bancos han retirado su dinero por miedo a perderlo.",
+        "calma": "Los clientes de los demás bancos mantienen la calma.",
+        "contagio": "Pérdidas de los bancos de otros países",
+        "decidido": {
+          "inyectar": "El Gobierno lo ha salvado con dinero público.",
+          "nacionalizar": "El Gobierno lo ha nacionalizado.",
+          "vender": "Lo ha comprado otro banco, con ayuda del Estado.",
+          "accionistas": "Han pagado sus accionistas y sus grandes depositantes.",
+          "caer": "El Gobierno ha dejado que caiga."
+        },
+        "salvado": "Lo ha salvado un préstamo de {pais}.",
+        "ajena": "El Gobierno de {pais} tiene hasta el {fecha} para decidir. Hasta entonces se le puede prestar dinero, o retirar el que tengan allí los bancos propios, en Economía › Bancos."
       }
     },
     "noticias": {
@@ -3182,10 +3252,10 @@
       "impagos": "Impagos",
       "impagosNota": "de lo prestado no se está devolviendo",
       "vivienda": "Vivienda",
-      "cara": "cuesta un {n} % más de lo que vale",
-      "barata": "cuesta un {n} % menos de lo que vale",
-      "enSuPrecio": "cuesta lo que vale",
-      "cayendo": "la burbuja ha estallado: el precio seguirá bajando",
+      "cara": "en un año; cuesta un {n} % más de lo que vale",
+      "barata": "en un año; cuesta un {n} % menos de lo que vale",
+      "enSuPrecio": "en un año; cuesta lo que vale",
+      "cayendo": "en un año: la burbuja ha estallado y el precio seguirá bajando",
       "estallido": "Riesgo de estallido",
       "estallidoNota": "de la burbuja de la vivienda, en un año",
       "lista": "Los bancos del país",
@@ -3244,7 +3314,43 @@
         "creditoUnidad": "Dólares, sin la subida de los precios"
       },
       "efectos": "Si los bancos pierden capital por los impagos, prestan menos: se invierte menos, sube el paro y aumentan los impagos. Una burbuja no se deshace sola: cuanto más tiempo crece, más probable es que estalle.",
-      "exigidoSube": "por cada 100 prestados; se exige un {n}, que subirá hasta el {hasta}"
+      "exigidoSube": "por cada 100 prestados; se exige un {n}, que subirá hasta el {hasta}",
+      "publico": "del Estado",
+      "decidir": "Decidir",
+      "exterior": {
+        "titulo": "Dinero de los bancos en otros países",
+        "texto": "Si un banco cae o un país deja de pagar, los bancos pierden una parte de lo que tienen allí.",
+        "pais": "País",
+        "dinero": "Dinero",
+        "acciones": "Acciones",
+        "sacar": "Retirar la mitad",
+        "prestar": "Prestar dinero",
+        "cancelar": "Cancelar",
+        "nada": "Ya no es posible.",
+        "espera": "Se podrá retirar más dinero a partir del {fecha}.",
+        "sacarTexto": "Los bancos venden {saca} de lo que tienen en {pais} y pierden {pierde} en la venta. Allí habrá menos crédito y {pais} lo tendrá en cuenta cuando se le pida ayuda.",
+        "sacarAprobar": "Retirar el dinero",
+        "prestarCuanto": "Préstamo",
+        "prestarTexto": "{pais} lo usará para salvar a sus bancos y lo devolverá en {anios} años con un {tipo} % de interés. Si deja de pagar sus deudas, se perderá la mayor parte. Popularidad: {popularidad}. Tesorería después del préstamo: {tesoreria}.",
+        "prestarAprobar": "Conceder el préstamo",
+        "prestamos": "Préstamos concedidos",
+        "prestado": "Prestado a {pais}",
+        "vence": "hasta el {fecha}",
+        "estados": {
+          "impago": "No paga sus deudas",
+          "crisis": "Bancos en crisis",
+          "debil": "Algún banco débil",
+          "justo": "Bancos ajustados",
+          "solido": "Bancos sólidos"
+        }
+      },
+      "garantia": {
+        "titulo": "Garantía de los ahorros",
+        "texto": "El Estado puede garantizar todos los ahorros, y no solo los pequeños. El riesgo de pánico baja un {menos}, pero la prima de riesgo sube {prima} puntos y, si cae un banco, el Estado paga {veces} veces lo que pagaría sin ella.",
+        "activa": "El Estado garantiza todos los ahorros desde el {fecha}. La prima de riesgo es {prima} puntos más alta y, si cae un banco, el Estado paga {veces} veces lo que pagaría sin ella.",
+        "aprobar": "Garantizar todos los ahorros",
+        "retirar": "Retirar la garantía"
+      }
     }
   },
   "hojaDeRuta": {

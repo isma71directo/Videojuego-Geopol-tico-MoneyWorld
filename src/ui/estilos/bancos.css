@@ -7,6 +7,11 @@
   grid-column: 1 / -1;
 }
 
+.bancos .bancos__fichas strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
 .bancos__tabla td {
   white-space: nowrap;
 }
@@ -93,6 +98,90 @@
   display: grid;
   gap: 14px 24px;
   align-items: start;
+}
+
+/* Un banco en crisis lleva a su ventana. */
+.bancos .bancos__decidir {
+  display: block;
+  margin-block-start: 4px;
+  padding: 3px 10px;
+  border-color: var(--peligro);
+  font-size: 12px;
+}
+
+/* El dinero en otros países y lo que se puede hacer. */
+.bancos__exterior td small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.bancos__acciones .boton {
+  margin: 2px 0 2px 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.bancos__exterior .bancos__preparado td {
+  padding: 10px 12px;
+  background: rgb(120 170 255 / 6%);
+  text-align: left;
+  white-space: normal;
+}
+
+.bancos__preparado .banco__pie {
+  margin-block-start: 8px;
+}
+
+.bancos__estado:is([data-estado='crisis'], [data-estado='impago'])::before {
+  block-size: 0;
+  inline-size: 0;
+  border: 5px solid transparent;
+  border-block-end: 9px solid var(--peligro);
+  border-block-start: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.bancos__prestamos {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  list-style: none;
+}
+
+.bancos__prestamos li {
+  display: flex;
+  gap: 12px;
+}
+
+.bancos__prestamos strong {
+  margin-inline-start: auto;
+}
+
+/* Las salidas de la crisis de un banco: las mismas cinco cifras, una debajo de otra. */
+.respuesta__opciones--banco .salida-banco__cifras {
+  display: grid;
+  grid-template-columns: 1.25fr 0.8fr 0.95fr 0.95fr 1.25fr;
+  gap: 4px 10px;
+  margin-block-start: 5px;
+}
+
+.salida-banco__cifras small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 11px;
+}
+
+.salida-banco__cifras b {
+  color: var(--texto);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.salida-banco__cifras [data-tono='mal'] b {
+  color: var(--peligro);
 }
 
 @media (prefers-reduced-motion: reduce) {

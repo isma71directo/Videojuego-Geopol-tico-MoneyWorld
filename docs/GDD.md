@@ -338,6 +338,24 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **La IA** usa las mismas reglas y también se equivoca.
 - **Sin 3D en esta fase:** el contagio se ve animado sobre el mapa.
 
+**Los bancos, el crédito y la vivienda en el motor (tarea f28-t1; parámetros en `src/sim/config/banca.json`):**
+- **Cada banco** gana con los intereses y pierde con los impagos, que suben con el paro, los tipos y la caída del precio de la vivienda. Lo que gana o pierde cambia su capital y, con él, lo que se atreve a prestar.
+- **Crédito y economía:** si los bancos prestan menos, se invierte y se compra menos, sube el paro y aumentan los impagos. La vivienda sube con el crédito; cuanto más por encima de su valor está, más probable es que la burbuja estalle.
+- **Las normas:** el capital mínimo sube como mucho un punto al año, para que los bancos lo reúnan sin cortar el crédito de golpe. Bajar la parte de la vivienda que se puede financiar enfría los precios.
+
+**La crisis de un banco (tarea f28-t2; parámetros en `src/sim/config/crisis-bancaria.json`):**
+- **Empieza** cuando un banco se queda con menos de la mitad del capital que se le exige. Abre un suceso con plazo; sin una decisión, el banco cae.
+- **Las cinco salidas**, con las mismas cinco cifras (dinero, deuda, empleos, popularidad y riesgo de pánico):
+  - *Aportar dinero público:* el Estado cubre todas las pérdidas. Es lo que peor sienta de lo que cuesta dinero, y el banco arriesgará más en adelante.
+  - *Nacionalizar:* cuesta lo mismo, pero el banco pasa al Estado, con sus beneficios y sus pérdidas.
+  - *Vender a otro banco:* el Estado cubre alrededor de un tercio; se cierran oficinas y el comprador queda con menos capital. Hace falta un banco en condiciones de comprar.
+  - *Que paguen accionistas y grandes depositantes:* no cuesta dinero público, pero el riesgo de pánico es alto.
+  - *Dejar que caiga:* solo se pagan los ahorros garantizados. Se pierden crédito y empleos, arrastra a los bancos que le habían prestado y es lo que más pánico puede causar.
+- **Pánico:** los clientes de los demás bancos retiran su dinero; todos pierden capital y prestan menos.
+- **Contagio:** los bancos de otros países pierden una parte de lo que tenían en el país de la crisis (más si el banco cae). También cuando un país deja de pagar o se hunde su moneda.
+- **Protegerse o ayudar (Economía › Bancos):** retirar la mitad del dinero de un país (con pérdidas, mayores si ya está en crisis; allí falta crédito, y se puede repetir a los tres meses); garantizar todos los ahorros (menos pánico, pero sube la prima de riesgo y se paga el doble si cae un banco); o prestar dinero a un país con sus bancos en crisis, que lo devuelve en cinco años con un 3 % de interés, salvo que deje de pagar.
+- **Los demás gobiernos** eligen entre las mismas salidas. La crisis de un banco grande de otro país sigue abierta hasta su plazo: en ese tiempo se le puede prestar dinero o retirar el que se tenga allí.
+
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
 ### 6.2 Presupuesto y deuda

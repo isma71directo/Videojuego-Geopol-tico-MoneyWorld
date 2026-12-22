@@ -79,6 +79,13 @@ export const DECISIONES_HACIENDA = {
   // La regulación de los bancos (src/sim/regulacion.ts).
   creditoFrenado: 'economia',
   creditoLiberado: 'economia',
+  // Las crisis de los bancos (src/sim/contagio.ts y politica-bancaria.ts).
+  contagio: 'economia',
+  exposicionReducida: 'economia',
+  garantiaAhorros: 'economia',
+  garantiaRetirada: 'economia',
+  prestamoBancos: 'economia',
+  prestamoPerdido: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

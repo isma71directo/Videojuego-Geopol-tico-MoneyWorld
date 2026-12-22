@@ -294,7 +294,7 @@
     "porFinanciacion": 0.02,
     "maximo": 14
   },
-  "$comentarioCredito": "Lo que crece el crédito al año (puntos) por encima de lo normal. Por la oferta: cada punto de capital que falta o sobra frente al objetivo del banco, cada punto que sube la exigencia y cada 10 puntos de vivienda que se pueden financiar de más. Por la demanda: el crecimiento y el precio de la vivienda.",
+  "$comentarioCredito": "Lo que crece el crédito al año (puntos) por encima de lo normal. Por la oferta: cada punto de capital que falta o sobra frente al objetivo del banco, cada punto que sube la exigencia y cada 10 puntos de vivienda que se pueden financiar de más. Por la demanda: el crecimiento y el precio de la vivienda. «vuelta»: lo que tira el crédito hacia lo que era en 2010 frente a la economía.",
   "crecimiento": {
     "porCapitalQueFalta": 3,
     "porCapitalQueSobra": 0.6,
@@ -305,7 +305,9 @@
     "porEconomia": 0.6,
     "maximoEconomia": 3,
     "porVivienda": 0.35,
-    "limites": [-0.2, 0.18]
+    "limites": [-0.2, 0.18],
+    "vuelta": 0.05,
+    "maximoVuelta": 0.05
   },
   "$comentarioEfecto": "Lo que hace a la economía cada punto de crédito que los bancos dan de más o de menos (sobre la inversión y el consumo, tanto por uno), con un retraso, y lo que mueve el consumo cada punto que cambia el precio de la vivienda.",
   "efecto": {
@@ -320,14 +322,14 @@
     "porCrecimiento": 0.6,
     "ajuste": 0.12,
     "inercia": 0.5,
-    "porCredito": 0.7,
+    "porCredito": 0.5,
     "porFinanciacion": 0.012,
     "porTipos": 0.007,
     "porParo": 0.004,
     "porEconomia": 0.3,
     "maximoEconomia": 0.03,
     "vuelta": 0.012,
-    "vueltaBarata": 0.1,
+    "vueltaBarata": 0.15,
     "ritmo": [-0.3, 0.25],
     "burbuja2010": {
       "alto": 0.06,

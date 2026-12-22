@@ -57,9 +57,10 @@ describe('qué puede pasar y dónde (tarea f23-t1)', () => {
       const d = DEFINICION[tipo];
       expect(CLASES).toContain(d.clase);
       expect(MINISTERIOS, tipo).toContain(d.ministerio);
-      // (Una crisis de divisas no pasa por azar: empieza al acabarse las reservas; y la de la
-      // vivienda, al estallar una burbuja.)
-      if (['crisisMoneda', 'crisisVivienda'].includes(tipo)) expect(d.frecuencia).toBe(0);
+      // (Una crisis de divisas no pasa por azar: empieza al acabarse las reservas; la de la
+      // vivienda, al estallar una burbuja; y la de un banco, al quedarse sin capital.)
+      if (['crisisMoneda', 'crisisVivienda', 'crisisBancaria'].includes(tipo))
+        expect(d.frecuencia).toBe(0);
       else expect(d.frecuencia, tipo).toBeGreaterThan(0);
       for (const campo of ['nombre', 'titular', 'texto'])
         expect(textos[tipo]?.[campo], tipo).toBeTruthy();

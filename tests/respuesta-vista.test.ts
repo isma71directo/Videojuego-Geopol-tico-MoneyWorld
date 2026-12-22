@@ -21,7 +21,8 @@ import { salirDeLaUnion } from '../src/sim/salida-union';
 import { cerrarAlertasEconomicas, mostrarAlertaEconomica } from '../src/ui/alerta-economica';
 import { mostrarAvisoSuceso } from '../src/ui/aviso-suceso';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
-import { ponerContexto } from '../src/ui/hechos-vista';
+import { ponerContexto, titularDe } from '../src/ui/hechos-vista';
+import { empezarCrisisBancarias, SALIDAS_BANCO } from '../src/sim/crisis-bancaria';
 import {
   abrirRespuesta,
   accionPosible,
@@ -153,6 +154,35 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     refrescarRespuesta([hecho]);
     expect(cuerpo.textContent).toContain('sin una decisión');
     expect(cuerpo.textContent).toContain('se ha hundido');
+  });
+
+  it('en la crisis de un banco, cada salida enseña lo que cuesta en las mismas cinco cifras', () => {
+    const { banca } = partida.paises.ESP!;
+    banca!.bancos[1]!.capital *= 0.2;
+    empezarCrisisBancarias(partida, 'ESP', partida.fecha, crearAzar(1));
+    const hecho = partida.paises.ESP!.historial!.find((h) => h.tipo === 'crisisBancaria')!;
+    expect(titularDe(hecho)).toBe('Banca Gredos se queda sin capital (España)');
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    const botones = [...cuerpo.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
+    expect(botones.map((b) => b.dataset.opcion).sort()).toEqual([...SALIDAS_BANCO].sort());
+    for (const b of botones) {
+      expect([...b.querySelectorAll('small')].map((x) => x.textContent)).toEqual([
+        'Dinero',
+        'Deuda',
+        'Empleos',
+        'Popularidad',
+        'Riesgo de pánico',
+      ]);
+    }
+    expect(cuerpo.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+    botones.at(-1)!.click();
+    expect(ordenes).toEqual([
+      { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'caer' } },
+    ]);
+    responder(partida, 'ESP', hecho.id, { opcion: 'caer' }, crearAzar(1));
+    refrescarRespuesta([hecho]);
+    expect(cuerpo.textContent).toContain('El Gobierno ha dejado que caiga');
+    expect(cuerpo.textContent).toContain('Pérdidas de los bancos de otros países');
   });
 
   it('a otro país se le mandan dinero y efectivos; a sus protestas, no', () => {

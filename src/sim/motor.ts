@@ -35,7 +35,7 @@ import {
 } from './politica-monetaria';
 import type { Banca } from './banca';
 import type { Monedas } from './moneda';
-import { regular, type AccionRegular } from './regulacion';
+import { decidirBanca, type AccionBanca } from './politica-bancaria';
 import { decidirSalida, type AccionUnion, type Salidas } from './salida-union';
 import type { MonedasPropias } from './uniones';
 import { decidirMoneda, type AccionMoneda } from './politica-cambiaria';
@@ -49,9 +49,6 @@ import {
   type Velocidad,
 } from './reloj';
 import { horasHastaSiguiente, programar, type Suceso } from './sucesos';
-
-/** Lo que el jugador puede decidir sobre los bancos de su país. */
-export type AccionBanca = AccionRegular;
 
 /** Órdenes que la pantalla manda al motor. */
 export type OrdenMotor =
@@ -154,7 +151,9 @@ export interface BancoMotor {
 export interface BancaMotor {
   tipo: 'banca';
   banca: Banca;
-  propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia'>;
+  propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia' | 'prestamos'>;
+  /** El otro país al que afecta (al sacar dinero de él o al prestárselo). */
+  otro?: { pais: string; banca: Banca | undefined };
 }
 
 /** Lo que el motor cuenta a la pantalla. */
@@ -254,15 +253,16 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   };
 
   /** Los bancos del país del jugador, para la pantalla. */
-  const banca = (): BancaMotor[] => {
+  const banca = (otro?: string): BancaMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
     if (!propio?.banca) return [];
-    const { tesoreria, popularidad, economia } = propio;
+    const { tesoreria, popularidad, economia, prestamos } = propio;
     return structuredClone([
       {
         tipo: 'banca' as const,
         banca: propio.banca,
-        propio: { tesoreria, popularidad, economia },
+        propio: { tesoreria, popularidad, economia, prestamos },
+        ...(otro ? { otro: { pais: otro, banca: partida!.paises[otro]?.banca } } : {}),
       },
     ]);
   };
@@ -381,16 +381,20 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         return [...banco(), ...noticias()];
       }
       if (orden.tipo === 'banca') {
-        if (!partida || !regular(partida, partida.jugador.paisId, orden.accion)) return [];
-        return [...banca(), ...noticias()];
+        if (!partida || !decidirBanca(partida, partida.jugador.paisId, orden.accion)) return [];
+        return [...banca('pais' in orden.accion ? orden.accion.pais : undefined), ...noticias()];
       }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];
         const { paisId } = partida.jugador;
         responder(partida, paisId, orden.hecho, orden.respuesta, azar);
-        // (Una crisis de divisas cambia también la moneda y los tipos.)
-        const deDivisas = hechoDe(partida, paisId, orden.hecho)?.tipo === 'crisisMoneda';
-        return [...(deDivisas ? banco() : []), ...noticias()];
+        // (Una crisis de divisas cambia también la moneda y los tipos; la de un banco, los bancos.)
+        const tipo = hechoDe(partida, paisId, orden.hecho)?.tipo;
+        return [
+          ...(tipo === 'crisisMoneda' ? banco() : []),
+          ...(tipo === 'crisisBancaria' ? banca() : []),
+          ...noticias(),
+        ];
       }
       if (orden.tipo === 'ayudar') {
         if (!partida) return [];

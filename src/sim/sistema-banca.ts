@@ -1,14 +1,19 @@
 /**
  * Sistema de los bancos (Fase 28): cada mes, después de las monedas y antes de la economía. La IA revisa
- * su regulación, los bancos prestan y cobran, cambia el precio de la vivienda y estallan las burbujas.
+ * su regulación, los bancos prestan y cobran, cambia el precio de la vivienda, estallan las burbujas y
+ * se abre la crisis de cada banco que se queda sin capital, que puede contagiarse a otros países.
  */
 import { avisar, conDatos, ocurrir } from './acontecimientos';
 import type { Azar } from './azar';
 import { burbujaDe, mesDeLaBanca, riesgoDeEstallido } from './banca';
 import config from './config/banca.json';
+import { contagiarSucesos } from './contagio';
+import { abrirBanco, empezarCrisisBancarias } from './crisis-bancaria';
 import { golpearSector } from './economia';
+import { sumarMeses } from './efectos';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
+import { cobrarPrestamos, primaDeLaGarantia, protegerComoIa } from './politica-bancaria';
 import { regularComoIa } from './regulacion';
 import { atender } from './respuestas';
 
@@ -40,14 +45,23 @@ export function estallarBurbuja(partida: Partida, pais: string, fecha: string, a
 export const sistemaBanca: Sistema = (pasos, partida, azar) => {
   for (const paso of pasos) {
     if (paso.ritmo !== 'mensual') continue;
+    contagiarSucesos(partida, sumarMeses(paso.fecha, -1), paso.fecha);
     for (const [pais, estado] of Object.entries(partida.paises)) {
       const { banca, economia } = estado;
       if (!banca || !economia) continue;
       if (pais !== partida.jugador.paisId) regularComoIa(partida, pais, azar);
-      mesDeLaBanca(banca, economia);
+      // (Lo que ganan los bancos públicos es del Estado.)
+      estado.tesoreria += mesDeLaBanca(banca, economia) * economia.nivelPrecios;
+      cobrarPrestamos(partida, pais, paso.fecha);
+      if (banca.garantia && estado.mercado && conDatos(estado)) {
+        estado.mercado.recargo = Math.max(estado.mercado.recargo, primaDeLaGarantia(estado));
+      }
       if (azar.probabilidad(1 - Math.pow(1 - riesgoDeEstallido(banca, economia), 1 / 12))) {
         estallarBurbuja(partida, pais, paso.fecha, azar);
       }
+      empezarCrisisBancarias(partida, pais, paso.fecha, azar);
+      abrirBanco(banca, azar);
+      if (pais !== partida.jugador.paisId) protegerComoIa(partida, pais, azar);
     }
   }
 };

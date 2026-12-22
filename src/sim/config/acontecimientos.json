@@ -292,16 +292,15 @@
     "crisisBancaria": {
       "clase": "crisis",
       "ministerio": "economia",
-      "frecuencia": 0.035,
+      "frecuencia": 0,
       "general": 1,
       "prevencion": 0.7,
-      "capital": 0.004,
-      "golpe": 0.022,
+      "capital": 0,
+      "golpe": 0.003,
       "fallecidos": 0,
-      "confianza": -14,
-      "popularidad": -4,
-      "meses": 30,
-      "costePib": 0.012
+      "confianza": -4,
+      "popularidad": -0.8,
+      "meses": 24
     },
     "crisisMoneda": {
       "clase": "crisis",

@@ -106,7 +106,11 @@ export interface Acontecimiento {
   moneda?: HechoMoneda;
   /** Al cambiar la regulación de los bancos: qué se cambia y de cuánto a cuánto (%). */
   regulacion?: { que: ClaveRegulacion; antes: number; ahora: number };
-  /** El dinero que ha creado (dólares). */
+  /** En la crisis de un banco: cuál es (su número en el país). */
+  entidad?: number;
+  /** Los países cuyos bancos pierden dinero por esto, y cuánto (dólares). */
+  contagia?: { pais: string; dinero: number }[];
+  /** El dinero que ha creado, sacado, prestado o perdido (dólares). */
   dinero?: number;
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };

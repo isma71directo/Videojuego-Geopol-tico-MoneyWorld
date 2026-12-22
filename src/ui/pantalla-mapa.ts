@@ -594,6 +594,10 @@ export function abrirPantallaMapa(
         // Lo que acaba de decidir sobre sus bancos (Fase 28).
         const propio = partida.paises[partida.jugador.paisId]!;
         Object.assign(propio, mensaje.propio, { banca: mensaje.banca });
+        const { otro } = mensaje;
+        if (otro?.banca && partida.paises[otro.pais]) {
+          partida.paises[otro.pais]!.banca = otro.banca;
+        }
         barraPartida?.actualizar(partida);
         refrescarBancos();
         refrescarLateral();
@@ -979,6 +983,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       vistaBancos({
         partida,
         decidir: (accion) => motor?.enviar({ tipo: 'banca', accion }),
+        atender: (hecho) => abrirRespuesta(partida.jugador.paisId, hecho),
       }),
     );
     // Gobierno › Presupuesto (tarea f17-t4): el del país del jugador, en vivo; con la Fase 19, el

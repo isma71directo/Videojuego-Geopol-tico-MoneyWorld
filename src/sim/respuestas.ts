@@ -20,6 +20,13 @@ import type { Azar } from './azar';
 import config from './config/respuestas.json';
 import configHechos from './config/acontecimientos.json';
 import {
+  BANCO_GRANDE,
+  salidaDeLaIaAnteUnBanco,
+  salirDeLaCrisisBancaria,
+  vencerCrisisBancaria,
+  type SalidaBanco,
+} from './crisis-bancaria';
+import {
   salidaDeLaIaAnteLaCrisis,
   salirDeLaCrisis,
   vencerCrisis,
@@ -48,6 +55,8 @@ export const OPCIONES = {
   traslado: ['pactar', 'pagar', 'dejar', 'plantarse'],
   // A una moneda fija se le acaban las reservas (tarea f27-t3, src/sim/crisis-divisas.ts).
   crisisMoneda: ['subirTipos', 'devaluar', 'aguantar', 'limitar', 'fmi'],
+  // Un banco se queda sin capital (tarea f28-t2, src/sim/crisis-bancaria.ts).
+  crisisBancaria: ['inyectar', 'nacionalizar', 'caer', 'vender', 'accionistas'],
 } as const;
 export type Opcion = (typeof OPCIONES)[keyof typeof OPCIONES][number];
 
@@ -69,6 +78,10 @@ export interface Emergencia {
   cerrada?: boolean;
   /** En una crisis de divisas: si la moneda se ha hundido. */
   hundida?: boolean;
+  /** En la crisis de un banco: si ha cundido el pánico en los demás. */
+  panico?: boolean;
+  /** El país que lo ha salvado con un préstamo. */
+  prestamo?: string;
 }
 
 /** Lo que decide un gobierno ante una emergencia o una protesta. */
@@ -271,6 +284,10 @@ export function responder(
     if (hecho.tipo === 'crisisMoneda') {
       const salida = respuesta.opcion as SalidaDivisas;
       if (!salirDeLaCrisis(partida, hecho, salida, azar)) return false;
+      emergencia.opcion = salida;
+    } else if (hecho.tipo === 'crisisBancaria') {
+      const salida = respuesta.opcion as SalidaBanco;
+      if (!salirDeLaCrisisBancaria(partida, hecho, salida, azar)) return false;
       emergencia.opcion = salida;
     } else elegirOpcion(partida, estado, hecho, respuesta.opcion, azar);
     contar(partida, hecho);
@@ -511,6 +528,12 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
     contar(partida, hecho);
     return;
   }
+  if (hecho.tipo === 'crisisBancaria') {
+    if (hecho.pais !== partida.jugador.paisId) return decidirComoIa(partida, hecho, azar);
+    vencerCrisisBancaria(partida, hecho, azar);
+    contar(partida, hecho);
+    return;
+  }
   if (seElige(hecho)) {
     // (Quien calla, otorga: la opción de no hacer nada es siempre la tercera.)
     elegirOpcion(partida, estado, hecho, opcionesDe(hecho)[2]!, azar);
@@ -532,6 +555,12 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
   contar(partida, hecho);
 }
 
+/** La IA decide qué hacer con un banco en crisis. */
+function decidirComoIa(partida: Partida, hecho: Acontecimiento, azar: Azar): void {
+  const opcion = salidaDeLaIaAnteUnBanco(partida, hecho, azar);
+  responder(partida, hecho.pais, hecho.id, { opcion }, azar);
+}
+
 /** Lo que hace la IA cuando le pasa algo: gasta según sus servicios y sus cuentas, o pide ayuda. */
 export function responderIa(partida: Partida, hecho: Acontecimiento, azar: Azar): void {
   const estado = partida.paises[hecho.pais];
@@ -539,6 +568,11 @@ export function responderIa(partida: Partida, hecho: Acontecimiento, azar: Azar)
   if (hecho.tipo === 'crisisMoneda') {
     const opcion = salidaDeLaIaAnteLaCrisis(partida, hecho.pais, azar);
     responder(partida, hecho.pais, hecho.id, { opcion }, azar);
+    return;
+  }
+  if (hecho.tipo === 'crisisBancaria') {
+    // (La de un banco grande sigue abierta hasta su plazo: otro país puede prestarle el dinero.)
+    if (hecho.intensidad < BANCO_GRANDE) decidirComoIa(partida, hecho, azar);
     return;
   }
   const servicio = servicioDe(estado, DEFINICION[hecho.tipo as TipoAcontecimiento].ministerio);

@@ -29,6 +29,8 @@ import { bancoDelPais } from './uniones';
 
 /** Un banco. Los importes, en dólares de 2010. */
 export interface Banco {
+  /** Su número en el país (0 es el mayor de 2010): no cambia aunque otros cierren. */
+  id: number;
   /** Lo que ha prestado a empresas y familias, en hipotecas y a otros países. */
   creditos: number;
   hipotecas: number;
@@ -43,6 +45,10 @@ export interface Banco {
   colchon: number;
   /** Lo que gana (o pierde) al año, al ritmo de este mes. */
   beneficio: number;
+  /** El suceso de su crisis, mientras no se decida qué hacer con él (tarea f28-t2). */
+  crisis?: string;
+  /** Es del Estado: lo que ha puesto en él (dólares de 2010). */
+  publico?: number;
 }
 
 /** Lo que el Gobierno exige a los bancos (%). */
@@ -79,6 +85,10 @@ export interface Banca {
   serieCredito: number[];
   /** Desde cuándo se puede volver a cambiar la regulación. */
   desde: { capital?: string; hipotecas?: string };
+  /** Desde cuándo garantiza el Estado todos los ahorros (tarea f28-t2). */
+  garantia?: string;
+  /** Desde cuándo se puede volver a sacar dinero de cada país. */
+  sacado?: Record<string, string>;
 }
 
 type PorRenta = Record<NivelRenta, number>;
@@ -220,6 +230,7 @@ export function bancaInicial(
     };
     const suCapital = (capital * (1 - config.menosCapitalPorRiesgo * (riesgo - 1))) / pesoCapital;
     return {
+      id: i,
       ...suyo,
       capital: (suCapital / 100) * prestado(suyo),
       morosidad: morosidad * riesgo,
@@ -345,11 +356,11 @@ function mesDelBanco(
   economia: EconomiaPais,
   impagos: { creditos: number; hipotecas: number },
   demanda: { creditos: number; hipotecas: number },
-): void {
+): number {
   const n = config.negocio;
   const { de2010, vivienda } = banca;
   const enCasa = prestadoEnCasa(b);
-  if (enCasa <= 0) return;
+  if (enCasa <= 0) return 0;
   // Lo que deja de pagarse este año, a este ritmo, y lo que se pierde de ello. (Una hipoteca se
   // cobra con la vivienda, que puede valer menos que al comprarla.)
   const dejaCreditos = de2010.impagos * b.riesgo * impagos.creditos * b.creditos;
@@ -385,10 +396,15 @@ function mesDelBanco(
   // El capital que le sobra lo reparte entre sus accionistas. Si le falta y gana dinero, lo consigue
   // vendiendo acciones nuevas; a un banco en apuros o con pérdidas no se las compra nadie.
   const sobra = b.capital - (objetivoDe(b, banca) / 100) * prestado(b);
-  if (sobra > 0) b.capital -= n.reparto * sobra;
-  else if (b.beneficio > 0 && estadoDe(b, banca) !== 'apuros') {
+  if (sobra > 0) {
+    b.capital -= n.reparto * sobra;
+    return b.publico === undefined ? 0 : n.reparto * sobra;
+  }
+  // (Las de un banco público no salen a la venta mes a mes: lo vende el Gobierno.)
+  if (b.publico === undefined && b.beneficio > 0 && estadoDe(b, banca) !== 'apuros') {
     b.capital += Math.min(-sobra, (n.ampliacion / 12) * prestado(b));
   }
+  return 0;
 }
 
 /** Un mes del precio de la vivienda. `oferta`, el crédito de más o de menos (tanto por uno). */
@@ -440,8 +456,14 @@ export function riesgoDeEstallido(banca: Banca, economia: EconomiaPais): number 
   return Math.min(e.maximo, e.fuerza * Math.pow(pasa, e.exponente) * motivos);
 }
 
+/** Un corte repentino del crédito (tanto por uno), que la economía nota enseguida. */
+export function cortarCredito(economia: EconomiaPais, parte: number): void {
+  const { credito } = economia;
+  if (credito) credito.oferta = Math.max(config.efecto.limites[0]!, credito.oferta - parte);
+}
+
 /** Un mes de los bancos y la vivienda de un país: también en las previsiones, sin sucesos. */
-export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): void {
+export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
   // (Bajar la exigencia vale desde ya; al subirla, los bancos tienen un tiempo para cumplirla.)
   banca.exigido = Math.min(
     banca.regulacion.capital,
@@ -453,9 +475,17 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): void {
   const animo =
     (c.porEconomia * entre(clima.crecimiento, -c.maximoEconomia, c.maximoEconomia)) / 100;
   const justo = config.vivienda.porCrecimiento * crecimientoPotencial(economia);
+  // (Tras perder mucho crédito, vuelve a haber quien lo pida; si ya se debe mucho, se pide menos.)
+  const { serieCredito } = banca;
+  const de2010 = serieCredito[0]! / economia.serie[0]!;
+  const ahora = sumar(banca.bancos, prestadoEnCasa) / economia.pib;
+  const vuelta =
+    ahora > 0 && de2010 > 0
+      ? entre(c.vuelta * Math.log(de2010 / ahora), -c.maximoVuelta, c.maximoVuelta)
+      : 0;
   const demanda = {
-    creditos: animo,
-    hipotecas: animo / 2 + c.porVivienda * (banca.vivienda.ritmo - justo),
+    creditos: animo + vuelta,
+    hipotecas: vuelta + animo / 2 + c.porVivienda * (banca.vivienda.ritmo - justo),
   };
   const { bancos } = banca;
   const total = sumar(bancos, prestadoEnCasa);
@@ -472,7 +502,7 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): void {
         ) / total
       : 0;
   mesDeLaVivienda(banca, economia, media('creditos'));
-  for (const b of bancos) mesDelBanco(b, banca, economia, impagos, demanda);
+  const reparten = sumar(bancos, (b) => mesDelBanco(b, banca, economia, impagos, demanda));
   banca.serieCredito.push(redondear(sumar(bancos, prestadoEnCasa)));
   // Lo que nota la economía, con un poco de retraso.
   const ef = config.efecto;
@@ -480,4 +510,5 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): void {
   const [minimo, maximo] = ef.limites as [number, number];
   nota.oferta += ef.retraso * (entre(oferta, minimo, maximo) - nota.oferta);
   nota.vivienda += ef.retraso * (banca.vivienda.ritmo - justo - nota.vivienda);
+  return reparten;
 }

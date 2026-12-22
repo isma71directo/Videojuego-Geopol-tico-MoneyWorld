@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { crearPartida, type Partida } from '../src/sim/partida';
-import { regular, type AccionRegular } from '../src/sim/regulacion';
+import { decidirBanca, type AccionBanca } from '../src/sim/politica-bancaria';
 import { refrescarBancos, vistaBancos } from '../src/ui/bancos-vista';
 import { ponerContexto, titularDe } from '../src/ui/hechos-vista';
 import { nombreDelBanco } from '../src/ui/nombres-bancos';
@@ -21,11 +21,12 @@ const original = crearPartida(
 function abrir(preparar?: (partida: Partida) => void) {
   const partida = structuredClone(original);
   preparar?.(partida);
-  const decidir = vi.fn((accion: AccionRegular) => {
-    regular(partida, partida.jugador.paisId, accion);
+  const decidir = vi.fn((accion: AccionBanca) => {
+    decidirBanca(partida, partida.jugador.paisId, accion);
     refrescarBancos();
   });
-  const elemento = vistaBancos({ partida, decidir });
+  const atender = vi.fn();
+  const elemento = vistaBancos({ partida, decidir, atender });
   document.body.replaceChildren(elemento);
   const mover = (que: string, valor: number): void => {
     const mando = elemento.querySelector<HTMLInputElement>(`[data-regula="${que}"] input`)!;
@@ -33,7 +34,12 @@ function abrir(preparar?: (partida: Partida) => void) {
     mando.dispatchEvent(new Event('input', { bubbles: true }));
     mando.dispatchEvent(new Event('change', { bubbles: true }));
   };
-  return { partida, elemento, decidir, mover };
+  const pulsar = (texto: string): void => {
+    const boton = [...elemento.querySelectorAll('button')].find((b) => b.textContent === texto);
+    if (!boton) throw new Error(`No hay ningún botón «${texto}»`);
+    boton.click();
+  };
+  return { partida, elemento, decidir, mover, atender, pulsar };
 }
 
 beforeEach(() => {
@@ -97,6 +103,61 @@ describe('Economía › Bancos', () => {
     expect(elemento.querySelector('.boton--principal')).not.toBeNull();
     mover('capital', original.paises.ESP!.banca!.regulacion.capital);
     expect(elemento.querySelector('.boton--principal')).toBeNull();
+  });
+
+  it('un banco en crisis lleva a su ventana; el que es del Estado, lo dice', () => {
+    const { elemento, atender, pulsar } = abrir((p) => {
+      p.paises.ESP!.banca!.bancos[1]!.crisis = 'h7';
+      p.paises.ESP!.banca!.bancos[2]!.publico = 1e9;
+    });
+    pulsar('Decidir');
+    expect(atender).toHaveBeenCalledWith('h7');
+    expect(elemento.querySelector('[data-banco="2"]')!.textContent).toContain('del Estado');
+  });
+
+  it('enseña el dinero en otros países y deja retirarlo, viendo antes lo que se pierde', () => {
+    const { elemento, decidir, partida } = abrir();
+    const fila = (): Element => elemento.querySelector('.bancos__exterior [data-pais="PRT"]')!;
+    expect(fila().textContent).toMatch(/Portugal.*%/);
+    const parte = partida.paises.ESP!.banca!.exposicion.PRT!;
+    fila().querySelector<HTMLButtonElement>('[data-accion="exposicion"]')!.click();
+    expect(elemento.querySelector('.bancos__preparado')!.textContent).toMatch(/pierden/);
+    expect(decidir).not.toHaveBeenCalled();
+    elemento.querySelector<HTMLButtonElement>('.bancos__preparado .boton--principal')!.click();
+    expect(decidir).toHaveBeenCalledWith({ tipo: 'exposicion', pais: 'PRT' });
+    expect(partida.paises.ESP!.banca!.exposicion.PRT!).toBeLessThan(0.6 * parte);
+    expect(fila().querySelector<HTMLButtonElement>('[data-accion="exposicion"]')!.disabled).toBe(
+      true,
+    );
+    expect(titularDe(partida.paises.ESP!.historial!.at(-1)!)).toBe(
+      'Los bancos de España se marchan de Portugal',
+    );
+  });
+
+  it('solo se presta a un país con sus bancos en crisis', () => {
+    const { elemento, decidir, partida } = abrir((p) => {
+      p.paises.PRT!.banca!.bancos[0]!.capital *= 0.2;
+    });
+    expect(elemento.querySelector('[data-pais="DEU"] [data-accion="prestar"]')).toBeNull();
+    elemento.querySelector<HTMLButtonElement>('[data-pais="PRT"] [data-accion="prestar"]')!.click();
+    const mando = elemento.querySelector<HTMLInputElement>('.bancos__preparado input')!;
+    mando.value = '10';
+    mando.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(elemento.querySelector('.bancos__preparado')!.textContent).toMatch(/Tesorería/);
+    elemento.querySelector<HTMLButtonElement>('.bancos__preparado .boton--principal')!.click();
+    expect(decidir.mock.calls[0]![0]).toMatchObject({ tipo: 'prestar', pais: 'PRT' });
+    expect(partida.paises.ESP!.prestamos).toHaveLength(1);
+    expect(elemento.textContent).toContain('Prestado a Portugal');
+  });
+
+  it('se pueden garantizar todos los ahorros, y dejar de hacerlo', () => {
+    const { elemento, partida, pulsar } = abrir();
+    pulsar('Garantizar todos los ahorros');
+    expect(partida.paises.ESP!.banca!.garantia).toBe('2010-01-01');
+    expect(elemento.querySelector('[data-garantia="true"]')).not.toBeNull();
+    pulsar('Retirar la garantía');
+    expect(partida.paises.ESP!.banca!.garantia).toBeUndefined();
+    expect(elemento.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
   });
 
   it('sin datos del país, lo dice', () => {

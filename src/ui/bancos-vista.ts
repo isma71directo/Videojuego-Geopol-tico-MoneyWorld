@@ -19,6 +19,7 @@ import {
   type Regulacion,
 } from '../sim/banca';
 import type { EconomiaPais } from '../sim/economia';
+import type { AccionBanca } from '../sim/politica-bancaria';
 import type { Partida } from '../sim/partida';
 import type { MesPrevisto } from '../sim/prevision';
 import {
@@ -28,9 +29,9 @@ import {
   LIMITES_REGULACION,
   MESES_REGULACION,
   preverRegulacion,
-  type AccionRegular,
   type ClaveRegulacion,
 } from '../sim/regulacion';
+import { panelExterior, panelGarantia, type PreparadoFuera } from './bancos-exterior';
 import { graficosBancos } from './bancos-graficos';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
@@ -44,7 +45,9 @@ import './estilos/bancos.css';
 export interface OpcionesBancos {
   partida: Partida;
   /** Manda al motor lo que se decide. */
-  decidir: (accion: AccionRegular) => void;
+  decidir: (accion: AccionBanca) => void;
+  /** Abre la ventana de la crisis de un banco. */
+  atender?: (hecho: string) => void;
 }
 
 const vistas = new Set<{ elemento: HTMLElement; pintar: () => void }>();
@@ -109,7 +112,7 @@ function cabecera(banca: Banca, economia: EconomiaPais): HTMLElement {
     ),
     ficha(
       t('juego.bancos.vivienda'),
-      t('juego.bancos.enUnAnio', { n: `${conSigno(Math.round(casa * 10) / 10)} %` }),
+      `${conSigno(Math.round(casa * 10) / 10)} %`,
       t(
         `juego.bancos.${vivienda.caida ? 'cayendo' : burbuja > 2 ? 'cara' : burbuja < -2 ? 'barata' : 'enSuPrecio'}`,
         { n: Math.abs(burbuja) },
@@ -136,7 +139,12 @@ function barraCapital(capital: number, exigido: number, estado: string): HTMLEle
   );
 }
 
-function tablaBancos(pais: string, banca: Banca, economia: EconomiaPais): HTMLElement {
+function tablaBancos(
+  pais: string,
+  banca: Banca,
+  economia: EconomiaPais,
+  atender?: (hecho: string) => void,
+): HTMLElement {
   const { nivelPrecios } = economia;
   const cabeza = (['nombre', 'prestado', 'capital', 'impagos', 'beneficio'] as const).map((c) =>
     el('th', { scope: 'col' }, t(`juego.bancos.tabla.${c}`)),
@@ -148,22 +156,28 @@ function tablaBancos(pais: string, banca: Banca, economia: EconomiaPais): HTMLEl
     el(
       'tbody',
       {},
-      ...banca.bancos.map((b, i) => {
+      ...banca.bancos.map((b) => {
         const estado = estadoDe(b, banca);
         const capital = solvencia(b);
         const gana = b.beneficio * nivelPrecios;
         return el(
           'tr',
-          { 'data-banco': String(i) },
+          { 'data-banco': String(b.id) },
           el(
             'th',
             { scope: 'row' },
-            el('span', { class: 'bancos__nombre' }, nombreDelBanco(pais, i)),
+            el('span', { class: 'bancos__nombre' }, nombreDelBanco(pais, b.id)),
             el(
               'span',
               { class: 'bancos__estado', 'data-estado': estado },
-              t(`juego.bancos.estados.${estado}`),
+              [
+                t(`juego.bancos.estados.${b.crisis ? 'apuros' : estado}`),
+                b.publico === undefined ? '' : t('juego.bancos.publico'),
+              ]
+                .filter(Boolean)
+                .join(' · '),
             ),
+            b.crisis && atender ? botonDecidir(b.crisis, atender) : null,
           ),
           el('td', {}, dolares(prestado(b) * nivelPrecios)),
           el(
@@ -182,6 +196,17 @@ function tablaBancos(pais: string, banca: Banca, economia: EconomiaPais): HTMLEl
       }),
     ),
   );
+}
+
+/** «Decidir»: abre la crisis de un banco. */
+function botonDecidir(hecho: string, atender: (hecho: string) => void): HTMLElement {
+  const boton = el(
+    'button',
+    { type: 'button', class: 'boton bancos__decidir' },
+    t('juego.bancos.decidir'),
+  );
+  boton.addEventListener('click', () => atender(hecho));
+  return boton;
 }
 
 type Fila = [string, (m: MesPrevisto) => number, 'dinero' | 'puntos', boolean | null];
@@ -256,7 +281,7 @@ function panelRegulacion(
   banca: Banca,
   borrador: Partial<Regulacion>,
   alMover: (moviendo: boolean) => void,
-  decidir: (accion: AccionRegular) => void,
+  decidir: (accion: AccionBanca) => void,
 ): HTMLElement {
   const pais = partida.jugador.paisId;
   const sin = preverRegulacion(partida, pais, null);
@@ -355,9 +380,10 @@ function panelRegulacion(
 }
 
 /** La pestaña entera. */
-export function vistaBancos({ partida, decidir }: OpcionesBancos): HTMLElement {
+export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTMLElement {
   const elemento = el('section', { class: 'banco bancos', 'aria-label': t('juego.bancos.titulo') });
   const borrador: Partial<Regulacion> = {};
+  let preparado: PreparadoFuera | null = null;
   let dibujados: number | null = null;
   let moviendo = false;
   let pendiente = false;
@@ -385,9 +411,20 @@ export function vistaBancos({ partida, decidir }: OpcionesBancos): HTMLElement {
         'div',
         { class: 'banco__panel' },
         apartado(t('juego.bancos.lista')),
-        tablaBancos(pais, banca, economia),
+        tablaBancos(pais, banca, economia, atender),
       ),
       panelRegulacion(partida, banca, borrador, mover, decidir),
+      panelExterior(
+        partida,
+        banca,
+        preparado,
+        (nuevo) => {
+          preparado = nuevo;
+          pintar();
+        },
+        decidir,
+      ),
+      panelGarantia(partida, banca, decidir),
       graficosBancos(banca, meses, motivo, () => pintar(true)),
       nota(t('juego.bancos.efectos')),
     );

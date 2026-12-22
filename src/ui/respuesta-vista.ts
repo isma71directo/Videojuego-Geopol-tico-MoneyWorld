@@ -32,6 +32,12 @@ import {
   seElige,
   type AyudaExterior,
 } from '../sim/respuestas';
+import {
+  balanceDelBanco,
+  crisisAjena,
+  crisisDelBanco,
+  listaDeContagio,
+} from './crisis-bancaria-vista';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
@@ -449,6 +455,7 @@ function emergenciaAjena(hecho: Acontecimiento): Hijo[] {
 /** Cómo ha acabado: lo que se ha salvado, lo que ha costado y quién ha ayudado. */
 function balance(hecho: Acontecimiento): Hijo[] {
   const emergencia = hecho.emergencia!;
+  if (hecho.tipo === 'crisisBancaria') return balanceDelBanco(hecho);
   if (hecho.tipo === 'crisisMoneda') {
     const { opcion, hundida } = emergencia;
     return [
@@ -533,14 +540,21 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
     ...(accion === 'responder'
       ? hecho.tipo === 'crisisMoneda'
         ? crisisPropia(hecho)
-        : protesta
-          ? eleccionPropia(hecho, estado)
-          : emergenciaPropia(hecho, estado)
+        : hecho.tipo === 'crisisBancaria'
+          ? crisisDelBanco(fuente!.partida, hecho, (opcion) =>
+              fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
+            )
+          : protesta
+            ? eleccionPropia(hecho, estado)
+            : emergenciaPropia(hecho, estado)
       : accion === 'ayudar'
         ? emergenciaAjena(hecho)
         : hecho.emergencia?.cerrada
           ? balance(hecho)
-          : []),
+          : hecho.tipo === 'crisisBancaria' && estaAbierta(hecho)
+            ? crisisAjena(hecho)
+            : []),
+    listaDeContagio(hecho),
     verEnElMapa(hecho),
   );
 }

@@ -6,6 +6,7 @@
  * migraciones (src/sim/guardado.ts) cada vez que cambia el formato.
  */
 import { ponerBancos, type Bancos } from './banco-central';
+import type { PrestamoAPais } from './politica-bancaria';
 import { ponerBanca, type Banca } from './banca';
 import { ponerMonedas, type Monedas } from './moneda';
 import type { PoliticaMonetariaPropia } from './politica-monetaria';
@@ -137,6 +138,8 @@ export interface EstadoPais extends ValoresIniciales {
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
   ayudadoPor?: Record<string, number>;
+  /** Lo que ha prestado a otros países para sus bancos (tarea f28-t2). */
+  prestamos?: PrestamoAPais[];
   /** Las leyes de la IA que aún no se sabe cómo han salido (Fase 23). */
   leyes?: LeyEnMarcha[];
   /** Cómo hizo la IA su último presupuesto. */
