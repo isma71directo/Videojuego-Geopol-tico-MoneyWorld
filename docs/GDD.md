@@ -285,6 +285,15 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Cada mes que pasa, los gráficos avanzan:** se dibuja solo el último tramo y el punto final lo recorre.
 - **Medidor de los tipos (Economía › Banco central):** un arco con una aguja que va del tipo anterior al nuevo, un triángulo en el tipo recomendado para la situación del país y, al probar otro, la sombra del que está en vigor. Cuando el banco cambia los tipos llega una tarjeta con su sonido, distinto si suben o si bajan.
 
+**Decisiones del jugador (22/12/2026, plan de la Fase 27: moneda y divisas):**
+- **Régimen, valor y reservas.** Cada país con moneda propia la tiene **flotante** (la mueve el mercado) o **fija** (al dólar o al euro). El Gobierno puede cambiar de régimen, devaluar o revaluar una moneda fija, y comprar o vender reservas para mover la suya.
+- **Lo que mueve una moneda:** los precios frente a los de los demás países, los tipos de interés, la prima de riesgo y el comercio exterior. De ahí sale el *cambio de mercado*. Si un país la mantiene más cara de lo que dice el mercado, gasta reservas cada mes; si la mantiene más barata, las acumula.
+- **Nada es gratis.** Una moneda más barata ayuda a exportar al cabo de unos meses, pero sube enseguida los precios de lo importado, encarece la deuda en divisas y resta popularidad. Una más cara hace lo contrario. Las reservas se ven en dinero y en meses de importaciones.
+- **Controles de capital:** limitar la salida de dinero frena la pérdida de reservas, pero ahuyenta la inversión y daña la confianza. El caso extremo es el corralito, que limita también lo que se puede sacar del banco.
+- **Crisis de divisas con decisiones.** Cuando las reservas se agotan y los inversores atacan la moneda, se abre un suceso con plazo: subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o aguantar. Cada salida tiene su coste, y si no se decide a tiempo, decide el mercado. La IA usa las mismas reglas y también se equivoca.
+- **Salir del euro (y de las demás uniones monetarias)**, por dos vías: *pactada*, con votación en el Parlamento, un año de plazo y fuga de capitales mientras tanto; o *inmediata*, de un día para otro, con más pánico, los bancos cerrados y peor relación con los socios. En ambas la moneda nueva pierde valor y la deuda en euros se encarece, pero el país recupera los tipos y la devaluación.
+- **Todo el dinero del juego sigue en dólares**, para comparar los países de un vistazo; el tipo de cambio y el símbolo de cada moneda se ven en Economía › Moneda y en la ficha del país. Las cuentas de cada país se llevan al cambio de enero de 2010, para que el presupuesto no baile cada mes con la moneda.
+
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
 ### 6.2 Presupuesto y deuda
@@ -1609,14 +1618,22 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Hecho cuando:** la política monetaria funciona y se ve en los gráficos.
 
 #### Fase 27 — v0.28.0 · Moneda y divisas
-**Objetivo:** tipos de cambio y regímenes de moneda.
+**Objetivo:** tipos de cambio y regímenes de moneda, con decisiones y consecuencias.
 **Tareas**
-1. Regímenes de moneda (flotante, fijo y unión monetaria); devaluar y revaluar.
-2. Reservas de divisas y controles de capital.
-3. **Audiovisual:** símbolos de las monedas y gráfico del tipo de cambio.
+1. Motor de las monedas: régimen de 2010 de cada país, cambio de mercado y reservas, con efecto en el comercio, los precios y la deuda en divisas.
+2. Lo que decide el jugador, en Economía › Moneda: régimen, devaluar o revaluar, comprar y vender reservas y controles de capital. La IA decide con las mismas reglas.
+3. Crisis de divisas: un suceso con plazo cuando se agotan las reservas (subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o aguantar).
+4. Salir del euro o de otra unión monetaria, de forma pactada o inmediata.
+5. **Audiovisual:** símbolos de las monedas, gráfico del tipo de cambio y sonidos.
 
-**Tests:** devaluar abarata las exportaciones y encarece las importaciones.
-**Prueba en el PC:** devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses.
+(Concretada con el jugador el 22/12/2026: sección 6.1.)
+
+**Tests:**
+- Devaluar abarata las exportaciones y encarece las importaciones, los precios y la deuda en divisas.
+- Mantener una moneda más cara de lo que dice el mercado agota las reservas y acaba en crisis.
+- Salir del euro empeora la economía al principio.
+
+**Prueba en el PC:** devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses; con España, salir del euro y seguir los precios, la prima de riesgo y el paro.
 **Hecho cuando:** cada país tiene su régimen de moneda y se puede cambiar.
 
 #### Fase 28 — v0.29.0 · Bancos, bolsa y crisis
@@ -2778,6 +2795,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Tres velocidades con una, dos y tres flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64: más rápido y más fácil de elegir | Mensaje del jugador: acelerar el tiempo y quitar ×8, o tres velocidades con flechas | 5, 7, 13 |
 | 22/12/2026 | Lenguaje más correcto y con trato impersonal en todo el juego: guía de redacción (7.2), unos 600 textos reescritos y un test que la vigila | Mensaje del jugador tras fusionar la v0.26.0: más correcto y menos coloquial, sin llegar a ser técnico | 7.2, 13 |
 | 22/12/2026 | Fase 26 concretada con el jugador: en la zona euro se influye en el BCE (petición y apoyos, con votos según la economía); con un banco independiente se presiona, se nombra al gobernador o se reforma su ley en el Parlamento; si lo controla el Gobierno, tipos, objetivo de inflación y crear dinero. Reunión mensual con fecha; salir del euro, en la Fase 27 | Plan de la Fase 26 aprobado por el jugador | 6.1, 9, 13 |
+| 22/12/2026 | Fase 27 concretada con el jugador: régimen de moneda, valor y reservas en manos del Gobierno; controles de capital; crisis de divisas como suceso con plazo y decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares, con el tipo de cambio aparte. La fase pasa a 5 tareas | Plan de la Fase 27 aprobado por el jugador | 6.1, 9, 13 |
 
 ---
 
@@ -2835,6 +2853,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Impuestos en el Parlamento | Votación sencilla ya / solo verlos / votar o por decreto | **Decidido por el jugador (22/12/2026):** votación sencilla ya; los partidos y la negociación, en sus fases |
 | Cómo se dirige el juego al jugador | Impersonal / de tú / de usted | **Decidido por el jugador (22/12/2026):** impersonal, con un lenguaje correcto y claro (sección 7.2) |
 | Banco central | Zona euro: influir en el BCE / solo decide el BCE / influir y salir del euro ya; independiente: presionar, nombrar y reformar / solo la ley / decide siempre el jugador; del Gobierno: tipos, objetivo y crear dinero / tipos y objetivo / solo tipos | **Decidido por el jugador (22/12/2026):** influir en el BCE; presionar, nombrar y reformar; tipos, objetivo de inflación y crear dinero |
+| Moneda y divisas | Moneda propia: régimen, valor y reservas / régimen y devaluar / solo devaluar; euro: salida pactada o inmediata / solo pactada / dejarla para la Unión Europea; sin reservas: crisis con decisiones / devaluación automática; cantidades: dólares y cambio aparte / elegir en Ajustes / moneda de cada país | **Decidido por el jugador (22/12/2026):** régimen, valor y reservas; salida pactada o inmediata; crisis con decisiones; dólares y cambio aparte |
 
 ---
 

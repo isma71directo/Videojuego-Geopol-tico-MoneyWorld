@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.27.0",
-  "actualizado": "2026-12-22T08:10:26Z",
+  "actualizado": "2026-12-22T08:31:36Z",
   "faseActiva": "fase-27",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 26 cerrada (v0.27.0): bancos centrales de todos los países con sus decisiones para el jugador, pantalla de Economía con el historial mensual, capas del mapa al día, medidor de los tipos y sonidos.",
-    "siguientePaso": "Fase 27 (moneda y divisas): concretar el plan con el jugador, incluida la salida del euro, y empezar por f27-t1.",
-    "pendienteDelJugador": ["Fusionar y probar la v0.27.0"]
+    "resumen": "v0.27.0 fusionada. Fase 27 (moneda y divisas) concretada con el jugador: régimen, valor y reservas; controles de capital; crisis de divisas con decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares.",
+    "siguientePaso": "Tarea f27-t1: motor de las monedas en src/sim (regímenes de 2010, cambio de mercado, reservas y sus efectos).",
+    "pendienteDelJugador": ["Probar la v0.27.0"]
   },
   "etapas": [
     {
@@ -1542,29 +1542,43 @@
       "etapa": "B",
       "version": "0.28.0",
       "nombre": "Moneda y divisas",
-      "objetivo": "Tipos de cambio y regímenes de moneda",
+      "objetivo": "Tipos de cambio y regímenes de moneda, con decisiones y consecuencias",
       "dependeDe": ["fase-26"],
       "hechoCuando": "Cada país tiene su régimen de moneda y se puede cambiar",
-      "pruebaJugador": "Devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses",
-      "estado": "pendiente",
+      "pruebaJugador": "Devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses; con España, salir del euro y seguir los precios, la prima de riesgo y el paro",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f27-t1",
-          "titulo": "Regímenes de moneda (flotante, fijo y unión monetaria); devaluar y revaluar",
-          "estado": "pendiente",
-          "fecha": null,
+          "titulo": "Motor de las monedas: régimen de 2010 de cada país, cambio de mercado y reservas, con efecto en el comercio, los precios y la deuda en divisas",
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f27-t2",
-          "titulo": "Reservas de divisas y controles de capital",
+          "titulo": "Decisiones del jugador en Economía › Moneda: régimen, devaluar o revaluar, comprar y vender reservas y controles de capital; la IA, con las mismas reglas",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f27-t3",
-          "titulo": "Audiovisual: símbolos de las monedas y gráfico del tipo de cambio",
+          "titulo": "Crisis de divisas: suceso con plazo cuando se agotan las reservas (subir los tipos, devaluar, limitar la salida de dinero, pedir ayuda al FMI o aguantar)",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f27-t4",
+          "titulo": "Salir del euro o de otra unión monetaria, de forma pactada o inmediata",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f27-t5",
+          "titulo": "Audiovisual: símbolos de las monedas, gráfico del tipo de cambio y sonidos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
