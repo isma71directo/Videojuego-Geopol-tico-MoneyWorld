@@ -2,7 +2,7 @@
  * Cómo se cuenta lo que pasa en el mundo (Fase 23): el titular con su ciudad, lo que ha pasado y
  * sus cifras. Lo usan los avisos, las noticias y el historial de cada país.
  */
-import { dineroConSigno, dolares, enteros } from '../compartido/formato';
+import { dineroConSigno, dolares, enteros, textoTipo } from '../compartido/formato';
 import { t } from '../i18n';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import type { Efecto } from '../av/sonido';
@@ -11,6 +11,7 @@ import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
 import { el } from './dom';
+import { elBancoInicial } from './nombres-banco';
 
 /** Lo que hace falta de una ciudad para poner un suceso en ella. */
 export interface Lugar {
@@ -66,6 +67,7 @@ export function titularDe(hecho: Acontecimiento): string {
     });
   }
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
+    ...datosDelBanco(hecho),
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
     destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
@@ -74,6 +76,16 @@ export function titularDe(hecho: Acontecimiento): string {
       : '',
   });
 }
+
+/** Lo que hace falta para contar lo que decide un banco central (Fase 26). */
+const datosDelBanco = ({ banco }: Acontecimiento): Record<string, string> =>
+  banco
+    ? {
+        Banco: elBancoInicial(banco.id),
+        tipo: banco.tipo === undefined ? '' : textoTipo(banco.tipo),
+        perfil: banco.perfil ? t(`juego.banco.perfiles.${banco.perfil}.nombre`).toLowerCase() : '',
+      }
+    : {};
 
 /** El nombre de un país, como lo da la pantalla. */
 export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
@@ -110,6 +122,11 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   }
   if (v?.aprobada && Math.abs(v.dinero) >= 1e6) {
     poner('recauda', dineroConSigno(v.dinero), v.dinero > 0 ? 'bien' : 'mal');
+  }
+  if (hecho.dinero) poner('dineroCreado', dolares(hecho.dinero), 'neutro');
+  if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
+    const { de, tipo } = hecho.banco;
+    poner('tipo', `${textoTipo(de)} → ${textoTipo(tipo)}`, 'neutro');
   }
   if (Math.abs(hecho.popularidad) >= 0.05) {
     poner(
@@ -166,6 +183,16 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   impuestosRechazados: 'parlamento',
   impuestosDecreto: 'impuestos',
   impuestoNuevo: 'impuestos',
+  tiposSuben: 'tipoSube',
+  tiposBajan: 'tipoBaja',
+  peticionLograda: 'banco',
+  peticionRechazada: 'banco',
+  dineroNuevo: 'billete',
+  gobernadorNuevo: 'banco',
+  gobernadorSustituido: 'banco',
+  bancoIntervenido: 'banco',
+  bancoIndependiente: 'banco',
+  leyBancoRechazada: 'parlamento',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -193,7 +220,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
   const clase = claseDe(hecho.tipo);
   const conGravedad = clase !== 'oportunidad' && clase !== 'decision';
   return [
-    t(`juego.hechos.tipos.${hecho.tipo}.texto`),
+    t(`juego.hechos.tipos.${hecho.tipo}.texto`, datosDelBanco(hecho)),
     ...(conGravedad
       ? [
           t('juego.hechos.gravedad', {

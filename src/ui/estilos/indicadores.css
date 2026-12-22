@@ -1,0 +1,225 @@
+/* Economía › Indicadores (tarea f26-t3). */
+.indicadores,
+.indicadores__cuerpo {
+  display: grid;
+  gap: 12px;
+}
+
+.indicadores {
+  container: indicadores / inline-size;
+}
+
+.indicadores__mandos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 13px;
+}
+
+.indicadores__pais {
+  width: 190px;
+  padding: 5px 8px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--panel-alto, #1b2638);
+  color: var(--texto);
+  font: inherit;
+}
+
+.indicadores__periodos {
+  display: flex;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  overflow: hidden;
+}
+
+.indicadores__periodos button {
+  padding: 5px 10px;
+  border: 0;
+  background: none;
+  color: var(--texto-suave);
+  font: inherit;
+  cursor: pointer;
+}
+
+.indicadores__periodos button + button {
+  border-left: 1px solid var(--borde);
+}
+
+.indicadores__periodos button:hover {
+  color: var(--texto);
+}
+
+.indicadores__periodos button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--acento) 22%, transparent);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.indicadores__rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.indicador {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: rgb(255 255 255 / 2%);
+}
+
+.indicador[data-ampliado='true'] {
+  grid-column: 1 / -1;
+}
+
+.indicador__nombre {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.indicador__nombre .icono {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--acento);
+}
+
+.indicador__nombre .icono:last-child {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  color: var(--texto-suave);
+}
+
+.indicador__nombre:hover .icono:last-child {
+  color: var(--texto);
+}
+
+.indicador__unidad {
+  margin: 0;
+  overflow: hidden;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.indicador__cifra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px 7px;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador__cifra strong {
+  color: var(--texto);
+  font-size: 16px;
+}
+
+.indicador__cifra:nth-of-type(n + 3) strong,
+.indicador__cifra:has(+ .indicador__cifra) strong {
+  font-size: 14px;
+}
+
+.indicador__cifra [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.indicador__cifra [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.indicador__color {
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* En pequeño, la unidad ya está arriba y los colores, junto a cada cifra. */
+.indicador[data-ampliado='false'] :is(.grafico__cabecera, .grafico__leyenda) {
+  display: none;
+}
+
+.indicador[data-ampliado='true'] .indicador__unidad {
+  display: none;
+}
+
+.indicador .grafico {
+  margin: 0;
+}
+
+.indicadores__nota {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+
+.indicadores .panel-pais__apartado {
+  margin: 4px 0 0;
+}
+
+.indicadores__detalle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicadores__detalle :is(th, td) {
+  padding: 5px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 6%);
+  text-align: right;
+}
+
+.indicadores__detalle thead th {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.indicadores__detalle tbody th {
+  color: var(--texto-suave);
+  font-weight: 400;
+  text-align: left;
+  cursor: help;
+}
+
+.panel-pais__comparar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  margin-bottom: 10px;
+}
+
+.panel-pais__comparar .icono {
+  width: 16px;
+  height: 16px;
+}
+
+/* Con sitio de sobra, tres por fila. */
+@container indicadores (min-width: 760px) {
+  .indicadores__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

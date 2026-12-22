@@ -21,6 +21,7 @@ import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
+import type { HechoBanco } from './politica-monetaria';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
 import { horaAbsoluta, momentoDe } from './reloj';
@@ -94,6 +95,10 @@ export interface Acontecimiento {
   emergencia?: Emergencia;
   /** En una votación del Parlamento: qué se votó y con qué votos (src/sim/parlamento.ts). */
   votacion?: Votacion;
+  /** En lo que decide un banco central: cuál y qué (src/sim/politica-monetaria.ts). */
+  banco?: HechoBanco;
+  /** El dinero que ha creado (dólares). */
+  dinero?: number;
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };
 }
@@ -361,8 +366,12 @@ export function avanzarEnCurso(estado: EstadoPais): void {
 export const esImportante = (hecho: Pick<Acontecimiento, 'intensidad' | 'tipo'>): boolean =>
   hecho.intensidad >= 3 && claseDe(hecho.tipo) !== 'oportunidad';
 
-/** Avisa al jugador de algo que ha pasado en su país, una hora después. */
-function avisar(partida: Partida, hecho: Acontecimiento): void {
+/** Avisa al jugador de algo que ha pasado en su país, una hora después (los importantes, parando). */
+export function avisar(
+  partida: Partida,
+  hecho: Acontecimiento,
+  importante = esImportante(hecho),
+): void {
   const { fecha, hora } = momentoDe(horaAbsoluta(partida) + 1);
   partida.agenda = programar(partida.agenda, {
     id: hecho.id,
@@ -370,7 +379,7 @@ function avisar(partida: Partida, hecho: Acontecimiento): void {
     texto: '',
     fecha,
     hora,
-    importante: esImportante(hecho),
+    importante,
     origen: 'evento',
     hecho,
   });

@@ -10,8 +10,9 @@
  * la Fase 26) más la inflación esperada y la prima; y el rating, según la prima. Motor puro.
  */
 import type { AyudaDeuda, NegociacionDeuda } from './acreedores';
+import monetario from './config/banco-central.json';
 import config from './config/deuda.json';
-import { durezaDe, pibNominal, type EconomiaPais } from './economia';
+import { durezaDe, pibNominal, type EconomiaPais, type PoliticaMonetaria } from './economia';
 import { anotarDecision } from './decisiones-ia';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
@@ -90,8 +91,19 @@ export function parteInflacion(inflacionEsperada: number): number {
 }
 
 /** Tipo de interés de mercado (en %) con una prima y una inflación esperada. */
-export function tipoDeMercado(prima: number, inflacionEsperada: number): number {
-  return config.tipoBase + parteInflacion(inflacionEsperada) + prima;
+export function tipoDeMercado(
+  prima: number,
+  inflacionEsperada: number,
+  monetaria?: Pick<PoliticaMonetaria, 'tipo' | 'tipo2010'>,
+): number {
+  return config.tipoBase + parteInflacion(inflacionEsperada) + parteTipos(monetaria) + prima;
+}
+
+/** Lo que suma (o resta) al tipo lo que ha cambiado el tipo oficial desde 2010 (tarea f26-t1). */
+export function parteTipos(monetaria?: Pick<PoliticaMonetaria, 'tipo' | 'tipo2010'>): number {
+  if (!monetaria) return 0;
+  const parte = monetario.traslado * (monetaria.tipo - monetaria.tipo2010);
+  return Math.min(monetario.limiteTraslado, Math.max(-monetario.limiteTraslado, parte));
 }
 
 /** La prima que corresponde a un tipo de mercado observado (para empezar con el tipo real). */
@@ -261,7 +273,11 @@ export function mercadoInicial(
       ? primaDeTipo(real, economia.inflacionEsperada) - formula
       : 0;
   mercado.prima = Math.max(0, formula + mercado.ajuste);
-  mercado.tipoMercado = tipoDeMercado(mercado.prima, economia.inflacionEsperada);
+  mercado.tipoMercado = tipoDeMercado(
+    mercado.prima,
+    economia.inflacionEsperada,
+    economia.monetaria,
+  );
   mercado.rating = ratingDe(mercado.prima);
   mercado.serie.push(redondearPrima(mercado.prima));
   // Lo que pesa en el crédito: la de 2010 es la referencia.
@@ -331,7 +347,11 @@ export function avanzarMercado(
     (Math.exp(riesgoPais(f) + extra) + mercado.ajuste + mercado.recargo) * (1 - respaldo),
   );
   mercado.prima = Math.max(0, mercado.prima + (objetivo - mercado.prima) * m.reaccionMensual);
-  mercado.tipoMercado = tipoDeMercado(mercado.prima, economia.inflacionEsperada);
+  mercado.tipoMercado = tipoDeMercado(
+    mercado.prima,
+    economia.inflacionEsperada,
+    economia.monetaria,
+  );
   // Lo que pide el mercado este mes por cada plazo de la deuda (tarea f20-t1): el Tesoro emite a
   // esos tipos el mes que viene. (Con un rescate del FMI, al tipo del FMI; en un impago no se
   // pagan intereses.)

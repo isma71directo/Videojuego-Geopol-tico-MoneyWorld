@@ -1,10 +1,11 @@
 /**
  * Previsión del presupuesto (tarea f19-t3): qué pasaría en los próximos meses con un presupuesto
  * (o sin cambiar nada), si no cambia nada más. Usa las mismas reglas que la partida (economía,
- * presupuesto, mercado de la deuda y Hacienda, por ese orden) sobre una copia del país, sin el
+ * presupuesto, mercado de la deuda y Hacienda, por ese orden, con su banco central) sobre una copia del país, sin el
  * contagio de los demás. Motor puro.
  */
 import { conDatos, riesgoDeProtestas } from './acontecimientos';
+import { preverMes, type BancoCentral } from './banco-central';
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
 import { avanzarMes, durezaDe, pibNominal, type EconomiaPais } from './economia';
 import {
@@ -53,6 +54,11 @@ export interface MesPrevisto extends FotoImpuestos {
   deuda: number;
   /** La economía sin contar la subida de los precios (dólares al año). */
   pib: number;
+  /** Inflación y paro (tanto por uno); tipo oficial y tipo que pide el mercado (%). */
+  inflacion: number;
+  paro: number;
+  tipo: number | null;
+  tipoMercado: number | null;
   empresas: number;
   /** De qué impuestos sale lo que se recauda (dinero al año). */
   grupos: Record<string, number>;
@@ -94,6 +100,8 @@ export interface OpcionesPrevision {
   dureza?: number;
   /** La popularidad de hoy (para el riesgo de protestas). */
   popularidad?: number;
+  /** Su banco central (Fase 26); sin él, los tipos de interés no se mueven. */
+  banco?: BancoCentral;
 }
 
 /**
@@ -109,6 +117,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   const presupuesto = structuredClone(pais.presupuesto);
   const mercado = pais.mercado ? structuredClone(pais.mercado) : null;
   const estado = { tesoreria: pais.tesoreria };
+  const banco = opciones.banco ? structuredClone(opciones.banco) : null;
   let cerrado = mercado?.cerrado ?? false;
   const dias = diasUnoSiguientes(opciones.fecha, opciones.meses ?? MESES_PREVISION);
   const foto = (fecha: string): MesPrevisto => {
@@ -119,6 +128,10 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
       saldo: saldo(presupuesto),
       deuda: presupuesto.deuda,
       pib: economia.pib,
+      inflacion: economia.inflacion,
+      paro: economia.paro,
+      tipo: economia.monetaria?.tipo ?? null,
+      tipoMercado: mercado?.tipoMercado ?? null,
       empresas: presupuesto.efectos?.empresas ?? 1,
       grupos: recaudacionPorGrupo(presupuesto, economia),
       protestas: conDatos(estado) ? riesgoDeProtestas(id, estado) : null,
@@ -126,6 +139,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
   };
   const meses = [foto(opciones.fecha)];
   dias.forEach((dia, k) => {
+    if (banco) preverMes(id, banco, economia, dia);
     avanzarMes(economia);
     avanzarPresupuesto(presupuesto, economia, estado);
     if (mercado) {

@@ -629,7 +629,8 @@
   font-weight: 600;
 }
 
-.grafico__linea {
+.grafico__linea,
+.grafico__tramo {
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
@@ -813,7 +814,19 @@
 .grafico__punto--latido {
   transform-box: fill-box;
   transform-origin: center;
-  animation: grafico-latido 650ms ease-out;
+  animation: grafico-latido 900ms ease-out;
+}
+
+/* El último tramo, al llegar un mes nuevo (tarea f26-t4). */
+.grafico__tramo {
+  stroke-dasharray: 1;
+  animation: grafico-avanzar 500ms ease-out;
+}
+
+@keyframes grafico-avanzar {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
 @keyframes grafico-dibujar {
@@ -829,7 +842,15 @@
 }
 
 @keyframes grafico-latido {
-  40% {
+  0% {
+    transform: translate(var(--desde-x, 0), var(--desde-y, 0));
+  }
+
+  55% {
+    transform: none;
+  }
+
+  75% {
     transform: scale(1.9);
   }
 }
@@ -841,6 +862,11 @@
 
   .grafico__punto--aparecer {
     opacity: 1;
+  }
+
+  .grafico__punto--latido,
+  .grafico__tramo {
+    animation: none;
   }
 }
 

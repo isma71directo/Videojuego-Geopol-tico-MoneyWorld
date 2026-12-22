@@ -227,6 +227,13 @@ export function contenidoVotacion(
       resultadoDe(v),
     ),
     ...(v.decreto ? [] : [hemiciclo(reparto, true), leyenda(reparto, true)]),
+    v.ley
+      ? el(
+          'ul',
+          { class: 'votacion__cambios' },
+          el('li', {}, el('span', {}, t(`juego.banco.ley.nombres.${v.ley}`))),
+        )
+      : null,
     v.cambios.length > 0
       ? el(
           'ul',
@@ -252,13 +259,18 @@ export function contenidoVotacion(
     el(
       'p',
       { class: 'votacion__balance' },
-      t(v.aprobada ? 'juego.parlamento.balanceSi' : 'juego.parlamento.balanceNo', {
-        dinero: dineroConSigno(v.dinero),
-        puntos: puntos(hecho.popularidad),
-      }),
+      v.ley
+        ? t('juego.parlamento.balanceLey', { puntos: puntos(hecho.popularidad) })
+        : t(v.aprobada ? 'juego.parlamento.balanceSi' : 'juego.parlamento.balanceNo', {
+            dinero: dineroConSigno(v.dinero),
+            puntos: puntos(hecho.popularidad),
+          }),
     ),
   ];
 }
+
+const tituloDe = (v?: Votacion): string =>
+  !v?.decreto ? 'votacion' : v.ley ? 'decretoLey' : 'decreto';
 
 const ANCHO_VOTACION = 440;
 /** Cuánto dura el recuento, en milisegundos. */
@@ -349,10 +361,10 @@ export function mostrarVotacion(
   let recuento: ReturnType<typeof recontar> | null = null;
   const ventana = abrirVentana({
     id: 'votacion',
-    titulo: t(`juego.parlamento.${hecho.votacion?.decreto ? 'decreto' : 'votacion'}Titulo`, {
+    titulo: t(`juego.parlamento.${tituloDe(hecho.votacion)}Titulo`, {
       pais: nombrePais(hecho.pais),
     }),
-    icono: hecho.votacion?.decreto ? 'impuestos' : 'parlamento',
+    icono: hecho.votacion?.ley ? 'banco' : hecho.votacion?.decreto ? 'impuestos' : 'parlamento',
     ancho: ANCHO_VOTACION,
     posicion: {
       x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),
@@ -460,7 +472,11 @@ function fila(hecho: Acontecimiento, abrir: (hecho: Acontecimiento) => void): HT
     el(
       'span',
       { class: 'parlamento__que' },
-      primero ? describirCambio(primero) : titularDe(hecho),
+      primero
+        ? describirCambio(primero)
+        : v.ley
+          ? t(`juego.banco.ley.nombres.${v.ley}`)
+          : titularDe(hecho),
       demas.length > 0 ? ` ${t('juego.parlamento.yMas', { n: demas.length })}` : '',
     ),
     el('strong', {}, resultadoDe(v)),

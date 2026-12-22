@@ -53,3 +53,12 @@ export function puntosConSigno(valor: number): string {
   if (Math.abs(valor) < 0.05) return texto;
   return `${valor > 0 ? '+' : '−'}${texto}`;
 }
+
+const DOS_DECIMALES = new Intl.NumberFormat('es-ES', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+/** Un tipo de interés oficial, siempre con dos decimales: «1,25 %». */
+export function textoTipo(tipo: number): string {
+  return `${DOS_DECIMALES.format(tipo)} %`;
+}

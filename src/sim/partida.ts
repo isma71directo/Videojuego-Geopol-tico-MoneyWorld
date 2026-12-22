@@ -5,6 +5,8 @@
  * estado (sección 8 del GDD) se irá añadiendo en cada fase; se guarda desde la Fase 14, con
  * migraciones (src/sim/guardado.ts) cada vez que cambia el formato.
  */
+import { ponerBancos, type Bancos } from './banco-central';
+import type { PoliticaMonetariaPropia } from './politica-monetaria';
 import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
 import {
@@ -45,10 +47,10 @@ import {
  *  - 11: v0.23.0: la calidad de los servicios de cada ministerio (Fase 22).
  *  - 12: v0.24.0: sucesos y decisiones, sin gestión fija (Fase 23).
  *  - 13: v0.25.0: las tasas de cada ministerio (Fase 24).
- *  - 14: v0.26.0 en adelante: lo que los impuestos hacen a los precios, la desigualdad y las
- *    empresas (Fase 25).
+ *  - 14: v0.26.x: lo que los impuestos hacen a los precios, la desigualdad y las empresas (Fase 25).
+ *  - 15: v0.27.0 en adelante: los bancos centrales y los tipos de interés (Fase 26).
  */
-export const FORMATO_PARTIDA = 14;
+export const FORMATO_PARTIDA = 15;
 
 export const FECHA_INICIO = '2010-01-01';
 /** La partida empieza a medianoche (hora local de la capital del jugador, tarea f11-t1). */
@@ -88,6 +90,10 @@ export interface Partida {
   opciones: { dificultad: Dificultad; eventosHistoricos: boolean };
   /** Estado de cada país jugable (por ahora, sus valores iniciales provisionales). */
   paises: Record<string, EstadoPais>;
+  /** Los bancos centrales, por país o por unión monetaria (Fase 26); se ponen al empezar o cargar. */
+  bancos?: Bancos;
+  /** Lo que el jugador tiene decidido sobre los tipos de interés (tarea f26-t2). */
+  politicaMonetaria?: PoliticaMonetariaPropia;
   /** Efectos en curso o por empezar (tarea f13-t1): cambian los datos de los países. */
   efectos: Efecto[];
   /** Sucesos programados, por orden (tarea f13-t3). */
@@ -213,7 +219,7 @@ export function crearPartida(
     estrenarServicios(id, estado);
     estrenarEfectos(estado, paises[id]!.datos.gini);
   }
-  return {
+  const partida: Partida = {
     formato: FORMATO_PARTIDA,
     id: idDePartida(opciones.semilla),
     semilla: opciones.semilla,
@@ -226,6 +232,8 @@ export function crearPartida(
     agenda: [],
     paises: estados,
   };
+  ponerBancos(partida, gobiernos);
+  return partida;
 }
 
 /**

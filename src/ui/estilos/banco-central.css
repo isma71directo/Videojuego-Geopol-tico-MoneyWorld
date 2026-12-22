@@ -1,0 +1,412 @@
+/* Economía › Banco central (Fase 26). Bajar y subir los tipos son los dos lados de una misma escala,
+   con el gris de «no cambian» en medio. */
+.banco {
+  --voto-bajar: #3987e5;
+  --voto-mantener: #8492ad;
+  --voto-subir: #d95926;
+  container: banco / inline-size;
+  display: grid;
+  gap: 14px;
+}
+
+.banco__cabecera {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+}
+
+.banco .banco__fichas {
+  grid-template-columns: 1fr 1fr;
+}
+
+.banco__tipo {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  text-align: center;
+}
+
+.banco__nombre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.banco__nombre .icono {
+  width: 18px;
+  height: 18px;
+  color: var(--acento);
+}
+
+.banco__cifra {
+  font-size: 34px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.banco__ultimo,
+.banco__nota,
+.banco__resultado,
+.banco__decidido {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.banco__ultimo,
+.banco__nota {
+  color: var(--texto-suave);
+}
+
+.banco__resultado {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.banco__decidido {
+  padding: 6px 10px;
+  border-left: 3px solid var(--en-curso);
+  background: color-mix(in srgb, var(--en-curso) 12%, transparent);
+  font-weight: 600;
+}
+
+.banco .fichas__dato[data-tono='bien'] strong,
+.banco__tabla [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.banco .fichas__dato[data-tono='mal'] strong,
+.banco__tabla [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.banco__perfiles {
+  display: grid;
+  gap: 6px;
+}
+
+.banco__panel {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.banco__par {
+  display: grid;
+  gap: 8px 24px;
+  align-items: start;
+}
+
+.banco .panel-pais__apartado {
+  margin: 4px 0 0;
+}
+
+.banco__panel > .panel-pais__apartado:first-child {
+  margin-top: 0;
+}
+
+/* Con sitio, los bloques de dos en dos. */
+@container banco (min-width: 600px) {
+  .banco__cabecera {
+    grid-template-columns: 172px 1fr;
+  }
+
+  .banco__par {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .banco__perfiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* El medidor de los tipos (tarea f26-t4). */
+.medidor-tipos {
+  display: block;
+  width: 164px;
+  overflow: visible;
+}
+
+.medidor-tipos__fondo,
+.medidor-tipos__relleno {
+  fill: none;
+  stroke: rgb(255 255 255 / 10%);
+}
+
+.medidor-tipos__relleno {
+  stroke: var(--acento);
+  stroke-dasharray: 1;
+}
+
+.medidor-tipos__escala line {
+  stroke: var(--texto-suave);
+  stroke-width: 1.2;
+}
+
+.medidor-tipos__escala text {
+  fill: var(--texto-suave);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.medidor-tipos__aguja,
+.medidor-tipos__sombra {
+  transform-origin: 90px 90px;
+}
+
+.medidor-tipos__aguja {
+  fill: var(--texto);
+}
+
+.medidor-tipos__sombra {
+  stroke: var(--texto-suave);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.5;
+}
+
+.medidor-tipos__recomendado {
+  fill: var(--en-curso);
+}
+
+.banco__recomendado {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  cursor: help;
+}
+
+.banco__recomendado::before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  border: 5px solid transparent;
+  border-top: 8px solid var(--en-curso);
+  border-bottom: 0;
+}
+
+/* Los mandos de cada Gobierno. */
+.banco__opciones {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+
+.banco__opcion {
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  justify-items: center;
+  padding: 7px 8px;
+  border-top: 3px solid var(--voto-mantener);
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.banco__opcion[data-voto='bajar'] {
+  border-top-color: var(--voto-bajar);
+}
+
+.banco__opcion[data-voto='subir'] {
+  border-top-color: var(--voto-subir);
+}
+
+.banco__opcion small {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.banco__opcion[aria-pressed='true'],
+.banco__perfil[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, transparent);
+}
+
+.banco__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+
+/* La votación de una unión. */
+.banco__votacion {
+  display: grid;
+  gap: 6px;
+}
+
+.banco__barra {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 14px;
+}
+
+.banco__barra::after {
+  content: '';
+  position: absolute;
+  inset: -4px auto -4px 50%;
+  width: 2px;
+  background: var(--texto);
+}
+
+.banco__barra span {
+  flex-basis: 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--voto-mantener);
+  transition: flex-grow 0.35s ease-out;
+}
+
+.banco [data-voto='bajar']:is(.banco__barra span) {
+  background: var(--voto-bajar);
+}
+
+.banco [data-voto='subir']:is(.banco__barra span) {
+  background: var(--voto-subir);
+}
+
+.banco__leyenda {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.banco :is(.banco__leyenda li, .banco__voto)::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--voto-mantener);
+}
+
+.banco :is(.banco__leyenda li, .banco__voto)[data-voto='bajar']::before {
+  background: var(--voto-bajar);
+}
+
+.banco :is(.banco__leyenda li, .banco__voto)[data-voto='subir']::before {
+  background: var(--voto-subir);
+}
+
+.banco__miembros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+}
+
+.banco__miembros li {
+  display: grid;
+  grid-template-columns: 20px minmax(70px, 1fr) 48px 82px 132px;
+  gap: 8px;
+  align-items: center;
+  min-height: 30px;
+  border-bottom: 1px solid var(--linea, var(--borde));
+}
+
+.banco__miembros .icono {
+  width: 18px;
+  height: 18px;
+  color: var(--acento);
+}
+
+.banco__miembro {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.banco__peso {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.banco__accion {
+  text-align: right;
+}
+
+.banco__accion .boton {
+  min-height: 24px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+
+.banco__respuesta {
+  color: var(--peligro);
+  font-weight: 600;
+}
+
+.banco__respuesta[data-apoya='true'] {
+  color: var(--hecha);
+}
+
+.banco__perfil {
+  display: grid;
+  gap: 1px;
+  align-content: start;
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.banco__perfil:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--acento) 10%, transparent);
+}
+
+.banco__perfil:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.banco__perfil span {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+/* La previsión, con el Gobierno al mando. */
+.banco__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.banco__tabla :is(th, td) {
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--linea, var(--borde));
+  text-align: right;
+}
+
+.banco__tabla th:first-child {
+  text-align: left;
+}
+
+.banco__tabla thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.banco__tabla tbody th {
+  font-weight: 400;
+}

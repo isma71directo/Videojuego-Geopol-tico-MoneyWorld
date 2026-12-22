@@ -13,7 +13,7 @@ import { describirCambio } from './cambios-presupuesto';
 import { minigrafico } from './componentes/graficos';
 import { el } from './dom';
 import { crecimientoVisible } from './economia-en-vivo';
-import { pibNominalPorMes } from './presupuesto-en-vivo';
+import { pibNominalPorMes } from '../sim/historial';
 import { nombreElemento, tituloPestana } from './secciones';
 
 export const INDICADORES = [
@@ -177,9 +177,21 @@ export function panelIndicadores(datos: DatosCuadro): HTMLElement {
 /** Cuántos cambios pendientes caben en el lateral. */
 const PENDIENTES_A_LA_VISTA = 6;
 
+/** Algo decidido que no es del presupuesto (p. ej., el tipo de interés, tarea f26-t2). */
+export interface DecisionPendiente {
+  desde: string;
+  texto: string;
+}
+
 /** Lo que está decidido y aún no vale, con su día. */
-export function panelPendientes(pendientes: readonly CambioProgramado[]): HTMLElement {
-  const orden = [...pendientes].sort((a, b) => a.desde.localeCompare(b.desde));
+export function panelPendientes(
+  pendientes: readonly CambioProgramado[],
+  otras: readonly DecisionPendiente[] = [],
+): HTMLElement {
+  const orden = [
+    ...pendientes.map(({ cambio, desde }) => ({ desde, texto: describirCambio(cambio) })),
+    ...otras,
+  ].sort((a, b) => a.desde.localeCompare(b.desde));
   const resto = orden.length - PENDIENTES_A_LA_VISTA;
   return el(
     'section',
@@ -197,12 +209,12 @@ export function panelPendientes(pendientes: readonly CambioProgramado[]): HTMLEl
           { class: 'mando__pendientes' },
           ...orden
             .slice(0, PENDIENTES_A_LA_VISTA)
-            .map(({ cambio, desde }) =>
+            .map(({ texto, desde }) =>
               el(
                 'li',
                 {},
                 el('time', { datetime: desde }, formatearFecha(desde)),
-                el('span', {}, describirCambio(cambio)),
+                el('span', {}, texto),
               ),
             ),
         ),

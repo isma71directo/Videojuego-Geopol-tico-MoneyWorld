@@ -37,6 +37,7 @@
  * de Phillips), sin un ancla que la arregle sola hasta el banco central (Fase 26). Una inflación
  * alta resta inversión y confianza de las empresas; la deflación frena el consumo.
  */
+import monetario from './config/banco-central.json';
 import config from './config/economia.json';
 import type { Sistema } from './motor';
 import type { TipoAlerta } from './alertas';
@@ -95,6 +96,22 @@ export interface DesequilibrioEconomia {
   intensidad: number;
   /** Déficit de 2010 por encima del seguro (tanto por uno del PIB; como mucho, la mitad del gasto). */
   ajustePendiente: number;
+}
+
+/** La política monetaria que le llega a un país (Fase 26): la pone cada mes su banco central. */
+export interface PoliticaMonetaria {
+  /** Tipo oficial (%) de ahora y de enero de 2010. */
+  tipo: number;
+  tipo2010: number;
+  /** Tipo real que ni frena ni empuja (%). */
+  neutral: number;
+  /** Lo que los tipos de 2010 ya hacían a la economía de ese año (puntos): cuenta lo que cambia. */
+  base: number;
+  /** Lo que frenan ahora (puntos de tipo real por encima del neutral, con retraso). */
+  efecto: number;
+  /** Objetivo de inflación (%) y credibilidad (de 0 a 1) con la que atrae a la esperada. */
+  objetivo: number;
+  credibilidad: number;
 }
 
 export interface EconomiaPais {
@@ -168,6 +185,8 @@ export interface EconomiaPais {
    */
   primaRiesgo: number;
   primaReferencia: number;
+  /** Los tipos de interés de su banco central y lo que hacen (Fase 26, src/sim/banco-central.ts). */
+  monetaria?: PoliticaMonetaria;
   /**
    * Alertas en que está ahora (tarea f16-t4; solo las del país del jugador). Sin ellas, aún no
    * se ha mirado: la primera vez se anotan sin avisar.
@@ -372,11 +391,42 @@ function avanzarInflacion(economia: EconomiaPais): void {
     [inf.minimo, inf.maximo],
   );
   const seguir = 1 - Math.pow(0.5, 1 / inf.mesesExpectativas);
+  avanzarTipos(economia);
   // (De ese empujón, solo una parte se queda en lo que se espera.)
   const vista = economia.inflacion - (1 - inf.contagioImpuestos) * esteMes * 12;
   economia.inflacionEsperada += (vista - economia.inflacionEsperada) * seguir;
   economia.nivelPrecios *= Math.pow(1 + economia.inflacion, 1 / 12);
   economia.serieInflacion.push(redondearInflacion(economia.inflacion));
+}
+
+const mon = monetario.efecto;
+
+/** Tipo de interés real: el oficial menos la inflación esperada (%). */
+export const tipoReal = (economia: Pick<EconomiaPais, 'monetaria' | 'inflacionEsperada'>): number =>
+  (economia.monetaria?.tipo ?? 0) - economia.inflacionEsperada * 100;
+
+/**
+ * Un mes de los tipos de interés (tarea f26-t1): los reales por encima de los neutrales frenan, con
+ * retraso; bajan la inflación esperada (más cuanto más alta es) y, si el banco central tiene
+ * credibilidad, la esperada vuelve hacia su objetivo.
+ */
+function avanzarTipos(economia: EconomiaPais): void {
+  const m = economia.monetaria;
+  if (!m) return;
+  // (Lo que la economía ya tenía asumido en 2010 se va olvidando: unos tipos por debajo de la
+  // inflación acaban empujando los precios.)
+  m.base *= Math.pow(0.5, 1 / monetario.mesesAjuste);
+  const freno = recortar(tipoReal(economia) - m.neutral - m.base, [-mon.limite, mon.limite]);
+  m.efecto += (freno - m.efecto) * (1 - Math.pow(0.5, 1 / mon.mesesRetraso));
+  const esperada = economia.inflacionEsperada * 100;
+  const baja =
+    (mon.precios * m.efecto * (1 + Math.max(0, esperada) / mon.preciosPorInflacion)) / 12;
+  const ancla =
+    m.credibilidad * (m.objetivo - esperada) * (1 - Math.pow(0.5, 1 / monetario.mesesAncla));
+  economia.inflacionEsperada = recortar(economia.inflacionEsperada + (ancla - baja) / 100, [
+    inf.minimo,
+    inf.maximo,
+  ]);
 }
 
 /**
@@ -596,7 +646,10 @@ function inversionConCredito(
 export function demandaConConfianza(economia: EconomiaPais): DemandaEconomia {
   const base = economia.demandaBase;
   // Con la prima de riesgo más alta que en 2010, el crédito se encarece (tarea f18-t2).
-  const inversionBase = base.inversion * inversionConCredito(economia);
+  const freno = economia.monetaria?.efecto ?? 0;
+  // … y con los tipos de interés altos se invierte y se consume menos (tarea f26-t1).
+  const inversionBase =
+    base.inversion * inversionConCredito(economia) * (1 - mon.inversion * freno);
   // Los parados (por encima del estructural) gastan menos (tarea f16-t1); con deflación se
   // espera a que bajen los precios, y con mucha inflación se invierte menos (tarea f16-t2).
   const conParo = 1 - (p.consumoPorPunto * paroCiclico(economia) * 100) / 100;
@@ -605,6 +658,7 @@ export function demandaConConfianza(economia: EconomiaPais): DemandaEconomia {
     consumo:
       base.consumo *
       conParo *
+      (1 - mon.consumo * freno) *
       consumoConDeflacion(economia.inflacion) *
       (1 + (confianza.efectoConsumo * (economia.confianzaConsumidores - 100)) / 100),
     inversion:

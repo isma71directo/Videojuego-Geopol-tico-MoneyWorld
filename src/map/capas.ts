@@ -29,6 +29,8 @@ interface CapaConfig {
   escalaLeyenda?: number;
   /** Si al acercarse colorea también las regiones (riqueza y población). */
   porRegion?: boolean;
+  /** Si solo existe en una partida (los tipos de interés: tarea f26-t3). */
+  soloPartida?: boolean;
   rampa: RampaConfig;
 }
 
@@ -42,6 +44,7 @@ export interface CapaDatos {
   cero: boolean;
   escalaLeyenda: number;
   porRegion: boolean;
+  soloPartida: boolean;
   /** Un color por clase, de la más baja a la más alta (sin la clase del cero). */
   colores: readonly string[];
 }
@@ -78,6 +81,7 @@ function crearCapa(config: CapaConfig): CapaDatos {
     cero: config.cero ?? false,
     escalaLeyenda: config.escalaLeyenda ?? 1,
     porRegion: config.porRegion ?? false,
+    soloPartida: config.soloPartida ?? false,
     colores,
   };
 }
@@ -121,9 +125,16 @@ export function superficieKm2(forma: Feature): number {
   return geoArea(forma) * RADIO_TIERRA_KM ** 2;
 }
 
-/** Valor de un país en la capa (null si no lo tiene). */
-export function valorPais(capa: CapaDatos, pais: PaisDatos): number | null {
-  return pais.datos[capa.campo] ?? null;
+/**
+ * Lo que vale un dato en la partida (tarea f26-t3); undefined si la partida no lo lleva y vale el de
+ * 2010.
+ */
+export type DatosVivos = (campo: string, pais: PaisDatos) => number | null | undefined;
+
+/** Valor de un país en la capa (null si no lo tiene): el de la partida o, si no, el de 2010. */
+export function valorPais(capa: CapaDatos, pais: PaisDatos, vivos?: DatosVivos): number | null {
+  const vivo = vivos?.(capa.campo, pais);
+  return vivo !== undefined ? vivo : (pais.datos[capa.campo] ?? null);
 }
 
 /** Datos de una región (public/data/regiones-2010-datos.json). */
@@ -169,10 +180,14 @@ export interface Coloreado {
   region?: (id: string, forma: Feature) => string | null;
 }
 
-export function colorearCapa(capa: CapaDatos, paises: Record<string, PaisDatos>): Coloreado {
+export function colorearCapa(
+  capa: CapaDatos,
+  paises: Record<string, PaisDatos>,
+  vivos?: DatosVivos,
+): Coloreado {
   const colores = new Map<string, string>();
   for (const pais of Object.values(paises)) {
-    const valor = valorPais(capa, pais);
+    const valor = valorPais(capa, pais, vivos);
     if (valor !== null) colores.set(pais.id, colorDe(capa, valor));
   }
   return { colores, sinDatos: COLOR_SIN_DATOS };

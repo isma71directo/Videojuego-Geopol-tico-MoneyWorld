@@ -3,8 +3,17 @@ import type { ConjuntoGobiernos } from '../datos/gobiernos';
 import type { ConjuntoPaises } from '../datos/paises';
 import type { ConjuntoEconomiaRegiones } from '../datos/regiones-economia';
 import { t } from '../i18n';
-import { capaPorId, colorearCapa, colorearRegiones, type CapaDatos } from '../map/capas';
+import {
+  capaPorId,
+  colorearCapa,
+  colorearRegiones,
+  type CapaDatos,
+  type DatosVivos,
+} from '../map/capas';
+import { datoVivo, esCampoVivo } from '../sim/historial';
+import { compararCon, refrescarIndicadores, vistaIndicadores } from './indicadores-vista';
 import type { MapaMundo, Objetivo, RegionSenalada } from '../map/mapa';
+import { bancoDelPais } from '../sim/banco-central';
 import { durezaDe } from '../sim/economia';
 import { FECHA_INICIO, HORA_INICIO, type Partida } from '../sim/partida';
 import { conectarGestos } from '../map/gestos';
@@ -53,7 +62,12 @@ import { ponerNombresDePaises } from './cambios-presupuesto';
 import { ofertasDeAyuda } from '../sim/acreedores';
 import { MINISTERIOS, type CambioPresupuesto } from '../sim/presupuesto';
 import { contenidoEfectosEnCurso } from './efectos-en-curso';
-import { contenidoVentanaEconomia, refrescarEconomiaEnVivo } from './economia-en-vivo';
+import {
+  pendientesDelBanco,
+  refrescarBancoCentral,
+  vistaBancoCentral,
+} from './banco-central-vista';
+import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
 import {
   editorPresupuesto,
@@ -264,6 +278,7 @@ export function abrirPantallaMapa(
       lienzo.focus({ preventScroll: true });
     },
     () => reproducir('boton'),
+    partida !== null,
   );
   // Buscador (tarea f9-t2): lupa y tecla B, en una ventana en el centro (decisión del jugador).
   /** Punto y caja (en grados) de cada región, para ir hasta ella antes de cargar sus fronteras. */
@@ -525,6 +540,8 @@ export function abrirPantallaMapa(
         // f15-t3); o la partida pedida para guardarla.
         if (mensaje.motivo === 'mes') {
           partida.paises = mensaje.partida.paises;
+          partida.bancos = mensaje.partida.bancos;
+          partida.politicaMonetaria = mensaje.partida.politicaMonetaria;
           // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
           partida.fecha = mensaje.partida.fecha;
           refrescarEconomiaEnVivo();
@@ -534,6 +551,9 @@ export function abrirPantallaMapa(
           refrescarDeudaTesoro();
           refrescarImpuestos();
           refrescarParlamento();
+          refrescarBancoCentral();
+          refrescarIndicadores();
+          if (capa && esCampoVivo(capa.campo)) pintarCapa();
           refrescarResumenes();
           refrescarLateral();
           void guardarAutomatico(mensaje.partida);
@@ -541,6 +561,16 @@ export function abrirPantallaMapa(
           esperando.get(mensaje.peticion)?.(mensaje.partida);
           esperando.delete(mensaje.peticion);
         }
+        return;
+      }
+      if (mensaje.tipo === 'banco') {
+        // Lo que acaba de decidir sobre los tipos de interés (tarea f26-t2).
+        partida.politicaMonetaria = mensaje.politica;
+        partida.bancos = { ...partida.bancos, [mensaje.id]: mensaje.banco };
+        Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        barraPartida?.actualizar(partida);
+        refrescarBancoCentral();
+        refrescarLateral();
         return;
       }
       if (mensaje.tipo === 'noticias') {
@@ -555,6 +585,7 @@ export function abrirPantallaMapa(
             ? historial.map((h) => (h === antes ? hecho : h))
             : [...historial, hecho];
           contarEmergencia(hecho, antes);
+          if (!antes) contarBanco(hecho);
         }
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
         const contar = (): void => {
@@ -564,6 +595,8 @@ export function abrirPantallaMapa(
           franja?.llegan(mensaje.hechos);
           refrescarNoticias();
           refrescarParlamento();
+          refrescarBancoCentral();
+          refrescarIndicadores();
           marcas?.refrescar();
           refrescarLateral();
         };
@@ -607,7 +640,7 @@ export function abrirPantallaMapa(
     const nivel = partida?.paises[hecho.pais]?.economia?.nivelRenta;
     if (nivel && votacion.aprobada) anotarOrdenados(hecho.fecha, nivel, votacion.cambios);
     await mostrarVotacion(hecho, nivel, { contar: true }).fin;
-    impuestosVotados(votacion);
+    if (!votacion.ley) impuestosVotados(votacion);
   }
   function abrirVotacion(hecho: Acontecimiento): void {
     // (Desde cuándo vale cada cambio, solo en el propio: la IA los aplica en enero.)
@@ -652,6 +685,32 @@ export function abrirPantallaMapa(
       },
     );
   }
+  /**
+   * El banco que fija los tipos del jugador los cambia, estrena gobernador o crea dinero: una tarjeta
+   * con su sonido, que lleva a Economía › Banco central (tarea f26-t4).
+   */
+  function contarBanco(hecho: Acontecimiento): void {
+    if (!partida || hecho.banco?.id !== bancoDelPais(partida.jugador.paisId)) return;
+    if (!['tiposSuben', 'tiposBajan', 'gobernadorNuevo'].includes(hecho.tipo)) return;
+    if (hecho.tipo !== 'gobernadorNuevo') reproducir(hecho.tipo as 'tiposSuben' | 'tiposBajan');
+    mostrarAlertaEconomica(
+      {
+        id: `banco-${hecho.id}`,
+        titulo: '',
+        texto: '',
+        fecha: hecho.fecha,
+        hora: partida.hora,
+        importante: false,
+        origen: 'economia',
+        hecho,
+      },
+      verBanco,
+    );
+  }
+  const verBanco = {
+    texto: t('juego.banco.ver'),
+    alPulsar: () => void abrirElemento('economia', 'banco'),
+  };
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
   function sonidoDe({ alerta, hecho }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
@@ -672,6 +731,7 @@ export function abrirPantallaMapa(
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
   function accionDe({ hecho }: Suceso): { texto: string; alPulsar: () => void } | undefined {
+    if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
     return {
       texto: t('juego.respuesta.responder'),
@@ -838,6 +898,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       mercado: estado?.mercado ?? null,
       popularidad: estado?.popularidad,
       camara: estado?.camara,
+      // Para las previsiones (tarea f26-t1): el banco central que fija sus tipos.
+      banco: partida.bancos?.[bancoDelPais(id)],
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
@@ -850,14 +912,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     motor?.enviar({ tipo: 'votarImpuestos', cambios });
   // Economía › Economía (tarea f15-t3): la del país del jugador, en vivo.
   if (partida) {
-    ponerContenido('economia', () =>
-      contenidoVentanaEconomia(
-        () => ({
-          economia: partida.paises[partida.jugador.paisId]?.economia ?? null,
-          fecha: partida.fecha,
-        }),
-        nombreDe(partida.jugador.paisId),
-      ),
+    ponerContenidoPestana('economia', 'indicadores', () => vistaIndicadores({ partida }));
+    // Economía › Banco central (tarea f26-t2).
+    ponerContenidoPestana('economia', 'banco', () =>
+      vistaBancoCentral({
+        partida,
+        decidir: (accion) => motor?.enviar({ tipo: 'bancoCentral', accion }),
+      }),
     );
     // Gobierno › Presupuesto (tarea f17-t4): el del país del jugador, en vivo; con la Fase 19, el
     // presupuesto nuevo se prepara y se aprueba aquí (vale desde el mes siguiente).
@@ -992,7 +1053,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       return [
         panelIndicadores(datosCuadro(partida)),
         panelEmergencias(),
-        panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : []),
+        panelPendientes(
+          propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : [],
+          pendientesDelBanco(partida),
+        ),
         panelAccesos(elementoAbierto),
       ];
     },
@@ -1117,6 +1181,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     new URLSearchParams(location.search).get('capa') ?? leerAjuste('capaMapa'),
   );
   selector.marcar(capa?.id ?? POLITICA);
+  /** Los datos de la partida que ya no son los de 2010 (tarea f26-t3). */
+  const vivos: DatosVivos = (campo, pais) =>
+    partida?.paises[pais.id]?.economia && esCampoVivo(campo)
+      ? datoVivo(partida, pais.id, campo, pais.datos.crecimientoPib ?? 0)
+      : undefined;
   const pintarCapa = (): void => {
     if (!capa || !conjunto) {
       mapa.capa = null;
@@ -1128,12 +1197,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     }
     // Las capas por región necesitan los datos de las regiones; al llegar, se vuelve a pintar.
     if (capa.porRegion) cargarDatosRegiones();
-    const coloreado = colorearCapa(capa, conjunto.paises);
+    const coloreado = colorearCapa(capa, conjunto.paises, vivos);
     if (datosRegiones) coloreado.region = colorearRegiones(capa, datosRegiones.regiones);
     mapa.capa = coloreado;
     reemplazar(
       leyenda,
-      ...contenidoLeyenda(capa, mapa.hayPaisesSinDatos(coloreado), coloreado.sinDatos),
+      ...contenidoLeyenda(
+        capa,
+        mapa.hayPaisesSinDatos(coloreado),
+        coloreado.sinDatos,
+        partida && esCampoVivo(capa.campo) ? partida.fecha : undefined,
+      ),
     );
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.
@@ -1210,8 +1284,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         ...(objetivo.tipo === 'ciudad'
           ? contenidoRecuadroCiudad(objetivo.ciudad, conjunto)
           : objetivo.tipo === 'region'
-            ? contenidoRecuadroRegion(objetivo.region, conjunto, datosDe(objetivo.region), capa)
-            : contenidoRecuadro(pais!, conjunto!, capa)),
+            ? contenidoRecuadroRegion(
+                objetivo.region,
+                conjunto,
+                datosDe(objetivo.region),
+                capa,
+                vivos,
+              )
+            : contenidoRecuadro(pais!, conjunto!, capa, vivos)),
       );
       recuadroDe = clave;
     }
@@ -1278,6 +1358,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
+                    ...(pais!.id !== partida.jugador.paisId
+                      ? {
+                          comparar: {
+                            con: conjunto!.paises[partida.jugador.paisId]!.nombre,
+                            alPulsar: () => {
+                              compararCon(pais!.id);
+                              abrirElemento('economia', 'indicadores');
+                            },
+                          },
+                        }
+                      : {}),
                   }
                 : {}),
             })),
@@ -1474,7 +1565,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenido('efectos', null);
     ponerContenidoPestana('noticias', 'noticias', null);
     document.body.classList.remove('con-franja');
-    ponerContenido('economia', null);
+    ponerContenidoPestana('economia', 'indicadores', null);
+    ponerContenidoPestana('economia', 'banco', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

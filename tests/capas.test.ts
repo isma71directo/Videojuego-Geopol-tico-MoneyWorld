@@ -88,6 +88,7 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'paro',
       'deuda',
       'inflacion',
+      'tipos',
       'petroleo',
       'gas',
       'carbon',
@@ -97,7 +98,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       for (let i = 1; i < c.tramos.length; i++) {
         expect(c.tramos[i], c.id).toBeGreaterThan(c.tramos[i - 1]!);
       }
-      expect(c.campo in conjunto.campos, c.id).toBe(true);
+      // (Los tipos de interés solo existen en una partida: tarea f26-t3.)
+      expect(c.campo in conjunto.campos, c.id).toBe(!c.soloPartida);
     }
   });
 

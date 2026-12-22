@@ -13,6 +13,7 @@
  */
 import type { Acontecimiento } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
+import { bancoDelPais, type BancoCentral } from './banco-central';
 import {
   crearEfecto,
   revisarEfectos,
@@ -25,7 +26,13 @@ import { votarImpuestos, type Camara } from './parlamento';
 import { ayudar, responder, type Respuesta } from './respuestas';
 import type { PresupuestoDecidido } from './hacienda';
 import type { CambioPresupuesto } from './presupuesto';
-import { avanzarPartida, type Partida } from './partida';
+import { avanzarPartida, type EstadoPais, type Partida } from './partida';
+import {
+  decidirBanco,
+  politicaDe,
+  type AccionBanco,
+  type PoliticaMonetariaPropia,
+} from './politica-monetaria';
 import { recordarPrevision } from './prevision';
 import {
   horaAbsoluta,
@@ -69,6 +76,8 @@ export type OrdenMotor =
   | { tipo: 'votarImpuestos'; cambios: CambioPresupuesto[] }
   /** Negociar con los acreedores (tarea f20-t3): se responde al momento. */
   | { tipo: 'negociar'; accion: AccionNegociacion }
+  /** Lo que decide sobre su banco central y los tipos de interés (tarea f26-t2). */
+  | { tipo: 'bancoCentral'; accion: AccionBanco }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -114,8 +123,17 @@ export interface NoticiasMotor {
   propio: { tesoreria: number; popularidad: number; camara?: Camara };
 }
 
+/** Cómo queda el banco central del jugador después de decidir algo sobre él (tarea f26-t2). */
+export interface BancoMotor {
+  tipo: 'banco';
+  politica: PoliticaMonetariaPropia;
+  id: string;
+  banco: BancoCentral;
+  propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia' | 'mercado'>;
+}
+
 /** Lo que el motor cuenta a la pantalla. */
-export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor;
+export type MensajeMotor = EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor | BancoMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
 export function horasHastaElMesSiguiente(partida: Pick<Partida, 'fecha' | 'hora'>): number {
@@ -188,6 +206,22 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     const { tesoreria, popularidad, camara } = partida.paises[partida.jugador.paisId]!;
     const propio = { tesoreria, popularidad, ...(camara ? { camara: { ...camara } } : {}) };
     return [{ tipo: 'noticias', hechos, propio }];
+  };
+
+  /** El banco central del jugador, para la pantalla. */
+  const banco = (): BancoMotor[] => {
+    if (!partida?.bancos) return [];
+    const id = bancoDelPais(partida.jugador.paisId);
+    const { tesoreria, popularidad, economia, mercado } = partida.paises[partida.jugador.paisId]!;
+    return structuredClone([
+      {
+        tipo: 'banco' as const,
+        politica: politicaDe(partida),
+        id,
+        banco: partida.bancos[id]!,
+        propio: { tesoreria, popularidad, economia, mercado },
+      },
+    ]);
   };
 
   /** Avanza la partida unas horas y atiende los pasos de la simulación. */
@@ -288,6 +322,10 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         }
         return [];
       }
+      if (orden.tipo === 'bancoCentral') {
+        if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
+        return [...banco(), ...noticias()];
+      }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];
         responder(partida, partida.jugador.paisId, orden.hecho, orden.respuesta, azar);
@@ -340,7 +378,17 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (hastaMes <= tramo) tramo = hastaMes;
         avanzarTramo(tramo);
         quedan -= tramo;
-        mensajes.push(...noticias());
+        const nuevas = noticias();
+        mensajes.push(...nuevas);
+        // Una votación propia que llega en su fecha para el tiempo, como los sucesos importantes.
+        const vota = nuevas.some(({ hechos }) =>
+          hechos.some((h) => h.votacion && h.pais === partida!.jugador.paisId),
+        );
+        if (vota && pausaAutomatica) {
+          velocidad = 0;
+          fraccion = 0;
+          quedan = 0;
+        }
         if (tramo === hastaMes) {
           mensajes.push({ tipo: 'partida', partida: structuredClone(partida), motivo: 'mes' });
         }

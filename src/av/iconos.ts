@@ -46,6 +46,11 @@ import buscar from './iconos/buscar.svg?raw';
 import cristales from './iconos/cristales.svg?raw';
 import gema from './iconos/gema.svg?raw';
 import lingote from './iconos/lingote.svg?raw';
+import banco from './iconos/banco.svg?raw';
+import ampliar from './iconos/ampliar.svg?raw';
+import reducir from './iconos/reducir.svg?raw';
+import tipoSube from './iconos/tipoSube.svg?raw';
+import tipoBaja from './iconos/tipoBaja.svg?raw';
 import pico from './iconos/pico.svg?raw';
 import uranio from './iconos/uranio.svg?raw';
 import capas from './iconos/capas.svg?raw';
@@ -166,6 +171,11 @@ const ICONOS = {
   ciudad,
   uranio,
   lingote,
+  banco,
+  tipoSube,
+  tipoBaja,
+  ampliar,
+  reducir,
   gema,
   pico,
   bateria,

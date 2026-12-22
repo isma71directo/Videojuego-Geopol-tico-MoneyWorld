@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
+import { faltanBancos, ponerBancos } from '../src/sim/banco-central';
 import {
   avanzarMes,
   baseParaCrecer,
@@ -305,6 +306,7 @@ describe('en la partida (tarea f15-t2)', () => {
     const antigua: Record<string, unknown> = {
       ...structuredClone(partida),
       formato: 2,
+      bancos: undefined,
       paises: Object.fromEntries(
         Object.entries(partida.paises).map(([id, { tesoreria, popularidad }]) => [
           id,
@@ -329,6 +331,9 @@ describe('en la partida (tarea f15-t2)', () => {
     completarEfectos(cargada, paises.paises);
     // (Y su Parlamento, Fase 24.)
     completarCamaras(cargada, {});
+    // (Y los bancos centrales, Fase 26.)
+    expect(faltanBancos(cargada)).toBe(true);
+    ponerBancos(cargada);
     expect(cargada).toEqual(partida);
   });
 

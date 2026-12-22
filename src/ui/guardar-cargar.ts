@@ -10,6 +10,7 @@ import { icono } from '../av/iconos';
 import { formatearFechaHora, formatearFechaLarga } from '../compartido/fechas';
 import { t } from '../i18n';
 import { semillaNueva } from '../sim/azar';
+import { faltanBancos, ponerBancos } from '../sim/banco-central';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
 import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
@@ -378,6 +379,10 @@ export async function cambiarDePartida(
   if (faltanCamaras(partida)) {
     // Guardada antes de la v0.25.0: el Parlamento de cada país, según su régimen (tarea f24-t3).
     completarCamaras(partida, await regimenesDe2010());
+  }
+  if (faltanBancos(partida)) {
+    // Guardada antes de la v0.27.0: sus bancos centrales, con los tipos de 2010 (tarea f26-t1).
+    ponerBancos(partida, await regimenesDe2010());
   }
   opciones.alCargar(partida, ranura);
   return true;

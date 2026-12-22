@@ -8,6 +8,7 @@ import { icono } from '../av/iconos';
 import { formatearFecha } from '../compartido/fechas';
 import { enteros } from '../compartido/formato';
 import { t } from '../i18n';
+import { bancoDelPais } from '../sim/banco-central';
 import { claseDe, CLASES, type Acontecimiento, type ClaseHecho } from '../sim/acontecimientos';
 import { pibNominal } from '../sim/economia';
 import type { Partida } from '../sim/partida';
@@ -48,6 +49,8 @@ function esGrande(partida: Partida, pais: string): boolean {
 export function importanciaDe(hecho: Acontecimiento, partida: Partida): number {
   const propio = partida.jugador.paisId;
   if (hecho.pais === propio || hecho.para?.pais === propio) return 9;
+  // Lo que decide el banco central que fija los tipos del jugador, también.
+  if (hecho.banco && hecho.banco.id === bancoDelPais(propio)) return 9;
   const clase = claseDe(hecho.tipo);
   const base =
     hecho.tipo === 'impago' || hecho.tipo === 'rescate'
@@ -55,9 +58,11 @@ export function importanciaDe(hecho: Acontecimiento, partida: Partida): number {
       : clase === 'decision'
         ? hecho.tipo === 'ayudaExterior'
           ? 1
-          : hecho.tipo === 'impuestosRechazados'
-            ? 3
-            : 2
+          : hecho.banco?.id === 'EUR' || hecho.banco?.id === 'USA'
+            ? 4
+            : hecho.tipo === 'impuestosRechazados' || hecho.votacion?.ley
+              ? 3
+              : 2
         : clase === 'oportunidad'
           ? hecho.intensidad - 1
           : hecho.intensidad;

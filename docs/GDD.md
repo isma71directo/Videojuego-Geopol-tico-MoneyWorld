@@ -228,7 +228,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Decisiones del jugador (17/11/2026, plan de la Fase 16: inflación y paro):**
 - **Paro con la ley de Okun e histéresis:** el paro sube cuando la economía crece por debajo de su potencial y baja cuando crece por encima, más deprisa en los mercados laborales rígidos o con mucho empleo temporal (sensibilidad estimada y marcada hasta que lleguen las leyes laborales). Si se queda alto mucho tiempo, parte se vuelve estructural y ya no baja sola. El paro estructural de cada país sale de su paro de 2010 y solo lo cambian las decisiones (leyes, educación) o la histéresis. Los parados no producen: menos ocupados, menos producción.
-- **Inflación persistente:** cada país arrastra su inflación (expectativas); sube cuando la economía va por encima de su potencial y baja cuando va por debajo, sin un ancla que la arregle sola (Venezuela sigue alta y Japón, cerca de la deflación). El ancla llega con el banco central (Fase 26). Con ella, el PIB nominal (precios corrientes).
+- **Inflación persistente:** cada país arrastra su inflación (expectativas); sube cuando la economía va por encima de su potencial y baja cuando va por debajo, sin un ancla que la arregle sola (Venezuela sigue alta y Japón, cerca de la deflación). El ancla es la credibilidad del banco central (Fase 26): sin ella, la inflación no vuelve al objetivo. Con ella, el PIB nominal (precios corrientes).
 - **Consecuencias ya:** el paro alto, y sobre todo que suba, baja la confianza de los consumidores y el consumo; una inflación alta (más del 10 %) da incertidumbre y baja la inversión y la confianza de las empresas, y la deflación frena el consumo. La popularidad no cambia todavía (llega con la opinión pública).
 - **Alertas económicas** solo para el país del jugador, con aviso visual y un sonido propio de cada tipo (recesión, paro que se dispara, inflación alta y deflación); las graves (recesión, inflación de más del 20 %) pausan la partida si la pausa automática está activada.
 
@@ -238,7 +238,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - El mercado de trabajo asume la brecha poco a poco (la mitad cada 84 meses): con salarios más bajos se vuelve a contratar aunque el PIB no se recupere.
 - Histéresis: mientras el paro esté por encima del estructural, este sube un 0,8 % de la diferencia cada mes y no baja solo. Esos parados dejan de contar como trabajo para producir.
 - Consecuencias: cada punto de paro por encima del estructural resta medio punto al consumo y un punto a la confianza de los consumidores; cada punto que sube en un año, dos puntos más de confianza.
-- Sin intervención, Grecia pasa del 12,7 % de paro al 24 % en cuatro años y baja hacia el 19 % (real: 27,5 % en 2013 y 17 % en 2019); España, del 19,9 % al 25 %; Portugal, del 10,8 % al 15 % y vuelve al 11 %. Alemania, China o México apenas cambian. Estados Unidos sube al 10,6 % (real: bajó al 5 % con la ayuda de la Reserva Federal; llegará con el banco central, Fase 20).
+- Sin intervención, Grecia pasa del 12,7 % de paro al 24 % en cuatro años y baja hacia el 19 % (real: 27,5 % en 2013 y 17 % en 2019); España, del 19,9 % al 25 %; Portugal, del 10,8 % al 15 % y vuelve al 11 %. Alemania, China o México apenas cambian. Estados Unidos sube al 10,6 % (real: bajó al 5 %; con el banco central de la Fase 26, depende de sus tipos y de lo que haga su Gobierno).
 
 **Modelo de la inflación (tarea f16-t2; parámetros en `src/sim/config/economia.json`, «inflacion»):**
 - Cada mes, la inflación (tasa anual) es la esperada menos 0,15 × el paro por encima del estructural (curva de Phillips: con paro de más, los salarios y los precios suben menos; con paro de menos, más). La esperada se acerca a la real, a la mitad cada 12 meses. Empieza en la de 2010 (Banco Mundial; un 3 % si no hay dato), entre −10 % y +100 %. No hay ancla hasta el banco central (Fase 20).
@@ -252,6 +252,38 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - Cada mes se mira la economía del país del jugador. Las alertas son cuatro: recesión (dos trimestres seguidos cayendo), paro que se dispara (2 puntos o más en un año), inflación alta (más del 10 %; desbocada si pasa del 20 %) y deflación. Cada una tiene un margen para salir de ella, así que no se repite cada mes. Lo que ya pasaba al empezar la partida, o al cargarla, no salta: se ve en la ficha.
 - Llegan como sucesos del motor una hora después del cambio de mes. Las graves (recesión e inflación desbocada) paran la partida y salen en el aviso del centro si la pausa automática está activada. Las demás salen en una tarjeta arriba a la derecha que se va sola a los 9 segundos (como mucho, tres a la vez).
 - Cada alerta tiene su sonido sintetizado: notas graves que bajan (recesión), golpes sordos (paro), notas que suben (inflación; más rápidas y tensas si se desboca) y un tono que se desinfla (deflación). También tiene su icono; los de recesión y deflación son nuevos. Hay una sección para verlas y oírlas en la galería.
+
+**Decisiones del jugador (22/12/2026, plan de la Fase 26: banco central):**
+- **Los tipos se deciden en una reunión mensual** (el día 1, con la fecha a la vista), nunca al momento, y su efecto tarda meses en notarse. Subirlos frena los precios, la inversión y el empleo, y encarece la deuda nueva; bajarlos hace lo contrario.
+- **Banco central independiente:** decide solo, según la inflación, el paro y el perfil de su gobernador. El Gobierno tiene tres vías:
+  - *presionar en público:* a veces mueve los tipos un cuarto de punto, pero siempre resta credibilidad y confianza, y cada vez funciona peor;
+  - *nombrar al gobernador* cuando acaba su mandato (estricto con los precios, equilibrado o favorable al crecimiento); sustituirlo antes de tiempo cuesta credibilidad y popularidad;
+  - *reformar su ley* para quitarle o darle la independencia: tarda meses y se vota en el Parlamento en una fecha fijada (por decreto, en los regímenes sin votación). Al perderla suben la prima de riesgo y la inflación esperada.
+- **Banco central en manos del Gobierno:** el jugador fija el tipo de interés y el objetivo de inflación, y puede **crear dinero** para pagar el déficit sin emitir deuda. El dinero nuevo llega al momento a la tesorería y después a los precios: poco, si el banco tiene credibilidad y se hace una vez; mucho, si se abusa.
+- **Credibilidad (de 0 a 100):** sube si la inflación cumple el objetivo y baja si no, al crear dinero y con las presiones. Con credibilidad, la inflación esperada vuelve sola al objetivo; sin ella, no.
+- **Zona euro:** el BCE fija un único tipo para los 16 miembros. Antes de cada reunión, el jugador puede pedir subir, mantener o bajar los tipos y buscar el apoyo de otros miembros. Cada país pesa según su economía y vota según lo que le conviene; el Comité Ejecutivo del BCE vota pensando en el conjunto. Pedir un cambio sin lograrlo cuesta popularidad y confianza. Lo mismo vale para las demás uniones monetarias (los dos francos CFA y el dólar del Caribe Oriental). Salir de la unión llega en la Fase 27.
+- **Países sin política propia:** los que usan la moneda de otro (el dólar en Ecuador, Panamá o El Salvador) o están atados a ella siguen al banco central que la emite, sin voto.
+- **La IA usa las mismas reglas:** sus gobiernos también se equivocan (tipos demasiado bajos si son impopulares, dinero nuevo cuando no pueden pagar) y sus bancos centrales cambian de gobernador.
+
+**Cómo funciona el banco central (Fase 26; parámetros en `src/sim/config/banco-central.json`):**
+- **Regla de los bancos independientes** (tipo Taylor): tipo = neutral + inflación esperada + a × (inflación − objetivo) − b × paro por encima del estructural. El gobernador estricto pesa más la inflación (0,8 y 0,25), el equilibrado las dos cosas igual (0,5 y 0,5) y el favorable al crecimiento, el paro (0,3 y 0,8). Se mueve de cuarto en cuarto de punto (medio, si va muy tarde; más, con tipos muy altos) y nunca baja de cero.
+- **Efecto:** cuenta el tipo real (el oficial menos la inflación esperada) por encima del neutral, con un retraso de unos 9 meses. Cada punto resta un 2 % de la inversión y un 0,3 % del consumo, y baja la inflación esperada 0,2 puntos al año (más, si es alta). Un tipo por debajo de la inflación empuja los precios.
+- **Credibilidad:** la inflación esperada recorre hacia el objetivo la mitad de la distancia cada 30 meses, multiplicada por la credibilidad. Con el banco en manos del Gobierno no pasa de 70 sobre 100.
+- **Crear dinero:** hasta un 3 % del PIB al mes. Cada punto sube los precios entre 0,4 puntos (con toda la credibilidad) y 1,6 (sin ninguna), y más si se repite en el mismo año; la mitad pasa enseguida a la inflación esperada. Hasta que lleguen las divisas (Fase 27), la inflación se queda como mucho en el 100 %.
+- **La IA:** cada enero, un Gobierno que controla su banco puede dejar los tipos por debajo de lo que toca, más a menudo si gestiona mal o es impopular; y crea dinero si no puede pagar.
+- **Lo que cuesta cada decisión (Economía › Banco central, siempre a la vista antes de decidir):**
+  - *Unión monetaria:* cada miembro vota según el tipo que le conviene (con más paro que la media, uno más bajo). La probabilidad de que otro apoye una petición parte del 40 %, sube 35 puntos por cada punto que le convenga ese cambio y baja 6 por cada favor reciente. No lograr el cambio pedido resta 1 punto de popularidad; lograrlo lo suma.
+  - *Banco independiente:* presionar resta 2 de credibilidad y, si fracasa, 0,8 de popularidad; funciona peor cuanto más prestigio tiene el banco y cuanto más se repite. Sustituir al gobernador resta 10 de credibilidad y 2 de popularidad. La ley se vota a los 3 meses (el decreto vale al mes siguiente); quitar la independencia suma 1,2 puntos de prima y 0,7 de inflación esperada.
+  - *Banco del Gobierno:* cada punto que suben los tipos resta 1,6 de popularidad; bajarlos suma 0,6. Cambiar el objetivo resta credibilidad y solo se puede hacer una vez al año.
+- **Comprobado (tres mundos, de 2010 a 2020):** la inflación mediana pasa del 3 al 4,5 % y nueve de cada diez países no llegan al 10 %; India baja del 12 al 9 % en diez años, Pakistán sube del 13 al 15 o al 22 % y Venezuela acaba entre el 28 y el 39 %, según lo que decidan sus gobiernos.
+
+**La pantalla de Economía (Fase 26, Economía › Indicadores):**
+- Seis gráficos con un valor por mes desde enero de 2010: PIB, paro, inflación, tipos de interés, deuda y saldo. Cada uno lleva su cifra de ahora y lo que ha cambiado en 12 meses, se ve a 1 año, a 5 años o desde 2010 y se amplía con un clic.
+- **Comparación con otro país**, desde la propia pantalla o desde la ficha de ese país («Comparar con…»). Para que no cuente el tamaño, el PIB se compara con enero de 2010 = 100, y la deuda y el saldo, en % de los ingresos del Estado (nunca en % del PIB).
+- Debajo, el resto de los datos (crecimiento potencial, confianza, consumo, inversión y ahorro) y la producción por sectores, también lado a lado.
+- **Capas del mapa al día:** crecimiento, paro, inflación, deuda y la nueva de tipos de interés enseñan los datos de la partida y no los de 2010; la leyenda dice de qué día son.
+- **Cada mes que pasa, los gráficos avanzan:** se dibuja solo el último tramo y el punto final lo recorre.
+- **Medidor de los tipos (Economía › Banco central):** un arco con una aguja que va del tipo anterior al nuevo, un triángulo en el tipo recomendado para la situación del país y, al probar otro, la sombra del que está en vigor. Cuando el banco cambia los tipos llega una tarjeta con su sonido, distinto si suben o si bajan.
 
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
@@ -346,7 +378,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Sustituye al ajuste forzoso provisional** de la v0.16.1: los recortes ya no son automáticos. Llegan con el rescate del FMI, y el jugador los decidirá con la Pantalla de Presupuesto (Fase 19).
 
 **La fórmula (tarea f18-t1; parámetros en `src/sim/config/deuda.json`):**
-- **Tipo de mercado** = tipo base (2,5 %, provisional hasta el banco central de la Fase 26) + la mitad de lo que la inflación esperada pase del 2 % + la prima de riesgo.
+- **Tipo de mercado** = tipo base (2,5 %) + la mitad de lo que la inflación esperada pase del 2 % + 0,4 por cada punto que el tipo oficial haya subido desde 2010 (Fase 26) + la prima de riesgo.
 - **Prima de riesgo** = e elevado al riesgo. El riesgo:
   - baja con la renta por habitante (por debajo de 12 000 $ pesa mucho menos), la estabilidad política (WGI del Banco Mundial) y el crecimiento;
   - sube con la inflación, la deuda por encima del 60 % del PIB, el déficit, el déficit exterior y lo que se lleven los intereses de los ingresos por encima del 15 %;
@@ -1562,16 +1594,18 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 #### Fase 26 — v0.27.0 · Banco central y pantalla de Economía
 **Objetivo:** política monetaria, y ver la economía con gráficos para decidirla.
 **Tareas**
-1. Banco central (independiente o no) con regla tipo Taylor. El jugador decide los tipos si no es independiente.
-2. Zona euro: el BCE decide para los 16 miembros de 2010.
-3. Pantalla «Economía» con el historial mensual de indicadores, gráficos y capa del mapa con crecimiento e inflación en tiempo real.
-4. **Audiovisual:** visualización de los tipos de interés y gráficos históricos animados.
+1. Banco central de cada país y de cada unión monetaria (el BCE, para los 16 miembros de 2010): deciden los tipos cada mes, con efecto retrasado en los precios, la inversión, el paro y la deuda. La IA decide y se equivoca con las mismas reglas.
+2. Lo que decide el jugador, en Economía › Banco central: influir en el BCE; presionar, nombrar al gobernador y reformar el banco; o fijar los tipos y el objetivo de inflación y crear dinero.
+3. Pantalla «Economía» con el historial mensual de indicadores, gráficos con comparación con otro país y capas del mapa con el crecimiento, la inflación y los tipos en tiempo real.
+4. **Audiovisual:** visualización de los tipos de interés, gráficos históricos animados y sonidos de las decisiones del banco central.
+
+(Concretada con el jugador el 22/12/2026: sección 6.1.)
 
 **Tests:**
 - Subir los tipos reduce la inflación y el crecimiento con retraso.
 - El historial guarda un valor por mes de cada indicador, sin huecos.
 
-**Prueba en el PC:** subir los tipos en un país sin banco central independiente y ver el efecto en 12 meses en la pantalla de Economía.
+**Prueba en el PC:** con España, pedir al BCE una bajada de tipos; en un país sin banco central independiente, subir los tipos y ver el efecto en 12 meses en la pantalla de Economía.
 **Hecho cuando:** la política monetaria funciona y se ve en los gráficos.
 
 #### Fase 27 — v0.28.0 · Moneda y divisas
@@ -2743,6 +2777,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Las votaciones del Parlamento llevan su tiempo: tramitación con plazos y fecha de votación para impuestos, leyes y presupuestos, en la Fase 64 | Mensaje del jugador tras fusionar la v0.26.0 | 6.15, 9 |
 | 22/12/2026 | Tres velocidades con una, dos y tres flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64: más rápido y más fácil de elegir | Mensaje del jugador: acelerar el tiempo y quitar ×8, o tres velocidades con flechas | 5, 7, 13 |
 | 22/12/2026 | Lenguaje más correcto y con trato impersonal en todo el juego: guía de redacción (7.2), unos 600 textos reescritos y un test que la vigila | Mensaje del jugador tras fusionar la v0.26.0: más correcto y menos coloquial, sin llegar a ser técnico | 7.2, 13 |
+| 22/12/2026 | Fase 26 concretada con el jugador: en la zona euro se influye en el BCE (petición y apoyos, con votos según la economía); con un banco independiente se presiona, se nombra al gobernador o se reforma su ley en el Parlamento; si lo controla el Gobierno, tipos, objetivo de inflación y crear dinero. Reunión mensual con fecha; salir del euro, en la Fase 27 | Plan de la Fase 26 aprobado por el jugador | 6.1, 9, 13 |
 
 ---
 
@@ -2799,6 +2834,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Catástrofes, crisis y protestas | A todos / solo a la IA de momento | **Decidido por el jugador (22/12/2026):** a todos. Cuentan los bomberos y servicios ya presupuestados y su calidad; se puede gastar más en cada catástrofe, pero siempre se pierden infraestructuras y población; se puede dar dinero y efectivos a otros países. La IA sufre lo mismo y toma las mismas decisiones |
 | Impuestos en el Parlamento | Votación sencilla ya / solo verlos / votar o por decreto | **Decidido por el jugador (22/12/2026):** votación sencilla ya; los partidos y la negociación, en sus fases |
 | Cómo se dirige el juego al jugador | Impersonal / de tú / de usted | **Decidido por el jugador (22/12/2026):** impersonal, con un lenguaje correcto y claro (sección 7.2) |
+| Banco central | Zona euro: influir en el BCE / solo decide el BCE / influir y salir del euro ya; independiente: presionar, nombrar y reformar / solo la ley / decide siempre el jugador; del Gobierno: tipos, objetivo y crear dinero / tipos y objetivo / solo tipos | **Decidido por el jugador (22/12/2026):** influir en el BCE; presionar, nombrar y reformar; tipos, objetivo de inflación y crear dinero |
 
 ---
 
