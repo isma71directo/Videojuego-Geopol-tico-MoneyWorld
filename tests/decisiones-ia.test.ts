@@ -170,7 +170,7 @@ describe('a cada país le va según lo que le pasa y decide (tarea f23-t2)', () 
       ],
     });
     motor.atender({ tipo: 'empezar', partida: nueva(semilla), pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     while (motor.partida!.fecha < hasta) motor.avanzar(400);
     return motor.partida!;
   };

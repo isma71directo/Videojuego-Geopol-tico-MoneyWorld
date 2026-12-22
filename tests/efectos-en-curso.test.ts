@@ -118,7 +118,7 @@ describe('ventana «Efectos en curso» de Informes (tarea f13-t2)', () => {
     expect(efectos[0]!.textContent).toContain('En curso');
     expect(efectos[0]!.querySelector('.efectos__prueba')!.textContent).toBe('prueba');
     expect(efectos[1]!.classList.contains('efectos__efecto--pendiente')).toBe(true);
-    expect(efectos[1]!.textContent).toContain('Empieza el 6 de enero de 2010');
+    expect(efectos[1]!.textContent).toContain('Comienza el 6 de enero de 2010');
     expect(efectos[1]!.textContent).toContain('Ley');
   });
 

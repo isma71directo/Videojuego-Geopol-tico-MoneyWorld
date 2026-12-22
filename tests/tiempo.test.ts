@@ -27,7 +27,7 @@ describe('controles del tiempo (tarea f11-t3)', () => {
     expect(alCambiarVelocidad).not.toHaveBeenCalled();
     const pausa = tiempo.elemento.querySelector<HTMLButtonElement>('.tiempo__pausa')!;
     expect(pausa.getAttribute('aria-pressed')).toBe('true');
-    expect(pausa.getAttribute('aria-label')).toBe('Seguir (espacio)');
+    expect(pausa.getAttribute('aria-label')).toBe('Reanudar (espacio)');
     expect(tiempo.elemento.textContent).toContain('En pausa');
   });
 
@@ -36,34 +36,37 @@ describe('controles del tiempo (tarea f11-t3)', () => {
     tiempo.alternarPausa();
     expect(tiempo.velocidad).toBe(1);
     expect(alCambiarVelocidad).toHaveBeenLastCalledWith(1, 0);
-    tiempo.ponerVelocidad(8);
-    expect(alCambiarVelocidad).toHaveBeenLastCalledWith(8, 1);
-    expect(tiempo.elemento.textContent).toContain('Velocidad ×8');
+    tiempo.ponerVelocidad(3);
+    expect(alCambiarVelocidad).toHaveBeenLastCalledWith(3, 1);
+    expect(tiempo.elemento.textContent).toContain('Velocidad muy rápida');
     tiempo.alternarPausa();
-    expect(alCambiarVelocidad).toHaveBeenLastCalledWith(0, 8);
+    expect(alCambiarVelocidad).toHaveBeenLastCalledWith(0, 3);
+    // En pausa se marca la velocidad a la que se reanudará, y solo esa.
+    const marcadas = [...tiempo.elemento.querySelectorAll('.tiempo__velocidad--siguiente')];
+    expect(marcadas.map((b) => b.getAttribute('data-velocidad'))).toEqual(['3']);
     tiempo.alternarPausa();
-    expect(tiempo.velocidad).toBe(8);
-    // Una velocidad que no existe (×4 se quitó) no hace nada.
+    expect(tiempo.velocidad).toBe(3);
+    expect(tiempo.elemento.querySelector('.tiempo__velocidad--siguiente')).toBeNull();
+    // Una velocidad que no existe no hace nada.
     tiempo.ponerVelocidad(4);
-    expect(tiempo.velocidad).toBe(8);
+    expect(tiempo.velocidad).toBe(3);
   });
 
-  it('botones: cada velocidad con el ratón, marcada como pulsada', () => {
+  it('botones: tres flechas, cada una con su icono, marcada como pulsada', () => {
     const { tiempo } = crear();
+    expect(tiempo.elemento.querySelectorAll('.tiempo__velocidad svg')).toHaveLength(3);
     const boton = (v: number) =>
       tiempo.elemento.querySelector<HTMLButtonElement>(`[data-velocidad="${v}"]`)!;
     boton(2).click();
     expect(tiempo.velocidad).toBe(2);
     expect(boton(2).getAttribute('aria-pressed')).toBe('true');
-    expect(boton(8).getAttribute('aria-pressed')).toBe('false');
-    // Sin ×4 (ajuste f11-a4).
-    expect(tiempo.elemento.querySelector('[data-velocidad="4"]')).toBeNull();
-    expect(boton(2).getAttribute('aria-label')).toBe('Velocidad ×2 (tecla 2)');
+    expect(boton(3).getAttribute('aria-pressed')).toBe('false');
+    expect(boton(2).getAttribute('aria-label')).toBe('Velocidad rápida (tecla 2)');
     tiempo.elemento.querySelector<HTMLButtonElement>('.tiempo__pausa')!.click();
     expect(tiempo.velocidad).toBe(0);
   });
 
-  it('teclado: espacio pausa o sigue; 1 a 6 eligen ×1, ×2, ×8, ×16, ×32 y ×64', () => {
+  it('teclado: espacio pausa o sigue; 1 a 3 eligen la velocidad', () => {
     const { tiempo } = crear();
     const pulsar = (key: string, destino: EventTarget = document.body, extra = {}) => {
       const evento = tecla(key, extra);
@@ -73,18 +76,9 @@ describe('controles del tiempo (tarea f11-t3)', () => {
     expect(pulsar(' ')).toBe(true);
     expect(tiempo.velocidad).toBe(1);
     pulsar('3');
-    expect(tiempo.velocidad).toBe(8);
+    expect(tiempo.velocidad).toBe(3);
     pulsar('2');
     expect(tiempo.velocidad).toBe(2);
-    pulsar('4');
-    expect(tiempo.velocidad).toBe(16);
-    pulsar('5');
-    expect(tiempo.velocidad).toBe(32);
-    pulsar('6');
-    expect(tiempo.velocidad).toBe(64);
-    expect(tiempo.elemento.querySelector('[data-velocidad="64"]')!.getAttribute('aria-label')).toBe(
-      'Velocidad ×64 (tecla 6)',
-    );
     pulsar(' ');
     expect(tiempo.velocidad).toBe(0);
     // Mantener el espacio pulsado no hace parpadear la pausa.
@@ -98,13 +92,13 @@ describe('controles del tiempo (tarea f11-t3)', () => {
     const boton = document.createElement('button');
     document.body.appendChild(boton);
     expect(pulsar(' ', boton)).toBe(false);
-    expect(pulsar('7')).toBe(false);
+    expect(pulsar('4')).toBe(false);
     expect(pulsar('0')).toBe(false);
     expect(tiempo.velocidad).toBe(0);
   });
 
-  it('iconos de pausa y seguir registrados y con nombre', () => {
-    for (const nombre of ['pausa', 'seguir']) {
+  it('iconos de pausa y de velocidad registrados y con nombre', () => {
+    for (const nombre of ['pausa', 'velocidadNormal', 'velocidadRapida', 'velocidadMuyRapida']) {
       expect(NOMBRES_ICONOS as string[]).toContain(nombre);
       expect(t(`galeria.iconos.${nombre}`)).not.toMatch(/^galeria\./);
     }

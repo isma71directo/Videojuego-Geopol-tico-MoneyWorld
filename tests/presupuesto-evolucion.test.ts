@@ -175,7 +175,7 @@ describe('en la partida (tarea f17-t3)', () => {
     const tesoreria = partida.paises.ESP!.tesoreria;
     const deuda = partida.paises.ESP!.presupuesto!.deuda;
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     while (motor.partida!.fecha < '2011-01-01') motor.avanzar(250);
     const espana = motor.partida!.paises.ESP!;
     expect(espana.presupuesto!.serie.deuda).toHaveLength(13);

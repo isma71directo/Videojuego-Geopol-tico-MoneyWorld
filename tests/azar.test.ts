@@ -96,7 +96,7 @@ describe('el motor usa el azar de cada partida (tarea f12-t2)', () => {
         paises.paises,
       ),
     });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     for (let i = 0; i < 2400; i++) motor.avanzar(10);
     return tiradas;
   };

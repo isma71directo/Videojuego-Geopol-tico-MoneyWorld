@@ -196,7 +196,7 @@ describe('el jugador elige (tarea f18-t3)', () => {
     );
     // Sin la pausa automática: la decisión para la partida igualmente.
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     return motor;
   };
   /** Avanza hasta que llegue la pregunta de la crisis (la partida se para). */
@@ -221,7 +221,7 @@ describe('el jugador elige (tarea f18-t3)', () => {
     expect(motor.partida!.paises.GRC!.mercado!.programa?.tipo).toBe('decidiendo');
     // Elige el rescate: se aplica al mes siguiente.
     motor.atender({ tipo: 'decidir', clave: CLAVE_CRISIS, opcion: 'fmi' });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const fecha = motor.partida!.fecha;
     while (motor.partida!.fecha.slice(0, 7) === fecha.slice(0, 7)) motor.avanzar(250);
     motor.avanzar(250);
@@ -233,7 +233,7 @@ describe('el jugador elige (tarea f18-t3)', () => {
     const motor = motorDeGrecia();
     const primera = hastaLaPregunta(motor);
     motor.atender({ tipo: 'decidir', clave: CLAVE_CRISIS, opcion: 'huir' });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const segunda = hastaLaPregunta(motor);
     expect(segunda.suceso.fecha > primera.suceso.fecha).toBe(true);
     expect(motor.partida!.paises.GRC!.mercado!.programa?.tipo).toBe('decidiendo');

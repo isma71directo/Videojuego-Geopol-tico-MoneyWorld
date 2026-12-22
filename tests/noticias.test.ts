@@ -117,8 +117,8 @@ describe('dónde se ve (tarea f23-t4)', () => {
     expect(fila!.dataset.hecho).toBe(lejos.id);
     fila!.click();
     expect(abrir).toHaveBeenCalledWith(lejos);
-    boton('Todo').click();
-    boton('Lo importante').click();
+    boton('Todos los tipos').click();
+    boton('Principales').click();
   });
 
   it('en la franja entran las importantes por la izquierda, y no se repiten', () => {
@@ -126,7 +126,7 @@ describe('dónde se ve (tarea f23-t4)', () => {
     const todas = vi.fn();
     const franja = crearFranja(partida, { abrir, abrirTodas: todas });
     document.body.append(franja.elemento);
-    expect(franja.elemento.textContent).toContain('todo está en calma');
+    expect(franja.elemento.textContent).toContain('Sin novedades por el momento');
     const primera = pasa('huelga', 'ESP', 2);
     franja.llegan([primera, pasa('sequia', 'HTI', 2)]);
     const segunda = pasa('terremoto', 'HTI', 5);

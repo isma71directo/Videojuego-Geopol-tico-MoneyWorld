@@ -34,33 +34,33 @@ describe('motor (tarea f12-t1)', () => {
     const motor = crearMotor();
     motor.atender({ tipo: 'empezar', partida: nuevaPartida() });
     motor.atender({ tipo: 'velocidad', velocidad: 1 });
-    // A ×1, una hora cada 2 s: en fotogramas de 250 ms, a las 8 vueltas, una hora.
+    // A velocidad normal, una hora cada 200 ms: en fotogramas de 25 ms, a las 8 vueltas, una hora.
     const mensajes: MensajeMotor[] = [];
-    for (let i = 0; i < 8; i++) mensajes.push(...motor.avanzar(250));
+    for (let i = 0; i < 8; i++) mensajes.push(...motor.avanzar(25));
     expect(mensajes).toHaveLength(1);
     expect(mensajes[0]).toMatchObject({ hora: 1, fraccion: 0, velocidad: 1 });
     // Media hora más: la fracción lo dice al cambiar de velocidad.
-    for (let i = 0; i < 4; i++) motor.avanzar(250);
-    expect(motor.atender({ tipo: 'velocidad', velocidad: 64 })[0]).toMatchObject({
+    for (let i = 0; i < 4; i++) motor.avanzar(25);
+    expect(motor.atender({ tipo: 'velocidad', velocidad: 3 })[0]).toMatchObject({
       hora: 1,
       fraccion: 0.5,
-      velocidad: 64,
+      velocidad: 3,
     });
-    // A ×64 un día pasa en 0,75 s.
-    for (let i = 0; i < 75; i++) motor.avanzar(10);
+    // A la más rápida, un día pasa en 0,48 s.
+    for (let i = 0; i < 48; i++) motor.avanzar(10);
     expect(motor.partida).toMatchObject({ fecha: '2010-01-02', hora: 1 });
     // Una velocidad que no existe no cambia nada.
     expect(motor.atender({ tipo: 'velocidad', velocidad: 4 })).toEqual([]);
-    expect(motor.velocidad).toBe(64);
+    expect(motor.velocidad).toBe(3);
   });
 
   it('si una vuelta tarda mucho, el tiempo va más despacio en lugar de saltar', () => {
     const motor = crearMotor();
     motor.atender({ tipo: 'empezar', partida: nuevaPartida() });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     // Una vuelta de 10 s (el ordenador parado) solo cuenta lo que da el tope de un fotograma.
     motor.avanzar(10_000);
-    expect(motor.partida!.hora).toBe(config.maxMsPorFotograma / msPorHora(64));
+    expect(motor.partida!.hora).toBe(Math.floor(config.maxMsPorFotograma / msPorHora(3)));
   });
 
   it('da los pasos a los sistemas y aplica la carga de prueba cada día', () => {
@@ -72,9 +72,9 @@ describe('motor (tarea f12-t1)', () => {
       ahora: () => reloj++,
     });
     motor.atender({ tipo: 'empezar', partida: nuevaPartida(), cargaPruebaMs: 30 });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
-    for (let i = 0; i < 300; i++) motor.avanzar(10);
-    // 3 s a ×64: 4 días; cada día, 30 ms de carga.
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
+    for (let i = 0; i < 200; i++) motor.avanzar(10);
+    // 2 s a la más rápida: 4 días; cada día, 30 ms de carga.
     expect(pasos.filter((p) => p.ritmo === 'diario')).toHaveLength(4);
     expect(reloj).toBeGreaterThanOrEqual(4 * 30);
   });
@@ -123,12 +123,12 @@ describe('bucle del motor (tarea f12-t1)', () => {
     expect(bucle.enMarcha).toBe(false);
     correr(5000);
     expect(enviar).toHaveBeenCalledTimes(1);
-    bucle.atender({ tipo: 'velocidad', velocidad: 8 });
+    bucle.atender({ tipo: 'velocidad', velocidad: 1 });
     expect(bucle.enMarcha).toBe(true);
-    // A ×8 una hora son 250 ms: en un segundo, cuatro horas.
+    // A velocidad normal una hora son 200 ms: en un segundo, cinco horas.
     correr(1008);
     const ultimo = enviar.mock.calls.at(-1)![0] as EstadoMotor;
-    expect(ultimo.hora).toBe(4);
+    expect(ultimo.hora).toBe(5);
     bucle.atender({ tipo: 'velocidad', velocidad: 0 });
     expect(bucle.enMarcha).toBe(false);
     expect(programados.size).toBe(0);

@@ -53,7 +53,7 @@ describe('el distintivo del rating (tarea f18-t4)', () => {
     expect(quieto.dataset.nivel).toBe('alto');
     expect(quieto.dataset.cambio).toBeUndefined();
     expect(quieto.querySelector('.rating__flecha')).toBeNull();
-    expect(quieto.getAttribute('aria-label')).toBe('Rating A: calidad alta');
+    expect(quieto.getAttribute('aria-label')).toBe('Calificación A: calidad alta');
     const baja = distintivoRating('BB+', 'BBB-');
     expect(baja.dataset.cambio).toBe('baja');
     expect(baja.querySelector('.rating__flecha')!.textContent).toBe('▼');
@@ -83,7 +83,7 @@ describe('el rating y la prima en el presupuesto (tarea f18-t4)', () => {
     const grecia = paisCompleto(paises, 'GRC');
     const bloque = bloquePresupuesto(fuenteDe(grecia));
     const texto = () => bloque.elemento.textContent!;
-    expect(texto()).toContain('Rating de la deuda');
+    expect(texto()).toContain('Calificación de la deuda');
     expect(bloque.elemento.querySelector('.rating')!.textContent).toBe('BB+');
     expect(texto()).toContain('Prima de riesgo');
     expect(texto()).toMatch(/5,\d puntos \(bono a 10 años al 9,\d %\)/);
@@ -141,7 +141,7 @@ describe('las alertas del rating (tarea f18-t4)', () => {
     );
     const antes = partida.paises.GRC!.mercado!.rating;
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: true });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const alertas: Suceso[] = [];
     while (motor.partida!.fecha < '2010-10-01') {
       for (const mensaje of motor.avanzar(250)) {
@@ -162,7 +162,7 @@ describe('las alertas del rating (tarea f18-t4)', () => {
     expect(alertas.every((s) => s.id.endsWith('-GRC'))).toBe(true);
     // El texto lleva la nota nueva y la prima, en puntos.
     const traducida = traducirSuceso(primera!);
-    expect(traducida.titulo).toBe('Bajan el rating');
+    expect(traducida.titulo).toBe('Rebaja de la calificación de la deuda');
     expect(traducida.texto).toContain(textoRating(primera!.alerta!.rating!));
     expect(traducida.texto).toMatch(/prima de riesgo de \d+,\d puntos/);
   });

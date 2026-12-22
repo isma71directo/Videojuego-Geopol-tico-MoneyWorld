@@ -136,7 +136,7 @@ describe('secciones: configuración (ajuste f7-a4)', () => {
     const cultura = pestanasDe('ministerio-cultura').find((p) => p.id === 'acciones')!;
     expect(cultura.fase).toBeNull();
     expect(contenidoPestana('ministerio-cultura', cultura).textContent).toContain(
-      'Todavía no tiene fase',
+      'Todavía no tiene una fase asignada',
     );
   });
 
@@ -333,7 +333,7 @@ describe('las cifras del país (tareas f22-t1 y f22-t2)', () => {
   });
 
   it('lo pendiente sale con su día, lo más próximo primero', () => {
-    expect(panelPendientes([]).textContent).toContain('Nada decidido');
+    expect(panelPendientes([]).textContent).toContain('No hay decisiones pendientes');
     const panel = panelPendientes([
       { cambio: { tipo: 'quitarImpuesto', impuesto: 'alcohol' }, desde: '2010-06-01' },
       {

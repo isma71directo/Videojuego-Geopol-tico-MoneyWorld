@@ -43,7 +43,7 @@ describe('el motor y el guardado (tarea f14-t2)', () => {
     expect(mensaje).toMatchObject({ tipo: 'partida', motivo: 'peticion', peticion: 7 });
     expect(mensaje!.partida).toEqual(motor.partida);
     expect(mensaje!.partida).not.toBe(motor.partida);
-    motor.atender({ tipo: 'velocidad', velocidad: 8 });
+    motor.atender({ tipo: 'velocidad', velocidad: 2 });
     motor.avanzar(250);
     expect(mensaje!.partida.hora).toBe(0);
   });
@@ -51,7 +51,7 @@ describe('el motor y el guardado (tarea f14-t2)', () => {
   it('al empezar cada mes manda la partida justo el día 1 a las 00:00, sin pararse', () => {
     const motor = crearMotor();
     motor.atender({ tipo: 'empezar', partida: nuevaPartida(), pausaAutomatica: true });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const meses: PartidaMotor[] = [];
     while (motor.partida!.fecha < '2010-03-15') {
       meses.push(...motor.avanzar(250).filter((m): m is PartidaMotor => m.tipo === 'partida'));
@@ -60,7 +60,7 @@ describe('el motor y el guardado (tarea f14-t2)', () => {
       ['mes', '2010-02-01', 0],
       ['mes', '2010-03-01', 0],
     ]);
-    expect(motor.velocidad).toBe(64);
+    expect(motor.velocidad).toBe(3);
   });
 
   it('sabe cuánto falta para el mes siguiente', () => {
@@ -75,7 +75,7 @@ describe('preguntar con varias respuestas (tarea f14-t2)', () => {
     titulo: '¿Guardar antes de salir?',
     texto: 'Se perderá lo no guardado.',
     respuestas: [
-      { id: 'cancelar', texto: 'Seguir jugando' },
+      { id: 'cancelar', texto: 'Continuar la partida' },
       { id: 'sinGuardar', texto: 'Salir sin guardar', estilo: 'peligro' },
       { id: 'guardar', texto: 'Guardar y salir', estilo: 'principal' },
     ] as const,
@@ -85,7 +85,7 @@ describe('preguntar con varias respuestas (tarea f14-t2)', () => {
     const respuesta = pedirEleccion(opciones);
     const botones = [...document.querySelectorAll<HTMLButtonElement>('.confirmacion button')];
     expect(botones.map((b) => b.textContent)).toEqual([
-      'Seguir jugando',
+      'Continuar la partida',
       'Salir sin guardar',
       'Guardar y salir',
     ]);

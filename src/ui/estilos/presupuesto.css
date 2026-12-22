@@ -187,6 +187,19 @@
   text-align: left;
   color: var(--texto-suave);
   font-weight: 500;
+  white-space: normal;
+}
+
+/* A 1280 el despacho es más estrecho: las cinco columnas, algo más juntas para que quepan. */
+@media (max-width: 1740px) {
+  .presupuesto-editable__tabla {
+    font-size: 12px;
+  }
+
+  .presupuesto-editable__tabla th,
+  .presupuesto-editable__tabla td {
+    padding-inline: 4px;
+  }
 }
 
 /* La columna del presupuesto que se prepara, destacada. */

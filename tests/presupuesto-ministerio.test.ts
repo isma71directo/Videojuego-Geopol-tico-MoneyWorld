@@ -48,27 +48,29 @@ describe('la pestaña «Presupuesto» de cada ministerio (ajuste f19-a3)', () =>
     const texto = vista.elemento.textContent!;
     expect(texto).toMatch(/Presupuesto del ministerio · [\d.]+ M\$ al año · \d+,\d % del gasto/);
     expect(texto).toMatch(/[\d.]+ empleados públicos · sueldo medio de [\d.]+ \$ al año/);
-    expect(texto).toContain('Puestos nuevos');
+    expect(texto).toContain('Plazas nuevas');
     expect(texto).toContain('Subida de los sueldos');
     expect(texto).toContain('Inversión');
     expect(texto).toContain('Compras y mantenimiento');
     expect(texto).toContain('Programas y ayudas');
     // Las pensiones y el paro, solo en Trabajo y Seguridad Social.
-    expect(texto).not.toContain('Subida de las pensiones');
-    expect(pestana('trabajo').vista.elemento.textContent).toContain('Subida de las pensiones');
+    expect(texto).not.toContain('Revalorización de las pensiones');
+    expect(pestana('trabajo').vista.elemento.textContent).toContain(
+      'Revalorización de las pensiones',
+    );
   });
 
   it('puestos nuevos: lo que cuestan y cuándo empiezan (tras la oposición); y se ordenan', () => {
     const { vista, ordenados } = pestana('educacion');
     for (let i = 0; i < 3; i++) boton(vista.elemento, '+1.000').click();
     expect(vista.elemento.textContent).toMatch(
-      /Cuestan [\d.]+ M\$ al año\. Empiezan el 1 de noviembre de 2010, cuando acabe la oposición/,
+      /Coste: [\d.]+ M\$ al año\. Se incorporan el 1 de noviembre de 2010, al concluir la oposición/,
     );
     boton(vista.elemento, 'Aplicar los cambios').click();
     expect(ordenados).toEqual([[{ tipo: 'puestos', ministerio: 'educacion', cantidad: 3000 }]]);
     // Ya ordenado: pendiente, con su día; y la pestaña vuelve a empezar.
     expect(vista.elemento.textContent).toContain('Cambios pendientes');
-    expect(vista.elemento.textContent).toContain('Educación: 3.000 puestos nuevos');
+    expect(vista.elemento.textContent).toContain('Educación: 3.000 plazas nuevas');
     expect(vista.elemento.textContent).toContain('desde el 1 de noviembre de 2010');
     expect(vista.elemento.querySelector<HTMLInputElement>('input[type=number]')!.value).toBe('0');
   });
@@ -79,7 +81,7 @@ describe('la pestaña «Presupuesto» de cada ministerio (ajuste f19-a3)', () =>
     campo.value = '-2000';
     campo.dispatchEvent(new Event('input'));
     expect(vista.elemento.textContent).toMatch(
-      /Ahorran .* indemnización cuesta .* Desde el 1 de febrero de 2010/,
+      /Ahorro: .* las indemnizaciones cuestan .* Desde el 1 de febrero de 2010/,
     );
     boton(vista.elemento, 'Aplicar los cambios').click();
     expect(ordenados[0]).toEqual([{ tipo: 'puestos', ministerio: 'interior', cantidad: -2000 }]);
@@ -107,11 +109,11 @@ describe('la pestaña «Presupuesto» de cada ministerio (ajuste f19-a3)', () =>
 
   it('Trabajo y Seguridad Social: la subida de las pensiones y la prestación por parado', () => {
     const { espana, vista, ordenados } = pestana('trabajo');
-    mover(deslizador(vista.elemento, 'Subida de las pensiones'), 0);
+    mover(deslizador(vista.elemento, 'Revalorización de las pensiones'), 0);
     expect(
       vista.elemento.querySelector<HTMLInputElement>('.presupuesto-ministerio__ipc')!.checked,
     ).toBe(false);
-    mover(deslizador(vista.elemento, 'Prestación de cada parado'), 80);
+    mover(deslizador(vista.elemento, 'Prestación por desempleo'), 80);
     boton(vista.elemento, 'Aplicar los cambios').click();
     const [pensiones, prestacion] = ordenados[0]!;
     expect(pensiones).toEqual({ tipo: 'pensiones', revalorizacion: 0 });

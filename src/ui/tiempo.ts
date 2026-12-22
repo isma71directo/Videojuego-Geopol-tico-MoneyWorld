@@ -1,12 +1,12 @@
 /**
- * Controles del tiempo de la partida (tarea f11-t3): pausa y velocidades ×1, ×2, ×8, ×16, ×32 y
- * ×64 (ajuste f11-a4) en la barra superior, con el ratón o con el teclado (espacio y 1 a 6).
+ * Controles del tiempo de la partida (tarea f11-t3): pausa y tres velocidades, con una, dos y tres
+ * flechas (ajuste f25-a3), en la barra superior, con el ratón o con el teclado (espacio y 1 a 3).
  * Desde la tarea f12-t1 solo eligen la velocidad: el tiempo lo cuenta el motor, en su Web Worker,
  * y la pantalla se entera por sus mensajes.
  */
-import { icono } from '../av/iconos';
+import { icono, type NombreIcono } from '../av/iconos';
 import { t } from '../i18n';
-import { EMPIEZA_EN_PAUSA, VELOCIDADES, type Velocidad } from '../sim/reloj';
+import { EMPIEZA_EN_PAUSA, idVelocidad, VELOCIDADES, type Velocidad } from '../sim/reloj';
 import { el } from './dom';
 
 export interface OpcionesTiempo {
@@ -26,7 +26,7 @@ export interface ControlTiempo {
   reflejarVelocidad(velocidad: Velocidad): void;
   /** Pausa o sigue a la última velocidad. */
   alternarPausa(): void;
-  /** Atajos: espacio (pausa) y 1 a 6 (velocidades). Devuelve si ha usado la tecla. */
+  /** Atajos: espacio (pausa) y 1 a 3 (velocidades). Devuelve si ha usado la tecla. */
   alTeclear(evento: KeyboardEvent): boolean;
   destruir(): void;
 }
@@ -40,6 +40,15 @@ function teclaParaOtro(destino: EventTarget | null, tecla: string): boolean {
   return tecla === ' ' && ['BUTTON', 'A', 'SUMMARY'].includes(destino.tagName);
 }
 
+/** Una, dos y tres flechas. */
+const ICONOS: Record<string, NombreIcono> = {
+  normal: 'velocidadNormal',
+  rapida: 'velocidadRapida',
+  muyRapida: 'velocidadMuyRapida',
+};
+
+const nombreDe = (v: Velocidad): string => t(`juego.partida.tiempo.nombres.${idVelocidad(v)}`);
+
 export function crearControlTiempo(opciones: OpcionesTiempo = {}): ControlTiempo {
   const velocidades = VELOCIDADES.filter((v) => v > 0);
 
@@ -48,17 +57,19 @@ export function crearControlTiempo(opciones: OpcionesTiempo = {}): ControlTiempo
   let ultima: Velocidad = velocidades[0]!;
 
   const pausa = el('button', { class: 'tiempo__boton tiempo__pausa', type: 'button' });
+  pausa.append(icono('pausa'));
   const botones = velocidades.map((v, i) => {
+    const titulo = t('juego.partida.tiempo.velocidad', { nombre: nombreDe(v), tecla: i + 1 });
     const boton = el(
       'button',
       {
         class: 'tiempo__boton tiempo__velocidad',
         type: 'button',
         'data-velocidad': v,
-        title: t('juego.partida.tiempo.velocidad', { n: v, tecla: i + 1 }),
-        'aria-label': t('juego.partida.tiempo.velocidad', { n: v, tecla: i + 1 }),
+        title: titulo,
+        'aria-label': titulo,
       },
-      `×${v}`,
+      icono(ICONOS[idVelocidad(v)!]!),
     );
     boton.addEventListener('click', () => ponerVelocidad(v));
     return boton;
@@ -76,17 +87,19 @@ export function crearControlTiempo(opciones: OpcionesTiempo = {}): ControlTiempo
   function pintar(): void {
     const parado = velocidad === 0;
     const texto = t(parado ? 'juego.partida.tiempo.seguir' : 'juego.partida.tiempo.pausar');
-    pausa.replaceChildren(icono(parado ? 'seguir' : 'pausa'));
     pausa.setAttribute('aria-label', texto);
     pausa.title = texto;
     pausa.setAttribute('aria-pressed', String(parado));
     elemento.dataset.velocidad = String(velocidad);
     for (const boton of botones) {
-      boton.setAttribute('aria-pressed', String(Number(boton.dataset.velocidad) === velocidad));
+      const suya = Number(boton.dataset.velocidad);
+      boton.setAttribute('aria-pressed', String(suya === velocidad));
+      // En pausa se marca la velocidad a la que se reanudará.
+      boton.classList.toggle('tiempo__velocidad--siguiente', parado && suya === ultima);
     }
     estado.textContent = parado
       ? t('juego.partida.tiempo.enPausa')
-      : t('juego.partida.tiempo.aVelocidad', { n: velocidad });
+      : t('juego.partida.tiempo.aVelocidad', { nombre: nombreDe(velocidad) });
   }
 
   function ponerVelocidad(nueva: Velocidad): void {
@@ -127,7 +140,7 @@ export function crearControlTiempo(opciones: OpcionesTiempo = {}): ControlTiempo
         if (!evento.repeat) alternarPausa();
         return true;
       }
-      // Una tecla por botón, en orden: 1 para ×1, 2 para ×2, 3 para ×8… y 6 para ×64.
+      // Una tecla por botón, en orden.
       const indice = /^[1-9]$/.test(evento.key) ? Number(evento.key) - 1 : -1;
       if (indice >= 0 && velocidades[indice] !== undefined) {
         evento.preventDefault();

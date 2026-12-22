@@ -227,7 +227,8 @@ function crearDespacho(): NonNullable<typeof abierto> {
             'button',
             { class: 'despacho__elemento', type: 'button', 'data-elemento': id },
             icono(iconoElemento(id)!),
-            el('span', {}, nombreElemento(id)),
+            // Guion de corte invisible: solo se ve si la palabra no cabe en la columna.
+            el('span', {}, nombreElemento(id).replace(/(Teleco)(muni)/, '$1\u00ad$2')),
           );
           boton.addEventListener('click', () => {
             if (id === actual) return;

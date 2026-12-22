@@ -71,7 +71,9 @@ describe('Gobierno › Presupuesto, la vista general (ajuste f19-a2)', () => {
       [{ tipo: 'partida', ministerio: 'todos', partida: 'todas', factor: 0.96, cuando: 'anio' }],
     ]);
     // Vale desde el 1 de enero y se ve como pendiente.
-    expect(editor.elemento.textContent).toContain('Ordenado: vale desde el 1 de enero de 2011.');
+    expect(editor.elemento.textContent).toContain(
+      'Aprobado: entra en vigor el 1 de enero de 2011.',
+    );
     expect(editor.elemento.textContent).toContain('Cambios pendientes');
     expect(editor.elemento.textContent).toContain('Todos los ministerios: todo el gasto −4,0 %');
     // Extraordinario: desde el mes siguiente.
@@ -83,7 +85,9 @@ describe('Gobierno › Presupuesto, la vista general (ajuste f19-a2)', () => {
     mover(deslizador(editor.elemento), 3);
     boton(editor.elemento, 'Aplicar el ajuste').click();
     expect(ordenados[1]![0]).toMatchObject({ factor: 1.03, cuando: 'mes' });
-    expect(editor.elemento.textContent).toContain('Ordenado: vale desde el 1 de febrero de 2010.');
+    expect(editor.elemento.textContent).toContain(
+      'Aprobado: entra en vigor el 1 de febrero de 2010.',
+    );
     // Sin ajuste, no se ordena nada.
     boton(editor.elemento, 'Aplicar el ajuste').click();
     expect(ordenados).toHaveLength(2);
@@ -91,7 +95,7 @@ describe('Gobierno › Presupuesto, la vista general (ajuste f19-a2)', () => {
 
   it('los atajos ponen el ajuste: con el IPC, recortar un 5 % o sin cambios', () => {
     const { espana, editor, ordenados } = conEspana();
-    boton(editor.elemento, 'Recortar un 5 %').click();
+    boton(editor.elemento, 'Reducir un 5 %').click();
     boton(editor.elemento, 'Aplicar el ajuste').click();
     expect(ordenados[0]![0]).toMatchObject({ factor: 0.95 });
     boton(editor.elemento, 'con el IPC').click();
@@ -107,8 +111,8 @@ describe('Gobierno › Presupuesto, la vista general (ajuste f19-a2)', () => {
       '',
       'Hace un año',
       'Ahora',
-      'En 12 meses, sin cambios',
-      'En 12 meses, con este presupuesto',
+      'Sin cambios',
+      'Con el ajuste',
     ]);
     const deuda = () =>
       [...tabla().querySelectorAll('tbody tr')].find((f) => f.textContent!.startsWith('Deuda'))!;

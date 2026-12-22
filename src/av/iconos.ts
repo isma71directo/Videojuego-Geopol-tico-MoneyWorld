@@ -102,6 +102,9 @@ import popularidad from './iconos/popularidad.svg?raw';
 import salir from './iconos/salir.svg?raw';
 import pausa from './iconos/pausa.svg?raw';
 import seguir from './iconos/seguir.svg?raw';
+import velocidadMuyRapida from './iconos/velocidadMuyRapida.svg?raw';
+import velocidadNormal from './iconos/velocidadNormal.svg?raw';
+import velocidadRapida from './iconos/velocidadRapida.svg?raw';
 import efectos from './iconos/efectos.svg?raw';
 import guardar from './iconos/guardar.svg?raw';
 import cargar from './iconos/cargar.svg?raw';
@@ -232,6 +235,9 @@ const ICONOS = {
   // Controles del tiempo (tarea f11-t3).
   pausa,
   seguir,
+  velocidadNormal,
+  velocidadRapida,
+  velocidadMuyRapida,
   // Efectos en curso (tarea f13-t2).
   efectos,
   // Menú de la partida (tarea f14-t2).

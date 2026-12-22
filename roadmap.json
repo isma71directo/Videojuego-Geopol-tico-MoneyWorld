@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.26.0",
-  "actualizado": "2026-12-22T06:24:19Z",
+  "versionActual": "0.26.1",
+  "actualizado": "2026-12-22T07:16:10Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 25 cerrada (v0.26.0): efectos de los impuestos en precios, desigualdad y empresas, simulador y curva de cada impuesto.",
-    "siguientePaso": "Fase 26 (v0.27.0): banco central y pantalla de Economía. Presentar antes el plan y las dudas de diseño.",
-    "pendienteDelJugador": ["Probar la v0.26.0 y fusionar su PR"]
+    "resumen": "v0.26.1 cerrada: tres velocidades con flechas y el tiempo más rápido, y todos los textos del juego reescritos con un lenguaje más correcto y trato impersonal (guía en el GDD, 7.2). Los plazos de votación del Parlamento quedan en la Fase 64.",
+    "siguientePaso": "Presentar el plan de la Fase 26 (banco central y pantalla de Economía) y preguntar qué puede hacer con los tipos un país del euro.",
+    "pendienteDelJugador": ["Probar la v0.26.1 y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1465,6 +1465,35 @@
           "fecha": "2026-12-22",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/1d51373"
         }
+      ],
+      "ajustes": [
+        {
+          "id": "f25-a1",
+          "titulo": "Lenguaje más correcto y menos coloquial: guía de redacción y textos de Gobierno, Presupuesto, Deuda, Impuestos, Simulador, Parlamento y ministerios",
+          "version": "0.26.1",
+          "origen": "Mensaje del jugador tras fusionar la v0.26.0: un lenguaje más correcto y menos coloquial, sin llegar a ser técnico",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/4834950"
+        },
+        {
+          "id": "f25-a2",
+          "titulo": "Lenguaje más correcto en sucesos, noticias, respuestas, alertas y decisiones, y en el resto de las pantallas",
+          "version": "0.26.1",
+          "origen": "Mensaje del jugador tras fusionar la v0.26.0: un lenguaje más correcto y menos coloquial, sin llegar a ser técnico",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/4834950"
+        },
+        {
+          "id": "f25-a3",
+          "titulo": "Tiempo más rápido y tres velocidades con flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64, con las teclas 1 a 3",
+          "version": "0.26.1",
+          "origen": "Mensaje del jugador: quiere acelerar el tiempo y quitar ×8, o tres velocidades con flechas",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/05e1f46"
+        }
       ]
     },
     {
@@ -2823,7 +2852,7 @@
       "objetivo": "El parlamento vota",
       "dependeDe": ["fase-63"],
       "hechoCuando": "El presupuesto y las leyes dependen del parlamento",
-      "pruebaJugador": "Ver el hemiciclo de España y votar los presupuestos",
+      "pruebaJugador": "Presentar los presupuestos en España, seguir su tramitación y ver la votación en el hemiciclo",
       "estado": "pendiente",
       "tareas": [
         {
@@ -2835,13 +2864,20 @@
         },
         {
           "id": "f64-t2",
-          "titulo": "Votación de leyes y presupuestos: disciplina de partido, ideología, presión y acuerdos",
+          "titulo": "Tramitación con plazos (petición del jugador): los impuestos, las leyes y los presupuestos se registran, se debaten y se votan en una fecha fijada, no al momento; hasta entonces los apoyos pueden cambiar y el Gobierno puede retirar la propuesta",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f64-t3",
+          "titulo": "Votación de leyes y presupuestos: disciplina de partido, ideología, presión y acuerdos",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f64-t4",
           "titulo": "Audiovisual: el hemiciclo por partidos (el recuento escaño a escaño ya está desde la Fase 24)",
           "estado": "pendiente",
           "fecha": null,
@@ -4238,7 +4274,7 @@
       "objetivo": "Un mundo estable y creíble a largo plazo",
       "dependeDe": ["fase-104"],
       "hechoCuando": "Ningún país diverge de forma absurda",
-      "pruebaJugador": "Jugar 10 años a ×8 y revisar el mundo",
+      "pruebaJugador": "Jugar 10 años a la velocidad más rápida y revisar el mundo",
       "estado": "pendiente",
       "tareas": [
         {
@@ -4306,7 +4342,7 @@
       "objetivo": "Fluido en un PC de gama media",
       "dependeDe": ["fase-106"],
       "hechoCuando": "Una partida de 10 años va fluida",
-      "pruebaJugador": "Jugar 10 años a ×8 sin tirones",
+      "pruebaJugador": "Jugar 10 años a la velocidad más rápida sin tirones",
       "estado": "pendiente",
       "tareas": [
         {
@@ -5090,6 +5126,15 @@
         "Los impuestos mueven los precios, la desigualdad y las empresas, que se van si pagan mucho más que antes",
         "Suceso nuevo: una gran empresa amenaza con irse, y decides si negociar, darle lo que pide, dejarla o plantarte",
         "Cada impuesto enseña su curva: lo que recaudaría con cada tipo y a partir de dónde ya no compensa subirlo"
+      ]
+    },
+    {
+      "version": "0.26.1",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Tiempo más rápido y tres velocidades con flechas: un año dura unos 29, 9 o 3 minutos, con las teclas 1, 2 y 3",
+        "Todos los textos del juego, reescritos con un lenguaje más correcto y un trato impersonal",
+        "A 1280 píxeles, la previsión del presupuesto y la lista de ministerios ya no se cortan"
       ]
     }
   ]

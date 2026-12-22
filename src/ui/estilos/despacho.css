@@ -191,7 +191,7 @@
 .despacho__elemento {
   position: relative;
   display: grid;
-  grid-template-columns: 18px 1fr auto;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
   gap: 9px;
   align-items: center;
   width: 100%;

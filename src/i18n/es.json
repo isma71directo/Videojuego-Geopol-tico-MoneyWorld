@@ -12,14 +12,14 @@
   "juego": {
     "inicio": {
       "sello": "Simulador geopolítico",
-      "lema": "Dirige un país real a partir del 1 de enero de 2010.",
+      "lema": "El gobierno de un país real a partir del 1 de enero de 2010.",
       "nuevaPartida": "Nueva partida",
-      "nuevaPartidaAviso": "Elige un país y empieza el 1 de enero de 2010",
+      "nuevaPartidaAviso": "Elección del país e inicio el 1 de enero de 2010",
       "continuar": "Continuar",
       "cargar": "Cargar partida",
-      "cargarAviso": "Tus partidas guardadas, o una exportada a un archivo",
+      "cargarAviso": "Partidas guardadas o exportadas a un archivo",
       "hojaDeRuta": "Hoja de ruta",
-      "hojaDeRutaAviso": "Qué está hecho y qué viene después",
+      "hojaDeRutaAviso": "Fases terminadas y próximas novedades",
       "ajustes": "Ajustes",
       "menu": "Menú principal",
       "version": "Versión {version}",
@@ -31,34 +31,34 @@
     },
     "ajustes": {
       "titulo": "Ajustes",
-      "vacio": "El resto de ajustes (gráficos, accesibilidad e idioma) llegarán con las versiones jugables.",
+      "vacio": "El resto de los ajustes (gráficos, accesibilidad e idioma) llegará en próximas versiones.",
       "version": "Versión del juego",
       "medidorFps": "Mostrar el medidor de rendimiento",
-      "medidorFpsAyuda": "Fotogramas por segundo arriba a la derecha del mapa. También se activa con la tecla F en el mapa.",
+      "medidorFpsAyuda": "Fotogramas por segundo, en la parte superior derecha del mapa. También se activa con la tecla F en el mapa.",
       "pausaSucesos": "Pausar ante sucesos importantes",
-      "pausaSucesosAyuda": "La partida se para sola ante cualquier suceso importante (elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…) y te avisa de lo que ha pasado.",
+      "pausaSucesosAyuda": "La partida se detiene ante cualquier suceso importante (elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…) y se muestra un aviso con lo ocurrido.",
       "silenciar": "Silenciar el sonido",
-      "silenciarAyuda": "También con el botón del altavoz o la tecla M en el mapa. El sonido empieza con el primer clic o la primera tecla.",
+      "silenciarAyuda": "También con el botón del altavoz o la tecla M en el mapa. El sonido se activa con la primera pulsación del ratón o del teclado.",
       "volumenEfectos": "Volumen de los efectos",
       "volumenMusica": "Volumen de la música",
       "intensidadTerreno": "Intensidad del terreno",
-      "intensidadTerrenoAyuda": "Cuánto se ven los bosques, desiertos, montañas y hielo bajo los colores de los países (0 %: colores lisos).",
+      "intensidadTerrenoAyuda": "Visibilidad de los bosques, desiertos, montañas y hielo bajo los colores de los países (0 %: colores lisos).",
       "brilloAgua": "Brillo animado del agua",
-      "brilloAguaAyuda": "Un reflejo de luz suave que se mueve despacio sobre el mar. No se ve si el sistema pide reducir el movimiento.",
+      "brilloAguaAyuda": "Reflejo de luz suave que se desplaza lentamente sobre el mar. No se muestra si el sistema tiene activada la reducción de movimiento.",
       "nocheMapa": "Noche y día en el mapa",
-      "nocheMapaAyuda": "En la partida, una sombra suave cubre la parte del mundo donde es de noche y avanza con las horas."
+      "nocheMapaAyuda": "Durante la partida, una sombra suave cubre la parte del mundo donde es de noche y avanza con las horas. No se muestra a la velocidad más rápida."
     },
     "hoja": {
       "cerrar": "Cerrar"
     },
     "reportar": {
-      "boton": "Reportar fallo / sugerencia",
-      "titulo": "Reportar fallo o sugerencia",
-      "explicacion": "Elige qué quieres contar. Se abrirá GitHub con el aviso ya preparado: solo tienes que escribir la descripción y enviarlo.",
-      "cuenta": "Hace falta haber iniciado sesión en GitHub.",
+      "boton": "Comunicar un fallo o sugerencia",
+      "titulo": "Comunicar un fallo o una sugerencia",
+      "explicacion": "Al elegir el tipo de aviso se abrirá GitHub con el formulario preparado: solo falta escribir la descripción y enviarlo.",
+      "cuenta": "Es necesario haber iniciado sesión en GitHub.",
       "fallo": {
         "titulo": "Fallo",
-        "descripcion": "Algo no funciona como debería."
+        "descripcion": "Algo no funciona correctamente."
       },
       "idea": {
         "titulo": "Idea o sugerencia",
@@ -69,16 +69,16 @@
         "descripcion": "Un dato del juego es incorrecto o falta."
       },
       "datosTitulo": "Datos que se añaden al aviso",
-      "datosAyuda": "Si GitHub abre el formulario sin estos datos, cópialos aquí y pégalos al final.",
+      "datosAyuda": "Si el formulario de GitHub se abre sin estos datos, se pueden copiar aquí y pegar al final.",
       "copiar": "Copiar datos del juego",
       "copiado": "Copiados.",
       "noCopiado": "No se han podido copiar."
     },
     "mapa": {
       "volver": "Volver",
-      "etiqueta": "Mapa del mundo de 2010. Arrastra para moverte, usa la rueda para acercar (al acercarte aparecen las regiones), haz clic en un país, una región o una ciudad para ver su ficha, Escape para quitar la selección, C para elegir la capa del mapa, clic derecho (o la tecla de menú) para las acciones, M para silenciar el sonido y F para ver el rendimiento.",
+      "etiqueta": "Mapa del mundo de 2010. Al arrastrar se desplaza y con la rueda se acerca o se aleja (de cerca aparecen las regiones). Al pulsar un país, una región o una ciudad se abre su ficha. Teclas: Escape quita la selección, C abre las capas del mapa, M silencia el sonido y F muestra el rendimiento. El clic derecho (o la tecla de menú) abre las acciones.",
       "cargando": "Cargando el mapa…",
-      "error": "No se ha podido cargar el mapa. Comprueba la conexión.",
+      "error": "No se ha podido cargar el mapa. Conviene comprobar la conexión.",
       "pais": {
         "cerrar": "Cerrar ficha del país",
         "capital": "Capital",
@@ -95,7 +95,7 @@
         "sinDato": "Sin dato",
         "dependiente": "Territorio dependiente de {soberano}",
         "especial": "Estatus especial: {estatus}",
-        "noJugable": "No se puede elegir para jugar",
+        "noJugable": "No disponible para jugar",
         "renta": {
           "bajo": "Baja",
           "medio-bajo": "Media-baja",
@@ -247,7 +247,7 @@
           "superficie": "Extensión de la región.",
           "densidad": "Habitantes por km².",
           "actividad": "Sector con más peso en el valor añadido de la región en 2010: agricultura, industria o servicios.",
-          "capital": "Solo se da cuando es segura; si no, la ciudad más poblada."
+          "capital": "Si no hay una capital definida, se muestra la ciudad más poblada."
         },
         "sectores": {
           "titulo": "Valor añadido por sectores (2010)",
@@ -396,11 +396,11 @@
         "datos2010": "A 1 de enero de 2010",
         "leyenda": "Leyenda de la capa del mapa",
         "selector": {
-          "boton": "Capa del mapa: {capa}. Pulsa C para elegir otra",
+          "boton": "Capa del mapa: {capa}. Tecla C para cambiarla",
           "titulo": "Capa del mapa (C)",
           "menu": "Capas del mapa"
         },
-        "porRegiones": "Al acercarte, también por regiones.",
+        "porRegiones": "De cerca se muestra también por regiones.",
         "regionesDensidad": "La superficie de las regiones se mide en el mapa."
       },
       "menu": {
@@ -417,12 +417,12 @@
     "componentes": {
       "cerrarVentana": "Cerrar la ventana «{titulo}»",
       "cerrarPanel": "Cerrar el panel «{titulo}»",
-      "moverVentana": "Arrastra el título para mover la ventana (con el teclado: Alt + flechas)",
+      "moverVentana": "Al arrastrar el título se mueve la ventana (con el teclado: Alt + flechas)",
       "sinDato": "—",
       "graficos": {
         "verTabla": "Ver como tabla",
         "verGrafico": "Ver como gráfico",
-        "resumenLineas": "{titulo}: {series}, de {desde} a {hasta}. Usa las flechas para ver cada valor o la vista de tabla.",
+        "resumenLineas": "{titulo}: {series}, de {desde} a {hasta}. Las flechas recorren los valores; también se puede consultar como tabla.",
         "anio": "Año",
         "nombre": "Nombre",
         "valor": "Valor"
@@ -431,9 +431,9 @@
     "secciones": {
       "etiqueta": "Secciones del gobierno",
       "tecla": "Tecla {tecla}",
-      "llega": "Se llena en la Fase {n} · {fase} (v{version})",
-      "sinFase": "Todavía no tiene fase en la hoja de ruta: está en el diseño (GDD, sección 6.4) y se planificará más adelante.",
-      "vacia": "Esta parte de la ventana todavía está vacía: así se ve dónde irá cada cosa.",
+      "llega": "Disponible en la Fase {n} · {fase} (v{version})",
+      "sinFase": "Todavía no tiene una fase asignada en la hoja de ruta; se planificará más adelante.",
+      "vacia": "Esta sección todavía no está disponible: se muestra para indicar qué contendrá.",
       "apartados": {
         "gobierno": "Gobierno",
         "ministerios": "Ministerios",
@@ -470,7 +470,7 @@
           },
           "asesores": {
             "titulo": "Asesores",
-            "texto": "Cada ministro avisa de los problemas y propone medidas («El paro juvenil supera el 40 %. Propuesta: plan de empleo joven»)."
+            "texto": "Cada ministro advierte de los problemas y propone medidas («El paro juvenil supera el 40 %. Propuesta: plan de empleo joven»)."
           }
         }
       },
@@ -492,7 +492,7 @@
           },
           "simulador": {
             "titulo": "Simulador",
-            "texto": "Qué pasa si cambias un impuesto: «si subes el IVA un punto, recaudarás X», con sus efectos en el consumo, la inversión y la desigualdad."
+            "texto": "Efectos previstos de un cambio en los impuestos: recaudación, precios, empleo, desigualdad y empresas."
           }
         }
       },
@@ -501,11 +501,11 @@
         "pestanas": {
           "hemiciclo": {
             "titulo": "Hemiciclo",
-            "texto": "Los diputados, cómo votarían hoy y por qué, y las últimas votaciones."
+            "texto": "Los diputados, su intención de voto y sus motivos, y las últimas votaciones."
           },
           "impuestos": {
             "titulo": "Impuestos",
-            "texto": "Todos los impuestos y las tasas, para llevarlos a votar."
+            "texto": "Todos los impuestos y las tasas, para proponer cambios."
           },
           "partidos": {
             "titulo": "Grupos",
@@ -526,7 +526,7 @@
           },
           "historial": {
             "titulo": "Historial de leyes",
-            "texto": "Las leyes aprobadas y derogadas durante la partida, con su fecha y su votación (petición del jugador)."
+            "texto": "Las leyes aprobadas y derogadas durante la partida, con su fecha y su votación."
           }
         }
       },
@@ -647,7 +647,7 @@
           },
           "obligaciones": {
             "titulo": "Beneficios y obligaciones",
-            "texto": "Lo que da y lo que exige cada organización: adhesiones, salidas y expulsiones."
+            "texto": "Ventajas y compromisos de cada organización: adhesiones, salidas y expulsiones."
           }
         }
       },
@@ -721,7 +721,7 @@
         "pestanas": {
           "noticias": {
             "titulo": "Noticias",
-            "texto": "Teletipo de noticias y centro de notificaciones."
+            "texto": "Noticias del mundo y centro de notificaciones."
           }
         }
       },
@@ -730,7 +730,7 @@
         "pestanas": {
           "mensual": {
             "titulo": "Informe del mes",
-            "texto": "Resumen de cada mes con lo más importante para tu país."
+            "texto": "Resumen de cada mes con lo más relevante para el país."
           },
           "anual": {
             "titulo": "Informe anual",
@@ -743,7 +743,7 @@
         "pestanas": {
           "historial": {
             "titulo": "Historial",
-            "texto": "Línea de tiempo con los hechos clave de la partida."
+            "texto": "Línea de tiempo con los hechos principales de la partida."
           }
         }
       },
@@ -752,7 +752,7 @@
         "pestanas": {
           "comparador": {
             "titulo": "Comparar países",
-            "texto": "Compara tu país con otros en gráficos."
+            "texto": "Comparación gráfica del país con otros."
           },
           "clasificaciones": {
             "titulo": "Clasificaciones",
@@ -769,11 +769,11 @@
           },
           "presupuesto": {
             "titulo": "Presupuesto",
-            "texto": "Cuánto dinero recibe el ministerio y cómo se reparte entre sus partidas."
+            "texto": "Dinero que recibe el ministerio y su reparto entre las distintas partidas."
           },
           "leyes": {
             "titulo": "Leyes",
-            "texto": "Las leyes de este ministerio: proponerlas, llevarlas al parlamento y aprobarlas o derogarlas."
+            "texto": "Las leyes de este ministerio: proponerlas, presentarlas en el Parlamento y aprobarlas o derogarlas."
           },
           "acciones": {
             "titulo": "Acciones",
@@ -789,11 +789,11 @@
           },
           "impuestos": {
             "titulo": "Impuestos y tasas",
-            "texto": "Los impuestos, las tasas y las multas de este ministerio: lo que recauda cada uno, quién lo paga y cambiarlos."
+            "texto": "Los impuestos, las tasas y las multas de este ministerio: su recaudación, quién los paga y cómo modificarlos."
           }
         }
       },
-      "ministeriosNota": "Cada ministerio tendrá ministro, presupuesto, indicadores clave, infraestructuras propias y acciones (GDD, sección 6.4).",
+      "ministeriosNota": "Cada ministerio tendrá ministro, presupuesto, indicadores clave, infraestructuras propias y acciones.",
       "ministerios": {
         "presidencia": {
           "nombre": "Presidencia",
@@ -912,7 +912,7 @@
         "pestanas": {
           "curso": {
             "titulo": "Efectos en curso",
-            "texto": "Lo que está cambiando los datos de tu país (leyes, tecnologías, eventos…), desde cuándo y hasta cuándo."
+            "texto": "Factores que modifican los datos del país (leyes, tecnologías, eventos…), con su fecha de inicio y de fin."
           }
         }
       }
@@ -921,9 +921,9 @@
       "abrir": "Buscar",
       "atajo": "Buscar un país, una región o una ciudad (tecla B)",
       "titulo": "Buscar en el mapa",
-      "marcador": "Busca un país, una región o una ciudad…",
+      "marcador": "País, región o ciudad…",
       "cargando": "Cargando las regiones…",
-      "vacio": "No hay nada que se llame «{texto}».",
+      "vacio": "Ningún resultado para «{texto}».",
       "ayuda": "↑ ↓ para elegir · Intro para ir · Esc para cerrar",
       "resultados": "{n} resultados",
       "tipos": {
@@ -943,10 +943,10 @@
       "titulo": "Nueva partida",
       "volver": "Volver",
       "fecha": "1 de enero de 2010",
-      "elige": "Elige tu país",
-      "eligeAyuda": "Haz clic en el mapa o en la lista. Puedes jugar con cualquiera de los {n} países.",
+      "elige": "Elección del país",
+      "eligeAyuda": "Se puede elegir en el mapa o en la lista. Hay {n} países disponibles.",
       "filtrar": "Filtrar países",
-      "filtrarMarcador": "Escribe un nombre…",
+      "filtrarMarcador": "Nombre del país…",
       "ordenar": "Ordenar por",
       "criterios": {
         "nombre": "Nombre",
@@ -955,26 +955,26 @@
         "pibPerCapita": "PIB por habitante",
         "region": "Región del mundo"
       },
-      "lista": "Países jugables",
-      "ninguno": "Ningún país se llama así.",
-      "noJugable": "{pais} no se puede elegir: {motivo}",
+      "lista": "Países disponibles",
+      "ninguno": "Ningún país coincide con la búsqueda.",
+      "noJugable": "{pais} no está disponible: {motivo}",
       "motivos": {
         "especial": "no tiene Estado propio.",
-        "pais": "su gobierno no se puede llevar en el juego.",
+        "pais": "su gobierno no se puede dirigir en el juego.",
         "dependiente": "es un territorio dependiente."
       },
-      "sinElegir": "Aún no has elegido país.",
+      "sinElegir": "Ningún país seleccionado.",
       "resumen": {
-        "titulo": "Tu país",
+        "titulo": "País seleccionado",
         "regimen": "Régimen",
-        "lider": "Gobierna",
+        "lider": "Dirigente",
         "poblacion": "Población",
         "pib": "PIB",
         "pibPerCapita": "PIB por habitante",
         "capital": "Capital",
         "tesoreria": "Tesorería inicial",
         "popularidad": "Popularidad inicial",
-        "desglose": "Cómo se estiman",
+        "desglose": "Cómo se calculan",
         "factores": {
           "base": "Punto de partida",
           "crecimiento": "Crecimiento económico",
@@ -997,58 +997,63 @@
           },
           "normal": {
             "nombre": "Normal",
-            "descripcion": "El equilibrio pensado para el juego."
+            "descripcion": "El equilibrio previsto para el juego."
           },
           "realista": {
             "nombre": "Realista",
             "descripcion": "Tan exigente como el mundo real."
           }
         },
-        "dificultadAviso": "Sus efectos llegan con la revisión final del juego (Fase 106).",
+        "dificultadAviso": "Sus efectos llegarán con la revisión final del juego (Fase 106).",
         "eventos": "Eventos históricos",
-        "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… pueden ocurrir si la situación lo permite, sin guion fijo."
+        "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… Pueden producirse si la situación lo permite, sin un guion fijo."
       },
-      "empezar": "Empezar con {pais}",
-      "empezarSin": "Elige un país para empezar"
+      "empezar": "Comenzar con {pais}",
+      "empezarSin": "Es necesario elegir un país"
     },
     "partida": {
       "barra": "Estado de la partida",
       "menu": "Menú",
       "menuAyuda": "Menú de la partida: guardar, cargar, ajustes y salir",
-      "pais": "Tu país: {pais}. Pulsa para ir a él en el mapa.",
+      "pais": "País: {pais}. Al pulsar, el mapa se centra en él.",
       "fecha": "Fecha",
-      "fechaAyuda": "Fecha y hora de la partida, en la hora local de {capital} ({huso}). El reloj corre por horas: una hora cada 2 s a ×1.",
+      "fechaAyuda": "Fecha y hora de la partida, en la hora local de {capital} ({huso}). Un día dura unos 5 segundos a velocidad normal, 1,5 a velocidad rápida y medio segundo a velocidad muy rápida.",
       "tesoreria": "Tesorería",
-      "tesoreriaAyuda": "Dinero en caja del Estado. Cada mes entra lo que se recauda y sale lo que se gasta; si baja de un mes de gastos, el Estado emite deuda (Fase 17). Empezó con los ingresos de un mes.",
+      "tesoreriaAyuda": "Dinero disponible del Estado. Cada mes aumenta con la recaudación y disminuye con los gastos; si es inferior a un mes de gastos, el Estado emite deuda. Al inicio equivale a los ingresos de un mes.",
       "popularidad": "Popularidad",
-      "popularidadAyuda": "Popularidad del gobierno: depende de la economía, de los años del líder en el cargo y del régimen. La opinión pública llega en la Fase 59.",
+      "popularidadAyuda": "Popularidad del Gobierno: depende de la economía, de los años del dirigente en el cargo y del régimen. La opinión pública llegará en la Fase 59.",
       "salir": {
         "titulo": "¿Salir al menú?",
-        "texto": "No hay nada sin guardar: lo que tengas guardado podrás cargarlo después.",
+        "texto": "No hay cambios sin guardar. Las partidas guardadas se pueden cargar más adelante.",
         "aceptar": "Salir al menú",
-        "cancelar": "Seguir jugando"
+        "cancelar": "Continuar la partida"
       },
       "transicion": {
-        "etiqueta": "Empieza la partida con {pais}",
+        "etiqueta": "Comienza la partida con {pais}",
         "rol": "Al frente del Gobierno",
-        "saltar": "Pulsa cualquier tecla para seguir"
+        "saltar": "Cualquier tecla para continuar"
       },
       "hora": "Hora",
       "tiempo": {
         "etiqueta": "Velocidad del tiempo",
         "pausar": "Pausar (espacio)",
-        "seguir": "Seguir (espacio)",
-        "velocidad": "Velocidad ×{n} (tecla {tecla})",
+        "seguir": "Reanudar (espacio)",
+        "velocidad": "Velocidad {nombre} (tecla {tecla})",
         "enPausa": "En pausa",
-        "aVelocidad": "Velocidad ×{n}"
+        "aVelocidad": "Velocidad {nombre}",
+        "nombres": {
+          "normal": "normal",
+          "rapida": "rápida",
+          "muyRapida": "muy rápida"
+        }
       }
     },
     "efectos": {
-      "intro": "Lo que está cambiando los datos de tu país (leyes, tecnologías, eventos…), desde cuándo y hasta cuándo. Al terminar, cada efecto desaparece solo.",
-      "ninguno": "No hay ningún efecto en curso. Llegarán con las leyes, la tecnología, los eventos y los edificios.",
-      "sinPartida": "Los efectos en curso se ven durante una partida.",
+      "intro": "Factores que modifican los datos del país (leyes, tecnologías, eventos…), con su fecha de inicio y de fin. Al concluir, cada efecto desaparece automáticamente.",
+      "ninguno": "No hay ningún efecto en curso. Se producirán con las leyes, la tecnología, los eventos y los edificios.",
+      "sinPartida": "Los efectos en curso se muestran durante una partida.",
       "enCurso": "En curso",
-      "empieza": "Empieza el {fecha}",
+      "empieza": "Comienza el {fecha}",
       "desdeHasta": "Del {desde} al {hasta}",
       "desdePermanente": "Desde el {desde}, sin fecha de fin",
       "hasta": "hasta el {fecha}",
@@ -1079,11 +1084,11 @@
         "salir": "Salir al menú"
       },
       "importar": "Importar un archivo…",
-      "importarAyuda": "Carga una partida exportada como archivo .json (de este u otro navegador).",
+      "importarAyuda": "Permite cargar una partida exportada como archivo .json (de este u otro navegador).",
       "exportado": "Exportada: {nombre}",
       "guardando": "Guardando…",
       "guardarTitulo": "Guardar partida",
-      "guardarNota": "Ponle un nombre si quieres y elige una ranura. Después, Ctrl+S guarda al momento en la última que hayas usado (con el mismo nombre).",
+      "guardarNota": "El nombre es opcional. Una vez elegida la ranura, Ctrl+S guarda de inmediato en la última utilizada, con el mismo nombre.",
       "cargarTitulo": "Cargar partida",
       "cargarNota": "Las cinco ranuras, los guardados automáticos de los tres últimos meses y el del 1 de enero de cada año.",
       "ranura": "Ranura {n}",
@@ -1097,33 +1102,33 @@
       "guardadaEl": "Guardada el {momento}",
       "ninguno": "Todavía no hay partidas guardadas.",
       "entendido": "Entendido",
-      "soloMemoria": "Este navegador no deja guardar datos: las partidas solo durarán mientras no cierres la página.",
+      "soloMemoria": "Este navegador no permite guardar datos: las partidas solo se conservarán mientras la página permanezca abierta.",
       "sobrescribir": {
         "titulo": "¿Sobrescribir la ranura {n}?",
-        "texto": "Ahora tiene {partida}. Se sustituirá por la partida actual.",
+        "texto": "Contiene {partida}. Se sustituirá por la partida actual.",
         "aceptar": "Sobrescribir",
         "cancelar": "Cancelar"
       },
       "cargarAviso": {
         "titulo": "¿Cargar esta partida?",
-        "texto": "{partida}. Lo que no hayas guardado de la partida actual se perderá.",
+        "texto": "{partida}. Se perderán los cambios sin guardar de la partida actual.",
         "aceptar": "Cargar",
         "cancelar": "Cancelar"
       },
       "salir": {
         "titulo": "¿Guardar antes de salir?",
-        "texto": "Lo jugado desde la última vez que guardaste se perderá si sales sin guardar.",
+        "texto": "Si se sale sin guardar, se perderá lo jugado desde el último guardado.",
         "guardar": "Guardar y salir",
         "sinGuardar": "Salir sin guardar",
-        "cancelar": "Seguir jugando"
+        "cancelar": "Continuar la partida"
       },
       "hecho": "Guardada en la ranura {n}",
       "hechoAutomatico": "Guardado automático",
-      "error": "No se ha podido guardar la partida. Comprueba que el navegador deja guardar datos y que queda espacio.",
+      "error": "No se ha podido guardar la partida. Conviene comprobar que el navegador permite guardar datos y que queda espacio.",
       "errorCargar": {
-        "noEsPartida": "Esto no es una partida de este juego.",
-        "formatoFuturo": "Esta partida es de una versión más nueva del juego: actualiza la página para cargarla.",
-        "danado": "Este guardado está dañado y no se puede cargar.",
+        "noEsPartida": "El archivo no contiene una partida de este juego.",
+        "formatoFuturo": "Esta partida corresponde a una versión posterior del juego: es necesario actualizar la página para cargarla.",
+        "danado": "Esta partida guardada está dañada y no se puede cargar.",
         "otro": "No se ha podido leer la partida guardada."
       }
     },
@@ -1131,20 +1136,20 @@
       "titulo": "Presupuesto del Estado",
       "delPib": "{valor} del PIB",
       "ingresos": "Ingresos",
-      "ingresosAyuda": "Lo que recauda el Estado al año: impuestos, cotizaciones y otros ingresos ({pib}, para comparar con otros países). Sigue a la economía: en una recesión se recauda menos.",
+      "ingresosAyuda": "Lo que recauda el Estado en un año: impuestos, cotizaciones y otros ingresos ({pib}, para comparar con otros países). Depende de la economía: en una recesión se recauda menos.",
       "gastos": "Gastos",
-      "gastosAyuda": "Lo que gasta el Estado al año: ministerios, pensiones, desempleo e intereses de la deuda ({pib}).",
+      "gastosAyuda": "Lo que gasta el Estado en un año: ministerios, pensiones, desempleo e intereses de la deuda ({pib}).",
       "deficit": "Déficit",
       "superavit": "Superávit",
-      "saldoAyuda": "Ingresos menos gastos. Si es negativo (déficit), el Estado emite deuda para cubrirlo; si es positivo, paga deuda y ahorra. Entre paréntesis, lo que supone frente a lo que se ingresa ({pib}).",
+      "saldoAyuda": "Diferencia entre ingresos y gastos. Si es negativa (déficit), el Estado emite deuda para cubrirla; si es positiva, amortiza deuda y ahorra. Entre paréntesis, su proporción respecto a los ingresos ({pib}).",
       "deuda": "Deuda pública",
-      "deudaAyuda": "Lo que debe el Estado ({pib}: así lo miran las agencias y los mercados), al {tipo} de interés medio (la deuda que vence y la nueva se pagan al tipo de mercado de cada mes). Crece con cada déficit.",
+      "deudaAyuda": "Total que debe el Estado ({pib}, la medida que emplean las agencias y los mercados), a un interés medio del {tipo}. La deuda que vence y la nueva se pagan al tipo de mercado de cada mes. Aumenta con cada déficit.",
       "intereses": "Intereses de la deuda",
-      "interesesAyuda": "Lo que cuesta cada año la deuda: más deuda, más intereses, y más déficit (bola de nieve). Entre paréntesis, la parte de lo que se ingresa que se va en intereses ({pib}).",
+      "interesesAyuda": "Coste anual de la deuda. A mayor deuda, más intereses y más déficit, que a su vez aumenta la deuda. Entre paréntesis, la parte de los ingresos que se destina a intereses ({pib}).",
       "tesoreria": "Tesorería",
-      "tesoreriaAyuda": "Dinero en caja. Si baja de un mes de gastos, el Estado emite deuda; si pasa de tres, paga deuda.",
-      "ingresosTitulo": "De dónde salen los ingresos (% de lo recaudado)",
-      "gastosTitulo": "En qué se gasta (% de lo gastado)",
+      "tesoreriaAyuda": "Dinero disponible. Si es inferior a un mes de gastos, el Estado emite deuda; si supera los tres, amortiza deuda.",
+      "ingresosTitulo": "Origen de los ingresos (% de lo recaudado)",
+      "gastosTitulo": "Destino del gasto (% de lo gastado)",
       "tipos": {
         "rentaPersonas": "Renta de las personas",
         "rentaSociedades": "Sociedades",
@@ -1169,27 +1174,27 @@
         "inversion": "Inversión",
         "inversionAyuda": "Obras, edificios, equipos e infraestructuras.",
         "mantenimiento": "Mantenimiento",
-        "mantenimientoAyuda": "Compras de bienes y servicios para funcionar.",
+        "mantenimientoAyuda": "Compras de bienes y servicios necesarios para su funcionamiento.",
         "programas": "Programas",
-        "programasAyuda": "Transferencias, subvenciones y ayudas que reparte el ministerio."
+        "programasAyuda": "Transferencias, subvenciones y ayudas que concede el ministerio."
       },
       "graficoTitulo": "Ingresos y gastos desde enero de 2010 (miles de millones de $ al año)",
       "graficoDeudaTitulo": "Deuda pública desde enero de 2010 (miles de millones de $)",
       "ministeriosTitulo": "Gasto de cada ministerio",
-      "ventanaNota": "La deuda se podrá gestionar en la Fase 20.",
-      "sinDatos": "No hay datos para su presupuesto.",
-      "rating": "Rating de la deuda",
-      "ratingAyuda": "La nota que dan las agencias a la deuda del país según su prima de riesgo, de AAA (la mejor) a C (los mercados no prestan); D es el impago. Se revisa cada trimestre y se mueve como mucho dos escalones.",
+      "ventanaNota": "La deuda se gestiona en el Ministerio de Economía y Hacienda, en la pestaña «Deuda y Tesoro».",
+      "sinDatos": "El presupuesto de este país no está disponible.",
+      "rating": "Calificación de la deuda",
+      "ratingAyuda": "Calificación que otorgan las agencias a la deuda del país según su prima de riesgo, de AAA (la mejor) a C (los mercados no conceden préstamos); D indica impago. Se revisa cada trimestre y varía como máximo dos escalones.",
       "prima": "Prima de riesgo",
       "primaValor": "{puntos} puntos (bono a 10 años al {tipo})",
-      "primaAyuda": "Lo que paga el país por encima del tipo de base para que le presten. Sube con la deuda, el déficit, la inflación y la inestabilidad, y baja con la renta y el crecimiento. Con ella se encarecen la deuda y el crédito. Por encima de {umbral} puntos, los mercados dejan de prestar (crisis de deuda).",
+      "primaAyuda": "Interés adicional que paga el país sobre el tipo de referencia para obtener financiación. Aumenta con la deuda, el déficit, la inflación y la inestabilidad, y disminuye con la renta y el crecimiento. Encarece la deuda y el crédito. Por encima de {umbral} puntos, los mercados dejan de prestar (crisis de deuda).",
       "crisis": "Crisis de deuda",
       "crisisEstado": {
         "fmi": "Rescate del FMI: quedan {meses} meses",
         "impago": "Impago: quedan {meses} meses",
-        "decidiendo": "Por decidir: los mercados están cerrados"
+        "decidiendo": "Pendiente de decisión: los mercados están cerrados"
       },
-      "crisisAyuda": "Los mercados no prestan al país. Con el rescate del FMI, la deuda se paga al 3,5 % a cambio de un ajuste (recortes y subidas de impuestos). En un impago no se pagan intereses, pero solo se puede gastar lo que se recauda.",
+      "crisisAyuda": "Los mercados no prestan al país. Con el rescate del FMI, la deuda se paga al 3,5 % a cambio de un ajuste (recortes y subidas de impuestos). En caso de impago no se abonan intereses, pero solo se puede gastar lo que se recauda.",
       "graficoPrimaTitulo": "Prima de riesgo desde enero de 2010 (puntos)",
       "cierreMercados": "Cierre de los mercados",
       "primaCorta": "Prima",
@@ -1202,87 +1207,87 @@
       "cerrar": "Cerrar la alerta",
       "recesion": {
         "titulo": "Recesión",
-        "texto": "El PIB lleva dos trimestres seguidos cayendo ({valor} en seis meses). Con él caen el empleo y la confianza; si no se corrige, la caída se alimenta sola."
+        "texto": "El PIB acumula dos trimestres consecutivos de caída ({valor} en seis meses). También disminuyen el empleo y la confianza; si no se corrige, la recesión se agravará."
       },
       "paro": {
-        "titulo": "El paro se dispara",
-        "texto": "El paro ha subido más de 2 puntos en un año y ya está en el {valor}. Los parados gastan menos y, si se queda alto, parte se volverá estructural."
+        "titulo": "Fuerte aumento del paro",
+        "texto": "El paro ha aumentado más de 2 puntos en un año y alcanza el {valor}. Los desempleados consumen menos y, si la situación se prolonga, una parte del paro se volverá estructural."
       },
       "inflacion": {
         "titulo": "Inflación alta",
-        "texto": "Los precios suben un {valor} al año. Por encima del 10 %, la incertidumbre resta inversión y confianza a las empresas."
+        "texto": "Los precios suben un {valor} al año. Por encima del 10 %, la incertidumbre reduce la inversión y la confianza de las empresas."
       },
       "inflacionGrave": {
-        "titulo": "Inflación desbocada",
-        "texto": "Los precios suben un {valor} al año. La inversión cae con fuerza y la confianza de las empresas se hunde. (El banco central, que puede frenarla, llega en la Fase 26.)"
+        "titulo": "Inflación descontrolada",
+        "texto": "Los precios suben un {valor} al año. La inversión y la confianza de las empresas caen con fuerza. (El banco central, que puede contenerla, llegará en la Fase 26.)"
       },
       "deflacion": {
         "titulo": "Deflación",
-        "texto": "Los precios bajan ({valor} al año): se espera a que bajen más y se consume menos, lo que frena la economía."
+        "texto": "Los precios bajan ({valor} al año). Los hogares aplazan sus compras a la espera de nuevas bajadas, lo que frena la economía."
       },
       "crisisDeuda": {
         "titulo": "Crisis de deuda",
-        "texto": "La prima de riesgo ha llegado a {valor} puntos y los mercados ya no prestan al país: no puede renovar la deuda que vence ni cubrir su déficit."
+        "texto": "La prima de riesgo ha alcanzado los {valor} puntos y los mercados han dejado de prestar al país, que no puede renovar la deuda que vence ni cubrir su déficit."
       },
       "ratingBaja": {
-        "titulo": "Bajan el rating",
-        "texto": "Las agencias rebajan la nota de la deuda a {rating} (prima de riesgo de {valor} puntos). La deuda nueva y la que vence se pagarán más caras, y el crédito se encarece para empresas y familias."
+        "titulo": "Rebaja de la calificación de la deuda",
+        "texto": "Las agencias rebajan la calificación de la deuda a {rating} (prima de riesgo de {valor} puntos). Aumenta el coste de la deuda nueva y de la que vence, así como el del crédito para empresas y familias."
       },
       "ratingSube": {
-        "titulo": "Suben el rating",
-        "texto": "Las agencias suben la nota de la deuda a {rating} (prima de riesgo de {valor} puntos). La deuda nueva y el crédito salen más baratos."
+        "titulo": "Mejora de la calificación de la deuda",
+        "texto": "Las agencias elevan la calificación de la deuda a {rating} (prima de riesgo de {valor} puntos). Disminuye el coste de la deuda nueva y del crédito."
       },
       "sinTesoreria": {
-        "titulo": "Sin dinero en la tesorería",
-        "texto": "La tesorería se ha quedado en {valor} y el Tesoro no ha emitido deuda para cubrirlo: el país deja de pagar. Se borra la mitad de la deuda, no se pagan intereses durante cuatro años y el rating cae a D, pero nadie presta: hay que gastar solo lo que se recauda."
+        "titulo": "Tesorería agotada",
+        "texto": "La tesorería es de {valor} y el Tesoro no ha emitido deuda para cubrirla: el país deja de pagar. Se cancela la mitad de la deuda y no se abonan intereses durante cuatro años, pero la calificación cae a D y nadie concede préstamos: solo se puede gastar lo que se recauda."
       },
       "tesoreriaBaja": {
-        "titulo": "Queda poca tesorería",
-        "texto": "Con el Tesoro automático apagado, en la tesorería quedan {valor}: menos de un mes de gasto. Si se acaba sin emitir deuda, el país dejará de pagar."
+        "titulo": "Tesorería insuficiente",
+        "texto": "El Tesoro automático está desactivado y en la tesorería quedan {valor}, menos de un mes de gasto. Si se agota sin emitir deuda, el país dejará de pagar."
       },
       "ayudaRetirada": {
-        "titulo": "Retiran la ayuda",
-        "texto": "No se ha cumplido el objetivo de déficit: quien prestaba retira lo que faltaba por llegar (había entregado {valor}). Sin su respaldo, la prima sube, y no volverá a prestar en dos años."
+        "titulo": "Retirada de la ayuda",
+        "texto": "No se ha cumplido el objetivo de déficit y se retira la parte de la ayuda pendiente de entrega (se habían entregado {valor}). Sin ese respaldo, la prima aumenta y no habrá nuevos préstamos en dos años."
       }
     },
     "sucesos": {
       "aviso": "Pausa automática",
-      "seguir": "Seguir",
-      "cerrar": "Quedarse en pausa",
+      "seguir": "Continuar",
+      "cerrar": "Mantener en pausa",
       "cuando": "{fecha}, {hora}",
-      "ayuda": "Intro sigue la partida; Escape la deja en pausa. Puedes desactivar la pausa automática en Ajustes.",
+      "ayuda": "Intro continúa la partida; Escape la mantiene en pausa. La pausa automática se puede desactivar en Ajustes.",
       "prueba": {
         "titulo": "Suceso de prueba",
-        "texto": "Así te avisará el juego de un suceso importante, como una declaración de guerra o una moción de censura: la partida se para sola justo en ese momento. Es solo una prueba («?prueba» en la dirección).",
+        "texto": "Así se anuncia un suceso importante, como una declaración de guerra o una moción de censura: la partida se detiene en ese momento. Es solo una prueba («?prueba» en la dirección).",
         "efecto": "Efecto de prueba"
       },
-      "ayudaAccion": "Intro abre la respuesta; Escape deja la partida en pausa. Puedes desactivar la pausa automática en Ajustes."
+      "ayudaAccion": "Intro abre la respuesta; Escape mantiene la partida en pausa. La pausa automática se puede desactivar en Ajustes."
     },
     "economia": {
       "enLaPartida": "En la partida",
       "datos2010": "El país en 2010",
       "pib": "PIB real",
-      "pibAyuda": "Lo que produce el país al ritmo de un año, en dólares de 2010 (sin la subida de los precios).",
+      "pibAyuda": "Valor de lo que produce el país en un año, en dólares de 2010 (sin el efecto de la subida de los precios).",
       "pibNominal": "PIB nominal",
-      "pibNominalAyuda": "El PIB real a los precios de ahora (dólares corrientes): crece también con la inflación.",
+      "pibNominalAyuda": "PIB real expresado en precios actuales (dólares corrientes): también aumenta con la inflación.",
       "paro": "Paro",
-      "paroAyuda": "Parados sobre la población activa; entre paréntesis, cuánto ha cambiado en 12 meses. Sube cuando la economía produce por debajo de lo que podría (ley de Okun) y, si se queda alto mucho tiempo, parte se vuelve estructural y ya no baja solo. Los parados gastan menos y el paro hunde la confianza.",
+      "paroAyuda": "Porcentaje de la población activa que busca empleo y no lo encuentra; entre paréntesis, su variación en 12 meses. Aumenta cuando la economía produce por debajo de su capacidad y, si se mantiene alto mucho tiempo, una parte se vuelve estructural y no disminuye por sí sola. Los desempleados consumen menos y el paro reduce la confianza.",
       "inflacion": "Inflación",
-      "inflacionAyuda": "Cuánto suben los precios al año al ritmo de este mes. Cada país arrastra la suya: baja con mucho paro y sube cuando falta (por ejemplo, si se gasta de más). Por encima del 10 % resta inversión y confianza de las empresas; con deflación (en negativo) se consume menos. El banco central, que la frena, llega en la Fase 26.",
+      "inflacionAyuda": "Subida anual de los precios según el ritmo de este mes. Cada país parte de un nivel propio: disminuye cuando hay mucho paro y aumenta cuando escasean los trabajadores (por ejemplo, con un gasto excesivo). Por encima del 10 % reduce la inversión y la confianza de las empresas; si es negativa (deflación), disminuye el consumo. El banco central, que puede contenerla, llegará en la Fase 26.",
       "crecimiento": "Crecimiento (12 meses)",
       "crecimientoDesde": "Crecimiento desde 2010 (anual)",
-      "crecimientoAyuda": "Cuánto ha crecido el PIB real en los últimos 12 meses (o, si aún no ha pasado un año, desde enero de 2010). Empieza con el crecimiento de 2010 y se acerca poco a poco al potencial.",
+      "crecimientoAyuda": "Variación del PIB real en los últimos 12 meses (o desde enero de 2010, si aún no ha transcurrido un año). Parte del crecimiento de 2010 y se aproxima de forma gradual al potencial.",
       "potencial": "Crecimiento potencial",
-      "potencialAyuda": "Lo que crecería el país con su inversión, su población y su productividad, sin el empuje (o el freno) de 2010 ni el de la confianza.",
+      "potencialAyuda": "Crecimiento que permiten la inversión, la población y la productividad del país, sin el impulso (o el freno) inicial de 2010 ni el de la confianza.",
       "confianzaConsumidores": "Confianza de los consumidores",
       "confianzaEmpresas": "Confianza de las empresas",
-      "confianzaAyuda": "Índice: 100 es lo normal. Sube cuando el país crece por encima de su potencial y baja cuando crece por debajo; con más confianza se consume y se invierte más.",
+      "confianzaAyuda": "Índice en el que 100 es el valor habitual. Aumenta cuando el país crece por encima de su potencial y disminuye cuando crece por debajo. Con más confianza, aumentan el consumo y la inversión.",
       "consumo": "Consumo de los hogares",
-      "consumoAyuda": "Lo que gastan los hogares, en % del PIB. Lo mueve la confianza.",
+      "consumoAyuda": "Gasto de los hogares, en % del PIB. Depende de la confianza.",
       "inversion": "Inversión",
-      "inversionAyuda": "Lo que se invierte en máquinas, edificios e infraestructuras, en % del PIB: se suma al capital y hace crecer la producción.",
+      "inversionAyuda": "Gasto en maquinaria, edificios e infraestructuras, en % del PIB. Se suma al capital del país y aumenta la producción.",
       "ahorro": "Ahorro nacional",
-      "ahorroAyuda": "Lo que no consumen los hogares ni el Estado, en % del PIB.",
+      "ahorroAyuda": "Parte de la producción que no consumen los hogares ni el Estado, en % del PIB.",
       "sectoresTitulo": "Producción por sectores",
       "sectores": {
         "agricultura": "Agricultura y pesca",
@@ -1298,23 +1303,23 @@
       "milesDeMillones": "{valor} mil M$",
       "nota": "PIB real en dólares de 2010.",
       "graficoPreciosTitulo": "Paro e inflación desde enero de 2010 (%)",
-      "sinDatos": "Sin datos para su economía.",
-      "ventanaNota": "La pantalla completa de Economía y el banco central llegan en la Fase 26."
+      "sinDatos": "La economía de este país no está disponible.",
+      "ventanaNota": "La pantalla completa de Economía y el banco central llegarán en la Fase 26."
     },
     "decisiones": {
       "crisisDeuda": {
-        "pregunta": "Hay que elegir una salida:\n• Rescate del FMI: presta al 3,5 % durante tres años a cambio de un ajuste (recortes de los ministerios y subidas de impuestos, con recesión) hasta dejar el déficit en el 3 % del PIB.\n• Impago: se borra la mitad de la deuda y no se pagan intereses durante cuatro años, pero el rating cae a D, nadie presta (hay que recortar ministerios y pensiones hasta gastar solo lo que se recauda), la confianza se hunde y luego la prima tarda años en bajar.\n\nSi cierras sin elegir, se te volverá a preguntar el mes que viene.",
-        "fmi": "Pedir el rescate del FMI",
+        "pregunta": "El Gobierno debe elegir una salida:\n• Rescate del FMI: préstamo al 3,5 % durante tres años a cambio de un ajuste (recortes en los ministerios y subidas de impuestos, con recesión) hasta reducir el déficit al 3 % del PIB.\n• Impago: se cancela la mitad de la deuda y no se abonan intereses durante cuatro años, pero la calificación cae a D, nadie concede préstamos (es necesario recortar los ministerios y las pensiones hasta gastar solo lo que se recauda), la confianza se desploma y la prima tarda años en bajar.\n\nSi se cierra sin elegir, la decisión se volverá a plantear el próximo mes.",
+        "fmi": "Solicitar el rescate del FMI",
         "impago": "Declarar el impago"
       }
     },
     "rating": {
-      "etiqueta": "Rating {nota}: {nivel}",
+      "etiqueta": "Calificación {nota}: {nivel}",
       "niveles": {
         "excelente": "calidad máxima",
         "alto": "calidad alta",
         "medio": "grado de inversión",
-        "especulativo": "especulativo (bono basura)",
+        "especulativo": "grado especulativo",
         "riesgo": "riesgo de impago",
         "impago": "en impago"
       }
@@ -1323,18 +1328,18 @@
       "titulo": "Presupuesto",
       "enVigor": "en vigor, el de {anio}",
       "prorrogado": "en vigor, el de {anio}, prorrogado",
-      "explicacion": "Aquí ves el presupuesto y lo ajustas en general. El de cada ministerio (sus empleados, sueldos, inversión y programas) se decide en su ventana, en la pestaña «Presupuesto». Todo queda en dinero hasta que se decida otra cosa, así que con la inflación compra menos.",
+      "explicacion": "Vista general del presupuesto y ajuste conjunto del gasto. El de cada ministerio (empleados, sueldos, inversión y programas) se decide en su ventana, en la pestaña «Presupuesto». Las cantidades se mantienen fijas hasta que se modifican, por lo que la inflación reduce su valor real.",
       "ministerios": "Gasto de los ministerios",
       "gastoTotal": "Gasto total al año",
-      "ingresos": "Ingresos al ritmo de ahora",
-      "conIpc": "Subir todo con el IPC (+{ipc})",
-      "recortar": "Recortar un 5 %",
+      "ingresos": "Ingresos al ritmo actual",
+      "conIpc": "Actualizar con el IPC (+{ipc})",
+      "recortar": "Reducir un 5 %",
       "pensionesYParo": "Pensiones y paro",
-      "pensiones": "Subida de las pensiones en enero",
-      "pensionesAyuda": "Cuánto suben las pensiones cada enero. Subirlas más que los precios sube el consumo y el gasto; menos, ahorra, pero los pensionistas pierden poder de compra.",
-      "pensionesConIpc": "Con el IPC, como dice la ley",
-      "prestacion": "Prestación de cada parado",
-      "prestacionAyuda": "Lo que cobra al año, de media, cada parado. Más prestación sostiene el consumo, pero cuesta más cuanto más paro hay.",
+      "pensiones": "Revalorización de las pensiones en enero",
+      "pensionesAyuda": "Subida de las pensiones cada enero. Si supera la de los precios, aumentan el consumo y el gasto; si es inferior, el Estado ahorra, pero los pensionistas pierden poder adquisitivo.",
+      "pensionesConIpc": "Según el IPC, como establece la ley",
+      "prestacion": "Prestación por desempleo",
+      "prestacionAyuda": "Cantidad media anual que recibe cada desempleado. Una prestación mayor sostiene el consumo, pero su coste aumenta con el paro.",
       "prestacionValor": "{dinero} al año",
       "ministeriosTitulo": "Presupuesto de cada ministerio",
       "pestanaNuevo": "General",
@@ -1343,25 +1348,25 @@
       "columnas": {
         "haceUnAnio": "Hace un año",
         "ahora": "Ahora",
-        "sinCambios": "En 12 meses, sin cambios",
-        "conEste": "En 12 meses, con este presupuesto"
+        "sinCambios": "Sin cambios",
+        "conEste": "Con el ajuste"
       },
       "saldo": "Saldo",
-      "previsionNota": "Con las mismas reglas que la partida, si no cambia nada más: sin contar con lo que hagan los demás países. La columna de este presupuesto se recalcula al soltar cada deslizador.",
-      "avisoCierre": "Atención: con este presupuesto, los mercados dejarían de prestar en los próximos 12 meses (crisis de deuda).",
+      "previsionNota": "Se calcula con las mismas reglas que la partida y supone que no se producen otros cambios; no incluye las decisiones de los demás países. La columna «Con el ajuste» se actualiza al soltar cada control.",
+      "avisoCierre": "Atención: con este presupuesto, los mercados dejarían de prestar al país en los próximos 12 meses (crisis de deuda).",
       "sello": "Aprobado",
       "conAjuste": "{dinero} ({cambio})",
       "ajusteTitulo": "Ajuste general",
       "ajusteGeneral": "Todo el gasto de los ministerios",
-      "ajusteGeneralAyuda": "Sube o baja a la vez el gasto de todos los ministerios (sueldos, inversión, compras y programas).",
+      "ajusteGeneralAyuda": "Aumenta o reduce a la vez el gasto de todos los ministerios (sueldos, inversión, compras y programas).",
       "cuando": {
-        "anio": "Para el año que viene (desde el {fecha})",
+        "anio": "Para el próximo año (desde el {fecha})",
         "mes": "Extraordinario (desde el {fecha})"
       },
       "sinCambios": "Sin cambios",
       "aplicar": "Aplicar el ajuste",
-      "ordenado": "Ordenado: vale desde el {fecha}.",
-      "ministeriosNota": "Pulsa un ministerio para abrir su ventana y decidir su presupuesto.",
+      "ordenado": "Aprobado: entra en vigor el {fecha}.",
+      "ministeriosNota": "Al pulsar un ministerio se abre su ventana, donde se decide su presupuesto.",
       "ministerioFila": "{dinero} · {parte} · {empleados} empleados",
       "abrirMinisterio": "Abrir el ministerio"
     },
@@ -1370,52 +1375,52 @@
       "todoElGasto": "todo el gasto",
       "partida": "{ministerio}: {partida} {cambio} ({cuando})",
       "cuando": {
-        "anio": "para el año que viene",
+        "anio": "para el próximo año",
         "mes": "extraordinario"
       },
       "sueldos": "{ministerio}: sueldos {cambio} ({cuando})",
-      "puestos": "{ministerio}: {cantidad} puestos nuevos (tras la oposición)",
+      "puestos": "{ministerio}: {cantidad} plazas nuevas (tras la oposición)",
       "despidos": "{ministerio}: {cantidad} despidos",
-      "pensionesIpc": "Pensiones: suben con el IPC cada enero",
+      "pensionesIpc": "Pensiones: se actualizan con el IPC cada enero",
       "pensiones": "Pensiones: {cambio} cada enero",
-      "prestacion": "Prestación por parado: {dinero} al año",
+      "prestacion": "Prestación por desempleo: {dinero} al año",
       "emision": "Tesoro: emitir {dinero} de deuda",
       "recompra": "Tesoro: recomprar {dinero} de deuda",
-      "tesoroAutomatico": "Tesoro automático encendido",
-      "tesoroManual": "Tesoro automático apagado: emites tú",
+      "tesoroAutomatico": "Tesoro automático activado",
+      "tesoroManual": "Tesoro automático desactivado: la deuda se emite de forma manual",
       "acuerdo": "Acuerdo con los acreedores: {propuesta}",
       "ayuda": "Ayuda: {fuente}",
       "pendientes": "Cambios pendientes",
       "desde": "desde el {fecha}",
       "impuesto": "{impuesto}: {valor}",
-      "crearImpuesto": "Impuesto nuevo, {impuesto}: {valor}",
-      "quitarImpuesto": "Se quita: {impuesto}"
+      "crearImpuesto": "Nuevo impuesto, {impuesto}: {valor}",
+      "quitarImpuesto": "Supresión del impuesto: {impuesto}"
     },
     "ministerioPresupuesto": {
       "titulo": "Presupuesto del ministerio",
       "cabecera": "{dinero} al año · {parte} del gasto del Estado",
       "empleados": "{empleados} empleados públicos · sueldo medio de {sueldo} al año",
       "personal": "Personal",
-      "puestos": "Puestos nuevos (en negativo, despidos)",
-      "puestosNuevos": "Cuestan {dinero} al año. Empiezan el {fecha}, cuando acabe la oposición; la mitad los ocuparán parados.",
-      "despidos": "Ahorran {dinero} al año, pero vuelven al paro y su indemnización cuesta {indemnizacion}. Desde el {fecha}.",
-      "sinPuestos": "Sin puestos nuevos ni despidos.",
+      "puestos": "Plazas nuevas (en negativo, despidos)",
+      "puestosNuevos": "Coste: {dinero} al año. Se incorporan el {fecha}, al concluir la oposición; la mitad de las plazas las ocuparán desempleados.",
+      "despidos": "Ahorro: {dinero} al año, pero aumenta el paro y las indemnizaciones cuestan {indemnizacion}. Desde el {fecha}.",
+      "sinPuestos": "Sin plazas nuevas ni despidos.",
       "sueldos": "Subida de los sueldos",
-      "sueldosAyuda": "El sueldo medio de los empleados del ministerio. Subirlo cuesta en todos sus empleados; bajarlo ahorra, pero sus empleados consumen menos.",
+      "sueldosAyuda": "Sueldo medio de los empleados del ministerio. Aumentarlo eleva el coste de toda la plantilla; reducirlo ahorra, pero los empleados consumen menos.",
       "valorCambio": "{dinero} ({cambio})",
       "restoTitulo": "Inversión, compras y programas",
       "partidas": {
         "inversion": "Inversión",
-        "inversionAyuda": "Lo que invierte el ministerio al año (edificios, equipos, redes): crea capital para producir más.",
+        "inversionAyuda": "Inversión anual del ministerio (edificios, equipos y redes): aumenta la capacidad productiva del país.",
         "mantenimiento": "Compras y mantenimiento",
-        "mantenimientoAyuda": "Lo que compra y lo que cuesta mantener lo que tiene. Es consumo público.",
+        "mantenimientoAyuda": "Compras del ministerio y conservación de sus instalaciones. Es consumo público.",
         "programas": "Programas y ayudas",
-        "programasAyuda": "Ayudas, subvenciones y programas del ministerio: llegan a los hogares y a las empresas."
+        "programasAyuda": "Ayudas, subvenciones y programas del ministerio, destinados a los hogares y a las empresas."
       },
-      "obras": "Las obras, con su presupuesto de construcción que se gasta según avanzan, llegan con la Fase 39. Hasta entonces, la inversión es una partida que se sube o se baja.",
+      "obras": "Las obras, con un presupuesto de construcción que se ejecuta según avanzan, llegarán en la Fase 39. Hasta entonces, la inversión es una partida que se puede aumentar o reducir.",
       "total": "Con estos cambios: {dinero} al año ({cambio}).",
       "aplicar": "Aplicar los cambios",
-      "ordenado": "Ordenado: {n} cambios, cada uno cuando le toca (ver «Cambios pendientes»)."
+      "ordenado": "Aprobado: {n} cambios, cada uno en su fecha (véase «Cambios pendientes»)."
     },
     "tesoro": {
       "titulo": "Deuda y Tesoro",
@@ -1428,7 +1433,7 @@
       "tesoreria": "Tesorería",
       "tesoreriaValor": "{dinero} · {meses} meses de gasto",
       "mercado": "Prima de riesgo de {prima} puntos",
-      "tiposTitulo": "Lo que pide hoy el mercado",
+      "tiposTitulo": "Interés que exige hoy el mercado",
       "plazo": "Plazo",
       "tipoHoy": "Tipo",
       "vence": "Vence en",
@@ -1437,36 +1442,36 @@
         "bonos5": "Bonos a 5 años",
         "bonos10": "Bonos a 10 años"
       },
-      "abierto": "Los mercados prestan: las letras salen más baratas, pero hay que renovarlas cada año; los bonos, más caros, dan años de calma.",
-      "cerrado": "Los mercados no prestan (la prima pasa de {umbral} puntos): solo se puede emitir con un rescate.",
+      "abierto": "Los mercados prestan al país. Las letras tienen un coste menor, pero deben renovarse cada año; los bonos son más caros y garantizan la financiación durante más tiempo.",
+      "cerrado": "Los mercados no prestan al país (la prima supera los {umbral} puntos): solo se puede emitir deuda con un rescate.",
       "calendario": "Calendario de vencimientos",
-      "calendarioNota": "Lo que vence cada año de la deuda emitida. En los próximos 12 meses vencen {dinero}: el Tesoro tiene que pagarlo o renovarlo.",
+      "calendarioNota": "Deuda emitida que vence cada año. En los próximos 12 meses vencen {dinero}, que el Tesoro deberá pagar o renovar.",
       "automaticoTitulo": "Tesoro automático",
       "automatico": "Tesoro automático",
-      "automaticoAyuda": "Emite lo que falta para tener un mes de gasto en la tesorería, con este reparto entre plazos, y si sobra mucho paga antes la deuda que vence antes.",
-      "apagadoAviso": "Apagado, el Tesoro solo emite cuando tú lo mandas: si la tesorería se acaba, el país deja de pagar (impago).",
+      "automaticoAyuda": "Emite la deuda necesaria para mantener un mes de gasto en la tesorería, con este reparto entre plazos. Si el excedente es amplio, amortiza primero la deuda más próxima a vencer.",
+      "apagadoAviso": "Si está desactivado, el Tesoro solo emite la deuda que se le ordena. Si la tesorería se agota, el país deja de pagar (impago).",
       "parte": "{n} %",
-      "repartoResumen": "Reparto: {letras} letras, {bonos5} bonos a 5 años y {bonos10} a 10 años · al {tipo} de media, a {vida}",
+      "repartoResumen": "Reparto: {letras} en letras, {bonos5} en bonos a 5 años y {bonos10} en bonos a 10 años · interés medio del {tipo}, a {vida}",
       "guardar": "Aplicar al Tesoro",
       "emitirTitulo": "Emitir deuda",
-      "emitir": "Cuánto emitir",
-      "emitirTexto": "Con el reparto de arriba, al {tipo} de hoy: {intereses} de intereses al año. La subasta se hace el {fecha} (el tipo de ese día puede cambiar).",
-      "emitirVacio": "Elige cuánto emitir: el dinero entra en la tesorería y la deuda sube lo mismo.",
+      "emitir": "Importe de la emisión",
+      "emitirTexto": "Con el reparto anterior, al {tipo} actual: {intereses} de intereses al año. La subasta se celebra el {fecha} y el tipo de ese día puede variar.",
+      "emitirVacio": "El dinero de la emisión entra en la tesorería y la deuda aumenta en la misma cantidad.",
       "botonEmitir": "Emitir",
       "recomprarTitulo": "Recomprar deuda",
-      "precio": "La deuda se compra hoy al {precio} de lo que vale: por debajo del 100 % si el mercado pide más de lo que paga, por encima si pide menos.",
-      "recomprar": "Cuánto gastar",
-      "recomprarTexto": "Se retiran {retirada} de deuda y se ahorran {ahorro} de intereses al año, el {fecha}. El dinero sale de la tesorería.",
-      "recomprarCaro": "Cuidado: se paga por encima de lo que se debe. Se retiran solo {retirada} de deuda (y {ahorro} de intereses al año), el {fecha}.",
-      "recomprarVacio": "Elige cuánto gastar de la tesorería en recomprar deuda.",
+      "precio": "La deuda se compra hoy al {precio} de su valor. El precio es inferior al 100 % si el mercado exige más interés del que paga, y superior si exige menos.",
+      "recomprar": "Importe de la recompra",
+      "recomprarTexto": "Se retiran {retirada} de deuda y se ahorran {ahorro} de intereses al año, desde el {fecha}. El dinero procede de la tesorería.",
+      "recomprarCaro": "Atención: se paga más de lo que se debe. Solo se retiran {retirada} de deuda (y {ahorro} de intereses al año), desde el {fecha}.",
+      "recomprarVacio": "La recompra emplea dinero de la tesorería para retirar deuda antes de su vencimiento.",
       "botonRecomprar": "Recomprar",
-      "ordenado": "Ordenado: vale desde el mes que viene."
+      "ordenado": "Aprobado: entra en vigor el próximo mes."
     },
     "acreedores": {
       "propuesta": {
         "plazo": "{n} años más de plazo",
-        "interes": "el interés baja {n} puntos",
-        "quita": "quita del {n}",
+        "interes": "una rebaja del interés de {n} puntos",
+        "quita": "una quita del {n}",
         "plazoUno": "un año más de plazo"
       },
       "fuentes": {
@@ -1475,10 +1480,10 @@
         "pais": "préstamo de {pais}"
       },
       "negociarTitulo": "Negociar con los acreedores",
-      "negociarAyuda": "Propón más plazo, menos interés o una quita. Los acreedores aceptan, rechazan o hacen una contraoferta según el riesgo de impago que ven; tienes tres rondas este mes. Un acuerdo sube la prima de después; romper la negociación, también.",
+      "negociarAyuda": "Se puede proponer más plazo, menos interés o una quita. Los acreedores aceptan, rechazan o presentan una contraoferta según el riesgo de impago que perciben; hay tres rondas cada mes. Tanto un acuerdo como la ruptura de la negociación elevan después la prima.",
       "animo": {
-        "sinRiesgo": "Con la prima en {prima} puntos, los acreedores no ven riesgo de impago: no aceptarán perder nada.",
-        "algoDeRiesgo": "Con la prima en {prima} puntos, los acreedores ven algo de riesgo: aceptarían poco.",
+        "sinRiesgo": "Con la prima en {prima} puntos, los acreedores no perciben riesgo de impago: no aceptarán ninguna pérdida.",
+        "algoDeRiesgo": "Con la prima en {prima} puntos, los acreedores perciben cierto riesgo: aceptarían una pérdida reducida.",
         "temenImpago": "Con la prima en {prima} puntos, los acreedores temen un impago: están dispuestos a negociar."
       },
       "tipos": {
@@ -1486,68 +1491,68 @@
         "interes": "Menos interés",
         "quita": "Quita"
       },
-      "coste": "Propuesta: {propuesta}. A los acreedores les cuesta como una quita del {coste}.",
+      "coste": "Propuesta: {propuesta}. Para los acreedores equivale a una quita del {coste}.",
       "proponer": "Proponer (ronda {ronda} de {rondas})",
       "respuestas": {
         "acepta": "Ronda {ronda} de {rondas}: los acreedores aceptan {propuesta}.",
-        "rechaza": "Ronda {ronda} de {rondas}: los acreedores rechazan {propuesta}. Puedes volver a ofertar.",
+        "rechaza": "Ronda {ronda} de {rondas}: los acreedores rechazan {propuesta}. Se puede presentar otra oferta.",
         "contraoferta": "Ronda {ronda} de {rondas}: los acreedores no aceptan {propuesta}, pero ofrecen {contraoferta}."
       },
       "aceptar": "Aceptar la contraoferta",
       "romper": "Romper la negociación",
-      "acuerdo": "Acuerdo con los acreedores: {propuesta}. Vale desde el mes que viene.",
-      "ruptura": "La última negociación acabó sin acuerdo y la prima subió.",
-      "hasta": "No se puede volver a negociar hasta el {fecha}.",
-      "enCrisis": "Durante una crisis de deuda no se negocia: manda el rescate o el impago.",
-      "ayudaTitulo": "Pedir ayuda",
-      "ayudaAyuda": "Antes de la crisis, otros pueden prestar barato y respaldar al país (la prima baja mientras llega el dinero), a cambio de condiciones. La ayuda llega desde el mes que viene.",
-      "oferta": "{importe} al {tipo}, a {anios} años; llega en {meses} meses.",
-      "condicion": "Condición: bajar el déficit {recorte} puntos del PIB cada enero hasta el 3 %; si no se cumple, la retira. Mientras llega, la prima baja un {respaldo}.",
-      "condicionNinguna": "Sin condiciones de déficit, pero más cara. Mientras llega, la prima baja un {respaldo}.",
-      "pedir": "Pedir",
-      "llegando": "{fuente}: han llegado {entregado} de {total} (faltan {tramos} tramos), al {tipo}.",
-      "objetivo": "Objetivo para el próximo enero: un déficit de como mucho {objetivo} ({objetivoPib} del PIB). Ahora: {ahora} ({ahoraPib} del PIB). Si no se cumple, retiran lo que falta.",
+      "acuerdo": "Acuerdo con los acreedores: {propuesta}. Entra en vigor el próximo mes.",
+      "ruptura": "La última negociación concluyó sin acuerdo y la prima aumentó.",
+      "hasta": "No se podrá negociar de nuevo hasta el {fecha}.",
+      "enCrisis": "Durante una crisis de deuda no se puede negociar: las únicas opciones son el rescate y el impago.",
+      "ayudaTitulo": "Solicitar ayuda",
+      "ayudaAyuda": "Antes de una crisis, otros países e instituciones pueden prestar a un interés reducido y respaldar al país (la prima baja mientras se recibe el dinero), a cambio de condiciones. La ayuda empieza a llegar el próximo mes.",
+      "oferta": "{importe} al {tipo}, a {anios} años; se entrega en {meses} meses.",
+      "condicion": "Condición: reducir el déficit {recorte} puntos del PIB cada enero hasta el 3 %; si no se cumple, se retira la ayuda. Mientras se recibe, la prima baja un {respaldo}.",
+      "condicionNinguna": "Sin condiciones de déficit, pero con un interés mayor. Mientras se recibe, la prima baja un {respaldo}.",
+      "pedir": "Solicitar",
+      "llegando": "{fuente}: se han recibido {entregado} de {total} (faltan {tramos} tramos), al {tipo}.",
+      "objetivo": "Objetivo para el próximo enero: un déficit máximo de {objetivo} ({objetivoPib} del PIB). Actual: {ahora} ({ahoraPib} del PIB). Si no se cumple, se retira la cantidad pendiente.",
       "sinObjetivo": "Sin objetivo de déficit.",
-      "retirada": "Se retiró la {fuente} el {fecha} por no cumplir el objetivo de déficit.",
-      "sinOfertas": "Nadie ofrece ayuda ahora: con los mercados cerrados manda el rescate o el impago, y una ayuda que se retiró tarda dos años en volver."
+      "retirada": "Ayuda retirada el {fecha} por incumplir el objetivo de déficit ({fuente}).",
+      "sinOfertas": "Actualmente no hay ofertas de ayuda. Con los mercados cerrados, las únicas opciones son el rescate y el impago, y una ayuda retirada tarda dos años en volver a ofrecerse."
     },
     "impuestos": {
       "titulo": "Impuestos",
-      "abrir": "Ver y cambiar los impuestos",
-      "total": "Recaudas en impuestos",
+      "abrir": "Consultar y modificar los impuestos",
+      "total": "Recaudación por impuestos",
       "recauda": "{dinero} · {parte}",
       "sumergida": "Economía sumergida",
-      "sumergidaNota": "Lo que se produce y se cobra sin pagar impuestos. Crece si aprietas mucho con los del trabajo y el consumo. Los impuestos también mueven los precios, la desigualdad y las empresas: al preparar un cambio verás cuánto.",
+      "sumergidaNota": "Actividad económica que no paga impuestos. Aumenta con tipos muy altos sobre el trabajo y el consumo. Los impuestos también influyen en los precios, la desigualdad y las empresas; al preparar un cambio se muestra en qué medida.",
       "sinCambios": "Sin cambios preparados",
       "conCambios": "Con estos cambios: {dinero} al año",
-      "ordenado": "Aprobado: cada cambio vale en su fecha.",
+      "ordenado": "Aprobado: cada cambio entra en vigor en su fecha.",
       "tipo": "Tipo",
       "partes": {
         "general": "General",
         "pymes": "Pymes",
         "reducido": "Reducido",
         "superreducido": "Superreducido",
-        "empresa": "Lo que paga la empresa",
-        "trabajador": "Lo que paga el trabajador"
+        "empresa": "Parte que paga la empresa",
+        "trabajador": "Parte que paga el trabajador"
       },
-      "irpfGeneral": "Subir o bajar todos los tramos",
-      "irpfNota": "Los primeros {minimo} de cada sueldo no pagan. El sueldo medio es de {sueldo} al año.",
+      "irpfGeneral": "Aumentar o reducir todos los tramos",
+      "irpfNota": "Los primeros {minimo} de cada sueldo están exentos. El sueldo medio es de {sueldo} al año.",
       "tramo": "Tramo {n}",
       "desde": "Desde",
       "desdeDe": "Sueldo desde el que se aplica el tramo {n}",
       "alAnio": "$ al año",
-      "quitarTramo": "Quitar el tramo {n}",
+      "quitarTramo": "Eliminar el tramo {n}",
       "anadirTramo": "Añadir un tramo",
-      "efecto": "{dinero} al año. Vale desde el {fecha}.",
+      "efecto": "{dinero} al año. Entra en vigor el {fecha}.",
       "sinEfecto": "Sin cambios.",
-      "cercaDelPico": "Está cerca de su máximo: subirlo más apenas recaudaría.",
-      "pasado": "Se ha pasado de su máximo: con un tipo tan alto se evade más y se recauda menos.",
-      "quitar": "Quitar este impuesto",
-      "quitado": "Se quita",
-      "recuperar": "No quitarlo",
+      "cercaDelPico": "Está cerca de su máximo: otra subida apenas aumentaría la recaudación.",
+      "pasado": "Supera su máximo: con un tipo tan alto aumenta el fraude y se recauda menos.",
+      "quitar": "Suprimir este impuesto",
+      "quitado": "Se suprime",
+      "recuperar": "Mantener el impuesto",
       "noCrear": "No crearlo",
-      "crearTitulo": "Impuestos que no tienes",
-      "crearNota": "Crear uno tarda 6 meses, y el primer año recauda menos de lo que dará después.",
+      "crearTitulo": "Impuestos que no existen en el país",
+      "crearNota": "La creación de un impuesto requiere 6 meses y, durante el primer año, su recaudación es menor que en los siguientes.",
       "grupos": {
         "renta": "Renta y riqueza",
         "consumo": "Consumo",
@@ -1556,92 +1561,92 @@
         "especiales": "Salud y juego",
         "energia": "Energía",
         "vivienda": "Vivienda y propiedades",
-        "transporte": "Coches y transporte",
+        "transporte": "Vehículos y transporte",
         "verdes": "Medio ambiente",
-        "campo": "Campo y mar",
+        "campo": "Agricultura, ganadería y pesca",
         "exterior": "Turismo y exterior",
         "servicios": "Tasas por servicios"
       },
       "ayudas": {
-        "irpf": "Lo pagan las personas por lo que ganan: quien más gana, más parte paga.",
-        "capital": "Sobre los dividendos, los intereses y lo que se gana al vender.",
-        "patrimonio": "Sobre todo lo que tienen los más ricos.",
-        "sucesiones": "Sobre lo que se hereda o se regala.",
-        "solidaridad": "Un extra en el IRPF de quienes más ganan.",
-        "recargoRegional": "Un extra en el IRPF de todos, para las regiones.",
-        "recargoDefensa": "Un extra en el IRPF de todos, para el ejército.",
-        "fichajes": "Sobre lo que se paga por los grandes deportistas.",
-        "iva": "Lo paga quien compra. El reducido y el superreducido son para lo básico.",
-        "lujo": "Sobre joyas, yates y coches de lujo.",
-        "espectaculos": "Sobre las entradas de los espectáculos.",
-        "copiaPrivada": "Sobre los móviles y los discos duros, para los autores.",
-        "telefonia": "Sobre el recibo del teléfono y de internet.",
-        "sociedades": "Sobre los beneficios de las empresas.",
-        "financiera": "Sobre la compra y venta de acciones.",
-        "banca": "Un extra sobre los beneficios de los bancos.",
-        "seguros": "Sobre lo que cuestan los seguros del coche, de la casa o de vida.",
-        "farmaceuticas": "Sobre las ventas de medicinas. Si aprieta mucho, llegan menos.",
-        "grandesSuperficies": "Sobre las ventas de los hipermercados y los centros comerciales.",
-        "mineria": "La parte del Estado en lo que sacan las minas.",
-        "digitales": "Sobre la publicidad y los datos que venden las grandes tecnológicas.",
-        "espectro": "Lo que pagan las operadoras por usar las ondas. Si aprieta mucho, invierten menos en la red.",
-        "innovacion": "Un extra sobre los beneficios de las grandes empresas, para investigar.",
-        "patentes": "Lo que cuesta registrar un invento. Cuanto más caras, menos se registran.",
-        "multasEmpresas": "Por fraude o por abusar de su posición, como parte de lo que venden.",
-        "seguridadPrivada": "Sobre lo que se gasta en guardias y alarmas.",
-        "cotizaciones": "Pagan las pensiones y el paro. Encarecen contratar.",
-        "formacion": "Un extra sobre los sueldos, para la formación profesional.",
-        "horasExtra": "Encarece alargar la jornada.",
-        "temporales": "Encarece contratar por poco tiempo.",
-        "brecha": "Para las empresas que pagan menos a las mujeres por el mismo trabajo.",
-        "tabaco": "Sobre cada paquete, como parte de su precio.",
-        "alcohol": "Sobre las bebidas alcohólicas, como parte de su precio.",
-        "azucaradas": "Sobre los refrescos y las bebidas con azúcar.",
-        "comidaBasura": "Sobre la comida con mucha grasa, sal o azúcar.",
-        "juego": "Sobre lo que ganan los casinos, los bingos y las casas de apuestas.",
-        "loteria": "La parte de lo que se juega que se queda el Estado.",
-        "carburantes": "Sobre la gasolina y el gasóleo, como parte de su precio.",
-        "electricidad": "Sobre el recibo de la luz.",
-        "gasNatural": "Sobre el recibo del gas.",
-        "energeticas": "Un extra sobre lo que ganan las eléctricas y las petroleras. Si aprieta mucho, invierten menos.",
-        "hidrocarburos": "La parte del Estado en lo que sale de los pozos.",
-        "bienesInmuebles": "Lo que se paga cada año por tener una casa o un local, como parte de su valor.",
-        "transmisiones": "Lo paga quien compra. Encarece mudarse.",
-        "viviendasVacias": "Por tener una casa cerrada, como parte de su valor. Salen más a la venta y en alquiler.",
-        "plusvaliaSuelo": "Sobre lo que sube de valor un terreno al venderlo.",
-        "alquilerTuristico": "Sobre las noches en pisos para turistas.",
-        "matriculacion": "Lo que se paga al estrenar un coche.",
-        "circulacion": "Lo que se paga cada año por tener coche, como parte de su valor.",
-        "peajes": "Qué parte de las autopistas paga quien las usa. Con peajes hay menos atascos.",
-        "aereo": "Sobre cada billete.",
-        "portuarias": "Qué parte de los puertos pagan los barcos que los usan.",
-        "multasTrafico": "Lo que cuesta una multa normal. Con multas serias se corre menos.",
-        "carbono": "Por cada tonelada de CO₂ que se emite.",
-        "residuos": "Sobre los vertidos y la basura que no se recicla.",
-        "cochesContaminantes": "Un extra para los coches que más humo echan.",
-        "plasticos": "Sobre las bolsas, las botellas y los envases de un solo uso.",
-        "agua": "Qué parte de los embalses y la depuración paga quien gasta agua.",
-        "pesticidas": "Encarece la cosecha, y se produce algo menos.",
-        "ganaderia": "Sobre las macrogranjas.",
-        "tierras": "Por tener campos parados, como parte de su valor. Se cultivan más.",
-        "pesca": "Qué parte de la vigilancia pagan los pescadores y los cazadores.",
-        "aranceles": "Sobre lo que se importa.",
-        "turistica": "Sobre las noches de hotel.",
-        "exportaciones": "Sobre lo que se vende fuera. Baja los precios en casa, pero se exporta menos.",
-        "exportacionArmas": "Sobre las armas que se venden a otros países.",
-        "remesas": "Sobre el dinero que los inmigrantes mandan a sus familias.",
-        "visados": "Lo que paga un extranjero por su visado.",
-        "consulares": "Lo que pagan los ciudadanos que viven fuera por los trámites en el consulado.",
-        "copagoSanitario": "Qué parte de las medicinas y las consultas paga el paciente. Si es mucha, hay quien no va al médico.",
-        "dependencia": "Qué parte de las residencias y de la ayuda en casa pagan los mayores.",
-        "tasasUniversitarias": "Qué parte de la carrera paga el estudiante. Si es mucha, hay quien no estudia.",
-        "comedores": "Qué parte pagan las familias.",
-        "tasasJudiciales": "Qué parte de un juicio paga quien lo pide. Si es mucha, hay quien no reclama.",
-        "actosJuridicos": "Sobre las escrituras y los contratos.",
-        "documentos": "Lo que cuesta sacarse los papeles.",
-        "museos": "Qué parte de los museos paga quien los visita.",
-        "tasasMunicipales": "Qué parte de los servicios del ayuntamiento paga cada vecino.",
-        "radiotelevision": "Qué parte de la radio y la televisión públicas paga cada casa."
+        "irpf": "Grava los ingresos de las personas: el porcentaje aumenta con la renta.",
+        "capital": "Grava los dividendos, los intereses y las ganancias por la venta de bienes.",
+        "patrimonio": "Grava el conjunto de los bienes de las personas con mayor riqueza.",
+        "sucesiones": "Grava las herencias y las donaciones.",
+        "solidaridad": "Recargo en el IRPF de las rentas más altas.",
+        "recargoRegional": "Recargo general en el IRPF, destinado a las regiones.",
+        "recargoDefensa": "Recargo general en el IRPF, destinado a las fuerzas armadas.",
+        "fichajes": "Grava los contratos de los grandes deportistas.",
+        "iva": "Lo paga el comprador. Los tipos reducido y superreducido se aplican a los productos básicos.",
+        "lujo": "Grava las joyas, los yates y los automóviles de lujo.",
+        "espectaculos": "Grava las entradas a los espectáculos.",
+        "copiaPrivada": "Grava los teléfonos móviles y los discos duros, para compensar a los autores.",
+        "telefonia": "Grava las facturas de teléfono e internet.",
+        "sociedades": "Grava los beneficios de las empresas.",
+        "financiera": "Grava la compraventa de acciones.",
+        "banca": "Recargo sobre los beneficios de los bancos.",
+        "seguros": "Grava los seguros de automóvil, de hogar y de vida.",
+        "farmaceuticas": "Grava las ventas de medicamentos. Un tipo muy alto reduce el suministro.",
+        "grandesSuperficies": "Grava las ventas de los hipermercados y los centros comerciales.",
+        "mineria": "Participación del Estado en la producción de las minas.",
+        "digitales": "Grava la publicidad y la venta de datos de las grandes empresas tecnológicas.",
+        "espectro": "Pago de las operadoras por el uso de las frecuencias. Un tipo muy alto reduce su inversión en la red.",
+        "innovacion": "Recargo sobre los beneficios de las grandes empresas, destinado a la investigación.",
+        "patentes": "Coste de registrar una invención. Cuanto mayor es, menos patentes se registran.",
+        "multasEmpresas": "Sanciones por fraude o por abuso de posición dominante, en proporción a las ventas.",
+        "seguridadPrivada": "Grava los servicios de vigilancia y de alarmas.",
+        "cotizaciones": "Financian las pensiones y el desempleo. Encarecen la contratación.",
+        "formacion": "Recargo sobre los sueldos, destinado a la formación profesional.",
+        "horasExtra": "Encarece la prolongación de la jornada.",
+        "temporales": "Encarece los contratos de corta duración.",
+        "brecha": "Lo pagan las empresas con diferencias salariales entre mujeres y hombres por el mismo trabajo.",
+        "tabaco": "Se aplica a cada paquete, como porcentaje de su precio.",
+        "alcohol": "Grava las bebidas alcohólicas, como porcentaje de su precio.",
+        "azucaradas": "Grava los refrescos y otras bebidas con azúcar.",
+        "comidaBasura": "Grava los alimentos con un exceso de grasa, sal o azúcar.",
+        "juego": "Grava las ganancias de los casinos, los bingos y las casas de apuestas.",
+        "loteria": "Parte de lo apostado que corresponde al Estado.",
+        "carburantes": "Grava la gasolina y el gasóleo, como porcentaje de su precio.",
+        "electricidad": "Grava la factura de la electricidad.",
+        "gasNatural": "Grava la factura del gas.",
+        "energeticas": "Recargo sobre los beneficios de las compañías eléctricas y petroleras. Un tipo muy alto reduce su inversión.",
+        "hidrocarburos": "Participación del Estado en la producción de petróleo y gas.",
+        "bienesInmuebles": "Pago anual por la propiedad de una vivienda o un local, como porcentaje de su valor.",
+        "transmisiones": "Lo paga el comprador. Dificulta el cambio de vivienda.",
+        "viviendasVacias": "Pago por mantener desocupada una vivienda, como porcentaje de su valor. Aumenta la oferta en venta y en alquiler.",
+        "plusvaliaSuelo": "Grava el aumento de valor de los terrenos en el momento de su venta.",
+        "alquilerTuristico": "Grava las estancias en pisos turísticos.",
+        "matriculacion": "Se paga al matricular un vehículo nuevo.",
+        "circulacion": "Pago anual por la propiedad de un vehículo, como porcentaje de su valor.",
+        "peajes": "Parte del coste de las autopistas que pagan sus usuarios. Reduce los atascos.",
+        "aereo": "Se aplica a cada billete.",
+        "portuarias": "Parte del coste de los puertos que pagan los barcos que los utilizan.",
+        "multasTrafico": "Importe de una sanción habitual. Las sanciones elevadas reducen los excesos de velocidad.",
+        "carbono": "Se aplica a cada tonelada de CO₂ emitida.",
+        "residuos": "Grava los vertidos y los residuos que no se reciclan.",
+        "cochesContaminantes": "Recargo para los vehículos más contaminantes.",
+        "plasticos": "Grava las bolsas, las botellas y los envases de un solo uso.",
+        "agua": "Parte del coste de los embalses y de la depuración que pagan los consumidores de agua.",
+        "pesticidas": "Encarece la producción agrícola, que disminuye ligeramente.",
+        "ganaderia": "Grava las explotaciones ganaderas intensivas.",
+        "tierras": "Pago por mantener tierras sin cultivar, como porcentaje de su valor. Aumenta la superficie cultivada.",
+        "pesca": "Parte del coste de la vigilancia que pagan los pescadores y los cazadores.",
+        "aranceles": "Grava las importaciones.",
+        "turistica": "Grava las estancias en hoteles.",
+        "exportaciones": "Grava las ventas al exterior. Reduce los precios interiores, pero también las exportaciones.",
+        "exportacionArmas": "Grava la venta de armas a otros países.",
+        "remesas": "Grava el dinero que los inmigrantes envían a sus familias.",
+        "visados": "Importe que paga un extranjero por su visado.",
+        "consulares": "Importe que pagan los ciudadanos residentes en el extranjero por los trámites consulares.",
+        "copagoSanitario": "Parte del coste de los medicamentos y las consultas que paga el paciente. Si es elevada, parte de la población deja de acudir al médico.",
+        "dependencia": "Parte del coste de las residencias y de la asistencia a domicilio que pagan las personas mayores.",
+        "tasasUniversitarias": "Parte del coste de los estudios que paga el estudiante. Si es elevada, algunos jóvenes renuncian a estudiar.",
+        "comedores": "Parte del coste que pagan las familias.",
+        "tasasJudiciales": "Parte del coste de un juicio que paga quien lo inicia. Si es elevada, algunas personas renuncian a reclamar.",
+        "actosJuridicos": "Grava las escrituras y los contratos.",
+        "documentos": "Coste de expedición de los documentos de identidad.",
+        "museos": "Parte del coste de los museos que pagan los visitantes.",
+        "tasasMunicipales": "Parte del coste de los servicios municipales que paga cada vecino.",
+        "radiotelevision": "Parte del coste de la radiotelevisión pública que paga cada hogar."
       },
       "deA": "de {primero} a {ultimo}",
       "nombres": {
@@ -1669,7 +1674,7 @@
         "espectro": "Canon de las frecuencias",
         "innovacion": "Recargo para la ciencia",
         "patentes": "Tasas de patentes",
-        "multasEmpresas": "Multas a grandes empresas",
+        "multasEmpresas": "Sanciones a grandes empresas",
         "seguridadPrivada": "Seguridad privada",
         "cotizaciones": "Cotizaciones sociales",
         "formacion": "Recargo para la formación",
@@ -1679,13 +1684,13 @@
         "tabaco": "Tabaco",
         "alcohol": "Alcohol",
         "azucaradas": "Bebidas azucaradas",
-        "comidaBasura": "Comida basura",
+        "comidaBasura": "Alimentos poco saludables",
         "juego": "Juego y apuestas",
         "loteria": "Loterías del Estado",
         "carburantes": "Carburantes",
         "electricidad": "Electricidad",
         "gasNatural": "Gas y calefacción",
-        "energeticas": "Beneficios extra de las energéticas",
+        "energeticas": "Beneficios extraordinarios de las energéticas",
         "hidrocarburos": "Canon del petróleo y el gas",
         "bienesInmuebles": "Bienes inmuebles",
         "transmisiones": "Compraventa de viviendas",
@@ -1700,7 +1705,7 @@
         "multasTrafico": "Multas de tráfico",
         "carbono": "Tasa de carbono",
         "residuos": "Residuos",
-        "cochesContaminantes": "Coches contaminantes",
+        "cochesContaminantes": "Vehículos contaminantes",
         "plasticos": "Envases de plástico",
         "agua": "Canon del agua",
         "pesticidas": "Pesticidas y abonos químicos",
@@ -1720,9 +1725,9 @@
         "comedores": "Comedor y autobús escolar",
         "tasasJudiciales": "Tasas judiciales",
         "actosJuridicos": "Notarios, registros e hipotecas",
-        "documentos": "Carnés y pasaportes",
+        "documentos": "Documentos de identidad y pasaportes",
         "museos": "Entradas a museos y monumentos",
-        "tasasMunicipales": "Basura, licencias y obras",
+        "tasasMunicipales": "Residuos urbanos, licencias y obras",
         "radiotelevision": "Canon de la televisión pública"
       },
       "clases": {
@@ -1745,7 +1750,7 @@
         "consumidores": "quienes lo consumen",
         "pymes": "las pymes",
         "empresas": "las empresas",
-        "agricultores": "el campo",
+        "agricultores": "los agricultores",
         "viajeros": "los viajeros",
         "ahorradores": "los ahorradores",
         "rentasAltas": "las rentas altas",
@@ -1754,62 +1759,62 @@
         "extranjeros": "los extranjeros"
       },
       "delMinisterio": "Impuestos y tasas del ministerio",
-      "totalMinisterio": "Recaudan los de este ministerio",
-      "cubre": "De lo que gasta el ministerio, cubren",
-      "cubreNota": "El dinero va al mismo sitio que el resto de los impuestos: el presupuesto lo reparte.",
-      "loPagan": "Pagan {quien}.",
+      "totalMinisterio": "Recaudación de este ministerio",
+      "cubre": "Parte del gasto del ministerio que cubre",
+      "cubreNota": "La recaudación se integra en el presupuesto general, que la reparte entre todos los ministerios.",
+      "loPagan": "Lo pagan {quien}.",
       "y": "y",
       "buscar": "Buscar un impuesto",
-      "ninguno": "No hay ninguno así.",
-      "servicioCambia": "Servicio de {ministerio}: {puntos} puntos, poco a poco.",
-      "servicioMejora": "Subirlo mejora el servicio de {ministerio}.",
-      "servicioEmpeora": "Subirlo empeora el servicio de {ministerio}.",
+      "ninguno": "Ningún impuesto coincide con la búsqueda.",
+      "servicioCambia": "Servicio de {ministerio}: {puntos} puntos, de forma gradual.",
+      "servicioMejora": "Aumentarlo mejora el servicio de {ministerio}.",
+      "servicioEmpeora": "Aumentarlo empeora el servicio de {ministerio}.",
       "filtros": {
         "ministerio": "Ministerio",
         "clase": "Clase",
-        "pagador": "Quién lo paga",
-        "ver": "Cuáles ver",
+        "pagador": "Contribuyente",
+        "ver": "Mostrar",
         "todosMinisterios": "Todos los ministerios",
         "todasClases": "Todas las clases",
-        "todosPagadores": "Lo pague quien lo pague",
+        "todosPagadores": "Todos los contribuyentes",
         "todos": "Todos",
-        "tengo": "Los que tienes",
-        "crear": "Los que puedes crear"
+        "tengo": "Vigentes en el país",
+        "crear": "Disponibles para crear"
       },
-      "desigualdad": "Desigualdad (0: todos igual; 100: todo para uno)",
-      "desigualdadValor": "{gini} · {cambio} desde que empezaste",
-      "empresas": "Empresas que han llegado o se han ido",
+      "desigualdad": "Desigualdad (0: igualdad total; 100: máxima)",
+      "desigualdadValor": "{gini} · {cambio} desde el inicio",
+      "empresas": "Empresas llegadas o trasladadas desde el inicio",
       "empresasValor": "{cambio} %",
       "consecuencias": {
-        "titulo": "Lo que traerá",
+        "titulo": "Efectos previstos",
         "precios": "Precios {valor} %",
         "desigualdad": "Desigualdad {valor}",
         "empresas": "Empresas {valor} %",
         "ayudas": {
-          "precios": "Lo que se paga al comprar acaba en los precios: subirlo los empuja durante unos meses; bajarlo los baja, pero menos.",
-          "desigualdad": "Sube si pagan más los que menos tienen y baja si pagan más los que más tienen. Con más desigualdad hay más protestas.",
-          "empresas": "Si pagan mucho más que antes, se van a otro país y se llevan sus empleos. Si pagan menos, llegan, pero más despacio."
+          "precios": "Los impuestos al consumo se trasladan a los precios: una subida los eleva durante unos meses; una bajada los reduce, pero en menor medida.",
+          "desigualdad": "Aumenta si el impuesto recae sobre las rentas bajas y disminuye si recae sobre las altas. A mayor desigualdad, más protestas.",
+          "empresas": "Si pagan mucho más que antes, algunas se trasladan a otro país con sus empleos. Si pagan menos, llegan otras, pero más despacio."
         }
       },
       "curva": {
-        "titulo": "Lo que recauda según el tipo",
+        "titulo": "Recaudación según el tipo",
         "media": "tipo medio",
         "maximo": "Máximo",
-        "hoy": "Hoy",
-        "nuevo": "Con esto",
+        "hoy": "Actual",
+        "nuevo": "Con cambios",
         "punto": "Con un {tipo}: {dinero} al año",
-        "consejo": "Lo máximo sería {dinero} al año, con un {tipo} de media. A partir de ahí se evade más y se recauda menos.",
-        "sinMaximo": "En todo lo que se puede subir, cuanto más alto, más recauda.",
-        "pasado": "Se ha pasado del máximo ({tipo} de media): si lo bajas, recauda más.",
-        "leer": "{nombre}: hoy {hoy}; con lo que preparas {nuevo}; máximo {maximo}."
+        "consejo": "La recaudación máxima sería de {dinero} al año, con un tipo medio del {tipo}. Por encima aumenta el fraude y se recauda menos.",
+        "sinMaximo": "Dentro de los límites disponibles, la recaudación siempre aumenta con el tipo.",
+        "pasado": "Supera el máximo (tipo medio del {tipo}): una bajada aumentaría la recaudación.",
+        "leer": "{nombre}: actual, {hoy}; con cambios, {nuevo}; máximo, {maximo}."
       }
     },
     "simulador": {
       "titulo": "Simulador de impuestos",
       "probar": "Simular",
-      "nota": "Prueba cambios sin aprobarlos: no pasa nada de verdad hasta que los lleves al Parlamento.",
-      "anadir": "Probar otro impuesto…",
-      "crear": "{nombre} (crearlo)",
+      "nota": "Permite probar cambios sin aplicarlos: nada entra en vigor hasta que se aprueba.",
+      "anadir": "Añadir otro impuesto…",
+      "crear": "{nombre} (nuevo)",
       "ideas": {
         "ivaSube": "IVA +1 punto",
         "ivaBaja": "IVA −1 punto",
@@ -1820,14 +1825,14 @@
       },
       "noHay": "no existe",
       "deA": "{antes} → {despues}",
-      "desde": "Valdría desde el {fecha}.",
-      "mueve": "Muévelo para ver qué pasaría.",
-      "dejar": "No probarlo",
-      "dejarDe": "No probar {nombre}",
-      "suprimir": "Probar a quitarlo",
-      "noSuprimir": "No quitarlo",
-      "resultado": "Qué pasaría",
-      "cuando": "Dentro de cuánto",
+      "desde": "Entraría en vigor el {fecha}.",
+      "mueve": "Al mover el control se muestra el efecto previsto.",
+      "dejar": "Retirar de la simulación",
+      "dejarDe": "Retirar {nombre} de la simulación",
+      "suprimir": "Simular su supresión",
+      "noSuprimir": "Mantener el impuesto",
+      "resultado": "Resultado previsto",
+      "cuando": "Plazo de la previsión",
       "plazos": {
         "6": "6 meses",
         "12": "1 año",
@@ -1838,79 +1843,79 @@
         "12": "Dentro de un año",
         "24": "Dentro de dos años"
       },
-      "fraseSin": "{cuando}, sin tocar nada, recaudarás {dinero} al año. Elige un impuesto para ver la diferencia.",
-      "fraseMas": "{cuando} recaudarás {dinero} al año: {diferencia} más que sin tocar nada.",
-      "fraseMenos": "{cuando} recaudarás {dinero} al año: {diferencia} menos que sin tocar nada.",
-      "fraseTarde": "{cuando} aún no se notará: lo que pruebas vale desde el {fecha}. Mira más adelante.",
-      "sin": "Sin tocar nada",
-      "con": "Con esto",
-      "cambia": "Cambia",
+      "fraseSin": "{cuando}, sin cambios, la recaudación será de {dinero} al año. Al elegir un impuesto se muestra la diferencia.",
+      "fraseMas": "{cuando}, la recaudación sería de {dinero} al año: {diferencia} más que sin cambios.",
+      "fraseMenos": "{cuando}, la recaudación sería de {dinero} al año: {diferencia} menos que sin cambios.",
+      "fraseTarde": "{cuando} aún no se apreciaría ningún efecto: los cambios entrarían en vigor el {fecha}. Conviene consultar un plazo mayor.",
+      "sin": "Sin cambios",
+      "con": "Con cambios",
+      "cambia": "Diferencia",
       "igual": "igual",
       "medidas": {
         "recaudacion": {
           "nombre": "Recaudación",
-          "ayuda": "Lo que recaudan al año todos los impuestos."
+          "ayuda": "Recaudación anual de todos los impuestos."
         },
         "saldo": {
           "nombre": "Saldo",
-          "ayuda": "Lo que entra menos lo que se gasta, al año. En negativo, hay que pedirlo prestado."
+          "ayuda": "Diferencia entre los ingresos y los gastos de un año. Si es negativa, se cubre con deuda."
         },
         "deuda": {
           "nombre": "Deuda",
-          "ayuda": "Todo lo que se debe ese día."
+          "ayuda": "Total que deberá el Estado en esa fecha."
         },
         "pib": {
           "nombre": "Economía",
-          "ayuda": "Lo que habrá crecido la economía desde hoy, sin contar los precios."
+          "ayuda": "Crecimiento acumulado de la economía desde hoy, sin contar la subida de los precios."
         },
         "paro": {
           "nombre": "Paro",
-          "ayuda": "De quienes quieren trabajar, los que no encuentran empleo."
+          "ayuda": "Porcentaje de la población activa que busca empleo y no lo encuentra."
         },
         "precios": {
           "nombre": "Precios",
-          "ayuda": "Lo que habrán subido los precios desde hoy."
+          "ayuda": "Subida acumulada de los precios desde hoy."
         },
         "desigualdad": {
           "nombre": "Desigualdad",
-          "ayuda": "De 0 (todos igual) a 100 (todo para uno). Con más desigualdad hay más protestas."
+          "ayuda": "De 0 (igualdad total) a 100 (desigualdad máxima). A mayor desigualdad, más protestas."
         },
         "empresas": {
           "nombre": "Empresas",
-          "ayuda": "Las empresas que habrán llegado o (en negativo) se habrán ido desde hoy."
+          "ayuda": "Empresas que habrán llegado al país desde hoy o, en negativo, que se habrán marchado."
         },
         "protestas": {
           "nombre": "Protestas",
-          "ayuda": "La probabilidad de que haya una protesta en un año, con el país como estará entonces."
+          "ayuda": "Probabilidad de que se produzca una protesta en un año, según la situación del país en esa fecha."
         }
       },
       "descartar": "Descartar",
-      "aprobado": "Aprobado. Abajo irás viendo si se cumple lo previsto.",
-      "aviso": "Cuenta con que no pase nada más. Una catástrofe, una crisis en otro país u otra decisión tuya lo cambiarían.",
+      "aprobado": "Aprobado. Más abajo se mostrará si se cumple la previsión.",
+      "aviso": "La previsión supone que no ocurre nada más. Una catástrofe, una crisis en otro país u otra decisión del Gobierno la modificarían.",
       "paso": {
-        "titulo": "Lo que previste y lo que ha pasado",
-        "espera": "El {fecha} aprobaste unos impuestos. Cada mes verás aquí si se cumple lo previsto.",
-        "van": "Aprobaste unos impuestos el {fecha} y han pasado {meses}.",
+        "titulo": "Previsión y resultado",
+        "espera": "El {fecha} se aprobaron cambios en los impuestos. Cada mes se mostrará aquí si se cumple la previsión.",
+        "van": "Cambios en los impuestos aprobados el {fecha}. Tiempo transcurrido: {meses}.",
         "unMes": "un mes",
         "meses": "{n} meses",
         "previsto": "Previsto",
-        "real": "Ahora",
+        "real": "Actual",
         "diferencia": "Diferencia",
-        "porQue": "La diferencia viene de lo que ha pasado después: sucesos, otros países u otras decisiones."
+        "porQue": "La diferencia se debe a lo ocurrido después: sucesos, otros países u otras decisiones."
       },
-      "grupos": "De dónde saldría el dinero",
-      "gruposResto": "Los demás"
+      "grupos": "Origen de la recaudación",
+      "gruposResto": "Resto"
     },
     "despacho": {
       "cerrar": "Cerrar el despacho",
       "lista": "Ministerios y secciones",
       "lateral": "Situación del país",
       "atajo": "{apartado} (tecla {tecla})",
-      "pais": "Tu país",
-      "pendientes": "En camino",
-      "sinPendientes": "Nada decidido por aplicar.",
+      "pais": "Situación del país",
+      "pendientes": "Decisiones pendientes",
+      "sinPendientes": "No hay decisiones pendientes de aplicar.",
       "masPendientes": "Y {n} más.",
-      "accesos": "Ir a",
+      "accesos": "Accesos directos",
       "indicadores": {
         "crecimiento": "Crecimiento",
         "paro": "Paro",
@@ -1921,16 +1926,16 @@
         "popularidad": "Popularidad"
       },
       "tendencias": {
-        "sube": "Subiendo",
-        "baja": "Bajando",
+        "sube": "En aumento",
+        "baja": "En descenso",
         "igual": "Estable"
       },
       "ayudas": {
-        "crecimiento": "Cuánto ha crecido la economía en el último año (en 2010, desde enero).",
-        "paro": "Quienes buscan trabajo y no lo encuentran.",
-        "precios": "Cuánto suben los precios al año.",
-        "saldo": "Lo que ingresa el Estado menos lo que gasta en un año. En negativo, se endeuda.",
-        "deuda": "Todo lo que debe el Estado."
+        "crecimiento": "Crecimiento de la economía en el último año (en 2010, desde enero).",
+        "paro": "Porcentaje de la población activa que busca empleo y no lo encuentra.",
+        "precios": "Subida anual de los precios.",
+        "saldo": "Diferencia entre los ingresos y los gastos del Estado en un año. Si es negativa, el Estado se endeuda.",
+        "deuda": "Total que debe el Estado."
       }
     },
     "servicios": {
@@ -1944,19 +1949,19 @@
         "muyMala": "muy mala"
       },
       "va": {
-        "sube": "Con lo que gasta, va mejorando hacia {nota}. Tarda un par de años en notarse del todo.",
-        "baja": "Con lo que gasta, va empeorando hacia {nota}. Para evitarlo, dale más presupuesto.",
-        "igual": "Con lo que gasta, se mantiene."
+        "sube": "Con el gasto actual, mejora hacia {nota}. El efecto completo tarda unos dos años.",
+        "baja": "Con el gasto actual, empeora hacia {nota}. Para evitarlo es necesario aumentar su presupuesto.",
+        "igual": "Con el gasto actual, se mantiene."
       },
-      "gasto": "Gasta al año",
+      "gasto": "Gasto anual",
       "delGasto": "{parte} del gasto del Estado",
       "empleados": "Empleados públicos",
       "sueldo": "Sueldo medio",
-      "enQue": "En qué lo gasta",
-      "mide": "Se nota en: {indicadores}.",
-      "cambiar": "Cambiar su presupuesto",
+      "enQue": "Destino del gasto",
+      "mide": "Se refleja en: {indicadores}.",
+      "cambiar": "Modificar su presupuesto",
       "consejo": "Los ministerios",
-      "consejoNota": "Cómo funciona cada ministerio y lo que cuesta. Pulsa uno para verlo.",
+      "consejoNota": "Calidad del servicio y coste de cada ministerio. Al pulsar uno se abre su ventana.",
       "columnas": {
         "ministerio": "Ministerio",
         "servicio": "Servicio",
@@ -1964,64 +1969,64 @@
         "delTotal": "Total",
         "empleados": "Empleados"
       },
-      "recauda": "Recauda con sus tasas"
+      "recauda": "Recaudación por tasas"
     },
     "hechos": {
       "tipos": {
         "terremoto": {
           "nombre": "Terremoto",
           "titular": "Terremoto en {lugar}",
-          "texto": "La tierra tiembla y caen edificios, carreteras y líneas eléctricas."
+          "texto": "El seísmo derriba edificios y daña carreteras y líneas eléctricas."
         },
         "tsunami": {
           "nombre": "Tsunami",
           "titular": "Un tsunami golpea la costa de {lugar}",
-          "texto": "El mar entra en la costa y arrasa puertos y barrios enteros."
+          "texto": "El mar inunda la costa y destruye puertos y barrios enteros."
         },
         "huracan": {
           "nombre": "Huracán",
           "titular": "Un huracán golpea {lugar}",
-          "texto": "El viento y la lluvia arrancan tejados, cortan la luz e inundan las calles."
+          "texto": "El viento y la lluvia dañan las viviendas, interrumpen el suministro eléctrico e inundan las calles."
         },
         "inundacion": {
           "nombre": "Inundaciones",
           "titular": "Inundaciones en {lugar}",
-          "texto": "Los ríos se desbordan y el agua entra en casas, fábricas y cultivos."
+          "texto": "Los ríos se desbordan e inundan viviendas, fábricas y cultivos."
         },
         "sequia": {
           "nombre": "Sequía",
           "titular": "Sequía en {pais}",
-          "texto": "Los embalses se vacían y se pierden cosechas."
+          "texto": "Las reservas de los embalses se agotan y se pierden cosechas."
         },
         "incendio": {
           "nombre": "Incendio forestal",
           "titular": "Grandes incendios cerca de {lugar}",
-          "texto": "El fuego avanza por los montes y obliga a evacuar pueblos."
+          "texto": "El fuego avanza por los montes y obliga a evacuar varias localidades."
         },
         "volcan": {
           "nombre": "Erupción volcánica",
           "titular": "Erupción volcánica cerca de {lugar}",
-          "texto": "La ceniza cubre pueblos y cultivos y cierra aeropuertos."
+          "texto": "La ceniza cubre localidades y cultivos y obliga a cerrar aeropuertos."
         },
         "deslizamiento": {
           "nombre": "Deslizamiento de tierras",
-          "titular": "Un deslizamiento sepulta un barrio de {lugar}",
+          "titular": "Un deslizamiento de tierras sepulta un barrio de {lugar}",
           "texto": "La ladera cede tras las lluvias y sepulta viviendas."
         },
         "calor": {
           "nombre": "Ola de calor",
           "titular": "Ola de calor en {pais}",
-          "texto": "Las temperaturas baten marcas y los hospitales se llenan."
+          "texto": "Las temperaturas alcanzan valores récord y los hospitales se saturan."
         },
         "frio": {
           "nombre": "Ola de frío",
           "titular": "Ola de frío en {pais}",
-          "texto": "La nieve corta carreteras y sube el gasto en calefacción."
+          "texto": "La nieve corta las carreteras y aumenta el gasto en calefacción."
         },
         "epidemia": {
           "nombre": "Epidemia",
           "titular": "Epidemia en {pais}",
-          "texto": "Los contagios se disparan y los hospitales no dan abasto."
+          "texto": "Los contagios aumentan con rapidez y los hospitales se saturan."
         },
         "plaga": {
           "nombre": "Plaga",
@@ -2031,7 +2036,7 @@
         "accidenteTren": {
           "nombre": "Accidente de tren",
           "titular": "Accidente de tren en {lugar}",
-          "texto": "Un tren descarrila. La oposición pregunta por el estado de las vías."
+          "texto": "Un tren descarrila. La oposición exige explicaciones sobre el estado de las vías."
         },
         "accidenteAereo": {
           "nombre": "Accidente aéreo",
@@ -2046,112 +2051,112 @@
         "accidenteMinero": {
           "nombre": "Accidente minero",
           "titular": "Derrumbe en una mina cerca de {lugar}",
-          "texto": "Los equipos de rescate trabajan contra el reloj."
+          "texto": "Los equipos de rescate intentan llegar hasta los mineros atrapados."
         },
         "accidenteNuclear": {
           "nombre": "Accidente nuclear",
           "titular": "Accidente en una central nuclear cerca de {lugar}",
-          "texto": "Hay una fuga y se evacúa a la población de la zona."
+          "texto": "Se produce una fuga radiactiva y se evacúa a la población de la zona."
         },
         "vertido": {
           "nombre": "Vertido",
           "titular": "Vertido de petróleo cerca de {lugar}",
-          "texto": "La mancha llega a la costa y para la pesca y el turismo."
+          "texto": "La mancha alcanza la costa y paraliza la pesca y el turismo."
         },
         "apagon": {
           "nombre": "Apagón",
           "titular": "Gran apagón en {pais}",
-          "texto": "La red eléctrica cae y paran fábricas, trenes y hospitales."
+          "texto": "El fallo de la red eléctrica paraliza fábricas, trenes y hospitales."
         },
         "ciberataque": {
           "nombre": "Ciberataque",
           "titular": "Ciberataque en {pais}",
-          "texto": "Bancos, empresas y ministerios se quedan sin sistemas."
+          "texto": "Bancos, empresas y ministerios pierden el acceso a sus sistemas."
         },
         "crisisBancaria": {
           "nombre": "Crisis bancaria",
           "titular": "Crisis bancaria en {pais}",
-          "texto": "Varios bancos no pueden devolver los depósitos y se corta el crédito."
+          "texto": "Varios bancos no pueden devolver los depósitos y se interrumpe el crédito."
         },
         "crisisVivienda": {
           "nombre": "Crisis de la vivienda",
-          "titular": "Pincha la vivienda en {pais}",
-          "texto": "Caen los precios, paran las obras y muchas familias no pueden pagar su hipoteca."
+          "titular": "Se desploma el mercado de la vivienda en {pais}",
+          "texto": "Caen los precios, se detienen las obras y muchas familias no pueden pagar su hipoteca."
         },
         "crisisExportaciones": {
           "nombre": "Caída de las exportaciones",
-          "titular": "Se hunden las exportaciones de {pais}",
-          "texto": "Bajan los precios de lo que vende fuera y entra mucho menos dinero."
+          "titular": "Se desploman las exportaciones de {pais}",
+          "texto": "Bajan los precios de sus principales productos de exportación y disminuyen los ingresos."
         },
         "crisisAlimentaria": {
           "nombre": "Crisis alimentaria",
           "titular": "Crisis alimentaria en {pais}",
-          "texto": "Faltan alimentos básicos y los precios se disparan."
+          "texto": "Escasean los alimentos básicos y sus precios aumentan con rapidez."
         },
         "cierreEmpresas": {
           "nombre": "Cierre de empresas",
           "titular": "Grandes empresas cierran en {pais}",
-          "texto": "Varias fábricas echan el cierre y dejan a miles de personas sin trabajo."
+          "texto": "Varias fábricas cesan su actividad y miles de personas pierden el empleo."
         },
         "traslado": {
-          "nombre": "Una gran empresa amenaza con irse",
-          "titular": "Una gran empresa de {lugar} amenaza con irse de {pais}",
-          "texto": "Dice que en otro país pagaría menos impuestos. Si se va, se lleva sus empleos."
+          "nombre": "Una gran empresa amenaza con trasladarse",
+          "titular": "Una gran empresa de {lugar} amenaza con abandonar {pais}",
+          "texto": "La dirección afirma que en otro país pagaría menos impuestos. Su marcha supondría la pérdida de los empleos."
         },
         "manifestaciones": {
           "nombre": "Manifestaciones",
           "titular": "Manifestaciones en {lugar}",
-          "texto": "Miles de personas salen a la calle contra el Gobierno."
+          "texto": "Miles de personas protestan en la calle contra el Gobierno."
         },
         "huelga": {
           "nombre": "Huelga general",
           "titular": "Huelga general en {pais}",
-          "texto": "Los sindicatos paran fábricas, transportes y servicios públicos."
+          "texto": "Los sindicatos paralizan fábricas, transportes y servicios públicos."
         },
         "disturbios": {
           "nombre": "Disturbios",
           "titular": "Disturbios en {lugar}",
-          "texto": "Las protestas acaban en saqueos y enfrentamientos con la policía."
+          "texto": "Las protestas derivan en saqueos y enfrentamientos con la policía."
         },
         "corrupcion": {
           "nombre": "Escándalo de corrupción",
           "titular": "Escándalo de corrupción en {pais}",
-          "texto": "La prensa destapa sobornos en contratos del Estado."
+          "texto": "La prensa revela sobornos en contratos del Estado."
         },
         "inversion": {
           "nombre": "Gran inversión",
           "titular": "Una multinacional invierte en {lugar}",
-          "texto": "Abre una planta nueva y contrata a miles de personas."
+          "texto": "La empresa abrirá una planta y contratará a miles de personas."
         },
         "yacimiento": {
-          "nombre": "Yacimiento nuevo",
-          "titular": "Descubren un yacimiento cerca de {lugar}",
-          "texto": "Las reservas nuevas atraen a empresas de todo el mundo."
+          "nombre": "Nuevo yacimiento",
+          "titular": "Se descubre un yacimiento cerca de {lugar}",
+          "texto": "Las nuevas reservas atraen a empresas de todo el mundo."
         },
         "cosecha": {
           "nombre": "Cosecha récord",
           "titular": "Cosecha récord en {pais}",
-          "texto": "El campo produce más que nunca."
+          "texto": "La producción agrícola alcanza un máximo histórico."
         },
         "turismo": {
           "nombre": "Récord de turistas",
           "titular": "Récord de turistas en {pais}",
-          "texto": "Los hoteles se llenan y las ciudades ganan con ello."
+          "texto": "Aumentan la ocupación hotelera y los ingresos de las ciudades."
         },
         "deporte": {
           "nombre": "Éxito deportivo",
           "titular": "{pais} gana un gran campeonato",
-          "texto": "El país lo celebra en la calle."
+          "texto": "La población celebra la victoria en las calles."
         },
         "avance": {
           "nombre": "Avance científico",
           "titular": "Un equipo de {lugar} logra un avance científico",
-          "texto": "Las empresas ya trabajan para llevarlo al mercado."
+          "texto": "Varias empresas trabajan ya en sus aplicaciones comerciales."
         },
         "reformaEducativa": {
           "nombre": "Reforma educativa",
           "titular": "{pais} reforma la educación",
-          "texto": "Cambia los planes de estudio y contrata profesores."
+          "texto": "Modifica los planes de estudio y amplía el profesorado."
         },
         "reformaSanitaria": {
           "nombre": "Reforma sanitaria",
@@ -2160,98 +2165,98 @@
         },
         "reformaLaboral": {
           "nombre": "Reforma laboral",
-          "titular": "{pais} cambia las leyes del trabajo",
-          "texto": "Abarata contratar y despedir."
+          "titular": "{pais} reforma la legislación laboral",
+          "texto": "Reduce el coste de la contratación y del despido."
         },
         "planInfraestructuras": {
           "nombre": "Plan de infraestructuras",
-          "titular": "{pais} lanza un gran plan de infraestructuras",
-          "texto": "Carreteras, puertos y ferrocarriles nuevos."
+          "titular": "{pais} presenta un gran plan de infraestructuras",
+          "texto": "Incluye la construcción de carreteras, puertos y ferrocarriles."
         },
         "leyAnticorrupcion": {
           "nombre": "Ley contra la corrupción",
           "titular": "{pais} aprueba una ley contra la corrupción",
-          "texto": "Más controles en los contratos del Estado y penas más duras."
+          "texto": "Refuerza los controles en los contratos del Estado y endurece las penas."
         },
         "privatizaciones": {
           "nombre": "Privatizaciones",
           "titular": "{pais} vende empresas públicas",
-          "texto": "El Estado ingresa dinero y deja la gestión a empresas privadas."
+          "texto": "El Estado obtiene ingresos y cede la gestión a empresas privadas."
         },
         "nacionalizaciones": {
           "nombre": "Nacionalizaciones",
           "titular": "{pais} nacionaliza grandes empresas",
-          "texto": "El Estado se queda con empresas de sectores clave."
+          "texto": "El Estado asume el control de empresas de sectores estratégicos."
         },
         "controlPrecios": {
           "nombre": "Control de precios",
           "titular": "{pais} fija los precios de productos básicos",
-          "texto": "Pone un tope a lo que cuestan la comida y el combustible."
+          "texto": "Establece un límite al precio de los alimentos y los combustibles."
         },
         "ayudasIndustria": {
           "nombre": "Ayudas a la industria",
-          "titular": "{pais} reparte ayudas a la industria",
-          "texto": "Subvenciona fábricas para que inviertan y contraten."
+          "titular": "{pais} concede ayudas a la industria",
+          "texto": "Subvenciona a las fábricas para fomentar la inversión y el empleo."
         },
         "planVivienda": {
           "nombre": "Plan de vivienda",
-          "titular": "{pais} lanza un plan de vivienda pública",
-          "texto": "Construye pisos a precios asequibles."
+          "titular": "{pais} presenta un plan de vivienda pública",
+          "texto": "Prevé la construcción de viviendas a precios asequibles."
         },
         "reformaAgraria": {
           "nombre": "Reforma agraria",
-          "titular": "{pais} reforma el campo",
-          "texto": "Reparte tierras y cambia las ayudas a los agricultores."
+          "titular": "{pais} aprueba una reforma agraria",
+          "texto": "Redistribuye tierras y modifica las ayudas a los agricultores."
         },
         "planEnergetico": {
           "nombre": "Plan energético",
-          "titular": "{pais} aprueba un plan de energía",
-          "texto": "Construye centrales y refuerza la red eléctrica."
+          "titular": "{pais} aprueba un plan energético",
+          "texto": "Prevé la construcción de centrales y el refuerzo de la red eléctrica."
         },
         "planCiencia": {
           "nombre": "Plan de ciencia",
-          "titular": "{pais} apuesta por la ciencia",
-          "texto": "Más dinero para universidades y laboratorios."
+          "titular": "{pais} aumenta la inversión en ciencia",
+          "texto": "Aumenta la financiación de las universidades y los laboratorios."
         },
         "planDigital": {
           "nombre": "Plan digital",
-          "titular": "{pais} extiende internet por todo el país",
-          "texto": "Lleva redes rápidas a pueblos y ciudades."
+          "titular": "{pais} amplía la cobertura de internet",
+          "texto": "Extiende las redes de alta velocidad a todo el territorio."
         },
         "obrasFaraonicas": {
           "nombre": "Obras faraónicas",
-          "titular": "{pais} empieza unas obras faraónicas",
-          "texto": "Palacios, estadios y aeropuertos que quizá nadie use."
+          "titular": "{pais} inicia unas obras faraónicas",
+          "texto": "Palacios, estadios y aeropuertos de dudosa utilidad."
         },
         "acuerdoComercial": {
           "nombre": "Acuerdo comercial",
           "titular": "{pais} firma un acuerdo comercial",
-          "texto": "Baja los aranceles con sus vecinos."
+          "texto": "Reduce los aranceles con los países vecinos."
         },
         "planTurismo": {
           "nombre": "Plan de turismo",
-          "titular": "{pais} lanza un plan de turismo",
+          "titular": "{pais} presenta un plan de turismo",
           "texto": "Promociona el país y rehabilita sus monumentos."
         },
         "menosTramites": {
-          "nombre": "Menos trámites",
-          "titular": "{pais} quita trámites a las empresas",
-          "texto": "Abrir un negocio debería costar días y no meses."
+          "nombre": "Simplificación administrativa",
+          "titular": "{pais} simplifica los trámites de las empresas",
+          "texto": "El plazo para abrir un negocio se reduciría de meses a días."
         },
         "leyAmbiental": {
           "nombre": "Ley ambiental",
           "titular": "{pais} aprueba una ley ambiental",
-          "texto": "Pone límites a la contaminación y protege los ríos."
+          "texto": "Limita la contaminación y protege los ríos."
         },
         "reformaPolicial": {
           "nombre": "Reforma de la policía",
           "titular": "{pais} reforma la policía",
-          "texto": "Más formación, más agentes y más controles."
+          "texto": "Amplía la formación, los efectivos y los controles."
         },
         "leyIgualdad": {
           "nombre": "Ley de igualdad",
           "titular": "{pais} aprueba una ley de igualdad",
-          "texto": "Persigue la discriminación en el trabajo y amplía las ayudas."
+          "texto": "Combate la discriminación laboral y amplía las ayudas."
         },
         "compraArmas": {
           "nombre": "Compra de armamento",
@@ -2261,47 +2266,47 @@
         "austeridad": {
           "nombre": "Presupuesto de recortes",
           "titular": "{pais} aprueba un presupuesto de recortes",
-          "texto": "Baja el gasto para reducir el déficit. Los servicios lo notarán."
+          "texto": "Reduce el gasto para corregir el déficit, lo que afectará a los servicios."
         },
         "electoralista": {
           "nombre": "Presupuesto electoralista",
           "titular": "{pais} aprueba un presupuesto electoralista",
-          "texto": "Gasta más de lo que crece y baja los impuestos sin saber cómo pagarlo."
+          "texto": "Aumenta el gasto por encima del crecimiento y baja los impuestos sin una financiación prevista."
         },
         "rescate": {
           "nombre": "Rescate del FMI",
-          "titular": "{pais} pide un rescate al FMI",
-          "texto": "Recibe dinero a cambio de recortes y de subir los impuestos."
+          "titular": "{pais} solicita un rescate al FMI",
+          "texto": "Recibe financiación a cambio de recortes y subidas de impuestos."
         },
         "impago": {
           "nombre": "Impago de la deuda",
           "titular": "{pais} deja de pagar su deuda",
-          "texto": "Los mercados le cierran la puerta y solo puede gastar lo que recauda."
+          "texto": "Los mercados dejan de prestarle y solo puede gastar lo que recauda."
         },
         "ayudaExterior": {
           "nombre": "Ayuda a otro país",
-          "titular": "{pais} manda ayuda a {destino}",
-          "texto": "Dinero y equipos de emergencias para un país que lo está pasando mal."
+          "titular": "{pais} envía ayuda a {destino}",
+          "texto": "Financiación y equipos de emergencia para un país en dificultades."
         },
         "impuestosAprobados": {
           "nombre": "Impuestos aprobados",
           "titular": "El Parlamento de {pais} aprueba los impuestos del Gobierno",
-          "texto": "El Gobierno saca adelante sus cambios en los impuestos."
+          "texto": "La cámara respalda los cambios propuestos."
         },
         "impuestosRechazados": {
           "nombre": "Impuestos rechazados",
-          "titular": "El Parlamento de {pais} tumba los impuestos del Gobierno",
-          "texto": "El Gobierno pierde la votación y los impuestos se quedan como estaban."
+          "titular": "El Parlamento de {pais} rechaza los impuestos del Gobierno",
+          "texto": "El Gobierno pierde la votación y los impuestos no cambian."
         },
         "impuestosDecreto": {
           "nombre": "Impuestos por decreto",
-          "titular": "{pais} cambia los impuestos por decreto",
-          "texto": "El Gobierno cambia los impuestos sin votación."
+          "titular": "{pais} modifica los impuestos por decreto",
+          "texto": "El Gobierno modifica los impuestos sin votación parlamentaria."
         },
         "impuestoNuevo": {
-          "nombre": "Impuesto nuevo",
+          "nombre": "Nuevo impuesto",
           "titular": "{pais} crea un impuesto: {impuesto}",
-          "texto": "El Gobierno busca dinero para cuadrar las cuentas."
+          "texto": "El Gobierno busca nuevos ingresos para equilibrar las cuentas."
         }
       },
       "clases": {
@@ -2323,105 +2328,105 @@
       "datos": {
         "fallecidos": "Fallecidos",
         "danos": "Daños",
-        "ganancia": "Gana",
-        "coste": "Le cuesta al Estado",
+        "ganancia": "Beneficio",
+        "coste": "Coste para el Estado",
         "pib": "PIB",
         "popularidad": "Popularidad",
         "votos": "Votos",
-        "recauda": "Al año"
+        "recauda": "Recaudación anual"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
-        "espera": "Se verá cómo sale en unos meses.",
-        "bien": "Ha salido bien: el país crece más y el servicio mejora.",
-        "regular": "Ha salido a medias: apenas se nota.",
-        "mal": "Ha salido mal: el país crece menos y el servicio empeora."
+        "espera": "El resultado se conocerá en unos meses.",
+        "bien": "Resultado favorable: aumenta el crecimiento y mejora el servicio.",
+        "regular": "Resultado limitado: el efecto es escaso.",
+        "mal": "Resultado desfavorable: disminuye el crecimiento y empeora el servicio."
       },
       "titularResultado": {
-        "bien": "{ley}: sale bien en {pais}",
-        "regular": "{ley}: se queda a medias en {pais}",
-        "mal": "{ley}: sale mal en {pais}"
+        "bien": "{ley}: resultado favorable en {pais}",
+        "regular": "{ley}: resultado limitado en {pais}",
+        "mal": "{ley}: resultado desfavorable en {pais}"
       }
     },
     "respuesta": {
       "responder": "Responder",
-      "ayudar": "Mandar ayuda",
+      "ayudar": "Enviar ayuda",
       "ver": "Ver el balance",
-      "pide": "{pais} pide ayuda",
+      "pide": "{pais} solicita ayuda",
       "balance": "Balance de la emergencia",
-      "plazo": "Puedes responder hasta el {fecha} ({dias}).",
+      "plazo": "Plazo de respuesta: hasta el {fecha} ({dias}).",
       "dias": "quedan {n} días",
       "ultimoDia": "último día",
       "gastar": {
-        "titulo": "Gastar más",
-        "ayuda": "Los servicios ya hacen lo que pueden con su presupuesto. Con más dinero se rescata a más gente y se rehace antes lo destruido.",
-        "deslizador": "Dinero de más",
-        "valor": "{dinero} ({parte} de lo que hace falta)",
+        "titulo": "Gasto adicional",
+        "ayuda": "Los servicios ya actúan con su presupuesto ordinario. Un gasto adicional permite rescatar a más personas y acelerar la reconstrucción.",
+        "deslizador": "Gasto adicional",
+        "valor": "{dinero} ({parte} de lo necesario)",
         "aprobar": "Aprobar el gasto",
-        "puesto": "Ya has puesto {dinero}.",
-        "todo": "No hace falta más dinero."
+        "puesto": "Gasto ya aprobado: {dinero}.",
+        "todo": "No se necesita más dinero."
       },
       "pedir": {
         "titulo": "Ayuda de otros países",
-        "ayuda": "Sale gratis, pero quien ayuda lo recordará.",
-        "boton": "Pedir ayuda",
-        "pedida": "Has pedido ayuda. De momento, nadie ha respondido."
+        "ayuda": "No tiene coste, pero los países que ayuden lo tendrán en cuenta.",
+        "boton": "Solicitar ayuda",
+        "pedida": "Ayuda solicitada. Todavía no ha respondido ningún país."
       },
-      "llega": "Ha llegado",
+      "llega": "Ayuda recibida",
       "llegaDe": "{pais}: {que}",
       "efectivos": "{n} efectivos",
       "enviar": {
-        "titulo": "Mandar ayuda a {pais}",
-        "ayuda": "El dinero sale de tu tesorería y los efectivos, de Interior: hasta que vuelvan, faltan en casa.",
+        "titulo": "Enviar ayuda a {pais}",
+        "ayuda": "El dinero procede de la tesorería y los efectivos, del Ministerio del Interior: hasta su regreso no estarán disponibles en el país.",
         "dinero": "Dinero",
         "efectivos": "Policías y bomberos",
-        "boton": "Mandar la ayuda",
-        "propia": "Ya has mandado {que}.",
+        "boton": "Enviar la ayuda",
+        "propia": "Ayuda ya enviada: {que}.",
         "motivos": {
-          "enCasa": "Con una emergencia sin cerrar en casa, a la gente no le gusta que mandes ayuda fuera.",
-          "deficit": "Con el déficit que tienes, a la gente no le gusta que mandes ayuda fuera."
+          "enCasa": "Con una emergencia abierta en el país, la ciudadanía desaprueba el envío de ayuda al exterior.",
+          "deficit": "Con el déficit actual, la ciudadanía desaprueba el envío de ayuda al exterior."
         }
       },
       "previsto": {
-        "coste": "Cuesta",
-        "rehace": "Se rehace",
-        "salva": "Se salvan",
+        "coste": "Coste",
+        "rehace": "Reconstrucción",
+        "salva": "Personas rescatadas",
         "salvaDe": "{n} de {total}",
         "salvaMas": "{n} más",
         "popularidad": "Popularidad",
         "interior": "Interior",
-        "tesoreria": "Tesorería después"
+        "tesoreria": "Tesorería resultante"
       },
       "protesta": {
-        "titulo": "Qué haces",
-        "hecho": "Has decidido: {opcion}.",
-        "gratis": "No cuesta dinero",
-        "cuesta": "Cuesta {dinero}",
+        "titulo": "Opciones",
+        "hecho": "Decisión adoptada: {opcion}.",
+        "gratis": "Sin coste",
+        "cuesta": "Coste: {dinero}",
         "popularidad": "popularidad {puntos}",
         "servicio": "{ministerio} {puntos}",
-        "riesgo": "{parte} de que acabe en: {tipo}",
-        "cobra": "Recuperas {dinero}",
-        "repite": "{parte} de que se repita"
+        "riesgo": "{parte} de probabilidad de {tipo}",
+        "cobra": "Se recuperan {dinero}",
+        "repite": "{parte} de probabilidad de que se repita"
       },
       "opciones": {
         "negociar": "Negociar",
-        "ceder": "Ceder a lo que piden",
-        "nada": "No hacer nada",
-        "reprimir": "Mandar a la policía",
-        "investigar": "Investigar hasta el final",
+        "ceder": "Aceptar las reivindicaciones",
+        "nada": "No intervenir",
+        "reprimir": "Recurrir a la policía",
+        "investigar": "Investigar el caso a fondo",
         "destituir": "Destituir a los implicados",
-        "tapar": "Tapar el escándalo",
-        "pactar": "Negociar ayudas a cambio de que se quede",
-        "pagar": "Darle todo lo que pide",
-        "dejar": "Dejar que se vaya",
-        "plantarse": "Exigirle que devuelva las ayudas"
+        "tapar": "Ocultar el escándalo",
+        "pactar": "Negociar ayudas a cambio de su permanencia",
+        "pagar": "Aceptar todas sus exigencias",
+        "dejar": "Permitir su marcha",
+        "plantarse": "Exigir la devolución de las ayudas"
       },
       "cerrada": {
-        "titulo": "Cómo ha acabado",
+        "titulo": "Balance final",
         "salvados": "Rescatados",
-        "perdidos": "No se pudo salvar",
-        "puesto": "Dinero de más",
-        "ayuda": "Ayuda de fuera"
+        "perdidos": "Víctimas no rescatadas",
+        "puesto": "Gasto adicional",
+        "ayuda": "Ayuda exterior"
       },
       "abiertas": "Emergencias abiertas"
     },
@@ -2429,88 +2434,88 @@
       "franja": "Últimas noticias",
       "todas": "Noticias",
       "abrirTodas": "Ver todas las noticias",
-      "vacia": "De momento, todo está en calma.",
-      "ambito": "De dónde",
+      "vacia": "Sin novedades por el momento.",
+      "ambito": "Ámbito",
       "ambitos": {
-        "importantes": "Lo importante",
-        "propio": "Tu país",
-        "region": "Tu región",
+        "importantes": "Principales",
+        "propio": "El país",
+        "region": "Su región",
         "mundo": "Todo el mundo"
       },
-      "clase": "Qué",
-      "todasClases": "Todo",
-      "ninguna": "No hay noticias de eso.",
-      "mas": "Se ven las {n} más recientes.",
+      "clase": "Tipo",
+      "todasClases": "Todos los tipos",
+      "ninguna": "No hay noticias con estos criterios.",
+      "mas": "Se muestran las {n} más recientes.",
       "verMapa": "Ver en el mapa",
-      "marca": "{titular}: ver qué ha pasado",
+      "marca": "{titular}: ver los detalles",
       "historial": {
-        "titulo": "En el último año",
-        "sucesos": "Lo que le ha pasado",
-        "decisiones": "Lo que ha decidido",
+        "titulo": "Último año",
+        "sucesos": "Sucesos",
+        "decisiones": "Decisiones",
         "popularidad": "Popularidad",
         "fallecidos": "Fallecidos",
         "delPib": "{valor} % del PIB",
-        "vacio": "Todavía no le ha pasado nada que contar."
+        "vacio": "Todavía no hay sucesos ni decisiones."
       }
     },
     "parlamento": {
       "titulo": "Parlamento",
-      "hoy": "{n} diputados. Así están hoy ante algo que no moleste a nadie: cada subida de impuestos les quita ganas.",
-      "sinVoto": "Aquí no se votan los impuestos: gobiernas por decreto. Siempre salen, pero cada subida molesta más a la gente.",
-      "nota": "Los que dudan se deciden el día de la votación. Cada subida y cada derrota se recuerdan unos meses.",
+      "hoy": "{n} diputados. Esta es su posición ante una propuesta que no perjudica a nadie; cada subida de impuestos reduce los apoyos.",
+      "sinVoto": "En este régimen los impuestos no se votan: se aprueban por decreto. Siempre entran en vigor, pero cada subida provoca un mayor rechazo de la población.",
+      "nota": "Los indecisos definen su voto el día de la votación. Cada subida y cada derrota influyen durante unos meses.",
       "proponer": "Proponer cambios en los impuestos",
       "ultimas": "Últimas votaciones",
-      "ninguna": "Todavía no se ha votado nada.",
+      "ninguna": "Todavía no se ha celebrado ninguna votación.",
       "yMas": "y {n} más",
-      "porQue": "Por qué votan así",
-      "reparto": "{favor} a favor · {contra} en contra · {duda} dudan",
+      "porQue": "Motivos del voto",
+      "reparto": "{favor} a favor · {contra} en contra · {duda} indecisos",
       "resultado": "{favor} a favor, {contra} en contra y {duda} abstenciones",
       "lados": {
         "favor": "a favor",
-        "duda": "dudan",
+        "duda": "indecisos",
         "contra": "en contra",
         "abstencion": "se abstienen"
       },
-      "probabilidad": "{n} de que salga",
-      "siSale": "Si sale: {si} de popularidad. Si se pierde: {no} y no se aplica.",
+      "probabilidad": "Probabilidad: {n}",
+      "siSale": "Si se aprueba: {si} de popularidad. Si se rechaza: {no} y no se aplica.",
       "porDecreto": "Por decreto, sin votación: {puntos} de popularidad.",
       "factores": {
-        "base": "De partida",
-        "mayoria": "La mayoría del Gobierno",
-        "popularidad": "Tu popularidad",
-        "cuentas": "Cómo están las cuentas",
-        "subidas": "Lo que sube y a quién",
-        "bajadas": "Lo que baja y a quién",
+        "base": "Punto de partida",
+        "mayoria": "Mayoría del Gobierno",
+        "popularidad": "Popularidad del Gobierno",
+        "cuentas": "Estado de las cuentas públicas",
+        "subidas": "Subidas y a quién afectan",
+        "bajadas": "Bajadas y a quién afectan",
         "cansancio": "Subidas y derrotas recientes"
       },
-      "llevar": "Llevar al Parlamento",
+      "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
-      "aprobada": "Se aprueba por {favor} a {contra}",
-      "rechazada": "Se rechaza por {contra} a {favor}",
+      "aprobada": "Aprobado por {favor} votos a {contra}",
+      "rechazada": "Rechazado por {contra} votos a {favor}",
       "decreto": "Aprobado por decreto",
       "balanceSi": "{dinero} al año. Popularidad: {puntos}.",
-      "balanceNo": "Habría dado {dinero} al año. Popularidad: {puntos}.",
-      "perdida": "El Parlamento ha dicho que no: nada cambia. Prueba con menos subida o con más apoyo.",
+      "balanceNo": "Habría aportado {dinero} al año. Popularidad: {puntos}.",
+      "perdida": "El Parlamento ha rechazado la propuesta y los impuestos no cambian. Una subida menor o un mayor apoyo facilitarían su aprobación.",
       "votando": "Votando…",
       "votacionTitulo": "Parlamento · {pais}",
       "decretoTitulo": "Impuestos por decreto · {pais}",
       "ultimosDecretos": "Últimos decretos",
-      "ningunDecreto": "Todavía no has cambiado ningún impuesto."
+      "ningunDecreto": "Todavía no se ha modificado ningún impuesto."
     }
   },
   "hojaDeRuta": {
     "titulo": "Hoja de ruta",
-    "subtitulo": "Qué está hecho, qué se está haciendo y qué viene después.",
+    "subtitulo": "Fases terminadas, trabajo en curso y próximas novedades.",
     "jugar": "Jugar esta versión",
     "versionActual": "Versión actual",
     "progresoTotal": "Progreso hasta la versión 1.0",
     "tareasHechas": "{hechas} de {total} tareas · {porcentaje} %",
     "datosDe": "Datos del {fecha}",
     "comprobado": "Comprobado a las {hora}",
-    "refrescoAutomatico": "Se actualiza sola cada {minutos} minutos.",
+    "refrescoAutomatico": "Se actualiza automáticamente cada {minutos} minutos.",
     "actualizar": "Actualizar ahora",
     "cargando": "Cargando la hoja de ruta…",
-    "errorCarga": "No se ha podido cargar la hoja de ruta. Comprueba la conexión.",
+    "errorCarga": "No se ha podido cargar la hoja de ruta. Conviene comprobar la conexión.",
     "errorRefresco": "Sin conexión: se muestra la última copia descargada.",
     "reintentar": "Reintentar",
     "ultimaSesion": {
@@ -2518,7 +2523,7 @@
       "resumen": "Qué se hizo",
       "siguientePaso": "Siguiente paso",
       "pendienteDelJugador": "Pendiente del jugador",
-      "nadaPendiente": "Nada pendiente por tu parte."
+      "nadaPendiente": "No hay nada pendiente."
     },
     "fases": {
       "titulo": "Etapas y fases",
@@ -2535,11 +2540,11 @@
       "sinTareas": "Las tareas se detallarán al acercarse esta versión.",
       "verCambio": "Ver el cambio",
       "ajustes": "Ajustes tras la prueba",
-      "ajustesNota": "Lo que el jugador pidió cambiar al probar esta fase; sale en una versión de corrección."
+      "ajustesNota": "Cambios solicitados por el jugador al probar esta fase; se publican en una versión de corrección."
     },
     "ideas": {
       "titulo": "Ideas pendientes",
-      "vacio": "Aún no hay ideas pendientes. Puedes proponer una con el botón «Reportar fallo / sugerencia» del juego.",
+      "vacio": "Aún no hay ideas pendientes. Se pueden proponer con el botón «Comunicar un fallo o sugerencia» del juego.",
       "sinFase": "Sin fase asignada",
       "origen": "Origen: {origen}"
     },
@@ -2557,11 +2562,11 @@
   },
   "galeria": {
     "titulo": "Galería audiovisual",
-    "subtitulo": "El contenido gráfico del juego, para revisarlo de un vistazo.",
+    "subtitulo": "El contenido gráfico del juego, reunido para su revisión.",
     "juego": "Ir al juego",
     "hojaDeRuta": "Hoja de ruta",
     "cargando": "Cargando el mapa y las banderas…",
-    "error": "No se han podido cargar los datos de los países. Comprueba la conexión.",
+    "error": "No se han podido cargar los datos de los países. Conviene comprobar la conexión.",
     "iconos": {
       "titulo": "Iconos de indicadores y de la interfaz",
       "nota": "Dibujados para el juego; toman el color del texto que los rodea.",
@@ -2718,7 +2723,10 @@
       "coche-humo": "Coche que contamina",
       "venta-casa": "Casa que se vende",
       "traslado": "Traslado de una empresa",
-      "simulador": "Simulador"
+      "simulador": "Simulador",
+      "velocidadNormal": "Velocidad normal",
+      "velocidadRapida": "Velocidad rápida",
+      "velocidadMuyRapida": "Velocidad muy rápida"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -2740,7 +2748,7 @@
     },
     "sonidos": {
       "titulo": "Sonidos de la interfaz",
-      "nota": "Sintetizados con código (Web Audio), sin archivos de audio. Pulsa para escucharlos.",
+      "nota": "Sintetizados con código (Web Audio), sin archivos de audio. Se escuchan al pulsarlos.",
       "seleccionar": "Seleccionar un país",
       "deseleccionar": "Quitar la selección",
       "abrirPanel": "Abrir un panel",
@@ -2759,9 +2767,9 @@
       "aviso": "Aviso de un suceso importante",
       "guardado": "Partida guardada",
       "alertaRecesion": "Alerta: recesión",
-      "alertaParo": "Alerta: el paro se dispara",
+      "alertaParo": "Alerta: fuerte aumento del paro",
       "alertaInflacion": "Alerta: inflación alta",
-      "alertaInflacionGrave": "Alerta: inflación desbocada",
+      "alertaInflacionGrave": "Alerta: inflación descontrolada",
       "alertaDeflacion": "Alerta: deflación",
       "alertaCrisisDeuda": "Alerta: crisis de deuda",
       "alertaRatingBaja": "Alerta: bajan el rating",
@@ -2799,13 +2807,13 @@
     },
     "economia": {
       "titulo": "Economía de un país",
-      "nota": "Lo que se ve en la pestaña Economía de la ficha de cada país y en Economía › Economía: indicadores con sus iconos (también el paro y la inflación), producción de los siete sectores y los gráficos del PIB y del paro y la inflación, que se dibujan al aparecer y laten con cada dato nuevo. Debajo, su presupuesto, como en Gobierno › Presupuesto: ingresos, gastos, déficit, deuda, de dónde sale el dinero y en qué se gasta, y cada ministerio por dentro. Al final, la pestaña «Deuda y Tesoro» de Economía y Hacienda: la tesorería, lo que pide el mercado por cada plazo, el calendario de vencimientos, el Tesoro automático, emitir y recomprar. Pulsa «Avanzar un año» para ver cómo evolucionan.",
+      "nota": "Contenido de la pestaña Economía de la ficha de cada país y de Economía › Economía: indicadores con sus iconos (también el paro y la inflación), producción de los siete sectores y los gráficos del PIB y del paro y la inflación, que se dibujan al aparecer y laten con cada dato nuevo. Debajo, su presupuesto, como en Gobierno › Presupuesto: ingresos, gastos, déficit, deuda, origen de los ingresos, destino del gasto y detalle de cada ministerio. Al final, la pestaña «Deuda y Tesoro» de Economía y Hacienda: la tesorería, el interés que exige el mercado en cada plazo, el calendario de vencimientos, el Tesoro automático, la emisión y la recompra. El botón «Avanzar un año» muestra su evolución.",
       "avanzar": "Avanzar un año",
       "reiniciar": "Volver a 2010"
     },
     "guardado": {
       "titulo": "Guardar y cargar",
-      "nota": "Así se ve cada guardado en las ventanas «Guardar partida» y «Cargar partida» (con datos de ejemplo): bandera, país, fecha y hora de la partida y cuándo se guardó. Debajo, el indicador que aparece arriba al guardar; al guardar a mano suena, los automáticos no.",
+      "nota": "Aspecto de cada guardado en las ventanas «Guardar partida» y «Cargar partida» (con datos de ejemplo): bandera, país, fecha y hora de la partida y momento en que se guardó. Debajo, el indicador que aparece al guardar; los guardados manuales tienen sonido y los automáticos, no.",
       "aMano": "Guardar a mano",
       "nombre": "Antes de las elecciones",
       "automatico": "Guardado automático",
@@ -2813,21 +2821,21 @@
     },
     "aviso": {
       "titulo": "Aviso de la pausa automática",
-      "nota": "Cuando llega un suceso importante, la partida se para sola y lo cuenta en una ventana en el centro, con una campanada. Pulsa para verlo con un suceso de ejemplo.",
+      "nota": "Ante un suceso importante, la partida se detiene y se muestra una ventana en el centro, con una campanada. El botón abre un suceso de ejemplo.",
       "ver": "Ver el aviso",
       "ejemploTitulo": "Ejemplo: moción de censura",
       "ejemploTexto": "La oposición presenta una moción de censura contra el Gobierno. Es solo un ejemplo para ver cómo es el aviso; en la partida, los sucesos llegarán con sus sistemas.",
-      "nada": "Aún no has abierto el aviso.",
-      "seguido": "Has elegido «Seguir»: la partida volvería a la velocidad que llevaba.",
-      "enPausa": "Has elegido «Quedarse en pausa»: la partida seguiría parada."
+      "nada": "El aviso aún no se ha abierto.",
+      "seguido": "Opción elegida: «Continuar». La partida volvería a la velocidad que llevaba.",
+      "enPausa": "Opción elegida: «Mantener en pausa». La partida seguiría detenida."
     },
     "alertas": {
       "titulo": "Alertas económicas",
-      "nota": "Las alertas del país del jugador, cada una con su icono y su sonido. Salen en una tarjeta arriba a la derecha que se va sola; las graves (crisis de deuda, recesión e inflación desbocada) paran la partida y salen en el aviso del centro si la pausa automática está activada. También avisan cuando las agencias suben o bajan el rating de la deuda. Pulsa para ver y oír cada una con un dato de ejemplo."
+      "nota": "Las alertas del país del jugador, cada una con su icono y su sonido. Aparecen en una tarjeta en la parte superior derecha y desaparecen solas; las graves (crisis de deuda, recesión e inflación descontrolada) detienen la partida y se muestran en el centro si la pausa automática está activada. También avisan de los cambios en la calificación de la deuda. Cada botón muestra una alerta con un dato de ejemplo."
     },
     "musica": {
       "titulo": "Música ambiental",
-      "nota": "Compuesta con código y sintetizada al momento, sin archivos de audio. Piezas fijas pero abundantes: media hora de música tranquila (la del menú y la partida) y un cuarto de hora de música tensa, que sonará con las crisis, guerras y elecciones. Se reparten sin repetirse hasta que suenan todas. Pulsa una pieza para escucharla o cambia de ambiente para oír el fundido.",
+      "nota": "Compuesta con código y sintetizada en el momento, sin archivos de audio. Hay media hora de música tranquila (la del menú y la partida) y un cuarto de hora de música tensa, que sonará con las crisis, las guerras y las elecciones. Las piezas no se repiten hasta que han sonado todas. Al pulsar una pieza se escucha; al cambiar de ambiente se oye el fundido.",
       "tranquilas": "Piezas tranquilas",
       "tensas": "Piezas tensas",
       "tranquila": "tranquila",
@@ -2845,7 +2853,7 @@
     },
     "coloresPais": {
       "titulo": "Color de cada país",
-      "nota": "Para cada país: su bandera, el color pedido en la tabla (o el de su bandera, en los territorios pequeños) y el color que lleva en el mapa, con lo que pide la tabla debajo del nombre. Dos vecinos nunca llevan colores parecidos y en una misma zona del mapa no se repite un color casi igual, así que algunos llevan una variante más clara u oscura o su segundo color. Si quieres cambiar alguno, dime cuál y qué color querrías.",
+      "nota": "Para cada país: su bandera, el color indicado en la tabla (o el de su bandera, en los territorios pequeños) y el color que lleva en el mapa, con el nombre del color debajo. Dos vecinos nunca llevan colores parecidos y en una misma zona del mapa no se repite un color casi igual, por lo que algunos llevan una variante más clara u oscura o su segundo color.",
       "bandera": "colores de su bandera"
     },
     "capas": {
@@ -2871,7 +2879,7 @@
       },
       "tabla": {
         "titulo": "Componentes · Tablas y deslizadores",
-        "nota": "Los 20 países más poblados en 2010. Pulsa el título de una columna para ordenar y otra vez para darle la vuelta. Con el teclado: Tab hasta la tabla, flechas arriba y abajo para recorrer las filas e Intro para elegir.",
+        "nota": "Los 20 países más poblados en 2010. Al pulsar el título de una columna se ordena, y al pulsarlo de nuevo se invierte el orden. Con el teclado: Tab hasta la tabla, flechas arriba y abajo para recorrer las filas e Intro para elegir.",
         "etiqueta": "Países más poblados de 2010",
         "pais": "País"
       },
@@ -2881,8 +2889,8 @@
       },
       "menu": {
         "titulo": "Componentes · Menú contextual e información",
-        "nota": "Haz clic derecho en el recuadro (o, con el foco en él, pulsa la tecla de menú o Mayús + F10). Pasa el ratón o lleva el foco a los indicadores para ver su explicación. El botón de confirmación abre la ventana que pregunta antes de algo que no se puede deshacer (como salir de una partida): empieza en «cancelar», y Escape o un clic fuera también cancelan.",
-        "zona": "Haz clic derecho aquí",
+        "nota": "El menú se abre con un clic derecho en el recuadro (o, con el foco en él, con la tecla de menú o Mayús + F10). Al pasar el ratón o llevar el foco a los indicadores se muestra su explicación. El botón de confirmación abre la ventana que pregunta antes de una acción que no se puede deshacer (como salir de una partida): empieza en «cancelar», y Escape o un clic fuera también cancelan.",
+        "zona": "Zona para el clic derecho",
         "etiqueta": "Acciones de ejemplo",
         "tituloMenu": "España",
         "desactivada": "Opción que aún no se puede usar",
@@ -2892,31 +2900,31 @@
           "texto": "Es solo una prueba del muestrario: no se borra nada.",
           "aceptar": "Borrar",
           "cancelar": "Cancelar",
-          "si": "Has confirmado.",
-          "no": "Has cancelado."
+          "si": "Confirmado.",
+          "no": "Cancelado."
         }
       },
       "info": {
         "pib": {
           "nombre": "PIB",
-          "texto": "Producto interior bruto: todo lo que produce el país en un año, en dólares de 2010."
+          "texto": "Producto interior bruto: valor de todo lo que produce el país en un año, en dólares de 2010."
         },
         "paro": {
           "nombre": "Paro",
-          "texto": "Parte de la población activa que busca trabajo y no lo encuentra."
+          "texto": "Porcentaje de la población activa que busca empleo y no lo encuentra."
         },
         "inflacion": {
           "nombre": "Inflación",
-          "texto": "Cuánto suben los precios en un año. Entre el 1 y el 3 % se considera sana."
+          "texto": "Subida de los precios en un año. Se considera adecuada entre el 1 y el 3 %."
         },
         "deuda": {
           "nombre": "Deuda pública",
-          "texto": "Lo que debe el Estado, en porcentaje del PIB. Cuanto más alta, más caro le sale pedir prestado."
+          "texto": "Total que debe el Estado, en porcentaje del PIB. Cuanto mayor es, más cuesta obtener financiación."
         }
       },
       "graficos": {
         "titulo": "Componentes · Gráficos",
-        "nota": "Gráficos en SVG propio. Pasa el ratón por las barras y las líneas (o usa las flechas con el foco en el gráfico) y prueba «Ver como tabla».",
+        "nota": "Gráficos en SVG propio. Al pasar el ratón por las barras y las líneas (o con las flechas, con el foco en el gráfico) se muestra cada valor; «Ver como tabla» muestra los datos.",
         "pib": "Las 8 mayores economías de 2010 (PIB, miles de millones de $)",
         "pibRegion": "PIB de 2010 en {region} (miles de millones de $)",
         "mix": "Mix eléctrico de {pais} en 2010",
@@ -2938,15 +2946,15 @@
         "otras": "Otras renovables"
       },
       "estado": {
-        "nada": "Aún no has elegido nada.",
-        "pais": "Has elegido {pais}.",
+        "nada": "Aún no se ha elegido nada.",
+        "pais": "País elegido: {pais}.",
         "iva": "IVA de ejemplo: {valor} %.",
-        "accion": "Has elegido «{accion}»."
+        "accion": "Opción elegida: «{accion}»."
       }
     },
     "retratos": {
       "titulo": "Retratos de los {n} jefes de Estado y de Gobierno de 2010",
-      "nota": "Ilustraciones dibujadas con código, nunca fotografías. Primero, los {homenajes} retratos homenaje de los líderes de los países y figuras importantes; después, los genéricos, que visten y se peinan según la región del país y el estilo de su régimen. Cada cara es distinta (forma, ojos, nariz, boca, orejas y cejas), sin rasgos exagerados. Si quieres cambiar alguno, dime cuál."
+      "nota": "Ilustraciones dibujadas con código, nunca fotografías. Primero, los {homenajes} retratos homenaje de los líderes de los países y figuras importantes; después, los genéricos, con vestimenta y peinado según la región del país y el estilo de su régimen. Cada cara es distinta (forma, ojos, nariz, boca, orejas y cejas), sin rasgos exagerados."
     },
     "recursos": {
       "titulo": "Recursos de las regiones",
@@ -2954,7 +2962,7 @@
     },
     "rating": {
       "titulo": "Rating de la deuda",
-      "nota": "La nota de la deuda de cada país, con el color de su escalón: de AAA (verde) a C (rojo) y D, el impago. Cuando cambia, el distintivo salta con su flecha. Se ve en la ficha de cada país (pestaña Economía) y en Gobierno › Presupuesto. Pulsa para bajar o subir la nota de ejemplo.",
+      "nota": "La calificación de la deuda de cada país, con el color de su escalón: de AAA (verde) a C (rojo) y D, el impago. Cuando cambia, el distintivo se anima con su flecha. Se muestra en la ficha de cada país (pestaña Economía) y en Gobierno › Presupuesto. Los botones rebajan o elevan la calificación de ejemplo.",
       "escala": "Todas las notas",
       "bajar": "Bajar la nota",
       "subir": "Subir la nota"
@@ -2967,7 +2975,7 @@
     },
     "simulador": {
       "titulo": "Simulador de impuestos",
-      "nota": "Lo que recauda el IVA según el tipo y de dónde sale el dinero: al mover los mandos, el punto recorre la curva y las barras cambian."
+      "nota": "Recaudación del IVA según el tipo y origen de los ingresos: al mover los controles, el punto recorre la curva y las barras cambian."
     }
   }
 }

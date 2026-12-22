@@ -208,7 +208,7 @@
   }
 }
 
-/* Controles del tiempo (tarea f11-t3): pausa y ×1, ×2, ×4 y ×8. */
+/* Controles del tiempo (tarea f11-t3): pausa y tres velocidades. */
 .tiempo {
   display: inline-flex;
   align-items: center;
@@ -247,8 +247,8 @@
 }
 
 .tiempo__boton .icono {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .tiempo__velocidad[aria-pressed='true'] {
@@ -256,7 +256,13 @@
   color: var(--sobre-acento);
 }
 
-/* En pausa, el botón de seguir se ve en ámbar: el tiempo está parado. */
+/* En pausa, la velocidad a la que se reanudará. */
+.tiempo__velocidad--siguiente {
+  box-shadow: inset 0 0 0 1px var(--acento);
+  color: var(--texto);
+}
+
+/* En pausa, el botón se ve en ámbar: el tiempo está parado. */
 .tiempo__pausa[aria-pressed='true'] {
   background: rgb(242 184 75 / 18%);
   color: var(--en-curso);

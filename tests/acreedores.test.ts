@@ -274,7 +274,7 @@ describe('pedir ayuda (tarea f20-t3)', () => {
       paises.paises,
     );
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     while (motor.partida!.fecha < '2010-06-10') motor.avanzar(250);
     motor.atender({
       tipo: 'cambiosPresupuesto',
@@ -304,7 +304,7 @@ describe('el motor y la IA (tarea f20-t3)', () => {
       paises.paises,
     );
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     while (motor.partida!.fecha < '2010-03-10') motor.avanzar(250);
     const copia = structuredClone(motor.partida!.paises.GRC!);
     const accion = { tipo: 'proponer' as const, propuesta: plazo(4) };
@@ -328,7 +328,7 @@ describe('el motor y la IA (tarea f20-t3)', () => {
       paises.paises,
     );
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const ayudados = new Set<string>();
     const negociados = new Set<string>();
     while (motor.partida!.fecha < '2012-06-01') {

@@ -180,7 +180,7 @@ describe('en la partida y en la previsión (ajuste f19-a1)', () => {
       paises.paises,
     );
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     while (motor.partida!.fecha < '2010-02-10') motor.avanzar(250);
     const espana = () => motor.partida!.paises.ESP!.presupuesto!;
     const programas = espana().ministerios.cultura.programas;

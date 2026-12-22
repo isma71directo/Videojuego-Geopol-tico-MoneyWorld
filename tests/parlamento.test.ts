@@ -257,7 +257,7 @@ describe('los gobiernos de la IA', () => {
       ],
     });
     motor.atender({ tipo: 'empezar', partida: nueva(), pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const hechos: { tipo: string; pais: string; votacion?: { cambios: CambioImpuesto[] } }[] = [];
     while (motor.partida!.fecha < '2012-01-03') {
       for (const m of motor.avanzar(400)) if (m.tipo === 'noticias') hechos.push(...m.hechos);

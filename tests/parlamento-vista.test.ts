@@ -54,7 +54,7 @@ describe('el hemiciclo (tarea f24-t3)', () => {
     const dibujo = hemiciclo({ favor: 180, duda: 20, contra: 150 });
     expect(dibujo.querySelectorAll('circle')).toHaveLength(350);
     expect(dibujo.querySelectorAll('[data-lado="favor"]')).toHaveLength(180);
-    expect(dibujo.getAttribute('aria-label')).toBe('180 a favor · 150 en contra · 20 dudan');
+    expect(dibujo.getAttribute('aria-label')).toBe('180 a favor · 150 en contra · 20 indecisos');
   });
 });
 
@@ -71,8 +71,8 @@ describe('Política › Parlamento', () => {
     document.body.replaceChildren(vista);
     expect(vista.textContent).toContain('350 diputados');
     expect(vista.querySelectorAll('circle')).toHaveLength(350);
-    expect(vista.textContent).toContain('Tu popularidad');
-    expect(vista.textContent).toContain('Todavía no se ha votado nada');
+    expect(vista.textContent).toContain('Popularidad del Gobierno');
+    expect(vista.textContent).toContain('Todavía no se ha celebrado ninguna votación');
     vista.querySelector<HTMLButtonElement>('.boton')!.click();
     expect(proponer).toHaveBeenCalledOnce();
     // Se vota algo y sale en la lista, con sus votos.
@@ -91,14 +91,14 @@ describe('Política › Parlamento', () => {
     refrescarParlamento();
     const fila = vista.querySelector<HTMLButtonElement>('.parlamento__ultimas button')!;
     const { aFavor, enContra } = hecho.votacion!;
-    expect(fila.textContent).toContain(`Se aprueba por ${aFavor} a ${enContra}`);
+    expect(fila.textContent).toContain(`Aprobado por ${aFavor} votos a ${enContra}`);
     fila.click();
     expect(abrir).toHaveBeenCalledWith(hecho);
   });
 
   it('en un régimen de partido único no hay votos que contar', () => {
     const vista = vistaParlamento({ partida: nueva('CUB'), abrir: vi.fn(), proponer: vi.fn() });
-    expect(vista.textContent).toContain('gobiernas por decreto');
+    expect(vista.textContent).toContain('se aprueban por decreto');
     expect(vista.querySelector('.hemiciclo')).toBeNull();
   });
 });
@@ -122,7 +122,7 @@ describe('el resultado de una votación', () => {
       votacion,
     });
     const { elemento } = mostrarVotacion(hecho, 'alto').ventana;
-    expect(elemento.textContent).toContain('Se rechaza por 190 a 150');
+    expect(elemento.textContent).toContain('Rechazado por 190 votos a 150');
     expect(elemento.textContent).toContain('10 se abstienen');
     expect(elemento.textContent).toContain('Tabaco: 90 %');
     expect(elemento.textContent).toContain('Popularidad: −3,4 puntos');
@@ -153,11 +153,11 @@ describe('el resultado de una votación', () => {
     fotogramas.shift()!(1800);
     expect(vistos()).toBeGreaterThan(150);
     expect(vistos()).toBeLessThan(200);
-    expect(ventana.elemento.textContent).not.toContain('Se rechaza');
+    expect(ventana.elemento.textContent).not.toContain('Rechazado');
     fotogramas.shift()!(2700);
     await fin;
     expect(vistos()).toBe(350);
-    expect(ventana.elemento.textContent).toContain('Se rechaza por 190 a 150');
+    expect(ventana.elemento.textContent).toContain('Rechazado por 190 votos a 150');
     expect(suena).toContain('votacionEmpieza');
     expect(suena).toContain('votoCuenta');
     expect(suena.at(-1)).toBe('votacionPerdida');

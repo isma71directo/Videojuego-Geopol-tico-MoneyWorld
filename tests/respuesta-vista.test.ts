@@ -109,8 +109,8 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
     const botones = [...cuerpo.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
     expect(botones.map((b) => b.dataset.opcion)).toEqual([...OPCIONES.huelga]);
-    expect(botones[1]!.textContent).toContain('Cuesta');
-    expect(botones[3]!.textContent).toContain('35 % de que acabe en: disturbios');
+    expect(botones[1]!.textContent).toContain('Coste: ');
+    expect(botones[3]!.textContent).toContain('35 % de probabilidad de disturbios');
     botones[0]!.click();
     expect(ordenes).toEqual([
       { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'negociar' } },
@@ -122,7 +122,7 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     expect(accionPosible(hecho)).toBe('ayudar');
     expect(accionPosible(pasa('huelga', 'FRA', 4))).toBeNull();
     const { cuerpo } = abrirRespuesta('HTI', hecho.id)!;
-    expect(cuerpo.textContent).toContain('Mandar ayuda a Haití');
+    expect(cuerpo.textContent).toContain('Enviar ayuda a Haití');
     const [dinero, efectivos] = deslizadores(cuerpo);
     mover(dinero!, 10);
     mover(efectivos!, 500);

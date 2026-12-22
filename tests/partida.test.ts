@@ -126,7 +126,7 @@ describe('pantalla «Nueva partida» (tarea f10-t1)', () => {
     abrir();
     expect(opciones()).toHaveLength(paisesJugables(paises.paises).length);
     expect(boton().disabled).toBe(true);
-    expect(boton().textContent).toContain('Elige un país');
+    expect(boton().textContent).toContain('Es necesario elegir un país');
   });
 
   it('al elegir (clic en la lista) enseña el país, su líder y permite empezar', () => {
@@ -154,7 +154,7 @@ describe('pantalla «Nueva partida» (tarea f10-t1)', () => {
     ]);
     expect(factores[4]!.textContent).toMatch(/Desgaste por años en el cargo−6,9/);
     expect(boton().disabled).toBe(false);
-    expect(boton().textContent).toBe('Empezar con España');
+    expect(boton().textContent).toBe('Comenzar con España');
     // Opciones: dificultad realista, sin eventos y una semilla escrita.
     document.querySelector<HTMLInputElement>('input[value="realista"]')!.click();
     const eventos = document.querySelector<HTMLInputElement>(
@@ -193,7 +193,7 @@ describe('pantalla «Nueva partida» (tarea f10-t1)', () => {
     const { pantalla } = abrir();
     pantalla.elegir('VAT');
     expect(document.querySelector('.nueva-partida__aviso')!.textContent).toContain(
-      'no se puede elegir',
+      'no está disponible',
     );
     expect(boton().disabled).toBe(true);
   });

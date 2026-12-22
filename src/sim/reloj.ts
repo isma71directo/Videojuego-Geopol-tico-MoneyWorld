@@ -7,8 +7,8 @@
  *   medianoche. Internamente, un calendario sin husos (fecha y hora «de pared»).
  * - Ritmos de la simulación (GDD, sección 5): al empezar cada día se da un paso diario; si es
  *   lunes, también uno semanal; si es día 1, uno mensual, y si es 1 de enero, uno anual.
- * - Velocidades: pausa, ×1 (una hora cada 2 s, ajuste f11-a2), ×2, ×8, ×16, ×32 y ×64 (ajustes
- *   f11-a3 y f11-a4), en config/tiempo.json.
+ * - Velocidades: pausa (0), normal (1), rápida (2) y muy rápida (3), con su ritmo en
+ *   config/tiempo.json (ajuste f25-a3).
  */
 import config from './config/tiempo.json';
 
@@ -42,9 +42,14 @@ export function textoHora(hora: number): string {
   return `${String(hora).padStart(2, '0')}:00`;
 }
 
-/** Velocidades del reloj; 0 es la pausa. */
-export const VELOCIDADES = [0, ...config.velocidades] as readonly number[];
+/** Velocidades del reloj, de menor a mayor: 0 es la pausa; 1, normal; 2, rápida; 3, muy rápida. */
+export const VELOCIDADES: readonly number[] = [0, ...config.velocidades.map((_, i) => i + 1)];
 export type Velocidad = number;
+
+/** Nombre interno de una velocidad (el de sus textos), o null en pausa. */
+export function idVelocidad(velocidad: Velocidad): string | null {
+  return config.velocidades[velocidad - 1]?.id ?? null;
+}
 
 export const HORAS_DIA = 24;
 const MS_HORA = 3_600_000;
@@ -112,7 +117,15 @@ export function avanzarHoras(momento: Momento, horas: number): { momento: Moment
 
 /** Milisegundos reales que dura una hora de juego a una velocidad (Infinity en pausa). */
 export function msPorHora(velocidad: Velocidad): number {
-  return velocidad > 0 ? config.msPorHora / velocidad : Infinity;
+  return config.velocidades[velocidad - 1]?.msPorHora ?? Infinity;
+}
+
+/**
+ * ¿Se dibuja la noche a esta velocidad? A la más rápida, la sombra cruzaría el mapa dos veces por
+ * segundo y parecería un parpadeo.
+ */
+export function seVeLaNoche(velocidad: Velocidad): boolean {
+  return msPorHora(velocidad) >= config.nocheDesdeMsPorHora;
 }
 
 /**
@@ -132,7 +145,7 @@ export function horasQueTocan(
   return { horas, restoMs: total - horas * porHora };
 }
 
-/** La velocidad siguiente o anterior (para las teclas): de la pausa a ×1 y de ×8 no pasa. */
+/** La velocidad siguiente o anterior: de la pausa a la normal, y de la más rápida no pasa. */
 export function velocidadVecina(velocidad: Velocidad, sentido: 1 | -1): Velocidad {
   const i = VELOCIDADES.indexOf(velocidad);
   const j = Math.min(VELOCIDADES.length - 1, Math.max(0, (i < 0 ? 0 : i) + sentido));

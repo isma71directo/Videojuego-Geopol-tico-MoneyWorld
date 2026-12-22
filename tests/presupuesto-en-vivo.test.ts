@@ -87,8 +87,8 @@ describe('el presupuesto en vivo (tarea f17-t4)', () => {
       'Deuda pública',
       'Intereses de la deuda',
       'Tesorería',
-      'De dónde salen los ingresos',
-      'En qué se gasta',
+      'Origen de los ingresos',
+      'Destino del gasto',
       'Ingresos y gastos desde enero de 2010',
     ]) {
       expect(texto).toContain(parte);
@@ -134,7 +134,7 @@ describe('el presupuesto en vivo (tarea f17-t4)', () => {
     expect(educacion.textContent).toContain('Personal');
     // Sin marcas de dato estimado (ajuste f20-a3).
     expect(ventana.textContent).not.toMatch(/\*|[Ee]stimad/);
-    expect(ventana.textContent).toContain('Fase 20');
+    expect(ventana.textContent).toContain('pestaña «Deuda y Tesoro»');
   });
 
   it('sin presupuesto (sin datos), lo dice', () => {
@@ -144,6 +144,6 @@ describe('el presupuesto en vivo (tarea f17-t4)', () => {
       tesoreria: 0,
       fecha: '2010-01-01',
     }));
-    expect(bloque.elemento.textContent).toContain('No hay datos');
+    expect(bloque.elemento.textContent).toContain('no está disponible');
   });
 });

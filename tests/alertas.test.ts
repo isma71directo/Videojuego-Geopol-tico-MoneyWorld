@@ -32,7 +32,7 @@ function jugar(
     paises.paises,
   );
   motor.atender({ tipo: 'empezar', partida, pausaAutomatica });
-  motor.atender({ tipo: 'velocidad', velocidad: 64 });
+  motor.atender({ tipo: 'velocidad', velocidad: 3 });
   const sucesos: SucesoMotor[] = [];
   let vueltas = 0;
   while (motor.partida!.fecha < hasta && vueltas++ < 100_000) {
@@ -41,7 +41,7 @@ function jugar(
       if (mensaje.tipo !== 'suceso') continue;
       sucesos.push(mensaje);
       // Como «Seguir» en el aviso.
-      if (mensaje.pausado) motor.atender({ tipo: 'velocidad', velocidad: 64 });
+      if (mensaje.pausado) motor.atender({ tipo: 'velocidad', velocidad: 3 });
     }
   }
   return sucesos;

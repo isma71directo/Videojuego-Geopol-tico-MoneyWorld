@@ -14,6 +14,7 @@ import {
   momentoDe,
   msPorHora,
   pasosDelDia,
+  seVeLaNoche,
   velocidadVecina,
   VELOCIDADES,
   type Paso,
@@ -82,52 +83,48 @@ describe('calendario del reloj (tarea f11-t1)', () => {
   });
 });
 
-describe('velocidades (ajuste f11-a2, decisión del jugador: ×1 = una hora cada 2 s)', () => {
-  it('pausa, ×1, ×2, ×8, ×16, ×32 y ×64; a ×1 un día dura 48 s y a ×64, 0,75 s', () => {
-    // Ajuste f11-a4 (decisión del jugador): sin ×4, con ×32 y ×64.
-    expect(VELOCIDADES).toEqual([0, 1, 2, 8, 16, 32, 64]);
-    expect(msPorHora(1)).toBe(2000);
-    expect(msPorHora(1) * 24).toBe(48_000);
-    expect(msPorHora(8) * 24 * 7).toBe(42_000);
-    expect((msPorHora(8) * 24 * 365) / 60_000).toBeCloseTo(36.5, 1);
-    expect(msPorHora(16) * 24).toBe(3_000);
-    expect((msPorHora(32) * 24 * 365) / 60_000).toBeCloseTo(9.1, 1);
-    expect(msPorHora(64) * 24).toBe(750);
-    expect((msPorHora(64) * 24 * 365) / 60_000).toBeCloseTo(4.6, 1);
+describe('velocidades (ajuste f25-a3, petición del jugador: más rápido y con tres flechas)', () => {
+  it('pausa, normal, rápida y muy rápida: un año en unos 29, 9 y 3 minutos', () => {
+    expect(VELOCIDADES).toEqual([0, 1, 2, 3]);
+    const minutosPorAnio = (v: number) => (msPorHora(v) * 24 * 365) / 60_000;
+    expect(minutosPorAnio(1)).toBeCloseTo(29.2, 1);
+    expect(minutosPorAnio(2)).toBeCloseTo(8.8, 1);
+    expect(minutosPorAnio(3)).toBeCloseTo(2.9, 1);
     expect(msPorHora(0)).toBe(Infinity);
     expect(EMPIEZA_EN_PAUSA).toBe(true);
   });
 
+  it('la noche no se dibuja a la más rápida: parpadearía dos veces por segundo', () => {
+    expect([1, 2, 3].map(seVeLaNoche)).toEqual([true, true, false]);
+    for (const v of [1, 2, 3].filter(seVeLaNoche)) expect(msPorHora(v) * 24).toBeGreaterThan(1000);
+  });
+
   it('cuenta las horas fotograma a fotograma, guardando lo que sobra', () => {
-    // Cuatro segundos a ×1 en fotogramas de 20 ms: 2 horas.
+    // Un segundo a velocidad normal en fotogramas de 16 ms: 5 horas y lo que sobra.
     let resto = 0;
     let horas = 0;
-    for (let i = 0; i < 200; i++) {
-      const r = horasQueTocan(1, 20, resto);
+    for (let i = 0; i < 63; i++) {
+      const r = horasQueTocan(1, 16, resto);
       horas += r.horas;
       resto = r.restoMs;
     }
-    expect(horas).toBe(2);
-    expect(resto).toBeCloseTo(0, 6);
-    // A ×8, 250 ms son una hora (y un fotograma no cuenta más de eso).
-    expect(horasQueTocan(8, 250)).toEqual({ horas: 1, restoMs: 0 });
-    expect(horasQueTocan(8, 100, 200)).toEqual({ horas: 1, restoMs: 50 });
+    expect(horas).toBe(5);
+    expect(resto).toBeCloseTo(8, 6);
+    expect(horasQueTocan(2, 60)).toEqual({ horas: 1, restoMs: 0 });
+    expect(horasQueTocan(1, 100, 150)).toEqual({ horas: 1, restoMs: 50 });
   });
 
   it('en pausa no avanza, y un fotograma muy largo no hace saltar el tiempo', () => {
     expect(horasQueTocan(0, 5000, 300)).toEqual({ horas: 0, restoMs: 0 });
-    expect(horasQueTocan(8, 60_000).horas).toBe(config.maxMsPorFotograma / msPorHora(8));
+    expect(horasQueTocan(3, 60_000).horas).toBe(
+      Math.floor(config.maxMsPorFotograma / msPorHora(3)),
+    );
     expect(horasQueTocan(1, -5, 100)).toEqual({ horas: 0, restoMs: 100 });
   });
 
-  it('las teclas suben y bajan de velocidad sin salirse', () => {
-    expect(velocidadVecina(0, 1)).toBe(1);
-    expect(velocidadVecina(2, 1)).toBe(8);
-    expect(velocidadVecina(8, 1)).toBe(16);
-    expect(velocidadVecina(32, 1)).toBe(64);
-    expect(velocidadVecina(64, 1)).toBe(64);
-    expect(velocidadVecina(1, -1)).toBe(0);
-    expect(velocidadVecina(0, -1)).toBe(0);
+  it('se sube y se baja de velocidad sin salirse', () => {
+    expect([0, 1, 2, 3].map((v) => velocidadVecina(v, 1))).toEqual([1, 2, 3, 3]);
+    expect([0, 1, 2, 3].map((v) => velocidadVecina(v, -1))).toEqual([0, 0, 1, 2]);
   });
 });
 
