@@ -7,6 +7,28 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.26.1 - 2026-12-22
+
+Versión de corrección de la Fase 25: el ritmo del tiempo y el lenguaje.
+
+### Cambiado
+
+- **Tres velocidades con flechas** en lugar de las seis de ×1 a ×64. Un día dura unos 5, 1,4 o 0,5
+  segundos, y un año, unos 29, 9 o 3 minutos. Teclas 1, 2 y 3; el espacio pausa y continúa.
+- **Lenguaje más correcto y menos coloquial** en todo el juego, con trato impersonal (ni «tú» ni
+  «usted»): menús, Gobierno, ministerios, impuestos, Parlamento, deuda, sucesos, noticias, respuestas,
+  alertas y ayudas. La galería y la Hoja de ruta, también. La guía está en el GDD, sección 7.2.
+- A la velocidad más rápida no se dibuja la noche en el mapa: pasaría demasiado deprisa.
+
+### Corregido
+
+- A 1280 × 720, la última columna de la previsión del presupuesto se cortaba.
+- A 1280 × 720, la calidad del servicio de Telecomunicaciones y Digital no se veía en la lista.
+
+### Planificado
+
+- Las votaciones del Parlamento llevarán su tiempo (registro, debate y fecha de votación) en la Fase 64.
+
 ## 0.26.0 - 2026-12-22
 
 Fase 25: lo que hacen los impuestos y el simulador.

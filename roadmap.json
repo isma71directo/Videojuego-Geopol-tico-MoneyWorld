@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.26.0",
-  "actualizado": "2026-12-22T07:15:13Z",
+  "versionActual": "0.26.1",
+  "actualizado": "2026-12-22T07:16:10Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "v0.26.1 casi lista: tres velocidades con flechas y todos los textos del juego reescritos con un lenguaje más correcto y trato impersonal (guía en el GDD, 7.2). Los plazos de votación del Parlamento quedan en la Fase 64.",
-    "siguientePaso": "Cerrar la v0.26.1 y abrir su PR; después, presentar el plan de la Fase 26.",
-    "pendienteDelJugador": []
+    "resumen": "v0.26.1 cerrada: tres velocidades con flechas y el tiempo más rápido, y todos los textos del juego reescritos con un lenguaje más correcto y trato impersonal (guía en el GDD, 7.2). Los plazos de votación del Parlamento quedan en la Fase 64.",
+    "siguientePaso": "Presentar el plan de la Fase 26 (banco central y pantalla de Economía) y preguntar qué puede hacer con los tipos un país del euro.",
+    "pendienteDelJugador": ["Probar la v0.26.1 y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1474,7 +1474,7 @@
           "origen": "Mensaje del jugador tras fusionar la v0.26.0: un lenguaje más correcto y menos coloquial, sin llegar a ser técnico",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/4834950"
         },
         {
           "id": "f25-a2",
@@ -1483,7 +1483,7 @@
           "origen": "Mensaje del jugador tras fusionar la v0.26.0: un lenguaje más correcto y menos coloquial, sin llegar a ser técnico",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/4834950"
         },
         {
           "id": "f25-a3",
@@ -5126,6 +5126,15 @@
         "Los impuestos mueven los precios, la desigualdad y las empresas, que se van si pagan mucho más que antes",
         "Suceso nuevo: una gran empresa amenaza con irse, y decides si negociar, darle lo que pide, dejarla o plantarte",
         "Cada impuesto enseña su curva: lo que recaudaría con cada tipo y a partir de dónde ya no compensa subirlo"
+      ]
+    },
+    {
+      "version": "0.26.1",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Tiempo más rápido y tres velocidades con flechas: un año dura unos 29, 9 o 3 minutos, con las teclas 1, 2 y 3",
+        "Todos los textos del juego, reescritos con un lenguaje más correcto y un trato impersonal",
+        "A 1280 píxeles, la previsión del presupuesto y la lista de ministerios ya no se cortan"
       ]
     }
   ]
