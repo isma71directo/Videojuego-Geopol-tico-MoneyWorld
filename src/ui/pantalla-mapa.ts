@@ -41,7 +41,8 @@ import {
 import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
-import { refrescarImpuestos, vistaImpuestos } from './impuestos-vista';
+import { impuestosVotados, refrescarImpuestos, vistaImpuestos } from './impuestos-vista';
+import { mostrarVotacion, refrescarParlamento, vistaParlamento } from './parlamento-vista';
 import { ponerNombresDePaises } from './cambios-presupuesto';
 import { ofertasDeAyuda } from '../sim/acreedores';
 import { MINISTERIOS, type CambioPresupuesto } from '../sim/presupuesto';
@@ -50,6 +51,7 @@ import { contenidoVentanaEconomia, refrescarEconomiaEnVivo } from './economia-en
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
 import {
   editorPresupuesto,
+  anotarOrdenados,
   pendientesDe,
   refrescarEditoresPresupuesto,
 } from './presupuesto-editable';
@@ -524,6 +526,7 @@ export function abrirPantallaMapa(
           refrescarPresupuestosMinisterio();
           refrescarDeudaTesoro();
           refrescarImpuestos();
+          refrescarParlamento();
           refrescarResumenes();
           refrescarLateral();
           void guardarAutomatico(mensaje.partida);
@@ -548,9 +551,11 @@ export function abrirPantallaMapa(
         }
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
         barraPartida?.actualizar(partida);
+        for (const hecho of mensaje.hechos) contarVotacion(hecho);
         refrescarRespuesta(mensaje.hechos);
         franja?.llegan(mensaje.hechos);
         refrescarNoticias();
+        refrescarParlamento();
         marcas?.refrescar();
         refrescarLateral();
         return;
@@ -580,6 +585,21 @@ export function abrirPantallaMapa(
       pausaAutomatica: leerAjuste('pausaSucesos'),
     });
     if (enPrueba) programarPrueba(motor, partida);
+  }
+  /** El resultado de una votación propia: queda pendiente lo aprobado y se enseña (tarea f24-t3). */
+  function contarVotacion(hecho: Acontecimiento): void {
+    if (!partida || !hecho.votacion || hecho.pais !== partida.jugador.paisId) return;
+    const nivel = partida.paises[hecho.pais]?.economia?.nivelRenta;
+    if (nivel && hecho.votacion.aprobada) {
+      anotarOrdenados(hecho.fecha, nivel, hecho.votacion.cambios);
+    }
+    impuestosVotados(hecho.votacion);
+    abrirVotacion(hecho);
+  }
+  function abrirVotacion(hecho: Acontecimiento): void {
+    // (Desde cuándo vale cada cambio, solo en el propio: la IA los aplica en enero.)
+    const propio = hecho.pais === partida?.jugador.paisId;
+    mostrarVotacion(hecho, propio ? partida?.paises[hecho.pais]?.economia?.nivelRenta : undefined);
   }
   /** Una tarjeta para el que pide ayuda y otra con el balance de las propias (tarea f23-t3). */
   function contarEmergencia(hecho: Acontecimiento, antes: Acontecimiento | undefined): void {
@@ -801,6 +821,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       tesoreria: estado?.tesoreria ?? 0,
       fecha: partida.fecha,
       mercado: estado?.mercado ?? null,
+      popularidad: estado?.popularidad,
+      camara: estado?.camara,
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
@@ -808,6 +830,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     motor?.enviar({ tipo: 'cambiosPresupuesto', cambios });
     queueMicrotask(refrescarLateral);
   };
+  /** Los impuestos se llevan al Parlamento (tarea f24-t3): el motor los vota y cuenta el resultado. */
+  const votarCambios = (cambios: CambioPresupuesto[]): void =>
+    motor?.enviar({ tipo: 'votarImpuestos', cambios });
   // Economía › Economía (tarea f15-t3): la del país del jugador, en vivo.
   if (partida) {
     ponerContenido('economia', () =>
@@ -873,18 +898,24 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ponerContenidoPestana(
         elementoDeMinisterio(ministerio),
         'impuestos',
-        () => vistaImpuestos({ ministerio, fuente: propia, ordenar: ordenarCambios }).elemento,
+        () => vistaImpuestos({ ministerio, fuente: propia, ordenar: votarCambios }).elemento,
       );
     }
     // Gobierno › Impuestos (tarea f21-t3).
-    ponerContenidoPestana(
-      'impuestos',
-      'impuestos',
-      () =>
-        vistaImpuestos({
-          fuente: () => fuentePresupuesto(partida.jugador.paisId),
-          ordenar: ordenarCambios,
-        }).elemento,
+    // Y Política › Parlamento, donde se votan (tarea f24-t3).
+    for (const seccion of ['impuestos', 'parlamento']) {
+      ponerContenidoPestana(
+        seccion,
+        'impuestos',
+        () => vistaImpuestos({ fuente: propia, ordenar: votarCambios }).elemento,
+      );
+    }
+    ponerContenidoPestana('parlamento', 'hemiciclo', () =>
+      vistaParlamento({
+        partida,
+        abrir: abrirVotacion,
+        proponer: () => abrirElemento('impuestos'),
+      }),
     );
     // Economía y Hacienda › Deuda y Tesoro (tarea f20-t2).
     ponerContenidoPestana(
@@ -962,7 +993,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   const mapa = crearMapaDelJuego(lienzo);
   /** La ventana de una noticia. */
   function abrirNoticia(hecho: Acontecimiento): void {
-    abrirRespuesta(hecho.pais, hecho.id);
+    if (hecho.votacion) abrirVotacion(hecho);
+    else abrirRespuesta(hecho.pais, hecho.id);
   }
   // Las noticias (tarea f23-t4): la franja de abajo y las marcas en el mapa.
   const marcas = partida ? crearMarcas(mapa, partida, abrirNoticia) : null;
@@ -1398,6 +1430,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     }
     ponerContenidoPestana(elementoDeMinisterio('economia'), 'deuda', null);
     ponerContenidoPestana('impuestos', 'impuestos', null);
+    ponerContenidoPestana('parlamento', 'impuestos', null);
+    ponerContenidoPestana('parlamento', 'hemiciclo', null);
     ponerContenidoPestana('consejo', 'ministerios', null);
     // Las ventanas de las secciones no siguen abiertas fuera del mapa.
     cerrarVentanas();

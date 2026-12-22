@@ -524,6 +524,32 @@ export function cambiarImpuesto(i: ImpuestosPais, k: Impuesto, valor: ValorImpue
   Object.assign(i, conImpuesto(i, k, valor));
 }
 
+/** Lo que recaudaría un impuesto al año con un valor, ya en marcha y con la economía de hoy. */
+export function recaudacionCon(
+  impuesto: Impuesto,
+  valor: ValorImpuesto | null,
+  impuestos: ImpuestosPais,
+  bases: Record<Ingreso, number>,
+): number {
+  if (valor === null) return 0;
+  const enMarcha: ImpuestosPais = {
+    ...impuestos,
+    activos: { ...impuestos.activos, [impuesto]: true },
+    estreno: {},
+  };
+  return (
+    tipoEfectivoDe(impuesto, enMarcha, conImpuesto(impuestos, impuesto, valor)) *
+    bases[DEFINICIONES[impuesto].categoria]
+  );
+}
+
+/** Con qué tipo se propone uno nuevo: la cuarta parte del que más recauda, redondeado. */
+export function propuestaDe(k: Impuesto): number {
+  const cuarta = DEFINICIONES[k].pico / 4;
+  const paso = cuarta >= 5 ? 1 : cuarta >= 1 ? 0.5 : 0.1;
+  return Math.max(paso, Math.round(Math.round(cuarta / paso) * paso * 10) / 10);
+}
+
 /** Estrena un impuesto nuevo: al principio recauda solo una parte. */
 export function crearImpuesto(i: ImpuestosPais, k: Impuesto, valor: ValorImpuesto): void {
   if (!i.activos[k]) i.estreno[k] = config.mesesEstreno;

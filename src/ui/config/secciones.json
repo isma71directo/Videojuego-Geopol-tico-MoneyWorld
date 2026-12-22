@@ -102,7 +102,9 @@
     "parlamento": {
       "icono": "parlamento",
       "pestanas": {
-        "hemiciclo": 64,
+        "hemiciclo": 24,
+        "impuestos": 24,
+        "partidos": 64,
         "negociacion": 65
       }
     },

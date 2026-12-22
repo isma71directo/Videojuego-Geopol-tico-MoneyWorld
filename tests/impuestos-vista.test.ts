@@ -6,7 +6,14 @@ import { describe, expect, it } from 'vitest';
 import { NOMBRES_ICONOS } from '../src/av/iconos';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { t } from '../src/i18n';
-import { DEFINICIONES, delMinisterio, IMPUESTOS, tiposDeLosImpuestos } from '../src/sim/impuestos';
+import {
+  DEFINICIONES,
+  delMinisterio,
+  IMPUESTOS,
+  tiposDeLosImpuestos,
+  propuestaDe,
+  recaudacionCon,
+} from '../src/sim/impuestos';
 import {
   basesDeIngresos,
   MINISTERIOS,
@@ -16,12 +23,8 @@ import {
   type Ministerio,
 } from '../src/sim/presupuesto';
 import { sonidosDeComponentes } from '../src/ui/componentes/sonidos';
-import {
-  ICONO_IMPUESTO,
-  propuestaDe,
-  recaudacionCon,
-  vistaImpuestos,
-} from '../src/ui/impuestos-vista';
+import { ICONO_IMPUESTO, impuestosVotados, vistaImpuestos } from '../src/ui/impuestos-vista';
+import { anotarOrdenados } from '../src/ui/presupuesto-editable';
 import { pestanasDe } from '../src/ui/secciones';
 import { paisCompleto } from './ayudas/pais-completo';
 
@@ -30,12 +33,37 @@ const paises = JSON.parse(
 ) as ConjuntoPaises;
 
 /** La ventana de un país, lo que ordena y sus mandos. */
-function ventana(id = 'ESP', fecha = '2010-05-15', ministerio?: Ministerio) {
+function ventana(
+  id = 'ESP',
+  fecha = '2010-05-15',
+  ministerio?: Ministerio,
+  { sale = true, vota = true } = {},
+) {
+  const camara = { escanos: 350, mayoria: 0, vota, cansancio: 0 };
   const pais = paisCompleto(paises, id, 1, { jugador: true });
   const ordenados: CambioPresupuesto[][] = [];
   const vista = vistaImpuestos({
-    fuente: () => ({ presupuesto: pais.presupuesto, economia: pais.economia, fecha }),
-    ordenar: (cambios) => ordenados.push(cambios),
+    fuente: () => ({
+      presupuesto: pais.presupuesto,
+      economia: pais.economia,
+      fecha,
+      popularidad: 45,
+      camara,
+    }),
+    // (Como la pantalla cuando el motor dice que ha salido que sí o que no.)
+    ordenar: (cambios) => {
+      ordenados.push(cambios);
+      if (sale) anotarOrdenados(fecha, pais.economia.nivelRenta, cambios);
+      impuestosVotados({
+        escanos: 350,
+        aFavor: sale ? 200 : 140,
+        enContra: sale ? 140 : 200,
+        abstenciones: 10,
+        aprobada: sale,
+        cambios: cambios as never,
+        dinero: 1e9,
+      });
+    },
     ministerio,
   });
   document.body.replaceChildren(vista.elemento);
@@ -74,12 +102,12 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
 
   it('subir el IVA: lo que recaudaría, desde cuándo, y se aprueba', () => {
     const { raiz, ordenados, abrir, mover, boton } = ventana();
-    expect(boton('Aprobar los cambios').disabled).toBe(true);
+    expect(boton('Llevar al Parlamento').disabled).toBe(true);
     const iva = abrir('iva');
     mover('iva', 0, 21);
     expect(iva.textContent).toMatch(/\+[\d.]+ M\$ al año\. Vale desde el 1 de junio de 2010/);
     expect(raiz.textContent).toMatch(/Con estos cambios: \+[\d.]+ M\$ al año/);
-    boton('Aprobar los cambios').click();
+    boton('Llevar al Parlamento').click();
     expect(ordenados[0]).toEqual([
       {
         tipo: 'impuesto',
@@ -91,6 +119,41 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
       'IVA: 21 % · 7 % · 4 %',
     );
     expect(raiz.textContent).toContain('Sin cambios preparados');
+  });
+
+  it('antes de votar se ve cómo irían los votos, y cuanto más sube, menos (tarea f24-t3)', () => {
+    const { raiz, abrir, mover } = ventana();
+    const votos = () => raiz.querySelector('.votos')?.textContent ?? '';
+    expect(votos()).toBe('');
+    abrir('iva');
+    mover('iva', 0, 17);
+    expect(votos()).toMatch(/\d+ a favor · \d+ en contra · \d+ dudan100 % de que salga/);
+    expect(votos()).toMatch(
+      /Si sale: −[\d,]+ puntos de popularidad\. Si se pierde: −[\d,]+ puntos/,
+    );
+    mover('iva', 0, 28);
+    expect(votos()).toContain('0 % de que salga');
+  });
+
+  it('si el Parlamento dice que no, nada cambia y lo preparado se queda para probar con menos', () => {
+    const { raiz, abrir, mover, boton, ordenados } = ventana('ESP', '2010-07-15', undefined, {
+      sale: false,
+    });
+    abrir('iva');
+    mover('iva', 0, 28);
+    boton('Llevar al Parlamento').click();
+    expect(ordenados).toHaveLength(1);
+    expect(raiz.querySelector('.cambios-pendientes')).toBeNull();
+    expect(raiz.textContent).toContain('El Parlamento ha dicho que no');
+    expect(raiz.textContent).toMatch(/Con estos cambios: \+/);
+  });
+
+  it('donde no se vota, se aprueba por decreto', () => {
+    const { raiz, abrir, mover, boton } = ventana('ESP', '2010-08-15', undefined, { vota: false });
+    abrir('iva');
+    mover('iva', 0, 21);
+    expect(raiz.querySelector('.votos')!.textContent).toContain('Por decreto, sin votación: −');
+    expect(boton('Aprobar por decreto').disabled).toBe(false);
   });
 
   it('avisa cuando subirlo más ya no compensa', () => {
@@ -117,7 +180,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     desde.value = '20000';
     desde.dispatchEvent(new Event('change'));
     expect(impuesto('irpf').textContent).toContain('Los primeros 20.000 $ de cada sueldo no pagan');
-    boton('Aprobar los cambios').click();
+    boton('Llevar al Parlamento').click();
     const [cambio] = ordenados[0]!;
     expect(cambio).toMatchObject({ tipo: 'impuesto', impuesto: 'irpf' });
     expect((cambio as { valor: unknown[] }).valor).toHaveLength(6);
@@ -136,7 +199,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     abrir('alcohol');
     boton('Quitar este impuesto', impuesto('alcohol')).click();
     expect(impuesto('alcohol').textContent).toContain('Se quita');
-    boton('Aprobar los cambios').click();
+    boton('Llevar al Parlamento').click();
     expect(ordenados[0]).toEqual([
       { tipo: 'crearImpuesto', impuesto: 'carbono', valor: 20 },
       { tipo: 'quitarImpuesto', impuesto: 'alcohol' },
@@ -179,7 +242,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
       abrir('iva');
       mover('iva', 0, 21);
       mover('iva', 0, 10);
-      boton('Aprobar los cambios').click();
+      boton('Llevar al Parlamento').click();
       expect(sonidos).toEqual(
         expect.arrayContaining(['impuestoSube', 'impuestoBaja', 'impuestoAprobado']),
       );
@@ -219,7 +282,7 @@ describe('los impuestos de cada ministerio y los filtros (tarea f24-t2)', () => 
     mover('copagoSanitario', 0, 40);
     // Se avisa antes de aprobarlo de lo que le hace al servicio.
     expect(servicio().textContent).toMatch(/Servicio de Sanidad: −\d,\d puntos/);
-    boton('Aprobar los cambios').click();
+    boton('Llevar al Parlamento').click();
     expect(ordenados[0]).toEqual([{ tipo: 'impuesto', impuesto: 'copagoSanitario', valor: 40 }]);
     // Y también se ve en Hacienda, pero no en otro ministerio.
     const enCamino = (ministerio?: Ministerio) => {

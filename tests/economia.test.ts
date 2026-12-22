@@ -30,6 +30,7 @@ import {
 import { completarMercado, sistemaMercado } from '../src/sim/deuda';
 import { paisCompleto } from './ayudas/pais-completo';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { completarCamaras } from '../src/sim/parlamento';
 import { completarServicios } from '../src/sim/servicios';
 
 const paises = JSON.parse(
@@ -324,6 +325,8 @@ describe('en la partida (tarea f15-t2)', () => {
     completarPresupuesto(cargada, paises.paises);
     completarMercado(cargada, paises.paises);
     completarServicios(cargada);
+    // (Y su Parlamento, Fase 24.)
+    completarCamaras(cargada, {});
     expect(cargada).toEqual(partida);
   });
 

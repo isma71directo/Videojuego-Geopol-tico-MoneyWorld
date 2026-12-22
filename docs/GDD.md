@@ -663,6 +663,13 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Partidas guardadas:** formato 13; las anteriores reciben las tasas al cargar y recaudan lo mismo.
 - **Dónde se ven (tarea f24-t2):** en la pestaña «Impuestos y tasas» de cada ministerio, solo los suyos, con lo que recaudan y qué parte de su gasto cubren; y en Gobierno › Impuestos, todos, con filtros por nombre, ministerio, clase, quién los paga y los que se tienen o se pueden crear. Al mover uno se ve quién lo paga, cuánto dinero cambia y lo que le hace al servicio de su ministerio. El resumen de cada ministerio dice lo que recauda.
 - **Un mínimo de «otros impuestos»** (viviendas, coches, seguros, herencias): entre el 2,5 % de los ingresos en los países pobres y el 7 % en los ricos, porque muchos los cobran los ayuntamientos y las regiones. Lo que falte sale de las demás categorías y el total de cada país no cambia.
+- **Se votan en el Parlamento (tarea f24-t3; decisión del jugador: votación sencilla ya):** crear, quitar o cambiar un impuesto se lleva al Parlamento desde cualquier ventana de impuestos y se vota al momento.
+  - **Antes de votar** se ve cuántos diputados están a favor, en contra y dudando, la probabilidad de que salga y los puntos de popularidad que se juegan. Cuentan la mayoría del Gobierno en 2010, la popularidad, cuánto dinero se sube y a quién (molesta más lo que pagan todos que lo que pagan los bancos), cómo están las cuentas (con mucho déficit una subida se entiende y una bajada, no) y las subidas y derrotas de los últimos meses.
+  - **Los que dudan** (8 de cada 100) deciden el día de la votación, casi todos en el mismo sentido.
+  - **Si sale**, cada cambio vale en su fecha y una subida quita popularidad (una bajada da algo). **Si se pierde**, no cambia nada, se pierde popularidad y durante unos meses cuesta más ganar otra. Subir a trocitos tampoco sale gratis: la cámara lo recuerda.
+  - **Sin votación:** en los regímenes de partido único, las monarquías absolutas, las juntas militares y las teocracias se gobierna por decreto. Siempre sale, pero la misma subida molesta casi el doble.
+  - **La IA también vota:** cada enero, la subida de un gobierno prudente con déficit pasa por su Parlamento y a veces la pierde; otros años crea un impuesto nuevo. Las dos cosas son noticia.
+  - **Política › Parlamento** tiene el hemiciclo (cómo votarían hoy y por qué, y las últimas votaciones) y todos los impuestos. Los partidos, las dos cámaras, las leyes y la negociación llegan con las fases 63 a 65.
 
 ### 6.4 Ministerios
 
@@ -817,6 +824,7 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 **Regímenes políticos:** parlamentario, presidencial, semipresidencial, monarquía parlamentaria, monarquía absoluta, partido único, junta militar, teocracia. Cada uno define quién gobierna, si hay elecciones y qué poderes tiene el jugador.
 
 **Parlamento**
+- Desde la v0.25.0 (Fase 24) vota los impuestos, sin partidos todavía: una sola cámara con los escaños de 2010 (sección 6.3).
 - Una o dos cámaras, con escaños por partido.
 - **Votaciones de leyes y presupuestos:** cada diputado vota según su partido, su ideología, la presión de su base y los acuerdos. El jugador negocia apoyos (concesiones, cargos, inversiones en regiones).
 - **Coaliciones:** gobierno en coalición o en minoría con apoyos puntuales.

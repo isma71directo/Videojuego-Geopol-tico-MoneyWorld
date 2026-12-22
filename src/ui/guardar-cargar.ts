@@ -11,6 +11,7 @@ import { formatearFechaHora, formatearFechaLarga } from '../compartido/fechas';
 import { t } from '../i18n';
 import { semillaNueva } from '../sim/azar';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
+import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
@@ -27,7 +28,7 @@ import type { Partida } from '../sim/partida';
 import { textoHora } from '../sim/reloj';
 import { cargarPartida, type AlmacenPartidas } from './almacen-partidas';
 import { elegirArchivo, leerArchivo } from './archivos-partida';
-import { cargarDatosPaises } from './datos-paises';
+import { cargarDatosPaises, regimenesDe2010 } from './datos-paises';
 import { animar } from './componentes/animacion';
 import { pedirConfirmacion, pedirEleccion } from './componentes/confirmacion';
 import { abrirVentana, type Ventana } from './componentes/ventana';
@@ -364,6 +365,10 @@ export async function cambiarDePartida(
     }
   }
   completarServicios(partida);
+  if (faltanCamaras(partida)) {
+    // Guardada antes de la v0.25.0: el Parlamento de cada país, según su régimen (tarea f24-t3).
+    completarCamaras(partida, await regimenesDe2010());
+  }
   opciones.alCargar(partida, ranura);
   return true;
 }

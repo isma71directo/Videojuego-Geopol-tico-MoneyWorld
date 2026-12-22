@@ -18,6 +18,8 @@
  */
 import configIa from './config/decisiones-ia.json';
 import config from './config/presupuesto.json';
+import { cambiarPopularidad } from './acontecimientos';
+import type { Azar } from './azar';
 import {
   aplicarAcuerdo,
   avanzarAyuda,
@@ -37,14 +39,20 @@ import {
   impuestosDeLaIa,
   MESES_CREAR,
   quitarImpuesto,
+  tiposDeLosImpuestos,
+  type ImpuestosPais,
 } from './impuestos';
+import { impuestoNuevoDeLaIa, olvidar, votarSubidaIa, type VotoIa } from './parlamento';
+import type { EstadoPais, Partida as PartidaDelJuego } from './partida';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { programar } from './sucesos';
 import { crecimientoPotencial, pibNominal, type EconomiaPais, type NivelRenta } from './economia';
 import type { Sistema } from './motor';
 import {
+  INGRESOS,
   MINISTERIOS,
   PARTIDAS,
+  basesDeIngresos,
   emitirDeuda,
   recomprarDeuda,
   repartoValido,
@@ -329,6 +337,8 @@ export interface AvisoTesoro {
   ayudaRetirada: boolean;
   /** Si la IA ha aprobado un presupuesto de recortes o electoralista. */
   decision?: TipoDecision | null;
+  /** La votación de los impuestos de la IA (tarea f24-t3). */
+  votado?: VotoIa;
 }
 
 /**
@@ -354,6 +364,8 @@ export function haciendaDelMes(
     ofertas?: readonly OfertaAyuda[];
     /** Cómo hace la IA el presupuesto este año (Fase 23). */
     postura?: Postura;
+    /** Con qué vota la IA sus impuestos (tarea f24-t3); sin ello, salen siempre. */
+    votar?: { estado: EstadoPais; azar: Azar };
   },
 ): AvisoTesoro {
   const aviso: AvisoTesoro = { impago: false, tesoreriaBaja: false, ayudaRetirada: false };
@@ -392,6 +404,8 @@ export function haciendaDelMes(
       opciones.postura ?? 'prudente',
       ahora,
       anio,
+      opciones.votar ? (votado) => (aviso.votado = votado) : undefined,
+      opciones.votar,
     );
   }
   const estado = opciones.estado;
@@ -416,6 +430,40 @@ export function haciendaDelMes(
   return aviso;
 }
 
+/**
+ * Los impuestos de la IA este año (tarea f24-t3): una subida se lleva al Parlamento y, si se pierde,
+ * se queda como estaba. A veces, en lugar de subirlos todos, crea uno nuevo.
+ */
+function impuestosDeLaIaVotados(
+  presupuesto: PresupuestoPais,
+  economia: EconomiaPais,
+  deficit: number,
+  postura: Postura,
+  votar: { estado: EstadoPais; azar: Azar } | undefined,
+  alVotar?: (votado: VotoIa) => void,
+): void {
+  const { impuestos } = presupuesto;
+  if (!votar || postura !== 'prudente' || deficit < 0) {
+    impuestosDeLaIa(impuestos, deficit, postura);
+    return;
+  }
+  const { estado, azar } = votar;
+  const bases = basesDeIngresos(economia);
+  const recauda = (i: ImpuestosPais): number => {
+    const tipos = tiposDeLosImpuestos(i);
+    return INGRESOS.reduce((total, k) => total + tipos[k] * bases[k], 0);
+  };
+  const nuevo = impuestoNuevoDeLaIa(impuestos, deficit, azar);
+  const despues = structuredClone(impuestos);
+  if (nuevo && 'valor' in nuevo) crearImpuesto(despues, nuevo.impuesto, nuevo.valor);
+  else impuestosDeLaIa(despues, deficit, postura);
+  const dinero = recauda(despues) - recauda(impuestos);
+  if (!nuevo && dinero <= 0) return;
+  const votado = votarSubidaIa(estado, dinero, nuevo ? [nuevo] : [], azar);
+  if (votado.votacion.aprobada) Object.assign(impuestos, despues);
+  alVotar?.(votado);
+}
+
 /** Enero: el presupuesto del año (la IA aprueba el suyo; el del jugador, o se prorroga). */
 function presupuestoDeEnero(
   presupuesto: PresupuestoPais,
@@ -425,6 +473,8 @@ function presupuestoDeEnero(
   postura: Postura,
   ahora: readonly CambioProgramado[],
   anio: number,
+  alVotar?: (votado: VotoIa) => void,
+  votar?: { estado: EstadoPais; azar: Azar },
 ): TipoDecision | null {
   const enCrisis = Boolean(mercado?.programa);
   let decision: TipoDecision | null = null;
@@ -435,7 +485,8 @@ function presupuestoDeEnero(
   );
   if (!esJugador && !enCrisis) {
     const pib = pibNominal(economia);
-    impuestosDeLaIa(presupuesto.impuestos, pib > 0 ? -saldo(presupuesto) / pib : 0, postura);
+    const deficit = pib > 0 ? -saldo(presupuesto) / pib : 0;
+    impuestosDeLaIaVotados(presupuesto, economia, deficit, postura, votar, alVotar);
     const nuevo = presupuestoDeLaIa(presupuesto, economia, mercado, postura);
     const gasto = nuevo.ministerios.sanidad.personal / presupuesto.ministerios.sanidad.personal;
     if (gasto <= 1) decision = 'austeridad';
@@ -469,11 +520,27 @@ export function fechaDelMes(meses: number): string {
   return `${anio}-${String(mes).padStart(2, '0')}-01`;
 }
 
+/** Lo que se cuenta de los impuestos de la IA: una derrota y un impuesto nuevo. */
+function anotarVotoIa(
+  partida: PartidaDelJuego,
+  pais: string,
+  { votacion, popularidad }: VotoIa,
+  fecha: string,
+): void {
+  if (!votacion.aprobada || votacion.cambios.length > 0) {
+    const tipo = votacion.aprobada ? 'impuestoNuevo' : 'impuestosRechazados';
+    anotarDecision(partida, pais, tipo, { fecha, popularidad, votacion });
+    return;
+  }
+  // (Una subida general aprobada no es noticia, pero se nota.)
+  cambiarPopularidad(partida.paises[pais]!, `i${fecha}`, popularidad);
+}
+
 /**
  * Sistema de Hacienda (Fase 19): cada mes, después del presupuesto y del mercado de la deuda, en
  * todos los países. El presupuesto que ha mandado el jugador se aplica a su país y se quita.
  */
-export const sistemaHacienda: Sistema = (pasos, partida) => {
+export const sistemaHacienda: Sistema = (pasos, partida, azar) => {
   for (const paso of pasos) {
     if (paso.ritmo !== 'mensual') continue;
     const decidido = partida.presupuestoDecidido;
@@ -482,6 +549,7 @@ export const sistemaHacienda: Sistema = (pasos, partida) => {
     if (cambios) delete partida.cambiosPresupuesto;
     for (const [id, estado] of Object.entries(partida.paises)) {
       const { presupuesto, economia } = estado;
+      if (estado.camara) olvidar(estado.camara);
       if (!presupuesto || !economia) continue;
       const esJugador = id === partida.jugador.paisId;
       const aviso = haciendaDelMes(presupuesto, economia, estado.mercado ?? null, {
@@ -491,11 +559,13 @@ export const sistemaHacienda: Sistema = (pasos, partida) => {
         cambios: esJugador ? cambios : undefined,
         estado,
         postura: estado.postura,
+        votar: estado.camara && azar ? { estado, azar } : undefined,
         // (Solo si pide ayuda este mes: lo que le ofrecen hoy.)
         ofertas: pideAyuda(presupuesto, esJugador ? cambios : undefined, paso.fecha)
           ? ofertasDeAyuda(id, partida.paises, paso.fecha)
           : undefined,
       });
+      if (aviso.votado) anotarVotoIa(partida, id, aviso.votado, paso.fecha);
       if (aviso.decision) {
         anotarDecision(partida, id, aviso.decision, {
           fecha: paso.fecha,

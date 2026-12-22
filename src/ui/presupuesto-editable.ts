@@ -30,6 +30,7 @@ import {
   type Ministerio,
   type PresupuestoPais,
 } from '../sim/presupuesto';
+import type { Camara } from '../sim/parlamento';
 import { cambioEnPorcentaje, listaDePendientes } from './cambios-presupuesto';
 import { animar } from './componentes/animacion';
 import { crearDeslizador } from './componentes/deslizador';
@@ -52,6 +53,9 @@ export type FuenteEditor = () => {
   mercado?: MercadoDeuda | null;
   tesoreria?: number;
   dureza?: number;
+  /** Para votar los impuestos (tarea f24-t3): su popularidad y su Parlamento. */
+  popularidad?: number;
+  camara?: Camara;
 } | null;
 
 export interface OpcionesEditor {

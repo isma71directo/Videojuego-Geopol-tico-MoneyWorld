@@ -1,0 +1,375 @@
+/**
+ * El Parlamento en pantalla (tarea f24-t3): el hemiciclo, lo que pasaría si se votara hoy y por qué,
+ * las últimas votaciones, y la ventana con el resultado de cada una.
+ *
+ * - `previsionVoto`: la barra de votos que sale al preparar impuestos, con la probabilidad de que
+ *   salga; al pasar el ratón, qué la sube y qué la baja.
+ * - `vistaParlamento`: Política › Parlamento.
+ * - `mostrarVotacion`: el resultado de una votación.
+ */
+import { formatearFecha, formatearFechaLarga } from '../compartido/fechas';
+import { dineroConSigno, enteros } from '../compartido/formato';
+import { t } from '../i18n';
+import type { Acontecimiento } from '../sim/acontecimientos';
+import { fechaDeAplicacion } from '../sim/hacienda';
+import { preverVotacion, type Camara, type PrevisionVoto, type Votacion } from '../sim/parlamento';
+import type { Partida } from '../sim/partida';
+import { describirCambio } from './cambios-presupuesto';
+import { posicionEnCascada } from './componentes/geometria';
+import { conInformacion } from './componentes/info';
+import { abrirVentana, type Ventana } from './componentes/ventana';
+import { el, type Hijo } from './dom';
+import { conSigno, nombrePais, titularDe } from './hechos-vista';
+import './estilos/parlamento.css';
+
+/** De qué lado está un diputado. */
+export type Lado = 'favor' | 'duda' | 'contra';
+type Reparto = Record<Lado, number>;
+/** De izquierda a derecha, en el hemiciclo y en la barra. */
+const LADOS: readonly Lado[] = ['favor', 'duda', 'contra'];
+
+export const repartoDe = (v: PrevisionVoto | Votacion): Reparto => ({
+  favor: v.aFavor,
+  duda: 'dudan' in v ? v.dudan : v.abstenciones,
+  contra: v.enContra,
+});
+
+/** Un escaño: dónde está (en un semicírculo de radio 1) y en qué ángulo. */
+interface Escano {
+  x: number;
+  y: number;
+  angulo: number;
+}
+
+/** Los escaños de un hemiciclo, de izquierda a derecha, y su radio. */
+export function escanosDelHemiciclo(n: number): { escanos: Escano[]; radio: number } {
+  const filas = Math.max(2, Math.round(0.51 * Math.sqrt(n)));
+  const dentro = 0.42;
+  const separacion = (1 - dentro) / (filas - 1);
+  const radios = Array.from({ length: filas }, (_, i) => dentro + i * separacion);
+  const total = radios.reduce((a, b) => a + b, 0);
+  // Cada fila, tantos como le tocan por su largo; los que faltan por redondear, en las de fuera.
+  const cuantos = radios.map((r) => Math.floor((n * r) / total));
+  let faltan = n - cuantos.reduce((a, b) => a + b, 0);
+  for (let i = filas - 1; faltan > 0; i = (i - 1 + filas) % filas, faltan--) cuantos[i]!++;
+  const escanos = radios.flatMap((r, i) =>
+    Array.from({ length: cuantos[i]! }, (_, j) => {
+      const angulo = Math.PI * (1 - (cuantos[i]! === 1 ? 0.5 : j / (cuantos[i]! - 1)));
+      return { x: r * Math.cos(angulo), y: r * Math.sin(angulo), angulo };
+    }),
+  );
+  escanos.sort((a, b) => b.angulo - a.angulo);
+  return { escanos, radio: Math.min(0.07, separacion * 0.4) };
+}
+
+const SVG = 'http://www.w3.org/2000/svg';
+const ANCHO_SVG = 400;
+
+const textoReparto = (reparto: Reparto, final: boolean): string =>
+  t(final ? 'juego.parlamento.resultado' : 'juego.parlamento.reparto', {
+    favor: enteros(reparto.favor),
+    contra: enteros(reparto.contra),
+    duda: enteros(reparto.duda),
+  });
+
+/** El hemiciclo: los que votan a favor a la izquierda, los que dudan en medio y los demás, a la derecha. */
+export function hemiciclo(reparto: Reparto, final = false): SVGSVGElement {
+  const total = LADOS.reduce((suma, lado) => suma + reparto[lado], 0);
+  const { escanos, radio } = escanosDelHemiciclo(total);
+  const escala = ANCHO_SVG / 2 / (1 + radio);
+  const alto = Math.ceil(ANCHO_SVG / 2 + radio * escala);
+  const dibujo = document.createElementNS(SVG, 'svg');
+  dibujo.setAttribute('viewBox', `0 0 ${ANCHO_SVG} ${alto}`);
+  dibujo.setAttribute('class', 'hemiciclo');
+  dibujo.setAttribute('role', 'img');
+  dibujo.setAttribute('aria-label', textoReparto(reparto, final));
+  let i = 0;
+  for (const lado of LADOS) {
+    for (let j = 0; j < reparto[lado]; j++, i++) {
+      const { x, y } = escanos[i]!;
+      const asiento = document.createElementNS(SVG, 'circle');
+      asiento.setAttribute('cx', (ANCHO_SVG / 2 + x * escala).toFixed(1));
+      asiento.setAttribute('cy', (ANCHO_SVG / 2 - y * escala).toFixed(1));
+      asiento.setAttribute('r', (radio * escala).toFixed(1));
+      asiento.setAttribute('data-lado', lado);
+      dibujo.append(asiento);
+    }
+  }
+  return dibujo;
+}
+
+/** La leyenda, con sus números: «188 a favor · 22 dudan · 140 en contra». */
+function leyenda(reparto: Reparto, final: boolean): HTMLElement {
+  return el(
+    'ul',
+    { class: 'votos__leyenda' },
+    ...LADOS.map((lado) =>
+      el(
+        'li',
+        { 'data-lado': lado },
+        el('strong', {}, enteros(reparto[lado])),
+        ' ',
+        t(`juego.parlamento.lados.${lado === 'duda' && final ? 'abstencion' : lado}`),
+      ),
+    ),
+  );
+}
+
+/** Una barra con los tres grupos y la marca de la mitad. */
+function barra(reparto: Reparto): HTMLElement {
+  return el(
+    'div',
+    { class: 'votos__barra', role: 'img', 'aria-label': textoReparto(reparto, false) },
+    ...LADOS.filter((lado) => reparto[lado] > 0).map((lado) => {
+      const parte = el('span', { 'data-lado': lado });
+      parte.style.flexGrow = String(reparto[lado]);
+      return parte;
+    }),
+  );
+}
+
+const porCiento = (n: number): string => `${Math.round(n * 100)} %`;
+
+/** Por qué votarían así: lo que suma y lo que resta cada cosa, en diputados. */
+export function factoresDelVoto(prevision: PrevisionVoto, escanos: number): HTMLElement {
+  return el(
+    'dl',
+    { class: 'votos__factores' },
+    ...prevision.factores.map(({ factor, valor }) => {
+      const votos = Math.round(valor * escanos);
+      return el(
+        'div',
+        {
+          'data-signo': factor === 'base' || votos === 0 ? 'igual' : votos > 0 ? 'mas' : 'menos',
+        },
+        el('dt', {}, t(`juego.parlamento.factores.${factor}`)),
+        el('dd', {}, factor === 'base' ? enteros(votos) : conSigno(votos)),
+      );
+    }),
+  );
+}
+
+const puntos = (n: number): string => t('juego.hechos.puntos', { puntos: conSigno(n) });
+
+/** Lo que pasaría al llevar unos cambios al Parlamento, para el pie de la ventana de impuestos. */
+export function previsionVoto(prevision: PrevisionVoto, camara: Camara): HTMLElement {
+  if (!camara.vota) {
+    return el(
+      'div',
+      { class: 'votos votos--decreto' },
+      el(
+        'p',
+        { class: 'votos__si-no' },
+        t('juego.parlamento.porDecreto', { puntos: puntos(prevision.siSale) }),
+      ),
+    );
+  }
+  const reparto = repartoDe(prevision);
+  const elemento = el(
+    'div',
+    { class: 'votos', tabindex: 0 },
+    el(
+      'p',
+      { class: 'votos__titulo' },
+      el('span', {}, textoReparto(reparto, false)),
+      el(
+        'strong',
+        {
+          'data-signo':
+            prevision.probabilidad >= 0.6
+              ? 'mas'
+              : prevision.probabilidad <= 0.4
+                ? 'menos'
+                : 'igual',
+        },
+        t('juego.parlamento.probabilidad', { n: porCiento(prevision.probabilidad) }),
+      ),
+    ),
+    barra(reparto),
+    el(
+      'p',
+      { class: 'votos__si-no' },
+      t('juego.parlamento.siSale', {
+        si: puntos(prevision.siSale),
+        no: puntos(prevision.siSePierde),
+      }),
+    ),
+  );
+  conInformacion(elemento, () => [
+    el('strong', {}, t('juego.parlamento.porQue')),
+    factoresDelVoto(prevision, camara.escanos),
+  ]);
+  return elemento;
+}
+
+/** El título de una votación: «Se aprueba por 188 a 140». */
+export function resultadoDe(v: Votacion): string {
+  if (v.decreto) return t('juego.parlamento.decreto');
+  return t(v.aprobada ? 'juego.parlamento.aprobada' : 'juego.parlamento.rechazada', {
+    favor: enteros(v.aFavor),
+    contra: enteros(v.enContra),
+  });
+}
+
+/** El contenido de la ventana de una votación. */
+export function contenidoVotacion(
+  hecho: Acontecimiento,
+  nivel?: Parameters<typeof fechaDeAplicacion>[2],
+): Hijo[] {
+  const v = hecho.votacion!;
+  const reparto = repartoDe(v);
+  return [
+    el(
+      'p',
+      { class: 'votacion__resultado', 'data-aprobada': String(v.aprobada), role: 'status' },
+      resultadoDe(v),
+    ),
+    ...(v.decreto ? [] : [hemiciclo(reparto, true), leyenda(reparto, true)]),
+    v.cambios.length > 0
+      ? el(
+          'ul',
+          { class: 'votacion__cambios' },
+          ...v.cambios.map((cambio) =>
+            el(
+              'li',
+              {},
+              el('span', {}, describirCambio(cambio)),
+              v.aprobada && nivel
+                ? el(
+                    'small',
+                    {},
+                    t('juego.cambios.desde', {
+                      fecha: formatearFechaLarga(fechaDeAplicacion(cambio, hecho.fecha, nivel)),
+                    }),
+                  )
+                : null,
+            ),
+          ),
+        )
+      : null,
+    el(
+      'p',
+      { class: 'votacion__balance' },
+      t(v.aprobada ? 'juego.parlamento.balanceSi' : 'juego.parlamento.balanceNo', {
+        dinero: dineroConSigno(v.dinero),
+        puntos: puntos(hecho.popularidad),
+      }),
+    ),
+  ];
+}
+
+const ANCHO_VOTACION = 440;
+
+/** Abre el resultado de una votación, en el centro. */
+export function mostrarVotacion(
+  hecho: Acontecimiento,
+  nivel?: Parameters<typeof fechaDeAplicacion>[2],
+): Ventana {
+  const pantalla = { ancho: window.innerWidth, alto: window.innerHeight };
+  return abrirVentana({
+    id: 'votacion',
+    titulo: t('juego.parlamento.votacion', { pais: nombrePais(hecho.pais) }),
+    icono: 'parlamento',
+    ancho: ANCHO_VOTACION,
+    posicion: {
+      x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),
+      y: posicionEnCascada(0, pantalla, ANCHO_VOTACION).y,
+    },
+    contenido: [el('div', { class: 'votacion' }, ...contenidoVotacion(hecho, nivel))],
+  });
+}
+
+// ── Política › Parlamento ──
+
+export interface OpcionesParlamento {
+  partida: Partida;
+  /** Abre una votación de las últimas. */
+  abrir: (hecho: Acontecimiento) => void;
+  /** Abre Gobierno › Impuestos, para preparar unos cambios. */
+  proponer: () => void;
+}
+
+const vistas = new Set<{ elemento: HTMLElement; pintar: () => void }>();
+
+/** Pone al día el Parlamento si está a la vista. */
+export function refrescarParlamento(): void {
+  for (const vista of vistas) {
+    if (vista.elemento.isConnected) vista.pintar();
+    else vistas.delete(vista);
+  }
+}
+
+/** Cuántas votaciones se enseñan. */
+const EN_LA_LISTA = 12;
+
+export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento): HTMLElement {
+  const elemento = el('section', {
+    class: 'parlamento',
+    'aria-label': t('juego.parlamento.titulo'),
+  });
+  const pintar = (): void => {
+    const estado = partida.paises[partida.jugador.paisId];
+    const camara = estado?.camara;
+    const prevision = estado && preverVotacion(estado, []);
+    if (!estado || !camara || !prevision) {
+      elemento.replaceChildren(
+        el('p', { class: 'economia__vacio' }, t('juego.presupuesto.sinDatos')),
+      );
+      return;
+    }
+    const boton = el(
+      'button',
+      { type: 'button', class: 'boton boton--principal' },
+      t('juego.parlamento.proponer'),
+    );
+    boton.addEventListener('click', proponer);
+    const votaciones = (estado.historial ?? [])
+      .filter((hecho) => hecho.votacion)
+      .slice(-EN_LA_LISTA)
+      .reverse();
+    elemento.replaceChildren(
+      ...(camara.vota
+        ? [
+            el(
+              'p',
+              { class: 'parlamento__entrada' },
+              t('juego.parlamento.hoy', { n: enteros(camara.escanos) }),
+            ),
+            hemiciclo(repartoDe(prevision)),
+            leyenda(repartoDe(prevision), false),
+            el('h3', { class: 'panel-pais__apartado' }, t('juego.parlamento.porQue')),
+            factoresDelVoto(prevision, camara.escanos),
+            el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.parlamento.nota')),
+          ]
+        : [el('p', { class: 'parlamento__entrada' }, t('juego.parlamento.sinVoto'))]),
+      boton,
+      el('h3', { class: 'panel-pais__apartado' }, t('juego.parlamento.ultimas')),
+      votaciones.length === 0
+        ? el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.parlamento.ninguna'))
+        : el('ul', { class: 'parlamento__ultimas' }, ...votaciones.map((h) => fila(h, abrir))),
+    );
+  };
+  pintar();
+  vistas.add({ elemento, pintar });
+  return elemento;
+}
+
+/** Una votación en la lista. */
+function fila(hecho: Acontecimiento, abrir: (hecho: Acontecimiento) => void): HTMLElement {
+  const v = hecho.votacion!;
+  const [primero, ...demas] = v.cambios;
+  const boton = el(
+    'button',
+    { type: 'button', 'data-aprobada': String(v.aprobada) },
+    el('time', { datetime: hecho.fecha }, formatearFecha(hecho.fecha)),
+    el(
+      'span',
+      { class: 'parlamento__que' },
+      primero ? describirCambio(primero) : titularDe(hecho),
+      demas.length > 0 ? ` ${t('juego.parlamento.yMas', { n: demas.length })}` : '',
+    ),
+    el('strong', {}, resultadoDe(v)),
+  );
+  boton.addEventListener('click', () => abrir(hecho));
+  return el('li', {}, boton);
+}

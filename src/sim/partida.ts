@@ -7,8 +7,14 @@
  */
 import type { Efecto } from './efectos';
 import { economiaInicial, nivelDe, type EconomiaPais } from './economia';
-import { presupuestoInicial, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
+import {
+  habitantesDe,
+  presupuestoInicial,
+  type CambioPresupuesto,
+  type PresupuestoPais,
+} from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
+import { camaraInicial, type Camara } from './parlamento';
 import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
 import { estrenarServicios } from './servicios';
 import type { LeyEnMarcha, Postura } from './decisiones-ia';
@@ -113,6 +119,8 @@ export interface EstadoPais extends ValoresIniciales {
   leyes?: LeyEnMarcha[];
   /** Cómo hizo la IA su último presupuesto. */
   postura?: Postura;
+  /** Su Parlamento (tarea f24-t3); las partidas anteriores a la v0.25 lo reciben al cargar. */
+  camara?: Camara;
   /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
   historial?: Acontecimiento[];
   enCurso?: EnCurso[];
@@ -134,6 +142,11 @@ function estadoInicial(
       economia && presupuesto
         ? mercadoInicial(id, pais.datos, pais.region, economia, presupuesto)
         : null,
+    camara: camaraInicial(
+      id,
+      economia && presupuesto ? habitantesDe({ economia, presupuesto }) : 0,
+      gobierno?.regimen,
+    ),
   };
 }
 

@@ -55,7 +55,9 @@ export function importanciaDe(hecho: Acontecimiento, partida: Partida): number {
       : clase === 'decision'
         ? hecho.tipo === 'ayudaExterior'
           ? 1
-          : 2
+          : hecho.tipo === 'impuestosRechazados'
+            ? 3
+            : 2
         : clase === 'oportunidad'
           ? hecho.intensidad - 1
           : hecho.intensidad;

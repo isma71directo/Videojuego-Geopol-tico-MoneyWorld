@@ -1,0 +1,153 @@
+// @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import type { ConjuntoPaises } from '../src/datos/paises';
+import { crearAzar } from '../src/sim/azar';
+import { anotarDecision } from '../src/sim/decisiones-ia';
+import { valorDelImpuesto } from '../src/sim/impuestos';
+import { votarImpuestos, type Votacion } from '../src/sim/parlamento';
+import { crearPartida } from '../src/sim/partida';
+import { cerrarVentanas } from '../src/ui/componentes/ventana';
+import { cifrasDe, titularDe } from '../src/ui/hechos-vista';
+import {
+  escanosDelHemiciclo,
+  hemiciclo,
+  mostrarVotacion,
+  refrescarParlamento,
+  vistaParlamento,
+} from '../src/ui/parlamento-vista';
+import { pestanasDe } from '../src/ui/secciones';
+
+const { paises } = JSON.parse(
+  readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
+) as ConjuntoPaises;
+const tres = { ESP: paises.ESP!, FRA: paises.FRA!, CUB: paises.CUB! };
+const nueva = (paisId = 'ESP') =>
+  crearPartida({ paisId, dificultad: 'normal', eventosHistoricos: true, semilla: 24 }, tres, {
+    CUB: { regimen: 'partido-unico', estado: null, gobierno: null },
+  });
+
+describe('el hemiciclo (tarea f24-t3)', () => {
+  it('un asiento por diputado, dentro del semicírculo y de izquierda a derecha', () => {
+    for (const n of [21, 60, 350, 435, 646]) {
+      const { escanos, radio } = escanosDelHemiciclo(n);
+      expect(escanos, String(n)).toHaveLength(n);
+      for (const { x, y } of escanos) {
+        expect(Math.hypot(x, y)).toBeGreaterThan(0.41);
+        expect(Math.hypot(x, y)).toBeLessThan(1.001);
+        expect(y).toBeGreaterThan(-1e-9);
+      }
+      expect(escanos[0]!.x).toBeLessThan(0);
+      expect(escanos.at(-1)!.x).toBeGreaterThan(0);
+      // Los asientos de una fila no se pisan.
+      const fuera = escanos.filter(({ x, y }) => Math.hypot(x, y) > 0.99);
+      for (let i = 1; i < fuera.length; i++) {
+        const [a, b] = [fuera[i - 1]!, fuera[i]!];
+        expect(Math.hypot(a.x - b.x, a.y - b.y), String(n)).toBeGreaterThan(radio * 1.6);
+      }
+    }
+  });
+
+  it('cada diputado, del color de lo que vota', () => {
+    const dibujo = hemiciclo({ favor: 180, duda: 20, contra: 150 });
+    expect(dibujo.querySelectorAll('circle')).toHaveLength(350);
+    expect(dibujo.querySelectorAll('[data-lado="favor"]')).toHaveLength(180);
+    expect(dibujo.getAttribute('aria-label')).toBe('180 a favor · 150 en contra · 20 dudan');
+  });
+});
+
+describe('Política › Parlamento', () => {
+  it('cómo votarían hoy, por qué y las últimas votaciones', () => {
+    expect(pestanasDe('parlamento').slice(0, 2)).toEqual([
+      { id: 'hemiciclo', fase: 24 },
+      { id: 'impuestos', fase: 24 },
+    ]);
+    const partida = nueva();
+    const abrir = vi.fn();
+    const proponer = vi.fn();
+    const vista = vistaParlamento({ partida, abrir, proponer });
+    document.body.replaceChildren(vista);
+    expect(vista.textContent).toContain('350 diputados');
+    expect(vista.querySelectorAll('circle')).toHaveLength(350);
+    expect(vista.textContent).toContain('Tu popularidad');
+    expect(vista.textContent).toContain('Todavía no se ha votado nada');
+    vista.querySelector<HTMLButtonElement>('.boton')!.click();
+    expect(proponer).toHaveBeenCalledOnce();
+    // Se vota algo y sale en la lista, con sus votos.
+    const { impuestos } = partida.paises.ESP!.presupuesto!;
+    const hecho = votarImpuestos(
+      partida,
+      [
+        {
+          tipo: 'impuesto',
+          impuesto: 'museos',
+          valor: (valorDelImpuesto(impuestos, 'museos') as number) + 1,
+        },
+      ],
+      crearAzar(3),
+    )!;
+    refrescarParlamento();
+    const fila = vista.querySelector<HTMLButtonElement>('.parlamento__ultimas button')!;
+    const { aFavor, enContra } = hecho.votacion!;
+    expect(fila.textContent).toContain(`Se aprueba por ${aFavor} a ${enContra}`);
+    fila.click();
+    expect(abrir).toHaveBeenCalledWith(hecho);
+  });
+
+  it('en un régimen de partido único no hay votos que contar', () => {
+    const vista = vistaParlamento({ partida: nueva('CUB'), abrir: vi.fn(), proponer: vi.fn() });
+    expect(vista.textContent).toContain('gobiernas por decreto');
+    expect(vista.querySelector('.hemiciclo')).toBeNull();
+  });
+});
+
+describe('el resultado de una votación', () => {
+  const votacion: Votacion = {
+    escanos: 350,
+    aFavor: 150,
+    enContra: 190,
+    abstenciones: 10,
+    aprobada: false,
+    cambios: [{ tipo: 'impuesto', impuesto: 'tabaco', valor: 90 }],
+    dinero: 2e9,
+  };
+
+  it('la ventana dice por cuánto, qué se votaba y lo que cuesta perder', () => {
+    const partida = nueva();
+    const hecho = anotarDecision(partida, 'ESP', 'impuestosRechazados', {
+      fecha: '2010-03-04',
+      popularidad: -3.4,
+      votacion,
+    });
+    const { elemento } = mostrarVotacion(hecho, 'alto');
+    expect(elemento.textContent).toContain('Se rechaza por 190 a 150');
+    expect(elemento.textContent).toContain('10 se abstienen');
+    expect(elemento.textContent).toContain('Tabaco: 90 %');
+    expect(elemento.textContent).toContain('Popularidad: −3,4 puntos');
+    // Lo rechazado no vale desde ningún día.
+    expect(elemento.querySelector('.votacion__cambios small')).toBeNull();
+    cerrarVentanas();
+  });
+
+  it('en las noticias, con los votos; y un impuesto nuevo, con su nombre', () => {
+    const partida = nueva();
+    const perdida = anotarDecision(partida, 'FRA', 'impuestosRechazados', {
+      fecha: '2011-01-01',
+      votacion: { ...votacion, cambios: [] },
+    });
+    expect(cifrasDe(perdida).find((c) => c.id === 'votos')).toMatchObject({
+      valor: '150 – 190',
+      tono: 'mal',
+    });
+    const nuevo = anotarDecision(partida, 'FRA', 'impuestoNuevo', {
+      fecha: '2011-01-01',
+      votacion: {
+        ...votacion,
+        aprobada: true,
+        cambios: [{ tipo: 'crearImpuesto', impuesto: 'banca', valor: 1 }],
+      },
+    });
+    expect(titularDe(nuevo)).toMatch(/crea un impuesto: \S+/);
+  });
+});

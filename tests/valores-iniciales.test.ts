@@ -211,6 +211,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       economia,
       presupuesto: { ...presupuesto, servicios },
       mercado,
+      // Y su Parlamento (Fase 24).
+      camara: { escanos: 350, mayoria: -0.01, vota: true, cansancio: 0 },
     });
     // Sin los gobiernos (si no se han podido cargar): sin desgaste ni régimen.
     const sinGobiernos = crearPartida(

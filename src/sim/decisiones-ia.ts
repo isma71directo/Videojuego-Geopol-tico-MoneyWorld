@@ -28,6 +28,7 @@ import type { MercadoDeuda } from './deuda';
 import { pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
 import type { Sistema } from './motor';
+import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
 import type { Ministerio } from './presupuesto';
 
@@ -43,6 +44,11 @@ export const DECISIONES_HACIENDA = {
   rescate: 'economia',
   impago: 'economia',
   ayudaExterior: 'exteriores',
+  // Los impuestos en el Parlamento (src/sim/parlamento.ts).
+  impuestosAprobados: 'economia',
+  impuestosRechazados: 'economia',
+  impuestosDecreto: 'economia',
+  impuestoNuevo: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 
@@ -123,7 +129,13 @@ export function anotarDecision(
   partida: Partida,
   pais: string,
   tipo: TipoDecision,
-  datos: { fecha: string; coste?: number; popularidad?: number; resuelve?: string },
+  datos: {
+    fecha: string;
+    coste?: number;
+    popularidad?: number;
+    resuelve?: string;
+    votacion?: Votacion;
+  },
 ): Acontecimiento {
   const estado = partida.paises[pais]!;
   const hecho: Acontecimiento = {
@@ -139,6 +151,7 @@ export function anotarDecision(
     pib: 0,
     popularidad: datos.popularidad ?? 0,
     ...(datos.resuelve ? { resuelve: datos.resuelve } : {}),
+    ...(datos.votacion ? { votacion: datos.votacion } : {}),
   };
   cambiarPopularidad(estado, hecho.id, hecho.popularidad);
   anotar(partida, hecho);

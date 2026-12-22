@@ -21,6 +21,7 @@ import {
   type Efecto,
 } from './efectos';
 import { negociar, type AccionNegociacion } from './acreedores';
+import { votarImpuestos, type Camara } from './parlamento';
 import { ayudar, responder, type Respuesta } from './respuestas';
 import type { PresupuestoDecidido } from './hacienda';
 import type { CambioPresupuesto } from './presupuesto';
@@ -63,6 +64,8 @@ export type OrdenMotor =
   | { tipo: 'presupuesto'; presupuesto: PresupuestoDecidido }
   /** Cambios del presupuesto de los ministerios (ajuste f19-a1): cada uno vale cuando le toca. */
   | { tipo: 'cambiosPresupuesto'; cambios: CambioPresupuesto[] }
+  /** Llevar unos impuestos al Parlamento (tarea f24-t3): se vota al momento. */
+  | { tipo: 'votarImpuestos'; cambios: CambioPresupuesto[] }
   /** Negociar con los acreedores (tarea f20-t3): se responde al momento. */
   | { tipo: 'negociar'; accion: AccionNegociacion }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
@@ -106,8 +109,8 @@ export interface NoticiasMotor {
   tipo: 'noticias';
   /** Los nuevos y los que han cambiado (con el mismo identificador). */
   hechos: Acontecimiento[];
-  /** La tesorería y la popularidad del jugador después de ellos. */
-  propio: { tesoreria: number; popularidad: number };
+  /** La tesorería, la popularidad y el Parlamento del jugador después de ellos. */
+  propio: { tesoreria: number; popularidad: number; camara?: Camara };
 }
 
 /** Lo que el motor cuenta a la pantalla. */
@@ -181,8 +184,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       ...new Map(partida.noticias.map((hecho) => [hecho.id, hecho])).values(),
     ]);
     delete partida.noticias;
-    const { tesoreria, popularidad } = partida.paises[partida.jugador.paisId]!;
-    return [{ tipo: 'noticias', hechos, propio: { tesoreria, popularidad } }];
+    const { tesoreria, popularidad, camara } = partida.paises[partida.jugador.paisId]!;
+    const propio = { tesoreria, popularidad, ...(camara ? { camara: { ...camara } } : {}) };
+    return [{ tipo: 'noticias', hechos, propio }];
   };
 
   /** Avanza la partida unas horas y atiende los pasos de la simulación. */
@@ -268,6 +272,11 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           ],
         };
         return [];
+      }
+      if (orden.tipo === 'votarImpuestos') {
+        if (!partida || !azar) return [];
+        votarImpuestos(partida, structuredClone(orden.cambios), azar);
+        return noticias();
       }
       if (orden.tipo === 'negociar') {
         if (!partida) return [];

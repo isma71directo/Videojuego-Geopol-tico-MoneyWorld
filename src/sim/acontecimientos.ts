@@ -19,6 +19,7 @@ import riesgos from './config/riesgos.json';
 import { cambiarConfianza, golpear, pibNominal, type EconomiaPais } from './economia';
 import { sumarDias } from './efectos';
 import type { Sistema } from './motor';
+import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
 import { horaAbsoluta, momentoDe } from './reloj';
@@ -90,6 +91,8 @@ export interface Acontecimiento {
   resultado?: ResultadoLey;
   /** Lo que se puede hacer, o se ha hecho, ante ello (src/sim/respuestas.ts). */
   emergencia?: Emergencia;
+  /** En una votación del Parlamento: qué se votó y con qué votos (src/sim/parlamento.ts). */
+  votacion?: Votacion;
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };
 }

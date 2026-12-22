@@ -501,7 +501,15 @@
         "pestanas": {
           "hemiciclo": {
             "titulo": "Hemiciclo",
-            "texto": "Una o dos cámaras con los escaños de 2010 y las votaciones escaño a escaño."
+            "texto": "Los diputados, cómo votarían hoy y por qué, y las últimas votaciones."
+          },
+          "impuestos": {
+            "titulo": "Impuestos",
+            "texto": "Todos los impuestos y las tasas, para llevarlos a votar."
+          },
+          "partidos": {
+            "titulo": "Grupos",
+            "texto": "Una o dos cámaras con los escaños de cada partido en 2010 y las votaciones escaño a escaño."
           },
           "negociacion": {
             "titulo": "Negociación",
@@ -1510,7 +1518,6 @@
       "recauda": "{dinero} · {parte}",
       "sumergida": "Economía sumergida",
       "sumergidaNota": "Lo que se produce y se cobra sin pagar impuestos. Crece si aprietas mucho con los del trabajo y el consumo.",
-      "aprobar": "Aprobar los cambios",
       "sinCambios": "Sin cambios preparados",
       "conCambios": "Con estos cambios: {dinero} al año",
       "ordenado": "Aprobado: cada cambio vale en su fecha.",
@@ -2146,6 +2153,26 @@
           "nombre": "Ayuda a otro país",
           "titular": "{pais} manda ayuda a {destino}",
           "texto": "Dinero y equipos de emergencias para un país que lo está pasando mal."
+        },
+        "impuestosAprobados": {
+          "nombre": "Impuestos aprobados",
+          "titular": "El Parlamento de {pais} aprueba los impuestos del Gobierno",
+          "texto": "El Gobierno saca adelante sus cambios en los impuestos."
+        },
+        "impuestosRechazados": {
+          "nombre": "Impuestos rechazados",
+          "titular": "El Parlamento de {pais} tumba los impuestos del Gobierno",
+          "texto": "El Gobierno pierde la votación y los impuestos se quedan como estaban."
+        },
+        "impuestosDecreto": {
+          "nombre": "Impuestos por decreto",
+          "titular": "{pais} cambia los impuestos por decreto",
+          "texto": "El Gobierno cambia los impuestos sin votación."
+        },
+        "impuestoNuevo": {
+          "nombre": "Impuesto nuevo",
+          "titular": "{pais} crea un impuesto: {impuesto}",
+          "texto": "El Gobierno busca dinero para cuadrar las cuentas."
         }
       },
       "clases": {
@@ -2170,7 +2197,9 @@
         "ganancia": "Gana",
         "coste": "Le cuesta al Estado",
         "pib": "PIB",
-        "popularidad": "Popularidad"
+        "popularidad": "Popularidad",
+        "votos": "Votos",
+        "recauda": "Al año"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -2288,6 +2317,46 @@
         "delPib": "{valor} % del PIB",
         "vacio": "Todavía no le ha pasado nada que contar."
       }
+    },
+    "parlamento": {
+      "titulo": "Parlamento",
+      "hoy": "{n} diputados. Así están hoy ante algo que no moleste a nadie: cada subida de impuestos les quita ganas.",
+      "sinVoto": "Aquí no se votan los impuestos: gobiernas por decreto. Siempre salen, pero cada subida molesta más a la gente.",
+      "nota": "Los que dudan se deciden el día de la votación. Cada subida y cada derrota se recuerdan unos meses.",
+      "proponer": "Proponer cambios en los impuestos",
+      "ultimas": "Últimas votaciones",
+      "ninguna": "Todavía no se ha votado nada.",
+      "yMas": "y {n} más",
+      "porQue": "Por qué votan así",
+      "reparto": "{favor} a favor · {contra} en contra · {duda} dudan",
+      "resultado": "{favor} a favor, {contra} en contra y {duda} abstenciones",
+      "lados": {
+        "favor": "a favor",
+        "duda": "dudan",
+        "contra": "en contra",
+        "abstencion": "se abstienen"
+      },
+      "probabilidad": "{n} de que salga",
+      "siSale": "Si sale: {si} de popularidad. Si se pierde: {no} y no se aplica.",
+      "porDecreto": "Por decreto, sin votación: {puntos} de popularidad.",
+      "factores": {
+        "base": "De partida",
+        "mayoria": "La mayoría del Gobierno",
+        "popularidad": "Tu popularidad",
+        "cuentas": "Cómo están las cuentas",
+        "subidas": "Lo que sube y a quién",
+        "bajadas": "Lo que baja y a quién",
+        "cansancio": "Subidas y derrotas recientes"
+      },
+      "llevar": "Llevar al Parlamento",
+      "decretar": "Aprobar por decreto",
+      "aprobada": "Se aprueba por {favor} a {contra}",
+      "rechazada": "Se rechaza por {contra} a {favor}",
+      "decreto": "Aprobado por decreto",
+      "balanceSi": "{dinero} al año. Popularidad: {puntos}.",
+      "balanceNo": "Habría dado {dinero} al año. Popularidad: {puntos}.",
+      "perdida": "El Parlamento ha dicho que no: nada cambia. Prueba con menos subida o con más apoyo.",
+      "votacion": "Parlamento · {pais}"
     }
   },
   "hojaDeRuta": {

@@ -3,6 +3,7 @@
  * visita y compartidos: el inicio los usa para los nombres de «Continuar» y la carga de partidas,
  * para crear la economía de las guardadas antes de la Fase 15 (tarea f15-t2).
  */
+import type { ConjuntoGobiernos } from '../datos/gobiernos';
 import type { ConjuntoPaises } from '../datos/paises';
 
 let datos: Promise<ConjuntoPaises> | null = null;
@@ -19,4 +20,15 @@ export function cargarDatosPaises(): Promise<ConjuntoPaises> {
       throw error;
     });
   return datos;
+}
+
+/** El régimen de cada país en 2010 (para su Parlamento, tarea f24-t3); vacío si no se descarga. */
+export async function regimenesDe2010(): Promise<Record<string, { regimen: string | null }>> {
+  try {
+    const respuesta = await fetch('./data/gobiernos-2010.json');
+    if (!respuesta.ok) return {};
+    return ((await respuesta.json()) as ConjuntoGobiernos).paises;
+  } catch {
+    return {};
+  }
 }

@@ -24,6 +24,8 @@ import {
   IMPUESTOS,
   MAXIMO_TRAMOS,
   picoDe,
+  propuestaDe,
+  recaudacionCon,
   sePuedeCrear,
   servicioDe,
   tipoEfectivoDe,
@@ -38,6 +40,7 @@ import {
   type TramoIrpf,
   type ValorImpuesto,
 } from '../sim/impuestos';
+import { preverVotacion, type Votacion } from '../sim/parlamento';
 import {
   basesDeIngresos,
   gastoMinisterio,
@@ -45,7 +48,6 @@ import {
   MINISTERIOS,
   salarioMedio,
   type CambioPresupuesto,
-  type Ingreso,
   type Ministerio,
 } from '../sim/presupuesto';
 import {
@@ -58,7 +60,8 @@ import {
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
-import { anotarOrdenados, pendientesDe, sellar, type FuenteEditor } from './presupuesto-editable';
+import { previsionVoto } from './parlamento-vista';
+import { pendientesDe, sellar, type FuenteEditor } from './presupuesto-editable';
 import './estilos/presupuesto.css';
 import './estilos/impuestos.css';
 
@@ -169,7 +172,7 @@ export const LIMITES_IRPF = [-30, 30] as const;
 
 export interface OpcionesImpuestos {
   fuente: FuenteEditor;
-  /** Manda los cambios (al motor). */
+  /** Lleva los cambios al Parlamento (el motor los vota y responde: ver `impuestosVotados`). */
   ordenar: (cambios: CambioPresupuesto[]) => void;
   /** Solo los de un ministerio (su pestaña «Impuestos y tasas»). */
   ministerio?: Ministerio;
@@ -177,6 +180,8 @@ export interface OpcionesImpuestos {
 export interface VistaImpuestos {
   readonly elemento: HTMLElement;
   actualizar(): void;
+  /** Ya se ha votado lo que se llevó al Parlamento. */
+  votado(votacion: Votacion): void;
 }
 
 const vistas = new Set<VistaImpuestos>();
@@ -184,6 +189,17 @@ const vistas = new Set<VistaImpuestos>();
 export function refrescarImpuestos(): void {
   for (const vista of vistas) {
     if (vista.elemento.isConnected) vista.actualizar();
+    else vistas.delete(vista);
+  }
+}
+
+/**
+ * Se ha votado: lo aprobado ya no está a medias en ninguna ventana; lo rechazado se queda preparado,
+ * por si se quiere probar con menos.
+ */
+export function impuestosVotados(votacion: Votacion): void {
+  for (const vista of vistas) {
+    if (vista.elemento.isConnected) vista.votado(votacion);
     else vistas.delete(vista);
   }
 }
@@ -215,25 +231,6 @@ export function cambiosDelBorrador(
   return cambios;
 }
 
-/** Lo que recaudaría un impuesto al año con un valor, ya en marcha y con la economía de hoy. */
-export function recaudacionCon(
-  impuesto: Impuesto,
-  valor: ValorImpuesto | null,
-  impuestos: ImpuestosPais,
-  bases: Record<Ingreso, number>,
-): number {
-  if (valor === null) return 0;
-  const enMarcha: ImpuestosPais = {
-    ...impuestos,
-    activos: { ...impuestos.activos, [impuesto]: true },
-    estreno: {},
-  };
-  return (
-    tipoEfectivoDe(impuesto, enMarcha, conImpuesto(impuestos, impuesto, valor)) *
-    bases[DEFINICIONES[impuesto].categoria]
-  );
-}
-
 const nombreMinisterio = (m: Ministerio): string => t(`juego.secciones.ministerios.${m}.nombre`);
 const conSigno = (n: number): string =>
   `${n > 0 ? '+' : '−'}${Math.abs(n).toLocaleString('es-ES', { maximumFractionDigits: 1 })}`;
@@ -243,13 +240,6 @@ export const pagadoresDe = (k: Impuesto): string =>
   DEFINICIONES[k].afecta
     .map((g) => t(`juego.impuestos.pagadores.${g}`))
     .join(` ${t('juego.impuestos.y')} `);
-
-/** Con qué tipo se propone uno nuevo: la cuarta parte del que más recauda, redondeado. */
-export function propuestaDe(k: Impuesto): number {
-  const cuarta = DEFINICIONES[k].pico / 4;
-  const paso = cuarta >= 5 ? 1 : cuarta >= 1 ? 0.5 : 0.1;
-  return Math.max(paso, Math.round(Math.round(cuarta / paso) * paso * 10) / 10);
-}
 
 /** De qué clase es, quién lo paga y (en la ventana general) de qué ministerio. */
 function fichaDe(k: Impuesto, conMinisterio: boolean): HTMLElement {
@@ -416,8 +406,14 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
     const aprobar = el(
       'button',
       { class: 'boton boton--principal presupuesto-editable__aprobar', type: 'button' },
-      t('juego.impuestos.aprobar'),
+      t(
+        actual.camara && !actual.camara.vota
+          ? 'juego.parlamento.decretar'
+          : 'juego.parlamento.llevar',
+      ),
     );
+    // Cómo se votaría (tarea f24-t3).
+    const votos = el('div', { class: 'impuestos__votos' });
     const pintarResumen = (): void => {
       const cambios = cambiosDelBorrador(borrador, impuestos);
       const diferencia = cambios.reduce((total, c) => {
@@ -430,16 +426,23 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           : t('juego.impuestos.conCambios', { dinero: conMas(diferencia) });
       cambioTotal.dataset.signo = diferencia > 0 ? 'mas' : diferencia < 0 ? 'menos' : 'igual';
       aprobar.disabled = cambios.length === 0;
+      const { camara, popularidad } = actual;
+      const prevision =
+        cambios.length > 0 && camara
+          ? preverVotacion(
+              { presupuesto, economia, camara, popularidad: popularidad ?? 50 },
+              cambios,
+            )
+          : null;
+      votos.replaceChildren(...(prevision && camara ? [previsionVoto(prevision, camara)] : []));
     };
     aprobar.addEventListener('click', () => {
       const cambios = cambiosDelBorrador(borrador, impuestos);
       if (cambios.length === 0) return;
+      aviso.textContent = '';
+      // (Hasta que se vote, no se puede volver a mandar.)
+      aprobar.disabled = true;
       opciones.ordenar(cambios);
-      anotarOrdenados(actual.fecha, nivel, cambios);
-      sellar(aprobar, 'impuestoAprobado');
-      borrador.clear();
-      pintar();
-      aviso.textContent = t('juego.impuestos.ordenado');
     });
 
     /** Los mandos de un impuesto; `alCambiar`, con su valor nuevo. */
@@ -788,11 +791,22 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         : []),
       ...(lista ? [lista] : []),
     );
-    pie.replaceChildren(cambioTotal, aprobar, aviso);
+    pie.replaceChildren(votos, cambioTotal, aprobar, aviso);
     pintarResumen();
   };
 
-  const vista: VistaImpuestos = { elemento, actualizar: pintar };
+  const votado = (votacion: Votacion): void => {
+    const suyos = votacion.cambios.filter(({ impuesto }) => borrador.has(impuesto));
+    if (votacion.aprobada) for (const { impuesto } of suyos) borrador.delete(impuesto);
+    pintar();
+    if (suyos.length === 0) return;
+    aviso.textContent = t(
+      votacion.aprobada ? 'juego.impuestos.ordenado' : 'juego.parlamento.perdida',
+    );
+    const boton = pie.querySelector<HTMLElement>('.presupuesto-editable__aprobar');
+    if (votacion.aprobada && boton) sellar(boton, 'impuestoAprobado');
+  };
+  const vista: VistaImpuestos = { elemento, actualizar: pintar, votado };
   pintar();
   vistas.add(vista);
   return vista;

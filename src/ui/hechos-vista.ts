@@ -2,7 +2,7 @@
  * Cómo se cuenta lo que pasa en el mundo (Fase 23): el titular con su ciudad, lo que ha pasado y
  * sus cifras. Lo usan los avisos, las noticias y el historial de cada país.
  */
-import { dolares, enteros } from '../compartido/formato';
+import { dineroConSigno, dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import type { Efecto } from '../av/sonido';
@@ -69,6 +69,9 @@ export function titularDe(hecho: Acontecimiento): string {
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
     destino: hecho.para ? contexto.nombreDe(hecho.para.pais) : '',
+    impuesto: hecho.votacion?.cambios[0]
+      ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
+      : '',
   });
 }
 
@@ -100,6 +103,13 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   if (hecho.coste >= 1e6) poner('coste', dolares(hecho.coste), 'mal');
   if (Math.abs(hecho.pib) >= 0.0005) {
     poner('pib', `${conSigno(hecho.pib * 100)} %`, hecho.pib < 0 ? 'mal' : 'bien');
+  }
+  const v = hecho.votacion;
+  if (v && !v.decreto) {
+    poner('votos', `${enteros(v.aFavor)} – ${enteros(v.enContra)}`, v.aprobada ? 'bien' : 'mal');
+  }
+  if (v?.aprobada && Math.abs(v.dinero) >= 1e6) {
+    poner('recauda', dineroConSigno(v.dinero), v.dinero > 0 ? 'bien' : 'mal');
   }
   if (Math.abs(hecho.popularidad) >= 0.05) {
     poner(
@@ -151,6 +161,10 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   ayudaExterior: 'ayuda',
   rescate: 'deuda',
   impago: 'deuda',
+  impuestosAprobados: 'parlamento',
+  impuestosRechazados: 'parlamento',
+  impuestosDecreto: 'impuestos',
+  impuestoNuevo: 'impuestos',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
