@@ -300,6 +300,13 @@
   top: 26px;
 }
 
+/* (En una pantalla baja los filtros taparían media lista: se quedan arriba.) */
+@media (max-height: 800px) {
+  .despacho .pestanas .impuestos__filtros {
+    position: static;
+  }
+}
+
 .despacho .pestanas__pestana--vacia {
   opacity: 0.55;
 }

@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.25.0",
-  "actualizado": "2026-12-22T06:17:00Z",
+  "actualizado": "2026-12-22T06:24:19Z",
   "faseActiva": "fase-25",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 25, segunda parte: simulador de impuestos en Gobierno › Impuestos, con comparación de lo previsto y lo que pasa.",
-    "siguientePaso": "f25-t3: curva de Laffer animada, simulador visual de la recaudación, iconos y sonidos; después, cerrar la v0.26.0.",
-    "pendienteDelJugador": ["Probar la v0.25.0 (ya publicada)"]
+    "resumen": "Fase 25, tercera parte: curva de cada impuesto, reparto de la recaudación, monedas, iconos y sonidos del simulador.",
+    "siguientePaso": "Cerrar la v0.26.0 y abrir su PR.",
+    "pendienteDelJugador": ["Probar la v0.26.0 y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1456,12 +1456,12 @@
           "titulo": "Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»)",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/df9a375"
         },
         {
           "id": "f25-t3",
           "titulo": "Audiovisual: curva de Laffer animada y simulador visual de la recaudación",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }

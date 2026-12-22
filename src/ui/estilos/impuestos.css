@@ -239,6 +239,20 @@
   flex: 1 1 100%;
 }
 
+/* (En una pantalla baja ya se ven en cada impuesto y en el simulador.) */
+@media (max-height: 800px) {
+  .impuestos__pie .impuestos__traera {
+    display: none;
+  }
+}
+
+/* Con poco ancho, la cifra en su línea y los botones debajo. */
+@container impuestos (max-width: 559px) {
+  .impuestos__pie .impuestos__cambio {
+    flex: 1 1 100%;
+  }
+}
+
 .impuestos__consecuencias {
   display: flex;
   flex-wrap: wrap;

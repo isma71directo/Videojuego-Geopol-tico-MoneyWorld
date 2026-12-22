@@ -58,6 +58,7 @@ import {
 import { PESTANA_A_LA_VISTA } from './componentes/pestanas';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
+import { curvaImpuesto, type CurvaImpuesto } from './curva-impuesto';
 import { mandosDeImpuesto } from './mandos-impuesto';
 import { previsionVoto } from './parlamento-vista';
 import { pendientesDe, sellar, type FuenteEditor } from './presupuesto-editable';
@@ -460,6 +461,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
     const simular = el(
       'button',
       { class: 'boton impuestos__simular', type: 'button', hidden: !opciones.simular },
+      icono('simulador'),
       t('juego.simulador.probar'),
     );
     simular.addEventListener('click', () => opciones.simular?.(borrador));
@@ -511,6 +513,8 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       const trae = el('div', { class: 'impuestos__traera' });
       const servicio = el('p', { class: 'impuestos__servicio' });
       const cuerpo = el('div', { class: 'impuestos__cuerpo' });
+      /** Su curva (tarea f25-t3): se crea al abrirlo. */
+      let curva: CurvaImpuesto | null = null;
       const pintarFila = (): void => {
         const valor = valorDe(k);
         const dinero = con(k);
@@ -534,6 +538,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           ? fichasDeConsecuencias(consecuenciasDe(presupuesto, economia, [cambio]))
           : null;
         trae.replaceChildren(...(fichas ? [fichas] : []));
+        curva?.poner(valor);
         const parametros: ParametrosImpuestos =
           valor === null ? impuestos : conImpuesto(impuestos, k, valor);
         const medio = valor === null ? 0 : tipoMedio(k, parametros, impuestos.desigualdad);
@@ -569,6 +574,8 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         pintarResumen();
       };
       const montar = (): void => {
+        curva = curvaImpuesto(k, impuestos, bases[DEFINICIONES[k].categoria]);
+        curva.poner(valorDe(k));
         const quitar = el(
           'button',
           { type: 'button', class: 'boton boton--pequeno' },
@@ -590,6 +597,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         cuerpo.replaceChildren(
           el('p', { class: 'presupuesto-ministerio__nota' }, t(`juego.impuestos.ayudas.${k}`)),
           fichaDe(k, !ministerio),
+          curva.elemento,
           ...(valorDe(k) === null
             ? []
             : mandosDeImpuesto({

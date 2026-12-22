@@ -57,6 +57,9 @@ export type Efecto =
   | 'impuestoSube'
   | 'impuestoBaja'
   | 'impuestoAprobado'
+  | 'cajaSube'
+  | 'cajaBaja'
+  | 'pasaMaximo'
   | 'despachoAbrir'
   | 'despachoIr'
   | 'alertaCatastrofe'
@@ -442,6 +445,22 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.02, duracion: 0.06, frecuencia: 261.6, volumen: 0.1 },
     { forma: 'sine', inicio: 0.08, duracion: 0.22, frecuencia: 2093, volumen: 0.08 },
     { forma: 'sine', inicio: 0.08, duracion: 0.2, frecuencia: 2637, volumen: 0.05 },
+  ],
+  // El simulador (tarea f25-t3): monedas que entran en la caja o que salen, y un aviso grave al
+  // pasarse del máximo de un impuesto.
+  cajaSube: [
+    { forma: 'sine', inicio: 0, duracion: 0.08, frecuencia: 1976, volumen: 0.06 },
+    { forma: 'sine', inicio: 0.07, duracion: 0.08, frecuencia: 2349, volumen: 0.06 },
+    { forma: 'sine', inicio: 0.14, duracion: 0.15, frecuencia: 2960, volumen: 0.06 },
+  ],
+  cajaBaja: [
+    { forma: 'sine', inicio: 0, duracion: 0.08, frecuencia: 1976, volumen: 0.05 },
+    { forma: 'sine', inicio: 0.07, duracion: 0.08, frecuencia: 1568, volumen: 0.05 },
+    { forma: 'sine', inicio: 0.14, duracion: 0.15, frecuencia: 1174.7, volumen: 0.05 },
+  ],
+  pasaMaximo: [
+    { forma: 'triangle', inicio: 0, duracion: 0.12, frecuencia: 392, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.12, duracion: 0.17, frecuencia: 293.7, volumen: 0.1 },
   ],
   // Deslizadores del presupuesto (tarea f19-t4): al soltarlos, un tono corto que sube o baja,
   // según se haya subido o bajado el gasto.

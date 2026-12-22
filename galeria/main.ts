@@ -41,7 +41,12 @@ import { presupuestoMinisterio } from '../src/ui/presupuesto-ministerio';
 import { deudaTesoro } from '../src/ui/deuda-tesoro';
 import { vistaImpuestos } from '../src/ui/impuestos-vista';
 import { ponerContexto } from '../src/ui/hechos-vista';
+import { curvaImpuesto } from '../src/ui/curva-impuesto';
+import { mandosDeImpuesto } from '../src/ui/mandos-impuesto';
 import { mostrarVotacion } from '../src/ui/parlamento-vista';
+import { barrasPorGrupo } from '../src/ui/simulador-vista';
+import { conCambios, recaudacionPorGrupo } from '../src/sim/efectos-impuestos';
+import type { ValorImpuesto } from '../src/sim/impuestos';
 import type { Acontecimiento } from '../src/sim/acontecimientos';
 import type { Votacion } from '../src/sim/parlamento';
 import { ofertasDeAyuda } from '../src/sim/acreedores';
@@ -57,6 +62,7 @@ import {
 } from '../src/sim/deuda';
 import {
   avanzarPresupuesto,
+  basesDeIngresos,
   presupuestoInicial,
   type PresupuestoPais,
 } from '../src/sim/presupuesto';
@@ -324,6 +330,41 @@ function alertasEconomicas(): HTMLElement {
 }
 
 /** El recuento de una votación (tarea f24-t4), ganada y perdida, con sus sonidos. */
+/** La curva de un impuesto y de dónde sale el dinero (tarea f25-t3), con el IVA de España. */
+function simulador(conjunto: ConjuntoPaises): HTMLElement {
+  const espana = conjunto.paises.ESP!;
+  const economia = economiaInicial(espana.datos, espana.nivelRenta)!;
+  const nivel = nivelDe(espana.nivelRenta);
+  const { impuestos } = presupuestoInicial(espana.datos, nivel, economia, 'ESP')!;
+  const curva = curvaImpuesto('iva', impuestos, basesDeIngresos(economia).consumo);
+  const barras = barrasPorGrupo();
+  const antes = recaudacionPorGrupo({ impuestos }, economia);
+  const poner = (valor: ValorImpuesto): void => {
+    curva.poner(valor);
+    const despues = conCambios(impuestos, [{ tipo: 'impuesto', impuesto: 'iva', valor }]);
+    barras.poner(antes, recaudacionPorGrupo({ impuestos: despues }, economia));
+  };
+  poner(impuestos.iva);
+  return seccion(
+    t('galeria.simulador.titulo'),
+    t('galeria.simulador.nota'),
+    el(
+      'div',
+      { class: 'galeria__simulador' },
+      curva.elemento,
+      ...mandosDeImpuesto({
+        k: 'iva',
+        valor: impuestos.iva,
+        impuestos,
+        sueldo: 1,
+        alCambiar: poner,
+        repintar: () => undefined,
+      }),
+      barras.elemento,
+    ),
+  );
+}
+
 function parlamento(conjunto: ConjuntoPaises): HTMLElement {
   ponerContexto({ nombreDe: (id) => conjunto.paises[id]?.nombre ?? id, ciudades: () => [] });
   const muestra = (aprobada: boolean): Acontecimiento => {
@@ -967,6 +1008,7 @@ async function iniciar(): Promise<void> {
       alertasEconomicas(),
       ratingDeuda(),
       parlamento(conjunto),
+      simulador(conjunto),
       guardarCargar(conjunto),
       economia(conjunto),
       retratos(gobiernos, conjunto),

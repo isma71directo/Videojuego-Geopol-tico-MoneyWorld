@@ -242,17 +242,27 @@ function loQueSubenLosPrecios(puntos: number, economia: EconomiaPais): number {
 const redondear = (n: number, decimales: number): number =>
   Math.round(n * 10 ** decimales) / 10 ** decimales;
 
-/** Lo que recaudan al año los impuestos de un país, con los de hoy. */
-export function recaudacionDeImpuestos(
+/** Lo que recaudan al año los impuestos de un país, con los de hoy, por grupos. */
+export function recaudacionPorGrupo(
   { impuestos }: Pick<PresupuestoPais, 'impuestos'>,
   economia: EconomiaPais,
-): number {
+): Record<string, number> {
   const bases = basesDeIngresos(economia);
-  return IMPUESTOS.reduce(
-    (total, k) => total + tipoEfectivoDe(k, impuestos) * bases[DEFINICIONES[k].categoria],
-    0,
-  );
+  const grupos: Record<string, number> = {};
+  for (const k of IMPUESTOS) {
+    if (!impuestos.activos[k]) continue;
+    const { grupo, categoria } = DEFINICIONES[k];
+    grupos[grupo] = (grupos[grupo] ?? 0) + tipoEfectivoDe(k, impuestos) * bases[categoria];
+  }
+  return grupos;
 }
+
+/** Y en total. */
+export const recaudacionDeImpuestos = (
+  presupuesto: Pick<PresupuestoPais, 'impuestos'>,
+  economia: EconomiaPais,
+): number =>
+  Object.values(recaudacionPorGrupo(presupuesto, economia)).reduce((total, n) => total + n, 0);
 
 export const fotoDeLosImpuestos = (
   presupuesto: PresupuestoPais,

@@ -37,6 +37,8 @@ import {
 } from '../sim/presupuesto';
 import { simular, type MesPrevisto } from '../sim/prevision';
 import { textoValorImpuesto } from './cambios-presupuesto';
+import { reducirMovimiento } from './componentes/animacion';
+import { COLORES_SERIES } from './componentes/escalas';
 import { graficoLineas } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
@@ -50,6 +52,7 @@ import {
   type BorradorImpuestos,
   type VistaImpuestos,
 } from './impuestos-vista';
+import { curvaImpuesto } from './curva-impuesto';
 import { mandosDeImpuesto } from './mandos-impuesto';
 import { previsionVoto } from './parlamento-vista';
 import { ordenadosEnElMes, sellar, type FuenteEditor } from './presupuesto-editable';
@@ -60,6 +63,8 @@ import './estilos/simulador.css';
 /** Hasta cuándo se puede mirar (meses). */
 export const PLAZOS_SIMULADOR = [6, 12, 24] as const;
 type PlazoSimulador = (typeof PLAZOS_SIMULADOR)[number];
+/** Cada cuántos meses se escribe la fecha en el gráfico. */
+const CADA_CUANTO: Record<PlazoSimulador, number> = { 6: 2, 12: 3, 24: 6 };
 
 const con1 = (n: number, decimales = 1): string =>
   n.toLocaleString('es-ES', { maximumFractionDigits: decimales });
@@ -243,6 +248,18 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
         popularidad: d.popularidad,
       },
     ).meses;
+  const barras = barrasPorGrupo();
+  /** Lo que se recaudaría de más (o de menos) y lo que ya se ha contado con monedas. */
+  let ganancia = 0;
+  let contada = 0;
+  /** Al soltar un mando o elegir una idea: las monedas entran en la caja o salen de ella. */
+  const moverLaCaja = (): void => {
+    const cambio = ganancia - contada;
+    contada = ganancia;
+    if (Math.abs(cambio) < 1) return;
+    sonar(cambio > 0 ? 'cajaSube' : 'cajaBaja');
+    monedas(cabecera, cambio > 0);
+  };
   /** No tocar nada: no cambia mientras se mueve un mando. */
   let sinTocar: MesPrevisto[] = [];
 
@@ -279,12 +296,12 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
         );
         boton.addEventListener('click', () => {
           const nuevo = cambiar(valorDe(k, impuestos)!);
-          sonar(nombre.endsWith('Baja') ? 'impuestoBaja' : 'impuestoSube');
           // (Plegado: la idea ya está puesta y así se ve antes lo que pasaría.)
           if (!enMesa.includes(k)) cerrados.add(k);
           elegidos.add(k);
           borrador.set(k, nuevo);
           pintar();
+          moverLaCaja();
         });
         return el('li', {}, boton);
       });
@@ -327,6 +344,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
       const tipos = el('span', { class: 'impuestos__tipos' });
       const cifra = el('span', { class: 'presupuesto__valor' });
       const desde = el('p', { class: 'simulador__desde' });
+      const curva = curvaImpuesto(k, impuestos, bases[DEFINICIONES[k].categoria]);
       const pintarTarjeta = (): void => {
         const valor = valorDe(k, impuestos);
         const antes = impuestos.activos[k] ? valorDelImpuesto(impuestos, k) : null;
@@ -341,6 +359,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
           tipoEfectivoDe(k, impuestos) * bases[DEFINICIONES[k].categoria];
         cifra.textContent = cambio ? conMas(dinero) : '';
         cifra.dataset.tono = dinero > 0 ? 'bien' : 'mal';
+        curva.poner(valor);
         desde.textContent = cambio
           ? t('juego.simulador.desde', {
               fecha: formatearFechaLarga(fechaDeAplicacion(cambio, d.fecha, d.economia.nivelRenta)),
@@ -393,6 +412,8 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
         el(
           'div',
           { class: 'impuestos__cuerpo' },
+          // (Encima de los mandos: se ve moverse el punto.)
+          curva.elemento,
           ...(valor === null
             ? []
             : mandosDeImpuesto({
@@ -405,6 +426,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
                   pintarTarjeta();
                   pintarResultado(d);
                 },
+                alSoltar: moverLaCaja,
                 repintar: () => pintar(),
               })),
           desde,
@@ -469,6 +491,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
     const fechas = cambios.map((c) => fechaDeAplicacion(c, d.fecha, nivel)).sort();
     const tarde = con !== null && fechas[0]! > con.fecha;
     const diferencia = con ? con.recaudacion - sin.recaudacion : 0;
+    ganancia = diferencia;
     const frase = el(
       'p',
       { class: 'simulador__frase', role: 'status' },
@@ -542,10 +565,15 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
       desdeCero: false,
       animado: animarGrafico,
       formatoX: textoMes,
+      marcasX: sinTocar
+        .slice(0, plazo + 1)
+        .map((mes) => mesDe(mes.fecha))
+        .filter((_, i) => i % CADA_CUANTO[plazo] === 0),
       formatoY: (v) => (EN_DINERO.has(medida) ? dineroConSigno(v * 1e9) : m.texto(v)),
       nombreX: t('juego.economia.mes'),
     });
     animarGrafico = false;
+    barras.poner(sin.grupos, con?.grupos ?? null);
 
     const { prevista } = d.presupuesto.efectos ?? {};
     cabecera.replaceChildren(
@@ -569,6 +597,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
       ),
       el('ul', { class: 'simulador__filas' }, ...filas),
       grafico,
+      barras.elemento,
       ...(prevista ? [loQuePaso(prevista)] : []),
       el('p', { class: 'simulador__nota' }, t('juego.simulador.aviso')),
     );
@@ -605,6 +634,7 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
       sonar('impuestoBaja');
       borrador.clear();
       elegidos.clear();
+      contada = 0;
       aviso.textContent = '';
       pintar();
     });
@@ -654,6 +684,121 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
   return vista;
 }
 
+/** Unas monedas que caen en la frase del resultado (o que salen de ella). */
+function monedas(caja: HTMLElement, entran: boolean): void {
+  if (reducirMovimiento() || typeof caja.animate !== 'function') return;
+  const lluvia = el('div', { class: 'simulador__monedas', 'aria-hidden': 'true' });
+  caja.append(lluvia);
+  const caidas = Array.from({ length: 9 }, (_, i) => {
+    const moneda = el('span', { class: 'simulador__moneda' });
+    moneda.style.left = `${8 + i * 10.5}%`;
+    lluvia.append(moneda);
+    const [lejos, cerca] = [
+      { translate: '0 -34px', opacity: 0 },
+      { translate: '0 0', opacity: 1 },
+    ];
+    return moneda.animate(
+      entran
+        ? [lejos, { ...cerca, offset: 0.7 }, { translate: '0 6px', opacity: 0 }]
+        : [{ translate: '0 6px', opacity: 0 }, { ...cerca, offset: 0.3 }, lejos],
+      { duration: 460, delay: ((i * 7) % 9) * 32, easing: 'ease-in', fill: 'both' },
+    ).finished;
+  });
+  void Promise.allSettled(caidas).then(() => lluvia.remove());
+}
+
+/** Los grupos de impuestos que se enseñan con su nombre; los demás, juntos. */
+const GRUPOS_VISIBLES = 5;
+const RESTO = 'resto';
+
+/**
+ * De dónde sale el dinero (tarea f25-t3): cada grupo de impuestos, sin tocar nada y con esto. Las
+ * barras se quedan y solo cambian de largo, para ver cómo crecen o encogen.
+ */
+export function barrasPorGrupo(): {
+  elemento: HTMLElement;
+  poner(sin: Record<string, number>, con: Record<string, number> | null): void;
+} {
+  const lista = el('ul', { class: 'simulador__grupos' });
+  const [colorSin, colorCon] = COLORES_SERIES;
+  const muestra = (color: string, nombre: string) => {
+    const cuadro = el('span', { class: 'grafico__muestra grafico__muestra--cuadro' });
+    cuadro.style.background = color;
+    return el('li', {}, cuadro, nombre);
+  };
+  const elemento = el(
+    'section',
+    { class: 'simulador__reparto', 'aria-label': t('juego.simulador.grupos') },
+    el('h3', { class: 'panel-pais__apartado' }, t('juego.simulador.grupos')),
+    el(
+      'ul',
+      { class: 'grafico__leyenda' },
+      muestra(colorSin, t('juego.simulador.sin')),
+      muestra(colorCon, t('juego.simulador.con')),
+    ),
+    lista,
+  );
+  const filas = new Map<string, (sin: number, con: number | null, cima: number) => void>();
+  const crear = (grupo: string): void => {
+    const [barraSin, barraCon] = [colorSin, colorCon].map((color) => {
+      const barra = el('span', { class: 'simulador__barra' });
+      barra.style.background = color;
+      return barra;
+    }) as [HTMLElement, HTMLElement];
+    const cifra = el('span', { class: 'simulador__cifra' });
+    const cambio = el('strong', {});
+    lista.append(
+      el(
+        'li',
+        { class: 'simulador__grupo', 'data-grupo': grupo },
+        el(
+          'span',
+          { class: 'simulador__nombre' },
+          t(grupo === RESTO ? 'juego.simulador.gruposResto' : `juego.impuestos.grupos.${grupo}`),
+        ),
+        cifra,
+        cambio,
+        el('span', { class: 'simulador__barras', 'aria-hidden': 'true' }, barraSin, barraCon),
+      ),
+    );
+    filas.set(grupo, (sin, con, cima) => {
+      barraSin.style.width = `${(sin / cima) * 100}%`;
+      barraCon.style.width = `${((con ?? 0) / cima) * 100}%`;
+      barraCon.hidden = con === null;
+      cifra.textContent = dolares(con ?? sin);
+      const diferencia = con === null ? 0 : con - sin;
+      const visible = Math.abs(diferencia) >= 0.5e6;
+      cambio.textContent = visible ? conMas(diferencia) : '';
+      cambio.dataset.tono = diferencia > 0 ? 'bien' : 'mal';
+    });
+  };
+  let orden: string[] = [];
+  return {
+    elemento,
+    poner(sin, con) {
+      // (Los que más recaudan sin tocar nada: al mover un mando no cambian de sitio.)
+      const grandes = Object.entries(sin)
+        .sort(([, a], [, b]) => b - a)
+        .slice(0, GRUPOS_VISIBLES)
+        .map(([grupo]) => grupo);
+      const nuevo = [...grandes, RESTO];
+      if (nuevo.join() !== orden.join()) {
+        orden = nuevo;
+        lista.replaceChildren();
+        filas.clear();
+        for (const grupo of orden) crear(grupo);
+      }
+      const de = (origen: Record<string, number>, grupo: string): number =>
+        grupo === RESTO
+          ? Object.entries(origen).reduce((t, [g, n]) => t + (grandes.includes(g) ? 0 : n), 0)
+          : (origen[grupo] ?? 0);
+      const cima = Math.max(1, ...orden.map((g) => Math.max(de(sin, g), con ? de(con, g) : 0)));
+      for (const grupo of orden) {
+        filas.get(grupo)!(de(sin, grupo), con ? de(con, grupo) : null, cima);
+      }
+    },
+  };
+}
 /** Las que se miden en dinero: en el gráfico, en miles de millones. */
 const EN_DINERO = new Set<NombreMedida>(['recaudacion', 'saldo', 'deuda']);
 const enElEje = (medida: NombreMedida, valor: number): number =>

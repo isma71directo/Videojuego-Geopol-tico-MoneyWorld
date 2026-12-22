@@ -685,6 +685,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **El resultado** compara no tocar nada con hacerlo, a 6 meses, un año o dos: recaudación, saldo, deuda, economía, paro, precios, desigualdad, empresas y riesgo de protestas. Cada fila enseña su gráfico mes a mes. Lo que se recaudaría queda siempre a la vista, y avisa si aún no se notaría (el IRPF vale desde enero).
 - **Después,** esos mismos cambios se llevan al Parlamento (con los votos a la vista) o se descartan.
 - **Usa las reglas de la partida** sobre una copia del país, suponiendo que no pasa nada más. En cuatro países y tres partidas cada uno, la recaudación a 6 meses se desvió un 0,4 % de media y un 2,1 % como mucho; a dos años, un 4 % en el peor caso.
+- **Se ve moverse (tarea f25-t3):** cada impuesto enseña su curva, lo que recaudaría con cada tipo y dónde está su máximo; el punto la recorre al mover el mando y suena un aviso al pasarse. Unas monedas entran en la caja o salen de ella, y unas barras dicen de qué impuestos saldría el dinero.
 - **Lo que se previó y lo que ha pasado:** al aprobar unos impuestos se guarda la previsión, y el simulador la compara cada mes con lo que pasa de verdad, durante dos años.
 
 ### 6.4 Ministerios

@@ -10,9 +10,14 @@ import { sistemaAcreedores } from '../src/sim/acreedores';
 import { sistemaDecisiones } from '../src/sim/decisiones-ia';
 import { sistemaMercado } from '../src/sim/deuda';
 import { sistemaEconomia } from '../src/sim/economia';
-import { recaudacionDeImpuestos, sistemaEfectos } from '../src/sim/efectos-impuestos';
+import {
+  conCambios,
+  recaudacionDeImpuestos,
+  recaudacionPorGrupo,
+  sistemaEfectos,
+} from '../src/sim/efectos-impuestos';
 import { sistemaHacienda } from '../src/sim/hacienda';
-import { IMPUESTOS } from '../src/sim/impuestos';
+import { IMPUESTOS, propuestaDe } from '../src/sim/impuestos';
 import { crearMotor } from '../src/sim/motor';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { sistemaPresupuesto, type CambioPresupuesto } from '../src/sim/presupuesto';
@@ -23,7 +28,15 @@ import {
   vistaImpuestos,
   type BorradorImpuestos,
 } from '../src/ui/impuestos-vista';
-import { IDEAS, loQuePaso, MEDIDAS, vistaSimulador } from '../src/ui/simulador-vista';
+import { sonidosDeComponentes } from '../src/ui/componentes/sonidos';
+import { curvaImpuesto } from '../src/ui/curva-impuesto';
+import {
+  barrasPorGrupo,
+  IDEAS,
+  loQuePaso,
+  MEDIDAS,
+  vistaSimulador,
+} from '../src/ui/simulador-vista';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const leer = <T>(ruta: string): T => JSON.parse(readFileSync(resolve(ruta), 'utf8')) as T;
@@ -301,5 +314,66 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
     });
     expect(pasados.textContent).toContain('han pasado 2 meses');
     expect(pasados.querySelector('tbody tr')!.textContent).toContain('+1 %');
+  });
+});
+
+describe('la curva y el reparto de la recaudación (tarea f25-t3)', () => {
+  const { presupuesto, economia } = paisCompleto(paises, 'ESP', 1, { jugador: true });
+  const { impuestos } = presupuesto;
+  const sociedades = (general: number) => ({ ...impuestos.sociedades, general, pymes: general });
+
+  it('avisa al pasarse del máximo, una sola vez', () => {
+    const sonidos: string[] = [];
+    sonidosDeComponentes((efecto) => sonidos.push(efecto));
+    const curva = curvaImpuesto('sociedades', impuestos, 1e11);
+    curva.poner(impuestos.sociedades);
+    const consejo = () => curva.elemento.querySelector<HTMLElement>('.curva__consejo')!;
+    expect(consejo().textContent).toContain('Lo máximo sería');
+    curva.poner(sociedades(60));
+    curva.poner(sociedades(62));
+    expect(consejo().dataset.pasado).toBe('true');
+    expect(sonidos).toEqual(['pasaMaximo']);
+    curva.poner(impuestos.sociedades);
+    expect(consejo().dataset.pasado).toBe('false');
+    sonidosDeComponentes(null);
+  });
+
+  it('la curva sirve para los 79, los tenga o no el país, y para quitarlos', () => {
+    for (const k of IMPUESTOS) {
+      const curva = curvaImpuesto(k, impuestos, 1e11);
+      curva.poner(propuestaDe(k));
+      curva.poner(null);
+      const dibujo = curva.elemento.querySelector('svg')!;
+      expect(dibujo.outerHTML, k).not.toMatch(/NaN|Infinity|undefined/);
+      expect(curva.elemento.querySelector('.curva__punto--hoy')!.getAttribute('visibility')).toBe(
+        impuestos.activos[k] ? null : 'hidden',
+      );
+    }
+  });
+
+  it('los grupos suman lo mismo que la recaudación y las barras no cambian de sitio', () => {
+    const antes = recaudacionPorGrupo(presupuesto, economia);
+    const suma = Object.values(antes).reduce((t, n) => t + n, 0);
+    expect(suma).toBeCloseTo(recaudacionDeImpuestos(presupuesto, economia), 0);
+    const barras = barrasPorGrupo();
+    document.body.replaceChildren(barras.elemento);
+    barras.poner(antes, null);
+    const filas = [...barras.elemento.querySelectorAll('[data-grupo]')];
+    expect(filas).toHaveLength(6);
+    const { iva } = impuestos;
+    const cambio = {
+      tipo: 'impuesto',
+      impuesto: 'iva',
+      valor: { ...iva, general: iva.general + 4 },
+    } as const;
+    barras.poner(
+      antes,
+      recaudacionPorGrupo({ impuestos: conCambios(impuestos, [cambio]) }, economia),
+    );
+    expect([...barras.elemento.querySelectorAll('[data-grupo]')]).toEqual(filas);
+    expect(barras.elemento.querySelector('[data-grupo="consumo"] strong')!.textContent).toMatch(
+      /^\+/,
+    );
+    expect(barras.elemento.querySelector('[data-grupo="trabajo"] strong')!.textContent).toBe('');
   });
 });

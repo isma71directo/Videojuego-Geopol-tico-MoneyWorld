@@ -20,7 +20,8 @@ import '../estilos/componentes.css';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
-function svg<K extends keyof SVGElementTagNameMap>(
+/** Crea un elemento SVG (como `el`, pero para dibujos). */
+export function svg<K extends keyof SVGElementTagNameMap>(
   etiqueta: K,
   atributos: Record<string, string | number> = {},
   ...hijos: (SVGElement | string | null)[]

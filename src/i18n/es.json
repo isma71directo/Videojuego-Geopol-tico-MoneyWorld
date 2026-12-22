@@ -1790,6 +1790,18 @@
           "desigualdad": "Sube si pagan más los que menos tienen y baja si pagan más los que más tienen. Con más desigualdad hay más protestas.",
           "empresas": "Si pagan mucho más que antes, se van a otro país y se llevan sus empleos. Si pagan menos, llegan, pero más despacio."
         }
+      },
+      "curva": {
+        "titulo": "Lo que recauda según el tipo",
+        "media": "tipo medio",
+        "maximo": "Máximo",
+        "hoy": "Hoy",
+        "nuevo": "Con esto",
+        "punto": "Con un {tipo}: {dinero} al año",
+        "consejo": "Lo máximo sería {dinero} al año, con un {tipo} de media. A partir de ahí se evade más y se recauda menos.",
+        "sinMaximo": "En todo lo que se puede subir, cuanto más alto, más recauda.",
+        "pasado": "Se ha pasado del máximo ({tipo} de media): si lo bajas, recauda más.",
+        "leer": "{nombre}: hoy {hoy}; con lo que preparas {nuevo}; máximo {maximo}."
       }
     },
     "simulador": {
@@ -1885,7 +1897,9 @@
         "real": "Ahora",
         "diferencia": "Diferencia",
         "porQue": "La diferencia viene de lo que ha pasado después: sucesos, otros países u otras decisiones."
-      }
+      },
+      "grupos": "De dónde saldría el dinero",
+      "gruposResto": "Los demás"
     },
     "despacho": {
       "cerrar": "Cerrar el despacho",
@@ -2702,7 +2716,9 @@
       "vaca": "Vaca",
       "reloj-arena": "Reloj de arena",
       "coche-humo": "Coche que contamina",
-      "venta-casa": "Casa que se vende"
+      "venta-casa": "Casa que se vende",
+      "traslado": "Traslado de una empresa",
+      "simulador": "Simulador"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -2776,7 +2792,10 @@
       "votacionEmpieza": "Parlamento: empieza la votación",
       "votoCuenta": "Parlamento: un voto más",
       "votacionGanada": "Parlamento: votación ganada",
-      "votacionPerdida": "Parlamento: votación perdida"
+      "votacionPerdida": "Parlamento: votación perdida",
+      "cajaSube": "Simulador: entra más dinero",
+      "cajaBaja": "Simulador: entra menos dinero",
+      "pasaMaximo": "Impuestos: pasado el máximo"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -2945,6 +2964,10 @@
       "nota": "El hemiciclo y el recuento de una votación, con sus sonidos.",
       "ganar": "Votación ganada",
       "perder": "Votación perdida"
+    },
+    "simulador": {
+      "titulo": "Simulador de impuestos",
+      "nota": "Lo que recauda el IVA según el tipo y de dónde sale el dinero: al mover los mandos, el punto recorre la curva y las barras cambian."
     }
   }
 }

@@ -7,7 +7,12 @@
 import { conDatos, riesgoDeProtestas } from './acontecimientos';
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
 import { avanzarMes, durezaDe, pibNominal, type EconomiaPais } from './economia';
-import { avanzarEfectos, fotoDeLosImpuestos, type FotoImpuestos } from './efectos-impuestos';
+import {
+  avanzarEfectos,
+  fotoDeLosImpuestos,
+  recaudacionPorGrupo,
+  type FotoImpuestos,
+} from './efectos-impuestos';
 import { haciendaDelMes, type PresupuestoDecidido } from './hacienda';
 import type { Partida } from './partida';
 import {
@@ -49,6 +54,8 @@ export interface MesPrevisto extends FotoImpuestos {
   /** La economía sin contar la subida de los precios (dólares al año). */
   pib: number;
   empresas: number;
+  /** De qué impuestos sale lo que se recauda (dinero al año). */
+  grupos: Record<string, number>;
   /** La probabilidad de una protesta en un año, con lo que hay ese mes (sin los datos, null). */
   protestas: number | null;
 }
@@ -113,6 +120,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
       deuda: presupuesto.deuda,
       pib: economia.pib,
       empresas: presupuesto.efectos?.empresas ?? 1,
+      grupos: recaudacionPorGrupo(presupuesto, economia),
       protestas: conDatos(estado) ? riesgoDeProtestas(id, estado) : null,
     };
   };

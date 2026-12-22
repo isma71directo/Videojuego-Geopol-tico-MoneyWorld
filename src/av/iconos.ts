@@ -107,6 +107,8 @@ import guardar from './iconos/guardar.svg?raw';
 import cargar from './iconos/cargar.svg?raw';
 import ajustes from './iconos/ajustes.svg?raw';
 import exportar from './iconos/exportar.svg?raw';
+import simulador from './iconos/simulador.svg?raw';
+import traslado from './iconos/traslado.svg?raw';
 import importar from './iconos/importar.svg?raw';
 import hecho from './iconos/hecho.svg?raw';
 import consumo from './iconos/consumo.svg?raw';
@@ -263,6 +265,8 @@ const ICONOS = {
   gota,
   vaca,
   exportar,
+  simulador,
+  traslado,
   importar,
   // Indicador de guardado (tarea f14-t4).
   hecho,

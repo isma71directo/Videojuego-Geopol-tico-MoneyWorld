@@ -30,6 +30,8 @@ export interface OpcionesMandos {
   sueldo: number;
   /** Al mover algo, con el valor nuevo. */
   alCambiar: (valor: ValorImpuesto) => void;
+  /** Al soltar un mando. */
+  alSoltar?: () => void;
   /** Cuando cambian los tramos (o se suelta el ajuste general): hay que volver a crear los mandos. */
   repintar: () => void;
 }
@@ -48,7 +50,10 @@ export function mandosDeImpuesto(o: OpcionesMandos): HTMLElement[] {
       valor,
       formato: (v) => textoTipo(k, v),
       alCambiar: poner,
-      alSoltar: (v) => sonar(v >= valor ? 'impuestoSube' : 'impuestoBaja'),
+      alSoltar: (v) => {
+        sonar(v >= valor ? 'impuestoSube' : 'impuestoBaja');
+        o.alSoltar?.();
+      },
     }).elemento;
   const valor = deAhora;
   if (typeof valor === 'number') {
@@ -66,7 +71,7 @@ export function mandosDeImpuesto(o: OpcionesMandos): HTMLElement[] {
 
 /** El IRPF: un ajuste general y cada tramo, con desde qué sueldo se aplica. */
 function mandosIrpf(
-  { impuestos, sueldo, alCambiar, repintar }: OpcionesMandos,
+  { impuestos, sueldo, alCambiar, alSoltar, repintar }: OpcionesMandos,
   tramos: readonly TramoIrpf[],
   uno: (etiqueta: string, valor: number, poner: (v: number) => void) => HTMLElement,
 ): HTMLElement[] {
@@ -88,6 +93,7 @@ function mandosIrpf(
     alSoltar: (v) => {
       sonar(v >= 0 ? 'impuestoSube' : 'impuestoBaja');
       repintar();
+      alSoltar?.();
     },
   }).elemento;
   const filas = copia.map((tramo, i) => {
