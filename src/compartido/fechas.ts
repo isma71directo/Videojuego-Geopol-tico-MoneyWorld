@@ -21,6 +21,11 @@ export function formatearFechaLarga(fecha: string): string {
   return Number.isNaN(momento.getTime()) ? fecha : FECHA_LARGA.format(momento);
 }
 
+/** Los días que van de una fecha a otra («AAAA-MM-DD»). */
+export function diasEntre(desde: string, hasta: string): number {
+  return Math.round((Date.parse(`${hasta}T00:00:00Z`) - Date.parse(`${desde}T00:00:00Z`)) / 864e5);
+}
+
 /** Convierte una fecha ISO con hora en «11/11/2026, 16:30» (hora local del dispositivo). */
 export function formatearFechaHora(iso: string): string {
   const fecha = new Date(iso);

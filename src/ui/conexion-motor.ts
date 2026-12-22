@@ -8,7 +8,7 @@ import { arrancarBucle } from '../sim/bucle';
 import { crearMotor, type MensajeMotor, type OrdenMotor } from '../sim/motor';
 import { sistemaAcontecimientos } from '../sim/acontecimientos';
 import { sistemaAlertas } from '../sim/alertas';
-import { sistemaBancoCentral } from '../sim/banco-central';
+import { sistemaBancoCentral } from '../sim/politica-monetaria';
 import { sistemaEconomia } from '../sim/economia';
 import { sistemaPresupuesto } from '../sim/presupuesto';
 import { sistemaMercado } from '../sim/deuda';

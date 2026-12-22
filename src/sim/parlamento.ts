@@ -69,10 +69,24 @@ export interface Votacion {
   cambios: CambioImpuesto[];
   /** Lo que cambia la recaudación al año (en dólares). */
   dinero: number;
+  /** Si se vota una ley y no unos impuestos: la del banco central (tarea f26-t2). */
+  ley?: LeyBanco;
 }
 
+/** Hacer independiente el banco central, o que dependa del Gobierno. */
+export type LeyBanco = 'bancoIndependiente' | 'bancoIntervenido';
+
 export type FactorVoto =
-  'base' | 'mayoria' | 'popularidad' | 'cuentas' | 'subidas' | 'bajadas' | 'cansancio';
+  | 'base'
+  | 'mayoria'
+  | 'popularidad'
+  | 'cuentas'
+  | 'subidas'
+  | 'bajadas'
+  | 'cansancio'
+  | 'reforma'
+  | 'prestigio'
+  | 'precios';
 
 /** Lo que se sabe antes de votar. */
 export interface PrevisionVoto {
@@ -221,6 +235,7 @@ function apoyoA(
   camara: Camara,
   cuentas: { deficit: number; pib: number },
   reaccion: Reaccion & { dinero: number },
+  propios: PrevisionVoto['factores'] = [],
 ): Pick<PrevisionVoto, 'factores' | 'apoyo'> {
   const pasado = Math.max(0, cuentas.deficit - config.deficit);
   // (Una subida que apenas da dinero no arregla las cuentas.)
@@ -243,6 +258,7 @@ function apoyoA(
     { factor: 'subidas', valor: -reaccion.rechazo },
     { factor: 'bajadas', valor: Math.min(config.bajadaMaxima, reaccion.agrado) },
     { factor: 'cansancio', valor: -camara.cansancio },
+    ...propios,
   ];
   const [minimo, maximo] = config.limites as [number, number];
   return {
@@ -312,6 +328,29 @@ export function preverVotacion(
   };
 }
 
+/**
+ * Lo mismo para una ley que no es de impuestos (tarea f26-t2): `propios`, lo que suma o resta ella;
+ * `siSale`, los puntos de popularidad si se aprueba.
+ */
+export function preverLey(
+  estado: PaisQueVota,
+  propios: PrevisionVoto['factores'],
+  siSale: number,
+): PrevisionVoto | null {
+  const { camara } = estado;
+  if (!camara) return null;
+  const nada = { rechazo: 0, agrado: 0, agujero: 0, dinero: 0 };
+  const { factores, apoyo } = apoyoA(estado, camara, { deficit: 0, pib: 0 }, nada, propios);
+  return {
+    factores,
+    apoyo,
+    ...escanosPrevistos(apoyo, camara.escanos),
+    dinero: 0,
+    siSale,
+    siSePierde: camara.vota ? -config.popularidad.derrota : 0,
+  };
+}
+
 /** Los que dudan se deciden, casi todos según el ambiente del día; algunos se abstienen. */
 export function contarVotos(
   prevision: Pick<PrevisionVoto, 'aFavor' | 'enContra' | 'dudan'>,
@@ -330,7 +369,7 @@ export function contarVotos(
 }
 
 /** Lo que la cámara recordará de una subida o de una derrota. */
-function recordar(camara: Camara, rechazo: number, aprobada: boolean): void {
+export function recordar(camara: Camara, rechazo: number, aprobada: boolean): void {
   camara.cansancio = Math.min(
     config.cansancioMaximo,
     camara.cansancio + (aprobada ? config.cansancioSubida * rechazo : config.cansancioDerrota),

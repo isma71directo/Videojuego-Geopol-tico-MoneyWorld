@@ -22,7 +22,6 @@ import {
   ponerTipo,
   reunirUnion,
   resultadoDeLaVotacion,
-  sistemaBancoCentral,
   situacionDe,
   tipoDeLaRegla,
   UNIONES,
@@ -33,6 +32,7 @@ import config from '../src/sim/config/banco-central.json';
 import { avanzarMes, pibNominal } from '../src/sim/economia';
 import { desempaquetar, JUEGO } from '../src/sim/guardado';
 import { crearPartida, FORMATO_PARTIDA, type Partida } from '../src/sim/partida';
+import { sistemaBancoCentral } from '../src/sim/politica-monetaria';
 import { simular } from '../src/sim/prevision';
 
 const leer = (ruta: string) => JSON.parse(readFileSync(resolve(ruta), 'utf8'));

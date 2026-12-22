@@ -1219,7 +1219,7 @@
       },
       "inflacionGrave": {
         "titulo": "Inflación descontrolada",
-        "texto": "Los precios suben un {valor} al año. La inversión y la confianza de las empresas caen con fuerza. (El banco central, que puede contenerla, llegará en la Fase 26.)"
+        "texto": "Los precios suben un {valor} al año. La inversión y la confianza de las empresas caen con fuerza. Los tipos de interés del banco central pueden contenerla."
       },
       "deflacion": {
         "titulo": "Deflación",
@@ -1273,7 +1273,7 @@
       "paro": "Paro",
       "paroAyuda": "Porcentaje de la población activa que busca empleo y no lo encuentra; entre paréntesis, su variación en 12 meses. Aumenta cuando la economía produce por debajo de su capacidad y, si se mantiene alto mucho tiempo, una parte se vuelve estructural y no disminuye por sí sola. Los desempleados consumen menos y el paro reduce la confianza.",
       "inflacion": "Inflación",
-      "inflacionAyuda": "Subida anual de los precios según el ritmo de este mes. Cada país parte de un nivel propio: disminuye cuando hay mucho paro y aumenta cuando escasean los trabajadores (por ejemplo, con un gasto excesivo). Por encima del 10 % reduce la inversión y la confianza de las empresas; si es negativa (deflación), disminuye el consumo. El banco central, que puede contenerla, llegará en la Fase 26.",
+      "inflacionAyuda": "Subida anual de los precios según el ritmo de este mes. Cada país parte de un nivel propio: disminuye cuando hay mucho paro y aumenta cuando escasean los trabajadores (por ejemplo, con un gasto excesivo). Por encima del 10 % reduce la inversión y la confianza de las empresas; si es negativa (deflación), disminuye el consumo. El banco central puede contenerla con los tipos de interés.",
       "crecimiento": "Crecimiento (12 meses)",
       "crecimientoDesde": "Crecimiento desde 2010 (anual)",
       "crecimientoAyuda": "Variación del PIB real en los últimos 12 meses (o desde enero de 2010, si aún no ha transcurrido un año). Parte del crecimiento de 2010 y se aproxima de forma gradual al potencial.",
@@ -2307,6 +2307,56 @@
           "nombre": "Nuevo impuesto",
           "titular": "{pais} crea un impuesto: {impuesto}",
           "texto": "El Gobierno busca nuevos ingresos para equilibrar las cuentas."
+        },
+        "tiposSuben": {
+          "nombre": "Subida de los tipos de interés",
+          "titular": "{Banco} sube los tipos al {tipo}",
+          "texto": "Los préstamos y la deuda nueva se encarecen. En unos meses, los precios y la inversión se moderarán."
+        },
+        "tiposBajan": {
+          "nombre": "Bajada de los tipos de interés",
+          "titular": "{Banco} baja los tipos al {tipo}",
+          "texto": "Los préstamos se abaratan. En unos meses aumentarán la inversión y el empleo, pero también los precios."
+        },
+        "peticionLograda": {
+          "nombre": "Petición aceptada",
+          "titular": "{Banco} atiende la petición del Gobierno",
+          "texto": "La presión del Gobierno ha cambiado la decisión sobre los tipos de interés."
+        },
+        "peticionRechazada": {
+          "nombre": "Petición rechazada",
+          "titular": "{Banco} rechaza la petición del Gobierno",
+          "texto": "Los tipos de interés no cambian como reclamaba el Gobierno, que pierde autoridad."
+        },
+        "dineroNuevo": {
+          "nombre": "Creación de dinero",
+          "titular": "{pais} crea dinero para pagar sus gastos",
+          "texto": "El banco central entrega dinero nuevo a la tesorería. En los próximos meses subirán los precios."
+        },
+        "gobernadorNuevo": {
+          "nombre": "Nuevo gobernador",
+          "titular": "{Banco} estrena gobernador",
+          "texto": "Perfil: {perfil}."
+        },
+        "gobernadorSustituido": {
+          "nombre": "Sustitución del gobernador",
+          "titular": "El Gobierno sustituye al gobernador del banco central ({pais})",
+          "texto": "El cambio se produce antes del final del mandato y resta credibilidad al banco. Nuevo perfil: {perfil}."
+        },
+        "bancoIntervenido": {
+          "nombre": "El banco central pierde la independencia",
+          "titular": "El Gobierno asume el control del banco central ({pais})",
+          "texto": "Desde ahora, el Gobierno fija los tipos de interés. Los inversores exigen más por la deuda y se espera una inflación mayor."
+        },
+        "bancoIndependiente": {
+          "nombre": "Banco central independiente",
+          "titular": "El banco central pasa a ser independiente ({pais})",
+          "texto": "Desde ahora, los tipos de interés los fija el banco y no el Gobierno, lo que refuerza su credibilidad."
+        },
+        "leyBancoRechazada": {
+          "nombre": "Ley del banco central rechazada",
+          "titular": "El Parlamento rechaza la ley del banco central ({pais})",
+          "texto": "La ley no se aplica y el Gobierno pierde popularidad."
         }
       },
       "clases": {
@@ -2333,7 +2383,9 @@
         "pib": "PIB",
         "popularidad": "Popularidad",
         "votos": "Votos",
-        "recauda": "Recaudación anual"
+        "recauda": "Recaudación anual",
+        "tipo": "Tipo de interés",
+        "dineroCreado": "Dinero creado"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -2486,7 +2538,10 @@
         "cuentas": "Estado de las cuentas públicas",
         "subidas": "Subidas y a quién afectan",
         "bajadas": "Bajadas y a quién afectan",
-        "cansancio": "Subidas y derrotas recientes"
+        "cansancio": "Subidas y derrotas recientes",
+        "reforma": "Postura ante la ley",
+        "prestigio": "Prestigio del banco central",
+        "precios": "Inflación por encima del objetivo"
       },
       "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
@@ -2500,7 +2555,251 @@
       "votacionTitulo": "Parlamento · {pais}",
       "decretoTitulo": "Impuestos por decreto · {pais}",
       "ultimosDecretos": "Últimos decretos",
-      "ningunDecreto": "Todavía no se ha modificado ningún impuesto."
+      "ningunDecreto": "Todavía no se ha modificado ningún impuesto.",
+      "balanceLey": "Popularidad: {puntos}.",
+      "decretoLeyTitulo": "Decreto · {pais}"
+    },
+    "banco": {
+      "titulo": "Banco central",
+      "nombre": "Banco central ({pais})",
+      "conArticulo": "el banco central de {pais}",
+      "nombres": {
+        "EUR": "Banco Central Europeo",
+        "XOF": "Banco Central de los Estados de África Occidental",
+        "XAF": "Banco de los Estados de África Central",
+        "XCD": "Banco Central del Caribe Oriental",
+        "USA": "Reserva Federal",
+        "GBR": "Banco de Inglaterra",
+        "JPN": "Banco de Japón",
+        "CHN": "Banco Popular de China",
+        "CHE": "Banco Nacional Suizo",
+        "SWE": "Banco de Suecia",
+        "NOR": "Banco de Noruega",
+        "DNK": "Banco Nacional de Dinamarca",
+        "CAN": "Banco de Canadá",
+        "AUS": "Banco de la Reserva de Australia",
+        "NZL": "Banco de la Reserva de Nueva Zelanda",
+        "MEX": "Banco de México",
+        "BRA": "Banco Central de Brasil",
+        "ARG": "Banco Central de la República Argentina",
+        "CHL": "Banco Central de Chile",
+        "COL": "Banco de la República",
+        "VEN": "Banco Central de Venezuela",
+        "RUS": "Banco de Rusia",
+        "IND": "Banco de la Reserva de la India",
+        "TUR": "Banco Central de Turquía",
+        "KOR": "Banco de Corea",
+        "IDN": "Banco de Indonesia",
+        "ISR": "Banco de Israel",
+        "POL": "Banco Nacional de Polonia",
+        "HUN": "Banco Nacional de Hungría",
+        "CZE": "Banco Nacional Checo",
+        "ROU": "Banco Nacional de Rumanía",
+        "ZAF": "Banco de la Reserva de Sudáfrica",
+        "SAU": "Agencia Monetaria de Arabia Saudí",
+        "SGP": "Autoridad Monetaria de Singapur",
+        "ISL": "Banco Central de Islandia",
+        "MAR": "Banco Al-Maghrib"
+      },
+      "articulos": {
+        "EUR": "el BCE",
+        "XOF": "el BCEAO",
+        "XAF": "el BEAC",
+        "XCD": "el Banco Central del Caribe Oriental",
+        "USA": "la Reserva Federal",
+        "GBR": "el Banco de Inglaterra",
+        "JPN": "el Banco de Japón",
+        "CHN": "el Banco Popular de China",
+        "CHE": "el Banco Nacional Suizo",
+        "SWE": "el Banco de Suecia",
+        "NOR": "el Banco de Noruega",
+        "DNK": "el Banco Nacional de Dinamarca",
+        "CAN": "el Banco de Canadá",
+        "AUS": "el Banco de la Reserva de Australia",
+        "NZL": "el Banco de la Reserva de Nueva Zelanda",
+        "MEX": "el Banco de México",
+        "BRA": "el Banco Central de Brasil",
+        "ARG": "el Banco Central de la República Argentina",
+        "CHL": "el Banco Central de Chile",
+        "COL": "el Banco de la República",
+        "VEN": "el Banco Central de Venezuela",
+        "RUS": "el Banco de Rusia",
+        "IND": "el Banco de la Reserva de la India",
+        "TUR": "el Banco Central de Turquía",
+        "KOR": "el Banco de Corea",
+        "IDN": "el Banco de Indonesia",
+        "ISR": "el Banco de Israel",
+        "POL": "el Banco Nacional de Polonia",
+        "HUN": "el Banco Nacional de Hungría",
+        "CZE": "el Banco Nacional Checo",
+        "ROU": "el Banco Nacional de Rumanía",
+        "ZAF": "el Banco de la Reserva de Sudáfrica",
+        "SAU": "la Agencia Monetaria de Arabia Saudí",
+        "SGP": "la Autoridad Monetaria de Singapur",
+        "ISL": "el Banco Central de Islandia",
+        "MAR": "el Banco Al-Maghrib"
+      },
+      "sinCambios": "Sin cambios desde enero de 2010.",
+      "subio": "Subió desde el {de} el {fecha}.",
+      "bajo": "Bajó desde el {de} el {fecha}.",
+      "reunion": "Próxima reunión",
+      "dias": "Faltan {n} días",
+      "manana": "Falta 1 día",
+      "inflacion": "Inflación ({pais})",
+      "objetivoDe": "Objetivo: {n}",
+      "credibilidad": "Credibilidad",
+      "sobreCien": "{n} de 100",
+      "niveles": {
+        "muyBaja": "Muy baja",
+        "baja": "Baja",
+        "media": "Media",
+        "alta": "Alta",
+        "muyAlta": "Muy alta"
+      },
+      "gobernador": "Gobernador",
+      "mandatoHasta": "Hasta el {fecha}",
+      "decide": "Quién decide",
+      "elGobierno": "El Gobierno",
+      "sinIndependencia": "El banco no es independiente",
+      "perfiles": {
+        "estricto": {
+          "nombre": "Estricto con los precios",
+          "texto": "Sube antes los tipos si aumenta la inflación. Refuerza la credibilidad."
+        },
+        "equilibrado": {
+          "nombre": "Equilibrado",
+          "texto": "Atiende por igual a los precios y al empleo."
+        },
+        "crecimiento": {
+          "nombre": "Favorable al crecimiento",
+          "texto": "Mantiene los tipos bajos para impulsar el empleo. Resta credibilidad."
+        }
+      },
+      "votos": {
+        "subir": "Subir",
+        "mantener": "Mantener",
+        "bajar": "Bajar"
+      },
+      "pedir": "Petición para la próxima reunión",
+      "unionNota": "{banco} fija un único tipo para sus {n} miembros. Cada país vota según lo que conviene a su economía; el voto propio pesa un {peso} y para mover los tipos hace falta más de la mitad.",
+      "conviene": "Tipo que convendría a la economía propia ({pais}): {tipo}.",
+      "peticiones": {
+        "subir": "Pedir una subida",
+        "mantener": "Pedir que no cambien",
+        "bajar": "Pedir una bajada"
+      },
+      "previsto": {
+        "subir": "Resultado previsto: los tipos suben.",
+        "mantener": "Resultado previsto: los tipos no cambian.",
+        "bajar": "Resultado previsto: los tipos bajan."
+      },
+      "sinPeticion": "Sin una petición, el país vota según lo que conviene a su economía.",
+      "costePeticion": "Si se pide un cambio y no se logra: {puntos} de popularidad y menos confianza. Si la petición cambia el resultado, aumenta la popularidad.",
+      "miembros": "Miembros y sentido de su voto",
+      "ejecutivo": "Comité ejecutivo",
+      "apoya": "Apoya la petición",
+      "noApoya": "No la apoya",
+      "pedirApoyo": "Pedir apoyo · {n}",
+      "pedirApoyoAyuda": "Probabilidad de que acepte. Cada favor solicitado reduce la de los siguientes durante unos meses.",
+      "independienteNota": "El banco es independiente: decide según la inflación, el paro y el criterio de su gobernador. Con la situación actual, tiende a un tipo del {tipo}.",
+      "presion": {
+        "titulo": "Presionar en público",
+        "subir": "Reclamar una subida",
+        "bajar": "Reclamar una bajada",
+        "exito": "Probabilidad: {n}",
+        "hecha": {
+          "subir": "El Gobierno ha reclamado en público una subida. El banco se reúne el {fecha}.",
+          "bajar": "El Gobierno ha reclamado en público una bajada. El banco se reúne el {fecha}."
+        },
+        "coste": "Si funciona, el tipo cambia un cuarto de punto. Siempre resta credibilidad ({credibilidad}) y confianza; si fracasa, además, {puntos} de popularidad. Cada presión reduce el efecto de la siguiente."
+      },
+      "nombrar": {
+        "titulo": "Elegir al próximo gobernador",
+        "texto": "El mandato actual termina el {fecha}. Sin una elección previa, el puesto lo ocupará el candidato que proponga el propio banco."
+      },
+      "sustituir": {
+        "titulo": "Sustituir al gobernador",
+        "texto": "Su mandato dura hasta el {fecha}. Sustituirlo antes de tiempo cuesta {credibilidad} de credibilidad y {puntos} de popularidad.",
+        "espera": "No se puede volver a sustituir al gobernador hasta el {fecha}."
+      },
+      "ley": {
+        "titulo": "Ley del banco central",
+        "quitar": "Presentar la ley para quitarle la independencia",
+        "quitarDecreto": "Quitarle la independencia por decreto",
+        "dar": "Presentar la ley para hacerlo independiente",
+        "darDecreto": "Hacerlo independiente por decreto",
+        "quitarTexto": "Sin independencia, el Gobierno fija los tipos y el objetivo de inflación, y puede crear dinero. A cambio, se reduce la credibilidad y aumentan la prima de riesgo ({recargo} puntos) y la inflación esperada ({esperada} puntos).",
+        "darTexto": "Un banco independiente gana credibilidad y contiene mejor los precios, pero el Gobierno deja de fijar los tipos y de poder crear dinero.",
+        "fecha": "Entraría en vigor el {fecha}.",
+        "vota": "La ley está presentada: el Parlamento la vota el {fecha}.",
+        "decreta": "El decreto entra en vigor el {fecha}.",
+        "espera": "No se puede presentar otra ley del banco central hasta el {fecha}.",
+        "nombres": {
+          "bancoIndependiente": "Ley de independencia del banco central",
+          "bancoIntervenido": "Ley que quita la independencia al banco central"
+        }
+      },
+      "fijar": {
+        "titulo": "Tipo de interés",
+        "mando": "Tipo para la próxima reunión",
+        "boton": "Fijar el tipo",
+        "anular": "Anular",
+        "coste": "Desde el {fecha}. Popularidad: {puntos}.",
+        "sinMover": "Al mover el mando se ve la previsión. Subir los tipos frena los precios, la inversión y el empleo, y encarece la deuda nueva; bajarlos hace lo contrario.",
+        "decidido": "Decidido: {tipo} desde el {fecha}."
+      },
+      "objetivo": {
+        "titulo": "Objetivo de inflación",
+        "mando": "Objetivo",
+        "boton": "Cambiar el objetivo",
+        "texto": "Cumplirlo aumenta la credibilidad; incumplirlo la reduce. Con credibilidad, la inflación tiende sola hacia el objetivo.",
+        "sube": "Credibilidad: {credibilidad}. Los precios subirán más, pero será más fácil cumplirlo.",
+        "baja": "Credibilidad: {credibilidad}. Si la inflación no baja hasta el nuevo objetivo, se seguirá perdiendo.",
+        "espera": "No se puede cambiar otra vez hasta el {fecha}."
+      },
+      "dinero": {
+        "titulo": "Crear dinero",
+        "mando": "Dinero nuevo para la tesorería",
+        "boton": "Crear dinero",
+        "texto": "Llega al momento a la tesorería, sin emitir deuda, pero después suben los precios: más cuanto menor es la credibilidad y cuanto más se repite.",
+        "tope": "Ya se ha creado todo el dinero posible este mes.",
+        "efecto": "{dinero} para la tesorería. Inflación: {precios} puntos. Credibilidad: {credibilidad}.",
+        "creado": "Dinero creado en los últimos 12 meses: {dinero}."
+      },
+      "prevision": "Previsión",
+      "graficoPrevision": "Inflación prevista en dos años",
+      "tabla": {
+        "dentroDeUnAnio": "Dentro de un año",
+        "sin": "Sin cambios",
+        "con": "Con este tipo",
+        "cambia": "Diferencia",
+        "inflacion": "Inflación",
+        "paro": "Paro",
+        "pib": "PIB real",
+        "deuda": "Interés de la deuda nueva"
+      },
+      "evolucion": "Evolución",
+      "grafico": "Tipo de interés e inflación (%)",
+      "serieTipo": "Tipo de interés",
+      "serieInflacion": "Inflación",
+      "serieObjetivo": "Objetivo",
+      "efectos": "Los cambios de los tipos tardan varios meses en notarse: a los nueve ha llegado la mitad de su efecto.",
+      "sigue": {
+        "titulo": "Sin política monetaria propia",
+        "texto": "{pais} utiliza la moneda de otro país, o está vinculado a ella, y sigue los tipos que fija {banco}, sin voto."
+      },
+      "pendientes": {
+        "peticion": {
+          "subir": "Petición de subir los tipos",
+          "mantener": "Petición de mantener los tipos",
+          "bajar": "Petición de bajar los tipos"
+        },
+        "presion": {
+          "subir": "Reclamación pública de una subida de los tipos",
+          "bajar": "Reclamación pública de una bajada de los tipos"
+        },
+        "tipo": "Tipo de interés: {tipo}"
+      }
     }
   },
   "hojaDeRuta": {
@@ -2726,7 +3025,10 @@
       "simulador": "Simulador",
       "velocidadNormal": "Velocidad normal",
       "velocidadRapida": "Velocidad rápida",
-      "velocidadMuyRapida": "Velocidad muy rápida"
+      "velocidadMuyRapida": "Velocidad muy rápida",
+      "banco": "Banco central",
+      "tipoSube": "Suben los tipos",
+      "tipoBaja": "Bajan los tipos"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

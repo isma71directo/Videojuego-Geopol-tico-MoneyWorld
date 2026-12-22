@@ -11,7 +11,8 @@
  * - La credibilidad sube si la inflación cumple el objetivo y baja si no. Con ella, la inflación
  *   esperada vuelve al objetivo; sin ella, no. Nada de esto es gratis.
  *
- * Motor puro, sin interfaz; parámetros en src/sim/config/banco-central.json.
+ * Lo que decide el jugador y las reuniones de cada mes, en src/sim/politica-monetaria.ts. Motor puro,
+ * sin interfaz; parámetros en src/sim/config/banco-central.json.
  */
 import { conDatos, servicioDe, type PaisConDatos } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
@@ -19,7 +20,6 @@ import config from './config/banco-central.json';
 import { paroCiclico, pibNominal, type EconomiaPais } from './economia';
 import { sumarMeses } from './efectos';
 import { institucionesDe2010 } from './instituciones';
-import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos } from './presupuesto';
 
@@ -329,12 +329,23 @@ export function ponerTipo(banco: BancoCentral, tipo: number, fecha: string): voi
 
 // ── Las uniones: cada miembro vota lo suyo ──
 
+/** El paro medio de una unión (tanto por uno). */
+const paroMedio = (partida: Partida, union: Union): number =>
+  Object.entries(pesosDe(partida, union)).reduce(
+    (suma, [id, peso]) => suma + peso * (partida.paises[id]?.economia?.paro ?? 0),
+    0,
+  );
+
 /** Lo que le conviene a un miembro de una unión (puntos que cambiaría los tipos). */
 export function deseoDelMiembro(partida: Partida, union: Union, pais: string): number {
   const banco = partida.bancos?.[union];
   const economia = partida.paises[pais]?.economia;
   if (!banco || !economia) return 0;
-  return tipoDeLaRegla(banco, situacionDelPais(economia)) - banco.tipo;
+  // Con más paro que los demás, prefiere tipos más bajos (y al revés).
+  const paro = (economia.paro - paroMedio(partida, union)) * 100;
+  return (
+    tipoDeLaRegla(banco, situacionDelPais(economia)) - config.porParoMiembro * paro - banco.tipo
+  );
 }
 
 const sentidoDe = (deseo: number, tipo: number): Sentido => {
@@ -482,19 +493,42 @@ export function desvioDeLaIa(estado: EstadoPais, azar: Azar): number {
 }
 
 /** Sin dinero y sin quien le preste, un gobierno de la IA crea dinero para pagar. */
-function dineroDeLaIa(estado: PaisConDatos, banco: BancoCentral, fecha: string, azar: Azar): void {
+function dineroDeLaIa(
+  estado: PaisConDatos,
+  banco: BancoCentral,
+  fecha: string,
+  azar: Azar,
+): number {
   const { ia } = config;
   const apurado =
     estado.mercado?.cerrado ||
     (estado.tesoreria < (ia.mesesTesoreria * totalGastos(estado.presupuesto)) / 12 &&
       (estado.mercado?.prima ?? 0) >= ia.primaMinima);
-  if (!apurado || estado.mercado?.programa?.tipo === 'fmi' || !azar.probabilidad(ia.crear)) return;
+  if (!apurado || estado.mercado?.programa?.tipo === 'fmi' || !azar.probabilidad(ia.crear)) {
+    return 0;
+  }
   const [min, max] = ia.crearParte as [number, number];
   const parte = min + azar.siguiente() * (max - min);
-  crearDinero(estado, banco, parte * pibNominal(estado.economia), fecha);
+  return crearDinero(estado, banco, parte * pibNominal(estado.economia), fecha);
+}
+
+/** El mes de un gobierno de la IA que manda en su banco. Devuelve el dinero que crea (dólares). */
+export function decidirComoIa(
+  estado: PaisConDatos,
+  banco: BancoCentral,
+  fecha: string,
+  azar: Azar,
+): number {
+  if (fecha.slice(5, 7) === '01') banco.desvio = desvioDeLaIa(estado, azar);
+  return dineroDeLaIa(estado, banco, fecha, azar);
 }
 
 // ── Cada mes ──
+
+/** Lo que el tipo de 2010 se apartaba de la regla se va apagando. */
+export function desgastarAjuste(banco: BancoCentral): void {
+  banco.ajuste *= Math.pow(0.5, 1 / config.mesesAjuste);
+}
 
 /** Un mes de un banco central de un país: decide (si le toca a él o a la IA). */
 export function reunirBanco(
@@ -534,39 +568,3 @@ export function preverMes(
   }
   llevarTipos(economia, banco, !propio);
 }
-
-/** Sistema del banco central: cada mes, antes de la economía. */
-export const sistemaBancoCentral: Sistema = (pasos, partida, azar) => {
-  for (const paso of pasos) {
-    if (paso.ritmo !== 'mensual' || !partida.bancos) continue;
-    const { fecha } = paso;
-    for (const [id, banco] of Object.entries(partida.bancos)) {
-      const situacion = situacionDe(partida, id);
-      if (!situacion) continue;
-      banco.ajuste *= Math.pow(0.5, 1 / config.mesesAjuste);
-      // Al acabar el mandato, otro gobernador.
-      if (fecha >= banco.gobernador.hasta) {
-        banco.gobernador = {
-          perfil: perfilAlAzar(azar.siguiente()),
-          hasta: sumarMeses(banco.gobernador.hasta, 12 * config.mandatoAnios),
-        };
-      }
-      if (esUnion(id)) reunirUnion(partida, id, fecha);
-      else {
-        const estado = partida.paises[id];
-        const delJugador = id === partida.jugador.paisId;
-        if (!banco.independiente && !delJugador && conDatos(estado)) {
-          if (fecha.slice(5, 7) === '01') banco.desvio = desvioDeLaIa(estado, azar);
-          dineroDeLaIa(estado, banco, fecha, azar);
-        }
-        reunirBanco(banco, situacion, fecha, banco.independiente || !delJugador);
-      }
-      avanzarCredibilidad(banco, situacion.inflacion);
-      banco.serie.push(banco.tipo);
-    }
-    for (const [pais, estado] of conEconomia(partida)) {
-      const banco = partida.bancos[bancoDelPais(pais)];
-      if (banco) llevarTipos(estado.economia, banco, papelDe(pais) !== 'propio');
-    }
-  }
-};

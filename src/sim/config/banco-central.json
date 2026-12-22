@@ -1,8 +1,11 @@
 {
   "$comentario": "Banco central (Fase 26; decisiones del jugador del 22/12/2026, GDD 6.1). Los tipos y los objetivos van en % y la credibilidad, de 0 a 1.",
+  "$comentarioMiembros": "Cada punto de paro de un miembro por encima de la media de su unión le hace preferir los tipos «porParoMiembro» puntos más bajos.",
+  "porParoMiembro": 0.08,
   "$comentarioUniones": "Las uniones monetarias deciden un solo tipo para sus miembros, que votan según lo que les conviene; «ejecutivo» es la parte de los votos de su propio comité, que mira al conjunto.",
   "uniones": {
     "EUR": {
+      "sede": "DEU",
       "miembros": [
         "AUT",
         "BEL",
@@ -29,6 +32,7 @@
       "mandato": "2011-11-01"
     },
     "XOF": {
+      "sede": "SEN",
       "miembros": ["BEN", "BFA", "CIV", "GNB", "MLI", "NER", "SEN", "TGO"],
       "tipo": 4.25,
       "objetivo": 3,
@@ -38,6 +42,7 @@
       "mandato": "2012-09-01"
     },
     "XAF": {
+      "sede": "CMR",
       "miembros": ["CAF", "CMR", "COG", "GAB", "GNQ", "TCD"],
       "tipo": 4.25,
       "objetivo": 3,
@@ -47,6 +52,7 @@
       "mandato": "2013-02-01"
     },
     "XCD": {
+      "sede": "KNA",
       "miembros": ["ATG", "DMA", "GRD", "KNA", "LCA", "VCT"],
       "tipo": 6.5,
       "objetivo": 2.5,
@@ -334,6 +340,64 @@
     "crear": 0.3,
     "crearParte": [0.004, 0.015],
     "mesesTesoreria": 0.5,
-    "primaMinima": 3
-  }
+    "primaMinima": 3,
+    "reforma": {
+      "quitar": 0.05,
+      "popularidad": 38,
+      "servicioQuitar": 50,
+      "dar": 0.1,
+      "inflacion": 0.1,
+      "servicioDar": 40
+    }
+  },
+  "$comentarioPolitica": "Lo que hace un Gobierno con su banco central (src/sim/politica-monetaria.ts). La popularidad va en puntos; la credibilidad, de 0 a 1; la confianza, en puntos de su índice.",
+  "politica": {
+    "$apoyo": "Probabilidad de que otro miembro apoye una petición: «base», más «porInteres» por cada punto que le conviene mover los tipos en ese sentido, menos «porFavor» por cada favor pedido hace poco (se olvidan: ×«olvido» al mes).",
+    "apoyo": {
+      "base": 0.4,
+      "porInteres": 0.35,
+      "porFavor": 0.06,
+      "limites": [0.03, 0.95],
+      "olvido": 0.75
+    },
+    "peticion": { "popularidad": 1, "confianza": 0.6, "lograda": 1 },
+    "$presion": "Presionar en público a un banco independiente: funciona peor cuanta más credibilidad tiene y cuanto más se repite, y siempre cuesta credibilidad y confianza.",
+    "presion": {
+      "base": 0.6,
+      "porCredibilidad": 0.45,
+      "porInteres": 0.08,
+      "afin": 0.1,
+      "porPresion": 0.08,
+      "limites": [0.03, 0.8],
+      "olvido": 0.85,
+      "credibilidad": 0.02,
+      "confianza": 0.5,
+      "popularidad": 0.8
+    },
+    "mesesSucesor": 6,
+    "gobernador": { "estricto": 0.02, "equilibrado": 0, "crecimiento": -0.04 },
+    "sustituir": { "credibilidad": 0.1, "confianza": 2, "popularidad": 2, "meses": 12 },
+    "$reforma": "La ley del banco central: se vota «meses» después de presentarla (por decreto, «mesesDecreto»). Al perder la independencia, sube la prima («recargo», puntos) y la inflación esperada («esperada», puntos).",
+    "reforma": {
+      "meses": 3,
+      "mesesDecreto": 1,
+      "espera": 12,
+      "quitar": -0.05,
+      "porCredibilidad": 0.15,
+      "dar": 0.03,
+      "porPrecios": 0.01,
+      "preciosMaximo": 0.08,
+      "popularidadQuitar": -0.5,
+      "popularidadDar": 0.5,
+      "credibilidadQuitar": 0.25,
+      "credibilidadDar": 0.08,
+      "esperada": 0.7,
+      "recargo": 1.2
+    },
+    "$popularidad": "Con el banco en manos del Gobierno, cada punto que suben los tipos encarece las hipotecas.",
+    "popularidad": { "porSubida": 1.6, "porBajada": 0.6, "maximoSubida": 5, "maximoBajada": 1.5 },
+    "objetivo": { "credibilidad": 0.02, "porPunto": 0.03, "meses": 12 }
+  },
+  "$comentarioNoticias": "Qué se cuenta en las noticias: lo de estos bancos, lo del jugador y los cambios de golpe («cambio», puntos); el dinero nuevo, desde «dinero» (tanto por uno del PIB).",
+  "noticias": { "bancos": ["EUR", "USA", "GBR", "JPN", "CHN"], "cambio": 2, "dinero": 0.005 }
 }

@@ -30,6 +30,7 @@ import { sumarDias, sumarMeses } from './efectos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
+import type { HechoBanco } from './politica-monetaria';
 import type { Ministerio } from './presupuesto';
 
 /** Cómo hace la IA el presupuesto de un año. */
@@ -49,6 +50,17 @@ export const DECISIONES_HACIENDA = {
   impuestosRechazados: 'economia',
   impuestosDecreto: 'economia',
   impuestoNuevo: 'economia',
+  // Los tipos de interés y el banco central (src/sim/politica-monetaria.ts).
+  tiposSuben: 'economia',
+  tiposBajan: 'economia',
+  peticionLograda: 'economia',
+  peticionRechazada: 'economia',
+  dineroNuevo: 'economia',
+  gobernadorNuevo: 'economia',
+  gobernadorSustituido: 'economia',
+  bancoIntervenido: 'economia',
+  bancoIndependiente: 'economia',
+  leyBancoRechazada: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 
@@ -135,6 +147,9 @@ export function anotarDecision(
     popularidad?: number;
     resuelve?: string;
     votacion?: Votacion;
+    /** El dinero creado (dólares). */
+    dinero?: number;
+    banco?: HechoBanco;
   },
 ): Acontecimiento {
   const estado = partida.paises[pais]!;
@@ -152,6 +167,8 @@ export function anotarDecision(
     popularidad: datos.popularidad ?? 0,
     ...(datos.resuelve ? { resuelve: datos.resuelve } : {}),
     ...(datos.votacion ? { votacion: datos.votacion } : {}),
+    ...(datos.dinero ? { dinero: Math.round(datos.dinero) } : {}),
+    ...(datos.banco ? { banco: datos.banco } : {}),
   };
   cambiarPopularidad(estado, hecho.id, hecho.popularidad);
   anotar(partida, hecho);
