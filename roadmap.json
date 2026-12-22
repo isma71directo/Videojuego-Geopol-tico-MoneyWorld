@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.25.0",
+  "versionActual": "0.26.0",
   "actualizado": "2026-12-22T06:24:19Z",
-  "faseActiva": "fase-25",
+  "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 25, tercera parte: curva de cada impuesto, reparto de la recaudación, monedas, iconos y sonidos del simulador.",
-    "siguientePaso": "Cerrar la v0.26.0 y abrir su PR.",
+    "resumen": "Fase 25 cerrada (v0.26.0): efectos de los impuestos en precios, desigualdad y empresas, simulador y curva de cada impuesto.",
+    "siguientePaso": "Fase 26 (v0.27.0): banco central y pantalla de Economía. Presentar antes el plan y las dudas de diseño.",
     "pendienteDelJugador": ["Probar la v0.26.0 y fusionar su PR"]
   },
   "etapas": [
@@ -1442,7 +1442,7 @@
       "dependeDe": ["fase-24"],
       "hechoCuando": "Todos los impuestos funcionan y el simulador acierta de forma aproximada",
       "pruebaJugador": "Subir el IVA y el IRPF y comparar la previsión con el resultado real a 6 meses",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f25-t1",
@@ -1463,7 +1463,7 @@
           "titulo": "Audiovisual: curva de Laffer animada y simulador visual de la recaudación",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/1d51373"
         }
       ]
     },
@@ -1476,7 +1476,7 @@
       "dependeDe": ["fase-25"],
       "hechoCuando": "La política monetaria funciona y se ve en los gráficos",
       "pruebaJugador": "Subir los tipos en un país sin banco central independiente y ver el efecto en 12 meses en la pantalla de Economía",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f26-t1",
@@ -5079,6 +5079,17 @@
         "Donde no se vota se gobierna por decreto, que siempre sale pero molesta casi el doble",
         "La IA también lleva sus subidas al Parlamento, a veces las pierde, y crea impuestos nuevos",
         "El recuento se ve escaño a escaño, con sus sonidos, y cada impuesto tiene su icono"
+      ]
+    },
+    {
+      "version": "0.26.0",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Simulador en Gobierno › Impuestos: prueba cambios sin aprobarlos y compáralos con no tocar nada, a 6 meses, un año o dos",
+        "Si convence, los mismos cambios se llevan al Parlamento; después el juego compara lo previsto con lo que pasa",
+        "Los impuestos mueven los precios, la desigualdad y las empresas, que se van si pagan mucho más que antes",
+        "Suceso nuevo: una gran empresa amenaza con irse, y decides si negociar, darle lo que pide, dejarla o plantarte",
+        "Cada impuesto enseña su curva: lo que recaudaría con cada tipo y a partir de dónde ya no compensa subirlo"
       ]
     }
   ]
