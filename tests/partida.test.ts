@@ -45,6 +45,7 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
         jugador: { paisId: id, rol: 'gobierno' },
         opciones: { dificultad: 'normal', eventosHistoricos: true },
         paises: partida.paises,
+        bancos: partida.bancos,
         efectos: [],
         agenda: [],
       });

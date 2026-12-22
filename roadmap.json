@@ -1,13 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.26.1",
-  "actualizado": "2026-12-22T07:29:12Z",
+  "actualizado": "2026-12-22T07:38:02Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "v0.26.1 fusionada (PR 46). Fase 26 concretada con el jugador: influir en el BCE; presionar, nombrar y reformar el banco independiente; y tipos, objetivo de inflación y crear dinero si lo controla el Gobierno (GDD 6.1).",
-    "siguientePaso": "f26-t1: motor del banco central (src/sim/banco-central.ts).",
-    "pendienteDelJugador": ["Probar la v0.26.1"]
+    "siguientePaso": "f26-t2: decisiones del jugador en Economía › Banco central (influir en el BCE; presionar, nombrar, reformar; tipos, objetivo y crear dinero).",
+    "pendienteDelJugador": [
+      "Probar la v0.26.1"
+    ]
   },
   "etapas": [
     {
@@ -146,7 +148,9 @@
       "version": "0.2.0",
       "nombre": "Datos reales de 2010",
       "objetivo": "Todos los países con sus datos reales de partida, descargados con scripts reproducibles",
-      "dependeDe": ["fase-0"],
+      "dependeDe": [
+        "fase-0"
+      ],
       "hechoCuando": "Existen datos de al menos 190 países y el informe de cobertura está publicado",
       "pruebaJugador": "Abrir el informe de cobertura en GitHub y revisar 3 países conocidos",
       "estado": "hecha",
@@ -222,7 +226,9 @@
       "version": "0.3.0",
       "nombre": "Mapa: fronteras y territorios de 2010",
       "objetivo": "Las fronteras de todos los países y territorios tal como eran el 1 de enero de 2010, y todos ellos jugables",
-      "dependeDe": ["fase-1"],
+      "dependeDe": [
+        "fase-1"
+      ],
       "hechoCuando": "Todos los países y territorios de los datos tienen su frontera de 2010",
       "pruebaJugador": "Abrir la galería y ver el mapa de 2010: Sudán unido, Crimea dentro de Ucrania y Hong Kong y Puerto Rico como territorios propios",
       "estado": "hecha",
@@ -263,7 +269,9 @@
       "version": "0.4.0",
       "nombre": "Mapa: dibujo, relieve y navegación",
       "objetivo": "Un mapa del mundo grande y vivo, a pantalla completa, por el que moverse con fluidez",
-      "dependeDe": ["fase-2"],
+      "dependeDe": [
+        "fase-2"
+      ],
       "hechoCuando": "El mapa llena la pantalla, se ve vivo y va a unos 60 fps en un móvil de gama media",
       "pruebaJugador": "Abrir el mapa desde la pantalla de inicio, moverlo y acercarlo con los dedos desde el mundo entero hasta un país pequeño, cruzar el Pacífico sin chocar con un borde y ver el relieve y los ríos",
       "estado": "hecha",
@@ -304,7 +312,9 @@
       "version": "0.5.0",
       "nombre": "Mapa: selección, nombres y sonido",
       "objetivo": "Señalar y elegir países con el ratón y reconocer el mapa por sus nombres",
-      "dependeDe": ["fase-3"],
+      "dependeDe": [
+        "fase-3"
+      ],
       "hechoCuando": "Todos los países se pueden señalar y seleccionar con el ratón y el sonido se puede activar y silenciar",
       "pruebaJugador": "Pasar el ratón por varios países y ver su nombre; hacer clic en Luxemburgo y Singapur y que se seleccionen; oír el sonido de selección y silenciarlo",
       "estado": "hecha",
@@ -392,7 +402,9 @@
       "version": "0.6.0",
       "nombre": "Regiones del mundo",
       "objetivo": "Las regiones de cada país, visibles y seleccionables al acercar",
-      "dependeDe": ["fase-4"],
+      "dependeDe": [
+        "fase-4"
+      ],
       "hechoCuando": "Las regiones se ven y se seleccionan al acercar",
       "pruebaJugador": "Acercarse a España y hacer clic en Cataluña y en Andalucía",
       "estado": "hecha",
@@ -444,7 +456,9 @@
       "version": "0.7.0",
       "nombre": "Capas del mapa",
       "objetivo": "Ver la información del mundo sobre el mapa, con capas y leyenda",
-      "dependeDe": ["fase-5"],
+      "dependeDe": [
+        "fase-5"
+      ],
       "hechoCuando": "Las capas funcionan con su leyenda",
       "pruebaJugador": "Cambiar de capa con el desplegable (clic y tecla C) y leer la leyenda; acercarse con la capa de riqueza y ver las regiones; ver el relieve con los colores del terreno, el mar más oscuro en las zonas profundas y el efecto de volumen al seleccionar un país.",
       "estado": "hecha",
@@ -496,7 +510,9 @@
       "version": "0.8.0",
       "nombre": "Componentes de interfaz",
       "objetivo": "Las piezas de interfaz que usarán todas las pantallas",
-      "dependeDe": ["fase-6"],
+      "dependeDe": [
+        "fase-6"
+      ],
       "hechoCuando": "Los componentes funcionan con ratón y teclado y se adaptan a pantallas grandes",
       "pruebaJugador": "Abrir el muestrario de la galería y probar cada componente con el ratón y el teclado; en el mapa, hacer clic derecho en un país y usar su menú; abrir cada apartado de la barra de abajo, elegir en su sub-barra (también con sus teclas) y recorrer las ventanas; revisar el color de cada país.",
       "estado": "hecha",
@@ -575,7 +591,9 @@
       "version": "0.9.0",
       "nombre": "Ficha de país",
       "objetivo": "Consultar los datos de cualquier país",
-      "dependeDe": ["fase-7"],
+      "dependeDe": [
+        "fase-7"
+      ],
       "hechoCuando": "Todos los países tienen una ficha completa",
       "pruebaJugador": "Hacer clic en España, Japón y Somalilandia y revisar sus fichas: régimen, jefe de Estado y de Gobierno con su retrato, datos y fuentes en cada pestaña.",
       "estado": "hecha",
@@ -645,7 +663,9 @@
       "version": "0.10.0",
       "nombre": "Buscador y ficha de región",
       "objetivo": "Encontrar cualquier país o región y consultar sus datos",
-      "dependeDe": ["fase-8"],
+      "dependeDe": [
+        "fase-8"
+      ],
       "hechoCuando": "Cualquier país o región se encuentra en pocos clics",
       "pruebaJugador": "Abrir el buscador con la lupa o la tecla B, buscar «Cataluña», «Texas» y «Lagos» (con y sin tildes) y abrir sus fichas: revisar la actividad económica, los recursos, las ciudades y las fuentes de cada región.",
       "estado": "hecha",
@@ -686,7 +706,9 @@
       "version": "0.11.0",
       "nombre": "Nueva partida",
       "objetivo": "Empezar una partida eligiendo cualquier país",
-      "dependeDe": ["fase-9"],
+      "dependeDe": [
+        "fase-9"
+      ],
       "hechoCuando": "Se puede empezar una partida con cualquier país jugable",
       "pruebaJugador": "Crear una partida con España y otra con otro país (eligiéndolo en el mapa y en la lista ordenada); ver la barra superior con la fecha, la tesorería y la popularidad, abrir las secciones y volver al menú.",
       "estado": "hecha",
@@ -727,7 +749,9 @@
       "version": "0.12.0",
       "nombre": "Reloj del juego",
       "objetivo": "El tiempo del juego avanza, se pausa y cambia de velocidad",
-      "dependeDe": ["fase-10"],
+      "dependeDe": [
+        "fase-10"
+      ],
       "hechoCuando": "El tiempo avanza a cada velocidad y se detiene al pausar",
       "pruebaJugador": "Empezar una partida (empieza en pausa), ponerla en marcha y pausarla con el botón y con la barra espaciadora, cambiar entre ×1, ×2, ×4 y ×8 (también con las teclas 1 a 4) y ver cómo avanzan la fecha, la hora de tu capital y la noche sobre el mapa.",
       "estado": "hecha",
@@ -815,7 +839,9 @@
       "version": "0.13.0",
       "nombre": "Motor en segundo plano",
       "objetivo": "La simulación calcula sin bloquear la pantalla, con un azar distinto en cada partida",
-      "dependeDe": ["fase-11"],
+      "dependeDe": [
+        "fase-11"
+      ],
       "hechoCuando": "El tiempo avanza sin bloquear la interfaz",
       "pruebaJugador": "Jugar a ×64 y comprobar que los menús y el mapa siguen respondiendo al instante; escuchar la música en el menú y en la partida (baja un poco en pausa) y cambiar su volumen en Ajustes; oír las piezas tranquilas y tensas en la galería.",
       "estado": "hecha",
@@ -856,7 +882,9 @@
       "version": "0.14.0",
       "nombre": "Efectos y pausa automática",
       "objetivo": "Una forma común de aplicar consecuencias y de avisar de lo importante",
-      "dependeDe": ["fase-12"],
+      "dependeDe": [
+        "fase-12"
+      ],
       "hechoCuando": "Los efectos se aplican y caducan solos, y la pausa automática funciona",
       "pruebaJugador": "Abrir el juego con «?prueba» al final de la dirección y empezar una partida: ver el efecto de prueba en la explicación de la popularidad y en Informes › Efectos en curso, dejar correr el tiempo y comprobar que el 3 de enero la partida se para sola con su aviso; después, desactivar «Pausar ante sucesos importantes» en Ajustes y comprobar que ya no se para.",
       "estado": "hecha",
@@ -897,7 +925,9 @@
       "version": "0.15.0",
       "nombre": "Guardar y cargar partidas",
       "objetivo": "La partida no se pierde nunca",
-      "dependeDe": ["fase-13"],
+      "dependeDe": [
+        "fase-13"
+      ],
       "hechoCuando": "Las partidas se recuperan siempre",
       "pruebaJugador": "Avanzar un año a ×8, guardar desde el menú de la partida (o con Ctrl+S), cerrar el navegador, volver y cargar (también con «Continuar»); ver los guardados automáticos de los últimos meses y el del año; exportar la partida a un archivo .json e importarla.",
       "estado": "hecha",
@@ -958,7 +988,9 @@
       "version": "0.16.0",
       "nombre": "Economía: producción y demanda",
       "objetivo": "Cada país produce, consume e invierte mes a mes",
-      "dependeDe": ["fase-14"],
+      "dependeDe": [
+        "fase-14"
+      ],
       "hechoCuando": "El PIB de todos los países evoluciona mes a mes",
       "pruebaJugador": "Avanzar un año y ver cambiar el PIB y sus sectores en la ficha de varios países y en Economía › Economía",
       "estado": "hecha",
@@ -1010,7 +1042,9 @@
       "version": "0.17.0",
       "nombre": "Economía: inflación y paro",
       "objetivo": "Los precios y el empleo responden a la economía",
-      "dependeDe": ["fase-15"],
+      "dependeDe": [
+        "fase-15"
+      ],
       "hechoCuando": "Pasa el test de credibilidad",
       "pruebaJugador": "Jugar un año y revisar el paro y la inflación de España",
       "estado": "hecha",
@@ -1051,7 +1085,9 @@
       "version": "0.18.0",
       "nombre": "Presupuesto: ingresos y gastos",
       "objetivo": "El Estado tiene ingresos y gastos por partida",
-      "dependeDe": ["fase-16"],
+      "dependeDe": [
+        "fase-16"
+      ],
       "hechoCuando": "Todos los países tienen su presupuesto de 2010",
       "pruebaJugador": "Ver el presupuesto inicial de España y compararlo con el de Alemania",
       "estado": "hecha",
@@ -1092,7 +1128,9 @@
       "version": "0.19.0",
       "nombre": "Deuda, prima de riesgo y rating",
       "objetivo": "El déficit se convierte en deuda y los mercados reaccionan",
-      "dependeDe": ["fase-17"],
+      "dependeDe": [
+        "fase-17"
+      ],
       "hechoCuando": "La deuda y el rating responden al déficit",
       "pruebaJugador": "Ver la prima de riesgo de Grecia durante 2010 (sin intervención, entra en crisis de deuda)",
       "estado": "hecha",
@@ -1133,7 +1171,9 @@
       "version": "0.20.0",
       "nombre": "Presupuesto jugable",
       "objetivo": "El jugador decide el presupuesto, en dinero",
-      "dependeDe": ["fase-18"],
+      "dependeDe": [
+        "fase-18"
+      ],
       "hechoCuando": "El presupuesto se decide en dinero y sus efectos son coherentes",
       "pruebaJugador": "Con España, recortar y subir partidas y ver en 12 meses el déficit, la deuda y la prima",
       "estado": "hecha",
@@ -1203,7 +1243,9 @@
       "version": "0.21.0",
       "nombre": "Deuda y Tesoro jugables",
       "objetivo": "Gestionar la deuda: emitir, pagar, negociar y pedir ayuda",
-      "dependeDe": ["fase-19"],
+      "dependeDe": [
+        "fase-19"
+      ],
       "hechoCuando": "La deuda se gestiona a mano y la IA también lo hace",
       "pruebaJugador": "Con Grecia en 2010, alargar los plazos, pedir la línea preventiva y ver si evita la crisis",
       "estado": "hecha",
@@ -1282,7 +1324,9 @@
       "version": "0.22.0",
       "nombre": "Impuestos: modelo y tipos",
       "objetivo": "Sistema fiscal completo, con los tipos en manos del jugador",
-      "dependeDe": ["fase-20"],
+      "dependeDe": [
+        "fase-20"
+      ],
       "hechoCuando": "Todos los impuestos recaudan y se pueden cambiar",
       "pruebaJugador": "Revisar los impuestos de España en 2010 y subir el IVA",
       "estado": "hecha",
@@ -1323,7 +1367,9 @@
       "version": "0.23.0",
       "nombre": "Despacho central",
       "objetivo": "Llevar el gobierno desde una sola ventana grande, con más datos a la vista y menos clics",
-      "dependeDe": ["fase-21"],
+      "dependeDe": [
+        "fase-21"
+      ],
       "hechoCuando": "Todo el gobierno se lleva desde el despacho",
       "pruebaJugador": "Abrir el despacho, pasar de un ministerio a otro y cambiar un presupuesto sin cerrar nada",
       "estado": "hecha",
@@ -1357,7 +1403,9 @@
       "version": "0.24.0",
       "nombre": "Catástrofes, crisis y decisiones",
       "objetivo": "Que a los países les vaya bien o mal por lo que pasa y por lo que deciden, no porque sí",
-      "dependeDe": ["fase-22"],
+      "dependeDe": [
+        "fase-22"
+      ],
       "hechoCuando": "Cada subida o bajada de un país se explica por sus sucesos y decisiones",
       "pruebaJugador": "Vivir una catástrofe, gastar más en ella, mandar ayuda a otro país y ver en la ficha de otros por qué les va bien o mal",
       "estado": "hecha",
@@ -1398,7 +1446,9 @@
       "version": "0.25.0",
       "nombre": "Impuestos de cada ministerio y Parlamento",
       "objetivo": "Muchos más impuestos y tasas, repartidos por ministerios y votados en el Parlamento",
-      "dependeDe": ["fase-23"],
+      "dependeDe": [
+        "fase-23"
+      ],
       "hechoCuando": "Cada ministerio tiene sus impuestos y tasas, y los cambios se votan",
       "pruebaJugador": "Subir una tasa desde Sanidad, ver el impuesto en el Parlamento y ganar o perder la votación",
       "estado": "hecha",
@@ -1439,7 +1489,9 @@
       "version": "0.26.0",
       "nombre": "Impuestos: efectos y simulador",
       "objetivo": "Ver qué pasa al cambiar los impuestos",
-      "dependeDe": ["fase-24"],
+      "dependeDe": [
+        "fase-24"
+      ],
       "hechoCuando": "Todos los impuestos funcionan y el simulador acierta de forma aproximada",
       "pruebaJugador": "Subir el IVA y el IRPF y comparar la previsión con el resultado real a 6 meses",
       "estado": "hecha",
@@ -1502,7 +1554,9 @@
       "version": "0.27.0",
       "nombre": "Banco central y pantalla de Economía",
       "objetivo": "Política monetaria, y ver la economía con gráficos para decidirla",
-      "dependeDe": ["fase-25"],
+      "dependeDe": [
+        "fase-25"
+      ],
       "hechoCuando": "La política monetaria funciona y se ve en los gráficos",
       "pruebaJugador": "Con España, pedir al BCE una bajada de tipos; en un país sin banco central independiente, subir los tipos y ver el efecto en 12 meses en la pantalla de Economía",
       "estado": "en-curso",
@@ -1510,15 +1564,15 @@
         {
           "id": "f26-t1",
           "titulo": "Banco central de cada país y de cada unión monetaria (el BCE para los 16 del euro): deciden los tipos cada mes, con efecto retrasado en precios, inversión, paro y deuda; la IA, con las mismas reglas",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f26-t2",
           "titulo": "Decisiones del jugador en Economía › Banco central: influir en el BCE; presionar, nombrar al gobernador y reformar el banco; o fijar tipos y objetivo de inflación y crear dinero",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
@@ -1543,7 +1597,9 @@
       "version": "0.28.0",
       "nombre": "Moneda y divisas",
       "objetivo": "Tipos de cambio y regímenes de moneda",
-      "dependeDe": ["fase-26"],
+      "dependeDe": [
+        "fase-26"
+      ],
       "hechoCuando": "Cada país tiene su régimen de moneda y se puede cambiar",
       "pruebaJugador": "Devaluar la moneda de un país y ver sus exportaciones al cabo de 6 meses",
       "estado": "pendiente",
@@ -1577,7 +1633,9 @@
       "version": "0.29.0",
       "nombre": "Bancos, bolsa y crisis",
       "objetivo": "Crisis financieras con contagio",
-      "dependeDe": ["fase-27"],
+      "dependeDe": [
+        "fase-27"
+      ],
       "hechoCuando": "Puede producirse una crisis financiera y contagiarse",
       "pruebaJugador": "Seguir en el mapa el contagio de una crisis en una partida de prueba y decidir si rescatar a los bancos",
       "estado": "pendiente",
@@ -1611,7 +1669,9 @@
       "version": "0.30.0",
       "nombre": "Consejo de Ministros",
       "objetivo": "Gobernar desde los ministerios",
-      "dependeDe": ["fase-28"],
+      "dependeDe": [
+        "fase-28"
+      ],
       "hechoCuando": "Todo lo construido hasta ahora se maneja desde los ministerios",
       "pruebaJugador": "Abrir el Consejo de Ministros y cesar a un ministro",
       "estado": "pendiente",
@@ -1645,7 +1705,9 @@
       "version": "0.31.0",
       "nombre": "Asesores, noticias e informe del mes",
       "objetivo": "Estar informado sin tener que buscar",
-      "dependeDe": ["fase-29"],
+      "dependeDe": [
+        "fase-29"
+      ],
       "hechoCuando": "El jugador se entera de lo importante sin buscarlo",
       "pruebaJugador": "Leer el informe del mes y aplicar la propuesta de un asesor",
       "estado": "pendiente",
@@ -1686,7 +1748,9 @@
       "version": "0.32.0",
       "nombre": "Demografía",
       "objetivo": "Población viva",
-      "dependeDe": ["fase-30"],
+      "dependeDe": [
+        "fase-30"
+      ],
       "hechoCuando": "La demografía evoluciona de forma creíble",
       "pruebaJugador": "Ver la pirámide de Japón y la de Nigeria",
       "estado": "pendiente",
@@ -1720,7 +1784,9 @@
       "version": "0.33.0",
       "nombre": "Población por región",
       "objetivo": "La población se reparte y se mueve dentro de cada país",
-      "dependeDe": ["fase-31"],
+      "dependeDe": [
+        "fase-31"
+      ],
       "hechoCuando": "La población de cada región evoluciona",
       "pruebaJugador": "Ver en la capa de población cómo crecen las capitales en 5 años",
       "estado": "pendiente",
@@ -1754,7 +1820,9 @@
       "version": "0.34.0",
       "nombre": "Mercado laboral",
       "objetivo": "Salarios, contratos y protección por desempleo (6.13)",
-      "dependeDe": ["fase-32"],
+      "dependeDe": [
+        "fase-32"
+      ],
       "hechoCuando": "El mercado laboral responde a las leyes y al salario mínimo",
       "pruebaJugador": "Subir el salario mínimo y ver el paro al cabo de un año",
       "estado": "pendiente",
@@ -1788,7 +1856,9 @@
       "version": "0.35.0",
       "nombre": "Pensiones y huelgas",
       "objetivo": "Sistema de pensiones y primeros conflictos laborales",
-      "dependeDe": ["fase-33"],
+      "dependeDe": [
+        "fase-33"
+      ],
       "hechoCuando": "El sistema de pensiones responde a la demografía y a las reformas",
       "pruebaJugador": "Reformar las pensiones y ver la proyección a 20 años",
       "estado": "pendiente",
@@ -1822,7 +1892,9 @@
       "version": "0.36.0",
       "nombre": "Sanidad",
       "objetivo": "Sistema sanitario (6.11)",
-      "dependeDe": ["fase-34"],
+      "dependeDe": [
+        "fase-34"
+      ],
       "hechoCuando": "La sanidad responde al gasto con retrasos realistas",
       "pruebaJugador": "Recortar la sanidad un 20 % y observar los avisos del asesor",
       "estado": "pendiente",
@@ -1863,7 +1935,9 @@
       "version": "0.37.0",
       "nombre": "Epidemias",
       "objetivo": "Brotes que se extienden entre países",
-      "dependeDe": ["fase-35"],
+      "dependeDe": [
+        "fase-35"
+      ],
       "hechoCuando": "Las epidemias se propagan y se pueden contener",
       "pruebaJugador": "En una partida de prueba con una epidemia, seguirla en el mapa y vacunar",
       "estado": "pendiente",
@@ -1897,7 +1971,9 @@
       "version": "0.38.0",
       "nombre": "Educación",
       "objetivo": "Sistema educativo (6.12)",
-      "dependeDe": ["fase-36"],
+      "dependeDe": [
+        "fase-36"
+      ],
       "hechoCuando": "La educación alimenta la economía a largo plazo",
       "pruebaJugador": "Comparar la calidad educativa de varios países en una capa del mapa",
       "estado": "pendiente",
@@ -1938,7 +2014,9 @@
       "version": "0.39.0",
       "nombre": "Infraestructuras",
       "objetivo": "Infraestructuras por región que envejecen (6.5)",
-      "dependeDe": ["fase-37"],
+      "dependeDe": [
+        "fase-37"
+      ],
       "hechoCuando": "Cada región tiene sus infraestructuras de 2010",
       "pruebaJugador": "Ver los hospitales y colegios de varias regiones de España",
       "estado": "pendiente",
@@ -1979,7 +2057,9 @@
       "version": "0.40.0",
       "nombre": "Obras",
       "objetivo": "Construir y mantener infraestructuras",
-      "dependeDe": ["fase-38"],
+      "dependeDe": [
+        "fase-38"
+      ],
       "hechoCuando": "Las obras se construyen, cuestan y afectan a los indicadores regionales",
       "pruebaJugador": "Construir un hospital en una región y seguirlo hasta su inauguración",
       "estado": "pendiente",
@@ -2013,7 +2093,9 @@
       "version": "0.41.0",
       "nombre": "Transporte",
       "objetivo": "Redes de transporte",
-      "dependeDe": ["fase-39"],
+      "dependeDe": [
+        "fase-39"
+      ],
       "hechoCuando": "El transporte influye en la economía regional",
       "pruebaJugador": "Ver la red de alta velocidad de España en 2010 en la capa de transporte",
       "estado": "pendiente",
@@ -2047,7 +2129,9 @@
       "version": "0.42.0",
       "nombre": "Energía: centrales y demanda",
       "objetivo": "Producir la electricidad que se consume (6.6)",
-      "dependeDe": ["fase-40"],
+      "dependeDe": [
+        "fase-40"
+      ],
       "hechoCuando": "Cada país produce su electricidad de 2010",
       "pruebaJugador": "Ver el mix eléctrico de Francia y el de Polonia",
       "estado": "pendiente",
@@ -2081,7 +2165,9 @@
       "version": "0.43.0",
       "nombre": "Red eléctrica, precios y apagones",
       "objetivo": "La electricidad llega o no llega",
-      "dependeDe": ["fase-41"],
+      "dependeDe": [
+        "fase-41"
+      ],
       "hechoCuando": "La energía limita y encarece la economía de forma realista",
       "pruebaJugador": "Cerrar todas las nucleares y observar el resultado en un año",
       "estado": "pendiente",
@@ -2115,7 +2201,9 @@
       "version": "0.44.0",
       "nombre": "Combustibles y pantalla de Energía",
       "objetivo": "Petróleo y gas, y gestión desde el Ministerio de Energía",
-      "dependeDe": ["fase-42"],
+      "dependeDe": [
+        "fase-42"
+      ],
       "hechoCuando": "La energía se gestiona por completo desde su ministerio",
       "pruebaJugador": "Construir una central y ver el cambio en el mix y en el precio",
       "estado": "pendiente",
@@ -2149,7 +2237,9 @@
       "version": "0.45.0",
       "nombre": "Telecomunicaciones",
       "objetivo": "Red y telecomunicaciones (6.7)",
-      "dependeDe": ["fase-43"],
+      "dependeDe": [
+        "fase-43"
+      ],
       "hechoCuando": "Las telecomunicaciones influyen en la economía",
       "pruebaJugador": "Desplegar fibra en una región y comprobar el efecto",
       "estado": "pendiente",
@@ -2183,7 +2273,9 @@
       "version": "0.46.0",
       "nombre": "Vivienda y agua",
       "objetivo": "Completar los servicios básicos",
-      "dependeDe": ["fase-44"],
+      "dependeDe": [
+        "fase-44"
+      ],
       "hechoCuando": "Todos los ministerios de servicios tienen contenido real",
       "pruebaJugador": "Construir vivienda pública y ver el precio del alquiler",
       "estado": "pendiente",
@@ -2217,7 +2309,9 @@
       "version": "0.47.0",
       "nombre": "Recursos naturales",
       "objetivo": "Recursos con reservas y producción (6.8)",
-      "dependeDe": ["fase-45"],
+      "dependeDe": [
+        "fase-45"
+      ],
       "hechoCuando": "Cada país tiene sus recursos de 2010",
       "pruebaJugador": "Ver en la capa de recursos dónde están el petróleo y el litio",
       "estado": "pendiente",
@@ -2251,7 +2345,9 @@
       "version": "0.48.0",
       "nombre": "Precios mundiales de los recursos",
       "objetivo": "Mercado mundial de recursos",
-      "dependeDe": ["fase-46"],
+      "dependeDe": [
+        "fase-46"
+      ],
       "hechoCuando": "Los recursos generan ingresos y dependencias reales",
       "pruebaJugador": "Como Arabia Saudí, reducir la producción de petróleo y ver el precio",
       "estado": "pendiente",
@@ -2285,7 +2381,9 @@
       "version": "0.49.0",
       "nombre": "Sectores productivos",
       "objetivo": "La economía dividida en unos 28 sectores (6.9)",
-      "dependeDe": ["fase-47"],
+      "dependeDe": [
+        "fase-47"
+      ],
       "hechoCuando": "El PIB es la suma de sectores interconectados",
       "pruebaJugador": "Ver los sectores más grandes de Alemania y de Arabia Saudí",
       "estado": "pendiente",
@@ -2319,7 +2417,9 @@
       "version": "0.50.0",
       "nombre": "Política industrial",
       "objetivo": "Actuar sobre cada sector",
-      "dependeDe": ["fase-48"],
+      "dependeDe": [
+        "fase-48"
+      ],
       "hechoCuando": "El jugador puede impulsar cualquier sector",
       "pruebaJugador": "Lanzar un plan para el sector automoción y seguir su empleo",
       "estado": "pendiente",
@@ -2353,7 +2453,9 @@
       "version": "0.51.0",
       "nombre": "Empresas",
       "objetivo": "Empresas agregadas, públicas y privadas",
-      "dependeDe": ["fase-49"],
+      "dependeDe": [
+        "fase-49"
+      ],
       "hechoCuando": "El Estado puede ser empresario",
       "pruebaJugador": "Nacionalizar el sector eléctrico y ver el impacto en el presupuesto y los precios",
       "estado": "pendiente",
@@ -2387,7 +2489,9 @@
       "version": "0.52.0",
       "nombre": "Inversión extranjera y fusiones",
       "objetivo": "Las empresas responden al entorno",
-      "dependeDe": ["fase-50"],
+      "dependeDe": [
+        "fase-50"
+      ],
       "hechoCuando": "Las empresas responden al entorno y al gobierno",
       "pruebaJugador": "Bajar el impuesto de sociedades y ver llegar inversión extranjera",
       "estado": "pendiente",
@@ -2421,7 +2525,9 @@
       "version": "0.53.0",
       "nombre": "Comercio: flujos",
       "objetivo": "Flujos comerciales entre países (6.10)",
-      "dependeDe": ["fase-51"],
+      "dependeDe": [
+        "fase-51"
+      ],
       "hechoCuando": "El comercio conecta las economías del mundo",
       "pruebaJugador": "Ver en el mapa los principales socios de España",
       "estado": "pendiente",
@@ -2455,7 +2561,9 @@
       "version": "0.54.0",
       "nombre": "Comercio: política comercial",
       "objetivo": "Aranceles, tratados y sanciones",
-      "dependeDe": ["fase-52"],
+      "dependeDe": [
+        "fase-52"
+      ],
       "hechoCuando": "La política comercial tiene efectos visibles",
       "pruebaJugador": "Poner aranceles a China y ver los precios, las exportaciones y su reacción",
       "estado": "pendiente",
@@ -2496,7 +2604,9 @@
       "version": "0.55.0",
       "nombre": "Relaciones internacionales",
       "objetivo": "Relaciones entre países (6.19)",
-      "dependeDe": ["fase-53"],
+      "dependeDe": [
+        "fase-53"
+      ],
       "hechoCuando": "Las relaciones de 2010 son reconocibles",
       "pruebaJugador": "Ver en la capa de relaciones los aliados de EE. UU. y los de Rusia",
       "estado": "pendiente",
@@ -2537,7 +2647,9 @@
       "version": "0.56.0",
       "nombre": "Acciones diplomáticas",
       "objetivo": "Hacer diplomacia",
-      "dependeDe": ["fase-54"],
+      "dependeDe": [
+        "fase-54"
+      ],
       "hechoCuando": "La diplomacia tiene consecuencias económicas y políticas",
       "pruebaJugador": "Mejorar las relaciones con un país mediante visitas y un tratado",
       "estado": "pendiente",
@@ -2571,7 +2683,9 @@
       "version": "0.57.0",
       "nombre": "Organizaciones internacionales",
       "objetivo": "El orden internacional de 2010",
-      "dependeDe": ["fase-55"],
+      "dependeDe": [
+        "fase-55"
+      ],
       "hechoCuando": "Las organizaciones existen y votan",
       "pruebaJugador": "Proponer sanciones en el Consejo de Seguridad y ver el veto",
       "estado": "pendiente",
@@ -2605,7 +2719,9 @@
       "version": "0.58.0",
       "nombre": "Organizaciones: beneficios y obligaciones",
       "objetivo": "Pertenecer a una organización tiene consecuencias",
-      "dependeDe": ["fase-56"],
+      "dependeDe": [
+        "fase-56"
+      ],
       "hechoCuando": "Las organizaciones influyen en las decisiones de los países",
       "pruebaJugador": "Ver la capa de alianzas y solicitar la entrada en una organización",
       "estado": "pendiente",
@@ -2639,7 +2755,9 @@
       "version": "0.59.0",
       "nombre": "Grupos sociales",
       "objetivo": "La población se divide en grupos con intereses (6.14)",
-      "dependeDe": ["fase-57"],
+      "dependeDe": [
+        "fase-57"
+      ],
       "hechoCuando": "Cada decisión tiene ganadores y perdedores visibles",
       "pruebaJugador": "Subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran",
       "estado": "pendiente",
@@ -2673,7 +2791,9 @@
       "version": "0.60.0",
       "nombre": "Opinión pública",
       "objetivo": "Popularidad y temas de preocupación",
-      "dependeDe": ["fase-58"],
+      "dependeDe": [
+        "fase-58"
+      ],
       "hechoCuando": "El gobierno tiene una popularidad que responde a su gestión",
       "pruebaJugador": "Ver cómo cambia la popularidad tras una medida impopular",
       "estado": "pendiente",
@@ -2714,7 +2834,9 @@
       "version": "0.61.0",
       "nombre": "Medios de comunicación",
       "objetivo": "Lo que se cuenta influye en lo que se piensa",
-      "dependeDe": ["fase-59"],
+      "dependeDe": [
+        "fase-59"
+      ],
       "hechoCuando": "Los medios reflejan y amplifican lo que pasa",
       "pruebaJugador": "Leer las portadas del día tras una decisión importante",
       "estado": "pendiente",
@@ -2748,7 +2870,9 @@
       "version": "0.62.0",
       "nombre": "Protestas y estabilidad",
       "objetivo": "La sociedad puede presionar al gobierno",
-      "dependeDe": ["fase-60"],
+      "dependeDe": [
+        "fase-60"
+      ],
       "hechoCuando": "La sociedad puede presionar al gobierno",
       "pruebaJugador": "Provocar una huelga general y negociar su fin",
       "estado": "pendiente",
@@ -2782,7 +2906,9 @@
       "version": "0.63.0",
       "nombre": "Partidos políticos",
       "objetivo": "Los partidos de 2010 (6.15)",
-      "dependeDe": ["fase-61"],
+      "dependeDe": [
+        "fase-61"
+      ],
       "hechoCuando": "El panorama político de 2010 es reconocible",
       "pruebaJugador": "Revisar los partidos de España, Reino Unido y Alemania en 2010",
       "estado": "pendiente",
@@ -2816,7 +2942,9 @@
       "version": "0.64.0",
       "nombre": "Líderes y vida de los partidos",
       "objetivo": "Personajes políticos",
-      "dependeDe": ["fase-62"],
+      "dependeDe": [
+        "fase-62"
+      ],
       "hechoCuando": "Los partidos tienen líderes y pueden cambiar",
       "pruebaJugador": "Abrir la pantalla de partidos y comparar a sus líderes",
       "estado": "pendiente",
@@ -2850,7 +2978,9 @@
       "version": "0.65.0",
       "nombre": "Parlamento: votaciones",
       "objetivo": "El parlamento vota",
-      "dependeDe": ["fase-63"],
+      "dependeDe": [
+        "fase-63"
+      ],
       "hechoCuando": "El presupuesto y las leyes dependen del parlamento",
       "pruebaJugador": "Presentar los presupuestos en España, seguir su tramitación y ver la votación en el hemiciclo",
       "estado": "pendiente",
@@ -2891,7 +3021,9 @@
       "version": "0.66.0",
       "nombre": "Parlamento: negociación y confianza",
       "objetivo": "Negociar y sobrevivir en el parlamento",
-      "dependeDe": ["fase-64"],
+      "dependeDe": [
+        "fase-64"
+      ],
       "hechoCuando": "Se puede gobernar en minoría negociando",
       "pruebaJugador": "Negociar los presupuestos con un partido regional",
       "estado": "pendiente",
@@ -2925,7 +3057,9 @@
       "version": "0.67.0",
       "nombre": "Sistemas electorales",
       "objetivo": "Cómo se reparten los escaños",
-      "dependeDe": ["fase-65"],
+      "dependeDe": [
+        "fase-65"
+      ],
       "hechoCuando": "Cada país tiene su sistema y su calendario electoral",
       "pruebaJugador": "Ver la fecha de las próximas elecciones de varios países",
       "estado": "pendiente",
@@ -2959,7 +3093,9 @@
       "version": "0.68.0",
       "nombre": "Voto y encuestas",
       "objetivo": "Saber cómo votaría la gente",
-      "dependeDe": ["fase-66"],
+      "dependeDe": [
+        "fase-66"
+      ],
       "hechoCuando": "Las encuestas reflejan la gestión",
       "pruebaJugador": "Seguir las encuestas durante 6 meses de gestión",
       "estado": "pendiente",
@@ -2993,7 +3129,9 @@
       "version": "0.69.0",
       "nombre": "Campaña y noche electoral",
       "objetivo": "Ganar o perder el poder en las urnas",
-      "dependeDe": ["fase-67"],
+      "dependeDe": [
+        "fase-67"
+      ],
       "hechoCuando": "Se pueden ganar y perder elecciones en España y en 3 países más de prueba",
       "pruebaJugador": "Jugar hasta las elecciones generales españolas de 2011",
       "estado": "pendiente",
@@ -3027,7 +3165,9 @@
       "version": "0.70.0",
       "nombre": "Leyes: catálogo",
       "objetivo": "Catálogo de leyes (6.16)",
-      "dependeDe": ["fase-68"],
+      "dependeDe": [
+        "fase-68"
+      ],
       "hechoCuando": "Cada país tiene su situación legal de 2010",
       "pruebaJugador": "Buscar las leyes vigentes en España en 2010",
       "estado": "pendiente",
@@ -3068,7 +3208,9 @@
       "version": "0.71.0",
       "nombre": "Leyes: aprobación",
       "objetivo": "Cambiar las leyes",
-      "dependeDe": ["fase-69"],
+      "dependeDe": [
+        "fase-69"
+      ],
       "hechoCuando": "Las leyes cambian el país de forma visible",
       "pruebaJugador": "Aprobar una reforma laboral y ver sus efectos en 6 meses",
       "estado": "pendiente",
@@ -3109,7 +3251,9 @@
       "version": "0.72.0",
       "nombre": "Regímenes políticos",
       "objetivo": "Distintos sistemas políticos",
-      "dependeDe": ["fase-70"],
+      "dependeDe": [
+        "fase-70"
+      ],
       "hechoCuando": "Cada régimen funciona con sus reglas",
       "pruebaJugador": "Jugar con un régimen autoritario y gobernar por decreto",
       "estado": "pendiente",
@@ -3143,7 +3287,9 @@
       "version": "0.73.0",
       "nombre": "Cambios de régimen",
       "objetivo": "Los regímenes pueden caer y transformarse",
-      "dependeDe": ["fase-71"],
+      "dependeDe": [
+        "fase-71"
+      ],
       "hechoCuando": "Los regímenes pueden caer y transformarse",
       "pruebaJugador": "Como un régimen autoritario, reprimir protestas y vigilar la lealtad del ejército",
       "estado": "pendiente",
@@ -3177,7 +3323,9 @@
       "version": "0.74.0",
       "nombre": "Autonomía regional",
       "objetivo": "El país por dentro (6.17, parte 1)",
-      "dependeDe": ["fase-72"],
+      "dependeDe": [
+        "fase-72"
+      ],
       "hechoCuando": "Cada región tiene su nivel de autonomía y su financiación",
       "pruebaJugador": "Revisar las comunidades autónomas españolas y negociar su financiación",
       "estado": "pendiente",
@@ -3211,7 +3359,9 @@
       "version": "0.75.0",
       "nombre": "Gobiernos y elecciones regionales",
       "objetivo": "Las regiones tienen vida política propia",
-      "dependeDe": ["fase-73"],
+      "dependeDe": [
+        "fase-73"
+      ],
       "hechoCuando": "Las regiones tienen vida política propia",
       "pruebaJugador": "Seguir unas elecciones autonómicas en España",
       "estado": "pendiente",
@@ -3245,7 +3395,9 @@
       "version": "0.76.0",
       "nombre": "Independentismo",
       "objetivo": "Movimientos de secesión (6.17, parte 2)",
-      "dependeDe": ["fase-74"],
+      "dependeDe": [
+        "fase-74"
+      ],
       "hechoCuando": "Los movimientos de 2010 existen y reaccionan",
       "pruebaJugador": "Ver Escocia, Cataluña y Quebec en la capa de independentismo",
       "estado": "pendiente",
@@ -3279,7 +3431,9 @@
       "version": "0.77.0",
       "nombre": "Referéndums y nuevos países",
       "objetivo": "Pueden nacer países nuevos",
-      "dependeDe": ["fase-75"],
+      "dependeDe": [
+        "fase-75"
+      ],
       "hechoCuando": "Pueden nacer países nuevos en la partida",
       "pruebaJugador": "Autorizar un referéndum en Escocia y seguir el proceso",
       "estado": "pendiente",
@@ -3313,7 +3467,9 @@
       "version": "0.78.0",
       "nombre": "Árboles tecnológicos: importación",
       "objetivo": "Cargar las ~2.500 tecnologías del jugador (6.18)",
-      "dependeDe": ["fase-76"],
+      "dependeDe": [
+        "fase-76"
+      ],
       "hechoCuando": "Todo el árbol está cargado y validado",
       "pruebaJugador": "Revisar el informe y corregir los errores que señale en los documentos",
       "estado": "pendiente",
@@ -3347,7 +3503,9 @@
       "version": "0.79.0",
       "nombre": "Tecnologías: efectos y punto de partida",
       "objetivo": "Cada tecnología hace algo y cada país empieza con las suyas",
-      "dependeDe": ["fase-77"],
+      "dependeDe": [
+        "fase-77"
+      ],
       "hechoCuando": "Todas las tecnologías tienen efectos y estado inicial",
       "pruebaJugador": "Comparar las tecnologías iniciales de EE. UU. y de Chad",
       "estado": "pendiente",
@@ -3381,7 +3539,9 @@
       "version": "0.80.0",
       "nombre": "Investigación",
       "objetivo": "Investigar",
-      "dependeDe": ["fase-78"],
+      "dependeDe": [
+        "fase-78"
+      ],
       "hechoCuando": "Se investiga con recursos reales",
       "pruebaJugador": "Poner tres tecnologías en cola y ver avanzar la primera",
       "estado": "pendiente",
@@ -3422,7 +3582,9 @@
       "version": "0.81.0",
       "nombre": "Árbol de investigación",
       "objetivo": "Ver y notar la tecnología",
-      "dependeDe": ["fase-79"],
+      "dependeDe": [
+        "fase-79"
+      ],
       "hechoCuando": "La tecnología transforma la economía y desbloquea contenido",
       "pruebaJugador": "Investigar una tecnología energética y ver el efecto en el mix",
       "estado": "pendiente",
@@ -3456,7 +3618,9 @@
       "version": "0.82.0",
       "nombre": "Fuerzas armadas",
       "objetivo": "Ejércitos de 2010 (6.20, parte 1)",
-      "dependeDe": ["fase-80"],
+      "dependeDe": [
+        "fase-80"
+      ],
       "hechoCuando": "Cada país tiene sus fuerzas armadas de 2010",
       "pruebaJugador": "Ver las fuerzas armadas de varios países",
       "estado": "pendiente",
@@ -3490,7 +3654,9 @@
       "version": "0.83.0",
       "nombre": "Equipamiento militar",
       "objetivo": "Comprar y fabricar armamento",
-      "dependeDe": ["fase-81"],
+      "dependeDe": [
+        "fase-81"
+      ],
       "hechoCuando": "Cada país tiene un ejército gestionable",
       "pruebaJugador": "Comprar aviones a un aliado y ver el coste y el plazo",
       "estado": "pendiente",
@@ -3524,7 +3690,9 @@
       "version": "0.84.0",
       "nombre": "Unidades en el mapa",
       "objetivo": "Fuerzas visibles y desplegables",
-      "dependeDe": ["fase-82"],
+      "dependeDe": [
+        "fase-82"
+      ],
       "hechoCuando": "Las fuerzas se mueven por el mapa",
       "pruebaJugador": "Desplegar una flota y mover tropas entre regiones",
       "estado": "pendiente",
@@ -3558,7 +3726,9 @@
       "version": "0.85.0",
       "nombre": "Bases y logística",
       "objetivo": "Abastecer a las tropas",
-      "dependeDe": ["fase-83"],
+      "dependeDe": [
+        "fase-83"
+      ],
       "hechoCuando": "Las fuerzas se mueven por el mapa con lógica",
       "pruebaJugador": "Abrir una base en un país aliado",
       "estado": "pendiente",
@@ -3592,7 +3762,9 @@
       "version": "0.86.0",
       "nombre": "Guerra: declaración y frentes",
       "objetivo": "Empezar y seguir una guerra",
-      "dependeDe": ["fase-84"],
+      "dependeDe": [
+        "fase-84"
+      ],
       "hechoCuando": "Se puede declarar la guerra cumpliendo sus requisitos",
       "pruebaJugador": "Ver la guerra de Afganistán en curso al empezar",
       "estado": "pendiente",
@@ -3626,7 +3798,9 @@
       "version": "0.87.0",
       "nombre": "Combate",
       "objetivo": "Conflictos armados (6.20, parte 2)",
-      "dependeDe": ["fase-85"],
+      "dependeDe": [
+        "fase-85"
+      ],
       "hechoCuando": "Se puede librar una guerra completa",
       "pruebaJugador": "Iniciar un conflicto limitado y seguirlo en el mapa",
       "estado": "pendiente",
@@ -3660,7 +3834,9 @@
       "version": "0.88.0",
       "nombre": "Ocupación e insurgencia",
       "objetivo": "Lo que pasa después de ganar",
-      "dependeDe": ["fase-86"],
+      "dependeDe": [
+        "fase-86"
+      ],
       "hechoCuando": "La ocupación tiene costes",
       "pruebaJugador": "Ocupar una región y ver la resistencia",
       "estado": "pendiente",
@@ -3694,7 +3870,9 @@
       "version": "0.89.0",
       "nombre": "Paz y fronteras",
       "objetivo": "Cerrar los conflictos",
-      "dependeDe": ["fase-87"],
+      "dependeDe": [
+        "fase-87"
+      ],
       "hechoCuando": "Las guerras terminan y cambian el mapa",
       "pruebaJugador": "Firmar una paz con cesión territorial",
       "estado": "pendiente",
@@ -3728,7 +3906,9 @@
       "version": "0.90.0",
       "nombre": "Interior y justicia",
       "objetivo": "Seguridad interior (6.21, parte 1)",
-      "dependeDe": ["fase-88"],
+      "dependeDe": [
+        "fase-88"
+      ],
       "hechoCuando": "La seguridad interior responde a las decisiones",
       "pruebaJugador": "Aumentar la policía y ver la criminalidad al cabo de un año",
       "estado": "pendiente",
@@ -3762,7 +3942,9 @@
       "version": "0.91.0",
       "nombre": "Corrupción y terrorismo",
       "objetivo": "Seguridad interior (6.21, parte 2)",
-      "dependeDe": ["fase-89"],
+      "dependeDe": [
+        "fase-89"
+      ],
       "hechoCuando": "La seguridad interior influye en la política y la economía",
       "pruebaJugador": "Lanzar un plan anticorrupción y ver los escándalos que destapa",
       "estado": "pendiente",
@@ -3796,7 +3978,9 @@
       "version": "0.92.0",
       "nombre": "Emisiones y clima",
       "objetivo": "El planeta reacciona (6.22, parte 1)",
-      "dependeDe": ["fase-90"],
+      "dependeDe": [
+        "fase-90"
+      ],
       "hechoCuando": "Las emisiones calientan el planeta",
       "pruebaJugador": "Ver la capa de emisiones y la temperatura al cabo de 10 años",
       "estado": "pendiente",
@@ -3830,7 +4014,9 @@
       "version": "0.93.0",
       "nombre": "Desastres y acuerdos climáticos",
       "objetivo": "El planeta reacciona (6.22, parte 2)",
-      "dependeDe": ["fase-91"],
+      "dependeDe": [
+        "fase-91"
+      ],
       "hechoCuando": "El medio ambiente es un factor más del juego",
       "pruebaJugador": "Sufrir un desastre y gestionar la reconstrucción",
       "estado": "pendiente",
@@ -3864,7 +4050,9 @@
       "version": "0.94.0",
       "nombre": "IA: personalidad y economía",
       "objetivo": "Los países no jugadores se gobiernan solos (6.24, parte 1)",
-      "dependeDe": ["fase-92"],
+      "dependeDe": [
+        "fase-92"
+      ],
       "hechoCuando": "Los países no jugadores gestionan su economía",
       "pruebaJugador": "Observar cómo gestiona Francia su presupuesto durante 2 años",
       "estado": "pendiente",
@@ -3898,7 +4086,9 @@
       "version": "0.95.0",
       "nombre": "IA: leyes y crisis",
       "objetivo": "Los países no jugadores hacen política",
-      "dependeDe": ["fase-93"],
+      "dependeDe": [
+        "fase-93"
+      ],
       "hechoCuando": "Los países no jugadores se gobiernan de forma creíble",
       "pruebaJugador": "Observar cómo gestiona Francia una crisis",
       "estado": "pendiente",
@@ -3932,7 +4122,9 @@
       "version": "0.96.0",
       "nombre": "IA: diplomacia y comercio",
       "objetivo": "Los países actúan en el mundo (6.24, parte 2)",
-      "dependeDe": ["fase-94"],
+      "dependeDe": [
+        "fase-94"
+      ],
       "hechoCuando": "El mundo responde con lógica al jugador",
       "pruebaJugador": "Sancionar a un país y ver su respuesta",
       "estado": "pendiente",
@@ -3966,7 +4158,9 @@
       "version": "0.97.0",
       "nombre": "IA: ejército y organizaciones",
       "objetivo": "Los países se defienden y se alían",
-      "dependeDe": ["fase-95"],
+      "dependeDe": [
+        "fase-95"
+      ],
       "hechoCuando": "Los demás países usan el ejército y las organizaciones con lógica",
       "pruebaJugador": "Amenazar a un vecino y ver la reacción de sus aliados",
       "estado": "pendiente",
@@ -4000,7 +4194,9 @@
       "version": "0.98.0",
       "nombre": "Motor de eventos",
       "objetivo": "Imprevistos (6.23)",
-      "dependeDe": ["fase-96"],
+      "dependeDe": [
+        "fase-96"
+      ],
       "hechoCuando": "Los eventos ocurren y se pueden responder",
       "pruebaJugador": "Filtrar el teletipo por un país",
       "estado": "pendiente",
@@ -4034,7 +4230,9 @@
       "version": "0.99.0",
       "nombre": "Catálogo de eventos",
       "objetivo": "Partidas con sorpresas",
-      "dependeDe": ["fase-97"],
+      "dependeDe": [
+        "fase-97"
+      ],
       "hechoCuando": "Las partidas tienen sorpresas variadas",
       "pruebaJugador": "Jugar un año y responder a varios eventos",
       "estado": "pendiente",
@@ -4068,7 +4266,9 @@
       "version": "0.100.0",
       "nombre": "Eventos históricos",
       "objetivo": "Historia opcional desde 2010",
-      "dependeDe": ["fase-98"],
+      "dependeDe": [
+        "fase-98"
+      ],
       "hechoCuando": "Los eventos históricos ocurren sin forzar resultados",
       "pruebaJugador": "Jugar con y sin eventos históricos y comparar",
       "estado": "pendiente",
@@ -4102,7 +4302,9 @@
       "version": "0.101.0",
       "nombre": "Credibilidad histórica",
       "objetivo": "El periodo 2010–2015 se parece a la realidad",
-      "dependeDe": ["fase-99"],
+      "dependeDe": [
+        "fase-99"
+      ],
       "hechoCuando": "El modo histórico funciona sin forzar resultados",
       "pruebaJugador": "Ver el gráfico de la partida frente a la realidad para España",
       "estado": "pendiente",
@@ -4136,7 +4338,9 @@
       "version": "0.102.0",
       "nombre": "Comparador y clasificaciones",
       "objetivo": "Entender el mundo de un vistazo",
-      "dependeDe": ["fase-100"],
+      "dependeDe": [
+        "fase-100"
+      ],
       "hechoCuando": "El jugador puede comparar países con facilidad",
       "pruebaJugador": "Comparar España con Italia en 10 indicadores",
       "estado": "pendiente",
@@ -4170,7 +4374,9 @@
       "version": "0.103.0",
       "nombre": "Informes e historial de la partida",
       "objetivo": "Recordar lo que ha pasado",
-      "dependeDe": ["fase-101"],
+      "dependeDe": [
+        "fase-101"
+      ],
       "hechoCuando": "El jugador puede analizar el mundo con facilidad",
       "pruebaJugador": "Revisar el informe anual y la línea de tiempo al cabo de 3 años",
       "estado": "pendiente",
@@ -4204,7 +4410,9 @@
       "version": "0.104.0",
       "nombre": "Tutorial",
       "objetivo": "Aprender a jugar jugando",
-      "dependeDe": ["fase-102"],
+      "dependeDe": [
+        "fase-102"
+      ],
       "hechoCuando": "Un jugador nuevo entiende lo básico en 15 minutos",
       "pruebaJugador": "Hacer el tutorial completo",
       "estado": "pendiente",
@@ -4238,7 +4446,9 @@
       "version": "0.105.0",
       "nombre": "Ayuda y enciclopedia",
       "objetivo": "Resolver dudas sin salir del juego",
-      "dependeDe": ["fase-103"],
+      "dependeDe": [
+        "fase-103"
+      ],
       "hechoCuando": "Todo indicador se explica en el propio juego",
       "pruebaJugador": "Consultar qué afecta al paro desde su tooltip",
       "estado": "pendiente",
@@ -4272,7 +4482,9 @@
       "version": "0.106.0",
       "nombre": "Equilibrado",
       "objetivo": "Un mundo estable y creíble a largo plazo",
-      "dependeDe": ["fase-104"],
+      "dependeDe": [
+        "fase-104"
+      ],
       "hechoCuando": "Ningún país diverge de forma absurda",
       "pruebaJugador": "Jugar 10 años a la velocidad más rápida y revisar el mundo",
       "estado": "pendiente",
@@ -4306,7 +4518,9 @@
       "version": "0.107.0",
       "nombre": "Dificultad y revisión final",
       "objetivo": "Elegir el reto y comprobarlo todo",
-      "dependeDe": ["fase-105"],
+      "dependeDe": [
+        "fase-105"
+      ],
       "hechoCuando": "La dificultad se nota y todo lo anterior se sigue cumpliendo",
       "pruebaJugador": "Jugar el mismo año en Fácil y en Realista",
       "estado": "pendiente",
@@ -4340,7 +4554,9 @@
       "version": "0.108.0",
       "nombre": "Rendimiento",
       "objetivo": "Fluido en un PC de gama media",
-      "dependeDe": ["fase-106"],
+      "dependeDe": [
+        "fase-106"
+      ],
       "hechoCuando": "Una partida de 10 años va fluida",
       "pruebaJugador": "Jugar 10 años a la velocidad más rápida sin tirones",
       "estado": "pendiente",
@@ -4374,7 +4590,9 @@
       "version": "0.109.0",
       "nombre": "App instalable y accesibilidad",
       "objetivo": "Instalar el juego y que todo el mundo pueda jugarlo",
-      "dependeDe": ["fase-107"],
+      "dependeDe": [
+        "fase-107"
+      ],
       "hechoCuando": "Se instala en el PC y funciona sin conexión",
       "pruebaJugador": "Instalar el juego en el PC y abrirlo sin conexión",
       "estado": "pendiente",
@@ -4408,7 +4626,9 @@
       "version": "0.110.0",
       "nombre": "Más leyes",
       "objetivo": "Contenido completo: leyes",
-      "dependeDe": ["fase-108"],
+      "dependeDe": [
+        "fase-108"
+      ],
       "hechoCuando": "Hay unas 150 leyes",
       "pruebaJugador": "Buscar leyes de varias categorías y aprobar alguna nueva",
       "estado": "pendiente",
@@ -4442,7 +4662,9 @@
       "version": "0.111.0",
       "nombre": "Más partidos, eventos y textos",
       "objetivo": "Contenido completo",
-      "dependeDe": ["fase-109"],
+      "dependeDe": [
+        "fase-109"
+      ],
       "hechoCuando": "Se cumplen los objetivos de contenido del GDD",
       "pruebaJugador": "Escuchar cómo cambia la música en una crisis",
       "estado": "pendiente",
@@ -4476,7 +4698,9 @@
       "version": "1.0.0",
       "nombre": "Lanzamiento",
       "objetivo": "Juego completo como Jefe de Gobierno",
-      "dependeDe": ["fase-110"],
+      "dependeDe": [
+        "fase-110"
+      ],
       "hechoCuando": "Se cumple toda la lista de comprobación del lanzamiento",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4531,7 +4755,9 @@
       "version": "1.1.0",
       "nombre": "Grandes empresas reales con nombre (2010) y mercado bursátil por empresa",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4543,7 +4769,9 @@
       "version": "1.2.0",
       "nombre": "Oposición jugable: liderar un partido, ganar elecciones, mociones, movilizaciones",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4555,7 +4783,9 @@
       "version": "1.3.0",
       "nombre": "Servicios de inteligencia: espionaje, contraespionaje, operaciones encubiertas",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4567,7 +4797,9 @@
       "version": "1.4.0",
       "nombre": "Ciberguerra y robo de tecnología",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4579,7 +4811,9 @@
       "version": "1.5.0",
       "nombre": "Armas nucleares completas: doctrina, disuasión, ataque, invierno nuclear",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4591,7 +4825,9 @@
       "version": "1.6.0",
       "nombre": "Espacio: satélites, estaciones, base lunar y más allá (según la rama Espacio)",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4603,7 +4839,9 @@
       "version": "1.7.0",
       "nombre": "Multinacionales jugables (rol de empresario)",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4615,7 +4853,9 @@
       "version": "1.8.0",
       "nombre": "Escenarios con objetivos y desafíos",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4627,7 +4867,9 @@
       "version": "1.9.0",
       "nombre": "Editor y soporte de mods",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4639,7 +4881,9 @@
       "version": "1.10.0",
       "nombre": "Más idiomas",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",
@@ -4651,7 +4895,9 @@
       "version": "2.0.0",
       "nombre": "Multijugador (requiere servidor; ver decisiones abiertas)",
       "objetivo": "",
-      "dependeDe": ["lanzamiento"],
+      "dependeDe": [
+        "lanzamiento"
+      ],
       "hechoCuando": "",
       "pruebaJugador": "",
       "estado": "pendiente",

@@ -200,6 +200,9 @@ export const MIGRACIONES: Record<number, (partida: Datos) => Datos> = {
   // 13 → 14 (Fase 25): la desigualdad y las empresas de cada país. Se completan al cargar
   // (completarEfectos), con los impuestos que tenga entonces como punto de partida.
   13: (partida) => ({ ...partida, formato: 14 }),
+  // 14 → 15 (Fase 26): los bancos centrales y los tipos de interés. Se ponen al cargar (ponerBancos),
+  // con los tipos de 2010 y la inflación que tenga entonces cada país.
+  14: (partida) => ({ ...partida, formato: 15 }),
 };
 
 /** Lleva una partida de cualquier formato anterior al actual. */

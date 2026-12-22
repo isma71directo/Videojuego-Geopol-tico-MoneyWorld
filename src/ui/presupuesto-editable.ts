@@ -15,6 +15,7 @@ import { dineroConSigno, dolares, enteros, porcentaje, puntos } from '../compart
 import { formatearFechaLarga } from '../compartido/fechas';
 import type { Efecto } from '../av/sonido';
 import { t } from '../i18n';
+import type { BancoCentral } from '../sim/banco-central';
 import type { MercadoDeuda } from '../sim/deuda';
 import type { EconomiaPais } from '../sim/economia';
 import { diaUnoSiguiente, fechaDeAplicacion } from '../sim/hacienda';
@@ -56,6 +57,8 @@ export type FuenteEditor = () => {
   /** Para votar los impuestos (tarea f24-t3): su popularidad y su Parlamento. */
   popularidad?: number;
   camara?: Camara;
+  /** El banco central que fija sus tipos de interés (Fase 26). */
+  banco?: BancoCentral;
 } | null;
 
 export interface OpcionesEditor {
@@ -353,11 +356,16 @@ export function editorPresupuesto(opciones: OpcionesEditor): EditorPresupuesto {
       tesoreria: actual.tesoreria ?? 0,
     };
     const id = actual.id ?? '';
-    sinCambios ??= prever(id, pais, { fecha: actual.fecha, dureza: actual.dureza });
+    sinCambios ??= prever(id, pais, {
+      fecha: actual.fecha,
+      dureza: actual.dureza,
+      banco: actual.banco,
+    });
     const conEste = prever(id, pais, {
       fecha: actual.fecha,
       cambios: cambiosDelAjuste(),
       dureza: actual.dureza,
+      banco: actual.banco,
     });
     prevision.replaceChildren(
       el('h3', { class: 'panel-pais__apartado' }, t('juego.hacienda.previsionTitulo')),

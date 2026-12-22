@@ -5,6 +5,7 @@ import type { ConjuntoEconomiaRegiones } from '../datos/regiones-economia';
 import { t } from '../i18n';
 import { capaPorId, colorearCapa, colorearRegiones, type CapaDatos } from '../map/capas';
 import type { MapaMundo, Objetivo, RegionSenalada } from '../map/mapa';
+import { bancoDelPais } from '../sim/banco-central';
 import { durezaDe } from '../sim/economia';
 import { FECHA_INICIO, HORA_INICIO, type Partida } from '../sim/partida';
 import { conectarGestos } from '../map/gestos';
@@ -838,6 +839,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       mercado: estado?.mercado ?? null,
       popularidad: estado?.popularidad,
       camara: estado?.camara,
+      // Para las previsiones (tarea f26-t1): el banco central que fija sus tipos.
+      banco: partida.bancos?.[bancoDelPais(id)],
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
