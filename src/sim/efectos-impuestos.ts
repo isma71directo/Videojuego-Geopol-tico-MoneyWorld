@@ -24,6 +24,7 @@ import {
   quienPaga,
   quitarImpuesto,
   rendimientoDe,
+  tipoEfectivoDe,
   tipoMedio,
   type GrupoPagador,
   type Impuesto,
@@ -31,7 +32,12 @@ import {
 } from './impuestos';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
-import { transferencias, type CambioPresupuesto, type PresupuestoPais } from './presupuesto';
+import {
+  basesDeIngresos,
+  transferencias,
+  type CambioPresupuesto,
+  type PresupuestoPais,
+} from './presupuesto';
 
 /** Lo que pesan los impuestos de un país, en % de su PIB. */
 interface PesoImpuestos {
@@ -41,6 +47,24 @@ interface PesoImpuestos {
   reparto: number;
   /** Lo que pagan las empresas. */
   empresas: number;
+}
+
+/** Lo que se ve de los impuestos un día (tarea f25-t2). */
+export interface FotoImpuestos {
+  /** Lo que recaudan al año todos los impuestos (dólares). */
+  recaudacion: number;
+  /** El nivel de precios (1 al empezar la partida). */
+  precios: number;
+  /** El paro y el índice de Gini. */
+  paro: number;
+  gini: number;
+}
+
+/** Lo que se previó al aprobar unos impuestos y lo que ha pasado desde entonces, mes a mes. */
+export interface PrevisionRecordada {
+  fecha: string;
+  previsto: FotoImpuestos[];
+  real: FotoImpuestos[];
 }
 
 export interface EfectosImpuestos {
@@ -61,6 +85,8 @@ export interface EfectosImpuestos {
   };
   /** Cada mes desde que empezó (para los gráficos). */
   serie: { gini: number[]; empresas: number[] };
+  /** Lo previsto con los últimos impuestos aprobados (tarea f25-t2; solo el jugador). */
+  prevista?: PrevisionRecordada;
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -216,6 +242,28 @@ function loQueSubenLosPrecios(puntos: number, economia: EconomiaPais): number {
 const redondear = (n: number, decimales: number): number =>
   Math.round(n * 10 ** decimales) / 10 ** decimales;
 
+/** Lo que recaudan al año los impuestos de un país, con los de hoy. */
+export function recaudacionDeImpuestos(
+  { impuestos }: Pick<PresupuestoPais, 'impuestos'>,
+  economia: EconomiaPais,
+): number {
+  const bases = basesDeIngresos(economia);
+  return IMPUESTOS.reduce(
+    (total, k) => total + tipoEfectivoDe(k, impuestos) * bases[DEFINICIONES[k].categoria],
+    0,
+  );
+}
+
+export const fotoDeLosImpuestos = (
+  presupuesto: PresupuestoPais,
+  economia: EconomiaPais,
+): FotoImpuestos => ({
+  recaudacion: Math.round(recaudacionDeImpuestos(presupuesto, economia)),
+  precios: redondear(economia.nivelPrecios, 5),
+  paro: redondear(economia.paro, 5),
+  gini: redondear(presupuesto.efectos?.gini ?? config.desigualdad.sinDato, 2),
+});
+
 /** Un mes: los impuestos llegan a los precios, a la desigualdad y a las empresas. */
 export function avanzarEfectos(presupuesto: PresupuestoPais, economia: EconomiaPais): void {
   const { efectos, impuestos } = presupuesto;
@@ -240,6 +288,11 @@ export function avanzarEfectos(presupuesto: PresupuestoPais, economia: EconomiaP
   }
   efectos.serie.gini.push(redondear(efectos.gini, 2));
   efectos.serie.empresas.push(redondear(efectos.empresas, 4));
+  // Y lo que ha pasado de verdad, junto a lo que se previó.
+  const { prevista } = efectos;
+  if (prevista && prevista.real.length < prevista.previsto.length) {
+    prevista.real.push(fotoDeLosImpuestos(presupuesto, economia));
+  }
 }
 
 export type TipoTentado = keyof typeof config.tentacion;

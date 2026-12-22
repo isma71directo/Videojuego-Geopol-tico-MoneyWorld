@@ -294,6 +294,12 @@
   font-size: 12.5px;
 }
 
+/* Lo que se queda fijo en una pestaña, justo debajo de ellas. */
+.despacho .pestanas .impuestos__filtros,
+.despacho .simulador__cabecera {
+  top: 26px;
+}
+
 .despacho .pestanas__pestana--vacia {
   opacity: 0.55;
 }

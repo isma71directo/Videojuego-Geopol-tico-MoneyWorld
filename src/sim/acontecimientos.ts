@@ -202,6 +202,15 @@ export function probabilidadAlMes(
   return Math.min(0.5, alAnio / 12);
 }
 
+/** La probabilidad (0 a 1) de que en un año haya alguna protesta, con el país como está. */
+export function riesgoDeProtestas(id: string, estado: PaisConDatos): number {
+  const ninguna = TIPOS.filter((tipo) => DEFINICION[tipo].clase === 'protesta').reduce(
+    (p, tipo) => p * (1 - probabilidadAlMes(tipo, id, estado)),
+    1,
+  );
+  return 1 - ninguna ** 12;
+}
+
 /** Una intensidad al azar, de 1 a 5. */
 function intensidadAlAzar(azar: Azar): number {
   let resto = azar.siguiente();

@@ -13,7 +13,7 @@
  */
 import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dineroConSigno, dolares, dolaresPorPersona, porcentaje } from '../compartido/formato';
+import { dineroConSigno, dolares, porcentaje } from '../compartido/formato';
 import { t } from '../i18n';
 import { consecuenciasDe, type Consecuencias } from '../sim/efectos-impuestos';
 import { fechaDeAplicacion } from '../sim/hacienda';
@@ -23,7 +23,6 @@ import {
   economiaSumergida,
   GRUPOS,
   IMPUESTOS,
-  MAXIMO_TRAMOS,
   picoDe,
   propuestaDe,
   recaudacionCon,
@@ -38,7 +37,6 @@ import {
   type Impuesto,
   type ImpuestosPais,
   type ParametrosImpuestos,
-  type TramoIrpf,
   type ValorImpuesto,
 } from '../sim/impuestos';
 import { preverVotacion, type Votacion } from '../sim/parlamento';
@@ -54,13 +52,13 @@ import {
 import {
   ES_DE_IMPUESTOS,
   listaDePendientes,
-  textoTipo,
   textoValorImpuesto,
   tocaA,
 } from './cambios-presupuesto';
-import { crearDeslizador } from './componentes/deslizador';
+import { PESTANA_A_LA_VISTA } from './componentes/pestanas';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
+import { mandosDeImpuesto } from './mandos-impuesto';
 import { previsionVoto } from './parlamento-vista';
 import { pendientesDe, sellar, type FuenteEditor } from './presupuesto-editable';
 import './estilos/presupuesto.css';
@@ -150,7 +148,7 @@ export const ICONO_IMPUESTO: Record<Impuesto, NombreIcono> = {
 };
 
 /** Con qué tipo se propone cada impuesto que se crea. */
-const PROPUESTA: Partial<Record<Impuesto, ValorImpuesto>> = {
+export const PROPUESTA: Partial<Record<Impuesto, ValorImpuesto>> = {
   irpf: [
     { desde: 0.4, tipo: 10 },
     { desde: 1.5, tipo: 20 },
@@ -168,8 +166,6 @@ const PROPUESTA: Partial<Record<Impuesto, ValorImpuesto>> = {
 };
 /** Cuánto hay que acercarse al máximo de un impuesto para avisar. */
 const CERCA_DEL_PICO = 0.85;
-/** Hasta dónde llega el ajuste general del IRPF (en %). */
-export const LIMITES_IRPF = [-30, 30] as const;
 
 export interface OpcionesImpuestos {
   fuente: FuenteEditor;
@@ -177,6 +173,10 @@ export interface OpcionesImpuestos {
   ordenar: (cambios: CambioPresupuesto[]) => void;
   /** Solo los de un ministerio (su pestaña «Impuestos y tasas»). */
   ministerio?: Ministerio;
+  /** Lo que se prepara, si se comparte con otras ventanas (tarea f25-t2: con el simulador). */
+  borrador?: BorradorImpuestos;
+  /** Lleva lo que se prepara al simulador (tarea f25-t2). */
+  simular?: (borrador: BorradorImpuestos) => void;
 }
 export interface VistaImpuestos {
   readonly elemento: HTMLElement;
@@ -186,6 +186,15 @@ export interface VistaImpuestos {
 }
 
 const vistas = new Set<VistaImpuestos>();
+const estaOculta = (elemento: HTMLElement): boolean => elemento.closest('[hidden]') !== null;
+
+/** Añade una ventana que enseña los impuestos (también, el simulador). */
+export function anadirVista(vista: VistaImpuestos): void {
+  vistas.add(vista);
+  // Al volver a su pestaña: lo que se prepara puede haber cambiado en otra.
+  vista.elemento.addEventListener(PESTANA_A_LA_VISTA, () => vista.actualizar());
+}
+
 /** Pone al día las ventanas a la vista (cada mes de la partida). */
 export function refrescarImpuestos(): void {
   for (const vista of vistas) {
@@ -199,17 +208,22 @@ export function refrescarImpuestos(): void {
  * por si se quiere probar con menos.
  */
 export function impuestosVotados(votacion: Votacion): void {
-  for (const vista of vistas) {
+  // (Primero la que se ve: es la que cuenta el resultado.)
+  const enOrden = [...vistas].sort(
+    (a, b) => Number(estaOculta(a.elemento)) - Number(estaOculta(b.elemento)),
+  );
+  for (const vista of enOrden) {
     if (vista.elemento.isConnected) vista.votado(votacion);
     else vistas.delete(vista);
   }
 }
 
 /** Lo que se prepara: el valor nuevo de cada impuesto que se cambia, se crea o (null) se quita. */
-type Borrador = Map<Impuesto, ValorImpuesto | null>;
+export type BorradorImpuestos = Map<Impuesto, ValorImpuesto | null>;
 
 /** «+19.334 M$» o «−2.100 M$». */
-const conMas = (dinero: number): string => `${dinero > 0 ? '+' : ''}${dineroConSigno(dinero)}`;
+export const conMas = (dinero: number): string =>
+  `${dinero > 0 ? '+' : ''}${dineroConSigno(dinero)}`;
 
 const iguales = (a: ValorImpuesto, b: ValorImpuesto): boolean =>
   JSON.stringify(a) === JSON.stringify(b);
@@ -233,7 +247,7 @@ export function cambiosDelBorrador(
 }
 
 const nombreMinisterio = (m: Ministerio): string => t(`juego.secciones.ministerios.${m}.nombre`);
-const conSigno = (n: number): string => {
+export const conSigno = (n: number): string => {
   const cifra = Math.abs(n).toLocaleString('es-ES', { maximumFractionDigits: 1 });
   return cifra === '0' ? cifra : `${n > 0 ? '+' : '−'}${cifra}`;
 };
@@ -391,7 +405,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
   const cabecera = el('div', { class: 'impuestos__cabecera' });
   const cuerpoLista = el('div', { class: 'impuestos__lista' });
   const pie = el('div', { class: 'presupuesto-editable__pie impuestos__pie' });
-  const borrador: Borrador = new Map();
+  const borrador: BorradorImpuestos = opciones.borrador ?? new Map();
   const abiertos = new Set<Impuesto>();
   const aviso = el('p', { class: 'presupuesto-editable__aviso', role: 'status' });
 
@@ -442,6 +456,13 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           : 'juego.parlamento.llevar',
       ),
     );
+    // Y probarlo antes (tarea f25-t2).
+    const simular = el(
+      'button',
+      { class: 'boton impuestos__simular', type: 'button', hidden: !opciones.simular },
+      t('juego.simulador.probar'),
+    );
+    simular.addEventListener('click', () => opciones.simular?.(borrador));
     // Cómo se votaría (tarea f24-t3).
     const votos = el('div', { class: 'impuestos__votos' });
     // Y lo que traería (tarea f25-t1).
@@ -458,6 +479,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           : t('juego.impuestos.conCambios', { dinero: conMas(diferencia) });
       cambioTotal.dataset.signo = diferencia > 0 ? 'mas' : diferencia < 0 ? 'menos' : 'igual';
       aprobar.disabled = cambios.length === 0;
+      simular.disabled = cambios.length === 0;
       const fichas = fichasDeConsecuencias(consecuenciasDe(presupuesto, economia, cambios));
       traera.replaceChildren(...(fichas ? [fichas] : []));
       const { camara, popularidad } = actual;
@@ -478,137 +500,6 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       aprobar.disabled = true;
       opciones.ordenar(cambios);
     });
-
-    /** Los mandos de un impuesto; `alCambiar`, con su valor nuevo. */
-    const mandos = (k: Impuesto, alCambiar: (valor: ValorImpuesto) => void): HTMLElement[] => {
-      const { maximo } = DEFINICIONES[k];
-      const paso = maximo <= 2 ? 0.05 : maximo <= 10 ? 0.1 : maximo > 100 ? 5 : 0.5;
-      const uno = (etiqueta: string, valor: number, poner: (v: number) => void): HTMLElement =>
-        crearDeslizador({
-          etiqueta,
-          min: 0,
-          max: maximo,
-          paso,
-          valor,
-          formato: (v) => textoTipo(k, v),
-          alCambiar: poner,
-          alSoltar: (v) => sonar(v >= valor ? 'impuestoSube' : 'impuestoBaja'),
-        }).elemento;
-      const valor = valorDe(k)!;
-      if (typeof valor === 'number') {
-        return [uno(t('juego.impuestos.tipo'), valor, (v) => alCambiar(v))];
-      }
-      if (Array.isArray(valor)) return mandosIrpf(valor, uno, alCambiar);
-      const tipos = { ...valor } as Record<string, number>;
-      return Object.keys(tipos).map((parte) =>
-        uno(t(`juego.impuestos.partes.${parte}`), tipos[parte]!, (v) => {
-          tipos[parte] = v;
-          alCambiar({ ...tipos } as ValorImpuesto);
-        }),
-      );
-    };
-
-    /** El IRPF: un ajuste general y cada tramo, con desde qué sueldo se aplica. */
-    const mandosIrpf = (
-      tramos: readonly TramoIrpf[],
-      uno: (etiqueta: string, valor: number, poner: (v: number) => void) => HTMLElement,
-      alCambiar: (valor: ValorImpuesto) => void,
-    ): HTMLElement[] => {
-      const copia = tramos.map((tramo) => ({ ...tramo }));
-      const maximo = DEFINICIONES.irpf.maximo;
-      const general = crearDeslizador({
-        etiqueta: t('juego.impuestos.irpfGeneral'),
-        min: LIMITES_IRPF[0],
-        max: LIMITES_IRPF[1],
-        valor: 0,
-        formato: (v) => `${v > 0 ? '+' : ''}${v} %`,
-        alCambiar: (v) =>
-          alCambiar(
-            tramos.map(({ desde, tipo }) => ({
-              desde,
-              tipo: Math.min(maximo, Math.round(tipo * (1 + v / 100) * 10) / 10),
-            })),
-          ),
-        alSoltar: (v) => {
-          sonar(v >= 0 ? 'impuestoSube' : 'impuestoBaja');
-          pintar();
-        },
-      }).elemento;
-      const filas = copia.map((tramo, i) => {
-        const desde = el('input', {
-          type: 'number',
-          class: 'impuestos__desde',
-          min: 0,
-          step: 500,
-          value: Math.round((tramo.desde * sueldo) / 100) * 100,
-          'aria-label': t('juego.impuestos.desdeDe', { n: i + 1 }),
-        });
-        // (Al terminar de escribir: los tramos se ordenan solos.)
-        desde.addEventListener('change', () => {
-          tramo.desde = Math.max(0, Number(desde.value) || 0) / sueldo;
-          alCambiar(conImpuesto(impuestos, 'irpf', copia).irpf);
-          pintar();
-        });
-        const quitar = el(
-          'button',
-          {
-            type: 'button',
-            class: 'boton boton--pequeno',
-            'aria-label': t('juego.impuestos.quitarTramo', { n: i + 1 }),
-            disabled: copia.length === 1,
-          },
-          '×',
-        );
-        quitar.addEventListener('click', () => {
-          sonar('impuestoBaja');
-          alCambiar(copia.filter((_, n) => n !== i));
-          pintar();
-        });
-        return el(
-          'li',
-          { class: 'impuestos__tramo' },
-          el(
-            'label',
-            { class: 'impuestos__tramo-desde' },
-            t('juego.impuestos.desde'),
-            desde,
-            t('juego.impuestos.alAnio'),
-          ),
-          uno(t('juego.impuestos.tramo', { n: i + 1 }), tramo.tipo, (v) => {
-            tramo.tipo = v;
-            alCambiar(copia.map((x) => ({ ...x })));
-          }),
-          quitar,
-        );
-      });
-      const anadir = el(
-        'button',
-        { type: 'button', class: 'boton boton--pequeno', disabled: copia.length >= MAXIMO_TRAMOS },
-        t('juego.impuestos.anadirTramo'),
-      );
-      anadir.addEventListener('click', () => {
-        const ultimo = copia.at(-1)!;
-        sonar('impuestoSube');
-        alCambiar([
-          ...copia,
-          { desde: ultimo.desde * 1.6, tipo: Math.min(maximo, ultimo.tipo + 3) },
-        ]);
-        pintar();
-      });
-      return [
-        el(
-          'p',
-          { class: 'presupuesto-ministerio__nota' },
-          t('juego.impuestos.irpfNota', {
-            minimo: dolaresPorPersona(Math.round((copia[0]!.desde * sueldo) / 100) * 100),
-            sueldo: dolaresPorPersona(Math.round(sueldo / 100) * 100),
-          }),
-        ),
-        general,
-        el('ol', { class: 'impuestos__tramos' }, ...filas),
-        anadir,
-      ];
-    };
 
     /** Una fila: cerrada, lo que recauda y sus tipos; abierta, sus mandos y qué pasaría. */
     const fila = (k: Impuesto): HTMLElement => {
@@ -699,7 +590,16 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         cuerpo.replaceChildren(
           el('p', { class: 'presupuesto-ministerio__nota' }, t(`juego.impuestos.ayudas.${k}`)),
           fichaDe(k, !ministerio),
-          ...(valorDe(k) === null ? [] : mandos(k, poner)),
+          ...(valorDe(k) === null
+            ? []
+            : mandosDeImpuesto({
+                k,
+                valor: valorDe(k)!,
+                impuestos,
+                sueldo,
+                alCambiar: poner,
+                repintar: pintar,
+              })),
           efecto,
           trae,
           servicio,
@@ -848,7 +748,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         : []),
       ...(lista ? [lista] : []),
     );
-    pie.replaceChildren(votos, traera, cambioTotal, aprobar, aviso);
+    pie.replaceChildren(votos, traera, cambioTotal, simular, aprobar, aviso);
     pintarResumen();
   };
 
@@ -865,7 +765,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
   };
   const vista: VistaImpuestos = { elemento, actualizar: pintar, votado };
   pintar();
-  vistas.add(vista);
+  anadirVista(vista);
   return vista;
 }
 

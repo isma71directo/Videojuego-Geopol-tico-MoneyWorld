@@ -1,0 +1,213 @@
+/* Gobierno › Impuestos › Simulador (Fase 25). */
+.simulador {
+  container: simulador / inline-size;
+}
+
+.simulador__cuerpo,
+.simulador__mesa,
+.simulador__resultado {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Con sitio, lo que se prueba a la izquierda y lo que pasaría a la derecha. */
+@container simulador (min-width: 760px) {
+  .simulador__cuerpo {
+    grid-template-columns: minmax(300px, 2fr) 3fr;
+    gap: 24px;
+  }
+}
+
+.simulador__nota,
+.simulador__desde {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.simulador .panel-pais__apartado {
+  margin: 0;
+}
+
+.simulador__ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulador__ideas .boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.simulador__ideas .icono {
+  width: 16px;
+  height: 16px;
+}
+
+.simulador__impuesto {
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--acento);
+  border-radius: 4px;
+}
+
+.simulador__impuesto > .presupuesto__resumen {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.simulador__impuesto .impuestos__cuerpo {
+  padding: 4px 10px 10px;
+}
+
+.simulador__impuesto .presupuesto__valor[data-tono='bien'],
+.simulador__fila [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.simulador__impuesto .presupuesto__valor[data-tono='mal'],
+.simulador__fila [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.simulador__acciones,
+.simulador__plazos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* (Opaca: tapa lo de abajo al pasar por debajo.) */
+.simulador__cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 6px 0;
+  background: var(--panel-2, var(--superficie));
+}
+
+.simulador__cuando {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.simulador__cuando .panel-pais__apartado {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.simulador__plazos [aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 20%, transparent);
+}
+
+.simulador__frase {
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--acento);
+  background: color-mix(in srgb, var(--acento) 10%, transparent);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.simulador__filas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulador__fila {
+  display: grid;
+  grid-template-columns: 18px minmax(84px, 1.2fr) 1.1fr 1.1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 5px 6px;
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.simulador__fila {
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.simulador__fila--titulos {
+  padding-bottom: 2px;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  cursor: default;
+}
+
+.simulador__fila:not(.simulador__fila--titulos):hover {
+  background: color-mix(in srgb, var(--acento) 8%, transparent);
+}
+
+.simulador__fila[aria-pressed='true'] {
+  box-shadow: inset 3px 0 0 var(--acento);
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+}
+
+.simulador__fila .icono {
+  width: 16px;
+  height: 16px;
+  color: var(--texto-suave);
+}
+
+.simulador__nombre {
+  text-align: left;
+}
+
+.simulador__fila [data-tono='igual'] {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.simulador__paso {
+  display: grid;
+  gap: 6px;
+}
+
+.simulador__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador__tabla th,
+.simulador__tabla td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--borde);
+  font-weight: 400;
+  text-align: right;
+}
+
+.simulador__tabla tbody th {
+  text-align: left;
+}
+
+.simulador__tabla thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}

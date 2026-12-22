@@ -680,6 +680,13 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Dónde se ve:** en Gobierno › Impuestos, arriba, la desigualdad y las empresas de ahora; y al mover cualquier impuesto, lo que hará a los precios, a la desigualdad y a las empresas cuando se note del todo, junto a los votos y el dinero.
 - **Partidas guardadas:** formato 14; las anteriores empiezan a contar desde que se cargan.
 
+**El simulador (tarea f25-t2): Gobierno › Impuestos › Simulador.** Para probar cambios sin aprobarlos.
+- **Se prueban** ideas de un clic (IVA +1 punto, IRPF +10 %…) o cualquier impuesto, con los mismos mandos que en su ventana; también crearlo o quitarlo. Lo que se prepara en la pestaña «Impuestos» aparece en el simulador y al revés, y el botón «Simular» de cada ministerio lleva los suyos.
+- **El resultado** compara no tocar nada con hacerlo, a 6 meses, un año o dos: recaudación, saldo, deuda, economía, paro, precios, desigualdad, empresas y riesgo de protestas. Cada fila enseña su gráfico mes a mes. Lo que se recaudaría queda siempre a la vista, y avisa si aún no se notaría (el IRPF vale desde enero).
+- **Después,** esos mismos cambios se llevan al Parlamento (con los votos a la vista) o se descartan.
+- **Usa las reglas de la partida** sobre una copia del país, suponiendo que no pasa nada más. En cuatro países y tres partidas cada uno, la recaudación a 6 meses se desvió un 0,4 % de media y un 2,1 % como mucho; a dos años, un 4 % en el peor caso.
+- **Lo que se previó y lo que ha pasado:** al aprobar unos impuestos se guarda la previsión, y el simulador la compara cada mes con lo que pasa de verdad, durante dos años.
+
 ### 6.4 Ministerios
 
 Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealtad), **presupuesto**, **indicadores clave**, **infraestructuras propias** y **acciones**. El jugador puede nombrar y cesar ministros, crear, fusionar o suprimir ministerios y dar órdenes concretas.
@@ -1531,7 +1538,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Objetivo:** ver qué pasa al cambiar los impuestos.
 **Tareas**
 1. Efectos en la inflación, la desigualdad (Gini) y la deslocalización (el consumo y la inversión ya los notan desde la Fase 24).
-2. Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»).
+2. Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»), que después compara lo previsto con lo que pasa.
 3. **Audiovisual:** curva de Laffer animada y simulador visual de la recaudación.
 
 **Tests:** el simulador acierta la recaudación real a 6 meses con un margen razonable.

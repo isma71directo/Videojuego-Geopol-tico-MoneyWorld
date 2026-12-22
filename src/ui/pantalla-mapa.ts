@@ -41,7 +41,13 @@ import {
 import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
-import { impuestosVotados, refrescarImpuestos, vistaImpuestos } from './impuestos-vista';
+import {
+  impuestosVotados,
+  refrescarImpuestos,
+  vistaImpuestos,
+  type BorradorImpuestos,
+} from './impuestos-vista';
+import { vistaSimulador } from './simulador-vista';
 import { mostrarVotacion, refrescarParlamento, vistaParlamento } from './parlamento-vista';
 import { ponerNombresDePaises } from './cambios-presupuesto';
 import { ofertasDeAyuda } from '../sim/acreedores';
@@ -900,12 +906,24 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           }).elemento,
       );
     }
+    /** Los impuestos que se preparan, los mismos en su ventana y en el simulador (tarea f25-t2). */
+    const borradorImpuestos: BorradorImpuestos = new Map();
     // Los impuestos y las tasas de cada ministerio (tarea f24-t2).
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(
         elementoDeMinisterio(ministerio),
         'impuestos',
-        () => vistaImpuestos({ ministerio, fuente: propia, ordenar: votarCambios }).elemento,
+        () =>
+          vistaImpuestos({
+            ministerio,
+            fuente: propia,
+            ordenar: votarCambios,
+            // (Se suman a lo que ya se esté probando.)
+            simular: (suyos) => {
+              for (const [impuesto, valor] of suyos) borradorImpuestos.set(impuesto, valor);
+              abrirElemento('impuestos', 'simulador');
+            },
+          }).elemento,
       );
     }
     // Gobierno › Impuestos (tarea f21-t3).
@@ -914,9 +932,35 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ponerContenidoPestana(
         seccion,
         'impuestos',
-        () => vistaImpuestos({ fuente: propia, ordenar: votarCambios }).elemento,
+        () =>
+          vistaImpuestos({
+            fuente: propia,
+            ordenar: votarCambios,
+            borrador: borradorImpuestos,
+            simular: () => abrirElemento('impuestos', 'simulador'),
+          }).elemento,
       );
     }
+    // Y el simulador (tarea f25-t2).
+    ponerContenidoPestana(
+      'impuestos',
+      'simulador',
+      () =>
+        vistaSimulador({
+          fuente: () => {
+            const fuente = propia();
+            return (
+              fuente && {
+                ...fuente,
+                id: partida.jugador.paisId,
+                dureza: durezaDe(partida.opciones.dificultad),
+              }
+            );
+          },
+          ordenar: votarCambios,
+          borrador: borradorImpuestos,
+        }).elemento,
+    );
     ponerContenidoPestana('parlamento', 'hemiciclo', () =>
       vistaParlamento({
         partida,
@@ -1437,6 +1481,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     }
     ponerContenidoPestana(elementoDeMinisterio('economia'), 'deuda', null);
     ponerContenidoPestana('impuestos', 'impuestos', null);
+    ponerContenidoPestana('impuestos', 'simulador', null);
     ponerContenidoPestana('parlamento', 'impuestos', null);
     ponerContenidoPestana('parlamento', 'hemiciclo', null);
     ponerContenidoPestana('consejo', 'ministerios', null);

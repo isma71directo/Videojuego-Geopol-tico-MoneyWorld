@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.25.0",
-  "actualizado": "2026-12-22T06:04:37Z",
+  "actualizado": "2026-12-22T06:17:00Z",
   "faseActiva": "fase-25",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 25, primera parte: los impuestos mueven los precios, la desigualdad (Gini) y las empresas, y una gran empresa puede amenazar con irse.",
-    "siguientePaso": "f25-t2: el simulador en Gobierno › Impuestos.",
+    "resumen": "Fase 25, segunda parte: simulador de impuestos en Gobierno › Impuestos, con comparación de lo previsto y lo que pasa.",
+    "siguientePaso": "f25-t3: curva de Laffer animada, simulador visual de la recaudación, iconos y sonidos; después, cerrar la v0.26.0.",
     "pendienteDelJugador": ["Probar la v0.25.0 (ya publicada)"]
   },
   "etapas": [
@@ -1449,20 +1449,20 @@
           "titulo": "Efectos en la inflación, la desigualdad (Gini) y la deslocalización (el consumo y la inversión ya los notan desde la Fase 24)",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/795d2dd"
         },
         {
           "id": "f25-t2",
           "titulo": "Simulador en Gobierno › Impuestos («si subes el IVA un punto, recaudarás X»)",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f25-t3",
           "titulo": "Audiovisual: curva de Laffer animada y simulador visual de la recaudación",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]

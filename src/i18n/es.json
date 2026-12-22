@@ -1792,6 +1792,101 @@
         }
       }
     },
+    "simulador": {
+      "titulo": "Simulador de impuestos",
+      "probar": "Simular",
+      "nota": "Prueba cambios sin aprobarlos: no pasa nada de verdad hasta que los lleves al Parlamento.",
+      "anadir": "Probar otro impuesto…",
+      "crear": "{nombre} (crearlo)",
+      "ideas": {
+        "ivaSube": "IVA +1 punto",
+        "ivaBaja": "IVA −1 punto",
+        "irpfSube": "IRPF +10 %",
+        "sociedadesSube": "Sociedades +5 puntos",
+        "cotizacionesBaja": "Cotizaciones −2 puntos",
+        "patrimonioSube": "Patrimonio +0,5 puntos"
+      },
+      "noHay": "no existe",
+      "deA": "{antes} → {despues}",
+      "desde": "Valdría desde el {fecha}.",
+      "mueve": "Muévelo para ver qué pasaría.",
+      "dejar": "No probarlo",
+      "dejarDe": "No probar {nombre}",
+      "suprimir": "Probar a quitarlo",
+      "noSuprimir": "No quitarlo",
+      "resultado": "Qué pasaría",
+      "cuando": "Dentro de cuánto",
+      "plazos": {
+        "6": "6 meses",
+        "12": "1 año",
+        "24": "2 años"
+      },
+      "dentroDe": {
+        "6": "Dentro de 6 meses",
+        "12": "Dentro de un año",
+        "24": "Dentro de dos años"
+      },
+      "fraseSin": "{cuando}, sin tocar nada, recaudarás {dinero} al año. Elige un impuesto para ver la diferencia.",
+      "fraseMas": "{cuando} recaudarás {dinero} al año: {diferencia} más que sin tocar nada.",
+      "fraseMenos": "{cuando} recaudarás {dinero} al año: {diferencia} menos que sin tocar nada.",
+      "fraseTarde": "{cuando} aún no se notará: lo que pruebas vale desde el {fecha}. Mira más adelante.",
+      "sin": "Sin tocar nada",
+      "con": "Con esto",
+      "cambia": "Cambia",
+      "igual": "igual",
+      "medidas": {
+        "recaudacion": {
+          "nombre": "Recaudación",
+          "ayuda": "Lo que recaudan al año todos los impuestos."
+        },
+        "saldo": {
+          "nombre": "Saldo",
+          "ayuda": "Lo que entra menos lo que se gasta, al año. En negativo, hay que pedirlo prestado."
+        },
+        "deuda": {
+          "nombre": "Deuda",
+          "ayuda": "Todo lo que se debe ese día."
+        },
+        "pib": {
+          "nombre": "Economía",
+          "ayuda": "Lo que habrá crecido la economía desde hoy, sin contar los precios."
+        },
+        "paro": {
+          "nombre": "Paro",
+          "ayuda": "De quienes quieren trabajar, los que no encuentran empleo."
+        },
+        "precios": {
+          "nombre": "Precios",
+          "ayuda": "Lo que habrán subido los precios desde hoy."
+        },
+        "desigualdad": {
+          "nombre": "Desigualdad",
+          "ayuda": "De 0 (todos igual) a 100 (todo para uno). Con más desigualdad hay más protestas."
+        },
+        "empresas": {
+          "nombre": "Empresas",
+          "ayuda": "Las empresas que habrán llegado o (en negativo) se habrán ido desde hoy."
+        },
+        "protestas": {
+          "nombre": "Protestas",
+          "ayuda": "La probabilidad de que haya una protesta en un año, con el país como estará entonces."
+        }
+      },
+      "descartar": "Descartar",
+      "aprobado": "Aprobado. Abajo irás viendo si se cumple lo previsto.",
+      "aviso": "Cuenta con que no pase nada más. Una catástrofe, una crisis en otro país u otra decisión tuya lo cambiarían.",
+      "paso": {
+        "titulo": "Lo que previste y lo que ha pasado",
+        "espera": "El {fecha} aprobaste unos impuestos. Cada mes verás aquí si se cumple lo previsto.",
+        "van": "Aprobaste unos impuestos el {fecha} y han pasado {meses}.",
+        "unMes": "un mes",
+        "meses": "{n} meses",
+        "previsto": "Previsto",
+        "real": "Ahora",
+        "diferencia": "Diferencia",
+        "porQue": "La diferencia viene de lo que ha pasado después: sucesos, otros países u otras decisiones."
+      }
+    },
     "despacho": {
       "cerrar": "Cerrar el despacho",
       "lista": "Ministerios y secciones",
