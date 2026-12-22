@@ -1,0 +1,72 @@
+{
+  "$comentario": "Lo que se hace desde Presidencia (tarea f29-t3; src/sim/presidencia.ts): prioridades, ministerios que se unen y campañas. Nada es gratis.",
+  "$comentarioPrioridades": "Hasta «maximo» ministerios prioritarios: su dinero rinde «rinde» más, y el de cada uno de los demás, «resto» menos por cada prioridad. Se cambian cada «meses». Lo que sale bien o mal en ellos cuenta «cuenta» veces en la popularidad.",
+  "prioridades": {
+    "maximo": 2,
+    "meses": 6,
+    "rinde": 0.08,
+    "resto": 0.008,
+    "lealtad": 6,
+    "lealtadResto": -1.5,
+    "cuenta": 1.5
+  },
+  "$comentarioFusiones": "Un ministerio pasa a depender de otro: lo lleva el mismo ministro y sobra «personal» de la plantilla. Los dos rinden «alEmpezar» menos, que en «meses» se queda en «siempre». «popularidad» por el peso del que desaparece. Se puede separar a los «separar» meses. Si hace falta una ley y se pierde, no se vuelve a intentar en «espera» meses. «con»: con quién se puede unir cada uno.",
+  "fusiones": {
+    "maximo": 6,
+    "personal": 0.08,
+    "alEmpezar": 0.08,
+    "siempre": 0.02,
+    "meses": 12,
+    "separar": 12,
+    "espera": 6,
+    "popularidad": -1.5,
+    "lealtad": -2,
+    "alSeparar": -0.5,
+    "voto": -0.045,
+    "con": {
+      "igualdad": ["trabajo", "sanidad"],
+      "vivienda": ["transportes", "igualdad"],
+      "cultura": ["educacion"],
+      "ciencia": ["educacion", "industria"],
+      "telecomunicaciones": ["industria", "transportes"],
+      "medioambiente": ["agricultura", "energia"],
+      "energia": ["industria", "medioambiente"],
+      "industria": ["economia"],
+      "agricultura": ["medioambiente", "industria"],
+      "territorial": ["presidencia", "interior"],
+      "justicia": ["interior", "presidencia"],
+      "transportes": ["vivienda", "industria"]
+    }
+  },
+  "$comentarioCampanas": "Una campaña para explicar lo que hace un ministerio: cuesta «coste» del PIB y da hasta «popularidad» puntos si funciona bien (calidad por encima de «calidad»); si funciona mal, se vuelve en contra. Cada campaña reciente resta «desgaste» al efecto de la siguiente («olvido» al mes). Para una ley que se va a votar suma «apoyo» en el Parlamento.",
+  "campanas": {
+    "coste": 0.00008,
+    "popularidad": 2.2,
+    "calidad": 48,
+    "porCalidad": 22,
+    "porImagen": 60,
+    "limites": [-1.2, 1.2],
+    "imagen": 6,
+    "desgaste": 0.4,
+    "olvido": 0.12,
+    "espera": 3,
+    "apoyo": 0.035,
+    "cerrado": 1.25
+  },
+  "$comentarioRemodelar": "Cambiar «minimo» ministros o más a la vez da un impulso de popularidad, si no hubo otro en «meses»; si lo hubo, parece desgobierno. En los países semipresidenciales, cambiar al primer ministro alivia a un Gobierno por debajo de «desgastado».",
+  "remodelar": {
+    "minimo": 4,
+    "meses": 18,
+    "impulso": 1.5,
+    "repetida": -1.5,
+    "primerMinistro": { "desgastado": 45, "porPunto": 0.12, "maximo": 2.5, "lealtad": 4 }
+  },
+  "$comentarioIa": "Un gobierno de la IA revisa sus prioridades en enero con «prioridades» de probabilidad; hace campaña si su popularidad baja de «impopular» y une ministerios si le falta dinero («fusiona» al mes, con un déficit de más de «deficit»).",
+  "ia": {
+    "prioridades": 0.4,
+    "impopular": 38,
+    "campana": 0.12,
+    "fusiona": 0.006,
+    "deficit": 0.05
+  }
+}

@@ -1,18 +1,47 @@
 /**
- * Lo que decide el jugador en su Gobierno (Fase 29): nombrar y cesar ministros (ministros.ts) y lo que
- * se trata en el Consejo de Ministros (medidas.ts).
+ * Lo que decide el jugador en su Gobierno (Fase 29): nombrar y cesar ministros (ministros.ts), lo que
+ * se trata en el Consejo de Ministros (medidas.ts) y lo que se hace desde Presidencia (presidencia.ts).
  */
 import type { Azar } from './azar';
 import { decidirConsejo, type AccionConsejo } from './medidas';
 import { nombrar, type Nombramiento } from './ministros';
 import type { Partida } from './partida';
+import {
+  hacerCampana,
+  ponerPrioridades,
+  separarMinisterio,
+  sincronizar,
+  unirMinisterios,
+} from './presidencia';
+import type { Ministerio } from './presupuesto';
 
-export type AccionGobierno = { tipo: 'nombrar'; cambios: Nombramiento[] } | AccionConsejo;
+export type AccionGobierno =
+  | { tipo: 'nombrar'; cambios: Nombramiento[] }
+  | { tipo: 'prioridades'; ministerios: Ministerio[] }
+  | { tipo: 'unir'; ministerio: Ministerio; con: Ministerio }
+  | { tipo: 'separar'; ministerio: Ministerio }
+  /** Una campaña sobre lo que hace un ministerio o sobre una ley que se va a votar. */
+  | { tipo: 'campana'; sobre: { ministerio: Ministerio } | { tramite: string } }
+  | AccionConsejo;
 
 /** Aplica lo que decide el jugador; dice si se ha podido. */
 export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: Azar): boolean {
-  if (accion.tipo === 'nombrar') {
-    return nombrar(partida, partida.jugador.paisId, accion.cambios, azar) !== null;
+  const pais = partida.jugador.paisId;
+  const gabinete = partida.paises[pais]?.gabinete;
+  if (!gabinete) return false;
+  sincronizar(gabinete);
+  switch (accion.tipo) {
+    case 'nombrar':
+      return nombrar(partida, pais, accion.cambios, azar) !== null;
+    case 'prioridades':
+      return ponerPrioridades(partida, pais, accion.ministerios);
+    case 'unir':
+      return unirMinisterios(partida, pais, accion.ministerio, accion.con, azar);
+    case 'separar':
+      return separarMinisterio(partida, pais, accion.ministerio);
+    case 'campana':
+      return hacerCampana(partida, pais, accion.sobre);
+    default:
+      return decidirConsejo(partida, accion, azar);
   }
-  return decidirConsejo(partida, accion, azar);
 }

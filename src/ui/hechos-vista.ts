@@ -331,6 +331,11 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   propuesta: 'ministros',
   choque: 'ministros',
   choqueResuelto: 'ministros',
+  ministeriosUnidos: 'ministros',
+  ministerioSeparado: 'ministros',
+  fusionRechazada: 'parlamento',
+  campana: 'megafono',
+  campanaFallida: 'megafono',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {

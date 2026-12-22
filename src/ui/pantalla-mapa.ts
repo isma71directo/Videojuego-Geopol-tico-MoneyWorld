@@ -43,6 +43,7 @@ import {
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
 import { lugarDe, ponerContexto, SONIDO_CLASE, SONIDO_TIPO } from './hechos-vista';
+import { ponerRegimenes } from './nombres-gobierno';
 import {
   consejoMinistros,
   estadoServicio,
@@ -524,6 +525,7 @@ export function abrirPantallaMapa(
     ciudades: () => mapa.listaCiudades,
     capitalDe: (id) => conjunto?.paises[id]?.capital ?? undefined,
   });
+  ponerRegimenes((id) => partida?.paises[id]?.gabinete?.regimen);
   if (motor && partida) {
     prepararRespuestas({
       partida,

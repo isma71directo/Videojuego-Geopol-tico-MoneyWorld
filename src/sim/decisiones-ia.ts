@@ -30,6 +30,7 @@ import { pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
 import { medidaComoIa } from './medidas';
 import { notaDelMinistro } from './ministros';
+import { loQueCuenta } from './presidencia';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
@@ -122,6 +123,12 @@ export const DECISIONES_HACIENDA = {
   ordenSuspendida: 'presidencia',
   choque: 'presidencia',
   choqueResuelto: 'presidencia',
+  // Lo que se decide desde Presidencia (src/sim/presidencia.ts).
+  ministeriosUnidos: 'presidencia',
+  ministerioSeparado: 'presidencia',
+  fusionRechazada: 'presidencia',
+  campana: 'presidencia',
+  campanaFallida: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 
@@ -345,7 +352,8 @@ export function resolverLey(
   const efecto = {
     meses,
     productividad: delResultado.productividad * tamano,
-    popularidad: delResultado.popularidad * tamano,
+    // (En un ministerio prioritario se mira más.)
+    popularidad: delResultado.popularidad * tamano * loQueCuenta(estado.gabinete, ministerio),
     servicio: delResultado.servicio * tamano,
   };
   estado.enCurso = [

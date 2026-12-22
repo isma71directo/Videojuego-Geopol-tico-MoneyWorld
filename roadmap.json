@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.29.1",
-  "actualizado": "2026-12-22T14:39:44Z",
+  "actualizado": "2026-12-22T14:45:29Z",
   "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
     "resumen": "Empezada la Fase 29 (Consejo de Ministros), dividida en 5 tareas.",
-    "siguientePaso": "Seguir con f29-t3 (lo que se hace desde Presidencia).",
+    "siguientePaso": "Seguir con f29-t4 (la pantalla del Consejo de Ministros, retratos y sonidos).",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1671,20 +1671,20 @@
           "titulo": "Propuestas de los ministros y cómo se aprueban según el sistema y las leyes de cada país (acuerdo del Consejo, decreto ley, orden ejecutiva, decreto o proyecto de ley); choques entre ministros",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/18d339a96e71044cae55580fca76a6520048e039"
         },
         {
           "id": "f29-t3",
           "titulo": "Lo que se hace desde Presidencia, si el sistema lo permite: remodelar el Gobierno, fusionar o suprimir ministerios, campañas y ministerios prioritarios",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f29-t4",
           "titulo": "Audiovisual: pantalla del Consejo de Ministros (orden del día con las propuestas, los ministerios con su ministro, su presupuesto y sus alertas, y Presidencia), retratos genéricos de los ministros y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]

@@ -2823,6 +2823,31 @@
           "nombre": "Desacuerdo resuelto",
           "titular": "Fin del desacuerdo entre {ministerio} y {otro}",
           "texto": "{resuelto}"
+        },
+        "ministeriosUnidos": {
+          "nombre": "Unión de ministerios",
+          "titular": "{pais} une dos ministerios: {ministerio} y {otro}",
+          "texto": "Desde hoy {ministerio} depende de {otro}. Se ahorra personal, pero los dos funcionarán algo peor durante un año."
+        },
+        "ministerioSeparado": {
+          "nombre": "Nuevo ministerio",
+          "titular": "{pais} recupera el ministerio de {ministerio}",
+          "texto": "Deja de depender de {otro}. Hay que contratar personal y nombrar a quien lo dirija."
+        },
+        "fusionRechazada": {
+          "nombre": "Unión rechazada",
+          "titular": "El Parlamento de {pais} rechaza unir {ministerio} y {otro}",
+          "texto": "Los dos ministerios siguen separados."
+        },
+        "campana": {
+          "nombre": "Campaña del Gobierno",
+          "titular": "El Gobierno de {pais} explica su trabajo en {ministerio}",
+          "texto": "La campaña ha tenido buena acogida: los resultados del ministerio la respaldan."
+        },
+        "campanaFallida": {
+          "nombre": "Campaña fallida",
+          "titular": "La campaña sobre {ministerio} se vuelve contra el Gobierno de {pais}",
+          "texto": "Los anuncios no se corresponden con el servicio que recibe la población, y las críticas aumentan."
         }
       },
       "clases": {
@@ -3115,7 +3140,8 @@
         "gobierno": "Composición y unidad del Gobierno",
         "medida": "Lo que se piensa de la medida",
         "ministro": "Imagen del ministro",
-        "urgencia": "Forma de aprobarla"
+        "urgencia": "Forma de aprobarla",
+        "campana": "Campaña para explicarla"
       },
       "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
@@ -3310,7 +3336,8 @@
         "nombres": {
           "bancoIndependiente": "Ley de independencia del banco central",
           "bancoIntervenido": "Ley que quita la independencia al banco central",
-          "salidaUnion": "Ley para dejar de compartir la moneda"
+          "salidaUnion": "Ley para dejar de compartir la moneda",
+          "fusionMinisterios": "Unión de ministerios"
         }
       },
       "fijar": {
@@ -3955,6 +3982,10 @@
         "articulo": {
           "h": "El {cargo}",
           "m": "La {cargo}"
+        },
+        "primerMinistro": {
+          "h": "primer ministro",
+          "m": "primera ministra"
         }
       }
     },

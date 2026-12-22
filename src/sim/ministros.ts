@@ -27,11 +27,19 @@ import {
 } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
 import config from './config/ministros.json';
+import { remodelar } from './config/presidencia.json';
 import politicos from './config/sistemas-politicos.json';
 import { anotarDecision, LEY, type TipoLey } from './decisiones-ia';
 import { cambiarConfianza } from './economia';
 import { sumarMeses } from './efectos';
 import type { Mesa } from './medidas';
+import {
+  dependeDe,
+  factorDePresidencia,
+  mesDePresidencia,
+  ministeriosConMinistro,
+  sincronizar,
+} from './presidencia';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { numeroDe, personaDe } from './personas';
@@ -79,6 +87,16 @@ export interface Gabinete {
   cambios: number;
   /** Los candidatos que no se han confirmado. */
   vetados?: number[];
+  // Lo decidido desde Presidencia (src/sim/presidencia.ts):
+  /** Los ministerios que dependen de otro, y desde cuándo. */
+  dependen?: Partial<Record<Ministerio, { de: Ministerio; desde: string }>>;
+  /** Hasta cuándo no se puede volver a intentar unir ministerios (se perdió la votación). */
+  sinFusionesHasta?: string;
+  prioridades?: { ministerios: Ministerio[]; desde: string };
+  /** Lo cansada que está la gente de campañas (0 a 1) y la última de cada ministerio. */
+  campanas?: { cansancio: number; ultimas: Partial<Record<Ministerio, string>> };
+  /** Cuándo fue la última remodelación grande. */
+  remodelado?: string;
   /** Lo que tiene sobre la mesa el Gobierno del jugador (src/sim/medidas.ts). */
   mesa?: Mesa;
 }
@@ -172,8 +190,12 @@ export function ponerRendimientos(estado: EstadoPais, fecha: string): void {
   const rendimiento = {} as Record<Ministerio, number>;
   for (const m of MINISTERIOS) {
     rendimiento[m] =
-      Math.round((1000 * rendimientoDe(gabinete.ministros[m], fecha)) / gabinete.referencia[m]) /
-      1000;
+      Math.round(
+        (1000 *
+          rendimientoDe(gabinete.ministros[m], fecha) *
+          factorDePresidencia(gabinete, m, fecha)) /
+          gabinete.referencia[m],
+      ) / 1000;
   }
   presupuesto.servicios.rendimiento = rendimiento;
 }
@@ -282,6 +304,7 @@ const seLeCulpa = (ministro: Ministro, fecha: string): boolean => (ministro.culp
 
 /** ¿Se puede cambiar hoy al ministro de un ministerio? */
 export function sePuedeCambiar(gabinete: Gabinete, ministerio: Ministerio): boolean {
+  if (dependeDe(gabinete, ministerio)) return false;
   return sistemaPolitico(gabinete).cesar || vacante(gabinete.ministros[ministerio]);
 }
 
@@ -312,6 +335,10 @@ export interface PrevisionCambio {
     escandalo: number;
     entra: number;
     inestabilidad: number;
+    /** Una remodelación grande: un impulso, o desgobierno si es la segunda seguida. */
+    remodelacion: number;
+    /** El primer ministro, en un país semipresidencial. */
+    primerMinistro: number;
   };
   /** Puntos de lealtad que pierden los demás ministros. */
   lealtad: number;
@@ -325,6 +352,10 @@ export interface PrevisionCambio {
 
 const redondo = (n: number): number => Math.round(n * 10) / 10 || 0;
 
+/** ¿Hubo hace poco otra remodelación grande? */
+export const remodelacionReciente = (gabinete: Gabinete, fecha: string): boolean =>
+  Boolean(gabinete.remodelado) && sumarMeses(gabinete.remodelado!, remodelar.meses) > fecha;
+
 export function preverCambios(
   partida: Partida,
   pais: string,
@@ -334,7 +365,15 @@ export function preverCambios(
   const gabinete = estado?.gabinete;
   if (!gabinete || cambios.length === 0) return null;
   const { fecha } = partida;
-  const porque = { imagen: 0, culpa: 0, escandalo: 0, entra: 0, inestabilidad: 0 };
+  const porque = {
+    imagen: 0,
+    culpa: 0,
+    escandalo: 0,
+    entra: 0,
+    inestabilidad: 0,
+    remodelacion: 0,
+    primerMinistro: 0,
+  };
   let lealtad = 0;
   let confirmar = 1;
   const rinde: PrevisionCambio['rinde'] = [];
@@ -362,6 +401,25 @@ export function preverCambios(
       despues: rendimientoDe({ ...ministro, desde: fecha }, sumarMeses(fecha, r.mesesNovato)),
     });
   });
+  if (cambios.length >= remodelar.minimo) {
+    porque.remodelacion = remodelacionReciente(gabinete, fecha)
+      ? remodelar.repetida
+      : remodelar.impulso;
+    // (Una remodelación ya cuenta con que cambien muchos.)
+    porque.inestabilidad /= 2;
+  }
+  const { primerMinistro } = remodelar;
+  if (
+    sistemaPolitico(gabinete).primerMinistro &&
+    cambios.some(({ ministerio }) => ministerio === 'presidencia')
+  ) {
+    porque.primerMinistro = entre(
+      primerMinistro.porPunto * (primerMinistro.desgastado - estado.popularidad),
+      0,
+      primerMinistro.maximo,
+    );
+    lealtad += primerMinistro.lealtad;
+  }
   const nuevos = { ...gabinete.ministros };
   for (const { ministerio, ministro } of cambios) nuevos[ministerio] = ministro;
   return {
@@ -381,7 +439,7 @@ export function preverCambios(
 }
 
 /** Un interino para un puesto que se queda vacío. */
-const interinoPara = (pais: string, ministerio: Ministerio, fecha: string): Ministro =>
+export const crearInterino = (pais: string, ministerio: Ministerio, fecha: string): Ministro =>
   crearMinistro(numeroDe(`${pais}-${ministerio}-${fecha}-interino`), 'interino', fecha);
 
 /**
@@ -416,7 +474,7 @@ export function nombrar(
       gabinete.ministros[ministerio].perfil === 'aliado' && ministro.perfil !== 'aliado',
   );
   for (const m of MINISTERIOS) {
-    if (vistos.has(m)) continue;
+    if (vistos.has(m) || dependeDe(gabinete, m)) continue;
     const x = gabinete.ministros[m];
     x.lealtad = nota(
       x.lealtad -
@@ -435,11 +493,13 @@ export function nombrar(
       gabinete.ministros[ministerio] = ministro;
       hechos.push({ ministerio, ...salia, entra: ministro.semilla });
     } else {
-      gabinete.ministros[ministerio] = interinoPara(pais, ministerio, fecha);
+      gabinete.ministros[ministerio] = crearInterino(pais, ministerio, fecha);
       gabinete.vetados = [...(gabinete.vetados ?? []), ministro.semilla].slice(-20);
       rechazados.push({ ministerio, ...salia, entra: ministro.semilla });
     }
   }
+  if (cambios.length >= remodelar.minimo) gabinete.remodelado = fecha;
+  sincronizar(gabinete);
   ponerRendimientos(estado, fecha);
   let hecho: Acontecimiento | null = null;
   if (rechazados.length > 0) {
@@ -480,7 +540,7 @@ export function nombrar(
 function dejarVacante(estado: PaisConDatos, pais: string, m: Ministerio, fecha: string): Ministro {
   const gabinete = estado.gabinete!;
   const sale = gabinete.ministros[m];
-  gabinete.ministros[m] = interinoPara(pais, m, fecha);
+  gabinete.ministros[m] = crearInterino(pais, m, fecha);
   gabinete.cambios += 1;
   return sale;
 }
@@ -561,6 +621,8 @@ function mesDeLosMinistros(
   const { presupuesto, economia } = estado;
   const propio = pais === partida.jugador.paisId;
   const grupo = grupoDe(gabinete);
+  // (Al cargar una partida, el ministro de dos ministerios es otra vez uno.)
+  sincronizar(gabinete);
   gabinete.cambios = Math.max(0, gabinete.cambios * (1 - mes.olvidoCambios));
   if (gabinete.cambios < 0.05) gabinete.cambios = 0;
   repartirCulpas(estado, sumarMeses(fecha, -1), fecha);
@@ -584,7 +646,7 @@ function mesDeLosMinistros(
     });
     if (propio) avisar(partida, hecho, tipo !== 'filtracion');
   };
-  for (const m of MINISTERIOS) {
+  for (const m of ministeriosConMinistro(gabinete)) {
     const ministro = gabinete.ministros[m];
     if (vacante(ministro)) continue;
     const d = PERFIL[ministro.perfil];
@@ -630,7 +692,7 @@ function mesDeLosMinistros(
   }
   const { conspiracion } = riesgos;
   if (azar.probabilidad(riesgoDeConspiracion(gabinete))) {
-    const conspiran = [...MINISTERIOS]
+    const conspiran = ministeriosConMinistro(gabinete)
       .filter((m) => !vacante(gabinete.ministros[m]))
       .sort((a, b) => gabinete.ministros[a].lealtad - gabinete.ministros[b].lealtad)
       .slice(0, conspiracion.seVan);
@@ -640,7 +702,7 @@ function mesDeLosMinistros(
     }));
     cambiarConfianza(economia, conspiracion.confianza);
     // Desmontada, los que quedan se cuidan más.
-    for (const m of MINISTERIOS) {
+    for (const m of ministeriosConMinistro(gabinete)) {
       const x = gabinete.ministros[m];
       if (!vacante(x)) x.lealtad = nota(x.lealtad + 10);
     }
@@ -692,7 +754,7 @@ function gobernarComoIa(
   azar: Azar,
 ): void {
   const gabinete = estado.gabinete!;
-  const seCambian = MINISTERIOS.filter((m) => {
+  const seCambian = ministeriosConMinistro(gabinete).filter((m) => {
     const x = gabinete.ministros[m];
     if (vacante(x)) return true;
     if (!sePuedeCambiar(gabinete, m)) return false;
@@ -705,7 +767,7 @@ function gobernarComoIa(
   if (sistemaPolitico(gabinete).cesar && azar.probabilidad(ia.remodela)) {
     const [min, max] = ia.seCambian as [number, number];
     // (Los de peor imagen, primero.)
-    const peores = [...MINISTERIOS].sort(
+    const peores = ministeriosConMinistro(gabinete).sort(
       (a, b) => gabinete.ministros[a].imagen - gabinete.ministros[b].imagen,
     );
     for (const m of peores.slice(0, azar.entero(min, max))) {
@@ -732,6 +794,7 @@ export const sistemaMinistros: Sistema = (pasos, partida, azar) => {
     for (const [pais, estado] of Object.entries(partida.paises)) {
       if (!conDatos(estado) || !estado.gabinete) continue;
       mesDeLosMinistros(partida, pais, estado, paso.fecha, azar);
+      mesDePresidencia(partida, pais, estado, paso.fecha, azar);
       if (pais !== partida.jugador.paisId) gobernarComoIa(partida, pais, estado, paso.fecha, azar);
     }
   }

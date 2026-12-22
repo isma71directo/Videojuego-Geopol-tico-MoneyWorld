@@ -28,6 +28,8 @@ export interface SistemaPolitico {
   fusionar: 'decreto' | 'ley' | null;
   /** Los ministerios en los que el presidente decide por decreto. */
   reservados: readonly Ministerio[];
+  /** ¿Quien lleva Presidencia es el primer ministro? (Donde el presidente reparte el poder con él.) */
+  primerMinistro: boolean;
 }
 
 interface Reglas {
@@ -59,5 +61,6 @@ export function sistemaDe(pais: string, regimen: string | null | undefined): Sis
     confirma: propio.confirma ?? null,
     fusionar: propio.fusionar === undefined ? general.fusionar! : propio.fusionar,
     reservados: propio.reservados ?? general.reservados ?? [],
+    primerMinistro: regimen === 'semipresidencial',
   };
 }

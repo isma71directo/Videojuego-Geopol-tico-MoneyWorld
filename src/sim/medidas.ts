@@ -48,7 +48,7 @@ import {
 } from './ministros';
 import type { Sistema } from './motor';
 import { contarVotos, preverLey, recordar, type PrevisionVoto, type Votacion } from './parlamento';
-import type { Partida } from './partida';
+import type { EstadoPais, Partida } from './partida';
 import { personaDe } from './personas';
 import { MINISTERIOS, type Ministerio } from './presupuesto';
 import type { Via } from './sistema-politico';
@@ -89,6 +89,8 @@ export interface Tramite {
   hecho?: string;
   /** En una orden, la probabilidad de que la suspendan los tribunales. */
   riesgo?: number;
+  /** Lo que suma en la votación la campaña que se ha hecho (src/sim/presidencia.ts). */
+  campana?: number;
 }
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
@@ -141,7 +143,12 @@ export function viasDe(gabinete: Pick<Gabinete, 'pais' | 'regimen'>, ley: TipoLe
 const SE_VOTA: readonly Via[] = ['decretoLey', 'urgente', 'proyecto'];
 
 /** Los votos que tendría una medida. */
-function votoDeLaMedida(estado: ConGobierno, ley: TipoLey, via: Via): PrevisionVoto | null {
+function votoDeLaMedida(
+  estado: ConGobierno,
+  ley: TipoLey,
+  via: Via,
+  campana = 0,
+): PrevisionVoto | null {
   if (!SE_VOTA.includes(via)) return null;
   const d = LEY[ley];
   const mesa = estado.gabinete.mesa;
@@ -160,9 +167,16 @@ function votoDeLaMedida(estado: ConGobierno, ley: TipoLey, via: Via): PrevisionV
           (V[via] as { apoyo: number }).apoyo -
           (via === 'proyecto' ? 0 : W.porUrgencia * (mesa?.urgencias ?? 0)),
       },
+      ...(campana ? [{ factor: 'campana' as const, valor: campana }] : []),
     ],
     d.popularidad,
   );
+}
+
+/** La votación que le espera a algo que está en trámite (null en una orden). */
+export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVoto | null {
+  if (!conDatos(estado) || !estado.gabinete) return null;
+  return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
 export interface PrevisionMedida {
@@ -275,9 +289,9 @@ function aplicar(
 }
 
 /** Vota el Parlamento una medida: devuelve la votación y anota lo que recordará. */
-function votar(estado: ConGobierno, ley: TipoLey, via: Via, azar: Azar): Votacion {
+function votar(estado: ConGobierno, ley: TipoLey, via: Via, azar: Azar, campana = 0): Votacion {
   const { camara } = estado;
-  const prevision = votoDeLaMedida(estado, ley, via);
+  const prevision = votoDeLaMedida(estado, ley, via, campana);
   const votos =
     prevision && camara?.vota
       ? contarVotos(prevision, azar)
@@ -408,7 +422,7 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
     avisar(partida, anotado, true);
     return;
   }
-  const votacion = votar(estado, ley, via, azar);
+  const votacion = votar(estado, ley, via, azar, tramite.campana);
   if (via === 'proyecto') {
     if (votacion.aprobada) aplicar(partida, pais, ley, via, fecha, azar, votacion);
     else {

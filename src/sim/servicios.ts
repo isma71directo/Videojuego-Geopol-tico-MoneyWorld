@@ -49,7 +49,7 @@ type PresupuestoParaServicios = Pick<PresupuestoPais, 'ministerios' | 'empleados
   Partial<Pick<PresupuestoPais, 'impuestos'>>;
 
 /** Lo que se gasta de verdad en un ministerio por trabajador, sin los precios. */
-function esfuerzoDe(
+export function esfuerzoDe(
   presupuesto: PresupuestoParaServicios,
   economia: EconomiaParaServicios,
   ministerio: Ministerio,

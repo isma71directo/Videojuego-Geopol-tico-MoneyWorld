@@ -3,6 +3,7 @@ import { t } from '../i18n';
 import type { CambioDeMinistro } from '../sim/ministros';
 import { personaDe } from '../sim/personas';
 import type { Ministerio } from '../sim/presupuesto';
+import { sistemaDe } from '../sim/sistema-politico';
 
 /** Donde los ministros se llaman secretarios. */
 const SECRETARIOS: readonly string[] = ['USA', 'MEX', 'PHL', 'HND', 'PRI'];
@@ -11,8 +12,17 @@ const SECRETARIOS: readonly string[] = ['USA', 'MEX', 'PHL', 'HND', 'PRI'];
 export const nombreMinisterio = (ministerio: Ministerio): string =>
   t(`juego.secciones.ministerios.${ministerio}.nombre`);
 
+let regimenDe: (pais: string) => string | null | undefined = () => null;
+/** La pantalla dice qué régimen tiene cada país: en los semipresidenciales hay primer ministro. */
+export function ponerRegimenes(de: typeof regimenDe): void {
+  regimenDe = de;
+}
+
 /** «ministra de Sanidad». */
 export function cargoDe(pais: string, ministerio: Ministerio, sexo: 'h' | 'm'): string {
+  if (ministerio === 'presidencia' && sistemaDe(pais, regimenDe(pais)).primerMinistro) {
+    return t(`juego.gobierno.cargos.primerMinistro.${sexo}`);
+  }
   const puesto = SECRETARIOS.includes(pais) ? 'secretario' : 'ministro';
   const de = ministerio === 'presidencia' ? 'dePresidencia' : 'de';
   return t(`juego.gobierno.cargos.${de}`, {
