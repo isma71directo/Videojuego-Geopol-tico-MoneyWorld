@@ -253,6 +253,18 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - Llegan como sucesos del motor una hora después del cambio de mes. Las graves (recesión e inflación desbocada) paran la partida y salen en el aviso del centro si la pausa automática está activada. Las demás salen en una tarjeta arriba a la derecha que se va sola a los 9 segundos (como mucho, tres a la vez).
 - Cada alerta tiene su sonido sintetizado: notas graves que bajan (recesión), golpes sordos (paro), notas que suben (inflación; más rápidas y tensas si se desboca) y un tono que se desinfla (deflación). También tiene su icono; los de recesión y deflación son nuevos. Hay una sección para verlas y oírlas en la galería.
 
+**Decisiones del jugador (22/12/2026, plan de la Fase 26: banco central):**
+- **Los tipos se deciden en una reunión mensual** (el día 1, con la fecha a la vista), nunca al momento, y su efecto tarda meses en notarse. Subirlos frena los precios, la inversión y el empleo, y encarece la deuda nueva; bajarlos hace lo contrario.
+- **Banco central independiente:** decide solo, según la inflación, el paro y el perfil de su gobernador. El Gobierno tiene tres vías:
+  - *presionar en público:* a veces mueve los tipos un cuarto de punto, pero siempre resta credibilidad y confianza, y cada vez funciona peor;
+  - *nombrar al gobernador* cuando acaba su mandato (estricto con los precios, equilibrado o favorable al crecimiento); sustituirlo antes de tiempo cuesta credibilidad y popularidad;
+  - *reformar su ley* para quitarle o darle la independencia: tarda meses y se vota en el Parlamento en una fecha fijada (por decreto, en los regímenes sin votación). Al perderla suben la prima de riesgo y la inflación esperada.
+- **Banco central en manos del Gobierno:** el jugador fija el tipo de interés y el objetivo de inflación, y puede **crear dinero** para pagar el déficit sin emitir deuda. El dinero nuevo llega al momento a la tesorería y después a los precios: poco, si el banco tiene credibilidad y se hace una vez; mucho, si se abusa.
+- **Credibilidad (de 0 a 100):** sube si la inflación cumple el objetivo y baja si no, al crear dinero y con las presiones. Con credibilidad, la inflación esperada vuelve sola al objetivo; sin ella, no.
+- **Zona euro:** el BCE fija un único tipo para los 16 miembros. Antes de cada reunión, el jugador puede pedir subir, mantener o bajar los tipos y buscar el apoyo de otros miembros. Cada país pesa según su economía y vota según lo que le conviene; el Comité Ejecutivo del BCE vota pensando en el conjunto. Pedir un cambio sin lograrlo cuesta popularidad y confianza. Lo mismo vale para las demás uniones monetarias (los dos francos CFA y el dólar del Caribe Oriental). Salir de la unión llega en la Fase 27.
+- **Países sin política propia:** los que usan la moneda de otro (el dólar en Ecuador, Panamá o El Salvador) o están atados a ella siguen al banco central que la emite, sin voto.
+- **La IA usa las mismas reglas:** sus gobiernos también se equivocan (tipos demasiado bajos si son impopulares, dinero nuevo cuando no pueden pagar) y sus bancos centrales cambian de gobernador.
+
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
 ### 6.2 Presupuesto y deuda
@@ -1562,16 +1574,18 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 #### Fase 26 — v0.27.0 · Banco central y pantalla de Economía
 **Objetivo:** política monetaria, y ver la economía con gráficos para decidirla.
 **Tareas**
-1. Banco central (independiente o no) con regla tipo Taylor. El jugador decide los tipos si no es independiente.
-2. Zona euro: el BCE decide para los 16 miembros de 2010.
-3. Pantalla «Economía» con el historial mensual de indicadores, gráficos y capa del mapa con crecimiento e inflación en tiempo real.
-4. **Audiovisual:** visualización de los tipos de interés y gráficos históricos animados.
+1. Banco central de cada país y de cada unión monetaria (el BCE, para los 16 miembros de 2010): deciden los tipos cada mes, con efecto retrasado en los precios, la inversión, el paro y la deuda. La IA decide y se equivoca con las mismas reglas.
+2. Lo que decide el jugador, en Economía › Banco central: influir en el BCE; presionar, nombrar al gobernador y reformar el banco; o fijar los tipos y el objetivo de inflación y crear dinero.
+3. Pantalla «Economía» con el historial mensual de indicadores, gráficos con comparación con otro país y capas del mapa con el crecimiento, la inflación y los tipos en tiempo real.
+4. **Audiovisual:** visualización de los tipos de interés, gráficos históricos animados y sonidos de las decisiones del banco central.
+
+(Concretada con el jugador el 22/12/2026: sección 6.1.)
 
 **Tests:**
 - Subir los tipos reduce la inflación y el crecimiento con retraso.
 - El historial guarda un valor por mes de cada indicador, sin huecos.
 
-**Prueba en el PC:** subir los tipos en un país sin banco central independiente y ver el efecto en 12 meses en la pantalla de Economía.
+**Prueba en el PC:** con España, pedir al BCE una bajada de tipos; en un país sin banco central independiente, subir los tipos y ver el efecto en 12 meses en la pantalla de Economía.
 **Hecho cuando:** la política monetaria funciona y se ve en los gráficos.
 
 #### Fase 27 — v0.28.0 · Moneda y divisas
@@ -2743,6 +2757,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Las votaciones del Parlamento llevan su tiempo: tramitación con plazos y fecha de votación para impuestos, leyes y presupuestos, en la Fase 64 | Mensaje del jugador tras fusionar la v0.26.0 | 6.15, 9 |
 | 22/12/2026 | Tres velocidades con una, dos y tres flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64: más rápido y más fácil de elegir | Mensaje del jugador: acelerar el tiempo y quitar ×8, o tres velocidades con flechas | 5, 7, 13 |
 | 22/12/2026 | Lenguaje más correcto y con trato impersonal en todo el juego: guía de redacción (7.2), unos 600 textos reescritos y un test que la vigila | Mensaje del jugador tras fusionar la v0.26.0: más correcto y menos coloquial, sin llegar a ser técnico | 7.2, 13 |
+| 22/12/2026 | Fase 26 concretada con el jugador: en la zona euro se influye en el BCE (petición y apoyos, con votos según la economía); con un banco independiente se presiona, se nombra al gobernador o se reforma su ley en el Parlamento; si lo controla el Gobierno, tipos, objetivo de inflación y crear dinero. Reunión mensual con fecha; salir del euro, en la Fase 27 | Plan de la Fase 26 aprobado por el jugador | 6.1, 9, 13 |
 
 ---
 
@@ -2799,6 +2814,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Catástrofes, crisis y protestas | A todos / solo a la IA de momento | **Decidido por el jugador (22/12/2026):** a todos. Cuentan los bomberos y servicios ya presupuestados y su calidad; se puede gastar más en cada catástrofe, pero siempre se pierden infraestructuras y población; se puede dar dinero y efectivos a otros países. La IA sufre lo mismo y toma las mismas decisiones |
 | Impuestos en el Parlamento | Votación sencilla ya / solo verlos / votar o por decreto | **Decidido por el jugador (22/12/2026):** votación sencilla ya; los partidos y la negociación, en sus fases |
 | Cómo se dirige el juego al jugador | Impersonal / de tú / de usted | **Decidido por el jugador (22/12/2026):** impersonal, con un lenguaje correcto y claro (sección 7.2) |
+| Banco central | Zona euro: influir en el BCE / solo decide el BCE / influir y salir del euro ya; independiente: presionar, nombrar y reformar / solo la ley / decide siempre el jugador; del Gobierno: tipos, objetivo y crear dinero / tipos y objetivo / solo tipos | **Decidido por el jugador (22/12/2026):** influir en el BCE; presionar, nombrar y reformar; tipos, objetivo de inflación y crear dinero |
 
 ---
 

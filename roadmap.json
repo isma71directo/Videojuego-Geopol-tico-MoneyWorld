@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.26.1",
-  "actualizado": "2026-12-22T07:16:10Z",
+  "actualizado": "2026-12-22T07:29:12Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "v0.26.1 cerrada: tres velocidades con flechas y el tiempo más rápido, y todos los textos del juego reescritos con un lenguaje más correcto y trato impersonal (guía en el GDD, 7.2). Los plazos de votación del Parlamento quedan en la Fase 64.",
-    "siguientePaso": "Presentar el plan de la Fase 26 (banco central y pantalla de Economía) y preguntar qué puede hacer con los tipos un país del euro.",
-    "pendienteDelJugador": ["Probar la v0.26.1 y fusionar su PR"]
+    "resumen": "v0.26.1 fusionada (PR 46). Fase 26 concretada con el jugador: influir en el BCE; presionar, nombrar y reformar el banco independiente; y tipos, objetivo de inflación y crear dinero si lo controla el Gobierno (GDD 6.1).",
+    "siguientePaso": "f26-t1: motor del banco central (src/sim/banco-central.ts).",
+    "pendienteDelJugador": ["Probar la v0.26.1"]
   },
   "etapas": [
     {
@@ -1504,33 +1504,33 @@
       "objetivo": "Política monetaria, y ver la economía con gráficos para decidirla",
       "dependeDe": ["fase-25"],
       "hechoCuando": "La política monetaria funciona y se ve en los gráficos",
-      "pruebaJugador": "Subir los tipos en un país sin banco central independiente y ver el efecto en 12 meses en la pantalla de Economía",
+      "pruebaJugador": "Con España, pedir al BCE una bajada de tipos; en un país sin banco central independiente, subir los tipos y ver el efecto en 12 meses en la pantalla de Economía",
       "estado": "en-curso",
       "tareas": [
         {
           "id": "f26-t1",
-          "titulo": "Banco central (independiente o no) con regla tipo Taylor; el jugador decide los tipos si no es independiente",
-          "estado": "pendiente",
-          "fecha": null,
+          "titulo": "Banco central de cada país y de cada unión monetaria (el BCE para los 16 del euro): deciden los tipos cada mes, con efecto retrasado en precios, inversión, paro y deuda; la IA, con las mismas reglas",
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f26-t2",
-          "titulo": "Zona euro: el BCE decide para los 16 miembros de 2010",
+          "titulo": "Decisiones del jugador en Economía › Banco central: influir en el BCE; presionar, nombrar al gobernador y reformar el banco; o fijar tipos y objetivo de inflación y crear dinero",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f26-t3",
-          "titulo": "Pantalla «Economía» con el historial mensual de indicadores, gráficos y capa del mapa con crecimiento e inflación en tiempo real",
+          "titulo": "Pantalla «Economía» con el historial mensual, gráficos comparados con otro país y capas del mapa con crecimiento, inflación y tipos en tiempo real",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f26-t4",
-          "titulo": "Audiovisual: visualización de los tipos de interés y gráficos históricos animados",
+          "titulo": "Audiovisual: visualización de los tipos de interés, gráficos históricos animados y sonidos del banco central",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
