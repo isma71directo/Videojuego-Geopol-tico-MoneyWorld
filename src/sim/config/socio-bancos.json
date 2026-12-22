@@ -1,0 +1,34 @@
+{
+  "$comentario": "El Estado, socio de los bancos (ajuste f28-a2; decisión del jugador, 22/12/2026, GDD 6.1): compra una parte de un banco sano y cobra esa parte de lo que reparte. Con una parte grande decide si presta más o guarda más capital. Si el banco se hunde, pierde lo que puso.",
+  "$comentarioLimites": "Lo más que puede tener de un banco sin que sea suyo, de cuánto en cuánto se compra y con qué parte se manda en él (tanto por uno).",
+  "maximo": 0.49,
+  "paso": 0.01,
+  "manda": 0.3,
+  "$comentarioPrecio": "Veces su capital: «base» más «porRentabilidad» por cada punto que gana al año sobre su capital, según lo cara que esté la bolsa. Al comprar se paga más («prima», y «primaPorParte» por la parte que se quiere tener); al vender se descuenta la comisión.",
+  "base": 0.45,
+  "porRentabilidad": 0.095,
+  "limites": [0.25, 2.4],
+  "prima": 0.08,
+  "primaPorParte": 0.35,
+  "comision": 0.03,
+  "sinBolsa": 0.8,
+  "$comentarioPopularidad": "Puntos por cada 1 % de la economía que se gasta en comprar.",
+  "popularidad": -0.35,
+  "maximaPopularidad": 3,
+  "$comentarioOrdenes": "Lo que se le puede pedir: «prestar» (menos capital de reserva y clientes con más riesgo) o «guardar» (al revés). «colchon»: puntos de capital que cambian; «riesgo»: por cuánto se multiplican los impagos; «margen»: lo que deja de ganar por cada dólar prestado; «credito»: lo que presta de más o de menos al año (tanto por uno).",
+  "ordenes": {
+    "prestar": { "colchon": -1.6, "riesgo": 1.35, "margen": 0.0015, "credito": 0.05 },
+    "guardar": { "colchon": 1.5, "riesgo": 0.85, "margen": 0.0005, "credito": -0.015 }
+  },
+  "meses": 6,
+  "ia": {
+    "$comentario": "La IA compra cuando le sobra dinero, y vende cuando le urge o cuando el banco se debilita.",
+    "comprar": 0.01,
+    "parte": [0.05, 0.3],
+    "superavit": 0.005,
+    "vender": 0.06,
+    "deficit": 0.06,
+    "ordenar": 0.03,
+    "falta": 0.02
+  }
+}

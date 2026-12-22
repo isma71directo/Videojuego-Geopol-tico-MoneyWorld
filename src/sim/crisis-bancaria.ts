@@ -32,6 +32,7 @@ import { contagiar } from './contagio';
 import { cambiarConfianza, golpearSector, pibNominal, SECTORES } from './economia';
 import type { Partida } from './partida';
 import { atender } from './respuestas';
+import { perderParticipacion } from './socio-bancos';
 
 /** Las salidas de la crisis de un banco (la tercera es la de no hacer nada). */
 export const SALIDAS_BANCO = ['inyectar', 'nacionalizar', 'caer', 'vender', 'accionistas'] as const;
@@ -93,6 +94,8 @@ export interface PrevisionBanco {
   panico: number;
   /** Quién lo compra (el número del banco). */
   compra?: number;
+  /** Lo que perdería el Estado de lo que tiene en el banco (dólares). */
+  socio: number;
 }
 
 /** Lo que haría una salida, o null si no se puede (nadie está en condiciones de comprarlo). */
@@ -141,6 +144,8 @@ export function preverBanco(
             s.panico * (p.base + p.porTamano * tamano) * (banca.garantia ? p.conGarantia : 1),
           ),
     ...(comprador ? { compra: comprador.id } : {}),
+    // (Solo si se salva con sus dueños conserva el Estado su parte.)
+    socio: salida === 'inyectar' ? 0 : Math.round((b.socio?.pagado ?? 0) * nominal),
   };
 }
 
@@ -165,6 +170,12 @@ export function salirDeLaCrisisBancaria(
   hecho.popularidad += previsto.popularidad;
   despedir(estado, tamano * SALIDAS[salida].empleo);
   const reales = previsto.coste / economia.nivelPrecios;
+  if (salida !== 'inyectar') {
+    // (Al nacionalizarlo, lo que ya había puesto cuenta como dinero del Estado en el banco.)
+    const perdido = perderParticipacion(b);
+    if (salida === 'nacionalizar') b.publico = (b.publico ?? 0) + perdido;
+    else if (perdido > 0) hecho.dinero = Math.round(perdido * economia.nivelPrecios);
+  }
   if (salida === 'caer') caer(banca, economia, b);
   else if (salida === 'vender') {
     absorber(
@@ -178,8 +189,10 @@ export function salirDeLaCrisisBancaria(
     b.riesgo *= SALIDAS[salida].riesgo ?? 1;
     if (salida === 'nacionalizar') b.publico = (b.publico ?? 0) + reales;
     // (El que ya era público lo sigue siendo, salvo que sus acreedores se queden con él.)
-    else if (salida === 'accionistas') delete b.publico;
-    else if (b.publico !== undefined) b.publico += reales;
+    else if (salida === 'accionistas') {
+      delete b.publico;
+      delete b.orden;
+    } else if (b.publico !== undefined) b.publico += reales;
   }
   const emergencia = hecho.emergencia!;
   emergencia.cerrada = true;
@@ -231,6 +244,7 @@ function caer(banca: Banca, economia: PaisConDatos['economia'], b: Banco): void 
     // (Era el único: abre otro con lo que funciona.)
     b.id += 1;
     delete b.publico;
+    delete b.orden;
     b.creditos *= q.pasa;
     b.hipotecas *= q.pasa;
     b.morosidad /= 2;

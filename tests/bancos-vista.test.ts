@@ -42,6 +42,10 @@ function abrir(preparar?: (partida: Partida) => void) {
   return { partida, elemento, decidir, mover, atender, pulsar };
 }
 
+/** El botón de aprobar las normas (el primer panel con mandos). */
+const aprobarNormas = (elemento: HTMLElement): HTMLButtonElement | null =>
+  elemento.querySelector('.bancos__regulacion')!.querySelector('.boton--principal');
+
 beforeEach(() => {
   document.body.replaceChildren();
   ponerContexto({
@@ -80,7 +84,7 @@ describe('Economía › Bancos', () => {
 
   it('al mover un mando se ve lo que cambiaría, y no se aplica hasta aprobarlo', () => {
     const { elemento, partida, decidir, mover } = abrir();
-    const boton = (): HTMLButtonElement | null => elemento.querySelector('.boton--principal');
+    const boton = (): HTMLButtonElement | null => aprobarNormas(elemento);
     expect(boton()).toBeNull();
     mover('hipotecas', 70);
     const fila = elemento.querySelector('[data-medida="credito"]')!;
@@ -100,9 +104,9 @@ describe('Economía › Bancos', () => {
   it('si el mando vuelve a su sitio, no hay nada que aprobar', () => {
     const { elemento, mover } = abrir();
     mover('capital', 8);
-    expect(elemento.querySelector('.boton--principal')).not.toBeNull();
+    expect(aprobarNormas(elemento)).not.toBeNull();
     mover('capital', original.paises.ESP!.banca!.regulacion.capital);
-    expect(elemento.querySelector('.boton--principal')).toBeNull();
+    expect(aprobarNormas(elemento)).toBeNull();
   });
 
   it('un banco en crisis lleva a su ventana; el que es del Estado, lo dice', () => {
@@ -165,5 +169,88 @@ describe('Economía › Bancos', () => {
       delete p.paises.ESP!.banca;
     });
     expect(elemento.querySelector('.economia__vacio')).not.toBeNull();
+  });
+
+  it('comprar una parte de un banco: se ve lo que cuesta y, con un 30 %, se le pide que preste más', () => {
+    const { elemento, decidir, mover, pulsar, partida } = abrir();
+    const abrirBanco = () => elemento.querySelector<HTMLButtonElement>('[data-socio]')!.click();
+    abrirBanco();
+    const panel = () => elemento.querySelector('.bancos__socio-panel')!;
+    expect(panel().querySelector('.boton--principal')).toBeNull();
+    expect(panel().querySelector('[data-orden]')).toBeNull();
+    mover('socio', 30);
+    expect(panel().textContent).toContain('Se pagan');
+    pulsar('Comprar un 30 %');
+    const { bancos } = partida.paises.ESP!.banca!;
+    expect(decidir.mock.lastCall![0]).toEqual({
+      tipo: 'participar',
+      banco: bancos[0]!.id,
+      parte: 0.3,
+    });
+    expect(elemento.querySelector('.bancos__socio')!.textContent).toContain('30 %');
+    expect(titularDe(partida.paises.ESP!.historial!.at(-1)!)).toMatch(
+      /^España compra una parte de/,
+    );
+    abrirBanco();
+    elemento.querySelector<HTMLButtonElement>('[data-orden="prestar"]')!.click();
+    expect(panel().querySelector('[data-medida="capital"] [data-tono="mal"]')).not.toBeNull();
+    pulsar('Aprobar el cambio');
+    expect(bancos[0]!.orden).toBe('prestar');
+    expect(elemento.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+  });
+
+  it('el centro financiero: de qué depende, lo que cambiaría en cinco años y quiénes compiten', () => {
+    const { elemento, decidir, pulsar, partida } = abrir();
+    const panel = () => elemento.querySelector('[data-panel="centro"]')!;
+    expect(panel().querySelectorAll('[data-componente]')).toHaveLength(6);
+    expect(panel().querySelector('.boton--principal')).toBeNull();
+    const puntos = () => Number.parseInt(panel().querySelector('[data-puntos]')!.textContent!);
+    const antes = puntos();
+    panel().querySelector<HTMLButtonElement>('[data-nivel="2"]')!.click();
+    expect(puntos()).toBe(antes + 25);
+    expect(panel().querySelector('[data-medida="centro"] [data-tono="bien"]')).not.toBeNull();
+    expect(panel().querySelector('[data-medida="costeCentro"] [data-tono="mal"]')).not.toBeNull();
+    expect(panel().textContent).toContain('Popularidad');
+    expect(panel().querySelector('.bancos__centros li')!.textContent).toContain('Estados Unidos');
+    pulsar('Aprobar las ventajas');
+    expect(decidir.mock.lastCall![0]).toEqual({ tipo: 'centro', nivel: 2 });
+    expect(partida.paises.ESP!.banca!.centro!.nivel).toBe(2);
+    expect(titularDe(partida.paises.ESP!.historial!.at(-1)!)).toBe(
+      'España ofrece muchas ventajas a los bancos de otros países',
+    );
+    // No se puede cambiar otra vez hasta pasado un año.
+    expect(panel().querySelector<HTMLButtonElement>('[data-nivel="0"]')!.disabled).toBe(true);
+    expect(elemento.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+  });
+
+  it('un acuerdo de crédito: se elige el sector, se ve lo que cambia y, al firmarlo, lo que hace', () => {
+    const { elemento, decidir, mover, pulsar, partida } = abrir();
+    elemento.querySelector<HTMLButtonElement>('[data-sector="agricultura"]')!.click();
+    expect(
+      elemento.querySelector('[data-sector="agricultura"]')!.getAttribute('aria-pressed'),
+    ).toBe('true');
+    const panel = () => elemento.querySelector('[data-medida="sector"]')!;
+    const antes = panel().textContent;
+    mover('acuerdo-dinero', 20);
+    mover('acuerdo-aval', 80);
+    expect(panel().textContent).not.toBe(antes);
+    expect(panel().querySelector('[data-tono="bien"]')).not.toBeNull();
+    expect(
+      elemento.querySelector('[data-medida="costeAcuerdos"] [data-tono="mal"]'),
+    ).not.toBeNull();
+    pulsar('Firmar el acuerdo');
+    expect(decidir.mock.lastCall![0]).toMatchObject({
+      tipo: 'acordar',
+      sector: 'agricultura',
+      aval: 0.8,
+    });
+    const vigor = elemento.querySelector('[data-acuerdo="agricultura"]')!;
+    expect(vigor.textContent).toContain('quedan 24 meses');
+    expect(elemento.textContent).toContain('Este sector ya tiene un acuerdo en vigor');
+    expect(titularDe(partida.paises.ESP!.historial!.at(-1)!)).toBe(
+      'España acuerda préstamos baratos para la agricultura y la pesca',
+    );
+    pulsar('Terminar el acuerdo');
+    expect(partida.paises.ESP!.banca!.acuerdos![0]!.meses).toBe(0);
   });
 });

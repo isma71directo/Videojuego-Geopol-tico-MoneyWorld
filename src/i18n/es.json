@@ -2513,6 +2513,41 @@
           "nombre": "Venta de un banco público",
           "titular": "{pais} vende {entidad}",
           "texto": "El banco vuelve a manos privadas."
+        },
+        "acuerdoCredito": {
+          "nombre": "Acuerdo de crédito",
+          "titular": "{pais} acuerda préstamos baratos para {sector}",
+          "texto": "Durante dos años, los bancos prestarán a {sector} con mejores condiciones. El Estado paga parte de los intereses y avala una parte."
+        },
+        "acuerdoTerminado": {
+          "nombre": "Fin de un acuerdo de crédito",
+          "titular": "Termina en {pais} el acuerdo de crédito para {sector}",
+          "texto": "Los bancos ya no dan préstamos nuevos con el acuerdo. Los que se han dado se seguirán devolviendo."
+        },
+        "parteComprada": {
+          "nombre": "Compra de una parte de un banco",
+          "titular": "{pais} compra una parte de {entidad}",
+          "texto": "El Estado cobrará su parte de los beneficios del banco y perderá el dinero si se hunde."
+        },
+        "parteVendida": {
+          "nombre": "Venta de una parte de un banco",
+          "titular": "{pais} vende acciones de {entidad}",
+          "texto": "El Estado recupera lo que valen ahora y deja de cobrar esos beneficios."
+        },
+        "ordenBanco": {
+          "nombre": "Cambio en un banco del Estado",
+          "titular": "{pais} pide a {entidad} que {orden}",
+          "texto": "El Estado decide en este banco porque es suyo o porque tiene una parte grande."
+        },
+        "centroFinanciero": {
+          "nombre": "Centro financiero",
+          "titular": "{pais} {ofrece}",
+          "texto": "Los países compiten por atraerlos. Tardan años en instalarse, y se van en pocos meses si pierden la confianza."
+        },
+        "centroHuye": {
+          "nombre": "Se van bancos extranjeros",
+          "titular": "Los bancos extranjeros se van de {pais}",
+          "texto": "Se ha ido el {parte} % de lo que ocupaban. Se pierden empleos y recaudación."
         }
       },
       "clases": {
@@ -2548,7 +2583,9 @@
         "perdida": "Pérdida",
         "dineroPublico": "Crédito público previsto",
         "dineroInvertido": "Dinero invertido",
-        "dineroCobrado": "Dinero cobrado"
+        "dineroCobrado": "Dinero cobrado",
+        "prestanAlAnio": "Préstamos al año",
+        "empleos": "Empleos creados"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -2708,7 +2745,9 @@
         },
         "salvado": "Lo ha salvado un préstamo de {pais}.",
         "ajena": "El Gobierno de {pais} tiene hasta el {fecha} para decidir. Hasta entonces se le puede prestar dinero, o retirar el que tengan allí los bancos propios, en Economía › Bancos.",
-        "verContagio": "Ver el contagio en el mapa"
+        "verContagio": "Ver el contagio en el mapa",
+        "socioPierde": "El Estado pierde los {dinero} que puso en el banco.",
+        "socioSigue": "Los {dinero} que ya puso el Estado se suman a lo que cuesta."
       },
       "bolsa": {
         "situacion": "Los precios siguen cayendo porque muchos inversores venden por miedo. Se compara lo que puede caer todavía con cada medida.",
@@ -3373,7 +3412,13 @@
         "paro": "Paro",
         "vivienda": "Precio de la vivienda (2010 = 100)",
         "estallido": "Riesgo de estallido en un año",
-        "costePublica": "Coste de la banca pública"
+        "costePublica": "Coste de la banca pública",
+        "sector": "Producción del sector",
+        "costeAcuerdos": "Coste para el Estado",
+        "capital": "Capital del banco",
+        "centro": "Bancos de fuera, al año",
+        "costeCentro": "Coste de las ventajas",
+        "deuda": "Deuda"
       },
       "evolucion": {
         "titulo": "Evolución",
@@ -3440,6 +3485,129 @@
         "nadie": "Nadie compra un banco con tan poco capital.",
         "gana": "Por {banco} se pagan {precio}. El Estado puso {puesto}, así que gana {cambio}. Popularidad: {popularidad}.",
         "pierde": "Por {banco} se pagan {precio}. El Estado puso {puesto}, así que pierde {cambio}. Popularidad: {popularidad}."
+      },
+      "acuerdos": {
+        "titulo": "Acuerdos de crédito",
+        "texto": "Los bancos dan préstamos baratos a un sector durante dos años. El sector compra maquinaria y contrata. El Estado paga parte de los intereses y lo avalado que no se devuelva.",
+        "sector": "Sector",
+        "dinero": "Préstamos que se piden",
+        "dineroAyuda": "Lo que se pide que presten los bancos cada año",
+        "alAnio": "{dinero} al año",
+        "aval": "Aval del Estado",
+        "avalAyuda": "Parte que paga el Estado de lo que no se devuelva",
+        "sinAval": "Sin aval",
+        "prestan": "Con este aval, los bancos prestarían {dinero} al año, el {parte} % de lo que se pide. Con más aval prestan más, pero también a quien tiene más riesgo de no devolverlo.",
+        "noQuita": "Con el paro actual sobran trabajadores: los demás sectores no pierden recursos.",
+        "quitaAlgo": "Una parte del dinero y de los trabajadores saldrá de los demás sectores.",
+        "quitaMucho": "Hay pocos parados: casi todo el dinero y los trabajadores saldrán de los demás sectores.",
+        "aprobar": "Firmar el acuerdo",
+        "impide": {
+          "sinBancos": "No hay bancos con los que firmar un acuerdo.",
+          "yaHay": "Este sector ya tiene un acuerdo en vigor.",
+          "muchos": "No se pueden tener más de dos acuerdos a la vez.",
+          "bancosDebiles": "Ningún banco tiene capital suficiente para participar."
+        },
+        "quedan": "quedan {meses} meses",
+        "quedaUno": "queda un mes",
+        "devolviendo": "terminado; se están devolviendo los préstamos",
+        "prestado": "Se ha prestado",
+        "vivo": "Queda por devolver",
+        "empleos": "Empleos creados",
+        "coste": "Ha costado al Estado",
+        "terminar": "Terminar el acuerdo",
+        "elSector": {
+          "agricultura": "la agricultura y la pesca",
+          "mineriaEnergia": "la minería y la energía",
+          "manufactura": "la industria",
+          "construccion": "la construcción",
+          "comercio": "el comercio y el turismo",
+          "transporte": "el transporte"
+        }
+      },
+      "socio": {
+        "abrir": "Comprar una parte",
+        "cambiar": "Cambiar la parte",
+        "dirigir": "Dirigir el banco",
+        "cerrar": "Cerrar",
+        "tiene": "El Estado tiene un {parte} %: {valor}",
+        "mando": "Parte del banco",
+        "ayuda": "Con un {minimo} % o más, el Estado decide cuánto presta",
+        "mover": "Al mover el mando se muestra lo que cuesta o lo que se cobra.",
+        "noVenden": "El banco tiene poco capital y no se puede comprar una parte.",
+        "paga": "Se pagan",
+        "cobra": "Se cobran",
+        "gana": "Ganancia",
+        "alAnio": "Beneficio al año, si sigue así",
+        "popularidad": "Popularidad",
+        "tesoreria": "Tesorería después",
+        "comprar": "Comprar un {parte} %",
+        "vender": "Vender un {parte} %",
+        "puesto": "El Estado pagó",
+        "vale": "Ahora vale",
+        "cobrado": "Beneficios cobrados",
+        "pedir": "Qué se le pide al banco",
+        "aprobarOrden": "Aprobar el cambio",
+        "ordenes": {
+          "libre": {
+            "titulo": "Que decida solo",
+            "texto": "El banco presta y guarda capital según le conviene.",
+            "noticia": "decida por su cuenta cuánto presta"
+          },
+          "prestar": {
+            "titulo": "Que preste más",
+            "texto": "Da más crédito, también a clientes con más riesgo. Gana menos y queda con menos capital para una crisis.",
+            "noticia": "preste más"
+          },
+          "guardar": {
+            "titulo": "Que guarde capital",
+            "texto": "Presta menos y a clientes más seguros. Soporta mejor una crisis.",
+            "noticia": "guarde más capital"
+          }
+        },
+        "sinBeneficio": "El banco tiene pérdidas: mientras sigan, apenas repartirá dinero. Por eso ahora cuesta menos."
+      },
+      "centro": {
+        "titulo": "Centro financiero",
+        "texto": "Los bancos de otros países se instalan donde ven seguridad y buenas condiciones. Traen empleo y recaudación. A cambio, encarecen la vivienda y unen más el país a las crisis de fuera.",
+        "atractivo": "Atractivo del país",
+        "deCien": "{puntos} de 100",
+        "de": "{puntos} de {maximo}",
+        "componentes": {
+          "bancos": "Bancos sólidos",
+          "confianza": "Prima de riesgo baja",
+          "estabilidad": "Estabilidad política",
+          "impuestos": "Impuesto de sociedades bajo",
+          "condiciones": "Condiciones que se ofrecen",
+          "rivales": "Otros países que compiten"
+        },
+        "ofrecer": "Qué se ofrece a los bancos de otros países",
+        "niveles": {
+          "0": {
+            "titulo": "Nada especial",
+            "texto": "Pagan los mismos impuestos que los demás. Los que vinieron por las ventajas se van en pocos meses.",
+            "noticia": "retira las ventajas a los bancos de otros países"
+          },
+          "1": {
+            "titulo": "Ventajas",
+            "texto": "Se les perdona el 30 % de sus impuestos, y lo mismo a los bancos del país.",
+            "noticia": "ofrece ventajas a los bancos de otros países"
+          },
+          "2": {
+            "titulo": "Muchas ventajas",
+            "texto": "Se les perdona el 70 % de sus impuestos, y lo mismo a los bancos del país. Es una medida poco popular.",
+            "noticia": "ofrece muchas ventajas a los bancos de otros países"
+          }
+        },
+        "pocos": "Hacen falta más de {umbral} puntos para atraer bancos y el país tiene {puntos}. Se perdería dinero sin conseguir nada.",
+        "ocupa": "Peso en la economía",
+        "empleos": "Empleos que ha traído",
+        "coste": "Ha costado al Estado",
+        "popularidad": "Popularidad",
+        "cincoAnios": "Dentro de cinco años",
+        "probar": "Al elegir otras condiciones se muestra lo que cambiaría en cinco años.",
+        "aprobar": "Aprobar las ventajas",
+        "retirar": "Retirar las ventajas",
+        "mayores": "Mayores centros financieros del mundo"
       }
     },
     "bolsa": {

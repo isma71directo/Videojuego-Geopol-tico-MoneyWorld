@@ -10,8 +10,15 @@ import type { Azar } from './azar';
 import { decidirPublica } from './banca-publica';
 import { cortarCredito, prestadoEnCasa, sumar } from './banca';
 import config from './config/crisis-bancaria.json';
+import {
+  acordar,
+  terminarAcuerdo,
+  type PropuestaAcuerdo,
+  type SectorCredito,
+} from './credito-dirigido';
 import { dineroEn, quitarDe } from './contagio';
 import { agujeroDe, bancaEnApuros, cerrarConPrestamo } from './crisis-bancaria';
+import { ofrecer } from './centro-financiero';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
@@ -19,6 +26,7 @@ import { invertir, venderBanco } from './inversion';
 import type { Partida } from './partida';
 import { emitirA, saldo } from './presupuesto';
 import { regular, type AccionRegular } from './regulacion';
+import { ordenar, participar, type OrdenBanco } from './socio-bancos';
 
 /** Lo que se ha prestado a otro país para que salve a sus bancos. */
 export interface PrestamoAPais {
@@ -39,6 +47,14 @@ export type AccionBanca =
   | { tipo: 'prestar'; pais: string; dinero: number }
   /** Qué parte del crédito del país da la banca pública (tanto por uno; 0, la cierra). */
   | { tipo: 'publica'; parte: number }
+  /** Acordar préstamos baratos para un sector, o dejar de pedirlos. */
+  | ({ tipo: 'acordar' } & PropuestaAcuerdo)
+  | { tipo: 'terminarAcuerdo'; sector: SectorCredito }
+  /** Tener esa parte de un banco (tanto por uno), o decidir cuánto presta. */
+  | { tipo: 'participar'; banco: number; parte: number }
+  | { tipo: 'ordenar'; banco: number; orden: OrdenBanco | null }
+  /** Lo que se ofrece a los bancos de otros países (0 a 2). */
+  | { tipo: 'centro'; nivel: number }
   /** Vender en la bolsa un banco nacionalizado. */
   | { tipo: 'venderBanco'; banco: number }
   /** Comprar (positivo) o vender (negativo) acciones de un país, en dólares. */
@@ -103,6 +119,16 @@ export function decidirBanca(partida: Partida, pais: string, accion: AccionBanca
       return prestar(partida, pais, accion.pais, accion.dinero);
     case 'publica':
       return decidirPublica(partida, pais, accion.parte);
+    case 'acordar':
+      return acordar(partida, pais, accion);
+    case 'terminarAcuerdo':
+      return terminarAcuerdo(partida, pais, accion.sector);
+    case 'participar':
+      return participar(partida, pais, accion.banco, accion.parte);
+    case 'ordenar':
+      return ordenar(partida, pais, accion.banco, accion.orden);
+    case 'centro':
+      return ofrecer(partida, pais, accion.nivel);
     case 'venderBanco':
       return venderBanco(partida, pais, accion.banco);
     case 'invertir':

@@ -16,7 +16,7 @@ import type { Azar } from './azar';
 import type { ResultadoLey, TipoDecision } from './decisiones-ia';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
-import { cambiarConfianza, golpear, pibNominal, type EconomiaPais } from './economia';
+import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector } from './economia';
 import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
@@ -27,6 +27,7 @@ import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
 import { horaAbsoluta, momentoDe } from './reloj';
+import type { OrdenBanco } from './socio-bancos';
 import { atender, cerrarVencidas, type Emergencia } from './respuestas';
 import { calidadObjetivo } from './servicios';
 import { programar } from './sucesos';
@@ -114,6 +115,14 @@ export interface Acontecimiento {
   contagia?: { pais: string; dinero: number }[];
   /** El dinero que ha creado, sacado, prestado o perdido (dólares). */
   dinero?: number;
+  /** Lo que el Estado pide a un banco en el que manda. */
+  orden?: OrdenBanco | 'libre';
+  /** Lo que se ofrece a los bancos de fuera (0 a 2), o los que se han ido (%). */
+  nivel?: number;
+  parte?: number;
+  /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
+  sector?: Sector;
+  empleos?: number;
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };
 }

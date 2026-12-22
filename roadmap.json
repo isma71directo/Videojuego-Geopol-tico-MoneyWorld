@@ -1,16 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.29.0",
-  "actualizado": "2026-12-22T11:30:40Z",
+  "versionActual": "0.29.1",
+  "actualizado": "2026-12-22T12:58:16Z",
   "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Cerrada la Fase 28 (v0.29.0): bancos con nombre y emblema, crédito y vivienda, crisis de cada banco con cinco salidas, contagio animado en el mapa, banca pública, bolsa con desplomes e inversión del Estado.",
-    "siguientePaso": "Cuando el jugador fusione el PR de la v0.29.0, preparar el plan de la Fase 29 (Consejo de Ministros, v0.30.0): proponer opciones de diseño y concretarlas en el GDD antes de empezar.",
-    "pendienteDelJugador": [
-      "Probar y fusionar el PR de la v0.29.0",
-      "Responder a las preguntas de diseño de la Fase 29 (Consejo de Ministros)"
-    ]
+    "resumen": "Cerrada la v0.29.1: acuerdos de crédito, el Estado como socio de los bancos y centro financiero. PR abierto.",
+    "siguientePaso": "Cuando se fusione el PR de la v0.29.1, empezar la Fase 29 (Consejo de Ministros) por f29-t1.",
+    "pendienteDelJugador": ["Probar la v0.29.1 en el PC y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1620,6 +1617,35 @@
           "fecha": "2026-12-22",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/505dc6a4b56306ee3b0a1bf935da27abaf77b5ed"
         }
+      ],
+      "ajustes": [
+        {
+          "id": "f28-a1",
+          "titulo": "Acuerdos de crédito: préstamos baratos de los bancos para un sector, con intereses y avales que paga el Estado",
+          "version": "0.29.1",
+          "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/57f2c00"
+        },
+        {
+          "id": "f28-a2",
+          "titulo": "Socio de los bancos: comprar una parte de un banco sano, cobrar sus beneficios y decidir si presta más o guarda más capital",
+          "version": "0.29.1",
+          "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/242834e"
+        },
+        {
+          "id": "f28-a3",
+          "titulo": "Centro financiero: atraer a la banca extranjera, con más empleo y recaudación, y más riesgo si hay una crisis fuera",
+          "version": "0.29.1",
+          "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/22d5770"
+        }
       ]
     },
     {
@@ -1630,26 +1656,33 @@
       "objetivo": "Gobernar desde los ministerios",
       "dependeDe": ["fase-28"],
       "hechoCuando": "Todo lo construido hasta ahora se maneja desde los ministerios",
-      "pruebaJugador": "Abrir el Consejo de Ministros y cesar a un ministro",
+      "pruebaJugador": "Abrir el Consejo de Ministros, cesar a un ministro, elegir a otro y aceptar o rechazar una propuesta; comparar lo que se puede hacer con España y con Estados Unidos",
       "estado": "pendiente",
       "tareas": [
         {
           "id": "f29-t1",
-          "titulo": "Ministerios de la sección 6.4 con presupuesto, indicadores y alertas (las acciones se irán añadiendo en cada fase)",
+          "titulo": "Motor de los ministros: competencia, lealtad, ideología y perfil; ocho candidatos por ministerio según el sistema del país; nombrar y cesar con sus consecuencias, también la IA",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f29-t2",
-          "titulo": "Ministros: competencia, ideología y lealtad; nombrar y cesar",
+          "titulo": "Lo que puede hacer el Consejo según el sistema y las leyes de cada país: decretos leyes u órdenes, remodelar el Gobierno, fusionar o suprimir ministerios, campañas y prioridades",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f29-t3",
-          "titulo": "Audiovisual: retratos genéricos de los ministros (los iconos de los ministerios llegaron en la v0.8.2)",
+          "titulo": "Pantalla del Consejo de Ministros: los ministerios con su presupuesto, sus indicadores y sus alertas, y las propuestas de los ministros, que se aceptan o se rechazan",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f29-t4",
+          "titulo": "Audiovisual: retratos genéricos de los ministros y sonidos (los iconos de los ministerios llegaron en la v0.8.2)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -5186,6 +5219,16 @@
         "El contagio a otros países se ve en el mapa, con lo que pierde cada uno",
         "Economía › Bolsa: el índice de cada país, cuatro medidas en un desplome, inversión de dinero público en cualquier país y venta de los bancos nacionalizados",
         "Emblemas de los bancos, gráficos de la bolsa y de la vivienda y cuatro sonidos nuevos"
+      ]
+    },
+    {
+      "version": "0.29.1",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Los bancos también sirven para ganar: tres decisiones nuevas en Economía › Bancos, con lo que cambiaría antes de aprobarlas",
+        "Acuerdos de crédito: préstamos baratos durante dos años para un sector, con intereses y avales que paga el Estado",
+        "Socio de los bancos: comprar hasta el 49 % de un banco, cobrar sus beneficios y, con un 30 %, decidir si presta más o guarda capital",
+        "Centro financiero: ofrecer ventajas a los bancos de otros países, que traen empleo y se van deprisa si se pierde la confianza; los países compiten entre sí"
       ]
     }
   ]

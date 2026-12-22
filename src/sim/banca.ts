@@ -17,6 +17,9 @@
  */
 import { creditoDelPais, mesDeLaPublica, type BancaPublica } from './banca-publica';
 import config from './config/banca.json';
+import ordenes from './config/socio-bancos.json';
+import { mesDelCentro, type CentroFinanciero } from './centro-financiero';
+import { mesDeLosAcuerdos, type AcuerdoCredito } from './credito-dirigido';
 import {
   crecimientoInteranual,
   crecimientoPotencial,
@@ -26,6 +29,7 @@ import {
   type NivelRenta,
 } from './economia';
 import type { Partida } from './partida';
+import type { OrdenBanco, Participacion } from './socio-bancos';
 import { bancoDelPais } from './uniones';
 
 /** Un banco. Los importes, en dólares de 2010. */
@@ -50,6 +54,11 @@ export interface Banco {
   crisis?: string;
   /** Es del Estado: lo que ha puesto en él (dólares de 2010). */
   publico?: number;
+  /** Lo que tiene el Estado de él sin que sea suyo, y lo que le pide si manda en él (ajuste f28-a2). */
+  socio?: Participacion;
+  orden?: OrdenBanco;
+  /** Desde cuándo se le puede pedir otra cosa. */
+  desdeOrden?: string;
 }
 
 /** Lo que el Gobierno exige a los bancos (%). */
@@ -88,6 +97,10 @@ export interface Banca {
   desde: { capital?: string; hipotecas?: string; publica?: string };
   /** El banco del Estado que presta cuando los demás no lo hacen (tarea f28-t3). */
   publica?: BancaPublica;
+  /** Los préstamos acordados con los bancos para un sector (ajuste f28-a1). */
+  acuerdos?: AcuerdoCredito[];
+  /** Los bancos de fuera que se han instalado aquí (ajuste f28-a3); null si no hay. */
+  centro?: CentroFinanciero | null;
   /** Desde cuándo garantiza el Estado todos los ahorros (tarea f28-t2). */
   garantia?: string;
   /** Desde cuándo se puede volver a sacar dinero de cada país. */
@@ -106,11 +119,19 @@ export const prestado = (b: Pick<Banco, 'creditos' | 'hipotecas' | 'exterior'>):
 /** Capital por cada 100 prestados. */
 export const solvencia = (b: Banco): number =>
   prestado(b) > 0 ? (100 * b.capital) / prestado(b) : 0;
+/** Lo que le pide el Estado, si manda en él. */
+const ordenDe = (b: Pick<Banco, 'orden'>) => (b.orden ? ordenes.ordenes[b.orden] : null);
 /** El capital que quiere tener un banco (% de lo prestado): el exigido y su colchón. */
 export const objetivoDe = (
-  b: Pick<Banco, 'colchon'>,
+  b: Pick<Banco, 'colchon' | 'orden'>,
   { exigido }: Pick<Banca, 'exigido'>,
-): number => exigido + b.colchon;
+): number => exigido + Math.max(0.1, b.colchon + (ordenDe(b)?.colchon ?? 0));
+
+/** Lo que gana (o pierde) un banco al año; recién empezada la partida, lo de un año normal. */
+export const beneficioDe = (b: Banco, economia: Pick<EconomiaPais, 'nivelRenta'>): number =>
+  b.beneficio ||
+  config.negocio.ganancia[economia.nivelRenta] * prestadoEnCasa(b) +
+    config.negocio.gananciaExterior * b.exterior;
 
 /** Lo que suman todos los bancos de un país. */
 export const sumar = (bancos: readonly Banco[], de: (b: Banco) => number): number =>
@@ -368,7 +389,11 @@ export function ofertaDe(
       : c.porCapitalQueSobra * Math.min(c.maximoSobra, falta);
   const exigida = c.porExigencia * (de2010.capital - exigido);
   const financiada = (c.porFinanciacion * (regulacion.hipotecas - de2010.hipotecas)) / 10;
-  return { creditos: (comun + exigida) / 100, hipotecas: (comun + exigida + financiada) / 100 };
+  const pide = ordenDe(b)?.credito ?? 0;
+  return {
+    creditos: (comun + exigida) / 100 + pide,
+    hipotecas: (comun + exigida + financiada) / 100 + pide,
+  };
 }
 
 /** Un mes de un banco: lo que gana, lo que no le devuelven y lo que presta. */
@@ -385,9 +410,10 @@ function mesDelBanco(
   if (enCasa <= 0) return 0;
   // Lo que deja de pagarse este año, a este ritmo, y lo que se pierde de ello. (Una hipoteca se
   // cobra con la vivienda, que puede valer menos que al comprarla.)
-  const dejaCreditos = de2010.impagos * b.riesgo * impagos.creditos * b.creditos;
+  const riesgo = b.riesgo * (ordenDe(b)?.riesgo ?? 1);
+  const dejaCreditos = de2010.impagos * riesgo * impagos.creditos * b.creditos;
   const dejaHipotecas =
-    de2010.impagos * b.riesgo * n.impagosHipotecas * impagos.hipotecas * b.hipotecas;
+    de2010.impagos * riesgo * n.impagosHipotecas * impagos.hipotecas * b.hipotecas;
   const maximo = Math.max(...vivienda.serie.slice(-60), 100 * vivienda.precio) / 100;
   const caida = 1 - vivienda.precio / maximo;
   const pierde =
@@ -400,6 +426,7 @@ function mesDelBanco(
     (n.perdida * b.creditos + n.perdidaHipotecas * n.impagosHipotecas * b.hipotecas);
   b.beneficio =
     normal + n.ganancia[economia.nivelRenta] * enCasa + n.gananciaExterior * b.exterior - pierde;
+  b.beneficio -= (ordenDe(b)?.margen ?? 0) * enCasa;
   b.capital += b.beneficio / 12;
   b.morosidad = entre(
     b.morosidad + ((dejaCreditos + dejaHipotecas) / enCasa - n.salida * b.morosidad) / 12,
@@ -420,7 +447,10 @@ function mesDelBanco(
   const sobra = b.capital - (objetivoDe(b, banca) / 100) * prestado(b);
   if (sobra > 0) {
     b.capital -= n.reparto * sobra;
-    return b.publico === undefined ? 0 : n.reparto * sobra;
+    // (Lo que le toca al Estado: todo, si el banco es suyo, o su parte.)
+    const suyo = n.reparto * sobra * (b.publico === undefined ? (b.socio?.parte ?? 0) : 1);
+    if (b.socio) b.socio.cobrado += suyo;
+    return suyo;
   }
   // (Las de un banco público no salen a la venta mes a mes: lo vende el Gobierno.)
   if (b.publico === undefined && b.beneficio > 0 && estadoDe(b, banca) !== 'apuros') {
@@ -529,12 +559,15 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
   mesDeLaVivienda(banca, economia, media('creditos'));
   const reparten = sumar(bancos, (b) => mesDelBanco(b, banca, economia, impagos, demanda));
   const publica = mesDeLaPublica(banca, economia, oferta, impagos.creditos);
+  const acuerdos = mesDeLosAcuerdos(banca, economia, total, impagos.creditos);
+  const centro = mesDelCentro(banca, economia);
   banca.serieCredito.push(redondear(creditoDelPais(banca)));
   // Lo que nota la economía, con un poco de retraso.
   const ef = config.efecto;
   const nota = (economia.credito ??= { oferta: 0, vivienda: 0 });
   const [minimo, maximo] = ef.limites as [number, number];
-  nota.oferta += ef.retraso * (entre(oferta + publica.oferta, minimo, maximo) - nota.oferta);
+  nota.oferta +=
+    ef.retraso * (entre(oferta + publica.oferta + acuerdos.oferta, minimo, maximo) - nota.oferta);
   nota.vivienda += ef.retraso * (banca.vivienda.ritmo - justo - nota.vivienda);
-  return reparten + publica.estado;
+  return reparten + publica.estado + acuerdos.estado + centro;
 }

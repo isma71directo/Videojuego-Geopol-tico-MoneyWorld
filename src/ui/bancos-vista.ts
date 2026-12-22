@@ -16,9 +16,11 @@ import {
   sumar,
   viviendaEnUnAnio,
   type Banca,
+  type Banco,
   type Regulacion,
 } from '../sim/banca';
 import { creditoDelPais } from '../sim/banca-publica';
+import type { PaisConDatos } from '../sim/acontecimientos';
 import type { EconomiaPais } from '../sim/economia';
 import { preverVentaDeBanco } from '../sim/inversion';
 import type { AccionBanca } from '../sim/politica-bancaria';
@@ -31,10 +33,13 @@ import {
   preverRegulacion,
   type ClaveRegulacion,
 } from '../sim/regulacion';
+import { borradorAcuerdo, panelAcuerdos } from './bancos-acuerdos';
 import { panelExterior, panelGarantia, type PreparadoFuera } from './bancos-exterior';
 import { graficosBancos } from './bancos-graficos';
 import { comparacion } from './bancos-prevision';
 import { panelPublica, ventaDeBanco } from './bancos-publica';
+import { panelCentro } from './bancos-centro';
+import { lineaSocio, panelSocio, type PreparadoSocio } from './bancos-socio';
 import { crearDeslizador } from './componentes/deslizador';
 import { emblemaBanco } from './componentes/emblema-banco';
 import { sonar } from './componentes/sonidos';
@@ -149,6 +154,12 @@ function tablaBancos(
   economia: EconomiaPais,
   enVenta: number | null,
   alVender: (id: number | null) => void,
+  socio: {
+    preparado: PreparadoSocio | null;
+    preparar: (id: number | null) => void;
+    mover: (moviendo: boolean) => void;
+    pintar: () => void;
+  },
   decidir: (accion: AccionBanca) => void,
   atender?: (hecho: string) => void,
 ): HTMLElement {
@@ -192,12 +203,14 @@ function tablaBancos(
                     .filter(Boolean)
                     .join(' · '),
                 ),
+                lineaSocio(partida.paises[pais] as PaisConDatos, b),
                 b.crisis && atender ? botonDecidir(b.crisis, atender) : null,
                 b.publico !== undefined && !b.crisis
                   ? botonVender(preverVentaDeBanco(partida, pais, b.id) !== null, () =>
                       alVender(b.id),
                     )
                   : null,
+                b.crisis ? null : botonSocio(b, () => socio.preparar(b.id)),
               ),
             ),
           ),
@@ -215,12 +228,36 @@ function tablaBancos(
             economia.meses > 0 ? dineroConSigno(gana) : '—',
           ),
         );
+        const { preparado } = socio;
+        if (preparado?.banco === b.id && !b.crisis) {
+          const panel = panelSocio(
+            partida,
+            b,
+            preparado,
+            socio.mover,
+            socio.pintar,
+            () => socio.preparar(null),
+            decidir,
+          );
+          return [fila, el('tr', { class: 'bancos__preparado' }, el('td', { colspan: 5 }, panel))];
+        }
         if (enVenta !== b.id) return [fila];
         const venta = ventaDeBanco(partida, b.id, () => alVender(null), decidir);
         return [fila, el('tr', { class: 'bancos__preparado' }, el('td', { colspan: 5 }, venta))];
       }),
     ),
   );
+}
+
+/** «Participar» en un banco, o «Dirigir» el que ya es del Estado. */
+function botonSocio(b: Banco, alPulsar: () => void): HTMLElement {
+  const boton = el(
+    'button',
+    { type: 'button', class: 'boton bancos__vender', 'data-socio': String(b.id) },
+    t(`juego.bancos.socio.${b.publico !== undefined ? 'dirigir' : b.socio ? 'cambiar' : 'abrir'}`),
+  );
+  boton.addEventListener('click', alPulsar);
+  return boton;
 }
 
 /** «Vender en bolsa»: solo si hay quien compre el banco. */
@@ -357,7 +394,10 @@ export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTML
   const elemento = el('section', { class: 'banco bancos', 'aria-label': t('juego.bancos.titulo') });
   const borrador: Partial<Regulacion> = {};
   const publica: { parte?: number } = {};
+  const acuerdo = borradorAcuerdo();
+  const centro: { nivel?: number } = {};
   let enVenta: number | null = null;
+  let socio: PreparadoSocio | null = null;
   let preparado: PreparadoFuera | null = null;
   let dibujados: number | null = null;
   let moviendo = false;
@@ -393,14 +433,27 @@ export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTML
           enVenta,
           (id) => {
             enVenta = id;
+            socio = null;
             pintar();
+          },
+          {
+            preparado: socio,
+            preparar: (id) => {
+              socio = id === null ? null : { banco: id };
+              enVenta = null;
+              pintar();
+            },
+            mover,
+            pintar: () => pintar(),
           },
           decidir,
           atender,
         ),
       ),
       panelRegulacion(partida, banca, borrador, mover, decidir),
+      panelAcuerdos(partida, banca, acuerdo, mover, () => pintar(), decidir),
       panelPublica(partida, banca, publica, mover, decidir),
+      panelCentro(partida, banca, centro, () => pintar(), decidir),
       panelExterior(
         partida,
         banca,

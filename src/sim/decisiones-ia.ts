@@ -92,6 +92,16 @@ export const DECISIONES_HACIENDA = {
   accionesCompradas: 'economia',
   accionesVendidas: 'economia',
   bancoVendido: 'economia',
+  // Los acuerdos de crédito (src/sim/credito-dirigido.ts).
+  acuerdoCredito: 'economia',
+  acuerdoTerminado: 'economia',
+  // El Estado, socio de los bancos (src/sim/socio-bancos.ts).
+  parteComprada: 'economia',
+  parteVendida: 'economia',
+  ordenBanco: 'economia',
+  // El centro financiero (src/sim/centro-financiero.ts).
+  centroFinanciero: 'economia',
+  centroHuye: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

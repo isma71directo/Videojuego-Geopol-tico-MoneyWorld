@@ -11,13 +11,16 @@ import type { Azar } from './azar';
 import { bancoDelPais } from './banco-central';
 import { burbujaDe, estadoDe, riesgoDeEstallido, type Regulacion } from './banca';
 import { ponerMeta } from './banca-publica';
+import { centroDe } from './centro-financiero';
 import config from './config/banca.json';
+import { ponerAcuerdo, type PropuestaAcuerdo } from './credito-dirigido';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, durezaDe, paroCiclico } from './economia';
 import { sumarMeses } from './efectos';
 import { cambioPara } from './moneda';
 import type { Partida } from './partida';
 import { simular, type MesPrevisto } from './prevision';
+import type { OrdenBanco } from './socio-bancos';
 
 export type ClaveRegulacion = keyof Regulacion;
 export interface AccionRegular {
@@ -85,6 +88,16 @@ export function regular(partida: Partida, pais: string, accion: AccionRegular): 
   return true;
 }
 
+/** Lo que se puede probar: otras normas, otra parte de banca pública o un acuerdo de crédito. */
+export type PropuestaBancos = Partial<Regulacion> & {
+  publica?: number;
+  acuerdo?: PropuestaAcuerdo;
+  /** Lo que se le pide a un banco en el que manda el Estado (null: que decida solo). */
+  orden?: { banco: number; pide: OrdenBanco | null };
+  /** Lo que se ofrece a los bancos de otros países (0 a 2). */
+  centro?: number;
+};
+
 /** Los meses que se prevén de un cambio de la regulación. */
 export const MESES_REGULACION = 24;
 
@@ -92,7 +105,7 @@ export const MESES_REGULACION = 24;
 export function preverRegulacion(
   partida: Partida,
   pais: string,
-  propuesta: (Partial<Regulacion> & { publica?: number }) | null,
+  propuesta: PropuestaBancos | null,
   meses = MESES_REGULACION,
 ): MesPrevisto[] {
   const estado = partida.paises[pais];
@@ -100,8 +113,16 @@ export function preverRegulacion(
   const { presupuesto, mercado, tesoreria, popularidad } = estado;
   const economia = structuredClone(estado.economia);
   const banca = structuredClone(estado.banca);
-  const { publica, ...normas } = propuesta ?? {};
+  const { publica, acuerdo, orden, centro, ...normas } = propuesta ?? {};
+  banca.centro = centroDe(partida, pais);
+  if (centro !== undefined) banca.centro.nivel = centro;
+  if (orden) {
+    const b = banca.bancos.find(({ id }) => id === orden.banco);
+    if (b && orden.pide) b.orden = orden.pide;
+    else if (b) delete b.orden;
+  }
   if (publica !== undefined) ponerMeta(banca, economia, publica);
+  if (acuerdo) ponerAcuerdo(banca, economia, acuerdo, servicioDe(estado, 'economia'));
   for (const [que, valor] of Object.entries(normas) as [ClaveRegulacion, number][]) {
     const nuevo = ajustar(que, valor);
     cambiarConfianza(economia, costeDeRegular(que, nuevo - banca.regulacion[que]).confianza);

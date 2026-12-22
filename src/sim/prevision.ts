@@ -6,10 +6,17 @@
  */
 import { conDatos, riesgoDeProtestas } from './acontecimientos';
 import { preverMes, type BancoCentral } from './banco-central';
-import { mesDeLaBanca, riesgoDeEstallido, type Banca } from './banca';
+import { mesDeLaBanca, riesgoDeEstallido, solvencia, type Banca } from './banca';
 import { creditoDelPais } from './banca-publica';
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
-import { avanzarMes, durezaDe, pibNominal, type EconomiaPais } from './economia';
+import {
+  avanzarMes,
+  durezaDe,
+  pibNominal,
+  SECTORES,
+  type EconomiaPais,
+  type Sector,
+} from './economia';
 import {
   avanzarEfectos,
   fotoDeLosImpuestos,
@@ -75,6 +82,15 @@ export interface MesPrevisto extends FotoImpuestos {
   bancaPublica: number;
   vivienda: number | null;
   estallido: number | null;
+  /** El capital de cada banco por cada 100 prestados. */
+  capital: Record<number, number>;
+  /** Lo que han costado los acuerdos de crédito en vigor (dólares). */
+  acuerdos: number;
+  /** Lo que producen al año los bancos de fuera instalados aquí, y lo que han costado (dólares). */
+  centro: number;
+  costeCentro: number;
+  /** Lo que produce cada sector (dólares al año, sin la subida de los precios). */
+  sectores: Record<Sector, number>;
   /** De qué impuestos sale lo que se recauda (dinero al año). */
   grupos: Record<string, number>;
   /** La probabilidad de una protesta en un año, con lo que hay ese mes (sin los datos, null). */
@@ -174,6 +190,14 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
         : null,
       credito: banca ? creditoDelPais(banca) : null,
       bancaPublica: (banca?.publica?.coste ?? 0) * economia.nivelPrecios,
+      capital: Object.fromEntries((banca?.bancos ?? []).map((b) => [b.id, solvencia(b)])),
+      acuerdos: (banca?.acuerdos ?? []).reduce((t, a) => t + a.coste, 0) * economia.nivelPrecios,
+      centro: (banca?.centro?.tamano ?? 0) * economia.pib,
+      costeCentro: (banca?.centro?.coste ?? 0) * economia.nivelPrecios,
+      sectores: Object.fromEntries(SECTORES.map((s) => [s, economia.sectores[s].valor])) as Record<
+        Sector,
+        number
+      >,
       vivienda: banca ? 100 * banca.vivienda.precio : null,
       estallido: banca ? riesgoDeEstallido(banca, economia) : null,
       grupos: recaudacionPorGrupo(presupuesto, economia),
