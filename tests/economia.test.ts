@@ -282,7 +282,7 @@ describe('en la partida (tarea f15-t2)', () => {
     const motor = crearMotor({ sistemas: [sistemaEconomia] });
     motor.atender({ tipo: 'empezar', partida: nueva(), pausaAutomatica: false });
     const inicio = motor.partida!.paises.ESP!.economia!.pib;
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     while (motor.partida!.fecha < '2011-01-01') motor.avanzar(250);
     const espana = motor.partida!.paises.ESP!.economia!;
     expect(espana.meses).toBe(12);
@@ -342,7 +342,7 @@ describe('en la partida (tarea f15-t2)', () => {
         paises.paises,
       );
       motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-      motor.atender({ tipo: 'velocidad', velocidad: 64 });
+      motor.atender({ tipo: 'velocidad', velocidad: 3 });
       while (motor.partida!.fecha < '2012-01-01') motor.avanzar(250);
       return motor.partida!.paises.GRC!.economia!.pib;
     };

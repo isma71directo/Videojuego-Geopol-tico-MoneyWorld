@@ -1,11 +1,11 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.26.0",
-  "actualizado": "2026-12-22T06:51:18Z",
+  "actualizado": "2026-12-22T07:02:41Z",
   "faseActiva": "fase-26",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "v0.26.0 publicada. Dos notas del jugador: las votaciones del Parlamento deben llevar un tiempo (apuntado en la Fase 64) y el lenguaje del juego debe ser más correcto y menos coloquial (v0.26.1).",
+    "resumen": "v0.26.1 en marcha: tres velocidades con flechas, hecho; en curso, el lenguaje más correcto y con trato impersonal (decisión del jugador). Los plazos de votación del Parlamento quedan en la Fase 64.",
     "siguientePaso": "Terminar la v0.26.1 (f25-a1 y f25-a2) y abrir su PR; después, la Fase 26.",
     "pendienteDelJugador": []
   },
@@ -1483,6 +1483,15 @@
           "origen": "Mensaje del jugador tras fusionar la v0.26.0: un lenguaje más correcto y menos coloquial, sin llegar a ser técnico",
           "estado": "pendiente",
           "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f25-a3",
+          "titulo": "Tiempo más rápido y tres velocidades con flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64, con las teclas 1 a 3",
+          "version": "0.26.1",
+          "origen": "Mensaje del jugador: quiere acelerar el tiempo y quitar ×8, o tres velocidades con flechas",
+          "estado": "hecha",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]
@@ -4265,7 +4274,7 @@
       "objetivo": "Un mundo estable y creíble a largo plazo",
       "dependeDe": ["fase-104"],
       "hechoCuando": "Ningún país diverge de forma absurda",
-      "pruebaJugador": "Jugar 10 años a ×8 y revisar el mundo",
+      "pruebaJugador": "Jugar 10 años a la velocidad más rápida y revisar el mundo",
       "estado": "pendiente",
       "tareas": [
         {
@@ -4333,7 +4342,7 @@
       "objetivo": "Fluido en un PC de gama media",
       "dependeDe": ["fase-106"],
       "hechoCuando": "Una partida de 10 años va fluida",
-      "pruebaJugador": "Jugar 10 años a ×8 sin tirones",
+      "pruebaJugador": "Jugar 10 años a la velocidad más rápida sin tirones",
       "estado": "pendiente",
       "tareas": [
         {

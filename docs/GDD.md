@@ -169,7 +169,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 **Tiempo**
 - Tiempo real con pausa. El reloj corre **por horas** (decisión del jugador, issue n.º 3, como en Power & Revolution) y marca la **hora local de la capital** del jugador; los días empiezan a su medianoche. La simulación sigue sus ritmos (abajo): lo diario se calcula al cambiar de día. Sin horario de verano ni diferencias horarias entre países: no son parte del juego (decisión del jugador, 17/11/2026).
 - Noche y día en el mapa: en la capital del jugador anochece a las 20:00 y amanece a las 7:00 todo el año (decisión del jugador, 17/11/2026); el resto del mundo se oscurece según su longitud, sin estaciones.
-- Velocidades (ajuste f11-a2, decisión del jugador, 17/11/2026: un año tiene que ser mucho tiempo, porque guerras, manifestaciones o campañas durarán días o semanas): Pausa · ×1 (1 hora = 2 s; 1 día = 48 s; 1 semana ≈ 5,6 min) · ×2 (1 día = 24 s) · ×8 (1 día = 6 s; 1 semana = 42 s; 1 año ≈ 36 min; una legislatura ≈ 2,4 h) · ×16 (1 día = 3 s; 1 año ≈ 18 min) · ×32 (1 día = 1,5 s; 1 año ≈ 9 min) · ×64 (1 día = 0,75 s; 1 año ≈ 4,6 min). Sin ×4 (ajustes f11-a3 y f11-a4, decisiones del jugador, 17/11/2026). Teclas: espacio (pausa) y 1 a 6 (velocidades). La partida empieza en pausa.
+- Velocidades (ajuste f25-a3, petición del jugador del 22/12/2026: más rápido y sin tantos botones): Pausa · ▶ normal (1 día ≈ 5 s; 1 semana ≈ 34 s; 1 año ≈ 29 min; una legislatura ≈ 2 h) · ▶▶ rápida (1 día ≈ 1,4 s; 1 año ≈ 9 min) · ▶▶▶ muy rápida (1 día ≈ 0,5 s; 1 año ≈ 3 min). Teclas: espacio (pausa) y 1 a 3 (velocidades). En pausa se marca la velocidad a la que se reanudará. A la más rápida no se dibuja la sombra de la noche, que cruzaría el mapa dos veces por segundo. La partida empieza en pausa y los sucesos importantes la detienen, así que ninguna decisión se pierde por ir deprisa. Antes había seis velocidades, de ×1 (1 día = 48 s) a ×64 (0,75 s). Cuando lleguen las guerras y las campañas, que durarán días o semanas, se revisará si la normal les deja tiempo suficiente.
 - Ritmos de simulación:
   - **Diario:** movimiento militar, combates, construcción, eventos.
   - **Semanal:** encuestas y opinión pública.
@@ -1035,7 +1035,7 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
 16. **Ajustes:** velocidad, pausa automática, sonido (música y efectos), gráficos (animaciones y 3D), accesibilidad, idioma.
 
 **Experiencia de uso**
-- Ratón y teclado: rueda para el zoom, arrastre, clic derecho para acciones y atajos (espacio para pausar, 1 a 4 para la velocidad, F para el medidor de rendimiento, C para elegir la capa del mapa…). Se adapta desde 1280 × 720 hasta pantallas grandes. El mapa conserva los gestos táctiles para los portátiles con pantalla táctil.
+- Ratón y teclado: rueda para el zoom, arrastre, clic derecho para acciones y atajos (espacio para pausar, 1 a 3 para la velocidad, F para el medidor de rendimiento, C para elegir la capa del mapa…). Se adapta desde 1280 × 720 hasta pantallas grandes. El mapa conserva los gestos táctiles para los portátiles con pantalla táctil.
 - **Asesores:** cada ministro avisa de los problemas y propone medidas ("El paro juvenil supera el 40 %. Propuesta: plan de empleo joven").
 - Tooltips que explican cada indicador y qué lo afecta.
 - Tema oscuro por defecto, con colores accesibles.
@@ -2475,7 +2475,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 3. **Audiovisual:** mezcla y niveles de sonido y ritmo de las animaciones.
 
 **Tests:** ningún país diverge de forma absurda en 20 años.
-**Prueba en el PC:** jugar 10 años a ×8 y revisar el mundo.
+**Prueba en el PC:** jugar 10 años a la velocidad más rápida y revisar el mundo.
 **Hecho cuando:** ningún país diverge de forma absurda.
 
 #### Fase 106 — v0.107.0 · Dificultad y revisión final
@@ -2497,7 +2497,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 3. **Audiovisual:** optimización del peso y de la carga de los recursos audiovisuales y modo sin animaciones.
 
 **Tests:** las pruebas de rendimiento no superan los tiempos fijados.
-**Prueba en el PC:** jugar 10 años a ×8 sin tirones.
+**Prueba en el PC:** jugar 10 años a la velocidad más rápida sin tirones.
 **Hecho cuando:** una partida de 10 años va fluida.
 
 #### Fase 108 — v0.109.0 · App instalable y accesibilidad
@@ -2729,6 +2729,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Impuestos de cada ministerio y Parlamento (v0.25.0): de 17 a 79 impuestos, tasas, recargos y copagos, cada uno con su ministerio. Se cambian desde el ministerio, desde Gobierno › Impuestos o desde Política › Parlamento, y se votan: cuentan la popularidad, cuánto suben y a quién. Sin partidos ni negociación hasta las fases 63 a 65. | Decisión del jugador |
 | 22/12/2026 | Efectos de los impuestos y simulador (v0.26.0): los impuestos mueven los precios, la desigualdad (Gini) y las empresas, que se van si pagan mucho más que al empezar; suceso con decisión «una gran empresa amenaza con irse»; el simulador compara hacerlo con no hacerlo y, después, lo previsto con lo que pasa. La Fase 51 añade los demás motivos para que una empresa se vaya (salarios, energía y riesgo político) | Plan de la Fase 25, con el criterio del jugador de que a un país le vaya mal por sus decisiones | 6.3, 6.9, 9 |
 | 22/12/2026 | Las votaciones del Parlamento llevan su tiempo: tramitación con plazos y fecha de votación para impuestos, leyes y presupuestos, en la Fase 64 | Mensaje del jugador tras fusionar la v0.26.0 | 6.15, 9 |
+| 22/12/2026 | Tres velocidades con una, dos y tres flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64: más rápido y más fácil de elegir | Mensaje del jugador: acelerar el tiempo y quitar ×8, o tres velocidades con flechas | 5, 7, 13 |
 
 ---
 
@@ -2740,7 +2741,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Ramas tecnológicas | ¿Agricultura y Medio Ambiente son una o dos? | Dos, para llegar a 10 |
 | Países con partidos reales | 20 / 40 / todos | 40 en la v1.0 y ampliar después |
 | Eventos históricos | Activados o desactivados por defecto | Activados, con probabilidad |
-| Velocidad ×1 | 1 día = 1 / 2 / 3 s | 2 s |
+| Velocidad del tiempo | Seis velocidades (×1 a ×64) / quitar ×8 / tres con flechas | **Decidido (22/12/2026):** tres con flechas: 1 día en 5, 1,4 y 0,5 s |
 | Derrota al perder elecciones | Fin de partida / seguir como oposición | Fin de partida hasta la v1.2 |
 | Multijugador | No / por turnos / tiempo real | No hasta la v2.0 (requiere servidor y coste) |
 | Dificultad | Fácil / Normal / Realista | Las tres, cambiando la tolerancia de votantes, mercados e IA |
@@ -2749,7 +2750,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Plataforma | Móvil y PC / solo PC | **Decidido por el jugador (12/11/2026):** solo PC, en el navegador, con ratón y teclado; los recursos y la jugabilidad están pensados para PC. Niveles de calidad para PC modestos y potentes |
 | Tipografía | La del sistema / una letra libre incluida en el juego | **Decidido por el jugador (16/11/2026):** Inter (licencia OFL), igual en todos los PC y con cifras legibles en tablas |
 | Ventanas | Fijas a los lados / movibles | **Decidido por el jugador (16/11/2026):** movibles, arrastrando el título; recuerdan su sitio y puede haber varias abiertas |
-| Unidad de tiempo visible | 1 día (sección 5) / reloj por horas del día, como en Power & Revolution | **Decidido por el jugador (16/11/2026, issue n.º 3):** reloj por horas, con la hora local de la capital del jugador; ×1 = una hora cada 2 s (un día en 48 s; ajuste f11-a2, 17/11/2026, antes 0,5 s), ×2, ×8, ×16, ×32 y ×64 (ajustes f11-a3 y f11-a4, sin ×4); la simulación mantiene sus ritmos diario, semanal, mensual y anual. Noche y día en el mapa (ajuste f11-a1, 17/11/2026: la noche va de las 20:00 a las 7:00 en la capital del jugador todo el año; sin horario de verano ni diferencias horarias entre países) |
+| Unidad de tiempo visible | 1 día (sección 5) / reloj por horas del día, como en Power & Revolution | **Decidido por el jugador (16/11/2026, issue n.º 3):** reloj por horas, con la hora local de la capital del jugador; ×1 = una hora cada 2 s (un día en 48 s; ajuste f11-a2, 17/11/2026, antes 0,5 s), ×2, ×8, ×16, ×32 y ×64 (ajustes f11-a3 y f11-a4, sin ×4), y desde el 22/12/2026 tres velocidades más rápidas (ajuste f25-a3); la simulación mantiene sus ritmos diario, semanal, mensual y anual. Noche y día en el mapa (ajuste f11-a1, 17/11/2026: la noche va de las 20:00 a las 7:00 en la capital del jugador todo el año; sin horario de verano ni diferencias horarias entre países) |
 | Azar de la partida | Repetible con la misma semilla / distinto en cada partida | **Decidido por el jugador (17/11/2026):** distinto en cada partida, sin semilla que elegir (se quita de «Nueva partida», ajuste f11-a5); la IA de 200 países no debe repetir decisiones ni las del jugador tener siempre la misma consecuencia. Al cargar una partida guardada en un punto anterior, repetir lo mismo puede dar el mismo resultado o no |
 | Música ambiental | Una pieza / tranquila / tensa / las dos según la situación; generativa / piezas fijas; solo en la partida / también en el menú | **Decidido por el jugador (17/11/2026):** las dos según la situación (la tensa, con crisis, guerras y elecciones); piezas fijas compuestas con código pero abundantes, para que no se repitan en poco tiempo; en el menú y en la partida |
 | Pausa automática | Sucesos importantes / fin de efectos / cada mes / cada año; ventana central / franja bajo la barra | **Decidido por el jugador (17/11/2026):** una opción, «Sucesos importantes» (cualquier suceso importante: elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…), con aviso en una ventana en el centro y sonido. Los efectos en curso se ven en la explicación de cada dato y en la ventana «Efectos en curso» de Informes. La luna de miel de la popularidad no caduca todavía: espera a la opinión pública (Fase 59) |

@@ -141,7 +141,7 @@ describe('el motor aplica y quita los efectos solos (tarea f13-t1)', () => {
     expect(estado.efectos).toHaveLength(1);
     expect(estado.efectos[0]).toMatchObject({ desde: '2010-01-03', hasta: '2010-01-06' });
     const base = motor.partida!.paises.ESP!.popularidad;
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     /** Avanza hasta el día dado y devuelve la popularidad con efectos. */
     const popularidadEl = (dia: string): number => {
       let ultimo: EstadoMotor | null = null;

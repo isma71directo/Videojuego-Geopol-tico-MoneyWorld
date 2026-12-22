@@ -1,7 +1,20 @@
 {
-  "$comentario": "Reloj del juego (Fase 11, decisión del jugador e issue n.º 3): corre por horas y marca la hora local de la capital del jugador. A ×1 pasa una hora cada «msPorHora» milisegundos (ajuste f11-a2, decisión del jugador: una hora cada 2 s, un día en 48 s y, a ×8, un año en unos 36 min; ×16 añadida en el ajuste f11-a3; en el f11-a4 se quita ×4 y se añaden ×32 y ×64); cada velocidad lo multiplica. «maxMsPorFotograma» evita saltos de tiempo si la pantalla se queda parada (otra pestaña, el ordenador dormido). La partida empieza en pausa.",
-  "msPorHora": 2000,
-  "velocidades": [1, 2, 8, 16, 32, 64],
+  "$comentario": "Reloj del juego (Fase 11, decisión del jugador e issue n.º 3): corre por horas y marca la hora local de la capital del jugador. «velocidades»: los milisegundos que dura una hora de juego a cada velocidad (ajuste f25-a3, petición del jugador: más rápido y con tres velocidades en lugar de seis): normal, un día en 4,8 s y un año en unos 29 min; rápida, un día en 1,4 s y un año en unos 9 min; muy rápida, un día en 0,5 s y un año en unos 3 min. «nocheDesdeMsPorHora»: si las horas duran menos, no se dibuja la sombra de la noche, que cruzaría el mapa dos veces por segundo. «maxMsPorFotograma» evita saltos de tiempo si la pantalla se queda parada (otra pestaña, el ordenador dormido). La partida empieza en pausa.",
+  "velocidades": [
+    {
+      "id": "normal",
+      "msPorHora": 200
+    },
+    {
+      "id": "rapida",
+      "msPorHora": 60
+    },
+    {
+      "id": "muyRapida",
+      "msPorHora": 20
+    }
+  ],
+  "nocheDesdeMsPorHora": 40,
   "maxMsPorFotograma": 250,
   "empiezaEnPausa": true
 }

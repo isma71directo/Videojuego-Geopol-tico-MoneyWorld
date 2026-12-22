@@ -221,16 +221,17 @@ describe('si se hace mal, empeora (tarea f20-t1)', () => {
       paises.paises,
     );
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     motor.atender({
       tipo: 'cambiosPresupuesto',
       cambios: [{ tipo: 'tesoro', automatico: false, reparto: null }],
     });
     const avisos = new Set<string>();
     while (motor.partida!.fecha < '2011-06-01' && !avisos.has('sinTesoreria')) {
-      motor.avanzar(500);
-      for (const suceso of motor.partida!.agenda) {
-        if (suceso.alerta) avisos.add(suceso.alerta.tipo);
+      for (const mensaje of motor.avanzar(500)) {
+        if (mensaje.tipo === 'suceso' && mensaje.suceso.alerta) {
+          avisos.add(mensaje.suceso.alerta.tipo);
+        }
       }
     }
     expect(avisos.has('tesoreriaBaja')).toBe(true);

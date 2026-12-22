@@ -249,7 +249,7 @@ describe('el jugador decide (tarea f19-t1)', () => {
       paises.paises,
     );
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: false });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     while (motor.partida!.fecha < '2010-03-15') motor.avanzar(250);
     const espana = () => motor.partida!.paises.ESP!.presupuesto!;
     const educacion = gastoMinisterio(espana(), 'educacion');

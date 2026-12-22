@@ -141,7 +141,7 @@ describe('las alertas del rating (tarea f18-t4)', () => {
     );
     const antes = partida.paises.GRC!.mercado!.rating;
     motor.atender({ tipo: 'empezar', partida, pausaAutomatica: true });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const alertas: Suceso[] = [];
     while (motor.partida!.fecha < '2010-10-01') {
       for (const mensaje of motor.avanzar(250)) {

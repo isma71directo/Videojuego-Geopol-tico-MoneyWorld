@@ -87,7 +87,7 @@ import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
 import { crearControlTiempo } from './tiempo';
-import { horaAbsoluta, msPorHora } from '../sim/reloj';
+import { horaAbsoluta, msPorHora, seVeLaNoche } from '../sim/reloj';
 import { archivoDe } from '../sim/guardado';
 import { descargarArchivo } from './archivos-partida';
 import { crearIndicadorGuardado } from './indicador-guardado';
@@ -492,7 +492,7 @@ export function abrirPantallaMapa(
   const animar = (): void => {
     animacion = null;
     const fraccion = fraccionActual();
-    barraPartida?.ponerFraccion(fraccion, velocidadMotor <= 2);
+    barraPartida?.ponerFraccion(fraccion, velocidadMotor === 0);
     moverNoche(fraccion);
     if (velocidadMotor > 0) animacion = requestAnimationFrame(animar);
   };
@@ -761,7 +761,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       mapa.listaCiudades.find((c) => c.pais === partida.jugador.paisId && c.capital) ??
       null;
     if (!capitalPropia) return;
-    mapa.solDelJuego = solDelJuego(partida.hora + fraccion, capitalPropia);
+    mapa.solDelJuego = seVeLaNoche(velocidadMotor || 1)
+      ? solDelJuego(partida.hora + fraccion, capitalPropia)
+      : null;
   };
   const alTeclearTiempo = (evento: KeyboardEvent): void => {
     tiempo?.alTeclear(evento);

@@ -33,7 +33,7 @@ const motorCon = () => {
     sistemas: [sistemaEconomia, sistemaPresupuesto, sistemaMercado, sistemaAlertas],
   });
   motor.atender({ tipo: 'empezar', partida: nueva(), pausaAutomatica: false });
-  motor.atender({ tipo: 'velocidad', velocidad: 64 });
+  motor.atender({ tipo: 'velocidad', velocidad: 3 });
   return motor;
 };
 

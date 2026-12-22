@@ -39,7 +39,7 @@ const nuevaPartida = (semilla = 12345): Partida =>
     paises.paises,
   );
 
-/** Una partida jugada: unos meses a ×64, con un efecto y un suceso pendiente. */
+/** Una partida jugada: unos meses a la velocidad más rápida, con un efecto y un suceso pendiente. */
 function partidaJugada(): Partida {
   const motor = crearMotor();
   motor.atender({ tipo: 'empezar', partida: nuevaPartida(), pausaAutomatica: false });
@@ -65,7 +65,7 @@ function partidaJugada(): Partida {
       origen: 'politica',
     },
   });
-  motor.atender({ tipo: 'velocidad', velocidad: 64 });
+  motor.atender({ tipo: 'velocidad', velocidad: 3 });
   while (motor.partida!.fecha < '2010-04-15') motor.avanzar(250);
   return structuredClone(motor.partida!);
 }

@@ -27,7 +27,7 @@ const suceso = (cambios: Partial<Suceso> = {}): Omit<Suceso, 'id'> => ({
   ...cambios,
 });
 
-/** Motor con una partida empezada, a ×64, que avanza hasta parar o hasta el día dado. */
+/** Motor con una partida empezada, a la velocidad más rápida, que avanza hasta parar o hasta el día dado. */
 function motorCon(pausaAutomatica: boolean, ...sucesos: Omit<Suceso, 'id'>[]) {
   const motor = crearMotor();
   motor.atender({
@@ -39,10 +39,10 @@ function motorCon(pausaAutomatica: boolean, ...sucesos: Omit<Suceso, 'id'>[]) {
     pausaAutomatica,
   });
   for (const s of sucesos) motor.atender({ tipo: 'programar', suceso: s });
-  motor.atender({ tipo: 'velocidad', velocidad: 64 });
+  motor.atender({ tipo: 'velocidad', velocidad: 3 });
   const recibidos: MensajeMotor[] = [];
   const correrHasta = (fecha: string) => {
-    // Vueltas de 250 ms: a ×64, ocho horas cada una.
+    // Vueltas de 250 ms: a la más rápida, doce horas cada una.
     while (motor.velocidad > 0 && motor.partida!.fecha < fecha)
       recibidos.push(...motor.avanzar(250));
   };
@@ -68,7 +68,7 @@ describe('agenda de sucesos (tarea f13-t3)', () => {
 });
 
 describe('pausa automática en el motor (tarea f13-t3)', () => {
-  it('un suceso importante para la partida justo a su hora, aunque vaya a ×64', () => {
+  it('un suceso importante para la partida justo a su hora, aunque vaya muy rápido', () => {
     const { motor, recibidos, correrHasta } = motorCon(true, suceso());
     correrHasta('2010-02-01');
     expect(motor.velocidad).toBe(0);
@@ -80,15 +80,15 @@ describe('pausa automática en el motor (tarea f13-t3)', () => {
     expect(recibidos[posicion - 1]).toMatchObject({ tipo: 'estado', hora: 8, velocidad: 0 });
     expect(recibidos.at(-1)).toMatchObject({ tipo: 'estado', hora: 8, velocidad: 0 });
     // Al seguir, la partida continúa.
-    motor.atender({ tipo: 'velocidad', velocidad: 8 });
-    motor.avanzar(250);
+    motor.atender({ tipo: 'velocidad', velocidad: 2 });
+    motor.avanzar(60);
     expect(motor.partida!.hora).toBe(9);
   });
 
   it('con la pausa automática desactivada, avisa pero no para', () => {
     const { motor, recibidos, correrHasta } = motorCon(false, suceso());
     correrHasta('2010-01-05');
-    expect(motor.velocidad).toBe(64);
+    expect(motor.velocidad).toBe(3);
     expect(motor.partida!.fecha >= '2010-01-05').toBe(true);
     expect(recibidos.find((m) => m.tipo === 'suceso')).toMatchObject({ pausado: false });
   });
@@ -96,12 +96,12 @@ describe('pausa automática en el motor (tarea f13-t3)', () => {
   it('los sucesos que no son importantes no paran; se puede cambiar la opción a mitad de partida', () => {
     const { motor, correrHasta } = motorCon(true, suceso({ importante: false }));
     correrHasta('2010-01-05');
-    expect(motor.velocidad).toBe(64);
+    expect(motor.velocidad).toBe(3);
     // Ahora se desactiva y llega uno importante: tampoco para.
     motor.atender({ tipo: 'ajustes', pausaAutomatica: false });
     motor.atender({ tipo: 'programar', suceso: suceso({ fecha: '2010-01-08' }) });
     correrHasta('2010-01-10');
-    expect(motor.velocidad).toBe(64);
+    expect(motor.velocidad).toBe(3);
   });
 
   it('un suceso que ya ha pasado no se programa', () => {

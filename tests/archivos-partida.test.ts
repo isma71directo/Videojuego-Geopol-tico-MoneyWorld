@@ -45,7 +45,7 @@ function partidaJugada(): Partida {
       duracionDias: 300,
     },
   });
-  motor.atender({ tipo: 'velocidad', velocidad: 64 });
+  motor.atender({ tipo: 'velocidad', velocidad: 3 });
   while (motor.partida!.fecha < '2010-05-03') motor.avanzar(250);
   return structuredClone(motor.partida!);
 }

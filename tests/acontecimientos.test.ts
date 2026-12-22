@@ -197,7 +197,7 @@ describe('en la partida (tarea f23-t1)', () => {
         sistemas: [sistemaAcontecimientos, sistemaEconomia, sistemaPresupuesto],
       });
       motor.atender({ tipo: 'empezar', partida: nueva(), pausaAutomatica: false });
-      motor.atender({ tipo: 'velocidad', velocidad: 64 });
+      motor.atender({ tipo: 'velocidad', velocidad: 3 });
       const noticias: Acontecimiento[] = [];
       const sucesos: Suceso[] = [];
       while (motor.partida!.fecha < '2012-01-05') {

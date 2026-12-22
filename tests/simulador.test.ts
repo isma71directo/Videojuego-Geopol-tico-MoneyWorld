@@ -114,7 +114,7 @@ describe('lo que prevé el simulador (tarea f25-t2)', () => {
       ),
       pausaAutomatica: false,
     });
-    motor.atender({ tipo: 'velocidad', velocidad: 64 });
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const partida = motor.partida!;
     partida.cambiosPresupuesto = puntosDeIva === 0 ? [] : [subirIva(partida, puntosDeIva)];
     recordarPrevision(partida);

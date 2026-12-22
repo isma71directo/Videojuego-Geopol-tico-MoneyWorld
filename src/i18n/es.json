@@ -1017,7 +1017,7 @@
       "menuAyuda": "Menú de la partida: guardar, cargar, ajustes y salir",
       "pais": "Tu país: {pais}. Pulsa para ir a él en el mapa.",
       "fecha": "Fecha",
-      "fechaAyuda": "Fecha y hora de la partida, en la hora local de {capital} ({huso}). El reloj corre por horas: una hora cada 2 s a ×1.",
+      "fechaAyuda": "Fecha y hora de la partida, en la hora local de {capital} ({huso}). Un día dura unos 5 segundos a velocidad normal, 1,5 a velocidad rápida y medio segundo a velocidad muy rápida.",
       "tesoreria": "Tesorería",
       "tesoreriaAyuda": "Dinero en caja del Estado. Cada mes entra lo que se recauda y sale lo que se gasta; si baja de un mes de gastos, el Estado emite deuda (Fase 17). Empezó con los ingresos de un mes.",
       "popularidad": "Popularidad",
@@ -1037,10 +1037,15 @@
       "tiempo": {
         "etiqueta": "Velocidad del tiempo",
         "pausar": "Pausar (espacio)",
-        "seguir": "Seguir (espacio)",
-        "velocidad": "Velocidad ×{n} (tecla {tecla})",
+        "seguir": "Reanudar (espacio)",
+        "velocidad": "Velocidad {nombre} (tecla {tecla})",
         "enPausa": "En pausa",
-        "aVelocidad": "Velocidad ×{n}"
+        "aVelocidad": "Velocidad {nombre}",
+        "nombres": {
+          "normal": "normal",
+          "rapida": "rápida",
+          "muyRapida": "muy rápida"
+        }
       }
     },
     "efectos": {
@@ -2718,7 +2723,10 @@
       "coche-humo": "Coche que contamina",
       "venta-casa": "Casa que se vende",
       "traslado": "Traslado de una empresa",
-      "simulador": "Simulador"
+      "simulador": "Simulador",
+      "velocidadNormal": "Velocidad normal",
+      "velocidadRapida": "Velocidad rápida",
+      "velocidadMuyRapida": "Velocidad muy rápida"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
