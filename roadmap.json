@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.29.0",
-  "actualizado": "2026-12-22T12:55:57Z",
+  "versionActual": "0.29.1",
+  "actualizado": "2026-12-22T12:58:16Z",
   "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Hechos los tres ajustes de la v0.29.1: acuerdos de crédito, el Estado como socio de los bancos y el centro financiero.",
-    "siguientePaso": "Cerrar la v0.29.1 con su PR; cuando se fusione, empezar la Fase 29 (Consejo de Ministros).",
-    "pendienteDelJugador": ["Nada por ahora"]
+    "resumen": "Cerrada la v0.29.1: acuerdos de crédito, el Estado como socio de los bancos y centro financiero. PR abierto.",
+    "siguientePaso": "Cuando se fusione el PR de la v0.29.1, empezar la Fase 29 (Consejo de Ministros) por f29-t1.",
+    "pendienteDelJugador": ["Probar la v0.29.1 en el PC y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1644,7 +1644,7 @@
           "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/22d5770"
         }
       ]
     },
@@ -5219,6 +5219,16 @@
         "El contagio a otros países se ve en el mapa, con lo que pierde cada uno",
         "Economía › Bolsa: el índice de cada país, cuatro medidas en un desplome, inversión de dinero público en cualquier país y venta de los bancos nacionalizados",
         "Emblemas de los bancos, gráficos de la bolsa y de la vivienda y cuatro sonidos nuevos"
+      ]
+    },
+    {
+      "version": "0.29.1",
+      "fecha": "2026-12-22",
+      "cambios": [
+        "Los bancos también sirven para ganar: tres decisiones nuevas en Economía › Bancos, con lo que cambiaría antes de aprobarlas",
+        "Acuerdos de crédito: préstamos baratos durante dos años para un sector, con intereses y avales que paga el Estado",
+        "Socio de los bancos: comprar hasta el 49 % de un banco, cobrar sus beneficios y, con un 30 %, decidir si presta más o guarda capital",
+        "Centro financiero: ofrecer ventajas a los bancos de otros países, que traen empleo y se van deprisa si se pierde la confianza; los países compiten entre sí"
       ]
     }
   ]

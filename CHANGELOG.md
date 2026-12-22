@@ -7,6 +7,23 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.29.1 - 2026-12-22
+
+Ajustes de la Fase 28: los bancos también sirven para ganar.
+
+### Añadido
+
+- **Acuerdos de crédito** (Economía › Bancos): los bancos prestan barato a un sector durante dos años. El
+  sector produce y contrata más; el Estado paga parte de los intereses y lo avalado que no se devuelva.
+  Con poco paro, los demás sectores pierden trabajadores.
+- **Socio de los bancos:** el Estado puede comprar hasta el 49 % de un banco sólido, cobrar su parte de los
+  beneficios y vender después. Con un 30 % o más, o si el banco es del Estado, decide si presta más o
+  guarda capital. Si el banco se hunde, pierde lo que puso.
+- **Centro financiero:** ofrecer ventajas a los bancos de otros países. Tardan años en llegar y traen
+  empleo, pero cuestan impuestos y popularidad, encarecen la vivienda y se van en meses si se pierde la
+  confianza. Los países compiten por atraerlos.
+- La IA usa las tres con las mismas reglas.
+
 ## 0.29.0 - 2026-12-22
 
 Fase 28: bancos, bolsa y crisis.
