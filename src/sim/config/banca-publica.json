@@ -1,0 +1,27 @@
+{
+  "$comentario": "La banca pública (tarea f28-t3; decisión del jugador, 22/12/2026, GDD 6.1): un banco del Estado que presta a quien los demás no prestan. El Gobierno decide cuánto. Pone un capital por lo que presta y cubre sus pérdidas, porque arriesga más que un banco privado.",
+  "maximo": 0.2,
+  "paso": 0.01,
+  "meses": 3,
+  "$comentarioRitmo": "Lo que puede crecer al año (tanto por uno de todo el crédito del país) y la parte de sus préstamos que se devuelven al año si se reduce, con un mínimo («bajaMinima», de todo el crédito) para que cerrarla no dure décadas.",
+  "sube": 0.06,
+  "baja": 0.35,
+  "bajaMinima": 0.01,
+  "capital": 0.1,
+  "$comentarioNegocio": "«riesgo»: cuántas veces los impagos de un banco normal; «ganancia»: su margen (tanto por uno de lo prestado).",
+  "riesgo": 1.9,
+  "perdida": 0.6,
+  "ganancia": 0.002,
+  "$comentarioAprovecha": "Cuánto de lo que presta es crédito de más: todo si los bancos privados prestan menos de lo normal («faltaTotal»); si prestan con normalidad, casi todo se lo quita a ellos.",
+  "aprovecha": [0.25, 1],
+  "faltaTotal": 0.03,
+  "ia": {
+    "$comentario": "La IA la abre cuando falta crédito y la reduce cuando sobra; los gobiernos que gestionan mal tardan más en cerrarla.",
+    "falta": 0.025,
+    "abrir": 0.06,
+    "parte": [0.03, 0.1],
+    "sobra": -0.004,
+    "cerrar": 0.08,
+    "costeMaximo": 0.04
+  }
+}

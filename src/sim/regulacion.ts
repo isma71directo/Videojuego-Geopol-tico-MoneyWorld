@@ -10,6 +10,7 @@ import { conDatos, servicioDe } from './acontecimientos';
 import type { Azar } from './azar';
 import { bancoDelPais } from './banco-central';
 import { burbujaDe, estadoDe, riesgoDeEstallido, type Regulacion } from './banca';
+import { ponerMeta } from './banca-publica';
 import config from './config/banca.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, durezaDe, paroCiclico } from './economia';
@@ -91,7 +92,7 @@ export const MESES_REGULACION = 24;
 export function preverRegulacion(
   partida: Partida,
   pais: string,
-  propuesta: Partial<Regulacion> | null,
+  propuesta: (Partial<Regulacion> & { publica?: number }) | null,
   meses = MESES_REGULACION,
 ): MesPrevisto[] {
   const estado = partida.paises[pais];
@@ -99,7 +100,9 @@ export function preverRegulacion(
   const { presupuesto, mercado, tesoreria, popularidad } = estado;
   const economia = structuredClone(estado.economia);
   const banca = structuredClone(estado.banca);
-  for (const [que, valor] of Object.entries(propuesta ?? {}) as [ClaveRegulacion, number][]) {
+  const { publica, ...normas } = propuesta ?? {};
+  if (publica !== undefined) ponerMeta(banca, economia, publica);
+  for (const [que, valor] of Object.entries(normas) as [ClaveRegulacion, number][]) {
     const nuevo = ajustar(que, valor);
     cambiarConfianza(economia, costeDeRegular(que, nuevo - banca.regulacion[que]).confianza);
     banca.regulacion[que] = nuevo;

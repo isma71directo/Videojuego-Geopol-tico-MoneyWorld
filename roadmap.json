@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.28.0",
-  "actualizado": "2026-12-22T11:01:22Z",
+  "actualizado": "2026-12-22T11:17:52Z",
   "faseActiva": "fase-28",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 28 en marcha. Hechas f28-t1 (bancos de cada país, crédito, vivienda y normas) y f28-t2 (crisis de cada banco con plazo y cinco salidas, contagio a otros países, retirar dinero, garantizar los ahorros y prestar a un país en crisis).",
-    "siguientePaso": "f28-t3: banca pública y bolsa (índice de cada país, medidas en una caída, dinero del Estado en bolsa y venta de los bancos nacionalizados)",
+    "resumen": "Fase 28 en marcha. Hechas f28-t1 (bancos de cada país, crédito, vivienda y normas), f28-t2 (crisis de cada banco con plazo y cinco salidas, contagio a otros países, retirar dinero, garantizar los ahorros y prestar a un país en crisis) y f28-t3 (pestaña Economía › Bolsa, desplomes con cuatro medidas, dinero del Estado en bolsas de cualquier país, venta de bancos nacionalizados y banca pública).",
+    "siguientePaso": "Hacer la f28-t4 (audiovisual de la Fase 28: el contagio de una crisis animado en el mapa, emblemas de los bancos y sonidos) y cerrar la versión 0.29.0 con su PR.",
     "pendienteDelJugador": ["Probar la v0.28.0"]
   },
   "etapas": [
@@ -1601,20 +1601,20 @@
           "titulo": "Crisis banco a banco, un suceso con plazo (inyectar dinero público, nacionalizar, vender a otro banco, que paguen accionistas y grandes depositantes o dejarlo caer); contagio según la exposición, y protegerse o ayudar al país en crisis",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/f3c87d0f210d3a2fcb22b43a28de025320cf4dd0"
         },
         {
           "id": "f28-t3",
           "titulo": "Banca pública y bolsa: el índice de cada país, las medidas en una caída, el dinero del Estado en bolsa y la venta de los bancos nacionalizados",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f28-t4",
           "titulo": "Audiovisual: contagio animado en el mapa, emblemas de los bancos, gráficos de la bolsa y de la vivienda y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         }
       ]

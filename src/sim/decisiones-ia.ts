@@ -86,6 +86,12 @@ export const DECISIONES_HACIENDA = {
   garantiaRetirada: 'economia',
   prestamoBancos: 'economia',
   prestamoPerdido: 'economia',
+  // La banca pública y la bolsa (src/sim/banca-publica.ts e inversion.ts).
+  bancaPublica: 'economia',
+  bancaPublicaMenos: 'economia',
+  accionesCompradas: 'economia',
+  accionesVendidas: 'economia',
+  bancoVendido: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

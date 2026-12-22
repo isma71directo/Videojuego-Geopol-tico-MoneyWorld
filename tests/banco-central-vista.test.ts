@@ -65,6 +65,7 @@ describe('Economía › Banco central (tarea f26-t2)', () => {
       'banco',
       'moneda',
       'bancos',
+      'bolsa',
     ]);
   });
 

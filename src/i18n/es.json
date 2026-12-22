@@ -614,6 +614,10 @@
           "bancos": {
             "titulo": "Bancos",
             "texto": "Los bancos del país, el crédito, el precio de la vivienda y lo que el Gobierno exige a los bancos."
+          },
+          "bolsa": {
+            "titulo": "Bolsa",
+            "texto": "El índice del país, las bolsas del mundo y el dinero que el Estado invierte en ellas."
           }
         }
       },
@@ -2479,6 +2483,36 @@
           "nombre": "Préstamo que no se devuelve",
           "titular": "{destino} no devuelve lo que le prestó {pais}",
           "texto": "{destino} ha dejado de pagar sus deudas y solo se recupera una parte del préstamo."
+        },
+        "desplomeBolsa": {
+          "nombre": "Desplome de la bolsa",
+          "titular": "Se desploma la bolsa de {pais}",
+          "texto": "Las acciones han perdido un {cae} de su valor en tres meses."
+        },
+        "bancaPublica": {
+          "nombre": "Más banca pública",
+          "titular": "{pais} amplía su banca pública",
+          "texto": "El Estado prestará a empresas y familias que los bancos privados rechazan."
+        },
+        "bancaPublicaMenos": {
+          "nombre": "Menos banca pública",
+          "titular": "{pais} reduce su banca pública",
+          "texto": "El Estado prestará menos y recuperará parte del capital que puso."
+        },
+        "accionesCompradas": {
+          "nombre": "Compra de acciones",
+          "titular": "{pais} compra acciones en la bolsa de {destino}",
+          "texto": "El Estado cobrará dividendos y ganará o perderá dinero según cambie su precio."
+        },
+        "accionesVendidas": {
+          "nombre": "Venta de acciones",
+          "titular": "{pais} vende acciones de la bolsa de {destino}",
+          "texto": "El Estado recupera el dinero que valen ahora."
+        },
+        "bancoVendido": {
+          "nombre": "Venta de un banco público",
+          "titular": "{pais} vende {entidad}",
+          "texto": "El banco vuelve a manos privadas."
         }
       },
       "clases": {
@@ -2510,7 +2544,11 @@
         "dineroCreado": "Dinero creado",
         "dineroPerdido": "Dinero perdido",
         "dineroSacado": "Dinero retirado",
-        "dineroPrestado": "Dinero prestado"
+        "dineroPrestado": "Dinero prestado",
+        "perdida": "Pérdida",
+        "dineroPublico": "Crédito público previsto",
+        "dineroInvertido": "Dinero invertido",
+        "dineroCobrado": "Dinero cobrado"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -2606,7 +2644,11 @@
         "nacionalizar": "Nacionalizarlo",
         "vender": "Venderlo a otro banco",
         "accionistas": "Que paguen sus accionistas y grandes depositantes",
-        "caer": "Dejar que caiga"
+        "caer": "Dejar que caiga",
+        "prohibirCortos": "Prohibir las apuestas a la baja",
+        "suspender": "Suspender la sesión durante un mes",
+        "comprarAcciones": "Comprar acciones con dinero público",
+        "esperar": "No intervenir"
       },
       "cerrada": {
         "titulo": "Balance final",
@@ -2666,6 +2708,31 @@
         },
         "salvado": "Lo ha salvado un préstamo de {pais}.",
         "ajena": "El Gobierno de {pais} tiene hasta el {fecha} para decidir. Hasta entonces se le puede prestar dinero, o retirar el que tengan allí los bancos propios, en Economía › Bancos."
+      },
+      "bolsa": {
+        "situacion": "Los precios siguen cayendo porque muchos inversores venden por miedo. Se compara lo que puede caer todavía con cada medida.",
+        "sinDecidir": "Sin una decisión antes del plazo, la bolsa sigue su curso.",
+        "cifras": {
+          "coste": "Dinero",
+          "caera": "Caerá aún",
+          "falla": "Puede fallar",
+          "popularidad": "Popularidad",
+          "confianza": "Confianza"
+        },
+        "medidas": {
+          "comprarAcciones": "El Estado compra acciones para sostener los precios. Serán suyas, y ganará o perderá dinero con ellas.",
+          "prohibirCortos": "Durante {meses} meses nadie puede ganar dinero con la caída. Algunos inversores se marchan.",
+          "suspender": "Nadie puede comprar ni vender. Si no se calman los ánimos, la caída será mayor al reabrir.",
+          "esperar": "No cuesta nada, pero la caída sigue y se nota en la economía."
+        },
+        "decidido": {
+          "comprarAcciones": "El Gobierno ha comprado acciones con dinero público.",
+          "prohibirCortos": "El Gobierno ha prohibido las apuestas a la baja.",
+          "suspender": "El Gobierno ha suspendido la sesión.",
+          "esperar": "El Gobierno no ha intervenido."
+        },
+        "sirve": "La medida ha calmado a parte de los inversores.",
+        "falla": "La medida no ha calmado a los inversores."
       }
     },
     "noticias": {
@@ -3304,7 +3371,8 @@
         "pib": "Economía",
         "paro": "Paro",
         "vivienda": "Precio de la vivienda (2010 = 100)",
-        "estallido": "Riesgo de estallido en un año"
+        "estallido": "Riesgo de estallido en un año",
+        "costePublica": "Coste de la banca pública"
       },
       "evolucion": {
         "titulo": "Evolución",
@@ -3350,7 +3418,78 @@
         "activa": "El Estado garantiza todos los ahorros desde el {fecha}. La prima de riesgo es {prima} puntos más alta y, si cae un banco, el Estado paga {veces} veces lo que pagaría sin ella.",
         "aprobar": "Garantizar todos los ahorros",
         "retirar": "Retirar la garantía"
+      },
+      "publica": {
+        "titulo": "Banca pública",
+        "mando": "Parte del crédito",
+        "ayuda": "Lo que presta el Estado, de todo lo que se presta en el país",
+        "nada": "Sin banca pública",
+        "nota": "Presta a quien los bancos privados rechazan. Ayuda cuando falta crédito; si los demás prestan con normalidad, sobre todo les quita clientes. El Estado pone el capital y cubre sus pérdidas.",
+        "abrir": "Abrir la banca pública",
+        "aplicar": "Aprobar el cambio",
+        "cerrar": "Cerrar la banca pública",
+        "prestado": "Ha prestado",
+        "resultado": "Resultado anual",
+        "coste": "Ha costado",
+        "empieza": "Empezará a prestar el mes que viene."
+      },
+      "venta": {
+        "titulo": "Vender en bolsa",
+        "aprobar": "Vender el banco",
+        "nadie": "Nadie compra un banco con tan poco capital.",
+        "gana": "Por {banco} se pagan {precio}. El Estado puso {puesto}, así que gana {cambio}. Popularidad: {popularidad}.",
+        "pierde": "Por {banco} se pagan {precio}. El Estado puso {puesto}, así que pierde {cambio}. Popularidad: {popularidad}."
       }
+    },
+    "bolsa": {
+      "titulo": "Bolsa",
+      "indice": "Índice",
+      "puntos": "{n} puntos",
+      "enUnMes": "{n} en un mes",
+      "enUnAnio": "En un año",
+      "enUnAnioNota": "lo que ha cambiado el índice",
+      "valor": "Valor de las empresas",
+      "cara": "un {n} % más cara de lo que indica la economía",
+      "barata": "un {n} % más barata de lo que indica la economía",
+      "enSuPrecio": "lo que indica la economía",
+      "riesgo": "Riesgo de desplome",
+      "riesgoNota": "por estar cara, en un año",
+      "cayendo": "En caída",
+      "cayendoNota": "muchos inversores venden por miedo",
+      "invertido": "Dinero del Estado en bolsa",
+      "invertidoNota": "{cambio} desde que se compró",
+      "sinInvertir": "No tiene acciones",
+      "sinBolsa": "En {pais} no hay bolsa. El Estado puede invertir en las de otros países.",
+      "desplome": "La bolsa se ha desplomado y hay que decidir qué hacer.",
+      "medidas": {
+        "prohibirCortos": "Las apuestas a la baja están prohibidas hasta el {fecha}.",
+        "suspender": "La bolsa está suspendida hasta el {fecha}."
+      },
+      "graficos": {
+        "propia": "Bolsa de {pais}",
+        "mundo": "Conjunto de las bolsas",
+        "unidad": "2010 = 1.000 puntos"
+      },
+      "invertir": "Invertir dinero público",
+      "invertirNota": "Las acciones dan un 2,5 % al año, pero su precio puede bajar, y también la moneda del otro país. Comprar sube el precio y vender lo baja.",
+      "tabla": {
+        "pais": "Bolsa",
+        "anio": "En un año",
+        "estado": "Del Estado",
+        "acciones": "Acciones"
+      },
+      "comprar": "Comprar",
+      "vender": "Vender",
+      "tope": "El Estado ya no puede comprar más en esta bolsa, o está suspendida.",
+      "otro": "Buscar otro país…",
+      "cuantoComprar": "Dinero para acciones",
+      "cuantoVender": "Acciones que se venden",
+      "comprarTexto": "El precio de esa bolsa subirá un {mueve}. Las acciones darán unos {dividendo} al año y su valor cambiará con el índice. Popularidad: {popularidad}. Tesorería después de la compra: {tesoreria}.",
+      "venderGana": "El Estado cobrará {recibe} y ganará {cambio}. El precio de esa bolsa bajará un {mueve}. Popularidad: {popularidad}. Tesorería después de la venta: {tesoreria}.",
+      "venderPierde": "El Estado cobrará {recibe} y perderá {cambio}. El precio de esa bolsa bajará un {mueve}. Popularidad: {popularidad}. Tesorería después de la venta: {tesoreria}.",
+      "comprarAprobar": "Comprar acciones",
+      "venderAprobar": "Vender acciones",
+      "efectos": "La bolsa sigue a la economía, a los tipos de interés y a la confianza en el país. Cuando cae mucho, empresas y familias pierden confianza y gastan menos."
     }
   },
   "hojaDeRuta": {
@@ -3582,7 +3721,8 @@
       "tipoBaja": "Bajan los tipos",
       "ampliar": "Ampliar",
       "reducir": "Reducir",
-      "divisas": "Moneda y divisas"
+      "divisas": "Moneda y divisas",
+      "bolsa": "Bolsa"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

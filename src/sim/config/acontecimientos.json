@@ -327,6 +327,19 @@
       "popularidad": -3,
       "meses": 24
     },
+    "desplomeBolsa": {
+      "clase": "crisis",
+      "ministerio": "economia",
+      "frecuencia": 0,
+      "general": 1,
+      "prevencion": 0,
+      "capital": 0,
+      "golpe": 0.0005,
+      "fallecidos": 0,
+      "confianza": -1,
+      "popularidad": -0.4,
+      "meses": 6
+    },
     "crisisExportaciones": {
       "clase": "crisis",
       "ministerio": "exteriores",

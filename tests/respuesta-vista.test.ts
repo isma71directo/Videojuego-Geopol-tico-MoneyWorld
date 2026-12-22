@@ -22,6 +22,7 @@ import { cerrarAlertasEconomicas, mostrarAlertaEconomica } from '../src/ui/alert
 import { mostrarAvisoSuceso } from '../src/ui/aviso-suceso';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
 import { ponerContexto, titularDe } from '../src/ui/hechos-vista';
+import { mesDeLasBolsas } from '../src/sim/bolsa';
 import { empezarCrisisBancarias, SALIDAS_BANCO } from '../src/sim/crisis-bancaria';
 import {
   abrirRespuesta,
@@ -183,6 +184,27 @@ describe('responder en la pantalla (tarea f23-t3)', () => {
     refrescarRespuesta([hecho]);
     expect(cuerpo.textContent).toContain('El Gobierno ha dejado que caiga');
     expect(cuerpo.textContent).toContain('Pérdidas de los bancos de otros países');
+  });
+
+  it('en un desplome de la bolsa se comparan las cuatro medidas', () => {
+    const { bolsa } = partida.paises.ESP!;
+    Object.assign(bolsa!, { indice: 0.7, serie: [1000, 700] });
+    mesDeLasBolsas(partida, '2010-02-01', crearAzar(1));
+    const hecho = partida.paises.ESP!.historial!.find((h) => h.tipo === 'desplomeBolsa')!;
+    expect(titularDe(hecho)).toBe('Se desploma la bolsa de España');
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    expect(cuerpo.querySelectorAll('[data-opcion]')).toHaveLength(4);
+    expect(cuerpo.textContent).toMatch(/han perdido un \d+ % de su valor/);
+    expect(cuerpo.textContent).toMatch(/Caerá aún−\d+ %/);
+    expect(cuerpo.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+    cuerpo.querySelector<HTMLButtonElement>('[data-opcion="suspender"]')!.click();
+    expect(ordenes).toEqual([
+      { tipo: 'responder', hecho: hecho.id, respuesta: { opcion: 'suspender' } },
+    ]);
+    responder(partida, 'ESP', hecho.id, { opcion: 'suspender' }, crearAzar(1));
+    refrescarRespuesta([hecho]);
+    expect(cuerpo.textContent).toContain('El Gobierno ha suspendido la sesión');
+    expect(cuerpo.textContent).toMatch(/La medida (no )?ha calmado/);
   });
 
   it('a otro país se le mandan dinero y efectivos; a sus protestas, no', () => {

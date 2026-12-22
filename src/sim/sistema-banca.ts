@@ -1,16 +1,20 @@
 /**
  * Sistema de los bancos (Fase 28): cada mes, después de las monedas y antes de la economía. La IA revisa
  * su regulación, los bancos prestan y cobran, cambia el precio de la vivienda, estallan las burbujas y
- * se abre la crisis de cada banco que se queda sin capital, que puede contagiarse a otros países.
+ * se abre la crisis de cada banco que se queda sin capital, que puede contagiarse a otros países. Al
+ * final, suben o bajan las bolsas.
  */
 import { avisar, conDatos, ocurrir } from './acontecimientos';
 import type { Azar } from './azar';
+import { publicaComoIa } from './banca-publica';
 import { burbujaDe, mesDeLaBanca, riesgoDeEstallido } from './banca';
+import { mesDeLasBolsas } from './bolsa';
 import config from './config/banca.json';
 import { contagiarSucesos } from './contagio';
 import { abrirBanco, empezarCrisisBancarias } from './crisis-bancaria';
 import { golpearSector } from './economia';
 import { sumarMeses } from './efectos';
+import { cobrarDividendos, invertirComoIa } from './inversion';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
 import { cobrarPrestamos, primaDeLaGarantia, protegerComoIa } from './politica-bancaria';
@@ -50,7 +54,7 @@ export const sistemaBanca: Sistema = (pasos, partida, azar) => {
       const { banca, economia } = estado;
       if (!banca || !economia) continue;
       if (pais !== partida.jugador.paisId) regularComoIa(partida, pais, azar);
-      // (Lo que ganan los bancos públicos es del Estado.)
+      // (Lo que ganan o pierden los bancos públicos es del Estado.)
       estado.tesoreria += mesDeLaBanca(banca, economia) * economia.nivelPrecios;
       cobrarPrestamos(partida, pais, paso.fecha);
       if (banca.garantia && estado.mercado && conDatos(estado)) {
@@ -61,7 +65,12 @@ export const sistemaBanca: Sistema = (pasos, partida, azar) => {
       }
       empezarCrisisBancarias(partida, pais, paso.fecha, azar);
       abrirBanco(banca, azar);
-      if (pais !== partida.jugador.paisId) protegerComoIa(partida, pais, azar);
+      cobrarDividendos(partida, pais);
+      if (pais === partida.jugador.paisId) continue;
+      protegerComoIa(partida, pais, azar);
+      publicaComoIa(partida, pais, azar);
+      invertirComoIa(partida, pais, azar);
     }
+    mesDeLasBolsas(partida, paso.fecha, azar);
   }
 };

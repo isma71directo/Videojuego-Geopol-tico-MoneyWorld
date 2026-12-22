@@ -151,9 +151,12 @@ export interface BancoMotor {
 export interface BancaMotor {
   tipo: 'banca';
   banca: Banca;
-  propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia' | 'prestamos'>;
-  /** El otro país al que afecta (al sacar dinero de él o al prestárselo). */
-  otro?: { pais: string; banca: Banca | undefined };
+  propio: Pick<
+    EstadoPais,
+    'tesoreria' | 'popularidad' | 'economia' | 'prestamos' | 'bolsa' | 'cartera'
+  >;
+  /** El otro país al que afecta (al sacar dinero de él, prestárselo o invertir en su bolsa). */
+  otro?: { pais: string } & Pick<EstadoPais, 'banca' | 'bolsa'>;
 }
 
 /** Lo que el motor cuenta a la pantalla. */
@@ -256,13 +259,14 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   const banca = (otro?: string): BancaMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
     if (!propio?.banca) return [];
-    const { tesoreria, popularidad, economia, prestamos } = propio;
+    const { tesoreria, popularidad, economia, prestamos, bolsa, cartera } = propio;
+    const { banca: suya, bolsa: suBolsa } = partida!.paises[otro ?? ''] ?? {};
     return structuredClone([
       {
         tipo: 'banca' as const,
         banca: propio.banca,
-        propio: { tesoreria, popularidad, economia, prestamos },
-        ...(otro ? { otro: { pais: otro, banca: partida!.paises[otro]?.banca } } : {}),
+        propio: { tesoreria, popularidad, economia, prestamos, bolsa, cartera },
+        ...(otro ? { otro: { pais: otro, banca: suya, bolsa: suBolsa } } : {}),
       },
     ]);
   };
@@ -392,7 +396,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         const tipo = hechoDe(partida, paisId, orden.hecho)?.tipo;
         return [
           ...(tipo === 'crisisMoneda' ? banco() : []),
-          ...(tipo === 'crisisBancaria' ? banca() : []),
+          ...(tipo === 'crisisBancaria' || tipo === 'desplomeBolsa' ? banca() : []),
           ...noticias(),
         ];
       }

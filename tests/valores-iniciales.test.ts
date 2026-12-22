@@ -228,6 +228,7 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       camara: { escanos: 350, mayoria: -0.01, vota: true, cansancio: 0 },
       // Y sus bancos (Fase 28).
       banca: partida.paises.ESP!.banca,
+      bolsa: partida.paises.ESP!.bolsa,
     });
     expect(partida.paises.ESP!.banca!.bancos).toHaveLength(5);
     // Sin los gobiernos (si no se han podido cargar): sin desgaste ni régimen.

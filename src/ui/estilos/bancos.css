@@ -12,7 +12,7 @@
   white-space: nowrap;
 }
 
-.bancos__tabla td {
+.bancos .banco__tabla td {
   white-space: nowrap;
 }
 
@@ -109,6 +109,52 @@
   font-size: 12px;
 }
 
+/* (En estrecho, «del Estado» pasa a otra línea.) */
+.bancos .bancos__tabla .bancos__estado {
+  white-space: normal;
+}
+
+.bancos .bancos__vender {
+  display: block;
+  margin-block-start: 4px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.bancos__publica {
+  margin-block-start: 8px;
+}
+
+/* Economía › Bolsa. */
+.bolsa__valor {
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bolsa__desplome {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--peligro);
+}
+
+.bolsa__otro {
+  margin-block-start: 10px;
+}
+
+.bolsa__otro select {
+  padding: 7px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--panel, #101a2e);
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+}
+
 /* El dinero en otros países y lo que se puede hacer. */
 .bancos__exterior td small {
   display: block;
@@ -121,7 +167,7 @@
   font-size: 12px;
 }
 
-.bancos__exterior .bancos__preparado td {
+.bancos .bancos__preparado td {
   padding: 10px 12px;
   background: rgb(120 170 255 / 6%);
   text-align: left;

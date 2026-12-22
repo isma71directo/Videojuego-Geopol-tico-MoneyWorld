@@ -1,0 +1,34 @@
+{
+  "$comentario": "El dinero del Estado en bolsa y la venta de los bancos nacionalizados (tarea f28-t3, GDD 6.1). Comprar sube el precio y vender lo baja («impacto»: por cada punto de la bolsa que se compra o se vende). Lo invertido da un dividendo al año y puede perder valor, también por la moneda del otro país.",
+  "impacto": 0.6,
+  "comision": 0.005,
+  "dividendo": 0.025,
+  "$comentarioLimites": "Lo más que un Estado puede tener de la bolsa propia y de la de otro país (tanto por uno) y lo que puede comprar de una vez (tanto por uno de su economía).",
+  "propia": 0.3,
+  "ajena": 0.1,
+  "porCompra": 0.03,
+  "minimo": 1000000,
+  "$comentarioPopularidad": "Puntos por cada 1 % de la economía: al invertir fuera (se pide que se gaste en casa) y al vender con ganancias o con pérdidas.",
+  "popularidad": { "fuera": -0.5, "ganancia": 0.6, "perdida": 1.8, "maximo": 4 },
+  "$comentarioBanco": "Lo que se paga por un banco del Estado, en veces su capital: «base», más lo que gana al año por cada punto de rentabilidad («porRentabilidad»), por lo cara que esté la bolsa y menos la comisión de la venta. Sin bolsa en el país, se vende a inversores con descuento.",
+  "banco": {
+    "base": 0.45,
+    "porRentabilidad": 0.05,
+    "limites": [0.25, 1.6],
+    "comision": 0.03,
+    "sinBolsa": 0.75
+  },
+  "ia": {
+    "$comentario": "La IA vende un banco cuando le pagan bien (o si le urge el dinero), e invierte fuera lo que le sobra.",
+    "venderBanco": 0.12,
+    "precio": 0.85,
+    "venderConPrisa": 0.05,
+    "precioConPrisa": 0.4,
+    "deficit": 0.06,
+    "superavit": 0.02,
+    "invertir": 0.05,
+    "parte": 0.004,
+    "mercados": 12,
+    "vender": 0.08
+  }
+}

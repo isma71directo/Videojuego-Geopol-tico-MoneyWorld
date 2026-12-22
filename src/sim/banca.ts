@@ -15,6 +15,7 @@
  * economía); para enseñarlos o pagarlos se multiplican por el nivel de precios. Motor puro, sin
  * interfaz; parámetros en src/sim/config/banca.json.
  */
+import { creditoDelPais, mesDeLaPublica, type BancaPublica } from './banca-publica';
 import config from './config/banca.json';
 import {
   crecimientoInteranual,
@@ -84,7 +85,9 @@ export interface Banca {
   /** Lo prestado en el país cada mes (dólares de 2010). */
   serieCredito: number[];
   /** Desde cuándo se puede volver a cambiar la regulación. */
-  desde: { capital?: string; hipotecas?: string };
+  desde: { capital?: string; hipotecas?: string; publica?: string };
+  /** El banco del Estado que presta cuando los demás no lo hacen (tarea f28-t3). */
+  publica?: BancaPublica;
   /** Desde cuándo garantiza el Estado todos los ahorros (tarea f28-t2). */
   garantia?: string;
   /** Desde cuándo se puede volver a sacar dinero de cada país. */
@@ -147,22 +150,39 @@ const VINCULOS = new Map<string, Map<string, number>>(
   ]),
 );
 
-/** En qué países tienen su dinero los bancos de uno (partes que suman 1). */
-export function exposicionDe2010(
-  pais: string,
+/** Un país en el que pueden tener dinero los bancos de los demás. */
+interface Destino {
+  id: string;
+  /** Lo que atrae por su tamaño. */
+  peso: number;
+  region: string | null | undefined;
+  /** El banco que emite su moneda. */
+  union: string;
+}
+
+/** (Se calculan una vez para todos los países: son miles de combinaciones.) */
+function destinosDe(
   paises: Readonly<Record<string, PaisParaBanca | undefined>>,
   candidatos: readonly string[],
-): Record<string, number> {
-  const suyos = VINCULOS.get(pais);
-  const region = paises[pais]?.region;
-  const union = bancoDelPais(pais, {});
-  const pesos = candidatos.flatMap((id): [string, number][] => {
-    const pib = paises[id]?.datos.pib;
-    if (id === pais || !pib) return [];
-    const misma = region && paises[id]?.region === region ? config.mismaRegion : 1;
-    const moneda = bancoDelPais(id, {}) === union ? config.mismaUnion : 1;
-    return [[id, Math.pow(pib, config.tamanoDestino) * misma * moneda * (suyos?.get(id) ?? 1)]];
-  });
+): Destino[] {
+  return candidatos.map((id) => ({
+    id,
+    peso: Math.pow(paises[id]?.datos.pib ?? 0, config.tamanoDestino),
+    region: paises[id]?.region,
+    union: bancoDelPais(id, {}),
+  }));
+}
+
+/** En qué países tienen su dinero los bancos de uno (partes que suman 1). */
+function exposicionDe2010(pais: Destino, destinos: readonly Destino[]): Record<string, number> {
+  const suyos = VINCULOS.get(pais.id);
+  const pesos: [string, number][] = [];
+  for (const { id, peso, region, union } of destinos) {
+    if (id === pais.id || !peso) continue;
+    const misma = pais.region && region === pais.region ? config.mismaRegion : 1;
+    const moneda = union === pais.union ? config.mismaUnion : 1;
+    pesos.push([id, peso * misma * moneda * (suyos?.get(id) ?? 1)]);
+  }
   const mayores = pesos.sort((a, b) => b[1] - a[1]).slice(0, config.destinos);
   const total = mayores.reduce((t, [, peso]) => t + peso, 0);
   return Object.fromEntries(mayores.map(([id, peso]) => [id, peso / total]));
@@ -266,13 +286,15 @@ export function ponerBanca(
   paises: Readonly<Record<string, PaisParaBanca | undefined>>,
 ): void {
   const candidatos = Object.keys(partida.paises).filter((id) => partida.paises[id]!.economia);
-  for (const id of candidatos) {
+  const destinos = destinosDe(paises, candidatos);
+  for (const destino of destinos) {
+    const { id } = destino;
     const estado = partida.paises[id]!;
     estado.banca = bancaInicial(
       id,
       estado.economia!,
       paises[id]?.datos ?? {},
-      exposicionDe2010(id, paises, candidatos),
+      exposicionDe2010(destino, destinos),
     );
     estado.economia!.credito = { oferta: 0, vivienda: 0 };
   }
@@ -462,7 +484,10 @@ export function cortarCredito(economia: EconomiaPais, parte: number): void {
   if (credito) credito.oferta = Math.max(config.efecto.limites[0]!, credito.oferta - parte);
 }
 
-/** Un mes de los bancos y la vivienda de un país: también en las previsiones, sin sucesos. */
+/**
+ * Un mes de los bancos y la vivienda de un país: también en las previsiones, sin sucesos. Devuelve lo que
+ * recibe (o paga) el Estado por sus bancos, en dólares de 2010.
+ */
 export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
   // (Bajar la exigencia vale desde ya; al subirla, los bancos tienen un tiempo para cumplirla.)
   banca.exigido = Math.min(
@@ -478,7 +503,7 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
   // (Tras perder mucho crédito, vuelve a haber quien lo pida; si ya se debe mucho, se pide menos.)
   const { serieCredito } = banca;
   const de2010 = serieCredito[0]! / economia.serie[0]!;
-  const ahora = sumar(banca.bancos, prestadoEnCasa) / economia.pib;
+  const ahora = creditoDelPais(banca) / economia.pib;
   const vuelta =
     ahora > 0 && de2010 > 0
       ? entre(c.vuelta * Math.log(de2010 / ahora), -c.maximoVuelta, c.maximoVuelta)
@@ -503,12 +528,13 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
       : 0;
   mesDeLaVivienda(banca, economia, media('creditos'));
   const reparten = sumar(bancos, (b) => mesDelBanco(b, banca, economia, impagos, demanda));
-  banca.serieCredito.push(redondear(sumar(bancos, prestadoEnCasa)));
+  const publica = mesDeLaPublica(banca, economia, oferta, impagos.creditos);
+  banca.serieCredito.push(redondear(creditoDelPais(banca)));
   // Lo que nota la economía, con un poco de retraso.
   const ef = config.efecto;
   const nota = (economia.credito ??= { oferta: 0, vivienda: 0 });
   const [minimo, maximo] = ef.limites as [number, number];
-  nota.oferta += ef.retraso * (entre(oferta, minimo, maximo) - nota.oferta);
+  nota.oferta += ef.retraso * (entre(oferta + publica.oferta, minimo, maximo) - nota.oferta);
   nota.vivienda += ef.retraso * (banca.vivienda.ritmo - justo - nota.vivienda);
-  return reparten;
+  return reparten + publica.estado;
 }

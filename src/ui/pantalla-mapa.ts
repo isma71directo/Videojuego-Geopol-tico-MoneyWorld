@@ -69,6 +69,7 @@ import {
   vistaBancoCentral,
 } from './banco-central-vista';
 import { refrescarBancos, vistaBancos } from './bancos-vista';
+import { refrescarBolsa, vistaBolsa } from './bolsa-vista';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
@@ -565,6 +566,7 @@ export function abrirPantallaMapa(
           refrescarBancoCentral();
           refrescarMoneda();
           refrescarBancos();
+          refrescarBolsa();
           refrescarIndicadores();
           if (capa && esCampoVivo(capa.campo)) pintarCapa();
           refrescarResumenes();
@@ -595,11 +597,11 @@ export function abrirPantallaMapa(
         const propio = partida.paises[partida.jugador.paisId]!;
         Object.assign(propio, mensaje.propio, { banca: mensaje.banca });
         const { otro } = mensaje;
-        if (otro?.banca && partida.paises[otro.pais]) {
-          partida.paises[otro.pais]!.banca = otro.banca;
-        }
+        const suyo = otro && partida.paises[otro.pais];
+        if (suyo) Object.assign(suyo, { banca: otro.banca, bolsa: otro.bolsa });
         barraPartida?.actualizar(partida);
         refrescarBancos();
+        refrescarBolsa();
         refrescarLateral();
         return;
       }
@@ -981,6 +983,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Economía › Bancos (tarea f28-t1).
     ponerContenidoPestana('economia', 'bancos', () =>
       vistaBancos({
+        partida,
+        decidir: (accion) => motor?.enviar({ tipo: 'banca', accion }),
+        atender: (hecho) => abrirRespuesta(partida.jugador.paisId, hecho),
+      }),
+    );
+    // Economía › Bolsa (tarea f28-t3).
+    ponerContenidoPestana('economia', 'bolsa', () =>
+      vistaBolsa({
         partida,
         decidir: (accion) => motor?.enviar({ tipo: 'banca', accion }),
         atender: (hecho) => abrirRespuesta(partida.jugador.paisId, hecho),
@@ -1636,6 +1646,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('economia', 'banco', null);
     ponerContenidoPestana('economia', 'moneda', null);
     ponerContenidoPestana('economia', 'bancos', null);
+    ponerContenidoPestana('economia', 'bolsa', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

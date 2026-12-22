@@ -7,6 +7,7 @@
  */
 import { conDatos, servicioDe, type PaisConDatos } from './acontecimientos';
 import type { Azar } from './azar';
+import { decidirPublica } from './banca-publica';
 import { cortarCredito, prestadoEnCasa, sumar } from './banca';
 import config from './config/crisis-bancaria.json';
 import { dineroEn, quitarDe } from './contagio';
@@ -14,6 +15,7 @@ import { agujeroDe, bancaEnApuros, cerrarConPrestamo } from './crisis-bancaria';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
+import { invertir, venderBanco } from './inversion';
 import type { Partida } from './partida';
 import { emitirA, saldo } from './presupuesto';
 import { regular, type AccionRegular } from './regulacion';
@@ -34,7 +36,13 @@ export type AccionBanca =
   /** Garantizar todos los ahorros, o dejar de hacerlo. */
   | { tipo: 'garantia'; activa: boolean }
   /** Prestar dinero (dólares) a un país para que salve a sus bancos. */
-  | { tipo: 'prestar'; pais: string; dinero: number };
+  | { tipo: 'prestar'; pais: string; dinero: number }
+  /** Qué parte del crédito del país da la banca pública (tanto por uno; 0, la cierra). */
+  | { tipo: 'publica'; parte: number }
+  /** Vender en la bolsa un banco nacionalizado. */
+  | { tipo: 'venderBanco'; banco: number }
+  /** Comprar (positivo) o vender (negativo) acciones de un país, en dólares. */
+  | { tipo: 'invertir'; pais: string; dinero: number };
 
 const x = config.exposicion;
 const pr = config.prestamo;
@@ -93,6 +101,12 @@ export function decidirBanca(partida: Partida, pais: string, accion: AccionBanca
       return garantizar(partida, pais, accion.activa === true);
     case 'prestar':
       return prestar(partida, pais, accion.pais, accion.dinero);
+    case 'publica':
+      return decidirPublica(partida, pais, accion.parte);
+    case 'venderBanco':
+      return venderBanco(partida, pais, accion.banco);
+    case 'invertir':
+      return invertir(partida, pais, accion.pais, accion.dinero);
     default:
       return false;
   }

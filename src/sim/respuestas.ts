@@ -32,7 +32,9 @@ import {
   vencerCrisis,
   type SalidaDivisas,
 } from './crisis-divisas';
+import { frenarDesplome, medidaDeLaIa, type MedidaBolsa } from './bolsa';
 import { anotarDecision } from './decisiones-ia';
+import { comprarParaElEstado } from './inversion';
 import { cambiarConfianza, golpear, pibNominal } from './economia';
 import { sumarDias } from './efectos';
 import type { Partida } from './partida';
@@ -57,6 +59,8 @@ export const OPCIONES = {
   crisisMoneda: ['subirTipos', 'devaluar', 'aguantar', 'limitar', 'fmi'],
   // Un banco se queda sin capital (tarea f28-t2, src/sim/crisis-bancaria.ts).
   crisisBancaria: ['inyectar', 'nacionalizar', 'caer', 'vender', 'accionistas'],
+  // La bolsa se desploma (tarea f28-t3, src/sim/bolsa.ts).
+  desplomeBolsa: ['prohibirCortos', 'comprarAcciones', 'esperar', 'suspender'],
 } as const;
 export type Opcion = (typeof OPCIONES)[keyof typeof OPCIONES][number];
 
@@ -80,6 +84,8 @@ export interface Emergencia {
   hundida?: boolean;
   /** En la crisis de un banco: si ha cundido el pánico en los demás. */
   panico?: boolean;
+  /** En un desplome de la bolsa: si la medida no ha servido. */
+  falla?: boolean;
   /** El país que lo ha salvado con un préstamo. */
   prestamo?: string;
 }
@@ -289,6 +295,8 @@ export function responder(
       const salida = respuesta.opcion as SalidaBanco;
       if (!salirDeLaCrisisBancaria(partida, hecho, salida, azar)) return false;
       emergencia.opcion = salida;
+    } else if (hecho.tipo === 'desplomeBolsa') {
+      if (!medirElDesplome(partida, hecho, respuesta.opcion as MedidaBolsa, azar)) return false;
     } else elegirOpcion(partida, estado, hecho, respuesta.opcion, azar);
     contar(partida, hecho);
     return true;
@@ -534,6 +542,12 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
     contar(partida, hecho);
     return;
   }
+  if (hecho.tipo === 'desplomeBolsa') {
+    // Sin una medida, sigue cayendo.
+    if (!medirElDesplome(partida, hecho, 'esperar', azar)) emergencia.cerrada = true;
+    contar(partida, hecho);
+    return;
+  }
   if (seElige(hecho)) {
     // (Quien calla, otorga: la opción de no hacer nada es siempre la tercera.)
     elegirOpcion(partida, estado, hecho, opcionesDe(hecho)[2]!, azar);
@@ -555,6 +569,20 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
   contar(partida, hecho);
 }
 
+/** Toma una medida en un desplome de la bolsa (las acciones que compre son del Estado). */
+function medirElDesplome(
+  partida: Partida,
+  hecho: Acontecimiento,
+  medida: MedidaBolsa,
+  azar: Azar,
+): boolean {
+  const { pais } = hecho;
+  const comprar = (dinero: number): void => comprarParaElEstado(partida, pais, pais, dinero);
+  if (!frenarDesplome(partida, hecho, medida, azar, comprar)) return false;
+  hecho.emergencia!.opcion = medida;
+  return true;
+}
+
 /** La IA decide qué hacer con un banco en crisis. */
 function decidirComoIa(partida: Partida, hecho: Acontecimiento, azar: Azar): void {
   const opcion = salidaDeLaIaAnteUnBanco(partida, hecho, azar);
@@ -568,6 +596,13 @@ export function responderIa(partida: Partida, hecho: Acontecimiento, azar: Azar)
   if (hecho.tipo === 'crisisMoneda') {
     const opcion = salidaDeLaIaAnteLaCrisis(partida, hecho.pais, azar);
     responder(partida, hecho.pais, hecho.id, { opcion }, azar);
+    return;
+  }
+  if (hecho.tipo === 'desplomeBolsa') {
+    const estado = partida.paises[hecho.pais];
+    if (conDatos(estado)) {
+      responder(partida, hecho.pais, hecho.id, { opcion: medidaDeLaIa(estado, azar) }, azar);
+    }
     return;
   }
   if (hecho.tipo === 'crisisBancaria') {

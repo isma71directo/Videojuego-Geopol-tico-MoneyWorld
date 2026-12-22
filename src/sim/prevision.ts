@@ -6,7 +6,8 @@
  */
 import { conDatos, riesgoDeProtestas } from './acontecimientos';
 import { preverMes, type BancoCentral } from './banco-central';
-import { mesDeLaBanca, riesgoDeEstallido, sumar, prestadoEnCasa, type Banca } from './banca';
+import { mesDeLaBanca, riesgoDeEstallido, type Banca } from './banca';
+import { creditoDelPais } from './banca-publica';
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
 import { avanzarMes, durezaDe, pibNominal, type EconomiaPais } from './economia';
 import {
@@ -70,6 +71,8 @@ export interface MesPrevisto extends FotoImpuestos {
   /** El crédito de sus bancos (dólares de 2010), el precio de la vivienda (2010 = 100) y el riesgo de
    * que estalle una burbuja en un año (tanto por uno); sin bancos, null. */
   credito: number | null;
+  /** Lo que ha costado al Estado su banca pública desde que abrió (dólares). */
+  bancaPublica: number;
   vivienda: number | null;
   estallido: number | null;
   /** De qué impuestos sale lo que se recauda (dinero al año). */
@@ -169,7 +172,8 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
             valor: cambio.moneda.valor,
           }
         : null,
-      credito: banca ? sumar(banca.bancos, prestadoEnCasa) : null,
+      credito: banca ? creditoDelPais(banca) : null,
+      bancaPublica: (banca?.publica?.coste ?? 0) * economia.nivelPrecios,
       vivienda: banca ? 100 * banca.vivienda.precio : null,
       estallido: banca ? riesgoDeEstallido(banca, economia) : null,
       grupos: recaudacionPorGrupo(presupuesto, economia),
@@ -182,7 +186,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
     if (nuevo) ({ banco, cambio } = nuevo);
     if (banco) preverMes(id, banco, economia, dia);
     if (cambio) preverMoneda({ economia, presupuesto, mercado } as EstadoPais, cambio);
-    if (banca) mesDeLaBanca(banca, economia);
+    if (banca) estado.tesoreria += mesDeLaBanca(banca, economia) * economia.nivelPrecios;
     avanzarMes(economia);
     avanzarPresupuesto(presupuesto, economia, estado);
     if (mercado) {

@@ -8,6 +8,8 @@
 import { ponerBancos, type Bancos } from './banco-central';
 import type { PrestamoAPais } from './politica-bancaria';
 import { ponerBanca, type Banca } from './banca';
+import { ponerBolsas, type Bolsa } from './bolsa';
+import type { Cartera } from './inversion';
 import { ponerMonedas, type Monedas } from './moneda';
 import type { PoliticaMonetariaPropia } from './politica-monetaria';
 import type { Salidas } from './salida-union';
@@ -140,6 +142,9 @@ export interface EstadoPais extends ValoresIniciales {
   ayudadoPor?: Record<string, number>;
   /** Lo que ha prestado a otros países para sus bancos (tarea f28-t2). */
   prestamos?: PrestamoAPais[];
+  /** Su bolsa (no todos tienen) y las acciones que tiene el Estado, por país (tarea f28-t3). */
+  bolsa?: Bolsa;
+  cartera?: Cartera;
   /** Las leyes de la IA que aún no se sabe cómo han salido (Fase 23). */
   leyes?: LeyEnMarcha[];
   /** Cómo hizo la IA su último presupuesto. */
@@ -251,6 +256,7 @@ export function crearPartida(
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);
+  ponerBolsas(partida, paises);
   return partida;
 }
 

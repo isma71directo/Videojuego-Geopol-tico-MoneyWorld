@@ -106,6 +106,8 @@ export interface Acontecimiento {
   moneda?: HechoMoneda;
   /** Al cambiar la regulación de los bancos: qué se cambia y de cuánto a cuánto (%). */
   regulacion?: { que: ClaveRegulacion; antes: number; ahora: number };
+  /** En un desplome de la bolsa: lo que ha caído (tanto por uno). */
+  bolsa?: { cae: number };
   /** En la crisis de un banco: cuál es (su número en el país). */
   entidad?: number;
   /** Los países cuyos bancos pierden dinero por esto, y cuánto (dólares). */

@@ -150,7 +150,8 @@
         "indicadores": 26,
         "banco": 26,
         "moneda": 27,
-        "bancos": 28
+        "bancos": 28,
+        "bolsa": 28
       }
     },
     "sectores": {

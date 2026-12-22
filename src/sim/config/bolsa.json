@@ -1,0 +1,94 @@
+{
+  "$comentario": "Las bolsas (tarea f28-t3; decisiones del jugador, 22/12/2026, GDD 6.1). El índice de cada país sigue a su economía (lo que produce, con sus precios) y a lo que se espera de ella: la confianza de las empresas, los tipos de interés, la prima de riesgo y la solidez de los bancos. Se aparta de ese valor por la inercia y por el azar, y vuelve poco a poco. Todo en tanto por uno (logaritmos) y al mes, si no se dice otra cosa.",
+  "$comentarioValor": "Lo que valen todas las empresas de la bolsa en 2010 (% de la economía) donde no hay dato; «sin»: países sin bolsa. Por debajo de «minimo», no hay bolsa.",
+  "valor": { "alto": 45, "medio-alto": 25, "medio-bajo": 14, "bajo": 0 },
+  "minimo": 2,
+  "maximo": 400,
+  "sin": ["PRK", "CUB", "TKM", "SOM", "ERI", "TUV", "NRU", "VAT", "MCO", "AND", "LIE", "SMR"],
+  "$comentarioJusto": "Lo que se espera de la economía, por punto: «confianza» de las empresas, «tipos» de interés de más, «prima» de riesgo de más y «bancos» (capital de los bancos por debajo del exigido, tanto por uno).",
+  "justo": {
+    "confianza": 0.007,
+    "tipos": 0.03,
+    "prima": 0.03,
+    "maximoPrima": 15,
+    "bancos": 0.25
+  },
+  "$comentarioRitmo": "«vuelta»: lo que vuelve al mes hacia lo que vale; «prima»: lo que sube de más por el riesgo que corre quien invierte (compensa, de media, los desplomes).",
+  "vuelta": 0.07,
+  "prima": 0.005,
+  "inercia": 0.12,
+  "azar": { "alto": 0.038, "medio-alto": 0.05, "medio-bajo": 0.055, "bajo": 0.06 },
+  "$comentarioMundo": "Parte del azar que comparten todas las bolsas, y lo que una caída grande arrastra a las demás (por lo que pesa en el mundo).",
+  "mundo": 0.55,
+  "arrastre": 0.45,
+  "$comentarioGolpes": "Lo que cae al momento por algo que pasa en el país: por cada punto de intensidad («crisisBancaria», «crisisVivienda») o de una vez.",
+  "golpes": {
+    "crisisBancaria": 0.018,
+    "crisisVivienda": 0.02,
+    "impago": 0.3,
+    "contagio": 0.05,
+    "corralito": 0.12,
+    "crisisMoneda": 0.03
+  },
+  "$comentarioEstallido": "Por encima de su valor («desde») puede estallar: probabilidad al año = fuerza × exceso, hasta «maximo».",
+  "estallido": { "desde": 0.18, "fuerza": 1.4, "maximo": 0.7 },
+  "$comentarioDesplome": "Un desplome: si cae más de «caida» en «ventana» meses. Los que tienen miedo siguen vendiendo «meses» meses, en total «sigue» de lo que ya ha caído. No hay otro hasta pasados «espera» meses. «intensidad»: por cada escalón, un punto más desde 2.",
+  "desplome": {
+    "caida": 0.2,
+    "ventana": 3,
+    "meses": 4,
+    "sigue": 0.6,
+    "espera": 12,
+    "intensidad": [0.2, 0.29, 0.42]
+  },
+  "$comentarioMedidas": "Lo que hace cada medida en un desplome: «frena» lo que queda por caer (tanto por uno), «falla» es la probabilidad de que no sirva, «castigo» lo que pierde de valor la bolsa mientras se recupera la confianza de los inversores, y «meses» lo que dura.",
+  "medidas": {
+    "prohibirCortos": {
+      "frena": 0.4,
+      "falla": 0.35,
+      "castigo": 0.03,
+      "confianza": -0.5,
+      "popularidad": 0.4,
+      "meses": 6
+    },
+    "suspender": {
+      "frena": 0.75,
+      "falla": 0.45,
+      "agrava": 0.35,
+      "castigo": 0.07,
+      "confianza": -3,
+      "popularidad": -0.8,
+      "meses": 1
+    },
+    "comprarAcciones": {
+      "frena": 0.55,
+      "falla": 0.2,
+      "castigo": 0,
+      "confianza": 1.5,
+      "popularidad": -0.5,
+      "meses": 1,
+      "parte": 0.02,
+      "maximoPib": 0.02
+    },
+    "esperar": {
+      "frena": 0,
+      "falla": 0,
+      "castigo": 0,
+      "confianza": 0,
+      "popularidad": -0.3,
+      "meses": 1
+    }
+  },
+  "olvido": 0.06,
+  "$comentarioEfecto": "Lo que nota la economía cuando la bolsa se aparta de lo normal: puntos de confianza por cada punto que sube o baja de más, donde la bolsa vale tanto como la economía.",
+  "efecto": { "confianza": 0.09, "maximoTamano": 1.5 },
+  "limites": [-0.35, 0.2],
+  "ia": {
+    "$comentario": "Lo que elige la IA en un desplome: [peso, lo que le suma un buen Ministerio de Economía]; sin dinero, compra mucho menos.",
+    "prohibirCortos": [1, 0],
+    "suspender": [0.8, -0.6],
+    "comprarAcciones": [0.4, 0.2],
+    "esperar": [0.5, 1],
+    "sinDinero": 0.1
+  }
+}

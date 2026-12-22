@@ -4,7 +4,7 @@
  * aplica el motor (src/sim/regulacion.ts).
  */
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dineroConSigno, dolares, porcentaje, puntosConSigno } from '../compartido/formato';
+import { dineroConSigno, dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import {
   burbujaDe,
@@ -18,21 +18,23 @@ import {
   type Banca,
   type Regulacion,
 } from '../sim/banca';
+import { creditoDelPais } from '../sim/banca-publica';
 import type { EconomiaPais } from '../sim/economia';
+import { preverVentaDeBanco } from '../sim/inversion';
 import type { AccionBanca } from '../sim/politica-bancaria';
 import type { Partida } from '../sim/partida';
-import type { MesPrevisto } from '../sim/prevision';
 import {
   ajustar,
   costeDeRegular,
   impedimentoRegular,
   LIMITES_REGULACION,
-  MESES_REGULACION,
   preverRegulacion,
   type ClaveRegulacion,
 } from '../sim/regulacion';
 import { panelExterior, panelGarantia, type PreparadoFuera } from './bancos-exterior';
 import { graficosBancos } from './bancos-graficos';
+import { comparacion } from './bancos-prevision';
+import { panelPublica, ventaDeBanco } from './bancos-publica';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
@@ -76,12 +78,13 @@ const parte = (n: number): string => `${unDecimal.format(n)} %`;
 /** Las cifras del conjunto: el crédito, la solidez, los impagos y la vivienda. */
 function cabecera(banca: Banca, economia: EconomiaPais): HTMLElement {
   const { bancos, regulacion, exigido, vivienda } = banca;
-  const total = sumar(bancos, prestadoEnCasa);
+  const privado = sumar(bancos, prestadoEnCasa);
+  const total = creditoDelPais(banca);
   const antes = banca.serieCredito.at(-13);
   // (Sin contar la subida de los precios.)
   const crece = antes ? total / antes - 1 : null;
   const capital = (100 * sumar(bancos, (b) => b.capital)) / sumar(bancos, prestado);
-  const impagos = (100 * sumar(bancos, (b) => b.morosidad * prestadoEnCasa(b))) / total;
+  const impagos = (100 * sumar(bancos, (b) => b.morosidad * prestadoEnCasa(b))) / privado;
   const casa = 100 * viviendaEnUnAnio(vivienda);
   const riesgo = 100 * riesgoDeEstallido(banca, economia);
   const burbuja = Math.round(100 * (Math.exp(burbujaDe(vivienda)) - 1));
@@ -140,11 +143,15 @@ function barraCapital(capital: number, exigido: number, estado: string): HTMLEle
 }
 
 function tablaBancos(
-  pais: string,
+  partida: Partida,
   banca: Banca,
   economia: EconomiaPais,
+  enVenta: number | null,
+  alVender: (id: number | null) => void,
+  decidir: (accion: AccionBanca) => void,
   atender?: (hecho: string) => void,
 ): HTMLElement {
+  const pais = partida.jugador.paisId;
   const { nivelPrecios } = economia;
   const cabeza = (['nombre', 'prestado', 'capital', 'impagos', 'beneficio'] as const).map((c) =>
     el('th', { scope: 'col' }, t(`juego.bancos.tabla.${c}`)),
@@ -156,11 +163,11 @@ function tablaBancos(
     el(
       'tbody',
       {},
-      ...banca.bancos.map((b) => {
+      ...banca.bancos.flatMap((b) => {
         const estado = estadoDe(b, banca);
         const capital = solvencia(b);
         const gana = b.beneficio * nivelPrecios;
-        return el(
+        const fila = el(
           'tr',
           { 'data-banco': String(b.id) },
           el(
@@ -178,6 +185,9 @@ function tablaBancos(
                 .join(' · '),
             ),
             b.crisis && atender ? botonDecidir(b.crisis, atender) : null,
+            b.publico !== undefined && !b.crisis
+              ? botonVender(preverVentaDeBanco(partida, pais, b.id) !== null, () => alVender(b.id))
+              : null,
           ),
           el('td', {}, dolares(prestado(b) * nivelPrecios)),
           el(
@@ -193,9 +203,24 @@ function tablaBancos(
             economia.meses > 0 ? dineroConSigno(gana) : '—',
           ),
         );
+        if (enVenta !== b.id) return [fila];
+        const venta = ventaDeBanco(partida, b.id, () => alVender(null), decidir);
+        return [fila, el('tr', { class: 'bancos__preparado' }, el('td', { colspan: 5 }, venta))];
       }),
     ),
   );
+}
+
+/** «Vender en bolsa»: solo si hay quien compre el banco. */
+function botonVender(sePuede: boolean, alPulsar: () => void): HTMLElement {
+  const boton = el(
+    'button',
+    { type: 'button', class: 'boton bancos__vender', disabled: !sePuede },
+    t('juego.bancos.venta.titulo'),
+  );
+  if (!sePuede) boton.title = t('juego.bancos.venta.nadie');
+  boton.addEventListener('click', alPulsar);
+  return boton;
 }
 
 /** «Decidir»: abre la crisis de un banco. */
@@ -207,70 +232,6 @@ function botonDecidir(hecho: string, atender: (hecho: string) => void): HTMLElem
   );
   boton.addEventListener('click', () => atender(hecho));
   return boton;
-}
-
-type Fila = [string, (m: MesPrevisto) => number, 'dinero' | 'puntos', boolean | null];
-const FILAS: readonly Fila[] = [
-  ['credito', (m) => m.credito ?? 0, 'dinero', true],
-  ['pib', (m) => m.pib, 'dinero', true],
-  ['paro', (m) => m.paro * 100, 'puntos', false],
-  ['vivienda', (m) => m.vivienda ?? 0, 'dinero', null],
-  ['estallido', (m) => (m.estallido ?? 0) * 100, 'puntos', false],
-];
-
-/** Dentro de dos años, con las normas de ahora y con las que se prueban. */
-function comparacion(sin: readonly MesPrevisto[], con: readonly MesPrevisto[] | null): HTMLElement {
-  const a = sin[MESES_REGULACION]!;
-  const b = con?.[MESES_REGULACION] ?? null;
-  const cabeza = (['medida', 'sin', 'con', 'cambia'] as const).map((c) =>
-    el('th', { scope: 'col' }, t(`juego.bancos.prevision.${c}`)),
-  );
-  return el(
-    'table',
-    { class: 'banco__tabla' },
-    el('thead', {}, el('tr', {}, ...cabeza)),
-    el(
-      'tbody',
-      {},
-      ...FILAS.map(([id, valor, clase, masEsMejor]) => {
-        const texto = (m: MesPrevisto): string =>
-          clase === 'puntos'
-            ? porcentaje(valor(m))
-            : id === 'vivienda'
-              ? unDecimal.format(valor(m))
-              : dolares(valor(m));
-        const antes = valor(a);
-        const bruto = !b
-          ? 0
-          : clase === 'dinero'
-            ? antes > 0
-              ? (valor(b) / antes - 1) * 100
-              : 0
-            : valor(b) - antes;
-        const cambio = Math.round(bruto * 10) / 10 || 0;
-        const tono =
-          cambio === 0 || masEsMejor === null
-            ? 'igual'
-            : cambio > 0 === masEsMejor
-              ? 'bien'
-              : 'mal';
-        const diferencia =
-          cambio === 0
-            ? '='
-            : clase === 'dinero'
-              ? `${conSigno(cambio)} %`
-              : puntosConSigno(cambio);
-        return el(
-          'tr',
-          { 'data-medida': id },
-          el('th', { scope: 'row' }, t(`juego.bancos.prevision.${id}`)),
-          el('td', {}, texto(a)),
-          el('td', {}, b ? texto(b) : '—'),
-          el('td', { 'data-tono': tono }, b ? diferencia : ''),
-        );
-      }),
-    ),
-  );
 }
 
 const CLAVES = Object.keys(LIMITES_REGULACION) as ClaveRegulacion[];
@@ -383,6 +344,8 @@ function panelRegulacion(
 export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTMLElement {
   const elemento = el('section', { class: 'banco bancos', 'aria-label': t('juego.bancos.titulo') });
   const borrador: Partial<Regulacion> = {};
+  const publica: { parte?: number } = {};
+  let enVenta: number | null = null;
   let preparado: PreparadoFuera | null = null;
   let dibujados: number | null = null;
   let moviendo = false;
@@ -411,9 +374,21 @@ export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTML
         'div',
         { class: 'banco__panel' },
         apartado(t('juego.bancos.lista')),
-        tablaBancos(pais, banca, economia, atender),
+        tablaBancos(
+          partida,
+          banca,
+          economia,
+          enVenta,
+          (id) => {
+            enVenta = id;
+            pintar();
+          },
+          decidir,
+          atender,
+        ),
       ),
       panelRegulacion(partida, banca, borrador, mover, decidir),
+      panelPublica(partida, banca, publica, mover, decidir),
       panelExterior(
         partida,
         banca,

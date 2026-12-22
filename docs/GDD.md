@@ -356,6 +356,18 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Protegerse o ayudar (Economía › Bancos):** retirar la mitad del dinero de un país (con pérdidas, mayores si ya está en crisis; allí falta crédito, y se puede repetir a los tres meses); garantizar todos los ahorros (menos pánico, pero sube la prima de riesgo y se paga el doble si cae un banco); o prestar dinero a un país con sus bancos en crisis, que lo devuelve en cinco años con un 3 % de interés, salvo que deje de pagar.
 - **Los demás gobiernos** eligen entre las mismas salidas. La crisis de un banco grande de otro país sigue abierta hasta su plazo: en ese tiempo se le puede prestar dinero o retirar el que se tenga allí.
 
+**La bolsa y los bancos del Estado (tarea f28-t3; parámetros en `src/sim/config/bolsa.json`, `inversion.json` y `banca-publica.json`):**
+- **El índice** de cada país empieza en 1.000 puntos en 2010 y sigue a su economía, a la confianza de las empresas, a los tipos de interés, a la prima de riesgo y a la solidez de los bancos. Se aparta de ese valor por la inercia y el azar: si está muy cara, puede desplomarse. Una caída grande arrastra a las demás bolsas. Los países sin bolsa no tienen índice, pero su Estado puede invertir en otros.
+- **Un desplome** (una caída del 20 % en tres meses) abre un suceso con plazo. Los inversores siguen vendiendo cuatro meses más, y empresas y familias pierden confianza. Medidas, con lo que queda por caer y la probabilidad de que no sirvan:
+  - *Comprar acciones:* es la que menos falla, pero cuesta dinero, que después se gana o se pierde con las acciones.
+  - *Prohibir las apuestas a la baja:* seis meses; algunos inversores se marchan.
+  - *Suspender la sesión:* un mes sin comprar ni vender; si no calma los ánimos, la caída es mayor.
+  - *No intervenir:* la caída sigue entera.
+- **Invertir dinero público (Economía › Bolsa):** el Estado compra y vende acciones de cualquier país (hasta un 30 % de la bolsa propia y un 10 % de cada una de las demás). Comprar sube el precio y vender lo baja. Da un 2,5 % al año, pero el valor cambia con el índice y con la moneda del otro país. Invertir fuera resta popularidad, y vender con pérdidas también.
+- **Vender un banco nacionalizado:** el precio depende de su capital, de lo que gana y de cómo esté la bolsa. Vender deprisa suele salir mal; con el banco saneado se puede recuperar lo que costó.
+- **Banca pública (Economía › Bancos):** el Gobierno decide qué parte del crédito del país da el Estado (hasta un 20 %). Si los bancos privados no prestan, es crédito de más; si prestan con normalidad, sobre todo les quita clientes. El Estado pone el capital y cubre las pérdidas, mayores que las de un banco privado porque presta a quien los demás rechazan.
+- **Los demás gobiernos** usan las mismas herramientas: abren una banca pública cuando falta crédito, invierten lo que les sobra y venden acciones o bancos si les urge el dinero.
+
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
 ### 6.2 Presupuesto y deuda

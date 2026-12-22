@@ -38,6 +38,7 @@ import {
   crisisDelBanco,
   listaDeContagio,
 } from './crisis-bancaria-vista';
+import { balanceDelDesplome, desplomePropio } from './desplome-vista';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
@@ -456,6 +457,7 @@ function emergenciaAjena(hecho: Acontecimiento): Hijo[] {
 function balance(hecho: Acontecimiento): Hijo[] {
   const emergencia = hecho.emergencia!;
   if (hecho.tipo === 'crisisBancaria') return balanceDelBanco(hecho);
+  if (hecho.tipo === 'desplomeBolsa') return balanceDelDesplome(hecho);
   if (hecho.tipo === 'crisisMoneda') {
     const { opcion, hundida } = emergencia;
     return [
@@ -544,9 +546,13 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
           ? crisisDelBanco(fuente!.partida, hecho, (opcion) =>
               fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
             )
-          : protesta
-            ? eleccionPropia(hecho, estado)
-            : emergenciaPropia(hecho, estado)
+          : hecho.tipo === 'desplomeBolsa'
+            ? desplomePropio(fuente!.partida, hecho, (opcion) =>
+                fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
+              )
+            : protesta
+              ? eleccionPropia(hecho, estado)
+              : emergenciaPropia(hecho, estado)
       : accion === 'ayudar'
         ? emergenciaAjena(hecho)
         : hecho.emergencia?.cerrada

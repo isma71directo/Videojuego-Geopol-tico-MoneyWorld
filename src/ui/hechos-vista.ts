@@ -77,6 +77,7 @@ export function titularDe(hecho: Acontecimiento): string {
     lugar: lugarDe(hecho)?.nombre ?? pais,
     entidad: entidadDe(hecho),
     destino: destinoDe(hecho),
+    cae: caeDe(hecho),
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
       : '',
@@ -87,6 +88,10 @@ export function titularDe(hecho: Acontecimiento): string {
 const destinoDe = ({ para }: Acontecimiento): string => (para ? contexto.nombreDe(para.pais) : '');
 const entidadDe = ({ pais, entidad }: Acontecimiento): string =>
   entidad === undefined ? contexto.nombreDe(pais) : nombreDelBanco(pais, entidad);
+
+/** Lo que ha caído la bolsa en un desplome. */
+const caeDe = ({ bolsa }: Acontecimiento): string =>
+  bolsa ? `${Math.round(100 * bolsa.cae)} %` : '';
 
 /** Lo que hace falta para contar lo que decide un banco central (Fase 26). */
 const datosDelBanco = ({ banco }: Acontecimiento): Record<string, string> =>
@@ -148,7 +153,15 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   prestamoPerdido: ['dineroPerdido', 'mal'],
   exposicionReducida: ['dineroSacado', 'neutro'],
   prestamoBancos: ['dineroPrestado', 'neutro'],
+  bancaPublica: ['dineroPublico', 'neutro'],
+  bancaPublicaMenos: ['dineroPublico', 'neutro'],
+  accionesCompradas: ['dineroInvertido', 'neutro'],
+  accionesVendidas: ['dineroCobrado', 'neutro'],
+  bancoVendido: ['dineroCobrado', 'neutro'],
 };
+
+/** En lo que se vende, los «daños» son lo que se ha perdido. */
+const VENTAS: readonly TipoHecho[] = ['accionesVendidas', 'bancoVendido'];
 
 /** Las cifras de un suceso (solo las que cuentan algo). */
 export function cifrasDe(hecho: Acontecimiento): Cifra[] {
@@ -157,7 +170,10 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
     cifras.push({ id, nombre: t(`juego.hechos.datos.${id}`), valor, tono });
   };
   if (hecho.fallecidos > 0) poner('fallecidos', enteros(hecho.fallecidos), 'mal');
-  if (hecho.danos >= 1e6) poner('danos', dolares(hecho.danos), 'mal');
+  if (hecho.danos >= 1e6) {
+    const id = VENTAS.includes(hecho.tipo) ? 'perdida' : 'danos';
+    poner(id, dolares(hecho.danos), 'mal');
+  }
   if (hecho.danos <= -1e6) poner('ganancia', dolares(-hecho.danos), 'bien');
   if (hecho.coste >= 1e6) poner('coste', dolares(hecho.coste), 'mal');
   if (Math.abs(hecho.pib) >= 0.0005) {
@@ -264,6 +280,12 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   garantiaRetirada: 'banco',
   prestamoBancos: 'banco',
   prestamoPerdido: 'banco',
+  bancaPublica: 'banco',
+  bancaPublicaMenos: 'banco',
+  bancoVendido: 'banco',
+  accionesCompradas: 'bolsa',
+  accionesVendidas: 'bolsa',
+  desplomeBolsa: 'bolsa',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -297,7 +319,12 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       ...datosDeLaRegulacion(hecho),
       entidad: entidadDe(hecho),
       destino: destinoDe(hecho),
+      cae: caeDe(hecho),
     }),
+    // (Tras un desplome, la medida que se ha tomado.)
+    ...(hecho.tipo === 'desplomeBolsa' && hecho.emergencia?.opcion
+      ? [t(`juego.respuesta.bolsa.decidido.${hecho.emergencia.opcion}`)]
+      : []),
     // (En la crisis de un banco, lo que se ha decidido.)
     ...(hecho.tipo === 'crisisBancaria' && hecho.emergencia?.cerrada
       ? [

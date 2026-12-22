@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { faltanBancos, ponerBancos } from '../src/sim/banco-central';
 import { faltaBanca, ponerBanca } from '../src/sim/banca';
+import { faltanBolsas, ponerBolsas } from '../src/sim/bolsa';
 import { faltanMonedas, ponerMonedas } from '../src/sim/moneda';
 import {
   avanzarMes,
@@ -343,6 +344,8 @@ describe('en la partida (tarea f15-t2)', () => {
     // (Y los bancos de cada país, Fase 28.)
     expect(faltaBanca(cargada)).toBe(true);
     ponerBanca(cargada, paises.paises);
+    expect(faltanBolsas(cargada)).toBe(true);
+    ponerBolsas(cargada, paises.paises);
     expect(cargada).toEqual(partida);
   });
 
