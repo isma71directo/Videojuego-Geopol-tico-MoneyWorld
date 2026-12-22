@@ -11,6 +11,7 @@ import type { Azar } from './azar';
 import { bancoDelPais } from './banco-central';
 import { burbujaDe, estadoDe, riesgoDeEstallido, type Regulacion } from './banca';
 import { ponerMeta } from './banca-publica';
+import { centroDe } from './centro-financiero';
 import config from './config/banca.json';
 import { ponerAcuerdo, type PropuestaAcuerdo } from './credito-dirigido';
 import { anotarDecision } from './decisiones-ia';
@@ -93,6 +94,8 @@ export type PropuestaBancos = Partial<Regulacion> & {
   acuerdo?: PropuestaAcuerdo;
   /** Lo que se le pide a un banco en el que manda el Estado (null: que decida solo). */
   orden?: { banco: number; pide: OrdenBanco | null };
+  /** Lo que se ofrece a los bancos de otros países (0 a 2). */
+  centro?: number;
 };
 
 /** Los meses que se prevén de un cambio de la regulación. */
@@ -110,7 +113,9 @@ export function preverRegulacion(
   const { presupuesto, mercado, tesoreria, popularidad } = estado;
   const economia = structuredClone(estado.economia);
   const banca = structuredClone(estado.banca);
-  const { publica, acuerdo, orden, ...normas } = propuesta ?? {};
+  const { publica, acuerdo, orden, centro, ...normas } = propuesta ?? {};
+  banca.centro = centroDe(partida, pais);
+  if (centro !== undefined) banca.centro.nivel = centro;
   if (orden) {
     const b = banca.bancos.find(({ id }) => id === orden.banco);
     if (b && orden.pide) b.orden = orden.pide;

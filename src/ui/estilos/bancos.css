@@ -366,3 +366,72 @@
   margin: 6px 0 0;
   font-size: 14px;
 }
+
+/* El centro financiero (ajuste f28-a3). */
+@media (min-width: 1500px) {
+  .bancos__regulacion[data-panel='centro'] {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  }
+}
+
+.bancos__centros {
+  display: grid;
+  gap: 6px;
+}
+
+.bancos__puntos > p {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 6px;
+  font-weight: 600;
+}
+
+.bancos__puntos > ul,
+.bancos__centros > ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+.bancos__puntos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 58px;
+  gap: 10px;
+  align-items: center;
+}
+
+.bancos__puntos b {
+  font-weight: 600;
+  text-align: end;
+}
+
+.bancos__puntos-barra {
+  overflow: hidden;
+  block-size: 6px;
+  border-radius: 3px;
+  background: rgb(120 170 255 / 14%);
+}
+
+.bancos__puntos-barra > i {
+  display: block;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--acento);
+}
+
+.bancos__puntos-barra > i[data-tono='mal'] {
+  background: var(--peligro);
+}
+
+.bancos__centros li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bancos__centros li[aria-current] {
+  color: var(--acento);
+}

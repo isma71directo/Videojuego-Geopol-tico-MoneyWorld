@@ -99,6 +99,9 @@ export const DECISIONES_HACIENDA = {
   parteComprada: 'economia',
   parteVendida: 'economia',
   ordenBanco: 'economia',
+  // El centro financiero (src/sim/centro-financiero.ts).
+  centroFinanciero: 'economia',
+  centroHuye: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

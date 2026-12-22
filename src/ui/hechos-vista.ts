@@ -79,6 +79,8 @@ export function titularDe(hecho: Acontecimiento): string {
     destino: destinoDe(hecho),
     sector: sectorDe(hecho),
     orden: hecho.orden ? t(`juego.bancos.socio.ordenes.${hecho.orden}.noticia`) : '',
+    ofrece:
+      hecho.nivel === undefined ? '' : t(`juego.bancos.centro.niveles.${hecho.nivel}.noticia`),
     cae: caeDe(hecho),
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
@@ -300,6 +302,8 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   parteComprada: 'banco',
   parteVendida: 'banco',
   ordenBanco: 'banco',
+  centroFinanciero: 'banco',
+  centroHuye: 'banco',
   accionesCompradas: 'bolsa',
   accionesVendidas: 'bolsa',
   desplomeBolsa: 'bolsa',
@@ -343,6 +347,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       entidad: entidadDe(hecho),
       destino: destinoDe(hecho),
       sector: sectorDe(hecho),
+      parte: hecho.parte ?? '',
       cae: caeDe(hecho),
     }),
     // (Tras un desplome, la medida que se ha tomado.)

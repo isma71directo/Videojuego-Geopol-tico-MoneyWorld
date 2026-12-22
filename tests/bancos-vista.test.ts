@@ -199,6 +199,30 @@ describe('Economía › Bancos', () => {
     expect(elemento.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
   });
 
+  it('el centro financiero: de qué depende, lo que cambiaría en cinco años y quiénes compiten', () => {
+    const { elemento, decidir, pulsar, partida } = abrir();
+    const panel = () => elemento.querySelector('[data-panel="centro"]')!;
+    expect(panel().querySelectorAll('[data-componente]')).toHaveLength(6);
+    expect(panel().querySelector('.boton--principal')).toBeNull();
+    const puntos = () => Number.parseInt(panel().querySelector('[data-puntos]')!.textContent!);
+    const antes = puntos();
+    panel().querySelector<HTMLButtonElement>('[data-nivel="2"]')!.click();
+    expect(puntos()).toBe(antes + 25);
+    expect(panel().querySelector('[data-medida="centro"] [data-tono="bien"]')).not.toBeNull();
+    expect(panel().querySelector('[data-medida="costeCentro"] [data-tono="mal"]')).not.toBeNull();
+    expect(panel().textContent).toContain('Popularidad');
+    expect(panel().querySelector('.bancos__centros li')!.textContent).toContain('Estados Unidos');
+    pulsar('Aprobar las ventajas');
+    expect(decidir.mock.lastCall![0]).toEqual({ tipo: 'centro', nivel: 2 });
+    expect(partida.paises.ESP!.banca!.centro!.nivel).toBe(2);
+    expect(titularDe(partida.paises.ESP!.historial!.at(-1)!)).toBe(
+      'España ofrece muchas ventajas a los bancos de otros países',
+    );
+    // No se puede cambiar otra vez hasta pasado un año.
+    expect(panel().querySelector<HTMLButtonElement>('[data-nivel="0"]')!.disabled).toBe(true);
+    expect(elemento.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+  });
+
   it('un acuerdo de crédito: se elige el sector, se ve lo que cambia y, al firmarlo, lo que hace', () => {
     const { elemento, decidir, mover, pulsar, partida } = abrir();
     elemento.querySelector<HTMLButtonElement>('[data-sector="agricultura"]')!.click();

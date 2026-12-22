@@ -2538,6 +2538,16 @@
           "nombre": "Cambio en un banco del Estado",
           "titular": "{pais} pide a {entidad} que {orden}",
           "texto": "El Estado decide en este banco porque es suyo o porque tiene una parte grande."
+        },
+        "centroFinanciero": {
+          "nombre": "Centro financiero",
+          "titular": "{pais} {ofrece}",
+          "texto": "Los países compiten por atraerlos. Tardan años en instalarse, y se van en pocos meses si pierden la confianza."
+        },
+        "centroHuye": {
+          "nombre": "Se van bancos extranjeros",
+          "titular": "Los bancos extranjeros se van de {pais}",
+          "texto": "Se ha ido el {parte} % de lo que ocupaban. Se pierden empleos y recaudación."
         }
       },
       "clases": {
@@ -3405,7 +3415,10 @@
         "costePublica": "Coste de la banca pública",
         "sector": "Producción del sector",
         "costeAcuerdos": "Coste para el Estado",
-        "capital": "Capital del banco"
+        "capital": "Capital del banco",
+        "centro": "Bancos de fuera, al año",
+        "costeCentro": "Coste de las ventajas",
+        "deuda": "Deuda"
       },
       "evolucion": {
         "titulo": "Evolución",
@@ -3552,6 +3565,49 @@
           }
         },
         "sinBeneficio": "El banco tiene pérdidas: mientras sigan, apenas repartirá dinero. Por eso ahora cuesta menos."
+      },
+      "centro": {
+        "titulo": "Centro financiero",
+        "texto": "Los bancos de otros países se instalan donde ven seguridad y buenas condiciones. Traen empleo y recaudación. A cambio, encarecen la vivienda y unen más el país a las crisis de fuera.",
+        "atractivo": "Atractivo del país",
+        "deCien": "{puntos} de 100",
+        "de": "{puntos} de {maximo}",
+        "componentes": {
+          "bancos": "Bancos sólidos",
+          "confianza": "Prima de riesgo baja",
+          "estabilidad": "Estabilidad política",
+          "impuestos": "Impuesto de sociedades bajo",
+          "condiciones": "Condiciones que se ofrecen",
+          "rivales": "Otros países que compiten"
+        },
+        "ofrecer": "Qué se ofrece a los bancos de otros países",
+        "niveles": {
+          "0": {
+            "titulo": "Nada especial",
+            "texto": "Pagan los mismos impuestos que los demás. Los que vinieron por las ventajas se van en pocos meses.",
+            "noticia": "retira las ventajas a los bancos de otros países"
+          },
+          "1": {
+            "titulo": "Ventajas",
+            "texto": "Se les perdona el 30 % de sus impuestos, y lo mismo a los bancos del país.",
+            "noticia": "ofrece ventajas a los bancos de otros países"
+          },
+          "2": {
+            "titulo": "Muchas ventajas",
+            "texto": "Se les perdona el 70 % de sus impuestos, y lo mismo a los bancos del país. Es una medida poco popular.",
+            "noticia": "ofrece muchas ventajas a los bancos de otros países"
+          }
+        },
+        "pocos": "Hacen falta más de {umbral} puntos para atraer bancos y el país tiene {puntos}. Se perdería dinero sin conseguir nada.",
+        "ocupa": "Peso en la economía",
+        "empleos": "Empleos que ha traído",
+        "coste": "Ha costado al Estado",
+        "popularidad": "Popularidad",
+        "cincoAnios": "Dentro de cinco años",
+        "probar": "Al elegir otras condiciones se muestra lo que cambiaría en cinco años.",
+        "aprobar": "Aprobar las ventajas",
+        "retirar": "Retirar las ventajas",
+        "mayores": "Mayores centros financieros del mundo"
       }
     },
     "bolsa": {

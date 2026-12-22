@@ -117,6 +117,9 @@ export interface Acontecimiento {
   dinero?: number;
   /** Lo que el Estado pide a un banco en el que manda. */
   orden?: OrdenBanco | 'libre';
+  /** Lo que se ofrece a los bancos de fuera (0 a 2), o los que se han ido (%). */
+  nivel?: number;
+  parte?: number;
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
   sector?: Sector;
   empleos?: number;

@@ -7,6 +7,7 @@
  */
 import { avisar, conDatos, type Acontecimiento } from './acontecimientos';
 import { sumar, type Banca } from './banca';
+import { golpearCentro } from './centro-financiero';
 import config from './config/crisis-bancaria.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza } from './economia';
@@ -53,6 +54,7 @@ export function contagiar(partida: Partida, hecho: Acontecimiento, parte: number
     if (!(pierde > 0)) continue;
     quitarDe(banca, origen, pierde, pierde);
     const golpe = capital > 0 ? pierde / capital : 1;
+    golpearCentro(banca, estado.economia, golpe);
     if (golpe < c.contar) continue;
     const dinero = Math.round(pierde * estado.economia.nivelPrecios);
     pierden.push({ pais, dinero });

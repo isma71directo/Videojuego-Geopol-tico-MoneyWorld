@@ -86,6 +86,9 @@ export interface MesPrevisto extends FotoImpuestos {
   capital: Record<number, number>;
   /** Lo que han costado los acuerdos de crédito en vigor (dólares). */
   acuerdos: number;
+  /** Lo que producen al año los bancos de fuera instalados aquí, y lo que han costado (dólares). */
+  centro: number;
+  costeCentro: number;
   /** Lo que produce cada sector (dólares al año, sin la subida de los precios). */
   sectores: Record<Sector, number>;
   /** De qué impuestos sale lo que se recauda (dinero al año). */
@@ -189,6 +192,8 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
       bancaPublica: (banca?.publica?.coste ?? 0) * economia.nivelPrecios,
       capital: Object.fromEntries((banca?.bancos ?? []).map((b) => [b.id, solvencia(b)])),
       acuerdos: (banca?.acuerdos ?? []).reduce((t, a) => t + a.coste, 0) * economia.nivelPrecios,
+      centro: (banca?.centro?.tamano ?? 0) * economia.pib,
+      costeCentro: (banca?.centro?.coste ?? 0) * economia.nivelPrecios,
       sectores: Object.fromEntries(SECTORES.map((s) => [s, economia.sectores[s].valor])) as Record<
         Sector,
         number

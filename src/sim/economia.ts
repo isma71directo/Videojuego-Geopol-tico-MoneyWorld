@@ -911,24 +911,57 @@ export function invertirEnSector(
   dinero: number,
   empleo: number,
 ): number {
+  const suyo = economia.sectores[sector];
+  if (!(suyo.capital > 0) || dinero === 0) return 0;
+  const parte = recortar(dinero / suyo.capital, [-0.2, 0.2]);
+  return cambiarSector(economia, sector, parte * empleo, () => {
+    suyo.capital *= 1 + parte;
+  });
+}
+
+/**
+ * Empresas de fuera se instalan en un sector o se van de él (ajuste f28-a3): produce `parte` (tanto por
+ * uno) más o menos, para siempre, y contrata `empleo` de lo que le correspondería. Devuelve los empleos.
+ */
+export function instalarEnSector(
+  economia: EconomiaPais,
+  sector: Sector,
+  parte: number,
+  empleo: number,
+): number {
+  const suyo = economia.sectores[sector];
+  const antes = produccion(suyo);
+  if (!(antes > 0) || parte === 0) return 0;
+  const crece = recortar(parte, [-0.2, 0.2]);
+  return cambiarSector(economia, sector, crece * empleo, () => {
+    suyo.productividad *= (antes * (1 + crece)) / produccion(suyo);
+  });
+}
+
+/** Un sector contrata o despide (`plantilla`, tanto por uno) y cambia; el PIB y el paro lo siguen. */
+function cambiarSector(
+  economia: EconomiaPais,
+  sector: Sector,
+  plantilla: number,
+  cambiar: () => void,
+): number {
   const { sectores } = economia;
   const suyo = sectores[sector];
-  if (!(suyo.capital > 0) || !(suyo.trabajo > 0) || dinero === 0) return 0;
+  if (!(suyo.trabajo > 0)) return 0;
   const potencial = (): number => SECTORES.reduce((t, s) => t + produccion(sectores[s]), 0);
   const antes = potencial();
-  const parte = recortar(dinero / suyo.capital, [-0.2, 0.2]);
   const ocupados = SECTORES.reduce((t, s) => t + sectores[s].trabajo, 0);
   const activos = ocupados / (1 - economia.paroEstructural);
   // (Nadie contrata a más parados de los que hay.)
   const quedan = Math.max(0, economia.paroEstructural - p.minimo) * activos;
-  const puestos = Math.min(parte * empleo * suyo.trabajo, quedan);
+  const puestos = Math.min(plantilla * suyo.trabajo, quedan);
   economia.paroEstructural -= puestos / activos;
   economia.paro = recortar(economia.paro - puestos / activos, [
     Math.min(p.minimo, economia.paro),
     p.maximo,
   ]);
-  suyo.capital *= 1 + parte;
   suyo.trabajo += puestos;
+  cambiar();
   const factor = antes > 0 ? potencial() / antes : 1;
   economia.pib *= factor;
   economia.pibPotencial *= factor;

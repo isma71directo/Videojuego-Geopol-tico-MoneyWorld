@@ -18,6 +18,7 @@ import {
 } from './credito-dirigido';
 import { dineroEn, quitarDe } from './contagio';
 import { agujeroDe, bancaEnApuros, cerrarConPrestamo } from './crisis-bancaria';
+import { ofrecer } from './centro-financiero';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
@@ -52,6 +53,8 @@ export type AccionBanca =
   /** Tener esa parte de un banco (tanto por uno), o decidir cuánto presta. */
   | { tipo: 'participar'; banco: number; parte: number }
   | { tipo: 'ordenar'; banco: number; orden: OrdenBanco | null }
+  /** Lo que se ofrece a los bancos de otros países (0 a 2). */
+  | { tipo: 'centro'; nivel: number }
   /** Vender en la bolsa un banco nacionalizado. */
   | { tipo: 'venderBanco'; banco: number }
   /** Comprar (positivo) o vender (negativo) acciones de un país, en dólares. */
@@ -124,6 +127,8 @@ export function decidirBanca(partida: Partida, pais: string, accion: AccionBanca
       return participar(partida, pais, accion.banco, accion.parte);
     case 'ordenar':
       return ordenar(partida, pais, accion.banco, accion.orden);
+    case 'centro':
+      return ofrecer(partida, pais, accion.nivel);
     case 'venderBanco':
       return venderBanco(partida, pais, accion.banco);
     case 'invertir':

@@ -38,6 +38,7 @@ import { panelExterior, panelGarantia, type PreparadoFuera } from './bancos-exte
 import { graficosBancos } from './bancos-graficos';
 import { comparacion } from './bancos-prevision';
 import { panelPublica, ventaDeBanco } from './bancos-publica';
+import { panelCentro } from './bancos-centro';
 import { lineaSocio, panelSocio, type PreparadoSocio } from './bancos-socio';
 import { crearDeslizador } from './componentes/deslizador';
 import { emblemaBanco } from './componentes/emblema-banco';
@@ -394,6 +395,7 @@ export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTML
   const borrador: Partial<Regulacion> = {};
   const publica: { parte?: number } = {};
   const acuerdo = borradorAcuerdo();
+  const centro: { nivel?: number } = {};
   let enVenta: number | null = null;
   let socio: PreparadoSocio | null = null;
   let preparado: PreparadoFuera | null = null;
@@ -451,6 +453,7 @@ export function vistaBancos({ partida, decidir, atender }: OpcionesBancos): HTML
       panelRegulacion(partida, banca, borrador, mover, decidir),
       panelAcuerdos(partida, banca, acuerdo, mover, () => pintar(), decidir),
       panelPublica(partida, banca, publica, mover, decidir),
+      panelCentro(partida, banca, centro, () => pintar(), decidir),
       panelExterior(
         partida,
         banca,

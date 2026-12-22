@@ -1,9 +1,8 @@
-/** Lo que cambiaría en dos años con una decisión sobre los bancos, frente a no tomarla (Fase 28). */
+/** Lo que cambiaría en dos años (o en los que se prevean) con una decisión sobre los bancos, frente a no tomarla (Fase 28). */
 import { dolares, porcentaje, puntosConSigno } from '../compartido/formato';
 import { t } from '../i18n';
 import type { SectorCredito } from '../sim/credito-dirigido';
 import type { MesPrevisto } from '../sim/prevision';
-import { MESES_REGULACION } from '../sim/regulacion';
 import { el } from './dom';
 import { conSigno } from './hechos-vista';
 
@@ -18,6 +17,14 @@ export const FILAS_NORMAS: readonly Fila[] = [
 export const FILAS_PUBLICA: readonly Fila[] = [
   ...FILAS_NORMAS.slice(0, 3),
   ['costePublica', (m) => m.bancaPublica, 'gasto', false],
+];
+
+/** Con otras condiciones para los bancos de fuera: lo que traen, lo que encarecen y lo que cuestan. */
+export const FILAS_CENTRO: readonly Fila[] = [
+  ['centro', (m) => m.centro, 'gasto', true],
+  ...FILAS_NORMAS.slice(1, 4),
+  ['costeCentro', (m) => m.costeCentro, 'gasto', false],
+  ['deuda', (m) => m.deuda, 'gasto', false],
 ];
 
 /** Con un acuerdo de crédito: lo que produce el sector, y lo que cuesta. */
@@ -35,14 +42,14 @@ export const filasDeLaOrden = (banco: number): readonly Fila[] => [
 
 const unDecimal = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
 
-/** Dentro de dos años, con lo de ahora y con lo que se prueba. */
+/** Al final de lo que se prevé, con lo de ahora y con lo que se prueba. */
 export function comparacion(
   sin: readonly MesPrevisto[],
   con: readonly MesPrevisto[] | null,
   filas: readonly Fila[] = FILAS_NORMAS,
 ): HTMLElement {
-  const a = sin[MESES_REGULACION]!;
-  const b = con?.[MESES_REGULACION] ?? null;
+  const a = sin.at(-1)!;
+  const b = con?.at(-1) ?? null;
   const cabeza = (['medida', 'sin', 'con', 'cambia'] as const).map((c) =>
     el('th', { scope: 'col' }, t(`juego.bancos.prevision.${c}`)),
   );

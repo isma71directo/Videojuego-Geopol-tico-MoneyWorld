@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.29.0",
-  "actualizado": "2026-12-22T12:47:13Z",
+  "actualizado": "2026-12-22T12:55:57Z",
   "faseActiva": "fase-29",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Hechos los ajustes f28-a1 (acuerdos de crédito) y f28-a2 (el Estado, socio de los bancos) de la v0.29.1.",
-    "siguientePaso": "Ajuste f28-a3 (centro financiero); después, cerrar la v0.29.1 con su PR y empezar la Fase 29.",
+    "resumen": "Hechos los tres ajustes de la v0.29.1: acuerdos de crédito, el Estado como socio de los bancos y el centro financiero.",
+    "siguientePaso": "Cerrar la v0.29.1 con su PR; cuando se fusione, empezar la Fase 29 (Consejo de Ministros).",
     "pendienteDelJugador": ["Nada por ahora"]
   },
   "etapas": [
@@ -1635,14 +1635,14 @@
           "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
           "estado": "hecha",
           "fecha": "2026-12-22",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/242834e"
         },
         {
           "id": "f28-a3",
           "titulo": "Centro financiero: atraer a la banca extranjera, con más empleo y recaudación, y más riesgo si hay una crisis fuera",
           "version": "0.29.1",
           "origen": "Mensaje del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": ""
         }
