@@ -53,12 +53,12 @@ export function importanciaDe(hecho: Acontecimiento, partida: Partida): number {
   if (hecho.banco && hecho.banco.id === bancoDelPais(propio)) return 9;
   const clase = claseDe(hecho.tipo);
   const base =
-    hecho.tipo === 'impago' || hecho.tipo === 'rescate'
+    hecho.tipo === 'impago' || hecho.tipo === 'rescate' || hecho.tipo === 'monedaHundida'
       ? 5
       : clase === 'decision'
         ? hecho.tipo === 'ayudaExterior'
           ? 1
-          : hecho.banco?.id === 'EUR' || hecho.banco?.id === 'USA'
+          : hecho.banco?.id === 'EUR' || hecho.banco?.id === 'USA' || hecho.tipo === 'corralito'
             ? 4
             : hecho.tipo === 'impuestosRechazados' || hecho.votacion?.ley
               ? 3

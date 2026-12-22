@@ -21,9 +21,16 @@ import {
   mundoDe,
   notarLaMoneda,
   ponerMonedas,
-  sistemaMoneda,
   type Moneda,
 } from '../src/sim/moneda';
+import {
+  aplicarAccion,
+  costeDe,
+  decidirMoneda,
+  impedimento,
+  limitesDeReservas,
+  sistemaMoneda,
+} from '../src/sim/politica-cambiaria';
 import { crearPartida, FORMATO_PARTIDA, type Partida } from '../src/sim/partida';
 import { simular } from '../src/sim/prevision';
 
@@ -256,6 +263,164 @@ describe('las reservas de una moneda fija', () => {
   it('se miden en meses de importaciones', () => {
     expect(mesesDeReservas(original, 'CHN')).toBeGreaterThan(10);
     expect(mesesDeReservas(original, 'EGY')).toBeLessThan(12);
+  });
+});
+
+describe('lo que decide un Gobierno con su moneda (tarea f27-t2)', () => {
+  const egipto = (): Partida => {
+    const partida = nueva();
+    partida.jugador = { ...partida.jugador, paisId: 'EGY' };
+    return partida;
+  };
+
+  it('devaluar cambia el valor al momento, y cuesta popularidad, confianza y credibilidad', () => {
+    const partida = egipto();
+    const estado = partida.paises.EGY!;
+    const antes = {
+      cambio: cambioPorDolar(partida.monedas!, 'EGY'),
+      popularidad: estado.popularidad,
+      confianza: estado.economia!.confianzaEmpresas,
+      credibilidad: partida.bancos!.EGY!.credibilidad,
+    };
+    expect(decidirMoneda(partida, 'EGY', { tipo: 'mover', cambio: -0.2 })).toBe(true);
+    expect(cambioPorDolar(partida.monedas!, 'EGY')).toBeCloseTo(antes.cambio / 0.8, 6);
+    expect(estado.popularidad).toBeLessThan(antes.popularidad);
+    expect(estado.economia!.confianzaEmpresas).toBeLessThan(antes.confianza);
+    expect(partida.bancos!.EGY!.credibilidad).toBeLessThan(antes.credibilidad);
+    const hecho = estado.historial!.at(-1)!;
+    expect(hecho).toMatchObject({ tipo: 'monedaDevaluada', moneda: { id: 'EGY' } });
+    expect(hecho.moneda!.caida).toBeCloseTo(0.2);
+    // Otra seguida, no.
+    expect(impedimento(partida, 'EGY', { tipo: 'mover', cambio: -0.1 })).toBe('espera');
+    expect(decidirMoneda(partida, 'EGY', { tipo: 'mover', cambio: -0.1 })).toBe(false);
+  });
+
+  it('cuanto más se devalúa, más cuesta', () => {
+    const moneda = original.monedas!.EGY!;
+    const poco = costeDe(moneda, { tipo: 'mover', cambio: -0.05 });
+    const mucho = costeDe(moneda, { tipo: 'mover', cambio: -0.4 });
+    expect(mucho.popularidad).toBeLessThan(poco.popularidad);
+    expect(mucho.credibilidad).toBeLessThan(poco.credibilidad);
+    expect(poco.popularidad).toBeLessThan(0);
+  });
+
+  it('devaluar a tiempo salva las reservas; aguantar las agota', () => {
+    const aguanta = egipto();
+    const devalua = egipto();
+    for (const p of [aguanta, devalua]) p.monedas!.EGY!.equilibrio = -0.35;
+    decidirMoneda(devalua, 'EGY', { tipo: 'mover', cambio: -0.3 });
+    pasar(aguanta, 24);
+    pasar(devalua, 24);
+    expect(aguanta.monedas!.EGY!.regimen).toBe('flotante');
+    expect(devalua.monedas!.EGY!.regimen).toBe('fija');
+    expect(devalua.monedas!.EGY!.reservas).toBeGreaterThan(aguanta.monedas!.EGY!.reservas);
+  });
+
+  it('dejarla flotar la acerca al mercado, y atarla pide reservas', () => {
+    const partida = egipto();
+    const { EGY } = partida.monedas!;
+    EGY!.mercado = -0.2;
+    decidirMoneda(partida, 'EGY', { tipo: 'regimen', ancla: null });
+    expect(EGY).toMatchObject({ regimen: 'flotante', ancla: null });
+    expect(EGY!.valor).toBeCloseTo(-0.1);
+    expect(impedimento(partida, 'EGY', { tipo: 'regimen', ancla: 'EUR' })).toBe('espera');
+    EGY!.desde = {};
+    EGY!.reservas = 1e9;
+    expect(impedimento(partida, 'EGY', { tipo: 'regimen', ancla: 'EUR' })).toBe('pocasReservas');
+    EGY!.reservas = 60e9;
+    expect(decidirMoneda(partida, 'EGY', { tipo: 'regimen', ancla: 'EUR' })).toBe(true);
+    expect(EGY).toMatchObject({ regimen: 'fija', ancla: 'EUR' });
+  });
+
+  it('comprar reservas abarata la moneda y sube los precios; venderlas las gasta', () => {
+    const partida = nueva();
+    const { MEX } = partida.monedas!;
+    const { comprar, vender } = limitesDeReservas(partida, 'MEX');
+    expect(comprar).toBeGreaterThan(1e9);
+    decidirMoneda(partida, 'MEX', { tipo: 'reservas', importe: comprar * 2 });
+    // (No más de lo que se puede en un mes.)
+    expect(MEX!.reservas).toBeCloseTo(original.monedas!.MEX!.reservas + comprar, -3);
+    expect(MEX!.valor).toBeLessThan(0);
+    expect(partida.paises.MEX!.economia!.preciosPendientes).toBeGreaterThan(0);
+    expect(impedimento(partida, 'MEX', { tipo: 'reservas', importe: 1e9 })).toBe('tope');
+    const otra = nueva();
+    decidirMoneda(otra, 'MEX', { tipo: 'reservas', importe: -vender });
+    expect(otra.monedas!.MEX!.valor).toBeGreaterThan(0);
+    expect(otra.monedas!.MEX!.reservas).toBeLessThan(original.monedas!.MEX!.reservas);
+  });
+
+  it('si una decisión mueve el dólar, las monedas atadas a él lo siguen', () => {
+    const partida = nueva();
+    const { comprar } = limitesDeReservas(partida, 'USA');
+    decidirMoneda(partida, 'USA', { tipo: 'reservas', importe: comprar });
+    expect(partida.monedas!.USA!.valor).toBeLessThan(0);
+    expect(cambioPorDolar(partida.monedas!, 'SAU')).toBeCloseTo(3.75, 4);
+    expect(cambioPorDolar(partida.monedas!, 'JPN')).toBeLessThan(
+      cambioPorDolar(original.monedas!, 'JPN'),
+    );
+  });
+
+  it('con una moneda fija demasiado cara, nadie vende dólares al banco central', () => {
+    expect(impedimento(original, 'EGY', { tipo: 'reservas', importe: 1e9 })).toBe('nadieVende');
+    expect(impedimento(original, 'EGY', { tipo: 'reservas', importe: -1e9 })).toBe('automatica');
+    expect(impedimento(original, 'CHN', { tipo: 'reservas', importe: 1e9 })).toBeNull();
+    expect(impedimento(original, 'CHN', { tipo: 'mover', cambio: -0.4 })).toBe('barata');
+  });
+
+  it('los controles frenan la fuga, pero cuestan inversión, consumo y popularidad', () => {
+    const libre = egipto();
+    const cerrado = egipto();
+    for (const p of [libre, cerrado]) p.monedas!.EGY!.equilibrio = -0.3;
+    const antes = cerrado.paises.EGY!.popularidad;
+    decidirMoneda(cerrado, 'EGY', { tipo: 'controles', nivel: 2 });
+    expect(cerrado.paises.EGY!.popularidad).toBeLessThan(antes - 5);
+    pasar(libre, 4);
+    pasar(cerrado, 4);
+    expect(cerrado.monedas!.EGY!.reservas).toBeGreaterThan(libre.monedas!.EGY!.reservas);
+    const a = libre.paises.EGY!.economia!.demanda;
+    const b = cerrado.paises.EGY!.economia!.demanda;
+    expect(b.inversion).toBeLessThan(a.inversion);
+    expect(b.consumo).toBeLessThan(a.consumo);
+    // Al quitarlos, sale el dinero retenido y no se recupera toda la popularidad.
+    const { reservas } = cerrado.monedas!.EGY!;
+    const moneda = structuredClone(cerrado.monedas!.EGY!);
+    const vuelve = costeDe(moneda, { tipo: 'controles', nivel: 0 }).popularidad;
+    expect(vuelve).toBeGreaterThan(0);
+    expect(vuelve).toBeLessThan(antes - cerrado.paises.EGY!.popularidad + 20);
+    aplicarAccion(moneda, { tipo: 'controles', nivel: 0 }, { pib: 2e11, importaciones: 4e9 });
+    expect(moneda.reservas).toBeLessThan(reservas);
+  });
+
+  it('quien comparte la moneda no decide sobre ella, y el dólar no se ata a nada', () => {
+    const partida = nueva();
+    for (const pais of ['ESP', 'ECU', 'SEN']) {
+      expect(impedimento(partida, pais, { tipo: 'mover', cambio: -0.1 }), pais).toBe('compartida');
+      expect(decidirMoneda(partida, pais, { tipo: 'controles', nivel: 1 }), pais).toBe(false);
+    }
+    expect(impedimento(partida, 'USA', { tipo: 'regimen', ancla: 'EUR' })).toBe('ancla');
+    expect(impedimento(partida, 'JPN', { tipo: 'mover', cambio: -0.1 })).toBe('flota');
+  });
+
+  it('no acepta cifras imposibles', () => {
+    const partida = egipto();
+    const antes = structuredClone(partida.monedas!.EGY!);
+    expect(decidirMoneda(partida, 'EGY', { tipo: 'mover', cambio: NaN })).toBe(false);
+    expect(decidirMoneda(partida, 'EGY', { tipo: 'regimen', ancla: 'JPN' as never })).toBe(false);
+    expect(decidirMoneda(partida, 'EGY', { tipo: 'controles', nivel: 7 as never })).toBe(false);
+    expect(partida.monedas!.EGY).toEqual(antes);
+  });
+
+  it('la IA decide con las mismas reglas: unos devalúan a tiempo y otros se quedan sin reservas', () => {
+    const partida = nueva();
+    pasar(partida, 60);
+    const hechos = Object.values(partida.paises).flatMap((e) => e.historial ?? []);
+    const cuantos = (tipo: string): number => hechos.filter((h) => h.tipo === tipo).length;
+    expect(cuantos('monedaDevaluada')).toBeGreaterThan(5);
+    expect(cuantos('monedaHundida')).toBeGreaterThan(0);
+    // Por el jugador no decide nadie.
+    const suya = egipto();
+    pasar(suya, 10);
+    expect(suya.paises.EGY!.historial ?? []).toEqual([]);
   });
 });
 

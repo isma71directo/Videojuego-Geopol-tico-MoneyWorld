@@ -28,7 +28,12 @@ import { el } from './dom';
 import './estilos/economia.css';
 
 /** Lo que enseña un bloque: la economía de un país y la fecha de la partida. */
-export type FuenteEconomia = () => { economia: EconomiaPais | null; fecha: string } | null;
+export type FuenteEconomia = () => {
+  economia: EconomiaPais | null;
+  fecha: string;
+  /** Su moneda, ya escrita: «peso argentino · 1 $ = 3,9 ARS» (Fase 27). */
+  moneda?: string;
+} | null;
 
 export interface BloqueEconomia {
   readonly elemento: HTMLElement;
@@ -158,6 +163,7 @@ function contenido(
   fecha: string,
   opciones: OpcionesBloque,
   primera: boolean,
+  moneda?: string,
 ): HTMLElement[] {
   const crecimiento = crecimientoVisible(economia);
   const datos = el(
@@ -195,6 +201,9 @@ function contenido(
         ? 'economia__baja'
         : undefined,
     ),
+    ...(moneda
+      ? [fila('billete', t('juego.moneda.ficha.nombre'), moneda, t('juego.moneda.ficha.ayuda'))]
+      : []),
     fila(
       'confianza',
       t('juego.economia.confianzaConsumidores'),
@@ -314,7 +323,7 @@ export function bloqueEconomia(
       }
       elemento.replaceChildren(
         ...(actual.economia
-          ? contenido(actual.economia, actual.fecha, opciones, primera)
+          ? contenido(actual.economia, actual.fecha, opciones, primera, actual.moneda)
           : [el('p', { class: 'economia__vacio' }, t('juego.economia.sinDatos'))]),
       );
       primera = false;

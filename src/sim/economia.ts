@@ -640,11 +640,16 @@ function comercioCon(
   };
 }
 
-/** Lo que queda del consumo cuando lo importado se encarece (o se abarata; 1 = igual). */
+/** Lo que queda de la inversión con los controles de capital (1 = no hay). */
+const inversionConControles = (economia: EconomiaPais): number =>
+  moneda.controles.niveles[economia.exterior?.controles ?? 0]!.inversion;
+
+/** Lo que queda del consumo cuando lo importado se encarece (o se abarata), y con un corralito. */
 function consumoConLaMoneda(economia: EconomiaPais): number {
   const { importaciones } = economia.demandaBase;
   const real = recortar(economia.exterior?.real ?? 0, [-com.limite, com.limite]);
-  return 1 + (com.renta * real * importaciones) / (1 + importaciones);
+  const controles = moneda.controles.niveles[economia.exterior?.controles ?? 0]!.consumo;
+  return controles * (1 + (com.renta * real * importaciones) / (1 + importaciones));
 }
 
 const CLAVES_DEMANDA = [
@@ -705,6 +710,7 @@ export function demandaConConfianza(economia: EconomiaPais): DemandaEconomia {
       (1 + (confianza.efectoConsumo * (economia.confianzaConsumidores - 100)) / 100),
     inversion:
       inversionBase *
+      inversionConControles(economia) *
       inversionConInflacion(economia.inflacion) *
       (1 + (confianza.efectoInversion * (economia.confianzaEmpresas - 100)) / 100),
   };

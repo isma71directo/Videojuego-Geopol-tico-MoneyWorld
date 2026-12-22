@@ -1,0 +1,157 @@
+/** Economía › Moneda y los nombres de las monedas (tarea f27-t2). */
+// @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ConjuntoPaises } from '../src/datos/paises';
+import config from '../src/sim/config/moneda.json';
+import { crearPartida, type Partida } from '../src/sim/partida';
+import { decidirMoneda, type AccionMoneda } from '../src/sim/politica-cambiaria';
+import { refrescarMoneda, vistaMoneda } from '../src/ui/moneda-vista';
+import {
+  cambioDeValor,
+  monedaEnUnaLinea,
+  nombreMoneda,
+  simboloMoneda,
+  textoCambio,
+} from '../src/ui/nombres-moneda';
+
+const leer = (ruta: string) => JSON.parse(readFileSync(resolve(ruta), 'utf8'));
+const paises = leer('public/data/paises-2010.json') as ConjuntoPaises;
+const gobiernos = leer('public/data/gobiernos-2010.json').paises;
+const original = crearPartida(
+  { paisId: 'ESP', dificultad: 'normal', eventosHistoricos: true, semilla: 3 },
+  paises.paises,
+  gobiernos,
+);
+
+function abrir(paisId: string, preparar?: (partida: Partida) => void) {
+  const partida = structuredClone(original);
+  partida.jugador = { ...partida.jugador, paisId };
+  preparar?.(partida);
+  const decidir = vi.fn((accion: AccionMoneda) => {
+    decidirMoneda(partida, paisId, accion);
+    refrescarMoneda();
+  });
+  const elemento = vistaMoneda({ partida, decidir });
+  document.body.replaceChildren(elemento);
+  const pulsar = (texto: string): void => {
+    const b = [...elemento.querySelectorAll('button')].find((x) => x.textContent === texto);
+    if (!b) throw new Error(`No está el botón «${texto}»`);
+    b.click();
+  };
+  const mover = (valor: number): void => {
+    const mando = elemento.querySelector<HTMLInputElement>('.deslizador__control')!;
+    mando.value = String(valor);
+    mando.dispatchEvent(new Event('input', { bubbles: true }));
+    mando.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  return { partida, elemento, decidir, pulsar, mover };
+}
+
+beforeEach(() => document.body.replaceChildren());
+
+describe('los nombres de las monedas', () => {
+  it('todas tienen nombre en español, sin años ni códigos sueltos', () => {
+    for (const codigo of new Set([...Object.values(config.codigos), 'XOF', 'XAF', 'XCD'])) {
+      const nombre = nombreMoneda(codigo);
+      expect(nombre, codigo).not.toBe(codigo);
+      expect(nombre, codigo).not.toMatch(/\d{4}/);
+      expect(simboloMoneda(codigo), codigo).toBeTruthy();
+    }
+    expect(nombreMoneda('EGP')).toBe('libra egipcia');
+    expect(simboloMoneda('EUR')).toBe('€');
+    // El «$» a secas es siempre el dólar de Estados Unidos.
+    expect(simboloMoneda('ARS')).toBe('ARS');
+  });
+
+  it('el cambio se lee en el sentido que da un número mayor que uno', () => {
+    expect(textoCambio(original.monedas!, 'EGY')).toBe('1 $ = 5,622 EGP');
+    expect(textoCambio(original.monedas!, 'EUR')).toMatch(/^1 € = 1,3\d* \$$/);
+    expect(textoCambio(original.monedas!, 'USA')).toMatch(/^1 € = 1,3/);
+    expect(cambioDeValor(original.monedas!, 'EGY', 12)).toBeNull();
+    expect(cambioDeValor(original.monedas!, 'EGY')).toBeCloseTo(0);
+  });
+
+  it('en la ficha de un país, en una línea', () => {
+    expect(monedaEnUnaLinea(original.monedas, 'EGY')).toBe('Libra egipcia · 1 $ = 5,622 EGP');
+    expect(monedaEnUnaLinea(original.monedas, 'EST')).toBe('Corona estonia · atada al euro');
+    expect(monedaEnUnaLinea(undefined, 'EGY')).toBeUndefined();
+  });
+});
+
+describe('la pestaña Moneda', () => {
+  it('avisa de cuándo se agotan las reservas y enseña lo que cuesta antes de devaluar', () => {
+    const { elemento, mover, pulsar, decidir, partida } = abrir('EGY', (p) => {
+      p.monedas!.EGY!.equilibrio = -0.3;
+      p.monedas!.EGY!.mercado = -0.3;
+    });
+    expect(elemento.textContent).toContain('Libra egipcia'.toLowerCase());
+    expect(elemento.textContent).toContain('Fija al dólar');
+    expect(elemento.querySelector('.moneda__aviso')!.textContent).toMatch(
+      /se agotarán en \S+ de 20/,
+    );
+    expect(elemento.querySelector('.boton--principal')).toBeNull();
+    mover(-20);
+    const costes = elemento.querySelector('.moneda__costes')!.textContent!;
+    expect(costes).toContain('Popularidad');
+    expect(costes).toContain('−');
+    const exportaciones = elemento.querySelector('[data-medida="exportaciones"]')!;
+    expect(exportaciones.lastElementChild!.getAttribute('data-tono')).toBe('bien');
+    // (Mover el mando no decide nada: hace falta el botón.)
+    expect(decidir).not.toHaveBeenCalled();
+    pulsar('Devaluar un 20 %');
+    expect(decidir).toHaveBeenCalledWith({ tipo: 'mover', cambio: -0.2 });
+    expect(partida.monedas!.EGY!.valor).toBeCloseTo(Math.log(0.8));
+    // Y no se puede repetir hasta dentro de unos meses.
+    expect(elemento.querySelector<HTMLInputElement>('.deslizador__control')!.disabled).toBe(true);
+    expect(elemento.textContent).toContain('Solo se puede volver a cambiar desde el');
+  });
+
+  it('una moneda flotante compra o vende reservas, y puede atarse', () => {
+    const { elemento, mover, pulsar, decidir, partida } = abrir('MEX');
+    expect(elemento.textContent).toContain('Flotante');
+    mover(100);
+    const antes = partida.monedas!.MEX!.reservas;
+    elemento.querySelector<HTMLButtonElement>('.boton--principal')!.click();
+    expect(decidir.mock.calls[0]![0].tipo).toBe('reservas');
+    expect(partida.monedas!.MEX!.reservas).toBeGreaterThan(antes);
+    pulsar('Atarla al dólar');
+    expect(elemento.querySelector<HTMLElement>('.moneda__decisiones')!.dataset.prueba).toBe(
+      'regimen',
+    );
+    pulsar('Atar la moneda al dólar');
+    expect(partida.monedas!.MEX).toMatchObject({ regimen: 'fija', ancla: 'USA' });
+  });
+
+  it('los controles explican lo que cuestan, y elegirlos dos veces los descarta', () => {
+    const { elemento, pulsar } = abrir('MEX');
+    pulsar('Corralito');
+    expect(elemento.textContent).toContain('la inversión baja un 14 %');
+    expect(elemento.textContent).toContain('Decretar el corralito');
+    pulsar('Corralito');
+    expect(elemento.textContent).not.toContain('Decretar el corralito');
+    expect(elemento.textContent).toContain('El dinero entra y sale sin límites.');
+  });
+
+  it('dice por qué no se puede: sin reservas no se ata una moneda', () => {
+    const { elemento, pulsar } = abrir('MEX', (p) => {
+      p.monedas!.MEX!.reservas = 1e9;
+    });
+    pulsar('Atarla al euro');
+    expect(elemento.textContent).toContain('hacen falta al menos 3 meses de importaciones');
+    expect(elemento.querySelector('.boton--principal')).toBeNull();
+  });
+
+  it('quien comparte la moneda no tiene mandos', () => {
+    const { elemento } = abrir('ESP');
+    expect(elemento.textContent).toContain('comparte el euro con otros');
+    expect(elemento.querySelector('input, button')).toBeNull();
+    expect(abrir('ECU').elemento.textContent).toContain('usa el dólar estadounidense');
+  });
+
+  it('el dólar no se ata a nada', () => {
+    const { elemento } = abrir('USA');
+    expect(elemento.textContent).toContain('siempre flota');
+  });
+});

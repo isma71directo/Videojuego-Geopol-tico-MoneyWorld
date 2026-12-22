@@ -2,7 +2,7 @@
  * Cómo se cuenta lo que pasa en el mundo (Fase 23): el titular con su ciudad, lo que ha pasado y
  * sus cifras. Lo usan los avisos, las noticias y el historial de cada país.
  */
-import { dineroConSigno, dolares, enteros, porcentaje, textoTipo } from '../compartido/formato';
+import { dineroConSigno, dolares, enteros, textoTipo } from '../compartido/formato';
 import { t } from '../i18n';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import type { Efecto } from '../av/sonido';
@@ -88,9 +88,15 @@ const datosDelBanco = ({ banco }: Acontecimiento): Record<string, string> =>
       }
     : {};
 
+const sinSigno = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
 /** Lo que hace falta para contar lo que le pasa a una moneda (Fase 27). */
 const datosDeLaMoneda = ({ moneda }: Acontecimiento): Record<string, string> =>
-  moneda ? { caida: porcentaje(Math.abs(moneda.caida) * 100) } : {};
+  moneda
+    ? {
+        caida: `${sinSigno.format(Math.abs(moneda.caida ?? 0) * 100)} %`,
+        ancla: moneda.ancla ? t(`juego.moneda.anclas.${moneda.ancla}`) : '',
+      }
+    : {};
 
 /** El nombre de un país, como lo da la pantalla. */
 export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
@@ -199,6 +205,13 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   bancoIndependiente: 'banco',
   leyBancoRechazada: 'parlamento',
   monedaHundida: 'billete',
+  monedaDevaluada: 'billete',
+  monedaRevaluada: 'billete',
+  monedaFlota: 'billete',
+  monedaFija: 'billete',
+  controlesCapital: 'billete',
+  corralito: 'billete',
+  controlesFin: 'billete',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {

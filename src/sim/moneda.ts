@@ -20,7 +20,6 @@ import { bancoDelPais, esUnion, miembrosDe } from './banco-central';
 import config from './config/moneda.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, pibNominal, tipoReal, type EconomiaPais } from './economia';
-import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 
 export type Regimen = 'flotante' | 'fija';
@@ -33,8 +32,27 @@ export interface HechoMoneda {
   /** El banco que la emite. */
   id: string;
   /** Cuánto pierde (tanto por uno; negativo, si gana). */
-  caida: number;
+  caida?: number;
+  /** A qué queda atada. */
+  ancla?: Ancla;
 }
+
+/** Controles de capital: ninguno, límite a la salida de dinero o corralito. */
+export type NivelControles = 0 | 1 | 2;
+export const NIVELES_CONTROLES: readonly NivelControles[] = [0, 1, 2];
+
+/** Lo que cambia en la economía cada nivel de controles. */
+export interface DefinicionControles {
+  salida: number;
+  inversion: number;
+  consumo: number;
+  popularidad: number;
+  confianza: number;
+  recargo: number;
+  retenido: number;
+}
+export const controlesDe = (nivel: NivelControles = 0): DefinicionControles =>
+  config.controles.niveles[nivel]!;
 
 export interface Moneda {
   regimen: Regimen;
@@ -50,6 +68,11 @@ export interface Moneda {
   /** Reservas de divisas y oro (dólares) y lo que cambiaron el último mes. */
   reservas: number;
   flujo: number;
+  controles: NivelControles;
+  /** Lo que se ha comprado (o vendido) este mes (dólares). */
+  intervenido: number;
+  /** Desde cuándo se puede volver a cambiar cada cosa. */
+  desde: { regimen?: string; mover?: string; controles?: string };
   /** Unidades por dólar y reservas de cada mes desde que empezó la partida (para los gráficos). */
   serie: number[];
   serieReservas: number[];
@@ -68,6 +91,8 @@ export interface SectorExterior {
   deficit2010: number;
   /** Parte de la deuda pública en divisas (tanto por uno). */
   deudaDivisas: number;
+  /** Los controles de capital en vigor (sin ellos, no está). */
+  controles?: NivelControles;
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -174,7 +199,10 @@ function dentroDe(partida: Partida, banco: string): Mundo | null {
 
 /** El valor que pide el mercado para una moneda. */
 export function valorDeMercado(moneda: Moneda, dentro: Mundo, mundo: Mundo): number {
-  return moneda.equilibrio + (dentro.empuje - mundo.empuje) - dentro.precios + mundo.precios;
+  const empuje = dentro.empuje - mundo.empuje;
+  // (Los controles de capital frenan la salida de dinero, no la entrada.)
+  const frenado = empuje < 0 ? empuje * controlesDe(moneda.controles).salida : empuje;
+  return moneda.equilibrio + frenado - dentro.precios + mundo.precios;
 }
 
 // ── Al empezar ──
@@ -222,6 +250,9 @@ export function ponerMonedas(
       equilibrio: 0 - ((config.desalineacion as Record<string, number>)[banco] ?? 0),
       reservas: 0,
       flujo: 0,
+      controles: 0,
+      intervenido: 0,
+      desde: {},
       serie: [],
       serieReservas: [],
     };
@@ -277,11 +308,12 @@ export function flujoDeReservas(moneda: Moneda, pib: number, meses: number): num
   const cara = desalineacion(moneda);
   const cuenta = Math.sign(cara) * Math.min(r.limite, Math.max(0, Math.abs(cara) - r.margen));
   const panico = cuenta > 0 ? 1 + r.panico * entre(1 - meses / r.mesesPanico, 0, 1) : 1;
-  return (-r.porDesalineacion * cuenta * panico * pib) / 12;
+  const salida = cuenta > 0 ? controlesDe(moneda.controles).salida : 1;
+  return (-r.porDesalineacion * cuenta * panico * salida * pib) / 12;
 }
 
 /** El PIB (dólares de ahora al año) de los países de una moneda. */
-function pibDe(partida: Partida, banco: string): number {
+export function pibDe(partida: Partida, banco: string): number {
   const total = paisesDe(banco).reduce((suma, id) => {
     const economia = partida.paises[id]?.economia;
     return suma + (economia ? pibNominal(economia) : 0);
@@ -297,18 +329,22 @@ const paisDeLaMoneda = (partida: Partida, banco: string): string | null =>
       ? banco
       : null;
 
+/** La moneda deja de estar atada y cae más allá del mercado. Devuelve lo que pierde. */
+function soltarMoneda(moneda: Moneda): number {
+  const antes = moneda.valor;
+  moneda.regimen = 'flotante';
+  moneda.ancla = null;
+  moneda.valor = Math.min(moneda.valor, moneda.mercado) - config.caida.exceso;
+  return 1 - Math.exp(moneda.valor - antes);
+}
+
 /**
  * Se acaban las reservas: la moneda deja de estar atada y cae más allá del mercado; los hogares y las
  * empresas pierden confianza y los inversores piden más por prestar.
  */
 export function hundirMoneda(partida: Partida, banco: string, fecha: string): void {
-  const moneda = partida.monedas![banco]!;
-  const antes = moneda.valor;
   const c = config.caida;
-  moneda.regimen = 'flotante';
-  moneda.ancla = null;
-  moneda.valor = Math.min(moneda.valor, moneda.mercado) - c.exceso;
-  // (Lo que era cara ya no pesa: a partir de ahora manda el mercado.)
+  const caida = soltarMoneda(partida.monedas![banco]!);
   for (const id of paisesDe(banco)) {
     const estado = partida.paises[id];
     if (!estado?.economia) continue;
@@ -320,7 +356,7 @@ export function hundirMoneda(partida: Partida, banco: string, fecha: string): vo
     anotarDecision(partida, pais, 'monedaHundida', {
       fecha,
       popularidad: c.popularidad,
-      moneda: { id: banco, caida: 1 - Math.exp(moneda.valor - antes) },
+      moneda: { id: banco, caida },
     });
   }
 }
@@ -350,6 +386,8 @@ export function notarLaMoneda(estado: EstadoPais, moneda: Moneda, mundo: Mundo):
   const { economia, presupuesto, mercado } = estado;
   const exterior = economia?.exterior;
   if (!economia || !exterior) return;
+  if (moneda.controles > 0) exterior.controles = moneda.controles;
+  else delete exterior.controles;
   const real = moneda.valor + Math.log(economia.nivelPrecios) - mundo.precios;
   const sube = real - exterior.real;
   exterior.real = real;
@@ -380,10 +418,12 @@ export function notarLaMoneda(estado: EstadoPais, moneda: Moneda, mundo: Mundo):
 export interface CambioPrevisto {
   moneda: Moneda;
   mundo: Mundo;
-  /** ¿La mueve él solo? (Flota y es suya.) */
+  /** ¿Es solo suya? (Con la de una unión o la de otro, el país no la mueve.) */
   propia: boolean;
-  /** Lo que baja al año, si no: lo que suben los precios de quien la gobierna (tanto por uno). */
+  /** Lo que baja al año la moneda que manda en la suya: lo que suben sus precios (tanto por uno). */
   baja: number;
+  /** Lo que vale el dólar, para contar las reservas. */
+  dolar: number;
 }
 
 /** La moneda de un país para una previsión, o undefined si no tiene. */
@@ -391,7 +431,7 @@ export function cambioPara(partida: Partida, pais: string): CambioPrevisto | und
   const banco = bancoDelPais(pais);
   const moneda = partida.monedas?.[banco];
   if (!moneda) return undefined;
-  const manda = moneda.regimen === 'fija' ? moneda.ancla! : banco;
+  const manda = moneda.ancla ?? banco;
   let peso = 0;
   let baja = 0;
   for (const id of paisesDe(manda)) {
@@ -401,14 +441,22 @@ export function cambioPara(partida: Partida, pais: string): CambioPrevisto | und
     baja += economia.pib * economia.inflacion;
   }
   return {
-    moneda: { ...moneda },
+    moneda: { ...moneda, serie: [], serieReservas: [] },
     mundo: mundoDe(partida),
-    propia: manda === pais,
+    propia: banco === pais,
     baja: peso > 0 ? baja / peso : 0,
+    dolar: partida.monedas!.USA?.valor ?? 0,
   };
 }
 
-/** Un mes de la moneda en una previsión: los demás países siguen como hasta ahora. */
+/** Las importaciones de un mes de un país, en una previsión (dólares). */
+const importacionesPrevistas = (economia: EconomiaPais, enUnDolar: number): number =>
+  (pibNominal(economia) * enUnDolar * economia.demanda.importaciones) / 12;
+
+/**
+ * Un mes de la moneda en una previsión: los demás países siguen como hasta ahora. Una fija gasta o
+ * acumula reservas y, si se acaban, cae.
+ */
 export function preverMoneda(estado: EstadoPais, cambio: CambioPrevisto): void {
   const { moneda, mundo } = cambio;
   const { economia } = estado;
@@ -416,38 +464,52 @@ export function preverMoneda(estado: EstadoPais, cambio: CambioPrevisto): void {
   if (cambio.propia) {
     const dentro = { precios: Math.log(economia.nivelPrecios), empuje: empujeDe(economia) };
     moneda.mercado = valorDeMercado(moneda, dentro, mundo);
+  }
+  if (moneda.regimen === 'flotante' && cambio.propia) {
     moneda.valor +=
       (moneda.mercado - moneda.valor) * (1 - Math.pow(0.5, 1 / config.mercado.mesesFlotante));
   } else {
     moneda.valor -= Math.log(1 + cambio.baja) / 12;
+    if (cambio.propia) {
+      const enUnDolar = Math.exp(moneda.valor - cambio.dolar);
+      const alMes = importacionesPrevistas(economia, enUnDolar);
+      moneda.flujo = flujoDeReservas(
+        moneda,
+        pibNominal(economia) * enUnDolar,
+        moneda.reservas / alMes,
+      );
+      moneda.reservas = Math.max(0, moneda.reservas + moneda.flujo);
+      if (moneda.flujo < 0 && moneda.reservas < config.reservasMes.mesesMinimo * alMes) {
+        soltarMoneda(moneda);
+        cambiarConfianza(economia, -config.caida.confianza);
+        if (estado.mercado) estado.mercado.recargo += config.caida.recargo;
+      }
+    }
   }
   notarLaMoneda(estado, moneda, mundo);
 }
 
-/** Sistema de las monedas: cada mes, después de los tipos y antes de la economía. */
-export const sistemaMoneda: Sistema = (pasos, partida) => {
+/** Un mes de todas las monedas y lo que cambian en cada país. */
+export function avanzarMonedas(partida: Partida, fecha: string): void {
   const { monedas } = partida;
   if (!monedas) return;
-  for (const paso of pasos) {
-    if (paso.ritmo !== 'mensual') continue;
-    const mundo = mundoDe(partida);
-    const bancos = Object.keys(monedas);
-    // Primero, las que flotan; después, las que siguen a otra.
-    const antes = new Map(bancos.map((banco) => [banco, monedas[banco]!.valor]));
-    for (const banco of bancos) {
-      if (monedas[banco]!.regimen === 'flotante') avanzarMoneda(partida, banco, mundo, paso.fecha);
-    }
-    for (const banco of bancos) {
-      const moneda = monedas[banco]!;
-      if (moneda.regimen !== 'fija') continue;
-      moneda.valor += monedas[moneda.ancla!]!.valor - antes.get(moneda.ancla!)!;
-      avanzarMoneda(partida, banco, mundo, paso.fecha);
-    }
-    const despues = mundoDe(partida);
-    for (const [id, estado] of Object.entries(partida.paises)) {
-      const moneda = monedaDelPais(partida, id);
-      if (moneda) notarLaMoneda(estado, moneda, despues);
-    }
-    for (const banco of bancos) apuntar(monedas, banco);
+  const mundo = mundoDe(partida);
+  const bancos = Object.keys(monedas);
+  // Primero, las que flotan; después, las que siguen a otra.
+  const antes = new Map(bancos.map((banco) => [banco, monedas[banco]!.valor]));
+  for (const banco of bancos) {
+    if (monedas[banco]!.regimen === 'flotante') avanzarMoneda(partida, banco, mundo, fecha);
   }
-};
+  for (const banco of bancos) {
+    const moneda = monedas[banco]!;
+    if (moneda.regimen !== 'fija') continue;
+    moneda.valor += monedas[moneda.ancla!]!.valor - antes.get(moneda.ancla!)!;
+    avanzarMoneda(partida, banco, mundo, fecha);
+  }
+  const despues = mundoDe(partida);
+  for (const [id, estado] of Object.entries(partida.paises)) {
+    const moneda = monedaDelPais(partida, id);
+    if (moneda) notarLaMoneda(estado, moneda, despues);
+  }
+  for (const banco of bancos) apuntar(monedas, banco);
+}

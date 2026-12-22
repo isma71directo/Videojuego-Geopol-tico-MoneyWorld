@@ -62,8 +62,15 @@ export const DECISIONES_HACIENDA = {
   bancoIntervenido: 'economia',
   bancoIndependiente: 'economia',
   leyBancoRechazada: 'economia',
-  // La moneda (src/sim/moneda.ts).
+  // La moneda (src/sim/moneda.ts y politica-cambiaria.ts).
   monedaHundida: 'economia',
+  monedaDevaluada: 'economia',
+  monedaRevaluada: 'economia',
+  monedaFlota: 'economia',
+  monedaFija: 'economia',
+  controlesCapital: 'economia',
+  corralito: 'economia',
+  controlesFin: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

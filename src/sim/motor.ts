@@ -33,6 +33,8 @@ import {
   type AccionBanco,
   type PoliticaMonetariaPropia,
 } from './politica-monetaria';
+import type { Monedas } from './moneda';
+import { decidirMoneda, type AccionMoneda } from './politica-cambiaria';
 import { recordarPrevision } from './prevision';
 import {
   horaAbsoluta,
@@ -78,6 +80,8 @@ export type OrdenMotor =
   | { tipo: 'negociar'; accion: AccionNegociacion }
   /** Lo que decide sobre su banco central y los tipos de interés (tarea f26-t2). */
   | { tipo: 'bancoCentral'; accion: AccionBanco }
+  /** Lo que decide sobre su moneda (tarea f27-t2), al momento. */
+  | { tipo: 'moneda'; accion: AccionMoneda }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -129,6 +133,8 @@ export interface BancoMotor {
   politica: PoliticaMonetariaPropia;
   id: string;
   banco: BancoCentral;
+  /** Las monedas, que también cambian con lo que se decide (Fase 27). */
+  monedas?: Monedas;
   propio: Pick<EstadoPais, 'tesoreria' | 'popularidad' | 'economia' | 'mercado'>;
 }
 
@@ -219,6 +225,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         politica: politicaDe(partida),
         id,
         banco: partida.bancos[id]!,
+        monedas: partida.monedas,
         propio: { tesoreria, popularidad, economia, mercado },
       },
     ]);
@@ -324,6 +331,10 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       }
       if (orden.tipo === 'bancoCentral') {
         if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
+        return [...banco(), ...noticias()];
+      }
+      if (orden.tipo === 'moneda') {
+        if (!partida || !decidirMoneda(partida, partida.jugador.paisId, orden.accion)) return [];
         return [...banco(), ...noticias()];
       }
       if (orden.tipo === 'responder') {

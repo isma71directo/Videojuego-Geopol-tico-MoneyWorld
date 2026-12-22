@@ -393,5 +393,98 @@
       "medio-alto": 0.2,
       "alto": 0.05
     }
+  },
+  "$comentarioDecisiones": "Lo que puede decidir un Gobierno con moneda propia (tarea f27-t2). Los costes van en puntos de popularidad y de confianza, y en tanto por uno de credibilidad del banco central. «mover»: devaluar o revaluar una moneda fija (tanto por uno), con un coste fijo y otro por unidad; entre dos cambios, «meses» meses; no puede quedar más de «barata» por debajo del mercado. «regimen»: pasar a flotar mueve de golpe «salto» de lo que se aparta del mercado; atarla pide «mesesDeReservas» meses de importaciones; entre dos cambios, «meses» meses. «reservas»: cada mes se compra o se vende hasta «maximo» del PIB; una moneda flotante se mueve «porPib» por unidad de PIB, y el dinero creado para comprarlas sube los precios «precios» por unidad.",
+  "decisiones": {
+    "mover": {
+      "minimo": -0.5,
+      "maximo": 0.3,
+      "meses": 3,
+      "popularidad": 1,
+      "popularidadPorParte": 12,
+      "confianza": 2,
+      "confianzaPorParte": 15,
+      "credibilidad": 0.02,
+      "credibilidadPorParte": 0.25,
+      "barata": 0.35
+    },
+    "regimen": {
+      "meses": 12,
+      "mesesDeReservas": 3,
+      "salto": 0.5,
+      "flotar": {
+        "popularidad": 1,
+        "confianza": 3,
+        "credibilidad": 0.05
+      },
+      "fijar": {
+        "credibilidad": 0.04
+      }
+    },
+    "reservas": {
+      "maximo": 0.015,
+      "porPib": 1.2,
+      "precios": 0.3
+    }
+  },
+  "$comentarioControles": "Controles de capital: ninguno, límite a la salida de dinero y corralito. «salida»: parte de la fuga que sigue saliendo; «inversion» y «consumo»: lo que queda de ellos mientras duran; al ponerlos cuestan popularidad y confianza, y la prima sube «recargo» puntos que se apagan. Al quitarlos vuelve «vuelve» de lo que costaron, y sale de golpe el dinero retenido: «retenido» meses de importaciones. Entre dos cambios, «meses» meses.",
+  "controles": {
+    "meses": 2,
+    "vuelve": 0.4,
+    "niveles": [
+      {
+        "salida": 1,
+        "inversion": 1,
+        "consumo": 1,
+        "popularidad": 0,
+        "confianza": 0,
+        "recargo": 0,
+        "retenido": 0
+      },
+      {
+        "salida": 0.5,
+        "inversion": 0.96,
+        "consumo": 0.995,
+        "popularidad": 2,
+        "confianza": 4,
+        "recargo": 0.6,
+        "retenido": 0.3
+      },
+      {
+        "salida": 0.15,
+        "inversion": 0.86,
+        "consumo": 0.96,
+        "popularidad": 12,
+        "confianza": 15,
+        "recargo": 2.5,
+        "retenido": 0.8
+      }
+    ]
+  },
+  "$comentarioIa": "Lo que hacen los gobiernos de la IA cada mes (probabilidades). Con una moneda «cara», o con pocas reservas y algo cara, devalúan antes cuanto mejor es su Ministerio de Economía; los que no lo hacen a tiempo se quedan sin reservas. Con una moneda muy barata y los precios altos, a veces revalúan.",
+  "ia": {
+    "cara": 0.12,
+    "algoCara": 0.05,
+    "mesesJustos": 5,
+    "mesesHolgados": 12,
+    "devaluar": 0.02,
+    "devaluarPorServicio": 0.18,
+    "parte": [0.6, 1.1],
+    "flotar": 0.2,
+    "servicioFlotar": 55,
+    "barata": 0.12,
+    "revaluar": 0.04,
+    "revaluacion": 0.03,
+    "mesesControles": 2.5,
+    "controles": 0.12,
+    "mesesCorralito": 1.4,
+    "servicioCorralito": 42,
+    "corralito": 0.06,
+    "quitar": 0.08,
+    "mesesTranquilos": 4,
+    "mesesObjetivo": 4,
+    "compra": 0.0025,
+    "fijar": 0.006,
+    "inflacionFijar": 0.1
   }
 }

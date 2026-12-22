@@ -15,7 +15,7 @@ import {
   type FotoImpuestos,
 } from './efectos-impuestos';
 import { haciendaDelMes, type PresupuestoDecidido } from './hacienda';
-import { cambioPara, preverMoneda, type CambioPrevisto } from './moneda';
+import { cambioPara, preverMoneda, type CambioPrevisto, type Moneda } from './moneda';
 import type { EstadoPais, Partida } from './partida';
 import {
   avanzarPresupuesto,
@@ -61,6 +61,11 @@ export interface MesPrevisto extends FotoImpuestos {
   tipo: number | null;
   tipoMercado: number | null;
   empresas: number;
+  /** Lo que se vende y se compra fuera (dólares de 2010 al año). */
+  exportaciones: number;
+  importaciones: number;
+  /** Su moneda, si es solo suya (Fase 27). */
+  moneda: Pick<Moneda, 'regimen' | 'reservas' | 'valor'> | null;
   /** De qué impuestos sale lo que se recauda (dinero al año). */
   grupos: Record<string, number>;
   /** La probabilidad de una protesta en un año, con lo que hay ese mes (sin los datos, null). */
@@ -137,6 +142,15 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
       tipo: economia.monetaria?.tipo ?? null,
       tipoMercado: mercado?.tipoMercado ?? null,
       empresas: presupuesto.efectos?.empresas ?? 1,
+      exportaciones: economia.pib * economia.demanda.exportaciones,
+      importaciones: economia.pib * economia.demanda.importaciones,
+      moneda: cambio?.propia
+        ? {
+            regimen: cambio.moneda.regimen,
+            reservas: cambio.moneda.reservas,
+            valor: cambio.moneda.valor,
+          }
+        : null,
       grupos: recaudacionPorGrupo(presupuesto, economia),
       protestas: conDatos(estado) ? riesgoDeProtestas(id, estado) : null,
     };
