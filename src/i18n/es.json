@@ -2523,6 +2523,21 @@
           "nombre": "Fin de un acuerdo de crédito",
           "titular": "Termina en {pais} el acuerdo de crédito para {sector}",
           "texto": "Los bancos ya no dan préstamos nuevos con el acuerdo. Los que se han dado se seguirán devolviendo."
+        },
+        "parteComprada": {
+          "nombre": "Compra de una parte de un banco",
+          "titular": "{pais} compra una parte de {entidad}",
+          "texto": "El Estado cobrará su parte de los beneficios del banco y perderá el dinero si se hunde."
+        },
+        "parteVendida": {
+          "nombre": "Venta de una parte de un banco",
+          "titular": "{pais} vende acciones de {entidad}",
+          "texto": "El Estado recupera lo que valen ahora y deja de cobrar esos beneficios."
+        },
+        "ordenBanco": {
+          "nombre": "Cambio en un banco del Estado",
+          "titular": "{pais} pide a {entidad} que {orden}",
+          "texto": "El Estado decide en este banco porque es suyo o porque tiene una parte grande."
         }
       },
       "clases": {
@@ -2720,7 +2735,9 @@
         },
         "salvado": "Lo ha salvado un préstamo de {pais}.",
         "ajena": "El Gobierno de {pais} tiene hasta el {fecha} para decidir. Hasta entonces se le puede prestar dinero, o retirar el que tengan allí los bancos propios, en Economía › Bancos.",
-        "verContagio": "Ver el contagio en el mapa"
+        "verContagio": "Ver el contagio en el mapa",
+        "socioPierde": "El Estado pierde los {dinero} que puso en el banco.",
+        "socioSigue": "Los {dinero} que ya puso el Estado se suman a lo que cuesta."
       },
       "bolsa": {
         "situacion": "Los precios siguen cayendo porque muchos inversores venden por miedo. Se compara lo que puede caer todavía con cada medida.",
@@ -3387,7 +3404,8 @@
         "estallido": "Riesgo de estallido en un año",
         "costePublica": "Coste de la banca pública",
         "sector": "Producción del sector",
-        "costeAcuerdos": "Coste para el Estado"
+        "costeAcuerdos": "Coste para el Estado",
+        "capital": "Capital del banco"
       },
       "evolucion": {
         "titulo": "Evolución",
@@ -3492,6 +3510,48 @@
           "comercio": "el comercio y el turismo",
           "transporte": "el transporte"
         }
+      },
+      "socio": {
+        "abrir": "Comprar una parte",
+        "cambiar": "Cambiar la parte",
+        "dirigir": "Dirigir el banco",
+        "cerrar": "Cerrar",
+        "tiene": "El Estado tiene un {parte} %: {valor}",
+        "mando": "Parte del banco",
+        "ayuda": "Con un {minimo} % o más, el Estado decide cuánto presta",
+        "mover": "Al mover el mando se muestra lo que cuesta o lo que se cobra.",
+        "noVenden": "El banco tiene poco capital y no se puede comprar una parte.",
+        "paga": "Se pagan",
+        "cobra": "Se cobran",
+        "gana": "Ganancia",
+        "alAnio": "Beneficio al año, si sigue así",
+        "popularidad": "Popularidad",
+        "tesoreria": "Tesorería después",
+        "comprar": "Comprar un {parte} %",
+        "vender": "Vender un {parte} %",
+        "puesto": "El Estado pagó",
+        "vale": "Ahora vale",
+        "cobrado": "Beneficios cobrados",
+        "pedir": "Qué se le pide al banco",
+        "aprobarOrden": "Aprobar el cambio",
+        "ordenes": {
+          "libre": {
+            "titulo": "Que decida solo",
+            "texto": "El banco presta y guarda capital según le conviene.",
+            "noticia": "decida por su cuenta cuánto presta"
+          },
+          "prestar": {
+            "titulo": "Que preste más",
+            "texto": "Da más crédito, también a clientes con más riesgo. Gana menos y queda con menos capital para una crisis.",
+            "noticia": "preste más"
+          },
+          "guardar": {
+            "titulo": "Que guarde capital",
+            "texto": "Presta menos y a clientes más seguros. Soporta mejor una crisis.",
+            "noticia": "guarde más capital"
+          }
+        },
+        "sinBeneficio": "El banco tiene pérdidas: mientras sigan, apenas repartirá dinero. Por eso ahora cuesta menos."
       }
     },
     "bolsa": {

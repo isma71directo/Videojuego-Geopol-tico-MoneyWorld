@@ -171,6 +171,34 @@ describe('Economía › Bancos', () => {
     expect(elemento.querySelector('.economia__vacio')).not.toBeNull();
   });
 
+  it('comprar una parte de un banco: se ve lo que cuesta y, con un 30 %, se le pide que preste más', () => {
+    const { elemento, decidir, mover, pulsar, partida } = abrir();
+    const abrirBanco = () => elemento.querySelector<HTMLButtonElement>('[data-socio]')!.click();
+    abrirBanco();
+    const panel = () => elemento.querySelector('.bancos__socio-panel')!;
+    expect(panel().querySelector('.boton--principal')).toBeNull();
+    expect(panel().querySelector('[data-orden]')).toBeNull();
+    mover('socio', 30);
+    expect(panel().textContent).toContain('Se pagan');
+    pulsar('Comprar un 30 %');
+    const { bancos } = partida.paises.ESP!.banca!;
+    expect(decidir.mock.lastCall![0]).toEqual({
+      tipo: 'participar',
+      banco: bancos[0]!.id,
+      parte: 0.3,
+    });
+    expect(elemento.querySelector('.bancos__socio')!.textContent).toContain('30 %');
+    expect(titularDe(partida.paises.ESP!.historial!.at(-1)!)).toMatch(
+      /^España compra una parte de/,
+    );
+    abrirBanco();
+    elemento.querySelector<HTMLButtonElement>('[data-orden="prestar"]')!.click();
+    expect(panel().querySelector('[data-medida="capital"] [data-tono="mal"]')).not.toBeNull();
+    pulsar('Aprobar el cambio');
+    expect(bancos[0]!.orden).toBe('prestar');
+    expect(elemento.textContent).not.toMatch(/juego\.|NaN|undefined|\{/);
+  });
+
   it('un acuerdo de crédito: se elige el sector, se ve lo que cambia y, al firmarlo, lo que hace', () => {
     const { elemento, decidir, mover, pulsar, partida } = abrir();
     elemento.querySelector<HTMLButtonElement>('[data-sector="agricultura"]')!.click();

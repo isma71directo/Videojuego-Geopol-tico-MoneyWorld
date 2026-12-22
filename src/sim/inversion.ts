@@ -117,7 +117,7 @@ export function preverInversion(
 }
 
 /** Lo que dice la gente de una ganancia o una pérdida del Estado (en % de la economía). */
-const juicio = (porCien: number): number => {
+export const juicio = (porCien: number): number => {
   const p = config.popularidad;
   return entre((porCien > 0 ? p.ganancia : p.perdida) * porCien, -p.maximo, p.maximo) || 0;
 };
@@ -243,6 +243,7 @@ export function venderBanco(partida: Partida, pais: string, id: number): boolean
   const estado = partida.paises[pais]!;
   const b = estado.banca!.bancos.find((banco) => banco.id === id)!;
   delete b.publico;
+  delete b.orden;
   estado.tesoreria += previsto.precio;
   const nota = anotarDecision(partida, pais, 'bancoVendido', {
     fecha: partida.fecha,

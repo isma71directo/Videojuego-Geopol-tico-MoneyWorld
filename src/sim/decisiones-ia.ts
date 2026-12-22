@@ -95,6 +95,10 @@ export const DECISIONES_HACIENDA = {
   // Los acuerdos de crédito (src/sim/credito-dirigido.ts).
   acuerdoCredito: 'economia',
   acuerdoTerminado: 'economia',
+  // El Estado, socio de los bancos (src/sim/socio-bancos.ts).
+  parteComprada: 'economia',
+  parteVendida: 'economia',
+  ordenBanco: 'economia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

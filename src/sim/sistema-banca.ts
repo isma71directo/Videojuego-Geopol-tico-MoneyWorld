@@ -21,6 +21,7 @@ import type { Partida } from './partida';
 import { cobrarPrestamos, primaDeLaGarantia, protegerComoIa } from './politica-bancaria';
 import { regularComoIa } from './regulacion';
 import { atender } from './respuestas';
+import { participarComoIa } from './socio-bancos';
 
 const e = config.estallido;
 
@@ -73,6 +74,7 @@ export const sistemaBanca: Sistema = (pasos, partida, azar) => {
       protegerComoIa(partida, pais, azar);
       publicaComoIa(partida, pais, azar);
       acordarComoIa(partida, pais, azar);
+      participarComoIa(partida, pais, azar);
       invertirComoIa(partida, pais, azar);
     }
     mesDeLasBolsas(partida, paso.fecha, azar);

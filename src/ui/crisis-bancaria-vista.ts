@@ -81,6 +81,15 @@ export function crisisDelBanco(
       { type: 'button', 'data-opcion': salida, disabled: previsto === null },
       el('strong', {}, t(`juego.respuesta.opciones.${salida}`)),
       el('span', {}, previsto ? descripcion(pais, salida, previsto) : t(`${c}.sinComprador`)),
+      previsto?.socio
+        ? el(
+            'span',
+            { class: 'salida-banco__socio' },
+            t(`${c}.${salida === 'nacionalizar' ? 'socioSigue' : 'socioPierde'}`, {
+              dinero: dolares(previsto.socio),
+            }),
+          )
+        : null,
       previsto ? cifras(previsto, presupuesto.deuda) : null,
     );
     boton.addEventListener('click', () => decidir(salida));

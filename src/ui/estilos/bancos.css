@@ -190,7 +190,7 @@
   font-size: 12px;
 }
 
-.bancos .bancos__preparado td {
+.bancos .bancos__preparado > td {
   padding: 10px 12px;
   background: rgb(120 170 255 / 6%);
   text-align: left;
@@ -343,4 +343,26 @@
   color: var(--texto-suave);
   font-size: 12px;
   font-weight: 400;
+}
+
+/* El Estado, socio de un banco (ajuste f28-a2). */
+.bancos__socio {
+  display: block;
+  color: var(--acento);
+  font-size: 12px;
+}
+
+.bancos__socio-panel {
+  display: grid;
+  gap: 8px;
+  padding-block: 6px 10px;
+}
+
+.bancos__socio-panel > .boton {
+  justify-self: start;
+}
+
+.bancos__subtitulo {
+  margin: 6px 0 0;
+  font-size: 14px;
 }

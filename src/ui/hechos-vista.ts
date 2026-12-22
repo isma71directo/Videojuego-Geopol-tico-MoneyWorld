@@ -78,6 +78,7 @@ export function titularDe(hecho: Acontecimiento): string {
     entidad: entidadDe(hecho),
     destino: destinoDe(hecho),
     sector: sectorDe(hecho),
+    orden: hecho.orden ? t(`juego.bancos.socio.ordenes.${hecho.orden}.noticia`) : '',
     cae: caeDe(hecho),
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
@@ -164,10 +165,14 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   accionesVendidas: ['dineroCobrado', 'neutro'],
   bancoVendido: ['dineroCobrado', 'neutro'],
   acuerdoCredito: ['prestanAlAnio', 'neutro'],
+  parteComprada: ['dineroInvertido', 'neutro'],
+  parteVendida: ['dineroCobrado', 'neutro'],
+  // (Lo que tenía el Estado en el banco.)
+  crisisBancaria: ['dineroPerdido', 'mal'],
 };
 
 /** En lo que se vende, los «daños» son lo que se ha perdido. */
-const VENTAS: readonly TipoHecho[] = ['accionesVendidas', 'bancoVendido'];
+const VENTAS: readonly TipoHecho[] = ['accionesVendidas', 'bancoVendido', 'parteVendida'];
 
 /** Las cifras de un suceso (solo las que cuentan algo). */
 export function cifrasDe(hecho: Acontecimiento): Cifra[] {
@@ -292,6 +297,9 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   bancoVendido: 'banco',
   acuerdoCredito: 'banco',
   acuerdoTerminado: 'banco',
+  parteComprada: 'banco',
+  parteVendida: 'banco',
+  ordenBanco: 'banco',
   accionesCompradas: 'bolsa',
   accionesVendidas: 'bolsa',
   desplomeBolsa: 'bolsa',

@@ -27,6 +27,12 @@ export const filasDelAcuerdo = (sector: SectorCredito): readonly Fila[] => [
   ['costeAcuerdos', (m) => m.acuerdos, 'gasto', false],
 ];
 
+/** Con lo que se le pide a un banco del Estado: su capital, además del crédito y la economía. */
+export const filasDeLaOrden = (banco: number): readonly Fila[] => [
+  ...FILAS_NORMAS.slice(0, 3),
+  ['capital', (m) => m.capital[banco] ?? 0, 'puntos', true],
+];
+
 const unDecimal = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
 
 /** Dentro de dos años, con lo de ahora y con lo que se prueba. */

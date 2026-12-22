@@ -25,6 +25,7 @@ import { invertir, venderBanco } from './inversion';
 import type { Partida } from './partida';
 import { emitirA, saldo } from './presupuesto';
 import { regular, type AccionRegular } from './regulacion';
+import { ordenar, participar, type OrdenBanco } from './socio-bancos';
 
 /** Lo que se ha prestado a otro país para que salve a sus bancos. */
 export interface PrestamoAPais {
@@ -48,6 +49,9 @@ export type AccionBanca =
   /** Acordar préstamos baratos para un sector, o dejar de pedirlos. */
   | ({ tipo: 'acordar' } & PropuestaAcuerdo)
   | { tipo: 'terminarAcuerdo'; sector: SectorCredito }
+  /** Tener esa parte de un banco (tanto por uno), o decidir cuánto presta. */
+  | { tipo: 'participar'; banco: number; parte: number }
+  | { tipo: 'ordenar'; banco: number; orden: OrdenBanco | null }
   /** Vender en la bolsa un banco nacionalizado. */
   | { tipo: 'venderBanco'; banco: number }
   /** Comprar (positivo) o vender (negativo) acciones de un país, en dólares. */
@@ -116,6 +120,10 @@ export function decidirBanca(partida: Partida, pais: string, accion: AccionBanca
       return acordar(partida, pais, accion);
     case 'terminarAcuerdo':
       return terminarAcuerdo(partida, pais, accion.sector);
+    case 'participar':
+      return participar(partida, pais, accion.banco, accion.parte);
+    case 'ordenar':
+      return ordenar(partida, pais, accion.banco, accion.orden);
     case 'venderBanco':
       return venderBanco(partida, pais, accion.banco);
     case 'invertir':

@@ -6,7 +6,7 @@
  */
 import { conDatos, riesgoDeProtestas } from './acontecimientos';
 import { preverMes, type BancoCentral } from './banco-central';
-import { mesDeLaBanca, riesgoDeEstallido, type Banca } from './banca';
+import { mesDeLaBanca, riesgoDeEstallido, solvencia, type Banca } from './banca';
 import { creditoDelPais } from './banca-publica';
 import { avanzarMercado, gestionarCrisis, type MercadoDeuda, type Rating } from './deuda';
 import {
@@ -82,6 +82,8 @@ export interface MesPrevisto extends FotoImpuestos {
   bancaPublica: number;
   vivienda: number | null;
   estallido: number | null;
+  /** El capital de cada banco por cada 100 prestados. */
+  capital: Record<number, number>;
   /** Lo que han costado los acuerdos de crédito en vigor (dólares). */
   acuerdos: number;
   /** Lo que produce cada sector (dólares al año, sin la subida de los precios). */
@@ -185,6 +187,7 @@ export function simular(id: string, pais: PaisParaPrever, opciones: OpcionesPrev
         : null,
       credito: banca ? creditoDelPais(banca) : null,
       bancaPublica: (banca?.publica?.coste ?? 0) * economia.nivelPrecios,
+      capital: Object.fromEntries((banca?.bancos ?? []).map((b) => [b.id, solvencia(b)])),
       acuerdos: (banca?.acuerdos ?? []).reduce((t, a) => t + a.coste, 0) * economia.nivelPrecios,
       sectores: Object.fromEntries(SECTORES.map((s) => [s, economia.sectores[s].valor])) as Record<
         Sector,

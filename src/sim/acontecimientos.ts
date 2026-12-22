@@ -27,6 +27,7 @@ import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
 import { horaAbsoluta, momentoDe } from './reloj';
+import type { OrdenBanco } from './socio-bancos';
 import { atender, cerrarVencidas, type Emergencia } from './respuestas';
 import { calidadObjetivo } from './servicios';
 import { programar } from './sucesos';
@@ -114,6 +115,8 @@ export interface Acontecimiento {
   contagia?: { pais: string; dinero: number }[];
   /** El dinero que ha creado, sacado, prestado o perdido (dólares). */
   dinero?: number;
+  /** Lo que el Estado pide a un banco en el que manda. */
+  orden?: OrdenBanco | 'libre';
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
   sector?: Sector;
   empleos?: number;

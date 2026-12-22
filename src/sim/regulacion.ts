@@ -19,6 +19,7 @@ import { sumarMeses } from './efectos';
 import { cambioPara } from './moneda';
 import type { Partida } from './partida';
 import { simular, type MesPrevisto } from './prevision';
+import type { OrdenBanco } from './socio-bancos';
 
 export type ClaveRegulacion = keyof Regulacion;
 export interface AccionRegular {
@@ -90,6 +91,8 @@ export function regular(partida: Partida, pais: string, accion: AccionRegular): 
 export type PropuestaBancos = Partial<Regulacion> & {
   publica?: number;
   acuerdo?: PropuestaAcuerdo;
+  /** Lo que se le pide a un banco en el que manda el Estado (null: que decida solo). */
+  orden?: { banco: number; pide: OrdenBanco | null };
 };
 
 /** Los meses que se prevén de un cambio de la regulación. */
@@ -107,7 +110,12 @@ export function preverRegulacion(
   const { presupuesto, mercado, tesoreria, popularidad } = estado;
   const economia = structuredClone(estado.economia);
   const banca = structuredClone(estado.banca);
-  const { publica, acuerdo, ...normas } = propuesta ?? {};
+  const { publica, acuerdo, orden, ...normas } = propuesta ?? {};
+  if (orden) {
+    const b = banca.bancos.find(({ id }) => id === orden.banco);
+    if (b && orden.pide) b.orden = orden.pide;
+    else if (b) delete b.orden;
+  }
   if (publica !== undefined) ponerMeta(banca, economia, publica);
   if (acuerdo) ponerAcuerdo(banca, economia, acuerdo, servicioDe(estado, 'economia'));
   for (const [que, valor] of Object.entries(normas) as [ClaveRegulacion, number][]) {
