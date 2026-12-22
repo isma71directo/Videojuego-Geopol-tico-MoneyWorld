@@ -1,16 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.28.0",
-  "actualizado": "2026-12-22T09:17:11Z",
+  "actualizado": "2026-12-22T09:34:11Z",
   "faseActiva": "fase-28",
   "ultimaSesion": {
     "fecha": "2026-12-22",
-    "resumen": "Fase 27 terminada (v0.28.0): monedas, regímenes, reservas, controles de capital, crisis de divisas y salida del euro pactada o inmediata, con monedas dibujadas, gráficos y sonidos.",
-    "siguientePaso": "Preparar con el jugador el plan de la Fase 28 (bancos, bolsa y crisis).",
-    "pendienteDelJugador": [
-      "Probar la v0.27.0",
-      "Revisar y fusionar la solicitud de cambio de la v0.28.0, y probarla en el PC"
-    ]
+    "resumen": "v0.28.0 fusionada. Fase 28 (bancos, bolsa y crisis) concretada con el jugador: bancos con nombre propio y cinco salidas con plazo para cada uno, regulación y banca pública, dinero del Estado en bolsa, y protegerse del contagio o ayudar.",
+    "siguientePaso": "Tarea f28-t1: motor de los bancos, precio de la vivienda y regulación del crédito.",
+    "pendienteDelJugador": ["Probar la v0.28.0"]
   },
   "etapas": [
     {
@@ -1586,29 +1583,36 @@
       "etapa": "B",
       "version": "0.29.0",
       "nombre": "Bancos, bolsa y crisis",
-      "objetivo": "Crisis financieras con contagio",
+      "objetivo": "Crisis financieras con causa, decisiones y contagio",
       "dependeDe": ["fase-27"],
       "hechoCuando": "Puede producirse una crisis financiera y contagiarse",
-      "pruebaJugador": "Seguir en el mapa el contagio de una crisis en una partida de prueba y decidir si rescatar a los bancos",
-      "estado": "pendiente",
+      "pruebaJugador": "Seguir en el mapa el contagio de una crisis en una partida de prueba, decidir qué hacer con cada banco en apuros e invertir en la bolsa de otro país",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f28-t1",
-          "titulo": "Sistema bancario simplificado: solvencia, crédito y rescates (el jugador decide si rescata a sus bancos)",
-          "estado": "pendiente",
-          "fecha": null,
+          "titulo": "Motor de los bancos: de tres a cinco por país, con capital, créditos, hipotecas y dinero en otros países; precio de la vivienda y burbujas; regular el capital y las hipotecas, también la IA",
+          "estado": "en-curso",
+          "fecha": "2026-12-22",
           "enlace": ""
         },
         {
           "id": "f28-t2",
-          "titulo": "Bolsa e índice de precios de la vivienda; burbujas y crisis con contagio",
+          "titulo": "Crisis banco a banco, un suceso con plazo (inyectar dinero público, nacionalizar, vender a otro banco, que paguen accionistas y grandes depositantes o dejarlo caer); contagio según la exposición, y protegerse o ayudar al país en crisis",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
           "id": "f28-t3",
-          "titulo": "Audiovisual: animación del contagio de una crisis en el mapa",
+          "titulo": "Banca pública y bolsa: el índice de cada país, las medidas en una caída, el dinero del Estado en bolsa y la venta de los bancos nacionalizados",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f28-t4",
+          "titulo": "Audiovisual: contagio animado en el mapa, emblemas de los bancos, gráficos de la bolsa y de la vivienda y sonidos",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""

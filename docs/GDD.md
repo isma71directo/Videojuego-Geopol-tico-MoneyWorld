@@ -327,6 +327,17 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Audiovisual (f27-t4):** cada moneda está dibujada con su símbolo (la peseta, el dracma o el marco, si se vuelve a ellos). Gira y suena al devaluar, al revaluar, al hundirse y al estrenar otra. Economía › Moneda incluye dos gráficos mes a mes: el valor frente al dólar (enero de 2010 = 100) y las reservas, con la línea a partir de la que hay riesgo de crisis si la moneda es fija.
 - **Partidas anteriores a la v0.28.0:** al cargarlas, cada moneda recibe sus reservas de 2010 y el valor que corresponde a los precios de ese momento; la economía no cambia.
 
+**Decisiones del jugador (22/12/2026, plan de la Fase 28: bancos, bolsa y crisis):**
+- **Banco a banco.** Cada país tiene de tres a cinco bancos con nombre propio, cada uno con su tamaño, su capital, sus créditos, sus hipotecas y su dinero en otros países. Los nombres son inventados: ningún banco de verdad aparece quebrando.
+- **Las crisis tienen una causa.** Un banco se queda sin capital por lo que ha pasado: una burbuja que estalla, una recesión, un país que deja de pagar, una moneda que se hunde o demasiado riesgo con poca regulación. Las crisis bancaria y de la vivienda dejan de salir al azar.
+- **Cinco salidas con plazo para cada banco en apuros:** inyectar dinero público, nacionalizarlo, venderlo a otro banco, que paguen sus accionistas y grandes depositantes, o dejarlo caer. Cada una muestra su coste en dinero, deuda, empleo, popularidad y riesgo de pánico en los demás bancos.
+- **Regular el crédito.** El Gobierno fija cuánto capital guardan los bancos y qué parte de una vivienda se puede financiar. Ser estricto frena el crédito, la construcción y el crecimiento; ser permisivo los acelera, pero infla burbujas.
+- **Banca pública.** Un banco del Estado puede dar crédito cuando los privados no lo dan. Sostiene la economía en una crisis, pero cuesta dinero y acumula pérdidas.
+- **Bolsa.** Cada país tiene su índice. En una caída se pueden prohibir las apuestas a la baja, suspender la sesión o comprar acciones para sostenerla. El Estado puede invertir en la bolsa de cualquier país, con riesgo de perder dinero, y vender en ella los bancos nacionalizados.
+- **Contagio.** Se ve qué parte del dinero de los bancos está en cada país. Cuando la crisis empieza fuera, se puede reducir esa exposición (con pérdidas y peor relación), garantizar los depósitos propios o prestar dinero al país en crisis.
+- **La IA** usa las mismas reglas y también se equivoca.
+- **Sin 3D en esta fase:** el contagio se ve animado sobre el mapa.
+
 **Acciones del jugador:** fijar tipos (sin banco central independiente), devaluar o revaluar, controles de capital, rescatar bancos, planes de estímulo, cambiar el régimen de moneda, solicitar ayuda al FMI.
 
 ### 6.2 Presupuesto y deuda
@@ -1669,14 +1680,22 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Hecho cuando:** cada país tiene su régimen de moneda y se puede cambiar.
 
 #### Fase 28 — v0.29.0 · Bancos, bolsa y crisis
-**Objetivo:** crisis financieras con contagio.
+**Objetivo:** crisis financieras con causa, decisiones y contagio.
 **Tareas**
-1. Sistema bancario simplificado: solvencia, crédito y rescates (el jugador decide si rescata a sus bancos).
-2. Bolsa e índice de precios de la vivienda; burbujas y crisis con contagio.
-3. **Audiovisual:** animación del contagio de una crisis en el mapa.
+1. Motor de los bancos: de tres a cinco por país, con capital, créditos, hipotecas y dinero en otros países; precio de la vivienda y burbujas; regular el capital y las hipotecas, también la IA.
+2. Crisis banco a banco, un suceso con plazo y cinco salidas; contagio según la exposición, y protegerse o ayudar al país en crisis.
+3. Banca pública y bolsa: el índice de cada país, las medidas en una caída, el dinero del Estado en bolsa y la venta de los bancos nacionalizados.
+4. **Audiovisual:** contagio animado en el mapa, emblemas de los bancos, gráficos de la bolsa y de la vivienda y sonidos.
 
-**Tests:** una crisis bancaria se contagia a los socios con mucha exposición.
-**Prueba en el PC:** seguir en el mapa el contagio de una crisis en una partida de prueba y decidir si rescatar a los bancos.
+(Concretada con el jugador el 22/12/2026: sección 6.1.)
+
+**Tests:**
+- Una crisis bancaria se contagia a los socios con mucha exposición.
+- Con poca regulación el crédito crece más y las crisis son peores; con mucha, se crece menos.
+- Ninguna salida es gratis: dejar caer un banco grande arrastra a otros, y rescatarlo sube la deuda.
+- Comprar en bolsa puede hacer perder dinero al Estado.
+
+**Prueba en el PC:** seguir en el mapa el contagio de una crisis en una partida de prueba, decidir qué hacer con cada banco en apuros e invertir en la bolsa de otro país.
 **Hecho cuando:** puede producirse una crisis financiera y contagiarse.
 
 #### Fase 29 — v0.30.0 · Consejo de Ministros
@@ -2828,6 +2847,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Lenguaje más correcto y con trato impersonal en todo el juego: guía de redacción (7.2), unos 600 textos reescritos y un test que la vigila | Mensaje del jugador tras fusionar la v0.26.0: más correcto y menos coloquial, sin llegar a ser técnico | 7.2, 13 |
 | 22/12/2026 | Fase 26 concretada con el jugador: en la zona euro se influye en el BCE (petición y apoyos, con votos según la economía); con un banco independiente se presiona, se nombra al gobernador o se reforma su ley en el Parlamento; si lo controla el Gobierno, tipos, objetivo de inflación y crear dinero. Reunión mensual con fecha; salir del euro, en la Fase 27 | Plan de la Fase 26 aprobado por el jugador | 6.1, 9, 13 |
 | 22/12/2026 | Fase 27 concretada con el jugador: régimen de moneda, valor y reservas en manos del Gobierno; controles de capital; crisis de divisas como suceso con plazo y decisiones; salida del euro pactada o inmediata; el dinero del juego sigue en dólares, con el tipo de cambio aparte. La fase pasa a 4 tareas | Plan de la Fase 27 aprobado por el jugador | 6.1, 9, 13 |
+| 22/12/2026 | Fase 28 concretada con el jugador: bancos con nombre propio, con cinco salidas con plazo para cada uno; regulación del capital y de las hipotecas y banca pública; dinero del Estado en bolsa y medidas en las caídas; protegerse del contagio o ayudar. Las crisis bancaria y de la vivienda dejan de salir al azar. La fase pasa a 4 tareas | Plan de la Fase 28 aprobado por el jugador | 6.1, 9, 13 |
 
 ---
 
@@ -2886,6 +2906,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Cómo se dirige el juego al jugador | Impersonal / de tú / de usted | **Decidido por el jugador (22/12/2026):** impersonal, con un lenguaje correcto y claro (sección 7.2) |
 | Banco central | Zona euro: influir en el BCE / solo decide el BCE / influir y salir del euro ya; independiente: presionar, nombrar y reformar / solo la ley / decide siempre el jugador; del Gobierno: tipos, objetivo y crear dinero / tipos y objetivo / solo tipos | **Decidido por el jugador (22/12/2026):** influir en el BCE; presionar, nombrar y reformar; tipos, objetivo de inflación y crear dinero |
 | Moneda y divisas | Moneda propia: régimen, valor y reservas / régimen y devaluar / solo devaluar; euro: salida pactada o inmediata / solo pactada / dejarla para la Unión Europea; sin reservas: crisis con decisiones / devaluación automática; cantidades: dólares y cambio aparte / elegir en Ajustes / moneda de cada país | **Decidido por el jugador (22/12/2026):** régimen, valor y reservas; salida pactada o inmediata; crisis con decisiones; dólares y cambio aparte |
+| Bancos, bolsa y crisis | Rescate: cinco salidas con plazo / rescatar o no / banco a banco; prevención: regular / regular y banca pública / solo tipos e impuestos; bolsa: medidas y venta de lo rescatado / invertir dinero público / solo un indicador; contagio: protegerse o ayudar / solo protegerse / solo observarlo | **Decidido por el jugador (22/12/2026):** cinco salidas con plazo, banco a banco; regular y tener banca pública; invertir dinero público; protegerse o ayudar |
 
 ---
 
