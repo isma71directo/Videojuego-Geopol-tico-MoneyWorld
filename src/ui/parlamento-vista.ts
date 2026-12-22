@@ -21,7 +21,7 @@ import { conInformacion } from './componentes/info';
 import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { el, type Hijo } from './dom';
-import { conSigno, nombrePais, titularDe } from './hechos-vista';
+import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
 import './estilos/parlamento.css';
 
 /** De qué lado está un diputado. */
@@ -228,11 +228,7 @@ export function contenidoVotacion(
     ),
     ...(v.decreto ? [] : [hemiciclo(reparto, true), leyenda(reparto, true)]),
     v.ley
-      ? el(
-          'ul',
-          { class: 'votacion__cambios' },
-          el('li', {}, el('span', {}, t(`juego.banco.ley.nombres.${v.ley}`))),
-        )
+      ? el('ul', { class: 'votacion__cambios' }, el('li', {}, el('span', {}, nombreDeLaLey(v.ley))))
       : null,
     v.cambios.length > 0
       ? el(
@@ -364,7 +360,7 @@ export function mostrarVotacion(
     titulo: t(`juego.parlamento.${tituloDe(hecho.votacion)}Titulo`, {
       pais: nombrePais(hecho.pais),
     }),
-    icono: hecho.votacion?.ley ? 'banco' : hecho.votacion?.decreto ? 'impuestos' : 'parlamento',
+    icono: hecho.banco ? 'banco' : hecho.votacion?.decreto ? 'impuestos' : 'parlamento',
     ancho: ANCHO_VOTACION,
     posicion: {
       x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),
@@ -472,11 +468,7 @@ function fila(hecho: Acontecimiento, abrir: (hecho: Acontecimiento) => void): HT
     el(
       'span',
       { class: 'parlamento__que' },
-      primero
-        ? describirCambio(primero)
-        : v.ley
-          ? t(`juego.banco.ley.nombres.${v.ley}`)
-          : titularDe(hecho),
+      primero ? describirCambio(primero) : v.ley ? nombreDeLaLey(v.ley) : titularDe(hecho),
       demas.length > 0 ? ` ${t('juego.parlamento.yMas', { n: demas.length })}` : '',
     ),
     el('strong', {}, resultadoDe(v)),

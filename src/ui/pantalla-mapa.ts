@@ -620,6 +620,15 @@ export function abrirPantallaMapa(
         refrescarLateral();
         return;
       }
+      if (mensaje.tipo === 'gobierno') {
+        // Lo que acaba de decidir sobre su Gobierno (Fase 29).
+        Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        barraPartida?.actualizar(partida);
+        refrescarParlamento();
+        refrescarResumenes();
+        refrescarLateral();
+        return;
+      }
       if (mensaje.tipo === 'noticias') {
         // Lo que acaba de pasar en el mundo (Fase 23), al historial de cada país.
         // (Los que ya estaban traen lo que ha cambiado.)

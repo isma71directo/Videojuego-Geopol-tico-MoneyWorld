@@ -859,6 +859,19 @@ Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealt
 - **Confirmación:** en Estados Unidos, Nigeria o Liberia vota el Senado, y en Filipinas, Ghana o Sierra Leona, el Parlamento. Si lo rechazan, el puesto queda en manos de un interino.
 - **La IA** hace lo mismo: cubre los puestos vacíos, cesa a quien le perjudica y remodela de vez en cuando. Cuanto mejor funciona su Presidencia, más elige por competencia y menos por lealtad.
 
+**Propuestas y formas de aprobarlas (Fase 29, `src/sim/medidas.ts`):**
+- **Medidas:** cada ministerio tiene al menos tres: las reformas grandes que ya usaba la IA y dos más pequeñas (62 en total). Cada ministro propone la que más va con sus ideas y con lo que hace falta. Antes de decidir se ve lo que cuesta, la popularidad de hoy y la probabilidad de que salga bien, a medias o mal, que depende del ministerio y de quién lo lleva. El resultado se conoce unos meses después.
+- **Responder:** aceptar gana la lealtad del ministro; rechazar o dejar pasar los dos meses de plazo la quita. También se puede pedir una propuesta a un ministro (dos al mes como mucho); rechazar una que se ha pedido sienta el doble de mal.
+- **Acuerdo del Gobierno:** en todos los países, para lo que no necesita una ley.
+- **Decreto ley** (España, Italia, Francia, Brasil y otros veinte): vale desde el primer día, y el Parlamento lo confirma o lo anula cuando vence el plazo de cada país (30 días en España, 60 en Italia). Si lo anula, lo gastado no vuelve.
+- **Vía de urgencia** (Alemania, Reino Unido y otros sin decreto ley): se vota hoy mismo, con algo menos de apoyo y peor preparada.
+- **Proyecto de ley:** se vota a los 60 días y sale mejor preparado.
+- **Orden ejecutiva** (Estados Unidos y otros presidenciales): sin votación, pero hace un 60 % de lo que haría la ley y los tribunales pueden suspenderla.
+- **Decreto** (regímenes cerrados, y el presidente en lo suyo en los semipresidenciales): sin votación; lo que molesta, molesta más.
+- **Abusar** de decretos leyes, órdenes y urgencias quita apoyos en el Parlamento durante unos meses.
+- **Desacuerdos entre ministros:** de vez en cuando dos chocan (14 motivos, como Economía y Sanidad por el gasto). Apoyar a uno pierde al otro; mediar puede dejar contentos a los dos o acabar en la prensa, y sale mejor en un Gobierno unido.
+- **La IA** también lleva sus leyes al Parlamento: a veces las pierde, a veces desiste, y un presidente sin votos firma una orden.
+
 ### 6.5 Infraestructuras
 
 Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o capacidad, estado de conservación (0–100 %, se degrada si no se mantiene), coste de construcción, plazo, coste anual de mantenimiento y empleo generado.

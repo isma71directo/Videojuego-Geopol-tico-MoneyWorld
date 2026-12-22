@@ -2588,6 +2588,241 @@
           "nombre": "Conspiración en el Gobierno",
           "titular": "Se descubre una conspiración en el Gobierno de {pais}",
           "texto": "Varios ministros preparaban un relevo en el poder y han sido apartados: {sale}. Sus ministerios quedan en manos de interinos."
+        },
+        "portalTransparencia": {
+          "nombre": "Portal de transparencia",
+          "titular": "{pais} publica las cuentas del Gobierno en Internet",
+          "texto": "Publica los contratos, las subvenciones y los sueldos de los altos cargos."
+        },
+        "seguimientoPlanes": {
+          "nombre": "Oficina de seguimiento",
+          "titular": "{pais} crea una oficina que vigila los planes del Gobierno",
+          "texto": "Revisa cada trimestre lo que ha hecho cada ministerio y lo que falta."
+        },
+        "ayudaPymes": {
+          "nombre": "Ayudas a las pequeñas empresas",
+          "titular": "{pais} ayuda a sus pequeñas empresas",
+          "texto": "Concede préstamos y ayudas para abrir, ampliar o modernizar un negocio."
+        },
+        "luchaFraude": {
+          "nombre": "Ley contra el fraude fiscal",
+          "titular": "{pais} endurece la persecución del fraude fiscal",
+          "texto": "Contrata inspectores, limita los pagos en efectivo y sube las multas."
+        },
+        "nuevasEmbajadas": {
+          "nombre": "Nuevas embajadas",
+          "titular": "{pais} abre nuevas embajadas y consulados",
+          "texto": "Refuerza la presencia del país donde tiene menos representación."
+        },
+        "cooperacion": {
+          "nombre": "Ley de cooperación exterior",
+          "titular": "{pais} aumenta la ayuda a los países pobres",
+          "texto": "Fija cada año una parte del gasto para proyectos en otros países."
+        },
+        "modernizarCuarteles": {
+          "nombre": "Mejora de los cuarteles",
+          "titular": "{pais} renueva sus cuarteles",
+          "texto": "Repara los alojamientos, los talleres y los almacenes de las fuerzas armadas."
+        },
+        "ejercitoProfesional": {
+          "nombre": "Ley de la carrera militar",
+          "titular": "{pais} mejora la carrera de sus militares",
+          "texto": "Sube los sueldos y la formación de la tropa para retener a los más preparados."
+        },
+        "policiaProximidad": {
+          "nombre": "Policía de proximidad",
+          "titular": "{pais} lleva más policías a los barrios",
+          "texto": "Aumenta las patrullas a pie y abre pequeñas comisarías en los barrios."
+        },
+        "controlFronteras": {
+          "nombre": "Ley de control de fronteras",
+          "titular": "{pais} refuerza sus fronteras",
+          "texto": "Instala nuevos sistemas de vigilancia y agiliza las devoluciones."
+        },
+        "juzgadosDigitales": {
+          "nombre": "Juzgados digitales",
+          "titular": "{pais} elimina el papel en los juzgados",
+          "texto": "Permite presentar escritos y seguir un proceso por Internet."
+        },
+        "mediacion": {
+          "nombre": "Ley de mediación",
+          "titular": "{pais} fomenta los acuerdos antes de ir a juicio",
+          "texto": "Obliga a intentar un acuerdo en los pleitos civiles de menor cuantía."
+        },
+        "listasEspera": {
+          "nombre": "Plan contra las listas de espera",
+          "titular": "{pais} abre los quirófanos por la tarde",
+          "texto": "Paga horas adicionales y acuerda operaciones con otros hospitales."
+        },
+        "genericos": {
+          "nombre": "Ley de medicamentos genéricos",
+          "titular": "{pais} da prioridad a los medicamentos genéricos",
+          "texto": "Los médicos recetan la sustancia y la farmacia entrega la opción más barata."
+        },
+        "becas": {
+          "nombre": "Más becas",
+          "titular": "{pais} amplía las becas",
+          "texto": "Más estudiantes con pocos ingresos reciben ayuda para matrícula, libros y transporte."
+        },
+        "formacionProfesional": {
+          "nombre": "Ley de formación profesional",
+          "titular": "{pais} reforma la formación profesional",
+          "texto": "Crea nuevas titulaciones y prácticas pagadas en las empresas."
+        },
+        "regresoCientificos": {
+          "nombre": "Programa de regreso de científicos",
+          "titular": "{pais} facilita el regreso de sus científicos",
+          "texto": "Ofrece contratos estables a los investigadores que trabajan en otros países."
+        },
+        "parquesTecnologicos": {
+          "nombre": "Ley de parques tecnológicos",
+          "titular": "{pais} crea parques tecnológicos junto a sus universidades",
+          "texto": "Las empresas que se instalan en ellos pagan menos impuestos y comparten laboratorios."
+        },
+        "empleoJoven": {
+          "nombre": "Plan de empleo juvenil",
+          "titular": "{pais} ayuda a contratar a jóvenes",
+          "texto": "Paga una parte del primer sueldo a las empresas que contratan a jóvenes sin empleo."
+        },
+        "inspeccionTrabajo": {
+          "nombre": "Ley de inspección de trabajo",
+          "titular": "{pais} refuerza la inspección de trabajo",
+          "texto": "Hay más inspectores y multas mayores por tener empleados sin contrato."
+        },
+        "modernizarFabricas": {
+          "nombre": "Modernización de fábricas",
+          "titular": "{pais} ayuda a modernizar sus fábricas",
+          "texto": "Paga una parte de las máquinas nuevas a las fábricas que mantienen el empleo."
+        },
+        "promocionExportaciones": {
+          "nombre": "Promoción de las exportaciones",
+          "titular": "{pais} promociona sus productos en el extranjero",
+          "texto": "Lleva a las empresas del país a ferias y abre oficinas comerciales."
+        },
+        "ahorroEnergia": {
+          "nombre": "Plan de ahorro de energía",
+          "titular": "{pais} reduce el consumo de energía de sus edificios públicos",
+          "texto": "Cambia el alumbrado, la calefacción y los horarios de la Administración."
+        },
+        "renovables": {
+          "nombre": "Ley de energías renovables",
+          "titular": "{pais} impulsa las energías renovables",
+          "texto": "Garantiza un precio a quien produce electricidad con sol, viento o agua."
+        },
+        "mantenerCarreteras": {
+          "nombre": "Mantenimiento de carreteras",
+          "titular": "{pais} repara sus carreteras",
+          "texto": "Renueva el firme, los puentes y las señales de las carreteras más usadas."
+        },
+        "altaVelocidad": {
+          "nombre": "Ley del tren de alta velocidad",
+          "titular": "{pais} aprueba una nueva línea de alta velocidad",
+          "texto": "Une varias ciudades en menos tiempo. Las obras son caras y suelen costar más de lo previsto."
+        },
+        "ciberseguridad": {
+          "nombre": "Centro de ciberseguridad",
+          "titular": "{pais} crea un centro de ciberseguridad",
+          "texto": "Protege las redes del Estado y avisa a las empresas de los ataques."
+        },
+        "internetRural": {
+          "nombre": "Ley de Internet en el campo",
+          "titular": "{pais} lleva Internet rápido a los pueblos",
+          "texto": "Obliga a dar servicio en las zonas con pocos habitantes y paga una parte."
+        },
+        "seguroAgrario": {
+          "nombre": "Seguro agrario",
+          "titular": "{pais} amplía el seguro del campo",
+          "texto": "Paga una parte del seguro contra heladas, granizo y sequía."
+        },
+        "regadios": {
+          "nombre": "Ley de regadíos",
+          "titular": "{pais} moderniza sus regadíos",
+          "texto": "Sustituye los canales abiertos por riego por goteo y pone en riego nuevas tierras."
+        },
+        "reforestacion": {
+          "nombre": "Plan de reforestación",
+          "titular": "{pais} planta árboles en sus montes",
+          "texto": "Recupera los montes quemados y crea empleo en las zonas rurales."
+        },
+        "residuos": {
+          "nombre": "Ley de residuos",
+          "titular": "{pais} obliga a separar y reciclar los residuos",
+          "texto": "Fija objetivos de reciclaje y cobra más por lo que acaba en un vertedero."
+        },
+        "rehabilitarEdificios": {
+          "nombre": "Rehabilitación de edificios",
+          "titular": "{pais} ayuda a rehabilitar edificios antiguos",
+          "texto": "Paga una parte de las obras de aislamiento, ascensores y fachadas."
+        },
+        "ayudaAlquiler": {
+          "nombre": "Ley de ayudas al alquiler",
+          "titular": "{pais} ayuda a pagar el alquiler",
+          "texto": "Los hogares con menos ingresos reciben una parte de lo que pagan cada mes."
+        },
+        "bibliotecas": {
+          "nombre": "Bibliotecas abiertas",
+          "titular": "{pais} abre sus bibliotecas y museos más horas",
+          "texto": "Amplía los horarios y renueva los fondos de los centros públicos."
+        },
+        "granTorneo": {
+          "nombre": "Candidatura a un gran torneo",
+          "titular": "{pais} se compromete a organizar un gran torneo",
+          "texto": "Construye estadios y transportes. Puede ser un éxito o dejar instalaciones vacías."
+        },
+        "guarderias": {
+          "nombre": "Guarderías públicas",
+          "titular": "{pais} abre guarderías públicas",
+          "texto": "Crea plazas para menores de tres años y facilita que sus familias trabajen."
+        },
+        "rentaMinima": {
+          "nombre": "Ley de renta mínima",
+          "titular": "{pais} aprueba una renta mínima",
+          "texto": "Los hogares sin ingresos reciben una cantidad fija cada mes."
+        },
+        "fusionMunicipios": {
+          "nombre": "Ley de fusión de municipios",
+          "titular": "{pais} une sus municipios más pequeños",
+          "texto": "Comparten ayuntamiento, personal y servicios. Ahorra dinero, pero muchos vecinos se oponen."
+        },
+        "planPueblos": {
+          "nombre": "Plan para los pueblos",
+          "titular": "{pais} invierte en sus pueblos",
+          "texto": "Mantiene abiertos la escuela, el médico y el transporte de los municipios pequeños."
+        },
+        "propuesta": {
+          "nombre": "Propuesta de un ministro",
+          "titular": "{Cargo} propone una medida: {ley}",
+          "texto": "{que} Espera una respuesta en el Consejo de Ministros."
+        },
+        "leyRechazada": {
+          "nombre": "Ley rechazada",
+          "titular": "El Parlamento de {pais} rechaza una ley: {ley}",
+          "texto": "El Gobierno no ha reunido los votos necesarios y la medida no se aplica."
+        },
+        "decretoConfirmado": {
+          "nombre": "Decreto ley confirmado",
+          "titular": "El Parlamento de {pais} confirma el decreto ley: {ley}",
+          "texto": "La medida, que ya se aplicaba, sigue en vigor."
+        },
+        "decretoAnulado": {
+          "nombre": "Decreto ley anulado",
+          "titular": "El Parlamento de {pais} anula el decreto ley: {ley}",
+          "texto": "La medida deja de aplicarse y lo gastado no se recupera."
+        },
+        "ordenSuspendida": {
+          "nombre": "Orden suspendida",
+          "titular": "Los tribunales de {pais} suspenden una orden: {ley}",
+          "texto": "Consideran que esa decisión necesita una ley. La medida deja de aplicarse."
+        },
+        "choque": {
+          "nombre": "Desacuerdo entre ministros",
+          "titular": "Desacuerdo en el Gobierno: {ministerio} y {otro}",
+          "texto": "{motivo}"
+        },
+        "choqueResuelto": {
+          "nombre": "Desacuerdo resuelto",
+          "titular": "Fin del desacuerdo entre {ministerio} y {otro}",
+          "texto": "{resuelto}"
         }
       },
       "clases": {
@@ -2877,7 +3112,10 @@
         "precios": "Inflación por encima del objetivo",
         "union": "Temor a dejar la moneda común",
         "crisis": "Paro y prima de riesgo altos",
-        "gobierno": "Composición y unidad del Gobierno"
+        "gobierno": "Composición y unidad del Gobierno",
+        "medida": "Lo que se piensa de la medida",
+        "ministro": "Imagen del ministro",
+        "urgencia": "Forma de aprobarla"
       },
       "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
@@ -3718,6 +3956,57 @@
           "h": "El {cargo}",
           "m": "La {cargo}"
         }
+      }
+    },
+    "consejo": {
+      "choques": {
+        "gasto": {
+          "motivo": "Economía exige recortes y Sanidad pide más médicos."
+        },
+        "sueldos": {
+          "motivo": "Economía quiere congelar los sueldos públicos y Educación defiende los de sus profesores."
+        },
+        "centrales": {
+          "motivo": "Energía quiere abrir nuevas centrales y Medio Ambiente se opone."
+        },
+        "agua": {
+          "motivo": "Agricultura pide más agua para regar y Medio Ambiente quiere proteger los ríos."
+        },
+        "vigilancia": {
+          "motivo": "Interior pide más capacidad para vigilar comunicaciones y Justicia lo considera excesivo."
+        },
+        "convenios": {
+          "motivo": "Trabajo quiere mejorar los convenios e Industria teme que cierren fábricas."
+        },
+        "mision": {
+          "motivo": "Defensa propone enviar tropas a una misión internacional y Exteriores prefiere negociar."
+        },
+        "suelo": {
+          "motivo": "Vivienda quiere construir en terrenos que Medio Ambiente considera protegidos."
+        },
+        "trazado": {
+          "motivo": "Transportes ha elegido el recorrido de una nueva vía y Administraciones Territoriales defiende a las regiones que quedan fuera."
+        },
+        "datos": {
+          "motivo": "Interior pide acceso a los datos de las operadoras y Telecomunicaciones defiende la privacidad."
+        },
+        "ayudas": {
+          "motivo": "Igualdad quiere ampliar las ayudas a las familias y Economía dice que no hay dinero."
+        },
+        "universidad": {
+          "motivo": "Educación y Ciencia se disputan el dinero de las universidades."
+        },
+        "portavoz": {
+          "motivo": "Presidencia y Exteriores han dado versiones distintas sobre un mismo asunto."
+        },
+        "patrimonio": {
+          "motivo": "Cultura quiere proteger un barrio histórico que Vivienda pretende renovar."
+        }
+      },
+      "resuelto": {
+        "apoyo": "El Gobierno da la razón a {ministerio}. {otro} acepta la decisión con malestar.",
+        "acuerdo": "La mediación ha dado resultado: los dos ministerios ceden en parte.",
+        "roto": "La mediación ha fracasado y el desacuerdo ha llegado a la prensa."
       }
     }
   },

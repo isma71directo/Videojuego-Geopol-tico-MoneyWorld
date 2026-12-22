@@ -13,7 +13,7 @@
  * Motor puro, sin interfaz; parámetros en src/sim/config/acontecimientos.json.
  */
 import type { Azar } from './azar';
-import type { ResultadoLey, TipoDecision } from './decisiones-ia';
+import type { ResultadoLey, TipoDecision, TipoLey } from './decisiones-ia';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
 import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector } from './economia';
@@ -21,6 +21,7 @@ import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
+import type { TemaChoque } from './medidas';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
@@ -112,6 +113,11 @@ export interface Acontecimiento {
   bolsa?: { cae: number };
   /** En los cambios del Gobierno: quién sale y quién entra (src/sim/ministros.ts). */
   ministros?: CambioDeMinistro[];
+  /** En lo que pasa con una medida (src/sim/medidas.ts): cuál es. */
+  ley?: TipoLey;
+  /** En un choque entre ministros: por qué y cómo se ha resuelto. */
+  tema?: TemaChoque;
+  como?: 'apoyo' | 'acuerdo' | 'roto';
   /** En la crisis de un banco: cuál es (su número en el país). */
   entidad?: number;
   /** Los países cuyos bancos pierden dinero por esto, y cuánto (dólares). */

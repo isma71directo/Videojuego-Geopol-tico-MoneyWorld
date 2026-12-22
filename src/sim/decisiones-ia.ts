@@ -15,6 +15,7 @@
 import { ayudaActiva } from './acreedores';
 import {
   anotar,
+  avisar,
   conDatos,
   cambiarPopularidad,
   servicioDe,
@@ -27,6 +28,7 @@ import config from './config/decisiones-ia.json';
 import type { MercadoDeuda } from './deuda';
 import { pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
+import { medidaComoIa } from './medidas';
 import { notaDelMinistro } from './ministros';
 import type { Sistema } from './motor';
 import type { Votacion } from './parlamento';
@@ -112,6 +114,14 @@ export const DECISIONES_HACIENDA = {
   filtracion: 'presidencia',
   escandaloMinistro: 'presidencia',
   conspiracion: 'presidencia',
+  // Lo que pasa con las medidas de los ministros (src/sim/medidas.ts).
+  propuesta: 'presidencia',
+  leyRechazada: 'presidencia',
+  decretoConfirmado: 'presidencia',
+  decretoAnulado: 'presidencia',
+  ordenSuspendida: 'presidencia',
+  choque: 'presidencia',
+  choqueResuelto: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 
@@ -125,6 +135,12 @@ interface DefinicionLey {
   popularidad: number;
   cuando?: 'paro' | 'inflacion' | 'malServicio';
   protesta?: number;
+  /** ¿Necesita una ley o basta con un acuerdo del Gobierno? */
+  rango: 'ley' | 'acuerdo';
+  /** De −2 (izquierda) a 2 (derecha). */
+  signo: number;
+  /** Cuánto hace, frente a una reforma grande (1). */
+  tamano?: number;
 }
 export const LEY = config.leyes as Record<TipoLey, DefinicionLey>;
 
@@ -135,6 +151,9 @@ export interface LeyEnMarcha {
   /** Cuándo se aprobó y cuándo se sabrá cómo ha salido. */
   fecha: string;
   resuelve: string;
+  /** Con menos alcance que una ley (1, si no se dice) y lo que suma la forma de aprobarla. */
+  alcance?: number;
+  extra?: number;
 }
 
 /** ¿Está vigilado desde fuera? (Un rescate del FMI o una ayuda con objetivo de déficit.) */
@@ -143,6 +162,15 @@ export function tutelado(mercado: Pick<MercadoDeuda, 'programa' | 'ayuda'> | nul
   if (mercado.programa?.tipo === 'fmi') return true;
   return ayudaActiva(mercado.ayuda) && mercado.ayuda!.objetivoDeficit !== null;
 }
+
+/** La nota que se espera de una ley en un país, sin la suerte ni quien la lleva. */
+const notaEsperada = (tipo: TipoLey, servicio: number, vigilado: boolean): number =>
+  config.nota.base +
+  (config.nota.porServicio * servicio) / 100 +
+  LEY[tipo].riesgo +
+  (vigilado ? config.nota.tutela : 0);
+export const notaDe = (tipo: TipoLey, estado: EstadoPais): number =>
+  notaEsperada(tipo, servicioDe(estado, LEY[tipo].ministerio), tutelado(estado.mercado));
 
 /** Cómo sale una ley, según el servicio de su ministerio, su riesgo, la tutela y la suerte. */
 export function resultadoDe(
@@ -154,13 +182,7 @@ export function resultadoDe(
   extra = 0,
 ): ResultadoLey {
   const { nota } = config;
-  const puntos =
-    nota.base +
-    (nota.porServicio * servicio) / 100 +
-    LEY[tipo].riesgo +
-    (vigilado ? nota.tutela : 0) +
-    extra +
-    nota.azar * azar.normal();
+  const puntos = notaEsperada(tipo, servicio, vigilado) + extra + nota.azar * azar.normal();
   if (puntos >= nota.bien) return 'bien';
   return puntos < nota.mal ? 'mal' : 'regular';
 }
@@ -207,6 +229,9 @@ export function anotarDecision(
     moneda?: HechoMoneda;
     regulacion?: Acontecimiento['regulacion'];
     ministros?: Acontecimiento['ministros'];
+    ley?: TipoLey;
+    tema?: Acontecimiento['tema'];
+    como?: Acontecimiento['como'];
     /** De 1 a 5 (sin decirlo, 3 en lo de Hacienda y 2 en las leyes). */
     intensidad?: number;
   },
@@ -231,34 +256,56 @@ export function anotarDecision(
     ...(datos.moneda ? { moneda: datos.moneda } : {}),
     ...(datos.regulacion ? { regulacion: datos.regulacion } : {}),
     ...(datos.ministros ? { ministros: datos.ministros } : {}),
+    ...(datos.ley ? { ley: datos.ley } : {}),
+    ...(datos.tema ? { tema: datos.tema } : {}),
+    ...(datos.como ? { como: datos.como } : {}),
   };
   cambiarPopularidad(estado, hecho.id, hecho.popularidad);
   anotar(partida, hecho);
   return hecho;
 }
 
-/** Aprueba una ley: cuesta dinero, gusta más o menos y se sabrá cómo sale en unos meses. */
+/** Aprueba una ley: cuesta dinero, gusta más o menos y se sabrá cómo sale en unos meses. Devuelve
+ * el identificador con el que queda en el historial. */
 export function aprobarLey(
   partida: Partida,
   pais: string,
   tipo: TipoLey,
   fecha: string,
   azar: Azar,
-): void {
+  opciones: {
+    alcance?: number;
+    extra?: number;
+    popularidad?: number;
+    votacion?: Votacion;
+  } = {},
+): string | null {
   const estado = partida.paises[pais];
-  if (!conDatos(estado)) return;
+  if (!conDatos(estado)) return null;
   const ley = LEY[tipo];
-  const coste = ley.coste * pibNominal(estado.economia);
+  const { alcance = 1, extra = 0, votacion } = opciones;
+  const coste = ley.coste * alcance * pibNominal(estado.economia);
   estado.tesoreria -= coste;
   const [min, max] = config.mesesResultado as [number, number];
   const resuelve = sumarMeses(fecha, azar.entero(min, max));
   const { id } = anotarDecision(partida, pais, tipo, {
     fecha,
     coste,
-    popularidad: ley.popularidad,
+    popularidad: opciones.popularidad ?? ley.popularidad,
     resuelve,
+    ...(votacion ? { votacion } : {}),
   });
-  estado.leyes = [...(estado.leyes ?? []), { id, tipo, fecha, resuelve }];
+  estado.leyes = [
+    ...(estado.leyes ?? []),
+    {
+      id,
+      tipo,
+      fecha,
+      resuelve,
+      ...(alcance === 1 ? {} : { alcance }),
+      ...(extra === 0 ? {} : { extra }),
+    },
+  ];
   // Algunas acaban en una huelga unos días después.
   if (azar.probabilidad(ley.protesta ?? 0)) {
     const huelga: Previsto = {
@@ -272,6 +319,7 @@ export function aprobarLey(
       a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0,
     );
   }
+  return id;
 }
 
 /** Se ve cómo ha salido una ley: cambia la productividad, la popularidad y su ministerio. */
@@ -290,9 +338,16 @@ export function resolverLey(
     servicioDe(estado, ministerio),
     tutelado(estado.mercado),
     azar,
-    notaDelMinistro(estado, ministerio, fecha),
+    notaDelMinistro(estado, ministerio, fecha) + (ley.extra ?? 0),
   );
-  const efecto = config.resultados[resultado];
+  const tamano = (LEY[ley.tipo].tamano ?? 1) * (ley.alcance ?? 1);
+  const { meses, ...delResultado } = config.resultados[resultado];
+  const efecto = {
+    meses,
+    productividad: delResultado.productividad * tamano,
+    popularidad: delResultado.popularidad * tamano,
+    servicio: delResultado.servicio * tamano,
+  };
   estado.enCurso = [
     ...(estado.enCurso ?? []),
     {
@@ -350,17 +405,24 @@ export const sistemaDecisiones: Sistema = (pasos, partida, azar) => {
     if (paso.ritmo !== 'mensual') continue;
     const { fecha } = paso;
     for (const [pais, estado] of Object.entries(partida.paises)) {
-      if (pais === partida.jugador.paisId || !conDatos(estado)) continue;
+      if (!conDatos(estado)) continue;
+      const propio = pais === partida.jugador.paisId;
       const salen = (estado.leyes ?? []).filter((ley) => ley.resuelve <= fecha);
       if (salen.length > 0) {
         estado.leyes = estado.leyes!.filter((ley) => ley.resuelve > fecha);
-        for (const ley of salen) resolverLey(partida, pais, ley, fecha, azar);
+        for (const ley of salen) {
+          const resultado = resolverLey(partida, pais, ley, fecha, azar);
+          const hecho = propio && estado.historial?.find((h) => h.id === ley.id);
+          if (hecho) avisar(partida, hecho, resultado === 'mal');
+        }
       }
+      // (En el país del jugador decide el jugador.)
+      if (propio) continue;
       if (
         (estado.leyes?.length ?? 0) < config.enMarcha &&
         azar.probabilidad(config.leyesAlAnio / 12)
       ) {
-        aprobarLey(partida, pais, elegirLey(estado, azar), fecha, azar);
+        medidaComoIa(partida, pais, elegirLey(estado, azar), fecha, azar);
       }
       if (fecha.slice(5, 7) === '01') estado.postura = posturaDe(estado, azar);
     }

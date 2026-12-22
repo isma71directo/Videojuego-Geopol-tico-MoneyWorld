@@ -18,7 +18,7 @@
 import { conDatos, type Acontecimiento } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
 import config from './config/parlamento.json';
-import { anotarDecision } from './decisiones-ia';
+import { anotarDecision, type TipoLey } from './decisiones-ia';
 import { pibNominal, type EconomiaPais } from './economia';
 import {
   conImpuesto,
@@ -77,7 +77,7 @@ export interface Votacion {
 /** Hacer independiente el banco central, o que dependa del Gobierno. */
 export type LeyBanco = 'bancoIndependiente' | 'bancoIntervenido';
 /** Las leyes que no son de impuestos. */
-export type LeyVotada = LeyBanco | 'salidaUnion';
+export type LeyVotada = LeyBanco | 'salidaUnion' | TipoLey;
 
 export type FactorVoto =
   | 'base'
@@ -92,6 +92,9 @@ export type FactorVoto =
   | 'precios'
   | 'union'
   | 'gobierno'
+  | 'medida'
+  | 'ministro'
+  | 'urgencia'
   | 'crisis';
 
 /** Lo que se sabe antes de votar. */

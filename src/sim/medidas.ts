@@ -1,0 +1,692 @@
+/**
+ * Lo que proponen los ministros del jugador y cómo se aprueba (tarea f29-t2; decisión del jugador,
+ * 22/12/2026: los ministros traen propuestas, y lo que puede hacer el Consejo depende del sistema y de
+ * las leyes de cada país).
+ *
+ * - Cada cierto tiempo un ministro propone una medida de su ministerio, según lo que piensa. Se sabe
+ *   lo que cuesta, lo que daría y con qué probabilidad saldría bien, a medias o mal: depende de cómo
+ *   funciona el ministerio y de quién lo lleva. Se acepta o se rechaza; rechazar muchas le quita
+ *   lealtad. También se le puede pedir una.
+ * - Lo que es competencia del Gobierno se aprueba por acuerdo. Lo que necesita una ley, según el país:
+ *   por decreto ley (vale desde el primer día y el Parlamento lo confirma o lo anula), por la vía de
+ *   urgencia, con un proyecto de ley, con una orden ejecutiva (con menos alcance, y los tribunales
+ *   pueden suspenderla) o por decreto.
+ * - A veces dos ministros chocan: se apoya a uno, al otro o se media.
+ * - Los meses después se ve cómo ha salido cada medida, como las de la IA (decisiones-ia.ts).
+ *
+ * Motor puro, sin interfaz; parámetros en src/sim/config/medidas.json.
+ */
+import {
+  avisar,
+  cambiarPopularidad,
+  conDatos,
+  servicioDe,
+  type Acontecimiento,
+  type PaisConDatos,
+} from './acontecimientos';
+import type { Azar } from './azar';
+import decisiones from './config/decisiones-ia.json';
+import config from './config/medidas.json';
+import {
+  anotarDecision,
+  aprobarLey,
+  LEY,
+  LEYES,
+  notaDe,
+  type ResultadoLey,
+  type TipoLey,
+} from './decisiones-ia';
+import { pibNominal } from './economia';
+import { sumarDias, sumarMeses } from './efectos';
+import {
+  cohesionDe,
+  competenciaDe,
+  notaDelMinistro,
+  sistemaPolitico,
+  vacante,
+  type Gabinete,
+} from './ministros';
+import type { Sistema } from './motor';
+import { contarVotos, preverLey, recordar, type PrevisionVoto, type Votacion } from './parlamento';
+import type { Partida } from './partida';
+import { personaDe } from './personas';
+import { MINISTERIOS, type Ministerio } from './presupuesto';
+import type { Via } from './sistema-politico';
+
+/** Una medida que propone un ministro y espera respuesta. */
+export interface Propuesta {
+  id: string;
+  ministerio: Ministerio;
+  ley: TipoLey;
+  fecha: string;
+  /** Hasta cuándo se puede responder. */
+  caduca: string;
+  /** La ha pedido el jugador. */
+  pedida?: true;
+}
+
+export type TemaChoque = keyof typeof config.choques.temas;
+
+/** Dos ministros que no se entienden. */
+export interface Choque {
+  id: string;
+  tema: TemaChoque;
+  a: Ministerio;
+  b: Ministerio;
+  fecha: string;
+  caduca: string;
+}
+
+/** Algo que está esperando a que decida otro: el Parlamento o los tribunales. */
+export interface Tramite {
+  id: string;
+  ley: TipoLey;
+  via: 'decretoLey' | 'proyecto' | 'orden';
+  fecha: string;
+  /** Cuándo se decide. */
+  vota: string;
+  /** La ley que ya está en marcha (decreto ley u orden). */
+  hecho?: string;
+  /** En una orden, la probabilidad de que la suspendan los tribunales. */
+  riesgo?: number;
+}
+
+/** Lo que tiene sobre la mesa el Gobierno del jugador. */
+export interface Mesa {
+  propuestas: Propuesta[];
+  choques: Choque[];
+  tramites: Tramite[];
+  /** A quién se ha pedido una propuesta. */
+  pedidas: Ministerio[];
+  /** Cuándo se aprobó cada medida por última vez. */
+  aprobadas: Partial<Record<TipoLey, string>>;
+  /** Decretos leyes, órdenes y vías de urgencia de los últimos meses (se van olvidando). */
+  urgencias: number;
+}
+
+const { propuestas: P, lealtad: L, vias: V, voto: W, choques: C } = config;
+const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
+
+export const mesaVacia = (): Mesa => ({
+  propuestas: [],
+  choques: [],
+  tramites: [],
+  pedidas: [],
+  aprobadas: {},
+  urgencias: 0,
+});
+
+type ConGobierno = PaisConDatos & { gabinete: Gabinete };
+const conGobierno = (partida: Partida, pais: string): ConGobierno | null => {
+  const estado = partida.paises[pais];
+  return conDatos(estado) && estado.gabinete ? (estado as ConGobierno) : null;
+};
+/** La mesa del Gobierno (se pone la primera vez). */
+const mesaDe = (gabinete: Gabinete): Mesa => (gabinete.mesa ??= mesaVacia());
+
+const nuevoId = (partida: Partida): string =>
+  `m${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`;
+
+/** Cómo se puede aprobar una medida en un país. */
+export function viasDe(gabinete: Pick<Gabinete, 'pais' | 'regimen'>, ley: TipoLey): Via[] {
+  const { rango, ministerio } = LEY[ley];
+  if (rango === 'acuerdo') return ['acuerdo'];
+  const sistema = sistemaPolitico(gabinete);
+  // (El presidente decide solo en lo suyo.)
+  if (sistema.reservados.includes(ministerio)) return ['decreto'];
+  return [...sistema.vias];
+}
+
+/** Las que se votan antes de aplicarse, o después. */
+const SE_VOTA: readonly Via[] = ['decretoLey', 'urgente', 'proyecto'];
+
+/** Los votos que tendría una medida. */
+function votoDeLaMedida(estado: ConGobierno, ley: TipoLey, via: Via): PrevisionVoto | null {
+  if (!SE_VOTA.includes(via)) return null;
+  const d = LEY[ley];
+  const mesa = estado.gabinete.mesa;
+  const { imagen } = estado.gabinete.ministros[d.ministerio];
+  return preverLey(
+    estado,
+    [
+      {
+        factor: 'medida',
+        valor: W.base + W.porPopularidad * d.popularidad - W.porCoste * Math.max(0, d.coste),
+      },
+      { factor: 'ministro', valor: W.porImagen * (imagen - 50) },
+      {
+        factor: 'urgencia',
+        valor:
+          (V[via] as { apoyo: number }).apoyo -
+          (via === 'proyecto' ? 0 : W.porUrgencia * (mesa?.urgencias ?? 0)),
+      },
+    ],
+    d.popularidad,
+  );
+}
+
+export interface PrevisionMedida {
+  via: Via;
+  /** Lo que cuesta (dólares; negativo, lo que ingresa) y la popularidad al aprobarla. */
+  coste: number;
+  popularidad: number;
+  /** La probabilidad de cada resultado (tanto por uno), si llega a aplicarse. */
+  sale: Record<ResultadoLey, number>;
+  /** Lo que da cada resultado: producción (tanto por uno, en unos años), popularidad y servicio. */
+  efectos: Record<ResultadoLey, { produccion: number; popularidad: number; servicio: number }>;
+  /** La votación, si la hay, y cuándo es. */
+  voto: PrevisionVoto | null;
+  vota: string | null;
+  /** La probabilidad de que la suspendan los tribunales (solo en una orden). */
+  suspende: number;
+}
+
+/** La función de distribución de la campana de Gauss. */
+function acumulada(x: number): number {
+  const z = 1 / (1 + 0.2316419 * Math.abs(x));
+  const cola =
+    0.3989423 *
+    Math.exp((-x * x) / 2) *
+    z *
+    (0.3193815 + z * (-0.3565638 + z * (1.781478 + z * (-1.821256 + z * 1.330274))));
+  return x > 0 ? 1 - cola : cola;
+}
+
+const suspenden = (gabinete: Gabinete): number =>
+  entre(V.orden.suspende + V.orden.porOtra * (gabinete.mesa?.urgencias ?? 0), 0, 0.8);
+
+/** Lo que se sabe de una medida antes de decidir. */
+export function preverMedida(
+  partida: Partida,
+  pais: string,
+  ley: TipoLey,
+  via: Via,
+): PrevisionMedida | null {
+  const estado = conGobierno(partida, pais);
+  if (!estado || !viasDe(estado.gabinete, ley).includes(via)) return null;
+  const { fecha } = partida;
+  const d = LEY[ley];
+  const { nota, alcance } = V[via];
+  const media = notaDe(ley, estado) + notaDelMinistro(estado, d.ministerio, fecha) + nota;
+  const { bien, mal, azar } = decisiones.nota;
+  const salePeorQue = (corte: number): number => acumulada((corte - media) / azar);
+  const tamano = (d.tamano ?? 1) * alcance;
+  const { plazo } = sistemaPolitico(estado.gabinete);
+  return {
+    via,
+    coste: d.coste * alcance * pibNominal(estado.economia),
+    popularidad: popularidadDe(ley, via),
+    sale: {
+      bien: 1 - salePeorQue(bien),
+      regular: salePeorQue(bien) - salePeorQue(mal),
+      mal: salePeorQue(mal),
+    },
+    efectos: Object.fromEntries(
+      Object.entries(decisiones.resultados).map(([k, e]) => [
+        k,
+        {
+          produccion: e.productividad * tamano,
+          popularidad: e.popularidad * tamano,
+          servicio: e.servicio * tamano,
+        },
+      ]),
+    ) as PrevisionMedida['efectos'],
+    voto: votoDeLaMedida(estado, ley, via),
+    vota:
+      via === 'proyecto'
+        ? sumarDias(fecha, V.proyecto.dias)
+        : via === 'decretoLey'
+          ? sumarDias(fecha, plazo ?? 30)
+          : null,
+    suspende: via === 'orden' ? suspenden(estado.gabinete) : 0,
+  };
+}
+
+/** Por decreto, lo que molesta molesta más. */
+function popularidadDe(ley: TipoLey, via: Via): number {
+  const { popularidad } = LEY[ley];
+  return via === 'decreto' && popularidad < 0 ? popularidad * V.decreto.molesta : popularidad;
+}
+
+/** Un ministro cambia de lealtad. */
+function cambiarLealtad(gabinete: Gabinete, ministerio: Ministerio, puntos: number): void {
+  const ministro = gabinete.ministros[ministerio];
+  ministro.lealtad = entre(Math.round((ministro.lealtad + puntos) * 10) / 10, 1, 99);
+}
+
+/** Pone en marcha una medida: cuesta, gusta o molesta, y se verá cómo sale. */
+function aplicar(
+  partida: Partida,
+  pais: string,
+  ley: TipoLey,
+  via: Via,
+  fecha: string,
+  azar: Azar,
+  votacion?: Votacion,
+): string | null {
+  const estado = conGobierno(partida, pais)!;
+  if (pais === partida.jugador.paisId) mesaDe(estado.gabinete).aprobadas[ley] = fecha;
+  return aprobarLey(partida, pais, ley, fecha, azar, {
+    alcance: V[via].alcance,
+    extra: V[via].nota,
+    popularidad: popularidadDe(ley, via),
+    ...(votacion ? { votacion } : {}),
+  });
+}
+
+/** Vota el Parlamento una medida: devuelve la votación y anota lo que recordará. */
+function votar(estado: ConGobierno, ley: TipoLey, via: Via, azar: Azar): Votacion {
+  const { camara } = estado;
+  const prevision = votoDeLaMedida(estado, ley, via);
+  const votos =
+    prevision && camara?.vota
+      ? contarVotos(prevision, azar)
+      : { aFavor: 0, enContra: 0, abstenciones: 0, aprobada: true };
+  if (camara) recordar(camara, 0, votos.aprobada);
+  return {
+    escanos: camara?.escanos ?? 0,
+    ...votos,
+    ...(camara?.vota ? {} : { decreto: true }),
+    cambios: [],
+    dinero: 0,
+    ley,
+  };
+}
+
+const PERDER = -2;
+
+/** Aprueba una medida por una de las vías del país. */
+export function aprobarMedida(
+  partida: Partida,
+  pais: string,
+  ley: TipoLey,
+  via: Via,
+  azar: Azar,
+): boolean {
+  const estado = conGobierno(partida, pais);
+  if (!estado || !viasDe(estado.gabinete, ley).includes(via)) return false;
+  const { fecha } = partida;
+  const mesa = mesaDe(estado.gabinete);
+  if (via === 'proyecto') {
+    const vota = sumarDias(fecha, V.proyecto.dias);
+    mesa.tramites = [...mesa.tramites, { id: nuevoId(partida), ley, via, fecha, vota }];
+    mesa.aprobadas[ley] = fecha;
+    return true;
+  }
+  if (via === 'urgente') {
+    const votacion = votar(estado, ley, via, azar);
+    mesa.urgencias += 1;
+    if (votacion.aprobada) aplicar(partida, pais, ley, via, fecha, azar, votacion);
+    else {
+      mesa.aprobadas[ley] = fecha;
+      anotarDecision(partida, pais, 'leyRechazada', {
+        fecha,
+        intensidad: 2,
+        popularidad: PERDER,
+        votacion,
+        ley,
+      });
+    }
+    return true;
+  }
+  // (Antes de contar esta: cuántas había.)
+  const riesgo = suspenden(estado.gabinete);
+  const hecho = aplicar(partida, pais, ley, via, fecha, azar);
+  if (hecho && via === 'decretoLey') {
+    const { plazo } = sistemaPolitico(estado.gabinete);
+    mesa.urgencias += 1;
+    mesa.tramites = [
+      ...mesa.tramites,
+      { id: nuevoId(partida), ley, via, fecha, vota: sumarDias(fecha, plazo ?? 30), hecho },
+    ];
+  }
+  if (hecho && via === 'orden') {
+    mesa.urgencias += 1;
+    const vota = sumarDias(fecha, V.orden.dias);
+    mesa.tramites = [
+      ...mesa.tramites,
+      { id: nuevoId(partida), ley, via, fecha, vota, hecho, riesgo },
+    ];
+  }
+  return true;
+}
+
+/**
+ * Un gobierno de la IA lleva adelante una ley: la que hace falta votar, se vota, y a veces la pierde. Un
+ * presidente que no tiene los votos firma una orden, con menos alcance.
+ */
+export function medidaComoIa(
+  partida: Partida,
+  pais: string,
+  ley: TipoLey,
+  fecha: string,
+  azar: Azar,
+): void {
+  const estado = conGobierno(partida, pais);
+  const vias = estado ? viasDe(estado.gabinete, ley) : [];
+  if (!estado || !vias.includes('proyecto') || !estado.camara?.vota) {
+    aprobarLey(partida, pais, ley, fecha, azar);
+    return;
+  }
+  const { probabilidad } = votoDeLaMedida(estado, ley, 'proyecto')!;
+  if (probabilidad < config.ia.sinVotos && vias.includes('orden')) {
+    aplicar(partida, pais, ley, 'orden', fecha, azar);
+    return;
+  }
+  // (Las que no van a salir, casi nunca se presentan.)
+  if (probabilidad < config.ia.sinVotos && azar.probabilidad(config.ia.desiste)) return;
+  const votacion = votar(estado, ley, 'proyecto', azar);
+  if (votacion.aprobada) aplicar(partida, pais, ley, 'proyecto', fecha, azar, votacion);
+  else {
+    anotarDecision(partida, pais, 'leyRechazada', {
+      fecha,
+      intensidad: 2,
+      popularidad: PERDER,
+      votacion,
+      ley,
+    });
+  }
+}
+
+/** Llega el día de un trámite. */
+function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar: Azar): void {
+  const estado = conGobierno(partida, pais)!;
+  const { ley, via, hecho } = tramite;
+  const fecha = tramite.vota;
+  const quitar = (): void => {
+    estado.leyes = estado.leyes?.filter((x) => x.id !== hecho);
+  };
+  if (via === 'orden') {
+    if (!azar.probabilidad(tramite.riesgo ?? 0)) return;
+    quitar();
+    const anotado = anotarDecision(partida, pais, 'ordenSuspendida', {
+      fecha,
+      intensidad: 2,
+      popularidad: PERDER / 2,
+      ley,
+    });
+    avisar(partida, anotado, true);
+    return;
+  }
+  const votacion = votar(estado, ley, via, azar);
+  if (via === 'proyecto') {
+    if (votacion.aprobada) aplicar(partida, pais, ley, via, fecha, azar, votacion);
+    else {
+      anotarDecision(partida, pais, 'leyRechazada', {
+        fecha,
+        intensidad: 2,
+        popularidad: PERDER,
+        votacion,
+        ley,
+      });
+    }
+    return;
+  }
+  // (Si ya se sabe cómo ha salido, no hay nada que quitar.)
+  if (!votacion.aprobada) quitar();
+  anotarDecision(partida, pais, votacion.aprobada ? 'decretoConfirmado' : 'decretoAnulado', {
+    fecha,
+    intensidad: 2,
+    popularidad: votacion.aprobada ? 0 : PERDER,
+    votacion,
+    ley,
+  });
+}
+
+/** Las medidas que puede proponer un ministerio ahora. */
+export function medidasPosibles(
+  partida: Pick<Partida, 'fecha' | 'paises'>,
+  pais: string,
+  ministerio: Ministerio,
+): TipoLey[] {
+  const estado = partida.paises[pais];
+  const mesa = estado?.gabinete?.mesa;
+  return LEYES.filter((ley) => {
+    if (LEY[ley].ministerio !== ministerio) return false;
+    const ultima = mesa?.aprobadas[ley];
+    if (ultima && sumarMeses(ultima, P.repetir) > partida.fecha) return false;
+    if (mesa?.propuestas.some((x) => x.ley === ley)) return false;
+    return !estado?.leyes?.some((x) => x.tipo === ley);
+  });
+}
+
+/** La medida que propone un ministro: la que más va con lo que piensa y con lo que hace falta. */
+function elegirMedida(partida: Partida, pais: string, m: Ministerio, azar: Azar): TipoLey | null {
+  const estado = conGobierno(partida, pais)!;
+  const posibles = medidasPosibles(partida, pais, m);
+  if (posibles.length === 0) return null;
+  const { ideologia } = personaDe(pais, estado.gabinete.ministros[m].semilla);
+  const { paro, inflacion } = estado.economia;
+  const pesos = posibles.map((ley) => {
+    const { signo, cuando } = LEY[ley];
+    const hacefalta =
+      cuando === 'inflacion'
+        ? entre((inflacion - 0.04) * 20, 0.05, 3)
+        : cuando === 'paro'
+          ? entre(paro * 10, 0.3, 3)
+          : cuando === 'malServicio'
+            ? entre((55 - servicioDe(estado, m)) / 20, 0.1, 2)
+            : 1;
+    return Math.exp(-Math.abs(signo - ideologia) / 1.2) * hacefalta;
+  });
+  let resto = azar.siguiente() * pesos.reduce((a, b) => a + b, 0);
+  for (const [i, peso] of pesos.entries()) {
+    resto -= peso;
+    if (resto < 0) return posibles[i]!;
+  }
+  return posibles.at(-1)!;
+}
+
+/** Avisa de algo que espera una decisión del jugador (sin anotarlo en el historial). */
+function avisarDeLaMesa(
+  partida: Partida,
+  pais: string,
+  id: string,
+  tipo: 'propuesta' | 'choque',
+  datos: Pick<Acontecimiento, 'ley' | 'ministros' | 'tema'>,
+): void {
+  avisar(
+    partida,
+    {
+      id,
+      tipo,
+      pais,
+      fecha: partida.fecha,
+      lugar: 0,
+      intensidad: 1,
+      fallecidos: 0,
+      danos: 0,
+      coste: 0,
+      pib: 0,
+      popularidad: 0,
+      ...datos,
+    },
+    false,
+  );
+}
+
+/** Un mes en la mesa del Gobierno del jugador. */
+function mesDeLaMesa(partida: Partida, pais: string, fecha: string, azar: Azar): void {
+  const estado = conGobierno(partida, pais)!;
+  const { gabinete } = estado;
+  const mesa = mesaDe(gabinete);
+  const actual = { ...partida, fecha };
+  mesa.urgencias *= 1 - W.olvidoUrgencias;
+  if (mesa.urgencias < 0.05) mesa.urgencias = 0;
+  // Lo que no se ha respondido a tiempo.
+  for (const x of mesa.propuestas) {
+    if (x.caduca <= fecha) cambiarLealtad(gabinete, x.ministerio, L.caducar);
+  }
+  mesa.propuestas = mesa.propuestas.filter((x) => x.caduca > fecha);
+  for (const x of mesa.choques) {
+    if (x.caduca > fecha) continue;
+    cambiarLealtad(gabinete, x.a, C.caducar);
+    cambiarLealtad(gabinete, x.b, C.caducar);
+  }
+  mesa.choques = mesa.choques.filter((x) => x.caduca > fecha);
+  // Lo que se propone.
+  for (const m of azar.barajar(MINISTERIOS)) {
+    const ministro = gabinete.ministros[m];
+    const pedida = mesa.pedidas.includes(m);
+    if (vacante(ministro) || mesa.propuestas.some((x) => x.ministerio === m)) continue;
+    if (!pedida) {
+      if (mesa.propuestas.length >= P.pendientes) continue;
+      const ganas = P.alMes * (0.4 + competenciaDe(ministro, fecha) / 100);
+      if (!azar.probabilidad(ganas)) continue;
+    }
+    const ley = elegirMedida(actual, pais, m, azar);
+    if (!ley) continue;
+    const id = nuevoId(partida);
+    mesa.propuestas.push({
+      id,
+      ministerio: m,
+      ley,
+      fecha,
+      caduca: sumarMeses(fecha, P.meses),
+      ...(pedida ? { pedida } : {}),
+    });
+    avisarDeLaMesa(partida, pais, id, 'propuesta', {
+      ley,
+      ministros: [{ ministerio: m, entra: ministro.semilla }],
+    });
+  }
+  mesa.pedidas = [];
+  // Dos ministros que no se entienden.
+  const falta = Math.max(0, 60 - cohesionDe(gabinete));
+  if (mesa.choques.length === 0 && azar.probabilidad(C.alMes + C.porCohesion * falta)) {
+    const [tema, [a, b]] = azar.elegir(
+      Object.entries(C.temas) as unknown as [TemaChoque, [Ministerio, Ministerio]][],
+    );
+    if (!vacante(gabinete.ministros[a]) && !vacante(gabinete.ministros[b])) {
+      const id = nuevoId(partida);
+      mesa.choques.push({ id, tema, a, b, fecha, caduca: sumarMeses(fecha, C.meses) });
+      avisarDeLaMesa(partida, pais, id, 'choque', {
+        tema,
+        ministros: [a, b].map((ministerio) => ({
+          ministerio,
+          entra: gabinete.ministros[ministerio].semilla,
+        })),
+      });
+    }
+  }
+}
+
+export type LadoChoque = 'a' | 'b' | 'mediar';
+
+/** La probabilidad de que mediar entre dos ministros salga bien. */
+export const probabilidadDeMediar = (gabinete: Gabinete): number =>
+  entre(C.mediar + C.mediarPorCohesion * cohesionDe(gabinete), 0.05, 0.9);
+
+function resolverChoque(
+  partida: Partida,
+  pais: string,
+  id: string,
+  lado: LadoChoque,
+  azar: Azar,
+): boolean {
+  const estado = conGobierno(partida, pais);
+  const mesa = estado?.gabinete.mesa;
+  const choque = mesa?.choques.find((x) => x.id === id);
+  if (!estado || !mesa || !choque) return false;
+  mesa.choques = mesa.choques.filter((x) => x !== choque);
+  const { gabinete } = estado;
+  if (lado === 'mediar') {
+    const bien = azar.probabilidad(probabilidadDeMediar(gabinete));
+    cambiarLealtad(gabinete, choque.a, bien ? C.bien : C.mal);
+    cambiarLealtad(gabinete, choque.b, bien ? C.bien : C.mal);
+    if (!bien) cambiarPopularidad(estado, id, C.popularidadMal);
+    choqueResuelto(partida, pais, choque, bien ? 'acuerdo' : 'roto');
+    return true;
+  }
+  const [gana, pierde] = lado === 'a' ? [choque.a, choque.b] : [choque.b, choque.a];
+  const { servicios } = estado.presupuesto;
+  for (const [m, efecto] of [
+    [gana, C.gana],
+    [pierde, C.pierde],
+  ] as const) {
+    cambiarLealtad(gabinete, m, efecto.lealtad);
+    if (servicios) servicios.calidad[m] = entre(servicios.calidad[m] + efecto.servicio, 3, 98);
+  }
+  choqueResuelto(partida, pais, { ...choque, a: gana, b: pierde }, 'apoyo');
+  return true;
+}
+
+function choqueResuelto(
+  partida: Partida,
+  pais: string,
+  { tema, a, b }: Choque,
+  como: NonNullable<Acontecimiento['como']>,
+): void {
+  const { ministros } = partida.paises[pais]!.gabinete!;
+  anotarDecision(partida, pais, 'choqueResuelto', {
+    fecha: partida.fecha,
+    intensidad: 1,
+    popularidad: 0,
+    tema,
+    como,
+    ministros: [a, b].map((ministerio) => ({ ministerio, entra: ministros[ministerio].semilla })),
+  });
+}
+
+/** Lo que decide el jugador en el Consejo de Ministros. */
+export type AccionConsejo =
+  /** Aprobar una propuesta por una vía, o rechazarla (null). */
+  | { tipo: 'propuesta'; id: string; via: Via | null }
+  /** Pedir una propuesta a un ministro: llega el mes siguiente. */
+  | { tipo: 'pedir'; ministerio: Ministerio }
+  | { tipo: 'choque'; id: string; lado: LadoChoque };
+
+/** ¿Se puede pedir una propuesta a este ministro? */
+export function sePuedePedir(partida: Partida, pais: string, ministerio: Ministerio): boolean {
+  const gabinete = partida.paises[pais]?.gabinete;
+  if (!gabinete || vacante(gabinete.ministros[ministerio])) return false;
+  const mesa = gabinete.mesa ?? mesaVacia();
+  return (
+    mesa.pedidas.length < P.pedidas &&
+    !mesa.pedidas.includes(ministerio) &&
+    !mesa.propuestas.some((x) => x.ministerio === ministerio) &&
+    medidasPosibles(partida, pais, ministerio).length > 0
+  );
+}
+
+export function decidirConsejo(partida: Partida, accion: AccionConsejo, azar: Azar): boolean {
+  const pais = partida.jugador.paisId;
+  const estado = conGobierno(partida, pais);
+  if (!estado) return false;
+  const mesa = mesaDe(estado.gabinete);
+  if (accion.tipo === 'pedir') {
+    if (!sePuedePedir(partida, pais, accion.ministerio)) return false;
+    mesa.pedidas = [...mesa.pedidas, accion.ministerio];
+    return true;
+  }
+  if (accion.tipo === 'choque') return resolverChoque(partida, pais, accion.id, accion.lado, azar);
+  const propuesta = mesa.propuestas.find((x) => x.id === accion.id);
+  if (!propuesta) return false;
+  const { ministerio, ley } = propuesta;
+  if (accion.via === null) {
+    cambiarLealtad(estado.gabinete, ministerio, L.rechazar * (propuesta.pedida ? 2 : 1));
+    // (No vuelve a traer lo mismo enseguida.)
+    mesa.aprobadas[ley] = partida.fecha;
+  } else {
+    if (!aprobarMedida(partida, pais, ley, accion.via, azar)) return false;
+    cambiarLealtad(estado.gabinete, ministerio, L.aceptar);
+  }
+  mesa.propuestas = mesa.propuestas.filter((x) => x !== propuesta);
+  return true;
+}
+
+/** Sistema de las medidas del jugador: cada día, lo que se vota; cada mes, lo que se propone. */
+export const sistemaMedidas: Sistema = (pasos, partida, azar) => {
+  const pais = partida.jugador.paisId;
+  for (const paso of pasos) {
+    const estado = conGobierno(partida, pais);
+    if (!estado) return;
+    if (paso.ritmo === 'mensual') mesDeLaMesa(partida, pais, paso.fecha, azar);
+    if (paso.ritmo !== 'diario') continue;
+    const { mesa } = estado.gabinete;
+    const llegan = mesa?.tramites.filter((x) => x.vota <= paso.fecha) ?? [];
+    if (!mesa || llegan.length === 0) continue;
+    mesa.tramites = mesa.tramites.filter((x) => !llegan.includes(x));
+    for (const x of llegan) resolverTramite(partida, pais, x, azar);
+  }
+};

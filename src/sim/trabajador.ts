@@ -6,6 +6,7 @@
 import { arrancarBucle } from './bucle';
 import { crearMotor, type MensajeMotor, type OrdenMotor } from './motor';
 import { sistemaAcontecimientos } from './acontecimientos';
+import { sistemaMedidas } from './medidas';
 import { sistemaMinistros } from './ministros';
 import { sistemaAlertas } from './alertas';
 import { sistemaBancoCentral } from './politica-monetaria';
@@ -31,6 +32,7 @@ const sistemas = [
   sistemaDecisiones,
   sistemaAcontecimientos,
   sistemaMinistros,
+  sistemaMedidas,
   sistemaBancoCentral,
   sistemaMoneda,
   sistemaBanca,

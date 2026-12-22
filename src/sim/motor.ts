@@ -34,6 +34,7 @@ import {
   type PoliticaMonetariaPropia,
 } from './politica-monetaria';
 import type { Banca } from './banca';
+import { decidirGobierno, type AccionGobierno } from './gobierno';
 import type { Monedas } from './moneda';
 import { decidirBanca, type AccionBanca } from './politica-bancaria';
 import { decidirSalida, type AccionUnion, type Salidas } from './salida-union';
@@ -88,6 +89,8 @@ export type OrdenMotor =
   | { tipo: 'moneda'; accion: AccionMoneda | AccionUnion }
   /** Lo que decide sobre los bancos del país (Fase 28), al momento. */
   | { tipo: 'banca'; accion: AccionBanca }
+  /** Lo que decide sobre sus ministros y en el Consejo de Ministros (Fase 29), al momento. */
+  | { tipo: 'gobierno'; accion: AccionGobierno }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -159,9 +162,24 @@ export interface BancaMotor {
   otro?: { pais: string } & Pick<EstadoPais, 'banca' | 'bolsa'>;
 }
 
+/** Cómo queda el Gobierno del jugador después de decidir algo sobre él (Fase 29). */
+export interface GobiernoMotor {
+  tipo: 'gobierno';
+  propio: Pick<
+    EstadoPais,
+    'tesoreria' | 'popularidad' | 'presupuesto' | 'camara' | 'leyes' | 'gabinete'
+  >;
+}
+
 /** Lo que el motor cuenta a la pantalla. */
 export type MensajeMotor =
-  EstadoMotor | SucesoMotor | PartidaMotor | NoticiasMotor | BancoMotor | BancaMotor;
+  | EstadoMotor
+  | SucesoMotor
+  | PartidaMotor
+  | NoticiasMotor
+  | BancoMotor
+  | BancaMotor
+  | GobiernoMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
 export function horasHastaElMesSiguiente(partida: Pick<Partida, 'fecha' | 'hora'>): number {
@@ -267,6 +285,19 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         banca: propio.banca,
         propio: { tesoreria, popularidad, economia, prestamos, bolsa, cartera },
         ...(otro ? { otro: { pais: otro, banca: suya, bolsa: suBolsa } } : {}),
+      },
+    ]);
+  };
+
+  /** El Gobierno del jugador, para la pantalla. */
+  const gobierno = (): GobiernoMotor[] => {
+    const propio = partida?.paises[partida.jugador.paisId];
+    if (!propio?.gabinete) return [];
+    const { tesoreria, popularidad, presupuesto, camara, leyes, gabinete } = propio;
+    return structuredClone([
+      {
+        tipo: 'gobierno' as const,
+        propio: { tesoreria, popularidad, presupuesto, camara, leyes, gabinete },
       },
     ]);
   };
@@ -388,6 +419,12 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!partida || !decidirBanca(partida, partida.jugador.paisId, orden.accion)) return [];
         return [...banca('pais' in orden.accion ? orden.accion.pais : undefined), ...noticias()];
       }
+      if (orden.tipo === 'gobierno') {
+        if (!partida || !azar || !decidirGobierno(partida, structuredClone(orden.accion), azar)) {
+          return [];
+        }
+        return [...gobierno(), ...noticias()];
+      }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];
         const { paisId } = partida.jugador;
@@ -452,7 +489,15 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         const cambiaLaMoneda = nuevas.some(({ hechos }) =>
           hechos.some((h) => h.moneda && h.pais === partida!.jugador.paisId),
         );
-        mensajes.push(...(cambiaLaMoneda ? banco() : []), ...nuevas);
+        // (Y su Gobierno, si pasa algo en él: una votación, una filtración, una dimisión…)
+        const cambiaElGobierno = nuevas.some(({ hechos }) =>
+          hechos.some((h) => (h.ley || h.ministros) && h.pais === partida!.jugador.paisId),
+        );
+        mensajes.push(
+          ...(cambiaLaMoneda ? banco() : []),
+          ...(cambiaElGobierno ? gobierno() : []),
+          ...nuevas,
+        );
         // Una votación propia que llega en su fecha para el tiempo, como los sucesos importantes.
         const vota = nuevas.some(({ hechos }) =>
           hechos.some((h) => h.votacion && h.pais === partida!.jugador.paisId),

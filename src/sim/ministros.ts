@@ -31,6 +31,7 @@ import politicos from './config/sistemas-politicos.json';
 import { anotarDecision, LEY, type TipoLey } from './decisiones-ia';
 import { cambiarConfianza } from './economia';
 import { sumarMeses } from './efectos';
+import type { Mesa } from './medidas';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { numeroDe, personaDe } from './personas';
@@ -78,6 +79,8 @@ export interface Gabinete {
   cambios: number;
   /** Los candidatos que no se han confirmado. */
   vetados?: number[];
+  /** Lo que tiene sobre la mesa el Gobierno del jugador (src/sim/medidas.ts). */
+  mesa?: Mesa;
 }
 
 /** Un cambio: quién entra en un ministerio (su semilla). */
@@ -720,12 +723,6 @@ function gobernarComoIa(
     return elegido ? [{ ministerio, candidato: elegido.semilla }] : [];
   });
   nombrar(partida, pais, cambios, azar, fecha);
-}
-
-/** Lo que decide el jugador sobre sus ministros. */
-export interface AccionGobierno {
-  tipo: 'nombrar';
-  cambios: Nombramiento[];
 }
 
 /** Sistema de los ministros: cada mes, después de lo que pasa en el mundo. */

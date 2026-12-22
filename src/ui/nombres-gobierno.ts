@@ -53,6 +53,7 @@ export function datosDelGobierno(
     Cargo: elCargo(pais, ministerio, sale ?? entra ?? 1),
     sale: nombres('sale'),
     entra: nombres('entra'),
+    otro: ministros![1] ? nombreMinisterio(ministros![1].ministerio) : '',
     cuantos: String(ministros!.length),
   };
 }
