@@ -61,6 +61,7 @@ import {
   nombrePais,
   titularDe,
 } from './hechos-vista';
+import { ICONO_ACCION } from './iconos-acciones';
 import { nombreMinisterio } from './nombres-gobierno';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
 import './estilos/ministerio.css';
@@ -575,6 +576,7 @@ function accionesAnte(hecho: Acontecimiento): HTMLElement | null {
         const boton = el(
           'button',
           { type: 'button', 'data-accion': accion },
+          icono(ICONO_ACCION[accion]),
           el('span', {}, nombreDeLaAccion(accion)),
           el('small', {}, nombreMinisterio(ACCION[accion].ministerio)),
         );

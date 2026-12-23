@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.33.0",
-  "actualizado": "2026-12-23T13:42:51Z",
+  "actualizado": "2026-12-23T13:47:54Z",
   "faseActiva": "fase-33",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Fase 32 cerrada (v0.33.0): préstamos para invertir, a quién se debe, bonos para la población, presiones de los países acreedores y compra de deuda de otros países.",
-    "siguientePaso": "f33-t4: un icono para cada acción y sonidos al ordenarlas y al saber cómo salen; después, cerrar la v0.34.0",
+    "siguientePaso": "Corregir la población de las regiones de Portugal y cerrar la v0.34.0: versión, registro de cambios y PR",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1864,12 +1864,12 @@
           "titulo": "La IA también las usa",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/c245fe30abde738368962311e25ef8255485a2ac"
         },
         {
           "id": "f33-t4",
           "titulo": "Audiovisual: iconos de las acciones y sonidos al ordenarlas",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-23",
           "enlace": ""
         }

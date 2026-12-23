@@ -63,11 +63,11 @@ import { olvidarPresidencia, vistaPresidencia } from './presidencia-vista';
 import {
   accionesDePresidencia,
   avanzarAcciones,
-  ICONO_CLASE,
   olvidarAcciones,
   prepararAccion,
   vistaAcciones,
 } from './acciones-vista';
+import { ICONO_ACCION } from './iconos-acciones';
 import { crearLugares } from './lugares-accion';
 import { ACCION, ACCIONES, type TipoAccion } from '../sim/acciones-datos';
 import { refrescarResumenes } from './vista-refrescable';
@@ -412,7 +412,7 @@ export function abrirPantallaMapa(
     ...(partida
       ? {
           acciones: {
-            icono: (id: string) => ICONO_CLASE[ACCION[id as TipoAccion].clase],
+            icono: (id: string) => ICONO_ACCION[id as TipoAccion],
             contexto: (id: string) =>
               t('juego.buscador.contexto.accion', {
                 ministerio: nombreMinisterio(ACCION[id as TipoAccion].ministerio),
@@ -1073,6 +1073,7 @@ export function abrirPantallaMapa(
   function sonidoDe({ alerta, hecho, asesor }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
     if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
+    if (hecho?.accion && hecho.resultado === 'mal') return 'accionFallida';
     const propio = hecho && SONIDO_TIPO[hecho.tipo];
     if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);

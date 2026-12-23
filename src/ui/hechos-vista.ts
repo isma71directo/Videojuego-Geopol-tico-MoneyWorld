@@ -7,7 +7,8 @@ import { t } from '../i18n';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import type { Efecto } from '../av/sonido';
 import type { NombreIcono } from '../av/iconos';
-import { ACCION, type TipoAccion } from '../sim/acciones-datos';
+import type { TipoAccion } from '../sim/acciones-datos';
+import { ICONO_ACCION } from './iconos-acciones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
 import type { LeyVotada } from '../sim/parlamento';
@@ -400,12 +401,12 @@ export function iconoDe(tipo: TipoHecho): NombreIcono {
   );
 }
 
-/** El de un hecho: en la acción de un ministerio, el del ministerio. */
+/** El de un hecho: en la acción de un ministerio, el suyo. */
 export const iconoDelHecho = ({
   tipo,
   accion,
 }: Pick<Acontecimiento, 'tipo' | 'accion'>): NombreIcono =>
-  accion ? ICONO_MINISTERIO[ACCION[accion].ministerio] : iconoDe(tipo);
+  accion ? ICONO_ACCION[accion] : iconoDe(tipo);
 
 /** El sonido de cada clase de suceso propio. */
 export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
@@ -427,6 +428,7 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   presionAcreedor: 'presionAcreedor',
   bonosVendidos: 'bonosALaVenta',
   obraTerminada: 'obraInaugurada',
+  accionTerminada: 'accionHecha',
   obraAbandonada: 'negociacionRechazo',
   deudaPerdida: 'deudaPerdida',
   propuesta: 'propuesta',

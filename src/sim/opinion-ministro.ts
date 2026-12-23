@@ -19,7 +19,8 @@ import { totalIngresos } from './presupuesto';
 
 const O = config.opinion;
 
-export type MotivoOpinion = keyof typeof O.peso;
+/** («noUrge»: no tiene nada en contra, pero tampoco la ve necesaria.) */
+export type MotivoOpinion = keyof typeof O.peso | 'noUrge';
 export interface OpinionMinistro {
   /** A favor, con dudas o en contra. */
   acuerdo: 'favor' | 'dudas' | 'contra';
@@ -44,7 +45,7 @@ export function opinionDelMinistro(
   // (Lo que calcula mal, siempre lo mismo en la misma acción.)
   const semilla = [...accion].reduce((n, letra) => n * 31 + letra.charCodeAt(0), ministro.semilla);
   const error = (crearAzar(semilla >>> 0).siguiente() * 2 - 1) * O.error * (1 - competencia / 100);
-  const pesan: Partial<Record<MotivoOpinion, number>> = {};
+  const pesan: Partial<Record<keyof typeof O.peso, number>> = {};
   const distancia = Math.abs(d.signo - ideologia);
   if (Math.abs(d.signo) >= 1) {
     if (distancia <= O.cerca) pesan.ideas = 1;
@@ -69,15 +70,18 @@ export function opinionDelMinistro(
     pesan.haceFalta = 1;
   }
   if (prevision.repite) pesan.repetida = 1;
-  const puntos = (Object.entries(pesan) as [MotivoOpinion, number][]).map(
+  const puntos = (Object.entries(pesan) as [keyof typeof O.peso, number][]).map(
     ([motivo, cuanto]) => [motivo, cuanto * O.peso[motivo]] as const,
   );
   const total = puntos.reduce((t, [, p]) => t + p, 0);
   const acuerdo = total >= O.corte ? 'favor' : total <= -O.corte ? 'contra' : 'dudas';
-  const motivos = puntos
+  const motivos: MotivoOpinion[] = puntos
     .filter(([, p]) => acuerdo === 'dudas' || p > 0 === (acuerdo === 'favor'))
     .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
     .slice(0, 2)
     .map(([motivo]) => motivo);
+  if (acuerdo === 'dudas' && puntos.every(([, p]) => p > 0)) {
+    motivos.splice(0, 2, 'noUrge', ...motivos.slice(0, 1));
+  }
   return { acuerdo, motivos };
 }

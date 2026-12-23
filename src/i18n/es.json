@@ -5622,7 +5622,8 @@
           "cuentas": "Advierte de que las cuentas del Estado no están para este gasto.",
           "saldraMal": "Advierte de que el riesgo de un mal resultado es alto.",
           "desgaste": "Advierte de que la economía se resentirá con el tiempo.",
-          "repetida": "Recuerda que se hizo hace poco y que tendrá menos efecto."
+          "repetida": "Recuerda que se hizo hace poco y que tendrá menos efecto.",
+          "noUrge": "No la considera prioritaria."
         }
       },
       "lugar": {
@@ -6487,6 +6488,13 @@
       "deudaPerdida": "Deuda: otro país no paga",
       "alertaImpago": "Alerta: el Estado deja de pagar",
       "alertaEstallido": "Alerta: huelgas y disturbios",
+      "accionOperacion": "Acciones: ordenar una operación",
+      "accionPrograma": "Acciones: ordenar o ampliar un programa",
+      "accionIntervencion": "Acciones: ordenar una intervención",
+      "accionEmergencia": "Acciones: ordenar una acción de emergencia",
+      "accionRetirada": "Acciones: retirar, cancelar o reducir",
+      "accionHecha": "Acciones: se conoce el resultado",
+      "accionFallida": "Acciones: un mal resultado",
       "finPartida": "Fin de la partida"
     },
     "economia": {

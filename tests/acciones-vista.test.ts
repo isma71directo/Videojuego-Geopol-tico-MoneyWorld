@@ -10,6 +10,7 @@ import { ocurrir, type PaisConDatos } from '../src/sim/acontecimientos';
 import { decidirAccion, duraciones, preverAccion, type OrdenAccion } from '../src/sim/acciones';
 import { ACCION, ACCIONES, accionesDe, enMarcha } from '../src/sim/acciones-datos';
 import { sumarMeses } from '../src/sim/efectos';
+import { opinionDelMinistro } from '../src/sim/opinion-ministro';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { MINISTERIOS, type Ministerio } from '../src/sim/presupuesto';
 import {
@@ -22,6 +23,7 @@ import {
 } from '../src/ui/acciones-vista';
 import { buscar, crearIndice, type EntradaBusqueda } from '../src/ui/busqueda';
 import { nombreDeLaAccion, ponerContexto } from '../src/ui/hechos-vista';
+import { ICONO_ACCION } from '../src/ui/iconos-acciones';
 import { crearLugares, lugaresDe, type LugaresPais } from '../src/ui/lugares-accion';
 import { nombreMinisterio } from '../src/ui/nombres-gobierno';
 import { contenidoRespuesta, prepararRespuestas } from '../src/ui/respuesta-vista';
@@ -124,6 +126,20 @@ describe('La pestaña «Acciones»', () => {
     expect(texto).toContain(`Bien: ${Math.round(100 * p.sale!.bien)} %`);
     expect(texto).toMatch(/M\$ · [\d,]+ % de los ingresos/);
     expect(texto).toMatch(/A favor|Con dudas|En contra/);
+    // (Quien duda dice por qué: no basta con un motivo a favor.)
+    for (const m of MINISTERIOS) {
+      for (const a of accionesDe(m)) {
+        const pedido = { accion: a, tamano: 1, dura: duraciones(a).normal };
+        const opina = opinionDelMinistro(partida, 'ESP', preverAccion(partida, 'ESP', pedido)!)!;
+        const enContra = ['noUrge', 'otrasIdeas', 'cuentas', 'saldraMal', 'desgaste', 'repetida'];
+        if (opina.acuerdo === 'dudas') {
+          expect(
+            opina.motivos.some((x) => enContra.includes(x)),
+            a,
+          ).toBe(true);
+        }
+      }
+    }
     expect(panel().querySelectorAll('.acciones__tabla tbody tr')).toHaveLength(3);
   });
 
@@ -215,6 +231,13 @@ describe('La pestaña «Acciones»', () => {
     elemento.querySelector<HTMLButtonElement>("[data-parte='gobierno']")!.click();
     expect(elemento.querySelector('p')!.textContent).toBe('b');
     elemento.querySelector<HTMLButtonElement>("[data-parte='acciones']")!.click();
+  });
+
+  it('ninguna comparte icono con otra de su ministerio', () => {
+    for (const m of MINISTERIOS) {
+      const suyos = accionesDe(m).map((a) => ICONO_ACCION[a]);
+      expect(new Set(suyos).size, m).toBe(suyos.length);
+    }
   });
 
   it('los números pequeños no se quedan en cero', () => {

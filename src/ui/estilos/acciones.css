@@ -599,7 +599,7 @@
 
 .respuesta__acciones button {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
   gap: 1px 10px;
   inline-size: 100%;
   padding: 6px 10px;
@@ -615,6 +615,11 @@
 
 .respuesta__acciones button:hover {
   border-color: var(--acento);
+}
+
+.respuesta__acciones .icono {
+  inline-size: 18px;
+  block-size: 18px;
 }
 
 .respuesta__acciones small {

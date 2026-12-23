@@ -4,6 +4,7 @@
  * números. Debajo, lo que está en marcha. Lo aplica el motor (src/sim/acciones.ts).
  */
 import { icono, type NombreIcono } from '../av/iconos';
+import type { Efecto } from '../av/sonido';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, personas } from '../compartido/formato';
 import { t } from '../i18n';
@@ -53,6 +54,7 @@ import {
   type ConGabinete,
 } from './gobierno-piezas';
 import { nombreDeLaAccion, textoDeLaAccion, titularDe } from './hechos-vista';
+import { ICONO_ACCION } from './iconos-acciones';
 import { paraElMotor, type LugaresPais } from './lugares-accion';
 import { mapaDelLugar } from './mapa-lugar';
 import { nombreMinisterio } from './nombres-gobierno';
@@ -62,11 +64,19 @@ import './estilos/acciones.css';
 
 const c = 'juego.acciones';
 
-export const ICONO_CLASE: Record<ClaseAccion, NombreIcono> = {
+const ICONO_CLASE: Record<ClaseAccion, NombreIcono> = {
   operacion: 'velocidadRapida',
   programa: 'programas',
   intervencion: 'ley',
   emergencia: 'campana',
+};
+
+/** Cómo suena ordenar una acción de cada clase (tarea f33-t4). */
+const SONIDO_CLASE_ACCION: Record<ClaseAccion, Efecto> = {
+  operacion: 'accionOperacion',
+  programa: 'accionPrograma',
+  intervencion: 'accionIntervencion',
+  emergencia: 'accionEmergencia',
 };
 
 export interface OpcionesAcciones {
@@ -310,7 +320,7 @@ function fila(
   else if (p.sale) saldra = t(`${c}.saleBien`, { n: porCiento(p.sale.bien) });
   else saldra = t(`${c}.inmediata`);
   b.append(
-    icono(ICONO_CLASE[d.clase]),
+    icono(ICONO_ACCION[tipo]),
     el('strong', {}, nombreDeLaAccion(tipo)),
     ...(estado ? [estado] : []),
     el('span', { class: 'acciones__resumen' }, `${loQueCuesta(p)} · `, saldra),
@@ -338,7 +348,7 @@ function preparar(
   const ordenar = boton(
     '',
     () => {
-      sonar('propuesta');
+      sonar(SONIDO_CLASE_ACCION[d.clase]);
       decidir({ tipo: 'ordenar', pedido: pedido() });
     },
     { class: 'boton boton--principal acciones__ordenar', 'data-foco': 'accion-ordenar' },
@@ -476,7 +486,7 @@ function preparar(
     el(
       'h4',
       {},
-      icono(ICONO_CLASE[d.clase]),
+      icono(ICONO_ACCION[accion]),
       nombreDeLaAccion(accion),
       el('span', { class: 'acciones__clase' }, t(`${c}.clases.${d.clase}.uno`)),
     ),
@@ -568,7 +578,7 @@ function tarjeta(o: OpcionesAcciones, accion: Accion, ver: () => void): HTMLElem
         boton(
           t(`${c}.${hacia > 0 ? 'ampliar' : 'reducir'}`),
           () => {
-            sonar(hacia > 0 ? 'propuesta' : 'cerrar');
+            sonar(hacia > 0 ? 'accionPrograma' : 'accionRetirada');
             decidir({ tipo: 'cambiar', id: accion.id, tamano: p.tamano });
           },
           {
@@ -592,7 +602,7 @@ function tarjeta(o: OpcionesAcciones, accion: Accion, ver: () => void): HTMLElem
       boton(
         t(`${c}.${d.clase === 'programa' ? 'cancelar' : 'retirar'}`),
         () => {
-          sonar('cerrar');
+          sonar('accionRetirada');
           decidir({ tipo: 'retirar', id: accion.id });
         },
         {
@@ -612,7 +622,7 @@ function tarjeta(o: OpcionesAcciones, accion: Accion, ver: () => void): HTMLElem
       'data-clase': d.clase,
       'data-resultado': accion.resultado,
     },
-    el('h4', {}, icono(ICONO_CLASE[d.clase]), nombre),
+    el('h4', {}, icono(ICONO_ACCION[accion.tipo]), nombre),
     el('div', { class: 'acciones__avance', 'aria-hidden': 'true' }, barra),
     el(
       'p',
