@@ -901,6 +901,25 @@ export function golpearSector(
 }
 
 /**
+ * Encuentra trabajo (o lo pierde, en negativo) una parte de la población activa, en todos los sectores
+ * y de forma duradera (tarea f33-t1). Nadie contrata a más parados de los que hay.
+ */
+export function cambiarEmpleo(economia: EconomiaPais, puntos: number): void {
+  const { sectores } = economia;
+  const x = Math.min(puntos, Math.max(0, economia.paroEstructural - p.minimo));
+  if (!x || !Number.isFinite(x)) return;
+  const potencial = (): number => SECTORES.reduce((t, s) => t + produccion(sectores[s]), 0);
+  const antes = potencial();
+  const parte = 1 + x / (1 - economia.paroEstructural);
+  for (const s of SECTORES) sectores[s].trabajo *= parte;
+  economia.paroEstructural = Math.min(p.maximo, economia.paroEstructural - x);
+  economia.paro = recortar(economia.paro - x, [Math.min(p.minimo, economia.paro), p.maximo]);
+  const factor = antes > 0 ? potencial() / antes : 1;
+  economia.pib *= factor;
+  economia.pibPotencial *= factor;
+}
+
+/**
  * Un sector recibe dinero para maquinaria (dólares de 2010; negativo, la pierde) y contrata a parados:
  * `empleo` es la parte que se cubre de los puestos que le corresponden (ajuste f28-a1). Devuelve los
  * empleos que se crean.

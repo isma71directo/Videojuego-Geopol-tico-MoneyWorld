@@ -2,6 +2,47 @@
  * Iconos vectoriales de los indicadores y de la interfaz (GDD, sección 7.1). Son SVG propios, dibujados con
  * trazo y `currentColor`, así que toman el color del texto que los rodea.
  */
+import microfono from './iconos/microfono.svg?raw';
+import lugar from './iconos/lugar.svg?raw';
+import esposas from './iconos/esposas.svg?raw';
+import tren from './iconos/tren.svg?raw';
+import autobus from './iconos/autobus.svg?raw';
+import arbol from './iconos/arbol.svg?raw';
+import jeringa from './iconos/jeringa.svg?raw';
+import cama from './iconos/cama.svg?raw';
+import bombilla from './iconos/bombilla.svg?raw';
+import vela from './iconos/vela.svg?raw';
+import paraguas from './iconos/paraguas.svg?raw';
+import mesaRedonda from './iconos/mesa-redonda.svg?raw';
+import inspeccion from './iconos/inspeccion.svg?raw';
+import ventanilla from './iconos/ventanilla.svg?raw';
+import pasaporte from './iconos/pasaporte.svg?raw';
+import barrera from './iconos/barrera.svg?raw';
+import luna from './iconos/luna.svg?raw';
+import wifi from './iconos/wifi.svg?raw';
+import ordenador from './iconos/ordenador.svg?raw';
+import ojo from './iconos/ojo.svg?raw';
+import balon from './iconos/balon.svg?raw';
+import corazon from './iconos/corazon.svg?raw';
+import manoCorazon from './iconos/mano-corazon.svg?raw';
+import sillaRuedas from './iconos/silla-ruedas.svg?raw';
+import cesta from './iconos/cesta.svg?raw';
+import estetoscopio from './iconos/estetoscopio.svg?raw';
+import advertencia from './iconos/advertencia.svg?raw';
+import barco from './iconos/barco.svg?raw';
+import diana from './iconos/diana.svg?raw';
+import rejas from './iconos/rejas.svg?raw';
+import paquete from './iconos/paquete.svg?raw';
+import claqueta from './iconos/claqueta.svg?raw';
+import pueblo from './iconos/pueblo.svg?raw';
+import lazo from './iconos/lazo.svg?raw';
+import edificio from './iconos/edificio.svg?raw';
+import sello from './iconos/sello.svg?raw';
+import casco from './iconos/casco.svg?raw';
+import alimentos from './iconos/alimentos.svg?raw';
+import carretera from './iconos/carretera.svg?raw';
+import contrato from './iconos/contrato.svg?raw';
+import maquina from './iconos/maquina.svg?raw';
 import relojArena from './iconos/reloj-arena.svg?raw';
 import torre from './iconos/torre.svg?raw';
 import cocheHumo from './iconos/coche-humo.svg?raw';
@@ -287,6 +328,47 @@ const ICONOS = {
   gota,
   vaca,
   exportar,
+  microfono,
+  lugar,
+  esposas,
+  tren,
+  autobus,
+  arbol,
+  jeringa,
+  cama,
+  bombilla,
+  vela,
+  paraguas,
+  'mesa-redonda': mesaRedonda,
+  inspeccion,
+  ventanilla,
+  pasaporte,
+  barrera,
+  luna,
+  wifi,
+  ordenador,
+  ojo,
+  balon,
+  corazon,
+  'mano-corazon': manoCorazon,
+  'silla-ruedas': sillaRuedas,
+  cesta,
+  estetoscopio,
+  advertencia,
+  barco,
+  diana,
+  rejas,
+  paquete,
+  claqueta,
+  pueblo,
+  lazo,
+  edificio,
+  sello,
+  casco,
+  alimentos,
+  carretera,
+  contrato,
+  maquina,
   simulador,
   traslado,
   importar,

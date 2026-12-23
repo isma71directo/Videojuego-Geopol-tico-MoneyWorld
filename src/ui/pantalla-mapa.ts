@@ -42,8 +42,14 @@ import {
 } from './despacho';
 import { panelAccesos, panelIndicadores, panelPendientes, type DatosCuadro } from './cuadro-mando';
 import { datoEfectivo } from '../sim/efectos';
-import { lugarDe, ponerContexto, SONIDO_CLASE, SONIDO_TIPO } from './hechos-vista';
-import { ponerPaises } from './nombres-gobierno';
+import {
+  lugarDe,
+  ponerContexto,
+  SONIDO_CLASE,
+  SONIDO_TIPO,
+  nombreDeLaAccion,
+} from './hechos-vista';
+import { ponerPaises, nombreMinisterio } from './nombres-gobierno';
 import {
   olvidarConsejo,
   ordenDelDia,
@@ -54,6 +60,16 @@ import {
 import type { AccionGobierno } from '../sim/gobierno';
 import { olvidarNombramientos, vistaMinistros } from './ministros-vista';
 import { olvidarPresidencia, vistaPresidencia } from './presidencia-vista';
+import {
+  accionesDePresidencia,
+  avanzarAcciones,
+  olvidarAcciones,
+  prepararAccion,
+  vistaAcciones,
+} from './acciones-vista';
+import { ICONO_ACCION } from './iconos-acciones';
+import { crearLugares } from './lugares-accion';
+import { ACCION, ACCIONES, type TipoAccion } from '../sim/acciones-datos';
 import { refrescarResumenes } from './vista-refrescable';
 import { consejoMinistros, estadoServicio, resumenMinisterio } from './resumen-ministerio';
 import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
@@ -331,6 +347,12 @@ export function abrirPantallaMapa(
     string,
     { etiqueta: [number, number]; caja: [number, number, number, number] }
   >();
+  /** Abre el ministerio de una acción, con ella lista para ordenarla (tarea f33-t2). */
+  function verAccion(accion: TipoAccion): void {
+    prepararAccion(accion);
+    abrirElemento(elementoDeMinisterio(ACCION[accion].ministerio), 'acciones');
+    refrescarResumenes();
+  }
   const buscador = crearBuscador({
     entradas: async () => {
       const respuesta = await fetch('./data/buscador-2010.json');
@@ -376,8 +398,29 @@ export function abrirPantallaMapa(
         pais: ciudad.pais,
         peso: ciudad.poblacion ?? 0,
       }));
-      return [...paises, ...regiones, ...ciudades];
+      // Las acciones de los ministerios (tarea f33-t2), también por el nombre de su ministerio.
+      const acciones: EntradaBusqueda[] = (partida ? ACCIONES : []).map((accion) => ({
+        tipo: 'accion',
+        id: accion,
+        nombre: nombreDeLaAccion(accion),
+        pais: partida!.jugador.paisId,
+        alias: [nombreMinisterio(ACCION[accion].ministerio)],
+        peso: 0,
+      }));
+      return [...paises, ...regiones, ...ciudades, ...acciones];
     },
+    ...(partida
+      ? {
+          acciones: {
+            icono: (id: string) => ICONO_ACCION[id as TipoAccion],
+            contexto: (id: string) =>
+              t('juego.buscador.contexto.accion', {
+                ministerio: nombreMinisterio(ACCION[id as TipoAccion].ministerio),
+                clase: t(`juego.acciones.clases.${ACCION[id as TipoAccion].clase}.uno`),
+              }),
+          },
+        }
+      : {}),
     nombrePais: (id) => conjunto?.paises[id]?.nombre ?? id,
     regionDelMundo: (id) => conjunto?.paises[id]?.regionNombre ?? '',
     esCapital: (entrada) =>
@@ -386,6 +429,10 @@ export function abrirPantallaMapa(
       ),
     alElegir: (entrada) => {
       reproducir('boton');
+      if (entrada.tipo === 'accion') {
+        verAccion(entrada.id as TipoAccion);
+        return;
+      }
       // Al llegar, el contorno late y suena un tintineo (tarea f9-t4), en lugar del sonido de
       // seleccionar.
       llegandoDeBusqueda = true;
@@ -585,6 +632,7 @@ export function abrirPantallaMapa(
   olvidarNombramientos();
   olvidarPresidencia();
   olvidarAsesores();
+  olvidarAcciones();
   mirarUltimoInforme();
   if (motor && partida) {
     prepararRespuestas({
@@ -615,6 +663,7 @@ export function abrirPantallaMapa(
         );
         reproducir('contagio');
       },
+      verAccion,
     });
     motor.alRecibir = (mensaje) => {
       if (mensaje.tipo === 'suceso') {
@@ -754,7 +803,10 @@ export function abrirPantallaMapa(
       recibidoEn = performance.now();
       velocidadMotor = mensaje.velocidad;
       barraPartida?.actualizar(partida);
-      if (cambian) refrescarElemento('efectos');
+      if (cambian) {
+        refrescarElemento('efectos');
+        avanzarAcciones(partida.fecha);
+      }
       if (animacion === null) animar();
     };
     // El modo de prueba, solo en una partida que empieza (no al cargar una guardada).
@@ -1021,6 +1073,7 @@ export function abrirPantallaMapa(
   function sonidoDe({ alerta, hecho, asesor }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
     if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
+    if (hecho?.accion && hecho.resultado === 'mal') return 'accionFallida';
     const propio = hecho && SONIDO_TIPO[hecho.tipo];
     if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);
@@ -1354,7 +1407,33 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => consejoMinistros(propia, () => propio(partida)).elemento,
     );
     ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
-    ponerContenidoPestana('presidencia', 'acciones', () => vistaPresidencia(gobierno).elemento);
+    // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
+    const lugares = crearLugares(partida.jugador.paisId, {
+      regiones: () => mapa.pedirRegiones(),
+      datos: async () => {
+        const respuesta = await fetch('./data/regiones-2010-datos.json');
+        if (!respuesta.ok) throw new Error(String(respuesta.status));
+        return ((await respuesta.json()) as ConjuntoRegiones).regiones;
+      },
+      ciudades: () => mapa.listaCiudades,
+    });
+    const accionesDelMinisterio = (ministerio: (typeof MINISTERIOS)[number]) =>
+      vistaAcciones({
+        partida,
+        ministerio,
+        lugares,
+        decidir: (orden) => motor?.enviar({ tipo: 'accion', orden }),
+      }).elemento;
+    for (const ministerio of MINISTERIOS) {
+      ponerContenidoPestana(elementoDeMinisterio(ministerio), 'acciones', () =>
+        ministerio === 'presidencia'
+          ? accionesDePresidencia(
+              () => accionesDelMinisterio(ministerio),
+              () => vistaPresidencia(gobierno).elemento,
+            )
+          : accionesDelMinisterio(ministerio),
+      );
+    }
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.
     for (const ministerio of MINISTERIOS) {
       // Y su resumen (tarea f22-t2).

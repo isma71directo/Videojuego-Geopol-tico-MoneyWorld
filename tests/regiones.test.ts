@@ -169,6 +169,16 @@ describe('población y PIB de las regiones (f5-t2)', () => {
     );
   });
 
+  it('Portugal: Lisboa y Oporto son las más pobladas, y Azores y Madeira, de las que menos', () => {
+    const portugal = porPais('PRT').sort(([, a], [, b]) => b.poblacion! - a.poblacion!);
+    const orden = portugal.map(([nombre]) => nombre);
+    expect(orden.slice(0, 2)).toEqual(['Lisboa', 'Oporto']);
+    const total = portugal.reduce((s, [, d]) => s + d.poblacion!, 0);
+    for (const isla of ['Azores', 'Madeira']) {
+      expect(new Map(portugal).get(isla)!.poblacion! / total, isla).toBeLessThan(0.03);
+    }
+  });
+
   it('las regiones de un país dividido por DOSE de otra forma quedan marcadas como estimadas', () => {
     // DOSE trae Inglaterra entera: sus 9 regiones se reparten por población.
     expect(new Map(porPais('GBR')).get('Londres')!.origenPib).toBe('EST:dose-poblacion');

@@ -398,15 +398,15 @@ button.gob__cabecera:hover .gob__quien > strong {
   background: var(--color-resultado);
 }
 
-.gob__propuesta [data-resultado='bien'] {
+:is(.gob__propuesta, .gob__resultados, .acciones__tabla) [data-resultado='bien'] {
   --color-resultado: var(--hecha);
 }
 
-.gob__propuesta [data-resultado='regular'] {
+:is(.gob__propuesta, .gob__resultados, .acciones__tabla) [data-resultado='regular'] {
   --color-resultado: var(--en-curso);
 }
 
-.gob__propuesta [data-resultado='mal'] {
+:is(.gob__propuesta, .gob__resultados, .acciones__tabla) [data-resultado='mal'] {
   --color-resultado: var(--peligro);
 }
 

@@ -91,6 +91,13 @@ export type Efecto =
   | 'presionAcreedor'
   | 'obraInaugurada'
   | 'deudaPerdida'
+  | 'accionOperacion'
+  | 'accionPrograma'
+  | 'accionIntervencion'
+  | 'accionEmergencia'
+  | 'accionRetirada'
+  | 'accionHecha'
+  | 'accionFallida'
   | 'propuesta'
   | 'desacuerdo'
   | 'nombramiento'
@@ -687,6 +694,61 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       frecuencia: 392,
       frecuenciaFinal: 196,
       volumen: 0.06,
+    },
+  ],
+  // Ordenar una acción de un ministerio (tarea f33-t4). Una operación: dos pasos rápidos, en marcha.
+  accionOperacion: [
+    { forma: 'ruido', inicio: 0, duracion: 0.03, frecuencia: 1800, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.02, duracion: 0.09, frecuencia: 523.3, volumen: 0.15 },
+    { forma: 'triangle', inicio: 0.12, duracion: 0.17, frecuencia: 784, volumen: 0.15 },
+  ],
+  // Un programa: una firma y tres notas que se apilan.
+  accionPrograma: [
+    { forma: 'ruido', inicio: 0, duracion: 0.07, frecuencia: 3200, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.05, duracion: 0.24, frecuencia: 392, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.1, duracion: 0.19, frecuencia: 493.9, volumen: 0.12 },
+    { forma: 'sine', inicio: 0.15, duracion: 0.15, frecuencia: 587.3, volumen: 0.12 },
+  ],
+  // Una intervención: el golpe seco de un sello.
+  accionIntervencion: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 260, volumen: 0.22 },
+    {
+      forma: 'sine',
+      inicio: 0,
+      duracion: 0.16,
+      frecuencia: 196,
+      frecuenciaFinal: 110,
+      volumen: 0.25,
+    },
+    { forma: 'triangle', inicio: 0.1, duracion: 0.19, frecuencia: 311.1, volumen: 0.12 },
+  ],
+  // Una emergencia: dos tonos de sirena, cortos.
+  accionEmergencia: [
+    { forma: 'triangle', inicio: 0, duracion: 0.13, frecuencia: 740, volumen: 0.15 },
+    { forma: 'triangle', inicio: 0.13, duracion: 0.16, frecuencia: 554.4, volumen: 0.15 },
+  ],
+  // Se retira o se reduce: dos notas que bajan.
+  accionRetirada: [
+    { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 440, volumen: 0.13 },
+    { forma: 'sine', inicio: 0.1, duracion: 0.19, frecuencia: 329.6, volumen: 0.13 },
+  ],
+  // Se sabe cómo ha salido: una llamada que se resuelve hacia arriba o que se queda a medias.
+  accionHecha: [
+    { forma: 'triangle', inicio: 0, duracion: 0.14, frecuencia: 587.3, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.13, duracion: 0.14, frecuencia: 659.3, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.26, duracion: 0.45, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.26, duracion: 0.45, frecuencia: 440, volumen: 0.09 },
+  ],
+  accionFallida: [
+    { forma: 'triangle', inicio: 0, duracion: 0.16, frecuencia: 587.3, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.15, duracion: 0.16, frecuencia: 523.3, volumen: 0.14 },
+    {
+      forma: 'triangle',
+      inicio: 0.3,
+      duracion: 0.45,
+      frecuencia: 370,
+      frecuenciaFinal: 311.1,
+      volumen: 0.16,
     },
   ],
   // Tres golpes suaves en una puerta y una nota: un ministro trae algo (tarea f29-t4).

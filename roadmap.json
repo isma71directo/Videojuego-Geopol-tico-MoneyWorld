@@ -1,13 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.33.0",
-  "actualizado": "2026-12-23T10:18:12Z",
-  "faseActiva": "fase-33",
+  "versionActual": "0.34.0",
+  "actualizado": "2026-12-23T13:47:54Z",
+  "faseActiva": "fase-34",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Fase 32 cerrada (v0.33.0): préstamos para invertir, a quién se debe, bonos para la población, presiones de los países acreedores y compra de deuda de otros países.",
-    "siguientePaso": "Preparar el plan de la Fase 33 (acciones de cada ministerio) con preguntas al jugador antes de programar.",
-    "pendienteDelJugador": ["Probar la v0.33.0 en el PC y fusionar su PR"]
+    "resumen": "Fase 33 cerrada (v0.34.0): acciones de los ministerios, con su lugar en el mapa, la opinión del ministro, las de la IA, iconos y sonidos.",
+    "siguientePaso": "Preguntar al jugador el plan de la Fase 34 (reuniones con personajes) y empezarla",
+    "pendienteDelJugador": [
+      "Revisar y fusionar el PR de la v0.34.0",
+      "Probar en el PC: ordenar una acción en tres ministerios distintos"
+    ]
   },
   "etapas": [
     {
@@ -1843,35 +1846,35 @@
       "dependeDe": ["fase-32"],
       "hechoCuando": "Cada ministerio ofrece decisiones propias con sus consecuencias",
       "pruebaJugador": "Abrir tres ministerios distintos y ordenar una acción en cada uno",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f33-t1",
           "titulo": "Catálogo de acciones: varias por ministerio, con su coste, su plazo, su riesgo y sus efectos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/55ce8c1c9e05d63277521d6391f52615a76dfa96"
         },
         {
           "id": "f33-t2",
           "titulo": "Pestaña «Acciones» de cada ministerio y buscador de acciones, con la mecánica de Power & Revolution y el estilo del juego",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/72de9399bcf90b28b812a2d64a73ba992d364a15"
         },
         {
           "id": "f33-t3",
           "titulo": "La IA también las usa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/c245fe30abde738368962311e25ef8255485a2ac"
         },
         {
           "id": "f33-t4",
           "titulo": "Audiovisual: iconos de las acciones y sonidos al ordenarlas",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/7a2595e0abde738368962311e25ef8255485a2ac"
         }
       ]
     },
@@ -4965,6 +4968,12 @@
       "titulo": "El jugador presta dinero a otros países en apuros, y aceptarlo o no cambia su rumbo y las relaciones (la ayuda con dinero y efectivos en las catástrofes ya está desde la Fase 23). Comprar su deuda llega en la Fase 32",
       "origen": "Mensaje del jugador tras fusionar la v0.21.1: algunos países no deberían mejorar salvo intervención de otras IA o del jugador",
       "faseAsignada": "fase-58"
+    },
+    {
+      "id": "idea-6",
+      "titulo": "Repasar la población de las regiones de los países pequeños (Nepal, Fiyi, Guinea, Kosovo…): el reparto entre regiones sale de datos poco fiables, como pasaba en Portugal",
+      "origen": "Detectado al dibujar el mapa pequeño de las acciones (f33-t2)",
+      "faseAsignada": "fase-36"
     }
   ],
   "historial": [
@@ -5519,6 +5528,19 @@
         "Un país acreedor puede presionar: abrir el mercado, apoyo político, más intereses… Se negocia, se acepta, se rechaza o se deja pasar",
         "Comprar deuda de otros países: da intereses y se puede perder si no pagan o si su moneda cae. Con el 4 % de su deuda se les puede pedir algo",
         "El gráfico de los acreedores se mueve al cambiar, una escena de la sala de reuniones y cinco sonidos nuevos"
+      ]
+    },
+    {
+      "version": "0.34.0",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Acciones de los ministerios: 124 decisiones que se ordenan en cualquier momento, repartidas entre los 19 ministerios y la Presidencia, con su coste, su plazo, su riesgo y sus efectos en cifras",
+        "Cuatro clases: operaciones rápidas, programas de varios años, intervenciones en un sector (alivian enseguida y cuestan cada año que duran) y emergencias, que solo se abren ante algo grave",
+        "Se decide el tamaño, la duración y, en muchas, la ciudad o la región, en un mapa pequeño del país. El ministro da su opinión y siempre obedece",
+        "Las acciones también se encuentran con el buscador y se ofrecen al responder a una catástrofe o a una crisis",
+        "Los Gobiernos de la IA ordenan las suyas con las mismas reglas: según su situación, su dinero y lo competentes que son",
+        "Un icono distinto para cada acción de un ministerio y siete sonidos nuevos",
+        "Corregida la población de las regiones de Portugal"
       ]
     }
   ]

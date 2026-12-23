@@ -37,6 +37,7 @@ import {
   type PoliticaMonetariaPropia,
 } from './politica-monetaria';
 import type { Banca } from './banca';
+import { decidirAccion, type OrdenAccion } from './acciones';
 import { jugarConLaDeuda, type AccionDeuda } from './jugar-deuda';
 import { decidirGobierno, type AccionGobierno } from './gobierno';
 import type { Monedas } from './moneda';
@@ -101,6 +102,8 @@ export type OrdenMotor =
   | { tipo: 'banca'; accion: AccionBanca }
   /** Lo que decide sobre sus ministros y en el Consejo de Ministros (Fase 29), al momento. */
   | { tipo: 'gobierno'; accion: AccionGobierno }
+  /** Lo que ordena a sus ministerios (Fase 33), al momento. */
+  | { tipo: 'accion'; orden: OrdenAccion }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -187,6 +190,9 @@ export interface GobiernoMotor {
     | 'gabinete'
     | 'deudaAjena'
     | 'pedido'
+    | 'acciones'
+    | 'prevencion'
+    | 'enCurso'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
@@ -324,7 +330,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     if (!propio?.gabinete) return [];
     const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
       propio;
-    const { deudaAjena, pedido } = propio;
+    const { deudaAjena, pedido, acciones, prevencion, enCurso } = propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
@@ -340,6 +346,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           gabinete,
           deudaAjena,
           pedido,
+          acciones,
+          prevencion,
+          enCurso,
         },
         ...(suyo
           ? {
@@ -470,6 +479,10 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!jugarConLaDeuda(partida, partida.jugador.paisId, accion, azar)) return [];
         return [...gobierno('pais' in accion ? accion.pais : undefined), ...noticias()];
       }
+      if (orden.tipo === 'accion') {
+        if (!partida || partida.fin || !decidirAccion(partida, orden.orden)) return [];
+        return [...gobierno(), ...noticias()];
+      }
       if (orden.tipo === 'bancoCentral') {
         if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
         return [...banco(), ...noticias()];
@@ -568,7 +581,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         );
         // (Y su Gobierno, si pasa algo en él: una votación, una filtración, una dimisión…)
         const cambiaElGobierno = nuevas.some(({ hechos }) =>
-          hechos.some((h) => (h.ley || h.ministros) && h.pais === partida!.jugador.paisId),
+          hechos.some(
+            (h) => (h.ley || h.ministros || h.accion) && h.pais === partida!.jugador.paisId,
+          ),
         );
         mensajes.push(
           ...(cambiaLaMoneda ? banco() : []),

@@ -1,0 +1,2176 @@
+{
+  "$comentario": "Las acciones de cada ministerio (Fase 33; decisión del jugador, 23/12/2026): operaciones, programas, intervenciones y emergencias, sin más límite que el dinero. «clases»: cuánto dura cada clase (días en las operaciones y las emergencias; meses en los programas y las intervenciones), y la menor y la mayor duración, frente a la normal. «tamano» y «duracion»: lo que cuestan y lo que consiguen crecen con esos exponentes (cuesta más de lo que da). «credito»: lo que se puede gastar además de lo que hay en la tesorería, mientras los mercados presten (tanto por uno de los ingresos de un año).",
+  "clases": {
+    "operacion": {
+      "dura": 45,
+      "minima": 0.34,
+      "maxima": 2
+    },
+    "programa": {
+      "dura": 36,
+      "minima": 0.34,
+      "maxima": 2
+    },
+    "intervencion": {
+      "dura": 12,
+      "minima": 0.25,
+      "maxima": 3
+    },
+    "emergencia": {
+      "dura": 14,
+      "minima": 0.5,
+      "maxima": 2
+    }
+  },
+  "tamano": {
+    "minimo": 0.5,
+    "maximo": 2,
+    "paso": 0.25,
+    "coste": 1.15,
+    "efecto": 0.85
+  },
+  "duracion": {
+    "coste": 0.7,
+    "efecto": 0.6
+  },
+  "credito": 0.08,
+  "$comentarioLugar": "En una región se paga y se consigue la parte de su población («fijo»: lo que cuesta organizarlo), más cara y con más efecto en la economía si es rica, y más notada por su gente si es pobre. En una ciudad, según su tamaño frente a «ciudadNormal» (parte de la población).",
+  "lugar": {
+    "fijo": 0.01,
+    "costePorRenta": 0.5,
+    "socialPorRenta": 0.3,
+    "ciudadNormal": 0.07,
+    "ciudadMinimo": 0.4,
+    "ciudadMaximo": 2
+  },
+  "$comentarioRepetir": "Repetir lo mismo en el mismo sitio hace menos: lo que nota la gente se divide entre 1 + «pierde» × lo hecho en los últimos «meses» meses; lo que gana la economía, igual con «mesesEconomia» y «pierdeEconomia». La gente se acostumbra a los anuncios: lo que gusta una acción se divide entre 1 + los puntos que ya han dado otras en «mesesCostumbre» meses ÷ «costumbre».",
+  "repetir": {
+    "meses": 12,
+    "pierde": 0.8,
+    "mesesEconomia": 60,
+    "pierdeEconomia": 2,
+    "mesesCostumbre": 10,
+    "costumbre": 5
+  },
+  "$comentarioNota": "Cómo sale: la misma nota que las leyes (decisiones-ia.json: «bien», «mal» y la suerte), con esta «base», el servicio de su ministerio, quien lo lleva y el «riesgo» de cada acción. Cuanto más grande y más rápido, más riesgo; en una sola región o ciudad, algo menos.",
+  "nota": {
+    "base": 0.3,
+    "porServicio": 0.5,
+    "porTamano": 0.08,
+    "porPrisa": 0.15,
+    "porCercania": 0.04
+  },
+  "$comentarioResultado": "A medias se consigue «regular» de lo previsto. Si sale mal, lo que no dice «mal» en su acción empeora esta parte de lo que iba a mejorar, y siempre enfada algo; «deriva»: la probabilidad de que provoque el suceso que dice la acción.",
+  "regular": 0.4,
+  "mal": {
+    "popularidad": 0.8,
+    "enfado": 0.4,
+    "servicio": 0.6,
+    "produccion": 0.8,
+    "paro": 0.4,
+    "deriva": 0.4
+  },
+  "$comentarioClases": "«produce»: en cuántos meses llega lo que gana la producción. Un programa tarda unos meses en ponerse en marcha («tarda»), gusta algo al anunciarlo y quitarlo cuesta parte de lo que gustaba. Una intervención desgasta hasta «tope» meses; al retirarla se pierde lo que gustaba, los precios rebotan y «vuelve» parte de la producción perdida.",
+  "operacion": {
+    "produce": 6
+  },
+  "programa": {
+    "tarda": 8,
+    "produce": 24,
+    "alAnunciar": 0.3,
+    "alQuitar": 0.6,
+    "alivio": 0
+  },
+  "intervencion": {
+    "tope": 36,
+    "alQuitar": 0.8,
+    "alivio": 0.4,
+    "vuelve": 0.5,
+    "mesesVuelta": 12
+  },
+  "previene": {
+    "meses": 12
+  },
+  "emergencia": {
+    "plazo": 45,
+    "desde": 2
+  },
+  "$comentarioOpinion": "Lo que opina el ministro: cada motivo suma o resta su «peso»; por encima de «corte» está a favor y por debajo de −«corte», en contra. «error»: lo que se equivoca al calcular cómo saldrá, si no sabe nada. «barata» y «cara»: el coste, en tanto por uno de los ingresos del Estado. «vePorDelante»: la competencia desde la que avisa de lo que desgasta una intervención.",
+  "opinion": {
+    "peso": {
+      "ideas": 1.2,
+      "haceFalta": 1,
+      "saldraBien": 0.9,
+      "barata": 0.4,
+      "otrasIdeas": -1.2,
+      "cuentas": -1.1,
+      "saldraMal": -1,
+      "desgaste": -0.9,
+      "repetida": -0.8
+    },
+    "corte": 0.8,
+    "error": 0.5,
+    "cerca": 1,
+    "lejos": 2.5,
+    "barata": 0.0004,
+    "cara": 0.002,
+    "malDesde": 0.24,
+    "bienDesde": 0.6,
+    "vePorDelante": 55,
+    "malServicio": 45
+  },
+  "$comentarioIa": "Lo que ordena la IA: «alAnio», cuántas veces al año busca algo que ordenar; «mira», entre cuántas acciones; «tope», lo que gasta como mucho en todas (tanto por uno de los ingresos), menos si las cuentas van mal. Elige la que más le atrae, si pasa de «convence»: la opinión del ministro («opina»), lo que falta para una «popularidad» normal y lo que alivia una inflación o un paro altos. «error»: lo que se equivoca quien no sabe nada. «emergencia», «cancela» y «retira»: la probabilidad al mes de responder a algo grave (una vez por suceso; desde «muyGrave», más), de quitar un programa si falta dinero y de retirar una intervención que lleva «aguanta» años.",
+  "ia": {
+    "alAnio": 1.6,
+    "mira": 6,
+    "tope": 0.02,
+    "tamanos": [0.5, 0.75, 1, 1, 1.25, 1.5],
+    "convence": 0.3,
+    "opina": {
+      "favor": 0.8,
+      "dudas": 0,
+      "contra": -1
+    },
+    "popularidad": 50,
+    "porPopularidad": 0.6,
+    "inflacion": 0.07,
+    "paro": 0.1,
+    "porSituacion": 0.7,
+    "error": 1.2,
+    "emergencia": 0.35,
+    "muyGrave": 4,
+    "cancela": 0.25,
+    "retira": 0.12,
+    "aguanta": 1.5
+  },
+  "$comentarioRecuerda": "Los meses que se recuerda una acción terminada.",
+  "recuerda": 60,
+  "$comentarioAcciones": "«coste»: tanto por uno del PIB, de una vez (operaciones y emergencias) o al año (programas e intervenciones). «da»: lo que se consigue si sale bien, en todo el país y con el tamaño normal: puntos de popularidad, de servicio (y de «otros»), de confianza, y producción, precios, paro e ingresos (tanto por uno). «desgasta»: lo que cambia una intervención cada año. «previene»: cuánto cambia la frecuencia de otros sucesos (0,5 = la mitad). «cuando»: los sucesos que permiten una emergencia; «mitiga»: la parte de lo perdido que se recupera; «para»: la producción que se detiene mientras dura. «signo»: de −2 (izquierda) a 2 (derecha).",
+  "acciones": {
+    "discursoNacion": {
+      "ministerio": "presidencia",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 2e-6,
+      "riesgo": -0.06,
+      "signo": 0,
+      "dura": 7,
+      "da": {
+        "popularidad": 1.2,
+        "confianza": 1
+      },
+      "mal": {
+        "popularidad": -2,
+        "confianza": -1
+      }
+    },
+    "visitaOficial": {
+      "ministerio": "presidencia",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 1e-5,
+      "riesgo": 0,
+      "signo": 0,
+      "dura": 5,
+      "da": {
+        "popularidad": 1,
+        "servicio": 0.5
+      },
+      "deriva": "manifestaciones"
+    },
+    "atencionCiudadana": {
+      "ministerio": "presidencia",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0.05,
+      "signo": 0,
+      "tarda": 4,
+      "da": {
+        "servicio": 3,
+        "popularidad": 1.2
+      }
+    },
+    "planTransparencia": {
+      "ministerio": "presidencia",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 5e-5,
+      "riesgo": -0.04,
+      "signo": 0,
+      "da": {
+        "popularidad": 1,
+        "confianza": 1.5
+      },
+      "mal": {
+        "popularidad": -1.8
+      },
+      "previene": {
+        "corrupcion": 0.7
+      }
+    },
+    "publicidadInstitucional": {
+      "ministerio": "presidencia",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0,
+      "signo": 0,
+      "da": {
+        "popularidad": 2.2
+      },
+      "desgasta": {
+        "confianza": -1.5,
+        "popularidad": -0.8
+      },
+      "previene": {
+        "corrupcion": 1.25
+      }
+    },
+    "gabineteDeCrisis": {
+      "ministerio": "presidencia",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0.05,
+      "signo": 0,
+      "dura": 10,
+      "da": {
+        "popularidad": 1.4,
+        "confianza": 1
+      },
+      "cuando": [
+        "terremoto",
+        "tsunami",
+        "huracan",
+        "inundacion",
+        "incendio",
+        "volcan",
+        "epidemia",
+        "accidenteNuclear",
+        "apagon",
+        "crisisAlimentaria",
+        "disturbios"
+      ],
+      "mitiga": 0.25
+    },
+    "inspeccionFiscal": {
+      "ministerio": "economia",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 6e-5,
+      "riesgo": 0.02,
+      "signo": -1,
+      "dura": 90,
+      "da": {
+        "ingresos": 0.0006,
+        "popularidad": 0.5
+      },
+      "mal": {
+        "popularidad": -0.8,
+        "confianza": -1.5
+      }
+    },
+    "rondaInversores": {
+      "ministerio": "economia",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 1e-5,
+      "riesgo": 0,
+      "signo": 1,
+      "dura": 20,
+      "da": {
+        "confianza": 1.5,
+        "produccion": 0.00035
+      },
+      "previene": {
+        "traslado": 0.8,
+        "cierreEmpresas": 0.9
+      }
+    },
+    "ventanillaUnica": {
+      "ministerio": "economia",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0.02,
+      "signo": 1,
+      "tarda": 10,
+      "da": {
+        "produccion": 0.0009,
+        "servicio": 2
+      }
+    },
+    "avalesEmpresas": {
+      "ministerio": "economia",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0008,
+      "riesgo": -0.04,
+      "signo": 0,
+      "tarda": 6,
+      "da": {
+        "produccion": 0.0013,
+        "paro": -0.0015,
+        "popularidad": 0.5
+      },
+      "mal": {
+        "produccion": -0.0006,
+        "popularidad": -1,
+        "ingresos": -0.0006
+      }
+    },
+    "controlPrecios": {
+      "ministerio": "economia",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0,
+      "signo": -2,
+      "da": {
+        "precios": -0.012,
+        "popularidad": 2.5
+      },
+      "desgasta": {
+        "produccion": -0.004,
+        "confianza": -2
+      },
+      "previene": {
+        "crisisAlimentaria": 1.4
+      }
+    },
+    "chequeHogares": {
+      "ministerio": "economia",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.002,
+      "riesgo": 0.12,
+      "signo": -1,
+      "dura": 20,
+      "da": {
+        "popularidad": 3,
+        "confianza": 1.5
+      },
+      "cuando": [
+        "crisisBancaria",
+        "crisisVivienda",
+        "cierreEmpresas",
+        "crisisAlimentaria",
+        "crisisMoneda",
+        "crisisExportaciones"
+      ],
+      "mitiga": 0.15
+    },
+    "misionComercial": {
+      "ministerio": "exteriores",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0,
+      "signo": 1,
+      "dura": 30,
+      "da": {
+        "produccion": 0.00042,
+        "confianza": 0.5
+      },
+      "previene": {
+        "crisisExportaciones": 0.8
+      }
+    },
+    "cumbreInternacional": {
+      "ministerio": "exteriores",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 0.0001,
+      "riesgo": -0.05,
+      "signo": 0,
+      "dura": 60,
+      "da": {
+        "popularidad": 1.2,
+        "confianza": 1,
+        "produccion": 0.00021
+      },
+      "mal": {
+        "popularidad": -2.2,
+        "confianza": -1
+      },
+      "deriva": "disturbios"
+    },
+    "redEmbajadas": {
+      "ministerio": "exteriores",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0.04,
+      "signo": 0,
+      "tarda": 10,
+      "da": {
+        "servicio": 5,
+        "produccion": 0.0004
+      }
+    },
+    "cooperacionDesarrollo": {
+      "ministerio": "exteriores",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0005,
+      "riesgo": 0.02,
+      "signo": -1,
+      "da": {
+        "servicio": 3,
+        "popularidad": 0.6
+      },
+      "previene": {
+        "crisisExportaciones": 0.85
+      }
+    },
+    "restringirVisados": {
+      "ministerio": "exteriores",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0,
+      "signo": 2,
+      "da": {
+        "popularidad": 1.5
+      },
+      "desgasta": {
+        "produccion": -0.0015,
+        "servicio": -2
+      },
+      "previene": {
+        "turismo": 0.7
+      }
+    },
+    "repatriarNacionales": {
+      "ministerio": "exteriores",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 7,
+      "da": {
+        "popularidad": 1.6
+      },
+      "cuando": ["volcan", "accidenteAereo", "epidemia"],
+      "mitiga": 0.1
+    },
+    "maniobras": {
+      "ministerio": "defensa",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.0001,
+      "riesgo": 0,
+      "signo": 1,
+      "dura": 20,
+      "da": {
+        "servicio": 2,
+        "popularidad": 0.4
+      },
+      "mal": {
+        "servicio": -1,
+        "popularidad": -1.6
+      }
+    },
+    "vigilanciaCostera": {
+      "ministerio": "defensa",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 6e-5,
+      "riesgo": 0.05,
+      "signo": 1,
+      "dura": 60,
+      "da": {
+        "servicio": 1.2,
+        "popularidad": 0.3
+      },
+      "previene": {
+        "vertido": 0.75
+      }
+    },
+    "alistamiento": {
+      "ministerio": "defensa",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0005,
+      "riesgo": 0.02,
+      "signo": 1,
+      "tarda": 6,
+      "da": {
+        "servicio": 4,
+        "paro": -0.0008
+      }
+    },
+    "modernizarMaterial": {
+      "ministerio": "defensa",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0018,
+      "riesgo": -0.06,
+      "signo": 1.5,
+      "tarda": 14,
+      "partida": "inversion",
+      "da": {
+        "servicio": 6,
+        "produccion": 0.0004
+      },
+      "mal": {
+        "servicio": -2,
+        "popularidad": -1.8
+      }
+    },
+    "patrullasMilitares": {
+      "ministerio": "defensa",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0,
+      "signo": 2,
+      "da": {
+        "popularidad": 1,
+        "servicio": -2
+      },
+      "desgasta": {
+        "confianza": -1.5,
+        "popularidad": -1,
+        "produccion": -0.0008
+      },
+      "previene": {
+        "disturbios": 0.6,
+        "turismo": 0.75
+      }
+    },
+    "ejercitoAyuda": {
+      "ministerio": "defensa",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.00012,
+      "riesgo": 0.1,
+      "signo": 0,
+      "dura": 14,
+      "da": {
+        "popularidad": 1.8
+      },
+      "cuando": [
+        "terremoto",
+        "tsunami",
+        "huracan",
+        "inundacion",
+        "incendio",
+        "volcan",
+        "deslizamiento",
+        "frio"
+      ],
+      "mitiga": 0.3
+    },
+    "redada": {
+      "ministerio": "interior",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 2e-5,
+      "riesgo": -0.03,
+      "signo": 1,
+      "dura": 21,
+      "da": {
+        "servicio": 1.5,
+        "popularidad": 1.2
+      },
+      "mal": {
+        "servicio": -1,
+        "popularidad": -2
+      },
+      "deriva": "disturbios"
+    },
+    "controlesTrafico": {
+      "ministerio": "interior",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 3e-5,
+      "riesgo": 0.1,
+      "signo": 0.5,
+      "dura": 45,
+      "da": {
+        "servicio": 1.5,
+        "popularidad": -0.3,
+        "ingresos": 6e-5
+      }
+    },
+    "planIncendios": {
+      "ministerio": "interior",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0003,
+      "riesgo": 0.05,
+      "signo": 0,
+      "tarda": 5,
+      "da": {
+        "servicio": 2.5,
+        "popularidad": 0.6
+      },
+      "previene": {
+        "incendio": 0.5
+      }
+    },
+    "policiaProximidad": {
+      "ministerio": "interior",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0008,
+      "riesgo": 0.03,
+      "signo": 0.5,
+      "tarda": 8,
+      "da": {
+        "servicio": 5,
+        "popularidad": 1.5
+      },
+      "previene": {
+        "disturbios": 0.8
+      }
+    },
+    "controlFronteras": {
+      "ministerio": "interior",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0,
+      "signo": 2,
+      "da": {
+        "popularidad": 1.6,
+        "servicio": 1
+      },
+      "desgasta": {
+        "produccion": -0.002,
+        "confianza": -1
+      },
+      "previene": {
+        "turismo": 0.8
+      }
+    },
+    "toqueDeQueda": {
+      "ministerio": "interior",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 6e-5,
+      "riesgo": -0.02,
+      "signo": 2,
+      "dura": 10,
+      "da": {
+        "popularidad": -0.8
+      },
+      "mal": {
+        "popularidad": -4,
+        "confianza": -2
+      },
+      "previene": {
+        "disturbios": 0.4,
+        "manifestaciones": 0.6
+      },
+      "cuando": ["disturbios", "estallidoSocial"],
+      "mitiga": 0.45,
+      "para": 0.003,
+      "deriva": "disturbios"
+    },
+    "refuerzoJuzgados": {
+      "ministerio": "justicia",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 8e-5,
+      "riesgo": 0.05,
+      "signo": 0,
+      "dura": 90,
+      "da": {
+        "servicio": 2,
+        "popularidad": 0.5
+      }
+    },
+    "operacionAnticorrupcion": {
+      "ministerio": "justicia",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": -0.03,
+      "signo": 0,
+      "dura": 60,
+      "da": {
+        "popularidad": 1.8,
+        "servicio": 1
+      },
+      "mal": {
+        "popularidad": -2.6,
+        "servicio": -1
+      },
+      "previene": {
+        "corrupcion": 0.55
+      }
+    },
+    "justiciaDigital": {
+      "ministerio": "justicia",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": -0.02,
+      "signo": 0,
+      "tarda": 14,
+      "partida": "inversion",
+      "da": {
+        "servicio": 5,
+        "produccion": 0.00045
+      }
+    },
+    "reinsercion": {
+      "ministerio": "justicia",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.00015,
+      "riesgo": -0.02,
+      "signo": -1.5,
+      "tarda": 10,
+      "da": {
+        "servicio": 3,
+        "paro": -0.0004
+      },
+      "mal": {
+        "popularidad": -1.8,
+        "servicio": -1.5
+      }
+    },
+    "prisionPreventiva": {
+      "ministerio": "justicia",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0,
+      "signo": 2,
+      "da": {
+        "popularidad": 1.6
+      },
+      "desgasta": {
+        "servicio": -3,
+        "popularidad": -0.4
+      },
+      "previene": {
+        "disturbios": 0.85
+      }
+    },
+    "fiscaliaEspecial": {
+      "ministerio": "justicia",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0.02,
+      "signo": 0,
+      "dura": 28,
+      "da": {
+        "popularidad": 2,
+        "confianza": 1
+      },
+      "mal": {
+        "popularidad": -3
+      },
+      "cuando": ["corrupcion"],
+      "mitiga": 0.4
+    },
+    "vacunacion": {
+      "ministerio": "sanidad",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.00015,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 60,
+      "da": {
+        "servicio": 1.5,
+        "popularidad": 0.8
+      },
+      "previene": {
+        "epidemia": 0.5
+      }
+    },
+    "listasDeEspera": {
+      "ministerio": "sanidad",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.0004,
+      "riesgo": 0,
+      "signo": 0,
+      "dura": 90,
+      "da": {
+        "servicio": 2.2,
+        "popularidad": 1.5
+      }
+    },
+    "contratarMedicos": {
+      "ministerio": "sanidad",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0015,
+      "riesgo": 0.05,
+      "signo": -0.5,
+      "tarda": 8,
+      "da": {
+        "servicio": 5,
+        "popularidad": 1.6,
+        "paro": -0.0008
+      }
+    },
+    "saludPublica": {
+      "ministerio": "sanidad",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0003,
+      "riesgo": 0.03,
+      "signo": 0,
+      "tarda": 12,
+      "da": {
+        "servicio": 2.5,
+        "produccion": 0.0004
+      },
+      "previene": {
+        "epidemia": 0.75,
+        "calor": 0.8
+      }
+    },
+    "toparMedicamentos": {
+      "ministerio": "sanidad",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0,
+      "signo": -1,
+      "da": {
+        "popularidad": 2,
+        "precios": -0.002
+      },
+      "desgasta": {
+        "servicio": -2.5,
+        "produccion": -0.0008
+      }
+    },
+    "hospitalesCampana": {
+      "ministerio": "sanidad",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 21,
+      "da": {
+        "popularidad": 1.6
+      },
+      "cuando": [
+        "terremoto",
+        "tsunami",
+        "huracan",
+        "calor",
+        "epidemia",
+        "accidenteIndustrial",
+        "accidenteNuclear"
+      ],
+      "mitiga": 0.25
+    },
+    "cuarentena": {
+      "ministerio": "sanidad",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0,
+      "signo": 0.5,
+      "dura": 21,
+      "da": {
+        "popularidad": -0.5,
+        "servicio": 1
+      },
+      "mal": {
+        "popularidad": -3,
+        "confianza": -2
+      },
+      "previene": {
+        "epidemia": 0.3
+      },
+      "cuando": ["epidemia"],
+      "mitiga": 0.55,
+      "para": 0.004
+    },
+    "clasesRefuerzo": {
+      "ministerio": "educacion",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.0001,
+      "riesgo": 0.06,
+      "signo": -0.5,
+      "dura": 120,
+      "da": {
+        "servicio": 1.6,
+        "popularidad": 0.6
+      }
+    },
+    "repararColegios": {
+      "ministerio": "educacion",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.0003,
+      "riesgo": 0.05,
+      "signo": 0,
+      "dura": 90,
+      "da": {
+        "servicio": 2.2,
+        "popularidad": 0.9
+      }
+    },
+    "becas": {
+      "ministerio": "educacion",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0007,
+      "riesgo": 0.05,
+      "signo": -1,
+      "tarda": 12,
+      "da": {
+        "servicio": 2.5,
+        "popularidad": 1.6,
+        "produccion": 0.0007
+      }
+    },
+    "contratarProfesores": {
+      "ministerio": "educacion",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0014,
+      "riesgo": 0.05,
+      "signo": -0.5,
+      "tarda": 8,
+      "da": {
+        "servicio": 5.5,
+        "popularidad": 1.2,
+        "paro": -0.0008
+      }
+    },
+    "comedoresGratuitos": {
+      "ministerio": "educacion",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0006,
+      "riesgo": 0.08,
+      "signo": -1.5,
+      "tarda": 3,
+      "da": {
+        "popularidad": 2,
+        "servicio": 1.5
+      }
+    },
+    "congelarMatriculas": {
+      "ministerio": "educacion",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0,
+      "signo": -1,
+      "da": {
+        "popularidad": 1.6
+      },
+      "desgasta": {
+        "servicio": -2.5
+      }
+    },
+    "clasesADistancia": {
+      "ministerio": "educacion",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0.02,
+      "signo": 0,
+      "dura": 28,
+      "da": {
+        "popularidad": 1,
+        "servicio": 0.5
+      },
+      "cuando": ["epidemia", "inundacion", "terremoto", "frio", "huracan"],
+      "mitiga": 0.12
+    },
+    "feriaCiencia": {
+      "ministerio": "ciencia",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 2e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 14,
+      "da": {
+        "popularidad": 0.5,
+        "servicio": 1
+      }
+    },
+    "captarTalento": {
+      "ministerio": "ciencia",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 6e-5,
+      "riesgo": 0,
+      "signo": 0.5,
+      "dura": 90,
+      "da": {
+        "servicio": 2,
+        "produccion": 0.00021
+      },
+      "previene": {
+        "avance": 1.3
+      }
+    },
+    "becasDoctorado": {
+      "ministerio": "ciencia",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0003,
+      "riesgo": 0.04,
+      "signo": 0,
+      "tarda": 14,
+      "da": {
+        "servicio": 4,
+        "produccion": 0.0007
+      }
+    },
+    "parquesTecnologicos": {
+      "ministerio": "ciencia",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0008,
+      "riesgo": -0.07,
+      "signo": 1,
+      "tarda": 16,
+      "partida": "inversion",
+      "da": {
+        "servicio": 2,
+        "produccion": 0.0016
+      },
+      "previene": {
+        "inversion": 1.3
+      }
+    },
+    "deduccionInvestigar": {
+      "ministerio": "ciencia",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0008,
+      "riesgo": 0,
+      "signo": 1,
+      "da": {
+        "servicio": 2,
+        "popularidad": -0.4
+      },
+      "desgasta": {
+        "produccion": 0.001
+      },
+      "previene": {
+        "avance": 1.25
+      }
+    },
+    "comiteExpertos": {
+      "ministerio": "ciencia",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 1e-5,
+      "riesgo": 0.1,
+      "signo": 0,
+      "dura": 14,
+      "da": {
+        "popularidad": 0.8,
+        "confianza": 1
+      },
+      "cuando": ["epidemia", "accidenteNuclear", "volcan", "vertido", "plaga"],
+      "mitiga": 0.18
+    },
+    "inspeccionTrabajo": {
+      "ministerio": "trabajo",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 4e-5,
+      "riesgo": 0.05,
+      "signo": -1.5,
+      "dura": 60,
+      "da": {
+        "popularidad": 0.8,
+        "servicio": 1.5,
+        "ingresos": 8e-5,
+        "confianza": -0.4
+      },
+      "previene": {
+        "accidenteMinero": 0.65,
+        "accidenteIndustrial": 0.8
+      }
+    },
+    "feriaEmpleo": {
+      "ministerio": "trabajo",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 1e-5,
+      "riesgo": 0.05,
+      "signo": 0,
+      "dura": 10,
+      "da": {
+        "paro": -0.0005,
+        "popularidad": 0.5
+      }
+    },
+    "formarParados": {
+      "ministerio": "trabajo",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0014,
+      "riesgo": 0,
+      "signo": 0,
+      "tarda": 8,
+      "da": {
+        "paro": -0.004,
+        "servicio": 2,
+        "popularidad": 0.8
+      }
+    },
+    "contratoJoven": {
+      "ministerio": "trabajo",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0009,
+      "riesgo": -0.02,
+      "signo": 0,
+      "tarda": 6,
+      "da": {
+        "paro": -0.0028,
+        "popularidad": 1.3
+      }
+    },
+    "prohibirDespidos": {
+      "ministerio": "trabajo",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0,
+      "signo": -2,
+      "da": {
+        "popularidad": 2.6
+      },
+      "desgasta": {
+        "produccion": -0.004,
+        "paro": 0.002,
+        "confianza": -3
+      },
+      "previene": {
+        "cierreEmpresas": 1.2,
+        "huelga": 0.8
+      }
+    },
+    "serviciosMinimos": {
+      "ministerio": "trabajo",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 1e-5,
+      "riesgo": 0.04,
+      "signo": 1,
+      "dura": 7,
+      "da": {
+        "popularidad": -0.4
+      },
+      "mal": {
+        "popularidad": -2.4
+      },
+      "cuando": ["huelga"],
+      "mitiga": 0.5,
+      "deriva": "huelga"
+    },
+    "mediacionLaboral": {
+      "ministerio": "trabajo",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0.02,
+      "signo": -0.5,
+      "dura": 14,
+      "da": {
+        "popularidad": 0.9
+      },
+      "cuando": ["huelga", "cierreEmpresas", "traslado"],
+      "mitiga": 0.3
+    },
+    "consumoNacional": {
+      "ministerio": "industria",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 4e-5,
+      "riesgo": 0.05,
+      "signo": 0.5,
+      "dura": 60,
+      "da": {
+        "produccion": 0.00028,
+        "popularidad": 0.4
+      }
+    },
+    "feriaIndustrial": {
+      "ministerio": "industria",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 4e-5,
+      "riesgo": 0.03,
+      "signo": 0.5,
+      "dura": 10,
+      "da": {
+        "produccion": 0.00035,
+        "confianza": 0.4
+      },
+      "previene": {
+        "inversion": 1.2
+      }
+    },
+    "renovarMaquinaria": {
+      "ministerio": "industria",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.001,
+      "riesgo": 0.02,
+      "signo": 0.5,
+      "tarda": 8,
+      "da": {
+        "produccion": 0.0017,
+        "servicio": 2
+      }
+    },
+    "sueloIndustrial": {
+      "ministerio": "industria",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0006,
+      "riesgo": -0.03,
+      "signo": 0.5,
+      "tarda": 12,
+      "partida": "inversion",
+      "da": {
+        "produccion": 0.0011,
+        "paro": -0.001,
+        "otros": {
+          "medioambiente": -1.5
+        }
+      },
+      "previene": {
+        "inversion": 1.25
+      }
+    },
+    "cuotasImportacion": {
+      "ministerio": "industria",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0,
+      "signo": 1,
+      "da": {
+        "popularidad": 1.6,
+        "precios": 0.006
+      },
+      "desgasta": {
+        "produccion": -0.003
+      },
+      "previene": {
+        "cierreEmpresas": 0.75,
+        "crisisExportaciones": 1.4
+      }
+    },
+    "planReindustrializacion": {
+      "ministerio": "industria",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.0005,
+      "riesgo": -0.02,
+      "signo": -0.5,
+      "dura": 28,
+      "da": {
+        "popularidad": 1.6,
+        "paro": -0.0008
+      },
+      "cuando": ["cierreEmpresas", "traslado"],
+      "mitiga": 0.4
+    },
+    "ahorroEnergia": {
+      "ministerio": "energia",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": 0.05,
+      "signo": -0.5,
+      "dura": 90,
+      "da": {
+        "produccion": 0.00021,
+        "servicio": 1
+      },
+      "previene": {
+        "apagon": 0.8,
+        "frio": 0.9
+      }
+    },
+    "revisarRed": {
+      "ministerio": "energia",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.00015,
+      "riesgo": 0.06,
+      "signo": 0,
+      "dura": 60,
+      "da": {
+        "servicio": 2,
+        "popularidad": 0.2
+      },
+      "previene": {
+        "apagon": 0.6
+      }
+    },
+    "eficienciaEdificios": {
+      "ministerio": "energia",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0007,
+      "riesgo": 0.03,
+      "signo": -0.5,
+      "tarda": 10,
+      "da": {
+        "produccion": 0.00065,
+        "popularidad": 0.6,
+        "otros": {
+          "medioambiente": 2
+        }
+      }
+    },
+    "bonoSocial": {
+      "ministerio": "energia",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0005,
+      "riesgo": 0.08,
+      "signo": -1.5,
+      "tarda": 2,
+      "da": {
+        "popularidad": 2
+      },
+      "previene": {
+        "frio": 0.8
+      }
+    },
+    "toparLuz": {
+      "ministerio": "energia",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0008,
+      "riesgo": 0,
+      "signo": -1.5,
+      "da": {
+        "popularidad": 2.6,
+        "precios": -0.008
+      },
+      "desgasta": {
+        "servicio": -4,
+        "produccion": -0.0015
+      },
+      "previene": {
+        "apagon": 1.4
+      }
+    },
+    "cortesProgramados": {
+      "ministerio": "energia",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0.05,
+      "signo": 0.5,
+      "dura": 10,
+      "da": {
+        "popularidad": -1
+      },
+      "cuando": ["apagon", "frio", "accidenteNuclear"],
+      "mitiga": 0.45,
+      "para": 0.0015
+    },
+    "repararCarreteras": {
+      "ministerio": "transportes",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.0004,
+      "riesgo": 0.06,
+      "signo": 0,
+      "dura": 90,
+      "da": {
+        "servicio": 2.2,
+        "popularidad": 0.9
+      }
+    },
+    "revisionFerroviaria": {
+      "ministerio": "transportes",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 8e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 45,
+      "da": {
+        "servicio": 1.2
+      },
+      "previene": {
+        "accidenteTren": 0.5,
+        "accidenteAereo": 0.8
+      }
+    },
+    "masTrenes": {
+      "ministerio": "transportes",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0008,
+      "riesgo": 0.03,
+      "signo": -0.5,
+      "tarda": 10,
+      "da": {
+        "servicio": 4.5,
+        "popularidad": 1.6,
+        "produccion": 0.00055
+      }
+    },
+    "seguridadVial": {
+      "ministerio": "transportes",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0002,
+      "riesgo": 0.07,
+      "signo": 0,
+      "tarda": 6,
+      "da": {
+        "servicio": 2.5,
+        "popularidad": 0.5
+      }
+    },
+    "transporteGratis": {
+      "ministerio": "transportes",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0014,
+      "riesgo": 0,
+      "signo": -2,
+      "da": {
+        "popularidad": 2.6,
+        "precios": -0.002
+      },
+      "desgasta": {
+        "servicio": -4
+      }
+    },
+    "transporteAlternativo": {
+      "ministerio": "transportes",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 6e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 10,
+      "da": {
+        "popularidad": 1
+      },
+      "cuando": ["accidenteTren", "volcan", "huelga", "inundacion", "deslizamiento", "huracan"],
+      "mitiga": 0.25
+    },
+    "simulacroCiberataque": {
+      "ministerio": "telecomunicaciones",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 1e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 14,
+      "da": {
+        "servicio": 1.5
+      },
+      "previene": {
+        "ciberataque": 0.5
+      }
+    },
+    "cursosDigitales": {
+      "ministerio": "telecomunicaciones",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 5e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 90,
+      "da": {
+        "produccion": 0.00021,
+        "popularidad": 0.5,
+        "servicio": 1
+      }
+    },
+    "coberturaRural": {
+      "ministerio": "telecomunicaciones",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0004,
+      "riesgo": 0,
+      "signo": 0,
+      "tarda": 12,
+      "partida": "inversion",
+      "da": {
+        "servicio": 5,
+        "produccion": 0.00075,
+        "popularidad": 0.6
+      }
+    },
+    "tramitesInternet": {
+      "ministerio": "telecomunicaciones",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0003,
+      "riesgo": -0.08,
+      "signo": 0,
+      "tarda": 12,
+      "da": {
+        "servicio": 4,
+        "popularidad": 1.2,
+        "produccion": 0.0006
+      },
+      "mal": {
+        "popularidad": -2,
+        "servicio": -2.5
+      }
+    },
+    "vigilarComunicaciones": {
+      "ministerio": "telecomunicaciones",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0,
+      "signo": 2,
+      "da": {
+        "popularidad": -1.4
+      },
+      "desgasta": {
+        "confianza": -1.5,
+        "popularidad": -1
+      },
+      "previene": {
+        "disturbios": 0.75,
+        "ciberataque": 0.75,
+        "manifestaciones": 1.15
+      }
+    },
+    "redEmergencia": {
+      "ministerio": "telecomunicaciones",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 5e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 10,
+      "da": {
+        "popularidad": 0.8
+      },
+      "cuando": ["ciberataque", "apagon", "terremoto", "huracan", "tsunami"],
+      "mitiga": 0.3
+    },
+    "inspeccionAlimentaria": {
+      "ministerio": "agricultura",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 45,
+      "da": {
+        "servicio": 1.5,
+        "popularidad": 0.5
+      },
+      "previene": {
+        "plaga": 0.75,
+        "epidemia": 0.9
+      }
+    },
+    "tratarPlagas": {
+      "ministerio": "agricultura",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 5e-5,
+      "riesgo": 0.03,
+      "signo": 0,
+      "dura": 30,
+      "da": {
+        "produccion": 0.00014,
+        "servicio": 1,
+        "otros": {
+          "medioambiente": -0.8
+        }
+      },
+      "previene": {
+        "plaga": 0.4
+      }
+    },
+    "modernizarRegadios": {
+      "ministerio": "agricultura",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0007,
+      "riesgo": 0.02,
+      "signo": 0,
+      "tarda": 14,
+      "partida": "inversion",
+      "da": {
+        "servicio": 3,
+        "produccion": 0.0008,
+        "popularidad": 0.4
+      },
+      "previene": {
+        "sequia": 0.7
+      }
+    },
+    "segurosAgrarios": {
+      "ministerio": "agricultura",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0003,
+      "riesgo": 0.08,
+      "signo": 0,
+      "tarda": 5,
+      "da": {
+        "servicio": 3,
+        "popularidad": 0.9
+      },
+      "previene": {
+        "crisisAlimentaria": 0.7
+      }
+    },
+    "prohibirExportarCereales": {
+      "ministerio": "agricultura",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0,
+      "signo": -0.5,
+      "da": {
+        "popularidad": 1.5,
+        "precios": -0.008
+      },
+      "desgasta": {
+        "produccion": -0.0025,
+        "servicio": -1.5
+      },
+      "previene": {
+        "crisisAlimentaria": 0.7,
+        "crisisExportaciones": 1.35
+      }
+    },
+    "repartoAlimentos": {
+      "ministerio": "agricultura",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.0004,
+      "riesgo": 0.08,
+      "signo": -1,
+      "dura": 21,
+      "da": {
+        "popularidad": 2.4
+      },
+      "cuando": ["crisisAlimentaria", "sequia", "plaga"],
+      "mitiga": 0.4
+    },
+    "limpiarRios": {
+      "ministerio": "medioambiente",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.00012,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 60,
+      "da": {
+        "servicio": 1.6,
+        "popularidad": 0.8
+      },
+      "previene": {
+        "inundacion": 0.75
+      }
+    },
+    "inspeccionVertidos": {
+      "ministerio": "medioambiente",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": 0.05,
+      "signo": -1,
+      "dura": 60,
+      "da": {
+        "servicio": 1.5,
+        "popularidad": 0.4,
+        "confianza": -0.3
+      },
+      "previene": {
+        "vertido": 0.5,
+        "accidenteIndustrial": 0.8
+      }
+    },
+    "reforestar": {
+      "ministerio": "medioambiente",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0002,
+      "riesgo": 0.06,
+      "signo": 0,
+      "tarda": 14,
+      "da": {
+        "servicio": 4,
+        "popularidad": 0.8
+      },
+      "previene": {
+        "deslizamiento": 0.65,
+        "inundacion": 0.8,
+        "sequia": 0.9
+      }
+    },
+    "reciclaje": {
+      "ministerio": "medioambiente",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0003,
+      "riesgo": 0.05,
+      "signo": -0.5,
+      "tarda": 8,
+      "da": {
+        "servicio": 4,
+        "produccion": 0.00025,
+        "popularidad": 0.4
+      }
+    },
+    "restringirTrafico": {
+      "ministerio": "medioambiente",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 4e-5,
+      "riesgo": 0,
+      "signo": -1.5,
+      "da": {
+        "servicio": 5,
+        "popularidad": -1.6
+      },
+      "desgasta": {
+        "produccion": -0.0005,
+        "servicio": 1
+      },
+      "previene": {
+        "calor": 0.85
+      }
+    },
+    "barrerasVertido": {
+      "ministerio": "medioambiente",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.00012,
+      "riesgo": 0.06,
+      "signo": 0,
+      "dura": 21,
+      "da": {
+        "popularidad": 1.2,
+        "servicio": 0.5
+      },
+      "cuando": ["vertido", "accidenteIndustrial", "accidenteNuclear"],
+      "mitiga": 0.4
+    },
+    "rehabilitarBarrio": {
+      "ministerio": "vivienda",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 0.0003,
+      "riesgo": 0.03,
+      "signo": -0.5,
+      "dura": 120,
+      "da": {
+        "servicio": 2,
+        "popularidad": 1.2
+      }
+    },
+    "inspeccionTuristica": {
+      "ministerio": "vivienda",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 1e-5,
+      "riesgo": 0.08,
+      "signo": -1,
+      "dura": 45,
+      "da": {
+        "popularidad": 0.8,
+        "servicio": 0.8,
+        "ingresos": 4e-5
+      },
+      "previene": {
+        "turismo": 0.9
+      }
+    },
+    "viviendaPublica": {
+      "ministerio": "vivienda",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0018,
+      "riesgo": -0.02,
+      "signo": -1.5,
+      "tarda": 16,
+      "partida": "inversion",
+      "da": {
+        "servicio": 6,
+        "popularidad": 2,
+        "produccion": 0.0004
+      }
+    },
+    "emanciparse": {
+      "ministerio": "vivienda",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.0005,
+      "riesgo": 0.06,
+      "signo": 0,
+      "tarda": 4,
+      "da": {
+        "popularidad": 1.4,
+        "servicio": 2.5
+      }
+    },
+    "ayudasAlquiler": {
+      "ministerio": "vivienda",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 0.0009,
+      "riesgo": 0,
+      "signo": -1,
+      "da": {
+        "popularidad": 2,
+        "servicio": 3
+      },
+      "desgasta": {
+        "popularidad": -0.3,
+        "servicio": -1.5
+      }
+    },
+    "toparAlquiler": {
+      "ministerio": "vivienda",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0,
+      "signo": -2,
+      "da": {
+        "popularidad": 2.6,
+        "precios": -0.003,
+        "servicio": 1.5
+      },
+      "desgasta": {
+        "servicio": -4,
+        "produccion": -0.0012
+      }
+    },
+    "pararDesahucios": {
+      "ministerio": "vivienda",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.0001,
+      "riesgo": 0.08,
+      "signo": -2,
+      "dura": 28,
+      "da": {
+        "popularidad": 2.4,
+        "confianza": -1
+      },
+      "cuando": ["crisisVivienda", "crisisBancaria", "cierreEmpresas"],
+      "mitiga": 0.18
+    },
+    "festival": {
+      "ministerio": "cultura",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 4e-5,
+      "riesgo": 0.04,
+      "signo": -0.5,
+      "dura": 14,
+      "da": {
+        "popularidad": 1,
+        "produccion": 0.00014,
+        "servicio": 1
+      },
+      "previene": {
+        "turismo": 1.2
+      }
+    },
+    "torneo": {
+      "ministerio": "cultura",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 0.0004,
+      "riesgo": -0.08,
+      "signo": 0,
+      "dura": 120,
+      "da": {
+        "popularidad": 2,
+        "produccion": 0.00042
+      },
+      "mal": {
+        "popularidad": -2.4,
+        "produccion": -0.0004
+      },
+      "previene": {
+        "deporte": 1.5,
+        "turismo": 1.3
+      }
+    },
+    "promocionTuristica": {
+      "ministerio": "cultura",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.00025,
+      "riesgo": 0.03,
+      "signo": 0.5,
+      "tarda": 6,
+      "da": {
+        "produccion": 0.0009,
+        "servicio": 1
+      },
+      "previene": {
+        "turismo": 1.7
+      }
+    },
+    "restaurarPatrimonio": {
+      "ministerio": "cultura",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0002,
+      "riesgo": 0.06,
+      "signo": 0,
+      "tarda": 12,
+      "da": {
+        "servicio": 5,
+        "popularidad": 0.9,
+        "produccion": 0.00025
+      }
+    },
+    "cuotaPantalla": {
+      "ministerio": "cultura",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": 0,
+      "signo": -1,
+      "da": {
+        "servicio": 4,
+        "popularidad": -0.4
+      },
+      "desgasta": {
+        "produccion": -0.0005,
+        "servicio": 0.5
+      }
+    },
+    "conciertoSolidario": {
+      "ministerio": "cultura",
+      "clase": "emergencia",
+      "donde": "ciudad",
+      "coste": 2e-5,
+      "riesgo": 0.08,
+      "signo": 0,
+      "dura": 14,
+      "da": {
+        "popularidad": 1.2,
+        "confianza": 0.5,
+        "ingresos": 4e-5
+      },
+      "cuando": [
+        "terremoto",
+        "tsunami",
+        "huracan",
+        "inundacion",
+        "incendio",
+        "epidemia",
+        "crisisAlimentaria"
+      ],
+      "mitiga": 0.08
+    },
+    "campanaViolencia": {
+      "ministerio": "igualdad",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": 0.06,
+      "signo": -1,
+      "dura": 60,
+      "da": {
+        "servicio": 2,
+        "popularidad": 0.8
+      }
+    },
+    "ayudaSinHogar": {
+      "ministerio": "igualdad",
+      "clase": "operacion",
+      "donde": "ciudad",
+      "coste": 4e-5,
+      "riesgo": 0.08,
+      "signo": -1,
+      "dura": 60,
+      "da": {
+        "popularidad": 0.8,
+        "servicio": 1.5
+      },
+      "previene": {
+        "frio": 0.9
+      }
+    },
+    "rentaMinima": {
+      "ministerio": "igualdad",
+      "clase": "programa",
+      "donde": "pais",
+      "coste": 0.002,
+      "riesgo": 0.03,
+      "signo": -2,
+      "tarda": 5,
+      "da": {
+        "servicio": 5,
+        "popularidad": 2.2
+      },
+      "previene": {
+        "manifestaciones": 0.75,
+        "disturbios": 0.85
+      }
+    },
+    "dependencia": {
+      "ministerio": "igualdad",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0014,
+      "riesgo": 0.03,
+      "signo": -1,
+      "tarda": 9,
+      "da": {
+        "servicio": 6,
+        "popularidad": 1.5,
+        "paro": -0.0008
+      }
+    },
+    "cuotasContratacion": {
+      "ministerio": "igualdad",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 3e-5,
+      "riesgo": 0,
+      "signo": -1.5,
+      "da": {
+        "servicio": 5,
+        "popularidad": 0.4
+      },
+      "desgasta": {
+        "produccion": -0.0008,
+        "confianza": -0.8
+      }
+    },
+    "mesaDialogo": {
+      "ministerio": "igualdad",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 1e-5,
+      "riesgo": 0,
+      "signo": -0.5,
+      "dura": 14,
+      "da": {
+        "popularidad": 1.3
+      },
+      "cuando": ["manifestaciones", "disturbios", "estallidoSocial"],
+      "mitiga": 0.5,
+      "deriva": "manifestaciones"
+    },
+    "conferenciaRegiones": {
+      "ministerio": "territorial",
+      "clase": "operacion",
+      "donde": "pais",
+      "coste": 1e-5,
+      "riesgo": 0.02,
+      "signo": 0,
+      "dura": 14,
+      "da": {
+        "popularidad": 0.6,
+        "servicio": 1.6
+      }
+    },
+    "fondoRegion": {
+      "ministerio": "territorial",
+      "clase": "operacion",
+      "donde": "region",
+      "coste": 0.0004,
+      "riesgo": 0.05,
+      "signo": 0,
+      "dura": 60,
+      "da": {
+        "popularidad": 1.4,
+        "servicio": 2,
+        "produccion": 0.00021
+      }
+    },
+    "cohesion": {
+      "ministerio": "territorial",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0009,
+      "riesgo": 0,
+      "signo": -0.5,
+      "tarda": 12,
+      "partida": "inversion",
+      "da": {
+        "servicio": 4,
+        "produccion": 0.001,
+        "popularidad": 0.6
+      }
+    },
+    "despoblacion": {
+      "ministerio": "territorial",
+      "clase": "programa",
+      "donde": "region",
+      "coste": 0.0004,
+      "riesgo": -0.02,
+      "signo": 0,
+      "tarda": 12,
+      "da": {
+        "servicio": 4,
+        "popularidad": 0.9,
+        "paro": -0.0004
+      }
+    },
+    "intervenirRegiones": {
+      "ministerio": "territorial",
+      "clase": "intervencion",
+      "donde": "pais",
+      "coste": 2e-5,
+      "riesgo": 0,
+      "signo": 1.5,
+      "da": {
+        "popularidad": -1.2,
+        "ingresos": 0.0009
+      },
+      "desgasta": {
+        "servicio": -3,
+        "popularidad": -0.6
+      },
+      "previene": {
+        "manifestaciones": 1.25
+      }
+    },
+    "zonaCatastrofica": {
+      "ministerio": "territorial",
+      "clase": "emergencia",
+      "donde": "pais",
+      "coste": 0.0004,
+      "riesgo": 0.1,
+      "signo": 0,
+      "dura": 28,
+      "da": {
+        "popularidad": 1.6
+      },
+      "cuando": [
+        "terremoto",
+        "tsunami",
+        "huracan",
+        "inundacion",
+        "incendio",
+        "volcan",
+        "deslizamiento"
+      ],
+      "mitiga": 0.25
+    }
+  }
+}

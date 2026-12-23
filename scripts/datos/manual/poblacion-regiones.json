@@ -1,0 +1,25 @@
+{
+  "_nota": "Población aproximada hacia 2010 de las regiones cuyo dato de Wikidata no vale (en Portugal da la de un municipio en vez de la del distrito). País → id de la región → habitantes. Después se ajusta al total del país, como las demás.",
+  "PRT": {
+    "PRT-aveiro": 714000,
+    "PRT-azores": 247000,
+    "PRT-beja": 153000,
+    "PRT-braga": 848000,
+    "PRT-braganza": 136000,
+    "PRT-castelo-branco": 196000,
+    "PRT-coimbra": 430000,
+    "PRT-evora": 167000,
+    "PRT-faro": 451000,
+    "PRT-guarda": 161000,
+    "PRT-leiria": 471000,
+    "PRT-lisboa": 2250000,
+    "PRT-madeira": 268000,
+    "PRT-oporto": 1817000,
+    "PRT-portalegre": 119000,
+    "PRT-santarem": 454000,
+    "PRT-setubal": 851000,
+    "PRT-viana-do-castelo": 245000,
+    "PRT-vila-real": 207000,
+    "PRT-viseu": 378000
+  }
+}

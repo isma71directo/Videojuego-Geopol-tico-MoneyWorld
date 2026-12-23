@@ -135,6 +135,8 @@ describe('motor de sonido', () => {
     'informeNuevo',
     // (Sucesos de la deuda, tarea f32-t4: no suenan al pulsar nada.)
     'presionAcreedor',
+    'accionHecha',
+    'accionFallida',
     'obraInaugurada',
     'deudaPerdida',
   ];

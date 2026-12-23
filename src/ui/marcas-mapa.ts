@@ -10,7 +10,7 @@ import type { Partida } from '../sim/partida';
 import { estaAbierta } from '../sim/respuestas';
 import { animar } from './componentes/animacion';
 import { el } from './dom';
-import { iconoDe, lugarDe, titularDe } from './hechos-vista';
+import { iconoDelHecho, lugarDe, titularDe } from './hechos-vista';
 import { importanciaDe, IMPORTANTE, tonoDe } from './noticias';
 
 /** Cuántos días se queda una marca y cuántas hay a la vez. */
@@ -98,7 +98,7 @@ export function crearMarcas(
             title: titular,
             'aria-label': t('juego.noticias.marca', { titular }),
           },
-          el('span', { class: 'marca__disco' }, icono(iconoDe(hecho.tipo))),
+          el('span', { class: 'marca__disco' }, icono(iconoDelHecho(hecho))),
         );
         boton.addEventListener('click', () => {
           const actual = partida.paises[hecho.pais]?.historial?.find((h) => h.id === hecho.id);

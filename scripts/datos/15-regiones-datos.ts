@@ -13,7 +13,7 @@
  * Método:
  *  - Población: la de DOSE si la región casa con regiones de DOSE solo suyas; si no, la suma de
  *    sus unidades en Wikidata; si no hay ninguna, se estima por superficie con la densidad del
- *    resto del país. Después todas se escalan para que sumen la población del país.
+ *    resto del país. Las de `manual/poblacion-regiones.json` se ponen a mano. Después todas se escalan para que sumen la población del país.
  *  - PIB: el del país, repartido según el peso de cada región en DOSE. Si una región de DOSE
  *    abarca varias nuestras (Inglaterra), se reparte entre ellas por población (estimado). Las
  *    regiones sin DOSE (ultramar, o países sin DOSE) reciben el PIB por habitante del país
@@ -61,6 +61,10 @@ interface DatosRegion {
 const regiones = leerJson<{ regiones: RegionFuente[] }>('fuentes/datos/regiones.json').regiones;
 const paises = leerJson<{ paises: Record<string, Pais> }>('public/data/paises-2010.json').paises;
 const manual = leerJson<ManualDose>('scripts/datos/manual/regiones-dose.json');
+/** Las que se ponen a mano, porque el dato de Wikidata no vale. */
+const aMano = leerJson<Record<string, Record<string, number>>>(
+  'scripts/datos/manual/poblacion-regiones.json',
+);
 const omitir = new Set(Object.keys(manual.omitir).filter((k) => !k.startsWith('_')));
 
 // DOSE: filas de 2010 con PIB, por país.
@@ -140,6 +144,12 @@ for (const [pais, lista] of porPais) {
   // 2. Población de partida de cada región.
   const base = new Map<string, { valor: number; origen: string } | null>();
   for (const region of lista) {
+    const puesta = aMano[pais]?.[region.id];
+    if (puesta) {
+      base.set(region.id, { valor: puesta, origen: 'EST:manual' });
+      resumen.poblacionEstimada++;
+      continue;
+    }
     const filasSoloSuyas = usarDose
       ? [...destinos].filter(([, ids]) => ids.length === 1 && ids[0] === region.id)
       : [];
@@ -253,6 +263,7 @@ escribirJsonCompacto(
       'DOSE:2010': 'Dato de 2010 de DOSE (en el PIB, su peso en el país aplicado al PIB del país).',
       'WD:<año>': 'Suma de la población de Wikidata de sus unidades (la de 2010 o la más cercana).',
       'EST:superficie': 'Estimado: superficie por la densidad del resto del país.',
+      'EST:manual': 'Población aproximada, puesta a mano (la fuente no vale).',
       'EST:dose-poblacion': 'Estimado: parte por población de una región mayor de DOSE.',
       'EST:poblacion': 'Estimado: PIB por habitante del país por su población.',
     },

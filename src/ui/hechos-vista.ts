@@ -7,6 +7,8 @@ import { t } from '../i18n';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import type { Efecto } from '../av/sonido';
 import type { NombreIcono } from '../av/iconos';
+import type { TipoAccion } from '../sim/acciones-datos';
+import { ICONO_ACCION } from './iconos-acciones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
 import type { LeyVotada } from '../sim/parlamento';
@@ -76,7 +78,11 @@ export function titularDe(hecho: Acontecimiento): string {
       pais,
     });
   }
+  if (hecho.accion && hecho.resultado) {
+    return t(`juego.hechos.titularAccion.${hecho.resultado}`, { accion: accionDe(hecho), pais });
+  }
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
+    accion: accionDe(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -98,6 +104,14 @@ export function titularDe(hecho: Acontecimiento): string {
       : '',
   });
 }
+
+/** Cómo se llama la acción de un ministerio (tarea f33-t1) y dónde se hace. */
+export const nombreDeLaAccion = (accion: TipoAccion): string =>
+  t(`juego.acciones.tipos.${accion}.nombre`);
+export const textoDeLaAccion = (accion: TipoAccion): string =>
+  t(`juego.acciones.tipos.${accion}.que`);
+const accionDe = ({ accion, sitio }: Acontecimiento): string =>
+  accion ? nombreDeLaAccion(accion) + (sitio ? ` (${sitio})` : '') : '';
 
 /** El otro país de un hecho y, en la crisis de un banco, cómo se llama. */
 const destinoDe = ({ para }: Acontecimiento): string => (para ? contexto.nombreDe(para.pais) : '');
@@ -387,6 +401,13 @@ export function iconoDe(tipo: TipoHecho): NombreIcono {
   );
 }
 
+/** El de un hecho: en la acción de un ministerio, el suyo. */
+export const iconoDelHecho = ({
+  tipo,
+  accion,
+}: Pick<Acontecimiento, 'tipo' | 'accion'>): NombreIcono =>
+  accion ? ICONO_ACCION[accion] : iconoDe(tipo);
+
 /** El sonido de cada clase de suceso propio. */
 export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
   catastrofe: 'alertaCatastrofe',
@@ -407,6 +428,7 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   presionAcreedor: 'presionAcreedor',
   bonosVendidos: 'bonosALaVenta',
   obraTerminada: 'obraInaugurada',
+  accionTerminada: 'accionHecha',
   obraAbandonada: 'negociacionRechazo',
   deudaPerdida: 'deudaPerdida',
   propuesta: 'propuesta',
@@ -432,7 +454,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       acreedor: acreedorDe(hecho),
       parte: hecho.parte ?? '',
       cae: caeDe(hecho),
-      que: hecho.ley ? textoDeLaLey(hecho.ley) : '',
+      que: hecho.ley ? textoDeLaLey(hecho.ley) : hecho.accion ? textoDeLaAccion(hecho.accion) : '',
       motivo: hecho.tema ? t(`juego.consejo.choques.${hecho.tema}.motivo`) : '',
       resuelto: hecho.como
         ? t(`juego.consejo.resuelto.${hecho.como}`, datosDelGobierno(hecho.pais, hecho.ministros))
@@ -482,6 +504,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
 const RESULTADO_DE: Partial<Record<TipoHecho, string>> = {
   bonosVendidos: 'bonos',
   presionHecha: 'peticion',
+  accionTerminada: 'acciones',
 };
 const familiaDelResultado = ({ tipo, fin }: Acontecimiento): string =>
   fin ? 'obras' : (RESULTADO_DE[tipo] ?? 'resultados');

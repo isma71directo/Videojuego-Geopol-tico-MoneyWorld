@@ -196,6 +196,11 @@ export class MapaMundo {
   private ciudadSeleccionada: Ciudad | null = null;
   /** Regiones de 2010 (Fase 5): se descargan al acercarse. */
   private regiones: CapaRegionesPreparada | null = null;
+  /** Quienes esperan a que se descarguen (pedirRegiones). */
+  private readonly esperanRegiones: {
+    listo: (capa: CapaRegionesPreparada) => void;
+    fallo: (error: unknown) => void;
+  }[] = [];
   private cargandoRegiones = false;
   /** Región que se seleccionará en cuanto se descarguen las regiones (buscador). */
   private regionPendiente: string | null = null;
@@ -946,14 +951,28 @@ export class MapaMundo {
     this.pedirDibujoSiguiente = true;
   }
 
+  /** Las regiones del mundo, para dibujarlas en otra parte (tarea f33-t2): se descargan si faltan. */
+  pedirRegiones(): Promise<CapaRegionesPreparada> {
+    if (this.regiones) return Promise.resolve(this.regiones);
+    return new Promise((listo, fallo) => {
+      this.esperanRegiones.push({ listo, fallo });
+      this.descargarRegiones();
+    });
+  }
+
   /** Descarga las regiones la primera vez que el zoom pasa de ZOOM_CARGA_REGIONES. */
   private capaRegiones(): CapaRegionesPreparada | null {
     if (this.regiones || !this.urls.regiones) return this.regiones;
     const hacenFalta =
       zoomRelativo(this.camara) >= ZOOM_CARGA_REGIONES || this.regionPendiente !== null;
-    if (!this.cargandoRegiones && hacenFalta) {
+    if (hacenFalta) this.descargarRegiones();
+    return null;
+  }
+
+  private descargarRegiones(): void {
+    if (!this.cargandoRegiones) {
       this.cargandoRegiones = true;
-      fetch(this.urls.regiones)
+      fetch(this.urls.regiones ?? '')
         .then((r) =>
           r.ok ? (r.json() as Promise<TopologiaRegiones>) : Promise.reject(new Error()),
         )
@@ -961,6 +980,7 @@ export class MapaMundo {
           this.regiones = prepararRegiones(topo);
           this.inicioRegiones = performance.now();
           this.pedirDibujo();
+          for (const { listo } of this.esperanRegiones.splice(0)) listo(this.regiones);
           const pendiente = this.regionPendiente;
           const alLlegar = this.alLlegarPendiente;
           this.regionPendiente = null;
@@ -970,12 +990,12 @@ export class MapaMundo {
             alLlegar?.();
           }
         })
-        .catch(() => {
+        .catch((error: unknown) => {
           // Sin conexión, el mapa sigue sin regiones; se reintenta en el próximo zoom.
           this.cargandoRegiones = false;
+          for (const { fallo } of this.esperanRegiones.splice(0)) fallo(error);
         });
     }
-    return null;
   }
 
   private caminoRegion(region: RegionMapa): Path2D {

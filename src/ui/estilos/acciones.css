@@ -1,0 +1,653 @@
+/* La pestaña «Acciones» de cada ministerio (tarea f33-t2). */
+.acciones__arriba {
+  display: grid;
+  gap: 10px;
+}
+
+.acciones__clases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.acciones__filtro {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.acciones__filtro .icono {
+  inline-size: 15px;
+  block-size: 15px;
+}
+
+.acciones__filtro:hover {
+  border-color: var(--acento);
+  color: var(--texto);
+}
+
+.acciones__filtro[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, var(--superficie-2));
+  color: var(--texto);
+}
+
+/* La lista a la izquierda y lo que se prepara a la derecha, junto a todas las filas. */
+.acciones__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.6fr);
+  grid-template-rows: repeat(var(--filas), auto) 1fr;
+  gap: 5px 14px;
+  align-items: start;
+}
+
+.acciones__cuerpo > * {
+  grid-column: 1;
+}
+
+/* ── La lista ── */
+
+.acciones .acciones__grupo {
+  margin: 6px 0 0;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.acciones .acciones__grupo:first-child {
+  margin-block-start: 0;
+}
+
+.acciones__fila {
+  scroll-margin-block-start: 52px;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 1px 9px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.acciones__fila .icono {
+  grid-row: span 2;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.acciones__fila strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.acciones__resumen {
+  grid-column: 2 / -1;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones__fila:hover {
+  border-color: var(--acento);
+}
+
+.acciones__fila[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, var(--superficie-2));
+}
+
+.acciones__fila[data-apagada] {
+  border-style: dashed;
+  color: var(--texto-suave);
+}
+
+.acciones__marca {
+  padding: 1px 6px;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.acciones__marca[data-marca='activa'] {
+  color: var(--hecha);
+}
+
+.acciones__marca[data-marca='urgente'] {
+  color: var(--en-curso);
+}
+
+/* ── Lo que se prepara ── */
+
+.acciones .acciones__preparar {
+  position: sticky;
+  inset-block-start: 48px;
+  grid-row: 1 / -1;
+  grid-column: 2;
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.acciones h4 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+}
+
+.acciones h4 .icono {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.acciones__clase {
+  margin-inline-start: auto;
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.acciones__mandos {
+  display: grid;
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.acciones__deslizadores,
+.acciones__detalle {
+  display: grid;
+  gap: 10px;
+}
+
+/* El nombre y el valor, en la misma línea, y los dos deslizadores juntos: ocupan menos. */
+.acciones__deslizadores {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 18px;
+}
+
+.acciones .deslizador {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 8px;
+  align-items: baseline;
+}
+
+.acciones .deslizador__etiqueta {
+  font-size: 13px;
+}
+
+.acciones .deslizador__fila {
+  display: contents;
+}
+
+.acciones .deslizador__valor {
+  grid-row: 1;
+  grid-column: 2;
+  min-inline-size: 0;
+  font-size: 13px;
+  text-align: end;
+}
+
+.acciones .deslizador__control {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+.acciones__opina {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-inline-start: 3px solid var(--borde);
+  background: rgb(120 170 255 / 7%);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.acciones__opina p {
+  margin: 0;
+}
+
+.acciones__opina .gob__retrato {
+  inline-size: 38px;
+  block-size: 38px;
+}
+
+.acciones__opina em {
+  margin-inline-start: 8px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.acciones__opina em::after {
+  content: '.';
+}
+
+.acciones__opina[data-acuerdo='favor'] {
+  border-color: var(--hecha);
+}
+
+.acciones__opina[data-acuerdo='favor'] em {
+  color: var(--hecha);
+}
+
+.acciones__opina[data-acuerdo='dudas'] {
+  border-color: var(--en-curso);
+}
+
+.acciones__opina[data-acuerdo='dudas'] em {
+  color: var(--en-curso);
+}
+
+.acciones__opina[data-acuerdo='contra'] {
+  border-color: var(--peligro);
+}
+
+.acciones__opina[data-acuerdo='contra'] em {
+  color: var(--peligro);
+}
+
+.acciones__tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.acciones__tabla th,
+.acciones__tabla td {
+  padding: 5px 7px;
+  border-block-end: 1px solid var(--borde);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones__tabla td {
+  white-space: nowrap;
+}
+
+.acciones__tabla th:first-child {
+  text-align: start;
+}
+
+.acciones__tabla [data-resultado='bien'] th::before,
+.acciones__tabla [data-resultado='regular'] th::before,
+.acciones__tabla [data-resultado='mal'] th::before {
+  content: '';
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: 6px;
+  border-radius: 2px;
+  background: var(--color-resultado);
+}
+
+.acciones__tabla thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.acciones__tabla [data-tono='bien'],
+.acciones__suceso[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.acciones__tabla [data-tono='mal'],
+.acciones__suceso[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.acciones__evita {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12.5px;
+}
+
+.acciones__evita > span:first-child {
+  color: var(--texto-suave);
+}
+
+.acciones__impide {
+  margin: 0;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--en-curso);
+  background: color-mix(in srgb, var(--en-curso) 12%, transparent);
+  font-size: 12.5px;
+}
+
+.acciones__pie {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── El lugar ── */
+
+.lugar {
+  display: grid;
+  gap: 6px;
+}
+
+.lugar__marco {
+  position: relative;
+  padding: 6px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: rgb(0 0 0 / 22%);
+}
+
+.lugar__mapa {
+  display: block;
+  inline-size: 100%;
+  block-size: 150px;
+}
+
+.lugar__region {
+  stroke: var(--superficie-2);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.lugar__region[data-renta='1'],
+.lugar__leyenda [data-renta='1'] {
+  --tono: 18%;
+}
+
+.lugar__region[data-renta='2'],
+.lugar__leyenda [data-renta='2'] {
+  --tono: 34%;
+}
+
+.lugar__region[data-renta='3'],
+.lugar__leyenda [data-renta='3'] {
+  --tono: 50%;
+}
+
+.lugar__region[data-renta='4'],
+.lugar__leyenda [data-renta='4'] {
+  --tono: 68%;
+}
+
+.lugar__region[data-renta='5'],
+.lugar__leyenda [data-renta='5'] {
+  --tono: 88%;
+}
+
+.lugar__region,
+.lugar__leyenda i {
+  fill: color-mix(in srgb, #8fc4ff var(--tono), #14233c);
+  background: color-mix(in srgb, #8fc4ff var(--tono), #14233c);
+}
+
+.lugar__region[data-fondo] {
+  fill: #2b3d5c;
+  cursor: default;
+}
+
+.lugar__region:not([data-fondo]):hover,
+.lugar__region[data-elegido] {
+  stroke: #ffd479;
+  stroke-width: 2px;
+}
+
+.lugar__ciudad {
+  fill: #8fc4ff;
+  stroke: #0e1a2e;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.lugar__ciudad:hover,
+.lugar__ciudad[data-elegido] {
+  fill: #ffd479;
+}
+
+.lugar__pie {
+  min-block-size: 2.7em;
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.lugar__pie strong {
+  color: var(--texto);
+}
+
+.lugar__leyenda {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 10.5px;
+}
+
+.lugar__leyenda i {
+  inline-size: 14px;
+  block-size: 8px;
+}
+
+.lugar__leyenda span:first-child {
+  margin-inline-end: 4px;
+}
+
+.lugar__leyenda span:last-child {
+  margin-inline-start: 4px;
+}
+
+.lugar__lista {
+  inline-size: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+/* ── Lo que está en marcha ── */
+
+.acciones__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acciones__tarjeta {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 9px 12px;
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid var(--acento);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.acciones__tarjeta[data-resultado='bien'] {
+  border-inline-start-color: var(--hecha);
+}
+
+.acciones__tarjeta[data-resultado='mal'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.acciones__ver {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.acciones__ver:hover {
+  text-decoration: underline;
+}
+
+.acciones__avance {
+  block-size: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.acciones__avance > span {
+  display: block;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--acento);
+}
+
+.acciones__datos {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.acciones__abajo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones__abajo > span {
+  margin-inline-end: auto;
+}
+
+.acciones__abajo .boton {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.acciones__hechas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  font-size: 12.5px;
+  list-style: none;
+}
+
+.acciones__hechas li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 10px;
+  padding: 5px 10px;
+  border-inline-start: 3px solid var(--borde);
+  color: var(--texto-suave);
+}
+
+.acciones__hechas strong {
+  color: var(--texto);
+  font-weight: 500;
+}
+
+.acciones__hechas li > :last-child {
+  text-align: end;
+}
+
+.acciones__hechas li[data-resultado='bien'] {
+  border-color: var(--hecha);
+}
+
+.acciones__hechas li[data-resultado='mal'] {
+  border-color: var(--peligro);
+}
+
+/* En la ventana de una emergencia. */
+.respuesta__acciones {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.respuesta__acciones button {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 1px 10px;
+  inline-size: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.respuesta__acciones button:hover {
+  border-color: var(--acento);
+}
+
+.respuesta__acciones .icono {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.respuesta__acciones small {
+  color: var(--texto-suave);
+}
+
+@container (inline-size >= 820px) {
+  .acciones__mandos[data-mapa] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+
+/* Con poco sitio, lo que se prepara se abre debajo de su acción. */
+@container (inline-size < 620px) {
+  .acciones__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .acciones .acciones__preparar {
+    position: static;
+    grid-row: auto;
+    grid-column: 1;
+    margin-block-end: 6px;
+    border-color: var(--acento);
+  }
+
+  .acciones__preparar h4 {
+    display: none;
+  }
+}

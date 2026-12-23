@@ -143,6 +143,10 @@ export const DECISIONES_HACIENDA = {
   fusionRechazada: 'presidencia',
   campana: 'presidencia',
   campanaFallida: 'presidencia',
+  // Las acciones de cada ministerio (src/sim/acciones.ts).
+  accionOrdenada: 'presidencia',
+  accionTerminada: 'presidencia',
+  accionRetirada: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

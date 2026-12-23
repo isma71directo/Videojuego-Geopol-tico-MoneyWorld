@@ -31,7 +31,8 @@ import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
 import { camaraInicial, type Camara } from './parlamento';
-import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
+import type { Accion } from './acciones-datos';
+import type { Acontecimiento, EnCurso, Previsto, TipoAcontecimiento } from './acontecimientos';
 import { estrenarEfectos } from './efectos-impuestos';
 import { estrenarServicios } from './servicios';
 import type { LeyEnMarcha, Postura } from './decisiones-ia';
@@ -170,6 +171,9 @@ export interface EstadoPais extends ValoresIniciales {
   cartera?: Cartera;
   /** Las leyes de la IA que aún no se sabe cómo han salido (Fase 23). */
   leyes?: LeyEnMarcha[];
+  /** Las acciones de sus ministerios (Fase 33) y cuánto cambian la frecuencia de los sucesos. */
+  acciones?: Accion[];
+  prevencion?: Partial<Record<TipoAcontecimiento, number>>;
   /** Cómo hizo la IA su último presupuesto. */
   postura?: Postura;
   /** Su Parlamento (tarea f24-t3); las partidas anteriores a la v0.25 lo reciben al cargar. */

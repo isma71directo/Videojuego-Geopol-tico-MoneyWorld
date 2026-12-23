@@ -14,6 +14,7 @@
  */
 import type { Azar } from './azar';
 import type { MedidaQuiebra } from './quiebra';
+import type { TipoAccion } from './acciones-datos';
 import type { ResultadoLey, TipoDecision, TipoLey } from './decisiones-ia';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
@@ -140,6 +141,9 @@ export interface Acontecimiento {
   /** En una quiebra, la medida que se ha tomado, y si no ha servido (src/sim/quiebra.ts). */
   medida?: MedidaQuiebra;
   fallida?: boolean;
+  /** En una acción de un ministerio (src/sim/acciones.ts): cuál es y en qué región o ciudad. */
+  accion?: TipoAccion;
+  sitio?: string;
   /** El país al que se le debe: el que presiona, y lo que pide, o al que se le ha vendido deuda. */
   acreedor?: { pais: string; pide?: Peticion };
   /** En una ayuda a otro país: a cuál y por qué. */
@@ -246,7 +250,9 @@ export function probabilidadAlMes(
     Math.exp(((definicion.prevencion ?? 0) * (50 - servicio)) / 30) *
     (definicion.clase === 'protesta' ? malestar(estado) : 1) *
     // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
-    tentacion(tipo, estado.presupuesto);
+    tentacion(tipo, estado.presupuesto) *
+    // (Y lo que se hace para evitarlo: tarea f33-t1.)
+    (estado.prevencion?.[tipo] ?? 1);
   return Math.min(0.5, alAnio / 12);
 }
 
