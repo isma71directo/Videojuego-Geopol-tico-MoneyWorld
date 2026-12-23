@@ -5,6 +5,7 @@
   "mesesMinimos": 2,
   "caida": 6,
   "aguante": 15,
+  "presion": { "por": 0.15, "minimo": 0.35 },
   "pago": 0.12,
   "bajar": 0.7,
   "fin": 0.03,
@@ -61,6 +62,7 @@
   "$comentarioCaida": "Al caer el Gobierno, si la partida sigue (o es un país de la IA), el nuevo empieza con «popularidad», paga la parte «quita» de los atrasos de menos, recorta «gasto» y no puede caer en «protegido» meses.",
   "nuevoGobierno": { "popularidad": 40, "quita": 0.5, "gasto": 0.12, "protegido": 24 },
   "$comentarioIa": "Lo que elige la IA en cada fase: peso «base» + «porServicio» × su Ministerio de Economía (de 0 a 1).",
+  "recomendar": { "base": 60, "porRiesgo": 0.8, "porPunto": 0.5, "rescate": 14 },
   "ia": {
     "recortes": [0.5, 1],
     "impuestosUrgentes": [0.4, 0.4],

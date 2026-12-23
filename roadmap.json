@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.31.1",
-  "actualizado": "2026-12-23T08:58:33Z",
+  "actualizado": "2026-12-23T09:06:56Z",
   "faseActiva": "fase-31",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Plan aprobado con el jugador: cinco fases nuevas (31, deuda con consecuencias; 32, jugar con la deuda; 33, acciones de cada ministerio; 34, reuniones con personajes; 60, servicios secretos). Las demás se renumeran. La v0.31.1 (PR n.º 53) está fusionada.",
-    "siguientePaso": "f31-t3: la quiebra en Deuda y Tesoro, el fin de la partida (con su opción al crearla) y los avisos de ministros y asesores.",
+    "siguientePaso": "f31-t4: audiovisual de la deuda y de la quiebra (gráfico, ilustración y sonidos), y cerrar la v0.32.0 con su PR.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1780,8 +1780,8 @@
         {
           "id": "f31-t3",
           "titulo": "Pantalla de la quiebra, fin de la partida (se puede desactivar al crearla) y avisos de ministros y asesores",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {

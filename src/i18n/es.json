@@ -1044,7 +1044,9 @@
         },
         "dificultadAviso": "Sus efectos llegarán con la revisión final del juego (Fase 111).",
         "eventos": "Eventos históricos",
-        "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… Pueden producirse si la situación lo permite, sin un guion fijo."
+        "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… Pueden producirse si la situación lo permite, sin un guion fijo.",
+        "finQuiebra": "La partida puede acabar por una quiebra",
+        "finQuiebraDescripcion": "Si el Estado no paga lo que debe y no se remedia a tiempo, cae el Gobierno y termina la partida. Sin esta opción, llega otro Gobierno y la partida continúa."
       },
       "empezar": "Comenzar con {pais}",
       "empezarSin": "Es necesario elegir un país"
@@ -1559,8 +1561,9 @@
         "popularidad": "Popularidad",
         "produccion": "Producción",
         "riesgo": "Puede fallar",
-        "aguanta": "El Gobierno cae en",
-        "salida": "Se sale en"
+        "aguanta": "El Gobierno aguanta",
+        "salida": "Se sale en",
+        "acaba": "La quiebra"
       },
       "despues": "Las demás medidas siguen disponibles en Economía y Hacienda › Deuda y Tesoro. También se puede reducir el gasto en el presupuesto de cada ministerio.",
       "sinMedida": "No se tomó ninguna medida.",
@@ -1617,7 +1620,12 @@
           "texto": "Se sigue sin pagar todo lo que se debe.",
           "hecho": "No se toma ninguna medida."
         }
-      }
+      },
+      "titulo": "El Estado está en quiebra",
+      "recomienda": "{quien} recomienda esta medida.",
+      "elMinisterio": "El Ministerio de Economía y Hacienda",
+      "sinMedidas": "Ya se han tomado todas las medidas posibles. Algunas podrán repetirse dentro de unos meses.",
+      "termina": "Termina"
     },
     "acreedores": {
       "propuesta": {
@@ -4783,6 +4791,14 @@
           "titulo": "Los intereses de la deuda cuestan {valor} al año",
           "texto": "Es dinero que no llega a los servicios públicos. Baja con menos deuda o con mejores condiciones."
         },
+        "credito": {
+          "titulo": "Los mercados pueden dejar de prestar al país",
+          "texto": "La prima de riesgo es de {valor} puntos y con 15 se cierra el crédito. Sin él, el Estado solo podría gastar lo que ingresa."
+        },
+        "quiebra": {
+          "titulo": "El Estado debe {valor} que no ha pagado",
+          "texto": "Mientras gaste más de lo que ingresa, la cifra seguirá creciendo y el Gobierno puede caer. Hay medidas de urgencia en Economía y Hacienda › Deuda y Tesoro."
+        },
         "bancos": {
           "titulo": "Hay bancos con poco capital",
           "texto": "Si aumentan los impagos, podrían necesitar un rescate y conceder menos crédito."
@@ -5049,6 +5065,33 @@
       "asesores": "Lo que proponen los asesores",
       "pendientes": "Pendiente de respuesta",
       "abrirSolo": "Abrir el informe al empezar cada mes y detener la partida"
+    },
+    "finPartida": {
+      "titulo": "Fin de la partida",
+      "duracion": "{tiempo} en el Gobierno",
+      "anio": "{n} año",
+      "anios": "{n} años",
+      "mes": "{n} mes",
+      "meses": "{n} meses",
+      "y": "y",
+      "quiebra": "El Estado dejó de pagar a sus proveedores, a sus empleados y a los pensionistas. Tras meses de huelgas y disturbios, el Gobierno ha dimitido en bloque.",
+      "camino": "Cómo se llegó hasta aquí",
+      "comparacion": "El país, antes y después",
+      "antes": "En 2010",
+      "ahora": "Al final",
+      "datos": {
+        "deuda": "Deuda del Estado",
+        "ingresos": "Ingresos del Estado al año",
+        "produccion": "Producción",
+        "paro": "Paro",
+        "popularidad": "Popularidad"
+      },
+      "acciones": {
+        "mirar": "Ver cómo queda el país",
+        "salir": "Volver al menú principal",
+        "cargar": "Cargar una partida"
+      },
+      "pausa": "La partida ha terminado"
     }
   },
   "hojaDeRuta": {

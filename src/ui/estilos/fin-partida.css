@@ -1,0 +1,177 @@
+/* El fin de la partida (tarea f31-t3). Por encima del juego y por debajo de «Cargar partida». */
+.fin-partida {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--capa-ventana) + 20);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.fin-partida__fondo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgb(44 20 26 / 88%) 0%, rgb(8 9 16 / 96%) 72%);
+}
+
+.fin-partida__caja {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(860px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 24px 28px;
+  border: 1px solid color-mix(in srgb, var(--peligro) 45%, var(--borde));
+  border-radius: var(--radio);
+  background: var(--superficie);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 60%);
+}
+
+.fin-partida__cabecera {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.fin-partida__cabecera img {
+  width: auto;
+  height: 72px;
+  border-radius: 4px;
+  filter: grayscale(55%) drop-shadow(0 6px 12px rgb(0 0 0 / 50%));
+}
+
+.fin-partida__cabecera h2,
+.fin-partida__cabecera p,
+.fin-partida__texto {
+  margin: 0;
+}
+
+.fin-partida__cabecera h2 {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.fin-partida__cabecera p {
+  color: var(--texto-suave);
+}
+
+.fin-partida__cabecera .fin-partida__motivo {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--peligro);
+  font-weight: 600;
+}
+
+.fin-partida__motivo svg {
+  width: 18px;
+  height: 18px;
+}
+
+.fin-partida__texto {
+  line-height: 1.5;
+}
+
+.fin-partida__columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.fin-partida__columnas h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.fin-partida__camino {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fin-partida__camino li {
+  position: relative;
+  display: grid;
+  padding: 0 0 9px 18px;
+  border-left: 2px solid var(--borde);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.fin-partida__camino li::before {
+  position: absolute;
+  top: 3px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--peligro);
+  content: '';
+}
+
+.fin-partida__camino li[data-tipo='medidaQuiebra']::before {
+  background: var(--acento);
+}
+
+.fin-partida__camino li:last-child {
+  border-left-color: transparent;
+  font-weight: 600;
+}
+
+.fin-partida__camino time {
+  color: var(--texto-suave);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.fin-partida__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fin-partida__tabla th,
+.fin-partida__tabla td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--borde);
+  text-align: right;
+}
+
+.fin-partida__tabla th[scope='row'] {
+  font-weight: 400;
+  text-align: left;
+}
+
+.fin-partida__tabla thead th {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.fin-partida__tabla td[data-tono] {
+  font-weight: 600;
+}
+
+.fin-partida__tabla td[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.fin-partida__tabla td[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.fin-partida__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media (width <= 720px) {
+  .fin-partida__columnas {
+    grid-template-columns: 1fr;
+  }
+}

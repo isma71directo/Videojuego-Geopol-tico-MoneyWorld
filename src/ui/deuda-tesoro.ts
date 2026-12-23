@@ -76,6 +76,8 @@ export interface OpcionesDeudaTesoro {
   enviarNegociacion?: (accion: AccionNegociacion) => void;
   /** Lo que le ofrecen hoy para pedir ayuda (tarea f20-t3; sin esto, nada). */
   ofertas?: () => readonly OfertaAyuda[];
+  /** La quiebra, si la hay: lo primero de la pestaña (tarea f31-t3). */
+  quiebra?: () => HTMLElement | null;
 }
 
 export interface DeudaTesoro {
@@ -503,8 +505,7 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
         el('strong', {}, t('juego.tesoro.titulo')),
       ),
       cabecera,
-      ...(rating ? [rating] : []),
-      ...[pesoDeLaDeuda(actual)].filter((x) => x !== null),
+      ...[rating, opciones.quiebra?.() ?? null, pesoDeLaDeuda(actual)].filter((x) => x !== null),
       el('h3', { class: 'panel-pais__apartado' }, t('juego.tesoro.tiposTitulo')),
       tipos,
       estadoMercados,

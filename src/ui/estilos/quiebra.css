@@ -49,3 +49,13 @@
 .quiebra__medidas b {
   white-space: nowrap;
 }
+
+.quiebra {
+  display: grid;
+  gap: 10px;
+}
+
+.respuesta__opciones .quiebra__consejo {
+  color: var(--acento);
+  font-weight: 600;
+}

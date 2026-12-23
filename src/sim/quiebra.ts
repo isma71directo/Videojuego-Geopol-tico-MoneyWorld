@@ -75,7 +75,7 @@ export interface Quiebra {
   meses: number;
   /** Lo que se debe a proveedores, empleados y pensionistas (dólares; ya cuenta como deuda). */
   atrasos: number;
-  /** Los meses que lleva en la calle la protesta sin que cuadren las cuentas. */
+  /** Lo que ha crecido la protesta sin que cuadren las cuentas (un mes entero, si falta mucho). */
   aguante: number;
   /** Los meses de tregua que quedan (por un pacto o por la policía). */
   tregua: number;
@@ -149,7 +149,9 @@ export function pasoDeQuiebra(quiebra: Quiebra, falta: number, gastoMes: number)
   if (quiebra.fase === 3 && !cuadra) {
     if (quiebra.tregua > 0) quiebra.tregua -= 1;
     else {
-      quiebra.aguante += 1;
+      // (Cuanto menos falta para pagar a todos, más despacio se agota.)
+      const { por, minimo } = config.presion;
+      quiebra.aguante += entre(falta / (por * gastoMes), minimo, 1);
       const agotado = quiebra.aguante >= config.aguante || meses >= config.caida;
       if (agotado && !quiebra.protegido) return 'cae';
     }
@@ -483,6 +485,28 @@ export function avanzarQuiebra(partida: Partida, pais: string, azar: Azar): void
   if (paso === 'acaba') salir(estado);
   else if (paso === 'cae') caer(partida, pais, estado);
   else if (paso === 'sube') entrarEnFase(partida, pais, mercado.quiebra.fase, azar);
+}
+
+/**
+ * La medida que recomienda el Ministerio de Economía: la que más aleja la caída del Gobierno por lo
+ * que cuesta en popularidad. (El rescate y no hacer nada los tiene que elegir quien gobierna, salvo que
+ * ninguna otra sirva.)
+ */
+export function medidaRecomendada(partida: Partida, pais: string): MedidaQuiebra | null {
+  const { base, porRiesgo, porPunto, rescate } = config.recomendar;
+  let mejor: { medida: MedidaQuiebra; nota: number } | null = null;
+  for (const medida of MEDIDAS_QUIEBRA) {
+    const p = preverMedida(partida, pais, medida);
+    if (!p) continue;
+    const meses = !p.rumbo
+      ? rescate
+      : p.rumbo.salida !== null
+        ? base + (60 - p.rumbo.salida)
+        : (p.rumbo.caida ?? base);
+    const nota = meses * (1 - porRiesgo * p.riesgo) + porPunto * p.popularidad;
+    if (!mejor || nota > mejor.nota) mejor = { medida, nota };
+  }
+  return mejor?.medida ?? null;
 }
 
 /** Lo que elige la IA en una fase. */

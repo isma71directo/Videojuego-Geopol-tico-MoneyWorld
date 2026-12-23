@@ -78,6 +78,7 @@ export function cargoDelAsesor(pais: string, area: Area, semilla: number): strin
 const EN_DINERO: ReadonlySet<Problema> = new Set([
   'deficit',
   'intereses',
+  'quiebra',
   'ahorro',
   'comercio',
   'exposicion',
@@ -95,9 +96,11 @@ function datosDelProblema({ problema, valor, ministerio, pais }: AvisoAsesor) {
     ? dolares(Math.abs(valor))
     : EN_TANTO.has(problema)
       ? porcentaje(valor * 100)
-      : problema === 'popularidad'
-        ? `${Math.round(valor)} %`
-        : String(Math.round(valor));
+      : problema === 'credito'
+        ? puntos(valor)
+        : problema === 'popularidad'
+          ? `${Math.round(valor)} %`
+          : String(Math.round(valor));
   return {
     valor: cifra,
     ministerio: ministerio ? nombreMinisterio(ministerio) : '',

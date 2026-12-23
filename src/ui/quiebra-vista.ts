@@ -7,12 +7,15 @@
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
+import { vacante } from '../sim/ministros';
 import type { Partida } from '../sim/partida';
 import { MINISTERIOS, totalGastos } from '../sim/presupuesto';
 import {
   atrasosEnMeses,
   faltaAlMes,
   MEDIDAS_DE_FASE,
+  MEDIDAS_QUIEBRA,
+  medidaRecomendada,
   preverMedida,
   rumboDe,
   type MedidaQuiebra,
@@ -21,6 +24,7 @@ import {
 import { el, type Hijo } from './dom';
 import { cifra, cifras } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
+import { elCargo } from './nombres-gobierno';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
 import './estilos/bancos.css';
 import './estilos/gobierno.css';
@@ -101,6 +105,17 @@ export function estadoDeLaQuiebra(partida: Partida, pais: string): HTMLElement |
 
 type Cifra = [id: string, valor: string, tono: 'bien' | 'mal' | 'neutro'];
 
+/** «La ministra de Economía y Hacienda recomienda esta medida.» */
+function quienRecomienda(partida: Partida, pais: string): string {
+  const ministro = partida.paises[pais]?.gabinete?.ministros.economia;
+  return t(`${c}.recomienda`, {
+    quien:
+      ministro && !vacante(ministro)
+        ? elCargo(pais, 'economia', ministro.semilla)
+        : t(`${c}.elMinisterio`),
+  });
+}
+
 /** Las medidas que se pueden tomar ahora, cada una con sus cifras. */
 export function listaDeMedidas(
   partida: Partida,
@@ -108,6 +123,7 @@ export function listaDeMedidas(
   medidas: readonly MedidaQuiebra[],
   decidir: (medida: MedidaQuiebra) => void,
 ): HTMLElement {
+  const recomendada = medidaRecomendada(partida, pais);
   const botones = medidas.flatMap((medida) => {
     const p = preverMedida(partida, pais, medida);
     if (!p) return [];
@@ -137,7 +153,7 @@ export function listaDeMedidas(
                 ? ['aguanta', t(`${c}.noCae`), 'bien']
                 : ['aguanta', enMeses(rumbo.caida), 'mal'],
           ] as Cifra[])
-        : []),
+        : ([['acaba', t(`${c}.termina`), 'bien']] as Cifra[])),
     ];
     const servicios = MINISTERIOS.filter((m) => p.servicio[m]).map((m) =>
       t('juego.respuesta.protesta.servicio', {
@@ -149,10 +165,16 @@ export function listaDeMedidas(
       'button',
       { type: 'button', 'data-opcion': medida },
       el('strong', {}, t(`${c}.medidas.${medida}.nombre`)),
+      medida === recomendada
+        ? el('span', { class: 'quiebra__consejo' }, quienRecomienda(partida, pais))
+        : null,
       el(
         'span',
         {},
-        [t(`${c}.medidas.${medida}.texto`, { meses: p.tregua }), ...servicios].join(' '),
+        [
+          t(`${c}.medidas.${medida}.texto`, { meses: p.tregua }),
+          ...(servicios.length > 0 ? [`${servicios.join(', ')}.`] : []),
+        ].join(' '),
       ),
       el(
         'span',
@@ -177,6 +199,34 @@ export function listaDeMedidas(
     'ul',
     { class: 'respuesta__opciones respuesta__opciones--banco quiebra__medidas' },
     ...botones,
+  );
+}
+
+/** Lo que espera una decisión en el despacho: la quiebra, con lo que falta para que caiga el Gobierno. */
+export function avisoDeLaQuiebra(partida: Partida): { desde: string; texto: string }[] {
+  const estado = partida.paises[partida.jugador.paisId];
+  const quiebra = estado?.mercado?.quiebra;
+  if (!quiebra || !estado?.presupuesto || partida.fin) return [];
+  const { presupuesto } = estado;
+  const rumbo = rumboDe(quiebra, faltaAlMes(presupuesto), totalGastos(presupuesto) / 12);
+  return [{ desde: partida.fecha, texto: `${t(`${c}.titulo`)}. ${fraseDelRumbo(rumbo, 3)}` }];
+}
+
+/** El apartado de «Deuda y Tesoro»: cómo está y todas las medidas que se pueden tomar hoy. */
+export function apartadoQuiebra(
+  partida: Partida,
+  pais: string,
+  decidir: (medida: MedidaQuiebra) => void,
+): HTMLElement | null {
+  const estado = estadoDeLaQuiebra(partida, pais);
+  if (!estado) return null;
+  const medidas = listaDeMedidas(partida, pais, MEDIDAS_QUIEBRA, decidir);
+  return el(
+    'section',
+    { class: 'quiebra' },
+    el('h3', { class: 'panel-pais__apartado' }, t(`${c}.titulo`)),
+    estado,
+    partida.fin ? null : medidas.childElementCount > 0 ? medidas : nota(t(`${c}.sinMedidas`)),
   );
 }
 

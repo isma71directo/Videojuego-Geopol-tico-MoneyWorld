@@ -28,6 +28,7 @@ import config from '../src/sim/config/asesores.json';
 import { LEY, LEYES } from '../src/sim/decisiones-ia';
 import type { Gabinete } from '../src/sim/ministros';
 import { crearMotor } from '../src/sim/motor';
+import { totalGastos } from '../src/sim/presupuesto';
 import { personaDe } from '../src/sim/personas';
 import { crearPartida, type Partida } from '../src/sim/partida';
 
@@ -213,6 +214,21 @@ describe('lo que ven', () => {
         // (Y un ministerio que funciona bien, para que haya algo que contar.)
         estado.presupuesto.servicios!.calidad.cultura = 90;
         estado.popularidad = 25;
+      }
+      // (Sin crédito, o casi: tarea f31-t3.)
+      if (id === 'NGA') estado.mercado!.prima = 13;
+      if (id === 'GRC') {
+        estado.mercado!.programa = { tipo: 'impago', meses: 40 };
+        estado.mercado!.quiebra = {
+          desde: partida.fecha,
+          fase: 1,
+          meses: 1,
+          atrasos: totalGastos(estado.presupuesto) / 12,
+          aguante: 0,
+          tregua: 0,
+          hechas: {},
+          perdida: 0,
+        };
       }
       if (id === 'IRL') {
         for (const b of partida.paises.GBR!.banca!.bancos) b.capital *= 0.1;

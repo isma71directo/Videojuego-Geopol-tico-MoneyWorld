@@ -120,6 +120,21 @@
       "medidas": ["luchaFraude", "privatizaciones"],
       "otras": ["recorte"]
     },
+    "credito": {
+      "area": "economia",
+      "desde": 0.3,
+      "por": 0.2,
+      "medidas": ["luchaFraude", "privatizaciones", "fusionMunicipios"],
+      "otras": ["recorte", "iva"]
+    },
+    "quiebra": {
+      "area": "economia",
+      "desde": 0,
+      "por": 0.5,
+      "medidas": ["luchaFraude", "genericos", "fusionMunicipios", "privatizaciones"],
+      "otras": ["recorte", "iva"],
+      "repetir": 4
+    },
     "bancos": {
       "area": "economia",
       "desde": 0,

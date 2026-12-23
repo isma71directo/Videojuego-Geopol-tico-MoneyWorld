@@ -2,7 +2,8 @@
 /** La quiebra por fases: medidas, caída del Gobierno y fin de la partida (tarea f31-t2). */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { dolares } from '../src/compartido/formato';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import type { PaisConDatos } from '../src/sim/acontecimientos';
 import { crearAzar } from '../src/sim/azar';
@@ -16,6 +17,7 @@ import {
   avanzarQuiebra,
   faltaAlMes,
   FASES_QUIEBRA,
+  medidaRecomendada,
   MEDIDAS_DE_FASE,
   MEDIDAS_QUIEBRA,
   preverMedida,
@@ -24,6 +26,8 @@ import {
   tomarMedida,
 } from '../src/sim/quiebra';
 import { estaAbierta, opcionesDe, responder } from '../src/sim/respuestas';
+import { cerrarFin, finAbierto, mostrarFin, tiempoEnElGobierno } from '../src/ui/fin-partida';
+import { apartadoQuiebra, avisoDeLaQuiebra } from '../src/ui/quiebra-vista';
 import { abrirRespuesta, contenidoRespuesta, prepararRespuestas } from '../src/ui/respuesta-vista';
 
 const paises = JSON.parse(
@@ -263,6 +267,13 @@ describe('las medidas', () => {
     expect(preverMedida(partida, 'ESP', 'pacto')!.riesgo).toBeGreaterThan(popular);
   });
 
+  it('con disturbios, cuanto menos dinero falta, más aguanta el Gobierno', () => {
+    while (pais.mercado!.quiebra!.fase < 3) mes(partida);
+    const nada = preverMedida(partida, 'ESP', 'esperar')!.rumbo!.caida!;
+    const recortes = preverMedida(partida, 'ESP', 'recortes')!.rumbo!.caida!;
+    expect(recortes).toBeGreaterThan(nada + 3);
+  });
+
   it('lo que se ve antes de elegir es lo que pasa con el rumbo', () => {
     const previsto = preverMedida(partida, 'ESP', 'recortes')!;
     tomar('recortes');
@@ -370,5 +381,111 @@ describe('la ventana de una fase', () => {
       if ('riesgo' in config.medidas[m]) expect(medidas[m].falla, m).toBeTruthy();
     }
     expect(atrasosEnMeses({ atrasos: 0 } as never, pais.presupuesto)).toBe(0);
+  });
+});
+
+describe('la quiebra en Deuda y Tesoro (tarea f31-t3)', () => {
+  it('sin quiebra no sale; con ella, su estado, todas las medidas y la que recomienda Economía', () => {
+    expect(apartadoQuiebra(partida, 'ESP', () => {})).toBeNull();
+    expect(avisoDeLaQuiebra(partida)).toEqual([]);
+    mes(partida, 'ESP', 2);
+    const decididas: string[] = [];
+    const panel = apartadoQuiebra(partida, 'ESP', (m) => decididas.push(m))!;
+    const medidas = [...panel.querySelectorAll<HTMLElement>('[data-opcion]')].map(
+      (b) => b.dataset.opcion,
+    );
+    expect(medidas).toEqual([
+      'recortes',
+      'impuestosUrgentes',
+      'vender',
+      'quita',
+      'mediaPaga',
+      'rescate',
+    ]);
+    const consejos = panel.querySelectorAll('.quiebra__consejo');
+    expect(consejos).toHaveLength(1);
+    expect(consejos[0]!.closest<HTMLElement>('[data-opcion]')!.dataset.opcion).toBe(
+      medidaRecomendada(partida, 'ESP'),
+    );
+    expect(consejos[0]!.textContent).toMatch(/Economía y Hacienda recomienda esta medida/);
+    panel.querySelector<HTMLButtonElement>('[data-opcion="quita"]')!.click();
+    expect(decididas).toEqual(['quita']);
+    expect(panel.textContent).not.toMatch(/juego\.|\{|NaN|undefined/);
+    // Y espera en el despacho.
+    expect(avisoDeLaQuiebra(partida)[0]!.texto).toMatch(/quiebra.*El Gobierno caería en \d+ meses/);
+  });
+
+  it('seguir lo que recomienda Economía aguanta más que no hacer nada', () => {
+    const hastaCaer = (aconsejado: boolean): number => {
+      const otra = enImpago('PRT');
+      let meses = 0;
+      while (!otra.partida.fin && meses < 60) {
+        const medida = aconsejado && medidaRecomendada(otra.partida, 'PRT');
+        // (El rescate termina la quiebra: aquí, sin él.)
+        if (medida && medida !== 'rescate') {
+          tomarMedida(otra.partida, 'PRT', medida, nunca as typeof azar);
+        }
+        mes(otra.partida, 'PRT');
+        meses += 1;
+      }
+      return meses;
+    };
+    expect(hastaCaer(true)).toBeGreaterThan(hastaCaer(false) + 6);
+  });
+});
+
+describe('el fin de la partida (tarea f31-t3)', () => {
+  it('no hay pantalla si no ha acabado', () => {
+    expect(mostrarFin(partida, { alSalir: () => {} })).toBeNull();
+    expect(finAbierto()).toBe(false);
+  });
+
+  it('cuenta lo que ha durado, cómo se llegó y cómo queda el país, y ofrece qué hacer', () => {
+    tomarMedida(partida, 'ESP', 'recortes', nunca as typeof azar);
+    mes(partida, 'ESP', 2);
+    tomarMedida(partida, 'ESP', 'quita', nunca as typeof azar);
+    mes(partida, 'ESP', 36);
+    partida.fin!.fecha = '2011-08-01';
+    const [alSalir, alCargar, alMirar] = [vi.fn(), vi.fn(), vi.fn()];
+    const abrir = () => mostrarFin(partida, { alSalir, alCargar, alMirar })!;
+    const pantalla = abrir();
+    expect(pantalla.textContent).toContain('1 año y 7 meses en el Gobierno');
+    const camino = [...pantalla.querySelectorAll('.fin-partida__camino li')].map(
+      (li) => li.lastElementChild!.textContent,
+    );
+    expect(camino[0]).toBe('Impago a los proveedores');
+    expect(camino).toContain('Quita a los proveedores');
+    expect(camino.at(-1)).toBe('Caída del Gobierno');
+    // (La deuda y los ingresos, en dinero: los de 2010 y los de ahora.)
+    const dato = (id: string) =>
+      [...pantalla.querySelectorAll(`[data-dato="${id}"] td`)].map((td) => td.textContent);
+    for (const id of ['deuda', 'ingresos']) {
+      for (const valor of dato(id)) expect(valor, id).toMatch(/^\d[\d.,]* (M\$|billones \$)$/);
+    }
+    const { economia, presupuesto } = enImpago().pais;
+    expect(presupuesto.serie.deuda[0]).toBeGreaterThan(50);
+    expect(dato('deuda')[0]).toBe(
+      dolares((presupuesto.serie.deuda[0]! / 100) * economia.serie[0]!),
+    );
+    expect(pantalla.textContent).not.toMatch(/juego\.|\{|NaN|undefined/);
+    const pulsar = (id: string) =>
+      document.querySelector<HTMLButtonElement>(`[data-accion="${id}"]`)!.click();
+    pulsar('mirar');
+    expect(alMirar).toHaveBeenCalledOnce();
+    expect(finAbierto()).toBe(false);
+    abrir();
+    pulsar('cargar');
+    expect(alCargar).toHaveBeenCalledOnce();
+    pulsar('salir');
+    expect(alSalir).toHaveBeenCalledOnce();
+    abrir();
+    cerrarFin();
+    expect(finAbierto()).toBe(false);
+  });
+
+  it('dice bien el tiempo en el Gobierno', () => {
+    expect(tiempoEnElGobierno('2010-01-01', '2010-02-01')).toBe('1 mes');
+    expect(tiempoEnElGobierno('2010-01-01', '2012-01-01')).toBe('2 años');
+    expect(tiempoEnElGobierno('2010-01-01', '2011-04-01')).toBe('1 año y 3 meses');
   });
 });

@@ -550,7 +550,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   | 1. Proveedores sin cobrar | Con el primer mes sin pagar | −0,3 de popularidad, algo menos de producción y de servicios |
   | 2. Sueldos y pensiones sin pagar | Con 1 mes de gasto sin pagar | −0,8 de popularidad, −0,1 % de producción |
   | 3. Huelgas y disturbios | Con 2,5 meses | −1,6 de popularidad, −0,25 % de producción |
-  | 4. Caída del Gobierno | Con 6 meses, o tras 15 meses en la fase 3 | Acaba la partida, o llega otro Gobierno |
+  | 4. Caída del Gobierno | Con 6 meses, o tras 15 meses en la fase 3 (más, si cada mes falta menos dinero) | Acaba la partida, o llega otro Gobierno |
 
   Cada fase empieza con su suceso y su golpe (popularidad, confianza y producción), y se puede volver a la anterior si se paga.
 - **Las medidas**, cada una con su precio y con un plazo para repetirla:
@@ -564,6 +564,8 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - pacto nacional (solo en la fase 3): recortes, impuestos y tregua, y suma popularidad. Con poca popularidad, es fácil que se rompa;
   - desplegar a la policía (solo en la fase 3): cuatro meses de tregua, con riesgo de avivar las protestas.
 - **Antes de elegir** se ve lo que consigue cada medida y cuánto aguantaría el Gobierno con ella, al ritmo actual.
+- **Dónde se decide (tarea f31-t3):** en la ventana de cada fase (tres o cuatro medidas) y, cuando se quiera, en Economía y Hacienda › Deuda y Tesoro, con todas. El Ministerio de Economía señala la que más tiempo da por la popularidad que cuesta. En el despacho queda a la vista cuánto falta para que caiga el Gobierno, y los asesores avisan antes (si la prima se acerca a los 15 puntos) y durante la quiebra.
+- **El fin de la partida (tarea f31-t3):** una pantalla cuenta cuánto ha durado el Gobierno, cómo se llegó hasta ahí y cómo queda el país frente a 2010. Desde ella se carga otra partida, se vuelve al menú o se mira el país, que ya no avanza. Al crear la partida se puede quitar: entonces llega otro Gobierno.
 - **El jugador decide qué recorta.** Hasta la v0.31.1, en un impago el gasto bajaba solo. Ahora eso solo lo hace la IA.
 - **Si cae el Gobierno y la partida sigue** (o es un país de la IA), el nuevo recorta un 12 %, deja de deber la mitad de los atrasos, empieza con una popularidad de al menos 40 y no puede caer en dos años.
 - **Dejar de pagar y pedir el rescate bajan la popularidad** (8 y 4 puntos). Al salir de la quiebra vuelve, en dos años, el 60 % de la que se perdió mes a mes.
