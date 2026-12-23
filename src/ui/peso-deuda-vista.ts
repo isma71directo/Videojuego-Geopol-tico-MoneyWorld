@@ -9,7 +9,8 @@ import config from '../sim/config/deuda.json';
 import { tieneMonedaPropia } from '../sim/deuda';
 import { efectoDeLaDeuda } from '../sim/peso-deuda';
 import { prever } from '../sim/prevision';
-import { totalIngresos } from '../sim/presupuesto';
+import { totalIngresos, type PresupuestoPais } from '../sim/presupuesto';
+import { graficoLineas } from './componentes/graficos';
 import { el } from './dom';
 import { cifra, cifras, nota } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
@@ -67,6 +68,53 @@ function barra(ahora: number, en2010: number, enUnAnio: number | null, apuro: Ap
   );
 }
 
+/**
+ * La deuda mes a mes desde 2010, frente a lo que se ingresa en un año, y hacia dónde va con lo decidido
+ * hasta hoy (tarea f31-t4). Desde el tercer mes: antes no hay nada que comparar.
+ */
+export function evolucion(
+  serie: PresupuestoPais['serie'],
+  en2010: number,
+  enUnAnio: number | null,
+): HTMLElement | null {
+  const puntosSerie = serie.deuda.flatMap((deuda, mes) => {
+    const ingresos = serie.ingresos[mes] ?? 0;
+    return ingresos > 0 ? [[mes, (100 * Math.max(0, deuda)) / ingresos] as const] : [];
+  });
+  const ultimo = puntosSerie.at(-1);
+  if (!ultimo || puntosSerie.length < 3) return null;
+  const hasta = ultimo[0] + 12;
+  const cada = 12 * Math.max(1, Math.ceil(hasta / 12 / 8));
+  const marcasX = Array.from({ length: Math.floor(hasta / cada) + 1 }, (_, i) => i * cada);
+  return graficoLineas({
+    titulo: t(`${c}.grafico`),
+    series: [
+      { nombre: t(`${c}.serie`), puntos: puntosSerie },
+      ...(enUnAnio === null
+        ? []
+        : [
+            {
+              nombre: t(`${c}.seriePrevista`),
+              puntos: [ultimo, [hasta, 100 * enUnAnio] as const],
+            },
+          ]),
+    ],
+    ancho: 440,
+    alto: 190,
+    desdeCero: false,
+    aireMinimo: 10,
+    etiquetas: false,
+    formatoY: (v) => porcentaje(v),
+    formatoX: (mes) =>
+      mes % 12 === 0
+        ? String(2010 + mes / 12)
+        : `${String((mes % 12) + 1).padStart(2, '0')}/${2010 + Math.floor(mes / 12)}`,
+    nombreX: t(`${c}.fecha`),
+    marcasX,
+    referencias: [{ valor: 100 * en2010, etiqueta: t(`${c}.en2010`) }],
+  });
+}
+
 /** El apartado entero; null si no hay deuda que contar. */
 export function pesoDeLaDeuda(actual: NonNullable<ReturnType<FuenteEditor>>): HTMLElement | null {
   const { presupuesto, economia, mercado } = actual;
@@ -103,6 +151,7 @@ export function pesoDeLaDeuda(actual: NonNullable<ReturnType<FuenteEditor>>): HT
     ),
     el('p', { class: 'peso-deuda__frase' }, t(`${c}.frase`, { n: porcentaje(100 * hoy.anios) })),
     barra(hoy.anios, hoy.anios2010, enUnAnio, apuro),
+    evolucion(presupuesto.serie, hoy.anios2010, enUnAnio),
     cifras(
       cifra(
         t(`${c}.intereses`),

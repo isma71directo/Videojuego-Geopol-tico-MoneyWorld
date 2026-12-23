@@ -14,7 +14,7 @@ import {
   popularidadDeLaDeuda,
 } from '../src/sim/peso-deuda';
 import { MINISTERIOS, PARTIDAS, totalIngresos } from '../src/sim/presupuesto';
-import { apuroDe, pesoDeLaDeuda } from '../src/ui/peso-deuda-vista';
+import { apuroDe, evolucion, pesoDeLaDeuda } from '../src/ui/peso-deuda-vista';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(
@@ -162,6 +162,25 @@ describe('lo que se ve en «Deuda y Tesoro»', () => {
   it('sin moneda propia, la prima es la que ya mira la deuda', () => {
     expect(vista('ESP', 12).texto).toContain('Prima (según la deuda)');
     expect(vista('USA', 12).texto).toContain('Prima, por deber más');
+  });
+
+  it('enseña la deuda mes a mes, con la de 2010 y hacia dónde va; al empezar, aún no', () => {
+    const serie = { ingresos: [40, 40, 38], gastos: [44, 44, 45], deuda: [60, 62, 66] };
+    expect(evolucion({ ingresos: [40], gastos: [44], deuda: [60] }, 1.5, 1.8)).toBeNull();
+    const grafico = evolucion(serie, 1.5, 1.8)!;
+    expect(grafico.textContent).toContain('Hasta hoy');
+    expect(grafico.textContent).toContain('Con lo decidido, dentro de un año');
+    expect(grafico.textContent).toContain('En 2010');
+    // La tabla: cada mes, lo que se debe por cada 100 que se ingresan.
+    grafico.querySelector('button')!.click();
+    expect(grafico.querySelector('table')!.textContent).toMatch(/173,7/);
+    expect(grafico.textContent).not.toMatch(/juego\.|NaN|undefined/);
+  });
+
+  it('una partida antigua recién cargada ya compara con lo primero que guardó', () => {
+    const { presupuesto } = paisCompleto(paises, 'ESP');
+    presupuesto.serie = { ingresos: [40, 40], gastos: [44, 44], deuda: [60, 80] };
+    expect(efectoDeLaDeuda(undefined, presupuesto, 1).anios2010).toBeCloseTo(1.5, 10);
   });
 
   it('aprieta según la parte de los ingresos que se va en intereses', () => {

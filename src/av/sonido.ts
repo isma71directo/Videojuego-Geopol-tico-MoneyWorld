@@ -83,6 +83,9 @@ export type Efecto =
   | 'votoCuenta'
   | 'votacionGanada'
   | 'votacionPerdida'
+  | 'alertaImpago'
+  | 'alertaEstallido'
+  | 'finPartida'
   | 'propuesta'
   | 'desacuerdo'
   | 'nombramiento'
@@ -448,6 +451,43 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     },
     { forma: 'triangle', inicio: 0, duracion: 0.12, frecuencia: 311.1, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.12, duracion: 0.17, frecuencia: 233.1, volumen: 0.12 },
+  ],
+  // La quiebra (tarea f31-t4): el cajón vacío que se cierra y dos monedas que ruedan hasta pararse; en
+  // los disturbios, cristales, el murmullo de la calle y una sirena; y el final, cuatro campanadas lentas
+  // que bajan.
+  alertaImpago: [
+    { forma: 'ruido', inicio: 0, duracion: 0.09, frecuencia: 260, volumen: 0.18 },
+    { forma: 'triangle', inicio: 0, duracion: 0.26, frecuencia: 164.8, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.2, duracion: 0.09, frecuencia: 1568, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.32, duracion: 0.08, frecuencia: 1318.5, volumen: 0.06 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.36, frecuencia: 196, volumen: 0.13 },
+  ],
+  alertaEstallido: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 4200, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.08, duracion: 0.8, frecuencia: 620, volumen: 0.12 },
+    {
+      forma: 'triangle',
+      inicio: 0.2,
+      duracion: 0.32,
+      frecuencia: 523.3,
+      frecuenciaFinal: 740,
+      volumen: 0.09,
+    },
+    {
+      forma: 'triangle',
+      inicio: 0.52,
+      duracion: 0.34,
+      frecuencia: 740,
+      frecuenciaFinal: 523.3,
+      volumen: 0.09,
+    },
+  ],
+  finPartida: [
+    { forma: 'sine', inicio: 0, duracion: 0.7, frecuencia: 392, volumen: 0.15 },
+    { forma: 'sine', inicio: 0.42, duracion: 0.7, frecuencia: 349.2, volumen: 0.15 },
+    { forma: 'sine', inicio: 0.84, duracion: 0.75, frecuencia: 311.1, volumen: 0.15 },
+    { forma: 'sine', inicio: 1.28, duracion: 1.3, frecuencia: 261.6, volumen: 0.17 },
+    { forma: 'triangle', inicio: 1.28, duracion: 1.3, frecuencia: 130.8, volumen: 0.12 },
   ],
   // Los impuestos (tarea f21-t4): al subirlos, dos monedas que caen en la hucha; al bajarlos, una
   // que sale; al aprobarlos, la caja registradora (el cajón y la campanilla).

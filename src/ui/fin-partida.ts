@@ -4,7 +4,7 @@
  * y cómo queda el país frente a 2010. Desde aquí se carga otra partida, se vuelve al menú o se mira el
  * país, que se queda parado en ese día.
  */
-import { urlBandera } from '../av/banderas';
+import { escenaQuiebra } from '../av/escena-quiebra';
 import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, porcentaje } from '../compartido/formato';
@@ -78,7 +78,7 @@ function comparacion(partida: Partida): HTMLElement | null {
       { 'data-dato': id },
       el('th', { scope: 'row' }, t(`${c}.datos.${id}`)),
       el('td', {}, antes ?? '—'),
-      el('td', { 'data-tono': mal ? 'mal' : 'bien' }, ahora),
+      el('td', { 'data-tono': antes === ahora ? 'igual' : mal ? 'mal' : 'bien' }, ahora),
     );
   const paro2010 = economia.serieParo[0] ?? economia.paro;
   const pib = economia.serie[0] ? economia.pib / economia.serie[0] - 1 : 0;
@@ -160,7 +160,7 @@ export function mostrarFin(partida: Partida, opciones: OpcionesFin): HTMLElement
     el(
       'header',
       { class: 'fin-partida__cabecera' },
-      el('img', { src: urlBandera(jugador.paisId), alt: '', width: 96, height: 72 }),
+      escenaQuiebra(jugador.paisId, 'caida'),
       el(
         'div',
         {},
@@ -243,6 +243,7 @@ export function mostrarFin(partida: Partida, opciones: OpcionesFin): HTMLElement
   abierta = esta;
   document.addEventListener('keydown', alTeclear, true);
   document.body.append(elemento);
+  reproducir('finPartida');
   void animar(elemento, [{ opacity: 0 }, { opacity: 1 }], 500);
   void animar(
     caja,

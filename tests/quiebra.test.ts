@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { dolares } from '../src/compartido/formato';
+import { EFECTOS } from '../src/av/sonido';
+import { escenaQuiebra, MOMENTOS_QUIEBRA } from '../src/av/escena-quiebra';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import type { PaisConDatos } from '../src/sim/acontecimientos';
 import { crearAzar } from '../src/sim/azar';
@@ -28,6 +30,7 @@ import {
 import { estaAbierta, opcionesDe, responder } from '../src/sim/respuestas';
 import { cerrarFin, finAbierto, mostrarFin, tiempoEnElGobierno } from '../src/ui/fin-partida';
 import { apartadoQuiebra, avisoDeLaQuiebra } from '../src/ui/quiebra-vista';
+import { SONIDO_TIPO } from '../src/ui/hechos-vista';
 import { abrirRespuesta, contenidoRespuesta, prepararRespuestas } from '../src/ui/respuesta-vista';
 
 const paises = JSON.parse(
@@ -487,5 +490,25 @@ describe('el fin de la partida (tarea f31-t3)', () => {
     expect(tiempoEnElGobierno('2010-01-01', '2010-02-01')).toBe('1 mes');
     expect(tiempoEnElGobierno('2010-01-01', '2012-01-01')).toBe('2 años');
     expect(tiempoEnElGobierno('2010-01-01', '2011-04-01')).toBe('1 año y 3 meses');
+  });
+});
+
+describe('lo que se ve y se oye (tarea f31-t4)', () => {
+  it('cada momento tiene su ilustración, siempre con la misma ciudad', () => {
+    const escenas = MOMENTOS_QUIEBRA.map((momento) => escenaQuiebra('ESP', momento));
+    expect(new Set(escenas.map((e) => e.innerHTML)).size).toBe(4);
+    const perfil = (e: SVGSVGElement) => e.querySelector('defs ~ path')!.getAttribute('d');
+    expect(new Set(escenas.map(perfil)).size).toBe(1);
+    expect(perfil(escenaQuiebra('USA', 1))).not.toBe(perfil(escenas[0]!));
+    for (const escena of escenas) {
+      expect(escena.outerHTML).not.toMatch(/NaN|undefined/);
+      expect(escena.getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+
+  it('cada fase y el final suenan', () => {
+    for (const tipo of [...FASES_QUIEBRA, 'caidaGobierno'] as const) {
+      expect(EFECTOS[SONIDO_TIPO[tipo]!].length, tipo).toBeGreaterThan(3);
+    }
   });
 });

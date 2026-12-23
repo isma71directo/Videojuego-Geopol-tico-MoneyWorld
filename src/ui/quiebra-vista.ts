@@ -4,6 +4,7 @@
  * cada una. Sale en la ventana de cada fase y en «Deuda y Tesoro». Lo calcula y lo aplica el motor
  * (src/sim/quiebra.ts).
  */
+import { escenaQuiebra } from '../av/escena-quiebra';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
@@ -13,6 +14,7 @@ import { MINISTERIOS, totalGastos } from '../sim/presupuesto';
 import {
   atrasosEnMeses,
   faltaAlMes,
+  FASES_QUIEBRA,
   MEDIDAS_DE_FASE,
   MEDIDAS_QUIEBRA,
   medidaRecomendada,
@@ -239,7 +241,10 @@ export function quiebraPropia(
   const medidas = MEDIDAS_DE_FASE[hecho.tipo as keyof typeof MEDIDAS_DE_FASE];
   // (La de no hacer nada, la última.)
   const orden: MedidaQuiebra[] = [...medidas.filter((m) => m !== 'esperar'), 'esperar'];
+  const fase = (FASES_QUIEBRA.indexOf(hecho.tipo as (typeof FASES_QUIEBRA)[number]) + 1) as
+    1 | 2 | 3;
   return [
+    escenaQuiebra(hecho.pais, fase),
     estadoDeLaQuiebra(partida, hecho.pais),
     el(
       'section',

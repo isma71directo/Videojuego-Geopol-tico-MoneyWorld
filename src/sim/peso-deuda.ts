@@ -68,7 +68,8 @@ export function efectoDeLaDeuda(
   dureza: number,
 ): EfectoDeuda {
   const anios = aniosDeIngresos(presupuesto);
-  const anios2010 = peso?.anios2010 ?? anios;
+  // (En una partida de antes de la v0.32.0, hasta que pase un mes: lo primero que guardó.)
+  const { anios2010 } = peso ?? pesoInicial(presupuesto);
   const mas = deMas(anios, anios2010);
   const ingresos = totalIngresos(presupuesto);
   return {

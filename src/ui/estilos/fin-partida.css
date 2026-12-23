@@ -34,13 +34,6 @@
   align-items: center;
 }
 
-.fin-partida__cabecera img {
-  width: auto;
-  height: 72px;
-  border-radius: 4px;
-  filter: grayscale(55%) drop-shadow(0 6px 12px rgb(0 0 0 / 50%));
-}
-
 .fin-partida__cabecera h2,
 .fin-partida__cabecera p,
 .fin-partida__texto {

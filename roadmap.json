@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.31.1",
-  "actualizado": "2026-12-23T09:06:56Z",
-  "faseActiva": "fase-31",
+  "versionActual": "0.32.0",
+  "actualizado": "2026-12-23T09:10:52Z",
+  "faseActiva": "fase-32",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Plan aprobado con el jugador: cinco fases nuevas (31, deuda con consecuencias; 32, jugar con la deuda; 33, acciones de cada ministerio; 34, reuniones con personajes; 60, servicios secretos). Las demás se renumeran. La v0.31.1 (PR n.º 53) está fusionada.",
-    "siguientePaso": "f31-t4: audiovisual de la deuda y de la quiebra (gráfico, ilustración y sonidos), y cerrar la v0.32.0 con su PR.",
-    "pendienteDelJugador": []
+    "resumen": "Fase 31 cerrada (v0.32.0): la deuda castiga poco a poco y la quiebra va por fases, con medidas en cada una y el fin de la partida.",
+    "siguientePaso": "Fase 32, jugar con la deuda (plan ya aprobado): préstamos con un fin, a quién se debe, comprar deuda de otros países y audiovisual.",
+    "pendienteDelJugador": ["Probar la v0.32.0 en el PC y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1761,7 +1761,7 @@
       "dependeDe": ["fase-30"],
       "hechoCuando": "La deuda alta empeora un país poco a poco, y una quiebra puede acabar con el Gobierno",
       "pruebaJugador": "Subir mucho el gasto con Estados Unidos y ver qué hace la deuda; llevar a España a la quiebra y tratar de salvarla",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f31-t1",
@@ -1775,20 +1775,20 @@
           "titulo": "Quiebra por fases: proveedores, sueldos y pensiones, disturbios y caída del Gobierno, con decisiones en cada una",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/afd87fd356c32180fb105a365c7a2d303e5fdc9f"
         },
         {
           "id": "f31-t3",
           "titulo": "Pantalla de la quiebra, fin de la partida (se puede desactivar al crearla) y avisos de ministros y asesores",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/072b6d2a30fc9db3e7908d6c996964494f5fb1fd"
         },
         {
           "id": "f31-t4",
           "titulo": "Audiovisual: el peso de la deuda en gráficos, ilustración de la quiebra y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         }
       ]
@@ -5496,6 +5496,18 @@
         "Veinte recortes nuevos, uno por ministerio: ahorran todos los años y, a cambio, empeoran su servicio. También se pueden pedir a un ministro",
         "Los asesores dan primero, ante un déficit, una solución que lo mejora todos los años",
         "Cada propuesta dice cómo están las cuentas del Estado y la competencia de quien la trae"
+      ]
+    },
+    {
+      "version": "0.32.0",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "La deuda pesa poco a poco: cuanto más se debe frente a 2010, más intereses, menos crecimiento y menos popularidad, también en los países con moneda propia. Se ve en Economía y Hacienda › Deuda y Tesoro, con un gráfico y una previsión a un año",
+        "La quiebra llega por fases: primero no cobran los proveedores, después los empleados públicos y los pensionistas, luego hay huelgas y disturbios y, al final, cae el Gobierno",
+        "Nueve medidas para evitarlo, cada una con sus cifras antes de decidir: recortes, impuestos por decreto, vender patrimonio, quita, crear dinero, rebajar sueldos y pensiones, rescate del FMI, pacto nacional y policía",
+        "Si cae el Gobierno, acaba la partida, con un resumen de cómo se llegó hasta ahí. Se puede desactivar al crear la partida",
+        "En un impago ya no se recorta solo: lo decide el jugador. Los asesores avisan antes de que se cierre el crédito",
+        "Ilustraciones y sonidos propios de cada fase de la quiebra"
       ]
     }
   ]

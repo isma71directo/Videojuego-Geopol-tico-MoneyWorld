@@ -1528,7 +1528,11 @@
       "popularidad": "Popularidad",
       "notaMas": "Se debe más que en 2010: hay menos inversión, y se pagan impuestos que no vuelven en servicios. Cuanto más suba, más se notará.",
       "notaMenos": "Se debe menos que en 2010: queda más dinero para invertir y para los servicios.",
-      "notaIgual": "Se debe como en 2010. Si sube, bajarán el crecimiento y la popularidad; si baja, mejorarán."
+      "notaIgual": "Se debe como en 2010. Si sube, bajarán el crecimiento y la popularidad; si baja, mejorarán.",
+      "grafico": "Lo que se debe por cada 100 que se ingresan en un año",
+      "serie": "Hasta hoy",
+      "seriePrevista": "Con lo decidido, dentro de un año",
+      "fecha": "Mes"
     },
     "quiebra": {
       "pasosTitulo": "Fases de la quiebra",
@@ -5420,7 +5424,10 @@
       "avisoAsesor": "Aviso de un asesor",
       "avisoAsesorGrave": "Aviso grave de un asesor",
       "informeNuevo": "Informe del mes: hay uno nuevo",
-      "pagina": "Informe del mes: pasar de mes"
+      "pagina": "Informe del mes: pasar de mes",
+      "alertaImpago": "Alerta: el Estado deja de pagar",
+      "alertaEstallido": "Alerta: huelgas y disturbios",
+      "finPartida": "Fin de la partida"
     },
     "economia": {
       "titulo": "Economía de un país",
