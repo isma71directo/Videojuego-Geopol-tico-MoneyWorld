@@ -39,6 +39,7 @@ import { faltanGabinetes, ponerGabinetes } from '../src/sim/ministros';
 import { completarCamaras } from '../src/sim/parlamento';
 import { completarEfectos } from '../src/sim/efectos-impuestos';
 import { completarServicios } from '../src/sim/servicios';
+import { ponerTenedores } from '../src/sim/quien-presta';
 
 const paises = JSON.parse(
   readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
@@ -354,6 +355,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerGabinetes(cargada, {});
     // (Y los asesores del jugador, Fase 30.)
     ponerAsesores(cargada);
+    // (Y quién tiene su deuda, tarea f32-t2.)
+    ponerTenedores(cargada);
     expect(cargada).toEqual(partida);
   });
 
@@ -417,6 +420,8 @@ describe('en la partida (tarea f15-t2)', () => {
     for (const estado of Object.values(cargada.paises)) {
       if (estado.economia) estado.economia.brechaAsumida = 0;
     }
+    // (Y quién tiene su deuda, tarea f32-t2.)
+    ponerTenedores(cargada);
     expect(cargada).toEqual(partida);
   });
 });

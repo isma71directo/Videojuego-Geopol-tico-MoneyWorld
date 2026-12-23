@@ -223,6 +223,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
         // (Y lo que rinde cada ministerio con su ministro, Fase 29: al empezar, lo normal.)
         servicios: { ...servicios, rendimiento: expect.objectContaining({ sanidad: 1 }) },
         efectos: efectosIniciales(espana.datos.gini, presupuesto, economia),
+        // (Y a quién se debe, tarea f32-t2.)
+        tenedores: expect.objectContaining({ preferencia: 'equilibrado' }),
       },
       mercado,
       // Y su Parlamento (Fase 24).

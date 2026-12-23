@@ -16,6 +16,7 @@ import { faltanBolsas, ponerBolsas } from '../sim/bolsa';
 import { faltanMonedas, ponerMonedas } from '../sim/moneda';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
 import { ponerAsesores } from '../sim/asesores';
+import { ponerTenedores } from '../sim/quien-presta';
 import { faltanGabinetes, ponerGabinetes } from '../sim/ministros';
 import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
@@ -403,6 +404,8 @@ export async function cambiarDePartida(
     );
     ponerMonedas(partida, paises);
   }
+  // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
+  ponerTenedores(partida);
   if (faltaBanca(partida)) {
     // Guardada antes de la v0.29.0: sus bancos y el precio de su vivienda (tarea f28-t1).
     const paises = await cargarDatosPaises().then(

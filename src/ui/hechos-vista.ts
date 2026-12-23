@@ -70,7 +70,7 @@ export const textoDeLaLey = (ley: TipoLey): string => t(`juego.hechos.tipos.${le
 /** «Inundaciones en Valencia». */
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
-  if (hecho.resultado) {
+  if (hecho.resultado && familiaDelResultado(hecho) === 'resultados') {
     return t(`juego.hechos.titularResultado.${hecho.resultado}`, {
       ley: t(`juego.hechos.tipos.${hecho.tipo}.nombre`),
       pais,
@@ -91,6 +91,8 @@ export function titularDe(hecho: Acontecimiento): string {
     ofrece:
       hecho.nivel === undefined ? '' : t(`juego.bancos.centro.niveles.${hecho.nivel}.noticia`),
     cae: caeDe(hecho),
+    acreedor: acreedorDe(hecho),
+    queFin: hecho.fin ? t(`juego.prestamos.fines.${hecho.fin}.que`) : '',
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
       : '',
@@ -101,6 +103,10 @@ export function titularDe(hecho: Acontecimiento): string {
 const destinoDe = ({ para }: Acontecimiento): string => (para ? contexto.nombreDe(para.pais) : '');
 const entidadDe = ({ pais, entidad }: Acontecimiento): string =>
   entidad === undefined ? contexto.nombreDe(pais) : nombreDelBanco(pais, entidad);
+
+/** El país al que se le debe. */
+const acreedorDe = ({ acreedor }: Acontecimiento): string =>
+  acreedor ? contexto.nombreDe(acreedor.pais) : '';
 
 /** El sector de un acuerdo de crédito. */
 const sectorDe = ({ sector }: Acontecimiento): string =>
@@ -180,10 +186,26 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   parteVendida: ['dineroCobrado', 'neutro'],
   // (Lo que tenía el Estado en el banco.)
   crisisBancaria: ['dineroPerdido', 'mal'],
+  prestamoConFin: ['importePrestamo', 'neutro'],
+  obraTerminada: ['importePrestamo', 'neutro'],
+  obraAbandonada: ['importePrestamo', 'neutro'],
+  ayudasAcabadas: ['importePrestamo', 'neutro'],
+  bonosVendidos: ['bonosComprados', 'neutro'],
+  presionAcreedor: ['deudaVendida', 'mal'],
+  deudaAPais: ['importePrestamo', 'neutro'],
+  deudaComprada: ['dineroInvertido', 'neutro'],
+  deudaVendida: ['dineroCobrado', 'neutro'],
+  deudaPerdida: ['dineroPerdido', 'mal'],
+  presionHecha: ['compensacion', 'neutro'],
 };
 
 /** En lo que se vende, los «daños» son lo que se ha perdido. */
-const VENTAS: readonly TipoHecho[] = ['accionesVendidas', 'bancoVendido', 'parteVendida'];
+const VENTAS: readonly TipoHecho[] = [
+  'accionesVendidas',
+  'bancoVendido',
+  'parteVendida',
+  'deudaVendida',
+];
 
 /** Las cifras de un suceso (solo las que cuentan algo). */
 export function cifrasDe(hecho: Acontecimiento): Cifra[] {
@@ -254,9 +276,20 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   crisisVivienda: 'vivienda',
   impagoProveedores: 'deuda',
   impagoSueldos: 'billete',
+  presionAcreedor: 'diplomacia',
+  bonosVendidos: 'poblacion',
+  deudaAPais: 'deuda',
+  deudaComprada: 'mundo',
+  deudaVendida: 'mundo',
+  deudaPerdida: 'mundo',
+  presionHecha: 'diplomacia',
   estallidoSocial: 'incendio',
   caidaGobierno: 'gobierno',
   medidaQuiebra: 'deuda',
+  prestamoConFin: 'deuda',
+  obraTerminada: 'transportes',
+  obraAbandonada: 'transportes',
+  ayudasAcabadas: 'billete',
   crisisExportaciones: 'comercio',
   crisisAlimentaria: 'agricultura',
   cierreEmpresas: 'empresas',
@@ -371,6 +404,11 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   impagoSueldos: 'alertaImpago',
   estallidoSocial: 'alertaEstallido',
   caidaGobierno: 'finPartida',
+  presionAcreedor: 'presionAcreedor',
+  bonosVendidos: 'bonosALaVenta',
+  obraTerminada: 'obraInaugurada',
+  obraAbandonada: 'negociacionRechazo',
+  deudaPerdida: 'deudaPerdida',
   propuesta: 'propuesta',
   choque: 'desacuerdo',
   filtracion: 'escandalo',
@@ -391,6 +429,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       entidad: entidadDe(hecho),
       destino: destinoDe(hecho),
       sector: sectorDe(hecho),
+      acreedor: acreedorDe(hecho),
       parte: hecho.parte ?? '',
       cae: caeDe(hecho),
       que: hecho.ley ? textoDeLaLey(hecho.ley) : '',
@@ -399,6 +438,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
         ? t(`juego.consejo.resuelto.${hecho.como}`, datosDelGobierno(hecho.pais, hecho.ministros))
         : '',
     }),
+    ...lineasDeLaPresion(hecho),
     // (Contra una quiebra, la medida que se ha tomado.)
     ...(hecho.medida
       ? [
@@ -431,10 +471,33 @@ export function lineasDe(hecho: Acontecimiento): string[] {
         ]
       : []),
     ...(hecho.resultado
-      ? [t(`juego.hechos.resultados.${hecho.resultado}`)]
+      ? [t(`juego.hechos.${familiaDelResultado(hecho)}.${hecho.resultado}`)]
       : hecho.resuelve
         ? [t('juego.hechos.resultados.espera')]
         : []),
+  ];
+}
+
+/** De qué es el resultado de algo: unas obras, los bonos, una petición o una ley. */
+const RESULTADO_DE: Partial<Record<TipoHecho, string>> = {
+  bonosVendidos: 'bonos',
+  presionHecha: 'peticion',
+};
+const familiaDelResultado = ({ tipo, fin }: Acontecimiento): string =>
+  fin ? 'obras' : (RESULTADO_DE[tipo] ?? 'resultados');
+
+/** Lo que pide un acreedor y cómo ha acabado (tarea f32-t2). */
+export function lineasDeLaPresion(hecho: Acontecimiento): string[] {
+  const { acreedor, emergencia, dinero } = hecho;
+  if (!acreedor?.pide || hecho.tipo !== 'presionAcreedor') return [];
+  const pais = nombrePais(acreedor.pais);
+  const opcion = emergencia?.opcion;
+  return [
+    t(`juego.presion.peticiones.${acreedor.pide}`, { pais }),
+    ...(opcion
+      ? [t(`juego.presion.opciones.${opcion}.${emergencia.falla ? 'falla' : 'hecho'}`, { pais })]
+      : []),
+    ...(opcion && dinero ? [t(`juego.presion.vendio`, { pais, dinero: dolares(dinero) })] : []),
   ];
 }
 

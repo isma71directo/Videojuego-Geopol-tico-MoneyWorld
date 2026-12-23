@@ -1,0 +1,110 @@
+{
+  "$comentario": "Los préstamos con un fin (tarea f32-t1; decisión del jugador, 23/12/2026: la deuda también sirve para invertir). Se pide entre «minimo» y «maximo» de lo que ingresa el Estado en un año (como mucho «enMarcha» a la vez, entre todos), al interés de los bonos a 10 años más el «recargo» del fin (puntos). El dinero llega poco a poco mientras duran las obras («meses») y se gasta en ellas: la deuda sube y la economía lo nota, como con cualquier gasto. Si los mercados dejan de prestar, las obras se paran, y a los «paradaMaxima» meses se abandonan. De cada país se guardan los últimos «recuerda».",
+  "minimo": 0.01,
+  "maximo": 0.1,
+  "paso": 0.01,
+  "enMarcha": 0.2,
+  "plazoMeses": 120,
+  "paradaMaxima": 12,
+  "recuerda": 12,
+  "$comentarioResultado": "Al terminar se ve cómo ha salido, con la misma nota que una ley (decisiones-ia.json: el servicio de su ministerio, quien lo lleva y la suerte), «nota» y el «riesgo» del fin, y «porTamano» menos si se pide lo máximo. La economía gana, a lo largo de «tarda» meses, «rinde» de cada dólar al año × «resultado» × la necesidad (de «necesidad»[0], con el servicio de su ministerio a 0, a [1], a 100) × la saturación: 1 / (1 + «saturacion» × lo pedido para lo mismo en «mesesSaturacion» meses, en años de ingresos). Si sale peor, cuesta más de lo previsto («sobrecoste»). Para decir en cuántos años se paga solo se miran «aniosVista» años, con los precios subiendo como se espera. «popularidad»: puntos con un préstamo de «normal» de los ingresos, por la del fin.",
+  "nota": 0.1,
+  "porTamano": 0.12,
+  "resultado": { "bien": 1, "regular": 0.5, "mal": 0.05 },
+  "sobrecoste": { "bien": 0, "regular": 0.1, "mal": 0.35 },
+  "popularidad": { "bien": 2, "regular": 0, "mal": -3 },
+  "normal": 0.05,
+  "necesidad": [1.3, 0.7],
+  "saturacion": 4,
+  "aniosVista": 40,
+  "mesesSaturacion": 96,
+  "$comentarioFines": "«mantener»: lo que cuesta al año conservar lo hecho (tanto por uno de lo gastado), en el presupuesto de su ministerio. «hogares»: el dinero va a las familias, no a obras; no deja nada, y al acabarse se pierde la popularidad ganada y «alAcabar» más.",
+  "fines": {
+    "obras": {
+      "ministerio": "transportes",
+      "meses": 30,
+      "tarda": 36,
+      "rinde": 0.4,
+      "riesgo": 0.02,
+      "mantener": 0.015,
+      "recargo": 0,
+      "popularidad": 1,
+      "peso": 1.2
+    },
+    "energia": {
+      "ministerio": "energia",
+      "meses": 36,
+      "tarda": 24,
+      "rinde": 0.44,
+      "riesgo": -0.04,
+      "mantener": 0.015,
+      "recargo": 0,
+      "popularidad": 0.7,
+      "peso": 0.8
+    },
+    "industria": {
+      "ministerio": "industria",
+      "meses": 18,
+      "tarda": 24,
+      "rinde": 0.48,
+      "riesgo": -0.14,
+      "mantener": 0.005,
+      "recargo": 0.25,
+      "popularidad": 0.8,
+      "peso": 0.8
+    },
+    "ciencia": {
+      "ministerio": "ciencia",
+      "meses": 36,
+      "tarda": 84,
+      "rinde": 0.62,
+      "riesgo": -0.08,
+      "mantener": 0.02,
+      "recargo": 0,
+      "popularidad": 0.6,
+      "peso": 0.5
+    },
+    "educacion": {
+      "ministerio": "educacion",
+      "meses": 24,
+      "tarda": 96,
+      "rinde": 0.46,
+      "riesgo": 0.1,
+      "mantener": 0.025,
+      "recargo": 0,
+      "popularidad": 1.2,
+      "peso": 0.7
+    },
+    "vivienda": {
+      "ministerio": "vivienda",
+      "meses": 24,
+      "tarda": 24,
+      "rinde": 0.22,
+      "riesgo": 0.05,
+      "mantener": 0.01,
+      "recargo": 0,
+      "popularidad": 2,
+      "peso": 0.6
+    },
+    "corriente": {
+      "ministerio": "economia",
+      "meses": 12,
+      "tarda": 1,
+      "rinde": 0,
+      "riesgo": 0,
+      "mantener": 0,
+      "recargo": 0.75,
+      "popularidad": 3,
+      "peso": 0,
+      "hogares": true,
+      "alAcabar": 1
+    }
+  },
+  "$comentarioIa": "La IA pide «alAnio» préstamos al año de media, entre «parte»[0] y «parte»[1] de sus ingresos, si su prima no pasa de «primaMaxima» y no tiene otro en marcha. Según cómo hace sus presupuestos, a veces es para gasto corriente («corriente»: probabilidad con cada postura).",
+  "ia": {
+    "alAnio": 0.12,
+    "primaMaxima": 5,
+    "parte": [0.02, 0.06],
+    "corriente": { "prudente": 0.05, "laxo": 0.25, "derroche": 0.6 }
+  }
+}

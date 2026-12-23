@@ -35,6 +35,7 @@ import {
   type PesoDeuda,
 } from './peso-deuda';
 import type { Quiebra } from './quiebra';
+import { factorDeLosFondos, revalorar } from './tenedores';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { bancoDelPais, type ConMonedas } from './uniones';
 import { programar } from './sucesos';
@@ -380,7 +381,10 @@ export function avanzarMercado(
     ayuda && ayuda.retirada === null && ayuda.tramosRestantes > 0 ? ayuda.respaldo : 0;
   const objetivo = Math.min(
     config.primaMaxima,
-    (Math.exp(riesgoPais(f) + extra) + mercado.ajuste + mercado.recargo) * (1 - respaldo),
+    // (Los fondos se van antes que nadie si algo va mal: tarea f32-t2.)
+    (Math.exp(riesgoPais(f) + extra) + mercado.ajuste + mercado.recargo) *
+      (1 - respaldo) *
+      factorDeLosFondos(presupuesto),
   );
   mercado.prima = Math.max(0, mercado.prima + (objetivo - mercado.prima) * m.reaccionMensual);
   mercado.tipoMercado = tipoDeMercado(
@@ -534,6 +538,7 @@ export function empezarSalida(
   mercado.programa = { tipo: 'impago', meses: k.mesesImpago, tipoInteres: presupuesto.tipoInteres };
   mercado.rating = 'D';
   presupuesto.deuda *= 1 - k.quita;
+  revalorar(presupuesto, 1 - k.quita, true);
   presupuesto.vencimientos = presupuesto.vencimientos.map((v) => v * (1 - k.quita));
   presupuesto.tipoInteres = 0;
   presupuesto.transversales.intereses = 0;

@@ -1504,7 +1504,14 @@
       "recomprarCaro": "Atención: se paga más de lo que se debe. Solo se retiran {retirada} de deuda (y {ahorro} de intereses al año), desde el {fecha}.",
       "recomprarVacio": "La recompra emplea dinero de la tesorería para retirar deuda antes de su vencimiento.",
       "botonRecomprar": "Recomprar",
-      "ordenado": "Aprobado: entra en vigor el próximo mes."
+      "ordenado": "Aprobado: entra en vigor el próximo mes.",
+      "partes": {
+        "etiqueta": "Partes de Deuda y Tesoro",
+        "resumen": "Situación",
+        "acreedores": "A quién se debe",
+        "prestamos": "Préstamos para invertir",
+        "ajena": "Deuda de otros países"
+      }
     },
     "pesoDeuda": {
       "titulo": "Lo que pesa la deuda",
@@ -1533,6 +1540,96 @@
       "serie": "Hasta hoy",
       "seriePrevista": "Con lo decidido, dentro de un año",
       "fecha": "Mes"
+    },
+    "prestamos": {
+      "intro": "Un préstamo para algo concreto. Si sale bien, la economía crece, el Estado recauda más y el préstamo se paga solo. Si sale mal, queda la deuda.",
+      "paraQue": "Destino del préstamo",
+      "resumen": "{bien} de salir bien · se paga en {anios}",
+      "nadaQueda": "Popularidad ahora; no se recupera nada",
+      "yaEnObras": "En marcha",
+      "unAnio": "1 año",
+      "anios": "{n} años",
+      "noSePaga": "más de 40 años",
+      "unMes": "1 mes",
+      "meses": "{n} meses",
+      "depende": "El resultado depende del nivel del servicio y de la persona al frente de {ministerio}. Cuanto más dinero se pide, más difícil es gestionarlo bien.",
+      "cuanto": "Importe",
+      "importe": "{dinero} · {parte} % de los ingresos",
+      "interes": "Interés",
+      "obras": "Duración de las obras",
+      "dura": "Duración de las ayudas",
+      "intereses": "Intereses al año",
+      "mantener": "Conservación al año",
+      "mientras": "Popularidad mientras duran",
+      "alAcabar": "Al terminar las ayudas se pierde esa popularidad y baja algo más durante unos meses ({puntos}). La economía crece mientras se reparte el dinero y después vuelve a su nivel. La deuda permanece.",
+      "columnas": {
+        "siSale": "Resultado",
+        "economia": "Economía",
+        "recauda": "Recaudación al año",
+        "pagado": "Se paga en",
+        "popularidad": "Popularidad"
+      },
+      "resultados": {
+        "bien": "Bien",
+        "regular": "Regular",
+        "mal": "Mal"
+      },
+      "pedir": "Pedir {dinero}",
+      "impide": {
+        "crisis": "Durante un rescate o un impago no hay préstamos para invertir.",
+        "cerrado": "Los mercados no prestan al país.",
+        "enObras": "Ya hay un préstamo en marcha para este destino. Se puede pedir otro cuando termine.",
+        "demasiados": "Hay demasiados préstamos en marcha a la vez. Conviene esperar a que terminen algunas obras."
+      },
+      "pedidos": "Préstamos pedidos",
+      "avance": "Avance de las obras",
+      "enObras": "En obras: faltan {meses}.",
+      "repartiendo": "Se está repartiendo: faltan {meses}.",
+      "parada": "Obras paradas por falta de crédito desde hace {meses}. Al cabo de un año se abandonan.",
+      "abandonada": "Obras abandonadas por falta de crédito. La deuda permanece.",
+      "repartido": "Dinero repartido. La deuda permanece.",
+      "termino": "Terminado el {fecha}. Resultado: {resultado}.",
+      "gastado": "Gastado hasta hoy",
+      "daAlAnio": "Recaudación al año",
+      "cuestaAlAnio": "Coste al año",
+      "hastaHoy": "Saldo hasta hoy",
+      "fines": {
+        "obras": {
+          "nombre": "Carreteras, trenes y puertos",
+          "que": "las obras de carreteras, trenes y puertos",
+          "texto": "Abarata el transporte y ayuda a todas las empresas. Es una inversión segura si el ministerio funciona."
+        },
+        "energia": {
+          "nombre": "Centrales y redes eléctricas",
+          "que": "las nuevas centrales y redes eléctricas",
+          "texto": "Energía más barata y con menos cortes. Las obras son largas; los efectos, rápidos."
+        },
+        "industria": {
+          "nombre": "Fábricas y polígonos",
+          "que": "las nuevas fábricas y polígonos",
+          "texto": "Se nota antes que las demás y da más si sale bien, pero es la más arriesgada."
+        },
+        "ciencia": {
+          "nombre": "Laboratorios y tecnología",
+          "que": "los nuevos laboratorios y centros tecnológicos",
+          "texto": "Es lo que más hace crecer la economía, pero tarda unos diez años en notarse del todo."
+        },
+        "educacion": {
+          "nombre": "Escuelas y universidades",
+          "que": "las nuevas escuelas y universidades",
+          "texto": "Casi siempre sale bien. Tarda años en notarse y es lo que más cuesta conservar."
+        },
+        "vivienda": {
+          "nombre": "Vivienda pública",
+          "que": "las nuevas viviendas públicas",
+          "texto": "Aumenta mucho la popularidad y crea empleo durante las obras. La economía crece poco."
+        },
+        "corriente": {
+          "nombre": "Sueldos y ayudas",
+          "que": "las ayudas a las familias",
+          "texto": "Dinero para las familias durante un año. Aumenta la popularidad al momento y no deja nada hecho. El interés es mayor, porque no se ve con qué se devolverá."
+        }
+      }
     },
     "quiebra": {
       "pasosTitulo": "Fases de la quiebra",
@@ -3116,6 +3213,61 @@
           "nombre": "Cierre de organismos duplicados",
           "titular": "{pais} cierra organismos públicos duplicados",
           "texto": "Se cierran los que hacen el mismo trabajo en distintas administraciones."
+        },
+        "prestamoConFin": {
+          "nombre": "Préstamo para invertir",
+          "titular": "{pais} pide un préstamo para {queFin}",
+          "texto": "El dinero llega poco a poco, mientras se gasta. La deuda aumenta."
+        },
+        "obraTerminada": {
+          "nombre": "Obras terminadas",
+          "titular": "{pais} termina {queFin}",
+          "texto": "Se han pagado con un préstamo."
+        },
+        "obraAbandonada": {
+          "nombre": "Obras abandonadas",
+          "titular": "{pais} abandona {queFin}",
+          "texto": "Sin crédito no se han podido terminar. Queda la deuda de lo gastado."
+        },
+        "ayudasAcabadas": {
+          "nombre": "Fin de las ayudas",
+          "titular": "{pais} deja de repartir ayudas pagadas con un préstamo",
+          "texto": "El dinero prestado se ha acabado. Queda la deuda."
+        },
+        "presionAcreedor": {
+          "nombre": "Presión de un país acreedor",
+          "titular": "{acreedor} presiona a {pais} por su deuda",
+          "texto": "El Gobierno le debe mucho dinero y {acreedor} amenaza con vender esa deuda."
+        },
+        "bonosVendidos": {
+          "nombre": "Bonos para la población",
+          "titular": "{pais} vende bonos a la población",
+          "texto": "Las familias han comprado el {parte} % de los bonos ofrecidos."
+        },
+        "deudaAPais": {
+          "nombre": "Deuda vendida a un país",
+          "titular": "{acreedor} compra deuda de {pais}",
+          "texto": "El dinero ya está en la tesorería. {acreedor} gana influencia sobre el país."
+        },
+        "deudaComprada": {
+          "nombre": "Compra de deuda de otro país",
+          "titular": "{pais} compra deuda de {destino}",
+          "texto": "El Estado cobrará sus intereses y gana influencia sobre {destino}."
+        },
+        "deudaVendida": {
+          "nombre": "Venta de deuda de otro país",
+          "titular": "{pais} vende la deuda que tenía de {destino}",
+          "texto": "El dinero ya está en la tesorería. La prima de riesgo de {destino} sube."
+        },
+        "deudaPerdida": {
+          "nombre": "Pérdidas por la deuda de otro país",
+          "titular": "{destino} no paga y {pais} pierde dinero",
+          "texto": "El Estado tenía deuda de {destino} y ha perdido una parte."
+        },
+        "presionHecha": {
+          "nombre": "Petición a un país deudor",
+          "titular": "{pais} presiona a {acreedor} con su deuda",
+          "texto": "El Gobierno ha pedido algo a cambio de no vender la deuda de {acreedor}."
         }
       },
       "clases": {
@@ -3153,7 +3305,11 @@
         "dineroInvertido": "Dinero invertido",
         "dineroCobrado": "Dinero cobrado",
         "prestanAlAnio": "Préstamos al año",
-        "empleos": "Empleos creados"
+        "empleos": "Empleos creados",
+        "importePrestamo": "Préstamo",
+        "bonosComprados": "Vendido",
+        "deudaVendida": "Deuda vendida",
+        "compensacion": "Dinero recibido"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -3166,6 +3322,21 @@
         "bien": "{ley}: resultado favorable en {pais}",
         "regular": "{ley}: resultado limitado en {pais}",
         "mal": "{ley}: resultado desfavorable en {pais}"
+      },
+      "obras": {
+        "bien": "El resultado es bueno: la economía crecerá más y el Estado recaudará más.",
+        "regular": "El resultado es discreto: da la mitad de lo esperado y ha costado algo más.",
+        "mal": "El resultado es malo: apenas da nada y ha costado mucho más de lo previsto."
+      },
+      "bonos": {
+        "bien": "La campaña es un éxito: la población confía en el Gobierno.",
+        "regular": "La campaña ha quedado por debajo de lo previsto.",
+        "mal": "La campaña fracasa: pocas familias confían en el Gobierno."
+      },
+      "peticion": {
+        "bien": "La petición se acepta por completo.",
+        "regular": "Se llega a un acuerdo intermedio.",
+        "mal": "La petición se rechaza. El Gobierno puede vender la deuda para que suba su prima de riesgo."
       }
     },
     "respuesta": {
@@ -5096,6 +5267,217 @@
         "cargar": "Cargar una partida"
       },
       "pausa": "La partida ha terminado"
+    },
+    "tenedores": {
+      "intro": "Quien presta al Estado influye en lo que cuesta la deuda y en lo que ocurre cuando hay problemas.",
+      "reparto": "Quién tiene la deuda",
+      "desde2010": "{puntos} puntos desde 2010",
+      "quien": {
+        "bancos": {
+          "nombre": "Bancos del país",
+          "texto": "Prestan siempre, pero lo que prestan al Estado no llega a las empresas."
+        },
+        "fondos": {
+          "nombre": "Fondos de inversión",
+          "texto": "Son baratos mientras todo va bien. En una crisis, son los primeros en vender."
+        },
+        "paises": {
+          "nombre": "Otros países",
+          "texto": "Cobran menos intereses, pero pueden presionar al Gobierno."
+        },
+        "poblacion": {
+          "nombre": "Familias",
+          "texto": "Compran por confianza. Si el Estado deja de pagar, la popularidad cae más."
+        },
+        "organismos": {
+          "nombre": "Organismos internacionales",
+          "texto": "Prestan a bajo interés durante un rescate, a cambio de condiciones."
+        }
+      },
+      "paises": "Países acreedores",
+      "paisesAyuda": "Un país con mucha deuda en sus manos puede pedir algo a cambio de no venderla.",
+      "columnas": {
+        "pais": "País",
+        "debe": "Se le debe",
+        "parte": "Parte de la deuda",
+        "situacion": "Situación"
+      },
+      "animo": {
+        "puede": "Puede presionar",
+        "nada": "Sin influencia",
+        "contento": "Sin peticiones hasta el {fecha}",
+        "enfadado": "No presta hasta el {fecha}"
+      },
+      "nueva": "A quién se ofrece la deuda nueva",
+      "nuevaAyuda": "Se puede cambiar en cualquier momento. La deuda actual cambia de manos poco a poco, a medida que vence.",
+      "interesDeMas": "{n} puntos de interés",
+      "interesIgual": "Interés de mercado",
+      "preferencias": {
+        "equilibrado": {
+          "nombre": "Reparto equilibrado",
+          "texto": "Como en 2010, sin ventajas ni riesgos añadidos."
+        },
+        "bancos": {
+          "nombre": "Bancos del país",
+          "texto": "La prima de riesgo sube menos en una crisis. Las empresas reciben menos crédito."
+        },
+        "fondos": {
+          "nombre": "Fondos de inversión",
+          "texto": "Cuanto menor es la prima de riesgo, más barato. En una crisis, la prima sube más deprisa."
+        },
+        "paises": {
+          "nombre": "Otros países",
+          "texto": "Siempre barato. A cambio, los países acreedores ganan influencia."
+        }
+      },
+      "importe": "{dinero} · {parte} de los ingresos",
+      "aLaPoblacion": "Bonos para la población",
+      "aUnPais": "Vender deuda a un país",
+      "bonos": {
+        "ayuda": "Una campaña de tres meses para que las familias presten al Estado durante cinco años. Compran más si el Gobierno es popular y el interés es alto. Venderlo todo da popularidad; un fracaso la quita.",
+        "interes": "Interés",
+        "intereses3": {
+          "bajo": "Bajo",
+          "mercado": "De mercado",
+          "alto": "Alto"
+        },
+        "importe": "Importe",
+        "compran": "Compra prevista",
+        "acabara": "Resultado previsto",
+        "intereses": "Intereses al año",
+        "previsto": {
+          "bien": "Se vende todo",
+          "regular": "Dudoso",
+          "mal": "Fracaso"
+        },
+        "lanzar": "Lanzar bonos por {dinero}",
+        "enMarcha": "Campaña en marcha",
+        "vendido": "Vendido: {parte}",
+        "avance": "Se han vendido {vendido} de {objetivo}, al {interes}. Tiempo restante: {meses}.",
+        "ultima": "En la última campaña se vendió el {parte}: {dinero}.",
+        "impide": {
+          "impago": "Nadie compra bonos de un Estado que no paga sus deudas.",
+          "hacePoco": "Se puede lanzar otra campaña a partir del {fecha}."
+        }
+      },
+      "venta": {
+        "ayuda": "Un préstamo a diez años, más barato que el mercado. El país comprador gana influencia: a partir del {parte} de la deuda, puede presionar.",
+        "tipo": "Interés de estos países: {interes}.",
+        "importe": "Importe",
+        "deLoMaximo": "{parte} de lo máximo",
+        "tendria": "Tendría el {parte} de la deuda",
+        "vender": "Vender {dinero}",
+        "impide": {
+          "impago": "Ningún país compra deuda de un Estado que no paga.",
+          "prima": "Con esta prima de riesgo, ningún país quiere comprar deuda.",
+          "hacePoco": "Se puede vender deuda a otro país a partir del {fecha}.",
+          "nadie": "Ningún país ofrece comprar deuda en este momento."
+        }
+      }
+    },
+    "presion": {
+      "debe": "Se deben a {pais} {dinero}, el {parte} de toda la deuda.",
+      "callar": "Sin respuesta antes del plazo, venderá parte de la deuda.",
+      "vendio": "{pais} ha vendido {dinero} de esa deuda y la prima de riesgo sube.",
+      "peticiones": {
+        "mercado": "{pais} pide abrir el mercado a sus empresas. La industria nacional tendría más competencia.",
+        "empresa": "{pais} quiere comprar parte de una empresa energética pública a cambio de no vender la deuda.",
+        "apoyo": "{pais} pide apoyo público a su política exterior. Una parte de la población lo vería como una humillación.",
+        "interes": "{pais} pide una compensación por la deuda que tiene, además de los intereses."
+      },
+      "cifras": {
+        "coste": "Coste",
+        "cobra": "Se cobra",
+        "popularidad": "Popularidad",
+        "economia": "Economía",
+        "servicio": "Servicio afectado",
+        "vende": "Riesgo de venta",
+        "prima": "Prima, si vende"
+      },
+      "opciones": {
+        "negociar": {
+          "nombre": "Negociar un acuerdo intermedio",
+          "texto": "La mitad de lo que pide. Si no lo acepta, vende {dinero} de deuda.",
+          "hecho": "Se llegó a un acuerdo intermedio.",
+          "falla": "{pais} no aceptó el acuerdo."
+        },
+        "ceder": {
+          "nombre": "Aceptar la petición",
+          "texto": "Con esto, {pais} no volverá a pedir nada en cuatro años.",
+          "hecho": "El Gobierno aceptó la petición."
+        },
+        "nada": {
+          "nombre": "No responder",
+          "texto": "{pais} vende {dinero} de deuda y puede volver a presionar.",
+          "hecho": "El Gobierno no respondió."
+        },
+        "plantarse": {
+          "nombre": "Rechazar la petición",
+          "texto": "{pais} vende {dinero} de deuda y deja de prestar durante cinco años.",
+          "hecho": "El Gobierno rechazó la petición."
+        }
+      }
+    },
+    "ajena": {
+      "intro": "El Estado puede comprar deuda de otros países con el dinero de la tesorería. Cobra sus intereses, recupera el dinero a medida que vence y gana influencia sobre ellos.",
+      "valor": "Valor actual",
+      "alAnio": "Intereses al año",
+      "gana": "Ganancia total",
+      "columnas": {
+        "pais": "País",
+        "valor": "Valor actual",
+        "alAnio": "Intereses al año",
+        "gana": "Ganancia",
+        "parte": "Parte de su deuda"
+      },
+      "venderMitad": "Vender la mitad",
+      "venderTodo": "Vender todo",
+      "siSeVende": "Se cobran {dinero} (ganancia: {gana}). La prima de riesgo de ese país sube {prima} puntos.",
+      "comprar": "Comprar deuda",
+      "comprarAyuda": "Cuanto más interés paga un país, mayor es el riesgo de que deje de pagar o de que su moneda pierda valor. En un impago se pierde la mitad.",
+      "orden": "Mostrar",
+      "ordenes": {
+        "seguros": "Más seguros",
+        "rinden": "Más rentables",
+        "grandes": "Con más deuda"
+      },
+      "riesgo": "impago: {parte}",
+      "importe": "Importe",
+      "tendria": "Parte de su deuda",
+      "cuesta": "La deuda propia a diez años cuesta un {interes}. Si la tesorería baja mucho, el Tesoro automático emite deuda para reponerla.",
+      "comprarPor": "Comprar por {dinero}",
+      "sinDinero": "No hay dinero suficiente en la tesorería.",
+      "nadie": "Ningún país vende deuda en este momento.",
+      "presionar": "Presionar a otro país",
+      "presionarAyuda": "Con el {parte} de la deuda de un país, el Gobierno puede pedirle algo a cambio de no venderla. Si se niega, se pierde algo de popularidad.",
+      "sinInfluencia": "Ningún país debe tanto. Hace falta tener al menos el {parte} de su deuda.",
+      "influencia": "{parte} de su deuda",
+      "acepta": "Aceptaría: {parte}",
+      "impide": {
+        "poca": "Se tiene poca deuda de este país.",
+        "hacePoco": "Se le puede pedir algo a partir del {fecha}.",
+        "impago": "No puede atender peticiones: no paga sus deudas."
+      },
+      "pedidos": {
+        "mercado": {
+          "nombre": "Abrir su mercado",
+          "gana": "Las empresas nacionales venden más allí y la economía crece."
+        },
+        "apoyo": {
+          "nombre": "Apoyo político",
+          "gana": "Apoya la política exterior del Gobierno. Sube la popularidad."
+        },
+        "interes": {
+          "nombre": "Compensación",
+          "gana": "Paga una cantidad además de los intereses."
+        }
+      },
+      "cuentas": {
+        "interes": "Interés al año",
+        "moneda": "Cambio previsto de su moneda",
+        "impago": "Riesgo de impago",
+        "neto": "Ganancia prevista al año"
+      }
     }
   },
   "hojaDeRuta": {
@@ -5425,6 +5807,11 @@
       "avisoAsesorGrave": "Aviso grave de un asesor",
       "informeNuevo": "Informe del mes: hay uno nuevo",
       "pagina": "Informe del mes: pasar de mes",
+      "prestamoFirmado": "Deuda: se firma un préstamo",
+      "bonosALaVenta": "Deuda: bonos para la población",
+      "presionAcreedor": "Deuda: un país acreedor presiona",
+      "obraInaugurada": "Deuda: se inaugura una obra",
+      "deudaPerdida": "Deuda: otro país no paga",
       "alertaImpago": "Alerta: el Estado deja de pagar",
       "alertaEstallido": "Alerta: huelgas y disturbios",
       "finPartida": "Fin de la partida"

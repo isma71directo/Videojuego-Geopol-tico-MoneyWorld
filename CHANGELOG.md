@@ -7,6 +7,28 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.33.0 - 2026-12-23
+
+Fase 32: jugar con la deuda.
+
+### Añadido
+
+- **Préstamos para invertir** (Economía y Hacienda › Deuda y Tesoro): siete destinos con su coste, su plazo, lo que
+  pueden dar y su riesgo. Las obras pueden salir bien, regular o mal; el gasto corriente solo da popularidad mientras
+  dura y la quita al acabar.
+- **A quién se debe**: bancos del país, fondos, otros países, familias y organismos, con un gráfico. Se decide a quién
+  se ofrece la deuda nueva, se lanzan bonos para la población y se vende deuda a otro país.
+- **Presiones de los países acreedores**: piden algo a cambio de no vender la deuda. Se puede negociar, aceptar,
+  rechazar o no responder, con las cifras de cada opción.
+- **Comprar deuda de otros países** con la tesorería: da intereses, y se puede perder con un impago o si cae su
+  moneda. Con el 4 % de la deuda de un país se le puede pedir que abra su mercado, apoyo político o una compensación.
+- Una escena de la sala de reuniones y cinco sonidos nuevos.
+
+### Cambiado
+
+- «Negociar con los acreedores» y «Pedir ayuda» están ahora en «A quién se debe».
+- La IA también pide préstamos para obras, lanza bonos, compra deuda y presiona, con las mismas reglas.
+
 ## 0.32.0 - 2026-12-23
 
 Fase 31: deuda con consecuencias.

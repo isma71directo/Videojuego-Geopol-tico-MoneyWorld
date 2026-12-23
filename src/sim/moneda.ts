@@ -20,6 +20,7 @@ import config from './config/moneda.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, pibNominal, tipoReal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
+import { revalorar } from './tenedores';
 import { bancoDelPais, esUnion, miembrosDe, papelDe, type ConMonedas } from './uniones';
 
 export type Regimen = 'flotante' | 'fija';
@@ -418,6 +419,7 @@ export function notarLaMoneda(estado: EstadoPais, moneda: Moneda, mundo: Mundo):
   if (presupuesto && exterior.deudaDivisas > 0) {
     const factor = 1 + exterior.deudaDivisas * (Math.exp(-sube) - 1);
     presupuesto.deuda *= factor;
+    revalorar(presupuesto, factor);
     presupuesto.vencimientos = presupuesto.vencimientos.map((v) => v * factor);
   }
   if (mercado) {

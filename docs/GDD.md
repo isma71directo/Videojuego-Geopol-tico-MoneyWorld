@@ -572,6 +572,66 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **El crédito vuelve poco a poco tras un impago:** al principio casi nadie presta (como con una prima de 12 puntos) y al final de los cuatro años, casi como antes (3 puntos). Sustituye a la prima sin límite de la Fase 18, que hacía inútil cualquier medida.
 - **Comprobado:** si no se hace nada, el Gobierno de España cae a los 22 meses, más o menos. Con buenas medidas a tiempo, Italia y Portugal salen en unos tres años; España, con el déficit de 2010, necesita además el rescate. En el mundo (dos partidas de nueve años) hay unos diez impagos, seis o siete llegan a la segunda fase y como mucho cae un Gobierno.
 
+**Préstamos para invertir (tarea f32-t1; parámetros en `src/sim/config/proyectos.json`):**
+- **Qué son:** un préstamo a diez años para algo concreto, de entre el 1 % y el 10 % de lo que ingresa el Estado en un año. Como mucho, un 20 % en marcha a la vez y uno por destino.
+- **Siete destinos:**
+
+  | Destino | Obras | Se nota del todo en | Cómo es |
+  | --- | --- | --- | --- |
+  | Carreteras, trenes y puertos | 30 meses | 3 años | Seguro si el ministerio funciona |
+  | Centrales y redes eléctricas | 36 meses | 2 años | Obras largas, efectos rápidos |
+  | Fábricas y polígonos | 18 meses | 2 años | El más rápido y el más arriesgado |
+  | Laboratorios y tecnología | 36 meses | 7 años | Lo que más da, y lo que más tarda |
+  | Escuelas y universidades | 24 meses | 8 años | Casi siempre sale bien; caro de conservar |
+  | Vivienda pública | 24 meses | 2 años | Da popularidad y poco crecimiento |
+  | Sueldos y ayudas | 12 meses | — | Popularidad mientras dura; no deja nada, y el interés es mayor |
+
+- **El dinero llega mientras duran las obras** y se gasta en ellas: la deuda sube y hay más trabajo. Si los mercados dejan de prestar, las obras se paran y, al año, se abandonan.
+- **Al terminar se ve cómo han salido**, como una ley: depende del servicio de su ministerio, de quien lo lleva, de la suerte y de lo que se ha pedido (cuanto más, más difícil).
+  - Bien: la economía crece, el Estado recauda más y el préstamo se paga solo en unos 13 a 20 años.
+  - Regular: da la mitad y cuesta un 10 % más.
+  - Mal: no da casi nada, cuesta un 35 % más y se pierden 3 puntos de popularidad.
+- **Repetir lo mismo da cada vez menos**, y lo que se hace hay que conservarlo: su coste se suma al presupuesto de su ministerio.
+- **Antes de pedirlo** se comparan todos los destinos con el mismo dinero, con sus probabilidades y lo que da cada resultado. Después, cada préstamo dice lo que ha dado y lo que ha costado hasta hoy.
+- **La IA también los pide:** uno cada ocho años, más o menos, si le prestan barato; los gobiernos derrochadores, a menudo para sueldos y ayudas.
+- **Comprobado (seis años, con los préstamos de la IA y sin ellos):** la deuda y el crecimiento del mundo casi no cambian.
+- **En pantalla:** Economía y Hacienda › Deuda y Tesoro se divide en partes: «Situación» y «Préstamos para invertir».
+
+**A quién se debe (tarea f32-t2; parámetros en `src/sim/config/tenedores.json`):**
+- **Cinco acreedores.** Cada país empieza con su reparto (según su nivel de renta; Estados Unidos, Japón, Italia y otros, con el suyo). Cada mes vence una parte de la deuda de todos y la nueva va a quien se prefiere.
+
+  | Acreedor | A favor | En contra |
+  | --- | --- | --- |
+  | Bancos del país | La prima sube menos en una crisis | Prestan menos a las empresas |
+  | Fondos de inversión | Baratos con una prima baja | En una crisis se van los primeros: la prima sube más |
+  | Otros países | 0,4 puntos menos de interés | Con más del 4 % de la deuda, pueden presionar |
+  | Familias | Los bonos bien vendidos dan popularidad | En un impago se pierde más popularidad |
+  | Organismos internacionales | Prestan en un rescate, a bajo interés | Con condiciones |
+
+- **Los países que prestan** son los que tienen más reservas de divisas y más ahorro (China, Japón, Alemania, Arabia Saudí…). Prestan más a los de su región y a los de su moneda.
+- **A quién se ofrece la deuda nueva:** reparto equilibrado, bancos, fondos u otros países. Se cambia cuando se quiera y se nota poco a poco.
+- **Bonos para la población:** una campaña de tres meses, como mucho una al año, con interés bajo, de mercado o alto. Las familias compran más con un Gobierno popular. Si se vende todo, se ganan 1,5 puntos de popularidad; si se vende poco, se pierden 2.
+- **Vender deuda a un país:** cada seis meses, a diez años y 0,6 puntos más barato que el mercado. Ese país gana influencia.
+- **Las presiones:** un país acreedor pide abrir el mercado, comprar parte de una empresa pública, apoyo político o una compensación. Como mucho, una cada año y medio.
+  - Aceptar: se paga lo que pide y no vuelve a pedir nada en cuatro años.
+  - Negociar: la mitad, con un 25 % de riesgo de que no acepte y venda parte de la deuda.
+  - Rechazar: da popularidad, pero vende casi toda la deuda (sube la prima) y no presta en cinco años.
+  - No responder: vende una tercera parte.
+- **La IA hace lo mismo** con las mismas reglas: responde a las presiones y, algunos eneros, cambia a quién ofrece su deuda, lanza bonos o la vende a otro país.
+- **Sin decidir nada, el reparto y el interés no cambian.** Comprobado: el mundo acaba igual con este sistema y sin él.
+- **En pantalla:** Deuda y Tesoro › «A quién se debe». Ahí están también negociar con los acreedores y pedir ayuda.
+
+**Comprar deuda de otros países (tarea f32-t3; parámetros `ajena` y `pedir` de `src/sim/config/tenedores.json`):**
+
+- **Comprar:** con la tesorería (hasta un 80 %) se compra deuda de cualquier país que no esté en un impago o un rescate, a los fondos que la tienen y al precio de hoy. Cobra sus intereses cada mes y, según vence, el dinero vuelve.
+- **Qué se gana y qué se arriesga:** el interés, menos lo que se espera que pierda su moneda (la diferencia de inflación) y el riesgo de impago (sale de su prima de riesgo; se cuenta con recuperar la mitad). La pantalla enseña esa cuenta y lo que cuesta la deuda propia: endeudarse barato para comprar deuda cara puede salir bien o mal.
+- **Vender:** la mitad o toda, al precio de hoy. Baja o sube según la prima y el tipo de interés de ese país. Vender sube su prima; comprar la baja un poco. Ganar o perder dinero cambia algo la popularidad.
+- **Si el país no paga:** la quita se pierde en el acto, con aviso y coste en popularidad.
+- **Presionar:** con el 4 % de su deuda (cuenta también la de los bancos y ahorradores nacionales) se le puede pedir que abra su mercado (la economía propia crece), apoyo político (popularidad) o una compensación (dinero). La probabilidad de que acepte se ve antes: crece con la parte de su deuda y con su prima. Un rechazo cuesta un punto de popularidad. Una petición por país y año.
+- **La IA** hace lo mismo: en enero, los países a los que les sobra dinero compran, y venden la de quien está en apuros. Quien presiona y lo consigue, gana lo mismo que ganaría el jugador.
+- **En pantalla:** Deuda y Tesoro › «Deuda de otros países».
+- **Audiovisual (tarea f32-t4):** la sala donde se reúnen acreedor y deudor, con sus banderas (tres momentos: la petición, el acuerdo y la ruptura); el gráfico de los acreedores pasa de lo que había a lo de ahora; y cinco sonidos: el préstamo, los bonos, la presión, la obra inaugurada y la deuda perdida.
+
 **Decisiones del jugador (18/11/2026, tras probar la v0.18.0: presupuesto en dinero y Hacienda jugable):**
 - **El presupuesto se ve en dinero**, no en % del PIB:
   - cada ingreso, como parte de lo recaudado;
@@ -3071,6 +3131,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Cinco fases nuevas y las demás, renumeradas: 31, deuda con consecuencias; 32, jugar con la deuda; 33, acciones de cada ministerio; 34, reuniones con personajes; 60, servicios secretos y juego sucio (antes, en la v1.3) | Mensaje del jugador: endeudarse casi no tenía consecuencias, y el juego debe parecerse más a Power & Revolution | 6.2, 7, 9, 13 |
 | 23/12/2026 | Deuda: el castigo es gradual (más intereses, menos crecimiento y menos popularidad), también con moneda propia; la quiebra va por fases con decisiones y puede acabar con el Gobierno (el fin de la partida se puede desactivar). Con la deuda también se gana: invertir con ella, bonos para la población, elegir a quién se debe y comprar la de otros países | Respuestas del jugador al plan de la Fase 31 | 6.2, 9, 13 |
 | 23/12/2026 | El aspecto del juego se mantiene; lo que se acerca a Power & Revolution es la mecánica de la interfaz (listas de acciones, cifras que se cambian en el sitio, fichas de personajes) | Respuesta del jugador al plan de la Fase 31 | 7 |
+| 23/12/2026 | Préstamos con siete destinos: seis inversiones que pueden salir bien o mal y el gasto corriente, que solo da popularidad mientras dura (Fase 32) | La deuda también sirve para ganar algo, si se usa bien |
+| 23/12/2026 | La deuda tiene acreedores: bancos, fondos, otros países, familias y organismos. Se decide a quién se ofrece, se lanzan bonos para la población y los países acreedores pueden presionar (Fase 32) | Elegir a quién se debe cambia lo que cuesta y lo que se arriesga |
+| 23/12/2026 | Con la tesorería se compra deuda de otros países: da intereses, se puede perder con un impago o con su moneda y, con el 4 % de su deuda, permite presionarlos (Fase 32) | Respuesta del jugador al plan de la fase: «Comprar deuda de otros» |
 
 ---
 

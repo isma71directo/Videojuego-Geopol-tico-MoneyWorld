@@ -50,6 +50,19 @@ export const DECISIONES_HACIENDA = {
   rescate: 'economia',
   impago: 'economia',
   medidaQuiebra: 'economia',
+  // Los préstamos con un fin (src/sim/proyectos.ts).
+  prestamoConFin: 'economia',
+  obraTerminada: 'economia',
+  obraAbandonada: 'economia',
+  ayudasAcabadas: 'economia',
+  // A quién se debe (src/sim/quien-presta.ts).
+  bonosVendidos: 'economia',
+  deudaAPais: 'economia',
+  // La deuda de otros países (src/sim/deuda-ajena.ts).
+  deudaComprada: 'economia',
+  deudaVendida: 'economia',
+  deudaPerdida: 'economia',
+  presionHecha: 'exteriores',
   ayudaExterior: 'exteriores',
   // Los impuestos en el Parlamento (src/sim/parlamento.ts).
   impuestosAprobados: 'economia',
@@ -244,6 +257,7 @@ export function anotarDecision(
     ley?: TipoLey;
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
+    fin?: Acontecimiento['fin'];
     /** De 1 a 5 (sin decirlo, 3 en lo de Hacienda y 2 en las leyes). */
     intensidad?: number;
   },
@@ -271,6 +285,7 @@ export function anotarDecision(
     ...(datos.ley ? { ley: datos.ley } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),
+    ...(datos.fin ? { fin: datos.fin } : {}),
   };
   cambiarPopularidad(estado, hecho.id, hecho.popularidad);
   anotar(partida, hecho);

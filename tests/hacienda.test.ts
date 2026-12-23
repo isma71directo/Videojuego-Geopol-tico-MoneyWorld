@@ -27,6 +27,7 @@ import {
   sistemaPresupuesto,
   type PresupuestoPais,
 } from '../src/sim/presupuesto';
+import { ponerTenedores } from '../src/sim/quien-presta';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(
@@ -319,6 +320,8 @@ describe('partidas guardadas (tarea f19-t1)', () => {
     completarMercado(cargada, paises.paises);
     expect(faltaPresupuesto(cargada)).toBe(false);
     // Lo mismo que una partida nueva (al empezar, la referencia es la de 2010).
+    // (Y quién tiene su deuda, tarea f32-t2.)
+    ponerTenedores(cargada);
     expect(cargada).toEqual(partida);
   });
 });

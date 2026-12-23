@@ -710,6 +710,7 @@
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   white-space: nowrap;
+  transition: flex-grow 0.7s ease-out;
 }
 
 .partes__bloque:focus-visible {

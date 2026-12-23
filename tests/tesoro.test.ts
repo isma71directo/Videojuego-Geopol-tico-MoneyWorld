@@ -26,6 +26,7 @@ import {
   vidaMediaRestante,
   type PresupuestoPais,
 } from '../src/sim/presupuesto';
+import { ponerTenedores } from '../src/sim/quien-presta';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(
@@ -266,6 +267,8 @@ describe('partidas guardadas (tarea f20-t1)', () => {
     completarPresupuesto(cargada, paises.paises);
     completarMercado(cargada, paises.paises);
     expect(faltaPresupuesto(cargada)).toBe(false);
+    // (Y quién tiene su deuda, tarea f32-t2.)
+    ponerTenedores(cargada);
     expect(cargada).toEqual(partida);
   });
 });

@@ -204,7 +204,7 @@ export interface PrevisionMedida {
 }
 
 /** La función de distribución de la campana de Gauss. */
-function acumulada(x: number): number {
+export function acumulada(x: number): number {
   const z = 1 / (1 + 0.2316419 * Math.abs(x));
   const cola =
     0.3989423 *

@@ -21,11 +21,13 @@ import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector }
 import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
+import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
+import type { Peticion } from './quien-presta';
 import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
@@ -119,6 +121,8 @@ export interface Acontecimiento {
   /** En un choque entre ministros: por qué y cómo se ha resuelto. */
   tema?: TemaChoque;
   como?: 'apoyo' | 'acuerdo' | 'roto';
+  /** En un préstamo con un fin: para qué (src/sim/proyectos.ts). */
+  fin?: Fin;
   /** En la crisis de un banco: cuál es (su número en el país). */
   entidad?: number;
   /** Los países cuyos bancos pierden dinero por esto, y cuánto (dólares). */
@@ -136,6 +140,8 @@ export interface Acontecimiento {
   /** En una quiebra, la medida que se ha tomado, y si no ha servido (src/sim/quiebra.ts). */
   medida?: MedidaQuiebra;
   fallida?: boolean;
+  /** El país al que se le debe: el que presiona, y lo que pide, o al que se le ha vendido deuda. */
+  acreedor?: { pais: string; pide?: Peticion };
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };
 }

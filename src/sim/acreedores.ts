@@ -18,6 +18,7 @@ import { pibNominal, type EconomiaPais } from './economia';
 import type { Sistema } from './motor';
 import type { EstadoPais } from './partida';
 import { emitirA, saldo, vidaMediaRestante, type PresupuestoPais } from './presupuesto';
+import { anotarVenta, revalorar } from './tenedores';
 
 const a = config.acreedores;
 const ay = config.ayudas;
@@ -284,6 +285,7 @@ export function aplicarAcuerdo(
     );
   } else {
     presupuesto.deuda *= 1 - valida.parte;
+    revalorar(presupuesto, 1 - valida.parte, true);
     presupuesto.vencimientos = presupuesto.vencimientos.map((v) => v * (1 - valida.parte));
   }
   presupuesto.transversales.intereses = presupuesto.deuda * presupuesto.tipoInteres;
@@ -478,6 +480,11 @@ export function avanzarAyuda(
   }
   const tramo = ayuda.importe / ayuda.tramos;
   emitirA(presupuesto, estado, tramo, ayuda.tipoInteres, ayuda.plazoMeses);
+  anotarVenta(
+    presupuesto,
+    ayuda.prestamista ? { pais: ayuda.prestamista } : { grupo: 'organismos' },
+    tramo,
+  );
   ayuda.entregado += tramo;
   ayuda.tramosRestantes -= 1;
   return false;

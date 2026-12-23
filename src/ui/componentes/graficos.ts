@@ -567,6 +567,8 @@ export interface Parte {
    * siempre el mismo color aunque falten otras (la leyenda sigue al ente, no a su posición).
    */
   color?: number;
+  /** El valor que tenía la última vez que se vio: el bloque crece o mengua desde ahí. */
+  antes?: number;
   /** Icono que acompaña a la parte en la leyenda (p. ej. cada sector, tarea f15-t4). */
   icono?: NombreIcono;
 }
@@ -598,11 +600,19 @@ export function barraDePartes(opciones: {
       // Solo se escribe el porcentaje dentro si hay sitio de sobra.
       cuota >= 0.1 ? porcentaje.format(cuota) : '',
     );
-    bloque.style.flexGrow = String(parte.valor);
+    bloque.style.flexGrow = String(parte.antes ?? parte.valor);
     bloque.style.background = COLORES_SERIES[parte.color ?? i]!;
     return bloque;
   });
   const barra = el('div', { class: 'partes__barra' }, ...bloques);
+  if (partes.some((p) => p.antes !== undefined && p.antes !== p.valor)) {
+    // (Dos cuadros después, para que el navegador haya dibujado los de antes.)
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        bloques.forEach((bloque, i) => (bloque.style.flexGrow = String(partes[i]!.valor))),
+      ),
+    );
+  }
   const leyenda = el(
     'ul',
     { class: 'grafico__leyenda grafico__leyenda--partes' },
@@ -652,7 +662,7 @@ export function barraDePartes(opciones: {
     const mostrar = (): void => {
       info.replaceChildren(
         filaInfo(
-          COLORES_SERIES[i]!,
+          COLORES_SERIES[parte.color ?? i]!,
           `${formato(parte.valor)} (${porcentaje.format(parte.valor / total)})`,
           parte.etiqueta,
         ),

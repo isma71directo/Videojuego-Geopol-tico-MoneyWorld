@@ -39,6 +39,7 @@ import { cambiarConfianza, golpear, pibNominal } from './economia';
 import { sumarDias } from './efectos';
 import type { Partida } from './partida';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
+import { responderAlAcreedor, type RespuestaAcreedor } from './quien-presta';
 import { medidaDeLaIaAnteLaQuiebra, tomarMedida, type MedidaQuiebra } from './quiebra';
 
 /** Lo que manda un país a otro. */
@@ -66,6 +67,8 @@ export const OPCIONES = {
   impagoProveedores: ['recortes', 'impuestosUrgentes', 'esperar', 'vender', 'quita'],
   impagoSueldos: ['mediaPaga', 'rescate', 'esperar', 'vender', 'imprimir'],
   estallidoSocial: ['pacto', 'rescate', 'esperar', 'policia', 'mediaPaga'],
+  // Un país al que se le debe dinero pide algo (tarea f32-t2, src/sim/quien-presta.ts).
+  presionAcreedor: ['negociar', 'ceder', 'nada', 'plantarse'],
 } as const;
 export type Opcion = (typeof OPCIONES)[keyof typeof OPCIONES][number];
 
@@ -314,6 +317,9 @@ export function responder(
       emergencia.cerrada = true;
     } else if (hecho.tipo === 'desplomeBolsa') {
       if (!medirElDesplome(partida, hecho, respuesta.opcion as MedidaBolsa, azar)) return false;
+    } else if (hecho.tipo === 'presionAcreedor') {
+      const opcion = respuesta.opcion as RespuestaAcreedor;
+      if (!responderAlAcreedor(partida, hecho, opcion, azar)) return false;
     } else elegirOpcion(partida, estado, hecho, respuesta.opcion, azar);
     contar(partida, hecho);
     return true;
@@ -568,6 +574,11 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
   if (hecho.tipo === 'desplomeBolsa') {
     // Sin una medida, sigue cayendo.
     if (!medirElDesplome(partida, hecho, 'esperar', azar)) emergencia.cerrada = true;
+    contar(partida, hecho);
+    return;
+  }
+  if (hecho.tipo === 'presionAcreedor') {
+    if (!responderAlAcreedor(partida, hecho, 'nada', azar)) emergencia.cerrada = true;
     contar(partida, hecho);
     return;
   }

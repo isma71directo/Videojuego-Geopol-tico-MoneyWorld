@@ -37,6 +37,7 @@ import {
   type PoliticaMonetariaPropia,
 } from './politica-monetaria';
 import type { Banca } from './banca';
+import { jugarConLaDeuda, type AccionDeuda } from './jugar-deuda';
 import { decidirGobierno, type AccionGobierno } from './gobierno';
 import type { Monedas } from './moneda';
 import { decidirBanca, type AccionBanca } from './politica-bancaria';
@@ -90,6 +91,8 @@ export type OrdenMotor =
   | { tipo: 'negociar'; accion: AccionNegociacion }
   /** Tomar una medida contra la quiebra (tarea f31-t2), al momento. */
   | { tipo: 'quiebra'; medida: MedidaQuiebra }
+  /** Lo que decide para jugar con la deuda (Fase 32), al momento. */
+  | { tipo: 'deuda'; accion: AccionDeuda }
   /** Lo que decide sobre su banco central y los tipos de interés (tarea f26-t2). */
   | { tipo: 'bancoCentral'; accion: AccionBanco }
   /** Lo que decide sobre su moneda (tarea f27-t2), al momento. */
@@ -182,7 +185,11 @@ export interface GobiernoMotor {
     | 'camara'
     | 'leyes'
     | 'gabinete'
+    | 'deudaAjena'
+    | 'pedido'
   >;
+  /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
+  otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
 }
 
 /** La partida ha acabado (tarea f31-t2): el tiempo ya no avanza. */
@@ -312,11 +319,13 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   };
 
   /** El Gobierno del jugador, para la pantalla. */
-  const gobierno = (): GobiernoMotor[] => {
+  const gobierno = (otro?: string): GobiernoMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
     if (!propio?.gabinete) return [];
     const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
       propio;
+    const { deudaAjena, pedido } = propio;
+    const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
         tipo: 'gobierno' as const,
@@ -329,7 +338,21 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           camara,
           leyes,
           gabinete,
+          deudaAjena,
+          pedido,
         },
+        ...(suyo
+          ? {
+              otro: {
+                pais: otro!,
+                estado: {
+                  popularidad: suyo.popularidad,
+                  presupuesto: suyo.presupuesto,
+                  mercado: suyo.mercado,
+                },
+              },
+            }
+          : {}),
       },
     ]);
   };
@@ -441,6 +464,12 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!tomarMedida(partida, partida.jugador.paisId, orden.medida, azar)) return [];
         return [...gobierno(), ...(orden.medida === 'imprimir' ? banco() : []), ...noticias()];
       }
+      if (orden.tipo === 'deuda') {
+        if (!partida || !azar || partida.fin) return [];
+        const { accion } = orden;
+        if (!jugarConLaDeuda(partida, partida.jugador.paisId, accion, azar)) return [];
+        return [...gobierno('pais' in accion ? accion.pais : undefined), ...noticias()];
+      }
       if (orden.tipo === 'bancoCentral') {
         if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
         return [...banco(), ...noticias()];
@@ -478,7 +507,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           ...(tipo === 'crisisMoneda' ? banco() : []),
           ...(tipo === 'crisisBancaria' || tipo === 'desplomeBolsa' ? banca() : []),
           // (Una medida contra la quiebra cambia el presupuesto, la deuda y quizá el dinero creado.)
-          ...(tipo && ES_QUIEBRA.has(tipo) ? [...gobierno(), ...banco()] : []),
+          ...(tipo && (ES_QUIEBRA.has(tipo) || tipo === 'presionAcreedor')
+            ? [...gobierno(), ...banco()]
+            : []),
           ...noticias(),
         ];
       }

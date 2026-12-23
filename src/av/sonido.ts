@@ -86,6 +86,11 @@ export type Efecto =
   | 'alertaImpago'
   | 'alertaEstallido'
   | 'finPartida'
+  | 'prestamoFirmado'
+  | 'bonosALaVenta'
+  | 'presionAcreedor'
+  | 'obraInaugurada'
+  | 'deudaPerdida'
   | 'propuesta'
   | 'desacuerdo'
   | 'nombramiento'
@@ -455,6 +460,43 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
   // La quiebra (tarea f31-t4): el cajón vacío que se cierra y dos monedas que ruedan hasta pararse; en
   // los disturbios, cristales, el murmullo de la calle y una sirena; y el final, cuatro campanadas lentas
   // que bajan.
+  // La deuda (tarea f32-t4). El préstamo: la pluma sobre el papel, dos trazos y el sello.
+  prestamoFirmado: [
+    { forma: 'ruido', inicio: 0, duracion: 0.07, frecuencia: 5200, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.08, duracion: 0.09, frecuencia: 4400, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.19, duracion: 0.05, frecuencia: 320, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.19, duracion: 0.11, frecuencia: 130.8, volumen: 0.13 },
+  ],
+  // Los bonos para la población: monedas que caen en una hucha.
+  bonosALaVenta: [
+    { forma: 'sine', inicio: 0, duracion: 0.06, frecuencia: 2093, volumen: 0.06 },
+    { forma: 'sine', inicio: 0.06, duracion: 0.06, frecuencia: 2637, volumen: 0.05 },
+    { forma: 'sine', inicio: 0.13, duracion: 0.06, frecuencia: 2349.3, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.19, duracion: 0.11, frecuencia: 784, volumen: 0.07 },
+  ],
+  // Un acreedor llama a la puerta: tres golpes graves y una nota que no se resuelve.
+  presionAcreedor: [
+    { forma: 'triangle', inicio: 0, duracion: 0.09, frecuencia: 146.8, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.16, duracion: 0.09, frecuencia: 146.8, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.32, duracion: 0.14, frecuencia: 138.6, volumen: 0.17 },
+    { forma: 'sine', inicio: 0.48, duracion: 0.4, frecuencia: 311.1, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.48, duracion: 0.4, frecuencia: 440, volumen: 0.05 },
+  ],
+  // Una obra que se inaugura: la tijera en la cinta y una fanfarria corta.
+  obraInaugurada: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 6000, volumen: 0.08 },
+    { forma: 'triangle', inicio: 0.12, duracion: 0.1, frecuencia: 523.3, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.23, duracion: 0.1, frecuencia: 659.3, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.34, duracion: 0.34, frecuencia: 784, volumen: 0.11 },
+    { forma: 'sine', inicio: 0.34, duracion: 0.34, frecuencia: 1046.5, volumen: 0.06 },
+  ],
+  // Otro país no paga: tres notas que bajan y un papel que se rompe.
+  deudaPerdida: [
+    { forma: 'triangle', inicio: 0, duracion: 0.13, frecuencia: 440, volumen: 0.11 },
+    { forma: 'triangle', inicio: 0.14, duracion: 0.13, frecuencia: 349.2, volumen: 0.11 },
+    { forma: 'triangle', inicio: 0.28, duracion: 0.3, frecuencia: 261.6, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.32, duracion: 0.2, frecuencia: 2600, volumen: 0.07 },
+  ],
   alertaImpago: [
     { forma: 'ruido', inicio: 0, duracion: 0.09, frecuencia: 260, volumen: 0.18 },
     { forma: 'triangle', inicio: 0, duracion: 0.26, frecuencia: 164.8, volumen: 0.14 },
