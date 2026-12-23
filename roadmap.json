@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.31.1",
-  "actualizado": "2026-12-23T08:39:11Z",
+  "actualizado": "2026-12-23T08:46:12Z",
   "faseActiva": "fase-31",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Plan aprobado con el jugador: cinco fases nuevas (31, deuda con consecuencias; 32, jugar con la deuda; 33, acciones de cada ministerio; 34, reuniones con personajes; 60, servicios secretos). Las demás se renumeran. La v0.31.1 (PR n.º 53) está fusionada.",
-    "siguientePaso": "f31-t1: castigo gradual de la deuda, también con moneda propia.",
+    "siguientePaso": "f31-t2: la quiebra por fases (proveedores, sueldos y pensiones, disturbios y caída del Gobierno), con decisiones en cada una.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1761,13 +1761,13 @@
       "dependeDe": ["fase-30"],
       "hechoCuando": "La deuda alta empeora un país poco a poco, y una quiebra puede acabar con el Gobierno",
       "pruebaJugador": "Subir mucho el gasto con Estados Unidos y ver qué hace la deuda; llevar a España a la quiebra y tratar de salvarla",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f31-t1",
           "titulo": "Castigo gradual: con más deuda, más intereses, menos crecimiento y menos popularidad, también con moneda propia, y siempre a la vista",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {

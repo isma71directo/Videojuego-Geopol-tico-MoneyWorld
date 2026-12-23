@@ -196,3 +196,125 @@
 .deuda-tesoro__relleno {
   transform-origin: left center;
 }
+
+/* Lo que pesa la deuda (tarea f31-t1). */
+.peso-deuda {
+  display: grid;
+  gap: 10px;
+}
+
+.peso-deuda > .panel-pais__apartado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.peso-deuda__apuro {
+  padding: 1px 8px;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  color: var(--hecha);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.peso-deuda__apuro[data-apuro='algo'] {
+  color: var(--texto-suave);
+}
+
+.peso-deuda__apuro[data-apuro='mucho'] {
+  color: var(--en-curso);
+}
+
+.peso-deuda__apuro[data-apuro='demasiado'] {
+  color: var(--peligro);
+}
+
+.peso-deuda__frase {
+  margin: 0;
+  font-size: 14px;
+}
+
+.peso-deuda__medidor {
+  display: grid;
+  gap: 8px;
+}
+
+.peso-deuda__barra {
+  position: relative;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--borde);
+}
+
+.peso-deuda__relleno {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--acento);
+}
+
+.peso-deuda__relleno[data-apuro='demasiado'] {
+  background: var(--peligro);
+}
+
+.peso-deuda__marca {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--texto);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+
+.peso-deuda__marca[data-marca='enUnAnio'] {
+  background: transparent;
+  border-left: 2px dashed var(--texto);
+  box-shadow: none;
+}
+
+.peso-deuda__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+}
+
+.peso-deuda__leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-suave);
+}
+
+.peso-deuda__leyenda strong {
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.peso-deuda__leyenda li::before {
+  width: 2px;
+  height: 12px;
+  background: var(--texto);
+  content: '';
+}
+
+.peso-deuda__leyenda li[data-marca='ahora']::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--acento);
+}
+
+.peso-deuda__leyenda li[data-marca='enUnAnio']::before {
+  width: 0;
+  border-left: 2px dashed var(--texto);
+  background: none;
+}

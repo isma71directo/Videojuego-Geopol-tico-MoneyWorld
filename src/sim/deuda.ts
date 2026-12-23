@@ -27,6 +27,13 @@ import {
   type PresupuestoPais,
 } from './presupuesto';
 import { multiplicarTipos } from './impuestos';
+import {
+  efectoDeLaDeuda,
+  notarLaDeuda,
+  pesoInicial,
+  popularidadDeLaDeuda,
+  type PesoDeuda,
+} from './peso-deuda';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { bancoDelPais, type ConMonedas } from './uniones';
 import { programar } from './sucesos';
@@ -209,6 +216,8 @@ export interface MercadoDeuda {
   crecimiento2010: number;
   /** Deuda del mes pasado (para saber cuánta se ha emitido este). */
   deudaVista: number;
+  /** Lo que pesa su deuda frente a 2010 (tarea f31-t1; sin él, aún no se ha empezado a contar). */
+  peso?: PesoDeuda;
   /** Prima de cada mes desde que empezó (para los gráficos). */
   serie: number[];
 }
@@ -269,6 +278,7 @@ export function mercadoInicial(
     pib2010: economia.pib,
     crecimiento2010: de2010.crecimiento,
     deudaVista: presupuesto.deuda,
+    peso: pesoInicial(presupuesto),
     serie: [],
   };
   const formula = primaDeRiesgo(fundamentosAhora(id, mercado, economia, presupuesto));
@@ -344,7 +354,13 @@ export function avanzarMercado(
 ): void {
   const f = fundamentosAhora(id, mercado, economia, presupuesto);
   mercado.ajuste *= Math.pow(0.5, 1 / m.mesesAjuste);
-  const extra = Math.min(c.maximo, contagio * vulnerabilidad(f));
+  // Lo que pesa la deuda frente a 2010 (tarea f31-t1). Sin moneda propia, la prima ya la castiga.
+  mercado.peso ??= pesoInicial(presupuesto);
+  const peso = efectoDeLaDeuda(mercado.peso, presupuesto, dureza);
+  notarLaDeuda(economia, peso);
+  const extra =
+    Math.min(c.maximo, contagio * vulnerabilidad(f)) +
+    (f.propia || tieneMonedaPropia(id) ? peso.riesgo : 0);
   mercado.recargo *= Math.pow(0.5, 1 / k.mesesRecargo);
   // Mientras llega una ayuda, respalda al país: la prima que se pide baja (tarea f20-t3).
   const ayuda = mercado.ayuda;
@@ -411,6 +427,13 @@ export const sistemaMercado: Sistema = (pasos, partida) => {
     const ratingAntes = mercado.rating;
     const programaAntes = mercado.programa?.tipo;
     avanzarMercado(id, mercado, economia, presupuesto, contagio, dureza);
+    if (mercado.peso) {
+      const cambio = popularidadDeLaDeuda(
+        mercado.peso,
+        efectoDeLaDeuda(mercado.peso, presupuesto, dureza),
+      );
+      estado.popularidad = Math.min(100, Math.max(0, estado.popularidad + cambio));
+    }
     const esJugador = id === partida.jugador.paisId;
     const decision = esJugador ? partida.decisiones?.[CLAVE_CRISIS] : undefined;
     if (decision && partida.decisiones) delete partida.decisiones[CLAVE_CRISIS];

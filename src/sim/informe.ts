@@ -27,8 +27,10 @@ export interface CierreMes {
   gastos: number;
   tesoreria: number;
   deuda: number;
+  /** La popularidad que le ha quitado o dado la deuda hasta entonces (puntos; tarea f31-t1). */
+  porDeuda?: number;
 }
-export type DatoInforme = Exclude<keyof CierreMes, 'mes'> | 'saldo';
+export type DatoInforme = Exclude<keyof CierreMes, 'mes' | 'porDeuda'> | 'saldo';
 
 /** Los datos del informe, en orden. */
 export const DATOS_INFORME = [
@@ -70,6 +72,7 @@ export function cierreDe(estado: EstadoPais, fecha: string): CierreMes | null {
     gastos: totalGastos(presupuesto) / 12,
     tesoreria: estado.tesoreria,
     deuda: presupuesto.deuda,
+    porDeuda: estado.mercado?.peso?.popularidad ?? 0,
   };
 }
 
@@ -105,8 +108,9 @@ export interface Informe {
   titular: Titular;
   /** Lo que ha pasado en el país ese mes: lo que más ha contado, primero. */
   hechos: Acontecimiento[];
-  /** De dónde viene el cambio de popularidad (puntos). «resto»: la economía y los servicios. */
-  popularidad: { sucesos: number; decisiones: number; resto: number } | null;
+  /** De dónde viene el cambio de popularidad (puntos). «resto»: lo de meses anteriores, que se va
+   * olvidando. */
+  popularidad: { sucesos: number; decisiones: number; deuda: number; resto: number } | null;
 }
 
 function situacionDe(
@@ -190,6 +194,7 @@ export function informeDe(partida: Partida, mes: string): Informe | null {
       .filter(({ tipo }) => (claseDe(tipo) === 'decision') === decision)
       .reduce((total, h) => total + h.popularidad, 0);
   const [sucesos, decisiones] = [sumar(false), sumar(true)];
+  const deuda = anterior ? (cierre.porDeuda ?? 0) - (anterior.porDeuda ?? 0) : 0;
   const ultimo = cierres.at(-1) === cierre;
   return {
     cierre,
@@ -206,7 +211,8 @@ export function informeDe(partida: Partida, mes: string): Informe | null {
     popularidad: anterior && {
       sucesos,
       decisiones,
-      resto: cierre.popularidad - anterior.popularidad - sucesos - decisiones,
+      deuda,
+      resto: cierre.popularidad - anterior.popularidad - sucesos - decisiones - deuda,
     },
   };
 }

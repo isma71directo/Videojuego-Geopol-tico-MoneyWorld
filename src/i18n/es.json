@@ -1504,6 +1504,30 @@
       "botonRecomprar": "Recomprar",
       "ordenado": "Aprobado: entra en vigor el próximo mes."
     },
+    "pesoDeuda": {
+      "titulo": "Lo que pesa la deuda",
+      "apuros": {
+        "poco": "Pesa poco",
+        "algo": "Se puede llevar",
+        "mucho": "Pesa mucho",
+        "demasiado": "Ahoga las cuentas"
+      },
+      "frase": "El Estado debe el {n} de lo que ingresa en un año.",
+      "en2010": "En 2010",
+      "ahora": "Ahora",
+      "enUnAnio": "En un año, sin cambios",
+      "intereses": "De los ingresos, a intereses",
+      "interesesValor": "{parte} · {dinero} al año",
+      "prima": "Prima, por deber más",
+      "primaEuro": "Prima (según la deuda)",
+      "puntos": "{n} puntos",
+      "crecimiento": "Crecimiento",
+      "alAnio": "{n} % al año",
+      "popularidad": "Popularidad",
+      "notaMas": "Se debe más que en 2010: hay menos inversión, y se pagan impuestos que no vuelven en servicios. Cuanto más suba, más se notará.",
+      "notaMenos": "Se debe menos que en 2010: queda más dinero para invertir y para los servicios.",
+      "notaIgual": "Se debe como en 2010. Si sube, bajarán el crecimiento y la popularidad; si baja, mejorarán."
+    },
     "acreedores": {
       "propuesta": {
         "plazo": "{n} años más de plazo",
@@ -4898,7 +4922,8 @@
         "total": "Cambio total",
         "sucesos": "Por lo ocurrido",
         "decisiones": "Por las decisiones",
-        "resto": "Por la economía y los servicios"
+        "deuda": "Por el peso de la deuda",
+        "resto": "Por lo de meses anteriores"
       },
       "enElPais": "En el país",
       "nadaEnElPais": "No ha ocurrido nada destacable en el país.",

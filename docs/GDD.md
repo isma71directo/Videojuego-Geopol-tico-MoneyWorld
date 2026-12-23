@@ -523,6 +523,23 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - Iconos nuevos: rating y prima. En la galería, la escala de notas y un distintivo de ejemplo que sube y baja con su sonido.
 
 
+**Decisiones del jugador (23/12/2026, tras probar la v0.31.1: la deuda tiene que tener consecuencias; Fases 31 y 32):**
+- **Una deuda alta es un castigo gradual, sin sustos:** cuanto más se debe, más intereses, menos crecimiento y menos popularidad, poco a poco y siempre a la vista. También con moneda propia.
+- **La quiebra va por fases, y el Gobierno puede caer:** primero no se paga a los proveedores, luego los sueldos y las pensiones, después llegan las huelgas y los disturbios. En cada fase hay decisiones para salvar al país; si no se logra, cae el Gobierno y acaba la partida. Esto último se puede desactivar al crearla.
+- **También se puede ganar con ella (Fase 32):** endeudarse para invertir, elegir a quién se debe, comprar deuda de otros países y vender bonos a la población.
+
+**Lo que pesa la deuda (tarea f31-t1; parámetros en `src/sim/config/deuda.json`, «peso»):**
+- **El problema:** hasta la v0.31.1, Estados Unidos podía gastar un 50 % más durante diez años, pasar su deuda del 96 % al 231 % del PIB y seguir con un rating AA, más producción y la misma popularidad que sin gastar.
+- **La medida son los años de ingresos del Estado que se deben**, y en pantalla el % de lo que ingresa en un año. Cuenta el cambio frente a 2010, porque los datos de entonces ya llevan la deuda de entonces: ese año nadie nota nada. Por debajo de un año de ingresos, la deuda no pesa.
+- **Por cada año de ingresos que se deba de más** (en realista; en normal, tres cuartas partes; en fácil, la mitad):
+  - el crecimiento baja 0,35 puntos cada año, hasta 3;
+  - la popularidad baja 3 puntos, hasta 20. Cada mes se nota un 8 % de lo que falta;
+  - la prima sube alrededor de un 20 % con moneda propia (igual en todas las dificultades). Sin moneda propia, la prima ya castiga la deuda por su cuenta.
+- **Deber menos que en 2010 se gana, a la mitad:** hasta 0,3 puntos de crecimiento al año y 4 de popularidad.
+- **Vale para todos los países**, también para los de la IA, y las previsiones del presupuesto ya lo cuentan.
+- **En pantalla:** en Deuda y Tesoro, «Lo que pesa la deuda»: lo que se debe en 2010, ahora y dentro de un año si no se decide nada; la parte de los ingresos que se va en intereses, y lo que hace a la prima, al crecimiento y a la popularidad. En el informe del mes, «Por el peso de la deuda» es una de las causas del cambio de popularidad.
+- **Comprobado (de 2010 a 2020, en normal):** Estados Unidos con un 50 % más de gasto acaba con una deuda del 264 % del PIB, la mitad de sus ingresos en intereses, un rating BB+ y menos producción que sin gastar más (108 frente a 110). Los primeros años sí se crece más: es la tentación.
+
 **Decisiones del jugador (18/11/2026, tras probar la v0.18.0: presupuesto en dinero y Hacienda jugable):**
 - **El presupuesto se ve en dinero**, no en % del PIB:
   - cada ingreso, como parte de lo recaudado;

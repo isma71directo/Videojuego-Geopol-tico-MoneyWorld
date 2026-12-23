@@ -51,6 +51,7 @@ import {
   sonarAlSoltar,
   type FuenteEditor,
 } from './presupuesto-editable';
+import { pesoDeLaDeuda } from './peso-deuda-vista';
 import { distintivoRating } from './rating';
 import './estilos/presupuesto.css';
 import './estilos/deuda-tesoro.css';
@@ -503,6 +504,7 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
       ),
       cabecera,
       ...(rating ? [rating] : []),
+      ...[pesoDeLaDeuda(actual)].filter((x) => x !== null),
       el('h3', { class: 'panel-pais__apartado' }, t('juego.tesoro.tiposTitulo')),
       tipos,
       estadoMercados,

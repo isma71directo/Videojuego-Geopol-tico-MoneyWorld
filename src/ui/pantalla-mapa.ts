@@ -1408,7 +1408,16 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'deuda',
       () =>
         deudaTesoro({
-          fuente: () => fuentePresupuesto(partida.jugador.paisId),
+          fuente: () => {
+            const fuente = propia();
+            return (
+              fuente && {
+                ...fuente,
+                id: partida.jugador.paisId,
+                dureza: durezaDe(partida.opciones.dificultad),
+              }
+            );
+          },
           ordenar: ordenarCambios,
           // Negociar y pedir ayuda (tarea f20-t3).
           enviarNegociacion: (accion) => motor?.enviar({ tipo: 'negociar', accion }),
