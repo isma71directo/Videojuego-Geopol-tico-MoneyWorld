@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.31.1",
-  "actualizado": "2026-12-23T08:46:12Z",
+  "actualizado": "2026-12-23T08:58:33Z",
   "faseActiva": "fase-31",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Plan aprobado con el jugador: cinco fases nuevas (31, deuda con consecuencias; 32, jugar con la deuda; 33, acciones de cada ministerio; 34, reuniones con personajes; 60, servicios secretos). Las demás se renumeran. La v0.31.1 (PR n.º 53) está fusionada.",
-    "siguientePaso": "f31-t2: la quiebra por fases (proveedores, sueldos y pensiones, disturbios y caída del Gobierno), con decisiones en cada una.",
+    "siguientePaso": "f31-t3: la quiebra en Deuda y Tesoro, el fin de la partida (con su opción al crearla) y los avisos de ministros y asesores.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1768,13 +1768,13 @@
           "titulo": "Castigo gradual: con más deuda, más intereses, menos crecimiento y menos popularidad, también con moneda propia, y siempre a la vista",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/31296e6a4fd308300de9b3a000c1b34c83687276"
         },
         {
           "id": "f31-t2",
           "titulo": "Quiebra por fases: proveedores, sueldos y pensiones, disturbios y caída del Gobierno, con decisiones en cada una",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {

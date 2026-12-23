@@ -18,6 +18,7 @@ import { sistemaEconomia } from './economia';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
+import { sistemaQuiebra } from './quiebra';
 import { sistemaHacienda } from './hacienda';
 import { sistemaEfectos } from './efectos-impuestos';
 import { sistemaServicios } from './servicios';
@@ -41,6 +42,7 @@ const sistemas = [
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,
+  sistemaQuiebra,
   sistemaAcreedores,
   sistemaHacienda,
   sistemaEfectos,

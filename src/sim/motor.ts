@@ -25,7 +25,8 @@ import {
 } from './efectos';
 import { negociar, type AccionNegociacion } from './acreedores';
 import { votarImpuestos, type Camara } from './parlamento';
-import { ayudar, hechoDe, responder, type Respuesta } from './respuestas';
+import { ES_QUIEBRA, ayudar, hechoDe, responder, type Respuesta } from './respuestas';
+import { tomarMedida, type FinDePartida, type MedidaQuiebra } from './quiebra';
 import type { PresupuestoDecidido } from './hacienda';
 import type { CambioPresupuesto } from './presupuesto';
 import { avanzarPartida, type EstadoPais, type Partida } from './partida';
@@ -87,6 +88,8 @@ export type OrdenMotor =
   | { tipo: 'votarImpuestos'; cambios: CambioPresupuesto[] }
   /** Negociar con los acreedores (tarea f20-t3): se responde al momento. */
   | { tipo: 'negociar'; accion: AccionNegociacion }
+  /** Tomar una medida contra la quiebra (tarea f31-t2), al momento. */
+  | { tipo: 'quiebra'; medida: MedidaQuiebra }
   /** Lo que decide sobre su banco central y los tipos de interés (tarea f26-t2). */
   | { tipo: 'bancoCentral'; accion: AccionBanco }
   /** Lo que decide sobre su moneda (tarea f27-t2), al momento. */
@@ -171,8 +174,21 @@ export interface GobiernoMotor {
   tipo: 'gobierno';
   propio: Pick<
     EstadoPais,
-    'tesoreria' | 'popularidad' | 'presupuesto' | 'camara' | 'leyes' | 'gabinete'
+    | 'tesoreria'
+    | 'popularidad'
+    | 'economia'
+    | 'presupuesto'
+    | 'mercado'
+    | 'camara'
+    | 'leyes'
+    | 'gabinete'
   >;
+}
+
+/** La partida ha acabado (tarea f31-t2): el tiempo ya no avanza. */
+export interface FinMotor {
+  tipo: 'fin';
+  fin: FinDePartida;
 }
 
 /** Lo que el motor cuenta a la pantalla. */
@@ -183,7 +199,8 @@ export type MensajeMotor =
   | NoticiasMotor
   | BancoMotor
   | BancaMotor
-  | GobiernoMotor;
+  | GobiernoMotor
+  | FinMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
 export function horasHastaElMesSiguiente(partida: Pick<Partida, 'fecha' | 'hora'>): number {
@@ -298,11 +315,21 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   const gobierno = (): GobiernoMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
     if (!propio?.gabinete) return [];
-    const { tesoreria, popularidad, presupuesto, camara, leyes, gabinete } = propio;
+    const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
+      propio;
     return structuredClone([
       {
         tipo: 'gobierno' as const,
-        propio: { tesoreria, popularidad, presupuesto, camara, leyes, gabinete },
+        propio: {
+          tesoreria,
+          popularidad,
+          economia,
+          presupuesto,
+          mercado,
+          camara,
+          leyes,
+          gabinete,
+        },
       },
     ]);
   };
@@ -409,6 +436,11 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         }
         return [];
       }
+      if (orden.tipo === 'quiebra') {
+        if (!partida || !azar || partida.fin) return [];
+        if (!tomarMedida(partida, partida.jugador.paisId, orden.medida, azar)) return [];
+        return [...gobierno(), ...(orden.medida === 'imprimir' ? banco() : []), ...noticias()];
+      }
       if (orden.tipo === 'bancoCentral') {
         if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
         return [...banco(), ...noticias()];
@@ -445,6 +477,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         return [
           ...(tipo === 'crisisMoneda' ? banco() : []),
           ...(tipo === 'crisisBancaria' || tipo === 'desplomeBolsa' ? banca() : []),
+          // (Una medida contra la quiebra cambia el presupuesto, la deuda y quizá el dinero creado.)
+          ...(tipo && ES_QUIEBRA.has(tipo) ? [...gobierno(), ...banco()] : []),
           ...noticias(),
         ];
       }
@@ -464,7 +498,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       }
       if (orden.tipo === 'velocidad') {
         if (!VELOCIDADES.includes(orden.velocidad)) return [];
-        velocidad = orden.velocidad;
+        // (Una partida acabada ya no avanza.)
+        velocidad = partida?.fin ? 0 : orden.velocidad;
         return estado();
       }
       if (orden.tipo === 'efecto') {
@@ -519,6 +554,17 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           fraccion = 0;
           quedan = 0;
         }
+        if (partida.fin) {
+          // Ha caído el Gobierno: el tiempo se para para siempre (tarea f31-t2).
+          velocidad = 0;
+          fraccion = 0;
+          mensajes.push(
+            { tipo: 'partida', partida: structuredClone(partida), motivo: 'mes' },
+            ...estado(),
+            { tipo: 'fin', fin: { ...partida.fin } },
+          );
+          break;
+        }
         if (tramo === hastaMes) {
           mensajes.push({ tipo: 'partida', partida: structuredClone(partida), motivo: 'mes' });
         }
@@ -539,7 +585,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           mensajes.push(...estado(), { tipo: 'suceso', suceso: suceso!, pausado });
         }
       }
-      if (mensajes.length === 0 || mensajes.at(-1)!.tipo !== 'estado') mensajes.push(...estado());
+      if (!mensajes.some((m) => m.tipo === 'fin') && mensajes.at(-1)?.tipo !== 'estado') {
+        mensajes.push(...estado());
+      }
       return mensajes;
     },
   };

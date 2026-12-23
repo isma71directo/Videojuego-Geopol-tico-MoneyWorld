@@ -540,6 +540,36 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **En pantalla:** en Deuda y Tesoro, «Lo que pesa la deuda»: lo que se debe en 2010, ahora y dentro de un año si no se decide nada; la parte de los ingresos que se va en intereses, y lo que hace a la prima, al crecimiento y a la popularidad. En el informe del mes, «Por el peso de la deuda» es una de las causas del cambio de popularidad.
 - **Comprobado (de 2010 a 2020, en normal):** Estados Unidos con un 50 % más de gasto acaba con una deuda del 264 % del PIB, la mitad de sus ingresos en intereses, un rating BB+ y menos producción que sin gastar más (108 frente a 110). Los primeros años sí se crece más: es la tentación.
 
+**La quiebra por fases (tarea f31-t2; parámetros en `src/sim/config/quiebra.json`):**
+- **Cuándo empieza:** cuando un país ha dejado de pagar su deuda (o tiene los mercados cerrados y aún no ha elegido qué hacer) y no recauda lo que gasta. Con un rescate del FMI no hay quiebra: presta el FMI.
+- **Los atrasos:** lo que falta cada mes se queda sin pagar y se acumula. Se cuentan en meses de gasto del Estado y son parte de la deuda. Con las cuentas cuadradas se van pagando (0,12 meses de gasto cada mes, o el superávit si es más).
+- **Las fases:**
+
+  | Fase | Empieza | Cada mes, mientras no cuadren las cuentas |
+  | --- | --- | --- |
+  | 1. Proveedores sin cobrar | Con el primer mes sin pagar | −0,3 de popularidad, algo menos de producción y de servicios |
+  | 2. Sueldos y pensiones sin pagar | Con 1 mes de gasto sin pagar | −0,8 de popularidad, −0,1 % de producción |
+  | 3. Huelgas y disturbios | Con 2,5 meses | −1,6 de popularidad, −0,25 % de producción |
+  | 4. Caída del Gobierno | Con 6 meses, o tras 15 meses en la fase 3 | Acaba la partida, o llega otro Gobierno |
+
+  Cada fase empieza con su suceso y su golpe (popularidad, confianza y producción), y se puede volver a la anterior si se paga.
+- **Las medidas**, cada una con su precio y con un plazo para repetirla:
+  - recorte de urgencia: un 10 % menos en todos los ministerios;
+  - subida de todos los impuestos por decreto: un 7 %;
+  - vender patrimonio público: hasta el 3 % del PIB, a cambio de peores transportes y energía;
+  - quita a los proveedores: se deja de deber la mitad;
+  - crear dinero, si el banco central es del país y obedece al Gobierno;
+  - rebaja de sueldos públicos y pensiones: un 18 %;
+  - rescate del FMI: termina la quiebra a cambio de tres años de ajuste, y se vuelven a pagar intereses;
+  - pacto nacional (solo en la fase 3): recortes, impuestos y tregua, y suma popularidad. Con poca popularidad, es fácil que se rompa;
+  - desplegar a la policía (solo en la fase 3): cuatro meses de tregua, con riesgo de avivar las protestas.
+- **Antes de elegir** se ve lo que consigue cada medida y cuánto aguantaría el Gobierno con ella, al ritmo actual.
+- **El jugador decide qué recorta.** Hasta la v0.31.1, en un impago el gasto bajaba solo. Ahora eso solo lo hace la IA.
+- **Si cae el Gobierno y la partida sigue** (o es un país de la IA), el nuevo recorta un 12 %, deja de deber la mitad de los atrasos, empieza con una popularidad de al menos 40 y no puede caer en dos años.
+- **Dejar de pagar y pedir el rescate bajan la popularidad** (8 y 4 puntos). Al salir de la quiebra vuelve, en dos años, el 60 % de la que se perdió mes a mes.
+- **El crédito vuelve poco a poco tras un impago:** al principio casi nadie presta (como con una prima de 12 puntos) y al final de los cuatro años, casi como antes (3 puntos). Sustituye a la prima sin límite de la Fase 18, que hacía inútil cualquier medida.
+- **Comprobado:** si no se hace nada, el Gobierno de España cae a los 22 meses, más o menos. Con buenas medidas a tiempo, Italia y Portugal salen en unos tres años; España, con el déficit de 2010, necesita además el rescate. En el mundo (dos partidas de nueve años) hay unos diez impagos, seis o siete llegan a la segunda fase y como mucho cae un Gobierno.
+
 **Decisiones del jugador (18/11/2026, tras probar la v0.18.0: presupuesto en dinero y Hacienda jugable):**
 - **El presupuesto se ve en dinero**, no en % del PIB:
   - cada ingreso, como parte de lo recaudado;

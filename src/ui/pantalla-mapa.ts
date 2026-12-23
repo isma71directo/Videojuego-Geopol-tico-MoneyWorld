@@ -676,6 +676,11 @@ export function abrirPantallaMapa(
         refrescarLateral();
         return;
       }
+      if (mensaje.tipo === 'fin') {
+        // Ha caído el Gobierno (tarea f31-t2).
+        partida.fin = mensaje.fin;
+        return;
+      }
       if (mensaje.tipo === 'noticias') {
         // Lo que acaba de pasar en el mundo (Fase 23), al historial de cada país.
         // (Los que ya estaban traen lo que ha cambiado.)

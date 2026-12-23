@@ -5,6 +5,7 @@
  * estado (sección 8 del GDD) se irá añadiendo en cada fase; se guarda desde la Fase 14, con
  * migraciones (src/sim/guardado.ts) cada vez que cambia el formato.
  */
+import type { FinDePartida } from './quiebra';
 import type { AvisoGuardado } from './avisos';
 import type { CierreMes } from './informe';
 import { ponerBancos, type Bancos } from './banco-central';
@@ -78,6 +79,8 @@ export interface OpcionesPartida {
   dificultad: Dificultad;
   /** Eventos históricos opcionales (GDD, sección 3): activados por defecto. */
   eventosHistoricos: boolean;
+  /** Si la partida acaba cuando la quiebra hace caer al Gobierno; sin decirlo, sí. */
+  finPorQuiebra?: boolean;
   /**
    * Semilla del azar de esta partida: distinta en cada una y sin elegir (ajuste f11-a5, decisión
    * del jugador); se anota solo para poder reproducir un fallo.
@@ -100,7 +103,14 @@ export interface Partida {
   /** Huso horario de la capital del jugador el 1 de enero de 2010 (tarea f11-t2). */
   huso: Huso;
   jugador: { paisId: string; rol: 'gobierno' };
-  opciones: { dificultad: Dificultad; eventosHistoricos: boolean };
+  opciones: {
+    dificultad: Dificultad;
+    eventosHistoricos: boolean;
+    /** Si la quiebra puede acabar con la partida (tarea f31-t2); sin decirlo, sí. */
+    finPorQuiebra?: boolean;
+  };
+  /** Si la partida ha acabado, por qué. */
+  fin?: FinDePartida;
   /** Estado de cada país jugable (por ahora, sus valores iniciales provisionales). */
   paises: Record<string, EstadoPais>;
   /** Los bancos centrales, por país o por unión monetaria (Fase 26); se ponen al empezar o cargar. */
@@ -260,7 +270,11 @@ export function crearPartida(
     hora: HORA_INICIO,
     huso: husoDe(opciones.paisId, husos),
     jugador: { paisId: opciones.paisId, rol: 'gobierno' },
-    opciones: { dificultad: opciones.dificultad, eventosHistoricos: opciones.eventosHistoricos },
+    opciones: {
+      dificultad: opciones.dificultad,
+      eventosHistoricos: opciones.eventosHistoricos,
+      finPorQuiebra: opciones.finPorQuiebra ?? true,
+    },
     efectos: [],
     agenda: [],
     paises: estados,

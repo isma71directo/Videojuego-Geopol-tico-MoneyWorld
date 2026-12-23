@@ -252,6 +252,11 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   crisisBancaria: 'billete',
   crisisMoneda: 'divisas',
   crisisVivienda: 'vivienda',
+  impagoProveedores: 'deuda',
+  impagoSueldos: 'billete',
+  estallidoSocial: 'incendio',
+  caidaGobierno: 'gobierno',
+  medidaQuiebra: 'deuda',
   crisisExportaciones: 'comercio',
   crisisAlimentaria: 'agricultura',
   cierreEmpresas: 'empresas',
@@ -390,6 +395,13 @@ export function lineasDe(hecho: Acontecimiento): string[] {
         ? t(`juego.consejo.resuelto.${hecho.como}`, datosDelGobierno(hecho.pais, hecho.ministros))
         : '',
     }),
+    // (Contra una quiebra, la medida que se ha tomado.)
+    ...(hecho.medida
+      ? [
+          t(`juego.quiebra.medidas.${hecho.medida}.hecho`),
+          ...(hecho.fallida ? [t(`juego.quiebra.medidas.${hecho.medida}.falla`)] : []),
+        ]
+      : []),
     // (Tras un desplome, la medida que se ha tomado.)
     ...(hecho.tipo === 'desplomeBolsa' && hecho.emergencia?.opcion
       ? [t(`juego.respuesta.bolsa.decidido.${hecho.emergencia.opcion}`)]

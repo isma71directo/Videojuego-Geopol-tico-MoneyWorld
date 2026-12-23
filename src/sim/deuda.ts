@@ -34,6 +34,7 @@ import {
   popularidadDeLaDeuda,
   type PesoDeuda,
 } from './peso-deuda';
+import type { Quiebra } from './quiebra';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { bancoDelPais, type ConMonedas } from './uniones';
 import { programar } from './sucesos';
@@ -218,6 +219,8 @@ export interface MercadoDeuda {
   deudaVista: number;
   /** Lo que pesa su deuda frente a 2010 (tarea f31-t1; sin él, aún no se ha empezado a contar). */
   peso?: PesoDeuda;
+  /** Si no tiene con qué pagar ni quien le preste, en qué fase está (src/sim/quiebra.ts). */
+  quiebra?: Quiebra;
   /** Prima de cada mes desde que empezó (para los gráficos). */
   serie: number[];
 }
@@ -246,6 +249,15 @@ export function fundamentosAhora(
     carga: ingresos > 0 ? presupuesto.transversales.intereses / ingresos : 0,
     ...(economia.monetaria?.propia ? { propia: true } : {}),
   };
+}
+
+/**
+ * Lo que cuesta el crédito durante un impago, como si fuera una prima (puntos): al principio, casi
+ * nadie presta; después lo van dando los bancos del país.
+ */
+function creditoEnImpago(quedan: number): number {
+  const { alPrincipio, alFinal } = k.creditoImpago;
+  return alFinal + (alPrincipio - alFinal) * Math.min(1, quedan / k.mesesImpago) ** 3;
 }
 
 /**
@@ -392,8 +404,9 @@ export function avanzarMercado(
   // Cerrados con la prima disparada, durante un impago y mientras dure un rescate.
   mercado.cerrado = mercado.prima > m.umbralCierre || mercado.programa !== null;
   mercado.serie.push(redondearPrima(mercado.prima));
-  // El crédito de la economía se encarece con la prima (según la dificultad); en un impago, mucho.
-  const primaCredito = enImpago ? Math.max(mercado.prima, k.primaImpago) : mercado.prima;
+  // El crédito de la economía se encarece con la prima (según la dificultad); en un impago, mucho,
+  // pero no sin límite: lo dan los bancos del país (el resto del daño lo hace la quiebra).
+  const primaCredito = enImpago ? creditoEnImpago(mercado.programa!.meses) : mercado.prima;
   economia.primaRiesgo =
     economia.primaReferencia + (primaCredito - economia.primaReferencia) * dureza;
 }
@@ -448,6 +461,7 @@ export const sistemaMercado: Sistema = (pasos, partida) => {
     if (programa !== programaAntes && (programa === 'fmi' || programa === 'impago')) {
       anotarDecision(partida, id, programa === 'fmi' ? 'rescate' : 'impago', {
         fecha: partida.fecha,
+        popularidad: -k.popularidad[programa],
       });
     }
     // Al jugador se le pregunta qué hacer (la partida se para), una hora después.
@@ -573,7 +587,7 @@ function recortarGasto(presupuesto: PresupuestoPais, recorte: number, conPension
  * Sube todos los impuestos por igual hasta recaudar `subida` más al año (los de los hogares les
  * quitan consumo, por el presupuesto: Fase 19).
  */
-function subirImpuestos(presupuesto: PresupuestoPais, subida: number): void {
+export function subirImpuestos(presupuesto: PresupuestoPais, subida: number): void {
   const ingresos = totalIngresos(presupuesto);
   if (ingresos <= 0 || subida <= 0) return;
   const factor = 1 + subida / ingresos;
@@ -632,11 +646,13 @@ function crisisDelMes(
   if (programa.tipo === 'fmi') {
     ajustarConFmi(economia, presupuesto, dureza);
   } else {
-    // Sin mercados, solo se puede gastar lo que se recauda: cada mes se recorta «cierreImpago»
+    // Sin mercados, solo se puede gastar lo que se recauda: la IA recorta cada mes «cierreImpago»
     // del déficit que quede, en los ministerios y en las pensiones. (Mientras, lo que falta se
-    // debe a proveedores y funcionarios: cuenta como deuda.)
+    // debe a proveedores y empleados: cuenta como deuda.) El jugador decide qué recorta: si no lo
+    // hace, avanza la quiebra (src/sim/quiebra.ts).
     const deficit = -saldo(presupuesto);
-    if (deficit > 0) recortarGasto(presupuesto, deficit * k.cierreImpago, true);
+    if (deficit > 0 && !opciones.esJugador)
+      recortarGasto(presupuesto, deficit * k.cierreImpago, true);
   }
   programa.meses -= 1;
   if (programa.meses > 0) return false;

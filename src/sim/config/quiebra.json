@@ -1,0 +1,76 @@
+{
+  "$comentario": "La quiebra por fases (tarea f31-t2; decisión del jugador, 23/12/2026). Un país que ha dejado de pagar su deuda, o al que nadie presta, solo puede gastar lo que recauda: lo que falta cada mes se queda sin pagar («atrasos», contados en meses de gasto). «margen»: el déficit que aún se da por cuadrado (parte del gasto). Al llegar los atrasos a «umbrales» se pasa a la fase 2 (sueldos y pensiones) y a la 3 (disturbios); en cada una se está al menos «mesesMinimos». El Gobierno cae al deber «caida» meses de gasto, o tras «aguante» meses en la fase 3 sin cuadrar las cuentas. Con las cuentas cuadradas se paga cada mes «pago» meses de gasto (o el superávit, si es más). Se baja de fase al quedar los atrasos por debajo de «bajar» × su umbral.",
+  "margen": 0.02,
+  "umbrales": [0, 1, 2.5],
+  "mesesMinimos": 2,
+  "caida": 6,
+  "aguante": 15,
+  "pago": 0.12,
+  "bajar": 0.7,
+  "fin": 0.03,
+  "$comentarioDesgaste": "Lo que hace cada mes, por fase, mientras las cuentas no cuadren (por la dureza de la dificultad): puntos de popularidad, productividad (tanto por uno) y puntos de calidad de todos los servicios. Al salir de la quiebra se recupera «recupera» de la popularidad perdida, en «mesesRecuperar».",
+  "desgaste": {
+    "popularidad": [0.3, 0.8, 1.6],
+    "produccion": [0.0004, 0.001, 0.0025],
+    "servicios": [0.3, 0.8, 1.2]
+  },
+  "recupera": 0.6,
+  "mesesRecuperar": 24,
+  "$comentarioMedidas": "Lo que se puede hacer. «gasto»: parte que se recorta de todos los ministerios; «sueldos» y «pensiones»: parte que se deja de pagar; «impuestos»: subida de todos (tanto por uno); «produccion»: lo que cuesta en productividad; «popularidad», en puntos; «paga»: lo que se consigue de una vez (tanto por uno del PIB); «quita»: la parte de los atrasos que se deja de deber; «servicio»: puntos que pierden esos ministerios; «tregua»: meses en los que el Gobierno aguanta; «riesgo»: de que no salga bien («porPopularidad»: lo que baja por cada punto de popularidad), con «fallaPopularidad» y «fallaAguante» (meses que se pierden); «espera»: meses hasta poder repetirla.",
+  "medidas": {
+    "recortes": { "gasto": 0.1, "popularidad": -4, "espera": 6 },
+    "impuestosUrgentes": {
+      "impuestos": 0.07,
+      "produccion": -0.003,
+      "popularidad": -5,
+      "espera": 12
+    },
+    "mediaPaga": { "sueldos": 0.18, "pensiones": 0.18, "popularidad": -9, "espera": 12 },
+    "vender": {
+      "paga": 0.03,
+      "popularidad": -4,
+      "servicio": { "transportes": -5, "energia": -5 },
+      "espera": 60
+    },
+    "quita": { "quita": 0.5, "produccion": -0.006, "popularidad": -2, "espera": 24 },
+    "imprimir": { "popularidad": -1, "espera": 1 },
+    "rescate": { "popularidad": -7, "espera": 0 },
+    "pacto": {
+      "gasto": 0.08,
+      "impuestos": 0.04,
+      "popularidad": 4,
+      "tregua": 6,
+      "riesgo": 0.75,
+      "porPopularidad": 0.01,
+      "fallaPopularidad": -4,
+      "fallaAguante": 0,
+      "espera": 6
+    },
+    "policia": {
+      "popularidad": -7,
+      "tregua": 4,
+      "riesgo": 0.35,
+      "porPopularidad": 0,
+      "fallaPopularidad": -6,
+      "fallaAguante": 2,
+      "espera": 4
+    },
+    "esperar": { "popularidad": 0, "espera": 0 }
+  },
+  "riesgoMinimo": 0.15,
+  "$comentarioCaida": "Al caer el Gobierno, si la partida sigue (o es un país de la IA), el nuevo empieza con «popularidad», paga la parte «quita» de los atrasos de menos, recorta «gasto» y no puede caer en «protegido» meses.",
+  "nuevoGobierno": { "popularidad": 40, "quita": 0.5, "gasto": 0.12, "protegido": 24 },
+  "$comentarioIa": "Lo que elige la IA en cada fase: peso «base» + «porServicio» × su Ministerio de Economía (de 0 a 1).",
+  "ia": {
+    "recortes": [0.5, 1],
+    "impuestosUrgentes": [0.4, 0.4],
+    "mediaPaga": [0.4, 0.5],
+    "vender": [0.4, 0.2],
+    "quita": [0.5, 0.2],
+    "imprimir": [0.6, -0.5],
+    "rescate": [0.1, 0.3],
+    "pacto": [0.2, 1],
+    "policia": [0.7, -0.6],
+    "esperar": [0.7, -0.6]
+  }
+}

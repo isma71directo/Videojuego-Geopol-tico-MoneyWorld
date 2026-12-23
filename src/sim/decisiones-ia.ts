@@ -49,6 +49,7 @@ export const DECISIONES_HACIENDA = {
   electoralista: 'economia',
   rescate: 'economia',
   impago: 'economia',
+  medidaQuiebra: 'economia',
   ayudaExterior: 'exteriores',
   // Los impuestos en el Parlamento (src/sim/parlamento.ts).
   impuestosAprobados: 'economia',

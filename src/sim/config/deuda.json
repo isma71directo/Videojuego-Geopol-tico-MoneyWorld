@@ -94,13 +94,15 @@
     "quita": 0.5,
     "mesesImpago": 48,
     "primaImpago": 12,
+    "creditoImpago": { "alPrincipio": 12, "alFinal": 3 },
     "confianzaImpagoEmpresas": 30,
     "confianzaImpagoConsumidores": 20,
     "recargoImpago": 4,
     "mesesRecargo": 36,
     "cierreImpago": 0.25,
     "recorteMaximo": 0.1,
-    "cierreFmi": 0.04
+    "cierreFmi": 0.04,
+    "popularidad": { "fmi": 4, "impago": 8 }
   },
   "$comentarioCurva": "Tipos de cada plazo (tarea f20-t1): el del mercado (el del bono a 10 años) más «diferencial» puntos según el plazo (a corto plazo se paga menos), nunca por debajo de «minimo» (%). Con un rescate del FMI, todos al «tipoFmi»; en un impago no se pagan intereses. Recomprar deuda cuesta su precio de mercado: 1 + (tipo medio de la deuda − tipo de mercado) × su vida media restante (años), entre «precioMinimo» y «precioMaximo» por dólar.",
   "curva": {

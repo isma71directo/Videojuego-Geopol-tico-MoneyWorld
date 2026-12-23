@@ -18,6 +18,7 @@ import { sistemaMoneda } from '../sim/sistema-moneda';
 import { sistemaEconomia } from '../sim/economia';
 import { sistemaPresupuesto } from '../sim/presupuesto';
 import { sistemaMercado } from '../sim/deuda';
+import { sistemaQuiebra } from '../sim/quiebra';
 import { sistemaDecisiones } from '../sim/decisiones-ia';
 import { sistemaHacienda } from '../sim/hacienda';
 import { sistemaEfectos } from '../sim/efectos-impuestos';
@@ -87,6 +88,7 @@ export function conectarMotor(opciones: OpcionesConexion = {}): ConexionMotor {
         sistemaEconomia,
         sistemaPresupuesto,
         sistemaMercado,
+        sistemaQuiebra,
         sistemaAcreedores,
         sistemaHacienda,
         sistemaEfectos,
