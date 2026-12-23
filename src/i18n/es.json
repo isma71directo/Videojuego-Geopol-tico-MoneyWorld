@@ -4720,6 +4720,79 @@
       },
       "ver": "Ver los datos",
       "verVotacion": "Ver la votación"
+    },
+    "informe": {
+      "boton": "Informe del mes",
+      "botonNuevo": "Informe del mes: hay uno nuevo",
+      "etiqueta": "Informe del mes",
+      "tarjeta": "Informe de {mes}",
+      "ver": "Ver el informe",
+      "vacio": "El primer informe llegará al acabar el mes.",
+      "anterior": "Mes anterior",
+      "siguiente": "Mes siguiente",
+      "cifras": "Cifras del mes",
+      "igual": "Sin cambios",
+      "puntos": "{n} puntos",
+      "popularidad": "Popularidad {n}",
+      "haceUnAno": "Hace un año: {valor}",
+      "linea": "{dato} en el último año",
+      "datos": {
+        "popularidad": "Popularidad",
+        "crecimiento": "Crecimiento",
+        "paro": "Paro",
+        "precios": "Precios",
+        "ingresos": "Ingresos del mes",
+        "gastos": "Gastos del mes",
+        "saldo": "Saldo del mes",
+        "deuda": "Deuda",
+        "tesoreria": "Tesorería"
+      },
+      "titulares": {
+        "popularidadSube": "La popularidad del Gobierno aumenta {n} puntos",
+        "popularidadBaja": "La popularidad del Gobierno disminuye {n} puntos",
+        "paroSube": "El paro aumenta hasta el {n}",
+        "paroBaja": "El paro disminuye hasta el {n}",
+        "recesion": "La economía empieza a caer",
+        "tranquilo": {
+          "buena": "Un mes tranquilo y con buenas perspectivas",
+          "estable": "Un mes sin grandes cambios",
+          "dificil": "Un mes sin sobresaltos, pero con problemas pendientes",
+          "critica": "El país sigue en una situación muy grave"
+        }
+      },
+      "situaciones": {
+        "buena": {
+          "nombre": "Situación buena.",
+          "texto": "La economía y el apoyo al Gobierno van bien."
+        },
+        "estable": {
+          "nombre": "Situación estable.",
+          "texto": "No hay grandes problemas, pero tampoco grandes avances."
+        },
+        "dificil": {
+          "nombre": "Situación difícil.",
+          "texto": "Hay problemas que conviene atender pronto."
+        },
+        "critica": {
+          "nombre": "Situación crítica.",
+          "texto": "Hacen falta decisiones urgentes."
+        }
+      },
+      "porQue": "Por qué ha cambiado la popularidad",
+      "partes": {
+        "total": "Cambio total",
+        "sucesos": "Por lo ocurrido",
+        "decisiones": "Por las decisiones",
+        "resto": "Por la economía y los servicios"
+      },
+      "enElPais": "En el país",
+      "nadaEnElPais": "No ha ocurrido nada destacable en el país.",
+      "yMas": "Y {n} más, en el historial del país.",
+      "enElMundo": "En el mundo",
+      "nadaFuera": "No ha ocurrido nada importante en otros países.",
+      "asesores": "Lo que proponen los asesores",
+      "pendientes": "Pendiente de respuesta",
+      "abrirSolo": "Abrir el informe al empezar cada mes y detener la partida"
     }
   },
   "hojaDeRuta": {

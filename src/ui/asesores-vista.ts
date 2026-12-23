@@ -575,6 +575,30 @@ function puestoElegido(
   );
 }
 
+/** Los avisos, cada uno con sus soluciones: también los enseña el informe del mes. */
+export function avisosDelEquipo(opciones: OpcionesGobierno, repintar: () => void): HTMLElement[] {
+  const estado = propio(opciones.partida);
+  const equipo = estado?.gabinete.asesores;
+  if (!estado || !equipo) return [];
+  // (Lo grave, primero; y si el que estaba abierto ya se ha decidido, se abre el siguiente.)
+  const avisos = [...equipo.avisos].sort(
+    (a, b) => Number(b.grave) - Number(a.grave) || b.fecha.localeCompare(a.fecha),
+  );
+  const suyo = abierto === null ? null : (avisos.find((x) => x.id === abierto) ?? avisos[0])?.id;
+  return avisos.map((aviso) => {
+    const visible = aviso.id === suyo;
+    return tarjetaAviso(opciones, estado, equipo.asesores[aviso.area], aviso, {
+      visible,
+      alternar: () => {
+        abierto = visible ? null : aviso.id;
+        sonar(visible ? 'deseleccionar' : 'seleccionar');
+        repintar();
+      },
+      repintar,
+    });
+  });
+}
+
 /** La pestaña: lo que han visto y quiénes son. */
 export function vistaAsesores(opciones: OpcionesGobierno): VistaRefrescable {
   const { partida } = opciones;
@@ -586,27 +610,10 @@ export function vistaAsesores(opciones: OpcionesGobierno): VistaRefrescable {
       return;
     }
     const repintar = (): void => vista.actualizar();
-    // (Lo grave, primero; y si el que estaba abierto ya se ha decidido, se abre el siguiente.)
-    const avisos = [...equipo.avisos].sort(
-      (a, b) => Number(b.grave) - Number(a.grave) || b.fecha.localeCompare(a.fecha),
-    );
-    const suyo = abierto === null ? null : (avisos.find((x) => x.id === abierto) ?? avisos[0])?.id;
+    const avisos = avisosDelEquipo(opciones, repintar);
     elemento.replaceChildren(
       titulo(t(`${c}.pendientes`), avisos.length),
-      ...(avisos.length > 0
-        ? avisos.map((aviso) => {
-            const visible = aviso.id === suyo;
-            return tarjetaAviso(opciones, estado, equipo.asesores[aviso.area], aviso, {
-              visible,
-              alternar: () => {
-                abierto = visible ? null : aviso.id;
-                sonar(visible ? 'deseleccionar' : 'seleccionar');
-                repintar();
-              },
-              repintar,
-            });
-          })
-        : [nota(t(`${c}.ninguno`)), nota(t(`${c}.ningunoNota`))]),
+      ...(avisos.length > 0 ? avisos : [nota(t(`${c}.ninguno`)), nota(t(`${c}.ningunoNota`))]),
       titulo(t(`${c}.equipo`)),
       nota(t(`${c}.costeEquipo`, { dinero: dolares(costeDelEquipo(equipo, estado)) })),
       ...(equipoCaro(equipo, estado)

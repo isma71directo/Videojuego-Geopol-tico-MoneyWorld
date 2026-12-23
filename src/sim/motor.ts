@@ -11,6 +11,7 @@
  * - Guardar (tarea f14-t2): con la orden «instantanea» manda una copia de la partida, y al empezar
  *   cada mes (el día 1 a las 00:00 en punto) manda otra para el guardado automático.
  */
+import { cerrarMes } from './informe';
 import { MODELO_AVISOS, nivelDe, paraLaPartida, type PreferenciasAvisos } from './avisos';
 import type { Acontecimiento } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
@@ -341,6 +342,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     atender(orden) {
       if (orden.tipo === 'empezar') {
         partida = orden.partida;
+        // (Con qué comparar el primer informe del mes: tarea f30-t3.)
+        if (!partida.paises[partida.jugador.paisId]?.cierres) cerrarMes(partida, partida.fecha);
         azar = crearAzar(orden.partida.semilla);
         velocidad = 0;
         fraccion = 0;

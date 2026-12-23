@@ -541,6 +541,34 @@
   }
 }
 
+/* En las más estrechas, la fecha corta y el menú solo con su icono: así caben los botones. Si aun así no
+   cupiera todo, lo último pasa a una segunda fila que no se ve, en lugar de salirse de la pantalla. */
+@media (max-width: 1400px) {
+  .mapa__barra--partida .mapa__menu > span {
+    display: none;
+  }
+
+  .mapa__barra--partida .partida-barra {
+    flex: 1;
+  }
+
+  .mapa__barra--partida .partida-barra__datos {
+    flex: 1;
+    flex-wrap: wrap;
+    max-height: 44px;
+    overflow: hidden;
+  }
+
+  .mapa__barra--partida .partida-barra__dato--fecha time {
+    font-size: 0;
+  }
+
+  .mapa__barra--partida .partida-barra__dato--fecha time::after {
+    content: attr(data-corta);
+    font-size: 13px;
+  }
+}
+
 /* ── El mapa, a la derecha del carril (y del despacho) ───────────────────────── */
 .mapa .leyenda {
   bottom: calc(var(--franja-alto, 0px) + 10px + env(safe-area-inset-bottom));

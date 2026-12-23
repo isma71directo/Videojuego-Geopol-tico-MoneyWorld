@@ -582,8 +582,8 @@ export function pendientesDelConsejo(partida: Partida): DecisionPendiente[] {
     }));
 }
 
-/** El aviso del lateral: cuántas cosas esperan una respuesta. */
-export function panelDelConsejo(partida: Partida): HTMLElement | null {
+/** Lo que espera una respuesta: cada cosa lleva al orden del día. */
+export function loQueEspera(partida: Partida): HTMLElement[] {
   const mesa = propio(partida)?.gabinete.mesa;
   const esperan = [
     ...(mesa?.propuestas ?? []).map((x) => ({
@@ -599,6 +599,23 @@ export function panelDelConsejo(partida: Partida): HTMLElement | null {
       caduca: x.caduca,
     })),
   ];
+  return esperan.map(({ id, texto, quien, caduca }) => {
+    const b = el(
+      'button',
+      { type: 'button', 'data-ir': 'consejo/orden' },
+      el('strong', {}, texto),
+      el('span', {}, t(`${c}.lateralNota`, { ministerio: quien, fecha: formatearFecha(caduca) })),
+    );
+    b.addEventListener('click', () => {
+      if (id) abierta = id;
+    });
+    return el('li', {}, b);
+  });
+}
+
+/** El aviso del lateral: cuántas cosas esperan una respuesta. */
+export function panelDelConsejo(partida: Partida): HTMLElement | null {
+  const esperan = loQueEspera(partida);
   if (esperan.length === 0) return null;
   return el(
     'section',
@@ -609,25 +626,6 @@ export function panelDelConsejo(partida: Partida): HTMLElement | null {
       t(`${c}.lateral`),
       el('span', { class: 'mando__cuenta' }, String(esperan.length)),
     ),
-    el(
-      'ul',
-      { class: 'mando__consejo' },
-      ...esperan.map(({ id, texto, quien, caduca }) => {
-        const b = el(
-          'button',
-          { type: 'button', 'data-ir': 'consejo/orden' },
-          el('strong', {}, texto),
-          el(
-            'span',
-            {},
-            t(`${c}.lateralNota`, { ministerio: quien, fecha: formatearFecha(caduca) }),
-          ),
-        );
-        b.addEventListener('click', () => {
-          if (id) abierta = id;
-        });
-        return el('li', {}, b);
-      }),
-    ),
+    el('ul', { class: 'mando__consejo' }, ...esperan),
   );
 }

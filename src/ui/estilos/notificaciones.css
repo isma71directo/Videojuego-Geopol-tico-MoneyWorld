@@ -238,7 +238,32 @@ button.notificacion:hover {
   display: none;
 }
 
+.partida-barra__informe[data-nuevo='true'] {
+  border-color: var(--mando);
+  color: var(--mando);
+}
+
+.partida-barra__punto {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  display: none;
+  inline-size: 11px;
+  block-size: 11px;
+  border: 2px solid var(--superficie-2);
+  border-radius: 50%;
+  background: var(--mando);
+}
+
+[data-nuevo='true'] > .partida-barra__punto {
+  display: block;
+}
+
 @media (max-width: 1740px) {
+  .partida-barra__botones {
+    gap: 5px;
+  }
+
   .partida-barra__boton {
     inline-size: 32px;
     block-size: 32px;

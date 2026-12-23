@@ -120,6 +120,14 @@ import {
   vistaAsesores,
 } from './asesores-vista';
 import { cambioDe } from '../sim/asesores';
+import {
+  informeSinVer,
+  mirarUltimoInforme,
+  nombreDelMes,
+  titularDelInforme,
+  vistaInforme,
+} from './informe-vista';
+import { informeDe, mesesConInforme } from '../sim/informe';
 import { configuracionAvisos, preferenciasAvisos, vistaNotificaciones } from './notificaciones';
 import {
   clasificar,
@@ -272,7 +280,7 @@ export function abrirPantallaMapa(
           title: t('juego.partida.menuAyuda'),
         },
         icono('salir'),
-        t('juego.partida.menu'),
+        el('span', {}, t('juego.partida.menu')),
       )
     : el(
         'button',
@@ -558,6 +566,7 @@ export function abrirPantallaMapa(
   olvidarNombramientos();
   olvidarPresidencia();
   olvidarAsesores();
+  mirarUltimoInforme();
   if (motor && partida) {
     prepararRespuestas({
       partida,
@@ -596,6 +605,7 @@ export function abrirPantallaMapa(
       if (mensaje.tipo === 'partida') {
         // (Los avisos los lleva la pantalla: se guardan con la copia del motor. Tarea f30-t2.)
         mensaje.partida.avisos = partida.avisos;
+        mensaje.partida.informeVisto = partida.informeVisto;
         // Al empezar cada mes, el guardado automático y la economía nueva de cada país (tarea
         // f15-t3); o la partida pedida para guardarla.
         if (mensaje.motivo === 'mes') {
@@ -622,6 +632,7 @@ export function abrirPantallaMapa(
           if (capa && esCampoVivo(capa.campo)) pintarCapa();
           refrescarResumenes();
           refrescarLateral();
+          contarInforme();
           void guardarAutomatico(mensaje.partida);
         } else if (mensaje.peticion !== undefined) {
           esperando.get(mensaje.peticion)?.(mensaje.partida);
@@ -899,6 +910,42 @@ export function abrirPantallaMapa(
       alCerrar: () => reproducir('cerrar'),
     });
   }
+  /** Abre el informe del último mes (tarea f30-t3). */
+  function abrirInforme(): void {
+    mirarUltimoInforme();
+    void abrirElemento('informe', 'mensual');
+    refrescarResumenes();
+  }
+  /** Hay un informe nuevo: un punto en su botón y, si se ha pedido, una tarjeta o se abre solo. */
+  function contarInforme(): void {
+    if (!partida || !informeSinVer(partida)) return;
+    const { leves } = preferenciasAvisos().informe;
+    if (leves === 'nada') return;
+    barraPartida?.ponerInforme(true);
+    const mes = mesesConInforme(partida)[0]!;
+    if (leves === 'para' && leerAjuste('pausaSucesos') && !avisoAbierto()) {
+      motor?.enviar({ tipo: 'velocidad', velocidad: 0 });
+      alPararse();
+      abrirInforme();
+    } else if (leves !== 'guarda') {
+      mostrarAlertaEconomica(
+        {
+          id: `informe-${mes}`,
+          titulo: t('juego.informe.tarjeta', { mes: nombreDelMes(mes) }),
+          texto: titularDelInforme(informeDe(partida, mes)!),
+          fecha: partida.fecha,
+          hora: partida.hora,
+          importante: false,
+          origen: 'economia',
+        },
+        {
+          etiqueta: t('juego.informe.etiqueta'),
+          texto: t('juego.informe.ver'),
+          alPulsar: abrirInforme,
+        },
+      );
+    }
+  }
   /** La partida se ha parado sola: se refleja en los controles. */
   function alPararse(): void {
     velocidadMotor = 0;
@@ -1080,6 +1127,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           lienzo.focus({ preventScroll: true });
         },
         ...(tiempo ? { controles: tiempo.elemento } : {}),
+        alAbrirInforme: () => {
+          reproducir('boton');
+          abrirInforme();
+        },
         alAbrirAvisos: () => {
           reproducir('boton');
           void abrirElemento('noticias', 'notificaciones');
@@ -1233,6 +1284,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     ponerContenidoPestana('noticias', 'avisos', configuracionAvisos);
+    // Informes › Informe del mes (tarea f30-t3).
+    ponerContenidoPestana(
+      'informe',
+      'mensual',
+      () =>
+        vistaInforme({
+          ...gobierno,
+          abrir: abrirNoticia,
+          alVer: () => barraPartida?.ponerInforme(false),
+        }).elemento,
+    );
+    barraPartida?.ponerInforme(informeSinVer(partida));
     const propia = () => fuentePresupuesto(partida.jugador.paisId);
     // El Consejo de Ministros (Fase 29): el orden del día, los ministros y los ministerios.
     const gobierno = {
@@ -1887,6 +1950,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('noticias', 'noticias', null);
     ponerContenidoPestana('noticias', 'notificaciones', null);
     ponerContenidoPestana('noticias', 'avisos', null);
+    ponerContenidoPestana('informe', 'mensual', null);
     document.body.classList.remove('con-franja');
     ponerContenidoPestana('economia', 'indicadores', null);
     ponerContenidoPestana('economia', 'banco', null);

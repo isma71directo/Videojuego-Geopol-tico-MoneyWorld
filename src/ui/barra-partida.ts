@@ -62,6 +62,8 @@ export interface OpcionesBarraPartida {
   controles?: HTMLElement;
   /** Abre el centro de notificaciones (tarea f30-t2). */
   alAbrirAvisos?: () => void;
+  /** Abre el informe del mes (tarea f30-t3). */
+  alAbrirInforme?: () => void;
 }
 
 export interface BarraPartida {
@@ -82,8 +84,17 @@ export interface BarraPartida {
   marcarPausa(enPausa: boolean): void;
   /** Cuántos avisos quedan sin leer (tarea f30-t2). */
   ponerAvisos(sinLeer: number): void;
+  /** ¿Hay un informe del mes sin abrir? (Tarea f30-t3.) */
+  ponerInforme(nuevo: boolean): void;
   destruir(): void;
 }
+
+const FECHA_CORTA = new Intl.DateTimeFormat('es', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
 export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida {
   const { partida } = opciones;
@@ -234,12 +245,30 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
     cuenta.hidden = n === 0;
   };
   ponerAvisos(sinLeer(partida.avisos));
+  // El informe del mes: un punto dice que hay uno nuevo.
+  const informe = opciones.alAbrirInforme
+    ? el(
+        'button',
+        { class: 'partida-barra__boton partida-barra__informe', type: 'button' },
+        icono('informe'),
+        el('span', { class: 'partida-barra__punto', 'aria-hidden': 'true' }),
+      )
+    : null;
+  if (informe) informe.addEventListener('click', opciones.alAbrirInforme!);
+  const ponerInforme = (nuevo: boolean): void => {
+    if (!informe) return;
+    const texto = t(`juego.informe.${nuevo ? 'botonNuevo' : 'boton'}`);
+    informe.setAttribute('aria-label', texto);
+    informe.title = texto;
+    informe.dataset.nuevo = String(nuevo);
+  };
+  ponerInforme(false);
   const elemento = el(
     'div',
     { class: 'partida-barra', role: 'group', 'aria-label': t('juego.partida.barra') },
     pais,
     datos,
-    campana ? el('div', { class: 'partida-barra__botones' }, campana) : null,
+    campana || informe ? el('div', { class: 'partida-barra__botones' }, informe, campana) : null,
   );
 
   /** La economía con la que se pintaron las cifras (cambia una vez al mes). */
@@ -259,6 +288,8 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
     pintarCifras(estado);
     fecha.setAttribute('datetime', `${estado.fecha}T${textoHora(estado.hora)}`);
     fecha.textContent = formatearFechaLarga(estado.fecha);
+    // (En las pantallas estrechas se ve la corta: src/ui/estilos/despacho.css.)
+    fecha.dataset.corta = FECHA_CORTA.format(new Date(`${estado.fecha}T00:00Z`));
     textoDeHora.textContent = textoHora(estado.hora);
     if (estado.hora !== horaActual) {
       horaActual = estado.hora;
@@ -298,6 +329,7 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
       elemento.classList.toggle('partida-barra--pausa', enPausa);
     },
     ponerAvisos,
+    ponerInforme,
     destruir() {
       for (const quitar of desconectar) quitar();
     },

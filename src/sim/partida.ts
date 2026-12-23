@@ -6,6 +6,7 @@
  * migraciones (src/sim/guardado.ts) cada vez que cambia el formato.
  */
 import type { AvisoGuardado } from './avisos';
+import type { CierreMes } from './informe';
 import { ponerBancos, type Bancos } from './banco-central';
 import type { PrestamoAPais } from './politica-bancaria';
 import { ponerBanca, type Banca } from './banca';
@@ -121,6 +122,8 @@ export interface Partida {
   noticias?: Acontecimiento[];
   /** Los avisos que se han contado, para leerlos después (tarea f30-t2); los guarda la pantalla. */
   avisos?: AvisoGuardado[];
+  /** El último informe del mes que se ha abierto («2010-03»); también lo lleva la pantalla. */
+  informeVisto?: string;
   /** Lo que aún se puede atender, con su plazo. */
   emergencias?: { pais: string; hecho: string; limite: string }[];
   /** Para dar a cada acontecimiento su identificador. */
@@ -158,6 +161,8 @@ export interface EstadoPais extends ValoresIniciales {
   camara?: Camara;
   /** Sus ministros (Fase 29); las partidas anteriores a la v0.30 lo reciben al cargar. */
   gabinete?: Gabinete;
+  /** Cómo ha cerrado cada mes el país del jugador, para el informe (tarea f30-t3). */
+  cierres?: CierreMes[];
   /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
   historial?: Acontecimiento[];
   enCurso?: EnCurso[];

@@ -1211,7 +1211,9 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
   - **Tipos:** catástrofes y accidentes, protestas, economía y deuda, bancos, moneda, Parlamento y leyes, ministros, asesores, buenas noticias, otros países e informe del mes. En casi todos se distingue entre los graves y los demás.
   - **Dónde se leen:** una campana en la barra dice cuántos quedan sin leer y abre Informes › Noticias › Notificaciones, con los últimos 150; cada uno lleva a su pantalla. Se guardan con la partida.
   - **Las decisiones paran siempre:** una crisis de deuda o de divisas no se puede dejar para luego.
-- **Informe del mes (decisión del jugador, 23/12/2026):** un botón de la barra dice cuándo hay uno nuevo, sin parar el tiempo. Se puede pedir que se abra solo y pare la partida.
+- **Informe del mes (decisión del jugador, 23/12/2026; `src/sim/informe.ts`):** un botón de la barra dice cuándo hay uno nuevo, sin parar el tiempo. Se puede pedir que se abra solo y pare la partida.
+  - **Qué trae:** el titular del mes, cómo está el país (buena, estable, difícil o crítica), nueve cifras con su cambio en el mes y hace un año, por qué ha cambiado la popularidad (lo ocurrido, las decisiones, y la economía y los servicios), lo que ha pasado en el país y en el mundo, lo que proponen los asesores (se aplica sin salir del informe) y lo que espera una respuesta.
+  - **Meses anteriores:** se pueden volver a leer los de los dos últimos años.
 - Tooltips que explican cada indicador y qué lo afecta.
 - Tema oscuro por defecto, con colores accesibles.
 

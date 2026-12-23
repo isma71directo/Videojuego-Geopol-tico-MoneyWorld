@@ -1,0 +1,17 @@
+{
+  "$comentario": "Informe del mes (Fase 30). «meses»: cuántos cierres de mes se guardan (más de un año, para comparar con el mismo mes del año anterior). «titular»: desde qué cambio da el titular cada dato (popularidad, en puntos; paro, tanto por uno) y desde qué intensidad lo da un suceso. «situacion»: lo que suma o resta puntos para saber cómo está el país; «limites», desde cuántos puntos es buena, estable o difícil (por debajo, crítica).",
+  "meses": 25,
+  "titular": { "suceso": 3, "popularidad": 2, "paro": 0.003, "oportunidad": 2 },
+  "situacion": {
+    "crece": 0.015,
+    "cae": 0,
+    "caeMucho": -0.025,
+    "popular": 55,
+    "impopular": 35,
+    "muyImpopular": 22,
+    "paroMejora": -0.005,
+    "paroEmpeora": 0.01,
+    "sucesoGrave": 4,
+    "limites": { "buena": 2, "estable": 0, "dificil": -3 }
+  }
+}

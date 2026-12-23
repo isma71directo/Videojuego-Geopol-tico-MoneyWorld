@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.30.1",
-  "actualizado": "2026-12-23T07:40:21Z",
+  "actualizado": "2026-12-23T07:50:00Z",
   "faseActiva": "fase-30",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Ajuste f29-a1 (v0.30.1): menos propuestas de los ministros, salvo en fácil o si el país va muy mal.",
-    "siguientePaso": "Seguir con la f30-t3: el informe del mes.",
+    "siguientePaso": "Seguir con la f30-t4: sonidos e ilustración del informe.",
     "pendienteDelJugador": [
       "Fusionar el PR de la v0.30.1",
       "Responder a las preguntas del plan de la Fase 30"
@@ -1731,8 +1731,8 @@
         {
           "id": "f30-t3",
           "titulo": "Panel «Informe del mes»",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {
