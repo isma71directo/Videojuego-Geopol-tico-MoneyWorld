@@ -5,6 +5,7 @@ import { VERSION, etiquetaVersion } from '../compartido/version';
 import { t } from '../i18n';
 import { guardarAjuste, leerAjuste } from './ajustes';
 import { el } from './dom';
+import { configuracionAvisos } from './notificaciones';
 import { abrirHoja, type Hoja } from './hoja';
 import { masReciente } from '../sim/guardado';
 import type { Partida } from '../sim/partida';
@@ -221,6 +222,12 @@ export function abrirAjustes(): Hoja {
     t('juego.ajustes.titulo'),
     casillaMedidorFps(),
     casillaPausaSucesos(),
+    el(
+      'details',
+      { class: 'ajuste-avisos' },
+      el('summary', {}, t('juego.avisos.enAjustes')),
+      configuracionAvisos(),
+    ),
     ...ajustesSonido(),
     deslizadorTerreno(),
     casillaBrilloAgua(),

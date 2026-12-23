@@ -58,6 +58,16 @@ const EN_DINERO: ReadonlySet<TipoAlerta> = new Set([
   'ayudaRetirada',
 ]);
 
+/** Las que se miran en Deuda y Tesoro; las demás, en los indicadores de la economía. */
+export const DE_LA_DEUDA: ReadonlySet<TipoAlerta> = new Set([...EN_PUNTOS, ...EN_DINERO]);
+
+/** El icono con el que se cuenta un suceso. */
+export function iconoDelSuceso({ alerta, hecho, asesor }: Suceso): NombreIcono {
+  if (alerta) return ICONO_ALERTA[alerta.tipo];
+  if (hecho) return iconoDe(hecho.tipo);
+  return asesor ? 'ministros' : 'informe';
+}
+
 /** El dato de una alerta, con su formato. */
 function datoDe(tipo: TipoAlerta, valor: number): string {
   if (EN_PUNTOS.has(tipo)) return puntos(valor);
@@ -106,16 +116,18 @@ export function cerrarAlertasEconomicas(): void {
   pila = null;
 }
 
-/** Lo que se puede hacer desde una tarjeta (tarea f23-t3): responder, mandar ayuda… */
-export interface AccionAlerta {
+/** Lo que se puede hacer desde un aviso (tarea f23-t3): responder, mandar ayuda… */
+export interface AccionAviso {
   texto: string;
   alPulsar: () => void;
   /** En lugar de la clase de lo que ha pasado («Un país pide ayuda»). */
   etiqueta?: string;
+  /** La pestaña a la que lleva, si es una («consejo/asesores»): para el centro de notificaciones. */
+  ir?: string;
 }
 
 /** Enseña una alerta en una tarjeta discreta que se va sola (o con su botón). */
-export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAlerta): HTMLElement {
+export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAviso): HTMLElement {
   const traducido = traducirSuceso(suceso);
   const tipo = suceso.alerta?.tipo;
   if (!pila?.isConnected) {
@@ -145,15 +157,7 @@ export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAlerta): H
     el(
       'span',
       { class: 'alerta-economica__icono', 'aria-hidden': 'true' },
-      icono(
-        tipo
-          ? ICONO_ALERTA[tipo]
-          : suceso.hecho
-            ? iconoDe(suceso.hecho.tipo)
-            : suceso.asesor
-              ? 'ministros'
-              : 'informe',
-      ),
+      icono(iconoDelSuceso(suceso)),
     ),
     el(
       'div',

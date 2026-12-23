@@ -5,6 +5,7 @@
  * estado (sección 8 del GDD) se irá añadiendo en cada fase; se guarda desde la Fase 14, con
  * migraciones (src/sim/guardado.ts) cada vez que cambia el formato.
  */
+import type { AvisoGuardado } from './avisos';
 import { ponerBancos, type Bancos } from './banco-central';
 import type { PrestamoAPais } from './politica-bancaria';
 import { ponerBanca, type Banca } from './banca';
@@ -118,6 +119,8 @@ export interface Partida {
   previstos?: Previsto[];
   /** Lo que acaba de pasar y aún no se ha contado a la pantalla. */
   noticias?: Acontecimiento[];
+  /** Los avisos que se han contado, para leerlos después (tarea f30-t2); los guarda la pantalla. */
+  avisos?: AvisoGuardado[];
   /** Lo que aún se puede atender, con su plazo. */
   emergencias?: { pais: string; hecho: string; limite: string }[];
   /** Para dar a cada acontecimiento su identificador. */

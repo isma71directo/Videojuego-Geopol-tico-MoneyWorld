@@ -1,0 +1,45 @@
+{
+  "$comentario": "Centro de notificaciones (Fase 30). De cada tipo de aviso, qué se hace con los graves y con los leves: «para» (para la partida y lo cuenta en el centro), «tarjeta» (una tarjeta que se va sola), «guarda» (solo en el centro de notificaciones) o «nada». «maximo»: cuántos se guardan. Los que solo tienen «leves» no distinguen.",
+  "maximo": 150,
+  "modelos": {
+    "todo": {
+      "catastrofes": { "graves": "para", "leves": "tarjeta" },
+      "protestas": { "graves": "para", "leves": "tarjeta" },
+      "economia": { "graves": "para", "leves": "tarjeta" },
+      "bancos": { "graves": "para", "leves": "tarjeta" },
+      "moneda": { "graves": "para", "leves": "tarjeta" },
+      "parlamento": { "graves": "para", "leves": "tarjeta" },
+      "ministros": { "graves": "para", "leves": "tarjeta" },
+      "asesores": { "graves": "para", "leves": "tarjeta" },
+      "oportunidades": { "leves": "tarjeta" },
+      "paises": { "leves": "tarjeta" },
+      "informe": { "leves": "para" }
+    },
+    "importante": {
+      "catastrofes": { "graves": "para", "leves": "tarjeta" },
+      "protestas": { "graves": "para", "leves": "tarjeta" },
+      "economia": { "graves": "para", "leves": "tarjeta" },
+      "bancos": { "graves": "para", "leves": "tarjeta" },
+      "moneda": { "graves": "para", "leves": "tarjeta" },
+      "parlamento": { "graves": "para", "leves": "tarjeta" },
+      "ministros": { "graves": "para", "leves": "tarjeta" },
+      "asesores": { "graves": "tarjeta", "leves": "guarda" },
+      "oportunidades": { "leves": "tarjeta" },
+      "paises": { "leves": "tarjeta" },
+      "informe": { "leves": "guarda" }
+    },
+    "minimo": {
+      "catastrofes": { "graves": "para", "leves": "guarda" },
+      "protestas": { "graves": "tarjeta", "leves": "guarda" },
+      "economia": { "graves": "para", "leves": "guarda" },
+      "bancos": { "graves": "tarjeta", "leves": "guarda" },
+      "moneda": { "graves": "tarjeta", "leves": "guarda" },
+      "parlamento": { "graves": "tarjeta", "leves": "guarda" },
+      "ministros": { "graves": "tarjeta", "leves": "guarda" },
+      "asesores": { "graves": "guarda", "leves": "guarda" },
+      "oportunidades": { "leves": "guarda" },
+      "paises": { "leves": "guarda" },
+      "informe": { "leves": "guarda" }
+    }
+  }
+}

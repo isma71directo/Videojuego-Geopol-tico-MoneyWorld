@@ -10,6 +10,7 @@ import { dolares, enteros } from '../compartido/formato';
 import { flecha, indicadoresDe, type IdIndicador } from './cuadro-mando';
 import { t } from '../i18n';
 import { datoEfectivo, type CampoEstado } from '../sim/efectos';
+import { sinLeer } from '../sim/avisos';
 import type { Partida } from '../sim/partida';
 import { etiquetaHuso, textoHora } from '../sim/reloj';
 import { pedirConfirmacion } from './componentes/confirmacion';
@@ -59,6 +60,8 @@ export interface OpcionesBarraPartida {
   alIrAlPais: () => void;
   /** Controles del tiempo (tarea f11-t3): van justo después de la fecha y la hora. */
   controles?: HTMLElement;
+  /** Abre el centro de notificaciones (tarea f30-t2). */
+  alAbrirAvisos?: () => void;
 }
 
 export interface BarraPartida {
@@ -77,6 +80,8 @@ export interface BarraPartida {
   ponerFraccion(fraccion: number, conMinutero: boolean): void;
   /** El reloj en pausa parpadea despacio (tarea f11-t4). */
   marcarPausa(enPausa: boolean): void;
+  /** Cuántos avisos quedan sin leer (tarea f30-t2). */
+  ponerAvisos(sinLeer: number): void;
   destruir(): void;
 }
 
@@ -206,11 +211,35 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
       medidor,
     ),
   );
+  // La campana: lleva al centro de notificaciones y dice cuántos avisos quedan sin leer.
+  const cuenta = el('span', { class: 'partida-barra__cuenta', hidden: true });
+  const campana = opciones.alAbrirAvisos
+    ? el(
+        'button',
+        { class: 'partida-barra__boton partida-barra__campana', type: 'button' },
+        icono('campana'),
+        cuenta,
+      )
+    : null;
+  if (campana) campana.addEventListener('click', opciones.alAbrirAvisos!);
+  const ponerAvisos = (n: number): void => {
+    if (!campana) return;
+    const texto =
+      n === 0
+        ? t('juego.avisos.campana')
+        : t(`juego.avisos.campana${n === 1 ? 'Uno' : 'Varios'}`, { n });
+    campana.setAttribute('aria-label', texto);
+    campana.title = texto;
+    cuenta.textContent = n > 99 ? '99+' : String(n);
+    cuenta.hidden = n === 0;
+  };
+  ponerAvisos(sinLeer(partida.avisos));
   const elemento = el(
     'div',
     { class: 'partida-barra', role: 'group', 'aria-label': t('juego.partida.barra') },
     pais,
     datos,
+    campana ? el('div', { class: 'partida-barra__botones' }, campana) : null,
   );
 
   /** La economía con la que se pintaron las cifras (cambia una vez al mes). */
@@ -268,6 +297,7 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
     marcarPausa(enPausa) {
       elemento.classList.toggle('partida-barra--pausa', enPausa);
     },
+    ponerAvisos,
     destruir() {
       for (const quitar of desconectar) quitar();
     },

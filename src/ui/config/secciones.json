@@ -222,7 +222,9 @@
     "noticias": {
       "icono": "noticias",
       "pestanas": {
-        "noticias": 23
+        "noticias": 23,
+        "notificaciones": 30,
+        "avisos": 30
       }
     },
     "informe": {

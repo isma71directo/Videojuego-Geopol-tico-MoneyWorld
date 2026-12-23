@@ -36,7 +36,7 @@
       "medidorFps": "Mostrar el medidor de rendimiento",
       "medidorFpsAyuda": "Fotogramas por segundo, en la parte superior derecha del mapa. También se activa con la tecla F en el mapa.",
       "pausaSucesos": "Pausar ante sucesos importantes",
-      "pausaSucesosAyuda": "La partida se detiene ante cualquier suceso importante (elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…) y se muestra un aviso con lo ocurrido.",
+      "pausaSucesosAyuda": "La partida se detiene ante cualquier suceso importante (elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…) y se muestra un aviso con lo ocurrido. Debajo se puede configurar cada tipo de aviso.",
       "silenciar": "Silenciar el sonido",
       "silenciarAyuda": "También con el botón del altavoz o la tecla M en el mapa. El sonido se activa con la primera pulsación del ratón o del teclado.",
       "volumenEfectos": "Volumen de los efectos",
@@ -752,6 +752,14 @@
           "noticias": {
             "titulo": "Noticias",
             "texto": "Noticias del mundo y centro de notificaciones."
+          },
+          "notificaciones": {
+            "titulo": "Notificaciones",
+            "texto": "Todos los avisos de la partida, para leerlos en cualquier momento."
+          },
+          "avisos": {
+            "titulo": "Configurar avisos",
+            "texto": "Qué avisos detienen la partida, cuáles se muestran y cuáles solo se guardan."
           }
         }
       },
@@ -4624,6 +4632,94 @@
         "bien": "{n} de que salga bien"
       },
       "etiqueta": "Asesoría de {area}"
+    },
+    "avisos": {
+      "campana": "Notificaciones",
+      "campanaUno": "Notificaciones: 1 sin leer",
+      "campanaVarios": "Notificaciones: {n} sin leer",
+      "nueva": "Nueva",
+      "filtro": "Tipo de aviso",
+      "todos": "Todas",
+      "vacia": "Todavía no hay notificaciones.",
+      "configurar": "Configurar avisos",
+      "enAjustes": "Elegir qué avisos se muestran",
+      "nota": "Cada tipo de aviso puede detener la partida, mostrarse en una tarjeta, guardarse solo en las notificaciones o no contarse.",
+      "modelo": "Modelos preparados",
+      "personalizado": "Configuración personalizada.",
+      "modelos": {
+        "todo": {
+          "nombre": "Todo",
+          "texto": "Se muestran todos los avisos y los graves detienen la partida."
+        },
+        "importante": {
+          "nombre": "Lo importante",
+          "texto": "Lo grave detiene la partida y lo demás se muestra sin interrumpir."
+        },
+        "minimo": {
+          "nombre": "Lo mínimo",
+          "texto": "Solo se muestra lo grave; lo demás se guarda para leerlo después."
+        }
+      },
+      "tipo": "Tipo de aviso",
+      "graves": "Graves",
+      "leves": "Los demás",
+      "etiqueta": "{tipo} ({cuales})",
+      "niveles": {
+        "para": "Detener",
+        "tarjeta": "Tarjeta",
+        "guarda": "Solo guardar",
+        "nada": "No avisar"
+      },
+      "siempre": "Cuando hay que tomar una decisión, la partida se detiene siempre.",
+      "sinPausa": "La pausa ante sucesos importantes está desactivada en Ajustes: lo que debería detener la partida se muestra en una tarjeta.",
+      "tipos": {
+        "catastrofes": {
+          "nombre": "Catástrofes y accidentes",
+          "texto": "Terremotos, incendios, epidemias, apagones…"
+        },
+        "protestas": {
+          "nombre": "Protestas",
+          "texto": "Manifestaciones, huelgas, disturbios y corrupción."
+        },
+        "economia": {
+          "nombre": "Economía y deuda",
+          "texto": "Recesión, paro, precios, deuda y tesorería."
+        },
+        "bancos": {
+          "nombre": "Bancos, bolsa y vivienda",
+          "texto": "Crisis bancarias y contagio desde otros países."
+        },
+        "moneda": {
+          "nombre": "Moneda y banco central",
+          "texto": "Tipos de interés, cambio de la moneda y reservas."
+        },
+        "parlamento": {
+          "nombre": "Parlamento y leyes",
+          "texto": "Votaciones y resultado de las leyes aprobadas."
+        },
+        "ministros": {
+          "nombre": "Ministros",
+          "texto": "Dimisiones, propuestas y desacuerdos en el Gobierno."
+        },
+        "asesores": {
+          "nombre": "Asesores",
+          "texto": "Problemas que detecta el equipo de asesores."
+        },
+        "oportunidades": {
+          "nombre": "Buenas noticias",
+          "texto": "Inversiones, yacimientos, buenas cosechas…"
+        },
+        "paises": {
+          "nombre": "Otros países",
+          "texto": "Peticiones de ayuda tras una catástrofe."
+        },
+        "informe": {
+          "nombre": "Informe del mes",
+          "texto": "Al detener la partida, el informe se abre solo."
+        }
+      },
+      "ver": "Ver los datos",
+      "verVotacion": "Ver la votación"
     }
   },
   "hojaDeRuta": {
