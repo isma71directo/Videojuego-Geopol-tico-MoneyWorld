@@ -7,6 +7,16 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.30.1 - 2026-12-23
+
+Ajuste de la Fase 29: menos propuestas de los ministros.
+
+### Cambiado
+
+- Los ministros proponen mucho menos: entre dos y ocho veces al año, y con dos propuestas pendientes como
+  máximo. Solo siguen llegando una o dos al mes en la dificultad fácil o si el país va muy mal (recesión
+  fuerte, mucho paro o precios, muy poca popularidad, un rescate o un impago).
+
 ## 0.30.0 - 2026-12-22
 
 Fase 29: Consejo de Ministros.

@@ -17,6 +17,7 @@ import {
   probabilidadDeMediar,
   sePuedePedir,
   sistemaMedidas,
+  vaMuyMal,
   viasDe,
   type Mesa,
 } from '../src/sim/medidas';
@@ -220,8 +221,8 @@ describe('las propuestas de los ministros', () => {
   const conPropuesta = (paisId = 'ESP'): Partida => {
     const partida = nueva(paisId);
     const azar = crearAzar(8);
-    for (let i = 2; i <= 12 && mesa(partida).propuestas.length === 0; i++) {
-      partida.fecha = `2010-${String(i).padStart(2, '0')}-01`;
+    for (let i = 2; i <= 24 && mesa(partida).propuestas.length === 0; i++) {
+      partida.fecha = `${i > 12 ? 2011 : 2010}-${String(((i - 1) % 12) + 1).padStart(2, '0')}-01`;
       mes(partida, partida.fecha, azar);
     }
     expect(mesa(partida).propuestas.length).toBeGreaterThan(0);
@@ -235,19 +236,55 @@ describe('las propuestas de los ministros', () => {
     const aviso = partida.agenda.find((x) => x.hecho?.id === propuesta!.id)!;
     expect(aviso.hecho!.tipo).toBe('propuesta');
     expect(aviso.importante).toBe(false);
-    let total = 0;
-    const otra = nueva();
+  });
+
+  /** Cuántas llegan en diez años (sin responder a ninguna). */
+  const enDiezAnios = (preparar: (partida: Partida) => void): number => {
+    const partida = nueva();
+    // (España empieza 2010 con mucho paro: se parte de un país en calma.)
+    de(partida).popularidad = 55;
+    de(partida).economia.paro = 0.12;
+    preparar(partida);
     const azar = crearAzar(5);
-    for (let i = 0; i < 60; i++) {
+    let total = 0;
+    for (let i = 0; i < 120; i++) {
       const fecha = `${2010 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-01`;
-      otra.fecha = fecha;
-      mes(otra, fecha, azar);
-      total += mesa(otra).propuestas.filter((x) => x.fecha === fecha).length;
-      expect(mesa(otra).propuestas.length).toBeLessThanOrEqual(config.propuestas.pendientes);
+      partida.fecha = fecha;
+      mes(partida, fecha, azar);
+      total += mesa(partida).propuestas.filter((x) => x.fecha === fecha).length;
+      expect(mesa(partida).propuestas.length).toBeLessThanOrEqual(config.propuestas.pendientes);
     }
-    // Entre media y dos al mes.
-    expect(total).toBeGreaterThan(30);
-    expect(total).toBeLessThan(120);
+    return total;
+  };
+
+  it('son pocas si el país no va muy mal, y más en fácil (petición del jugador)', () => {
+    const calma = enDiezAnios(() => {});
+    const facil = enDiezAnios((p) => (p.opciones.dificultad = 'facil'));
+    // Unas pocas al año, y nunca más de seis.
+    expect(calma / 10).toBeGreaterThan(1);
+    expect(calma / 10).toBeLessThan(6);
+    // En fácil, alrededor de una al mes o más.
+    expect(facil / 10).toBeGreaterThan(8);
+    expect(facil).toBeGreaterThan(2.5 * calma);
+    // Igual en realista que en normal.
+    expect(enDiezAnios((p) => (p.opciones.dificultad = 'realista'))).toBe(calma);
+  });
+
+  it('si el país va muy mal, los ministros proponen mucho más', () => {
+    const calma = enDiezAnios(() => {});
+    for (const empeora of [
+      (p: Partida) => (de(p).popularidad = 12),
+      (p: Partida) => (de(p).economia.paro = 0.3),
+      (p: Partida) => (de(p).economia.inflacion = 0.35),
+    ]) {
+      expect(enDiezAnios(empeora)).toBeGreaterThan(2.5 * calma);
+    }
+    const partida = nueva();
+    de(partida).popularidad = 55;
+    expect(vaMuyMal(de(partida))).toBe(false);
+    const { serie } = de(partida).economia;
+    de(partida).economia.serie = [...Array.from({ length: 12 }, () => serie[0]! * 1.05), serie[0]!];
+    expect(vaMuyMal(de(partida))).toBe(true);
   });
 
   it('aceptarla gana la lealtad del ministro; rechazarla o no responder, la quita', () => {

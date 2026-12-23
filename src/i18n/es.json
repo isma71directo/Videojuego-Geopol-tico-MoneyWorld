@@ -4267,7 +4267,8 @@
       "vacantes": "Puestos sin ministro: {ministerios}. Mientras tanto, los dirige un interino.",
       "propuestas": "Propuestas de los ministros",
       "propuesta": "Propuesta del ministerio",
-      "sinPropuestas": "Ningún ministro ha presentado propuestas. Suelen llegar una o dos al mes.",
+      "sinPropuestas": "Ningún ministro ha presentado propuestas. Suelen llegar unas pocas al año, y más si el país va muy mal. También se pueden pedir.",
+      "sinPropuestasMuchas": "Ningún ministro ha presentado propuestas. Suelen llegar una o dos al mes.",
       "comoAprobar": "Cómo aprobarla",
       "hasta": "Hasta el {fecha}",
       "vias": {

@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.30.0",
-  "actualizado": "2026-12-22T15:02:31Z",
+  "versionActual": "0.30.1",
+  "actualizado": "2026-12-23T07:05:02Z",
   "faseActiva": "fase-30",
   "ultimaSesion": {
-    "fecha": "2026-12-22",
-    "resumen": "Fase 29 terminada (v0.30.0): ministros con propuestas y desacuerdos, nombrar y cesar entre ocho candidatos, formas de aprobar según el sistema de cada país y acciones de Presidencia.",
-    "siguientePaso": "Fusionar el PR de la v0.30.0 y empezar la Fase 30: asesores, noticias e informe del mes.",
+    "fecha": "2026-12-23",
+    "resumen": "Ajuste f29-a1 (v0.30.1): menos propuestas de los ministros, salvo en fácil o si el país va muy mal.",
+    "siguientePaso": "Concretar con el jugador la Fase 30 (asesores, centro de notificaciones e informe del mes) y empezarla.",
     "pendienteDelJugador": [
-      "Fusionar el PR de la v0.30.0",
-      "Probar el Consejo de Ministros con España y con Estados Unidos"
+      "Fusionar el PR de la v0.30.1",
+      "Responder a las preguntas del plan de la Fase 30"
     ]
   },
   "etapas": [
@@ -1689,6 +1689,17 @@
           "estado": "hecha",
           "fecha": "2026-12-22",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/b08ada15e59f3f34fafc684b0417850ff6e09ed2"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f29-a1",
+          "titulo": "Menos propuestas de los ministros: solo llegan a menudo en la dificultad fácil o si el país va muy mal",
+          "version": "0.30.1",
+          "origen": "Mensaje del jugador tras fusionar la v0.30.0",
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": ""
         }
       ]
     },
@@ -5244,6 +5255,13 @@
         "Lo que puede hacer cada Gobierno depende de su sistema y sus leyes: acuerdos, decretos leyes, vía de urgencia, órdenes ejecutivas, decretos o proyectos de ley",
         "Presidencia: ministerios prioritarios, campañas del Gobierno, unión de ministerios y remodelaciones",
         "La IA usa las mismas reglas: sus ministros aciertan, se equivocan, dimiten y protagonizan escándalos"
+      ]
+    },
+    {
+      "version": "0.30.1",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Los ministros proponen mucho menos: entre dos y ocho veces al año. Solo llegan a menudo en la dificultad fácil o si el país va muy mal"
       ]
     }
   ]

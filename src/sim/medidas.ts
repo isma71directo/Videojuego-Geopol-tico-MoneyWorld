@@ -36,7 +36,7 @@ import {
   type ResultadoLey,
   type TipoLey,
 } from './decisiones-ia';
-import { pibNominal } from './economia';
+import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
 import {
   cohesionDe,
@@ -519,6 +519,27 @@ function avisarDeLaMesa(
   );
 }
 
+/** ¿Va el país muy mal? Recesión fuerte, mucho paro o precios, muy poca popularidad o un rescate. */
+export function vaMuyMal(estado: PaisConDatos): boolean {
+  const { caida, paro, subidaParo, inflacion, popularidad } = P.muyMal;
+  const { economia } = estado;
+  return (
+    (crecimientoInteranual(economia) ?? 0) < -caida ||
+    economia.paro > paro ||
+    (subidaDelParo(economia) ?? 0) > subidaParo ||
+    economia.inflacion > inflacion ||
+    estado.popularidad < popularidad ||
+    Boolean(estado.mercado?.programa)
+  );
+}
+
+/**
+ * ¿Proponen los ministros a ritmo completo? Solo en fácil o si el país va muy mal (decisión del
+ * jugador, 23/12/2026); si no, unas pocas veces al año.
+ */
+export const proponenMucho = (partida: Partida, estado: PaisConDatos): boolean =>
+  P.ritmoCompleto.includes(partida.opciones.dificultad) || vaMuyMal(estado);
+
 /** Un mes en la mesa del Gobierno del jugador. */
 function mesDeLaMesa(partida: Partida, pais: string, fecha: string, azar: Azar): void {
   const estado = conGobierno(partida, pais)!;
@@ -539,13 +560,15 @@ function mesDeLaMesa(partida: Partida, pais: string, fecha: string, azar: Azar):
   }
   mesa.choques = mesa.choques.filter((x) => x.caduca > fecha);
   // Lo que se propone.
+  const mucho = proponenMucho(partida, estado);
   for (const m of azar.barajar(MINISTERIOS)) {
     const ministro = gabinete.ministros[m];
     const pedida = mesa.pedidas.includes(m);
     if (vacante(ministro) || mesa.propuestas.some((x) => x.ministerio === m)) continue;
     if (!pedida) {
-      if (mesa.propuestas.length >= P.pendientes) continue;
-      const ganas = P.alMes * (0.4 + competenciaDe(ministro, fecha) / 100);
+      const urge = mucho || servicioDe(estado, m) < P.muyMal.servicio;
+      if (mesa.propuestas.length >= (urge ? P.pendientes : P.pendientesEnCalma)) continue;
+      const ganas = P.alMes * (urge ? 1 : P.enCalma) * (0.4 + competenciaDe(ministro, fecha) / 100);
       if (!azar.probabilidad(ganas)) continue;
     }
     const ley = elegirMedida(actual, pais, m, azar);

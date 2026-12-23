@@ -14,6 +14,7 @@ import {
   preverMedida,
   preverTramite,
   probabilidadDeMediar,
+  proponenMucho,
   sePuedePedir,
   viasDe,
   type Choque,
@@ -517,7 +518,13 @@ export function ordenDelDia(opciones: OpcionesGobierno): VistaRefrescable {
             };
             return tarjetaPropuesta(opciones, estado, x, { visible, alternar });
           })
-        : [nota(t(`${c}.sinPropuestas`))]),
+        : [
+            nota(
+              t(
+                `${c}.${proponenMucho(opciones.partida, estado) ? 'sinPropuestasMuchas' : 'sinPropuestas'}`,
+              ),
+            ),
+          ]),
       ...(choques.length > 0
         ? [
             titulo(t(`${c}.desacuerdos`), choques.length),

@@ -861,6 +861,7 @@ Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealt
 
 **Propuestas y formas de aprobarlas (Fase 29, `src/sim/medidas.ts`):**
 - **Medidas:** cada ministerio tiene al menos tres: las reformas grandes que ya usaba la IA y dos más pequeñas (62 en total). Cada ministro propone la que más va con sus ideas y con lo que hace falta. Antes de decidir se ve lo que cuesta, la popularidad de hoy y la probabilidad de que salga bien, a medias o mal, que depende del ministerio y de quién lo lleva. El resultado se conoce unos meses después.
+- **Cuántas llegan (decisión del jugador, 23/12/2026):** pocas, entre dos y ocho al año. Solo llegan a menudo (una o dos al mes) en la dificultad fácil o si el país va muy mal: el PIB cae más de un 3 % en un año, el paro pasa del 27 % o sube más de cuatro puntos en un año, la inflación pasa del 20 %, la popularidad baja de 20 o el país está en un rescate o en un impago. El ministro de un servicio que funciona muy mal también insiste más.
 - **Responder:** aceptar gana la lealtad del ministro; rechazar o dejar pasar los dos meses de plazo la quita. También se puede pedir una propuesta a un ministro (dos al mes como mucho); rechazar una que se ha pedido sienta el doble de mal.
 - **Acuerdo del Gobierno:** en todos los países, para lo que no necesita una ley.
 - **Decreto ley** (España, Italia, Francia, Brasil y otros veinte): vale desde el primer día, y el Parlamento lo confirma o lo anula cuando vence el plazo de cada país (30 días en España, 60 en Italia). Si lo anula, lo gastado no vuelve.
@@ -2940,6 +2941,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Bancos que también ayudan: acuerdos de crédito con un sector, participar en un banco sano y centro financiero, en la v0.29.1 | Pregunta del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar | 6.1, 9, 13 |
 | 22/12/2026 | Fase 29 concretada con el jugador: los ministros influyen en su ministerio y traen propuestas; ocho candidatos por ministerio y un coste de cesar según el caso; lo que puede hacer el Consejo depende del sistema y las leyes de cada país. La fase pasa a 4 tareas | Respuestas del jugador al plan de la Fase 29 | 6.4, 9, 13 |
 | 22/12/2026 | Mecánicas añadidas en la Fase 29: votación por la vía de urgencia en los países sin decretos leyes (Reino Unido, Alemania); tribunales que suspenden órdenes ejecutivas; desacuerdos entre dos ministros; pedir una propuesta a un ministerio; campañas para explicar una ley; cansancio de las campañas | «Si crees que se pueden añadir más mecánicas, puedes añadirlas» | 6.4 |
+| 23/12/2026 | Menos propuestas de los ministros (v0.30.1): solo llegan a menudo en la dificultad fácil o si el país va muy mal | Mensaje del jugador tras fusionar la v0.30.0 | 6.4 |
 
 ---
 
