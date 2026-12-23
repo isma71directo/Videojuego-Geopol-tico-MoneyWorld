@@ -1042,7 +1042,7 @@
             "descripcion": "Tan exigente como el mundo real."
           }
         },
-        "dificultadAviso": "Sus efectos llegarán con la revisión final del juego (Fase 106).",
+        "dificultadAviso": "Sus efectos llegarán con la revisión final del juego (Fase 111).",
         "eventos": "Eventos históricos",
         "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… Pueden producirse si la situación lo permite, sin un guion fijo."
       },
@@ -1059,7 +1059,7 @@
       "tesoreria": "Tesorería",
       "tesoreriaAyuda": "Dinero disponible del Estado. Cada mes aumenta con la recaudación y disminuye con los gastos; si es inferior a un mes de gastos, el Estado emite deuda. Al inicio equivale a los ingresos de un mes.",
       "popularidad": "Popularidad",
-      "popularidadAyuda": "Popularidad del Gobierno: depende de la economía, de los años del dirigente en el cargo y del régimen. La opinión pública llegará en la Fase 59.",
+      "popularidadAyuda": "Popularidad del Gobierno: depende de la economía, de los años del dirigente en el cargo y del régimen. La opinión pública llegará en la Fase 64.",
       "salir": {
         "titulo": "¿Salir al menú?",
         "texto": "No hay cambios sin guardar. Las partidas guardadas se pueden cargar más adelante.",
@@ -1454,7 +1454,7 @@
         "programas": "Programas y ayudas",
         "programasAyuda": "Ayudas, subvenciones y programas del ministerio, destinados a los hogares y a las empresas."
       },
-      "obras": "Las obras, con un presupuesto de construcción que se ejecuta según avanzan, llegarán en la Fase 39. Hasta entonces, la inversión es una partida que se puede aumentar o reducir.",
+      "obras": "Las obras, con un presupuesto de construcción que se ejecuta según avanzan, llegarán en la Fase 43. Hasta entonces, la inversión es una partida que se puede aumentar o reducir.",
       "total": "Con estos cambios: {dinero} al año ({cambio}).",
       "aplicar": "Aplicar los cambios",
       "ordenado": "Aprobado: {n} cambios, cada uno en su fecha (véase «Cambios pendientes»)."

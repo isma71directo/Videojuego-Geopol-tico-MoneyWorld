@@ -54,7 +54,7 @@ Los tests fallan si las tres cosas no coinciden.
 
 ## Dónde está cada cosa
 
-- `docs/GDD.md` — diseño del juego. La sección 9 es la hoja de ruta (111 fases cortas, una versión cada una)
+- `docs/GDD.md` — diseño del juego. La sección 9 es la hoja de ruta (116 fases cortas, una versión cada una)
   y la 10, el formato de `roadmap.json`.
 - `roadmap.json` — estado de fases y tareas. Lo leen el juego y la Hoja de ruta; su esquema es
   `roadmap.schema.json` y los tests comprueban que sea válido y coherente.

@@ -216,7 +216,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Modelo de la Fase 15 (tarea f15-t2; parámetros en `src/sim/config/economia.json`):**
 - Cada sector produce A · K^0,35 · L^0,65. Al empezar, el capital es el de equilibrio con la inversión de 2010 del país (entre 1,5 y 4 veces el PIB), repartido según lo intensivo de cada sector; el empleo, la población activa sin parados, repartida según la productividad de cada sector; y la productividad A sale de que cada sector produzca lo que dicen los datos.
-- Cada mes: la inversión (su peso real en el PIB) se suma al capital, que se desgasta un 5 % al año; el trabajo crece con la población (por nivel de renta, hasta la Fase 31); y la productividad crece más en los países con menos renta por habitante, que se acercan a los más avanzados (convergencia), con un ajuste por sector.
+- Cada mes: la inversión (su peso real en el PIB) se suma al capital, que se desgasta un 5 % al año; el trabajo crece con la población (por nivel de renta, hasta la Fase 35); y la productividad crece más en los países con menos renta por habitante, que se acercan a los más avanzados (convergencia), con un ajuste por sector.
 - El PIB crece como el potencial más el impulso de 2010, que se apaga a la mitad cada 18 meses. Cada sector produce su parte del PIB según su producción potencial, así que su peso cambia con el tiempo.
 - Confianza de consumidores y empresas (tarea f15-t3): índice con 100 = normal, estimado al empezar con el crecimiento de 2010 frente al potencial (no hay datos de todos los países). Cada mes se acerca a la que corresponde al crecimiento del país frente a su potencial (2 puntos por cada punto en los consumidores y 3 en las empresas). Con más confianza suben el consumo y, sobre todo, la inversión, y la demanda mueve el PIB (multiplicador 0,8); la inversión mayor también acumula más capital. El ahorro nacional es lo que no consumen los hogares ni el Estado.
 - Se ve en vivo, y se pone al día cada mes, en la pestaña Economía de la ficha de cada país y en Economía › Economía para el del jugador: PIB real, crecimiento, crecimiento potencial, confianzas, consumo, inversión, ahorro, producción por sectores y gráfico del PIB desde 2010.
@@ -571,7 +571,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 **Decisiones del jugador (18/11/2026, plan de la Fase 19: presupuesto jugable):**
 - **Presupuesto anual con cambios a mitad de año:** se aprueba el del año y se puede modificar; cada cambio vale desde el mes siguiente. Si llega enero sin presupuesto nuevo, se prorroga el anterior.
 - **Detalle:** cada ministerio con un deslizador y, desplegado, uno por cada una de sus 4 partidas.
-- **Pensiones y paro también se deciden:** la subida anual de las pensiones (por defecto, el IPC) y la prestación de cada parado. Las reformas a fondo, con la Fase 34.
+- **Pensiones y paro también se deciden:** la subida anual de las pensiones (por defecto, el IPC) y la prestación de cada parado. Las reformas a fondo, con la Fase 38.
 - **La IA, según su situación:** cada enero, con margen sube el gasto con la inflación; con un déficit alto, lo congela; con la prima cerca del cierre de los mercados, recorta; con superávit, gasta algo más. Copiar los presupuestos reales de 2011-2014 de los 190 países no es posible: no hay datos abiertos completos.
 
 **En pantalla (tarea f19-t2):**
@@ -617,8 +617,8 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - los puestos nuevos, cuando acaba la oposición (unos meses después, según el país);
   - los despidos, desde el mes siguiente, con su indemnización;
   - una compra, el mes siguiente;
-  - una obra, a medida que se construye. Las obras llegan con la Fase 39; hasta entonces, la inversión es una partida que se sube o se baja.
-- **Puestos públicos y paro:** los puestos nuevos sacan gente del paro (parte de ellos los ocupan parados) cuando acaba la oposición. Los despidos la devuelven al paro. Mientras no existan las leyes (Fase 70), la duración de las oposiciones depende del nivel de renta: es ESTIMADA y provisional.
+  - una obra, a medida que se construye. Las obras llegan con la Fase 43; hasta entonces, la inversión es una partida que se sube o se baja.
+- **Puestos públicos y paro:** los puestos nuevos sacan gente del paro (parte de ellos los ocupan parados) cuando acaba la oposición. Los despidos la devuelven al paro. Mientras no existan las leyes (Fase 75), la duración de las oposiciones depende del nivel de renta: es ESTIMADA y provisional.
 - **La subida de las pensiones y la prestación por desempleo** se deciden en Trabajo y Seguridad Social.
 
 **Decisiones del jugador (18/11/2026, plan de la Fase 20: deuda y Tesoro jugables):**
@@ -794,7 +794,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - **Si sale**, cada cambio vale en su fecha y una subida quita popularidad (una bajada da algo). **Si se pierde**, no cambia nada, se pierde popularidad y durante unos meses cuesta más ganar otra. Subir a trocitos tampoco sale gratis: la cámara lo recuerda.
   - **Sin votación:** en los regímenes de partido único, las monarquías absolutas, las juntas militares y las teocracias se gobierna por decreto. Siempre sale, pero la misma subida molesta casi el doble.
   - **La IA también vota:** cada enero, la subida de un gobierno prudente con déficit pasa por su Parlamento y a veces la pierde; otros años crea un impuesto nuevo. Las dos cosas son noticia.
-  - **Política › Parlamento** tiene el hemiciclo (cómo votarían hoy y por qué, y las últimas votaciones) y todos los impuestos. Los partidos, las dos cámaras, las leyes y la negociación llegan con las fases 63 a 65.
+  - **Política › Parlamento** tiene el hemiciclo (cómo votarían hoy y por qué, y las últimas votaciones) y todos los impuestos. Los partidos, las dos cámaras, las leyes y la negociación llegan con las fases 68 a 70.
 
 **Lo que hacen los impuestos además de recaudar (tarea f25-t1; parámetros en `src/sim/config/efectos-impuestos.json`).** Del plan, sin preguntar, con el criterio del jugador de que a un país le vaya mal por sus decisiones. Todo se mide frente a como era al empezar: si nadie decide nada, los impuestos no cambian nada.
 - **Precios:** lo que se paga al comprar (IVA, especiales, energía, peajes, tasas) acaba en los precios. Subirlo los empuja una vez, repartido en unos 8 meses, y una cuarta parte se queda en lo que la gente espera que suban. Bajarlo los baja, pero solo un 60 % de eso.
@@ -946,7 +946,7 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Fase 1:** empresas agregadas por sector y país (públicas y privadas).
 - **Fase 2:** grandes empresas reales con nombre (2010) con sede, sector, facturación, beneficios, empleados y presencia internacional.
 - **Acciones:** nacionalizar o privatizar, subvencionar, rescatar, atraer inversión extranjera (incentivos fiscales), crear empresas públicas, autorizar o bloquear fusiones, sancionar a empresas extranjeras.
-- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); lo demás, con la Fase 51.
+- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); lo demás, con la Fase 55.
 
 ### 6.10 Comercio
 
@@ -1011,7 +1011,7 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 **Parlamento**
 - Desde la v0.25.0 (Fase 24) vota los impuestos, sin partidos todavía: una sola cámara con los escaños de 2010 (sección 6.3).
 - Una o dos cámaras, con escaños por partido.
-- **Tramitación con plazos (petición del jugador del 22/12/2026; Fase 64):** nada se vota al momento. Una propuesta se registra, se debate y se vota en una fecha fijada, que se ve en «Decisiones pendientes». Hasta ese día los apoyos pueden cambiar por lo que pase en el país y el Gobierno puede retirarla. Cuánto dura cada paso, si hay vía de urgencia y qué ocurre con los decretos se decide con el jugador en el plan de la fase. Hasta entonces, los impuestos se votan al momento (v0.25.0).
+- **Tramitación con plazos (petición del jugador del 22/12/2026; Fase 69):** nada se vota al momento. Una propuesta se registra, se debate y se vota en una fecha fijada, que se ve en «Decisiones pendientes». Hasta ese día los apoyos pueden cambiar por lo que pase en el país y el Gobierno puede retirarla. Cuánto dura cada paso, si hay vía de urgencia y qué ocurre con los decretos se decide con el jugador en el plan de la fase. Hasta entonces, los impuestos se votan al momento (v0.25.0).
 - **Votaciones de leyes y presupuestos:** cada diputado vota según su partido, su ideología, la presión de su base y los acuerdos. El jugador negocia apoyos (concesiones, cargos, inversiones en regiones).
 - **Coaliciones:** gobierno en coalición o en minoría con apoyos puntuales.
 - **Moción de censura** (incluida la constructiva), **cuestión de confianza**, **disolución** y elecciones anticipadas.
@@ -1114,7 +1114,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Indicadores:** criminalidad, tasa de homicidios, terrorismo, población penitenciaria, corrupción (0–100), independencia judicial, confianza en la policía.
 - **Terrorismo:** grupos activos en 2010 con su capacidad y objetivos. Atentados con impacto en la opinión pública y la economía.
 - **Corrupción:** reduce la eficacia del gasto (una parte se pierde), provoca escándalos que afectan a ministros y partidos, y se combate con fiscalía, tribunales y transparencia.
-- **Servicios de inteligencia (fase posterior):** espionaje, contraespionaje, operaciones encubiertas, robo de tecnología, desestabilización y ciberataques.
+- **Servicios de inteligencia (lo básico, en la Fase 60; el resto, en la v1.3):** espionaje, contraespionaje, operaciones encubiertas, robo de tecnología, desestabilización y ciberataques.
 
 ### 6.21 bis Calidad de los servicios (v0.23.0)
 
@@ -1358,13 +1358,13 @@ interface EstadoPartida {
 | Etapa | Versiones | Fases | Resultado |
 |---|---|---|---|
 | A · Prealfa: cimientos y mundo | 0.1 – 0.11 | 0 – 10 | Proyecto publicado, datos reales de 2010 y mapa 2D navegable |
-| B · Alfa 1: el país funciona | 0.12 – 0.33 | 11 – 32 | **Primera versión jugable:** gestionar la economía de un país en el tiempo |
-| C · Alfa 2: servicios e infraestructuras | 0.34 – 0.46 | 33 – 45 | Ministerios sociales, obras, transporte, energía y telecomunicaciones |
-| D · Alfa 3: economía real y mundo conectado | 0.47 – 0.58 | 46 – 57 | Recursos, industria, empresas, comercio, diplomacia y organizaciones |
-| E · Beta 1: política | 0.59 – 0.77 | 58 – 76 | Sociedad, partidos, parlamento, elecciones, leyes, regímenes, regiones e independentismo |
-| F · Beta 2: tecnología y poder | 0.78 – 0.93 | 77 – 92 | Árboles tecnológicos, ejército, guerra, seguridad y medio ambiente |
-| G · Beta 3: mundo vivo | 0.94 – 0.103 | 93 – 102 | IA de países, eventos, noticias y estadísticas |
-| H · Versión candidata | 0.104 – 0.111 | 103 – 110 | Tutorial, equilibrado, rendimiento y contenido completo |
+| B · Alfa 1: el país funciona | 0.12 – 0.37 | 11 – 36 | **Primera versión jugable:** gestionar la economía de un país en el tiempo |
+| C · Alfa 2: servicios e infraestructuras | 0.38 – 0.50 | 37 – 49 | Ministerios sociales, obras, transporte, energía y telecomunicaciones |
+| D · Alfa 3: economía real y mundo conectado | 0.51 – 0.63 | 50 – 62 | Recursos, industria, empresas, comercio, diplomacia, servicios secretos y organizaciones |
+| E · Beta 1: política | 0.64 – 0.82 | 63 – 81 | Sociedad, partidos, parlamento, elecciones, leyes, regímenes, regiones e independentismo |
+| F · Beta 2: tecnología y poder | 0.83 – 0.98 | 82 – 97 | Árboles tecnológicos, ejército, guerra, seguridad y medio ambiente |
+| G · Beta 3: mundo vivo | 0.99 – 0.108 | 98 – 107 | IA de países, eventos, noticias y estadísticas |
+| H · Versión candidata | 0.109 – 0.116 | 108 – 115 | Tutorial, equilibrado, rendimiento y contenido completo |
 | **Lanzamiento** | **1.0** | — | Juego completo como Jefe de Gobierno |
 | I · Ampliaciones | 1.1 – 2.0 | — | Oposición, espionaje, nuclear, espacio, mods, multijugador… |
 
@@ -1510,7 +1510,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 #### Fase 10 — v0.11.0 · Nueva partida
 **Objetivo:** empezar una partida eligiendo cualquier país.
 **Tareas** (concretadas con el jugador el 16/11/2026)
-1. Pantalla «Nueva partida» (decisión del jugador: mapa grande y panel): el mapa a pantalla completa y, a la izquierda, un panel con la lista de países jugables ordenable (nombre, población, PIB, PIB por habitante, región), el resumen del país elegido (bandera, líder con su retrato y datos clave), la dificultad (Fácil, Normal o Realista; sus efectos llegan en la Fase 106), los eventos históricos (activados por defecto) y la semilla (al azar, se puede cambiar; quitada en el ajuste f11-a5: cada partida tiene su propio azar, sin elegirlo). La partida se crea en el motor (`/src/sim`).
+1. Pantalla «Nueva partida» (decisión del jugador: mapa grande y panel): el mapa a pantalla completa y, a la izquierda, un panel con la lista de países jugables ordenable (nombre, población, PIB, PIB por habitante, región), el resumen del país elegido (bandera, líder con su retrato y datos clave), la dificultad (Fácil, Normal o Realista; sus efectos llegan en la Fase 111), los eventos históricos (activados por defecto) y la semilla (al azar, se puede cambiar; quitada en el ajuste f11-a5: cada partida tiene su propio azar, sin elegirlo). La partida se crea en el motor (`/src/sim`).
 2. Datos y valores iniciales provisionales (decisión del jugador: estimados con fórmula): ingresos y gasto de las administraciones públicas de 2010 (FMI); **tesorería inicial** estimada con los ingresos del Estado y **popularidad inicial** estimada con el crecimiento, el paro, la inflación y los años del líder en el cargo. Fórmulas documentadas en `/src/sim/config`, marcadas como provisionales hasta las fases de economía y opinión pública.
 3. Pantalla principal de partida con barra superior (fecha 1 de enero de 2010, tesorería y popularidad), el país del jugador destacado y salida al menú con confirmación (aún no se guarda: llega en la Fase 14). La barra de secciones con sus ventanas vacías ya llegó en la v0.8.1 (ajuste f7-a2, decisión del jugador).
 4. **Audiovisual:** animación de la elección de país y transición al comienzo de la partida.
@@ -1826,7 +1826,55 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** leer el informe del mes y aplicar la propuesta de un asesor.
 **Hecho cuando:** el jugador se entera de lo importante sin buscarlo.
 
-#### Fase 31 — v0.32.0 · Demografía
+#### Fase 31 — v0.32.0 · Deuda con consecuencias
+**Objetivo:** que endeudarse tenga un precio y que quebrar se note.
+**Tareas**
+1. Castigo gradual: con más deuda, más intereses, menos crecimiento y menos popularidad, también con moneda propia, y siempre a la vista.
+2. Quiebra por fases: proveedores, sueldos y pensiones, disturbios y caída del Gobierno, con decisiones en cada una.
+3. Pantalla de la quiebra, fin de la partida (se puede desactivar al crearla) y avisos de ministros y asesores.
+4. **Audiovisual:** el peso de la deuda en gráficos, ilustración de la quiebra y sonidos.
+
+**Tests:** Estados Unidos con un 50 % más de gasto acaba peor que sin él; Japón, con su deuda de 2010, no quiebra por eso solo; dejar de pagar resta popularidad y, si no se actúa, cae el Gobierno.
+**Prueba en el PC:** subir mucho el gasto con Estados Unidos y ver qué hace la deuda; llevar a España a la quiebra y tratar de salvarla.
+**Hecho cuando:** la deuda alta empeora un país poco a poco, y una quiebra puede acabar con el Gobierno.
+
+#### Fase 32 — v0.33.0 · Jugar con la deuda
+**Objetivo:** que la deuda también sirva para ganar algo.
+**Tareas**
+1. Deuda para invertir: préstamos con un fin concreto, que dan crecimiento si el fin es bueno.
+2. A quién se debe: bancos, población (con sus bonos), fondos y otros países, que piden distinto interés y pueden presionar.
+3. Comprar deuda de otros países: intereses, influencia y el riesgo de que no paguen.
+4. **Audiovisual:** el reparto de la deuda en un gráfico, iconos de los acreedores y sonidos.
+
+**Tests:** una inversión bien elegida paga su deuda y una mala, no; un país acreedor puede presionar; prestar a quien quiebra cuesta dinero.
+**Prueba en el PC:** pedir un préstamo para obras y otro para gasto corriente, y comparar; vender deuda a otro país y comprar la suya.
+**Hecho cuando:** la deuda bien usada se paga sola y deber a otro país tiene consecuencias.
+
+#### Fase 33 — v0.34.0 · Acciones de cada ministerio
+**Objetivo:** decidir en cualquier momento, sin esperar a que alguien lo proponga.
+**Tareas**
+1. Catálogo de acciones: varias por ministerio, con su coste, su plazo, su riesgo y sus efectos.
+2. Pestaña «Acciones» de cada ministerio y buscador de acciones, con la mecánica de Power & Revolution y el estilo del juego.
+3. La IA también las usa.
+4. **Audiovisual:** iconos de las acciones y sonidos al ordenarlas.
+
+**Tests:** cada ministerio tiene varias acciones; hechas mal, empeoran algo.
+**Prueba en el PC:** abrir tres ministerios distintos y ordenar una acción en cada uno.
+**Hecho cuando:** cada ministerio ofrece decisiones propias con sus consecuencias.
+
+#### Fase 34 — v0.35.0 · Reuniones con personajes
+**Objetivo:** hablar con quienes tienen poder y negociar con ellos.
+**Tareas**
+1. Personajes: ministros, sindicatos, empresarios, oposición, prensa y líderes de otros países, con su carácter, sus intereses y lo que piensan del jugador.
+2. Reuniones: pedir, ofrecer, prometer o amenazar; recuerdan lo que se les dijo y si se cumplió.
+3. Agenda: convocar reuniones y recibir a quien las pide.
+4. **Audiovisual:** escena de la reunión con los retratos y sus gestos.
+
+**Tests:** una promesa incumplida se recuerda y perjudica; una cumplida ayuda.
+**Prueba en el PC:** reunirse con un sindicato antes de un recorte y con el líder de otro país.
+**Hecho cuando:** lo que se dice en una reunión cambia lo que pasa después.
+
+#### Fase 35 — v0.36.0 · Demografía
 **Objetivo:** población viva.
 **Tareas**
 1. Pirámide de edades, natalidad, mortalidad y envejecimiento.
@@ -1837,7 +1885,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver la pirámide de Japón y la de Nigeria.
 **Hecho cuando:** la demografía evoluciona de forma creíble.
 
-#### Fase 32 — v0.33.0 · Población por región
+#### Fase 36 — v0.37.0 · Población por región
 **Objetivo:** la población se reparte y se mueve dentro de cada país.
 **Tareas**
 1. Población por región y urbanización.
@@ -1854,7 +1902,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 ### ETAPA C · Alfa 2: servicios e infraestructuras
 
-#### Fase 33 — v0.34.0 · Mercado laboral
+#### Fase 37 — v0.38.0 · Mercado laboral
 **Objetivo:** salarios, contratos y protección por desempleo (6.13).
 **Tareas**
 1. Salario mínimo y medio, jornada, despido, temporalidad, convenios colectivos y poder sindical.
@@ -1865,30 +1913,30 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** subir el salario mínimo y ver el paro al cabo de un año.
 **Hecho cuando:** el mercado laboral responde a las leyes y al salario mínimo.
 
-#### Fase 34 — v0.35.0 · Pensiones y huelgas
+#### Fase 38 — v0.39.0 · Pensiones y huelgas
 **Objetivo:** sistema de pensiones y primeros conflictos laborales.
 **Tareas**
 1. Pensiones: reparto o capitalización, edad de jubilación, fondo de reserva y sostenibilidad según la demografía.
-2. Huelgas sectoriales y generales (versión básica; se amplía en la Fase 61) y acciones del Ministerio de Trabajo.
+2. Huelgas sectoriales y generales (versión básica; se amplía en la Fase 66) y acciones del Ministerio de Trabajo.
 3. **Audiovisual:** gráfico de la proyección de las pensiones y animación y sonido de las huelgas.
 
 **Tests:** subir la edad de jubilación mejora el saldo de las pensiones y empeora la satisfacción de los mayores.
 **Prueba en el PC:** reformar las pensiones y ver la proyección a 20 años.
 **Hecho cuando:** el sistema de pensiones responde a la demografía y a las reformas.
 
-#### Fase 35 — v0.36.0 · Sanidad
+#### Fase 39 — v0.40.0 · Sanidad
 **Objetivo:** sistema sanitario (6.11).
 **Tareas**
 1. Indicadores: esperanza de vida, mortalidad infantil, personal, camas y listas de espera.
 2. Modelos público universal, mixto y privado; copago.
-3. Personal sanitario: formación (se enlaza con la educación en la Fase 37) y emigración.
+3. Personal sanitario: formación (se enlaza con la educación en la Fase 41) y emigración.
 4. **Audiovisual:** iconos sanitarios.
 
 **Tests:** recortar el gasto sanitario empeora las listas de espera en meses y la esperanza de vida en años.
 **Prueba en el PC:** recortar la sanidad un 20 % y observar los avisos del asesor.
 **Hecho cuando:** la sanidad responde al gasto con retrasos realistas.
 
-#### Fase 36 — v0.37.0 · Epidemias
+#### Fase 40 — v0.41.0 · Epidemias
 **Objetivo:** brotes que se extienden entre países.
 **Tareas**
 1. Epidemias básicas con contagio entre países según el comercio y los viajes.
@@ -1899,7 +1947,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** en una partida de prueba con una epidemia, seguirla en el mapa y vacunar.
 **Hecho cuando:** las epidemias se propagan y se pueden contener.
 
-#### Fase 37 — v0.38.0 · Educación
+#### Fase 41 — v0.42.0 · Educación
 **Objetivo:** sistema educativo (6.12).
 **Tareas**
 1. Niveles educativos, escolarización, abandono, calidad y universitarios.
@@ -1911,7 +1959,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** comparar la calidad educativa de varios países en una capa del mapa.
 **Hecho cuando:** la educación alimenta la economía a largo plazo.
 
-#### Fase 38 — v0.39.0 · Infraestructuras
+#### Fase 42 — v0.43.0 · Infraestructuras
 **Objetivo:** infraestructuras por región que envejecen (6.5).
 **Tareas**
 1. Modelo genérico de infraestructura: tipo, capacidad, estado, coste, plazo, mantenimiento y empleo.
@@ -1923,7 +1971,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver los hospitales y colegios de varias regiones de España.
 **Hecho cuando:** cada región tiene sus infraestructuras de 2010.
 
-#### Fase 39 — v0.40.0 · Obras
+#### Fase 43 — v0.44.0 · Obras
 **Objetivo:** construir y mantener infraestructuras.
 **Tareas**
 1. Cola de obras por ministerio, prioridades y retrasos por falta de presupuesto o corrupción.
@@ -1934,7 +1982,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** construir un hospital en una región y seguirlo hasta su inauguración.
 **Hecho cuando:** las obras se construyen, cuestan y afectan a los indicadores regionales.
 
-#### Fase 40 — v0.41.0 · Transporte
+#### Fase 44 — v0.45.0 · Transporte
 **Objetivo:** redes de transporte.
 **Tareas**
 1. Carreteras, autopistas, ferrocarril convencional y de alta velocidad, metro, puertos y aeropuertos por región.
@@ -1945,7 +1993,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver la red de alta velocidad de España en 2010 en la capa de transporte.
 **Hecho cuando:** el transporte influye en la economía regional.
 
-#### Fase 41 — v0.42.0 · Energía: centrales y demanda
+#### Fase 45 — v0.46.0 · Energía: centrales y demanda
 **Objetivo:** producir la electricidad que se consume (6.6).
 **Tareas**
 1. Centrales por tipo y región con su capacidad y su factor de carga (datos de 2010).
@@ -1956,7 +2004,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver el mix eléctrico de Francia y el de Polonia.
 **Hecho cuando:** cada país produce su electricidad de 2010.
 
-#### Fase 42 — v0.43.0 · Red eléctrica, precios y apagones
+#### Fase 46 — v0.47.0 · Red eléctrica, precios y apagones
 **Objetivo:** la electricidad llega o no llega.
 **Tareas**
 1. Red de transporte entre regiones e interconexiones internacionales.
@@ -1967,7 +2015,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** cerrar todas las nucleares y observar el resultado en un año.
 **Hecho cuando:** la energía limita y encarece la economía de forma realista.
 
-#### Fase 43 — v0.44.0 · Combustibles y pantalla de Energía
+#### Fase 47 — v0.48.0 · Combustibles y pantalla de Energía
 **Objetivo:** petróleo y gas, y gestión desde el Ministerio de Energía.
 **Tareas**
 1. Combustibles: petróleo y gas producidos o importados, gasoductos, gas natural licuado y reservas estratégicas.
@@ -1978,7 +2026,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** construir una central y ver el cambio en el mix y en el precio.
 **Hecho cuando:** la energía se gestiona por completo desde su ministerio.
 
-#### Fase 44 — v0.45.0 · Telecomunicaciones
+#### Fase 48 — v0.49.0 · Telecomunicaciones
 **Objetivo:** red y telecomunicaciones (6.7).
 **Tareas**
 1. Fibra, 3G/4G, centros de datos, ciberseguridad y control de internet.
@@ -1989,7 +2037,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** desplegar fibra en una región y comprobar el efecto.
 **Hecho cuando:** las telecomunicaciones influyen en la economía.
 
-#### Fase 45 — v0.46.0 · Vivienda y agua
+#### Fase 49 — v0.50.0 · Vivienda y agua
 **Objetivo:** completar los servicios básicos.
 **Tareas**
 1. Vivienda: precio, vivienda pública, regulación del alquiler y sinhogarismo.
@@ -2006,7 +2054,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 ### ETAPA D · Alfa 3: economía real y mundo conectado
 
-#### Fase 46 — v0.47.0 · Recursos naturales
+#### Fase 50 — v0.51.0 · Recursos naturales
 **Objetivo:** recursos con reservas y producción (6.8).
 **Tareas**
 1. Reservas y producción por país y región (datos de 2010), completando la producción de hierro, níquel y tierras raras que faltó en la Fase 1.
@@ -2017,7 +2065,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver en la capa de recursos dónde están el petróleo y el litio.
 **Hecho cuando:** cada país tiene sus recursos de 2010.
 
-#### Fase 47 — v0.48.0 · Precios mundiales de los recursos
+#### Fase 51 — v0.52.0 · Precios mundiales de los recursos
 **Objetivo:** mercado mundial de recursos.
 **Tareas**
 1. Precios mundiales por oferta y demanda, con volatilidad.
@@ -2028,7 +2076,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** como Arabia Saudí, reducir la producción de petróleo y ver el precio.
 **Hecho cuando:** los recursos generan ingresos y dependencias reales.
 
-#### Fase 48 — v0.49.0 · Sectores productivos
+#### Fase 52 — v0.53.0 · Sectores productivos
 **Objetivo:** la economía dividida en unos 28 sectores (6.9).
 **Tareas**
 1. Sectores con producción, empleo, salarios, productividad e inversión.
@@ -2039,7 +2087,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver los sectores más grandes de Alemania y de Arabia Saudí.
 **Hecho cuando:** el PIB es la suma de sectores interconectados.
 
-#### Fase 49 — v0.50.0 · Política industrial
+#### Fase 53 — v0.54.0 · Política industrial
 **Objetivo:** actuar sobre cada sector.
 **Tareas**
 1. Subvenciones y planes industriales por sector.
@@ -2050,7 +2098,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** lanzar un plan para el sector automoción y seguir su empleo.
 **Hecho cuando:** el jugador puede impulsar cualquier sector.
 
-#### Fase 50 — v0.51.0 · Empresas
+#### Fase 54 — v0.55.0 · Empresas
 **Objetivo:** empresas agregadas, públicas y privadas.
 **Tareas**
 1. Empresas agregadas por sector y país (públicas y privadas).
@@ -2061,7 +2109,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** nacionalizar el sector eléctrico y ver el impacto en el presupuesto y los precios.
 **Hecho cuando:** el Estado puede ser empresario.
 
-#### Fase 51 — v0.52.0 · Inversión extranjera y fusiones
+#### Fase 55 — v0.56.0 · Inversión extranjera y fusiones
 **Objetivo:** las empresas responden al entorno.
 **Tareas**
 1. Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25).
@@ -2072,7 +2120,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** bajar el impuesto de sociedades y ver llegar inversión extranjera.
 **Hecho cuando:** las empresas responden al entorno y al gobierno.
 
-#### Fase 52 — v0.53.0 · Comercio: flujos
+#### Fase 56 — v0.57.0 · Comercio: flujos
 **Objetivo:** flujos comerciales entre países (6.10).
 **Tareas**
 1. Matriz de comercio bilateral inicial (datos de 2010 o modelo de gravedad).
@@ -2083,7 +2131,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver en el mapa los principales socios de España.
 **Hecho cuando:** el comercio conecta las economías del mundo.
 
-#### Fase 53 — v0.54.0 · Comercio: política comercial
+#### Fase 57 — v0.58.0 · Comercio: política comercial
 **Objetivo:** aranceles, tratados y sanciones.
 **Tareas**
 1. Aranceles por categoría, cuotas y subvenciones a la exportación.
@@ -2095,7 +2143,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** poner aranceles a China y ver los precios, las exportaciones y su reacción.
 **Hecho cuando:** la política comercial tiene efectos visibles.
 
-#### Fase 54 — v0.55.0 · Relaciones internacionales
+#### Fase 58 — v0.59.0 · Relaciones internacionales
 **Objetivo:** relaciones entre países (6.19).
 **Tareas**
 1. Relaciones bilaterales iniciales de 2010 (afinidad, alianzas y conflictos conocidos).
@@ -2107,7 +2155,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver en la capa de relaciones los aliados de EE. UU. y los de Rusia.
 **Hecho cuando:** las relaciones de 2010 son reconocibles.
 
-#### Fase 55 — v0.56.0 · Acciones diplomáticas
+#### Fase 59 — v0.60.0 · Acciones diplomáticas
 **Objetivo:** hacer diplomacia.
 **Tareas**
 1. Embajadas, visitas oficiales y cumbres.
@@ -2118,7 +2166,19 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** mejorar las relaciones con un país mediante visitas y un tratado.
 **Hecho cuando:** la diplomacia tiene consecuencias económicas y políticas.
 
-#### Fase 56 — v0.57.0 · Organizaciones internacionales
+#### Fase 60 — v0.61.0 · Servicios secretos y juego sucio
+**Objetivo:** conseguir por debajo de la mesa lo que no se consigue por las buenas.
+**Tareas**
+1. Servicio secreto: presupuesto, agentes y espiar a otros países.
+2. Operaciones: sobornar, desacreditar a un rival o financiar a la oposición de otro país, con su probabilidad y su riesgo de escándalo.
+3. Contraespionaje, y la IA también lo hace.
+4. **Audiovisual:** informes secretos, iconos y sonidos.
+
+**Tests:** una operación descubierta empeora las relaciones y la popularidad.
+**Prueba en el PC:** espiar a un país y tratar de desacreditar a un rival.
+**Hecho cuando:** una operación puede dar ventaja o acabar en un escándalo.
+
+#### Fase 61 — v0.62.0 · Organizaciones internacionales
 **Objetivo:** el orden internacional de 2010.
 **Tareas**
 1. ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010.
@@ -2129,7 +2189,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** proponer sanciones en el Consejo de Seguridad y ver el veto.
 **Hecho cuando:** las organizaciones existen y votan.
 
-#### Fase 57 — v0.58.0 · Organizaciones: beneficios y obligaciones
+#### Fase 62 — v0.63.0 · Organizaciones: beneficios y obligaciones
 **Objetivo:** pertenecer a una organización tiene consecuencias.
 **Tareas**
 1. Beneficios y obligaciones (fondos de la UE, defensa colectiva, cuotas de la OPEP y normas de la OMC).
@@ -2146,7 +2206,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 ### ETAPA E · Beta 1: política
 
-#### Fase 58 — v0.59.0 · Grupos sociales
+#### Fase 63 — v0.64.0 · Grupos sociales
 **Objetivo:** la población se divide en grupos con intereses (6.14).
 **Tareas**
 1. Grupos sociales con tamaño estimado por país, prioridades e ideología media.
@@ -2157,7 +2217,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran.
 **Hecho cuando:** cada decisión tiene ganadores y perdedores visibles.
 
-#### Fase 59 — v0.60.0 · Opinión pública
+#### Fase 64 — v0.65.0 · Opinión pública
 **Objetivo:** popularidad y temas de preocupación.
 **Tareas**
 1. Temas de preocupación con peso cambiante.
@@ -2169,7 +2229,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver cómo cambia la popularidad tras una medida impopular.
 **Hecho cuando:** el gobierno tiene una popularidad que responde a su gestión.
 
-#### Fase 60 — v0.61.0 · Medios de comunicación
+#### Fase 65 — v0.66.0 · Medios de comunicación
 **Objetivo:** lo que se cuenta influye en lo que se piensa.
 **Tareas**
 1. Libertad de prensa, medios públicos y privados y propaganda en los regímenes autoritarios.
@@ -2180,10 +2240,10 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** leer las portadas del día tras una decisión importante.
 **Hecho cuando:** los medios reflejan y amplifican lo que pasa.
 
-#### Fase 61 — v0.62.0 · Protestas y estabilidad
+#### Fase 66 — v0.67.0 · Protestas y estabilidad
 **Objetivo:** la sociedad puede presionar al gobierno.
 **Tareas**
-1. Manifestaciones, huelgas (ampliación de la Fase 34), disturbios y revueltas.
+1. Manifestaciones, huelgas (ampliación de la Fase 38), disturbios y revueltas.
 2. Gestión de las protestas (diálogo, concesiones, policía y represión, con consecuencias) y estabilidad del régimen (6.14).
 3. **Audiovisual:** animación de las protestas en el mapa y ambiente sonoro sintetizado de manifestación.
 
@@ -2191,7 +2251,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** provocar una huelga general y negociar su fin.
 **Hecho cuando:** la sociedad puede presionar al gobierno.
 
-#### Fase 62 — v0.63.0 · Partidos políticos
+#### Fase 67 — v0.68.0 · Partidos políticos
 **Objetivo:** los partidos de 2010 (6.15).
 **Tareas**
 1. Ideología en 4 ejes.
@@ -2202,7 +2262,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** revisar los partidos de España, Reino Unido y Alemania en 2010.
 **Hecho cuando:** el panorama político de 2010 es reconocible.
 
-#### Fase 63 — v0.64.0 · Líderes y vida de los partidos
+#### Fase 68 — v0.69.0 · Líderes y vida de los partidos
 **Objetivo:** personajes políticos.
 **Tareas**
 1. Líderes y personajes con carisma, competencia, edad, ideología y escándalos.
@@ -2213,7 +2273,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** abrir la pantalla de partidos y comparar a sus líderes.
 **Hecho cuando:** los partidos tienen líderes y pueden cambiar.
 
-#### Fase 64 — v0.65.0 · Parlamento: votaciones
+#### Fase 69 — v0.70.0 · Parlamento: votaciones
 **Objetivo:** el parlamento vota.
 **Tareas**
 1. Una o dos cámaras con los escaños de cada partido (desde la Fase 24 hay una, sin partidos).
@@ -2225,7 +2285,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** presentar los presupuestos en España, seguir su tramitación y ver la votación en el hemiciclo.
 **Hecho cuando:** el presupuesto y las leyes dependen del parlamento.
 
-#### Fase 65 — v0.66.0 · Parlamento: negociación y confianza
+#### Fase 70 — v0.71.0 · Parlamento: negociación y confianza
 **Objetivo:** negociar y sobrevivir en el parlamento.
 **Tareas**
 1. Negociación de apoyos (concesiones, inversiones regionales y cargos).
@@ -2236,7 +2296,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** negociar los presupuestos con un partido regional.
 **Hecho cuando:** se puede gobernar en minoría negociando.
 
-#### Fase 66 — v0.67.0 · Sistemas electorales
+#### Fase 71 — v0.72.0 · Sistemas electorales
 **Objetivo:** cómo se reparten los escaños.
 **Tareas**
 1. Sistemas D'Hondt, Sainte-Laguë, mayoritario, a dos vueltas, mixto y presidencial; barreras y circunscripciones.
@@ -2247,7 +2307,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver la fecha de las próximas elecciones de varios países.
 **Hecho cuando:** cada país tiene su sistema y su calendario electoral.
 
-#### Fase 67 — v0.68.0 · Voto y encuestas
+#### Fase 72 — v0.73.0 · Voto y encuestas
 **Objetivo:** saber cómo votaría la gente.
 **Tareas**
 1. Modelo de voto (6.15).
@@ -2258,7 +2318,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** seguir las encuestas durante 6 meses de gestión.
 **Hecho cuando:** las encuestas reflejan la gestión.
 
-#### Fase 68 — v0.69.0 · Campaña y noche electoral
+#### Fase 73 — v0.74.0 · Campaña y noche electoral
 **Objetivo:** ganar o perder el poder en las urnas.
 **Tareas**
 1. Campaña: presupuesto, mítines por región, debates y promesas.
@@ -2269,7 +2329,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** jugar hasta las elecciones generales españolas de 2011.
 **Hecho cuando:** se pueden ganar y perder elecciones en España y en 3 países más de prueba.
 
-#### Fase 69 — v0.70.0 · Leyes: catálogo
+#### Fase 74 — v0.75.0 · Leyes: catálogo
 **Objetivo:** catálogo de leyes (6.16).
 **Tareas**
 1. Formato de ley con opciones, efectos y reacciones.
@@ -2281,7 +2341,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** buscar las leyes vigentes en España en 2010.
 **Hecho cuando:** cada país tiene su situación legal de 2010.
 
-#### Fase 70 — v0.71.0 · Leyes: aprobación
+#### Fase 75 — v0.76.0 · Leyes: aprobación
 **Objetivo:** cambiar las leyes.
 **Tareas**
 1. Mayorías y referéndums; leyes constitucionales.
@@ -2293,7 +2353,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** aprobar una reforma laboral y ver sus efectos en 6 meses.
 **Hecho cuando:** las leyes cambian el país de forma visible.
 
-#### Fase 71 — v0.72.0 · Regímenes políticos
+#### Fase 76 — v0.77.0 · Regímenes políticos
 **Objetivo:** distintos sistemas políticos.
 **Tareas**
 1. Regímenes de 2010 (parlamentario, presidencial, monarquías, partido único, junta y teocracia) con los poderes del jugador en cada uno.
@@ -2304,7 +2364,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** jugar con un régimen autoritario y gobernar por decreto.
 **Hecho cuando:** cada régimen funciona con sus reglas.
 
-#### Fase 72 — v0.73.0 · Cambios de régimen
+#### Fase 77 — v0.78.0 · Cambios de régimen
 **Objetivo:** los regímenes pueden caer y transformarse.
 **Tareas**
 1. Golpes de Estado, revoluciones y transiciones democráticas.
@@ -2315,7 +2375,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** como un régimen autoritario, reprimir protestas y vigilar la lealtad del ejército.
 **Hecho cuando:** los regímenes pueden caer y transformarse.
 
-#### Fase 73 — v0.74.0 · Autonomía regional
+#### Fase 78 — v0.79.0 · Autonomía regional
 **Objetivo:** el país por dentro (6.17, parte 1).
 **Tareas**
 1. Nivel de autonomía por región y competencias transferidas.
@@ -2326,7 +2386,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** revisar las comunidades autónomas españolas y negociar su financiación.
 **Hecho cuando:** cada región tiene su nivel de autonomía y su financiación.
 
-#### Fase 74 — v0.75.0 · Gobiernos y elecciones regionales
+#### Fase 79 — v0.80.0 · Gobiernos y elecciones regionales
 **Objetivo:** las regiones tienen vida política propia.
 **Tareas**
 1. Gobiernos y parlamentos regionales en los países descentralizados.
@@ -2337,7 +2397,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** seguir unas elecciones autonómicas en España.
 **Hecho cuando:** las regiones tienen vida política propia.
 
-#### Fase 75 — v0.76.0 · Independentismo
+#### Fase 80 — v0.81.0 · Independentismo
 **Objetivo:** movimientos de secesión (6.17, parte 2).
 **Tareas**
 1. Identidad, apoyo a la independencia y apoyo exterior por región, con los movimientos de 2010.
@@ -2348,7 +2408,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver Escocia, Cataluña y Quebec en la capa de independentismo.
 **Hecho cuando:** los movimientos de 2010 existen y reaccionan.
 
-#### Fase 76 — v0.77.0 · Referéndums y nuevos países
+#### Fase 81 — v0.82.0 · Referéndums y nuevos países
 **Objetivo:** pueden nacer países nuevos.
 **Tareas**
 1. Referéndum pactado o unilateral, declaración unilateral y reconocimiento internacional.
@@ -2365,7 +2425,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 ### ETAPA F · Beta 2: tecnología y poder
 
-#### Fase 77 — v0.78.0 · Árboles tecnológicos: importación
+#### Fase 82 — v0.83.0 · Árboles tecnológicos: importación
 **Objetivo:** cargar las ~2.500 tecnologías del jugador (6.18).
 **Tareas**
 1. Script que lee los .docx de /fuentes/arboles/ (formato de 01_Energia.docx) y genera un JSON por rama.
@@ -2376,7 +2436,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** revisar el informe y corregir los errores que señale en los documentos.
 **Hecho cuando:** todo el árbol está cargado y validado.
 
-#### Fase 78 — v0.79.0 · Tecnologías: efectos y punto de partida
+#### Fase 83 — v0.84.0 · Tecnologías: efectos y punto de partida
 **Objetivo:** cada tecnología hace algo y cada país empieza con las suyas.
 **Tareas**
 1. Asignación de efectos a cada tecnología (propuesta automática por categoría, revisable por el jugador).
@@ -2387,7 +2447,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** comparar las tecnologías iniciales de EE. UU. y de Chad.
 **Hecho cuando:** todas las tecnologías tienen efectos y estado inicial.
 
-#### Fase 79 — v0.80.0 · Investigación
+#### Fase 84 — v0.85.0 · Investigación
 **Objetivo:** investigar.
 **Tareas**
 1. Puntos de investigación por rama (I+D público y privado, investigadores, centros y universidades).
@@ -2399,7 +2459,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** poner tres tecnologías en cola y ver avanzar la primera.
 **Hecho cuando:** se investiga con recursos reales.
 
-#### Fase 80 — v0.81.0 · Árbol de investigación
+#### Fase 85 — v0.86.0 · Árbol de investigación
 **Objetivo:** ver y notar la tecnología.
 **Tareas**
 1. Aplicación de los efectos (desbloqueos y mejoras).
@@ -2410,7 +2470,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** investigar una tecnología energética y ver el efecto en el mix.
 **Hecho cuando:** la tecnología transforma la economía y desbloquea contenido.
 
-#### Fase 81 — v0.82.0 · Fuerzas armadas
+#### Fase 86 — v0.87.0 · Fuerzas armadas
 **Objetivo:** ejércitos de 2010 (6.20, parte 1).
 **Tareas**
 1. Efectivos, presupuesto, preparación, moral y experiencia por país (datos reales y estimaciones).
@@ -2421,7 +2481,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver las fuerzas armadas de varios países.
 **Hecho cuando:** cada país tiene sus fuerzas armadas de 2010.
 
-#### Fase 82 — v0.83.0 · Equipamiento militar
+#### Fase 87 — v0.88.0 · Equipamiento militar
 **Objetivo:** comprar y fabricar armamento.
 **Tareas**
 1. Catálogo de equipamiento por tipo y generación tecnológica.
@@ -2432,7 +2492,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** comprar aviones a un aliado y ver el coste y el plazo.
 **Hecho cuando:** cada país tiene un ejército gestionable.
 
-#### Fase 83 — v0.84.0 · Unidades en el mapa
+#### Fase 88 — v0.89.0 · Unidades en el mapa
 **Objetivo:** fuerzas visibles y desplegables.
 **Tareas**
 1. Agrupaciones (brigadas o divisiones, flotas y escuadrones) en el mapa.
@@ -2443,18 +2503,18 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** desplegar una flota y mover tropas entre regiones.
 **Hecho cuando:** las fuerzas se mueven por el mapa.
 
-#### Fase 84 — v0.85.0 · Bases y logística
+#### Fase 89 — v0.90.0 · Bases y logística
 **Objetivo:** abastecer a las tropas.
 **Tareas**
 1. Bases propias y en el extranjero por acuerdo.
-2. Suministro y logística según el transporte (Fase 40); capa militar del mapa.
+2. Suministro y logística según el transporte (Fase 44); capa militar del mapa.
 3. **Audiovisual:** sonidos de despliegue e indicadores de suministro.
 
 **Tests:** una unidad sin suministro pierde preparación.
 **Prueba en el PC:** abrir una base en un país aliado.
 **Hecho cuando:** las fuerzas se mueven por el mapa con lógica.
 
-#### Fase 85 — v0.86.0 · Guerra: declaración y frentes
+#### Fase 90 — v0.91.0 · Guerra: declaración y frentes
 **Objetivo:** empezar y seguir una guerra.
 **Tareas**
 1. Causas de guerra y declaración (parlamento, opinión pública, ONU y alianzas).
@@ -2465,7 +2525,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver la guerra de Afganistán en curso al empezar.
 **Hecho cuando:** se puede declarar la guerra cumpliendo sus requisitos.
 
-#### Fase 86 — v0.87.0 · Combate
+#### Fase 91 — v0.92.0 · Combate
 **Objetivo:** conflictos armados (6.20, parte 2).
 **Tareas**
 1. Combate por región: modelo tipo Lanchester con terreno, tecnología, aire, suministro y moral.
@@ -2476,7 +2536,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** iniciar un conflicto limitado y seguirlo en el mapa.
 **Hecho cuando:** se puede librar una guerra completa.
 
-#### Fase 87 — v0.88.0 · Ocupación e insurgencia
+#### Fase 92 — v0.93.0 · Ocupación e insurgencia
 **Objetivo:** lo que pasa después de ganar.
 **Tareas**
 1. Ocupación de regiones, resistencia e insurgencia.
@@ -2487,7 +2547,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ocupar una región y ver la resistencia.
 **Hecho cuando:** la ocupación tiene costes.
 
-#### Fase 88 — v0.89.0 · Paz y fronteras
+#### Fase 93 — v0.94.0 · Paz y fronteras
 **Objetivo:** cerrar los conflictos.
 **Tareas**
 1. Alto el fuego, armisticio, negociación y tratados de paz (anexión, retirada, reparaciones, cambio de régimen o independencia).
@@ -2498,7 +2558,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** firmar una paz con cesión territorial.
 **Hecho cuando:** las guerras terminan y cambian el mapa.
 
-#### Fase 89 — v0.90.0 · Interior y justicia
+#### Fase 94 — v0.95.0 · Interior y justicia
 **Objetivo:** seguridad interior (6.21, parte 1).
 **Tareas**
 1. Criminalidad, policía y prisiones.
@@ -2509,7 +2569,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** aumentar la policía y ver la criminalidad al cabo de un año.
 **Hecho cuando:** la seguridad interior responde a las decisiones.
 
-#### Fase 90 — v0.91.0 · Corrupción y terrorismo
+#### Fase 95 — v0.96.0 · Corrupción y terrorismo
 **Objetivo:** seguridad interior (6.21, parte 2).
 **Tareas**
 1. Corrupción: pérdidas de gasto, escándalos y lucha anticorrupción.
@@ -2520,7 +2580,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** lanzar un plan anticorrupción y ver los escándalos que destapa.
 **Hecho cuando:** la seguridad interior influye en la política y la economía.
 
-#### Fase 91 — v0.92.0 · Emisiones y clima
+#### Fase 96 — v0.97.0 · Emisiones y clima
 **Objetivo:** el planeta reacciona (6.22, parte 1).
 **Tareas**
 1. Emisiones por sector y país; contaminación local y su efecto en la salud.
@@ -2531,7 +2591,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver la capa de emisiones y la temperatura al cabo de 10 años.
 **Hecho cuando:** las emisiones calientan el planeta.
 
-#### Fase 92 — v0.93.0 · Desastres y acuerdos climáticos
+#### Fase 97 — v0.98.0 · Desastres y acuerdos climáticos
 **Objetivo:** el planeta reacciona (6.22, parte 2).
 **Tareas**
 1. El clima cambia la frecuencia de las catástrofes de la Fase 23 (sequías, inundaciones, olas de calor).
@@ -2548,7 +2608,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 ### ETAPA G · Beta 3: mundo vivo
 
-#### Fase 93 — v0.94.0 · IA: personalidad y economía
+#### Fase 98 — v0.99.0 · IA: personalidad y economía
 **Objetivo:** los países no jugadores se gobiernan solos (6.24, parte 1).
 **Tareas**
 1. Personalidad de cada país (régimen, ideología e historia).
@@ -2559,7 +2619,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** observar cómo gestiona Francia su presupuesto durante 2 años.
 **Hecho cuando:** los países no jugadores gestionan su economía.
 
-#### Fase 94 — v0.95.0 · IA: leyes y crisis
+#### Fase 99 — v0.100.0 · IA: leyes y crisis
 **Objetivo:** los países no jugadores hacen política.
 **Tareas**
 1. Leyes coherentes con su gobierno.
@@ -2570,7 +2630,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** observar cómo gestiona Francia una crisis.
 **Hecho cuando:** los países no jugadores se gobiernan de forma creíble.
 
-#### Fase 95 — v0.96.0 · IA: diplomacia y comercio
+#### Fase 100 — v0.101.0 · IA: diplomacia y comercio
 **Objetivo:** los países actúan en el mundo (6.24, parte 2).
 **Tareas**
 1. Diplomacia, comercio y tratados según sus intereses.
@@ -2581,7 +2641,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** sancionar a un país y ver su respuesta.
 **Hecho cuando:** el mundo responde con lógica al jugador.
 
-#### Fase 96 — v0.97.0 · IA: ejército y organizaciones
+#### Fase 101 — v0.102.0 · IA: ejército y organizaciones
 **Objetivo:** los países se defienden y se alían.
 **Tareas**
 1. Decisiones militares: rearme, alianzas, intervenciones y guerras con motivo, capacidad y apoyo.
@@ -2592,7 +2652,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** amenazar a un vecino y ver la reacción de sus aliados.
 **Hecho cuando:** los demás países usan el ejército y las organizaciones con lógica.
 
-#### Fase 97 — v0.98.0 · Motor de eventos
+#### Fase 102 — v0.103.0 · Motor de eventos
 **Objetivo:** imprevistos (6.23).
 **Tareas**
 1. Motor de eventos: condiciones, probabilidad, opciones y efectos.
@@ -2603,7 +2663,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** filtrar el teletipo por un país.
 **Hecho cuando:** los eventos ocurren y se pueden responder.
 
-#### Fase 98 — v0.99.0 · Catálogo de eventos
+#### Fase 103 — v0.104.0 · Catálogo de eventos
 **Objetivo:** partidas con sorpresas.
 **Tareas**
 1. Unos 50 eventos económicos y sociales.
@@ -2614,7 +2674,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** jugar un año y responder a varios eventos.
 **Hecho cuando:** las partidas tienen sorpresas variadas.
 
-#### Fase 99 — v0.100.0 · Eventos históricos
+#### Fase 104 — v0.105.0 · Eventos históricos
 **Objetivo:** historia opcional desde 2010.
 **Tareas**
 1. Eventos históricos condicionados: rescates del euro, Primavera Árabe, Fukushima, Sudán del Sur, Crimea, etc.
@@ -2625,7 +2685,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** jugar con y sin eventos históricos y comparar.
 **Hecho cuando:** los eventos históricos ocurren sin forzar resultados.
 
-#### Fase 100 — v0.101.0 · Credibilidad histórica
+#### Fase 105 — v0.106.0 · Credibilidad histórica
 **Objetivo:** el periodo 2010–2015 se parece a la realidad.
 **Tareas**
 1. Tests de credibilidad 2010–2015 frente al histórico real.
@@ -2636,7 +2696,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** ver el gráfico de la partida frente a la realidad para España.
 **Hecho cuando:** el modo histórico funciona sin forzar resultados.
 
-#### Fase 101 — v0.102.0 · Comparador y clasificaciones
+#### Fase 106 — v0.107.0 · Comparador y clasificaciones
 **Objetivo:** entender el mundo de un vistazo.
 **Tareas**
 1. Comparador de países con gráficos.
@@ -2647,7 +2707,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** comparar España con Italia en 10 indicadores.
 **Hecho cuando:** el jugador puede comparar países con facilidad.
 
-#### Fase 102 — v0.103.0 · Informes e historial de la partida
+#### Fase 107 — v0.108.0 · Informes e historial de la partida
 **Objetivo:** recordar lo que ha pasado.
 **Tareas**
 1. Informe anual del país.
@@ -2664,7 +2724,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 ### ETAPA H · Versión candidata
 
-#### Fase 103 — v0.104.0 · Tutorial
+#### Fase 108 — v0.109.0 · Tutorial
 **Objetivo:** aprender a jugar jugando.
 **Tareas**
 1. Guion del tutorial: primeros pasos y conceptos clave.
@@ -2675,7 +2735,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** hacer el tutorial completo.
 **Hecho cuando:** un jugador nuevo entiende lo básico en 15 minutos.
 
-#### Fase 104 — v0.105.0 · Ayuda y enciclopedia
+#### Fase 109 — v0.110.0 · Ayuda y enciclopedia
 **Objetivo:** resolver dudas sin salir del juego.
 **Tareas**
 1. Tooltips en todos los indicadores («qué es» y «qué lo afecta»).
@@ -2686,7 +2746,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** consultar qué afecta al paro desde su tooltip.
 **Hecho cuando:** todo indicador se explica en el propio juego.
 
-#### Fase 105 — v0.106.0 · Equilibrado
+#### Fase 110 — v0.111.0 · Equilibrado
 **Objetivo:** un mundo estable y creíble a largo plazo.
 **Tareas**
 1. Partidas automáticas de 20 años con distintas semillas.
@@ -2697,7 +2757,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** jugar 10 años a la velocidad más rápida y revisar el mundo.
 **Hecho cuando:** ningún país diverge de forma absurda.
 
-#### Fase 106 — v0.107.0 · Dificultad y revisión final
+#### Fase 111 — v0.112.0 · Dificultad y revisión final
 **Objetivo:** elegir el reto y comprobarlo todo.
 **Tareas**
 1. Niveles de dificultad.
@@ -2708,7 +2768,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** jugar el mismo año en Fácil y en Realista.
 **Hecho cuando:** la dificultad se nota y todo lo anterior se sigue cumpliendo.
 
-#### Fase 107 — v0.108.0 · Rendimiento
+#### Fase 112 — v0.113.0 · Rendimiento
 **Objetivo:** fluido en un PC de gama media.
 **Tareas**
 1. Optimización para PC de gama media (gráficos integrados) y niveles de calidad Bajo, Medio y Alto.
@@ -2719,7 +2779,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** jugar 10 años a la velocidad más rápida sin tirones.
 **Hecho cuando:** una partida de 10 años va fluida.
 
-#### Fase 108 — v0.109.0 · App instalable y accesibilidad
+#### Fase 113 — v0.114.0 · App instalable y accesibilidad
 **Objetivo:** instalar el juego y que todo el mundo pueda jugarlo.
 **Tareas**
 1. PWA: instalable en el PC como una aplicación y jugable sin conexión.
@@ -2730,7 +2790,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** instalar el juego en el PC y abrirlo sin conexión.
 **Hecho cuando:** se instala en el PC y funciona sin conexión.
 
-#### Fase 109 — v0.110.0 · Más leyes
+#### Fase 114 — v0.115.0 · Más leyes
 **Objetivo:** contenido completo: leyes.
 **Tareas**
 1. Ampliar el catálogo a unas 150 leyes.
@@ -2741,7 +2801,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** buscar leyes de varias categorías y aprobar alguna nueva.
 **Hecho cuando:** hay unas 150 leyes.
 
-#### Fase 110 — v0.111.0 · Más partidos, eventos y textos
+#### Fase 115 — v0.116.0 · Más partidos, eventos y textos
 **Objetivo:** contenido completo.
 **Tareas**
 1. Partidos reales en más países.
@@ -2763,7 +2823,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 |---|---|
 | v1.1 | Grandes empresas reales con nombre (2010) y mercado bursátil por empresa |
 | v1.2 | Oposición jugable: liderar un partido, ganar elecciones, mociones, movilizaciones |
-| v1.3 | Servicios de inteligencia: espionaje, contraespionaje, operaciones encubiertas |
+| v1.3 | Servicios de inteligencia avanzados: redes de agentes, robo de tecnología y operaciones encubiertas |
 | v1.4 | Ciberguerra y robo de tecnología |
 | v1.5 | Armas nucleares completas: doctrina, disuasión, ataque, invierno nuclear |
 | v1.6 | Espacio: satélites, estaciones, base lunar y más allá (según la rama Espacio) |
@@ -2909,7 +2969,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 16/11/2026 | Los gráficos de sectores se sustituyen por una «barra de partes» (una barra dividida en tramos con su porcentaje y leyenda): se comparan mejor los tamaños y se lee igual con daltonismo; todos los gráficos tienen vista de tabla | Buenas prácticas de visualización de datos (f7-t2) | 7, 9 |
 | 16/11/2026 | Un ajuste de una fase cuya versión ya se ha superado va a la fase activa y sale en su siguiente versión de corrección | Petición del jugador sobre los colores del mapa al probar la v0.8.0 | 10, 12 |
 | 16/11/2026 | Color de cada país en el mapa político según el que se le asocia: el de su bandera (script `18-colores-banderas.ts`) corregido por una lista revisable de colores tradicionales (España amarillo, Reino Unido rojo, Marruecos rojo y verde, Italia verde azulado…), dentro de la paleta y sin colores parecidos entre vecinos; los países más grandes conservan antes su color (ajuste f7-a1) | Petición del jugador (opción B) | 7, 9, 13 |
-| 16/11/2026 | Barra de secciones y ventanas de todas las secciones adelantadas de la Fase 10 a la v0.8.1, vacías hasta su fase; historial de leyes en la pantalla «Leyes» (Fase 70) (ajuste f7-a2) | Petición del jugador (opción B): esperaba la base de las ventanas en la Fase 7 | 7, 9, 13 |
+| 16/11/2026 | Barra de secciones y ventanas de todas las secciones adelantadas de la Fase 10 a la v0.8.1, vacías hasta su fase; historial de leyes en la pantalla «Leyes» (Fase 75) (ajuste f7-a2) | Petición del jugador (opción B): esperaba la base de las ventanas en la Fase 7 | 7, 9, 13 |
 | 16/11/2026 | Colores de país rehechos: tabla completa de colores representativos (el que se asocia a cada país, no solo el principal de su bandera: Rumanía amarillo, Portugal rojo…), revisable por el jugador, y colores libres alrededor de ese tono en lugar de una paleta cerrada, para que vecinos y países cercanos lleven siempre colores claramente distintos (ajuste f7-a3) | Petición del jugador: los colores de la v0.8.1 no eran los representativos y volvía a notarse la repetición | 7, 13 |
 | 16/11/2026 | Barra de 8 apartados con sub-barra, sin «Más», y Gobierno separado de Ministerios: cada ministerio con su ventana (resumen, presupuesto, leyes, acciones e infraestructuras); los iconos de los ministerios se adelantan de la Fase 29 (ajuste f7-a4) | Petición del jugador (referencia: Power & Revolution) | 7, 9, 13 |
 | 16/11/2026 | Fase 8 concretada con el jugador: régimen y cargos de Wikidata a 1 de enero de 2010 (con correcciones anotadas), ficha con pestañas y retratos ilustrados propios: homenajes de los líderes reales de los países importantes y genéricos para el resto; la tarea audiovisual se divide en dos | Plan de la Fase 8 aprobado por el jugador | 7.1, 9, 13 |
@@ -2935,7 +2995,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 17/11/2026 | Crisis de deuda concretada al programarla (tarea f18-t3): en el impago, moratoria de intereses durante 4 años y recortes también de las pensiones hasta cerrar el déficit; el ajuste del FMI es proporcional al déficit que sobra; si un rescate acaba con los mercados cerrados, se vuelve a elegir; el impago contagia y el rescate hace de cortafuegos; si el jugador cierra la ventana sin elegir, se le pregunta el mes siguiente; desaparece la fila «Ajuste forzoso» de la ficha | Calibración de la tarea f18-t3 (con el diseño aprobado por el jugador) | 6.2, 9 |
 | 18/11/2026 | Hacienda jugable y nuevo orden: el presupuesto se ve en dinero y en % del total (el % del PIB, en la ayuda); el gasto de los ministerios queda fijo en dinero hasta que se decida; deuda jugable (emitir, amortizar y recomprar, negociar y pedir ayuda preventiva); la Fase 19 pasa a ser el presupuesto jugable y la 20 la deuda jugable, los impuestos se adelantan a las 21 y 22, el banco central se junta con la pantalla de Economía en la 23, la moneda pasa a la 24 y los bancos a la 25; regla 21 (jugable en cada fase) | Prueba de la v0.18.0 por el jugador («falta jugabilidad»; «el presupuesto no es un % del PIB») | 6.2, 9, 11, 13 |
 | 18/11/2026 | Fase 19 concretada con el jugador: presupuesto anual con cambios a mitad de año y prórroga; cada ministerio con sus 4 partidas; la subida de las pensiones y la prestación por parado también se deciden; la IA aprueba su presupuesto según su situación; la fase sigue con 4 tareas | Plan de la Fase 19 aprobado por el jugador | 6.2, 9, 13 |
-| 18/11/2026 | Presupuesto de cada ministerio en su ventana (ajustes f19-a1 a f19-a3, v0.20.1): Gobierno › Presupuesto queda para ver y para un ajuste general; cada ministerio decide el suyo en su pestaña «Presupuesto», como en Power & Revolution, con cifras (empleados, sueldos, puestos nuevos) y porcentajes; cada cambio vale cuando le toca (anual en enero, extraordinario el mes siguiente, puestos tras la oposición, despidos con indemnización, obras según se construyen desde la Fase 39); los puestos nuevos sacan gente del paro; pensiones y prestación por desempleo, en Trabajo y Seguridad Social | Mensaje del jugador tras ver la v0.20.0 (PR #39) | 6.2, 9, 13 |
+| 18/11/2026 | Presupuesto de cada ministerio en su ventana (ajustes f19-a1 a f19-a3, v0.20.1): Gobierno › Presupuesto queda para ver y para un ajuste general; cada ministerio decide el suyo en su pestaña «Presupuesto», como en Power & Revolution, con cifras (empleados, sueldos, puestos nuevos) y porcentajes; cada cambio vale cuando le toca (anual en enero, extraordinario el mes siguiente, puestos tras la oposición, despidos con indemnización, obras según se construyen desde la Fase 43); los puestos nuevos sacan gente del paro; pensiones y prestación por desempleo, en Trabajo y Seguridad Social | Mensaje del jugador tras ver la v0.20.0 (PR #39) | 6.2, 9, 13 |
 | 18/11/2026 | Fase 20 concretada con el jugador: la deuda y el Tesoro, en el Ministerio de Economía y Hacienda; Tesoro automático que se puede apagar; negociación por rondas de oferta y contraoferta; ayuda del FMI, del fondo de la zona euro y de países con superávit | Plan de la Fase 20 aprobado por el jugador | 6.2, 9, 13 |
 | 18/11/2026 | El Tesoro en el motor (tarea f20-t1): curva de tipos por plazo, calendario de vencimientos de 10 años, colchón de un mes de gasto y avisos de tesorería. El test de la recompra se precisa: con la prima alta la deuda está barata (cotiza por debajo de su valor), así que lo caro es recomprarla con dinero prestado (sube los intereses) o recomprar cuando el mercado pide menos de lo que paga la deuda | Al programarlo: el plan decía «recomprar con la prima alta sale caro», que no es lo que pasa en los mercados | 6.2, 9 |
 | 21/12/2026 | El rescate de los bancos irlandeses de 2010 (21,4 % del PIB, Eurostat) cuenta como gasto de una sola vez: Irlanda empieza con el déficit de cada año (un 10,8 % del PIB) y no con el 32,2 % de aquel año; la deuda de 2010 ya lo incluye (ajuste f20-a1, v0.21.1) | Al simular el mundo hasta 2018: el gasto del rescate se repetía todos los años | 4, 6.2 |
@@ -2945,9 +3005,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | No todos los países mejoran (ajuste f20-a4, v0.21.2): cada gobierno de la IA tiene una gestión buena, regular o mala, que sale de sus instituciones y del azar de la partida y cambia cada pocos años. Los mal gobernados se endeudan y se desgastan, y solo mejoran algo mientras los tutelan el FMI o el fondo del euro | Decisión del jugador: «la IA no tiene por qué mejorar siempre»; cómo hacerlo lo dejó en manos del proyecto | 5, 6.2 |
 | 22/12/2026 | Tres fases nuevas y las demás, tres números más adelante: 22, despacho central; 23, catástrofes, crisis y decisiones; 24, impuestos de cada ministerio y Parlamento. Los desastres naturales, que iban con el clima, se adelantan | Mensaje del jugador tras fusionar la v0.22.0: que a los países les vaya mal por decisiones, catástrofes, crisis, manifestaciones o leyes y no porque lo decida el juego; muchos más impuestos, también en cada ministerio y en el Parlamento; interfaz más Power & Revolution | 6.3, 6.22, 6.23, 7, 9, 13 |
 | 22/12/2026 | Catástrofes, crisis y decisiones (v0.24.0): la «gestión» fija de la v0.21.2 desaparece. A cada país le va según lo que le pasa (36 sucesos) y lo que decide su gobierno (22 leyes, presupuestos y respuestas), y queda en su historial. El jugador responde gastando más, pidiendo ayuda o negociando, y ayuda a otros con dinero y efectivos. | 6.22, 6.23, 7, 9 |
-| 22/12/2026 | Impuestos de cada ministerio y Parlamento (v0.25.0): de 17 a 79 impuestos, tasas, recargos y copagos, cada uno con su ministerio. Se cambian desde el ministerio, desde Gobierno › Impuestos o desde Política › Parlamento, y se votan: cuentan la popularidad, cuánto suben y a quién. Sin partidos ni negociación hasta las fases 63 a 65. | Decisión del jugador |
-| 22/12/2026 | Efectos de los impuestos y simulador (v0.26.0): los impuestos mueven los precios, la desigualdad (Gini) y las empresas, que se van si pagan mucho más que al empezar; suceso con decisión «una gran empresa amenaza con irse»; el simulador compara hacerlo con no hacerlo y, después, lo previsto con lo que pasa. La Fase 51 añade los demás motivos para que una empresa se vaya (salarios, energía y riesgo político) | Plan de la Fase 25, con el criterio del jugador de que a un país le vaya mal por sus decisiones | 6.3, 6.9, 9 |
-| 22/12/2026 | Las votaciones del Parlamento llevan su tiempo: tramitación con plazos y fecha de votación para impuestos, leyes y presupuestos, en la Fase 64 | Mensaje del jugador tras fusionar la v0.26.0 | 6.15, 9 |
+| 22/12/2026 | Impuestos de cada ministerio y Parlamento (v0.25.0): de 17 a 79 impuestos, tasas, recargos y copagos, cada uno con su ministerio. Se cambian desde el ministerio, desde Gobierno › Impuestos o desde Política › Parlamento, y se votan: cuentan la popularidad, cuánto suben y a quién. Sin partidos ni negociación hasta las fases 68 a 70. | Decisión del jugador |
+| 22/12/2026 | Efectos de los impuestos y simulador (v0.26.0): los impuestos mueven los precios, la desigualdad (Gini) y las empresas, que se van si pagan mucho más que al empezar; suceso con decisión «una gran empresa amenaza con irse»; el simulador compara hacerlo con no hacerlo y, después, lo previsto con lo que pasa. La Fase 55 añade los demás motivos para que una empresa se vaya (salarios, energía y riesgo político) | Plan de la Fase 25, con el criterio del jugador de que a un país le vaya mal por sus decisiones | 6.3, 6.9, 9 |
+| 22/12/2026 | Las votaciones del Parlamento llevan su tiempo: tramitación con plazos y fecha de votación para impuestos, leyes y presupuestos, en la Fase 69 | Mensaje del jugador tras fusionar la v0.26.0 | 6.15, 9 |
 | 22/12/2026 | Tres velocidades con una, dos y tres flechas (un año en unos 29, 9 y 3 minutos) en lugar de las seis de ×1 a ×64: más rápido y más fácil de elegir | Mensaje del jugador: acelerar el tiempo y quitar ×8, o tres velocidades con flechas | 5, 7, 13 |
 | 22/12/2026 | Lenguaje más correcto y con trato impersonal en todo el juego: guía de redacción (7.2), unos 600 textos reescritos y un test que la vigila | Mensaje del jugador tras fusionar la v0.26.0: más correcto y menos coloquial, sin llegar a ser técnico | 7.2, 13 |
 | 22/12/2026 | Fase 26 concretada con el jugador: en la zona euro se influye en el BCE (petición y apoyos, con votos según la economía); con un banco independiente se presiona, se nombra al gobernador o se reforma su ley en el Parlamento; si lo controla el Gobierno, tipos, objetivo de inflación y crear dinero. Reunión mensual con fecha; salir del euro, en la Fase 27 | Plan de la Fase 26 aprobado por el jugador | 6.1, 9, 13 |
@@ -2959,6 +3019,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Fase 30: equipo de cuatro asesores contratados, con acierto y coste; avisan sin interrumpir; informe del mes con un aviso discreto; centro de notificaciones que se configura por tipo de aviso | Respuestas del jugador al plan de la Fase 30 | 7 |
 | 23/12/2026 | Menos propuestas de los ministros (v0.30.1): solo llegan a menudo en la dificultad fácil o si el país va muy mal | Mensaje del jugador tras fusionar la v0.30.0 | 6.4 |
 | 23/12/2026 | Ministros y asesores miran las cuentas del Estado y también proponen recortes, uno por ministerio, que ahorran todos los años (v0.31.1). Los ministros poco competentes siguen pidiendo gasto | Mensaje del jugador al probar los presupuestos: con España en déficit, todos los ministros pedían más dinero | 6.4, 7 |
+| 23/12/2026 | Cinco fases nuevas y las demás, renumeradas: 31, deuda con consecuencias; 32, jugar con la deuda; 33, acciones de cada ministerio; 34, reuniones con personajes; 60, servicios secretos y juego sucio (antes, en la v1.3) | Mensaje del jugador: endeudarse casi no tenía consecuencias, y el juego debe parecerse más a Power & Revolution | 6.2, 7, 9, 13 |
+| 23/12/2026 | Deuda: el castigo es gradual (más intereses, menos crecimiento y menos popularidad), también con moneda propia; la quiebra va por fases con decisiones y puede acabar con el Gobierno (el fin de la partida se puede desactivar). Con la deuda también se gana: invertir con ella, bonos para la población, elegir a quién se debe y comprar la de otros países | Respuestas del jugador al plan de la Fase 31 | 6.2, 9, 13 |
+| 23/12/2026 | El aspecto del juego se mantiene; lo que se acerca a Power & Revolution es la mecánica de la interfaz (listas de acciones, cifras que se cambian en el sitio, fichas de personajes) | Respuesta del jugador al plan de la Fase 31 | 7 |
 
 ---
 
@@ -2982,7 +3045,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Unidad de tiempo visible | 1 día (sección 5) / reloj por horas del día, como en Power & Revolution | **Decidido por el jugador (16/11/2026, issue n.º 3):** reloj por horas, con la hora local de la capital del jugador; ×1 = una hora cada 2 s (un día en 48 s; ajuste f11-a2, 17/11/2026, antes 0,5 s), ×2, ×8, ×16, ×32 y ×64 (ajustes f11-a3 y f11-a4, sin ×4), y desde el 22/12/2026 tres velocidades más rápidas (ajuste f25-a3); la simulación mantiene sus ritmos diario, semanal, mensual y anual. Noche y día en el mapa (ajuste f11-a1, 17/11/2026: la noche va de las 20:00 a las 7:00 en la capital del jugador todo el año; sin horario de verano ni diferencias horarias entre países) |
 | Azar de la partida | Repetible con la misma semilla / distinto en cada partida | **Decidido por el jugador (17/11/2026):** distinto en cada partida, sin semilla que elegir (se quita de «Nueva partida», ajuste f11-a5); la IA de 200 países no debe repetir decisiones ni las del jugador tener siempre la misma consecuencia. Al cargar una partida guardada en un punto anterior, repetir lo mismo puede dar el mismo resultado o no |
 | Música ambiental | Una pieza / tranquila / tensa / las dos según la situación; generativa / piezas fijas; solo en la partida / también en el menú | **Decidido por el jugador (17/11/2026):** las dos según la situación (la tensa, con crisis, guerras y elecciones); piezas fijas compuestas con código pero abundantes, para que no se repitan en poco tiempo; en el menú y en la partida |
-| Pausa automática | Sucesos importantes / fin de efectos / cada mes / cada año; ventana central / franja bajo la barra | **Decidido por el jugador (17/11/2026):** una opción, «Sucesos importantes» (cualquier suceso importante: elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…), con aviso en una ventana en el centro y sonido. Los efectos en curso se ven en la explicación de cada dato y en la ventana «Efectos en curso» de Informes. La luna de miel de la popularidad no caduca todavía: espera a la opinión pública (Fase 59) |
+| Pausa automática | Sucesos importantes / fin de efectos / cada mes / cada año; ventana central / franja bajo la barra | **Decidido por el jugador (17/11/2026):** una opción, «Sucesos importantes» (cualquier suceso importante: elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…), con aviso en una ventana en el centro y sonido. Los efectos en curso se ven en la explicación de cada dato y en la ventana «Efectos en curso» de Informes. La luna de miel de la popularidad no caduca todavía: espera a la opinión pública (Fase 64) |
 | Guardar y cargar | Ranuras: 3 / 5 / sin límite; automáticos: el último / los 3 últimos / los 3 últimos y uno por año; botones en la barra / menú de la partida; en el inicio, «Continuar» y «Cargar» / solo «Cargar» | **Decidido por el jugador (17/11/2026):** cinco ranuras manuales (pregunta antes de sobrescribir); guardado automático al empezar cada mes, del que se conservan los tres últimos, más el del 1 de enero de cada año; se guarda y se carga desde el menú de la partida (botón «Menú»: Guardar, Cargar, Ajustes y Salir, que pregunta si guardar antes) y con Ctrl+S; en el inicio, «Continuar» (la partida más reciente) y «Cargar partida». Los guardados manuales pueden llevar un nombre (ajuste f14-a1, petición del jugador). Las partidas del navegador se conservan mientras no se borren los datos del sitio; para llevarlas a otro navegador u ordenador, o como copia de seguridad, se exportan a un archivo .json |
 | Economía: sectores y azar | 3 sectores / uno / más sectores; variaciones al azar / sin azar; arranque real de 2010 / crecimiento normal | **Decidido por el jugador (17/11/2026):** siete sectores con datos reales de la ONU (sección 6.1); sin azar en la economía, que cambia por las decisiones del jugador y de la IA (inversión, gasto, impuestos, servicios…); arranque con el crecimiento real de 2010, que converge al potencial; se ve en la ficha de cada país y en Economía › Economía |
 | Economía sin intervención y dureza | Según sus datos / casi quieta; corregir ya / en la Fase 16; adelantar presupuesto y deuda / mantener el orden; dureza según la dificultad / siempre realista / manejable | **Decidido por el jugador (17/11/2026):** sin intervención, cada país sigue sus datos (nada mejora solo; con desequilibrios cae en crisis); se corrige ya en la v0.16.1 (ajuste f15-a1); el presupuesto y la deuda pasan a las Fases 17 y 18; la dureza depende de la dificultad («realista», como la realidad) |
@@ -3003,7 +3066,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | Ventanas de las secciones | En la Fase 10 (A) / ya, vacías hasta su fase (B) | **Decidido por el jugador (16/11/2026):** B, en la v0.8.1; en la v0.8.2, barra de 8 apartados con sub-barra y una ventana por ministerio |
 | Elegir país en la nueva partida | Mapa grande y panel / menú con mapa pequeño | **Decidido por el jugador (16/11/2026):** mapa grande a pantalla completa y panel a la izquierda con la lista ordenable, el resumen del país y las opciones |
 | Tesorería inicial (provisional) | 0 y el déficit real / estimada con fórmula | **Decidido por el jugador (16/11/2026):** estimada con fórmula a partir de los ingresos del Estado (FMI), marcada como provisional hasta la economía. **Fórmula (f10-t2, `src/sim/config/inicio.json`):** ingresos de las administraciones públicas de 2010 (% del PIB, FMI Monitor Fiscal) × PIB / 12, es decir, los ingresos de un mes, redondeados al millón de dólares. La sustituye el presupuesto (Fase 17) |
-| Popularidad inicial (provisional) | Estimada con fórmula / 50 % para todos | **Decidido por el jugador (16/11/2026):** estimada con el crecimiento, el paro, la inflación y los años del líder en el cargo, marcada como provisional hasta la opinión pública. **Fórmula (f10-t2, `src/sim/config/inicio.json`):** 50 + crecimiento ((PIB % − 2) × 2, entre −10 y +10) + paro ((paro % − 7) × −0,6, entre −12 y +6) + inflación ((inflación % − 3) × −0,5, entre −10 y +3) − 1,2 por año del jefe de Gobierno en el cargo (máximo −12) + 6 en su primer año + 5 en los regímenes sin elecciones libres (partido único, monarquía absoluta, junta y teocracia); el resultado, redondeado y entre 15 y 85. La sustituye la opinión pública (Fase 59) |
+| Popularidad inicial (provisional) | Estimada con fórmula / 50 % para todos | **Decidido por el jugador (16/11/2026):** estimada con el crecimiento, el paro, la inflación y los años del líder en el cargo, marcada como provisional hasta la opinión pública. **Fórmula (f10-t2, `src/sim/config/inicio.json`):** 50 + crecimiento ((PIB % − 2) × 2, entre −10 y +10) + paro ((paro % − 7) × −0,6, entre −12 y +6) + inflación ((inflación % − 3) × −0,5, entre −10 y +3) − 1,2 por año del jefe de Gobierno en el cargo (máximo −12) + 6 en su primer año + 5 en los regímenes sin elecciones libres (partido único, monarquía absoluta, junta y teocracia); el resultado, redondeado y entre 15 y 85. La sustituye la opinión pública (Fase 64) |
 | Buscador | Caja fija arriba / lupa y ventana central | **Decidido por el jugador (16/11/2026):** lupa arriba y tecla B, que abren una ventana de búsqueda en el centro; encuentra países, regiones y ciudades |
 | Ficha de región | Solo datos que ya hay / con el líder regional de 2010 | **Decidido por el jugador (16/11/2026):** ficha con pestañas como la de país, con la actividad económica principal y los recursos de cada región |
 | Retratos de los cargos | Silueta genérica / medallón con emblema / ilustración de los líderes reales | **Decidido por el jugador (16/11/2026):** bustos ilustrados propios, homenajes e interpretaciones de los líderes de 2010 en los países y figuras importantes; en los países menores, genéricos según su región y el estilo de su régimen. Nunca fotografías. En la v0.9.1, más homenajes y retratos que no se parezcan entre sí |
