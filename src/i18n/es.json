@@ -2864,6 +2864,106 @@
           "nombre": "Campaña fallida",
           "titular": "La campaña sobre {ministerio} se vuelve contra el Gobierno de {pais}",
           "texto": "Los anuncios no se corresponden con el servicio que recibe la población, y las críticas aumentan."
+        },
+        "gastosPresidencia": {
+          "nombre": "Reducción de gastos de Presidencia",
+          "titular": "{pais} reduce los gastos de Presidencia",
+          "texto": "Menos altos cargos, coches oficiales y actos. Ahorra poco, pero la población lo valora."
+        },
+        "comprasCentralizadas": {
+          "nombre": "Compras centralizadas",
+          "titular": "{pais} une las compras de sus ministerios",
+          "texto": "Un solo organismo compra el material de todos los ministerios para pagar menos."
+        },
+        "cerrarEmbajadas": {
+          "nombre": "Cierre de embajadas",
+          "titular": "{pais} cierra varias embajadas",
+          "texto": "Cierra las que menos actividad tienen y reparte su trabajo entre las cercanas."
+        },
+        "aplazarArmamento": {
+          "nombre": "Aplazamiento de armamento",
+          "titular": "{pais} aplaza la compra de armamento",
+          "texto": "Retrasa los programas de armamento más caros y alarga la vida del material actual."
+        },
+        "ajusteSeguridad": {
+          "nombre": "Ajuste en Interior",
+          "titular": "{pais} reduce el gasto en seguridad",
+          "texto": "Menos vehículos nuevos y menos mantenimiento de comisarías y prisiones."
+        },
+        "agruparJuzgados": {
+          "nombre": "Agrupación de juzgados",
+          "titular": "{pais} agrupa sus juzgados más pequeños",
+          "texto": "Comparten edificio y servicios. Algunos ciudadanos quedan más lejos de su juzgado."
+        },
+        "ajusteSanitario": {
+          "nombre": "Ajuste sanitario",
+          "titular": "{pais} reduce el gasto de sus hospitales",
+          "texto": "Menos material, menos horas de quirófano y menos servicios subcontratados. Es muy impopular."
+        },
+        "ajusteEducativo": {
+          "nombre": "Ajuste educativo",
+          "titular": "{pais} reduce el gasto de sus colegios",
+          "texto": "Menos ayudas para comedor, transporte y material. Suele provocar protestas."
+        },
+        "revisarInvestigacion": {
+          "nombre": "Revisión de ayudas a la investigación",
+          "titular": "{pais} reduce las ayudas a la investigación",
+          "texto": "Solo se financian los proyectos con mejores resultados."
+        },
+        "revisarEmpleo": {
+          "nombre": "Revisión de los programas de empleo",
+          "titular": "{pais} reduce sus programas de empleo",
+          "texto": "Se cierran los cursos y las ayudas a la contratación que menos empleo crean."
+        },
+        "retirarAyudasEmpresas": {
+          "nombre": "Retirada de ayudas a empresas",
+          "titular": "{pais} retira ayudas a sus empresas",
+          "texto": "Dejan de recibir dinero público las empresas que no lo necesitan para seguir abiertas."
+        },
+        "aplazarRedElectrica": {
+          "nombre": "Aplazamiento de obras energéticas",
+          "titular": "{pais} aplaza obras de su red de energía",
+          "texto": "Se retrasan las líneas y los almacenes menos urgentes."
+        },
+        "aplazarObras": {
+          "nombre": "Aplazamiento de obras públicas",
+          "titular": "{pais} aplaza obras públicas",
+          "texto": "Se retrasan carreteras y vías que aún no se han empezado."
+        },
+        "compartirRedes": {
+          "nombre": "Redes compartidas",
+          "titular": "{pais} comparte las redes de sus ministerios",
+          "texto": "Los ministerios usan las mismas instalaciones en lugar de construir cada uno las suyas."
+        },
+        "revisarAyudasAgrarias": {
+          "nombre": "Revisión de ayudas agrarias",
+          "titular": "{pais} reduce las ayudas al campo",
+          "texto": "Se reducen las ayudas a las explotaciones más grandes. Puede haber protestas."
+        },
+        "aplazarObrasAmbientales": {
+          "nombre": "Aplazamiento de obras ambientales",
+          "titular": "{pais} aplaza obras ambientales",
+          "texto": "Se retrasan las depuradoras y las obras en ríos y costas menos urgentes."
+        },
+        "aplazarVivienda": {
+          "nombre": "Aplazamiento de vivienda pública",
+          "titular": "{pais} aplaza la construcción de vivienda pública",
+          "texto": "Se construye solo lo que ya está empezado."
+        },
+        "aplazarInstalaciones": {
+          "nombre": "Aplazamiento de instalaciones culturales y deportivas",
+          "titular": "{pais} aplaza museos y estadios",
+          "texto": "Se retrasan las instalaciones nuevas y se mantienen las actuales."
+        },
+        "revisarAyudasFamilias": {
+          "nombre": "Revisión de ayudas sociales",
+          "titular": "{pais} reduce sus ayudas sociales",
+          "texto": "Se endurecen las condiciones para recibirlas. Perjudica a quienes menos tienen."
+        },
+        "cerrarOrganismos": {
+          "nombre": "Cierre de organismos duplicados",
+          "titular": "{pais} cierra organismos públicos duplicados",
+          "texto": "Se cierran los que hacen el mismo trabajo en distintas administraciones."
         }
       },
       "clases": {
@@ -4013,7 +4113,7 @@
         "preparacion": "Preparación"
       },
       "ayuda": {
-        "competencia": "Lo que rinde el dinero de su ministerio y cómo salen sus leyes.",
+        "competencia": "Lo que rinde el dinero de su ministerio y cómo salen sus leyes. Con poca, propone gastos sin mirar las cuentas del Estado.",
         "lealtad": "Con poca lealtad aumentan las filtraciones y las dimisiones.",
         "imagen": "Lo que opina la población. Cesar a un ministro bien valorado cuesta popularidad.",
         "acierto": "Con más acierto se ven antes los problemas. Con poco, se dan falsas alarmas.",
@@ -4321,8 +4421,18 @@
           "boton": "Aprobar por decreto"
         }
       },
-      "cuesta": "Coste",
-      "ahorra": "Ahorro",
+      "cuesta": "Coste (una sola vez)",
+      "ingresa": "Ingreso (una sola vez)",
+      "ahorroAlAnio": "Ahorro cada año",
+      "servicioPorRecorte": "Servicio, por el recorte",
+      "cuentas": {
+        "gastoFalta": "El Estado gasta {dinero} al año más de lo que ingresa. Esta medida añade {coste} este año.",
+        "gastoSobra": "El Estado ingresa {dinero} al año más de lo que gasta: hay margen para pagarla.",
+        "gastoJusto": "El Estado ingresa {dinero} al año más de lo que gasta, pero esta medida cuesta más.",
+        "ingreso": "Trae {coste} una sola vez: no reduce el gasto de los años siguientes.",
+        "recorteFalta": "El Estado gasta {dinero} al año más de lo que ingresa. Este recorte cubre el {parte} de esa diferencia.",
+        "recorteSobra": "El Estado ingresa {dinero} al año más de lo que gasta: el recorte no es urgente."
+      },
       "popularidadHoy": "Popularidad al aprobarla",
       "suspenden": "Riesgo de suspensión",
       "comoSale": "Resultado previsible en unos meses",
@@ -4363,12 +4473,17 @@
       "pedir": "Pedir una propuesta",
       "pedirA": "Ministerio",
       "pedirBoton": "Pedir una propuesta",
+      "pedirRecorte": "Pedir un recorte",
+      "pedirRecorteNota": "El ministro pierde lealtad.",
       "pedidas": "Se ha pedido una propuesta a: {ministerios}. Llegará el mes que viene.",
-      "pedirNota": "Se pueden pedir dos al mes. Rechazar una propuesta que se ha pedido resta el doble de lealtad.",
+      "recortesPedidos": "Recortes pedidos a: {ministerios}. Llegarán el mes que viene.",
+      "pedirNota": "Se pueden pedir dos al mes, entre propuestas y recortes. Pedir un recorte resta lealtad al ministro. Rechazar una propuesta que se ha pedido resta el doble.",
       "lateral": "Consejo de Ministros",
       "lateralNota": "{ministerio} · hasta el {fecha}",
       "enBreve": "{dinero} · {n} de salir bien",
-      "enBreveAhorra": "Ahorra {dinero} · {n} de salir bien"
+      "enBreveIngresa": "Ingresa {dinero} · {n} de salir bien",
+      "enBreveRecorte": "Ahorra {dinero} al año · {n} de salir bien",
+      "competencia": "Competencia: {n} de 100"
     },
     "presidencia": {
       "calidad": "{n}",

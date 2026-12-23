@@ -21,14 +21,18 @@ import { crearAzar, type Azar } from './azar';
 import { burbujaDe, estadoDe, solvencia, sumar } from './banca';
 import config from './config/asesores.json';
 import { dineroEn } from './contagio';
-import { LEY, LEYES, notaDe, type TipoLey } from './decisiones-ia';
+import { LEY, LEYES, notaDe, RECORTES, type TipoLey } from './decisiones-ia';
 import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
 import { sumarMeses } from './efectos';
 import type { ValorImpuesto } from './impuestos';
 import {
+  aprietoDe,
   aprobarMedida,
+  margenDelServicio,
   medidasPosibles,
+  miraLasCuentas,
   nuevoId,
+  pesoPorLasCuentas,
   preverMedida,
   proponenMucho,
   vaMuyMal,
@@ -415,10 +419,42 @@ const areaDe = ({ problema, ministerio }: Pick<Visto, 'problema' | 'ministerio'>
 // ── Lo que proponen ──
 
 /** Las medidas de un problema: las suyas, o las del ministerio que funciona mal. */
-const medidasDe = ({ problema, ministerio }: Pick<Visto, 'problema' | 'ministerio'>): TipoLey[] =>
-  problema === 'servicio'
-    ? LEYES.filter((ley) => LEY[ley].ministerio === ministerio)
-    : PROBLEMA[problema].medidas;
+const medidasDe = (
+  partida: Partida,
+  estado: ConGobierno,
+  { problema, ministerio }: Pick<Visto, 'problema' | 'ministerio'>,
+): TipoLey[] => {
+  // (A un servicio que funciona mal no se le quita dinero.)
+  if (problema === 'servicio') {
+    return LEYES.filter((ley) => LEY[ley].ministerio === ministerio && !LEY[ley].recorte);
+  }
+  const { medidas } = PROBLEMA[problema];
+  return SON_CUENTAS.includes(problema)
+    ? [...medidas, ...recortesConMargen(partida, estado)]
+    : medidas;
+};
+
+/** Los problemas que solo se arreglan gastando menos, o ingresando más, todos los años. */
+const SON_CUENTAS: readonly Problema[] = ['deficit', 'intereses'];
+
+/** Los recortes que más ahorran sin tocar los servicios que funcionan mal (tarea f30-a1). */
+export function recortesConMargen(partida: Partida, estado: ConGobierno): TipoLey[] {
+  const { ministerios } = estado.presupuesto;
+  return RECORTES.map((ley) => {
+    const { ministerio, recorte } = LEY[ley];
+    const ahorra = ministerios[ministerio][recorte!.partida] * recorte!.parte;
+    return { ley, nota: ahorra * margenDelServicio(estado, ministerio) ** 2 };
+  })
+    .filter(({ ley, nota }) => nota > 0 && sePuedeAplicar(partida, { tipo: 'medida', ley }))
+    .sort((a, b) => b.nota - a.nota)
+    .slice(0, S.recortes)
+    .map(({ ley }) => ley);
+}
+/** Lo que cambia las cuentas todos los años, y no una sola vez. */
+const deCadaAnio = (solucion: Solucion): boolean =>
+  solucion.tipo === 'recorte' ||
+  solucion.tipo === 'iva' ||
+  (solucion.tipo === 'medida' && Boolean(LEY[solucion.ley].recorte));
 
 /** El candidato que propondría para sustituir a un ministro: el más competente. */
 export function sustitutoPara(partida: Partida, ministerio: Ministerio): Ministro | null {
@@ -554,21 +590,33 @@ function proponer(
 ): Solucion[] {
   const acierto = aciertoDe(asesor, partida.fecha);
   const { ideologia } = personaDe(estado.gabinete.pais, asesor.semilla);
+  // Los que aciertan miran las cuentas: con poco dinero, dejan lo que más cuesta.
+  const mira = miraLasCuentas(acierto);
+  const aprieto = aprietoDe(estado) * mira;
   const quedan = [
-    ...medidasDe(visto).map((ley) => ({
+    ...medidasDe(partida, estado, visto).map((ley) => ({
       solucion: { tipo: 'medida', ley } as Solucion,
       peso:
         Math.exp(-Math.abs(LEY[ley].signo - ideologia) / S.porIdeas) *
-        Math.exp((S.porAcierto * (notaDe(ley, estado) - 0.5) * acierto) / 100),
+        Math.exp((S.porAcierto * (notaDe(ley, estado) - 0.5) * acierto) / 100) *
+        (LEY[ley].recorte ? 1 : pesoPorLasCuentas(estado, ley, mira)),
     })),
-    ...otrasDe(estado, visto).map((solucion) => ({ solucion, peso: 1 })),
+    ...otrasDe(estado, visto).map((solucion) => ({
+      solucion,
+      peso: solucion.tipo === 'gasto' ? Math.exp(-aprieto) : 1,
+    })),
   ].filter(({ solucion }) => sePuedeAplicar(partida, solucion));
   const cuantas = acierto >= S.muchasDesde ? S.muchas : S.pocas;
   const elegidas: Solucion[] = [];
   while (elegidas.length < cuantas && quedan.length > 0) {
-    let resto = azar.siguiente() * quedan.reduce((t, { peso }) => t + peso, 0);
-    const i = quedan.findIndex(({ peso }) => (resto -= peso) < 0);
-    elegidas.push(quedan.splice(i < 0 ? quedan.length - 1 : i, 1)[0]!.solucion);
+    // (Con las cuentas mal, lo primero es algo que las arregle todos los años.)
+    const primero = elegidas.length === 0 && SON_CUENTAS.includes(visto.problema);
+    const suyas = primero ? quedan.filter(({ solucion }) => deCadaAnio(solucion)) : [];
+    const lista = suyas.length > 0 ? suyas : quedan;
+    let resto = azar.siguiente() * lista.reduce((t, { peso }) => t + peso, 0);
+    const elegida = lista.find(({ peso }) => (resto -= peso) < 0) ?? lista.at(-1)!;
+    quedan.splice(quedan.indexOf(elegida), 1);
+    elegidas.push(elegida.solucion);
   }
   return elegidas;
 }

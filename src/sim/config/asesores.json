@@ -60,7 +60,7 @@
     "peor": 1.5,
     "grave": 2
   },
-  "$comentarioSoluciones": "Cuántas trae («muchas» si acierta «muchasDesde» o más). «porIdeas»: cuánto pesa que vayan con sus ideas; «porAcierto»: cuánto distingue las que suelen salir bien. «porPreparacion»: lo que suma o resta a la nota de una medida por cada 50 puntos de preparación.",
+  "$comentarioSoluciones": "Cuántas trae («muchas» si acierta «muchasDesde» o más). «porIdeas»: cuánto pesa que vayan con sus ideas; «porAcierto»: cuánto distingue las que suelen salir bien. «porPreparacion»: lo que suma o resta a la nota de una medida por cada 50 puntos de preparación. «recortes»: entre cuántos recortes de un ministerio elige cuando las cuentas van mal (tarea f30-a1).",
   "soluciones": {
     "pocas": 2,
     "muchas": 3,
@@ -70,6 +70,7 @@
     "porPreparacion": 0.07,
     "gasto": 1.06,
     "recorte": 0.97,
+    "recortes": 3,
     "iva": 1,
     "hipotecas": -5,
     "capital": 1,

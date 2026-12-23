@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.31.0",
-  "actualizado": "2026-12-23T07:57:29Z",
+  "versionActual": "0.31.1",
+  "actualizado": "2026-12-23T08:17:12Z",
   "faseActiva": "fase-31",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Fase 30 cerrada (v0.31.0): equipo de asesores, centro de notificaciones e informe del mes con su ilustración y sonidos. Incluye el ajuste f29-a1 (v0.30.1): menos propuestas de los ministros.",
-    "siguientePaso": "Preparar con el jugador el plan de la Fase 31 (Demografía).",
+    "resumen": "Ajuste f30-a1 (v0.31.1): los ministros y los asesores miran las cuentas del Estado y también proponen recortes, uno por ministerio, que ahorran todos los años. La v0.31.0 (PR n.º 52) ya está fusionada.",
+    "siguientePaso": "Preparar el plan de la Fase 31 (v0.32.0, demografía) con unas preguntas al jugador.",
     "pendienteDelJugador": [
-      "Probar y fusionar la solicitud de fusión de la v0.31.0 (PR n.º 52)",
+      "Probar y fusionar la solicitud de fusión de la v0.31.1",
       "Responder a las preguntas del plan de la Fase 31"
     ]
   },
@@ -1741,6 +1741,17 @@
           "estado": "hecha",
           "fecha": "2026-12-23",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/89c36cdbad5962e43aa42e67f01836fec16522ec"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f30-a1",
+          "titulo": "Los ministros y los asesores miran las cuentas del Estado y también proponen recortes",
+          "version": "0.31.1",
+          "origen": "Mensaje del jugador al probar la v0.31.0",
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5273,6 +5284,16 @@
         "Informe del mes: titular, cifras con su cambio, por qué ha cambiado la popularidad, lo ocurrido en el país y en el mundo, y lo que proponen los asesores. Un botón de la barra señala cuándo hay uno nuevo",
         "Ilustración del informe, distinta en cada país y según su situación, y sonidos propios para los avisos",
         "La barra superior cabe entera en pantallas de 1280 píxeles"
+      ]
+    },
+    {
+      "version": "0.31.1",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Los ministros miran las cuentas del Estado: si falta dinero, los competentes proponen sobre todo recortes y ahorro; los poco competentes siguen pidiendo gasto. Llegan las mismas propuestas que antes",
+        "Veinte recortes nuevos, uno por ministerio: ahorran todos los años y, a cambio, empeoran su servicio. También se pueden pedir a un ministro",
+        "Los asesores dan primero, ante un déficit, una solución que lo mejora todos los años",
+        "Cada propuesta dice cómo están las cuentas del Estado y la competencia de quien la trae"
       ]
     }
   ]

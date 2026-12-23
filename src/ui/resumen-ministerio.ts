@@ -19,7 +19,7 @@ import { sePuedeCambiar, vacante, type Gabinete } from '../sim/ministros';
 import { personaDe } from '../sim/personas';
 import { dependeDe } from '../sim/presidencia';
 import { listaDePendientes, tocaA } from './cambios-presupuesto';
-import { botonDePedir, propio, propuestasDe, type OpcionesGobierno } from './consejo-vista';
+import { botonesDePedir, propio, propuestasDe, type OpcionesGobierno } from './consejo-vista';
 import { avisosDe, fichaDelMinistro, type ConGabinete } from './gobierno-piezas';
 import { mirarMinisterio } from './ministros-vista';
 import { barraDePartes } from './componentes/graficos';
@@ -116,7 +116,7 @@ function suMinistro(opciones: OpcionesGobierno, ministerio: Ministerio): HTMLEle
       ministerio,
       opciones.partida.fecha,
       cambiar,
-      botonDePedir(opciones, ministerio),
+      ...botonesDePedir(opciones, ministerio),
     ),
     ...propuestasDe(opciones, ministerio),
   ];

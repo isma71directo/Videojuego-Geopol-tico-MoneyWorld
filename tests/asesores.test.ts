@@ -25,7 +25,7 @@ import {
 } from '../src/sim/asesores';
 import { crearAzar, type Azar } from '../src/sim/azar';
 import config from '../src/sim/config/asesores.json';
-import { LEYES } from '../src/sim/decisiones-ia';
+import { LEY, LEYES } from '../src/sim/decisiones-ia';
 import type { Gabinete } from '../src/sim/ministros';
 import { crearMotor } from '../src/sim/motor';
 import { personaDe } from '../src/sim/personas';
@@ -243,6 +243,48 @@ describe('lo que ven', () => {
         ['sacar', 'sustituir'],
       ),
     );
+  });
+
+  it('si faltan ingresos, lo primero que proponen lo arregla todos los años (f30-a1)', () => {
+    const recortes = new Set<string>();
+    for (let i = 1; i <= 40; i++) {
+      const partida = conAcierto(nueva(), 70);
+      const estado = de(partida);
+      // (Que sea lo más grave, y con un servicio que no admite recortes.)
+      const { ingresos } = estado.presupuesto;
+      for (const k of Object.keys(ingresos) as (keyof typeof ingresos)[]) ingresos[k] *= 0.6;
+      estado.presupuesto.servicios!.calidad.transportes = 25;
+      const aviso = mes(partida, 1, { ...crearAzar(i), probabilidad: (p) => p > 0.1 }).find(
+        (x) => x.problema === 'deficit',
+      );
+      expect(aviso, String(i)).toBeDefined();
+      const [primera, ...otras] = aviso!.soluciones;
+      const esRecorte = (s: typeof primera): boolean =>
+        s?.tipo === 'medida' && Boolean(LEY[s.ley].recorte);
+      expect(['recorte', 'iva'].includes(primera!.tipo) || esRecorte(primera)).toBe(true);
+      for (const s of [primera!, ...otras]) {
+        if (s.tipo === 'medida' && esRecorte(s)) recortes.add(LEY[s.ley].ministerio);
+      }
+    }
+    // De varios ministerios, y nunca del que funciona mal.
+    expect(recortes.size).toBeGreaterThan(1);
+    expect([...recortes]).not.toContain('transportes');
+  });
+
+  it('a un servicio que funciona mal nunca le proponen un recorte', () => {
+    for (let i = 1; i <= 25; i++) {
+      const partida = conAcierto(nueva(), 70);
+      const estado = de(partida);
+      for (const m of ['sanidad', 'educacion', 'justicia'] as const) {
+        estado.presupuesto.servicios!.calidad[m] = 12;
+      }
+      const avisos = mes(partida, 1, { ...crearAzar(i), probabilidad: (p) => p > 0.1 });
+      for (const { problema, soluciones } of avisos.filter((x) => x.problema === 'servicio')) {
+        for (const s of soluciones) {
+          if (s.tipo === 'medida') expect(LEY[s.ley].recorte, problema).toBeUndefined();
+        }
+      }
+    }
   });
 
   /** Lo que pasa en diez años con un equipo que acierta más o menos. */

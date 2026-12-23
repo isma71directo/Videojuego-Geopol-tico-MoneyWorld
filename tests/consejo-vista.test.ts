@@ -63,7 +63,10 @@ function abrir(
   return { partida, elemento, decidir, pulsar, texto: () => elemento.textContent! };
 }
 const conPropuesta =
-  (ley: 'planCiencia' | 'renovables', ministerio: 'ciencia' | 'energia') =>
+  (
+    ley: 'planCiencia' | 'renovables' | 'aplazarObrasAmbientales' | 'luchaFraude',
+    ministerio: 'ciencia' | 'energia' | 'medioambiente' | 'economia',
+  ) =>
   (partida: Partida): void => {
     mesaDe(partida).propuestas.push({
       id: `p-${ley}`,
@@ -118,6 +121,45 @@ describe('el orden del día', () => {
     expect(partida.paises.ESP!.leyes!.length).toBe(antes + 1);
     expect(elemento.querySelector('[data-propuesta]')).toBeNull();
     expect(texto()).toContain('Ningún ministro ha presentado propuestas');
+  });
+
+  it('dice cómo quedan las cuentas: lo que cuesta, lo que trae una vez o lo que ahorra', () => {
+    const cuentas = (...x: Parameters<typeof conPropuesta>): string =>
+      abrir('ESP', ordenDelDia, conPropuesta(...x)).elemento.querySelector('[data-propuesta]')!
+        .textContent!;
+    const gasto = cuentas('planCiencia', 'ciencia');
+    expect(gasto).toContain('Coste (una sola vez)');
+    expect(gasto).toMatch(/El Estado gasta .+ al año más de lo que ingresa\. Esta medida añade/);
+    expect(cuentas('luchaFraude', 'economia')).toContain(
+      'no reduce el gasto de los años siguientes',
+    );
+    const recorte = cuentas('aplazarObrasAmbientales', 'medioambiente');
+    expect(recorte).toContain('Ahorro cada año');
+    expect(recorte).toContain('Servicio, por el recorte−');
+    expect(recorte).toMatch(/Este recorte cubre el [\d,]+ % de esa diferencia/);
+    // Y quién lo propone: su competencia dice cuánto se puede confiar en él.
+    expect(recorte).toMatch(/Competencia: \d+ de 100/);
+    for (const texto of [gasto, recorte]) expect(texto).not.toMatch(/juego\.|\{|NaN|undefined/);
+  });
+
+  it('con dinero de sobra, un recorte no es urgente', () => {
+    const { texto } = abrir('ESP', ordenDelDia, (partida) => {
+      const { ingresos } = partida.paises.ESP!.presupuesto!;
+      for (const k of Object.keys(ingresos) as (keyof typeof ingresos)[]) ingresos[k] *= 2;
+      conPropuesta('aplazarObrasAmbientales', 'medioambiente')(partida);
+    });
+    expect(texto()).toContain('el recorte no es urgente');
+  });
+
+  it('se puede pedir un recorte desde el orden del día y desde el ministerio', () => {
+    const { pulsar, decidir, texto } = abrir('ESP', ordenDelDia);
+    pulsar('[data-foco="pedir-recorte"]');
+    expect(decidir).toHaveBeenLastCalledWith({
+      tipo: 'pedir',
+      ministerio: 'presidencia',
+      recorte: true,
+    });
+    expect(texto()).toContain('Recortes pedidos a: Presidencia');
   });
 
   it('una ley se puede llevar por dos vías, con sus fechas y su votación', () => {
