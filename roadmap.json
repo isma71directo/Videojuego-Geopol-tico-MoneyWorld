@@ -1,7 +1,7 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.33.0",
-  "actualizado": "2026-12-23T10:11:53Z",
+  "actualizado": "2026-12-23T10:18:12Z",
   "faseActiva": "fase-33",
   "ultimaSesion": {
     "fecha": "2026-12-23",
@@ -1830,7 +1830,7 @@
           "titulo": "Audiovisual: el reparto de la deuda en un gráfico, iconos de los acreedores y sonidos",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/902cd0574a5a5475399ea6ecd2afb8365036ca73"
         }
       ]
     },
