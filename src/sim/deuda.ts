@@ -35,7 +35,7 @@ import {
   type PesoDeuda,
 } from './peso-deuda';
 import type { Quiebra } from './quiebra';
-import { factorDeLosFondos } from './tenedores';
+import { factorDeLosFondos, revalorar } from './tenedores';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { bancoDelPais, type ConMonedas } from './uniones';
 import { programar } from './sucesos';
@@ -538,6 +538,7 @@ export function empezarSalida(
   mercado.programa = { tipo: 'impago', meses: k.mesesImpago, tipoInteres: presupuesto.tipoInteres };
   mercado.rating = 'D';
   presupuesto.deuda *= 1 - k.quita;
+  revalorar(presupuesto, 1 - k.quita, true);
   presupuesto.vencimientos = presupuesto.vencimientos.map((v) => v * (1 - k.quita));
   presupuesto.tipoInteres = 0;
   presupuesto.transversales.intereses = 0;

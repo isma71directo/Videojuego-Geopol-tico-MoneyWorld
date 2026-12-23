@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.32.0",
-  "actualizado": "2026-12-23T09:57:57Z",
+  "actualizado": "2026-12-23T10:07:20Z",
   "faseActiva": "fase-32",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Fase 31 cerrada (v0.32.0): la deuda castiga poco a poco y la quiebra va por fases, con medidas en cada una y el fin de la partida.",
-    "siguientePaso": "f32-t3: comprar deuda de otros países, cobrar intereses, venderla y presionar con ella.",
+    "siguientePaso": "f32-t4: audiovisual de la deuda (gráfico animado de los acreedores, sonidos y escena) y cerrar la v0.33.0 con su PR.",
     "pendienteDelJugador": ["Probar la v0.32.0 en el PC y fusionar su PR"]
   },
   "etapas": [
@@ -1816,13 +1816,13 @@
           "titulo": "A quién se debe: bancos, población (con sus bonos), fondos y otros países, que piden distinto interés y pueden presionar",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/e59e9b41157b0f4d85a9b69e6b9559c9c883859f"
         },
         {
           "id": "f32-t3",
           "titulo": "Comprar deuda de otros países: intereses, influencia y el riesgo de que no paguen",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {

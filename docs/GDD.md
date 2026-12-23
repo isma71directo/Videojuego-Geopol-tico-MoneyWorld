@@ -621,6 +621,16 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Sin decidir nada, el reparto y el interés no cambian.** Comprobado: el mundo acaba igual con este sistema y sin él.
 - **En pantalla:** Deuda y Tesoro › «A quién se debe». Ahí están también negociar con los acreedores y pedir ayuda.
 
+**Comprar deuda de otros países (tarea f32-t3; parámetros `ajena` y `pedir` de `src/sim/config/tenedores.json`):**
+
+- **Comprar:** con la tesorería (hasta un 80 %) se compra deuda de cualquier país que no esté en un impago o un rescate, a los fondos que la tienen y al precio de hoy. Cobra sus intereses cada mes y, según vence, el dinero vuelve.
+- **Qué se gana y qué se arriesga:** el interés, menos lo que se espera que pierda su moneda (la diferencia de inflación) y el riesgo de impago (sale de su prima de riesgo; se cuenta con recuperar la mitad). La pantalla enseña esa cuenta y lo que cuesta la deuda propia: endeudarse barato para comprar deuda cara puede salir bien o mal.
+- **Vender:** la mitad o toda, al precio de hoy. Baja o sube según la prima y el tipo de interés de ese país. Vender sube su prima; comprar la baja un poco. Ganar o perder dinero cambia algo la popularidad.
+- **Si el país no paga:** la quita se pierde en el acto, con aviso y coste en popularidad.
+- **Presionar:** con el 4 % de su deuda (cuenta también la de los bancos y ahorradores nacionales) se le puede pedir que abra su mercado (la economía propia crece), apoyo político (popularidad) o una compensación (dinero). La probabilidad de que acepte se ve antes: crece con la parte de su deuda y con su prima. Un rechazo cuesta un punto de popularidad. Una petición por país y año.
+- **La IA** hace lo mismo: en enero, los países a los que les sobra dinero compran, y venden la de quien está en apuros. Quien presiona y lo consigue, gana lo mismo que ganaría el jugador.
+- **En pantalla:** Deuda y Tesoro › «Deuda de otros países».
+
 **Decisiones del jugador (18/11/2026, tras probar la v0.18.0: presupuesto en dinero y Hacienda jugable):**
 - **El presupuesto se ve en dinero**, no en % del PIB:
   - cada ingreso, como parte de lo recaudado;
@@ -3122,6 +3132,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | El aspecto del juego se mantiene; lo que se acerca a Power & Revolution es la mecánica de la interfaz (listas de acciones, cifras que se cambian en el sitio, fichas de personajes) | Respuesta del jugador al plan de la Fase 31 | 7 |
 | 23/12/2026 | Préstamos con siete destinos: seis inversiones que pueden salir bien o mal y el gasto corriente, que solo da popularidad mientras dura (Fase 32) | La deuda también sirve para ganar algo, si se usa bien |
 | 23/12/2026 | La deuda tiene acreedores: bancos, fondos, otros países, familias y organismos. Se decide a quién se ofrece, se lanzan bonos para la población y los países acreedores pueden presionar (Fase 32) | Elegir a quién se debe cambia lo que cuesta y lo que se arriesga |
+| 23/12/2026 | Con la tesorería se compra deuda de otros países: da intereses, se puede perder con un impago o con su moneda y, con el 4 % de su deuda, permite presionarlos (Fase 32) | Respuesta del jugador al plan de la fase: «Comprar deuda de otros» |
 
 ---
 

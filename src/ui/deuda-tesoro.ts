@@ -55,6 +55,7 @@ import {
   type FuenteEditor,
 } from './presupuesto-editable';
 import { borradorPrestamo, panelPrestamos } from './prestamos-vista';
+import { borradorAjena, panelAjena } from './deuda-ajena-vista';
 import { borradorTenedores, panelTenedores } from './tenedores-vista';
 import { pesoDeLaDeuda } from './peso-deuda-vista';
 import { distintivoRating } from './rating';
@@ -146,7 +147,12 @@ export function emisionCon(
 }
 
 /** Las partes de la pestaña (Fase 32), cada una con su icono. */
-const PARTES = { resumen: 'tesoreria', acreedores: 'diplomacia', prestamos: 'inversion' } as const;
+const PARTES = {
+  resumen: 'tesoreria',
+  acreedores: 'diplomacia',
+  prestamos: 'inversion',
+  ajena: 'mundo',
+} as const;
 type Parte = keyof typeof PARTES;
 
 /** Lo que se prepara en la pestaña (se conserva al cambiar de mes). */
@@ -223,6 +229,7 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
   let borrador = borradorVacio();
   const prestamo = borradorPrestamo();
   const deQuien = borradorTenedores();
+  const ajena = borradorAjena();
   let parte: Parte = 'resumen';
   /** Mientras se mueve un mando no se repinta. */
   let moviendo = false;
@@ -279,6 +286,7 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
       return;
     }
     const propio = opciones.estado?.() ?? null;
+    const partida = opciones.partida?.();
     if (propio && parte === 'prestamos') {
       elemento.replaceChildren(
         cabeceraDeLaPestana(),
@@ -287,6 +295,22 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
           estado: propio,
           fecha: actual.fecha,
           borrador: prestamo,
+          decidir: (accion) => opciones.jugar?.(accion),
+          alMover: (ahora) => (moviendo = ahora),
+          alElegir: pintar,
+        }),
+      );
+      return;
+    }
+    if (propio && partida && parte === 'ajena') {
+      elemento.replaceChildren(
+        cabeceraDeLaPestana(),
+        ...partes(),
+        panelAjena({
+          partida,
+          pais: partida.jugador.paisId,
+          estado: propio,
+          borrador: ajena,
           decidir: (accion) => opciones.jugar?.(accion),
           alMover: (ahora) => (moviendo = ahora),
           alElegir: pintar,
@@ -570,7 +594,6 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
     const lista = listaDePendientes(
       pendientesDe(presupuesto, actual.fecha).filter(({ cambio }) => DEL_TESORO.has(cambio.tipo)),
     );
-    const partida = opciones.partida?.();
     if (propio && partida && parte === 'acreedores') {
       elemento.replaceChildren(
         cabeceraDeLaPestana(),

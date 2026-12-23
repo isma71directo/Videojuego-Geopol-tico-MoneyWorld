@@ -40,6 +40,13 @@ export interface Tenedores {
   manos: Record<Grupo, number>;
   paises: Record<string, number>;
   preferencia: Preferencia;
+  /**
+   * Lo que han comprado otros Estados con su tesorería (tarea f32-t3, src/sim/deuda-ajena.ts), y lo
+   * que hay que darles: lo que ha vencido y lo que han perdido con una quita (dólares).
+   */
+  tesoros?: Record<string, number>;
+  devuelto?: Record<string, number>;
+  perdido?: Record<string, number>;
   /** El reparto de 2010 (tanto por uno), y el de los países entre ellos. */
   de2010: Record<Tenedor, number>;
   prestamistas: Record<string, number>;
@@ -65,8 +72,11 @@ interface ConDeuda {
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const sumar = (r: Record<string, number>): number => Object.values(r).reduce((a, b) => a + b, 0);
 
-/** Lo que tienen, juntos, los demás países (dólares). */
-export const deLosPaises = (t: Tenedores): number => sumar(t.paises);
+/** Lo que tienen, juntos, los demás países y sus Estados (dólares). */
+export const deLosPaises = (t: Tenedores): number => sumar(t.paises) + sumar(t.tesoros ?? {});
+/** Lo que se le debe a un país: lo de sus bancos y ahorradores, y lo de su Estado (dólares). */
+export const loQueTiene = (t: Tenedores | undefined, pais: string): number =>
+  (t?.paises[pais] ?? 0) + (t?.tesoros?.[pais] ?? 0);
 
 /** La parte de la deuda que tiene cada uno (tanto por uno). */
 export function partesDe({ deuda, tenedores }: ConDeuda): Record<Tenedor, number> {
@@ -88,7 +98,7 @@ export function partesDe({ deuda, tenedores }: ConDeuda): Record<Tenedor, number
 
 /** La parte de la deuda que tiene un país (tanto por uno). */
 export const parteDelPais = ({ deuda, tenedores }: ConDeuda, pais: string): number =>
-  deuda > 0 ? (tenedores?.paises[pais] ?? 0) / deuda : 0;
+  deuda > 0 ? loQueTiene(tenedores, pais) / deuda : 0;
 
 /** Lo que tiene cada uno de más, o de menos, que en 2010 (tanto por uno). */
 export const deMas = (presupuesto: ConDeuda, quien: Tenedor): number =>
@@ -152,23 +162,36 @@ function colocar(t: Tenedores, importe: number, destino: Record<Tenedor, number>
   if (paises.length === 0) t.manos.fondos += importe * destino.paises;
 }
 
+/** Lo de todos vale más o menos. Lo que pierden otros Estados se les devuelve o se da por perdido. */
+function escalar(t: Tenedores, factor: number, donde?: 'devuelto' | 'perdido'): void {
+  for (const g of GRUPOS) t.manos[g] *= factor;
+  for (const id of Object.keys(t.paises)) t.paises[id]! *= factor;
+  for (const [id, tiene] of Object.entries(t.tesoros ?? {})) {
+    t.tesoros![id] = tiene * factor;
+    if (!donde || factor >= 1) continue;
+    const cuenta = (t[donde] ??= {});
+    cuenta[id] = (cuenta[id] ?? 0) + tiene * (1 - factor);
+  }
+}
+
+/** Toda la deuda cambia de valor: por una quita, que se pierde, o por la moneda en que está. */
+export function revalorar({ tenedores }: ConDeuda, factor: number, quita = false): void {
+  if (tenedores) escalar(tenedores, factor, quita ? 'perdido' : undefined);
+}
+
 /**
  * Pone al día quién tiene la deuda: a todos les vence la misma parte y lo que falta hasta la de hoy
  * es deuda nueva, que va a quien se prefiere (con un rescate, a los organismos). Si hay menos, es
- * que se ha pagado o se ha perdonado: pierden todos por igual.
+ * que se ha pagado antes: a todos por igual.
  */
 export function cuadrarTenedores(presupuesto: ConDeuda, vence = 0): void {
   const t = presupuesto.tenedores;
   if (!t) return;
   const { deuda } = presupuesto;
-  const escalar = (factor: number): void => {
-    for (const g of GRUPOS) t.manos[g] *= factor;
-    for (const id of Object.keys(t.paises)) t.paises[id]! *= factor;
-  };
-  if (vence > 0) escalar(1 - entre(vence, 0, 1));
+  if (vence > 0) escalar(t, 1 - entre(vence, 0, 1), 'devuelto');
   const tienen = sumar(t.manos) + deLosPaises(t);
   const falta = deuda - tienen;
-  if (falta < 0) escalar(tienen > 0 ? Math.max(0, deuda) / tienen : 0);
+  if (falta < 0) escalar(t, tienen > 0 ? Math.max(0, deuda) / tienen : 0, 'devuelto');
   else if (falta > 0) {
     if (t.rescate) t.manos.organismos += falta;
     else colocar(t, falta, destinoDeLaNueva(t));

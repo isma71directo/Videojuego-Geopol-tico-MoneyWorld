@@ -117,5 +117,33 @@
   "$comentarioImpago": "Si el Estado deja de pagar, las familias con bonos lo notan más: puntos de popularidad por toda la deuda, si fuera suya.",
   "impago": { "popularidad": 40 },
   "$comentarioIa": "Cada enero, un Gobierno de la IA puede cambiar a quién ofrece su deuda, lanzar bonos o vender deuda a un país (probabilidades).",
-  "ia": { "preferencia": 0.08, "bonos": 0.07, "acuerdo": 0.06 }
+  "ia": { "preferencia": 0.08, "bonos": 0.07, "acuerdo": 0.06 },
+  "$comentarioAjena": "Comprar deuda de otros países con la tesorería (tarea f32-t3): se paga lo que vale hoy, se cobran sus intereses y, al vencer, vuelve el dinero. Se compra como mucho «parteFondos» de lo que tienen los fondos y «parteTesoreria» de la tesorería. Su valor cambia con el de su moneda. Comprar baja su prima («alComprar» de lo que la subiría vender) y vender la sube. «recupera», lo que se cobra en un impago (tanto por uno), para calcular el riesgo.",
+  "ajena": {
+    "parteFondos": 0.4,
+    "parteTesoreria": 0.8,
+    "minimo": 1e8,
+    "alComprar": 0.4,
+    "comision": 0.005,
+    "recupera": 0.5,
+    "ia": {
+      "comprar": 0.12,
+      "parte": 0.2,
+      "paises": 12,
+      "primaMaxima": 3,
+      "vender": 0.35,
+      "primaVender": 8
+    }
+  },
+  "$comentarioPedir": "Presionar a otro país con su deuda: la probabilidad de que acepte crece con la parte de su deuda que se tiene y con su prima. Si acepta, quien pide gana: con «mercado», parte de lo que pierde el otro («economia»); con «apoyo», popularidad. Si se niega, pierde «rechazo» puntos.",
+  "pedir": {
+    "cada": 12,
+    "base": 0.2,
+    "porParte": 4.5,
+    "porPrima": 0.035,
+    "limites": [0.1, 0.9],
+    "entera": 0.6,
+    "gana": { "economia": 0.5, "maximo": 0.002, "popularidad": 2 },
+    "rechazo": -1
+  }
 }

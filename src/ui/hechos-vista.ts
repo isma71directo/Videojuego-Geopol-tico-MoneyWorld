@@ -70,7 +70,7 @@ export const textoDeLaLey = (ley: TipoLey): string => t(`juego.hechos.tipos.${le
 /** «Inundaciones en Valencia». */
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
-  if (hecho.resultado && !hecho.fin && hecho.tipo !== 'bonosVendidos') {
+  if (hecho.resultado && familiaDelResultado(hecho) === 'resultados') {
     return t(`juego.hechos.titularResultado.${hecho.resultado}`, {
       ley: t(`juego.hechos.tipos.${hecho.tipo}.nombre`),
       pais,
@@ -193,10 +193,19 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   bonosVendidos: ['bonosComprados', 'neutro'],
   presionAcreedor: ['deudaVendida', 'mal'],
   deudaAPais: ['importePrestamo', 'neutro'],
+  deudaComprada: ['dineroInvertido', 'neutro'],
+  deudaVendida: ['dineroCobrado', 'neutro'],
+  deudaPerdida: ['dineroPerdido', 'mal'],
+  presionHecha: ['compensacion', 'neutro'],
 };
 
 /** En lo que se vende, los «daños» son lo que se ha perdido. */
-const VENTAS: readonly TipoHecho[] = ['accionesVendidas', 'bancoVendido', 'parteVendida'];
+const VENTAS: readonly TipoHecho[] = [
+  'accionesVendidas',
+  'bancoVendido',
+  'parteVendida',
+  'deudaVendida',
+];
 
 /** Las cifras de un suceso (solo las que cuentan algo). */
 export function cifrasDe(hecho: Acontecimiento): Cifra[] {
@@ -270,6 +279,10 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   presionAcreedor: 'diplomacia',
   bonosVendidos: 'poblacion',
   deudaAPais: 'deuda',
+  deudaComprada: 'mundo',
+  deudaVendida: 'mundo',
+  deudaPerdida: 'mundo',
+  presionHecha: 'diplomacia',
   estallidoSocial: 'incendio',
   caidaGobierno: 'gobierno',
   medidaQuiebra: 'deuda',
@@ -460,13 +473,18 @@ export function lineasDe(hecho: Acontecimiento): string[] {
   ];
 }
 
+/** De qué es el resultado de algo: unas obras, los bonos, una petición o una ley. */
+const RESULTADO_DE: Partial<Record<TipoHecho, string>> = {
+  bonosVendidos: 'bonos',
+  presionHecha: 'peticion',
+};
 const familiaDelResultado = ({ tipo, fin }: Acontecimiento): string =>
-  fin ? 'obras' : tipo === 'bonosVendidos' ? 'bonos' : 'resultados';
+  fin ? 'obras' : (RESULTADO_DE[tipo] ?? 'resultados');
 
 /** Lo que pide un acreedor y cómo ha acabado (tarea f32-t2). */
 export function lineasDeLaPresion(hecho: Acontecimiento): string[] {
   const { acreedor, emergencia, dinero } = hecho;
-  if (!acreedor?.pide) return [];
+  if (!acreedor?.pide || hecho.tipo !== 'presionAcreedor') return [];
   const pais = nombrePais(acreedor.pais);
   const opcion = emergencia?.opcion;
   return [

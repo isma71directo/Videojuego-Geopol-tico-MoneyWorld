@@ -31,6 +31,7 @@ import { atender } from './respuestas';
 import {
   anotarVenta,
   creditoQueFalta,
+  loQueTiene,
   INTERESES_BONOS,
   parteDelPais,
   partesDe,
@@ -204,7 +205,6 @@ function venderBonos(partida: Partida, pais: string, estado: PaisConDatos, azar:
   });
   hecho.parte = Math.round(100 * parte);
   hecho.resultado = como === 'exito' ? 'bien' : como === 'fracaso' ? 'mal' : 'regular';
-  if (popularidad) cambiarPopularidad(estado, hecho.id, popularidad);
   if (pais === partida.jugador.paisId) avisar(partida, hecho, false);
 }
 
@@ -334,7 +334,7 @@ export function preverPresion(
   if (!conDatos(estado) || !acreedor?.pide || !o) return null;
   const { presupuesto } = estado;
   const p = PETICION[acreedor.pide];
-  const debe = presupuesto.tenedores?.paises[acreedor.pais] ?? 0;
+  const debe = loQueTiene(presupuesto.tenedores, acreedor.pais);
   const dureza = durezaDe(partida.opciones.dificultad);
   return {
     debe,
@@ -347,6 +347,28 @@ export function preverPresion(
     vende: debe * o.vende,
     prima: golpeDeVender(parteDelPais(presupuesto, acreedor.pais) * o.vende, dureza),
     riesgo: o.vende > 0 ? (o.riesgo ?? 1) : 0,
+  };
+}
+
+/** Lo que gana quien pide, si se le concede: ventas para sus empresas, prestigio o dinero. */
+export function efectoEnQuienPide(
+  partida: Partida,
+  hecho: Acontecimiento,
+  opcion: RespuestaAcreedor,
+): { economia: number; popularidad: number; dinero: number } {
+  const previsto = preverPresion(partida, hecho, opcion);
+  const quien = partida.paises[hecho.acreedor?.pais ?? ''];
+  const deudor = partida.paises[hecho.pais];
+  const { gana } = config.pedir;
+  if (!previsto || !conDatos(quien) || !conDatos(deudor)) {
+    return { economia: 0, popularidad: 0, dinero: 0 };
+  }
+  const pierde = -previsto.produccion * pibNominal(deudor.economia);
+  return {
+    economia: Math.min(gana.maximo, (gana.economia * pierde) / pibNominal(quien.economia)),
+    popularidad:
+      hecho.acreedor!.pide === 'apoyo' ? gana.popularidad * pr.opciones[opcion].parte : 0,
+    dinero: previsto.coste,
   };
 }
 
@@ -380,6 +402,7 @@ export function responderAlAcreedor(
   if (!previsto || !conDatos(estado) || !hecho.emergencia) return false;
   const quien = hecho.acreedor!.pais;
   const t = estado.presupuesto.tenedores!;
+  const ganancia = efectoEnQuienPide(partida, hecho, opcion);
   const seEnfada = previsto.riesgo > 0 && azar.probabilidad(previsto.riesgo);
   // (Si no acepta el trato, no hay trato.)
   const trato = opcion === 'ceder' || (opcion === 'negociar' && !seEnfada);
@@ -396,6 +419,13 @@ export function responderAlAcreedor(
       if (servicios) servicios.calidad[m] = entre(servicios.calidad[m] + puntos, 3, 98);
     }
     t.contentos = { ...t.contentos, [quien]: sumarMeses(partida.fecha, pr.contento) };
+    // Y quien pide, gana.
+    const acreedor = partida.paises[quien];
+    if (conDatos(acreedor)) {
+      acreedor.tesoreria += ganancia.dinero;
+      cambiarPopularidad(acreedor, hecho.id, ganancia.popularidad);
+      golpear(acreedor.economia, { capital: 0, trabajo: 0, productividad: ganancia.economia });
+    }
   }
   cambiarPopularidad(estado, hecho.id, popularidad);
   hecho.popularidad += popularidad;

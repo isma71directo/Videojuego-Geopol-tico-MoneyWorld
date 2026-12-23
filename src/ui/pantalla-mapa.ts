@@ -689,6 +689,9 @@ export function abrirPantallaMapa(
       if (mensaje.tipo === 'gobierno') {
         // Lo que acaba de decidir sobre su Gobierno (Fase 29).
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        if (mensaje.otro) {
+          Object.assign(partida.paises[mensaje.otro.pais] ?? {}, mensaje.otro.estado);
+        }
         barraPartida?.actualizar(partida);
         refrescarParlamento();
         refrescarDeudaTesoro();

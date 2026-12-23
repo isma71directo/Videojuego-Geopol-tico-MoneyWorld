@@ -1509,7 +1509,8 @@
         "etiqueta": "Partes de Deuda y Tesoro",
         "resumen": "Situación",
         "acreedores": "A quién se debe",
-        "prestamos": "Préstamos para invertir"
+        "prestamos": "Préstamos para invertir",
+        "ajena": "Deuda de otros países"
       }
     },
     "pesoDeuda": {
@@ -3247,6 +3248,26 @@
           "nombre": "Deuda vendida a un país",
           "titular": "{acreedor} compra deuda de {pais}",
           "texto": "El dinero ya está en la tesorería. {acreedor} gana influencia sobre el país."
+        },
+        "deudaComprada": {
+          "nombre": "Compra de deuda de otro país",
+          "titular": "{pais} compra deuda de {destino}",
+          "texto": "El Estado cobrará sus intereses y gana influencia sobre {destino}."
+        },
+        "deudaVendida": {
+          "nombre": "Venta de deuda de otro país",
+          "titular": "{pais} vende la deuda que tenía de {destino}",
+          "texto": "El dinero ya está en la tesorería. La prima de riesgo de {destino} sube."
+        },
+        "deudaPerdida": {
+          "nombre": "Pérdidas por la deuda de otro país",
+          "titular": "{destino} no paga y {pais} pierde dinero",
+          "texto": "El Estado tenía deuda de {destino} y ha perdido una parte."
+        },
+        "presionHecha": {
+          "nombre": "Petición a un país deudor",
+          "titular": "{pais} presiona a {acreedor} con su deuda",
+          "texto": "El Gobierno ha pedido algo a cambio de no vender la deuda de {acreedor}."
         }
       },
       "clases": {
@@ -3287,7 +3308,8 @@
         "empleos": "Empleos creados",
         "importePrestamo": "Préstamo",
         "bonosComprados": "Vendido",
-        "deudaVendida": "Deuda vendida"
+        "deudaVendida": "Deuda vendida",
+        "compensacion": "Dinero recibido"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -3310,6 +3332,11 @@
         "bien": "La campaña es un éxito: la población confía en el Gobierno.",
         "regular": "La campaña ha quedado por debajo de lo previsto.",
         "mal": "La campaña fracasa: pocas familias confían en el Gobierno."
+      },
+      "peticion": {
+        "bien": "La petición se acepta por completo.",
+        "regular": "Se llega a un acuerdo intermedio.",
+        "mal": "La petición se rechaza. El Gobierno puede vender la deuda para que suba su prima de riesgo."
       }
     },
     "respuesta": {
@@ -5389,6 +5416,67 @@
           "texto": "{pais} vende {dinero} de deuda y deja de prestar durante cinco años.",
           "hecho": "El Gobierno rechazó la petición."
         }
+      }
+    },
+    "ajena": {
+      "intro": "El Estado puede comprar deuda de otros países con el dinero de la tesorería. Cobra sus intereses, recupera el dinero a medida que vence y gana influencia sobre ellos.",
+      "valor": "Valor actual",
+      "alAnio": "Intereses al año",
+      "gana": "Ganancia total",
+      "columnas": {
+        "pais": "País",
+        "valor": "Valor actual",
+        "alAnio": "Intereses al año",
+        "gana": "Ganancia",
+        "parte": "Parte de su deuda"
+      },
+      "venderMitad": "Vender la mitad",
+      "venderTodo": "Vender todo",
+      "siSeVende": "Se cobran {dinero} (ganancia: {gana}). La prima de riesgo de ese país sube {prima} puntos.",
+      "comprar": "Comprar deuda",
+      "comprarAyuda": "Cuanto más interés paga un país, mayor es el riesgo de que deje de pagar o de que su moneda pierda valor. En un impago se pierde la mitad.",
+      "orden": "Mostrar",
+      "ordenes": {
+        "seguros": "Más seguros",
+        "rinden": "Más rentables",
+        "grandes": "Con más deuda"
+      },
+      "riesgo": "impago: {parte}",
+      "importe": "Importe",
+      "tendria": "Parte de su deuda",
+      "cuesta": "La deuda propia a diez años cuesta un {interes}. Si la tesorería baja mucho, el Tesoro automático emite deuda para reponerla.",
+      "comprarPor": "Comprar por {dinero}",
+      "sinDinero": "No hay dinero suficiente en la tesorería.",
+      "nadie": "Ningún país vende deuda en este momento.",
+      "presionar": "Presionar a otro país",
+      "presionarAyuda": "Con el {parte} de la deuda de un país, el Gobierno puede pedirle algo a cambio de no venderla. Si se niega, se pierde algo de popularidad.",
+      "sinInfluencia": "Ningún país debe tanto. Hace falta tener al menos el {parte} de su deuda.",
+      "influencia": "{parte} de su deuda",
+      "acepta": "Aceptaría: {parte}",
+      "impide": {
+        "poca": "Se tiene poca deuda de este país.",
+        "hacePoco": "Se le puede pedir algo a partir del {fecha}.",
+        "impago": "No puede atender peticiones: no paga sus deudas."
+      },
+      "pedidos": {
+        "mercado": {
+          "nombre": "Abrir su mercado",
+          "gana": "Las empresas nacionales venden más allí y la economía crece."
+        },
+        "apoyo": {
+          "nombre": "Apoyo político",
+          "gana": "Apoya la política exterior del Gobierno. Sube la popularidad."
+        },
+        "interes": {
+          "nombre": "Compensación",
+          "gana": "Paga una cantidad además de los intereses."
+        }
+      },
+      "cuentas": {
+        "interes": "Interés al año",
+        "moneda": "Cambio previsto de su moneda",
+        "impago": "Riesgo de impago",
+        "neto": "Ganancia prevista al año"
       }
     }
   },

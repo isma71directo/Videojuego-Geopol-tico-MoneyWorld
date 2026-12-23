@@ -58,6 +58,11 @@ export const DECISIONES_HACIENDA = {
   // A quién se debe (src/sim/quien-presta.ts).
   bonosVendidos: 'economia',
   deudaAPais: 'economia',
+  // La deuda de otros países (src/sim/deuda-ajena.ts).
+  deudaComprada: 'economia',
+  deudaVendida: 'economia',
+  deudaPerdida: 'economia',
+  presionHecha: 'exteriores',
   ayudaExterior: 'exteriores',
   // Los impuestos en el Parlamento (src/sim/parlamento.ts).
   impuestosAprobados: 'economia',

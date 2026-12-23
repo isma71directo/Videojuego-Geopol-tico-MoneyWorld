@@ -185,7 +185,11 @@ export interface GobiernoMotor {
     | 'camara'
     | 'leyes'
     | 'gabinete'
+    | 'deudaAjena'
+    | 'pedido'
   >;
+  /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
+  otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
 }
 
 /** La partida ha acabado (tarea f31-t2): el tiempo ya no avanza. */
@@ -315,11 +319,13 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   };
 
   /** El Gobierno del jugador, para la pantalla. */
-  const gobierno = (): GobiernoMotor[] => {
+  const gobierno = (otro?: string): GobiernoMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
     if (!propio?.gabinete) return [];
     const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
       propio;
+    const { deudaAjena, pedido } = propio;
+    const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
         tipo: 'gobierno' as const,
@@ -332,7 +338,21 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           camara,
           leyes,
           gabinete,
+          deudaAjena,
+          pedido,
         },
+        ...(suyo
+          ? {
+              otro: {
+                pais: otro!,
+                estado: {
+                  popularidad: suyo.popularidad,
+                  presupuesto: suyo.presupuesto,
+                  mercado: suyo.mercado,
+                },
+              },
+            }
+          : {}),
       },
     ]);
   };
@@ -446,8 +466,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       }
       if (orden.tipo === 'deuda') {
         if (!partida || !azar || partida.fin) return [];
-        if (!jugarConLaDeuda(partida, partida.jugador.paisId, orden.accion)) return [];
-        return [...gobierno(), ...noticias()];
+        const { accion } = orden;
+        if (!jugarConLaDeuda(partida, partida.jugador.paisId, accion, azar)) return [];
+        return [...gobierno('pais' in accion ? accion.pais : undefined), ...noticias()];
       }
       if (orden.tipo === 'bancoCentral') {
         if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
