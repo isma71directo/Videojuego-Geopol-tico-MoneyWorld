@@ -13,6 +13,7 @@ import type { TipoAlerta } from '../sim/alertas';
 import type { Suceso } from '../sim/sucesos';
 import { animar, retirar } from './componentes/animacion';
 import { el } from './dom';
+import { textoDelAviso, tituloDelAviso } from './asesores-vista';
 import { detalleDe, iconoDe, titularDe } from './hechos-vista';
 import { claseDe } from '../sim/acontecimientos';
 import { textoRating } from './rating';
@@ -71,9 +72,11 @@ const MAXIMO_A_LA_VISTA = 3;
 
 /** El suceso con el título y el texto de su alerta (los demás sucesos, tal cual). */
 export function traducirSuceso(suceso: Suceso): Suceso {
-  const { alerta, hecho } = suceso;
+  const { alerta, hecho, asesor } = suceso;
   // (Lo que pasa en el país, Fase 23.)
   if (hecho) return { ...suceso, titulo: titularDe(hecho), texto: detalleDe(hecho) };
+  // (Lo que ha visto un asesor, tarea f30-t1.)
+  if (asesor) return { ...suceso, titulo: tituloDelAviso(asesor), texto: textoDelAviso(asesor) };
   if (!alerta) return suceso;
   return {
     ...suceso,
@@ -88,8 +91,12 @@ export function traducirSuceso(suceso: Suceso): Suceso {
 }
 
 /** «Alerta económica», o la clase de lo que ha pasado («Catástrofe», «Protesta»…). */
-const etiquetaDe = ({ hecho }: Suceso): string =>
-  hecho ? t(`juego.hechos.clases.${claseDe(hecho.tipo)}`) : t('juego.alertas.etiqueta');
+const etiquetaDe = ({ hecho, asesor }: Suceso): string =>
+  asesor
+    ? t('juego.asesores.etiqueta', { area: t(`juego.asesores.cargoDe.${asesor.area}`) })
+    : hecho
+      ? t(`juego.hechos.clases.${claseDe(hecho.tipo)}`)
+      : t('juego.alertas.etiqueta');
 
 let pila: HTMLElement | null = null;
 
@@ -133,12 +140,20 @@ export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAlerta): H
     {
       class: 'alerta-economica',
       'data-alerta': tipo ?? '',
-      'data-grave': String(suceso.importante),
+      'data-grave': String(suceso.importante || Boolean(suceso.asesor?.grave)),
     },
     el(
       'span',
       { class: 'alerta-economica__icono', 'aria-hidden': 'true' },
-      icono(tipo ? ICONO_ALERTA[tipo] : suceso.hecho ? iconoDe(suceso.hecho.tipo) : 'informe'),
+      icono(
+        tipo
+          ? ICONO_ALERTA[tipo]
+          : suceso.hecho
+            ? iconoDe(suceso.hecho.tipo)
+            : suceso.asesor
+              ? 'ministros'
+              : 'informe',
+      ),
     ),
     el(
       'div',

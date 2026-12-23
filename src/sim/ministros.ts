@@ -32,6 +32,7 @@ import politicos from './config/sistemas-politicos.json';
 import { anotarDecision, LEY, type TipoLey } from './decisiones-ia';
 import { cambiarConfianza } from './economia';
 import { sumarMeses } from './efectos';
+import type { Equipo } from './asesores';
 import type { Mesa } from './medidas';
 import {
   dependeDe,
@@ -99,6 +100,8 @@ export interface Gabinete {
   remodelado?: string;
   /** Lo que tiene sobre la mesa el Gobierno del jugador (src/sim/medidas.ts). */
   mesa?: Mesa;
+  /** Los asesores del jugador (src/sim/asesores.ts). */
+  asesores?: Equipo;
 }
 
 /** Un cambio: quién entra en un ministerio (su semilla). */

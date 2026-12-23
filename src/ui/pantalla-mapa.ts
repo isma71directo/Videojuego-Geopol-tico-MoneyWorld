@@ -110,6 +110,13 @@ import {
   vistaNoticias,
   type FranjaNoticias,
 } from './noticias';
+import {
+  abrirAvisoDeAsesor,
+  olvidarAsesores,
+  panelDeAsesores,
+  vistaAsesores,
+} from './asesores-vista';
+import { cambioDe } from '../sim/asesores';
 import { crearContagio } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
@@ -538,6 +545,7 @@ export function abrirPantallaMapa(
   olvidarConsejo();
   olvidarNombramientos();
   olvidarPresidencia();
+  olvidarAsesores();
   if (motor && partida) {
     prepararRespuestas({
       partida,
@@ -828,7 +836,19 @@ export function abrirPantallaMapa(
     );
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
-  function accionDe({ hecho }: Suceso): { texto: string; alPulsar: () => void } | undefined {
+  function accionDe({
+    hecho,
+    asesor,
+  }: Suceso): { texto: string; alPulsar: () => void } | undefined {
+    if (asesor) {
+      return {
+        texto: t('juego.asesores.ver'),
+        alPulsar: () => {
+          abrirAvisoDeAsesor(asesor.id);
+          void abrirElemento('consejo', 'asesores');
+        },
+      };
+    }
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.moneda) return verMoneda;
@@ -846,9 +866,11 @@ export function abrirPantallaMapa(
     const alerta = suceso.alerta;
     if (!pausado) {
       // Las que no paran, en la tarjeta de arriba a la derecha.
-      if (alerta || suceso.hecho) reproducir(sonidoDe(suceso));
+      // (Lo que ve un asesor, solo si es grave: lo demás espera en su pestaña y en el lateral.)
+      const seCuenta = Boolean(alerta || suceso.hecho || suceso.asesor?.grave);
+      if (seCuenta) reproducir(sonidoDe(suceso));
       temblar(suceso);
-      if (alerta || suceso.hecho) mostrarAlertaEconomica(suceso, accionDe(suceso));
+      if (seCuenta) mostrarAlertaEconomica(suceso, accionDe(suceso));
       return;
     }
     velocidadMotor = 0;
@@ -1010,6 +1032,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     motor?.enviar({ tipo: 'cambiosPresupuesto', cambios });
     queueMicrotask(refrescarLateral);
   };
+  /** El cambio del presupuesto que hace la solución de un asesor (los impuestos van a votación). */
+  const anotarCambioDelAviso = (id: string, cual: number): void => {
+    const estado = partida?.paises[partida.jugador.paisId];
+    const solucion = estado?.gabinete?.asesores?.avisos.find((x) => x.id === id)?.soluciones[cual];
+    const cambio = solucion && solucion.tipo !== 'iva' ? cambioDe(partida!, solucion) : null;
+    const nivel = estado?.economia?.nivelRenta;
+    if (cambio && nivel) anotarOrdenados(partida!.fecha, nivel, [cambio]);
+  };
   /** Los impuestos se llevan al Parlamento (tarea f24-t3): el motor los vota y cuenta el resultado. */
   const votarCambios = (cambios: CambioPresupuesto[]): void =>
     motor?.enviar({ tipo: 'votarImpuestos', cambios });
@@ -1075,7 +1105,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // El Consejo de Ministros (Fase 29): el orden del día, los ministros y los ministerios.
     const gobierno = {
       partida,
-      decidir: (accion: AccionGobierno) => motor?.enviar({ tipo: 'gobierno', accion }),
+      decidir: (accion: AccionGobierno) => {
+        // (Lo que un asesor propone para el presupuesto queda como pendiente: tarea f30-t1.)
+        if (accion.tipo === 'aplicarAviso') anotarCambioDelAviso(accion.aviso, accion.solucion);
+        motor?.enviar({ tipo: 'gobierno', accion });
+      },
     };
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
@@ -1084,6 +1118,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'ministerios',
       () => consejoMinistros(propia, () => propio(partida)).elemento,
     );
+    ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
     ponerContenidoPestana('presidencia', 'acciones', () => vistaPresidencia(gobierno).elemento);
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.
     for (const ministerio of MINISTERIOS) {
@@ -1192,6 +1227,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         panelIndicadores(datosCuadro(partida)),
         panelEmergencias(),
         panelDelConsejo(partida),
+        panelDeAsesores(partida),
         panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : [], [
           ...pendientesDelBanco(partida),
           ...pendientesDeLaMoneda(partida),

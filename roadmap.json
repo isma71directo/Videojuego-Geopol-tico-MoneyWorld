@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.30.1",
-  "actualizado": "2026-12-23T07:05:02Z",
+  "actualizado": "2026-12-23T07:24:01Z",
   "faseActiva": "fase-30",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Ajuste f29-a1 (v0.30.1): menos propuestas de los ministros, salvo en fácil o si el país va muy mal.",
-    "siguientePaso": "Concretar con el jugador la Fase 30 (asesores, centro de notificaciones e informe del mes) y empezarla.",
+    "siguientePaso": "Seguir con la f30-t2: el centro de notificaciones.",
     "pendienteDelJugador": [
       "Fusionar el PR de la v0.30.1",
       "Responder a las preguntas del plan de la Fase 30"
@@ -1712,13 +1712,13 @@
       "dependeDe": ["fase-29"],
       "hechoCuando": "El jugador se entera de lo importante sin buscarlo",
       "pruebaJugador": "Leer el informe del mes y aplicar la propuesta de un asesor",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f30-t1",
           "titulo": "Asesores: avisos con propuestas de medidas",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {

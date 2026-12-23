@@ -9,6 +9,7 @@ import { sistemaAcontecimientos } from './acontecimientos';
 import { sistemaMedidas } from './medidas';
 import { sistemaMinistros } from './ministros';
 import { sistemaAlertas } from './alertas';
+import { sistemaAsesores } from './asesores';
 import { sistemaBancoCentral } from './politica-monetaria';
 import { sistemaMoneda } from './sistema-moneda';
 import { sistemaBanca } from './sistema-banca';
@@ -44,6 +45,7 @@ const sistemas = [
   sistemaEfectos,
   sistemaServicios,
   sistemaAlertas,
+  sistemaAsesores,
 ];
 const bucle = arrancarBucle(crearMotor({ ahora: () => performance.now(), sistemas }), {
   enviar: (mensaje) => ambito.postMessage(mensaje),

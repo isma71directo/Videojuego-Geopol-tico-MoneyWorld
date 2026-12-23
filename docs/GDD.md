@@ -1202,7 +1202,13 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
 
 **Experiencia de uso**
 - Ratón y teclado: rueda para el zoom, arrastre, clic derecho para acciones y atajos (espacio para pausar, 1 a 3 para la velocidad, F para el medidor de rendimiento, C para elegir la capa del mapa…). Se adapta desde 1280 × 720 hasta pantallas grandes. El mapa conserva los gestos táctiles para los portátiles con pantalla táctil.
-- **Asesores:** cada ministro avisa de los problemas y propone medidas ("El paro juvenil supera el 40 %. Propuesta: plan de empleo joven").
+- **Asesores (decisión del jugador, 23/12/2026; Fase 30, `src/sim/asesores.ts`):** un equipo contratado de cuatro personas, con nombre y retrato: economía, sociedad, política y mundo. No son los ministros: los ministros traen leyes y los asesores detectan problemas ("El paro alcanza el 20 %") y dan soluciones que se aplican con un clic.
+  - **Elegir y pagar:** en cada área hay cinco candidatos, que cambian cada trimestre: catedrático (acierta mucho), consultor (sus medidas salen mejor, pero es caro y mal visto), veterano, persona del partido (acierta poco, pero une al Gobierno) y joven (barato y aprende). Se paga su sueldo y el de su equipo; al relevar a uno se le indemniza y el nuevo tarda dos meses en ponerse al día. Un puesto puede quedar vacío: se ahorra, pero nadie vigila esa área. Con el país muy mal, un equipo caro se critica cada mes.
+  - **Acierto y preparación:** con mucho acierto se ven antes los problemas; con poco, se dan falsas alarmas (algo pequeño contado como grave) y lo grave se cuenta tarde. Con mucha preparación, las medidas que proponen salen mejor; con poca, peor. Cada uno propone según sus ideas.
+  - **Soluciones:** dos o tres por aviso, y siempre hay al menos una que se puede aplicar: una ley (con las formas de aprobar de cada país), más gasto en un ministerio, recortar en todos, subir el IVA, una campaña, sustituir a un ministro, fijar prioridades, regular el crédito, sacar dinero de los bancos de un país en crisis o recomprar deuda.
+  - **Cuántos avisos:** pocos, como las propuestas de los ministros: un asunto pendiente por asesor como mucho (dos en la dificultad fácil o si el país va muy mal), y el mismo problema no se repite en diez meses salvo que empeore.
+- **Avisos y centro de notificaciones (decisión del jugador, 23/12/2026):** los asesores avisan sin interrumpir; solo lo grave sale en una tarjeta. Para cada tipo de aviso se elige si para la partida, sale en una tarjeta, solo se guarda o no se cuenta, con tres modelos preparados (todo, lo importante y lo mínimo).
+- **Informe del mes (decisión del jugador, 23/12/2026):** un botón de la barra dice cuándo hay uno nuevo, sin parar el tiempo. Se puede pedir que se abra solo y pare la partida.
 - Tooltips que explican cada indicador y qué lo afecta.
 - Tema oscuro por defecto, con colores accesibles.
 
@@ -2941,6 +2947,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Bancos que también ayudan: acuerdos de crédito con un sector, participar en un banco sano y centro financiero, en la v0.29.1 | Pregunta del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar | 6.1, 9, 13 |
 | 22/12/2026 | Fase 29 concretada con el jugador: los ministros influyen en su ministerio y traen propuestas; ocho candidatos por ministerio y un coste de cesar según el caso; lo que puede hacer el Consejo depende del sistema y las leyes de cada país. La fase pasa a 4 tareas | Respuestas del jugador al plan de la Fase 29 | 6.4, 9, 13 |
 | 22/12/2026 | Mecánicas añadidas en la Fase 29: votación por la vía de urgencia en los países sin decretos leyes (Reino Unido, Alemania); tribunales que suspenden órdenes ejecutivas; desacuerdos entre dos ministros; pedir una propuesta a un ministerio; campañas para explicar una ley; cansancio de las campañas | «Si crees que se pueden añadir más mecánicas, puedes añadirlas» | 6.4 |
+| 23/12/2026 | Fase 30: equipo de cuatro asesores contratados, con acierto y coste; avisan sin interrumpir; informe del mes con un aviso discreto; centro de notificaciones que se configura por tipo de aviso | Respuestas del jugador al plan de la Fase 30 | 7 |
 | 23/12/2026 | Menos propuestas de los ministros (v0.30.1): solo llegan a menudo en la dificultad fácil o si el país va muy mal | Mensaje del jugador tras fusionar la v0.30.0 | 6.4 |
 
 ---

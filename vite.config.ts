@@ -50,5 +50,7 @@ export default defineConfig({
   },
   test: {
     include: ['tests/**/*.test.ts'],
+    // (Algunas simulan años de partida: el límite solo está para detectar las que se cuelgan.)
+    testTimeout: 15_000,
   },
 });

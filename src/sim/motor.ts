@@ -423,7 +423,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!partida || !azar || !decidirGobierno(partida, structuredClone(orden.accion), azar)) {
           return [];
         }
-        return [...gobierno(), ...noticias()];
+        // (La solución de un asesor puede tocar también los bancos.)
+        const conBancos = orden.accion.tipo === 'aplicarAviso';
+        return [...gobierno(), ...(conBancos ? banca() : []), ...noticias()];
       }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];

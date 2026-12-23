@@ -15,6 +15,7 @@ import { faltaBanca, ponerBanca } from '../sim/banca';
 import { faltanBolsas, ponerBolsas } from '../sim/bolsa';
 import { faltanMonedas, ponerMonedas } from '../sim/moneda';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
+import { ponerAsesores } from '../sim/asesores';
 import { faltanGabinetes, ponerGabinetes } from '../sim/ministros';
 import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
@@ -388,6 +389,8 @@ export async function cambiarDePartida(
     // Guardada antes de la v0.30.0: los ministros de cada país (tarea f29-t1).
     ponerGabinetes(partida, await regimenesDe2010());
   }
+  // Los asesores (Fase 30), en una guardada antes de la v0.31.0.
+  ponerAsesores(partida);
   if (faltanBancos(partida)) {
     // Guardada antes de la v0.27.0: sus bancos centrales, con los tipos de 2010 (tarea f26-t1).
     ponerBancos(partida, await regimenesDe2010());

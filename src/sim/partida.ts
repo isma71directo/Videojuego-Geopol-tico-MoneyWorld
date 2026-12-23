@@ -23,6 +23,7 @@ import {
   type PresupuestoPais,
 } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
+import { ponerAsesores } from './asesores';
 import { ponerGabinetes, type Gabinete } from './ministros';
 import { camaraInicial, type Camara } from './parlamento';
 import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
@@ -261,6 +262,7 @@ export function crearPartida(
   ponerBanca(partida, paises);
   ponerBolsas(partida, paises);
   ponerGabinetes(partida, gobiernos);
+  ponerAsesores(partida);
   return partida;
 }
 

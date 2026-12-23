@@ -8,7 +8,7 @@ import { formatearFecha, formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import { conDatos } from '../sim/acontecimientos';
-import { LEY } from '../sim/decisiones-ia';
+import { LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { AccionGobierno } from '../sim/gobierno';
 import {
   preverMedida,
@@ -160,19 +160,19 @@ function efectosDe(p: PrevisionMedida): HTMLElement {
   );
 }
 
-/** Una propuesta: lo que es, lo que costaría, cómo saldría y cómo se puede aprobar. */
-export function tarjetaPropuesta(
-  { partida, decidir }: OpcionesGobierno,
-  estado: ConGabinete,
-  propuesta: Propuesta,
-  plegar?: { visible: boolean; alternar: () => void },
-): HTMLElement {
-  const { gabinete } = estado;
-  const { ley, ministerio, id } = propuesta;
-  const { paisId } = partida.jugador;
-  const ministro = gabinete.ministros[ministerio];
-  const vias = viasDe(gabinete, ley);
-  const prever = (via: Via): PrevisionMedida => preverMedida(partida, paisId, ley, via)!;
+/** Cómo se puede aprobar una medida: las vías, lo que cuesta, cómo saldría y los botones. */
+export function decidirMedida(opciones: {
+  /** Con qué se recuerda la vía elegida. */
+  id: string;
+  ley: TipoLey;
+  estado: ConGabinete;
+  prever: (via: Via) => PrevisionMedida;
+  aprobar: (via: Via) => void;
+  /** Lo que va al lado del botón de aprobar. */
+  otros?: () => Hijo[];
+}): { elemento: HTMLElement; pintar: () => void; resumen: () => PrevisionMedida } {
+  const { id, ley, estado, prever } = opciones;
+  const vias = viasDe(estado.gabinete, ley);
   const inicial = viaInicial(vias, prever);
   const cuerpo = el('div', { class: 'gob__decidir', id: `propuesta-${id}` });
   const pintar = (): void => {
@@ -247,24 +247,49 @@ export function tarjetaPropuesta(
           t(`${c}.vias.${via}.boton`),
           () => {
             sonar(via === 'urgente' ? 'boton' : 'presupuestoAprobado');
-            decidir({ tipo: 'propuesta', id, via });
+            opciones.aprobar(via);
           },
           { class: 'boton boton--principal', 'data-foco': `si-${id}` },
         ),
-        boton(
-          t(`${c}.rechazar`),
-          () => {
-            sonar('deseleccionar');
-            decidir({ tipo: 'propuesta', id, via: null });
-          },
-          { 'data-foco': `no-${id}`, title: t(`${c}.rechazarNota`) },
-        ),
+        ...(opciones.otros?.() ?? []),
       ),
     );
   };
+  return { elemento: cuerpo, pintar, resumen: () => prever(viaElegida.get(id) ?? inicial) };
+}
+
+/** Una propuesta: lo que es, lo que costaría, cómo saldría y cómo se puede aprobar. */
+export function tarjetaPropuesta(
+  { partida, decidir }: OpcionesGobierno,
+  estado: ConGabinete,
+  propuesta: Propuesta,
+  plegar?: { visible: boolean; alternar: () => void },
+): HTMLElement {
+  const { gabinete } = estado;
+  const { ley, ministerio, id } = propuesta;
+  const { paisId } = partida.jugador;
+  const ministro = gabinete.ministros[ministerio];
+  const medida = decidirMedida({
+    id,
+    ley,
+    estado,
+    prever: (via) => preverMedida(partida, paisId, ley, via)!,
+    aprobar: (via) => decidir({ tipo: 'propuesta', id, via }),
+    otros: () => [
+      boton(
+        t(`${c}.rechazar`),
+        () => {
+          sonar('deseleccionar');
+          decidir({ tipo: 'propuesta', id, via: null });
+        },
+        { 'data-foco': `no-${id}`, title: t(`${c}.rechazarNota`) },
+      ),
+    ],
+  });
+  const cuerpo = medida.elemento;
   const visible = plegar?.visible ?? true;
-  if (visible) pintar();
-  const resumen = prever(viaElegida.get(id) ?? inicial);
+  if (visible) medida.pintar();
+  const resumen = medida.resumen();
   const cabecera: Hijo[] = [
     retratoDe(gabinete.pais, ministro),
     el(

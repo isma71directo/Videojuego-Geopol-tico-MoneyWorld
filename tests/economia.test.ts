@@ -34,6 +34,7 @@ import {
 import { completarMercado, sistemaMercado } from '../src/sim/deuda';
 import { paisCompleto } from './ayudas/pais-completo';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { ponerAsesores } from '../src/sim/asesores';
 import { faltanGabinetes, ponerGabinetes } from '../src/sim/ministros';
 import { completarCamaras } from '../src/sim/parlamento';
 import { completarEfectos } from '../src/sim/efectos-impuestos';
@@ -350,6 +351,8 @@ describe('en la partida (tarea f15-t2)', () => {
     // (Y sus ministros, Fase 29.)
     expect(faltanGabinetes(cargada)).toBe(true);
     ponerGabinetes(cargada, {});
+    // (Y los asesores del jugador, Fase 30.)
+    ponerAsesores(cargada);
     expect(cargada).toEqual(partida);
   });
 

@@ -226,6 +226,7 @@
 .gob__acciones {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   grid-column: 1 / -1;
   gap: 8px;
 }
@@ -846,7 +847,77 @@ button.gob__cabecera:hover .gob__quien > strong {
   font-size: 11.5px;
 }
 
+/* Los asesores (tarea f30-t1). */
+.gob > .gob__titulo:first-child {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border: 0;
+}
+
+.gob__propuesta[data-grave='true'],
+.mando__consejo button[data-grave='true'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.gob__nota[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.gob__vias .gob__via:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.asesores__puestos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.asesores__puestos button {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  justify-items: center;
+  padding: 9px 10px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.asesores__puestos button:hover {
+  background: rgb(120 170 255 / 8%);
+}
+
+.asesores__puestos button[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 16%, transparent);
+  box-shadow: inset 0 0 0 1px var(--acento);
+}
+
+.asesores__area {
+  color: var(--texto-suave);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.asesores__puestos .gob__medidores {
+  inline-size: 100%;
+}
+
 @container (max-width: 560px) {
+  .asesores__puestos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .gob__resultado {
     grid-template-columns: minmax(0, 1fr);
   }

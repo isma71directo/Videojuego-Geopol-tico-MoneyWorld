@@ -10,6 +10,7 @@ import { sistemaAcontecimientos } from '../sim/acontecimientos';
 import { sistemaMedidas } from '../sim/medidas';
 import { sistemaMinistros } from '../sim/ministros';
 import { sistemaAlertas } from '../sim/alertas';
+import { sistemaAsesores } from '../sim/asesores';
 import { sistemaBancoCentral } from '../sim/politica-monetaria';
 import { sistemaBanca } from '../sim/sistema-banca';
 import { sistemaMoneda } from '../sim/sistema-moneda';
@@ -90,6 +91,7 @@ export function conectarMotor(opciones: OpcionesConexion = {}): ConexionMotor {
         sistemaEfectos,
         sistemaServicios,
         sistemaAlertas,
+        sistemaAsesores,
       ],
     }),
     {
