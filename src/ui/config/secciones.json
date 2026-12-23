@@ -106,44 +106,44 @@
       "pestanas": {
         "hemiciclo": 24,
         "impuestos": 24,
-        "partidos": 64,
-        "negociacion": 65
+        "partidos": 69,
+        "negociacion": 70
       }
     },
     "leyes": {
       "icono": "ley",
       "pestanas": {
-        "catalogo": 70,
-        "historial": 70
+        "catalogo": 75,
+        "historial": 75
       }
     },
     "partidos": {
       "icono": "urna",
       "pestanas": {
-        "partidos": 63,
-        "encuestas": 67,
-        "elecciones": 68
+        "partidos": 68,
+        "encuestas": 72,
+        "elecciones": 73
       }
     },
     "sociedad": {
       "icono": "sociedad",
       "pestanas": {
-        "grupos": 59,
-        "temas": 59,
-        "medios": 60
+        "grupos": 64,
+        "temas": 64,
+        "medios": 65
       }
     },
     "poblacion": {
       "icono": "poblacion",
       "pestanas": {
-        "poblacion": 32
+        "poblacion": 36
       }
     },
     "regiones": {
       "icono": "regiones",
       "pestanas": {
-        "regiones": 74,
-        "independentismo": 75
+        "regiones": 79,
+        "independentismo": 80
       }
     },
     "economia": {
@@ -159,64 +159,64 @@
     "sectores": {
       "icono": "industria",
       "pestanas": {
-        "sectores": 49,
-        "empresas": 50
+        "sectores": 53,
+        "empresas": 54
       }
     },
     "comercio": {
       "icono": "comercio",
       "pestanas": {
-        "socios": 53,
-        "politica": 53
+        "socios": 57,
+        "politica": 57
       }
     },
     "diplomacia": {
       "icono": "diplomacia",
       "pestanas": {
-        "relaciones": 54,
-        "acciones": 55
+        "relaciones": 58,
+        "acciones": 59
       }
     },
     "organizaciones": {
       "icono": "organizaciones",
       "pestanas": {
-        "organizaciones": 56,
-        "obligaciones": 57
+        "organizaciones": 61,
+        "obligaciones": 62
       }
     },
     "fuerzas": {
       "icono": "ejercito",
       "pestanas": {
-        "fuerzas": 81,
-        "reclutamiento": 81
+        "fuerzas": 86,
+        "reclutamiento": 86
       }
     },
     "equipamiento": {
       "icono": "equipamiento",
       "pestanas": {
-        "catalogo": 82,
-        "compras": 82
+        "catalogo": 87,
+        "compras": 87
       }
     },
     "bases": {
       "icono": "base",
       "pestanas": {
-        "bases": 84,
-        "logistica": 84
+        "bases": 89,
+        "logistica": 89
       }
     },
     "guerras": {
       "icono": "guerra",
       "pestanas": {
-        "guerras": 85,
-        "paz": 88
+        "guerras": 90,
+        "paz": 93
       }
     },
     "investigacion": {
       "icono": "investigacion",
       "pestanas": {
-        "arbol": 80,
-        "proyectos": 80
+        "arbol": 85,
+        "proyectos": 85
       }
     },
     "noticias": {
@@ -231,20 +231,20 @@
       "icono": "informe",
       "pestanas": {
         "mensual": 30,
-        "anual": 102
+        "anual": 107
       }
     },
     "historial": {
       "icono": "historial",
       "pestanas": {
-        "historial": 102
+        "historial": 107
       }
     },
     "comparador": {
       "icono": "comparador",
       "pestanas": {
-        "comparador": 101,
-        "clasificaciones": 101
+        "comparador": 106,
+        "clasificaciones": 106
       }
     },
     "efectos": {
@@ -270,82 +270,82 @@
     },
     "exteriores": {
       "icono": "diplomacia",
-      "faseAcciones": 55,
+      "faseAcciones": 33,
       "infraestructuras": false
     },
     "defensa": {
       "icono": "ejercito",
-      "faseAcciones": 81,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "interior": {
       "icono": "interior",
-      "faseAcciones": 89,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "justicia": {
       "icono": "justicia",
-      "faseAcciones": 89,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "sanidad": {
       "icono": "sanidad",
-      "faseAcciones": 35,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "educacion": {
       "icono": "educacion",
-      "faseAcciones": 37,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "ciencia": {
       "icono": "ciencia",
-      "faseAcciones": 79,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "trabajo": {
       "icono": "trabajo",
-      "faseAcciones": 34,
+      "faseAcciones": 33,
       "infraestructuras": false
     },
     "industria": {
       "icono": "industria",
-      "faseAcciones": 49,
+      "faseAcciones": 33,
       "infraestructuras": false
     },
     "energia": {
       "icono": "energia",
-      "faseAcciones": 43,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "transportes": {
       "icono": "transportes",
-      "faseAcciones": 40,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "telecomunicaciones": {
       "icono": "telecomunicaciones",
-      "faseAcciones": 44,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "agricultura": {
       "icono": "agricultura",
-      "faseAcciones": 45,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "medioambiente": {
       "icono": "medioambiente",
-      "faseAcciones": 91,
+      "faseAcciones": 33,
       "infraestructuras": false
     },
     "vivienda": {
       "icono": "vivienda",
-      "faseAcciones": 45,
+      "faseAcciones": 33,
       "infraestructuras": true
     },
     "cultura": {
       "icono": "cultura",
-      "faseAcciones": null,
+      "faseAcciones": 33,
       "infraestructuras": false
     },
     "igualdad": {
@@ -355,7 +355,7 @@
     },
     "territorial": {
       "icono": "regiones",
-      "faseAcciones": 73,
+      "faseAcciones": 33,
       "infraestructuras": false
     }
   },
@@ -363,9 +363,9 @@
     "resumen": 22,
     "presupuesto": 19,
     "impuestos": 24,
-    "leyes": 70,
+    "leyes": 75,
     "acciones": null,
-    "infraestructuras": 38
+    "infraestructuras": 42
   },
   "fases": {
     "13": "Efectos y pausa automática",
@@ -382,44 +382,33 @@
     "28": "Bancos, bolsa y crisis",
     "29": "Consejo de Ministros",
     "30": "Asesores, noticias e informe del mes",
-    "32": "Población por región",
-    "33": "Mercado laboral",
-    "34": "Pensiones y huelgas",
-    "35": "Sanidad",
-    "37": "Educación",
-    "38": "Infraestructuras",
-    "40": "Transporte",
-    "43": "Combustibles y pantalla de Energía",
-    "44": "Telecomunicaciones",
-    "45": "Vivienda y agua",
-    "49": "Política industrial",
-    "50": "Empresas",
-    "53": "Comercio: política comercial",
-    "54": "Relaciones internacionales",
-    "55": "Acciones diplomáticas",
-    "56": "Organizaciones internacionales",
-    "57": "Organizaciones: beneficios y obligaciones",
-    "59": "Opinión pública",
-    "60": "Medios de comunicación",
-    "63": "Líderes y vida de los partidos",
-    "64": "Parlamento: votaciones",
-    "65": "Parlamento: negociación y confianza",
-    "67": "Voto y encuestas",
-    "68": "Campaña y noche electoral",
-    "70": "Leyes: aprobación",
-    "73": "Autonomía regional",
-    "74": "Gobiernos y elecciones regionales",
-    "75": "Independentismo",
-    "79": "Investigación",
-    "80": "Árbol de investigación",
-    "81": "Fuerzas armadas",
-    "82": "Equipamiento militar",
-    "84": "Bases y logística",
-    "85": "Guerra: declaración y frentes",
-    "88": "Paz y fronteras",
-    "89": "Interior y justicia",
-    "91": "Emisiones y clima",
-    "101": "Comparador y clasificaciones",
-    "102": "Informes e historial de la partida"
+    "33": "Acciones de cada ministerio",
+    "36": "Población por región",
+    "42": "Infraestructuras",
+    "53": "Política industrial",
+    "54": "Empresas",
+    "57": "Comercio: política comercial",
+    "58": "Relaciones internacionales",
+    "59": "Acciones diplomáticas",
+    "61": "Organizaciones internacionales",
+    "62": "Organizaciones: beneficios y obligaciones",
+    "64": "Opinión pública",
+    "65": "Medios de comunicación",
+    "68": "Líderes y vida de los partidos",
+    "69": "Parlamento: votaciones",
+    "70": "Parlamento: negociación y confianza",
+    "72": "Voto y encuestas",
+    "73": "Campaña y noche electoral",
+    "75": "Leyes: aprobación",
+    "79": "Gobiernos y elecciones regionales",
+    "80": "Independentismo",
+    "85": "Árbol de investigación",
+    "86": "Fuerzas armadas",
+    "87": "Equipamiento militar",
+    "89": "Bases y logística",
+    "90": "Guerra: declaración y frentes",
+    "93": "Paz y fronteras",
+    "106": "Comparador y clasificaciones",
+    "107": "Informes e historial de la partida"
   }
 }

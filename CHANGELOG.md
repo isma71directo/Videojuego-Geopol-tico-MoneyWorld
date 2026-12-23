@@ -7,6 +7,31 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.32.0 - 2026-12-23
+
+Fase 31: deuda con consecuencias.
+
+### Añadido
+
+- **Lo que pesa la deuda** (Economía y Hacienda › Deuda y Tesoro): cuánto se debe frente a lo que se ingresa en
+  un año, en 2010, ahora y dentro de un año, con un gráfico mes a mes. Cuanto más se debe, más intereses, menos
+  crecimiento y menos popularidad, poco a poco y también con moneda propia. Deber menos ayuda.
+- **La quiebra por fases**: proveedores sin cobrar, sueldos y pensiones sin pagar, huelgas y disturbios, y caída
+  del Gobierno. Se ve lo que se debe, cuánto falta cada mes y cuándo llegaría la fase siguiente.
+- **Nueve medidas contra la quiebra**, con su ahorro, su coste en popularidad, su riesgo y lo que aguantaría el
+  Gobierno con cada una. El Ministerio de Economía señala la que recomienda.
+- **Fin de la partida** si cae el Gobierno, con un resumen de cómo se llegó hasta ahí. Se puede desactivar al
+  crear la partida: entonces llega otro Gobierno.
+- Dos avisos nuevos de los asesores: el crédito que se puede cerrar y lo que el Estado debe sin pagar.
+- Ilustraciones de cada fase y tres sonidos.
+
+### Cambiado
+
+- En un impago, los recortes del país del jugador ya no son automáticos: los decide el jugador.
+- Dejar de pagar la deuda y pedir el rescate del FMI bajan la popularidad.
+- Tras un impago, el crédito vuelve poco a poco en cuatro años.
+- El informe del mes dice cuánta popularidad quita la deuda.
+
 ## 0.31.1 - 2026-12-23
 
 Ajuste de la Fase 30: los ministros y los asesores también proponen recortes.

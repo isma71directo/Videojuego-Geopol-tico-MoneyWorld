@@ -179,11 +179,11 @@ describe('nada mejora solo: si se hace mal, empeora (ajuste f15-a1)', () => {
   it('Grecia, sin hacer nada, se hunde tres años seguidos y en diez no recupera su PIB de 2010', () => {
     // Real: −5,5 %, −10,1 %, −7,1 % y −2,7 % en 2010–2013 (−23 % en total). Con su presupuesto y
     // el mercado de su deuda: el crédito se encarece, los mercados se cierran y deja de pagar
-    // (Fase 18).
+    // (Fase 18). (Desde la Fase 31, tras el impago el crédito vuelve poco a poco: cae algo menos.)
     const grecia = paisCompleto(paises, 'GRC');
     const crecimientos = grecia.anios(3);
     for (const g of crecimientos) expect(g).toBeLessThan(0);
-    expect(grecia.economia.pib / paises.paises.GRC!.datos.pib!).toBeLessThan(0.8);
+    expect(grecia.economia.pib / paises.paises.GRC!.datos.pib!).toBeLessThan(0.82);
     grecia.anios(7);
     expect(grecia.economia.pib).toBeLessThan(paises.paises.GRC!.datos.pib!);
   });
@@ -271,9 +271,10 @@ describe('nada mejora solo: si se hace mal, empeora (ajuste f15-a1)', () => {
     expect(durezaDe('normal')).toBeLessThan(1);
     const griegaRealista = paisCompleto(paises, 'GRC', 1);
     const griegaFacil = paisCompleto(paises, 'GRC', durezaDe('facil'));
-    griegaRealista.avanzar(36);
-    griegaFacil.avanzar(36);
-    expect(griegaRealista.economia.pib).toBeLessThan(griegaFacil.economia.pib * 0.99);
+    // (Hasta el impago, a los dos años: después el crédito ya no depende de la prima, tarea f31-t2.)
+    griegaRealista.avanzar(24);
+    griegaFacil.avanzar(24);
+    expect(griegaRealista.economia.pib).toBeLessThan(griegaFacil.economia.pib * 0.96);
   });
 });
 

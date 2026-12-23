@@ -1,0 +1,139 @@
+/* Las ilustraciones de la quiebra (tarea f31-t4). La ciudad y la sede usan las del informe. */
+.escena-quiebra {
+  border-radius: var(--radio-pequeno);
+}
+
+.respuesta .escena-quiebra {
+  block-size: 132px;
+}
+
+.fin-partida .escena-quiebra {
+  flex: none;
+  inline-size: 336px;
+  block-size: 105px;
+}
+
+.escena-quiebra__muro {
+  fill: #4b5568;
+}
+
+.escena-quiebra__toldo {
+  fill: #7d5a4f;
+}
+
+.escena-quiebra__toldo--1 {
+  fill: #4f6f7d;
+}
+
+.escena-quiebra__toldo--2 {
+  fill: #6c7350;
+}
+
+.escena-quiebra__persiana {
+  fill: #8b94a3;
+}
+
+.escena-quiebra__lamas {
+  fill: none;
+  stroke: #5f6877;
+  stroke-width: 1.2;
+}
+
+.escena-quiebra__cartel,
+.escena-quiebra__tela,
+.escena-quiebra__papel {
+  fill: #ece6d8;
+}
+
+.escena-quiebra__letras {
+  fill: none;
+  stroke: #9c3b32;
+  stroke-width: 2.4;
+}
+
+.escena-quiebra__rotulo {
+  fill: #2d5b8c;
+}
+
+.escena-quiebra__cajero {
+  fill: #131a28;
+}
+
+.escena-quiebra__sinDinero {
+  fill: none;
+  stroke: #ff6f61;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.escena-quiebra__gente {
+  fill: #10131c;
+}
+
+.escena-quiebra[data-momento='caida'] .escena-quiebra__gente {
+  fill: #46516d;
+}
+
+.escena-quiebra__gente--cerca {
+  fill: #07080d;
+}
+
+.escena-quiebra__palo {
+  fill: none;
+  stroke: #1b1210;
+  stroke-width: 2;
+}
+
+.escena-quiebra__caja {
+  fill: #a57f52;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .escena-quiebra__papel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: quiebra-papel 5s ease-in-out infinite alternate;
+  }
+
+  .escena-quiebra__pancarta {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: quiebra-pancarta 900ms ease-in-out infinite alternate;
+  }
+
+  .escena-quiebra__seVa {
+    animation: quiebra-paso 700ms ease-in-out infinite alternate;
+  }
+
+  .escena-quiebra__sinDinero {
+    animation: quiebra-aviso 1.4s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes quiebra-papel {
+  to {
+    transform: translate(-22px, 10px) rotate(-38deg);
+  }
+}
+
+@keyframes quiebra-pancarta {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+@keyframes quiebra-paso {
+  to {
+    transform: translate(-5px, -1.5px);
+  }
+}
+
+@keyframes quiebra-aviso {
+  to {
+    opacity: 0.35;
+  }
+}

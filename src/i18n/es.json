@@ -1042,9 +1042,11 @@
             "descripcion": "Tan exigente como el mundo real."
           }
         },
-        "dificultadAviso": "Sus efectos llegarán con la revisión final del juego (Fase 106).",
+        "dificultadAviso": "Sus efectos llegarán con la revisión final del juego (Fase 111).",
         "eventos": "Eventos históricos",
-        "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… Pueden producirse si la situación lo permite, sin un guion fijo."
+        "eventosDescripcion": "Rescate de Grecia, Primavera Árabe, Fukushima… Pueden producirse si la situación lo permite, sin un guion fijo.",
+        "finQuiebra": "La partida puede acabar por una quiebra",
+        "finQuiebraDescripcion": "Si el Estado no paga lo que debe y no se remedia a tiempo, cae el Gobierno y termina la partida. Sin esta opción, llega otro Gobierno y la partida continúa."
       },
       "empezar": "Comenzar con {pais}",
       "empezarSin": "Es necesario elegir un país"
@@ -1059,7 +1061,7 @@
       "tesoreria": "Tesorería",
       "tesoreriaAyuda": "Dinero disponible del Estado. Cada mes aumenta con la recaudación y disminuye con los gastos; si es inferior a un mes de gastos, el Estado emite deuda. Al inicio equivale a los ingresos de un mes.",
       "popularidad": "Popularidad",
-      "popularidadAyuda": "Popularidad del Gobierno: depende de la economía, de los años del dirigente en el cargo y del régimen. La opinión pública llegará en la Fase 59.",
+      "popularidadAyuda": "Popularidad del Gobierno: depende de la economía, de los años del dirigente en el cargo y del régimen. La opinión pública llegará en la Fase 64.",
       "salir": {
         "titulo": "¿Salir al menú?",
         "texto": "No hay cambios sin guardar. Las partidas guardadas se pueden cargar más adelante.",
@@ -1454,7 +1456,7 @@
         "programas": "Programas y ayudas",
         "programasAyuda": "Ayudas, subvenciones y programas del ministerio, destinados a los hogares y a las empresas."
       },
-      "obras": "Las obras, con un presupuesto de construcción que se ejecuta según avanzan, llegarán en la Fase 39. Hasta entonces, la inversión es una partida que se puede aumentar o reducir.",
+      "obras": "Las obras, con un presupuesto de construcción que se ejecuta según avanzan, llegarán en la Fase 43. Hasta entonces, la inversión es una partida que se puede aumentar o reducir.",
       "total": "Con estos cambios: {dinero} al año ({cambio}).",
       "aplicar": "Aplicar los cambios",
       "ordenado": "Aprobado: {n} cambios, cada uno en su fecha (véase «Cambios pendientes»)."
@@ -1503,6 +1505,131 @@
       "recomprarVacio": "La recompra emplea dinero de la tesorería para retirar deuda antes de su vencimiento.",
       "botonRecomprar": "Recomprar",
       "ordenado": "Aprobado: entra en vigor el próximo mes."
+    },
+    "pesoDeuda": {
+      "titulo": "Lo que pesa la deuda",
+      "apuros": {
+        "poco": "Pesa poco",
+        "algo": "Se puede llevar",
+        "mucho": "Pesa mucho",
+        "demasiado": "Ahoga las cuentas"
+      },
+      "frase": "El Estado debe el {n} de lo que ingresa en un año.",
+      "en2010": "En 2010",
+      "ahora": "Ahora",
+      "enUnAnio": "En un año, sin cambios",
+      "intereses": "De los ingresos, a intereses",
+      "interesesValor": "{parte} · {dinero} al año",
+      "prima": "Prima, por deber más",
+      "primaEuro": "Prima (según la deuda)",
+      "puntos": "{n} puntos",
+      "crecimiento": "Crecimiento",
+      "alAnio": "{n} % al año",
+      "popularidad": "Popularidad",
+      "notaMas": "Se debe más que en 2010: hay menos inversión, y se pagan impuestos que no vuelven en servicios. Cuanto más suba, más se notará.",
+      "notaMenos": "Se debe menos que en 2010: queda más dinero para invertir y para los servicios.",
+      "notaIgual": "Se debe como en 2010. Si sube, bajarán el crecimiento y la popularidad; si baja, mejorarán.",
+      "grafico": "Lo que se debe por cada 100 que se ingresan en un año",
+      "serie": "Hasta hoy",
+      "seriePrevista": "Con lo decidido, dentro de un año",
+      "fecha": "Mes"
+    },
+    "quiebra": {
+      "pasosTitulo": "Fases de la quiebra",
+      "pasos": {
+        "1": "Proveedores sin cobrar",
+        "2": "Sueldos y pensiones sin pagar",
+        "3": "Huelgas y disturbios",
+        "4": "Caída del Gobierno"
+      },
+      "mes": "{n} mes",
+      "meses": "{n} meses",
+      "sinPagar": "Sin pagar",
+      "sinPagarValor": "{dinero} · {meses} meses de gasto",
+      "falta": "Falta cada mes",
+      "sobra": "Sobra cada mes",
+      "tregua": "Tregua",
+      "rumbo": {
+        "salida": "Al ritmo actual, se habrá pagado lo que se debe en {cuando}.",
+        "fase2": "Al ritmo actual, en {cuando} no habrá dinero para sueldos y pensiones.",
+        "fase3": "Al ritmo actual, en {cuando} habrá huelgas y disturbios.",
+        "caida": "El Gobierno caería en {cuando}.",
+        "estable": "Al ritmo actual, la situación no empeorará, pero tampoco se saldrá de la quiebra."
+      },
+      "noCae": "No cae",
+      "cifras": {
+        "ahorro": "Ahorro al año",
+        "recauda": "Ingresos al año",
+        "paga": "Se paga ahora",
+        "perdona": "Se deja de deber",
+        "popularidad": "Popularidad",
+        "produccion": "Producción",
+        "riesgo": "Puede fallar",
+        "aguanta": "El Gobierno aguanta",
+        "salida": "Se sale en",
+        "acaba": "La quiebra"
+      },
+      "despues": "Las demás medidas siguen disponibles en Economía y Hacienda › Deuda y Tesoro. También se puede reducir el gasto en el presupuesto de cada ministerio.",
+      "sinMedida": "No se tomó ninguna medida.",
+      "medidas": {
+        "recortes": {
+          "nombre": "Recorte de urgencia",
+          "texto": "Todos los ministerios gastan un 10 % menos desde hoy.",
+          "hecho": "Se recorta un 10 % el gasto de todos los ministerios."
+        },
+        "impuestosUrgentes": {
+          "nombre": "Subida de impuestos por decreto",
+          "texto": "Todos los impuestos suben un 7 % sin pasar por el Parlamento.",
+          "hecho": "Suben todos los impuestos por decreto."
+        },
+        "vender": {
+          "nombre": "Vender patrimonio público",
+          "texto": "Se venden edificios, redes y empresas públicas para pagar lo que se debe.",
+          "hecho": "Se vende patrimonio público para pagar lo que se debe."
+        },
+        "quita": {
+          "nombre": "Quita a los proveedores",
+          "texto": "Cobran ya la mitad y renuncian al resto. Algunas empresas no lo resisten.",
+          "hecho": "Los proveedores aceptan cobrar la mitad de lo que se les debe."
+        },
+        "imprimir": {
+          "nombre": "Crear dinero para pagar",
+          "texto": "El banco central crea el dinero que falta. Los precios subirán durante los próximos meses.",
+          "hecho": "El banco central crea dinero para pagar lo que se debe."
+        },
+        "mediaPaga": {
+          "nombre": "Rebaja de sueldos y pensiones",
+          "texto": "Los sueldos públicos y las pensiones bajan un 18 %.",
+          "hecho": "Bajan un 18 % los sueldos públicos y las pensiones."
+        },
+        "rescate": {
+          "nombre": "Pedir el rescate del FMI",
+          "texto": "Presta para pagar lo que se debe y termina la quiebra. A cambio, tres años de recortes y subidas de impuestos, y se vuelven a pagar los intereses de la deuda.",
+          "hecho": "El FMI presta para pagar lo que se debe, a cambio de recortes y subidas de impuestos."
+        },
+        "pacto": {
+          "nombre": "Pacto nacional",
+          "texto": "Acuerdo con la oposición y los sindicatos: un 8 % menos de gasto, un 4 % más de impuestos y {meses} meses de tregua en la calle. Con poca popularidad, es fácil que se rompa.",
+          "hecho": "El Gobierno propone un pacto nacional a la oposición y a los sindicatos.",
+          "falla": "La oposición y los sindicatos rechazan el pacto."
+        },
+        "policia": {
+          "nombre": "Desplegar a la policía",
+          "texto": "Se contienen las protestas durante {meses} meses, pero no se resuelve lo que las causa.",
+          "hecho": "La policía ocupa las calles para contener las protestas.",
+          "falla": "La intervención de la policía acaba con heridos y aviva las protestas."
+        },
+        "esperar": {
+          "nombre": "No tomar medidas",
+          "texto": "Se sigue sin pagar todo lo que se debe.",
+          "hecho": "No se toma ninguna medida."
+        }
+      },
+      "titulo": "El Estado está en quiebra",
+      "recomienda": "{quien} recomienda esta medida.",
+      "elMinisterio": "El Ministerio de Economía y Hacienda",
+      "sinMedidas": "Ya se han tomado todas las medidas posibles. Algunas podrán repetirse dentro de unos meses.",
+      "termina": "Termina"
     },
     "acreedores": {
       "propuesta": {
@@ -2120,6 +2247,26 @@
           "titular": "Crisis de divisas en {pais}",
           "texto": "Los inversores cambian la moneda del país por dólares y el banco central se queda sin reservas para mantener su valor."
         },
+        "impagoProveedores": {
+          "nombre": "Impago a los proveedores",
+          "titular": "{pais} deja de pagar a sus proveedores",
+          "texto": "El Estado no recauda lo que gasta y nadie le presta. Miles de empresas esperan a cobrar por medicinas, obras y suministros, y algunas cierran."
+        },
+        "impagoSueldos": {
+          "nombre": "Impago de sueldos y pensiones",
+          "titular": "{pais} no puede pagar los sueldos y las pensiones",
+          "texto": "No queda dinero para pagar a tiempo a los empleados públicos ni a los pensionistas. Las familias gastan menos y los servicios empeoran."
+        },
+        "estallidoSocial": {
+          "nombre": "Estallido social",
+          "titular": "Huelgas y disturbios en {pais} por los impagos",
+          "texto": "Tras meses sin cobrar, hay huelgas, saqueos y enfrentamientos con la policía. La oposición exige la dimisión del Gobierno."
+        },
+        "caidaGobierno": {
+          "nombre": "Caída del Gobierno",
+          "titular": "Cae el Gobierno de {pais}",
+          "texto": "El Estado no puede pagar lo que debe y el Gobierno dimite en bloque."
+        },
         "crisisVivienda": {
           "nombre": "Crisis de la vivienda",
           "titular": "Se desploma el mercado de la vivienda en {pais}",
@@ -2324,6 +2471,11 @@
           "nombre": "Impago de la deuda",
           "titular": "{pais} deja de pagar su deuda",
           "texto": "Los mercados dejan de prestarle y solo puede gastar lo que recauda."
+        },
+        "medidaQuiebra": {
+          "nombre": "Medida contra la quiebra",
+          "titular": "{pais} toma medidas contra la quiebra",
+          "texto": "El Gobierno trata de reunir dinero para pagar lo que debe."
         },
         "ayudaExterior": {
           "nombre": "Ayuda a otro país",
@@ -4643,6 +4795,14 @@
           "titulo": "Los intereses de la deuda cuestan {valor} al año",
           "texto": "Es dinero que no llega a los servicios públicos. Baja con menos deuda o con mejores condiciones."
         },
+        "credito": {
+          "titulo": "Los mercados pueden dejar de prestar al país",
+          "texto": "La prima de riesgo es de {valor} puntos y con 15 se cierra el crédito. Sin él, el Estado solo podría gastar lo que ingresa."
+        },
+        "quiebra": {
+          "titulo": "El Estado debe {valor} que no ha pagado",
+          "texto": "Mientras gaste más de lo que ingresa, la cifra seguirá creciendo y el Gobierno puede caer. Hay medidas de urgencia en Economía y Hacienda › Deuda y Tesoro."
+        },
         "bancos": {
           "titulo": "Hay bancos con poco capital",
           "texto": "Si aumentan los impagos, podrían necesitar un rescate y conceder menos crédito."
@@ -4898,7 +5058,8 @@
         "total": "Cambio total",
         "sucesos": "Por lo ocurrido",
         "decisiones": "Por las decisiones",
-        "resto": "Por la economía y los servicios"
+        "deuda": "Por el peso de la deuda",
+        "resto": "Por lo de meses anteriores"
       },
       "enElPais": "En el país",
       "nadaEnElPais": "No ha ocurrido nada destacable en el país.",
@@ -4908,6 +5069,33 @@
       "asesores": "Lo que proponen los asesores",
       "pendientes": "Pendiente de respuesta",
       "abrirSolo": "Abrir el informe al empezar cada mes y detener la partida"
+    },
+    "finPartida": {
+      "titulo": "Fin de la partida",
+      "duracion": "{tiempo} en el Gobierno",
+      "anio": "{n} año",
+      "anios": "{n} años",
+      "mes": "{n} mes",
+      "meses": "{n} meses",
+      "y": "y",
+      "quiebra": "El Estado dejó de pagar a sus proveedores, a sus empleados y a los pensionistas. Tras meses de huelgas y disturbios, el Gobierno ha dimitido en bloque.",
+      "camino": "Cómo se llegó hasta aquí",
+      "comparacion": "El país, antes y después",
+      "antes": "En 2010",
+      "ahora": "Al final",
+      "datos": {
+        "deuda": "Deuda del Estado",
+        "ingresos": "Ingresos del Estado al año",
+        "produccion": "Producción",
+        "paro": "Paro",
+        "popularidad": "Popularidad"
+      },
+      "acciones": {
+        "mirar": "Ver cómo queda el país",
+        "salir": "Volver al menú principal",
+        "cargar": "Cargar una partida"
+      },
+      "pausa": "La partida ha terminado"
     }
   },
   "hojaDeRuta": {
@@ -5236,7 +5424,10 @@
       "avisoAsesor": "Aviso de un asesor",
       "avisoAsesorGrave": "Aviso grave de un asesor",
       "informeNuevo": "Informe del mes: hay uno nuevo",
-      "pagina": "Informe del mes: pasar de mes"
+      "pagina": "Informe del mes: pasar de mes",
+      "alertaImpago": "Alerta: el Estado deja de pagar",
+      "alertaEstallido": "Alerta: huelgas y disturbios",
+      "finPartida": "Fin de la partida"
     },
     "economia": {
       "titulo": "Economía de un país",

@@ -21,6 +21,7 @@ import type { OrdenMotor } from '../sim/motor';
 import type { Partida } from '../sim/partida';
 import { MINISTERIOS } from '../sim/presupuesto';
 import {
+  ES_QUIEBRA,
   efectivosDisponibles,
   estaAbierta,
   hechoDe,
@@ -39,6 +40,7 @@ import {
   listaDeContagio,
 } from './crisis-bancaria-vista';
 import { balanceDelDesplome, desplomePropio } from './desplome-vista';
+import { balanceDeLaQuiebra, quiebraPropia } from './quiebra-vista';
 import { crearDeslizador } from './componentes/deslizador';
 import { emblemaBanco } from './componentes/emblema-banco';
 import { sonar } from './componentes/sonidos';
@@ -461,6 +463,7 @@ function balance(hecho: Acontecimiento): Hijo[] {
   const emergencia = hecho.emergencia!;
   if (hecho.tipo === 'crisisBancaria') return balanceDelBanco(hecho);
   if (hecho.tipo === 'desplomeBolsa') return balanceDelDesplome(hecho);
+  if (ES_QUIEBRA.has(hecho.tipo)) return balanceDeLaQuiebra(hecho);
   if (hecho.tipo === 'crisisMoneda') {
     const { opcion, hundida } = emergencia;
     return [
@@ -567,9 +570,13 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
             ? desplomePropio(fuente!.partida, hecho, (opcion) =>
                 fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
               )
-            : protesta
-              ? eleccionPropia(hecho, estado)
-              : emergenciaPropia(hecho, estado)
+            : ES_QUIEBRA.has(hecho.tipo)
+              ? quiebraPropia(fuente!.partida, hecho, (opcion) =>
+                  fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
+                )
+              : protesta
+                ? eleccionPropia(hecho, estado)
+                : emergenciaPropia(hecho, estado)
       : accion === 'ayudar'
         ? emergenciaAjena(hecho)
         : hecho.emergencia?.cerrada

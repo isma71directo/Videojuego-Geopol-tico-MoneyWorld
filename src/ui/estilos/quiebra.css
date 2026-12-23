@@ -1,0 +1,61 @@
+/* La quiebra (tarea f31-t2): la fase, lo que se debe y las medidas. */
+.quiebra__estado {
+  display: grid;
+  gap: 10px;
+}
+
+.quiebra__pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.quiebra__pasos li {
+  padding: 6px 2px 0;
+  border-top: 4px solid var(--borde);
+  color: var(--texto-suave);
+}
+
+.quiebra__pasos li[data-paso='pasado'] {
+  border-top-color: color-mix(in srgb, var(--peligro) 55%, var(--borde));
+}
+
+.quiebra__pasos li[data-paso='ahora'] {
+  border-top-color: var(--peligro);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.quiebra__rumbo {
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--hecha);
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--hecha) 9%, transparent);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.quiebra__rumbo[data-tono='mal'] {
+  border-left-color: var(--peligro);
+  background: color-mix(in srgb, var(--peligro) 10%, transparent);
+}
+
+.quiebra__medidas b {
+  white-space: nowrap;
+}
+
+.quiebra {
+  display: grid;
+  gap: 10px;
+}
+
+.respuesta__opciones .quiebra__consejo {
+  color: var(--acento);
+  font-weight: 600;
+}

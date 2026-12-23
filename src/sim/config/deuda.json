@@ -27,6 +27,22 @@
     "cargaConMonedaPropia": 0.3
   },
   "primaMaxima": 60,
+  "$comentarioPeso": "Lo que pesa la deuda (tarea f31-t1; decisión del jugador: castigo gradual, también con moneda propia). La deuda se mide en años de ingresos del Estado. Por debajo de «aniosLibres» no pesa. Por cada año de ingresos que se deba de más que en 2010: «crecimiento» menos cada año (tanto por uno, hasta «crecimientoMaximo»), «popularidad» puntos menos (hasta «popularidadMaxima») y, con moneda propia, «riesgo» más en la fórmula de la prima. El crecimiento y la popularidad, por la dureza de la dificultad. Deber menos que en 2010 hace lo contrario, por «alivio», hasta «crecimientoAlivio» y «popularidadAlivio», y sin bajar la prima. La popularidad se mueve cada mes «alMes» de lo que falta.",
+  "peso": {
+    "aniosLibres": 1,
+    "crecimiento": 0.0035,
+    "crecimientoMaximo": 0.03,
+    "crecimientoAlivio": 0.003,
+    "popularidad": 3,
+    "popularidadMaxima": 20,
+    "popularidadAlivio": 4,
+    "riesgo": 0.2,
+    "alivio": 0.5,
+    "alMes": 0.08,
+    "$niveles": "Cuánto aprieta la deuda, por la parte de los ingresos que se va en intereses; «escala»: años de ingresos que caben en la barra.",
+    "niveles": { "algo": 0.08, "mucho": 0.15, "demasiado": 0.25 },
+    "escala": 4
+  },
   "$comentarioRating": "Rating según la prima de riesgo (en puntos): el primero cuyo máximo no se supera. Por encima del último, «C» (los mercados no prestan); «D» es el impago.",
   "ratings": [
     ["AAA", 0.8],
@@ -78,13 +94,15 @@
     "quita": 0.5,
     "mesesImpago": 48,
     "primaImpago": 12,
+    "creditoImpago": { "alPrincipio": 12, "alFinal": 3 },
     "confianzaImpagoEmpresas": 30,
     "confianzaImpagoConsumidores": 20,
     "recargoImpago": 4,
     "mesesRecargo": 36,
     "cierreImpago": 0.25,
     "recorteMaximo": 0.1,
-    "cierreFmi": 0.04
+    "cierreFmi": 0.04,
+    "popularidad": { "fmi": 4, "impago": 8 }
   },
   "$comentarioCurva": "Tipos de cada plazo (tarea f20-t1): el del mercado (el del bono a 10 años) más «diferencial» puntos según el plazo (a corto plazo se paga menos), nunca por debajo de «minimo» (%). Con un rescate del FMI, todos al «tipoFmi»; en un impago no se pagan intereses. Recomprar deuda cuesta su precio de mercado: 1 + (tipo medio de la deuda − tipo de mercado) × su vida media restante (años), entre «precioMinimo» y «precioMaximo» por dólar.",
   "curva": {

@@ -50,7 +50,7 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
           // Sin los husos, UTC (con ellos, la hora de la capital: tests/husos.test.ts).
           huso: { zona: 'UTC', minutos: 0 },
           jugador: { paisId: id, rol: 'gobierno' },
-          opciones: { dificultad: 'normal', eventosHistoricos: true },
+          opciones: { dificultad: 'normal', eventosHistoricos: true, finPorQuiebra: true },
           paises: partida.paises,
           bancos: partida.bancos,
           monedas: partida.monedas,
@@ -168,10 +168,12 @@ describe('pantalla «Nueva partida» (tarea f10-t1)', () => {
     expect(boton().textContent).toBe('Comenzar con España');
     // Opciones: dificultad realista, sin eventos y una semilla escrita.
     document.querySelector<HTMLInputElement>('input[value="realista"]')!.click();
-    const eventos = document.querySelector<HTMLInputElement>(
+    const casillas = document.querySelectorAll<HTMLInputElement>(
       '.nueva-partida__opcion--casilla input',
-    )!;
-    eventos.click();
+    );
+    // (Y que la partida siga si el país quiebra: tarea f31-t3.)
+    expect([...casillas].map((casilla) => casilla.checked)).toEqual([true, true]);
+    for (const casilla of casillas) casilla.click();
     // Sin campo de semilla (ajuste f11-a5): cada partida tiene su propio azar.
     expect(document.querySelector('.nueva-partida__semilla')).toBeNull();
     // Al empezar, la transición (tarea f10-t4) cubre la pantalla y la partida se abre debajo.
@@ -192,7 +194,7 @@ describe('pantalla «Nueva partida» (tarea f10-t1)', () => {
       expect.objectContaining({
         semilla: expect.any(Number),
         jugador: { paisId: 'ESP', rol: 'gobierno' },
-        opciones: { dificultad: 'realista', eventosHistoricos: false },
+        opciones: { dificultad: 'realista', eventosHistoricos: false, finPorQuiebra: false },
       }),
     );
     // La partida empieza con la popularidad que se ha enseñado.

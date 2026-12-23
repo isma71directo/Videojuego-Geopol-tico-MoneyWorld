@@ -118,6 +118,7 @@ export function abrirPantallaNuevaPartida(
   let criterio: CriterioOrden = 'nombre';
   let dificultad: Dificultad = OPCIONES_POR_DEFECTO.dificultad;
   let eventos = OPCIONES_POR_DEFECTO.eventosHistoricos;
+  let finPorQuiebra = true;
   let empezada = false;
 
   // ── Panel izquierdo: la lista ─────────────────────────────────────────────────────────────
@@ -205,6 +206,12 @@ export function abrirPantallaNuevaPartida(
     eventos = casillaEventos.checked;
     reproducir('boton');
   });
+  // La partida puede acabar si el país quiebra (tarea f31-t3; decisión del jugador: se puede quitar).
+  const casillaFin = el('input', { type: 'checkbox', checked: finPorQuiebra });
+  casillaFin.addEventListener('change', () => {
+    finPorQuiebra = casillaFin.checked;
+    reproducir('boton');
+  });
   const empezar = el('button', {
     class: 'boton boton--principal nueva-partida__empezar',
     type: 'button',
@@ -213,7 +220,13 @@ export function abrirPantallaNuevaPartida(
     if (!conjunto || !elegido || empezada) return;
     const partida = crearPartida(
       // Cada partida, su propio azar (ajuste f11-a5): la semilla no se elige ni se ve.
-      { paisId: elegido, dificultad, eventosHistoricos: eventos, semilla: semillaNueva() },
+      {
+        paisId: elegido,
+        dificultad,
+        eventosHistoricos: eventos,
+        finPorQuiebra,
+        semilla: semillaNueva(),
+      },
       conjunto.paises,
       gobiernos?.paises ?? {},
       husos?.paises ?? {},
@@ -262,6 +275,17 @@ export function abrirPantallaNuevaPartida(
             {},
             el('strong', {}, t('juego.nuevaPartida.opciones.eventos')),
             el('small', {}, t('juego.nuevaPartida.opciones.eventosDescripcion')),
+          ),
+        ),
+        el(
+          'label',
+          { class: 'nueva-partida__opcion nueva-partida__opcion--casilla' },
+          casillaFin,
+          el(
+            'span',
+            {},
+            el('strong', {}, t('juego.nuevaPartida.opciones.finQuiebra')),
+            el('small', {}, t('juego.nuevaPartida.opciones.finQuiebraDescripcion')),
           ),
         ),
       ),

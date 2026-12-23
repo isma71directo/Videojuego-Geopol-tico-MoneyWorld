@@ -10,10 +10,10 @@ import { svg } from '../ui/componentes/graficos';
 import { urlBandera } from './banderas';
 import '../ui/estilos/escena-informe.css';
 
-const ANCHO = 640;
-const ALTO = 200;
+export const ANCHO = 640;
+export const ALTO = 200;
 /** Dónde está el suelo de la plaza. */
-const SUELO = 178;
+export const SUELO = 178;
 
 /** Los colores del cielo, de arriba abajo, y los de la ciudad, de lejos a cerca. */
 const COLORES: Record<Situacion, { cielo: [string, string, string]; ciudad: [string, string] }> = {
@@ -39,7 +39,7 @@ const NUBE: Record<Situacion, string> = {
 let cuenta = 0;
 
 /** Un perfil de edificios (un solo trazo) y sus ventanas encendidas. */
-function edificios(
+export function edificios(
   semilla: number,
   medidas: { ancho: [number, number]; alto: [number, number] },
   luces: number,
@@ -68,7 +68,7 @@ function edificios(
 }
 
 /** La sede del Gobierno: escalinata, columnas, frontón, cúpula y mástil. */
-function sede(pais: string, situacion: Situacion, raiz: string): SVGElement {
+export function sede(pais: string, situacion: Situacion, raiz: string): SVGElement {
   const X = 474;
   const columnas = Array.from({ length: 9 }, (_, i) => `M${X - 56 + i * 14} 143v25`).join('');
   return svg(

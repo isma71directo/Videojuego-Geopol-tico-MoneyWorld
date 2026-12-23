@@ -39,6 +39,7 @@ import { cambiarConfianza, golpear, pibNominal } from './economia';
 import { sumarDias } from './efectos';
 import type { Partida } from './partida';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
+import { medidaDeLaIaAnteLaQuiebra, tomarMedida, type MedidaQuiebra } from './quiebra';
 
 /** Lo que manda un país a otro. */
 export interface AyudaExterior {
@@ -61,6 +62,10 @@ export const OPCIONES = {
   crisisBancaria: ['inyectar', 'nacionalizar', 'caer', 'vender', 'accionistas'],
   // La bolsa se desploma (tarea f28-t3, src/sim/bolsa.ts).
   desplomeBolsa: ['prohibirCortos', 'comprarAcciones', 'esperar', 'suspender'],
+  // No hay dinero para pagar (tarea f31-t2, src/sim/quiebra.ts).
+  impagoProveedores: ['recortes', 'impuestosUrgentes', 'esperar', 'vender', 'quita'],
+  impagoSueldos: ['mediaPaga', 'rescate', 'esperar', 'vender', 'imprimir'],
+  estallidoSocial: ['pacto', 'rescate', 'esperar', 'policia', 'mediaPaga'],
 } as const;
 export type Opcion = (typeof OPCIONES)[keyof typeof OPCIONES][number];
 
@@ -110,6 +115,13 @@ interface EfectoOpcion {
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const pesoDe = (hecho: Acontecimiento): number =>
   configHechos.intensidad.peso[hecho.intensidad - 1]!;
+
+/** Las fases de una quiebra: se elige una medida. */
+export const ES_QUIEBRA: ReadonlySet<string> = new Set([
+  'impagoProveedores',
+  'impagoSueldos',
+  'estallidoSocial',
+]);
 
 /** Entre qué se puede elegir ante algo; nada, si lo que hace falta es dinero. */
 export function opcionesDe(hecho: Pick<Acontecimiento, 'tipo'>): readonly Opcion[] {
@@ -295,6 +307,11 @@ export function responder(
       const salida = respuesta.opcion as SalidaBanco;
       if (!salirDeLaCrisisBancaria(partida, hecho, salida, azar)) return false;
       emergencia.opcion = salida;
+    } else if (ES_QUIEBRA.has(hecho.tipo)) {
+      const medida = respuesta.opcion as MedidaQuiebra;
+      if (!tomarMedida(partida, pais, medida, azar, hecho)) return false;
+      emergencia.opcion = medida;
+      emergencia.cerrada = true;
     } else if (hecho.tipo === 'desplomeBolsa') {
       if (!medirElDesplome(partida, hecho, respuesta.opcion as MedidaBolsa, azar)) return false;
     } else elegirOpcion(partida, estado, hecho, respuesta.opcion, azar);
@@ -542,6 +559,12 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
     contar(partida, hecho);
     return;
   }
+  if (ES_QUIEBRA.has(hecho.tipo)) {
+    // Sin una medida, todo sigue igual (se pueden tomar después, en Deuda y Tesoro).
+    emergencia.cerrada = true;
+    contar(partida, hecho);
+    return;
+  }
   if (hecho.tipo === 'desplomeBolsa') {
     // Sin una medida, sigue cayendo.
     if (!medirElDesplome(partida, hecho, 'esperar', azar)) emergencia.cerrada = true;
@@ -595,6 +618,11 @@ export function responderIa(partida: Partida, hecho: Acontecimiento, azar: Azar)
   if (!conDatos(estado) || !estaAbierta(hecho)) return;
   if (hecho.tipo === 'crisisMoneda') {
     const opcion = salidaDeLaIaAnteLaCrisis(partida, hecho.pais, azar);
+    responder(partida, hecho.pais, hecho.id, { opcion }, azar);
+    return;
+  }
+  if (ES_QUIEBRA.has(hecho.tipo)) {
+    const opcion = medidaDeLaIaAnteLaQuiebra(partida, hecho, azar);
     responder(partida, hecho.pais, hecho.id, { opcion }, azar);
     return;
   }

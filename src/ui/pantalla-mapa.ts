@@ -105,6 +105,8 @@ import {
   prepararRespuestas,
   refrescarRespuesta,
 } from './respuesta-vista';
+import { cerrarFin, finAbierto, mostrarFin } from './fin-partida';
+import { apartadoQuiebra, avisoDeLaQuiebra } from './quiebra-vista';
 import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
 import {
   crearFranja,
@@ -421,7 +423,8 @@ export function abrirPantallaMapa(
   let ranuraActual = opciones.ranura ?? null;
   /** Momento de la partida que está a salvo (al empezar o al cargar, aún no se ha perdido nada). */
   let guardadaHasta = partida ? horaAbsoluta(partida) : 0;
-  const hayCambios = (): boolean => partida !== null && horaAbsoluta(partida) !== guardadaHasta;
+  const hayCambios = (): boolean =>
+    partida !== null && !partida.fin && horaAbsoluta(partida) !== guardadaHasta;
   const nombreDe = (id: string): string => conjunto?.paises[id]?.nombre ?? id;
   // (Para «préstamo de China» en los cambios del Tesoro: tarea f20-t3.)
   ponerNombresDePaises((id) => conjunto?.paises[id]?.nombre);
@@ -517,15 +520,31 @@ export function abrirPantallaMapa(
     indicador.hecho(t('juego.guardado.exportado', { nombre }), true);
   };
   /** «Cargar…»: la lista de guardados e importar (con el tiempo parado). */
-  const elegirCarga = (): void => {
+  const elegirCarga = (alCancelar?: () => void): void => {
     if (!almacen) return;
-    const seguir = pausarMientras();
+    const seguir = alCancelar ?? pausarMientras();
     void abrirCargarPartida({
       almacen,
       nombreDe,
       hayCambios,
       alCargar: (otra, ranura) => opciones.alCargar?.(otra, ranura),
       alCancelar: seguir,
+    });
+  };
+  /** El fin de la partida: cargar otra, volver al menú o mirar el país (tarea f31-t3). */
+  const contarFin = (): void => {
+    if (!partida) return;
+    mostrarFin(partida, {
+      ...(almacen
+        ? {
+            alCargar: () => {
+              cerrarFin();
+              elegirCarga(contarFin);
+            },
+          }
+        : {}),
+      alSalir: alCerrar,
+      alMirar: () => lienzo.focus({ preventScroll: true }),
     });
   };
   /** Ctrl+S, en la fase de captura para que el navegador no abra «Guardar página». */
@@ -672,8 +691,17 @@ export function abrirPantallaMapa(
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
         barraPartida?.actualizar(partida);
         refrescarParlamento();
+        refrescarDeudaTesoro();
+        refrescarPresupuestosMinisterio();
         refrescarResumenes();
         refrescarLateral();
+        return;
+      }
+      if (mensaje.tipo === 'fin') {
+        // Ha caído el Gobierno: se acaba la partida (tareas f31-t2 y f31-t3).
+        partida.fin = mensaje.fin;
+        if (avisoAbierto()) cerrarAviso();
+        contarFin();
         return;
       }
       if (mensaje.tipo === 'noticias') {
@@ -1087,6 +1115,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   const tiempo = partida
     ? crearControlTiempo({
         alCambiarVelocidad: (velocidad, antes) => {
+          // (Una partida acabada ya no avanza: se vuelve a contar el final.)
+          if (partida.fin) {
+            tiempo?.reflejarVelocidad(0);
+            contarFin();
+            return;
+          }
           motor?.enviar({ tipo: 'velocidad', velocidad });
           reproducir(velocidad === 0 ? 'pausa' : antes === 0 ? 'seguir' : 'velocidad');
           barraPartida?.marcarPausa(velocidad === 0);
@@ -1408,10 +1442,25 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'deuda',
       () =>
         deudaTesoro({
-          fuente: () => fuentePresupuesto(partida.jugador.paisId),
+          fuente: () => {
+            const fuente = propia();
+            return (
+              fuente && {
+                ...fuente,
+                id: partida.jugador.paisId,
+                dureza: durezaDe(partida.opciones.dificultad),
+              }
+            );
+          },
           ordenar: ordenarCambios,
           // Negociar y pedir ayuda (tarea f20-t3).
           enviarNegociacion: (accion) => motor?.enviar({ tipo: 'negociar', accion }),
+          // Las medidas contra la quiebra (tarea f31-t3).
+          quiebra: () =>
+            apartadoQuiebra(partida, partida.jugador.paisId, (medida) => {
+              motor?.enviar({ tipo: 'quiebra', medida });
+              reproducir('presupuestoAprobado');
+            }),
           ofertas: () => ofertasDeAyuda(partida.jugador.paisId, partida.paises, partida.fecha),
         }).elemento,
     );
@@ -1427,6 +1476,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         panelDelConsejo(partida),
         panelDeAsesores(partida),
         panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : [], [
+          ...avisoDeLaQuiebra(partida),
           ...pendientesDelBanco(partida),
           ...pendientesDeLaMoneda(partida),
           ...pendientesDelConsejo(partida),
@@ -1797,6 +1847,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           return corto === clave ? [] : [[id, corto] as [string, string]];
         }),
       );
+      // Una partida guardada que ya había acabado (tarea f31-t3).
+      if (partida?.fin && !finAbierto()) contarFin();
       pintarCapa();
       const propio = partida ? datos.paises[partida.jugador.paisId] : undefined;
       if (propio) barraPartida?.ponerNombrePais(propio.nombre, propio.capital);
@@ -1935,6 +1987,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     document.removeEventListener('keydown', alTeclearTiempo);
     tiempo?.destruir();
     if (avisoAbierto()) cerrarAviso();
+    cerrarFin();
     cerrarAlertasEconomicas();
     document.removeEventListener('keydown', alTeclearGuardar, true);
     dejarDeEscucharAjustes();
@@ -2025,7 +2078,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           icono: 'guardar',
           accion: () => void elegirRanura(),
         },
-        { etiqueta: t('juego.guardado.menu.cargar'), icono: 'cargar', accion: elegirCarga },
+        { etiqueta: t('juego.guardado.menu.cargar'), icono: 'cargar', accion: () => elegirCarga() },
         {
           etiqueta: t('juego.guardado.menu.ajustes'),
           icono: 'ajustes',

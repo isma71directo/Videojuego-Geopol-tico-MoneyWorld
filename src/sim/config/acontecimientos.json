@@ -314,6 +314,54 @@
       "popularidad": -2,
       "meses": 6
     },
+    "impagoProveedores": {
+      "clase": "crisis",
+      "ministerio": "economia",
+      "frecuencia": 0,
+      "general": 0,
+      "capital": 0,
+      "golpe": 0.003,
+      "fallecidos": 0,
+      "confianza": -5,
+      "popularidad": -2,
+      "meses": 12
+    },
+    "impagoSueldos": {
+      "clase": "crisis",
+      "ministerio": "economia",
+      "frecuencia": 0,
+      "general": 0,
+      "capital": 0,
+      "golpe": 0.006,
+      "fallecidos": 0,
+      "confianza": -8,
+      "popularidad": -6,
+      "meses": 18
+    },
+    "estallidoSocial": {
+      "clase": "crisis",
+      "ministerio": "economia",
+      "frecuencia": 0,
+      "general": 0,
+      "capital": 0,
+      "golpe": 0.005,
+      "fallecidos": 0,
+      "confianza": -6,
+      "popularidad": -4,
+      "meses": 18
+    },
+    "caidaGobierno": {
+      "clase": "crisis",
+      "ministerio": "economia",
+      "frecuencia": 0,
+      "general": 0,
+      "capital": 0,
+      "golpe": 0.002,
+      "fallecidos": 0,
+      "confianza": -3,
+      "popularidad": 0,
+      "meses": 12
+    },
     "crisisVivienda": {
       "clase": "crisis",
       "ministerio": "vivienda",

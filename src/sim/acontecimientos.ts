@@ -13,6 +13,7 @@
  * Motor puro, sin interfaz; parámetros en src/sim/config/acontecimientos.json.
  */
 import type { Azar } from './azar';
+import type { MedidaQuiebra } from './quiebra';
 import type { ResultadoLey, TipoDecision, TipoLey } from './decisiones-ia';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
@@ -132,6 +133,9 @@ export interface Acontecimiento {
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
   sector?: Sector;
   empleos?: number;
+  /** En una quiebra, la medida que se ha tomado, y si no ha servido (src/sim/quiebra.ts). */
+  medida?: MedidaQuiebra;
+  fallida?: boolean;
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };
 }

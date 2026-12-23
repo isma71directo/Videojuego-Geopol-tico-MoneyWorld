@@ -36,7 +36,7 @@
   },
   "$comentarioTrabajo": "Población activa = población × «tasaActividad»; trabajan los que no están en paro.",
   "tasaActividad": 0.45,
-  "$comentarioCrecimientos": "Crecimiento anual de la productividad (ajuste f15-a1: nada mejora solo): «base» más «convergencia» × ln(frontera / PIB por habitante) × la base del país para crecer (de 0 a 1: alfabetización, acceso a la electricidad, uso de internet sobre «internetPleno» y gasto en educación sobre «educacionPlena», de 2010), menos «lastre» × lo que le falta de esa base, entre «minimo» y «maximo»; más el de cada sector. Sin base, apenas crece. Y el de la población por nivel de renta (hasta que llegue la demografía, en la Fase 31).",
+  "$comentarioCrecimientos": "Crecimiento anual de la productividad (ajuste f15-a1: nada mejora solo): «base» más «convergencia» × ln(frontera / PIB por habitante) × la base del país para crecer (de 0 a 1: alfabetización, acceso a la electricidad, uso de internet sobre «internetPleno» y gasto en educación sobre «educacionPlena», de 2010), menos «lastre» × lo que le falta de esa base, entre «minimo» y «maximo»; más el de cada sector. Sin base, apenas crece. Y el de la población por nivel de renta (hasta que llegue la demografía, en la Fase 35).",
   "crecimientoProductividad": {
     "base": 0.008,
     "convergencia": 0.008,

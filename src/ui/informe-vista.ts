@@ -134,13 +134,14 @@ export function titularDelInforme({ titular, situacion }: Informe): string {
   }
 }
 
-/** Por qué ha cambiado la popularidad: tres partes que suman el cambio. */
+/** Por qué ha cambiado la popularidad: las partes que suman el cambio. */
 function porQue({ popularidad, cierre, anterior }: Informe): Hijo[] {
   if (!popularidad || !anterior) return [];
   const partes = [
     ['total', cierre.popularidad - anterior.popularidad],
     ['sucesos', popularidad.sucesos],
     ['decisiones', popularidad.decisiones],
+    ['deuda', popularidad.deuda],
     ['resto', popularidad.resto],
   ] as const;
   return [

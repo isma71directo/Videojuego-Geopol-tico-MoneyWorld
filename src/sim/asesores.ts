@@ -22,6 +22,7 @@ import { burbujaDe, estadoDe, solvencia, sumar } from './banca';
 import config from './config/asesores.json';
 import { dineroEn } from './contagio';
 import { LEY, LEYES, notaDe, RECORTES, type TipoLey } from './decisiones-ia';
+import { UMBRAL_CIERRE } from './deuda';
 import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
 import { sumarMeses } from './efectos';
 import type { ValorImpuesto } from './impuestos';
@@ -364,6 +365,13 @@ export function problemasDe(partida: Partida, pais: string): Visto[] {
     presupuesto.transversales.intereses / ingresos,
     presupuesto.transversales.intereses,
   );
+  // El crédito que se acaba, y lo que ya no se paga (tarea f31-t3).
+  const { mercado } = estado;
+  if (mercado?.quiebra) {
+    mirar('quiebra', (12 * mercado.quiebra.atrasos) / gastos, mercado.quiebra.atrasos);
+  } else if (mercado && !mercado.programa) {
+    mirar('credito', mercado.prima / UMBRAL_CIERRE, mercado.prima);
+  }
   if (deficit <= 0 || estado.tesoreria > gastos / 3) {
     mirar('ahorro', (12 * estado.tesoreria) / gastos, estado.tesoreria);
   }
@@ -435,7 +443,7 @@ const medidasDe = (
 };
 
 /** Los problemas que solo se arreglan gastando menos, o ingresando más, todos los años. */
-const SON_CUENTAS: readonly Problema[] = ['deficit', 'intereses'];
+const SON_CUENTAS: readonly Problema[] = ['deficit', 'intereses', 'credito', 'quiebra'];
 
 /** Los recortes que más ahorran sin tocar los servicios que funcionan mal (tarea f30-a1). */
 export function recortesConMargen(partida: Partida, estado: ConGobierno): TipoLey[] {

@@ -132,12 +132,13 @@ describe('secciones: configuración (ajuste f7-a4)', () => {
       'infraestructuras',
     ]);
     expect(pestanasDe('ministerio-trabajo').map((p) => p.id)).not.toContain('infraestructuras');
-    // Las acciones llegan en la fase de su sistema (Sanidad, en la 35).
-    expect(pestanasDe('ministerio-sanidad').find((p) => p.id === 'acciones')!.fase).toBe(35);
-    // Cultura y Deporte no tiene fase todavía: se dice así, sin inventar una.
-    const cultura = pestanasDe('ministerio-cultura').find((p) => p.id === 'acciones')!;
-    expect(cultura.fase).toBeNull();
-    expect(contenidoPestana('ministerio-cultura', cultura).textContent).toContain(
+    // Las acciones de los ministerios llegan juntas (Fase 33), también las de Cultura y Deporte.
+    for (const elemento of ['ministerio-sanidad', 'ministerio-cultura'] as const) {
+      expect(pestanasDe(elemento).find((p) => p.id === 'acciones')!.fase).toBe(33);
+    }
+    // Si algo no tiene fase todavía, se dice así, sin inventar una.
+    const sinFase = { id: 'acciones', fase: null };
+    expect(contenidoPestana('ministerio-cultura', sinFase).textContent).toContain(
       'Todavía no tiene una fase asignada',
     );
   });
