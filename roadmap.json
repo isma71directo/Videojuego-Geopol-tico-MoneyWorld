@@ -1,16 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.34.0",
+  "versionActual": "0.34.1",
   "actualizado": "2026-12-23T13:47:54Z",
   "faseActiva": "fase-34",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Fase 33 cerrada (v0.34.0): acciones de los ministerios, con su lugar en el mapa, la opinión del ministro, las de la IA, iconos y sonidos.",
-    "siguientePaso": "Preguntar al jugador el plan de la Fase 34 (reuniones con personajes) y empezarla",
-    "pendienteDelJugador": [
-      "Revisar y fusionar el PR de la v0.34.0",
-      "Probar en el PC: ordenar una acción en tres ministerios distintos"
-    ]
+    "resumen": "Revisión de fallos tras la v0.34.0 y v0.34.1: los servicios que empeoran quitan popularidad y crecimiento.",
+    "siguientePaso": "f34-t1: personajes con los que reunirse, con su carácter, sus intereses y lo que piensan del jugador",
+    "pendienteDelJugador": []
   },
   "etapas": [
     {
@@ -1875,6 +1872,17 @@
           "estado": "hecha",
           "fecha": "2026-12-23",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/7a2595e0abde738368962311e25ef8255485a2ac"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f33-a1",
+          "titulo": "Los servicios que empeoran quitan popularidad y crecimiento: no gastar ya no sale gratis",
+          "version": "0.34.1",
+          "origen": "Revisión de fallos y mejoras que pidió el jugador al fusionar la v0.34.0",
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5541,6 +5549,13 @@
         "Los Gobiernos de la IA ordenan las suyas con las mismas reglas: según su situación, su dinero y lo competentes que son",
         "Un icono distinto para cada acción de un ministerio y siete sonidos nuevos",
         "Corregida la población de las regiones de Portugal"
+      ]
+    },
+    {
+      "version": "0.34.1",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Los servicios que empeoran quitan popularidad y crecimiento poco a poco, y los que mejoran dan algo: se ve en el resumen de cada ministerio y en el informe del mes"
       ]
     }
   ]

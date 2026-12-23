@@ -1247,6 +1247,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - Cada ministerio tiene un servicio de **0 a 100**. Empieza en el que dan las instituciones del país en 2010 (de unos 20 a unos 85).
 - **Va hacia el que da su gasto:** puestos (cuentan más que los sueldos), mantenimiento, programas e inversión, por trabajador y sin los precios. Con un 30 % menos, pierde más de 5 puntos el primer año; con un 30 % más, gana menos y más despacio.
 - **Lo que hoy es bueno, mañana es normal:** si el gasto no sube con los precios y con parte del crecimiento de la renta, empeora.
+- **Lo que pesa (v0.34.1):** si los servicios empeoran frente a 2010, quitan popularidad (hasta 18 puntos; sobre todo Sanidad, Educación e Interior) y crecimiento (hasta un 1,4 % al año; sobre todo Educación, Ciencia, Transportes y Energía), poco a poco. Mejorarlos hace lo contrario, a la mitad. Así, no gastar nunca más ahorra dinero, pero no sale gratis (pilar 9). Se ve en el resumen de cada ministerio y en el informe del mes. `src/sim/peso-servicios.ts`.
 - Con él se responde a las catástrofes (sección 6.23): bomberos y policía (Interior), hospitales (Sanidad), carreteras (Transportes)…
 
 ### 6.22 Medio ambiente y desastres
@@ -3155,6 +3156,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | 124 acciones de los ministerios en cuatro clases: operaciones, programas, intervenciones y emergencias, con su tamaño, su duración y su lugar (Fase 33) | Respuestas del jugador al plan de la fase |
 | 23/12/2026 | Repetir una acción o encadenar anuncios da cada vez menos popularidad y menos crecimiento (Fase 33) | Con el dinero como único límite, sin esto bastaría con ordenarlo todo |
 | 23/12/2026 | La IA ordena acciones de los ministerios con las mismas reglas que el jugador: según su situación, su dinero y la competencia de su Gobierno (Fase 33) | Los demás países también deciden, y pueden equivocarse |
+| 23/12/2026 | Los servicios que empeoran quitan popularidad y crecimiento, y los que mejoran, dan algo (v0.34.1) | Sin tocar el presupuesto, un país acumulaba varios años de ingresos sin que nadie notara el deterioro |
 
 ---
 

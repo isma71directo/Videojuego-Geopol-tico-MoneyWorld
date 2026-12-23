@@ -142,6 +142,7 @@ function porQue({ popularidad, cierre, anterior }: Informe): Hijo[] {
     ['sucesos', popularidad.sucesos],
     ['decisiones', popularidad.decisiones],
     ['deuda', popularidad.deuda],
+    ['servicios', popularidad.servicios],
     ['resto', popularidad.resto],
   ] as const;
   return [

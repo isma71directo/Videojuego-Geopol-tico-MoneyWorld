@@ -7,6 +7,16 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.34.1 - 2026-12-23
+
+Revisión de fallos y de equilibrio tras la Fase 33.
+
+### Cambiado
+
+- **Lo que pesan los servicios:** si empeoran frente a 2010, quitan popularidad y crecimiento poco a poco. Mejorarlos da
+  algo a cambio. Antes, un país que no tocaba su presupuesto acumulaba varios años de ingresos sin consecuencias.
+- El resumen de cada ministerio muestra ese efecto, y el informe del mes lo separa de las demás causas.
+
 ## 0.34.0 - 2026-12-23
 
 Fase 33: acciones de cada ministerio.

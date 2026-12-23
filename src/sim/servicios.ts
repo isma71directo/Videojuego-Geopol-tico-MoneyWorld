@@ -5,6 +5,7 @@
  * - Empieza en la que dan las instituciones del país en 2010.
  * - Va hacia la que da lo que se gasta: puestos, mantenimiento, programas e inversión, por
  *   habitante y descontando los precios. Recortar se nota antes que gastar más.
+ * - Que empeore quita popularidad y crecimiento (src/sim/peso-servicios.ts).
  * - Lo que hoy es bueno, mañana es normal: sin gastar algo más cada año, empeora poco a poco.
  *
  * Motor puro, sin interfaz; parámetros en src/sim/config/servicios.json.
@@ -12,10 +13,11 @@
 import { crearAzar } from './azar';
 import config from './config/servicios.json';
 import { institucionesDe2010 } from './instituciones';
-import type { EconomiaPais } from './economia';
+import { durezaDe, type EconomiaPais } from './economia';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { efectoEnServicio } from './impuestos';
+import { notarLosServicios } from './peso-servicios';
 import { MINISTERIOS, salarioMedio, type Ministerio, type PresupuestoPais } from './presupuesto';
 
 export interface ServiciosPais {
@@ -31,6 +33,8 @@ export interface ServiciosPais {
   rendimiento?: Record<Ministerio, number>;
   /** Los puntos que suman o restan las acciones en marcha (src/sim/acciones.ts). */
   acciones?: Partial<Record<Ministerio, number>>;
+  /** La popularidad que han quitado (o dado) hasta ahora, en puntos (src/sim/peso-servicios.ts). */
+  notada?: number;
 }
 
 export type NivelServicio = 'muyBuena' | 'buena' | 'regular' | 'mala' | 'muyMala';
@@ -168,11 +172,18 @@ export function completarServicios(partida: Pick<Partida, 'paises'>): void {
 export const sistemaServicios: Sistema = (pasos, partida) => {
   for (const paso of pasos) {
     if (paso.ritmo !== 'mensual') continue;
+    const dureza = durezaDe(partida.opciones.dificultad);
     for (const [id, estado] of Object.entries(partida.paises)) {
       if (!estado.presupuesto || !estado.economia) continue;
       // (Si a una partida antigua le faltaban, desde este mes.)
       if (!estado.presupuesto.servicios) estrenarServicios(id, estado);
-      else avanzarServicios(estado.presupuesto.servicios, estado.presupuesto, estado.economia);
+      else {
+        const { servicios } = estado.presupuesto;
+        avanzarServicios(servicios, estado.presupuesto, estado.economia);
+        // Lo que se nota que mejoren o empeoren (ajuste f33-a1).
+        const cambio = notarLosServicios(servicios, estado.economia, dureza);
+        estado.popularidad = Math.min(100, Math.max(0, estado.popularidad + cambio));
+      }
     }
   }
 };

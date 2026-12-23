@@ -29,8 +29,10 @@ export interface CierreMes {
   deuda: number;
   /** La popularidad que le ha quitado o dado la deuda hasta entonces (puntos; tarea f31-t1). */
   porDeuda?: number;
+  /** Y la calidad de los servicios (ajuste f33-a1). */
+  porServicios?: number;
 }
-export type DatoInforme = Exclude<keyof CierreMes, 'mes' | 'porDeuda'> | 'saldo';
+export type DatoInforme = Exclude<keyof CierreMes, 'mes' | 'porDeuda' | 'porServicios'> | 'saldo';
 
 /** Los datos del informe, en orden. */
 export const DATOS_INFORME = [
@@ -73,6 +75,7 @@ export function cierreDe(estado: EstadoPais, fecha: string): CierreMes | null {
     tesoreria: estado.tesoreria,
     deuda: presupuesto.deuda,
     porDeuda: estado.mercado?.peso?.popularidad ?? 0,
+    porServicios: presupuesto.servicios?.notada ?? 0,
   };
 }
 
@@ -110,7 +113,13 @@ export interface Informe {
   hechos: Acontecimiento[];
   /** De dónde viene el cambio de popularidad (puntos). «resto»: lo de meses anteriores, que se va
    * olvidando. */
-  popularidad: { sucesos: number; decisiones: number; deuda: number; resto: number } | null;
+  popularidad: {
+    sucesos: number;
+    decisiones: number;
+    deuda: number;
+    servicios: number;
+    resto: number;
+  } | null;
 }
 
 function situacionDe(
@@ -195,6 +204,7 @@ export function informeDe(partida: Partida, mes: string): Informe | null {
       .reduce((total, h) => total + h.popularidad, 0);
   const [sucesos, decisiones] = [sumar(false), sumar(true)];
   const deuda = anterior ? (cierre.porDeuda ?? 0) - (anterior.porDeuda ?? 0) : 0;
+  const servicios = anterior ? (cierre.porServicios ?? 0) - (anterior.porServicios ?? 0) : 0;
   const ultimo = cierres.at(-1) === cierre;
   return {
     cierre,
@@ -212,7 +222,8 @@ export function informeDe(partida: Partida, mes: string): Informe | null {
       sucesos,
       decisiones,
       deuda,
-      resto: cierre.popularidad - anterior.popularidad - sucesos - decisiones - deuda,
+      servicios,
+      resto: cierre.popularidad - anterior.popularidad - sucesos - decisiones - deuda - servicios,
     },
   };
 }

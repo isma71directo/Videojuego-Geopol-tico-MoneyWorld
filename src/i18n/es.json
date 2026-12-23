@@ -2236,7 +2236,11 @@
         "delTotal": "Total",
         "empleados": "Empleados"
       },
-      "recauda": "Recaudación por tasas"
+      "recauda": "Recaudación por tasas",
+      "enPopularidad": "Efecto en la popularidad",
+      "enCrecimiento": "Efecto en el crecimiento",
+      "frente2010": "frente a 2010",
+      "alAnio": "{n} % al año"
     },
     "hechos": {
       "tipos": {
@@ -5261,6 +5265,7 @@
         "sucesos": "Por lo ocurrido",
         "decisiones": "Por las decisiones",
         "deuda": "Por el peso de la deuda",
+        "servicios": "Por la calidad de los servicios",
         "resto": "Por lo de meses anteriores"
       },
       "enElPais": "En el país",

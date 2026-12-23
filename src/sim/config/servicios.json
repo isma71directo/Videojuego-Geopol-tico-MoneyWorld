@@ -4,7 +4,12 @@
   "instituciones": 72,
   "variedad": 7,
   "$comentarioEsfuerzo": "Cuánto cuenta cada partida en el esfuerzo. El personal cuenta más por los puestos («puestos») que por los sueldos.",
-  "partidas": { "personal": 1, "mantenimiento": 1.2, "programas": 0.5, "inversion": 0.7 },
+  "partidas": {
+    "personal": 1,
+    "mantenimiento": 1.2,
+    "programas": 0.5,
+    "inversion": 0.7
+  },
   "puestos": 0.75,
   "$comentarioExigencia": "Lo que hoy es bueno, mañana es normal: lo que hay que gastar para mantener la calidad sube con esta parte del crecimiento de la renta por trabajador.",
   "exigencia": 0.5,
@@ -15,5 +20,43 @@
   "minimo": 3,
   "maximo": 98,
   "$comentarioNiveles": "Desde qué nota es muy buena, buena, regular o mala; por debajo, muy mala.",
-  "niveles": { "muyBuena": 80, "buena": 65, "regular": 45, "mala": 28 }
+  "niveles": {
+    "muyBuena": 80,
+    "buena": 65,
+    "regular": 45,
+    "mala": 28
+  },
+  "$comentarioPeso": "Lo que pesan los servicios (ajuste f33-a1). Cada punto que la calidad media sube o baja frente a 2010 cambia la popularidad en «popularidad» puntos y el crecimiento de cada año en «crecimiento» (tanto por uno), con sus máximos; mejorar cuenta la parte «alivio». «alMes»: qué parte de la popularidad se nota cada mes. «importa»: cuánto pesa cada ministerio para la gente y cuánto para la economía.",
+  "peso": {
+    "popularidad": 0.5,
+    "popularidadMaxima": 18,
+    "popularidadAlivio": 6,
+    "crecimiento": 0.0004,
+    "crecimientoMaximo": 0.014,
+    "crecimientoAlivio": 0.004,
+    "alivio": 0.5,
+    "alMes": 0.08,
+    "importa": {
+      "presidencia": [0.5, 0.3],
+      "economia": [0.7, 1],
+      "exteriores": [0.3, 0.3],
+      "defensa": [0.7, 0],
+      "interior": [2, 0.7],
+      "justicia": [1, 0.8],
+      "sanidad": [3.5, 1],
+      "educacion": [2.5, 2.5],
+      "ciencia": [0.4, 2],
+      "trabajo": [1.8, 1],
+      "industria": [0.6, 1.6],
+      "energia": [1.2, 1.8],
+      "transportes": [1.6, 2],
+      "telecomunicaciones": [0.8, 1.4],
+      "agricultura": [0.8, 0.8],
+      "medioambiente": [0.7, 0.3],
+      "vivienda": [1.8, 0.6],
+      "cultura": [0.7, 0.3],
+      "igualdad": [1.4, 0.3],
+      "territorial": [0.6, 0.4]
+    }
+  }
 }
