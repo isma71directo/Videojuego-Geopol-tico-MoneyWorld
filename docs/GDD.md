@@ -3154,6 +3154,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Con la tesorería se compra deuda de otros países: da intereses, se puede perder con un impago o con su moneda y, con el 4 % de su deuda, permite presionarlos (Fase 32) | Respuesta del jugador al plan de la fase: «Comprar deuda de otros» |
 | 23/12/2026 | 124 acciones de los ministerios en cuatro clases: operaciones, programas, intervenciones y emergencias, con su tamaño, su duración y su lugar (Fase 33) | Respuestas del jugador al plan de la fase |
 | 23/12/2026 | Repetir una acción o encadenar anuncios da cada vez menos popularidad y menos crecimiento (Fase 33) | Con el dinero como único límite, sin esto bastaría con ordenarlo todo |
+| 23/12/2026 | La IA ordena acciones de los ministerios con las mismas reglas que el jugador: según su situación, su dinero y la competencia de su Gobierno (Fase 33) | Los demás países también deciden, y pueden equivocarse |
 
 ---
 

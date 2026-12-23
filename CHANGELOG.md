@@ -7,6 +7,33 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.34.0 - 2026-12-23
+
+Fase 33: acciones de cada ministerio.
+
+### Añadido
+
+- **Pestaña «Acciones»** en los 19 ministerios y en la Presidencia: 124 decisiones que se ordenan en cualquier momento.
+  El único límite es el dinero. Hay cuatro clases:
+  - **Operaciones:** se pagan una vez y su resultado se conoce en días o semanas.
+  - **Programas:** se pagan cada año y su resultado tarda meses. Se amplían, se reducen o se cancelan.
+  - **Intervenciones** en un sector: alivian enseguida, pero cuestan más cuanto más duran, y retirarlas también se nota.
+  - **Emergencias:** solo se pueden ordenar ante una catástrofe, una crisis u otro suceso grave.
+- **Tamaño, duración y lugar:** al cambiarlos se ven en cifras el coste, la probabilidad de cada resultado y sus efectos.
+  Muchas acciones se aplican en una ciudad o en una región, que se señala en un mapa pequeño del país.
+- **La opinión del ministro**, con sus motivos. Siempre obedece.
+- Las acciones aparecen en el **buscador** y, si sirven, al **responder a un suceso grave**.
+- **La IA** también ordena acciones, con las mismas reglas: depende de su situación, de su dinero y de lo competente que sea.
+- Un icono para cada acción y siete sonidos nuevos.
+
+### Cambiado
+
+- Repetir una acción o encadenar anuncios da cada vez menos popularidad.
+
+### Corregido
+
+- La población de las regiones de Portugal: Azores y Madeira tenían más habitantes que Lisboa.
+
 ## 0.33.0 - 2026-12-23
 
 Fase 32: jugar con la deuda.
