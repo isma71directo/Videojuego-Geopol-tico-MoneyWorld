@@ -14,7 +14,7 @@ import { pibNominal } from '../sim/economia';
 import type { Partida } from '../sim/partida';
 import { animar } from './componentes/animacion';
 import { el } from './dom';
-import { cifrasDe, conSigno, iconoDe, titularDe } from './hechos-vista';
+import { cifrasDe, conSigno, iconoDelHecho, titularDe } from './hechos-vista';
 import './estilos/noticias.css';
 
 export type Ambito = 'importantes' | 'propio' | 'region' | 'mundo';
@@ -106,7 +106,7 @@ function filaNoticia(hecho: Acontecimiento, abrir: Abrir, conBandera: boolean): 
     'button',
     { class: 'noticia', type: 'button', 'data-clase': tonoDe(hecho), 'data-hecho': hecho.id },
     el('time', { datetime: hecho.fecha }, formatearFecha(hecho.fecha)),
-    icono(iconoDe(hecho.tipo)),
+    icono(iconoDelHecho(hecho)),
     el(
       'span',
       { class: 'noticia__titular' },
@@ -320,7 +320,7 @@ export function crearFranja(
         'data-clase': tonoDe(hecho),
         'data-propia': String(hecho.pais === partida.jugador.paisId),
       },
-      icono(iconoDe(hecho.tipo)),
+      icono(iconoDelHecho(hecho)),
       bandera(hecho.pais),
       el('span', {}, titularDe(hecho)),
       el('time', { datetime: hecho.fecha }, formatearFecha(hecho.fecha)),

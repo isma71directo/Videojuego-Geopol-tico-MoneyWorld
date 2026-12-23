@@ -992,6 +992,19 @@ Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealt
 - **Primer ministro:** en los países semipresidenciales (Francia, Rusia…) lo es quien lleva Presidencia. Cambiarlo alivia a un presidente impopular, a costa de la lealtad de los demás.
 - **La IA** hace todo esto también: fija prioridades en enero, hace campaña cuando es impopular y une ministerios cuando le falta dinero.
 
+**Acciones de cada ministerio (Fase 33, decisión del jugador, 23/12/2026, `src/sim/acciones.ts`):**
+- **124 acciones**, entre cinco y siete por ministerio, que se ordenan en cualquier momento, sin esperar a que nadie las proponga y sin votación. El único límite es el dinero: lo que hay en la tesorería y, mientras los mercados presten, algo de deuda.
+- **Operaciones:** duran días o semanas y al acabar se ve cómo han salido (una redada, una campaña de vacunación, una inspección de trabajo, unas maniobras).
+- **Programas:** duran meses o años y se pagan cada mes con el presupuesto del ministerio (contratar médicos, becas, un plan contra incendios, promoción turística). Tardan en ponerse en marcha y se pueden ampliar, reducir y cancelar; cancelarlos cuesta popularidad.
+- **Intervenciones:** cambian unas reglas mientras duran (tope al precio de la luz, prohibir la exportación de cereales, ayudas al alquiler). Gustan enseguida y desgastan con los años: menos producción, peor servicio o menos confianza. Al retirarlas se pierde lo que gustaba y los precios rebotan.
+- **Emergencias:** solo se pueden ordenar hasta 45 días después de que pase algo (servicios mínimos en una huelga, una cuarentena, un toque de queda). Recuperan antes parte de lo perdido, y algunas paran parte del país mientras duran.
+- **Lo que se decide:** el tamaño (de la mitad al doble), la duración y el lugar. Muchas se pueden hacer en todo el país o en una región, y otras se hacen en una ciudad. Más grande cuesta más de lo que da y arriesga más; más deprisa, también. En una región rica cuesta más y gana más la economía; en una pobre, lo nota más la gente.
+- **Lo que se ve antes de ordenar:** el coste en dinero y en % de los ingresos, la probabilidad de cada resultado, lo que cambia con cada uno, lo que evita y lo que opina el ministro.
+- **Cómo salen:** bien, a medias o mal, según el servicio de su ministerio, quien lo lleva, lo que se pide y la suerte. Lo que sale mal empeora algo.
+- **Protegen:** muchas bajan la frecuencia de otros sucesos (incendios, epidemias, vertidos, accidentes…) mientras duran y un año después; algunas la suben.
+- **Repetir cansa:** lo mismo en el mismo sitio en menos de un año hace menos, y cuantos más anuncios seguidos, menos gusta cada uno.
+- **El ministro solo da su opinión:** a favor, con dudas o en contra, por sus ideas, las cuentas, lo que hace falta o lo que cree que va a pasar. Uno poco competente se equivoca al calcularlo. Siempre obedece.
+
 ### 6.5 Infraestructuras
 
 Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o capacidad, estado de conservación (0–100 %, se degrada si no se mantiene), coste de construcción, plazo, coste anual de mantenimiento y empleo generado.
@@ -1963,6 +1976,7 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Objetivo:** decidir en cualquier momento, sin esperar a que alguien lo proponga.
 **Tareas**
 1. Catálogo de acciones: varias por ministerio, con su coste, su plazo, su riesgo y sus efectos.
+   - Respuestas del jugador (23/12/2026): las cuatro clases (operaciones rápidas, programas, intervenir en un sector y emergencias); el único límite es el dinero; se decide el tamaño, la duración y **también el lugar**; el ministro solo da su opinión.
 2. Pestaña «Acciones» de cada ministerio y buscador de acciones, con la mecánica de Power & Revolution y el estilo del juego.
 3. La IA también las usa.
 4. **Audiovisual:** iconos de las acciones y sonidos al ordenarlas.
@@ -3134,6 +3148,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Préstamos con siete destinos: seis inversiones que pueden salir bien o mal y el gasto corriente, que solo da popularidad mientras dura (Fase 32) | La deuda también sirve para ganar algo, si se usa bien |
 | 23/12/2026 | La deuda tiene acreedores: bancos, fondos, otros países, familias y organismos. Se decide a quién se ofrece, se lanzan bonos para la población y los países acreedores pueden presionar (Fase 32) | Elegir a quién se debe cambia lo que cuesta y lo que se arriesga |
 | 23/12/2026 | Con la tesorería se compra deuda de otros países: da intereses, se puede perder con un impago o con su moneda y, con el 4 % de su deuda, permite presionarlos (Fase 32) | Respuesta del jugador al plan de la fase: «Comprar deuda de otros» |
+| 23/12/2026 | 124 acciones de los ministerios en cuatro clases: operaciones, programas, intervenciones y emergencias, con su tamaño, su duración y su lugar (Fase 33) | Respuestas del jugador al plan de la fase |
+| 23/12/2026 | Repetir una acción o encadenar anuncios da cada vez menos popularidad y menos crecimiento (Fase 33) | Con el dinero como único límite, sin esto bastaría con ordenarlo todo |
 
 ---
 

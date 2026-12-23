@@ -14,7 +14,7 @@ import type { Suceso } from '../sim/sucesos';
 import { animar, retirar } from './componentes/animacion';
 import { el } from './dom';
 import { textoDelAviso, tituloDelAviso } from './asesores-vista';
-import { detalleDe, iconoDe, titularDe } from './hechos-vista';
+import { detalleDe, iconoDelHecho, titularDe } from './hechos-vista';
 import { claseDe } from '../sim/acontecimientos';
 import { textoRating } from './rating';
 import './estilos/alerta-economica.css';
@@ -64,7 +64,7 @@ export const DE_LA_DEUDA: ReadonlySet<TipoAlerta> = new Set([...EN_PUNTOS, ...EN
 /** El icono con el que se cuenta un suceso. */
 export function iconoDelSuceso({ alerta, hecho, asesor }: Suceso): NombreIcono {
   if (alerta) return ICONO_ALERTA[alerta.tipo];
-  if (hecho) return iconoDe(hecho.tipo);
+  if (hecho) return iconoDelHecho(hecho);
   return asesor ? 'ministros' : 'informe';
 }
 

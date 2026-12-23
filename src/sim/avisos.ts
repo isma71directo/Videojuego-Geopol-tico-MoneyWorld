@@ -83,7 +83,8 @@ export function tipoDelHecho(hecho: Acontecimiento, propio: string): TipoAviso {
     default:
       // (Las propuestas de los ministros traen la ley que proponen.)
       if (hecho.tipo === 'propuesta' || hecho.tipo === 'choque') return 'ministros';
-      return hecho.ministros && !hecho.votacion ? 'ministros' : 'parlamento';
+      // (Y las acciones de cada ministerio.)
+      return hecho.accion || (hecho.ministros && !hecho.votacion) ? 'ministros' : 'parlamento';
   }
 }
 

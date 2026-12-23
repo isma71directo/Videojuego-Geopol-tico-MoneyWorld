@@ -3268,6 +3268,21 @@
           "nombre": "Petición a un país deudor",
           "titular": "{pais} presiona a {acreedor} con su deuda",
           "texto": "El Gobierno ha pedido algo a cambio de no vender la deuda de {acreedor}."
+        },
+        "accionOrdenada": {
+          "nombre": "Orden a un ministerio",
+          "titular": "{pais} pone en marcha: {accion}",
+          "texto": "{que}"
+        },
+        "accionTerminada": {
+          "nombre": "Resultado de una acción",
+          "titular": "{accion} en {pais}",
+          "texto": "{que}"
+        },
+        "accionRetirada": {
+          "nombre": "Fin de una acción",
+          "titular": "{pais} pone fin a: {accion}",
+          "texto": "{que}"
         }
       },
       "clases": {
@@ -3337,6 +3352,16 @@
         "bien": "La petición se acepta por completo.",
         "regular": "Se llega a un acuerdo intermedio.",
         "mal": "La petición se rechaza. El Gobierno puede vender la deuda para que suba su prima de riesgo."
+      },
+      "titularAccion": {
+        "bien": "{accion}: buen resultado en {pais}",
+        "regular": "{accion}: resultado limitado en {pais}",
+        "mal": "{accion}: mal resultado en {pais}"
+      },
+      "acciones": {
+        "bien": "Ha salido bien y se consigue lo previsto.",
+        "regular": "Ha salido a medias: se consigue solo una parte de lo previsto.",
+        "mal": "Ha salido mal: el dinero no vuelve y algo empeora."
       }
     },
     "respuesta": {
@@ -5477,6 +5502,506 @@
         "moneda": "Cambio previsto de su moneda",
         "impago": "Riesgo de impago",
         "neto": "Ganancia prevista al año"
+      }
+    },
+    "acciones": {
+      "tipos": {
+        "discursoNacion": {
+          "nombre": "Discurso a la nación",
+          "que": "Explicar por televisión la situación del país y los planes del Gobierno."
+        },
+        "visitaOficial": {
+          "nombre": "Visita oficial a una ciudad",
+          "que": "Recorrer una ciudad con sus autoridades, reunirse con sus vecinos y anunciar mejoras."
+        },
+        "atencionCiudadana": {
+          "nombre": "Servicio de atención ciudadana",
+          "que": "Oficinas y un teléfono único para resolver dudas y quejas sobre cualquier ministerio."
+        },
+        "planTransparencia": {
+          "nombre": "Plan de transparencia",
+          "que": "Publicar los contratos, los sueldos y las reuniones de todos los altos cargos."
+        },
+        "publicidadInstitucional": {
+          "nombre": "Publicidad institucional permanente",
+          "que": "Anuncios diarios sobre los logros del Gobierno en la prensa, la radio y la televisión."
+        },
+        "gabineteDeCrisis": {
+          "nombre": "Gabinete de crisis",
+          "que": "Reunir cada día a los ministros y a los técnicos para coordinar la respuesta."
+        },
+        "inspeccionFiscal": {
+          "nombre": "Inspección contra el fraude fiscal",
+          "que": "Revisar las cuentas de grandes patrimonios y empresas para cobrar lo que no se ha declarado."
+        },
+        "rondaInversores": {
+          "nombre": "Ronda con inversores extranjeros",
+          "que": "Presentar el país en las principales plazas financieras del mundo."
+        },
+        "ventanillaUnica": {
+          "nombre": "Ventanilla única para empresas",
+          "que": "Abrir un negocio con un solo trámite y en pocos días."
+        },
+        "avalesEmpresas": {
+          "nombre": "Avales a pequeñas empresas",
+          "que": "El Estado responde ante los bancos por los créditos de las empresas pequeñas; si no pagan, paga él."
+        },
+        "controlPrecios": {
+          "nombre": "Control de precios básicos",
+          "que": "Fijar un precio máximo para los alimentos y los productos de primera necesidad."
+        },
+        "chequeHogares": {
+          "nombre": "Cheque de emergencia a los hogares",
+          "que": "Un pago único a las familias con menos ingresos para superar los peores meses."
+        },
+        "misionComercial": {
+          "nombre": "Misión comercial",
+          "que": "Llevar a las empresas del país a buscar clientes en el extranjero."
+        },
+        "cumbreInternacional": {
+          "nombre": "Acoger una cumbre internacional",
+          "que": "Reunir en una ciudad del país a jefes de Estado y de Gobierno de todo el mundo."
+        },
+        "redEmbajadas": {
+          "nombre": "Ampliar la red de embajadas",
+          "que": "Abrir embajadas y consulados donde el país aún no está presente."
+        },
+        "cooperacionDesarrollo": {
+          "nombre": "Cooperación al desarrollo",
+          "que": "Financiar escuelas, pozos y hospitales en los países más pobres."
+        },
+        "restringirVisados": {
+          "nombre": "Restringir los visados",
+          "que": "Conceder menos permisos de entrada y pedir más requisitos."
+        },
+        "repatriarNacionales": {
+          "nombre": "Repatriar a los nacionales",
+          "que": "Fletar aviones para traer de vuelta a quienes han quedado atrapados fuera del país."
+        },
+        "maniobras": {
+          "nombre": "Maniobras militares",
+          "que": "Ejercicios de tierra, mar y aire para mantener preparadas a las tropas."
+        },
+        "vigilanciaCostera": {
+          "nombre": "Operación de vigilancia marítima",
+          "que": "Patrullar las aguas del país contra el contrabando, la pesca ilegal y los vertidos."
+        },
+        "alistamiento": {
+          "nombre": "Campaña de alistamiento",
+          "que": "Ofrecer mejores contratos y formación para aumentar las plantillas de las Fuerzas Armadas."
+        },
+        "modernizarMaterial": {
+          "nombre": "Modernizar el material militar",
+          "que": "Sustituir vehículos, buques y aviones antiguos por otros nuevos."
+        },
+        "patrullasMilitares": {
+          "nombre": "Patrullas militares en las ciudades",
+          "que": "Soldados armados junto a la policía en estaciones, plazas y edificios oficiales."
+        },
+        "ejercitoAyuda": {
+          "nombre": "Desplegar al Ejército en la zona afectada",
+          "que": "Enviar soldados, ingenieros y helicópteros para rescatar, despejar carreteras y repartir ayuda."
+        },
+        "redada": {
+          "nombre": "Redada contra el crimen organizado",
+          "que": "Una gran operación policial contra las bandas y sus negocios."
+        },
+        "controlesTrafico": {
+          "nombre": "Controles de tráfico",
+          "que": "Más vigilancia en las carreteras contra la velocidad y el alcohol."
+        },
+        "planIncendios": {
+          "nombre": "Plan contra incendios",
+          "que": "Cuadrillas, cortafuegos y aviones listos antes de que empiece el verano."
+        },
+        "policiaProximidad": {
+          "nombre": "Policía de proximidad",
+          "que": "Agentes que patrullan siempre el mismo barrio y conocen a sus vecinos."
+        },
+        "controlFronteras": {
+          "nombre": "Controles en las fronteras",
+          "que": "Revisar a todas las personas y los vehículos que entran en el país."
+        },
+        "toqueDeQueda": {
+          "nombre": "Toque de queda",
+          "que": "Prohibir salir a la calle por la noche hasta que vuelva la calma."
+        },
+        "refuerzoJuzgados": {
+          "nombre": "Refuerzo de los juzgados saturados",
+          "que": "Jueces y funcionarios de apoyo para resolver los casos que llevan años esperando."
+        },
+        "operacionAnticorrupcion": {
+          "nombre": "Operación contra la corrupción",
+          "que": "Investigar los contratos públicos sospechosos, sean de quien sean."
+        },
+        "justiciaDigital": {
+          "nombre": "Digitalizar los juzgados",
+          "que": "Expedientes, citas y sentencias sin papel."
+        },
+        "reinsercion": {
+          "nombre": "Programa de reinserción de presos",
+          "que": "Formación y trabajo en las prisiones para que quienes salen no reincidan."
+        },
+        "prisionPreventiva": {
+          "nombre": "Ampliar la prisión preventiva",
+          "que": "Más sospechosos esperan el juicio en prisión."
+        },
+        "fiscaliaEspecial": {
+          "nombre": "Fiscalía especial para el caso",
+          "que": "Un equipo independiente investiga el escándalo hasta el final."
+        },
+        "vacunacion": {
+          "nombre": "Campaña de vacunación",
+          "que": "Vacunar en pocas semanas a la población de más riesgo."
+        },
+        "listasDeEspera": {
+          "nombre": "Plan de choque contra las listas de espera",
+          "que": "Operaciones y consultas también por la tarde y los fines de semana."
+        },
+        "contratarMedicos": {
+          "nombre": "Contratar médicos y enfermeros",
+          "que": "Más plantilla en los hospitales y en los centros de salud."
+        },
+        "saludPublica": {
+          "nombre": "Programa de prevención y salud pública",
+          "que": "Revisiones periódicas y campañas contra el tabaco, el alcohol y la obesidad."
+        },
+        "toparMedicamentos": {
+          "nombre": "Tope al precio de los medicamentos",
+          "que": "Ningún medicamento puede costar más de lo que diga el ministerio."
+        },
+        "hospitalesCampana": {
+          "nombre": "Hospitales de campaña",
+          "que": "Montar hospitales provisionales donde los demás están llenos."
+        },
+        "cuarentena": {
+          "nombre": "Cuarentena",
+          "que": "Aislar las zonas con contagios y cerrar los lugares donde se reúne mucha gente."
+        },
+        "clasesRefuerzo": {
+          "nombre": "Clases de refuerzo",
+          "que": "Apoyo gratuito por la tarde para quienes tienen más dificultades."
+        },
+        "repararColegios": {
+          "nombre": "Reparar los colegios",
+          "que": "Arreglar tejados, calefacción y patios antes del próximo curso."
+        },
+        "becas": {
+          "nombre": "Becas para estudiar",
+          "que": "Ayudas para que nadie deje de estudiar por falta de dinero."
+        },
+        "contratarProfesores": {
+          "nombre": "Contratar profesores",
+          "que": "Más docentes y menos alumnos en cada clase."
+        },
+        "comedoresGratuitos": {
+          "nombre": "Comedores escolares gratuitos",
+          "que": "Una comida al día para todos los alumnos de los colegios públicos."
+        },
+        "congelarMatriculas": {
+          "nombre": "Congelar las matrículas universitarias",
+          "que": "Las universidades no pueden subir lo que cobran a sus alumnos."
+        },
+        "clasesADistancia": {
+          "nombre": "Clases a distancia",
+          "que": "Seguir el curso por radio, televisión e internet mientras los colegios están cerrados."
+        },
+        "feriaCiencia": {
+          "nombre": "Feria de la ciencia",
+          "que": "Acercar a la población lo que se investiga en el país."
+        },
+        "captarTalento": {
+          "nombre": "Captar investigadores en el extranjero",
+          "que": "Ofrecer laboratorio y contrato a científicos de primer nivel."
+        },
+        "becasDoctorado": {
+          "nombre": "Becas de doctorado",
+          "que": "Pagar un sueldo a quienes empiezan a investigar."
+        },
+        "parquesTecnologicos": {
+          "nombre": "Parques tecnológicos",
+          "que": "Suelo, laboratorios y ayudas para que se instalen empresas innovadoras."
+        },
+        "deduccionInvestigar": {
+          "nombre": "Deducción total por investigar",
+          "que": "Las empresas no pagan impuestos por lo que dedican a investigar."
+        },
+        "comiteExpertos": {
+          "nombre": "Comité de expertos",
+          "que": "Reunir a los mejores especialistas para decidir con datos."
+        },
+        "inspeccionTrabajo": {
+          "nombre": "Inspección de trabajo",
+          "que": "Visitas por sorpresa a las empresas para comprobar contratos, horarios y seguridad."
+        },
+        "feriaEmpleo": {
+          "nombre": "Feria de empleo",
+          "que": "Reunir en una ciudad a empresas que contratan y a personas sin trabajo."
+        },
+        "formarParados": {
+          "nombre": "Formar a personas en paro",
+          "que": "Cursos en los oficios que buscan las empresas, con prácticas pagadas."
+        },
+        "contratoJoven": {
+          "nombre": "Ayudas al primer empleo",
+          "que": "Pagar una parte del sueldo de los jóvenes que consiguen su primer contrato."
+        },
+        "prohibirDespidos": {
+          "nombre": "Prohibir los despidos",
+          "que": "Ninguna empresa puede despedir sin permiso del ministerio."
+        },
+        "serviciosMinimos": {
+          "nombre": "Servicios mínimos",
+          "que": "Obligar a una parte de la plantilla a trabajar durante la huelga."
+        },
+        "mediacionLaboral": {
+          "nombre": "Mediación entre empresas y sindicatos",
+          "que": "Sentar a las dos partes a negociar con un mediador del Estado."
+        },
+        "consumoNacional": {
+          "nombre": "Campaña de productos nacionales",
+          "que": "Anuncios y una etiqueta propia para comprar lo que se hace en el país."
+        },
+        "feriaIndustrial": {
+          "nombre": "Feria internacional de la industria",
+          "que": "Una gran exposición con empresas y compradores de todo el mundo."
+        },
+        "renovarMaquinaria": {
+          "nombre": "Ayudas para renovar maquinaria",
+          "que": "Pagar una parte de las máquinas nuevas que compren las fábricas."
+        },
+        "sueloIndustrial": {
+          "nombre": "Suelo industrial para nuevas fábricas",
+          "que": "Terrenos con agua, luz y carreteras, listos para construir."
+        },
+        "cuotasImportacion": {
+          "nombre": "Cuotas a la importación",
+          "que": "Limitar lo que puede entrar del extranjero para proteger a las fábricas del país."
+        },
+        "planReindustrializacion": {
+          "nombre": "Plan de urgencia para la zona afectada",
+          "que": "Buscar comprador para las fábricas que cierran y ayudar a quienes pierden el empleo."
+        },
+        "ahorroEnergia": {
+          "nombre": "Campaña de ahorro de energía",
+          "que": "Consejos y normas para gastar menos luz y menos calefacción."
+        },
+        "revisarRed": {
+          "nombre": "Revisión de la red eléctrica",
+          "que": "Cambiar los cables y los transformadores en peor estado."
+        },
+        "eficienciaEdificios": {
+          "nombre": "Aislar edificios",
+          "que": "Ayudas para cambiar ventanas y calderas y gastar menos energía."
+        },
+        "bonoSocial": {
+          "nombre": "Bono social de la luz",
+          "que": "Una rebaja en la factura de los hogares con menos ingresos."
+        },
+        "toparLuz": {
+          "nombre": "Tope al precio de la luz",
+          "que": "Las eléctricas no pueden cobrar por encima de un máximo; el Estado compensa una parte."
+        },
+        "cortesProgramados": {
+          "nombre": "Cortes programados de luz",
+          "que": "Repartir la electricidad por zonas y por horas hasta que la red se recupere."
+        },
+        "repararCarreteras": {
+          "nombre": "Reparar carreteras",
+          "que": "Asfaltar los tramos en peor estado y renovar las señales."
+        },
+        "revisionFerroviaria": {
+          "nombre": "Revisión de seguridad en trenes y aviones",
+          "que": "Comprobar vías, señales, trenes y aeronaves."
+        },
+        "masTrenes": {
+          "nombre": "Más trenes y autobuses",
+          "que": "Más frecuencia y más plazas para ir a trabajar."
+        },
+        "seguridadVial": {
+          "nombre": "Plan de seguridad vial",
+          "que": "Eliminar los puntos negros y enseñar a conducir mejor."
+        },
+        "transporteGratis": {
+          "nombre": "Transporte público gratuito",
+          "que": "Viajar en tren y en autobús sin pagar billete."
+        },
+        "transporteAlternativo": {
+          "nombre": "Transporte alternativo",
+          "que": "Autobuses y desvíos para que nadie se quede sin poder viajar."
+        },
+        "simulacroCiberataque": {
+          "nombre": "Simulacro de ciberataque",
+          "que": "Poner a prueba los sistemas del Estado y de las grandes empresas."
+        },
+        "cursosDigitales": {
+          "nombre": "Cursos de competencias digitales",
+          "que": "Enseñar a usar un ordenador e internet a quienes no lo han hecho nunca."
+        },
+        "coberturaRural": {
+          "nombre": "Internet en las zonas rurales",
+          "que": "Llevar una buena conexión a los pueblos en los que no hay."
+        },
+        "tramitesInternet": {
+          "nombre": "Trámites por internet",
+          "que": "Hacer cualquier gestión con el Estado sin ir a una oficina."
+        },
+        "vigilarComunicaciones": {
+          "nombre": "Vigilar las comunicaciones",
+          "que": "Permitir a los servicios del Estado leer mensajes y escuchar llamadas sin orden judicial."
+        },
+        "redEmergencia": {
+          "nombre": "Red de comunicaciones de emergencia",
+          "que": "Antenas móviles y satélites para que vuelva la señal cuanto antes."
+        },
+        "inspeccionAlimentaria": {
+          "nombre": "Inspección de alimentos",
+          "que": "Revisar granjas, lonjas, mataderos y mercados."
+        },
+        "tratarPlagas": {
+          "nombre": "Tratamiento contra las plagas",
+          "que": "Fumigar los cultivos antes de que se extiendan las plagas."
+        },
+        "modernizarRegadios": {
+          "nombre": "Modernizar los regadíos",
+          "que": "Riego por goteo y balsas para producir más con menos agua."
+        },
+        "segurosAgrarios": {
+          "nombre": "Seguros para el campo",
+          "que": "Pagar una parte del seguro contra el granizo, la sequía y las heladas."
+        },
+        "prohibirExportarCereales": {
+          "nombre": "Prohibir la exportación de cereales",
+          "que": "Todo el trigo y el maíz del país se quedan en él, a menor precio."
+        },
+        "repartoAlimentos": {
+          "nombre": "Reparto de alimentos",
+          "que": "Comprar alimentos y repartirlos entre quienes no pueden pagarlos."
+        },
+        "limpiarRios": {
+          "nombre": "Limpieza de ríos y costas",
+          "que": "Retirar residuos, maleza y barro de los cauces y de las playas."
+        },
+        "inspeccionVertidos": {
+          "nombre": "Inspección contra los vertidos",
+          "que": "Visitar fábricas y puertos y multar a quien contamine."
+        },
+        "reforestar": {
+          "nombre": "Plantar bosques",
+          "que": "Millones de árboles en montes quemados y laderas sin vegetación."
+        },
+        "reciclaje": {
+          "nombre": "Plan de reciclaje",
+          "que": "Contenedores, plantas nuevas y devolución de envases."
+        },
+        "restringirTrafico": {
+          "nombre": "Restringir el tráfico en las ciudades",
+          "que": "Los vehículos más contaminantes no pueden entrar en el centro."
+        },
+        "barrerasVertido": {
+          "nombre": "Contener el vertido",
+          "que": "Barreras, bombas y equipos de limpieza en la zona contaminada."
+        },
+        "rehabilitarBarrio": {
+          "nombre": "Rehabilitar un barrio",
+          "que": "Arreglar fachadas, ascensores, plazas y alumbrado en una ciudad."
+        },
+        "inspeccionTuristica": {
+          "nombre": "Inspección de pisos turísticos",
+          "que": "Cerrar los alojamientos sin licencia para que vuelvan al alquiler."
+        },
+        "viviendaPublica": {
+          "nombre": "Construir vivienda pública",
+          "que": "Pisos del Estado con un alquiler que se pueda pagar."
+        },
+        "emanciparse": {
+          "nombre": "Ayudas para la primera vivienda",
+          "que": "Pagar una parte de la entrada a quienes compran su primera casa."
+        },
+        "ayudasAlquiler": {
+          "nombre": "Ayudas al alquiler",
+          "que": "El Estado paga una parte del alquiler; con el tiempo, los propietarios suben los precios."
+        },
+        "toparAlquiler": {
+          "nombre": "Tope a los alquileres",
+          "que": "Ningún alquiler puede superar el precio fijado para cada zona."
+        },
+        "pararDesahucios": {
+          "nombre": "Suspender los desahucios",
+          "que": "Nadie pierde su casa por no poder pagarla mientras dure la crisis."
+        },
+        "festival": {
+          "nombre": "Gran festival cultural",
+          "que": "Música, cine, teatro y exposiciones en una ciudad durante dos semanas."
+        },
+        "torneo": {
+          "nombre": "Acoger un torneo deportivo",
+          "que": "Preparar estadios y hoteles para una gran competición internacional."
+        },
+        "promocionTuristica": {
+          "nombre": "Promoción turística en el exterior",
+          "que": "Anunciar el país en los lugares de los que llegan más visitantes."
+        },
+        "restaurarPatrimonio": {
+          "nombre": "Restaurar el patrimonio",
+          "que": "Arreglar iglesias, castillos, museos y barrios históricos."
+        },
+        "cuotaPantalla": {
+          "nombre": "Cuota de producción nacional",
+          "que": "Cines, radios y televisiones deben reservar una parte de su programación a obras del país."
+        },
+        "conciertoSolidario": {
+          "nombre": "Concierto solidario",
+          "que": "Reunir a artistas y deportistas para recaudar dinero para los afectados."
+        },
+        "campanaViolencia": {
+          "nombre": "Campaña contra la violencia machista",
+          "que": "Anuncios, un teléfono de ayuda y casas de acogida."
+        },
+        "ayudaSinHogar": {
+          "nombre": "Alojar a personas sin hogar",
+          "que": "Camas, comida y atención social durante los meses más duros."
+        },
+        "rentaMinima": {
+          "nombre": "Renta mínima",
+          "que": "Un ingreso mensual para los hogares que no tienen ninguno."
+        },
+        "dependencia": {
+          "nombre": "Atención a personas dependientes",
+          "que": "Cuidadores a domicilio y plazas en centros de día."
+        },
+        "cuotasContratacion": {
+          "nombre": "Cuotas en la contratación",
+          "que": "Las empresas grandes deben contratar a un mínimo de mujeres y de personas con discapacidad."
+        },
+        "mesaDialogo": {
+          "nombre": "Mesa de diálogo social",
+          "que": "Escuchar a quienes protestan y buscar un acuerdo."
+        },
+        "conferenciaRegiones": {
+          "nombre": "Conferencia con las regiones",
+          "que": "Reunir a los gobiernos regionales para acordar prioridades."
+        },
+        "fondoRegion": {
+          "nombre": "Fondo urgente para obras locales",
+          "que": "Dinero para que los ayuntamientos arreglen calles, polideportivos y redes de agua."
+        },
+        "cohesion": {
+          "nombre": "Fondo de cohesión",
+          "que": "Invertir donde hay menos renta para acercar unas regiones a otras."
+        },
+        "despoblacion": {
+          "nombre": "Plan contra la despoblación",
+          "que": "Médico, escuela, transporte e internet en los pueblos que pierden habitantes."
+        },
+        "intervenirRegiones": {
+          "nombre": "Intervenir las cuentas regionales",
+          "que": "El Estado aprueba cada gasto de las regiones y se queda con lo que ahorra."
+        },
+        "zonaCatastrofica": {
+          "nombre": "Declarar zona catastrófica",
+          "que": "Ayudas directas e impuestos aplazados para los municipios afectados."
+        }
       }
     }
   },

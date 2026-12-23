@@ -30,7 +30,7 @@ import { sonar } from './componentes/sonidos';
 import { loQueEspera, type OpcionesGobierno } from './consejo-vista';
 import { el, type Hijo } from './dom';
 import { nota, titulo } from './gobierno-piezas';
-import { conSigno, iconoDe, nombrePais, titularDe } from './hechos-vista';
+import { conSigno, iconoDelHecho, nombrePais, titularDe } from './hechos-vista';
 import { importanciaDe, IMPORTANTE } from './noticias';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/informe.css';
@@ -178,7 +178,7 @@ function lista(
       const boton = el(
         'button',
         { type: 'button', 'data-hecho': hecho.id, 'data-foco': `hecho-${hecho.id}` },
-        icono(iconoDe(hecho.tipo)),
+        icono(iconoDelHecho(hecho)),
         el(
           'span',
           {},

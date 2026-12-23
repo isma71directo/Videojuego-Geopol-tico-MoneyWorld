@@ -53,7 +53,7 @@ import {
   cifrasDe,
   conSigno,
   fichasDe,
-  iconoDe,
+  iconoDelHecho,
   lineasDe,
   nombrePais,
   titularDe,
@@ -616,7 +616,7 @@ export function abrirRespuesta(pais: string, id: string): Ventana | null {
     contenido: [contenidoRespuesta(hecho)],
     ancho: ANCHO,
     posicion,
-    icono: iconoDe(hecho.tipo),
+    icono: iconoDelHecho(hecho),
     alCerrar: () => {
       if (abierta?.ventana === ventana) abierta = null;
     },

@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.33.0",
-  "actualizado": "2026-12-23T10:18:12Z",
+  "actualizado": "2026-12-23T13:26:03Z",
   "faseActiva": "fase-33",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Fase 32 cerrada (v0.33.0): préstamos para invertir, a quién se debe, bonos para la población, presiones de los países acreedores y compra de deuda de otros países.",
-    "siguientePaso": "Preparar el plan de la Fase 33 (acciones de cada ministerio) con preguntas al jugador antes de programar.",
-    "pendienteDelJugador": ["Probar la v0.33.0 en el PC y fusionar su PR"]
+    "siguientePaso": "f33-t2: la pestaña «Acciones» de cada ministerio, con el lugar, y el buscador de acciones",
+    "pendienteDelJugador": []
   },
   "etapas": [
     {
@@ -1843,20 +1843,20 @@
       "dependeDe": ["fase-32"],
       "hechoCuando": "Cada ministerio ofrece decisiones propias con sus consecuencias",
       "pruebaJugador": "Abrir tres ministerios distintos y ordenar una acción en cada uno",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f33-t1",
           "titulo": "Catálogo de acciones: varias por ministerio, con su coste, su plazo, su riesgo y sus efectos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {
           "id": "f33-t2",
           "titulo": "Pestaña «Acciones» de cada ministerio y buscador de acciones, con la mecánica de Power & Revolution y el estilo del juego",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {
