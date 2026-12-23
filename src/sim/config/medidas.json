@@ -1,0 +1,57 @@
+{
+  "$comentario": "Lo que proponen los ministros del jugador y cómo se aprueba (tarea f29-t2; src/sim/medidas.ts).",
+  "$comentarioPropuestas": "Cada mes, cada ministro propone algo con esta probabilidad (más cuanto más competente), si hay menos de «pendientes» esperando. Caducan a los «meses». La misma medida no vuelve en «repetir» meses.",
+  "propuestas": { "alMes": 0.075, "pendientes": 4, "meses": 2, "repetir": 30, "pedidas": 2 },
+  "$comentarioLealtad": "Puntos de lealtad del ministro al aceptar, rechazar o dejar caducar su propuesta. Rechazar una que se ha pedido cuesta el doble.",
+  "lealtad": { "aceptar": 5, "rechazar": -6, "caducar": -4 },
+  "$comentarioVias": "Cada forma de aprobar: «apoyo» que suma o resta en la votación, «nota» que mejora o empeora el resultado y «alcance» de sus efectos y su coste. «dias»: lo que tarda en votarse un proyecto de ley. Los tribunales pueden suspender una orden a los «dias» con esa probabilidad, que sube «porOtra» por cada una reciente.",
+  "vias": {
+    "acuerdo": { "nota": 0, "alcance": 1 },
+    "decreto": { "nota": 0, "alcance": 1, "molesta": 1.4 },
+    "orden": { "nota": 0, "alcance": 0.6, "dias": 90, "suspende": 0.12, "porOtra": 0.08 },
+    "decretoLey": { "nota": -0.02, "alcance": 1, "apoyo": -0.02 },
+    "urgente": { "nota": -0.03, "alcance": 1, "apoyo": -0.035 },
+    "proyecto": { "nota": 0.06, "alcance": 1, "apoyo": 0.01, "dias": 60 }
+  },
+  "$comentarioVoto": "Lo que suma o resta la medida en la votación: «base» (la oposición no da su voto a cambio de nada), «porPopularidad» por cada punto de popularidad que da, «porCoste» por lo que cuesta (en tanto por uno), «porImagen» por cada punto de imagen del ministro y «porUrgencia» por cada decreto ley, orden o vía de urgencia de los últimos meses.",
+  "voto": {
+    "base": -0.04,
+    "porPopularidad": 0.02,
+    "porCoste": 8,
+    "porImagen": 0.0012,
+    "porUrgencia": 0.01,
+    "olvidoUrgencias": 0.0833
+  },
+  "$comentarioIa": "Un gobierno de la IA que no tiene los votos (con menos de esta probabilidad de ganar) firma una orden, si puede, o casi siempre desiste.",
+  "ia": { "sinVotos": 0.35, "desiste": 0.8 },
+  "$comentarioChoques": "Dos ministros que no se entienden: con «alMes» de probabilidad (más «porCohesion» por cada punto de cohesión por debajo de 60). Apoyar a uno gana su lealtad y pierde la del otro; mediar sale bien con «mediar» + «mediarPorCohesion» × la cohesión.",
+  "choques": {
+    "alMes": 0.07,
+    "porCohesion": 0.003,
+    "meses": 2,
+    "gana": { "lealtad": 7, "servicio": 1.5 },
+    "pierde": { "lealtad": -10, "servicio": -1.2 },
+    "mediar": 0.2,
+    "mediarPorCohesion": 0.007,
+    "bien": 3,
+    "mal": -7,
+    "popularidadMal": -1,
+    "caducar": -5,
+    "temas": {
+      "gasto": ["economia", "sanidad"],
+      "sueldos": ["economia", "educacion"],
+      "centrales": ["energia", "medioambiente"],
+      "agua": ["agricultura", "medioambiente"],
+      "vigilancia": ["interior", "justicia"],
+      "convenios": ["trabajo", "industria"],
+      "mision": ["defensa", "exteriores"],
+      "suelo": ["vivienda", "medioambiente"],
+      "trazado": ["transportes", "territorial"],
+      "datos": ["telecomunicaciones", "interior"],
+      "ayudas": ["igualdad", "economia"],
+      "universidad": ["educacion", "ciencia"],
+      "portavoz": ["presidencia", "exteriores"],
+      "patrimonio": ["cultura", "vivienda"]
+    }
+  }
+}

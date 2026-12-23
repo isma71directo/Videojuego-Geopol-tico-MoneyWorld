@@ -312,6 +312,19 @@ describe('retratos ilustrados (tarea f8-t3)', () => {
     expect(trajes.some((r) => r.panuelo) && trajes.some((r) => r.insignia)).toBe(true);
   });
 
+  it('en Asia oriental el pelo es moreno aunque la piel sea clara (tarea f29-t4)', () => {
+    const pelos = new Set(
+      Array.from({ length: 80 }, (_, i) => {
+        const datos = { pais: 'CHN', region: 'EAS', regimen: null, edad: 40 };
+        return rasgosDe({ ...datos, sexo: i % 2 ? 'h' : 'm', persona: `prueba-${i}` }).colorPelo;
+      }),
+    );
+    for (const color of pelos) {
+      const [r, g, b] = [1, 3, 5].map((k) => parseInt(color.slice(k, k + 2), 16)) as number[];
+      expect((r! + g! + b!) / 3, color).toBeLessThan(110);
+    }
+  });
+
   it('accesible: con título se anuncia y sin él es decorativo', () => {
     const rasgos = rasgosGenericos(base);
     const conTitulo = analizar(svgRetrato(rasgos, '#123456', 'Retrato de "X"')).documentElement;

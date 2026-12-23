@@ -1,0 +1,77 @@
+{
+  "$comentario": "Lo que puede hacer el Consejo de Ministros según el sistema político y las leyes de cada país (Fase 29; src/sim/sistema-politico.ts). «vias»: cómo se aprueba lo que necesita una ley. «cesar»: si se puede cesar a un ministro. «confirma»: quién confirma los nombramientos. «fusionar»: cómo se cambian los ministerios. «reservados»: ministerios en los que el presidente decide por decreto.",
+  "$comentarioVias": "decretoLey: vale desde el primer día y el Parlamento lo confirma en un plazo («plazos», días); urgente: se vota al momento, con menos apoyo; proyecto: se vota en unas semanas, mejor preparado; orden: la firma el presidente, con menos alcance; decreto: sin votación.",
+  "regimenes": {
+    "parlamentario": { "vias": ["urgente", "proyecto"], "fusionar": "decreto" },
+    "monarquia-parlamentaria": { "vias": ["urgente", "proyecto"], "fusionar": "decreto" },
+    "semipresidencial": {
+      "vias": ["urgente", "proyecto"],
+      "fusionar": "decreto",
+      "reservados": ["exteriores", "defensa"]
+    },
+    "presidencial": { "vias": ["orden", "proyecto"], "fusionar": "ley" },
+    "partido-unico": { "vias": ["decreto"], "fusionar": "decreto" },
+    "monarquia-absoluta": { "vias": ["decreto"], "fusionar": "decreto" },
+    "junta": { "vias": ["decreto"], "fusionar": "decreto" },
+    "teocracia": { "vias": ["decreto"], "fusionar": "decreto" }
+  },
+  "$comentarioPlazos": "Los países con decretos leyes, y los días que tiene el Parlamento para confirmarlos.",
+  "plazos": {
+    "ESP": 30,
+    "ITA": 60,
+    "GRC": 40,
+    "PRT": 30,
+    "ROU": 30,
+    "FRA": 90,
+    "HRV": 60,
+    "TUR": 30,
+    "IND": 42,
+    "PAK": 120,
+    "BGD": 30,
+    "MYS": 60,
+    "KHM": 60,
+    "MAR": 60,
+    "DZA": 60,
+    "TUN": 60,
+    "JOR": 60,
+    "EGY": 60,
+    "BRA": 60,
+    "ARG": 45,
+    "COL": 30,
+    "PER": 30,
+    "ECU": 30,
+    "IDN": 90
+  },
+  "$comentarioPaises": "Los que tienen reglas propias.",
+  "paises": {
+    "CHE": { "vias": ["proyecto"], "fusionar": null, "cesar": false, "confirma": "parlamento" },
+    "USA": { "confirma": "senado" },
+    "PHL": { "confirma": "parlamento" },
+    "NGA": { "confirma": "senado" },
+    "LBR": { "confirma": "senado" },
+    "GHA": { "confirma": "parlamento" },
+    "SLE": { "confirma": "parlamento" },
+    "GMB": { "cesar": true },
+    "KOR": { "vias": ["orden", "proyecto"], "fusionar": "ley" },
+    "RUS": { "vias": ["orden", "urgente", "proyecto"] },
+    "BLR": { "vias": ["decreto"], "fusionar": "decreto" },
+    "UZB": { "vias": ["decreto"], "fusionar": "decreto" },
+    "KAZ": { "vias": ["decreto", "proyecto"], "fusionar": "decreto" }
+  },
+  "$comentarioConfirmar": "Probabilidad de que se confirme un nombramiento = «base» + «porMayoria» × la mayoría del Gobierno + «porPopularidad» × (popularidad − 45) + lo del perfil. Si se rechaza, cuesta «popularidad» puntos y el puesto queda en manos de un interino.",
+  "confirmar": {
+    "base": 0.7,
+    "porMayoria": 2.5,
+    "porPopularidad": 0.006,
+    "limites": [0.1, 0.98],
+    "popularidad": -1.5,
+    "perfiles": {
+      "tecnico": 0.14,
+      "confianza": -0.2,
+      "popular": 0.06,
+      "partido": -0.02,
+      "aliado": 0.16,
+      "empresa": -0.12
+    }
+  }
+}

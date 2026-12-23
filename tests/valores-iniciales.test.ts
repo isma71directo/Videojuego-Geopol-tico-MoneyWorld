@@ -220,7 +220,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       // (Y su desigualdad y sus empresas, Fase 25.)
       presupuesto: {
         ...presupuesto,
-        servicios,
+        // (Y lo que rinde cada ministerio con su ministro, Fase 29: al empezar, lo normal.)
+        servicios: { ...servicios, rendimiento: expect.objectContaining({ sanidad: 1 }) },
         efectos: efectosIniciales(espana.datos.gini, presupuesto, economia),
       },
       mercado,
@@ -229,6 +230,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       // Y sus bancos (Fase 28).
       banca: partida.paises.ESP!.banca,
       bolsa: partida.paises.ESP!.bolsa,
+      // Y sus ministros (Fase 29).
+      gabinete: partida.paises.ESP!.gabinete,
     });
     expect(partida.paises.ESP!.banca!.bancos).toHaveLength(5);
     // Sin los gobiernos (si no se han podido cargar): sin desgaste ni régimen.

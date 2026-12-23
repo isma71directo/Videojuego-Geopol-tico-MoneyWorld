@@ -82,7 +82,12 @@ export type Efecto =
   | 'votacionEmpieza'
   | 'votoCuenta'
   | 'votacionGanada'
-  | 'votacionPerdida';
+  | 'votacionPerdida'
+  | 'propuesta'
+  | 'desacuerdo'
+  | 'nombramiento'
+  | 'campana'
+  | 'escandalo';
 
 /** Efectos de interfaz: cortos, suaves y en tonos que no cansan. */
 export const EFECTOS: Record<Efecto, readonly Nota[]> = {
@@ -596,6 +601,61 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       frecuencia: 392,
       frecuenciaFinal: 196,
       volumen: 0.06,
+    },
+  ],
+  // Tres golpes suaves en una puerta y una nota: un ministro trae algo (tarea f29-t4).
+  propuesta: [
+    {
+      forma: 'sine',
+      inicio: 0,
+      duracion: 0.06,
+      frecuencia: 210,
+      frecuenciaFinal: 120,
+      volumen: 0.25,
+    },
+    {
+      forma: 'sine',
+      inicio: 0.13,
+      duracion: 0.06,
+      frecuencia: 210,
+      frecuenciaFinal: 120,
+      volumen: 0.25,
+    },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.32, frecuencia: 587.3, volumen: 0.14 },
+  ],
+  // Dos voces a la vez que no encajan (un tritono).
+  desacuerdo: [
+    { forma: 'triangle', inicio: 0, duracion: 0.2, frecuencia: 311.1, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.09, duracion: 0.26, frecuencia: 440, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.3, frecuencia: 293.7, volumen: 0.14 },
+  ],
+  // Una fanfarria corta y sobria: toma de posesión.
+  nombramiento: [
+    { forma: 'triangle', inicio: 0, duracion: 0.16, frecuencia: 392, volumen: 0.18 },
+    { forma: 'triangle', inicio: 0.15, duracion: 0.16, frecuencia: 523.3, volumen: 0.18 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.5, frecuencia: 659.3, volumen: 0.18 },
+    { forma: 'sine', inicio: 0.3, duracion: 0.5, frecuencia: 261.6, volumen: 0.14 },
+  ],
+  // La sintonía de un anuncio.
+  campana: [
+    { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 784, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.12, duracion: 0.12, frecuencia: 987.8, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.24, duracion: 0.12, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.36, duracion: 0.4, frecuencia: 1174.7, volumen: 0.14 },
+  ],
+  // Cámaras de fotos a la puerta de un ministerio.
+  escandalo: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 5200, volumen: 0.24 },
+    { forma: 'ruido', inicio: 0.11, duracion: 0.05, frecuencia: 4600, volumen: 0.2 },
+    { forma: 'ruido', inicio: 0.17, duracion: 0.05, frecuencia: 5600, volumen: 0.22 },
+    { forma: 'ruido', inicio: 0.33, duracion: 0.05, frecuencia: 5000, volumen: 0.2 },
+    {
+      forma: 'triangle',
+      inicio: 0.1,
+      duracion: 0.5,
+      frecuencia: 233.1,
+      frecuenciaFinal: 196,
+      volumen: 0.16,
     },
   ],
 };

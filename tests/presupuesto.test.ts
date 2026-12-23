@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { economiaInicial, nivelDe } from '../src/sim/economia';
 import { desempaquetar, empaquetar, JUEGO } from '../src/sim/guardado';
+import { ponerGabinetes } from '../src/sim/ministros';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
 import { completarEfectos } from '../src/sim/efectos-impuestos';
 import { completarServicios } from '../src/sim/servicios';
@@ -188,7 +189,10 @@ describe('en la partida (tarea f17-t2)', () => {
       paises: Record<string, Record<string, unknown>>;
     };
     antigua.formato = 5;
-    for (const estado of Object.values(antigua.paises)) delete estado.presupuesto;
+    for (const estado of Object.values(antigua.paises)) {
+      delete estado.presupuesto;
+      delete estado.gabinete;
+    }
     const cargada = desempaquetar({
       juego: JUEGO,
       formato: 5,
@@ -201,6 +205,7 @@ describe('en la partida (tarea f17-t2)', () => {
     expect(faltaPresupuesto(cargada)).toBe(false);
     completarServicios(cargada);
     completarEfectos(cargada, paises.paises);
+    ponerGabinetes(cargada, {});
     expect(cargada).toEqual(partida);
   });
 });

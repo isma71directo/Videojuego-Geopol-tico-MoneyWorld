@@ -76,12 +76,14 @@
       "pestanas": {
         "resumen": 22,
         "presupuesto": 19,
-        "acciones": 65
+        "acciones": 29
       }
     },
     "consejo": {
       "icono": "ministros",
       "pestanas": {
+        "orden": 29,
+        "ministros": 29,
         "ministerios": 22,
         "asesores": 30
       }

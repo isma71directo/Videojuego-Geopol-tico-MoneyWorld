@@ -1,0 +1,203 @@
+{
+  "$comentario": "Los ministros de cada país (Fase 29; src/sim/ministros.ts). Todo lo que se dice de un ministro va de 0 a 100: «competencia» (lo que rinde el dinero de su ministerio), «lealtad» (el riesgo de filtraciones, dimisiones y conspiraciones) e «imagen» (lo que piensa la gente de él).",
+  "$comentarioPerfiles": "Cada perfil, con lo que suele tener (de … a …). «votos»: lo que suma cada uno al apoyo en el Parlamento (tanto por uno). «escandalo»: veces el riesgo normal de verse en uno. Los cuatro de «grupos» son los de los regímenes cerrados.",
+  "perfiles": {
+    "tecnico": {
+      "competencia": [70, 92],
+      "lealtad": [42, 60],
+      "imagen": [46, 60],
+      "votos": -0.002,
+      "escandalo": 0.5
+    },
+    "confianza": {
+      "competencia": [38, 62],
+      "lealtad": [80, 97],
+      "imagen": [38, 52],
+      "votos": 0,
+      "escandalo": 1
+    },
+    "popular": {
+      "competencia": [38, 66],
+      "lealtad": [46, 64],
+      "imagen": [68, 86],
+      "votos": 0.001,
+      "escandalo": 1.1
+    },
+    "partido": {
+      "competencia": [46, 72],
+      "lealtad": [58, 78],
+      "imagen": [42, 57],
+      "votos": 0.002,
+      "escandalo": 1.2
+    },
+    "aliado": {
+      "competencia": [46, 74],
+      "lealtad": [26, 46],
+      "imagen": [45, 60],
+      "votos": 0.007,
+      "escandalo": 1
+    },
+    "empresa": {
+      "competencia": [64, 86],
+      "lealtad": [46, 62],
+      "imagen": [34, 50],
+      "votos": -0.001,
+      "escandalo": 2.2
+    },
+    "cuadro": {
+      "competencia": [42, 74],
+      "lealtad": [66, 86],
+      "imagen": [42, 56],
+      "votos": 0,
+      "escandalo": 1.3
+    },
+    "familia": {
+      "competencia": [36, 70],
+      "lealtad": [70, 92],
+      "imagen": [44, 60],
+      "votos": 0,
+      "escandalo": 1.5
+    },
+    "militar": {
+      "competencia": [36, 66],
+      "lealtad": [60, 84],
+      "imagen": [36, 54],
+      "votos": 0,
+      "escandalo": 1.2
+    },
+    "clerigo": {
+      "competencia": [36, 66],
+      "lealtad": [70, 90],
+      "imagen": [44, 60],
+      "votos": 0,
+      "escandalo": 0.8
+    },
+    "interino": {
+      "competencia": [34, 48],
+      "lealtad": [55, 70],
+      "imagen": [48, 52],
+      "votos": 0,
+      "escandalo": 0.3
+    }
+  },
+  "$comentarioGrupos": "De qué grupo salen los ministros donde el poder es cerrado. Los de fuera del grupo bajan la lealtad de los demás.",
+  "grupos": {
+    "partido-unico": "cuadro",
+    "monarquia-absoluta": "familia",
+    "junta": "militar",
+    "teocracia": "clerigo"
+  },
+  "$comentarioCandidatos": "Los ocho candidatos que hay para cada ministerio, y qué perfiles tenían los ministros en 2010 (más peso, más frecuentes). «grupo» es el de su régimen.",
+  "candidatos": {
+    "abierto": [
+      "tecnico",
+      "tecnico",
+      "confianza",
+      "popular",
+      "partido",
+      "partido",
+      "aliado",
+      "empresa"
+    ],
+    "cerrado": ["grupo", "grupo", "grupo", "grupo", "confianza", "popular", "tecnico", "tecnico"]
+  },
+  "en2010": {
+    "abierto": {
+      "partido": 42,
+      "tecnico": 22,
+      "confianza": 15,
+      "aliado": 9,
+      "popular": 6,
+      "empresa": 6
+    },
+    "cerrado": { "grupo": 72, "confianza": 14, "tecnico": 14 }
+  },
+  "$comentarioPeso": "Los ministerios que más se miran; los demás pesan «resto».",
+  "peso": {
+    "presidencia": 1.2,
+    "economia": 1.2,
+    "exteriores": 1,
+    "defensa": 1,
+    "interior": 1,
+    "sanidad": 1,
+    "educacion": 1,
+    "trabajo": 1,
+    "resto": 0.6
+  },
+  "$comentarioRendimiento": "Lo que rinde el dinero de un ministerio = 1 + «porCompetencia» × (competencia − «neutra») / 40. Con los años en el puesto gana hasta «experiencia» puntos («mesesExperiencia»); los primeros «mesesNovato» meses rinde menos («novato» el primero).",
+  "rendimiento": {
+    "porCompetencia": 0.18,
+    "neutra": 60,
+    "experiencia": 8,
+    "mesesExperiencia": 48,
+    "novato": 0.12,
+    "mesesNovato": 6
+  },
+  "$comentarioLeyes": "Lo que un buen ministro mejora el resultado de una ley (puntos de la nota de decisiones-ia.json por cada 40 de competencia de más).",
+  "porLey": 0.14,
+  "$comentarioCesar": "Popularidad que cuesta o da un cambio: «porImagen» por cada punto de imagen de quien se va por encima de 50 (por debajo, se recupera), «culpa» si se le culpa de algo reciente, «escandalo» si está en uno, «alEntrar» por cada punto de imagen de quien llega. Desde «cambiosNormales» cambios en un año, cada uno cuesta además «inestabilidad».",
+  "cesar": {
+    "porImagen": 0.06,
+    "culpa": 0.8,
+    "escandalo": 1.2,
+    "alEntrar": 0.03,
+    "maximo": 4,
+    "cambiosNormales": 4,
+    "inestabilidad": 0.35,
+    "lealtadSinMotivo": 2.5,
+    "lealtadConMotivo": 0.5,
+    "lealtadAliados": 7,
+    "lealtadDelGrupo": 4
+  },
+  "$comentarioMes": "Cada mes, la lealtad va hacia la de su perfil (más lo popular que sea el Gobierno y menos lo que se recorta en su ministerio) y la imagen, hacia la que da cómo funciona su ministerio.",
+  "mes": {
+    "ritmoLealtad": 0.04,
+    "porPopularidad": 0.3,
+    "popularidadNeutra": 45,
+    "porRecorte": 0.8,
+    "fueraDelGrupo": 8,
+    "ritmoImagen": 0.06,
+    "imagenPorCompetencia": 0.2,
+    "imagenPorServicio": 0.5,
+    "azar": 0.8,
+    "olvidoCambios": 0.0833
+  },
+  "$comentarioCulpa": "Al que lleva el ministerio cuando pasa algo malo en él le baja la imagen «porIntensidad» puntos por cada grado (menos cuanto mejor es) y se le culpa unos «meses»; si una ley suya sale bien o mal, le cambia.",
+  "culpa": { "porIntensidad": 2.2, "desde": 3, "meses": 6, "leyBien": 5, "leyMal": -7 },
+  "$comentarioRiesgos": "Probabilidad al mes de cada cosa, según la lealtad: «desde» esa lealtad hacia abajo sube hasta «maximo». El escándalo depende del perfil y de cómo funciona la Justicia.",
+  "riesgos": {
+    "filtracion": { "desde": 60, "maximo": 0.05, "exponente": 1.5, "popularidad": -1, "imagen": 0 },
+    "dimision": { "desde": 38, "maximo": 0.09, "exponente": 1, "popularidad": -1.5 },
+    "escandalo": {
+      "alMes": 0.0014,
+      "justicia": 1.6,
+      "popularidad": -1.5,
+      "imagen": -28,
+      "meses": 5,
+      "alMesPopularidad": -0.5
+    },
+    "conspiracion": {
+      "desde": 58,
+      "maximo": 0.12,
+      "popularidad": -5,
+      "productividad": -0.004,
+      "meses": 10,
+      "confianza": -4,
+      "seVan": 3
+    }
+  },
+  "$comentarioVotos": "Los ministros de otros partidos y los pesos pesados del propio dan votos; los expertos, no. Cuenta la diferencia con los que había al empezar, y como mucho «maximo».",
+  "votos": { "maximo": 0.05, "cohesionBaja": 42, "porCohesion": 0.0015 },
+  "$comentarioIa": "La IA cubre los puestos vacíos, cesa a quien está en un escándalo o quema al Gobierno y, de vez en cuando, remodela. Cuanto mejor funciona su Presidencia, más elige por competencia; si funciona mal, por lealtad.",
+  "ia": {
+    "cesaEscandalo": 0.3,
+    "imagenMinima": 34,
+    "cesaImagen": 0.12,
+    "cambia": 0.0035,
+    "remodela": 0.018,
+    "seCambian": [4, 8],
+    "porCompetencia": 0.7,
+    "porVotos": 1600,
+    "suerte": 18
+  }
+}

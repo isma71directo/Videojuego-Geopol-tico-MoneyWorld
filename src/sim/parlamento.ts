@@ -18,7 +18,7 @@
 import { conDatos, type Acontecimiento } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
 import config from './config/parlamento.json';
-import { anotarDecision } from './decisiones-ia';
+import { anotarDecision, type TipoLey } from './decisiones-ia';
 import { pibNominal, type EconomiaPais } from './economia';
 import {
   conImpuesto,
@@ -34,6 +34,7 @@ import {
   type Impuesto,
   type ImpuestosPais,
 } from './impuestos';
+import { votosDelGobierno } from './ministros';
 import type { EstadoPais, Partida } from './partida';
 import {
   basesDeIngresos,
@@ -76,7 +77,7 @@ export interface Votacion {
 /** Hacer independiente el banco central, o que dependa del Gobierno. */
 export type LeyBanco = 'bancoIndependiente' | 'bancoIntervenido';
 /** Las leyes que no son de impuestos. */
-export type LeyVotada = LeyBanco | 'salidaUnion';
+export type LeyVotada = LeyBanco | 'salidaUnion' | 'fusionMinisterios' | TipoLey;
 
 export type FactorVoto =
   | 'base'
@@ -90,6 +91,11 @@ export type FactorVoto =
   | 'prestigio'
   | 'precios'
   | 'union'
+  | 'gobierno'
+  | 'medida'
+  | 'ministro'
+  | 'urgencia'
+  | 'campana'
   | 'crisis';
 
 /** Lo que se sabe antes de votar. */
@@ -235,7 +241,7 @@ function reaccionALosCambios(
 
 /** Cuántos votarían a favor, y por qué. */
 function apoyoA(
-  estado: Pick<EstadoPais, 'popularidad'>,
+  estado: Pick<EstadoPais, 'popularidad' | 'gabinete'>,
   camara: Camara,
   cuentas: { deficit: number; pib: number },
   reaccion: Reaccion & { dinero: number },
@@ -261,6 +267,8 @@ function apoyoA(
     },
     { factor: 'subidas', valor: -reaccion.rechazo },
     { factor: 'bajadas', valor: Math.min(config.bajadaMaxima, reaccion.agrado) },
+    // (Quiénes forman el Gobierno y lo unidos que están: tarea f29-t1.)
+    { factor: 'gobierno', valor: estado.gabinete ? votosDelGobierno(estado.gabinete) : 0 },
     { factor: 'cansancio', valor: -camara.cansancio },
     ...propios,
   ];
@@ -309,7 +317,10 @@ const puntosDe = (reaccion: Reaccion, decreto: boolean): { siSale: number; siSeP
   };
 };
 
-type PaisQueVota = Pick<EstadoPais, 'popularidad' | 'economia' | 'presupuesto' | 'camara'>;
+type PaisQueVota = Pick<
+  EstadoPais,
+  'popularidad' | 'economia' | 'presupuesto' | 'camara' | 'gabinete'
+>;
 
 /** Lo que pasaría si se votaran hoy estos cambios. Null si el país no tiene con qué. */
 export function preverVotacion(

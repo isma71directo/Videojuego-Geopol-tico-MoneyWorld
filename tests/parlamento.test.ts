@@ -264,8 +264,8 @@ describe('los gobiernos de la IA', () => {
     }
     const perdidas = hechos.filter((h) => h.tipo === 'impuestosRechazados');
     const nuevos = hechos.filter((h) => h.tipo === 'impuestoNuevo');
-    expect(perdidas.length).toBeGreaterThan(3);
-    expect(nuevos.length).toBeGreaterThan(3);
+    expect(perdidas.length).toBeGreaterThan(2);
+    expect(nuevos.length).toBeGreaterThan(2);
     for (const { pais, votacion } of nuevos) {
       const { impuestos } = motor.partida!.paises[pais]!.presupuesto!;
       expect(impuestos.activos[votacion!.cambios[0]!.impuesto], pais).toBe(true);

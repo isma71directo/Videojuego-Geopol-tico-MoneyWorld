@@ -850,6 +850,36 @@ Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealt
   - Los países con reglas propias las tienen: en Suiza, por ejemplo, el Parlamento elige a los siete miembros del Gobierno y no se les puede cesar.
 - **Desde Presidencia**, si el sistema lo permite: remodelar varios ministerios a la vez, fusionarlos o suprimirlos, hacer campañas para explicar una medida y marcar uno o dos ministerios prioritarios. Ninguna es gratis.
 
+**Cómo funciona (Fase 29, `src/sim/ministros.ts`, `personas.ts` y `sistema-politico.ts`):**
+- **Cada ministro** tiene un perfil (experto, persona de confianza, figura popular, peso del partido, de otro partido o de la empresa; en los regímenes cerrados, cuadro del partido, familia real, militar o clérigo), y de 0 a 100 su competencia, su lealtad y su imagen, además de sus ideas. El nombre, el sexo, la edad y el retrato salen de un número, siempre los mismos, con los nombres propios de cada país.
+- **Competencia:** el dinero de su ministerio rinde hasta un 15 % más o un 15 % menos, y las leyes de su ministerio salen mejor o peor. Los primeros seis meses en el puesto rinde menos y con los años aprende. En 2010 nadie nota el cambio: la calidad de entonces ya cuenta los ministros de entonces.
+- **Lealtad:** depende del perfil, de lo popular que sea el Gobierno y de los recortes en su ministerio. Uno poco leal filtra lo que se habla o dimite. En los regímenes cerrados, un Gobierno poco leal conspira.
+- **Imagen:** baja cuando algo sale mal en su ministerio (menos si es bueno) y sube cuando funciona. Cualquiera puede verse en un escándalo, más si viene de la empresa o si la Justicia funciona mal: mientras siga en el puesto, el Gobierno pierde popularidad cada mes.
+- **Cesar y nombrar:** cesar a uno con buena imagen cuesta popularidad y lealtad de los demás; al que se culpa de algo o está en un escándalo, la recupera. Más de cuatro cambios en un año cuestan más. Los candidatos cambian cada trimestre, no por volver a mirar. Los ministros de otros partidos dan votos en el Parlamento; los expertos, no.
+- **Confirmación:** en Estados Unidos, Nigeria o Liberia vota el Senado, y en Filipinas, Ghana o Sierra Leona, el Parlamento. Si lo rechazan, el puesto queda en manos de un interino.
+- **La IA** hace lo mismo: cubre los puestos vacíos, cesa a quien le perjudica y remodela de vez en cuando. Cuanto mejor funciona su Presidencia, más elige por competencia y menos por lealtad.
+
+**Propuestas y formas de aprobarlas (Fase 29, `src/sim/medidas.ts`):**
+- **Medidas:** cada ministerio tiene al menos tres: las reformas grandes que ya usaba la IA y dos más pequeñas (62 en total). Cada ministro propone la que más va con sus ideas y con lo que hace falta. Antes de decidir se ve lo que cuesta, la popularidad de hoy y la probabilidad de que salga bien, a medias o mal, que depende del ministerio y de quién lo lleva. El resultado se conoce unos meses después.
+- **Responder:** aceptar gana la lealtad del ministro; rechazar o dejar pasar los dos meses de plazo la quita. También se puede pedir una propuesta a un ministro (dos al mes como mucho); rechazar una que se ha pedido sienta el doble de mal.
+- **Acuerdo del Gobierno:** en todos los países, para lo que no necesita una ley.
+- **Decreto ley** (España, Italia, Francia, Brasil y otros veinte): vale desde el primer día, y el Parlamento lo confirma o lo anula cuando vence el plazo de cada país (30 días en España, 60 en Italia). Si lo anula, lo gastado no vuelve.
+- **Vía de urgencia** (Alemania, Reino Unido y otros sin decreto ley): se vota hoy mismo, con algo menos de apoyo y peor preparada.
+- **Proyecto de ley:** se vota a los 60 días y sale mejor preparado.
+- **Orden ejecutiva** (Estados Unidos y otros presidenciales): sin votación, pero hace un 60 % de lo que haría la ley y los tribunales pueden suspenderla.
+- **Decreto** (regímenes cerrados, y el presidente en lo suyo en los semipresidenciales): sin votación; lo que molesta, molesta más.
+- **Abusar** de decretos leyes, órdenes y urgencias quita apoyos en el Parlamento durante unos meses.
+- **Desacuerdos entre ministros:** de vez en cuando dos chocan (14 motivos, como Economía y Sanidad por el gasto). Apoyar a uno pierde al otro; mediar puede dejar contentos a los dos o acabar en la prensa, y sale mejor en un Gobierno unido.
+- **La IA** también lleva sus leyes al Parlamento: a veces las pierde, a veces desiste, y un presidente sin votos firma una orden.
+
+**Desde Presidencia (Fase 29, `src/sim/presidencia.ts`):**
+- **Prioridades:** uno o dos ministerios rinden un 8 % más y cada uno de los demás, un 0,8 % menos por cada prioridad. Se cambian cada seis meses, y al que deja de serlo le sienta mal. Lo que sale bien o mal en un ministerio prioritario cuenta un 50 % más en la popularidad.
+- **Unir ministerios:** uno pasa a depender de otro afín, con el mismo ministro (uno muy bueno puede llevar dos). Se ahorra el 8 % de su plantilla, que pierde el empleo, y los dos rinden un 8 % menos al principio y un 2 % menos después del primer año. Por decreto, con una ley en los sistemas presidenciales, y nunca en Suiza. Al año se puede volver atrás, contratando otra vez.
+- **Campañas:** explicar lo que hace un ministerio da popularidad e imagen al ministro si funciona bien, y se vuelve en contra si funciona mal. Una campaña por una ley que se va a votar suma apoyos. Cada una cansa y resta efecto a las siguientes.
+- **Remodelar el Gobierno:** cambiar cuatro ministros o más a la vez da un impulso, salvo que haya habido otra remodelación en los últimos 18 meses.
+- **Primer ministro:** en los países semipresidenciales (Francia, Rusia…) lo es quien lleva Presidencia. Cambiarlo alivia a un presidente impopular, a costa de la lealtad de los demás.
+- **La IA** hace todo esto también: fija prioridades en enero, hace campaña cuando es impopular y une ministerios cuando le falta dinero.
+
 ### 6.5 Infraestructuras
 
 Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o capacidad, estado de conservación (0–100 %, se degrada si no se mantiene), coste de construcción, plazo, coste anual de mantenimiento y empleo generado.
@@ -1155,7 +1185,7 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
    - Barra de menú: Gobierno · Economía · Política · Mundo · Ejército · Más, con atajo de teclado para cada sección. **Decisión del jugador (16/11/2026, ajuste f7-a4 de la v0.8.2, sustituye a la de la v0.8.1):** barra grande abajo, como en los simuladores geopolíticos de PC, con 8 apartados y sin «Más»: **Gobierno** (Presidencia, Consejo de Ministros, Presupuesto, Impuestos), **Ministerios** (los 19 ministerios de la sección 6.4; Presidencia va en Gobierno), **Política** (Parlamento, Leyes, Partidos y elecciones, Sociedad, Población, Regiones), **Economía** (Economía, Sectores y empresas, Comercio), **Mundo** (Diplomacia, Organizaciones), **Ejército** (Fuerzas armadas, Equipamiento, Bases, Guerras), **Investigación** e **Informes** (Noticias, Informe del mes, Historial de la partida, Comparador). Cada apartado abre una sub-barra encima con sus elementos y cada elemento abre su ventana (Investigación, directamente). Cada ministerio tiene su ventana con resumen, presupuesto, leyes del departamento, acciones e infraestructuras. Todo está vacío hasta su fase, con el aviso de en qué fase se llena cada pestaña. Atajos: la letra subrayada (G, I, P, E, U, J, V y N; la M sigue siendo silenciar y la C, elegir la capa).
    - **Capas del mapa:** político, alianzas, relaciones con mi país, PIB per cápita, crecimiento, paro, deuda, energía (mix y apagones), recursos, independentismo por región, conflictos, militar y elecciones.
    - Al pasar el ratón por un país se ve su nombre y sus datos clave; un clic abre su ficha y el clic derecho, un menú de acciones (diplomacia, comercio, ejército).
-4. **Consejo de Ministros:** cuadrícula de ministerios con su indicador principal y alertas.
+4. **Consejo de Ministros** (Fase 29): el orden del día (propuestas, desacuerdos y lo que está pendiente de una votación), los ministros (retratos con su competencia, ocho candidatos y la previsión de los cambios) y la tabla de ministerios con su indicador principal y sus alertas. Las prioridades, las campañas y las uniones de ministerios están en Presidencia › Acciones.
 5. **Presupuesto** e **Impuestos** con deslizadores y previsión.
 6. **Parlamento y leyes:** hemiciclo, votaciones, catálogo de leyes, negociación.
 7. **Partidos y encuestas:** intención de voto, valoración de líderes, grupos sociales.
@@ -1754,9 +1784,9 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Objetivo:** gobernar desde los ministerios.
 **Tareas**
 1. Motor de los ministros: competencia, lealtad, ideología y perfil; ocho candidatos por ministerio según el sistema del país; nombrar y cesar con sus consecuencias, y lo que cambian en su ministerio. También la IA.
-2. Lo que puede hacer el Consejo según el sistema y las leyes de cada país: decretos leyes u órdenes, remodelar el Gobierno, fusionar o suprimir ministerios, campañas y prioridades.
-3. Pantalla del Consejo de Ministros: los ministerios de la sección 6.4 con su presupuesto, sus indicadores y sus alertas, y las propuestas de los ministros, que se aceptan o se rechazan.
-4. **Audiovisual:** retratos genéricos de los ministros y sonidos (los iconos de los ministerios llegaron antes, en la v0.8.2).
+2. Propuestas de los ministros y cómo se aprueban según el sistema y las leyes de cada país (acuerdo del Consejo, decreto ley, vía de urgencia, orden ejecutiva, decreto o proyecto de ley); choques entre ministros.
+3. Lo que se hace desde Presidencia, si el sistema lo permite: remodelar el Gobierno, fusionar o suprimir ministerios, campañas y ministerios prioritarios.
+4. Pantalla del Consejo de Ministros: el orden del día con las propuestas, los ministerios de la sección 6.4 con su ministro, su presupuesto y sus alertas, y Presidencia. **Audiovisual:** retratos genéricos de los ministros y sonidos (los iconos de los ministerios llegaron antes, en la v0.8.2).
 
 (Concretada con el jugador el 22/12/2026: sección 6.4.)
 
@@ -2909,6 +2939,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 22/12/2026 | Fase 28 concretada con el jugador: bancos con nombre propio, con cinco salidas con plazo para cada uno; regulación del capital y de las hipotecas y banca pública; dinero del Estado en bolsa y medidas en las caídas; protegerse del contagio o ayudar. Las crisis bancaria y de la vivienda dejan de salir al azar. La fase pasa a 4 tareas | Plan de la Fase 28 aprobado por el jugador | 6.1, 9, 13 |
 | 22/12/2026 | Bancos que también ayudan: acuerdos de crédito con un sector, participar en un banco sano y centro financiero, en la v0.29.1 | Pregunta del jugador tras fusionar la v0.29.0: si los bancos solo pueden perjudicar | 6.1, 9, 13 |
 | 22/12/2026 | Fase 29 concretada con el jugador: los ministros influyen en su ministerio y traen propuestas; ocho candidatos por ministerio y un coste de cesar según el caso; lo que puede hacer el Consejo depende del sistema y las leyes de cada país. La fase pasa a 4 tareas | Respuestas del jugador al plan de la Fase 29 | 6.4, 9, 13 |
+| 22/12/2026 | Mecánicas añadidas en la Fase 29: votación por la vía de urgencia en los países sin decretos leyes (Reino Unido, Alemania); tribunales que suspenden órdenes ejecutivas; desacuerdos entre dos ministros; pedir una propuesta a un ministerio; campañas para explicar una ley; cansancio de las campañas | «Si crees que se pueden añadir más mecánicas, puedes añadirlas» | 6.4 |
 
 ---
 

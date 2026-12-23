@@ -9,9 +9,11 @@ import type { Efecto } from '../av/sonido';
 import type { NombreIcono } from '../av/iconos';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
+import type { LeyVotada } from '../sim/parlamento';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
 import { el } from './dom';
 import { elBancoInicial } from './nombres-banco';
+import { datosDelGobierno } from './nombres-gobierno';
 import { nombreDelBanco } from './nombres-bancos';
 import { codigoDelBanco, nombreMoneda } from './nombres-moneda';
 
@@ -60,6 +62,11 @@ export function lugarDe(hecho: Pick<Acontecimiento, 'pais' | 'lugar'>): Lugar | 
   return ciudades.at(-1)!;
 }
 
+/** Cómo se llama una ley y lo que hace. */
+export const nombreDeLaLey = (ley: LeyVotada): string =>
+  t(ley in LEY ? `juego.hechos.tipos.${ley}.nombre` : `juego.banco.ley.nombres.${ley}`);
+export const textoDeLaLey = (ley: TipoLey): string => t(`juego.hechos.tipos.${ley}.texto`);
+
 /** «Inundaciones en Valencia». */
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
@@ -73,6 +80,8 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
+    ...datosDelGobierno(hecho.pais, hecho.ministros),
+    ley: hecho.ley ? nombreDeLaLey(hecho.ley) : '',
     pais,
     lugar: lugarDe(hecho)?.nombre ?? pais,
     entidad: entidadDe(hecho),
@@ -307,6 +316,26 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   accionesCompradas: 'bolsa',
   accionesVendidas: 'bolsa',
   desplomeBolsa: 'bolsa',
+  ministroNombrado: 'ministros',
+  ministroCesado: 'ministros',
+  ministroDimite: 'ministros',
+  nombramientoRechazado: 'ministros',
+  remodelacion: 'ministros',
+  filtracion: 'megafono',
+  escandaloMinistro: 'megafono',
+  conspiracion: 'candado',
+  leyRechazada: 'parlamento',
+  decretoConfirmado: 'parlamento',
+  decretoAnulado: 'parlamento',
+  ordenSuspendida: 'justicia',
+  propuesta: 'ministros',
+  choque: 'ministros',
+  choqueResuelto: 'ministros',
+  ministeriosUnidos: 'ministros',
+  ministerioSeparado: 'ministros',
+  fusionRechazada: 'parlamento',
+  campana: 'megafono',
+  campanaFallida: 'megafono',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -333,6 +362,11 @@ export const SONIDO_CLASE: Record<Exclude<ClaseHecho, 'decision'>, Efecto> = {
 export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   crisisBancaria: 'alertaBanco',
   desplomeBolsa: 'alertaBolsa',
+  propuesta: 'propuesta',
+  choque: 'desacuerdo',
+  filtracion: 'escandalo',
+  escandaloMinistro: 'escandalo',
+  ministroDimite: 'escandalo',
 };
 
 /** Lo que ha pasado, con palabras (sin cifras). */
@@ -344,11 +378,17 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       ...datosDelBanco(hecho),
       ...datosDeLaMoneda(hecho),
       ...datosDeLaRegulacion(hecho),
+      ...datosDelGobierno(hecho.pais, hecho.ministros),
       entidad: entidadDe(hecho),
       destino: destinoDe(hecho),
       sector: sectorDe(hecho),
       parte: hecho.parte ?? '',
       cae: caeDe(hecho),
+      que: hecho.ley ? textoDeLaLey(hecho.ley) : '',
+      motivo: hecho.tema ? t(`juego.consejo.choques.${hecho.tema}.motivo`) : '',
+      resuelto: hecho.como
+        ? t(`juego.consejo.resuelto.${hecho.como}`, datosDelGobierno(hecho.pais, hecho.ministros))
+        : '',
     }),
     // (Tras un desplome, la medida que se ha tomado.)
     ...(hecho.tipo === 'desplomeBolsa' && hecho.emergencia?.opcion

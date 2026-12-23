@@ -15,38 +15,24 @@ import {
 } from '../sim/presupuesto';
 import { recaudaMinisterio } from '../sim/presupuesto';
 import { calidadObjetivo, nivelServicio, type NivelServicio } from '../sim/servicios';
+import { sePuedeCambiar, vacante, type Gabinete } from '../sim/ministros';
+import { personaDe } from '../sim/personas';
+import { dependeDe } from '../sim/presidencia';
 import { listaDePendientes, tocaA } from './cambios-presupuesto';
+import { botonDePedir, propio, propuestasDe, type OpcionesGobierno } from './consejo-vista';
+import { avisosDe, fichaDelMinistro, type ConGabinete } from './gobierno-piezas';
+import { mirarMinisterio } from './ministros-vista';
 import { barraDePartes } from './componentes/graficos';
 import { flecha, type Tendencia } from './cuadro-mando';
 import { el } from './dom';
 import { pendientesDe, type FuenteEditor } from './presupuesto-editable';
 import { ICONO_MINISTERIO, ICONO_PARTIDA } from './presupuesto-en-vivo';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
+import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/ministerio.css';
 
 /** A partir de cuántos puntos se dice que un servicio mejora o empeora. */
 const CAMBIO_VISIBLE = 1;
-
-export interface VistaRefrescable {
-  readonly elemento: HTMLElement;
-  actualizar(): void;
-}
-
-const vistas = new Set<VistaRefrescable>();
-/** Pone al día los resúmenes a la vista (cada mes de la partida). */
-export function refrescarResumenes(): void {
-  for (const vista of vistas) {
-    if (vista.elemento.isConnected) vista.actualizar();
-    else vistas.delete(vista);
-  }
-}
-function crearVista(clase: string, pintar: (elemento: HTMLElement) => void): VistaRefrescable {
-  const elemento = el('section', { class: clase });
-  const vista = { elemento, actualizar: () => pintar(elemento) };
-  pintar(elemento);
-  vistas.add(vista);
-  return vista;
-}
 
 export interface EstadoServicio {
   calidad: number;
@@ -111,8 +97,37 @@ const dato = (nombre: string, valor: string, nota?: string): HTMLElement =>
     el('dd', {}, el('strong', {}, valor), nota ? el('span', {}, nota) : null),
   );
 
+/** Quién lleva el ministerio y lo que propone (tarea f29-t4). */
+function suMinistro(opciones: OpcionesGobierno, ministerio: Ministerio): HTMLElement[] {
+  const estado = propio(opciones.partida);
+  if (!estado) return [];
+  const { gabinete } = estado;
+  const cambiar = el(
+    'button',
+    { type: 'button', class: 'boton', 'data-ir': 'consejo/ministros', 'data-foco': 'cambiar' },
+    t(
+      `juego.gobierno.${sePuedeCambiar(gabinete, ministerio) || dependeDe(gabinete, ministerio) ? 'cambiar' : 'ver'}`,
+    ),
+  );
+  cambiar.addEventListener('click', () => mirarMinisterio(ministerio));
+  return [
+    fichaDelMinistro(
+      gabinete,
+      ministerio,
+      opciones.partida.fecha,
+      cambiar,
+      botonDePedir(opciones, ministerio),
+    ),
+    ...propuestasDe(opciones, ministerio),
+  ];
+}
+
 /** La pestaña «Resumen» de un ministerio. */
-export function resumenMinisterio(ministerio: Ministerio, fuente: FuenteEditor): VistaRefrescable {
+export function resumenMinisterio(
+  ministerio: Ministerio,
+  fuente: FuenteEditor,
+  gobierno?: OpcionesGobierno,
+): VistaRefrescable {
   return crearVista('ministerio', (elemento) => {
     const actual = fuente();
     const presupuesto = actual?.presupuesto;
@@ -130,6 +145,7 @@ export function resumenMinisterio(ministerio: Ministerio, fuente: FuenteEditor):
     );
     const base = `juego.secciones.ministerios.${ministerio}`;
     elemento.replaceChildren(
+      ...(gobierno ? suMinistro(gobierno, ministerio) : []),
       ...(servicio
         ? [
             el(
@@ -223,13 +239,28 @@ export function resumenMinisterio(ministerio: Ministerio, fuente: FuenteEditor):
   });
 }
 
+/** El nombre de quien lleva un ministerio y sus avisos, bajo el del ministerio. */
+const quienLoLleva = (gabinete: Gabinete, m: Ministerio, fecha: string): HTMLElement =>
+  el(
+    'small',
+    { class: 'consejo__ministro' },
+    vacante(gabinete.ministros[m])
+      ? null
+      : personaDe(gabinete.pais, gabinete.ministros[m].semilla).nombre,
+    ...avisosDe(gabinete, m, fecha).filter((x) => x.dataset.tono !== 'neutro'),
+  );
+
 /** Consejo de Ministros › Ministerios: todos, con su servicio, su gasto y su gente. */
-export function consejoMinistros(fuente: FuenteEditor): VistaRefrescable {
+export function consejoMinistros(
+  fuente: FuenteEditor,
+  gobierno?: () => ConGabinete | null,
+): VistaRefrescable {
   return crearVista('consejo', (elemento) => {
     const actual = fuente();
     const presupuesto = actual?.presupuesto;
     if (!actual || !presupuesto) return;
     const total = totalGastos(presupuesto);
+    const gabinete = gobierno?.()?.gabinete;
     elemento.replaceChildren(
       el('p', { class: 'seccion__nota' }, t('juego.servicios.consejoNota')),
       el(
@@ -257,7 +288,12 @@ export function consejoMinistros(fuente: FuenteEditor): VistaRefrescable {
               'span',
               { class: 'consejo__nombre', role: 'cell' },
               icono(ICONO_MINISTERIO[m]),
-              nombreElemento(elementoDeMinisterio(m)),
+              el(
+                'span',
+                {},
+                nombreElemento(elementoDeMinisterio(m)),
+                gabinete ? quienLoLleva(gabinete, m, actual.fecha) : null,
+              ),
             ),
             el(
               'span',

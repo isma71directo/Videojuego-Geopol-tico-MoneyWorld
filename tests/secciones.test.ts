@@ -302,7 +302,7 @@ describe('el despacho central (tarea f22-t1)', () => {
   });
 
   it('el Consejo de Ministros lleva a cada ministerio', () => {
-    abrirElemento('consejo');
+    abrirElemento('consejo', 'ministerios');
     const tarjetas = document.querySelectorAll<HTMLButtonElement>('.seccion__ministerios button');
     expect(tarjetas).toHaveLength(20);
     tarjetas[1]!.click();

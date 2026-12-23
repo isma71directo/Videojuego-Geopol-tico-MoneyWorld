@@ -15,6 +15,7 @@ import { faltaBanca, ponerBanca } from '../sim/banca';
 import { faltanBolsas, ponerBolsas } from '../sim/bolsa';
 import { faltanMonedas, ponerMonedas } from '../sim/moneda';
 import { completarEconomia, faltaEconomia } from '../sim/economia';
+import { faltanGabinetes, ponerGabinetes } from '../sim/ministros';
 import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
 import { completarEfectos, faltanEfectos } from '../sim/efectos-impuestos';
@@ -382,6 +383,10 @@ export async function cambiarDePartida(
   if (faltanCamaras(partida)) {
     // Guardada antes de la v0.25.0: el Parlamento de cada país, según su régimen (tarea f24-t3).
     completarCamaras(partida, await regimenesDe2010());
+  }
+  if (faltanGabinetes(partida)) {
+    // Guardada antes de la v0.30.0: los ministros de cada país (tarea f29-t1).
+    ponerGabinetes(partida, await regimenesDe2010());
   }
   if (faltanBancos(partida)) {
     // Guardada antes de la v0.27.0: sus bancos centrales, con los tipos de 2010 (tarea f26-t1).
