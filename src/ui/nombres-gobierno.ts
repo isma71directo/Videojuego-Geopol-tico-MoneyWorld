@@ -23,6 +23,23 @@ export function ponerPaises(de: typeof datos): void {
 }
 export const datosDelPais = (pais: string): DatosDelPais => datos(pais);
 
+/** Quien representa a un país en una reunión. */
+export interface Lider {
+  /** Con qué se dibuja siempre igual su retrato. */
+  persona: string;
+  nombre: string;
+  sexo: 'h' | 'm' | null;
+  edad: number | null;
+  /** «Presidente de Portugal». */
+  cargo: string;
+}
+let lideres: (pais: string) => Lider | null = () => null;
+/** La pantalla da el líder de cada país. */
+export function ponerLideres(de: typeof lideres): void {
+  lideres = de;
+}
+export const liderDe = (pais: string): Lider | null => lideres(pais);
+
 /** «ministra de Sanidad». */
 export function cargoDe(pais: string, ministerio: Ministerio, sexo: 'h' | 'm'): string {
   if (ministerio === 'presidencia' && sistemaDe(pais, datos(pais).regimen).primerMinistro) {

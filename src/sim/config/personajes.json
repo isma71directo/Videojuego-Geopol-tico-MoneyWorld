@@ -1,0 +1,154 @@
+{
+  "$comentario": "Los personajes con los que se reúne el Gobierno (Fase 34; decisiones del jugador, 23/12/2026): sindicatos, empresarios, oposición, prensa, regiones, ministros y líderes de otros países. Las opiniones van de 0 a 100 y se suman por partes, para que en pantalla se vea de dónde sale cada punto.",
+  "$comentarioCaracteres": "Lo que vale para cada carácter el dinero, una promesa y una amenaza (veces lo normal; una amenaza en negativo le ofende), lo que suma a lo que acepta («base», tanto por uno) y lo que cambia la probabilidad de acertar con cada tono al hablar.",
+  "caracteres": {
+    "dialogante": {
+      "base": 0.05,
+      "dinero": 0.9,
+      "promesa": 1.15,
+      "amenaza": -0.4,
+      "tonos": { "escuchar": 0.1, "datos": 0.08, "elogio": 0, "firmeza": -0.12 }
+    },
+    "duro": {
+      "base": -0.05,
+      "dinero": 0.9,
+      "promesa": 0.85,
+      "amenaza": -0.7,
+      "tonos": { "escuchar": -0.05, "datos": 0.02, "elogio": -0.18, "firmeza": 0.18 }
+    },
+    "interesado": {
+      "base": 0,
+      "dinero": 1.4,
+      "promesa": 0.75,
+      "amenaza": 0.6,
+      "tonos": { "escuchar": -0.08, "datos": 0, "elogio": 0.12, "firmeza": 0.02 }
+    },
+    "idealista": {
+      "base": 0,
+      "dinero": 0.5,
+      "promesa": 1.4,
+      "amenaza": -0.9,
+      "tonos": { "escuchar": 0.12, "datos": 0.04, "elogio": -0.05, "firmeza": -0.1 }
+    },
+    "orgulloso": {
+      "base": -0.03,
+      "dinero": 1,
+      "promesa": 0.95,
+      "amenaza": -1.1,
+      "tonos": { "escuchar": 0.02, "datos": -0.1, "elogio": 0.22, "firmeza": -0.2 }
+    },
+    "prudente": {
+      "base": 0,
+      "dinero": 1,
+      "promesa": 0.9,
+      "amenaza": 1,
+      "tonos": { "escuchar": 0.05, "datos": 0.16, "elogio": -0.05, "firmeza": 0.05 }
+    }
+  },
+  "$comentarioClases": "Cada clase: de qué opinión parte, lo que varía de una persona a otra, los ministerios que le importan y qué caracteres abundan. «ideas»: hacia dónde se inclina (de −2, izquierda, a 2, derecha).",
+  "clases": {
+    "sindicatos": {
+      "base": 48,
+      "varia": 6,
+      "ideas": -1,
+      "intereses": ["trabajo", "sanidad", "educacion"],
+      "caracteres": { "dialogante": 3, "duro": 3, "idealista": 2, "orgulloso": 1, "prudente": 1 }
+    },
+    "empresarios": {
+      "base": 50,
+      "varia": 6,
+      "ideas": 1,
+      "intereses": ["industria", "transportes", "energia"],
+      "caracteres": { "interesado": 4, "prudente": 3, "dialogante": 2, "duro": 1, "orgulloso": 1 }
+    },
+    "oposicion": {
+      "base": 36,
+      "varia": 6,
+      "ideas": 0,
+      "intereses": [],
+      "caracteres": { "orgulloso": 3, "duro": 3, "interesado": 2, "dialogante": 2, "idealista": 1 }
+    },
+    "prensa": {
+      "base": 45,
+      "varia": 7,
+      "ideas": 0,
+      "intereses": ["cultura", "justicia", "telecomunicaciones"],
+      "caracteres": {
+        "idealista": 3,
+        "interesado": 3,
+        "orgulloso": 2,
+        "prudente": 1,
+        "dialogante": 1
+      }
+    },
+    "regiones": {
+      "base": 47,
+      "varia": 6,
+      "ideas": 0,
+      "intereses": ["territorial", "transportes", "sanidad"],
+      "caracteres": { "interesado": 3, "dialogante": 3, "orgulloso": 2, "duro": 1, "prudente": 1 }
+    },
+    "ministro": {
+      "base": 0,
+      "varia": 0,
+      "ideas": 0,
+      "intereses": [],
+      "caracteres": {
+        "dialogante": 3,
+        "prudente": 3,
+        "interesado": 2,
+        "orgulloso": 2,
+        "idealista": 2,
+        "duro": 1
+      }
+    },
+    "lider": {
+      "base": 45,
+      "varia": 7,
+      "ideas": 0,
+      "intereses": [],
+      "caracteres": {
+        "prudente": 3,
+        "dialogante": 3,
+        "interesado": 3,
+        "orgulloso": 2,
+        "duro": 2,
+        "idealista": 1
+      }
+    }
+  },
+  "$comentarioOpinion": "Puntos de opinión por cada cosa. Paro, precios, impuestos y crecimiento, por cada punto porcentual; servicios, por cada punto de calidad ganado o perdido desde 2010; dinero de las regiones, por cada punto porcentual que cambia lo que reciben. «maximo»: lo más que da o quita cada motivo.",
+  "opinion": {
+    "maximo": 16,
+    "paro": -2.2,
+    "precios": -1.6,
+    "preciosDesde": 0.04,
+    "impuestos": -2.4,
+    "crecimiento": 1.8,
+    "crecimientoNormal": 0.015,
+    "servicios": 0.7,
+    "popularidad": -0.22,
+    "popularidadPrensa": 0.18,
+    "popularidadNormal": 45,
+    "deficit": -0.5,
+    "deficitDesde": 0.03,
+    "escandalo": -5,
+    "dinero": 0.6,
+    "region": 7,
+    "moneda": 6,
+    "ayuda": 5,
+    "ayudaMaxima": 15,
+    "presion": -12,
+    "acreedor": 4
+  },
+  "$comentarioInfluye": "Lo que hace cada uno por su cuenta según lo que piense, sin reunirse, por cada 50 puntos menos de opinión que en 2010 (con más, lo contrario): cuántas veces más frecuentes son unos sucesos, los votos que se pierden y la popularidad de cada mes.",
+  "influye": {
+    "sindicatos": { "sucesos": { "huelga": 1.6 } },
+    "empresarios": { "sucesos": { "cierreEmpresas": 1.4, "traslado": 1.4, "inversion": 0.7 } },
+    "oposicion": { "votos": 0.03 },
+    "prensa": { "alMes": 0.15 },
+    "regiones": { "sucesos": { "manifestaciones": 1.35 } }
+  },
+  "$comentarioLideres": "Los países que se ofrecen primero: los que más pesan (economía) y los más cercanos.",
+  "lideres": { "cuantos": 8, "cercania": 6 }
+}

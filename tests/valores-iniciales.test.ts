@@ -234,6 +234,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       bolsa: partida.paises.ESP!.bolsa,
       // Y sus ministros (Fase 29).
       gabinete: partida.paises.ESP!.gabinete,
+      // Y las reuniones del jugador (Fase 34).
+      reuniones: partida.paises.ESP!.reuniones,
     });
     expect(partida.paises.ESP!.banca!.bancos).toHaveLength(5);
     // Sin los gobiernos (si no se han podido cargar): sin desgaste ni régimen.

@@ -1,5 +1,5 @@
 /** Pantalla del mapa del mundo a pantalla completa (Fases 3 y 4). */
-import type { ConjuntoGobiernos } from '../datos/gobiernos';
+import { representante, type ConjuntoGobiernos } from '../datos/gobiernos';
 import type { ConjuntoPaises } from '../datos/paises';
 import type { ConjuntoEconomiaRegiones } from '../datos/regiones-economia';
 import { t } from '../i18n';
@@ -49,7 +49,8 @@ import {
   SONIDO_TIPO,
   nombreDeLaAccion,
 } from './hechos-vista';
-import { ponerPaises, nombreMinisterio } from './nombres-gobierno';
+import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
+import { olvidarPersonajes, vistaPersonajes } from './personajes-vista';
 import {
   olvidarConsejo,
   ordenDelDia,
@@ -629,6 +630,7 @@ export function abrirPantallaMapa(
     regimen: partida?.paises[id]?.gabinete?.regimen ?? null,
   }));
   olvidarConsejo();
+  olvidarPersonajes();
   olvidarNombramientos();
   olvidarPresidencia();
   olvidarAsesores();
@@ -1407,6 +1409,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => consejoMinistros(propia, () => propio(partida)).elemento,
     );
     ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
+    // Las reuniones (Fase 34): con quién se puede hablar.
+    ponerContenidoPestana('reuniones', 'personajes', () => vistaPersonajes({ partida }).elemento);
     // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),
@@ -1955,6 +1959,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     )
     .then((datos) => {
       gobiernos = datos;
+      ponerLideres((pais) => {
+        const cargo = datos.paises[pais] && representante(datos.paises[pais]);
+        const persona = cargo && datos.personas[cargo.persona];
+        return persona
+          ? {
+              persona: cargo.persona,
+              nombre: persona.nombre,
+              sexo: persona.sexo,
+              edad: persona.nacimiento === null ? null : 2010 - persona.nacimiento,
+              cargo: cargo.cargo,
+            }
+          : null;
+      });
       // Si ya había un país abierto, su ficha se completa con el gobierno.
       if (seleccion?.tipo === 'pais') pintarPanel(seleccion);
     })

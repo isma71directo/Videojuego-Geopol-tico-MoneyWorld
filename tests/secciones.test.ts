@@ -91,7 +91,13 @@ describe('secciones: configuración (ajuste f7-a4)', () => {
 
   it('Gobierno y Ministerios van separados: 19 ministerios con su propia ventana', () => {
     const gobierno = APARTADOS.find((a) => a.id === 'gobierno')!;
-    expect(gobierno.elementos).toEqual(['presidencia', 'consejo', 'presupuesto', 'impuestos']);
+    expect(gobierno.elementos).toEqual([
+      'presidencia',
+      'consejo',
+      'reuniones',
+      'presupuesto',
+      'impuestos',
+    ]);
     const ministerios = APARTADOS.find((a) => a.id === 'ministerios')!;
     expect(ministerios.elementos).toHaveLength(19);
     expect(MINISTERIOS.size).toBe(20);
@@ -259,7 +265,7 @@ describe('el despacho central (tarea f22-t1)', () => {
     tecla(document.activeElement!, 'ArrowDown');
     expect(document.activeElement).toBe(elementos()[1]);
     tecla(document.activeElement!, 'End');
-    expect(document.activeElement).toBe(elementos()[3]);
+    expect(document.activeElement).toBe(elementos()[4]);
     tecla(document.activeElement!, 'Escape');
     expect(despachoAbierto()).toBeNull();
     // Otra letra cambia de apartado; la misma lo cierra.

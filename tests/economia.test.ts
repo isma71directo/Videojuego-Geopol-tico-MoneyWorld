@@ -35,6 +35,7 @@ import { completarMercado, sistemaMercado } from '../src/sim/deuda';
 import { paisCompleto } from './ayudas/pais-completo';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
 import { ponerAsesores } from '../src/sim/asesores';
+import { ponerReuniones } from '../src/sim/reuniones';
 import { faltanGabinetes, ponerGabinetes } from '../src/sim/ministros';
 import { completarCamaras } from '../src/sim/parlamento';
 import { completarEfectos } from '../src/sim/efectos-impuestos';
@@ -357,6 +358,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerAsesores(cargada);
     // (Y quién tiene su deuda, tarea f32-t2.)
     ponerTenedores(cargada);
+    // (Y los personajes con los que se reúne el jugador, Fase 34.)
+    ponerReuniones(cargada);
     expect(cargada).toEqual(partida);
   });
 
@@ -422,6 +425,8 @@ describe('en la partida (tarea f15-t2)', () => {
     }
     // (Y quién tiene su deuda, tarea f32-t2.)
     ponerTenedores(cargada);
+    // (Y los personajes con los que se reúne el jugador, Fase 34.)
+    ponerReuniones(cargada);
     expect(cargada).toEqual(partida);
   });
 });

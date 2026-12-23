@@ -192,6 +192,7 @@ export interface GobiernoMotor {
     | 'pedido'
     | 'acciones'
     | 'prevencion'
+    | 'reuniones'
     | 'enCurso'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
@@ -330,7 +331,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     if (!propio?.gabinete) return [];
     const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
       propio;
-    const { deudaAjena, pedido, acciones, prevencion, enCurso } = propio;
+    const { deudaAjena, pedido, acciones, prevencion, reuniones, enCurso } = propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
@@ -348,6 +349,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           pedido,
           acciones,
           prevencion,
+          reuniones,
           enCurso,
         },
         ...(suyo

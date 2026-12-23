@@ -11,6 +11,7 @@ import { sistemaMinistros } from './ministros';
 import { sistemaAlertas } from './alertas';
 import { sistemaAsesores } from './asesores';
 import { sistemaInforme } from './informe';
+import { sistemaReuniones } from './reuniones';
 import { sistemaBancoCentral } from './politica-monetaria';
 import { sistemaMoneda } from './sistema-moneda';
 import { sistemaBanca } from './sistema-banca';
@@ -57,6 +58,7 @@ const sistemas = [
   sistemaProyectos,
   sistemaEfectos,
   sistemaServicios,
+  sistemaReuniones,
   sistemaAlertas,
   sistemaAsesores,
   sistemaInforme,

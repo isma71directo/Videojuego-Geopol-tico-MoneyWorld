@@ -92,6 +92,7 @@ export type FactorVoto =
   | 'precios'
   | 'union'
   | 'gobierno'
+  | 'oposicion'
   | 'medida'
   | 'ministro'
   | 'urgencia'
@@ -241,7 +242,7 @@ function reaccionALosCambios(
 
 /** Cuántos votarían a favor, y por qué. */
 function apoyoA(
-  estado: Pick<EstadoPais, 'popularidad' | 'gabinete'>,
+  estado: Pick<EstadoPais, 'popularidad' | 'gabinete' | 'reuniones'>,
   camara: Camara,
   cuentas: { deficit: number; pib: number },
   reaccion: Reaccion & { dinero: number },
@@ -269,6 +270,8 @@ function apoyoA(
     { factor: 'bajadas', valor: Math.min(config.bajadaMaxima, reaccion.agrado) },
     // (Quiénes forman el Gobierno y lo unidos que están: tarea f29-t1.)
     { factor: 'gobierno', valor: estado.gabinete ? votosDelGobierno(estado.gabinete) : 0 },
+    // (Lo que piensa la oposición: tarea f34-t1.)
+    { factor: 'oposicion', valor: estado.reuniones?.votos?.oposicion ?? 0 },
     { factor: 'cansancio', valor: -camara.cansancio },
     ...propios,
   ];
@@ -319,7 +322,7 @@ const puntosDe = (reaccion: Reaccion, decreto: boolean): { siSale: number; siSeP
 
 type PaisQueVota = Pick<
   EstadoPais,
-  'popularidad' | 'economia' | 'presupuesto' | 'camara' | 'gabinete'
+  'popularidad' | 'economia' | 'presupuesto' | 'camara' | 'gabinete' | 'reuniones'
 >;
 
 /** Lo que pasaría si se votaran hoy estos cambios. Null si el país no tiene con qué. */

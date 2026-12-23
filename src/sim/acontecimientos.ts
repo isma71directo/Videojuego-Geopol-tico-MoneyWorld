@@ -252,7 +252,9 @@ export function probabilidadAlMes(
     // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
     tentacion(tipo, estado.presupuesto) *
     // (Y lo que se hace para evitarlo: tarea f33-t1.)
-    (estado.prevencion?.[tipo] ?? 1);
+    (estado.prevencion?.[tipo] ?? 1) *
+    // (Y lo que hacen los sindicatos, las empresas o las regiones: tarea f34-t1.)
+    (estado.reuniones?.sucesos?.[tipo] ?? 1);
   return Math.min(0.5, alAnio / 12);
 }
 

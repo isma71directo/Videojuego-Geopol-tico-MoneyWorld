@@ -2002,6 +2002,15 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Prueba en el PC:** reunirse con un sindicato antes de un recorte y con el líder de otro país.
 **Hecho cuando:** lo que se dice en una reunión cambia lo que pasa después.
 
+**Plan aprobado por el jugador (23/12/2026):**
+
+- **Cómo es una reunión:** las dos cosas. Una conversación corta por turnos cambia la actitud del personaje; después, una mesa con cifras: qué se pide y qué se da a cambio (dinero, una promesa, una amenaza). Antes de proponer se ve la probabilidad de que acepte y lo que cambia. Puede aceptar, rechazar o hacer una contraoferta.
+- **Con quién:** sindicatos, empresarios, oposición, prensa, regiones, ministros y líderes de otros países.
+- **Quién la pide:** casi siempre el jugador. Un personaje, como mucho una vez al mes y solo con un motivo; sale en la agenda con un aviso discreto y caduca con una pequeña consecuencia.
+- **Límite:** una agenda con días. Cada reunión ocupa unos cuantos; la de un líder extranjero, más.
+
+**Personajes (f34-t1, `src/sim/personajes.ts`):** cada uno tiene un carácter (dialogante, duro, interesado, idealista, orgulloso o prudente), unos intereses y una opinión del Gobierno de 0 a 100. La opinión se calcula sumando motivos, y en pantalla se ve cada uno con sus puntos: el paro, los precios, los impuestos, los servicios que le importan, el dinero que recibe, los escándalos y lo que recuerda. Cuenta también sin reuniones, frente a la que tenía en 2010: los sindicatos descontentos convocan más huelgas, las empresas cierran o se trasladan más, la oposición quita votos, la prensa resta popularidad y en las regiones hay más manifestaciones. Parámetros en `src/sim/config/personajes.json`.
+
 #### Fase 35 — v0.36.0 · Demografía
 **Objetivo:** población viva.
 **Tareas**
@@ -3157,6 +3166,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Repetir una acción o encadenar anuncios da cada vez menos popularidad y menos crecimiento (Fase 33) | Con el dinero como único límite, sin esto bastaría con ordenarlo todo |
 | 23/12/2026 | La IA ordena acciones de los ministerios con las mismas reglas que el jugador: según su situación, su dinero y la competencia de su Gobierno (Fase 33) | Los demás países también deciden, y pueden equivocarse |
 | 23/12/2026 | Los servicios que empeoran quitan popularidad y crecimiento, y los que mejoran, dan algo (v0.34.1) | Sin tocar el presupuesto, un país acumulaba varios años de ingresos sin que nadie notara el deterioro |
+| 23/12/2026 | Reuniones con conversación por turnos y mesa de negociación, con siete clases de personajes, pocas peticiones y una agenda con días (Fase 34) | Respuestas del jugador al plan de la fase |
+| 23/12/2026 | Lo que piensan los sindicatos, los empresarios, la oposición, la prensa y las regiones cuenta también sin reunirse (Fase 34) | Gobernar mal para un grupo tiene consecuencias, aunque no se hable con él (pilar 9) |
 
 ---
 

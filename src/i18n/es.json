@@ -492,6 +492,19 @@
           }
         }
       },
+      "reuniones": {
+        "titulo": "Reuniones",
+        "pestanas": {
+          "agenda": {
+            "titulo": "Agenda",
+            "texto": "Los días disponibles del mes, quién pide una reunión, las promesas pendientes y los acuerdos en vigor."
+          },
+          "personajes": {
+            "titulo": "Personajes",
+            "texto": "Con quién se puede hablar, cómo es cada uno y qué piensa del Gobierno."
+          }
+        }
+      },
       "presupuesto": {
         "titulo": "Presupuesto",
         "pestanas": {
@@ -3615,7 +3628,8 @@
         "medida": "Lo que se piensa de la medida",
         "ministro": "Imagen del ministro",
         "urgencia": "Forma de aprobarla",
-        "campana": "Campaña para explicarla"
+        "campana": "Campaña para explicarla",
+        "oposicion": "Relación con la oposición"
       },
       "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
@@ -6157,6 +6171,134 @@
         "mal": "Mal"
       },
       "inmediata": "inmediata, con coste económico"
+    },
+    "reuniones": {
+      "nota": "Cada personaje tiene un carácter, unos intereses y una opinión del Gobierno, de 0 a 100. Esa opinión influye en el país aunque no haya ninguna reunión.",
+      "partes": {
+        "etiqueta": "Con quién hablar",
+        "pais": "El país",
+        "gobierno": "El Gobierno",
+        "mundo": "Otros países"
+      },
+      "otroPais": "Buscar otro país…",
+      "opinion": "Opinión del Gobierno",
+      "opinionNota": "Opinión del Gobierno, de 0 a 100",
+      "niveles": {
+        "0": "Muy mala",
+        "1": "Mala",
+        "2": "Regular",
+        "3": "Buena",
+        "4": "Muy buena"
+      },
+      "leImporta": "Le importa: {lista}",
+      "porQue": "De dónde sale su opinión",
+      "caracter": "Carácter: {caracter}",
+      "cargos": {
+        "sindicatos": {
+          "h": "secretario general de los sindicatos",
+          "m": "secretaria general de los sindicatos"
+        },
+        "empresarios": {
+          "h": "presidente de la patronal",
+          "m": "presidenta de la patronal"
+        },
+        "oposicion": {
+          "h": "líder de la oposición",
+          "m": "líder de la oposición"
+        },
+        "prensa": {
+          "h": "director del principal periódico",
+          "m": "directora del principal periódico"
+        },
+        "regiones": {
+          "h": "portavoz de los gobiernos regionales",
+          "m": "portavoz de los gobiernos regionales"
+        },
+        "lider": {
+          "h": "representante de {pais}",
+          "m": "representante de {pais}"
+        }
+      },
+      "caracteres": {
+        "dialogante": {
+          "h": "dialogante",
+          "m": "dialogante",
+          "texto": "Prefiere el acuerdo al conflicto. Valora que se le escuche y que se cumpla lo prometido."
+        },
+        "duro": {
+          "h": "duro",
+          "m": "dura",
+          "texto": "Cede poco y no le convencen los elogios. Respeta la firmeza, pero no acepta amenazas."
+        },
+        "interesado": {
+          "h": "interesado",
+          "m": "interesada",
+          "texto": "Busca un beneficio inmediato. El dinero le convence más que las promesas, y calcula qué puede perder."
+        },
+        "idealista": {
+          "h": "idealista",
+          "m": "idealista",
+          "texto": "Defiende sus ideas por encima del dinero. Una promesa que coincide con ellas vale mucho; una amenaza lo cierra todo."
+        },
+        "orgulloso": {
+          "h": "orgulloso",
+          "m": "orgullosa",
+          "texto": "Quiere reconocimiento. Agradece los elogios y se ofende con facilidad."
+        },
+        "prudente": {
+          "h": "prudente",
+          "m": "prudente",
+          "texto": "Evita los riesgos. Atiende a los datos y prefiere no enfrentarse al Gobierno."
+        }
+      },
+      "valora": {
+        "dinero": "El dinero",
+        "promesa": "Una promesa",
+        "amenaza": "Una amenaza",
+        "le": {
+          "mucho": "Le convence mucho",
+          "normal": "Le convence",
+          "poco": "Le convence poco",
+          "mal": "Le ofende"
+        },
+        "cede": {
+          "mucho": "Le hace ceder",
+          "normal": "Le hace ceder",
+          "poco": "Le hace ceder algo",
+          "mal": "Le ofende"
+        }
+      },
+      "motivos": {
+        "base": "Punto de partida",
+        "paro": "El paro, frente a 2010",
+        "precios": "La subida de los precios",
+        "impuestos": "Los impuestos, frente a 2010",
+        "crecimiento": "El crecimiento",
+        "servicios": "Los servicios que le importan",
+        "popularidad": "La popularidad del Gobierno",
+        "deficit": "El déficit",
+        "escandalo": "Los escándalos del último año",
+        "dinero": "El dinero que recibe, frente a 2010",
+        "cercania": "Cercanía entre los dos países",
+        "ayuda": "La ayuda recibida en sus catástrofes",
+        "presion": "La presión sobre su deuda",
+        "acreedor": "La deuda suya que se ha comprado",
+        "lealtad": "Su lealtad"
+      },
+      "recuerdos": {},
+      "frecuencia": "{suceso}: frecuencia",
+      "votos": "Votos en el Parlamento",
+      "popularidadAlMes": "Popularidad cada mes",
+      "porSuCuenta": {
+        "titulo": "Lo que hace por su cuenta",
+        "sindicatos": "Con peor opinión que en 2010, convoca más huelgas; con mejor, menos.",
+        "empresarios": "Con peor opinión que en 2010, hay más cierres y traslados de empresas y llegan menos inversiones.",
+        "oposicion": "Con peor opinión que en 2010, quita votos al Gobierno en el Parlamento; con mejor, los facilita.",
+        "prensa": "Con peor opinión que en 2010, sus noticias restan popularidad cada mes; con mejor, la suman.",
+        "regiones": "Con peor opinión que en 2010, se organizan más manifestaciones; con mejor, menos.",
+        "ministro": "Con poca lealtad, puede filtrar documentos, conspirar o dimitir.",
+        "lider": "Su opinión cuenta al negociar con su país."
+      }
     }
   },
   "hojaDeRuta": {

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.34.1",
-  "actualizado": "2026-12-23T13:47:54Z",
+  "actualizado": "2026-12-23T23:56:17Z",
   "faseActiva": "fase-34",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Revisión de fallos tras la v0.34.0 y v0.34.1: los servicios que empeoran quitan popularidad y crecimiento.",
-    "siguientePaso": "f34-t1: personajes con los que reunirse, con su carácter, sus intereses y lo que piensan del jugador",
+    "resumen": "v0.34.1 (los servicios que empeoran quitan popularidad y crecimiento) y personajes de la Fase 34, con su pantalla en Gobierno › Reuniones.",
+    "siguientePaso": "f34-t2: reuniones: conversación, mesa de negociación, promesas, amenazas y acuerdos",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1895,20 +1895,20 @@
       "dependeDe": ["fase-33"],
       "hechoCuando": "Lo que se dice en una reunión cambia lo que pasa después",
       "pruebaJugador": "Reunirse con un sindicato antes de un recorte y con el líder de otro país",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f34-t1",
           "titulo": "Personajes: ministros, sindicatos, empresarios, oposición, prensa y líderes de otros países, con su carácter, sus intereses y lo que piensan del jugador",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f34-t2",
           "titulo": "Reuniones: pedir, ofrecer, prometer o amenazar; recuerdan lo que se les dijo y si se cumplió",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {
