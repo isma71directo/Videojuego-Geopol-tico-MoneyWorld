@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.33.0",
-  "actualizado": "2026-12-23T13:39:01Z",
+  "actualizado": "2026-12-23T13:42:51Z",
   "faseActiva": "fase-33",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Fase 32 cerrada (v0.33.0): préstamos para invertir, a quién se debe, bonos para la población, presiones de los países acreedores y compra de deuda de otros países.",
-    "siguientePaso": "f33-t3: que la IA también ordene acciones, sin llenar las noticias, y comprobar el equilibrio del mundo",
+    "siguientePaso": "f33-t4: un icono para cada acción y sonidos al ordenarlas y al saber cómo salen; después, cerrar la v0.34.0",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1857,20 +1857,20 @@
           "titulo": "Pestaña «Acciones» de cada ministerio y buscador de acciones, con la mecánica de Power & Revolution y el estilo del juego",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/72de9399bcf90b28b812a2d64a73ba992d364a15"
         },
         {
           "id": "f33-t3",
           "titulo": "La IA también las usa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-23",
           "enlace": ""
         },
         {
           "id": "f33-t4",
           "titulo": "Audiovisual: iconos de las acciones y sonidos al ordenarlas",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-23",
           "enlace": ""
         }
       ]

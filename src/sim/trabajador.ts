@@ -26,6 +26,7 @@ import { sistemaDeudaAjena } from './deuda-ajena';
 import { sistemaEfectos } from './efectos-impuestos';
 import { sistemaServicios } from './servicios';
 import { sistemaAcciones } from './acciones';
+import { sistemaAccionesIa } from './acciones-ia';
 import { sistemaAcreedores } from './acreedores';
 
 /** Lo que se usa del ámbito del worker (sin depender de los tipos de la ventana). */
@@ -41,6 +42,7 @@ const sistemas = [
   sistemaMinistros,
   sistemaMedidas,
   sistemaAcciones,
+  sistemaAccionesIa,
   sistemaBancoCentral,
   sistemaMoneda,
   sistemaBanca,
