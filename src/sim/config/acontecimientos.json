@@ -350,6 +350,17 @@
       "popularidad": -4,
       "meses": 18
     },
+    "presionAcreedor": {
+      "clase": "crisis",
+      "ministerio": "economia",
+      "frecuencia": 0,
+      "general": 0,
+      "capital": 0,
+      "golpe": 0,
+      "fallecidos": 0,
+      "confianza": -0.5,
+      "popularidad": 0
+    },
     "caidaGobierno": {
       "clase": "crisis",
       "ministerio": "economia",

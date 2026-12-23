@@ -70,7 +70,7 @@ export const textoDeLaLey = (ley: TipoLey): string => t(`juego.hechos.tipos.${le
 /** «Inundaciones en Valencia». */
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
-  if (hecho.resultado && !hecho.fin) {
+  if (hecho.resultado && !hecho.fin && hecho.tipo !== 'bonosVendidos') {
     return t(`juego.hechos.titularResultado.${hecho.resultado}`, {
       ley: t(`juego.hechos.tipos.${hecho.tipo}.nombre`),
       pais,
@@ -91,6 +91,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ofrece:
       hecho.nivel === undefined ? '' : t(`juego.bancos.centro.niveles.${hecho.nivel}.noticia`),
     cae: caeDe(hecho),
+    acreedor: acreedorDe(hecho),
     queFin: hecho.fin ? t(`juego.prestamos.fines.${hecho.fin}.que`) : '',
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
@@ -102,6 +103,10 @@ export function titularDe(hecho: Acontecimiento): string {
 const destinoDe = ({ para }: Acontecimiento): string => (para ? contexto.nombreDe(para.pais) : '');
 const entidadDe = ({ pais, entidad }: Acontecimiento): string =>
   entidad === undefined ? contexto.nombreDe(pais) : nombreDelBanco(pais, entidad);
+
+/** El país al que se le debe. */
+const acreedorDe = ({ acreedor }: Acontecimiento): string =>
+  acreedor ? contexto.nombreDe(acreedor.pais) : '';
 
 /** El sector de un acuerdo de crédito. */
 const sectorDe = ({ sector }: Acontecimiento): string =>
@@ -185,6 +190,9 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   obraTerminada: ['importePrestamo', 'neutro'],
   obraAbandonada: ['importePrestamo', 'neutro'],
   ayudasAcabadas: ['importePrestamo', 'neutro'],
+  bonosVendidos: ['bonosComprados', 'neutro'],
+  presionAcreedor: ['deudaVendida', 'mal'],
+  deudaAPais: ['importePrestamo', 'neutro'],
 };
 
 /** En lo que se vende, los «daños» son lo que se ha perdido. */
@@ -259,6 +267,9 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   crisisVivienda: 'vivienda',
   impagoProveedores: 'deuda',
   impagoSueldos: 'billete',
+  presionAcreedor: 'diplomacia',
+  bonosVendidos: 'poblacion',
+  deudaAPais: 'deuda',
   estallidoSocial: 'incendio',
   caidaGobierno: 'gobierno',
   medidaQuiebra: 'deuda',
@@ -400,6 +411,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       entidad: entidadDe(hecho),
       destino: destinoDe(hecho),
       sector: sectorDe(hecho),
+      acreedor: acreedorDe(hecho),
       parte: hecho.parte ?? '',
       cae: caeDe(hecho),
       que: hecho.ley ? textoDeLaLey(hecho.ley) : '',
@@ -408,6 +420,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
         ? t(`juego.consejo.resuelto.${hecho.como}`, datosDelGobierno(hecho.pais, hecho.ministros))
         : '',
     }),
+    ...lineasDeLaPresion(hecho),
     // (Contra una quiebra, la medida que se ha tomado.)
     ...(hecho.medida
       ? [
@@ -440,10 +453,28 @@ export function lineasDe(hecho: Acontecimiento): string[] {
         ]
       : []),
     ...(hecho.resultado
-      ? [t(`juego.hechos.${hecho.fin ? 'obras' : 'resultados'}.${hecho.resultado}`)]
+      ? [t(`juego.hechos.${familiaDelResultado(hecho)}.${hecho.resultado}`)]
       : hecho.resuelve
         ? [t('juego.hechos.resultados.espera')]
         : []),
+  ];
+}
+
+const familiaDelResultado = ({ tipo, fin }: Acontecimiento): string =>
+  fin ? 'obras' : tipo === 'bonosVendidos' ? 'bonos' : 'resultados';
+
+/** Lo que pide un acreedor y cómo ha acabado (tarea f32-t2). */
+export function lineasDeLaPresion(hecho: Acontecimiento): string[] {
+  const { acreedor, emergencia, dinero } = hecho;
+  if (!acreedor?.pide) return [];
+  const pais = nombrePais(acreedor.pais);
+  const opcion = emergencia?.opcion;
+  return [
+    t(`juego.presion.peticiones.${acreedor.pide}`, { pais }),
+    ...(opcion
+      ? [t(`juego.presion.opciones.${opcion}.${emergencia.falla ? 'falla' : 'hecho'}`, { pais })]
+      : []),
+    ...(opcion && dinero ? [t(`juego.presion.vendio`, { pais, dinero: dolares(dinero) })] : []),
   ];
 }
 

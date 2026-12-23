@@ -45,6 +45,7 @@ import {
 } from './impuestos';
 import type { Sistema } from './motor';
 import { gastoEnObras, pagarObras, type Proyecto } from './obras';
+import { ajusteDelTipo, cuadrarTenedores, type Tenedores } from './tenedores';
 import type { ServiciosPais } from './servicios';
 import type { EfectosImpuestos } from './efectos-impuestos';
 import type { EstadoPais, Partida as PartidaJuego } from './partida';
@@ -205,6 +206,8 @@ export interface PresupuestoPais {
   efectos?: EfectosImpuestos;
   /** Los préstamos pedidos para algo concreto, en obras o ya terminados (tarea f32-t1). */
   proyectos?: Proyecto[];
+  /** Quién tiene la deuda y a quién se ofrece la nueva (tarea f32-t2). */
+  tenedores?: Tenedores;
   /** Cómo era al empezar, para llevar a la economía lo que se decide (Fase 19). */
   referencia: ReferenciaPresupuesto;
   /**
@@ -812,12 +815,18 @@ export function tipoDelPlazo(tipoMercado: number, plazo: Plazo): number {
  */
 export function ponerTiposDelTesoro(mercado: MercadoDeuda, presupuesto: PresupuestoPais): void {
   const programa = mercado.programa?.tipo;
+  // (Según a quién se ofrece la deuda nueva: tarea f32-t2.)
+  const { tenedores } = presupuesto;
+  const ajuste = tenedores ? ajusteDelTipo(tenedores.preferencia, mercado.prima) : 0;
+  if (tenedores && programa === 'fmi') tenedores.rescate = true;
+  else if (tenedores) delete tenedores.rescate;
   for (const p of PLAZOS) {
     presupuesto.tesoro.tipos[p] =
       programa === 'impago'
         ? 0
-        : (programa === 'fmi' ? configDeuda.crisis.tipoFmi : tipoDelPlazo(mercado.tipoMercado, p)) /
-          100;
+        : (programa === 'fmi'
+            ? configDeuda.crisis.tipoFmi
+            : Math.max(0, tipoDelPlazo(mercado.tipoMercado, p) + ajuste)) / 100;
   }
   presupuesto.tesoro.abierto =
     mercado.prima <= configDeuda.mercado.umbralCierre || programa !== undefined;
@@ -873,6 +882,8 @@ export function avanzarPresupuesto(
   presupuesto.transversales.intereses = presupuesto.deuda * presupuesto.tipoInteres;
   // El saldo del mes pasa por la tesorería, y se paga la deuda que vence (tarea f20-t1).
   estado.tesoreria += saldo(presupuesto) / 12;
+  cuadrarTenedores(presupuesto);
+  const antes = presupuesto.deuda;
   const vence = Math.min(presupuesto.deuda, presupuesto.vencimientos.shift() ?? 0);
   presupuesto.vencimientos.push(0);
   presupuesto.deuda -= vence;
@@ -888,6 +899,8 @@ export function avanzarPresupuesto(
       amortizarDeuda(presupuesto, estado, estado.tesoreria - e.objetivoMeses * gastoMes);
     }
   }
+  // Quién tiene la deuda (tarea f32-t2): a todos les vence la misma parte; la nueva, a quien toque.
+  cuadrarTenedores(presupuesto, antes > 0 ? vence / antes : 0);
   // Las obras que se pagan con un préstamo (tarea f32-t1).
   pagarObras(presupuesto);
   // Lo decidido llega a la economía (para el mes que viene).

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.32.0",
-  "actualizado": "2026-12-23T09:45:35Z",
+  "actualizado": "2026-12-23T09:57:57Z",
   "faseActiva": "fase-32",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Fase 31 cerrada (v0.32.0): la deuda castiga poco a poco y la quiebra va por fases, con medidas en cada una y el fin de la partida.",
-    "siguientePaso": "f32-t2: a quién se debe (bancos, población, fondos y otros países), con intereses distintos y presiones.",
+    "siguientePaso": "f32-t3: comprar deuda de otros países, cobrar intereses, venderla y presionar con ella.",
     "pendienteDelJugador": ["Probar la v0.32.0 en el PC y fusionar su PR"]
   },
   "etapas": [
@@ -1809,13 +1809,13 @@
           "titulo": "Deuda para invertir: préstamos con un fin concreto, que dan crecimiento si el fin es bueno",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/1fb59d9c92c3570f08e54b65a24048e75fac8e45"
         },
         {
           "id": "f32-t2",
           "titulo": "A quién se debe: bancos, población (con sus bonos), fondos y otros países, que piden distinto interés y pueden presionar",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {

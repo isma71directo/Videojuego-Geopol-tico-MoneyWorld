@@ -486,7 +486,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           ...(tipo === 'crisisMoneda' ? banco() : []),
           ...(tipo === 'crisisBancaria' || tipo === 'desplomeBolsa' ? banca() : []),
           // (Una medida contra la quiebra cambia el presupuesto, la deuda y quizá el dinero creado.)
-          ...(tipo && ES_QUIEBRA.has(tipo) ? [...gobierno(), ...banco()] : []),
+          ...(tipo && (ES_QUIEBRA.has(tipo) || tipo === 'presionAcreedor')
+            ? [...gobierno(), ...banco()]
+            : []),
           ...noticias(),
         ];
       }

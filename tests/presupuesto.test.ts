@@ -25,6 +25,7 @@ import {
   TRANSVERSALES,
   type PresupuestoPais,
 } from '../src/sim/presupuesto';
+import { ponerTenedores } from '../src/sim/quien-presta';
 
 const paises = JSON.parse(
   readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
@@ -171,7 +172,10 @@ describe('en la partida (tarea f17-t2)', () => {
     // (El Tesoro, con los tipos que pide el mercado de la deuda al empezar: tarea f20-t1.)
     // (Y los servicios, con las instituciones del país: tarea f22-t2.)
     // (Y su desigualdad, tarea f25-t1.)
-    const { tesoro, servicios, efectos, ...presupuesto } = partida.paises.ESP!.presupuesto!;
+    // (Y a quién se debe, tarea f32-t2.)
+    const { tesoro, servicios, efectos, tenedores, ...presupuesto } =
+      partida.paises.ESP!.presupuesto!;
+    expect(tenedores!.preferencia).toBe('equilibrado');
     expect(efectos!.gini).toBe(paises.paises.ESP!.datos.gini);
     expect(servicios!.calidad.sanidad).toBeGreaterThan(50);
     const { tesoro: tesoroDe2010, ...de2010 } = presupuestoDe('ESP');
@@ -208,6 +212,8 @@ describe('en la partida (tarea f17-t2)', () => {
     completarEfectos(cargada, paises.paises);
     ponerGabinetes(cargada, {});
     ponerAsesores(cargada);
+    // (Y quién tiene su deuda, tarea f32-t2.)
+    ponerTenedores(cargada);
     expect(cargada).toEqual(partida);
   });
 });

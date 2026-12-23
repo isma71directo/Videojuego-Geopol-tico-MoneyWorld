@@ -597,6 +597,30 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Comprobado (seis años, con los préstamos de la IA y sin ellos):** la deuda y el crecimiento del mundo casi no cambian.
 - **En pantalla:** Economía y Hacienda › Deuda y Tesoro se divide en partes: «Situación» y «Préstamos para invertir».
 
+**A quién se debe (tarea f32-t2; parámetros en `src/sim/config/tenedores.json`):**
+- **Cinco acreedores.** Cada país empieza con su reparto (según su nivel de renta; Estados Unidos, Japón, Italia y otros, con el suyo). Cada mes vence una parte de la deuda de todos y la nueva va a quien se prefiere.
+
+  | Acreedor | A favor | En contra |
+  | --- | --- | --- |
+  | Bancos del país | La prima sube menos en una crisis | Prestan menos a las empresas |
+  | Fondos de inversión | Baratos con una prima baja | En una crisis se van los primeros: la prima sube más |
+  | Otros países | 0,4 puntos menos de interés | Con más del 4 % de la deuda, pueden presionar |
+  | Familias | Los bonos bien vendidos dan popularidad | En un impago se pierde más popularidad |
+  | Organismos internacionales | Prestan en un rescate, a bajo interés | Con condiciones |
+
+- **Los países que prestan** son los que tienen más reservas de divisas y más ahorro (China, Japón, Alemania, Arabia Saudí…). Prestan más a los de su región y a los de su moneda.
+- **A quién se ofrece la deuda nueva:** reparto equilibrado, bancos, fondos u otros países. Se cambia cuando se quiera y se nota poco a poco.
+- **Bonos para la población:** una campaña de tres meses, como mucho una al año, con interés bajo, de mercado o alto. Las familias compran más con un Gobierno popular. Si se vende todo, se ganan 1,5 puntos de popularidad; si se vende poco, se pierden 2.
+- **Vender deuda a un país:** cada seis meses, a diez años y 0,6 puntos más barato que el mercado. Ese país gana influencia.
+- **Las presiones:** un país acreedor pide abrir el mercado, comprar parte de una empresa pública, apoyo político o una compensación. Como mucho, una cada año y medio.
+  - Aceptar: se paga lo que pide y no vuelve a pedir nada en cuatro años.
+  - Negociar: la mitad, con un 25 % de riesgo de que no acepte y venda parte de la deuda.
+  - Rechazar: da popularidad, pero vende casi toda la deuda (sube la prima) y no presta en cinco años.
+  - No responder: vende una tercera parte.
+- **La IA hace lo mismo** con las mismas reglas: responde a las presiones y, algunos eneros, cambia a quién ofrece su deuda, lanza bonos o la vende a otro país.
+- **Sin decidir nada, el reparto y el interés no cambian.** Comprobado: el mundo acaba igual con este sistema y sin él.
+- **En pantalla:** Deuda y Tesoro › «A quién se debe». Ahí están también negociar con los acreedores y pedir ayuda.
+
 **Decisiones del jugador (18/11/2026, tras probar la v0.18.0: presupuesto en dinero y Hacienda jugable):**
 - **El presupuesto se ve en dinero**, no en % del PIB:
   - cada ingreso, como parte de lo recaudado;
@@ -3097,6 +3121,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Deuda: el castigo es gradual (más intereses, menos crecimiento y menos popularidad), también con moneda propia; la quiebra va por fases con decisiones y puede acabar con el Gobierno (el fin de la partida se puede desactivar). Con la deuda también se gana: invertir con ella, bonos para la población, elegir a quién se debe y comprar la de otros países | Respuestas del jugador al plan de la Fase 31 | 6.2, 9, 13 |
 | 23/12/2026 | El aspecto del juego se mantiene; lo que se acerca a Power & Revolution es la mecánica de la interfaz (listas de acciones, cifras que se cambian en el sitio, fichas de personajes) | Respuesta del jugador al plan de la Fase 31 | 7 |
 | 23/12/2026 | Préstamos con siete destinos: seis inversiones que pueden salir bien o mal y el gasto corriente, que solo da popularidad mientras dura (Fase 32) | La deuda también sirve para ganar algo, si se usa bien |
+| 23/12/2026 | La deuda tiene acreedores: bancos, fondos, otros países, familias y organismos. Se decide a quién se ofrece, se lanzan bonos para la población y los países acreedores pueden presionar (Fase 32) | Elegir a quién se debe cambia lo que cuesta y lo que se arriesga |
 
 ---
 

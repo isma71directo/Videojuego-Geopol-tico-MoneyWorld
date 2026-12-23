@@ -1,0 +1,121 @@
+{
+  "$comentario": "A quién se debe (tarea f32-t2). «de2010» es el reparto de la deuda pública con que empieza cada país (tanto por uno), según su nivel de renta; «propios», los que no se parecen a los demás.",
+  "de2010": {
+    "alto": { "bancos": 0.38, "poblacion": 0.07, "fondos": 0.35, "paises": 0.2, "organismos": 0 },
+    "medio-alto": {
+      "bancos": 0.42,
+      "poblacion": 0.05,
+      "fondos": 0.25,
+      "paises": 0.18,
+      "organismos": 0.1
+    },
+    "medio-bajo": {
+      "bancos": 0.4,
+      "poblacion": 0.04,
+      "fondos": 0.14,
+      "paises": 0.22,
+      "organismos": 0.2
+    },
+    "bajo": {
+      "bancos": 0.2,
+      "poblacion": 0.02,
+      "fondos": 0.05,
+      "paises": 0.28,
+      "organismos": 0.45
+    }
+  },
+  "propios": {
+    "JPN": { "bancos": 0.78, "poblacion": 0.06, "fondos": 0.1, "paises": 0.06, "organismos": 0 },
+    "ITA": { "bancos": 0.38, "poblacion": 0.16, "fondos": 0.28, "paises": 0.18, "organismos": 0 },
+    "ESP": { "bancos": 0.42, "poblacion": 0.05, "fondos": 0.33, "paises": 0.2, "organismos": 0 },
+    "USA": { "bancos": 0.34, "poblacion": 0.1, "fondos": 0.26, "paises": 0.3, "organismos": 0 },
+    "GRC": { "bancos": 0.28, "poblacion": 0.05, "fondos": 0.42, "paises": 0.25, "organismos": 0 },
+    "GBR": { "bancos": 0.5, "poblacion": 0.08, "fondos": 0.26, "paises": 0.16, "organismos": 0 },
+    "CHN": { "bancos": 0.85, "poblacion": 0.06, "fondos": 0.04, "paises": 0.05, "organismos": 0 }
+  },
+  "$comentarioPrestamistas": "Los países que prestan: los que tienen más reservas de divisas y, si son ricos, más ahorro («porPib»). Prestan más a los de su región y a los de su misma moneda. En cada país, los «cuantos» mayores.",
+  "prestamistas": { "cuantos": 5, "porReservas": 0.8, "porPib": 0.15, "region": 2, "moneda": 5 },
+  "$comentarioPreferencia": "A quién se ofrece la deuda nueva: «parte» va a quien se prefiere y el resto, como en 2010. «tipo» son los puntos de interés de más o de menos; con los fondos, crece con la prima de riesgo («porPrima») entre los «limites».",
+  "preferencia": {
+    "parte": 0.65,
+    "bancos": { "tipo": 0 },
+    "fondos": { "tipo": -0.35, "porPrima": 0.25, "limites": [-0.35, 1.5] },
+    "paises": { "tipo": -0.4 }
+  },
+  "$comentarioHuida": "Los fondos se van si algo va mal: por cada punto (tanto por uno) de deuda en sus manos por encima de 2010, la prima de riesgo es «porFondos» veces mayor.",
+  "huida": { "porFondos": 1.6, "limites": [0.7, 1.6] },
+  "$comentarioCredito": "Lo que los bancos prestan al Estado de más que en 2010 no lo prestan a las empresas (parte de su crédito; el retraso es el de la banca).",
+  "credito": { "porBancos": 0.3, "limites": [-0.03, 0.04], "retraso": 0.25 },
+  "$comentarioBonos": "Los bonos para la población: una campaña de «meses», como mucho una cada «cada» meses. Las familias compran hasta «capacidad» de lo que ingresa el Estado en un año, según el interés, la popularidad y los bonos que ya tienen («saturacion»). Desconfían con la prima por encima de «desconfia».",
+  "bonos": {
+    "meses": 3,
+    "cada": 12,
+    "minimo": 0.005,
+    "maximo": 0.08,
+    "paso": 0.005,
+    "plazoMeses": 60,
+    "capacidad": 0.04,
+    "interes": {
+      "bajo": { "tipo": -1, "compra": 0.45 },
+      "mercado": { "tipo": 0, "compra": 1 },
+      "alto": { "tipo": 1, "compra": 1.7 }
+    },
+    "tipoMinimo": 0.25,
+    "porPopularidad": 0.0125,
+    "base": 0.4,
+    "saturacion": 0.35,
+    "desconfia": 6,
+    "azar": 0.25,
+    "exito": 0.95,
+    "fracaso": 0.6,
+    "popularidad": { "exito": 1.5, "normal": 0, "fracaso": -2 }
+  },
+  "$comentarioAcuerdos": "Vender deuda a un país: una venta cada «cada» meses. Presta hasta «porIngresos» de lo que ingresa el Estado en un año y hasta «porReservas» de lo que tiene para prestar, a «tipo» puntos menos que el mercado, si la prima no pasa de «primaMaxima».",
+  "acuerdos": {
+    "cada": 6,
+    "cuantos": 6,
+    "minimo": 0.01,
+    "porIngresos": 0.12,
+    "porReservas": 0.05,
+    "tipo": -0.6,
+    "plazoMeses": 120,
+    "primaMaxima": 8
+  },
+  "$comentarioPresion": "Un país que tiene más de «desde» de la deuda puede presionar: cada mes, con «porParte» de probabilidad por su parte de la deuda; como mucho, una vez cada «cada» meses. Los países de la IA, menos («ia»). Si vende, la prima sube «golpe» puntos por toda la deuda, y deja de prestar «veto» meses. Si consigue lo que pide, no vuelve a pedir en «contento» meses.",
+  "presion": {
+    "desde": 0.04,
+    "deudaMinima": 0.6,
+    "porParte": 0.35,
+    "cada": 18,
+    "ia": 0.15,
+    "golpe": 12,
+    "veto": 60,
+    "contento": 48,
+    "peticiones": {
+      "mercado": {
+        "peso": 3,
+        "popularidad": -2,
+        "produccion": -0.0025,
+        "servicio": { "industria": -3 }
+      },
+      "empresa": {
+        "peso": 2,
+        "popularidad": -3,
+        "cobra": 0.06,
+        "servicio": { "energia": -4 }
+      },
+      "apoyo": { "peso": 2, "popularidad": -3.5 },
+      "interes": { "peso": 3, "popularidad": -0.5, "cuesta": 0.05 }
+    },
+    "opciones": {
+      "negociar": { "parte": 0.5, "riesgo": 0.25, "vende": 0.3 },
+      "ceder": { "parte": 1, "vende": 0 },
+      "nada": { "parte": 0, "vende": 0.35 },
+      "plantarse": { "parte": 0, "vende": 0.8, "popularidad": 1.5 }
+    }
+  },
+  "$comentarioImpago": "Si el Estado deja de pagar, las familias con bonos lo notan más: puntos de popularidad por toda la deuda, si fuera suya.",
+  "impago": { "popularidad": 40 },
+  "$comentarioIa": "Cada enero, un Gobierno de la IA puede cambiar a quién ofrece su deuda, lanzar bonos o vender deuda a un país (probabilidades).",
+  "ia": { "preferencia": 0.08, "bonos": 0.07, "acuerdo": 0.06 }
+}

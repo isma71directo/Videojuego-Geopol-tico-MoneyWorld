@@ -55,6 +55,9 @@ export const DECISIONES_HACIENDA = {
   obraTerminada: 'economia',
   obraAbandonada: 'economia',
   ayudasAcabadas: 'economia',
+  // A quién se debe (src/sim/quien-presta.ts).
+  bonosVendidos: 'economia',
+  deudaAPais: 'economia',
   ayudaExterior: 'exteriores',
   // Los impuestos en el Parlamento (src/sim/parlamento.ts).
   impuestosAprobados: 'economia',

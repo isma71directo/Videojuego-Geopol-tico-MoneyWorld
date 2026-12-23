@@ -1458,6 +1458,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             const estado = partida.paises[partida.jugador.paisId];
             return conDatos(estado) ? estado : null;
           },
+          partida: () => partida,
           jugar: (accion) => motor?.enviar({ tipo: 'deuda', accion }),
           // Negociar y pedir ayuda (tarea f20-t3).
           enviarNegociacion: (accion) => motor?.enviar({ tipo: 'negociar', accion }),

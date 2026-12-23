@@ -16,6 +16,7 @@ import { desempaquetar, JUEGO } from '../src/sim/guardado';
 import { crearMotor, type Motor } from '../src/sim/motor';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
 import { MINISTERIOS, PARTIDAS, sistemaPresupuesto } from '../src/sim/presupuesto';
+import { ponerTenedores } from '../src/sim/quien-presta';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(
@@ -158,6 +159,8 @@ describe('en la partida (tarea f18-t2)', () => {
     completarEconomia(cargada, paises.paises);
     completarMercado(cargada, paises.paises);
     expect(faltaMercado(cargada)).toBe(false);
+    // (Y quién tiene su deuda, tarea f32-t2.)
+    ponerTenedores(cargada);
     expect(cargada).toEqual(partida);
   });
 });

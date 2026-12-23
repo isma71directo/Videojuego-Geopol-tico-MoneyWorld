@@ -27,6 +27,7 @@ import type { TemaChoque } from './medidas';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
+import type { Peticion } from './quien-presta';
 import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
@@ -139,6 +140,8 @@ export interface Acontecimiento {
   /** En una quiebra, la medida que se ha tomado, y si no ha servido (src/sim/quiebra.ts). */
   medida?: MedidaQuiebra;
   fallida?: boolean;
+  /** El país al que se le debe: el que presiona, y lo que pide, o al que se le ha vendido deuda. */
+  acreedor?: { pais: string; pide?: Peticion };
   /** En una ayuda a otro país: a cuál y por qué. */
   para?: { pais: string; hecho: string; tipo: TipoHecho };
 }

@@ -17,6 +17,7 @@ import {
 } from '../src/sim/economia';
 import { desempaquetar, JUEGO } from '../src/sim/guardado';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { ponerTenedores } from '../src/sim/quien-presta';
 import { paisCompleto } from './ayudas/pais-completo';
 
 const paises = JSON.parse(
@@ -192,6 +193,8 @@ describe('en la partida (tarea f16-t1)', () => {
     for (const estado of Object.values(cargada.paises)) {
       if (estado.economia) estado.economia.brechaAsumida = 0;
     }
+    // (Y quién tiene su deuda, tarea f32-t2.)
+    ponerTenedores(cargada);
     expect(cargada).toEqual(partida);
   });
 });

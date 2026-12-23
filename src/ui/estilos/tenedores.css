@@ -1,0 +1,258 @@
+/* Deuda y Tesoro › A quién se debe (tarea f32-t2). */
+.tenedores {
+  display: grid;
+  gap: 14px;
+}
+
+.tenedores__apartado {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.tenedores__bandera {
+  flex: none;
+  inline-size: 24px;
+  block-size: 16px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.tenedores__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tenedores__lista > li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.tenedores__lista .icono {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.tenedores__lista li > span {
+  display: grid;
+  gap: 2px;
+}
+
+.tenedores__lista strong {
+  font-size: 13px;
+}
+
+.tenedores__lista small,
+.tenedores__lista span > span {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.tenedores__paises {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.tenedores__paises th,
+.tenedores__paises td {
+  padding: 5px 8px;
+  border-block-end: 1px solid var(--borde);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.tenedores__paises th:first-child,
+.tenedores__paises :is(th, td):last-child {
+  text-align: start;
+}
+
+.tenedores__paises thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.tenedores__paises tbody th {
+  font-weight: 600;
+}
+
+.tenedores__paises .tenedores__bandera {
+  margin-inline-end: 8px;
+  vertical-align: -3px;
+}
+
+.tenedores [data-tono='aviso'] {
+  color: var(--en-curso);
+}
+
+.tenedores [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.tenedores [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.tenedores__preferencias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tenedores__preferencia {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 3px 8px;
+  align-content: start;
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tenedores__preferencia .icono {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.tenedores__preferencia strong {
+  font-size: 13px;
+}
+
+.tenedores__preferencia > :is(b, span:last-child) {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.tenedores__preferencia > span:last-child {
+  color: var(--texto-suave);
+}
+
+.tenedores__preferencia:hover {
+  border-color: var(--acento);
+}
+
+.tenedores__preferencia[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, var(--superficie-2));
+}
+
+.tenedores__dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 14px;
+}
+
+.tenedores__dos > .tenedores__apartado {
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.tenedores__dos .gob__titulo {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.tenedores__intereses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.tenedores__intereses > span {
+  color: var(--texto-suave);
+}
+
+.tenedores__intereses button {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tenedores__intereses button[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, var(--superficie));
+}
+
+.tenedores__campania {
+  display: grid;
+  gap: 8px;
+}
+
+.tenedores__ofertas {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tenedores__ofertas > li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tenedores__ofertas li > span {
+  display: grid;
+  flex: 1;
+}
+
+.tenedores__ofertas strong {
+  font-size: 13px;
+}
+
+.tenedores__ofertas small {
+  font-size: 11.5px;
+}
+
+.tenedores__ofertas small[data-tono='neutro'] {
+  color: var(--texto-suave);
+}
+
+.presion__quien {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.respuesta__opciones--presion .salida-banco__cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-block-start: 5px;
+}
+
+.respuesta__opciones--presion [data-tono='bien'] b {
+  color: var(--hecha);
+}
