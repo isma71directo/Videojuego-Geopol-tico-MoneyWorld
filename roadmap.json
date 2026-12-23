@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.30.1",
-  "actualizado": "2026-12-23T07:52:48Z",
-  "faseActiva": "fase-30",
+  "versionActual": "0.31.0",
+  "actualizado": "2026-12-23T07:57:29Z",
+  "faseActiva": "fase-31",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Ajuste f29-a1 (v0.30.1): menos propuestas de los ministros, salvo en fácil o si el país va muy mal.",
-    "siguientePaso": "Cerrar la v0.31.0 y abrir su solicitud de fusión; después, plan de la Fase 31.",
+    "resumen": "Fase 30 cerrada (v0.31.0): equipo de asesores, centro de notificaciones e informe del mes con su ilustración y sonidos. Incluye el ajuste f29-a1 (v0.30.1): menos propuestas de los ministros.",
+    "siguientePaso": "Preparar con el jugador el plan de la Fase 31 (Demografía).",
     "pendienteDelJugador": [
-      "Fusionar el PR de la v0.30.1",
-      "Responder a las preguntas del plan de la Fase 30"
+      "Probar y fusionar la solicitud de fusión de la v0.31.0 (PR n.º 52)",
+      "Responder a las preguntas del plan de la Fase 31"
     ]
   },
   "etapas": [
@@ -1699,7 +1699,7 @@
           "origen": "Mensaje del jugador tras fusionar la v0.30.0",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/0ec089c11b7615a99d63d008d88ffe79d73e7828"
         }
       ]
     },
@@ -1712,35 +1712,35 @@
       "dependeDe": ["fase-29"],
       "hechoCuando": "El jugador se entera de lo importante sin buscarlo",
       "pruebaJugador": "Leer el informe del mes y aplicar la propuesta de un asesor",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f30-t1",
           "titulo": "Asesores: avisos con propuestas de medidas",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/df9a0b110215f954c1239caff8d1d50dc72de2dc"
         },
         {
           "id": "f30-t2",
           "titulo": "Centro de notificaciones (las noticias ya están desde la Fase 23)",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/e85d853011ea55af15d94813324369b6fb672e09"
         },
         {
           "id": "f30-t3",
           "titulo": "Panel «Informe del mes»",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/396433623b3e798d17302298fe23cd502e25b625"
         },
         {
           "id": "f30-t4",
           "titulo": "Audiovisual: sonidos de notificación e ilustración del informe del mes",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/89c36cdbad5962e43aa42e67f01836fec16522ec"
         }
       ]
     },
@@ -5262,6 +5262,17 @@
       "fecha": "2026-12-23",
       "cambios": [
         "Los ministros proponen mucho menos: entre dos y ocho veces al año. Solo llegan a menudo en la dificultad fácil o si el país va muy mal"
+      ]
+    },
+    {
+      "version": "0.31.0",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Equipo de asesores: cuatro personas contratadas (economía, sociedad, política y mundo) que detectan problemas y proponen soluciones que se aplican con un clic. Los mejores aciertan más y cobran más; los peores se equivocan o exageran",
+        "Centro de notificaciones: una campana en la barra guarda los avisos, y se puede decidir qué hacer con cada tipo (detener la partida, mostrar una tarjeta, solo guardarlo o nada)",
+        "Informe del mes: titular, cifras con su cambio, por qué ha cambiado la popularidad, lo ocurrido en el país y en el mundo, y lo que proponen los asesores. Un botón de la barra señala cuándo hay uno nuevo",
+        "Ilustración del informe, distinta en cada país y según su situación, y sonidos propios para los avisos",
+        "La barra superior cabe entera en pantallas de 1280 píxeles"
       ]
     }
   ]
