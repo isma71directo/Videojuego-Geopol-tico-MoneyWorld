@@ -16,11 +16,13 @@ import {
   informeDe,
   mesesConInforme,
   sistemaInforme,
+  SITUACIONES,
   type CierreMes,
 } from '../src/sim/informe';
 import { crearMotor } from '../src/sim/motor';
 import { crearPartida, type EstadoPais, type Partida } from '../src/sim/partida';
 import { sistemaPresupuesto } from '../src/sim/presupuesto';
+import { escenaInforme } from '../src/av/escena-informe';
 import { preferenciasAvisos } from '../src/ui/notificaciones';
 import { ponerContexto } from '../src/ui/hechos-vista';
 import {
@@ -225,6 +227,25 @@ describe('en pantalla', () => {
     elemento.querySelector<HTMLButtonElement>('[data-foco="si-a1"]')!.click();
     expect(decidir).toHaveBeenCalledWith({ tipo: 'aplicarAviso', aviso: 'a1', solucion: 0 });
     expect(elemento.querySelector('[data-aviso]')).toBeNull();
+  });
+
+  it('la ilustración es la de su país y cambia con la situación', () => {
+    const perfil = (escena: SVGSVGElement) =>
+      escena.querySelector('.escena-informe__lejos')!.getAttribute('d');
+    const [buena, critica] = [escenaInforme('ESP', 'buena'), escenaInforme('ESP', 'critica')];
+    expect(perfil(critica)).toBe(perfil(buena));
+    expect(perfil(escenaInforme('USA', 'buena'))).not.toBe(perfil(buena));
+    expect(buena.querySelector('image')!.getAttribute('href')).toContain('ESP');
+    expect(buena.querySelector('.escena-informe__sol')).not.toBeNull();
+    expect(critica.querySelectorAll('.escena-informe__humo').length).toBeGreaterThan(0);
+    for (const escena of SITUACIONES.map((x) => escenaInforme('BRA', x))) {
+      expect(escena.outerHTML).not.toMatch(/NaN|undefined/);
+    }
+    // En el informe, y sin empezar de nuevo cada vez que se repinta.
+    const { elemento } = abrir(enAbril());
+    const escena = elemento.querySelector('.informe__portada .escena-informe')!;
+    refrescarResumenes();
+    expect(elemento.querySelector('.informe__portada .escena-informe')).toBe(escena);
   });
 
   it('se puede volver a los meses anteriores, sin lo que ya no se puede decidir', () => {

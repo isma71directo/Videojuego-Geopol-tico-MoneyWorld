@@ -3,6 +3,7 @@
  * pasado en casa y fuera, lo que ven los asesores (para aplicarlo aquí mismo) y lo que espera una
  * respuesta. Lo prepara src/sim/informe.ts; aquí se le ponen las palabras.
  */
+import { escenaInforme } from '../av/escena-informe';
 import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFecha } from '../compartido/fechas';
 import { dineroConSigno, dolares, porcentaje } from '../compartido/formato';
@@ -19,6 +20,7 @@ import {
   type CierreMes,
   type DatoInforme,
   type Informe,
+  type Situacion,
 } from '../sim/informe';
 import type { Partida } from '../sim/partida';
 import { guardarAjuste, leerAjuste } from './ajustes';
@@ -251,6 +253,14 @@ function abrirSolo(repintar: () => void): HTMLElement {
   return el('label', { class: 'informe__solo' }, casilla, el('span', {}, t(`${c}.abrirSolo`)));
 }
 
+/** La ilustración se guarda: al repintar el informe no vuelve a empezar su animación. */
+let dibujada: { clave: string; escena: SVGSVGElement } | null = null;
+function ilustracion(pais: string, situacion: Situacion): SVGSVGElement {
+  const clave = `${pais}-${situacion}`;
+  if (dibujada?.clave !== clave) dibujada = { clave, escena: escenaInforme(pais, situacion) };
+  return dibujada.escena;
+}
+
 export function vistaInforme(opciones: OpcionesInforme): VistaRefrescable {
   const { partida, abrir } = opciones;
   const vista = crearVista('gob informe', (elemento) => {
@@ -282,7 +292,7 @@ export function vistaInforme(opciones: OpcionesInforme): VistaRefrescable {
       );
       boton.addEventListener('click', () => {
         mirado = otro === meses[0] ? null : otro!;
-        sonar('seleccionar');
+        sonar('pagina');
         repintar();
       });
       return boton;
@@ -294,6 +304,7 @@ export function vistaInforme(opciones: OpcionesInforme): VistaRefrescable {
       el(
         'header',
         { class: 'informe__portada', 'data-situacion': informe.situacion },
+        ilustracion(partida.jugador.paisId, informe.situacion),
         el(
           'div',
           { class: 'informe__meses' },

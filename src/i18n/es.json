@@ -5117,7 +5117,11 @@
       "alertaBanco": "Alerta: crisis de un banco",
       "alertaBolsa": "Alerta: desplome de la bolsa",
       "contagio": "Contagio de una crisis",
-      "campanaBolsa": "Compra o venta de acciones"
+      "campanaBolsa": "Compra o venta de acciones",
+      "avisoAsesor": "Aviso de un asesor",
+      "avisoAsesorGrave": "Aviso grave de un asesor",
+      "informeNuevo": "Informe del mes: hay uno nuevo",
+      "pagina": "Informe del mes: pasar de mes"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -5313,6 +5317,10 @@
       "nota": "En el mapa, desde el país en crisis salen líneas hacia los que pierden dinero en ella, más gruesas cuanto más pierden.",
       "ver": "Ver otra vez",
       "alt": "Líneas desde Grecia hasta Francia, Alemania, Reino Unido, Italia, España y Chipre"
+    },
+    "informes": {
+      "titulo": "Ilustración del informe del mes",
+      "nota": "La capital y la sede del Gobierno. Cada país tiene su perfil de edificios y su bandera; el cielo y las luces cambian con la situación del país."
     }
   }
 }

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.30.1",
-  "actualizado": "2026-12-23T07:50:00Z",
+  "actualizado": "2026-12-23T07:52:48Z",
   "faseActiva": "fase-30",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Ajuste f29-a1 (v0.30.1): menos propuestas de los ministros, salvo en fácil o si el país va muy mal.",
-    "siguientePaso": "Seguir con la f30-t4: sonidos e ilustración del informe.",
+    "siguientePaso": "Cerrar la v0.31.0 y abrir su solicitud de fusión; después, plan de la Fase 31.",
     "pendienteDelJugador": [
       "Fusionar el PR de la v0.30.1",
       "Responder a las preguntas del plan de la Fase 30"
@@ -1738,8 +1738,8 @@
         {
           "id": "f30-t4",
           "titulo": "Audiovisual: sonidos de notificación e ilustración del informe del mes",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         }
       ]

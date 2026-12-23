@@ -209,6 +209,24 @@
   font-size: 14px;
 }
 
+.galeria__escenas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.galeria__escenas li {
+  display: grid;
+  gap: 6px;
+}
+
+.galeria__escenas svg {
+  block-size: auto;
+  border-radius: 8px;
+}
+
 .galeria__contagio {
   position: relative;
   block-size: 380px;

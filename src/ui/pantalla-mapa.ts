@@ -926,8 +926,10 @@ export function abrirPantallaMapa(
     if (leves === 'para' && leerAjuste('pausaSucesos') && !avisoAbierto()) {
       motor?.enviar({ tipo: 'velocidad', velocidad: 0 });
       alPararse();
+      reproducir('informeNuevo');
       abrirInforme();
     } else if (leves !== 'guarda') {
+      reproducir('informeNuevo');
       mostrarAlertaEconomica(
         {
           id: `informe-${mes}`,
@@ -985,8 +987,9 @@ export function abrirPantallaMapa(
     alPulsar: () => void abrirElemento('economia', 'banco'),
   };
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
-  function sonidoDe({ alerta, hecho }: Suceso): Efecto {
+  function sonidoDe({ alerta, hecho, asesor }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
+    if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
     const propio = hecho && SONIDO_TIPO[hecho.tipo];
     if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);
@@ -1128,7 +1131,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         },
         ...(tiempo ? { controles: tiempo.elemento } : {}),
         alAbrirInforme: () => {
-          reproducir('boton');
+          reproducir('pagina');
           abrirInforme();
         },
         alAbrirAvisos: () => {

@@ -87,7 +87,11 @@ export type Efecto =
   | 'desacuerdo'
   | 'nombramiento'
   | 'campana'
-  | 'escandalo';
+  | 'escandalo'
+  | 'avisoAsesor'
+  | 'avisoAsesorGrave'
+  | 'informeNuevo'
+  | 'pagina';
 
 /** Efectos de interfaz: cortos, suaves y en tonos que no cansan. */
 export const EFECTOS: Record<Efecto, readonly Nota[]> = {
@@ -657,6 +661,31 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       frecuenciaFinal: 196,
       volumen: 0.16,
     },
+  ],
+  // Un asesor llama a la puerta: dos toques y una nota.
+  avisoAsesor: [
+    { forma: 'sine', inicio: 0, duracion: 0.05, frecuencia: 330, volumen: 0.2 },
+    { forma: 'sine', inicio: 0.11, duracion: 0.05, frecuencia: 330, volumen: 0.2 },
+    { forma: 'triangle', inicio: 0.24, duracion: 0.3, frecuencia: 587.3, volumen: 0.13 },
+  ],
+  // El mismo, con prisa: tres toques y la nota, que baja.
+  avisoAsesorGrave: [
+    { forma: 'sine', inicio: 0, duracion: 0.05, frecuencia: 294, volumen: 0.24 },
+    { forma: 'sine', inicio: 0.08, duracion: 0.05, frecuencia: 294, volumen: 0.24 },
+    { forma: 'sine', inicio: 0.16, duracion: 0.05, frecuencia: 294, volumen: 0.24 },
+    { forma: 'triangle', inicio: 0.28, duracion: 0.18, frecuencia: 587.3, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.36, frecuencia: 466.2, volumen: 0.16 },
+  ],
+  // El informe, sobre la mesa: papel y dos notas que suben.
+  informeNuevo: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 2600, volumen: 0.12 },
+    { forma: 'sine', inicio: 0.12, duracion: 0.16, frecuencia: 523.3, volumen: 0.13 },
+    { forma: 'sine', inicio: 0.26, duracion: 0.34, frecuencia: 784, volumen: 0.13 },
+  ],
+  // Pasar una página del informe.
+  pagina: [
+    { forma: 'ruido', inicio: 0, duracion: 0.07, frecuencia: 3400, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.06, duracion: 0.1, frecuencia: 2100, volumen: 0.1 },
   ],
 };
 
