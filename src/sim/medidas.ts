@@ -12,6 +12,8 @@
  *   urgencia, con un proyecto de ley, con una orden ejecutiva (con menos alcance, y los tribunales
  *   pueden suspenderla) o por decreto.
  * - A veces dos ministros chocan: se apoya a uno, al otro o se media.
+ * - Miran las cuentas del Estado (tarea f30-a1): si gasta más de lo que ingresa, los ministros competentes
+ *   proponen recortar lo suyo y dejan para otro momento lo que cuesta dinero; los que no lo son, no.
  * - Los meses después se ve cómo ha salido cada medida, como las de la IA (decisiones-ia.ts).
  *
  * Motor puro, sin interfaz; parámetros en src/sim/config/medidas.json.
@@ -50,7 +52,8 @@ import type { Sistema } from './motor';
 import { contarVotos, preverLey, recordar, type PrevisionVoto, type Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
 import { personaDe } from './personas';
-import { MINISTERIOS, type Ministerio } from './presupuesto';
+import { MINISTERIOS, saldo, totalIngresos, type Ministerio } from './presupuesto';
+import { calidadObjetivo } from './servicios';
 import type { Via } from './sistema-politico';
 
 /** Una medida que propone un ministro y espera respuesta. */
@@ -100,15 +103,16 @@ export interface Mesa {
   propuestas: Propuesta[];
   choques: Choque[];
   tramites: Tramite[];
-  /** A quién se ha pedido una propuesta. */
+  /** A quién se ha pedido una propuesta, y a quién un recorte. */
   pedidas: Ministerio[];
+  recortesPedidos?: Ministerio[];
   /** Cuándo se aprobó cada medida por última vez. */
   aprobadas: Partial<Record<TipoLey, string>>;
   /** Decretos leyes, órdenes y vías de urgencia de los últimos meses (se van olvidando). */
   urgencias: number;
 }
 
-const { propuestas: P, lealtad: L, vias: V, voto: W, choques: C } = config;
+const { propuestas: P, cuentas: K, lealtad: L, vias: V, voto: W, choques: C } = config;
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 
 export const mesaVacia = (): Mesa => ({
@@ -186,6 +190,8 @@ export interface PrevisionMedida {
   /** Lo que cuesta (dólares; negativo, lo que ingresa) y la popularidad al aprobarla. */
   coste: number;
   popularidad: number;
+  /** Un recorte: lo que ahorra cada año y lo que acaba bajando su servicio (puntos). */
+  recorte: { alAnio: number; servicio: number } | null;
   /** La probabilidad de cada resultado (tanto por uno), si llega a aplicarse. */
   sale: Record<ResultadoLey, number>;
   /** Lo que da cada resultado: producción (tanto por uno, en unos años), popularidad y servicio. */
@@ -234,6 +240,7 @@ export function preverMedida(
     via,
     coste: d.coste * alcance * pibNominal(estado.economia),
     popularidad: popularidadDe(ley, via),
+    recorte: preverRecorte(estado, ley, alcance),
     sale: {
       bien: 1 - salePeorQue(bien),
       regular: salePeorQue(bien) - salePeorQue(mal),
@@ -258,6 +265,55 @@ export function preverMedida(
           : null,
     suspende: via === 'orden' ? suspenden(estado.gabinete) : 0,
   };
+}
+
+/** Lo que ahorra un recorte al año y lo que empeora el servicio con ese dinero de menos. */
+function preverRecorte(
+  { presupuesto, economia }: PaisConDatos,
+  ley: TipoLey,
+  alcance = 1,
+): PrevisionMedida['recorte'] {
+  const { recorte, ministerio: m } = LEY[ley];
+  if (!recorte) return null;
+  const alAnio = presupuesto.ministerios[m][recorte.partida] * recorte.parte * alcance;
+  const { servicios, ministerios } = presupuesto;
+  if (!servicios) return { alAnio, servicio: 0 };
+  const suyo = ministerios[m];
+  const con = {
+    ...presupuesto,
+    ministerios: {
+      ...ministerios,
+      [m]: { ...suyo, [recorte.partida]: suyo[recorte.partida] - alAnio },
+    },
+  };
+  const calidad = (p: typeof presupuesto): number => calidadObjetivo(servicios, p, economia, m);
+  return { alAnio, servicio: calidad(con) - calidad(presupuesto) };
+}
+
+/** Lo que aprietan las cuentas: 0, si no falta dinero; 1 o más, si el Estado gasta mucho de más. */
+export function aprietoDe({ presupuesto }: Pick<PaisConDatos, 'presupuesto'>): number {
+  const ingresos = totalIngresos(presupuesto);
+  return ingresos > 0 ? entre(-saldo(presupuesto) / ingresos / K.aprieto, 0, K.maximo) : K.maximo;
+}
+
+/** Cuánto mira las cuentas quien propone (de 0 a 1), según lo competente que es (de 0 a 100). */
+export const miraLasCuentas = (competencia: number): number =>
+  entre((competencia - K.competenciaDesde) / K.competenciaPor, 0, 1);
+
+/** Cuánto se puede recortar un servicio: nada si funciona mal (0), sin reparos si va bien (1). */
+export const margenDelServicio = (estado: EstadoPais, m: Ministerio): number =>
+  entre((servicioDe(estado, m) - K.servicioDesde) / K.servicioPor, 0, 1);
+
+/**
+ * Cuánto más (o menos) se propone una medida por cómo están las cuentas del Estado. `mira`: cuánto las
+ * tiene en cuenta quien la propone (de 0 a 1).
+ */
+export function pesoPorLasCuentas(estado: PaisConDatos, ley: TipoLey, mira: number): number {
+  const { recorte, coste, ministerio } = LEY[ley];
+  const aprieto = aprietoDe(estado) * mira;
+  if (recorte) return (K.sinAprieto + K.recorte * aprieto) * margenDelServicio(estado, ministerio);
+  if (coste < 0) return 1 + K.ingreso * aprieto;
+  return Math.exp(-K.gasto * aprieto * Math.min(1.5, coste * 1000));
 }
 
 /** Por decreto, lo que molesta molesta más. */
@@ -474,12 +530,14 @@ export function medidasPosibles(
   });
 }
 
-/** La medida que propone un ministro: la que más va con lo que piensa y con lo que hace falta. */
+/** La medida que propone un ministro: según lo que piensa, lo que hace falta y cómo van las cuentas. */
 function elegirMedida(partida: Partida, pais: string, m: Ministerio, azar: Azar): TipoLey | null {
   const estado = conGobierno(partida, pais)!;
   const posibles = medidasPosibles(partida, pais, m);
   if (posibles.length === 0) return null;
-  const { ideologia } = personaDe(pais, estado.gabinete.ministros[m].semilla);
+  const ministro = estado.gabinete.ministros[m];
+  const { ideologia } = personaDe(pais, ministro.semilla);
+  const mira = miraLasCuentas(competenciaDe(ministro, partida.fecha));
   const { paro, inflacion } = estado.economia;
   const pesos = posibles.map((ley) => {
     const { signo, cuando } = LEY[ley];
@@ -491,7 +549,11 @@ function elegirMedida(partida: Partida, pais: string, m: Ministerio, azar: Azar)
           : cuando === 'malServicio'
             ? entre((55 - servicioDe(estado, m)) / 20, 0.1, 2)
             : 1;
-    return Math.exp(-Math.abs(signo - ideologia) / 1.2) * hacefalta;
+    return (
+      Math.exp(-Math.abs(signo - ideologia) / 1.2) *
+      hacefalta *
+      pesoPorLasCuentas(estado, ley, mira)
+    );
   });
   let resto = azar.siguiente() * pesos.reduce((a, b) => a + b, 0);
   for (const [i, peso] of pesos.entries()) {
@@ -500,6 +562,13 @@ function elegirMedida(partida: Partida, pais: string, m: Ministerio, azar: Azar)
   }
   return posibles.at(-1)!;
 }
+
+/** El recorte que puede preparar un ministerio ahora, si le queda alguno. */
+export const recortePosible = (
+  partida: Pick<Partida, 'fecha' | 'paises'>,
+  pais: string,
+  m: Ministerio,
+): TipoLey | null => medidasPosibles(partida, pais, m).find((ley) => LEY[ley].recorte) ?? null;
 
 /** Avisa de algo que espera una decisión del jugador (sin anotarlo en el historial). */
 function avisarDeLaMesa(
@@ -573,7 +642,8 @@ function mesDeLaMesa(partida: Partida, pais: string, fecha: string, azar: Azar):
   const mucho = proponenMucho(partida, estado);
   for (const m of azar.barajar(MINISTERIOS)) {
     const ministro = gabinete.ministros[m];
-    const pedida = mesa.pedidas.includes(m);
+    const recorte = mesa.recortesPedidos?.includes(m);
+    const pedida = recorte || mesa.pedidas.includes(m);
     if (vacante(ministro) || mesa.propuestas.some((x) => x.ministerio === m)) continue;
     if (!pedida) {
       const urge = mucho || servicioDe(estado, m) < P.muyMal.servicio;
@@ -581,7 +651,7 @@ function mesDeLaMesa(partida: Partida, pais: string, fecha: string, azar: Azar):
       const ganas = P.alMes * (urge ? 1 : P.enCalma) * (0.4 + competenciaDe(ministro, fecha) / 100);
       if (!azar.probabilidad(ganas)) continue;
     }
-    const ley = elegirMedida(actual, pais, m, azar);
+    const ley = recorte ? recortePosible(actual, pais, m) : elegirMedida(actual, pais, m, azar);
     if (!ley) continue;
     const id = nuevoId(partida);
     mesa.propuestas.push({
@@ -598,6 +668,7 @@ function mesDeLaMesa(partida: Partida, pais: string, fecha: string, azar: Azar):
     });
   }
   mesa.pedidas = [];
+  delete mesa.recortesPedidos;
   // Dos ministros que no se entienden.
   const falta = Math.max(0, 60 - cohesionDe(gabinete));
   if (mesa.choques.length === 0 && azar.probabilidad(C.alMes + C.porCohesion * falta)) {
@@ -679,20 +750,28 @@ function choqueResuelto(
 export type AccionConsejo =
   /** Aprobar una propuesta por una vía, o rechazarla (null). */
   | { tipo: 'propuesta'; id: string; via: Via | null }
-  /** Pedir una propuesta a un ministro: llega el mes siguiente. */
-  | { tipo: 'pedir'; ministerio: Ministerio }
+  /** Pedir una propuesta a un ministro, o un recorte: llega el mes siguiente. */
+  | { tipo: 'pedir'; ministerio: Ministerio; recorte?: boolean }
   | { tipo: 'choque'; id: string; lado: LadoChoque };
 
-/** ¿Se puede pedir una propuesta a este ministro? */
-export function sePuedePedir(partida: Partida, pais: string, ministerio: Ministerio): boolean {
+/** ¿Se puede pedir una propuesta (o un recorte) a este ministro? */
+export function sePuedePedir(
+  partida: Partida,
+  pais: string,
+  ministerio: Ministerio,
+  recorte = false,
+): boolean {
   const gabinete = partida.paises[pais]?.gabinete;
   if (!gabinete || vacante(gabinete.ministros[ministerio])) return false;
   const mesa = gabinete.mesa ?? mesaVacia();
+  const pedidas = [...mesa.pedidas, ...(mesa.recortesPedidos ?? [])];
   return (
-    mesa.pedidas.length < P.pedidas &&
-    !mesa.pedidas.includes(ministerio) &&
+    pedidas.length < P.pedidas &&
+    !pedidas.includes(ministerio) &&
     !mesa.propuestas.some((x) => x.ministerio === ministerio) &&
-    medidasPosibles(partida, pais, ministerio).length > 0
+    (recorte
+      ? recortePosible(partida, pais, ministerio) !== null
+      : medidasPosibles(partida, pais, ministerio).length > 0)
   );
 }
 
@@ -702,7 +781,12 @@ export function decidirConsejo(partida: Partida, accion: AccionConsejo, azar: Az
   if (!estado) return false;
   const mesa = mesaDe(estado.gabinete);
   if (accion.tipo === 'pedir') {
-    if (!sePuedePedir(partida, pais, accion.ministerio)) return false;
+    if (!sePuedePedir(partida, pais, accion.ministerio, accion.recorte)) return false;
+    if (accion.recorte) {
+      mesa.recortesPedidos = [...(mesa.recortesPedidos ?? []), accion.ministerio];
+      cambiarLealtad(estado.gabinete, accion.ministerio, L.pedirRecorte);
+      return true;
+    }
     mesa.pedidas = [...mesa.pedidas, accion.ministerio];
     return true;
   }
@@ -716,7 +800,10 @@ export function decidirConsejo(partida: Partida, accion: AccionConsejo, azar: Az
     mesa.aprobadas[ley] = partida.fecha;
   } else {
     if (!aprobarMedida(partida, pais, ley, accion.via, azar)) return false;
-    cambiarLealtad(estado.gabinete, ministerio, L.aceptar);
+    // (A nadie le gusta que le aprueben el recorte que le han pedido.)
+    if (!(propuesta.pedida && LEY[ley].recorte)) {
+      cambiarLealtad(estado.gabinete, ministerio, L.aceptar);
+    }
   }
   mesa.propuestas = mesa.propuestas.filter((x) => x !== propuesta);
   return true;

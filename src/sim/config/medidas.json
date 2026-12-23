@@ -19,8 +19,21 @@
       "servicio": 25
     }
   },
-  "$comentarioLealtad": "Puntos de lealtad del ministro al aceptar, rechazar o dejar caducar su propuesta. Rechazar una que se ha pedido cuesta el doble.",
-  "lealtad": { "aceptar": 5, "rechazar": -6, "caducar": -4 },
+  "$comentarioCuentas": "Los ministros y los asesores miran las cuentas del Estado (petición del jugador, 23/12/2026; tarea f30-a1). «aprieto»: lo que gasta el Estado de más, frente a lo que ingresa, para que apriete del todo (como mucho, «maximo» veces). Un ministro lo tiene en cuenta desde «competenciaDesde» y del todo con «competenciaPor» puntos más; por debajo, pide dinero como si nada. «recorte»: cuánto más propone recortar; «sinAprieto», lo que lo propone con las cuentas en orden; «gasto», cuánto deja de proponer lo que cuesta dinero (por cada milésima del PIB); «ingreso», cuánto más propone lo que trae dinero una vez. No se recorta un servicio por debajo de «servicioDesde», y sin reparos desde «servicioPor» puntos más.",
+  "cuentas": {
+    "aprieto": 0.2,
+    "maximo": 1.5,
+    "competenciaDesde": 35,
+    "competenciaPor": 40,
+    "recorte": 3,
+    "sinAprieto": 0.03,
+    "gasto": 1,
+    "ingreso": 1.5,
+    "servicioDesde": 30,
+    "servicioPor": 20
+  },
+  "$comentarioLealtad": "Puntos de lealtad del ministro al aceptar, rechazar o dejar caducar su propuesta. Rechazar una que se ha pedido cuesta el doble. Pedirle un recorte («pedirRecorte») le molesta, y aprobárselo no se lo compensa.",
+  "lealtad": { "aceptar": 5, "rechazar": -6, "caducar": -4, "pedirRecorte": -3 },
   "$comentarioVias": "Cada forma de aprobar: «apoyo» que suma o resta en la votación, «nota» que mejora o empeora el resultado y «alcance» de sus efectos y su coste. «dias»: lo que tarda en votarse un proyecto de ley. Los tribunales pueden suspender una orden a los «dias» con esa probabilidad, que sube «porOtra» por cada una reciente.",
   "vias": {
     "acuerdo": { "nota": 0, "alcance": 1 },

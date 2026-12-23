@@ -36,7 +36,7 @@ import type { Votacion } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
-import type { Ministerio } from './presupuesto';
+import type { Ministerio, Partida as PartidaGasto } from './presupuesto';
 
 /** Cómo hace la IA el presupuesto de un año. */
 export type Postura = 'prudente' | 'laxo' | 'derroche';
@@ -148,8 +148,12 @@ interface DefinicionLey {
   signo: number;
   /** Cuánto hace, frente a una reforma grande (1). */
   tamano?: number;
+  /** Lo que baja, todos los años, una partida de su ministerio (tarea f30-a1). */
+  recorte?: { partida: PartidaGasto; parte: number };
 }
 export const LEY = config.leyes as Record<TipoLey, DefinicionLey>;
+/** Las que bajan el gasto de su ministerio todos los años (tarea f30-a1). */
+export const RECORTES = LEYES.filter((ley) => LEY[ley].recorte);
 
 /** Una ley aprobada de la que aún no se sabe el resultado. */
 export interface LeyEnMarcha {
@@ -293,6 +297,10 @@ export function aprobarLey(
   const { alcance = 1, extra = 0, votacion } = opciones;
   const coste = ley.coste * alcance * pibNominal(estado.economia);
   estado.tesoreria -= coste;
+  if (ley.recorte) {
+    const { partida: cual, parte } = ley.recorte;
+    estado.presupuesto.ministerios[ley.ministerio][cual] *= 1 - parte * alcance;
+  }
   const [min, max] = config.mesesResultado as [number, number];
   const resuelve = sumarMeses(fecha, azar.entero(min, max));
   const { id } = anotarDecision(partida, pais, tipo, {

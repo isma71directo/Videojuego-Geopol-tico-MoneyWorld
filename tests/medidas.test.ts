@@ -6,13 +6,15 @@ import type { ConjuntoPaises } from '../src/datos/paises';
 import type { PaisConDatos } from '../src/sim/acontecimientos';
 import { crearAzar, type Azar } from '../src/sim/azar';
 import config from '../src/sim/config/medidas.json';
-import { LEY, LEYES, sistemaDecisiones } from '../src/sim/decisiones-ia';
+import { LEY, LEYES, RECORTES, sistemaDecisiones, type TipoLey } from '../src/sim/decisiones-ia';
 import {
+  aprietoDe,
   aprobarMedida,
   decidirConsejo,
   medidaComoIa,
   medidasPosibles,
   mesaVacia,
+  miraLasCuentas,
   preverMedida,
   probabilidadDeMediar,
   sePuedePedir,
@@ -24,7 +26,8 @@ import {
 import type { Gabinete } from '../src/sim/ministros';
 import { crearMotor } from '../src/sim/motor';
 import { crearPartida, type Partida } from '../src/sim/partida';
-import { MINISTERIOS } from '../src/sim/presupuesto';
+import { gastoMinisterio, MINISTERIOS, saldo, totalIngresos } from '../src/sim/presupuesto';
+import { avanzarServicios } from '../src/sim/servicios';
 
 const leer = (ruta: string) => JSON.parse(readFileSync(resolve(ruta), 'utf8'));
 const { paises } = leer('public/data/paises-2010.json') as ConjuntoPaises;
@@ -107,6 +110,144 @@ describe('cómo se aprueba una medida en cada país', () => {
     const malo = prever();
     expect(malo.mal).toBeGreaterThan(bueno.mal + 0.1);
     expect(malo.bien).toBeLessThan(bueno.bien - 0.1);
+  });
+});
+
+describe('los recortes y las cuentas del Estado (tarea f30-a1; petición del jugador)', () => {
+  /** Ingresa la parte que se diga de lo que gasta (sin tocar el gasto). */
+  const conSaldo = (partida: Partida, parte: number): Partida => {
+    const { presupuesto } = de(partida);
+    const gastos = totalIngresos(presupuesto) - saldo(presupuesto);
+    const factor = (parte * gastos) / totalIngresos(presupuesto);
+    for (const k of Object.keys(presupuesto.ingresos) as (keyof typeof presupuesto.ingresos)[]) {
+      presupuesto.ingresos[k] *= factor;
+    }
+    return partida;
+  };
+  /** Lo que proponen los ministros en diez años, sin responder a nada. */
+  const enDiezAnios = (partida: Partida, competencia: number, servicio = 60): TipoLey[] => {
+    const pais = de(partida);
+    pais.popularidad = 55;
+    pais.economia.paro = 0.12;
+    const vistas: TipoLey[] = [];
+    const azar = crearAzar(8);
+    for (let i = 0; i < 120; i++) {
+      const fecha = `${2010 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-01`;
+      partida.fecha = fecha;
+      for (const m of MINISTERIOS) {
+        Object.assign(pais.gabinete.ministros[m], { competencia, desde: fecha });
+        pais.presupuesto.servicios!.calidad[m] = servicio;
+      }
+      mes(partida, fecha, azar);
+      vistas.push(
+        ...mesa(partida)
+          .propuestas.filter((x) => x.fecha === fecha)
+          .map((x) => x.ley),
+      );
+    }
+    return vistas;
+  };
+  const parteQueRecorta = (leyes: TipoLey[]): number =>
+    leyes.filter((ley) => LEY[ley].recorte).length / leyes.length;
+
+  it('cada ministerio puede recortar, y el ahorro es el previsto, todos los años', () => {
+    expect(new Set(RECORTES.map((ley) => LEY[ley].ministerio)).size).toBe(MINISTERIOS.length);
+    for (const ley of RECORTES) {
+      const partida = nueva();
+      const pais = de(partida);
+      const { ministerio } = LEY[ley];
+      const antes = {
+        gasto: gastoMinisterio(pais.presupuesto, ministerio),
+        saldo: saldo(pais.presupuesto),
+        tesoreria: pais.tesoreria,
+      };
+      const { recorte, coste } = preverMedida(partida, 'ESP', ley, 'acuerdo')!;
+      expect(coste, ley).toBe(0);
+      // Se nota en el ministerio, pero no lo vacía; y el servicio siempre empeora.
+      expect(recorte!.alAnio / antes.gasto, ley).toBeGreaterThan(0.01);
+      expect(recorte!.alAnio / antes.gasto, ley).toBeLessThan(0.1);
+      expect(recorte!.servicio, ley).toBeLessThan(0);
+      expect(aprobarMedida(partida, 'ESP', ley, 'acuerdo', crearAzar(1))).toBe(true);
+      expect(antes.gasto - gastoMinisterio(pais.presupuesto, ministerio)).toBeCloseTo(
+        recorte!.alAnio,
+        -2,
+      );
+      expect(saldo(pais.presupuesto) - antes.saldo).toBeCloseTo(recorte!.alAnio, -2);
+      expect(pais.tesoreria).toBe(antes.tesoreria);
+    }
+  });
+
+  it('recortar no es gratis: el servicio acaba peor', () => {
+    const calidad = (recortar: boolean): number => {
+      const partida = nueva();
+      const { presupuesto, economia } = de(partida);
+      if (recortar) {
+        aprobarMedida(partida, 'ESP', 'aplazarObrasAmbientales', 'acuerdo', crearAzar(1));
+      }
+      for (let i = 0; i < 24; i++) avanzarServicios(presupuesto.servicios!, presupuesto, economia);
+      return presupuesto.servicios!.calidad.medioambiente;
+    };
+    expect(calidad(true)).toBeLessThan(calidad(false) - 0.3);
+  });
+
+  it('si falta dinero, los ministros competentes proponen sobre todo ahorrar', () => {
+    const partida = conSaldo(nueva(), 0.75);
+    expect(aprietoDe(de(partida))).toBeGreaterThan(1);
+    const recorta = parteQueRecorta(enDiezAnios(partida, 85));
+    expect(recorta).toBeGreaterThan(0.45);
+    expect(recorta).toBeLessThan(0.95);
+  });
+
+  it('un ministro incompetente no mira las cuentas y sigue pidiendo dinero', () => {
+    expect(miraLasCuentas(20)).toBe(0);
+    expect(miraLasCuentas(85)).toBe(1);
+    expect(parteQueRecorta(enDiezAnios(conSaldo(nueva(), 0.75), 20))).toBeLessThan(0.1);
+  });
+
+  it('con las cuentas en orden, casi nadie propone recortar', () => {
+    const partida = conSaldo(nueva(), 1.1);
+    expect(aprietoDe(de(partida))).toBe(0);
+    expect(parteQueRecorta(enDiezAnios(partida, 85))).toBeLessThan(0.1);
+  });
+
+  it('nadie propone quitar dinero a un servicio que funciona mal', () => {
+    expect(parteQueRecorta(enDiezAnios(conSaldo(nueva(), 0.75), 85, 28))).toBe(0);
+  });
+
+  it('proponer recortes no hace que lleguen más propuestas', () => {
+    const conDeficit = enDiezAnios(conSaldo(nueva(), 0.75), 60).length;
+    const sinDeficit = enDiezAnios(conSaldo(nueva(), 1.1), 60).length;
+    expect(conDeficit).toBeLessThan(1.35 * sinDeficit);
+    expect(conDeficit / 10).toBeLessThan(6);
+  });
+
+  it('se puede pedir un recorte: llega el mes siguiente y le cuesta lealtad', () => {
+    const partida = nueva();
+    const { ministros } = de(partida).gabinete;
+    const { lealtad } = ministros.cultura;
+    const pedir = (ministerio: 'cultura' | 'energia' | 'justicia', recorte?: true): boolean =>
+      decidirConsejo(
+        partida,
+        { tipo: 'pedir', ministerio, ...(recorte ? { recorte } : {}) },
+        crearAzar(1),
+      );
+    expect(pedir('cultura', true)).toBe(true);
+    expect(ministros.cultura.lealtad).toBeLessThan(lealtad);
+    // Cuenta entre las dos del mes, y no se pide dos veces al mismo.
+    expect(pedir('cultura')).toBe(false);
+    expect(pedir('energia')).toBe(true);
+    expect(pedir('justicia', true)).toBe(false);
+    partida.fecha = '2010-02-01';
+    mes(partida, '2010-02-01', seguro(false));
+    const propuesta = mesa(partida).propuestas.find((x) => x.ministerio === 'cultura')!;
+    expect(propuesta).toMatchObject({ ley: 'aplazarInstalaciones', pedida: true });
+    expect(mesa(partida).recortesPedidos).toBeUndefined();
+    // Aprobárselo no se lo compensa, y no se puede volver a pedir enseguida.
+    const antes = ministros.cultura.lealtad;
+    decidirConsejo(partida, { tipo: 'propuesta', id: propuesta.id, via: 'acuerdo' }, crearAzar(1));
+    expect(ministros.cultura.lealtad).toBe(antes);
+    expect(sePuedePedir(partida, 'ESP', 'cultura', true)).toBe(false);
+    expect(sePuedePedir(partida, 'ESP', 'cultura')).toBe(true);
   });
 });
 

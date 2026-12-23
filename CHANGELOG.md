@@ -7,6 +7,24 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.31.1 - 2026-12-23
+
+Ajuste de la Fase 30: los ministros y los asesores también proponen recortes.
+
+### Añadido
+
+- **Veinte recortes**, uno por ministerio (aplazar obras ambientales, cerrar embajadas, ajuste sanitario…). Bajan
+  el gasto de su ministerio todos los años; a cambio, su servicio empeora y algunos cuestan popularidad.
+- **Pedir un recorte** a un ministro, desde el Consejo de Ministros o desde su ministerio. Le quita lealtad.
+
+### Cambiado
+
+- Los ministros miran las cuentas del Estado: si falta dinero, los competentes proponen sobre todo ahorrar; los
+  poco competentes siguen pidiendo gasto. Llegan las mismas propuestas que antes.
+- Los asesores, ante un déficit, siempre dan primero una solución que lo mejora todos los años.
+- Cada propuesta dice cómo están las cuentas, si el dinero es de una sola vez o de todos los años, y la
+  competencia de quien la trae.
+
 ## 0.31.0 - 2026-12-23
 
 Fase 30: asesores, notificaciones e informe del mes.

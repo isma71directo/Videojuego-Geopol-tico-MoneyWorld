@@ -33,6 +33,7 @@
     }
   },
   "$comentarioLeyes": "«peso»: cuánto se elige; con «cuando», más si hay paro, inflación o malos servicios. «coste»: tanto por uno del PIB (negativo: ingresa). «protesta»: probabilidad de que acabe en huelga. «rango»: «ley» si necesita una (se vota donde hay Parlamento) o «acuerdo» si basta con el Gobierno. «signo»: de −2 (izquierda) a 2 (derecha); cada ministro propone lo que piensa. «tamano»: cuánto hace, frente a una reforma grande (1).",
+  "$comentarioRecortes": "«recorte»: baja desde hoy esa parte de una partida de su ministerio, todos los años; el servicio empeora después, como con cualquier recorte del presupuesto (tarea f30-a1). Con «peso» 0 no las usa la IA: recorta al hacer sus presupuestos de enero.",
   "leyes": {
     "reformaEducativa": {
       "ministerio": "educacion",
@@ -639,6 +640,291 @@
       "rango": "acuerdo",
       "signo": -1,
       "tamano": 0.4
+    },
+    "gastosPresidencia": {
+      "ministerio": "presidencia",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": 0.5,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.3,
+      "recorte": {
+        "partida": "mantenimiento",
+        "parte": 0.2
+      }
+    },
+    "comprasCentralizadas": {
+      "ministerio": "economia",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": 0,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "mantenimiento",
+        "parte": 0.15
+      }
+    },
+    "cerrarEmbajadas": {
+      "ministerio": "exteriores",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.2,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.3,
+      "recorte": {
+        "partida": "mantenimiento",
+        "parte": 0.2
+      }
+    },
+    "aplazarArmamento": {
+      "ministerio": "defensa",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": 0.3,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "inversion",
+        "parte": 0.2
+      }
+    },
+    "ajusteSeguridad": {
+      "ministerio": "interior",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -1,
+      "rango": "acuerdo",
+      "signo": 1,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "mantenimiento",
+        "parte": 0.15
+      }
+    },
+    "agruparJuzgados": {
+      "ministerio": "justicia",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.5,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "mantenimiento",
+        "parte": 0.15
+      }
+    },
+    "ajusteSanitario": {
+      "ministerio": "sanidad",
+      "peso": 0,
+      "riesgo": 0,
+      "coste": 0,
+      "popularidad": -3,
+      "rango": "acuerdo",
+      "signo": 1,
+      "tamano": 0.6,
+      "protesta": 0.45,
+      "recorte": {
+        "partida": "mantenimiento",
+        "parte": 0.1
+      }
+    },
+    "ajusteEducativo": {
+      "ministerio": "educacion",
+      "peso": 0,
+      "riesgo": 0,
+      "coste": 0,
+      "popularidad": -2.5,
+      "rango": "acuerdo",
+      "signo": 1,
+      "tamano": 0.6,
+      "protesta": 0.4,
+      "recorte": {
+        "partida": "mantenimiento",
+        "parte": 0.15
+      }
+    },
+    "revisarInvestigacion": {
+      "ministerio": "ciencia",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.5,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "programas",
+        "parte": 0.2
+      }
+    },
+    "revisarEmpleo": {
+      "ministerio": "trabajo",
+      "peso": 0,
+      "riesgo": 0,
+      "coste": 0,
+      "popularidad": -1.5,
+      "rango": "acuerdo",
+      "signo": 1,
+      "tamano": 0.5,
+      "protesta": 0.25,
+      "recorte": {
+        "partida": "programas",
+        "parte": 0.05
+      }
+    },
+    "retirarAyudasEmpresas": {
+      "ministerio": "industria",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.5,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "programas",
+        "parte": 0.15
+      }
+    },
+    "aplazarRedElectrica": {
+      "ministerio": "energia",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.4,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "inversion",
+        "parte": 0.12
+      }
+    },
+    "aplazarObras": {
+      "ministerio": "transportes",
+      "peso": 0,
+      "riesgo": 0,
+      "coste": 0,
+      "popularidad": -1.2,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.5,
+      "recorte": {
+        "partida": "inversion",
+        "parte": 0.12
+      }
+    },
+    "compartirRedes": {
+      "ministerio": "telecomunicaciones",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.3,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "inversion",
+        "parte": 0.15
+      }
+    },
+    "revisarAyudasAgrarias": {
+      "ministerio": "agricultura",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -1,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "protesta": 0.25,
+      "recorte": {
+        "partida": "programas",
+        "parte": 0.12
+      }
+    },
+    "aplazarObrasAmbientales": {
+      "ministerio": "medioambiente",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.5,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "inversion",
+        "parte": 0.12
+      }
+    },
+    "aplazarVivienda": {
+      "ministerio": "vivienda",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -1,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "inversion",
+        "parte": 0.12
+      }
+    },
+    "aplazarInstalaciones": {
+      "ministerio": "cultura",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.6,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.3,
+      "recorte": {
+        "partida": "inversion",
+        "parte": 0.15
+      }
+    },
+    "revisarAyudasFamilias": {
+      "ministerio": "igualdad",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -1.5,
+      "rango": "acuerdo",
+      "signo": 1,
+      "tamano": 0.4,
+      "protesta": 0.1,
+      "recorte": {
+        "partida": "programas",
+        "parte": 0.12
+      }
+    },
+    "cerrarOrganismos": {
+      "ministerio": "territorial",
+      "peso": 0,
+      "riesgo": 0.05,
+      "coste": 0,
+      "popularidad": -0.4,
+      "rango": "acuerdo",
+      "signo": 0,
+      "tamano": 0.4,
+      "recorte": {
+        "partida": "programas",
+        "parte": 0.12
+      }
     }
   },
   "$comentarioCuando": "Con «paro» o «inflacion» por encima de lo normal, esas leyes se eligen «porParo» o «porInflacion» veces más por cada diez puntos; las de «malServicio», más cuanto peor es el servicio.",

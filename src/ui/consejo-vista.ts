@@ -5,7 +5,7 @@
  */
 import { icono } from '../av/iconos';
 import { formatearFecha, formatearFechaLarga } from '../compartido/fechas';
-import { dolares } from '../compartido/formato';
+import { dolares, porcentaje } from '../compartido/formato';
 import { t } from '../i18n';
 import { conDatos } from '../sim/acontecimientos';
 import { LEY, type TipoLey } from '../sim/decisiones-ia';
@@ -26,7 +26,7 @@ import {
 import { sistemaPolitico, vacante } from '../sim/ministros';
 import type { Partida } from '../sim/partida';
 import { preverCampanaDeLey, sePuedeExplicar } from '../sim/presidencia';
-import { MINISTERIOS, type Ministerio } from '../sim/presupuesto';
+import { MINISTERIOS, saldo, type Ministerio } from '../sim/presupuesto';
 import type { Via } from '../sim/sistema-politico';
 import type { DecisionPendiente } from './cuadro-mando';
 import { conInformacion } from './componentes/info';
@@ -160,6 +160,55 @@ function efectosDe(p: PrevisionMedida): HTMLElement {
   );
 }
 
+/** Cómo están las cuentas del Estado y qué les hace esta medida (tarea f30-a1). */
+function notaDeLasCuentas(estado: ConGabinete, { coste, recorte }: PrevisionMedida): HTMLElement {
+  const alAnio = saldo(estado.presupuesto);
+  const falta = alAnio < 0;
+  const dinero = dolares(Math.abs(alAnio));
+  const clave = recorte
+    ? falta
+      ? 'recorteFalta'
+      : 'recorteSobra'
+    : coste < 0
+      ? 'ingreso'
+      : falta
+        ? 'gastoFalta'
+        : coste <= alAnio
+          ? 'gastoSobra'
+          : 'gastoJusto';
+  return nota(
+    t(`${c}.cuentas.${clave}`, {
+      dinero,
+      coste: dolares(Math.abs(coste)),
+      parte: porcentaje(Math.min(100, (100 * (recorte?.alAnio ?? 0)) / Math.max(1, -alAnio))),
+    }),
+  );
+}
+
+/** Lo que cuesta, lo que trae una vez o lo que ahorra cada año. */
+function cifrasDeDinero({ coste, recorte }: PrevisionMedida): HTMLElement[] {
+  if (recorte) {
+    return [
+      cifra(t(`${c}.ahorroAlAnio`), dolares(recorte.alAnio), 'bien'),
+      cifra(t(`${c}.servicioPorRecorte`), puntos(recorte.servicio), tonoDe(recorte.servicio)),
+    ];
+  }
+  return [
+    coste >= 0
+      ? cifra(t(`${c}.cuesta`), dolares(coste), 'mal')
+      : cifra(t(`${c}.ingresa`), dolares(-coste), 'bien'),
+  ];
+}
+
+/** En una línea, el dinero de una medida y la probabilidad de que salga bien. */
+export function medidaEnBreve({ coste, recorte, sale }: PrevisionMedida): string {
+  const clave = recorte ? 'enBreveRecorte' : coste >= 0 ? 'enBreve' : 'enBreveIngresa';
+  return t(`${c}.${clave}`, {
+    dinero: dolares(recorte ? recorte.alAnio : Math.abs(coste)),
+    n: porCiento(sale.bien),
+  });
+}
+
 /** Cómo se puede aprobar una medida: las vías, lo que cuesta, cómo saldría y los botones. */
 export function decidirMedida(opciones: {
   /** Con qué se recuerda la vía elegida. */
@@ -225,14 +274,11 @@ export function decidirMedida(opciones: {
         }),
       ),
       cifras(
-        cifra(
-          t(p.coste >= 0 ? `${c}.cuesta` : `${c}.ahorra`),
-          dolares(Math.abs(p.coste)),
-          p.coste >= 0 ? 'mal' : 'bien',
-        ),
+        ...cifrasDeDinero(p),
         cifra(t(`${c}.popularidadHoy`), puntos(p.popularidad), tonoDe(p.popularidad)),
         p.suspende > 0 ? cifra(t(`${c}.suspenden`), porCiento(p.suspende), 'mal') : null,
       ),
+      notaDeLasCuentas(estado, p),
       el(
         'div',
         { class: 'gob__resultado' },
@@ -297,21 +343,17 @@ export function tarjetaPropuesta(
       { class: 'gob__quien' },
       el('strong', {}, nombreDeLaLey(ley)),
       el('span', { class: 'gob__detalle' }, conCargo(gabinete.pais, ministerio, ministro.semilla)),
+      el(
+        'span',
+        { class: 'gob__detalle' },
+        t(`${c}.competencia`, { n: Math.round(ministro.competencia) }),
+      ),
     ),
     el(
       'span',
       { class: 'gob__plazo' },
       t(`${c}.hasta`, { fecha: formatearFecha(propuesta.caduca) }),
-      visible
-        ? null
-        : el(
-            'span',
-            {},
-            t(`${c}.${resumen.coste >= 0 ? 'enBreve' : 'enBreveAhorra'}`, {
-              dinero: dolares(Math.abs(resumen.coste)),
-              n: porCiento(resumen.sale.bien),
-            }),
-          ),
+      visible ? null : el('span', {}, medidaEnBreve(resumen)),
     ),
   ];
   const clase = 'gob__cabecera';
@@ -434,12 +476,15 @@ function filaTramite(
 /** El ministerio al que se va a pedir una propuesta. */
 let aQuien: Ministerio | null = null;
 
-/** Pedir a un ministro que traiga una propuesta. */
+/** Pedir a un ministro que traiga una propuesta o un recorte. */
 function pedirPropuesta({ partida, decidir }: OpcionesGobierno, estado: ConGabinete): Hijo[] {
   const { paisId } = partida.jugador;
   const { gabinete } = estado;
   const pedidas = gabinete.mesa?.pedidas ?? [];
-  const posibles = MINISTERIOS.filter((m) => sePuedePedir(partida, paisId, m));
+  const recortes = gabinete.mesa?.recortesPedidos ?? [];
+  const sePuede = (m: Ministerio, recorte: boolean): boolean =>
+    sePuedePedir(partida, paisId, m, recorte);
+  const posibles = MINISTERIOS.filter((m) => sePuede(m, false) || sePuede(m, true));
   if (!aQuien || !posibles.includes(aQuien)) aQuien = posibles[0] ?? null;
   const lista = el(
     'select',
@@ -448,30 +493,37 @@ function pedirPropuesta({ partida, decidir }: OpcionesGobierno, estado: ConGabin
       el('option', { value: m, selected: m === aQuien || undefined }, nombreMinisterio(m)),
     ),
   );
-  lista.addEventListener('change', () => (aQuien = lista.value as Ministerio));
+  const pedir = (recorte: boolean): HTMLButtonElement =>
+    boton(
+      t(`${c}.${recorte ? 'pedirRecorte' : 'pedirBoton'}`),
+      () => {
+        if (!aQuien) return;
+        sonar('boton');
+        decidir({ tipo: 'pedir', ministerio: aQuien, ...(recorte ? { recorte } : {}) });
+      },
+      { 'data-foco': recorte ? 'pedir-recorte' : 'pedir-boton' },
+    );
+  const botones = [pedir(false), pedir(true)] as const;
+  const ajustar = (): void =>
+    botones.forEach((b, i) => (b.disabled = !aQuien || !sePuede(aQuien, i === 1)));
+  ajustar();
+  lista.addEventListener('change', () => {
+    aQuien = lista.value as Ministerio;
+    ajustar();
+  });
   return [
     titulo(t(`${c}.pedir`)),
     ...(pedidas.length > 0
       ? [nota(t(`${c}.pedidas`, { ministerios: pedidas.map(nombreMinisterio).join(', ') }))]
       : []),
-    ...(posibles.length > 0
+    ...(recortes.length > 0
       ? [
-          el(
-            'div',
-            { class: 'gob__pie' },
-            lista,
-            boton(
-              t(`${c}.pedirBoton`),
-              () => {
-                if (!aQuien) return;
-                sonar('boton');
-                decidir({ tipo: 'pedir', ministerio: aQuien });
-              },
-              { 'data-foco': 'pedir-boton' },
-            ),
+          nota(
+            t(`${c}.recortesPedidos`, { ministerios: recortes.map(nombreMinisterio).join(', ') }),
           ),
         ]
       : []),
+    ...(posibles.length > 0 ? [el('div', { class: 'gob__pie' }, lista, ...botones)] : []),
     nota(t(`${c}.pedirNota`)),
   ];
 }
@@ -488,20 +540,26 @@ export function propuestasDe(opciones: OpcionesGobierno, ministerio: Ministerio)
     : [];
 }
 
-/** El botón de pedir una propuesta a un ministro (null si no se puede). */
-export function botonDePedir(
+/** Los botones de pedir una propuesta o un recorte a un ministro (los que se puedan). */
+export function botonesDePedir(
   { partida, decidir }: OpcionesGobierno,
   ministerio: Ministerio,
-): HTMLElement | null {
-  if (!sePuedePedir(partida, partida.jugador.paisId, ministerio)) return null;
-  return boton(
-    t(`${c}.pedirBoton`),
-    () => {
-      sonar('boton');
-      decidir({ tipo: 'pedir', ministerio });
-    },
-    { 'data-foco': `pedir-${ministerio}` },
-  );
+): HTMLElement[] {
+  return [false, true]
+    .filter((recorte) => sePuedePedir(partida, partida.jugador.paisId, ministerio, recorte))
+    .map((recorte) =>
+      boton(
+        t(`${c}.${recorte ? 'pedirRecorte' : 'pedirBoton'}`),
+        () => {
+          sonar('boton');
+          decidir({ tipo: 'pedir', ministerio, ...(recorte ? { recorte } : {}) });
+        },
+        {
+          'data-foco': `${recorte ? 'recorte' : 'pedir'}-${ministerio}`,
+          ...(recorte ? { title: t(`${c}.pedirRecorteNota`) } : {}),
+        },
+      ),
+    );
 }
 
 /** El orden del día del Consejo. */
