@@ -107,7 +107,7 @@ import {
 } from './respuesta-vista';
 import { cerrarFin, finAbierto, mostrarFin } from './fin-partida';
 import { apartadoQuiebra, avisoDeLaQuiebra } from './quiebra-vista';
-import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
+import { claseDe, conDatos, type Acontecimiento } from '../sim/acontecimientos';
 import {
   crearFranja,
   historialPais,
@@ -1453,6 +1453,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             );
           },
           ordenar: ordenarCambios,
+          // Jugar con la deuda (Fase 32).
+          estado: () => {
+            const estado = partida.paises[partida.jugador.paisId];
+            return conDatos(estado) ? estado : null;
+          },
+          jugar: (accion) => motor?.enviar({ tipo: 'deuda', accion }),
           // Negociar y pedir ayuda (tarea f20-t3).
           enviarNegociacion: (accion) => motor?.enviar({ tipo: 'negociar', accion }),
           // Las medidas contra la quiebra (tarea f31-t3).

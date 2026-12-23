@@ -70,7 +70,7 @@ export const textoDeLaLey = (ley: TipoLey): string => t(`juego.hechos.tipos.${le
 /** «Inundaciones en Valencia». */
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
-  if (hecho.resultado) {
+  if (hecho.resultado && !hecho.fin) {
     return t(`juego.hechos.titularResultado.${hecho.resultado}`, {
       ley: t(`juego.hechos.tipos.${hecho.tipo}.nombre`),
       pais,
@@ -91,6 +91,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ofrece:
       hecho.nivel === undefined ? '' : t(`juego.bancos.centro.niveles.${hecho.nivel}.noticia`),
     cae: caeDe(hecho),
+    queFin: hecho.fin ? t(`juego.prestamos.fines.${hecho.fin}.que`) : '',
     impuesto: hecho.votacion?.cambios[0]
       ? t(`juego.impuestos.nombres.${hecho.votacion.cambios[0].impuesto}`).toLowerCase()
       : '',
@@ -180,6 +181,10 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   parteVendida: ['dineroCobrado', 'neutro'],
   // (Lo que tenía el Estado en el banco.)
   crisisBancaria: ['dineroPerdido', 'mal'],
+  prestamoConFin: ['importePrestamo', 'neutro'],
+  obraTerminada: ['importePrestamo', 'neutro'],
+  obraAbandonada: ['importePrestamo', 'neutro'],
+  ayudasAcabadas: ['importePrestamo', 'neutro'],
 };
 
 /** En lo que se vende, los «daños» son lo que se ha perdido. */
@@ -257,6 +262,10 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   estallidoSocial: 'incendio',
   caidaGobierno: 'gobierno',
   medidaQuiebra: 'deuda',
+  prestamoConFin: 'deuda',
+  obraTerminada: 'transportes',
+  obraAbandonada: 'transportes',
+  ayudasAcabadas: 'billete',
   crisisExportaciones: 'comercio',
   crisisAlimentaria: 'agricultura',
   cierreEmpresas: 'empresas',
@@ -431,7 +440,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
         ]
       : []),
     ...(hecho.resultado
-      ? [t(`juego.hechos.resultados.${hecho.resultado}`)]
+      ? [t(`juego.hechos.${hecho.fin ? 'obras' : 'resultados'}.${hecho.resultado}`)]
       : hecho.resuelve
         ? [t('juego.hechos.resultados.espera')]
         : []),

@@ -44,6 +44,7 @@ import {
   type ValorImpuesto,
 } from './impuestos';
 import type { Sistema } from './motor';
+import { gastoEnObras, pagarObras, type Proyecto } from './obras';
 import type { ServiciosPais } from './servicios';
 import type { EfectosImpuestos } from './efectos-impuestos';
 import type { EstadoPais, Partida as PartidaJuego } from './partida';
@@ -202,6 +203,8 @@ export interface PresupuestoPais {
   servicios?: ServiciosPais;
   /** Lo que los impuestos hacen a los precios, la desigualdad y las empresas (tarea f25-t1). */
   efectos?: EfectosImpuestos;
+  /** Los préstamos pedidos para algo concreto, en obras o ya terminados (tarea f32-t1). */
+  proyectos?: Proyecto[];
   /** Cómo era al empezar, para llevar a la economía lo que se decide (Fase 19). */
   referencia: ReferenciaPresupuesto;
   /**
@@ -625,10 +628,13 @@ export function llevarALaEconomia(presupuesto: PresupuestoPais, economia: Econom
   const partes = porPartidas(presupuesto);
   const delPotencial = (valor: number): number => valor / potencial;
   const demanda = economia.demandaBase;
+  const deObras = gastoEnObras(presupuesto);
   if (ref.funcionamiento > 0) {
     demanda.consumoPublico =
       (ref.demanda.consumoPublico * delPotencial(partes.personal + partes.mantenimiento)) /
-      ref.funcionamiento;
+        ref.funcionamiento +
+      // Las obras que se pagan con un préstamo, mientras duran (tarea f32-t1).
+      delPotencial(deObras.obras);
   }
   demanda.inversion = Math.max(
     0,
@@ -656,7 +662,7 @@ export function llevarALaEconomia(presupuesto: PresupuestoPais, economia: Econom
   }
   demanda.inversion = Math.max(0, demanda.inversion - PROPENSION_INVERSION * deMas.empresas);
   const masTransferencias =
-    delPotencial(transferencias(presupuesto, ref.paro)) - ref.transferencias;
+    delPotencial(transferencias(presupuesto, ref.paro) + deObras.hogares) - ref.transferencias;
   demanda.consumo = Math.max(
     0,
     ref.demanda.consumo + h.propensionConsumo * (masTransferencias - impuestos - deMas.hogares),
@@ -882,6 +888,8 @@ export function avanzarPresupuesto(
       amortizarDeuda(presupuesto, estado, estado.tesoreria - e.objetivoMeses * gastoMes);
     }
   }
+  // Las obras que se pagan con un préstamo (tarea f32-t1).
+  pagarObras(presupuesto);
   // Lo decidido llega a la economía (para el mes que viene).
   llevarALaEconomia(presupuesto, economia);
   anotarMes(presupuesto, pib);

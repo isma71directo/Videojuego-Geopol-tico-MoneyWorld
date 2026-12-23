@@ -1504,7 +1504,12 @@
       "recomprarCaro": "Atención: se paga más de lo que se debe. Solo se retiran {retirada} de deuda (y {ahorro} de intereses al año), desde el {fecha}.",
       "recomprarVacio": "La recompra emplea dinero de la tesorería para retirar deuda antes de su vencimiento.",
       "botonRecomprar": "Recomprar",
-      "ordenado": "Aprobado: entra en vigor el próximo mes."
+      "ordenado": "Aprobado: entra en vigor el próximo mes.",
+      "partes": {
+        "etiqueta": "Partes de Deuda y Tesoro",
+        "resumen": "Situación",
+        "prestamos": "Préstamos para invertir"
+      }
     },
     "pesoDeuda": {
       "titulo": "Lo que pesa la deuda",
@@ -1533,6 +1538,96 @@
       "serie": "Hasta hoy",
       "seriePrevista": "Con lo decidido, dentro de un año",
       "fecha": "Mes"
+    },
+    "prestamos": {
+      "intro": "Un préstamo para algo concreto. Si sale bien, la economía crece, el Estado recauda más y el préstamo se paga solo. Si sale mal, queda la deuda.",
+      "paraQue": "Destino del préstamo",
+      "resumen": "{bien} de salir bien · se paga en {anios}",
+      "nadaQueda": "Popularidad ahora; no se recupera nada",
+      "yaEnObras": "En marcha",
+      "unAnio": "1 año",
+      "anios": "{n} años",
+      "noSePaga": "más de 40 años",
+      "unMes": "1 mes",
+      "meses": "{n} meses",
+      "depende": "El resultado depende del nivel del servicio y de la persona al frente de {ministerio}. Cuanto más dinero se pide, más difícil es gestionarlo bien.",
+      "cuanto": "Importe",
+      "importe": "{dinero} · {parte} % de los ingresos",
+      "interes": "Interés",
+      "obras": "Duración de las obras",
+      "dura": "Duración de las ayudas",
+      "intereses": "Intereses al año",
+      "mantener": "Conservación al año",
+      "mientras": "Popularidad mientras duran",
+      "alAcabar": "Al terminar las ayudas se pierde esa popularidad y baja algo más durante unos meses ({puntos}). La economía crece mientras se reparte el dinero y después vuelve a su nivel. La deuda permanece.",
+      "columnas": {
+        "siSale": "Resultado",
+        "economia": "Economía",
+        "recauda": "Recaudación al año",
+        "pagado": "Se paga en",
+        "popularidad": "Popularidad"
+      },
+      "resultados": {
+        "bien": "Bien",
+        "regular": "Regular",
+        "mal": "Mal"
+      },
+      "pedir": "Pedir {dinero}",
+      "impide": {
+        "crisis": "Durante un rescate o un impago no hay préstamos para invertir.",
+        "cerrado": "Los mercados no prestan al país.",
+        "enObras": "Ya hay un préstamo en marcha para este destino. Se puede pedir otro cuando termine.",
+        "demasiados": "Hay demasiados préstamos en marcha a la vez. Conviene esperar a que terminen algunas obras."
+      },
+      "pedidos": "Préstamos pedidos",
+      "avance": "Avance de las obras",
+      "enObras": "En obras: faltan {meses}.",
+      "repartiendo": "Se está repartiendo: faltan {meses}.",
+      "parada": "Obras paradas por falta de crédito desde hace {meses}. Al cabo de un año se abandonan.",
+      "abandonada": "Obras abandonadas por falta de crédito. La deuda permanece.",
+      "repartido": "Dinero repartido. La deuda permanece.",
+      "termino": "Terminado el {fecha}. Resultado: {resultado}.",
+      "gastado": "Gastado hasta hoy",
+      "daAlAnio": "Recaudación al año",
+      "cuestaAlAnio": "Coste al año",
+      "hastaHoy": "Saldo hasta hoy",
+      "fines": {
+        "obras": {
+          "nombre": "Carreteras, trenes y puertos",
+          "que": "las obras de carreteras, trenes y puertos",
+          "texto": "Abarata el transporte y ayuda a todas las empresas. Es una inversión segura si el ministerio funciona."
+        },
+        "energia": {
+          "nombre": "Centrales y redes eléctricas",
+          "que": "las nuevas centrales y redes eléctricas",
+          "texto": "Energía más barata y con menos cortes. Las obras son largas; los efectos, rápidos."
+        },
+        "industria": {
+          "nombre": "Fábricas y polígonos",
+          "que": "las nuevas fábricas y polígonos",
+          "texto": "Se nota antes que las demás y da más si sale bien, pero es la más arriesgada."
+        },
+        "ciencia": {
+          "nombre": "Laboratorios y tecnología",
+          "que": "los nuevos laboratorios y centros tecnológicos",
+          "texto": "Es lo que más hace crecer la economía, pero tarda unos diez años en notarse del todo."
+        },
+        "educacion": {
+          "nombre": "Escuelas y universidades",
+          "que": "las nuevas escuelas y universidades",
+          "texto": "Casi siempre sale bien. Tarda años en notarse y es lo que más cuesta conservar."
+        },
+        "vivienda": {
+          "nombre": "Vivienda pública",
+          "que": "las nuevas viviendas públicas",
+          "texto": "Aumenta mucho la popularidad y crea empleo durante las obras. La economía crece poco."
+        },
+        "corriente": {
+          "nombre": "Sueldos y ayudas",
+          "que": "las ayudas a las familias",
+          "texto": "Dinero para las familias durante un año. Aumenta la popularidad al momento y no deja nada hecho. El interés es mayor, porque no se ve con qué se devolverá."
+        }
+      }
     },
     "quiebra": {
       "pasosTitulo": "Fases de la quiebra",
@@ -3116,6 +3211,26 @@
           "nombre": "Cierre de organismos duplicados",
           "titular": "{pais} cierra organismos públicos duplicados",
           "texto": "Se cierran los que hacen el mismo trabajo en distintas administraciones."
+        },
+        "prestamoConFin": {
+          "nombre": "Préstamo para invertir",
+          "titular": "{pais} pide un préstamo para {queFin}",
+          "texto": "El dinero llega poco a poco, mientras se gasta. La deuda aumenta."
+        },
+        "obraTerminada": {
+          "nombre": "Obras terminadas",
+          "titular": "{pais} termina {queFin}",
+          "texto": "Se han pagado con un préstamo."
+        },
+        "obraAbandonada": {
+          "nombre": "Obras abandonadas",
+          "titular": "{pais} abandona {queFin}",
+          "texto": "Sin crédito no se han podido terminar. Queda la deuda de lo gastado."
+        },
+        "ayudasAcabadas": {
+          "nombre": "Fin de las ayudas",
+          "titular": "{pais} deja de repartir ayudas pagadas con un préstamo",
+          "texto": "El dinero prestado se ha acabado. Queda la deuda."
         }
       },
       "clases": {
@@ -3153,7 +3268,8 @@
         "dineroInvertido": "Dinero invertido",
         "dineroCobrado": "Dinero cobrado",
         "prestanAlAnio": "Préstamos al año",
-        "empleos": "Empleos creados"
+        "empleos": "Empleos creados",
+        "importePrestamo": "Préstamo"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -3166,6 +3282,11 @@
         "bien": "{ley}: resultado favorable en {pais}",
         "regular": "{ley}: resultado limitado en {pais}",
         "mal": "{ley}: resultado desfavorable en {pais}"
+      },
+      "obras": {
+        "bien": "El resultado es bueno: la economía crecerá más y el Estado recaudará más.",
+        "regular": "El resultado es discreto: da la mitad de lo esperado y ha costado algo más.",
+        "mal": "El resultado es malo: apenas da nada y ha costado mucho más de lo previsto."
       }
     },
     "respuesta": {

@@ -572,6 +572,31 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **El crédito vuelve poco a poco tras un impago:** al principio casi nadie presta (como con una prima de 12 puntos) y al final de los cuatro años, casi como antes (3 puntos). Sustituye a la prima sin límite de la Fase 18, que hacía inútil cualquier medida.
 - **Comprobado:** si no se hace nada, el Gobierno de España cae a los 22 meses, más o menos. Con buenas medidas a tiempo, Italia y Portugal salen en unos tres años; España, con el déficit de 2010, necesita además el rescate. En el mundo (dos partidas de nueve años) hay unos diez impagos, seis o siete llegan a la segunda fase y como mucho cae un Gobierno.
 
+**Préstamos para invertir (tarea f32-t1; parámetros en `src/sim/config/proyectos.json`):**
+- **Qué son:** un préstamo a diez años para algo concreto, de entre el 1 % y el 10 % de lo que ingresa el Estado en un año. Como mucho, un 20 % en marcha a la vez y uno por destino.
+- **Siete destinos:**
+
+  | Destino | Obras | Se nota del todo en | Cómo es |
+  | --- | --- | --- | --- |
+  | Carreteras, trenes y puertos | 30 meses | 3 años | Seguro si el ministerio funciona |
+  | Centrales y redes eléctricas | 36 meses | 2 años | Obras largas, efectos rápidos |
+  | Fábricas y polígonos | 18 meses | 2 años | El más rápido y el más arriesgado |
+  | Laboratorios y tecnología | 36 meses | 7 años | Lo que más da, y lo que más tarda |
+  | Escuelas y universidades | 24 meses | 8 años | Casi siempre sale bien; caro de conservar |
+  | Vivienda pública | 24 meses | 2 años | Da popularidad y poco crecimiento |
+  | Sueldos y ayudas | 12 meses | — | Popularidad mientras dura; no deja nada, y el interés es mayor |
+
+- **El dinero llega mientras duran las obras** y se gasta en ellas: la deuda sube y hay más trabajo. Si los mercados dejan de prestar, las obras se paran y, al año, se abandonan.
+- **Al terminar se ve cómo han salido**, como una ley: depende del servicio de su ministerio, de quien lo lleva, de la suerte y de lo que se ha pedido (cuanto más, más difícil).
+  - Bien: la economía crece, el Estado recauda más y el préstamo se paga solo en unos 13 a 20 años.
+  - Regular: da la mitad y cuesta un 10 % más.
+  - Mal: no da casi nada, cuesta un 35 % más y se pierden 3 puntos de popularidad.
+- **Repetir lo mismo da cada vez menos**, y lo que se hace hay que conservarlo: su coste se suma al presupuesto de su ministerio.
+- **Antes de pedirlo** se comparan todos los destinos con el mismo dinero, con sus probabilidades y lo que da cada resultado. Después, cada préstamo dice lo que ha dado y lo que ha costado hasta hoy.
+- **La IA también los pide:** uno cada ocho años, más o menos, si le prestan barato; los gobiernos derrochadores, a menudo para sueldos y ayudas.
+- **Comprobado (seis años, con los préstamos de la IA y sin ellos):** la deuda y el crecimiento del mundo casi no cambian.
+- **En pantalla:** Economía y Hacienda › Deuda y Tesoro se divide en partes: «Situación» y «Préstamos para invertir».
+
 **Decisiones del jugador (18/11/2026, tras probar la v0.18.0: presupuesto en dinero y Hacienda jugable):**
 - **El presupuesto se ve en dinero**, no en % del PIB:
   - cada ingreso, como parte de lo recaudado;
@@ -3071,6 +3096,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Cinco fases nuevas y las demás, renumeradas: 31, deuda con consecuencias; 32, jugar con la deuda; 33, acciones de cada ministerio; 34, reuniones con personajes; 60, servicios secretos y juego sucio (antes, en la v1.3) | Mensaje del jugador: endeudarse casi no tenía consecuencias, y el juego debe parecerse más a Power & Revolution | 6.2, 7, 9, 13 |
 | 23/12/2026 | Deuda: el castigo es gradual (más intereses, menos crecimiento y menos popularidad), también con moneda propia; la quiebra va por fases con decisiones y puede acabar con el Gobierno (el fin de la partida se puede desactivar). Con la deuda también se gana: invertir con ella, bonos para la población, elegir a quién se debe y comprar la de otros países | Respuestas del jugador al plan de la Fase 31 | 6.2, 9, 13 |
 | 23/12/2026 | El aspecto del juego se mantiene; lo que se acerca a Power & Revolution es la mecánica de la interfaz (listas de acciones, cifras que se cambian en el sitio, fichas de personajes) | Respuesta del jugador al plan de la Fase 31 | 7 |
+| 23/12/2026 | Préstamos con siete destinos: seis inversiones que pueden salir bien o mal y el gasto corriente, que solo da popularidad mientras dura (Fase 32) | La deuda también sirve para ganar algo, si se usa bien |
 
 ---
 

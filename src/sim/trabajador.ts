@@ -20,6 +20,7 @@ import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
 import { sistemaQuiebra } from './quiebra';
 import { sistemaHacienda } from './hacienda';
+import { sistemaProyectos } from './proyectos';
 import { sistemaEfectos } from './efectos-impuestos';
 import { sistemaServicios } from './servicios';
 import { sistemaAcreedores } from './acreedores';
@@ -45,6 +46,7 @@ const sistemas = [
   sistemaQuiebra,
   sistemaAcreedores,
   sistemaHacienda,
+  sistemaProyectos,
   sistemaEfectos,
   sistemaServicios,
   sistemaAlertas,

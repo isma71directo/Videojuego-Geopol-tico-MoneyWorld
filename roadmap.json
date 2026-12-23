@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.32.0",
-  "actualizado": "2026-12-23T09:10:52Z",
+  "actualizado": "2026-12-23T09:45:35Z",
   "faseActiva": "fase-32",
   "ultimaSesion": {
     "fecha": "2026-12-23",
     "resumen": "Fase 31 cerrada (v0.32.0): la deuda castiga poco a poco y la quiebra va por fases, con medidas en cada una y el fin de la partida.",
-    "siguientePaso": "Fase 32, jugar con la deuda (plan ya aprobado): préstamos con un fin, a quién se debe, comprar deuda de otros países y audiovisual.",
+    "siguientePaso": "f32-t2: a quién se debe (bancos, población, fondos y otros países), con intereses distintos y presiones.",
     "pendienteDelJugador": ["Probar la v0.32.0 en el PC y fusionar su PR"]
   },
   "etapas": [
@@ -1789,7 +1789,7 @@
           "titulo": "Audiovisual: el peso de la deuda en gráficos, ilustración de la quiebra y sonidos",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/d420274220cd97c00f7df91e3456bef73b760fa7"
         }
       ]
     },
@@ -1802,13 +1802,13 @@
       "dependeDe": ["fase-31"],
       "hechoCuando": "La deuda bien usada se paga sola y deber a otro país tiene consecuencias",
       "pruebaJugador": "Pedir un préstamo para obras y otro para gasto corriente, y comparar; vender deuda a otro país y comprar la suya",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f32-t1",
           "titulo": "Deuda para invertir: préstamos con un fin concreto, que dan crecimiento si el fin es bueno",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         },
         {

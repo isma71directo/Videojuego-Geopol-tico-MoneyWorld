@@ -14,6 +14,7 @@ import { dolares, porcentaje, puntos } from '../compartido/formato';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { t } from '../i18n';
 import config from '../sim/config/presupuesto.json';
+import type { PaisConDatos } from '../sim/acontecimientos';
 import { UMBRAL_CIERRE } from '../sim/deuda';
 import { fechaDeAplicacion } from '../sim/hacienda';
 import {
@@ -32,6 +33,7 @@ import {
   type NegociacionDeuda,
   type OfertaAyuda,
 } from '../sim/acreedores';
+import type { AccionDeuda } from '../sim/jugar-deuda';
 import type { Efecto } from '../av/sonido';
 import { animar } from './componentes/animacion';
 import {
@@ -51,6 +53,7 @@ import {
   sonarAlSoltar,
   type FuenteEditor,
 } from './presupuesto-editable';
+import { borradorPrestamo, panelPrestamos } from './prestamos-vista';
 import { pesoDeLaDeuda } from './peso-deuda-vista';
 import { distintivoRating } from './rating';
 import './estilos/presupuesto.css';
@@ -76,6 +79,9 @@ export interface OpcionesDeudaTesoro {
   enviarNegociacion?: (accion: AccionNegociacion) => void;
   /** Lo que le ofrecen hoy para pedir ayuda (tarea f20-t3; sin esto, nada). */
   ofertas?: () => readonly OfertaAyuda[];
+  /** El país entero y cómo se manda lo que se decide sobre su deuda (Fase 32). */
+  estado?: () => PaisConDatos | null;
+  jugar?: (accion: AccionDeuda) => void;
   /** La quiebra, si la hay: lo primero de la pestaña (tarea f31-t3). */
   quiebra?: () => HTMLElement | null;
 }
@@ -135,6 +141,10 @@ export function emisionCon(
   }
   return { tipo, vida };
 }
+
+/** Las partes de la pestaña (Fase 32), cada una con su icono. */
+const PARTES = { resumen: 'tesoreria', prestamos: 'inversion' } as const;
+type Parte = keyof typeof PARTES;
 
 /** Lo que se prepara en la pestaña (se conserva al cambiar de mes). */
 interface Borrador {
@@ -208,9 +218,52 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
     'aria-label': t('juego.tesoro.titulo'),
   });
   let borrador = borradorVacio();
+  const prestamo = borradorPrestamo();
+  let parte: Parte = 'resumen';
+  /** Mientras se mueve un mando no se repinta. */
+  let moviendo = false;
   const borradorNegociacion = borradorNegociacionInicial();
   const aviso = el('p', { class: 'presupuesto-editable__aviso', role: 'status' });
 
+  const cabeceraDeLaPestana = (): HTMLElement =>
+    el(
+      'p',
+      { class: 'economia__cabecera' },
+      icono('tesoreria'),
+      el('strong', {}, t('juego.tesoro.titulo')),
+    );
+  /** Los botones para ir de una parte a otra. */
+  const partes = (): HTMLElement[] => [
+    el(
+      'div',
+      {
+        class: 'deuda-tesoro__partes',
+        role: 'group',
+        'aria-label': t('juego.tesoro.partes.etiqueta'),
+      },
+      ...(Object.keys(PARTES) as Parte[]).map((id) => {
+        const b = el(
+          'button',
+          {
+            type: 'button',
+            class: 'deuda-tesoro__parte',
+            'data-parte': id,
+            'aria-pressed': String(id === parte),
+          },
+          icono(PARTES[id]),
+          el('span', {}, t(`juego.tesoro.partes.${id}`)),
+        );
+        b.addEventListener('click', () => {
+          if (parte === id) return;
+          sonar('pestana');
+          parte = id;
+          pintar();
+          elemento.querySelector<HTMLElement>(`[data-parte='${id}']`)?.focus();
+        });
+        return b;
+      }),
+    ),
+  ];
   const pintar = (): void => {
     const actual = opciones.fuente();
     const presupuesto = actual?.presupuesto ?? null;
@@ -218,6 +271,22 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
     if (!actual || !presupuesto || !economia) {
       elemento.replaceChildren(
         el('p', { class: 'economia__vacio' }, t('juego.presupuesto.sinDatos')),
+      );
+      return;
+    }
+    const propio = opciones.estado?.() ?? null;
+    if (propio && parte === 'prestamos') {
+      elemento.replaceChildren(
+        cabeceraDeLaPestana(),
+        ...partes(),
+        panelPrestamos({
+          estado: propio,
+          fecha: actual.fecha,
+          borrador: prestamo,
+          decidir: (accion) => opciones.jugar?.(accion),
+          alMover: (ahora) => (moviendo = ahora),
+          alElegir: pintar,
+        }),
       );
       return;
     }
@@ -498,12 +567,8 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
       pendientesDe(presupuesto, actual.fecha).filter(({ cambio }) => DEL_TESORO.has(cambio.tipo)),
     );
     elemento.replaceChildren(
-      el(
-        'p',
-        { class: 'economia__cabecera' },
-        icono('tesoreria'),
-        el('strong', {}, t('juego.tesoro.titulo')),
-      ),
+      cabeceraDeLaPestana(),
+      ...(propio ? partes() : []),
       cabecera,
       ...[rating, opciones.quiebra?.() ?? null, pesoDeLaDeuda(actual)].filter((x) => x !== null),
       el('h3', { class: 'panel-pais__apartado' }, t('juego.tesoro.tiposTitulo')),
@@ -565,6 +630,7 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
   const vista: DeudaTesoro = {
     elemento,
     actualizar: () => {
+      if (moviendo) return;
       animarCalendario = true;
       pintar();
     },

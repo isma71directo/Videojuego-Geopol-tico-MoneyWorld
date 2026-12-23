@@ -1,0 +1,228 @@
+/* Deuda y Tesoro › Préstamos para invertir (tarea f32-t1). */
+.prestamos__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.8fr) minmax(0, 1.6fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.prestamos__fines {
+  display: grid;
+  gap: 6px;
+}
+
+.prestamos__fin {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 1px 10px;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.prestamos__fin .icono {
+  grid-row: span 2;
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.prestamos__fin strong {
+  font-size: 13px;
+}
+
+.prestamos__fin span {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.prestamos__fin:hover {
+  border-color: var(--acento);
+}
+
+.prestamos__fin[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, var(--superficie-2));
+}
+
+.prestamos__preparar {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.prestamos__detalle {
+  display: grid;
+  gap: 10px;
+}
+
+.prestamos h4 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+}
+
+.prestamos h4 .icono {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.prestamos h4 > span:last-child {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prestamos__tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.prestamos__tabla th,
+.prestamos__tabla td {
+  padding: 5px 8px;
+  border-block-end: 1px solid var(--borde);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.prestamos__tabla th:first-child {
+  text-align: start;
+}
+
+.prestamos__tabla thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.prestamos__tabla small {
+  margin-inline-start: 6px;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.prestamos__impide {
+  margin: 0;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--en-curso);
+  background: color-mix(in srgb, var(--en-curso) 12%, transparent);
+  font-size: 12.5px;
+}
+
+.prestamos__pie {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.prestamos__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prestamos__tarjeta {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid var(--acento);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.prestamos__tarjeta[data-resultado='bien'] {
+  border-inline-start-color: var(--hecha);
+}
+
+.prestamos__tarjeta[data-resultado='mal'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.prestamos__avance {
+  block-size: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.prestamos__avance > span {
+  display: block;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--acento);
+}
+
+@container (inline-size < 620px) {
+  .prestamos__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prestamos__fines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prestamos__fin {
+    padding: 5px 8px;
+  }
+
+  .prestamos__fin strong {
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+}
+
+/* Las partes de Deuda y Tesoro. */
+.deuda-tesoro__partes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 4px 12px;
+}
+
+.deuda-tesoro__parte {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.deuda-tesoro__parte .icono {
+  inline-size: 17px;
+  block-size: 17px;
+}
+
+.deuda-tesoro__parte:hover {
+  border-color: var(--acento);
+  color: var(--texto);
+}
+
+.deuda-tesoro__parte[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, var(--superficie-2));
+  color: var(--texto);
+}

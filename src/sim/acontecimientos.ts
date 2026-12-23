@@ -21,6 +21,7 @@ import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector }
 import { sumarDias } from './efectos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
+import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
 import type { CambioDeMinistro } from './ministros';
@@ -119,6 +120,8 @@ export interface Acontecimiento {
   /** En un choque entre ministros: por qué y cómo se ha resuelto. */
   tema?: TemaChoque;
   como?: 'apoyo' | 'acuerdo' | 'roto';
+  /** En un préstamo con un fin: para qué (src/sim/proyectos.ts). */
+  fin?: Fin;
   /** En la crisis de un banco: cuál es (su número en el país). */
   entidad?: number;
   /** Los países cuyos bancos pierden dinero por esto, y cuánto (dólares). */
