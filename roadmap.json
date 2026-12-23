@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.32.0",
-  "actualizado": "2026-12-23T10:07:20Z",
-  "faseActiva": "fase-32",
+  "versionActual": "0.33.0",
+  "actualizado": "2026-12-23T10:11:53Z",
+  "faseActiva": "fase-33",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Fase 31 cerrada (v0.32.0): la deuda castiga poco a poco y la quiebra va por fases, con medidas en cada una y el fin de la partida.",
-    "siguientePaso": "f32-t4: audiovisual de la deuda (gráfico animado de los acreedores, sonidos y escena) y cerrar la v0.33.0 con su PR.",
-    "pendienteDelJugador": ["Probar la v0.32.0 en el PC y fusionar su PR"]
+    "resumen": "Fase 32 cerrada (v0.33.0): préstamos para invertir, a quién se debe, bonos para la población, presiones de los países acreedores y compra de deuda de otros países.",
+    "siguientePaso": "Preparar el plan de la Fase 33 (acciones de cada ministerio) con preguntas al jugador antes de programar.",
+    "pendienteDelJugador": ["Probar la v0.33.0 en el PC y fusionar su PR"]
   },
   "etapas": [
     {
@@ -1802,7 +1802,7 @@
       "dependeDe": ["fase-31"],
       "hechoCuando": "La deuda bien usada se paga sola y deber a otro país tiene consecuencias",
       "pruebaJugador": "Pedir un préstamo para obras y otro para gasto corriente, y comparar; vender deuda a otro país y comprar la suya",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f32-t1",
@@ -1823,13 +1823,13 @@
           "titulo": "Comprar deuda de otros países: intereses, influencia y el riesgo de que no paguen",
           "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/1e0cbd34cc6b4b416e88d377c1b27907ca999d2a"
         },
         {
           "id": "f32-t4",
           "titulo": "Audiovisual: el reparto de la deuda en un gráfico, iconos de los acreedores y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-23",
           "enlace": ""
         }
       ]
@@ -5508,6 +5508,17 @@
         "Si cae el Gobierno, acaba la partida, con un resumen de cómo se llegó hasta ahí. Se puede desactivar al crear la partida",
         "En un impago ya no se recorta solo: lo decide el jugador. Los asesores avisan antes de que se cierre el crédito",
         "Ilustraciones y sonidos propios de cada fase de la quiebra"
+      ]
+    },
+    {
+      "version": "0.33.0",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Préstamos para invertir: siete destinos, con lo que cuestan, lo que pueden dar y su riesgo. Las obras pueden retrasarse, encarecerse o salir mal, y el gasto corriente solo da popularidad mientras dura",
+        "A quién se debe: bancos del país, fondos, otros países, familias y organismos. Se decide a quién se ofrece la deuda nueva, se lanzan bonos para la población y se vende deuda a otro país",
+        "Un país acreedor puede presionar: abrir el mercado, apoyo político, más intereses… Se negocia, se acepta, se rechaza o se deja pasar",
+        "Comprar deuda de otros países: da intereses y se puede perder si no pagan o si su moneda cae. Con el 4 % de su deuda se les puede pedir algo",
+        "El gráfico de los acreedores se mueve al cambiar, una escena de la sala de reuniones y cinco sonidos nuevos"
       ]
     }
   ]

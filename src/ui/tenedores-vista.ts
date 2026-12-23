@@ -27,6 +27,7 @@ import {
 import {
   ajusteDelTipo,
   INTERESES_BONOS,
+  loQueTiene,
   parteDelPais,
   partesDe,
   PREFERENCIAS,
@@ -70,6 +71,8 @@ export interface BorradorTenedores {
   bonos: number;
   /** Lo que se vende a un país, en centésimas de lo más que compra. */
   venta: number;
+  /** Lo que tenía cada uno la última vez que se ha visto (tanto por uno). */
+  antes?: Record<Tenedor, number>;
 }
 export const borradorTenedores = (): BorradorTenedores => ({
   interes: 'mercado',
@@ -93,15 +96,23 @@ export const banderaDe = (id: string): HTMLElement =>
   el('img', { class: 'tenedores__bandera', src: urlBandera(id), alt: '' });
 
 /** Quién tiene la deuda: la barra y, de cada uno, lo que tiene, lo que ha cambiado y lo que supone. */
-function reparto(estado: PaisConDatos, tenedores: Tenedores): HTMLElement[] {
+function reparto(
+  estado: PaisConDatos,
+  tenedores: Tenedores,
+  borrador: BorradorTenedores,
+): HTMLElement[] {
   const { presupuesto } = estado;
   const partes = partesDe(presupuesto);
+  // (La primera vez, la barra se despliega desde la de 2010.)
+  const antes = borrador.antes ?? tenedores.de2010;
+  borrador.antes = partes;
   return [
     barraDePartes({
       titulo: t(`${c}.reparto`),
       partes: TENEDORES.map((quien, i) => ({
         etiqueta: nombreDelTenedor(quien),
         valor: partes[quien] * presupuesto.deuda,
+        antes: antes[quien] * presupuesto.deuda,
         color: i,
       })),
       formato: dolares,
@@ -118,7 +129,11 @@ function reparto(estado: PaisConDatos, tenedores: Tenedores): HTMLElement[] {
           el(
             'span',
             {},
-            el('strong', {}, `${nombreDelTenedor(quien)} · ${porCiento(partes[quien])}`),
+            el(
+              'strong',
+              {},
+              `${nombreDelTenedor(quien)} · ${porCiento(partes[quien]).replace(' ', '\u00a0')}`,
+            ),
             cambio ? el('small', {}, t(`${c}.desde2010`, { puntos: conSigno(cambio) })) : null,
             el('span', {}, t(`${c}.quien.${quien}.texto`)),
           ),
@@ -132,7 +147,9 @@ function reparto(estado: PaisConDatos, tenedores: Tenedores): HTMLElement[] {
 function paisesAcreedores(o: OpcionesTenedores, tenedores: Tenedores): HTMLElement | null {
   const { presupuesto } = o.estado;
   const { fecha } = o.partida;
-  const filas = Object.entries(tenedores.paises)
+  // (Lo de sus bancos y ahorradores, y lo que ha comprado su Estado.)
+  const filas = Object.keys({ ...tenedores.paises, ...tenedores.tesoros })
+    .map((id): [string, number] => [id, loQueTiene(tenedores, id)])
     .filter(([, debe]) => debe > 0.001 * presupuesto.deuda)
     .sort(([, x], [, y]) => y - x)
     .slice(0, 8);
@@ -281,7 +298,7 @@ function bonos(o: OpcionesTenedores, tenedores: Tenedores): HTMLElement[] {
   const lanzar = boton(
     '',
     () => {
-      sonar('presupuestoAprobado');
+      sonar('bonosALaVenta');
       o.decidir({ tipo: 'bonos', interes: borrador.interes, importe: importe() });
     },
     { class: 'boton boton--principal' },
@@ -393,7 +410,7 @@ function venta(o: OpcionesTenedores): HTMLElement[] {
             ),
           ),
           boton(t(`${c}.venta.vender`, { dinero: dolares(dinero) }), () => {
-            sonar('presupuestoAprobado');
+            sonar('prestamoFirmado');
             o.decidir({ tipo: 'venderAPais', pais: oferta.pais, importe: dinero });
           }),
         );
@@ -438,7 +455,7 @@ export function panelTenedores(o: OpcionesTenedores): HTMLElement {
     'div',
     { class: 'tenedores' },
     nota(t(`${c}.intro`)),
-    ...reparto(o.estado, tenedores),
+    ...reparto(o.estado, tenedores, o.borrador),
     apartado('paises', nota(t(`${c}.paisesAyuda`)), paisesAcreedores(o, tenedores)),
     apartado('nueva', nota(t(`${c}.nuevaAyuda`)), preferencias(o, tenedores)),
     el(

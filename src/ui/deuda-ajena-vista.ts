@@ -2,6 +2,7 @@
  * Deuda y Tesoro › Deuda de otros países (tarea f32-t3): lo que se tiene y lo que da, comprar la de
  * un país, venderla y presionar con ella. Lo calcula y lo aplica el motor (src/sim/deuda-ajena.ts).
  */
+import { escenaCumbre } from '../av/escena-cumbre';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, porcentaje } from '../compartido/formato';
 import { t } from '../i18n';
@@ -53,6 +54,8 @@ export interface BorradorAjena {
   pais: string | null;
   /** Lo que se compra, en centésimas de lo más que se puede. */
   parte: number;
+  /** El país al que se le acaba de pedir algo, y si ya ha sonado su respuesta. */
+  pedido?: { pais: string; suena: boolean };
 }
 export const borradorAjena = (): BorradorAjena => ({ orden: 'rinden', pais: null, parte: 25 });
 
@@ -223,7 +226,9 @@ function prepararCompra(o: OpcionesAjena, estado: PaisConDatos, v: DeudaEnVenta)
   const { borrador } = o;
   const propio = estado.presupuesto.tesoro.tipos.bonos10;
   const cabecera = el('h4', {}, banderaDe(v.pais), nombrePais(v.pais));
-  const cuesta = nota(t(`${c}.cuesta`, { interes: porcentaje(100 * propio) }));
+  const cuesta = nota(
+    t(`${c}.cuesta`, { interes: porcentaje(100 * propio).replace(' ', '\u00a0') }),
+  );
   // Lo que se gana de verdad: el interés, menos lo que se espera perder con su moneda y un impago.
   const dato = (id: string, valor: number, tono?: string): HTMLElement[] => [
     el('dt', {}, t(`${c}.cuentas.${id}`)),
@@ -291,6 +296,32 @@ function prepararCompra(o: OpcionesAjena, estado: PaisConDatos, v: DeudaEnVenta)
   );
 }
 
+const SONIDO_RESPUESTA = {
+  bien: 'negociacionAcuerdo',
+  regular: 'negociacionContraoferta',
+  mal: 'negociacionRechazo',
+} as const;
+
+/** La respuesta a lo que se acaba de pedir: la sala, y cómo ha acabado. */
+function respuestaDelPais({ pais, estado, borrador }: OpcionesAjena): HTMLElement | null {
+  const { pedido } = borrador;
+  const resultado = pedido && estado.pedido?.[pedido.pais]?.resultado;
+  if (!pedido || !resultado) return null;
+  if (!pedido.suena) sonar(SONIDO_RESPUESTA[resultado]);
+  pedido.suena = true;
+  return el(
+    'div',
+    { class: 'ajena__respuesta', 'data-resultado': resultado, role: 'status' },
+    escenaCumbre(pais, pedido.pais, resultado === 'mal' ? 'ruptura' : 'acuerdo'),
+    el(
+      'p',
+      {},
+      el('strong', {}, `${nombrePais(pedido.pais)}: `),
+      t(`juego.hechos.peticion.${resultado}`),
+    ),
+  );
+}
+
 /** Pedirle algo a un país que debe mucho. */
 function presionar(o: OpcionesAjena): HTMLElement[] {
   const { partida, pais } = o;
@@ -298,6 +329,7 @@ function presionar(o: OpcionesAjena): HTMLElement[] {
   const deudores = paisesQueDeben(partida, pais);
   if (deudores.length === 0) return [vacio(t(`${c}.sinInfluencia`, { parte: desde }))];
   return [
+    ...[respuestaDelPais(o)].filter((x) => x !== null),
     el(
       'ul',
       { class: 'ajena__deudores' },
@@ -327,7 +359,8 @@ function presionar(o: OpcionesAjena): HTMLElement[] {
                 'small',
                 { class: 'ajena__espera' },
                 t(`${c}.impide.${impide}`, {
-                  fecha: impide === 'hacePoco' ? formatearFechaLarga(o.estado.pedido![id]!) : '',
+                  fecha:
+                    impide === 'hacePoco' ? formatearFechaLarga(o.estado.pedido![id]!.hasta) : '',
                 }),
               )
             : el(
@@ -339,6 +372,7 @@ function presionar(o: OpcionesAjena): HTMLElement[] {
                     t(`${c}.pedidos.${pide}.nombre`),
                     () => {
                       sonar('boton');
+                      o.borrador.pedido = { pais: id, suena: false };
                       o.decidir({ tipo: 'pedir', pais: id, pide });
                     },
                     {

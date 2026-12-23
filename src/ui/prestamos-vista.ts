@@ -139,7 +139,7 @@ function preparar(opciones: OpcionesPrestamos): HTMLElement {
   const pedir = boton(
     '',
     () => {
-      sonar('presupuestoAprobado');
+      sonar('prestamoFirmado');
       opciones.decidir({ tipo: 'prestamo', fin, importe: importe() });
     },
     { class: 'boton boton--principal', disabled: impide !== null },

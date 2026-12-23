@@ -31,8 +31,11 @@ import {
   revalorar,
   TENEDORES,
 } from '../src/sim/tenedores';
+import { escenaCumbre, MOMENTOS_CUMBRE } from '../src/av/escena-cumbre';
+import { EFECTOS } from '../src/av/sonido';
+import { barraDePartes } from '../src/ui/componentes/graficos';
 import { panelAjena, borradorAjena } from '../src/ui/deuda-ajena-vista';
-import { titularDe } from '../src/ui/hechos-vista';
+import { SONIDO_TIPO, titularDe } from '../src/ui/hechos-vista';
 
 const paises = JSON.parse(
   readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
@@ -244,5 +247,49 @@ describe('la IA y la pantalla', () => {
     panel.querySelector<HTMLButtonElement>('.ajena__preparar .boton--principal')!.click();
     panel.querySelector<HTMLButtonElement>('[data-pide="apoyo"]')!.click();
     expect(ordenes.map((o) => o.tipo)).toEqual(['venderDeuda', 'comprarDeuda', 'pedir']);
+  });
+});
+
+describe('lo que se ve y se oye (tarea f32-t4)', () => {
+  it('la sala tiene las dos banderas y cambia según cómo acabe', () => {
+    const escenas = MOMENTOS_CUMBRE.map((momento) => escenaCumbre('DEU', 'ESP', momento));
+    for (const escena of escenas) {
+      expect(escena.getAttribute('aria-hidden')).toBe('true');
+      expect(escena.innerHTML).not.toMatch(/NaN|undefined/);
+      const banderas = [...escena.querySelectorAll('image')].map((i) => i.getAttribute('href'));
+      expect(banderas).toHaveLength(2);
+      expect(new Set(banderas).size).toBe(2);
+    }
+    const [pide, acuerdo, ruptura] = escenas;
+    // Con un acuerdo se dan la mano; si no, los acreedores se han ido.
+    expect(acuerdo!.querySelectorAll('.escena-cumbre__acreedor')).toHaveLength(2);
+    expect(pide!.querySelectorAll('.escena-cumbre__acreedor')).toHaveLength(1);
+    expect(ruptura!.querySelector('.escena-cumbre__acreedor')).toBeNull();
+  });
+
+  it('cada momento de la deuda suena distinto, y tiene su nombre', () => {
+    const textos = JSON.parse(readFileSync(resolve('src/i18n/es.json'), 'utf8')) as object;
+    const nuevos = ['presionAcreedor', 'bonosVendidos', 'obraTerminada', 'deudaPerdida'] as const;
+    const suenan = nuevos.map((tipo) => SONIDO_TIPO[tipo]!);
+    expect(new Set(suenan).size).toBe(nuevos.length);
+    for (const efecto of [...suenan, 'prestamoFirmado'] as const) {
+      expect(EFECTOS[efecto].length, efecto).toBeGreaterThan(2);
+      expect(JSON.stringify(textos)).toContain(`"${efecto}":`);
+    }
+  });
+
+  it('el gráfico empieza en lo que había y pasa a lo de ahora', async () => {
+    const figura = barraDePartes({
+      titulo: 'Prueba',
+      partes: [
+        { etiqueta: 'A', valor: 60, antes: 80 },
+        { etiqueta: 'B', valor: 40, antes: 20 },
+      ],
+    });
+    const anchos = (): string[] =>
+      [...figura.querySelectorAll<HTMLElement>('.partes__bloque')].map((b) => b.style.flexGrow);
+    expect(anchos()).toEqual(['80', '20']);
+    await new Promise((listo) => setTimeout(listo, 80));
+    expect(anchos()).toEqual(['60', '40']);
   });
 });

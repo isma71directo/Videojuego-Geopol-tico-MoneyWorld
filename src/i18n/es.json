@@ -5807,6 +5807,11 @@
       "avisoAsesorGrave": "Aviso grave de un asesor",
       "informeNuevo": "Informe del mes: hay uno nuevo",
       "pagina": "Informe del mes: pasar de mes",
+      "prestamoFirmado": "Deuda: se firma un préstamo",
+      "bonosALaVenta": "Deuda: bonos para la población",
+      "presionAcreedor": "Deuda: un país acreedor presiona",
+      "obraInaugurada": "Deuda: se inaugura una obra",
+      "deudaPerdida": "Deuda: otro país no paga",
       "alertaImpago": "Alerta: el Estado deja de pagar",
       "alertaEstallido": "Alerta: huelgas y disturbios",
       "finPartida": "Fin de la partida"

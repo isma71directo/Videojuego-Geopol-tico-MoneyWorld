@@ -31,7 +31,7 @@ const SEDE: Record<MomentoQuiebra, Situacion> = {
 let cuenta = 0;
 
 /** Una persona de pie: la cabeza y el cuerpo, en un solo trazo. */
-const persona = (x: number, y: number, h: number): string => {
+export const persona = (x: number, y: number, h: number): string => {
   const [r, a] = [h * 0.13, h * 0.17];
   return `M${x - r} ${y - h + r}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - a} ${y}V${y - h * 0.58}q${a} ${-h * 0.18} ${2 * a} 0V${y}h${-a * 0.7}V${y - h * 0.32}h${-a * 0.6}V${y}z`;
 };

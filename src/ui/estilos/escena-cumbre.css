@@ -1,0 +1,104 @@
+/* La sala donde un país acreedor pide algo (tarea f32-t4). */
+.escena-cumbre {
+  display: block;
+  inline-size: 100%;
+  block-size: 132px;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-cumbre__pared {
+  fill: #1c2536;
+}
+
+.escena-cumbre__paneles {
+  fill: #222d42;
+  stroke: #2d3a54;
+}
+
+.escena-cumbre__ciudad {
+  fill: #26334a;
+}
+
+.escena-cumbre__marco {
+  fill: none;
+  stroke: #8a7350;
+  stroke-width: 3;
+}
+
+.escena-cumbre__mastil {
+  stroke: #b89a5e;
+  stroke-width: 3;
+}
+
+.escena-cumbre__pomo {
+  fill: #dcbf7c;
+}
+
+.escena-cumbre__sillas {
+  fill: #3b2d26;
+}
+
+.escena-cumbre__acreedor {
+  fill: #0f1524;
+}
+
+.escena-cumbre__deudor {
+  fill: #31415f;
+}
+
+.escena-cumbre__mesa {
+  fill: #6a4c35;
+}
+
+.escena-cumbre__frente {
+  fill: #4b3424;
+}
+
+.escena-cumbre__papel {
+  fill: #e6e9f0;
+}
+
+.escena-cumbre__vasos {
+  fill: rgb(190 214 240 / 0.6);
+}
+
+.escena-cumbre__deuda {
+  fill: none;
+  stroke: #d0453a;
+  stroke-width: 2.4;
+  stroke-dasharray: 60;
+  animation: cumbre-deuda 5s ease-in-out infinite;
+}
+
+.escena-cumbre__brazo,
+.escena-cumbre__brazo--otro {
+  fill: none;
+  stroke: #0f1524;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.escena-cumbre__brazo--otro {
+  stroke: #31415f;
+}
+
+.escena-cumbre[data-momento='acuerdo'] :is(.escena-cumbre__brazo, .escena-cumbre__brazo--otro) {
+  animation: cumbre-manos 1.1s ease-in-out 3;
+}
+
+@keyframes cumbre-deuda {
+  0% {
+    stroke-dashoffset: 60;
+  }
+
+  45%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cumbre-manos {
+  50% {
+    transform: translateY(-3px);
+  }
+}

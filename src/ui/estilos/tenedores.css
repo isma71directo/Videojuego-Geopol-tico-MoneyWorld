@@ -375,6 +375,18 @@
   margin-inline-start: 6px;
 }
 
+.ajena__respuesta {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.ajena__respuesta p {
+  margin: 0;
+  font-size: 13px;
+}
+
 .ajena__deudores {
   display: grid;
   gap: 6px;
@@ -418,6 +430,10 @@
 
 @container (inline-size < 620px) {
   .ajena__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ajena__respuesta {
     grid-template-columns: minmax(0, 1fr);
   }
 

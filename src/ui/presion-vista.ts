@@ -2,12 +2,13 @@
  * Un país acreedor pide algo (tarea f32-t2): lo que se le debe, lo que pide y lo que trae cada
  * respuesta; y, al decidir, cómo ha acabado. Lo calcula y lo aplica el motor (src/sim/quien-presta.ts).
  */
+import { escenaCumbre, type MomentoCumbre } from '../av/escena-cumbre';
 import { dolares, porcentaje, puntos as puntosDe } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { Partida } from '../sim/partida';
 import { preverPresion, type PrevisionPresion, type RespuestaAcreedor } from '../sim/quien-presta';
-import { parteDelPais } from '../sim/tenedores';
+import { loQueTiene, parteDelPais } from '../sim/tenedores';
 import { el, type Hijo } from './dom';
 import { cambioPorCiento, porCiento } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
@@ -49,8 +50,9 @@ export function presionPropia(
   const presupuesto = partida.paises[hecho.pais]?.presupuesto;
   if (!acreedor?.pide || !presupuesto) return [];
   const pais = nombrePais(acreedor.pais);
-  const debe = presupuesto.tenedores?.paises[acreedor.pais] ?? 0;
+  const debe = loQueTiene(presupuesto.tenedores, acreedor.pais);
   return [
+    escenaCumbre(acreedor.pais, hecho.pais, 'pide'),
     el(
       'p',
       { class: 'presion__quien' },
@@ -104,4 +106,19 @@ export function presionPropia(
       nota(t(`${c}.callar`)),
     ),
   ];
+}
+
+/** Cómo ha acabado: la sala, con el trato cerrado o con las sillas vacías. */
+export function balanceDeLaPresion({ pais, acreedor, emergencia }: Acontecimiento): Hijo[] {
+  const opcion = emergencia?.opcion as RespuestaAcreedor | undefined;
+  if (!acreedor) return [];
+  const trato = opcion === 'ceder' || (opcion === 'negociar' && !emergencia?.falla);
+  const momento: MomentoCumbre = trato ? 'acuerdo' : 'ruptura';
+  return [escenaCumbre(acreedor.pais, pais, momento)];
+}
+
+/** Cómo ha acabado una petición propia a otro país. */
+export function balanceDeLaPeticion({ pais, acreedor, resultado }: Acontecimiento): Hijo[] {
+  if (!acreedor) return [];
+  return [escenaCumbre(pais, acreedor.pais, resultado === 'mal' ? 'ruptura' : 'acuerdo')];
 }

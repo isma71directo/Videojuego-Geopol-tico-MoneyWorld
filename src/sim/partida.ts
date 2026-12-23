@@ -27,7 +27,7 @@ import {
 } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
 import { ponerAsesores } from './asesores';
-import type { DeudaAjena } from './deuda-ajena';
+import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
 import { camaraInicial, type Camara } from './parlamento';
@@ -164,7 +164,7 @@ export interface EstadoPais extends ValoresIniciales {
   prestamos?: PrestamoAPais[];
   /** La deuda de otros países que ha comprado (tarea f32-t3), y hasta cuándo no les puede pedir nada. */
   deudaAjena?: Record<string, DeudaAjena>;
-  pedido?: Record<string, string>;
+  pedido?: Record<string, PeticionHecha>;
   /** Su bolsa (no todos tienen) y las acciones que tiene el Estado, por país (tarea f28-t3). */
   bolsa?: Bolsa;
   cartera?: Cartera;

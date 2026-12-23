@@ -45,6 +45,12 @@ export interface DeudaAjena {
   cobrado: number;
 }
 
+/** La última petición a un país: hasta cuándo no se le puede pedir nada más y cómo acabó. */
+export interface PeticionHecha {
+  hasta: string;
+  resultado: 'bien' | 'regular' | 'mal';
+}
+
 /** Lo que piden al otro país los que tienen su deuda desde el Gobierno (sin comprarle empresas). */
 export const PEDIDOS = ['mercado', 'apoyo', 'interes'] as const satisfies readonly Peticion[];
 export type Pedido = (typeof PEDIDOS)[number];
@@ -227,7 +233,7 @@ export function impedimentoPedir(
   const otro = partida.paises[a];
   if (!conDatos(otro) || otro.mercado?.programa) return 'impago';
   if (parteDelPais(otro.presupuesto, pais) < config.presion.desde) return 'poca';
-  const desde = partida.paises[pais]?.pedido?.[a];
+  const desde = partida.paises[pais]?.pedido?.[a]?.hasta;
   return desde && partida.fecha < desde ? 'hacePoco' : null;
 }
 
@@ -273,8 +279,12 @@ export function presionarA(
   const gana = efectoEnQuienPide(partida, hecho, opcion);
   // (Quien pide es el Estado: si le dicen que no, decide él si vende.)
   responderAlAcreedor(partida, hecho, opcion, { ...azar, probabilidad: () => false });
-  estado.pedido = { ...estado.pedido, [a]: sumarMeses(partida.fecha, pe.cada) };
-  const bien = opcion !== 'plantarse';
+  const resultado = opcion === 'ceder' ? 'bien' : opcion === 'negociar' ? 'regular' : 'mal';
+  const bien = resultado !== 'mal';
+  estado.pedido = {
+    ...estado.pedido,
+    [a]: { hasta: sumarMeses(partida.fecha, pe.cada), resultado },
+  };
   const nota = anotarDecision(partida, pais, 'presionHecha', {
     fecha: partida.fecha,
     // (Si acepta, lo que gana quien pide ya se lo ha dado `responderAlAcreedor`.)
@@ -283,7 +293,7 @@ export function presionarA(
     intensidad: 1,
   });
   nota.acreedor = { pais: a, pide };
-  nota.resultado = opcion === 'ceder' ? 'bien' : bien ? 'regular' : 'mal';
+  nota.resultado = resultado;
   if (bien) {
     nota.pib = gana.economia;
     nota.popularidad = gana.popularidad;

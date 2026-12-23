@@ -40,7 +40,7 @@ import {
   listaDeContagio,
 } from './crisis-bancaria-vista';
 import { balanceDelDesplome, desplomePropio } from './desplome-vista';
-import { presionPropia } from './presion-vista';
+import { balanceDeLaPeticion, balanceDeLaPresion, presionPropia } from './presion-vista';
 import { balanceDeLaQuiebra, quiebraPropia } from './quiebra-vista';
 import { crearDeslizador } from './componentes/deslizador';
 import { emblemaBanco } from './componentes/emblema-banco';
@@ -465,8 +465,8 @@ function balance(hecho: Acontecimiento): Hijo[] {
   if (hecho.tipo === 'crisisBancaria') return balanceDelBanco(hecho);
   if (hecho.tipo === 'desplomeBolsa') return balanceDelDesplome(hecho);
   if (ES_QUIEBRA.has(hecho.tipo)) return balanceDeLaQuiebra(hecho);
-  // (Lo cuentan las líneas del suceso.)
-  if (hecho.tipo === 'presionAcreedor') return [];
+  // (Lo demás lo cuentan las líneas del suceso.)
+  if (hecho.tipo === 'presionAcreedor') return balanceDeLaPresion(hecho);
   if (hecho.tipo === 'crisisMoneda') {
     const { opcion, hundida } = emergencia;
     return [
@@ -588,9 +588,11 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
         ? emergenciaAjena(hecho)
         : hecho.emergencia?.cerrada
           ? balance(hecho)
-          : hecho.tipo === 'crisisBancaria' && estaAbierta(hecho)
-            ? crisisAjena(hecho)
-            : []),
+          : hecho.tipo === 'presionHecha'
+            ? balanceDeLaPeticion(hecho)
+            : hecho.tipo === 'crisisBancaria' && estaAbierta(hecho)
+              ? crisisAjena(hecho)
+              : []),
     listaDeContagio(hecho, fuente!.verContagio && verContagio),
     verEnElMapa(hecho),
   );

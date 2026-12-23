@@ -133,6 +133,10 @@ describe('motor de sonido', () => {
     'avisoAsesor',
     'avisoAsesorGrave',
     'informeNuevo',
+    // (Sucesos de la deuda, tarea f32-t4: no suenan al pulsar nada.)
+    'presionAcreedor',
+    'obraInaugurada',
+    'deudaPerdida',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

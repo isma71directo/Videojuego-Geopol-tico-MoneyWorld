@@ -630,6 +630,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Presionar:** con el 4 % de su deuda (cuenta también la de los bancos y ahorradores nacionales) se le puede pedir que abra su mercado (la economía propia crece), apoyo político (popularidad) o una compensación (dinero). La probabilidad de que acepte se ve antes: crece con la parte de su deuda y con su prima. Un rechazo cuesta un punto de popularidad. Una petición por país y año.
 - **La IA** hace lo mismo: en enero, los países a los que les sobra dinero compran, y venden la de quien está en apuros. Quien presiona y lo consigue, gana lo mismo que ganaría el jugador.
 - **En pantalla:** Deuda y Tesoro › «Deuda de otros países».
+- **Audiovisual (tarea f32-t4):** la sala donde se reúnen acreedor y deudor, con sus banderas (tres momentos: la petición, el acuerdo y la ruptura); el gráfico de los acreedores pasa de lo que había a lo de ahora; y cinco sonidos: el préstamo, los bonos, la presión, la obra inaugurada y la deuda perdida.
 
 **Decisiones del jugador (18/11/2026, tras probar la v0.18.0: presupuesto en dinero y Hacienda jugable):**
 - **El presupuesto se ve en dinero**, no en % del PIB:
