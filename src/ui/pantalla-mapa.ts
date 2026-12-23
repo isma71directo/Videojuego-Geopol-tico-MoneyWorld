@@ -91,9 +91,12 @@ import {
 import { avisoAbierto, cerrarAviso, mostrarAvisoSuceso } from './aviso-suceso';
 import {
   cerrarAlertasEconomicas,
+  DE_LA_DEUDA,
+  iconoDelSuceso,
   mostrarAlertaEconomica,
   SONIDO_ALERTA,
   traducirSuceso,
+  type AccionAviso,
 } from './alerta-economica';
 import {
   abrirRespuesta,
@@ -110,6 +113,30 @@ import {
   vistaNoticias,
   type FranjaNoticias,
 } from './noticias';
+import {
+  abrirAvisoDeAsesor,
+  olvidarAsesores,
+  panelDeAsesores,
+  vistaAsesores,
+} from './asesores-vista';
+import { cambioDe } from '../sim/asesores';
+import {
+  informeSinVer,
+  mirarUltimoInforme,
+  nombreDelMes,
+  titularDelInforme,
+  vistaInforme,
+} from './informe-vista';
+import { informeDe, mesesConInforme } from '../sim/informe';
+import { configuracionAvisos, preferenciasAvisos, vistaNotificaciones } from './notificaciones';
+import {
+  clasificar,
+  guardarAviso,
+  nivelDe,
+  sinLeer,
+  type AvisoGuardado,
+  type TipoAviso,
+} from '../sim/avisos';
 import { crearContagio } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
@@ -253,7 +280,7 @@ export function abrirPantallaMapa(
           title: t('juego.partida.menuAyuda'),
         },
         icono('salir'),
-        t('juego.partida.menu'),
+        el('span', {}, t('juego.partida.menu')),
       )
     : el(
         'button',
@@ -538,6 +565,8 @@ export function abrirPantallaMapa(
   olvidarConsejo();
   olvidarNombramientos();
   olvidarPresidencia();
+  olvidarAsesores();
+  mirarUltimoInforme();
   if (motor && partida) {
     prepararRespuestas({
       partida,
@@ -574,6 +603,9 @@ export function abrirPantallaMapa(
         return;
       }
       if (mensaje.tipo === 'partida') {
+        // (Los avisos los lleva la pantalla: se guardan con la copia del motor. Tarea f30-t2.)
+        mensaje.partida.avisos = partida.avisos;
+        mensaje.partida.informeVisto = partida.informeVisto;
         // Al empezar cada mes, el guardado automático y la economía nueva de cada país (tarea
         // f15-t3); o la partida pedida para guardarla.
         if (mensaje.motivo === 'mes') {
@@ -600,6 +632,7 @@ export function abrirPantallaMapa(
           if (capa && esCampoVivo(capa.campo)) pintarCapa();
           refrescarResumenes();
           refrescarLateral();
+          contarInforme();
           void guardarAutomatico(mensaje.partida);
         } else if (mensaje.peticion !== undefined) {
           esperando.get(mensaje.peticion)?.(mensaje.partida);
@@ -702,6 +735,8 @@ export function abrirPantallaMapa(
       cargaPruebaMs: cargaDePrueba(),
       // Pausa automática ante sucesos importantes (tarea f13-t3, opción de Ajustes).
       pausaAutomatica: leerAjuste('pausaSucesos'),
+      // Y qué se hace con cada tipo de aviso (tarea f30-t2).
+      avisos: preferenciasAvisos(),
     });
     if (enPrueba) programarPrueba(motor, partida);
   }
@@ -710,7 +745,21 @@ export function abrirPantallaMapa(
     const votacion = hecho.votacion!;
     const nivel = partida?.paises[hecho.pais]?.economia?.nivelRenta;
     if (nivel && votacion.aprobada) anotarOrdenados(hecho.fecha, nivel, votacion.cambios);
-    await mostrarVotacion(hecho, nivel, { contar: true }).fin;
+    // (Los impuestos se votan al pedirlo: el recuento se ve siempre. El de una ley, que llega en su
+    // fecha, según lo que se haya elegido: tarea f30-t2.)
+    const cuenta = votacion.ley ? nivelDe(preferenciasAvisos(), 'parlamento', true) : 'para';
+    const suceso = sucesoDe(hecho, `votacion-${hecho.id}`, hecho.fecha, 'evento');
+    if (cuenta === 'para') {
+      anotarAviso(suceso, { tipo: 'parlamento', grave: true });
+      await mostrarVotacion(hecho, nivel, { contar: true }).fin;
+    } else {
+      contarAviso(suceso, {
+        tipo: 'parlamento',
+        grave: true,
+        sonido: votacion.aprobada ? 'votacionGanada' : 'votacionPerdida',
+        accion: { texto: t('juego.avisos.verVotacion'), alPulsar: () => abrirVotacion(hecho) },
+      });
+    }
     if (!votacion.ley) impuestosVotados(votacion);
   }
   function abrirVotacion(hecho: Acontecimiento): void {
@@ -735,24 +784,24 @@ export function abrirPantallaMapa(
       antes !== undefined &&
       !antes.emergencia?.cerrada;
     if (!pide && !acaba) return;
-    if (pide) reproducir('pidenAyuda');
-    mostrarAlertaEconomica(
-      {
-        id: `${pide ? 'pide' : 'balance'}-${hecho.id}`,
-        titulo: '',
-        texto: '',
-        fecha: pide ? hecho.fecha : hecho.emergencia.limite,
-        hora: partida.hora,
-        importante: false,
-        origen: 'evento',
+    contarAviso(
+      sucesoDe(
         hecho,
-      },
+        `${pide ? 'pide' : 'balance'}-${hecho.id}`,
+        pide ? hecho.fecha : hecho.emergencia.limite,
+        'evento',
+      ),
       {
-        etiqueta: pide
-          ? t('juego.respuesta.pide', { pais: nombreDe(hecho.pais) })
-          : t('juego.respuesta.balance'),
-        texto: t(pide ? 'juego.respuesta.ayudar' : 'juego.respuesta.ver'),
-        alPulsar: () => abrirRespuesta(hecho.pais, hecho.id),
+        tipo: pide ? 'paises' : 'catastrofes',
+        grave: false,
+        sonido: pide ? 'pidenAyuda' : null,
+        accion: {
+          etiqueta: pide
+            ? t('juego.respuesta.pide', { pais: nombreDe(hecho.pais) })
+            : t('juego.respuesta.balance'),
+          texto: t(pide ? 'juego.respuesta.ayudar' : 'juego.respuesta.ver'),
+          alPulsar: () => abrirRespuesta(hecho.pais, hecho.id),
+        },
       },
     );
   }
@@ -773,43 +822,174 @@ export function abrirPantallaMapa(
       'salidaUnion',
     ];
     if (!suyo || !seCuentan.includes(hecho.tipo)) return;
-    if (hecho.moneda) reproducir(hecho.tipo === 'salidaUnion' ? 'monedaNueva' : 'monedaBaja');
-    else if (hecho.tipo !== 'gobernadorNuevo') {
-      reproducir(hecho.tipo as 'tiposSuben' | 'tiposBajan');
+    const sonido: Efecto | null = hecho.moneda
+      ? hecho.tipo === 'salidaUnion'
+        ? 'monedaNueva'
+        : 'monedaBaja'
+      : hecho.tipo === 'gobernadorNuevo'
+        ? null
+        : (hecho.tipo as 'tiposSuben' | 'tiposBajan');
+    contarAviso(sucesoDe(hecho, `banco-${hecho.id}`, hecho.fecha, 'economia'), {
+      tipo: 'moneda',
+      grave: false,
+      sonido,
+      accion: hecho.moneda ? verMoneda : verBanco,
+    });
+  }
+  /** Un suceso que pone la pantalla con algo que ha pasado. */
+  const sucesoDe = (
+    hecho: Acontecimiento,
+    id: string,
+    fecha: string,
+    origen: Suceso['origen'],
+  ): Suceso => ({
+    id,
+    titulo: '',
+    texto: '',
+    fecha,
+    hora: partida?.hora ?? 0,
+    importante: false,
+    origen,
+    hecho,
+  });
+  interface ComoContar {
+    tipo: TipoAviso | null;
+    grave: boolean;
+    sonido: Efecto | null;
+    accion?: AccionAviso;
+    /** El motor ya ha parado la partida por él. */
+    pausado?: boolean;
+  }
+  /** Guarda un aviso en el centro de notificaciones (tarea f30-t2). */
+  function anotarAviso(
+    suceso: Suceso,
+    { tipo, grave, accion }: Pick<ComoContar, 'tipo' | 'grave' | 'accion'>,
+  ): void {
+    if (!partida || !tipo) return;
+    const { titulo, texto } = traducirSuceso(suceso);
+    const { hecho, asesor } = suceso;
+    partida.avisos = guardarAviso(partida.avisos, {
+      id: suceso.id,
+      tipo,
+      grave,
+      fecha: suceso.fecha,
+      titulo: accion?.etiqueta ? `${accion.etiqueta}: ${titulo}` : titulo,
+      texto,
+      icono: iconoDelSuceso(suceso),
+      ...(accion?.ir ? { ir: accion.ir } : {}),
+      ...(hecho ? { hecho: { pais: hecho.pais, id: hecho.id } } : {}),
+      ...(asesor ? { asesor: asesor.id } : {}),
+    });
+    refrescarResumenes();
+    barraPartida?.ponerAvisos(sinLeer(partida.avisos));
+  }
+  /** Cuenta un aviso como haya elegido el jugador: parando, en una tarjeta o solo guardándolo. */
+  function contarAviso(suceso: Suceso, como: ComoContar): void {
+    const nivel = como.pausado ? 'para' : nivelDe(preferenciasAvisos(), como.tipo, como.grave);
+    if (nivel === 'nada') return;
+    anotarAviso(suceso, como);
+    if (nivel === 'guarda') return;
+    const para =
+      como.pausado || (nivel === 'para' && leerAjuste('pausaSucesos') && !avisoAbierto());
+    if (!para) {
+      if (como.sonido) reproducir(como.sonido);
+      mostrarAlertaEconomica(suceso, como.accion);
+      return;
     }
-    mostrarAlertaEconomica(
-      {
-        id: `banco-${hecho.id}`,
-        titulo: '',
-        texto: '',
-        fecha: hecho.fecha,
-        hora: partida.hora,
-        importante: false,
-        origen: 'economia',
-        hecho,
+    // (Lo que cuenta la pantalla, y no el motor, para la partida desde aquí.)
+    if (!como.pausado) motor?.enviar({ tipo: 'velocidad', velocidad: 0 });
+    alPararse();
+    if (como.sonido) reproducir(como.sonido);
+    mostrarAvisoSuceso({
+      suceso: traducirSuceso(suceso),
+      accion: como.accion,
+      // «Seguir»: a la velocidad que llevaba (suena como al quitar la pausa).
+      alSeguir: () => {
+        if (tiempo && tiempo.velocidad === 0) tiempo.alternarPausa();
       },
-      hecho.moneda ? verMoneda : verBanco,
-    );
+      alCerrar: () => reproducir('cerrar'),
+    });
+  }
+  /** Abre el informe del último mes (tarea f30-t3). */
+  function abrirInforme(): void {
+    mirarUltimoInforme();
+    void abrirElemento('informe', 'mensual');
+    refrescarResumenes();
+  }
+  /** Hay un informe nuevo: un punto en su botón y, si se ha pedido, una tarjeta o se abre solo. */
+  function contarInforme(): void {
+    if (!partida || !informeSinVer(partida)) return;
+    const { leves } = preferenciasAvisos().informe;
+    if (leves === 'nada') return;
+    barraPartida?.ponerInforme(true);
+    const mes = mesesConInforme(partida)[0]!;
+    if (leves === 'para' && leerAjuste('pausaSucesos') && !avisoAbierto()) {
+      motor?.enviar({ tipo: 'velocidad', velocidad: 0 });
+      alPararse();
+      reproducir('informeNuevo');
+      abrirInforme();
+    } else if (leves !== 'guarda') {
+      reproducir('informeNuevo');
+      mostrarAlertaEconomica(
+        {
+          id: `informe-${mes}`,
+          titulo: t('juego.informe.tarjeta', { mes: nombreDelMes(mes) }),
+          texto: titularDelInforme(informeDe(partida, mes)!),
+          fecha: partida.fecha,
+          hora: partida.hora,
+          importante: false,
+          origen: 'economia',
+        },
+        {
+          etiqueta: t('juego.informe.etiqueta'),
+          texto: t('juego.informe.ver'),
+          alPulsar: abrirInforme,
+        },
+      );
+    }
+  }
+  /** La partida se ha parado sola: se refleja en los controles. */
+  function alPararse(): void {
+    velocidadMotor = 0;
+    tiempo?.reflejarVelocidad(0);
+    barraPartida?.marcarPausa(true);
+    atenuarMusica(true);
+  }
+  /** Abre aquello a lo que lleva un aviso guardado. */
+  const hechoDelAviso = ({ hecho }: AvisoGuardado): Acontecimiento | undefined =>
+    hecho && partida?.paises[hecho.pais]?.historial?.find(({ id }) => id === hecho.id);
+  function abrirAviso(aviso: AvisoGuardado): void {
+    if (aviso.asesor) abrirAvisoDeAsesor(aviso.asesor);
+    const hecho = hechoDelAviso(aviso);
+    if (aviso.ir) {
+      const [cual, pestana] = aviso.ir.split('/');
+      void abrirElemento(cual!, pestana);
+    } else if (hecho) abrirNoticia(hecho);
   }
   const verConsejo = {
     texto: t('juego.consejo.ver'),
+    ir: 'consejo/orden',
     alPulsar: () => void abrirElemento('consejo', 'orden'),
   };
   const verMinistros = {
     texto: t('juego.gobierno.verMinistros'),
+    ir: 'consejo/ministros',
     alPulsar: () => void abrirElemento('consejo', 'ministros'),
   };
   const verMoneda = {
     texto: t('juego.moneda.ver'),
+    ir: 'economia/moneda',
     alPulsar: () => void abrirElemento('economia', 'moneda'),
   };
   const verBanco = {
     texto: t('juego.banco.ver'),
+    ir: 'economia/banco',
     alPulsar: () => void abrirElemento('economia', 'banco'),
   };
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
-  function sonidoDe({ alerta, hecho }: Suceso): Efecto {
+  function sonidoDe({ alerta, hecho, asesor }: Suceso): Efecto {
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
+    if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
     const propio = hecho && SONIDO_TIPO[hecho.tipo];
     if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);
@@ -828,7 +1008,28 @@ export function abrirPantallaMapa(
     );
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
-  function accionDe({ hecho }: Suceso): { texto: string; alPulsar: () => void } | undefined {
+  function accionDe({ hecho, asesor, alerta }: Suceso): AccionAviso | undefined {
+    if (alerta) {
+      const ir = DE_LA_DEUDA.has(alerta.tipo)
+        ? `${elementoDeMinisterio('economia')}/deuda`
+        : 'economia/indicadores';
+      const [cual, pestana] = ir.split('/');
+      return {
+        texto: t('juego.avisos.ver'),
+        ir,
+        alPulsar: () => void abrirElemento(cual!, pestana),
+      };
+    }
+    if (asesor) {
+      return {
+        texto: t('juego.asesores.ver'),
+        ir: 'consejo/asesores',
+        alPulsar: () => {
+          abrirAvisoDeAsesor(asesor.id);
+          void abrirElemento('consejo', 'asesores');
+        },
+      };
+    }
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.moneda) return verMoneda;
@@ -843,33 +1044,20 @@ export function abrirPantallaMapa(
   function atenderSuceso(sucesoMotor: Suceso, pausado: boolean): void {
     // Las alertas económicas (tarea f16-t4) llevan su título, su texto y su sonido.
     const suceso = traducirSuceso(sucesoMotor);
-    const alerta = suceso.alerta;
-    if (!pausado) {
-      // Las que no paran, en la tarjeta de arriba a la derecha.
-      if (alerta || suceso.hecho) reproducir(sonidoDe(suceso));
-      temblar(suceso);
-      if (alerta || suceso.hecho) mostrarAlertaEconomica(suceso, accionDe(suceso));
-      return;
-    }
-    velocidadMotor = 0;
-    tiempo?.reflejarVelocidad(0);
-    barraPartida?.marcarPausa(true);
-    atenuarMusica(true);
-    // La campanada del aviso (tarea f13-t4), o el sonido de la alerta, en lugar del de la pausa.
-    reproducir(sonidoDe(suceso));
     temblar(suceso);
-    if (suceso.decision) {
+    if (pausado && suceso.decision) {
+      alPararse();
+      // La campanada del aviso (tarea f13-t4), o el sonido de la alerta, en lugar del de la pausa.
+      reproducir(sonidoDe(suceso));
       void decidir(suceso, suceso.decision);
       return;
     }
-    mostrarAvisoSuceso({
-      suceso,
+    // De lo demás, el jugador elige cómo se cuenta cada cosa (tarea f30-t2).
+    contarAviso(sucesoMotor, {
+      ...clasificar(sucesoMotor, partida?.jugador.paisId ?? ''),
+      sonido: sonidoDe(suceso),
       accion: accionDe(suceso),
-      // «Seguir»: a la velocidad que llevaba (suena como al quitar la pausa).
-      alSeguir: () => {
-        if (tiempo && tiempo.velocidad === 0) tiempo.alternarPausa();
-      },
-      alCerrar: () => reproducir('cerrar'),
+      pausado,
     });
   }
   /**
@@ -942,6 +1130,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           lienzo.focus({ preventScroll: true });
         },
         ...(tiempo ? { controles: tiempo.elemento } : {}),
+        alAbrirInforme: () => {
+          reproducir('pagina');
+          abrirInforme();
+        },
+        alAbrirAvisos: () => {
+          reproducir('boton');
+          void abrirElemento('noticias', 'notificaciones');
+        },
       })
     : null;
   const herramientas = [botonSonido, selector.elemento, buscador.boton];
@@ -1010,6 +1206,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     motor?.enviar({ tipo: 'cambiosPresupuesto', cambios });
     queueMicrotask(refrescarLateral);
   };
+  /** El cambio del presupuesto que hace la solución de un asesor (los impuestos van a votación). */
+  const anotarCambioDelAviso = (id: string, cual: number): void => {
+    const estado = partida?.paises[partida.jugador.paisId];
+    const solucion = estado?.gabinete?.asesores?.avisos.find((x) => x.id === id)?.soluciones[cual];
+    const cambio = solucion && solucion.tipo !== 'iva' ? cambioDe(partida!, solucion) : null;
+    const nivel = estado?.economia?.nivelRenta;
+    if (cambio && nivel) anotarOrdenados(partida!.fecha, nivel, [cambio]);
+  };
   /** Los impuestos se llevan al Parlamento (tarea f24-t3): el motor los vota y cuenta el resultado. */
   const votarCambios = (cambios: CambioPresupuesto[]): void =>
     motor?.enviar({ tipo: 'votarImpuestos', cambios });
@@ -1071,11 +1275,39 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     );
     // Informes › Noticias (tarea f23-t4).
     ponerContenidoPestana('noticias', 'noticias', () => vistaNoticias(partida, abrirNoticia));
+    ponerContenidoPestana(
+      'noticias',
+      'notificaciones',
+      () =>
+        vistaNotificaciones({
+          partida,
+          abrir: abrirAviso,
+          sePuedeAbrir: (aviso) => Boolean(aviso.ir ?? hechoDelAviso(aviso)),
+          alLeer: () => barraPartida?.ponerAvisos(0),
+        }).elemento,
+    );
+    ponerContenidoPestana('noticias', 'avisos', configuracionAvisos);
+    // Informes › Informe del mes (tarea f30-t3).
+    ponerContenidoPestana(
+      'informe',
+      'mensual',
+      () =>
+        vistaInforme({
+          ...gobierno,
+          abrir: abrirNoticia,
+          alVer: () => barraPartida?.ponerInforme(false),
+        }).elemento,
+    );
+    barraPartida?.ponerInforme(informeSinVer(partida));
     const propia = () => fuentePresupuesto(partida.jugador.paisId);
     // El Consejo de Ministros (Fase 29): el orden del día, los ministros y los ministerios.
     const gobierno = {
       partida,
-      decidir: (accion: AccionGobierno) => motor?.enviar({ tipo: 'gobierno', accion }),
+      decidir: (accion: AccionGobierno) => {
+        // (Lo que un asesor propone para el presupuesto queda como pendiente: tarea f30-t1.)
+        if (accion.tipo === 'aplicarAviso') anotarCambioDelAviso(accion.aviso, accion.solucion);
+        motor?.enviar({ tipo: 'gobierno', accion });
+      },
     };
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
@@ -1084,6 +1316,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'ministerios',
       () => consejoMinistros(propia, () => propio(partida)).elemento,
     );
+    ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
     ponerContenidoPestana('presidencia', 'acciones', () => vistaPresidencia(gobierno).elemento);
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.
     for (const ministerio of MINISTERIOS) {
@@ -1192,6 +1425,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         panelIndicadores(datosCuadro(partida)),
         panelEmergencias(),
         panelDelConsejo(partida),
+        panelDeAsesores(partida),
         panelPendientes(propio.presupuesto ? pendientesDe(propio.presupuesto, partida.fecha) : [], [
           ...pendientesDelBanco(partida),
           ...pendientesDeLaMoneda(partida),
@@ -1278,9 +1512,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   if (partida) mapa.paisJugador = partida.jugador.paisId;
   // Ajustes se abre también en la partida (tarea f14-t2): lo que se cambia se nota al momento.
   const dejarDeEscucharAjustes = alCambiarAjuste((clave, valor) => {
-    if (clave === 'pausaSucesos')
-      motor?.enviar({ tipo: 'ajustes', pausaAutomatica: Boolean(valor) });
-    else if (clave === 'intensidadTerreno') mapa.terrenoVisible = Number(valor);
+    if (clave === 'pausaSucesos' || clave === 'avisos') {
+      motor?.enviar({
+        tipo: 'ajustes',
+        pausaAutomatica: leerAjuste('pausaSucesos'),
+        avisos: preferenciasAvisos(),
+      });
+    } else if (clave === 'intensidadTerreno') mapa.terrenoVisible = Number(valor);
     else if (clave === 'brilloAgua') brillo.hidden = !valor;
     else if (clave === 'medidorFps') medidor.hidden = !valor;
     else if (clave === 'nocheMapa') {
@@ -1713,6 +1951,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     prepararRespuestas(null);
     ponerContenido('efectos', null);
     ponerContenidoPestana('noticias', 'noticias', null);
+    ponerContenidoPestana('noticias', 'notificaciones', null);
+    ponerContenidoPestana('noticias', 'avisos', null);
+    ponerContenidoPestana('informe', 'mensual', null);
     document.body.classList.remove('con-franja');
     ponerContenidoPestana('economia', 'indicadores', null);
     ponerContenidoPestana('economia', 'banco', null);

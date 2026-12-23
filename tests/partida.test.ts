@@ -26,35 +26,44 @@ const paises = leer<ConjuntoPaises>('public/data/paises-2010.json');
 const gobiernos = leer<ConjuntoGobiernos>('public/data/gobiernos-2010.json');
 
 describe('crear la partida (motor, tarea f10-t1)', () => {
-  it('se puede crear una partida con cualquier país jugable (prueba del GDD)', () => {
-    const jugables = paisesJugables(paises.paises);
-    expect(jugables.length).toBeGreaterThan(200);
-    for (const id of jugables) {
-      const partida = crearPartida(
-        { paisId: id, dificultad: 'normal', eventosHistoricos: true, semilla: 7 },
-        paises.paises,
-      );
-      expect(partida).toEqual<Partida>({
-        formato: FORMATO_PARTIDA,
-        id: 'p7',
-        semilla: 7,
-        fecha: FECHA_INICIO,
-        hora: 0,
-        // Sin los husos, UTC (con ellos, la hora de la capital: tests/husos.test.ts).
-        huso: { zona: 'UTC', minutos: 0 },
-        jugador: { paisId: id, rol: 'gobierno' },
-        opciones: { dificultad: 'normal', eventosHistoricos: true },
-        paises: partida.paises,
-        bancos: partida.bancos,
-        monedas: partida.monedas,
-        efectos: [],
-        agenda: [],
-      });
-      expect(partida.paises[id]).toBeDefined();
-    }
-    expect(FECHA_INICIO).toBe('2010-01-01');
-    // Crea más de 200 partidas completas (economía y presupuesto de todos los países en cada una).
-  }, 30_000);
+  // (Son más de 200 países: en cuatro grupos, para que ninguno se acerque al límite de tiempo.)
+  const GRUPOS = 4;
+  it('hay más de 200 países jugables', () => {
+    expect(paisesJugables(paises.paises).length).toBeGreaterThan(200);
+  });
+  it.each(Array.from({ length: GRUPOS }, (_, grupo) => grupo))(
+    'se puede crear una partida con cualquier país jugable (prueba del GDD; grupo %i)',
+    (grupo) => {
+      const jugables = paisesJugables(paises.paises).filter((_, i) => i % GRUPOS === grupo);
+      expect(jugables.length).toBeGreaterThan(50);
+      for (const id of jugables) {
+        const partida = crearPartida(
+          { paisId: id, dificultad: 'normal', eventosHistoricos: true, semilla: 7 },
+          paises.paises,
+        );
+        expect(partida).toEqual<Partida>({
+          formato: FORMATO_PARTIDA,
+          id: 'p7',
+          semilla: 7,
+          fecha: FECHA_INICIO,
+          hora: 0,
+          // Sin los husos, UTC (con ellos, la hora de la capital: tests/husos.test.ts).
+          huso: { zona: 'UTC', minutos: 0 },
+          jugador: { paisId: id, rol: 'gobierno' },
+          opciones: { dificultad: 'normal', eventosHistoricos: true },
+          paises: partida.paises,
+          bancos: partida.bancos,
+          monedas: partida.monedas,
+          efectos: [],
+          agenda: [],
+        });
+        expect(partida.paises[id]).toBeDefined();
+      }
+      expect(FECHA_INICIO).toBe('2010-01-01');
+      // Crea más de 200 partidas completas (economía y presupuesto de todos los países en cada una).
+    },
+    30_000,
+  );
 
   it('no deja empezar con un país no jugable, inexistente o con datos raros', () => {
     const crear = (paisId: string, extra = {}) =>

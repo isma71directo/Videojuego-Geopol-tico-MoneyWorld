@@ -19,6 +19,7 @@ import pizarra from './iconos/pizarra.svg?raw';
 import entrada from './iconos/entrada.svg?raw';
 import disco from './iconos/disco.svg?raw';
 import ventaCasa from './iconos/venta-casa.svg?raw';
+import campana from './iconos/campana.svg?raw';
 import candado from './iconos/candado.svg?raw';
 import coche from './iconos/coche.svg?raw';
 import matricula from './iconos/matricula.svg?raw';
@@ -257,6 +258,8 @@ const ICONOS = {
   guardar,
   cargar,
   ajustes,
+  // Centro de notificaciones (tarea f30-t2).
+  campana,
   // Exportar e importar la partida (tarea f14-t3).
   // Los impuestos de cada ministerio (tarea f24-t4).
   'reloj-arena': relojArena,

@@ -1,0 +1,271 @@
+/* Centro de notificaciones y su configuración (tarea f30-t2). */
+.notificaciones,
+.configurar-avisos {
+  display: grid;
+  gap: 12px;
+}
+
+.notificaciones__lista {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notificacion {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--linea, var(--borde));
+  border-inline-start: 3px solid var(--acento);
+  border-radius: 6px;
+  background: rgb(120 170 255 / 4%);
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: start;
+}
+
+.notificacion[data-grave='true'] {
+  border-inline-start-color: var(--peligro);
+}
+
+button.notificacion {
+  cursor: pointer;
+}
+
+button.notificacion:hover {
+  background: rgb(120 170 255 / 13%);
+}
+
+.notificacion > .icono {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-block-start: 1px;
+  color: var(--texto-suave);
+}
+
+.notificacion__cuerpo {
+  display: grid;
+  gap: 2px;
+}
+
+.notificacion__de {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+.notificacion__nueva {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mando);
+  color: #10182a;
+  font-weight: 700;
+}
+
+.notificacion__texto {
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+
+.notificaciones__pie,
+.configurar-avisos__nota,
+.configurar-avisos__cual {
+  margin: 0;
+}
+
+.configurar-avisos__nota,
+.configurar-avisos__cual {
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.configurar-avisos__cual:empty {
+  display: none;
+}
+
+.configurar-avisos__modelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.configurar-avisos__modelos button {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  padding: 9px 11px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.configurar-avisos__modelos button:hover {
+  background: rgb(120 170 255 / 8%);
+}
+
+.configurar-avisos__modelos button[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 16%, transparent);
+  box-shadow: inset 0 0 0 1px var(--acento);
+}
+
+.configurar-avisos small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.configurar-avisos table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.configurar-avisos th,
+.configurar-avisos td {
+  padding: 7px 8px 7px 0;
+  border-block-end: 1px solid var(--linea, var(--borde));
+  text-align: start;
+  vertical-align: middle;
+}
+
+.configurar-avisos thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+.configurar-avisos tbody th {
+  font-weight: 600;
+}
+
+.configurar-avisos__nada {
+  color: var(--texto-suave);
+}
+
+.configurar-avisos select {
+  inline-size: 100%;
+  min-inline-size: 108px;
+  min-block-size: 32px;
+  padding: 4px 6px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.configurar-avisos select[data-nivel='para'] {
+  border-color: var(--mando);
+}
+
+.configurar-avisos select[data-nivel='nada'] {
+  color: var(--texto-suave);
+}
+
+.ajuste-avisos > summary {
+  min-block-size: 32px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* La campana y el informe, en la barra de la partida. */
+.partida-barra__botones {
+  display: flex;
+  gap: 6px;
+}
+
+.partida-barra__boton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.partida-barra__boton:hover,
+.partida-barra__boton:focus-visible {
+  border-color: #8fd3ff;
+}
+
+.partida-barra__boton .icono {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.partida-barra__cuenta {
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-end: -6px;
+  min-inline-size: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  box-sizing: border-box;
+  background: var(--mando);
+  color: #10182a;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.partida-barra__cuenta[hidden] {
+  display: none;
+}
+
+.partida-barra__informe[data-nuevo='true'] {
+  border-color: var(--mando);
+  color: var(--mando);
+}
+
+.partida-barra__punto {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  display: none;
+  inline-size: 11px;
+  block-size: 11px;
+  border: 2px solid var(--superficie-2);
+  border-radius: 50%;
+  background: var(--mando);
+}
+
+[data-nuevo='true'] > .partida-barra__punto {
+  display: block;
+}
+
+@media (max-width: 1740px) {
+  .partida-barra__botones {
+    gap: 5px;
+  }
+
+  .partida-barra__boton {
+    inline-size: 32px;
+    block-size: 32px;
+  }
+}

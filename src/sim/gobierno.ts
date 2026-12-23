@@ -1,7 +1,9 @@
 /**
  * Lo que decide el jugador en su Gobierno (Fase 29): nombrar y cesar ministros (ministros.ts), lo que
- * se trata en el Consejo de Ministros (medidas.ts) y lo que se hace desde Presidencia (presidencia.ts).
+ * se trata en el Consejo de Ministros (medidas.ts), lo que se hace desde Presidencia (presidencia.ts) y
+ * los asesores (asesores.ts).
  */
+import { decidirAsesores, type AccionAsesores } from './asesores';
 import type { Azar } from './azar';
 import { decidirConsejo, type AccionConsejo } from './medidas';
 import { nombrar, type Nombramiento } from './ministros';
@@ -22,6 +24,7 @@ export type AccionGobierno =
   | { tipo: 'separar'; ministerio: Ministerio }
   /** Una campaña sobre lo que hace un ministerio o sobre una ley que se va a votar. */
   | { tipo: 'campana'; sobre: { ministerio: Ministerio } | { tramite: string } }
+  | AccionAsesores
   | AccionConsejo;
 
 /** Aplica lo que decide el jugador; dice si se ha podido. */
@@ -41,6 +44,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return separarMinisterio(partida, pais, accion.ministerio);
     case 'campana':
       return hacerCampana(partida, pais, accion.sobre);
+    case 'contratar':
+    case 'aplicarAviso':
+    case 'descartarAviso':
+      return decidirAsesores(partida, accion, azar);
     default:
       return decidirConsejo(partida, accion, azar);
   }

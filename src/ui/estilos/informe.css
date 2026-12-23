@@ -1,0 +1,242 @@
+/* Informe del mes (tarea f30-t3). */
+.informe {
+  display: grid;
+  gap: 12px;
+  container-type: inline-size;
+}
+
+.informe .gob__titulo {
+  margin: 6px 0 0;
+}
+
+.informe__portada {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  grid-template-rows: 1fr auto auto;
+  min-block-size: 246px;
+  overflow: hidden;
+  padding: 12px 16px 14px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.informe__portada > * {
+  position: relative;
+}
+
+.informe__portada > .escena-informe {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: 172px;
+}
+
+/* El velo que deja leer el titular sobre la ilustración. */
+.informe__portada::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  block-size: 173px;
+  background: linear-gradient(180deg, transparent 80%, var(--superficie-2));
+  content: '';
+}
+
+.informe__portada > :not(.escena-informe) {
+  z-index: 2;
+}
+
+.informe__portada h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.informe__meses {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  place-self: start;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgb(8 14 26 / 62%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.informe__ir {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0 0 2px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: rgb(10 18 34 / 70%);
+  color: var(--texto);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.informe__ir:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.informe__situacion {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.informe__situacion strong {
+  color: var(--texto);
+}
+
+.informe__datos,
+.informe__porque,
+.informe__hechos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.informe__datos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.informe__dato {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding: 9px 11px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: 6px;
+  background: rgb(120 170 255 / 4%);
+}
+
+.informe__nombre {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+.informe__nombre .icono {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.informe__dato strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.informe__dato small,
+.informe__hechos small {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+.informe__dato .minigrafico {
+  inline-size: 100%;
+  block-size: 26px;
+  margin-block: 2px;
+}
+
+.informe__cambio {
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.informe [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.informe [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.informe__porque {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.informe__porque li {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.informe__porque span {
+  color: var(--texto-suave);
+}
+
+.informe__porque strong {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.informe__hechos {
+  gap: 4px;
+}
+
+.informe__hechos button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  inline-size: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+
+.informe__hechos button:hover {
+  background: rgb(120 170 255 / 12%);
+}
+
+.informe__hechos .icono {
+  inline-size: 17px;
+  block-size: 17px;
+  color: var(--texto-suave);
+}
+
+.informe__hechos small {
+  display: block;
+}
+
+.informe__solo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-block-start: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@container (max-width: 520px) {
+  .informe__datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .informe__porque {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .informe__portada h3 {
+    font-size: 18px;
+  }
+}

@@ -40,6 +40,8 @@ import '../src/ui/estilos/banco-central.css';
 import '../src/ui/estilos/moneda.css';
 import { girarMoneda, monedaDibujada } from '../src/ui/componentes/moneda-dibujada';
 import { nombreMoneda, simboloDibujado } from '../src/ui/nombres-moneda';
+import { escenaInforme } from '../src/av/escena-informe';
+import { SITUACIONES } from '../src/sim/informe';
 import { emblemaBanco } from '../src/ui/componentes/emblema-banco';
 import { crearContagio } from '../src/ui/contagio-mapa';
 import { bancosConNombre, nombreDelBanco } from '../src/ui/nombres-bancos';
@@ -429,6 +431,31 @@ function emblemas(conjunto: ConjuntoPaises): HTMLElement {
                 el('span', {}, nombreDelBanco(id, i)),
               ),
             ),
+        ),
+      ),
+    ),
+  );
+}
+
+/** La ilustración del informe del mes en cada situación (tarea f30-t4). */
+function informes(conjunto: ConjuntoPaises): HTMLElement {
+  const paises = ['ESP', 'USA', 'JPN', 'BRA'];
+  return seccion(
+    t('galeria.informes.titulo'),
+    t('galeria.informes.nota'),
+    el(
+      'ul',
+      { class: 'galeria__escenas' },
+      ...SITUACIONES.map((situacion, i) =>
+        el(
+          'li',
+          {},
+          escenaInforme(paises[i]!, situacion, RAIZ),
+          el(
+            'span',
+            {},
+            `${conjunto.paises[paises[i]!]?.nombre ?? paises[i]} · ${t(`juego.informe.situaciones.${situacion}.nombre`)}`,
+          ),
         ),
       ),
     ),
@@ -1173,6 +1200,7 @@ async function iniciar(): Promise<void> {
       monedas(),
       emblemas(conjunto),
       contagio(conjunto),
+      informes(conjunto),
       guardarCargar(conjunto),
       economia(conjunto),
       retratos(gobiernos, conjunto),

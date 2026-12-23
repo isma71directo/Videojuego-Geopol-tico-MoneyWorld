@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { economiaInicial, nivelDe } from '../src/sim/economia';
 import { desempaquetar, empaquetar, JUEGO } from '../src/sim/guardado';
+import { ponerAsesores } from '../src/sim/asesores';
 import { ponerGabinetes } from '../src/sim/ministros';
 import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
 import { completarEfectos } from '../src/sim/efectos-impuestos';
@@ -206,6 +207,7 @@ describe('en la partida (tarea f17-t2)', () => {
     completarServicios(cargada);
     completarEfectos(cargada, paises.paises);
     ponerGabinetes(cargada, {});
+    ponerAsesores(cargada);
     expect(cargada).toEqual(partida);
   });
 });

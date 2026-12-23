@@ -36,7 +36,7 @@
       "medidorFps": "Mostrar el medidor de rendimiento",
       "medidorFpsAyuda": "Fotogramas por segundo, en la parte superior derecha del mapa. También se activa con la tecla F en el mapa.",
       "pausaSucesos": "Pausar ante sucesos importantes",
-      "pausaSucesosAyuda": "La partida se detiene ante cualquier suceso importante (elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…) y se muestra un aviso con lo ocurrido.",
+      "pausaSucesosAyuda": "La partida se detiene ante cualquier suceso importante (elecciones, guerras, golpes de Estado, catástrofes, tratados, crisis…) y se muestra un aviso con lo ocurrido. Debajo se puede configurar cada tipo de aviso.",
       "silenciar": "Silenciar el sonido",
       "silenciarAyuda": "También con el botón del altavoz o la tecla M en el mapa. El sonido se activa con la primera pulsación del ratón o del teclado.",
       "volumenEfectos": "Volumen de los efectos",
@@ -488,7 +488,7 @@
           },
           "asesores": {
             "titulo": "Asesores",
-            "texto": "Cada ministro advierte de los problemas y propone medidas («El paro juvenil supera el 40 %. Propuesta: plan de empleo joven»)."
+            "texto": "Los asesores detectan los problemas del país y proponen soluciones. Aquí también se contratan y se relevan."
           }
         }
       },
@@ -752,6 +752,14 @@
           "noticias": {
             "titulo": "Noticias",
             "texto": "Noticias del mundo y centro de notificaciones."
+          },
+          "notificaciones": {
+            "titulo": "Notificaciones",
+            "texto": "Todos los avisos de la partida, para leerlos en cualquier momento."
+          },
+          "avisos": {
+            "titulo": "Configurar avisos",
+            "texto": "Qué avisos detienen la partida, cuáles se muestran y cuáles solo se guardan."
           }
         }
       },
@@ -4000,12 +4008,16 @@
       "medidores": {
         "competencia": "Competencia",
         "lealtad": "Lealtad",
-        "imagen": "Imagen"
+        "imagen": "Imagen",
+        "acierto": "Acierto",
+        "preparacion": "Preparación"
       },
       "ayuda": {
         "competencia": "Lo que rinde el dinero de su ministerio y cómo salen sus leyes.",
         "lealtad": "Con poca lealtad aumentan las filtraciones y las dimisiones.",
-        "imagen": "Lo que opina la población. Cesar a un ministro bien valorado cuesta popularidad."
+        "imagen": "Lo que opina la población. Cesar a un ministro bien valorado cuesta popularidad.",
+        "acierto": "Con más acierto se ven antes los problemas. Con poco, se dan falsas alarmas.",
+        "preparacion": "Con más preparación, las medidas que propone salen mejor. Con poca, peor."
       },
       "perfiles": {
         "tecnico": {
@@ -4267,7 +4279,8 @@
       "vacantes": "Puestos sin ministro: {ministerios}. Mientras tanto, los dirige un interino.",
       "propuestas": "Propuestas de los ministros",
       "propuesta": "Propuesta del ministerio",
-      "sinPropuestas": "Ningún ministro ha presentado propuestas. Suelen llegar una o dos al mes.",
+      "sinPropuestas": "Ningún ministro ha presentado propuestas. Suelen llegar unas pocas al año, y más si el país va muy mal. También se pueden pedir.",
+      "sinPropuestasMuchas": "Ningún ministro ha presentado propuestas. Suelen llegar una o dos al mes.",
       "comoAprobar": "Cómo aprobarla",
       "hasta": "Hasta el {fecha}",
       "vias": {
@@ -4404,6 +4417,382 @@
         "nota": "Cambiar {n} ministros o más a la vez da un impulso de popularidad, como mucho una vez cada {meses} meses. Los cambios se preparan en el Consejo de Ministros.",
         "abrir": "Elegir los ministros"
       }
+    },
+    "asesores": {
+      "areas": {
+        "economia": "Economía",
+        "sociedad": "Sociedad",
+        "politica": "Política",
+        "mundo": "Mundo"
+      },
+      "cargo": {
+        "h": "Asesor de {area}",
+        "m": "Asesora de {area}"
+      },
+      "cargoDe": {
+        "economia": "economía",
+        "sociedad": "sociedad",
+        "politica": "política",
+        "mundo": "asuntos exteriores"
+      },
+      "vigila": {
+        "economia": "Vigila el paro, los precios, las cuentas del Estado, los bancos y los ministerios económicos.",
+        "sociedad": "Vigila las protestas, la desigualdad, la vivienda y los servicios públicos.",
+        "politica": "Vigila la popularidad, a los ministros y la unidad del Gobierno.",
+        "mundo": "Vigila el comercio exterior, el dinero de los bancos en otros países, la defensa y la diplomacia."
+      },
+      "perfiles": {
+        "catedratico": {
+          "h": "Catedrático",
+          "m": "Catedrática",
+          "nota": "Acierta mucho."
+        },
+        "consultor": {
+          "h": "Consultor",
+          "m": "Consultora",
+          "nota": "Sus medidas salen mejor, pero es caro y la contratación se critica."
+        },
+        "veterano": {
+          "h": "Alto funcionario",
+          "m": "Alta funcionaria",
+          "nota": "Conoce la Administración y su coste es moderado."
+        },
+        "partido": {
+          "h": "Persona del partido",
+          "m": "Persona del partido",
+          "nota": "Acierta poco, pero une al Gobierno."
+        },
+        "joven": {
+          "h": "Analista novel",
+          "m": "Analista novel",
+          "nota": "Cuesta poco y mejora con los años."
+        }
+      },
+      "pendientes": "Asuntos detectados",
+      "ninguno": "Los asesores no han detectado ningún problema nuevo.",
+      "ningunoNota": "Avisan cuando ven un problema; los que más aciertan lo ven antes.",
+      "grave": "Grave",
+      "graveNota": "Es la valoración del asesor, que puede equivocarse.",
+      "desde": "Detectado el {fecha}",
+      "propone": "Lo que propone",
+      "propuestas": {
+        "una": "1 propuesta",
+        "varias": "{n} propuestas"
+      },
+      "aplicar": "Aplicar",
+      "noSePuede": "Ahora no es posible",
+      "descartar": "Descartar",
+      "descartarNota": "El asunto se retira de la lista y tardará en volver a plantearse.",
+      "equipo": "El equipo",
+      "alAnio": "{dinero} al año",
+      "costeEquipo": "El equipo cuesta {dinero} al año.",
+      "caro": "Con el país en una situación muy mala, el coste del equipo se critica y resta popularidad cada mes.",
+      "puestoVacio": "Puesto vacío",
+      "puestoVacioNota": "Nadie vigila esta área: no habrá avisos.",
+      "llegando": "Se está poniendo al día: empezará a avisar en unas semanas.",
+      "desdeCuando": "En el puesto desde el {fecha}",
+      "candidatos": "Candidatos",
+      "candidatosNota": "Cambian cada trimestre. Quien llega tarda dos meses en ponerse al día.",
+      "contratar": "Contratar",
+      "contratarA": "Contratar a {nombre}",
+      "vaciar": "Dejar el puesto vacío",
+      "indemnizacion": "Indemnización a quien se va",
+      "gastoAnual": "Gasto al año",
+      "popularidad": "Popularidad",
+      "lealtad": "Lealtad de los ministros",
+      "lateral": "Los asesores avisan",
+      "lateralMas": "Y {n} más",
+      "ver": "Ver las soluciones",
+      "problemas": {
+        "paro": {
+          "titulo": "El paro es del {valor}",
+          "texto": "Los desempleados consumen menos y el gasto en prestaciones aumenta. Si dura mucho, una parte del paro se vuelve permanente."
+        },
+        "recesion": {
+          "titulo": "La economía ha caído un {valor} en un año",
+          "texto": "Las empresas venden menos, despiden y retrasan sus inversiones. También baja la recaudación."
+        },
+        "estancamiento": {
+          "titulo": "La economía casi no crece",
+          "texto": "En el último año ha crecido un {valor}. Para crecer más, hace falta mejorar la productividad."
+        },
+        "inflacion": {
+          "titulo": "Los precios suben un {valor} al año",
+          "texto": "Los salarios pierden valor y las empresas retrasan sus inversiones."
+        },
+        "deficit": {
+          "titulo": "El Estado gasta {valor} al año más de lo que ingresa",
+          "texto": "La diferencia se paga con más deuda, y sus intereses quitan dinero a los servicios públicos."
+        },
+        "intereses": {
+          "titulo": "Los intereses de la deuda cuestan {valor} al año",
+          "texto": "Es dinero que no llega a los servicios públicos. Baja con menos deuda o con mejores condiciones."
+        },
+        "bancos": {
+          "titulo": "Hay bancos con poco capital",
+          "texto": "Si aumentan los impagos, podrían necesitar un rescate y conceder menos crédito."
+        },
+        "ahorro": {
+          "titulo": "Hay {valor} sin utilizar en la tesorería",
+          "texto": "Ese dinero puede reducir la deuda o invertirse en mejorar la economía."
+        },
+        "protestas": {
+          "titulo": "Riesgo de protestas: {valor} en el próximo año",
+          "texto": "El malestar es alto por el paro, los precios o el estado de los servicios."
+        },
+        "desigualdad": {
+          "titulo": "La desigualdad ha aumentado",
+          "texto": "El índice de Gini es de {valor}. Con más desigualdad aumentan el malestar y las protestas."
+        },
+        "vivienda": {
+          "titulo": "La vivienda está un {valor} por encima de su precio normal",
+          "texto": "Puede ser una burbuja: si estalla, bajan los precios de golpe y los bancos pierden dinero."
+        },
+        "popularidad": {
+          "titulo": "El Gobierno solo tiene el apoyo del {valor} de la población",
+          "texto": "Con poco apoyo es más difícil aprobar leyes y aumentan las protestas."
+        },
+        "ministro": {
+          "titulo": "{ministerio}: la dirección es débil",
+          "texto": "La competencia de quien lo dirige es de {valor} sobre 100: su dinero rinde menos y sus leyes salen peor."
+        },
+        "desunion": {
+          "titulo": "El Gobierno está dividido",
+          "texto": "Su unidad es de {valor} sobre 100. Aumenta el riesgo de filtraciones y dimisiones, y se pierden votos en el Parlamento."
+        },
+        "prioridades": {
+          "titulo": "El Gobierno no tiene prioridades",
+          "texto": "Un ministerio prioritario rinde más con el mismo dinero. Los demás rinden un poco menos."
+        },
+        "comercio": {
+          "titulo": "El país compra al exterior {valor} al año más de lo que vende",
+          "texto": "Esa diferencia sale de la economía. Se reduce vendiendo más en otros países o atrayendo visitantes."
+        },
+        "exposicion": {
+          "titulo": "Los bancos tienen {valor} en {pais}, un país con problemas",
+          "texto": "Si allí hay una crisis bancaria, parte de ese dinero se perderá."
+        },
+        "servicio": {
+          "titulo": "{ministerio}: el servicio es deficiente",
+          "texto": "Su calidad es de {valor} sobre 100. Resta popularidad y aumenta los daños cuando ocurre algo."
+        }
+      },
+      "soluciones": {
+        "gasto": {
+          "titulo": "Aumentar un {n} el gasto de {ministerio}",
+          "texto": "El servicio mejora poco a poco. Se aplica el mes que viene."
+        },
+        "recorte": {
+          "titulo": "Reducir un {n} el gasto de todos los ministerios",
+          "texto": "Se ahorra desde el mes que viene, pero todos los servicios empeoran."
+        },
+        "iva": {
+          "titulo": "Subir {n} punto el IVA",
+          "texto": "Recauda más, pero suben los precios y el consumo baja. Lo decide el Parlamento."
+        },
+        "campana": {
+          "titulo": "Explicar lo que hace {ministerio}",
+          "texto": "Una campaña sobre un ministerio que funciona bien da popularidad. Repetirlas cansa."
+        },
+        "sustituir": {
+          "titulo": "Sustituir a la dirección de {ministerio}",
+          "texto": "Propone a {nombre}. Quien llega rinde menos los primeros meses."
+        },
+        "prioridades": {
+          "titulo": "Dar prioridad a {ministerios}",
+          "texto": "Rinden más con el mismo dinero; los demás ministerios, un poco menos, y sus ministros pierden lealtad."
+        },
+        "hipotecas": {
+          "titulo": "Limitar las hipotecas al {n} del precio de la vivienda",
+          "texto": "Los precios se moderan y los bancos arriesgan menos, pero se venden menos viviendas."
+        },
+        "capital": {
+          "titulo": "Exigir a los bancos un {n} de capital",
+          "texto": "Aguantan mejor una crisis, pero durante un tiempo conceden menos crédito."
+        },
+        "sacar": {
+          "titulo": "Retirar de {pais} la mitad del dinero de los bancos",
+          "texto": "Se pierde una parte al hacerlo deprisa, pero se reduce el contagio de una crisis."
+        },
+        "recompra": {
+          "titulo": "Recomprar deuda por {n}",
+          "texto": "Baja la deuda y se pagan menos intereses. El dinero sale de la tesorería."
+        }
+      },
+      "cifras": {
+        "cuesta": "Cuesta al año",
+        "ahorra": "Ahorra al año",
+        "recauda": "Recauda al año",
+        "voto": "Probabilidad de aprobarse",
+        "coste": "Cuesta",
+        "competencia": "Competencia",
+        "saca": "Se retiran",
+        "pierde": "Se pierden",
+        "confianza": "Confianza de las empresas",
+        "bien": "{n} de que salga bien"
+      },
+      "etiqueta": "Asesoría de {area}"
+    },
+    "avisos": {
+      "campana": "Notificaciones",
+      "campanaUno": "Notificaciones: 1 sin leer",
+      "campanaVarios": "Notificaciones: {n} sin leer",
+      "nueva": "Nueva",
+      "filtro": "Tipo de aviso",
+      "todos": "Todas",
+      "vacia": "Todavía no hay notificaciones.",
+      "configurar": "Configurar avisos",
+      "enAjustes": "Elegir qué avisos se muestran",
+      "nota": "Cada tipo de aviso puede detener la partida, mostrarse en una tarjeta, guardarse solo en las notificaciones o no contarse.",
+      "modelo": "Modelos preparados",
+      "personalizado": "Configuración personalizada.",
+      "modelos": {
+        "todo": {
+          "nombre": "Todo",
+          "texto": "Se muestran todos los avisos y los graves detienen la partida."
+        },
+        "importante": {
+          "nombre": "Lo importante",
+          "texto": "Lo grave detiene la partida y lo demás se muestra sin interrumpir."
+        },
+        "minimo": {
+          "nombre": "Lo mínimo",
+          "texto": "Solo se muestra lo grave; lo demás se guarda para leerlo después."
+        }
+      },
+      "tipo": "Tipo de aviso",
+      "graves": "Graves",
+      "leves": "Los demás",
+      "etiqueta": "{tipo} ({cuales})",
+      "niveles": {
+        "para": "Detener",
+        "tarjeta": "Tarjeta",
+        "guarda": "Solo guardar",
+        "nada": "No avisar"
+      },
+      "siempre": "Cuando hay que tomar una decisión, la partida se detiene siempre.",
+      "sinPausa": "La pausa ante sucesos importantes está desactivada en Ajustes: lo que debería detener la partida se muestra en una tarjeta.",
+      "tipos": {
+        "catastrofes": {
+          "nombre": "Catástrofes y accidentes",
+          "texto": "Terremotos, incendios, epidemias, apagones…"
+        },
+        "protestas": {
+          "nombre": "Protestas",
+          "texto": "Manifestaciones, huelgas, disturbios y corrupción."
+        },
+        "economia": {
+          "nombre": "Economía y deuda",
+          "texto": "Recesión, paro, precios, deuda y tesorería."
+        },
+        "bancos": {
+          "nombre": "Bancos, bolsa y vivienda",
+          "texto": "Crisis bancarias y contagio desde otros países."
+        },
+        "moneda": {
+          "nombre": "Moneda y banco central",
+          "texto": "Tipos de interés, cambio de la moneda y reservas."
+        },
+        "parlamento": {
+          "nombre": "Parlamento y leyes",
+          "texto": "Votaciones y resultado de las leyes aprobadas."
+        },
+        "ministros": {
+          "nombre": "Ministros",
+          "texto": "Dimisiones, propuestas y desacuerdos en el Gobierno."
+        },
+        "asesores": {
+          "nombre": "Asesores",
+          "texto": "Problemas que detecta el equipo de asesores."
+        },
+        "oportunidades": {
+          "nombre": "Buenas noticias",
+          "texto": "Inversiones, yacimientos, buenas cosechas…"
+        },
+        "paises": {
+          "nombre": "Otros países",
+          "texto": "Peticiones de ayuda tras una catástrofe."
+        },
+        "informe": {
+          "nombre": "Informe del mes",
+          "texto": "Al detener la partida, el informe se abre solo."
+        }
+      },
+      "ver": "Ver los datos",
+      "verVotacion": "Ver la votación"
+    },
+    "informe": {
+      "boton": "Informe del mes",
+      "botonNuevo": "Informe del mes: hay uno nuevo",
+      "etiqueta": "Informe del mes",
+      "tarjeta": "Informe de {mes}",
+      "ver": "Ver el informe",
+      "vacio": "El primer informe llegará al acabar el mes.",
+      "anterior": "Mes anterior",
+      "siguiente": "Mes siguiente",
+      "cifras": "Cifras del mes",
+      "igual": "Sin cambios",
+      "puntos": "{n} puntos",
+      "popularidad": "Popularidad {n}",
+      "haceUnAno": "Hace un año: {valor}",
+      "linea": "{dato} en el último año",
+      "datos": {
+        "popularidad": "Popularidad",
+        "crecimiento": "Crecimiento",
+        "paro": "Paro",
+        "precios": "Precios",
+        "ingresos": "Ingresos del mes",
+        "gastos": "Gastos del mes",
+        "saldo": "Saldo del mes",
+        "deuda": "Deuda",
+        "tesoreria": "Tesorería"
+      },
+      "titulares": {
+        "popularidadSube": "La popularidad del Gobierno aumenta {n} puntos",
+        "popularidadBaja": "La popularidad del Gobierno disminuye {n} puntos",
+        "paroSube": "El paro aumenta hasta el {n}",
+        "paroBaja": "El paro disminuye hasta el {n}",
+        "recesion": "La economía empieza a caer",
+        "tranquilo": {
+          "buena": "Un mes tranquilo y con buenas perspectivas",
+          "estable": "Un mes sin grandes cambios",
+          "dificil": "Un mes sin sobresaltos, pero con problemas pendientes",
+          "critica": "El país sigue en una situación muy grave"
+        }
+      },
+      "situaciones": {
+        "buena": {
+          "nombre": "Situación buena.",
+          "texto": "La economía y el apoyo al Gobierno van bien."
+        },
+        "estable": {
+          "nombre": "Situación estable.",
+          "texto": "No hay grandes problemas, pero tampoco grandes avances."
+        },
+        "dificil": {
+          "nombre": "Situación difícil.",
+          "texto": "Hay problemas que conviene atender pronto."
+        },
+        "critica": {
+          "nombre": "Situación crítica.",
+          "texto": "Hacen falta decisiones urgentes."
+        }
+      },
+      "porQue": "Por qué ha cambiado la popularidad",
+      "partes": {
+        "total": "Cambio total",
+        "sucesos": "Por lo ocurrido",
+        "decisiones": "Por las decisiones",
+        "resto": "Por la economía y los servicios"
+      },
+      "enElPais": "En el país",
+      "nadaEnElPais": "No ha ocurrido nada destacable en el país.",
+      "yMas": "Y {n} más, en el historial del país.",
+      "enElMundo": "En el mundo",
+      "nadaFuera": "No ha ocurrido nada importante en otros países.",
+      "asesores": "Lo que proponen los asesores",
+      "pendientes": "Pendiente de respuesta",
+      "abrirSolo": "Abrir el informe al empezar cada mes y detener la partida"
     }
   },
   "hojaDeRuta": {
@@ -4728,7 +5117,11 @@
       "alertaBanco": "Alerta: crisis de un banco",
       "alertaBolsa": "Alerta: desplome de la bolsa",
       "contagio": "Contagio de una crisis",
-      "campanaBolsa": "Compra o venta de acciones"
+      "campanaBolsa": "Compra o venta de acciones",
+      "avisoAsesor": "Aviso de un asesor",
+      "avisoAsesorGrave": "Aviso grave de un asesor",
+      "informeNuevo": "Informe del mes: hay uno nuevo",
+      "pagina": "Informe del mes: pasar de mes"
     },
     "economia": {
       "titulo": "Economía de un país",
@@ -4924,6 +5317,10 @@
       "nota": "En el mapa, desde el país en crisis salen líneas hacia los que pierden dinero en ella, más gruesas cuanto más pierden.",
       "ver": "Ver otra vez",
       "alt": "Líneas desde Grecia hasta Francia, Alemania, Reino Unido, Italia, España y Chipre"
+    },
+    "informes": {
+      "titulo": "Ilustración del informe del mes",
+      "nota": "La capital y la sede del Gobierno. Cada país tiene su perfil de edificios y su bandera; el cielo y las luces cambian con la situación del país."
     }
   }
 }

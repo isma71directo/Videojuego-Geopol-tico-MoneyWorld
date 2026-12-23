@@ -11,6 +11,8 @@
  * - Guardar (tarea f14-t2): con la orden «instantanea» manda una copia de la partida, y al empezar
  *   cada mes (el día 1 a las 00:00 en punto) manda otra para el guardado automático.
  */
+import { cerrarMes } from './informe';
+import { MODELO_AVISOS, nivelDe, paraLaPartida, type PreferenciasAvisos } from './avisos';
 import type { Acontecimiento } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
 import { bancoDelPais, type BancoCentral } from './banco-central';
@@ -63,14 +65,16 @@ export type OrdenMotor =
       cargaPruebaMs?: number;
       /** Pausa automática ante sucesos importantes (tarea f13-t3); activada por defecto. */
       pausaAutomatica?: boolean;
+      /** Qué se hace con cada tipo de aviso (tarea f30-t2); «lo importante», por defecto. */
+      avisos?: PreferenciasAvisos;
     }
   | { tipo: 'velocidad'; velocidad: Velocidad }
   /** Añade un efecto (tarea f13-t1): lo usarán leyes, tecnologías, eventos y edificios. */
   | { tipo: 'efecto'; definicion: DefinicionEfecto }
   /** Programa un suceso en la agenda (tarea f13-t3). */
   | { tipo: 'programar'; suceso: Omit<Suceso, 'id'> }
-  /** Cambia la pausa automática a mitad de partida. */
-  | { tipo: 'ajustes'; pausaAutomatica: boolean }
+  /** Cambia la pausa automática, o qué avisos paran, a mitad de partida. */
+  | { tipo: 'ajustes'; pausaAutomatica: boolean; avisos?: PreferenciasAvisos }
   /** Pide una copia de la partida para guardarla (tarea f14-t2); `peticion` vuelve con ella. */
   | { tipo: 'instantanea'; peticion: number }
   /** Lo que decide el jugador ante un suceso (p. ej. una crisis de deuda, tarea f18-t3). */
@@ -217,6 +221,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   let fraccion = 0;
   let cargaPruebaMs = 0;
   let pausaAutomatica = true;
+  let avisos: PreferenciasAvisos = MODELO_AVISOS.importante;
   let contadorSucesos = 0;
   /**
    * Azar de la partida (tarea f12-t2): se siembra con la semilla de la partida, distinta en cada
@@ -337,15 +342,19 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     atender(orden) {
       if (orden.tipo === 'empezar') {
         partida = orden.partida;
+        // (Con qué comparar el primer informe del mes: tarea f30-t3.)
+        if (!partida.paises[partida.jugador.paisId]?.cierres) cerrarMes(partida, partida.fecha);
         azar = crearAzar(orden.partida.semilla);
         velocidad = 0;
         fraccion = 0;
         cargaPruebaMs = Math.min(CARGA_PRUEBA_MAXIMA, Math.max(0, orden.cargaPruebaMs ?? 0));
         pausaAutomatica = orden.pausaAutomatica ?? true;
+        avisos = orden.avisos ?? MODELO_AVISOS.importante;
         return estado();
       }
       if (orden.tipo === 'ajustes') {
         pausaAutomatica = orden.pausaAutomatica;
+        avisos = orden.avisos ?? avisos;
         return [];
       }
       if (orden.tipo === 'instantanea') {
@@ -423,7 +432,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!partida || !azar || !decidirGobierno(partida, structuredClone(orden.accion), azar)) {
           return [];
         }
-        return [...gobierno(), ...noticias()];
+        // (La solución de un asesor puede tocar también los bancos.)
+        const conBancos = orden.accion.tipo === 'aplicarAviso';
+        return [...gobierno(), ...(conBancos ? banca() : []), ...noticias()];
       }
       if (orden.tipo === 'responder') {
         if (!partida || !azar) return [];
@@ -502,7 +513,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         const vota = nuevas.some(({ hechos }) =>
           hechos.some((h) => h.votacion && h.pais === partida!.jugador.paisId),
         );
-        if (vota && pausaAutomatica) {
+        // (Si el jugador no ha pedido otra cosa: tarea f30-t2.)
+        if (nivelDe(avisos, 'parlamento', true) === 'para' && vota && pausaAutomatica) {
           velocidad = 0;
           fraccion = 0;
           quedan = 0;
@@ -514,7 +526,10 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           const [suceso, ...resto] = partida.agenda;
           partida = { ...partida, agenda: resto };
           // Los que piden una decisión del jugador paran siempre (tarea f18-t3).
-          const pausado = (suceso!.importante && pausaAutomatica) || Boolean(suceso!.decision);
+          // De los demás, los que haya elegido el jugador (tarea f30-t2).
+          const pausado =
+            Boolean(suceso!.decision) ||
+            (pausaAutomatica && paraLaPartida(suceso!, avisos, partida.jugador.paisId));
           if (pausado) {
             // Se para justo a la hora del suceso: lo que sobra de este avance no cuenta.
             velocidad = 0;

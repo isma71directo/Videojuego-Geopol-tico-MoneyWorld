@@ -2,6 +2,7 @@
  * Ajustes del jugador que se recuerdan en este navegador (localStorage). Si el navegador no
  * deja guardar (modo privado, almacenamiento bloqueado), se usan los valores por defecto.
  */
+import type { PreferenciasAvisos } from '../sim/avisos';
 
 const PREFIJO = 'geopolitica-2010.ajustes.';
 
@@ -24,6 +25,8 @@ export interface Ajustes {
   nocheMapa: boolean;
   /** Pausa automática ante sucesos importantes (tarea f13-t3, decisión del jugador). */
   pausaSucesos: boolean;
+  /** Qué se hace con cada tipo de aviso (tarea f30-t2; src/sim/avisos.ts). */
+  avisos: Partial<PreferenciasAvisos>;
 }
 
 const POR_DEFECTO: Ajustes = {
@@ -36,6 +39,7 @@ const POR_DEFECTO: Ajustes = {
   brilloAgua: true,
   nocheMapa: true,
   pausaSucesos: true,
+  avisos: {},
 };
 
 export function leerAjuste<K extends keyof Ajustes>(clave: K): Ajustes[K] {

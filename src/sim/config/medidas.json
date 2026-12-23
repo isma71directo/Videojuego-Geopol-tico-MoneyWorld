@@ -1,7 +1,24 @@
 {
   "$comentario": "Lo que proponen los ministros del jugador y cómo se aprueba (tarea f29-t2; src/sim/medidas.ts).",
-  "$comentarioPropuestas": "Cada mes, cada ministro propone algo con esta probabilidad (más cuanto más competente), si hay menos de «pendientes» esperando. Caducan a los «meses». La misma medida no vuelve en «repetir» meses.",
-  "propuestas": { "alMes": 0.075, "pendientes": 4, "meses": 2, "repetir": 30, "pedidas": 2 },
+  "$comentarioPropuestas": "Cada mes, cada ministro propone algo con la probabilidad «alMes» (más cuanto más competente), si hay menos de «pendientes» esperando. Caducan a los «meses». La misma medida no vuelve en «repetir» meses. Decisión del jugador (23/12/2026): ese ritmo solo se da en «ritmoCompleto» (la dificultad fácil) o si el país va muy mal; si no, se multiplica por «enCalma» y esperan como mucho «pendientesEnCalma». Un país va muy mal si cumple algo de «muyMal»: el PIB cae en un año más de «caida», el paro pasa de «paro» o sube «subidaParo» en un año, la inflación pasa de «inflacion», la popularidad baja de «popularidad», está en un rescate o en un impago. Además, el ministro de un servicio por debajo de «servicio» propone siempre a ritmo completo.",
+  "propuestas": {
+    "alMes": 0.075,
+    "pendientes": 4,
+    "meses": 2,
+    "repetir": 30,
+    "pedidas": 2,
+    "ritmoCompleto": ["facil"],
+    "enCalma": 0.22,
+    "pendientesEnCalma": 2,
+    "muyMal": {
+      "caida": 0.03,
+      "paro": 0.27,
+      "subidaParo": 0.04,
+      "inflacion": 0.2,
+      "popularidad": 20,
+      "servicio": 25
+    }
+  },
   "$comentarioLealtad": "Puntos de lealtad del ministro al aceptar, rechazar o dejar caducar su propuesta. Rechazar una que se ha pedido cuesta el doble.",
   "lealtad": { "aceptar": 5, "rechazar": -6, "caducar": -4 },
   "$comentarioVias": "Cada forma de aprobar: «apoyo» que suma o resta en la votación, «nota» que mejora o empeora el resultado y «alcance» de sus efectos y su coste. «dias»: lo que tarda en votarse un proyecto de ley. Los tribunales pueden suspender una orden a los «dias» con esa probabilidad, que sube «porOtra» por cada una reciente.",

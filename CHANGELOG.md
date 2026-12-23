@@ -7,6 +7,40 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.31.0 - 2026-12-23
+
+Fase 30: asesores, notificaciones e informe del mes.
+
+### Añadido
+
+- **Asesores** (Gobierno › Consejo de Ministros › Asesores): un equipo contratado de economía, sociedad,
+  política y mundo. Vigilan el país, avisan de los problemas y proponen soluciones que se aplican con un
+  clic, con sus efectos a la vista. Se eligen entre varios candidatos: los que más aciertan cobran más, y
+  los que menos, se equivocan o exageran.
+- **Centro de notificaciones** (campana de la barra e Informes › Noticias): guarda los avisos y señala los
+  que no se han leído. Para cada tipo de aviso se decide si detiene la partida, muestra una tarjeta, solo se
+  guarda o no hace nada; hay tres modelos ya preparados.
+- **Informe del mes** (botón de la barra e Informes › Informe del mes): el titular, la situación del país,
+  nueve cifras con su cambio en el mes y hace un año, por qué ha cambiado la popularidad, lo ocurrido en el
+  país y en el mundo, lo que proponen los asesores y lo que espera una respuesta. Se pueden releer los
+  meses anteriores y pedir que se abra solo cada mes.
+- **Ilustración y sonidos:** la capital y la sede del Gobierno, distintas en cada país y según su situación,
+  y sonidos propios para los avisos de los asesores y el informe nuevo.
+
+### Cambiado
+
+- La barra superior cabe entera en pantallas de 1280 píxeles: la fecha es más corta y el menú, un icono.
+
+## 0.30.1 - 2026-12-23
+
+Ajuste de la Fase 29: menos propuestas de los ministros.
+
+### Cambiado
+
+- Los ministros proponen mucho menos: entre dos y ocho veces al año, y con dos propuestas pendientes como
+  máximo. Solo siguen llegando una o dos al mes en la dificultad fácil o si el país va muy mal (recesión
+  fuerte, mucho paro o precios, muy poca popularidad, un rescate o un impago).
+
 ## 0.30.0 - 2026-12-22
 
 Fase 29: Consejo de Ministros.

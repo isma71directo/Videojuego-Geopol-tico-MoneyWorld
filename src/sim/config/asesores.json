@@ -1,0 +1,221 @@
+{
+  "$comentario": "El equipo de asesores del jugador (tarea f30-t1; src/sim/asesores.ts). Decisión del jugador (23/12/2026): cuatro asesores contratados (economía, sociedad, política y mundo), que se eligen y se pagan; los buenos aciertan más y avisan antes, los malos se equivocan o exageran.",
+  "$comentarioPerfiles": "«acierto»: ve antes los problemas y da menos falsas alarmas. «preparacion»: sus medidas salen mejor. «coste»: lo que cuestan al año el asesor y su equipo, en veces «costeBase» (tanto por uno del PIB). «popularidad»: lo que se opina de contratarle. «lealtad»: lo que gana con ellos la de todos los ministros. «aprende»: lo que mejora en «mesesAprender» meses.",
+  "costeBase": 0.00001,
+  "mesesAprender": 36,
+  "perfiles": {
+    "catedratico": {
+      "acierto": [78, 94],
+      "preparacion": [48, 72],
+      "edad": [48, 67],
+      "coste": [0.9, 1.3],
+      "popularidad": 0.3,
+      "aprende": 3
+    },
+    "consultor": {
+      "acierto": [58, 78],
+      "preparacion": [76, 94],
+      "coste": [1.4, 2.2],
+      "popularidad": -1.2,
+      "aprende": 3
+    },
+    "veterano": {
+      "acierto": [58, 74],
+      "preparacion": [54, 72],
+      "edad": [46, 64],
+      "coste": [0.5, 0.8],
+      "popularidad": 0,
+      "aprende": 2
+    },
+    "partido": {
+      "acierto": [30, 52],
+      "preparacion": [34, 54],
+      "coste": [0.25, 0.4],
+      "popularidad": -0.4,
+      "lealtad": 2.5,
+      "aprende": 2
+    },
+    "joven": {
+      "acierto": [42, 64],
+      "preparacion": [40, 62],
+      "edad": [38, 43],
+      "coste": [0.12, 0.22],
+      "popularidad": 0,
+      "aprende": 16
+    }
+  },
+  "en2010": ["veterano", "partido", "veterano", "joven"],
+  "$comentarioRelevo": "Quien llega tarda «mesesLlegar» en ponerse al día (no avisa) y a quien se va se le pagan «indemnizacion» meses. Con el país muy mal, cada mes que el equipo cuesta más de «caroDesde» veces la base quita «caro» puntos de popularidad.",
+  "relevo": { "mesesLlegar": 2, "indemnizacion": 6, "caroDesde": 2.6, "caro": -0.15 },
+  "$comentarioAvisos": "Cada mes, un asesor cuenta el problema más grave que ve con la probabilidad «alMes» × (0,4 + acierto), el doble si es grave. Ve los que pasan de 1 − «antes» × (acierto − 50) / 50. Da una falsa alarma con la probabilidad «falsa» × (1 − acierto): un problema pequeño (desde «falsaDesde») contado como grave. Esperan como mucho «pendientes» por asesor («pendientesMucho» en fácil o si el país va muy mal). Caducan a los «meses» y el mismo problema no vuelve en «repetir» meses, salvo que empeore «peor» veces. «grave»: desde qué gravedad lo es.",
+  "avisos": {
+    "alMes": 0.3,
+    "antes": 0.3,
+    "falsa": 0.09,
+    "falsaDesde": 0.25,
+    "pendientes": 1,
+    "pendientesMucho": 2,
+    "meses": 5,
+    "repetir": 10,
+    "peor": 1.5,
+    "grave": 2
+  },
+  "$comentarioSoluciones": "Cuántas trae («muchas» si acierta «muchasDesde» o más). «porIdeas»: cuánto pesa que vayan con sus ideas; «porAcierto»: cuánto distingue las que suelen salir bien. «porPreparacion»: lo que suma o resta a la nota de una medida por cada 50 puntos de preparación.",
+  "soluciones": {
+    "pocas": 2,
+    "muchas": 3,
+    "muchasDesde": 60,
+    "porIdeas": 1.2,
+    "porAcierto": 6,
+    "porPreparacion": 0.07,
+    "gasto": 1.06,
+    "recorte": 0.97,
+    "iva": 1,
+    "hipotecas": -5,
+    "capital": 1,
+    "recompra": 0.4
+  },
+  "$comentarioProblemas": "La gravedad es (valor − «desde») / «por»: 1 es un problema y 2, uno grave. «medidas»: las que lo alivian. «otras»: lo que se puede hacer además (src/sim/asesores.ts).",
+  "problemas": {
+    "paro": {
+      "area": "economia",
+      "desde": 0.05,
+      "por": 0.06,
+      "medidas": ["empleoJoven", "reformaLaboral", "formacionProfesional", "planInfraestructuras"],
+      "otras": ["gastoTrabajo"]
+    },
+    "recesion": {
+      "area": "economia",
+      "desde": 0,
+      "por": 0.015,
+      "medidas": ["ayudaPymes", "planInfraestructuras", "ayudasIndustria", "menosTramites"],
+      "otras": []
+    },
+    "estancamiento": {
+      "area": "economia",
+      "desde": 0,
+      "por": 0.012,
+      "medidas": ["planCiencia", "planDigital", "menosTramites", "modernizarFabricas"],
+      "otras": []
+    },
+    "inflacion": {
+      "area": "economia",
+      "desde": 0.02,
+      "por": 0.04,
+      "medidas": ["acuerdoComercial", "ahorroEnergia", "seguroAgrario", "controlPrecios"],
+      "otras": []
+    },
+    "deficit": {
+      "area": "economia",
+      "desde": 0,
+      "por": 0.13,
+      "medidas": ["luchaFraude", "genericos", "fusionMunicipios", "privatizaciones"],
+      "otras": ["recorte", "iva"]
+    },
+    "intereses": {
+      "area": "economia",
+      "desde": 0,
+      "por": 0.15,
+      "medidas": ["luchaFraude", "privatizaciones"],
+      "otras": ["recorte"]
+    },
+    "bancos": {
+      "area": "economia",
+      "desde": 0,
+      "por": 0.3,
+      "medidas": ["ayudaPymes"],
+      "otras": ["capital"]
+    },
+    "ahorro": {
+      "area": "economia",
+      "desde": 1,
+      "por": 2,
+      "medidas": ["planCiencia", "planInfraestructuras"],
+      "otras": ["recompra"]
+    },
+    "protestas": {
+      "area": "sociedad",
+      "desde": 0,
+      "por": 1.5,
+      "medidas": ["rentaMinima", "becas", "listasEspera", "policiaProximidad"],
+      "otras": []
+    },
+    "desigualdad": {
+      "area": "sociedad",
+      "desde": 0,
+      "por": 1,
+      "medidas": ["rentaMinima", "guarderias", "leyIgualdad", "becas"],
+      "otras": []
+    },
+    "vivienda": {
+      "area": "sociedad",
+      "desde": 0,
+      "por": 0.2,
+      "medidas": ["planVivienda", "ayudaAlquiler", "rehabilitarEdificios"],
+      "otras": ["hipotecas"]
+    },
+    "popularidad": {
+      "area": "politica",
+      "desde": -48,
+      "por": 12,
+      "medidas": ["leyAnticorrupcion", "portalTransparencia", "planPueblos", "listasEspera"],
+      "otras": ["campana"]
+    },
+    "ministro": {
+      "area": "politica",
+      "desde": -48,
+      "por": 8,
+      "medidas": [],
+      "otras": ["sustituir"]
+    },
+    "desunion": {
+      "area": "politica",
+      "desde": -57,
+      "por": 8,
+      "medidas": ["seguimientoPlanes"],
+      "otras": ["sustituir"]
+    },
+    "prioridades": {
+      "area": "politica",
+      "desde": 0,
+      "por": 1,
+      "medidas": [],
+      "otras": ["prioridades"],
+      "repetir": 30
+    },
+    "comercio": {
+      "area": "mundo",
+      "desde": 0,
+      "por": 0.035,
+      "medidas": ["promocionExportaciones", "acuerdoComercial", "planTurismo", "nuevasEmbajadas"],
+      "otras": []
+    },
+    "exposicion": {
+      "area": "mundo",
+      "desde": 0,
+      "por": 0.12,
+      "medidas": [],
+      "otras": ["sacar"]
+    },
+    "servicio": {
+      "area": "sociedad",
+      "desde": -46,
+      "por": 10,
+      "medidas": [],
+      "otras": ["gasto"]
+    }
+  },
+  "$comentarioServicios": "Quién vigila el servicio de cada ministerio; los demás, el asesor de sociedad.",
+  "servicios": {
+    "economia": [
+      "industria",
+      "energia",
+      "transportes",
+      "agricultura",
+      "ciencia",
+      "telecomunicaciones"
+    ],
+    "politica": ["presidencia", "territorial", "justicia"],
+    "mundo": ["defensa", "exteriores"]
+  }
+}

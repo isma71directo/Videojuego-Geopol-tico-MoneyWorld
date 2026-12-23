@@ -13,6 +13,7 @@ import type { TipoAlerta } from '../sim/alertas';
 import type { Suceso } from '../sim/sucesos';
 import { animar, retirar } from './componentes/animacion';
 import { el } from './dom';
+import { textoDelAviso, tituloDelAviso } from './asesores-vista';
 import { detalleDe, iconoDe, titularDe } from './hechos-vista';
 import { claseDe } from '../sim/acontecimientos';
 import { textoRating } from './rating';
@@ -57,6 +58,16 @@ const EN_DINERO: ReadonlySet<TipoAlerta> = new Set([
   'ayudaRetirada',
 ]);
 
+/** Las que se miran en Deuda y Tesoro; las demás, en los indicadores de la economía. */
+export const DE_LA_DEUDA: ReadonlySet<TipoAlerta> = new Set([...EN_PUNTOS, ...EN_DINERO]);
+
+/** El icono con el que se cuenta un suceso. */
+export function iconoDelSuceso({ alerta, hecho, asesor }: Suceso): NombreIcono {
+  if (alerta) return ICONO_ALERTA[alerta.tipo];
+  if (hecho) return iconoDe(hecho.tipo);
+  return asesor ? 'ministros' : 'informe';
+}
+
 /** El dato de una alerta, con su formato. */
 function datoDe(tipo: TipoAlerta, valor: number): string {
   if (EN_PUNTOS.has(tipo)) return puntos(valor);
@@ -71,9 +82,11 @@ const MAXIMO_A_LA_VISTA = 3;
 
 /** El suceso con el título y el texto de su alerta (los demás sucesos, tal cual). */
 export function traducirSuceso(suceso: Suceso): Suceso {
-  const { alerta, hecho } = suceso;
+  const { alerta, hecho, asesor } = suceso;
   // (Lo que pasa en el país, Fase 23.)
   if (hecho) return { ...suceso, titulo: titularDe(hecho), texto: detalleDe(hecho) };
+  // (Lo que ha visto un asesor, tarea f30-t1.)
+  if (asesor) return { ...suceso, titulo: tituloDelAviso(asesor), texto: textoDelAviso(asesor) };
   if (!alerta) return suceso;
   return {
     ...suceso,
@@ -88,8 +101,12 @@ export function traducirSuceso(suceso: Suceso): Suceso {
 }
 
 /** «Alerta económica», o la clase de lo que ha pasado («Catástrofe», «Protesta»…). */
-const etiquetaDe = ({ hecho }: Suceso): string =>
-  hecho ? t(`juego.hechos.clases.${claseDe(hecho.tipo)}`) : t('juego.alertas.etiqueta');
+const etiquetaDe = ({ hecho, asesor }: Suceso): string =>
+  asesor
+    ? t('juego.asesores.etiqueta', { area: t(`juego.asesores.cargoDe.${asesor.area}`) })
+    : hecho
+      ? t(`juego.hechos.clases.${claseDe(hecho.tipo)}`)
+      : t('juego.alertas.etiqueta');
 
 let pila: HTMLElement | null = null;
 
@@ -99,16 +116,18 @@ export function cerrarAlertasEconomicas(): void {
   pila = null;
 }
 
-/** Lo que se puede hacer desde una tarjeta (tarea f23-t3): responder, mandar ayuda… */
-export interface AccionAlerta {
+/** Lo que se puede hacer desde un aviso (tarea f23-t3): responder, mandar ayuda… */
+export interface AccionAviso {
   texto: string;
   alPulsar: () => void;
   /** En lugar de la clase de lo que ha pasado («Un país pide ayuda»). */
   etiqueta?: string;
+  /** La pestaña a la que lleva, si es una («consejo/asesores»): para el centro de notificaciones. */
+  ir?: string;
 }
 
 /** Enseña una alerta en una tarjeta discreta que se va sola (o con su botón). */
-export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAlerta): HTMLElement {
+export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAviso): HTMLElement {
   const traducido = traducirSuceso(suceso);
   const tipo = suceso.alerta?.tipo;
   if (!pila?.isConnected) {
@@ -133,12 +152,12 @@ export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAlerta): H
     {
       class: 'alerta-economica',
       'data-alerta': tipo ?? '',
-      'data-grave': String(suceso.importante),
+      'data-grave': String(suceso.importante || Boolean(suceso.asesor?.grave)),
     },
     el(
       'span',
       { class: 'alerta-economica__icono', 'aria-hidden': 'true' },
-      icono(tipo ? ICONO_ALERTA[tipo] : suceso.hecho ? iconoDe(suceso.hecho.tipo) : 'informe'),
+      icono(iconoDelSuceso(suceso)),
     ),
     el(
       'div',

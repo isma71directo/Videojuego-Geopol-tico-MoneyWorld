@@ -5,6 +5,8 @@
  * estado (sección 8 del GDD) se irá añadiendo en cada fase; se guarda desde la Fase 14, con
  * migraciones (src/sim/guardado.ts) cada vez que cambia el formato.
  */
+import type { AvisoGuardado } from './avisos';
+import type { CierreMes } from './informe';
 import { ponerBancos, type Bancos } from './banco-central';
 import type { PrestamoAPais } from './politica-bancaria';
 import { ponerBanca, type Banca } from './banca';
@@ -23,6 +25,7 @@ import {
   type PresupuestoPais,
 } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
+import { ponerAsesores } from './asesores';
 import { ponerGabinetes, type Gabinete } from './ministros';
 import { camaraInicial, type Camara } from './parlamento';
 import type { Acontecimiento, EnCurso, Previsto } from './acontecimientos';
@@ -117,6 +120,10 @@ export interface Partida {
   previstos?: Previsto[];
   /** Lo que acaba de pasar y aún no se ha contado a la pantalla. */
   noticias?: Acontecimiento[];
+  /** Los avisos que se han contado, para leerlos después (tarea f30-t2); los guarda la pantalla. */
+  avisos?: AvisoGuardado[];
+  /** El último informe del mes que se ha abierto («2010-03»); también lo lleva la pantalla. */
+  informeVisto?: string;
   /** Lo que aún se puede atender, con su plazo. */
   emergencias?: { pais: string; hecho: string; limite: string }[];
   /** Para dar a cada acontecimiento su identificador. */
@@ -154,6 +161,8 @@ export interface EstadoPais extends ValoresIniciales {
   camara?: Camara;
   /** Sus ministros (Fase 29); las partidas anteriores a la v0.30 lo reciben al cargar. */
   gabinete?: Gabinete;
+  /** Cómo ha cerrado cada mes el país del jugador, para el informe (tarea f30-t3). */
+  cierres?: CierreMes[];
   /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
   historial?: Acontecimiento[];
   enCurso?: EnCurso[];
@@ -261,6 +270,7 @@ export function crearPartida(
   ponerBanca(partida, paises);
   ponerBolsas(partida, paises);
   ponerGabinetes(partida, gobiernos);
+  ponerAsesores(partida);
   return partida;
 }
 

@@ -10,6 +10,7 @@ import { dolares, enteros } from '../compartido/formato';
 import { flecha, indicadoresDe, type IdIndicador } from './cuadro-mando';
 import { t } from '../i18n';
 import { datoEfectivo, type CampoEstado } from '../sim/efectos';
+import { sinLeer } from '../sim/avisos';
 import type { Partida } from '../sim/partida';
 import { etiquetaHuso, textoHora } from '../sim/reloj';
 import { pedirConfirmacion } from './componentes/confirmacion';
@@ -59,6 +60,10 @@ export interface OpcionesBarraPartida {
   alIrAlPais: () => void;
   /** Controles del tiempo (tarea f11-t3): van justo después de la fecha y la hora. */
   controles?: HTMLElement;
+  /** Abre el centro de notificaciones (tarea f30-t2). */
+  alAbrirAvisos?: () => void;
+  /** Abre el informe del mes (tarea f30-t3). */
+  alAbrirInforme?: () => void;
 }
 
 export interface BarraPartida {
@@ -77,8 +82,19 @@ export interface BarraPartida {
   ponerFraccion(fraccion: number, conMinutero: boolean): void;
   /** El reloj en pausa parpadea despacio (tarea f11-t4). */
   marcarPausa(enPausa: boolean): void;
+  /** Cuántos avisos quedan sin leer (tarea f30-t2). */
+  ponerAvisos(sinLeer: number): void;
+  /** ¿Hay un informe del mes sin abrir? (Tarea f30-t3.) */
+  ponerInforme(nuevo: boolean): void;
   destruir(): void;
 }
+
+const FECHA_CORTA = new Intl.DateTimeFormat('es', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
 export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida {
   const { partida } = opciones;
@@ -206,11 +222,53 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
       medidor,
     ),
   );
+  // La campana: lleva al centro de notificaciones y dice cuántos avisos quedan sin leer.
+  const cuenta = el('span', { class: 'partida-barra__cuenta', hidden: true });
+  const campana = opciones.alAbrirAvisos
+    ? el(
+        'button',
+        { class: 'partida-barra__boton partida-barra__campana', type: 'button' },
+        icono('campana'),
+        cuenta,
+      )
+    : null;
+  if (campana) campana.addEventListener('click', opciones.alAbrirAvisos!);
+  const ponerAvisos = (n: number): void => {
+    if (!campana) return;
+    const texto =
+      n === 0
+        ? t('juego.avisos.campana')
+        : t(`juego.avisos.campana${n === 1 ? 'Uno' : 'Varios'}`, { n });
+    campana.setAttribute('aria-label', texto);
+    campana.title = texto;
+    cuenta.textContent = n > 99 ? '99+' : String(n);
+    cuenta.hidden = n === 0;
+  };
+  ponerAvisos(sinLeer(partida.avisos));
+  // El informe del mes: un punto dice que hay uno nuevo.
+  const informe = opciones.alAbrirInforme
+    ? el(
+        'button',
+        { class: 'partida-barra__boton partida-barra__informe', type: 'button' },
+        icono('informe'),
+        el('span', { class: 'partida-barra__punto', 'aria-hidden': 'true' }),
+      )
+    : null;
+  if (informe) informe.addEventListener('click', opciones.alAbrirInforme!);
+  const ponerInforme = (nuevo: boolean): void => {
+    if (!informe) return;
+    const texto = t(`juego.informe.${nuevo ? 'botonNuevo' : 'boton'}`);
+    informe.setAttribute('aria-label', texto);
+    informe.title = texto;
+    informe.dataset.nuevo = String(nuevo);
+  };
+  ponerInforme(false);
   const elemento = el(
     'div',
     { class: 'partida-barra', role: 'group', 'aria-label': t('juego.partida.barra') },
     pais,
     datos,
+    campana || informe ? el('div', { class: 'partida-barra__botones' }, informe, campana) : null,
   );
 
   /** La economía con la que se pintaron las cifras (cambia una vez al mes). */
@@ -230,6 +288,8 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
     pintarCifras(estado);
     fecha.setAttribute('datetime', `${estado.fecha}T${textoHora(estado.hora)}`);
     fecha.textContent = formatearFechaLarga(estado.fecha);
+    // (En las pantallas estrechas se ve la corta: src/ui/estilos/despacho.css.)
+    fecha.dataset.corta = FECHA_CORTA.format(new Date(`${estado.fecha}T00:00Z`));
     textoDeHora.textContent = textoHora(estado.hora);
     if (estado.hora !== horaActual) {
       horaActual = estado.hora;
@@ -268,6 +328,8 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
     marcarPausa(enPausa) {
       elemento.classList.toggle('partida-barra--pausa', enPausa);
     },
+    ponerAvisos,
+    ponerInforme,
     destruir() {
       for (const quitar of desconectar) quitar();
     },

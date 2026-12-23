@@ -123,7 +123,10 @@ export function retratoDe(
 export const nivelDe = (n: number): string => (n >= 65 ? 'alto' : n >= 42 ? 'medio' : 'bajo');
 
 /** Un medidor pequeño de 0 a 100, con su número. */
-export function medidorDe(id: 'competencia' | 'lealtad' | 'imagen', valor: number): HTMLElement {
+export function medidorDe(
+  id: 'competencia' | 'lealtad' | 'imagen' | 'acierto' | 'preparacion',
+  valor: number,
+): HTMLElement {
   const n = Math.round(valor);
   const barra = el('i', {});
   barra.style.inlineSize = `${n}%`;

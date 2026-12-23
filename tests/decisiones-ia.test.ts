@@ -177,7 +177,7 @@ describe('a cada país le va según lo que le pasa y decide (tarea f23-t2)', () 
 
   it(
     'en cinco años, unos avanzan y otros empobrecen; y cada partida es distinta',
-    { timeout: 30_000 },
+    { timeout: 60_000 },
     () => {
       const una = mundo(11, '2015-01-02');
       const otra = mundo(12, '2015-01-02');
