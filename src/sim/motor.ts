@@ -581,7 +581,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         );
         // (Y su Gobierno, si pasa algo en él: una votación, una filtración, una dimisión…)
         const cambiaElGobierno = nuevas.some(({ hechos }) =>
-          hechos.some((h) => (h.ley || h.ministros) && h.pais === partida!.jugador.paisId),
+          hechos.some(
+            (h) => (h.ley || h.ministros || h.accion) && h.pais === partida!.jugador.paisId,
+          ),
         );
         mensajes.push(
           ...(cambiaLaMoneda ? banco() : []),

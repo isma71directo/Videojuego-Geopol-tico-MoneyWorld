@@ -2,7 +2,7 @@
  * Piezas comunes de las pantallas del Gobierno (tarea f29-t4): el retrato de un ministro, sus tres
  * medidores, sus avisos y cómo puede salir una medida.
  */
-import { icono } from '../av/iconos';
+import { icono, type NombreIcono } from '../av/iconos';
 import { rasgosDe, svgRetrato, type Rasgos } from '../av/retratos';
 import { t } from '../i18n';
 import type { PaisConDatos } from '../sim/acontecimientos';
@@ -22,6 +22,7 @@ import { el, type Hijo } from './dom';
 import { conSigno } from './hechos-vista';
 import { cargoDe, datosDelPais, nombreMinisterio } from './nombres-gobierno';
 import './estilos/gobierno.css';
+import './estilos/prestamos.css';
 
 /** El Gobierno del jugador, con sus datos. */
 export type ConGabinete = PaisConDatos & { gabinete: Gabinete };
@@ -55,6 +56,36 @@ export const tonoDe = (n: number): 'bien' | 'mal' | undefined =>
   n > 0 ? 'bien' : n < 0 ? 'mal' : undefined;
 export const cifras = (...hijos: Hijo[]): HTMLElement =>
   el('ul', { class: 'gob__cifras' }, ...hijos);
+
+/** Los botones para ir de una parte a otra de una pestaña, cada uno con su icono. */
+export function botonesDePartes<P extends string>(
+  partes: Readonly<Record<P, NombreIcono>>,
+  actual: P,
+  textos: { etiqueta: string; de: (parte: P) => string },
+  alElegir: (parte: P) => void,
+): HTMLElement {
+  return el(
+    'div',
+    { class: 'deuda-tesoro__partes', role: 'group', 'aria-label': textos.etiqueta },
+    ...(Object.keys(partes) as P[]).map((id) => {
+      const b = el(
+        'button',
+        {
+          type: 'button',
+          class: 'deuda-tesoro__parte',
+          'data-parte': id,
+          'aria-pressed': String(id === actual),
+        },
+        icono(partes[id]),
+        el('span', {}, textos.de(id)),
+      );
+      b.addEventListener('click', () => {
+        if (id !== actual) alElegir(id);
+      });
+      return b;
+    }),
+  );
+}
 
 // ── Personas ──
 

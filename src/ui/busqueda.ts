@@ -1,14 +1,14 @@
 /**
- * Búsqueda de países, regiones y ciudades (tarea f9-t2): lógica pura, sin DOM, con tests.
+ * Búsqueda de países, regiones, ciudades y acciones (tareas f9-t2 y f33-t2): lógica pura, sin DOM, con tests.
  * Encuentra lo escrito con y sin tildes, mayúsculas o signos, por el principio del nombre, por
  * el principio de cualquiera de sus palabras, por un trozo o, con una errata, por parecido.
  */
 
-export type TipoResultado = 'pais' | 'region' | 'ciudad';
+export type TipoResultado = 'pais' | 'region' | 'ciudad' | 'accion';
 
 export interface EntradaBusqueda {
   tipo: TipoResultado;
-  /** País: su código; región: su id; ciudad: «país|nombre». */
+  /** País: su código; región: su id; ciudad: «país|nombre»; acción de un ministerio: su tipo. */
   id: string;
   nombre: string;
   /** País al que pertenece (el propio, si es un país). */
@@ -82,7 +82,7 @@ export function parecido(a: string, b: string): number {
 }
 
 /** Por tipo: a igualdad, primero los países y luego las regiones. */
-const VENTAJA_TIPO: Record<TipoResultado, number> = { pais: 60, region: 30, ciudad: 0 };
+const VENTAJA_TIPO: Record<TipoResultado, number> = { pais: 60, region: 30, ciudad: 0, accion: 20 };
 /** Parecido mínimo para aceptar una errata. */
 const PARECIDO_MINIMO = 0.75;
 

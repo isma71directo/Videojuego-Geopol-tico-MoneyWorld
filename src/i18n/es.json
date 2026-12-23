@@ -815,7 +815,7 @@
           },
           "acciones": {
             "titulo": "Acciones",
-            "texto": "Las decisiones del ministerio: {acciones}."
+            "texto": "Las decisiones del ministerio: operaciones, programas, intervenciones y emergencias."
           },
           "infraestructuras": {
             "titulo": "Infraestructuras",
@@ -958,7 +958,7 @@
     "buscador": {
       "abrir": "Buscar",
       "atajo": "Buscar un país, una región o una ciudad (tecla B)",
-      "titulo": "Buscar en el mapa",
+      "titulo": "Buscar",
       "marcador": "País, región o ciudad…",
       "cargando": "Cargando las regiones…",
       "vacio": "Ningún resultado para «{texto}».",
@@ -967,15 +967,21 @@
       "tipos": {
         "pais": "País",
         "region": "Región",
-        "ciudad": "Ciudad"
+        "ciudad": "Ciudad",
+        "accion": "Acción"
       },
       "contexto": {
         "pais": "País · {region}",
         "region": "Región de {pais}",
         "ciudad": "Ciudad de {pais}",
-        "capital": "Capital de {pais}"
+        "capital": "Capital de {pais}",
+        "accion": "{ministerio} · {clase}"
       },
-      "habitantes": "{n} hab."
+      "habitantes": "{n} hab.",
+      "conAcciones": {
+        "atajo": "Buscar un país, una región, una ciudad o una acción (tecla B)",
+        "marcador": "País, región, ciudad o acción…"
+      }
     },
     "nuevaPartida": {
       "titulo": "Nueva partida",
@@ -5505,6 +5511,141 @@
       }
     },
     "acciones": {
+      "filtro": "Clase de acción",
+      "todas": "Todas",
+      "clases": {
+        "operacion": {
+          "uno": "Operación",
+          "varios": "Operaciones"
+        },
+        "programa": {
+          "uno": "Programa",
+          "varios": "Programas"
+        },
+        "intervencion": {
+          "uno": "Intervención",
+          "varios": "Intervenciones"
+        },
+        "emergencia": {
+          "uno": "Emergencia",
+          "varios": "Emergencias"
+        }
+      },
+      "disponibleHoy": "Dinero disponible",
+      "enProgramas": "Acciones en marcha de todo el Gobierno",
+      "sinDatos": "No hay datos suficientes de este país para ordenar acciones.",
+      "enMarcha": "En marcha",
+      "disponible": "Disponible ahora",
+      "sinMotivo": "solo ante una emergencia",
+      "saleBien": "{n} de salir bien",
+      "alAnio": "{dinero} al año",
+      "tamano": "Tamaño",
+      "deTamano": "{n} % de lo habitual",
+      "dura": "Duración",
+      "dias": "{n} días",
+      "diasUno": "1 día",
+      "meses": "{n} meses",
+      "mesesUno": "1 mes",
+      "sinFin": "Hasta que se retire",
+      "coste": "Coste",
+      "costeAlAnio": "Coste al año",
+      "deLosIngresos": "{n} de los ingresos",
+      "seSabe": "Se conoce el resultado",
+      "resultado": "Resultado",
+      "acaba": "Termina",
+      "porElDinero": "Servicio por el dinero añadido",
+      "mitiga": "Pérdidas que evita",
+      "para": "Actividad detenida mientras dura",
+      "siSale": "Resultado",
+      "alOrdenar": "Al ordenarla",
+      "cadaAnio": "Cada año que sigue",
+      "alRetirar": "Al retirarla",
+      "efectos": {
+        "popularidad": "Popularidad",
+        "servicio": "Servicio",
+        "produccion": "Economía al año",
+        "paro": "Empleos",
+        "precios": "Precios",
+        "confianza": "Confianza",
+        "ingresos": "Recaudación al año"
+      },
+      "cambiaUnAnio": "Durante un año:",
+      "cambiaMientras": "Mientras dura:",
+      "ante": "Responde a: {suceso}.",
+      "notas": {
+        "programa": "La economía mejora poco a poco, durante dos años.",
+        "intervencion": "El efecto es inmediato, pero cada año que sigue en vigor perjudica más a la economía.",
+        "repite": "Ya se ha hecho hace poco en el mismo lugar: el efecto será menor.",
+        "costumbre": "La población ya ha visto muchos anuncios seguidos: la popularidad que se gana es un {n} menor."
+      },
+      "impide": {
+        "enMarcha": "Ya está en marcha en ese lugar.",
+        "dinero": "No hay dinero suficiente en la tesorería ni margen para pedirlo prestado.",
+        "sinMotivo": "Solo se puede ordenar en los 45 días siguientes a: {sucesos}.",
+        "yaHecha": "Ya se ha ordenado ante esta emergencia."
+      },
+      "ordenar": "Ordenar · {dinero}",
+      "resultadoEn": "resultado en {cuanto}",
+      "acabaEn": "termina en {cuanto}",
+      "hastaRetirar": "en vigor hasta que se retire",
+      "lleva": "{n} meses en vigor",
+      "va": {
+        "bien": "va bien",
+        "regular": "va a medias",
+        "mal": "va mal"
+      },
+      "gastadoAlAnio": "{dinero} al año · {total} gastados",
+      "ampliar": "Ampliar",
+      "reducir": "Reducir",
+      "cancelar": "Cancelar",
+      "retirar": "Retirar",
+      "cambiaria": "{dinero} al año · popularidad {puntos}",
+      "costaria": "Popularidad {puntos}",
+      "ultimas": "Últimas acciones terminadas",
+      "retirada": "Retirada",
+      "termino": "Terminada",
+      "salio": {
+        "bien": "Salió bien",
+        "regular": "Salió a medias",
+        "mal": "Salió mal"
+      },
+      "opinion": {
+        "favor": "A favor",
+        "dudas": "Con dudas",
+        "contra": "En contra",
+        "motivos": {
+          "ideas": "La medida coincide con sus ideas.",
+          "haceFalta": "Considera que es necesaria.",
+          "saldraBien": "Prevé un buen resultado.",
+          "barata": "El coste es muy bajo.",
+          "otrasIdeas": "La medida es contraria a sus ideas.",
+          "cuentas": "Advierte de que las cuentas del Estado no están para este gasto.",
+          "saldraMal": "Advierte de que el riesgo de un mal resultado es alto.",
+          "desgaste": "Advierte de que la economía se resentirá con el tiempo.",
+          "repetida": "Recuerda que se hizo hace poco y que tendrá menos efecto."
+        }
+      },
+      "lugar": {
+        "region": "Región",
+        "ciudad": "Ciudad",
+        "todoElPais": "Todo el país",
+        "todos": "Se aplica en todas las regiones. Al pulsar una, solo en ella.",
+        "ninguna": "Ninguna ciudad",
+        "pulsar": "Falta indicar una ciudad.",
+        "detalleRegion": "{parte} de la población · renta {renta} % de la media",
+        "detalleCiudad": "{parte} de la población",
+        "pobre": "Menos renta",
+        "rica": "Más renta",
+        "cargando": "Cargando el mapa de las regiones…",
+        "falla": "No se ha podido cargar el mapa: la acción se ordena sin indicar el lugar."
+      },
+      "partes": {
+        "etiqueta": "Partes de las acciones de Presidencia",
+        "acciones": "Acciones",
+        "gobierno": "Dirección del Gobierno"
+      },
+      "enEmergencia": "Acciones de emergencia",
+      "enEmergenciaNota": "Además del dinero, cada ministerio puede ordenar una acción ante esta emergencia.",
       "tipos": {
         "discursoNacion": {
           "nombre": "Discurso a la nación",
@@ -6002,7 +6143,14 @@
           "nombre": "Declarar zona catastrófica",
           "que": "Ayudas directas e impuestos aplazados para los municipios afectados."
         }
-      }
+      },
+      "ninguna": "Ninguna",
+      "resultados": {
+        "bien": "Bien",
+        "regular": "A medias",
+        "mal": "Mal"
+      },
+      "inmediata": "inmediata, con coste económico"
     }
   },
   "hojaDeRuta": {

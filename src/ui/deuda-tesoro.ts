@@ -46,6 +46,7 @@ import {
 import { listaDePendientes } from './cambios-presupuesto';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
+import { botonesDePartes } from './gobierno-piezas';
 import { el } from './dom';
 import {
   anotarOrdenados,
@@ -245,34 +246,19 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
     );
   /** Los botones para ir de una parte a otra. */
   const partes = (): HTMLElement[] => [
-    el(
-      'div',
+    botonesDePartes(
+      PARTES,
+      parte,
       {
-        class: 'deuda-tesoro__partes',
-        role: 'group',
-        'aria-label': t('juego.tesoro.partes.etiqueta'),
+        etiqueta: t('juego.tesoro.partes.etiqueta'),
+        de: (id) => t(`juego.tesoro.partes.${id}`),
       },
-      ...(Object.keys(PARTES) as Parte[]).map((id) => {
-        const b = el(
-          'button',
-          {
-            type: 'button',
-            class: 'deuda-tesoro__parte',
-            'data-parte': id,
-            'aria-pressed': String(id === parte),
-          },
-          icono(PARTES[id]),
-          el('span', {}, t(`juego.tesoro.partes.${id}`)),
-        );
-        b.addEventListener('click', () => {
-          if (parte === id) return;
-          sonar('pestana');
-          parte = id;
-          pintar();
-          elemento.querySelector<HTMLElement>(`[data-parte='${id}']`)?.focus();
-        });
-        return b;
-      }),
+      (id) => {
+        sonar('pestana');
+        parte = id;
+        pintar();
+        elemento.querySelector<HTMLElement>(`[data-parte='${id}']`)?.focus();
+      },
     ),
   ];
   const pintar = (): void => {

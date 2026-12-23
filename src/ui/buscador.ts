@@ -5,7 +5,7 @@
  * elige y con Intro (o un clic) el mapa va hasta el resultado. Esc cierra.
  */
 import { urlBandera } from '../av/banderas';
-import { icono } from '../av/iconos';
+import { icono, type NombreIcono } from '../av/iconos';
 import { personas } from '../compartido/formato';
 import { t } from '../i18n';
 import { animar, FOTOGRAMAS, DURACIONES, retirar } from './componentes/animacion';
@@ -30,6 +30,8 @@ export interface OpcionesBuscador {
   /** ¿Es esta ciudad la capital de su país? */
   esCapital: (entrada: EntradaBusqueda) => boolean;
   alElegir: (entrada: EntradaBusqueda) => void;
+  /** En una partida, también las acciones de los ministerios: su icono y dónde están (f33-t2). */
+  acciones?: { icono: (id: string) => NombreIcono; contexto: (id: string) => string };
 }
 
 export interface Buscador {
@@ -65,14 +67,15 @@ export function crearBuscador(opciones: OpcionesBuscador): Buscador {
   let lista: HTMLUListElement | null = null;
   let aviso: HTMLParagraphElement | null = null;
   let foco: HTMLElement | null = null;
+  const conAcciones = opciones.acciones ? 'conAcciones.' : '';
 
   const boton = el(
     'button',
     {
       type: 'button',
       class: 'boton mapa__buscar',
-      'aria-label': t('juego.buscador.atajo'),
-      title: t('juego.buscador.atajo'),
+      'aria-label': t(`juego.buscador.${conAcciones}atajo`),
+      title: t(`juego.buscador.${conAcciones}atajo`),
       'aria-haspopup': 'dialog',
       'aria-keyshortcuts': 'B',
     },
@@ -98,6 +101,7 @@ export function crearBuscador(opciones: OpcionesBuscador): Buscador {
 
   const contexto = (entrada: EntradaBusqueda): string => {
     const partes: string[] = [];
+    if (entrada.tipo === 'accion') return opciones.acciones?.contexto(entrada.id) ?? '';
     if (entrada.tipo === 'pais') {
       partes.push(
         t('juego.buscador.contexto.pais', { region: opciones.regionDelMundo(entrada.id) }),
@@ -129,7 +133,13 @@ export function crearBuscador(opciones: OpcionesBuscador): Buscador {
       : el(
           'span',
           { class: 'buscador__icono' },
-          icono(entrada.tipo === 'region' ? 'regiones' : 'ciudad'),
+          icono(
+            entrada.tipo === 'accion'
+              ? (opciones.acciones?.icono(entrada.id) ?? 'programas')
+              : entrada.tipo === 'region'
+                ? 'regiones'
+                : 'ciudad',
+          ),
         );
 
   const nombreResaltado = (entrada: EntradaBusqueda, texto: string): HTMLElement => {
@@ -245,7 +255,7 @@ export function crearBuscador(opciones: OpcionesBuscador): Buscador {
       'aria-expanded': 'false',
       'aria-controls': `${id}-lista`,
       'aria-labelledby': `${id}-titulo`,
-      placeholder: t('juego.buscador.marcador'),
+      placeholder: t(`juego.buscador.${conAcciones}marcador`),
     });
     campo.addEventListener('input', actualizar);
     campo.addEventListener('keydown', alTeclearCampo);

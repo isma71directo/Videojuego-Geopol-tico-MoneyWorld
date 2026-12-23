@@ -1004,6 +1004,8 @@ Cada ministerio tiene **ministro** (con competencia, ideología, partido y lealt
 - **Protegen:** muchas bajan la frecuencia de otros sucesos (incendios, epidemias, vertidos, accidentes…) mientras duran y un año después; algunas la suben.
 - **Repetir cansa:** lo mismo en el mismo sitio en menos de un año hace menos, y cuantos más anuncios seguidos, menos gusta cada uno.
 - **El ministro solo da su opinión:** a favor, con dudas o en contra, por sus ideas, las cuentas, lo que hace falta o lo que cree que va a pasar. Uno poco competente se equivoca al calcularlo. Siempre obedece.
+- **Dónde se ordenan** (`src/ui/acciones-vista.ts`): en la pestaña «Acciones» de cada ministerio. A la izquierda, la lista por clases, con el coste y la probabilidad de que salga bien; a la derecha (o debajo de la acción, si hay poco sitio), lo que se prepara. La región o la ciudad se elige en un mapa pequeño del país, más claro donde la renta es mayor, o en una lista. Arriba, lo que está en marcha, con lo que falta, y los botones para ampliar, reducir, cancelar o retirar.
+- **A un paso:** las acciones se encuentran en el buscador (tecla B), por su nombre o por el de su ministerio, y la ventana de una catástrofe, una crisis o una protesta propia lleva a las acciones de emergencia que sirven ante ella. En Presidencia, la pestaña tiene dos partes: las acciones y la dirección del Gobierno (Fase 29).
 
 ### 6.5 Infraestructuras
 

@@ -20,6 +20,8 @@ import { desalineacion, mesesDeReservas } from '../sim/moneda';
 import type { OrdenMotor } from '../sim/motor';
 import type { Partida } from '../sim/partida';
 import { MINISTERIOS } from '../sim/presupuesto';
+import { duraciones, impedimentoAccion, motivoDe } from '../sim/acciones';
+import { ACCION, ACCIONES, type TipoAccion } from '../sim/acciones-datos';
 import {
   ES_QUIEBRA,
   efectivosDisponibles,
@@ -55,12 +57,15 @@ import {
   fichasDe,
   iconoDelHecho,
   lineasDe,
+  nombreDeLaAccion,
   nombrePais,
   titularDe,
 } from './hechos-vista';
+import { nombreMinisterio } from './nombres-gobierno';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
 import './estilos/ministerio.css';
 import './estilos/respuesta.css';
+import './estilos/acciones.css';
 
 export interface FuenteRespuestas {
   partida: Partida;
@@ -69,6 +74,8 @@ export interface FuenteRespuestas {
   verEnElMapa?: (hecho: Acontecimiento) => void;
   /** Dibuja en el mapa el contagio de una crisis. */
   verContagio?: (hecho: Acontecimiento) => void;
+  /** Abre una acción de un ministerio (tarea f33-t2). */
+  verAccion?: (accion: TipoAccion) => void;
 }
 
 let fuente: FuenteRespuestas | null = null;
@@ -543,6 +550,41 @@ function verContagio(hecho: Acontecimiento): void {
   fuente!.verContagio!(hecho);
 }
 
+/** Las acciones de emergencia de los ministerios que se pueden ordenar ante algo propio (f33-t2). */
+function accionesAnte(hecho: Acontecimiento): HTMLElement | null {
+  const { partida, verAccion } = fuente!;
+  const pais = partida.jugador.paisId;
+  if (hecho.pais !== pais || !verAccion) return null;
+  const estado = partida.paises[pais]!;
+  const posibles = ACCIONES.filter(
+    (accion) =>
+      motivoDe(estado, accion, partida.fecha)?.id === hecho.id &&
+      !['yaHecha', 'enMarcha'].includes(
+        impedimentoAccion(partida, pais, { accion, tamano: 1, dura: duraciones(accion).normal }) ??
+          '',
+      ),
+  );
+  if (posibles.length === 0) return null;
+  return apartado(
+    t('juego.acciones.enEmergencia'),
+    nota(t('juego.acciones.enEmergenciaNota')),
+    el(
+      'ul',
+      { class: 'respuesta__acciones' },
+      ...posibles.map((accion) => {
+        const boton = el(
+          'button',
+          { type: 'button', 'data-accion': accion },
+          el('span', {}, nombreDeLaAccion(accion)),
+          el('small', {}, nombreMinisterio(ACCION[accion].ministerio)),
+        );
+        boton.addEventListener('click', () => verAccion(accion));
+        return el('li', {}, boton);
+      }),
+    ),
+  );
+}
+
 /** El contenido de la ventana de un hecho. */
 export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   const estado = fuente!.partida.paises[hecho.pais] as PaisConDatos;
@@ -593,6 +635,7 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
             : hecho.tipo === 'crisisBancaria' && estaAbierta(hecho)
               ? crisisAjena(hecho)
               : []),
+    accionesAnte(hecho),
     listaDeContagio(hecho, fuente!.verContagio && verContagio),
     verEnElMapa(hecho),
   );

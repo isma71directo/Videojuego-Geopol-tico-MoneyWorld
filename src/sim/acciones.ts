@@ -61,7 +61,7 @@ export type OrdenAccion =
   | { tipo: 'retirar'; id: string };
 
 /** Por qué no se puede ordenar una acción, o null si se puede. */
-export type ImpedimentoAccion = 'enMarcha' | 'dinero' | 'sinMotivo' | 'yaHecha' | 'sinLugar';
+export type ImpedimentoAccion = 'enMarcha' | 'dinero' | 'sinMotivo' | 'yaHecha';
 
 /** ¿Se mide en días? (Un programa y una intervención, en meses.) */
 export const enDias = (tipo: TipoAccion): boolean =>
