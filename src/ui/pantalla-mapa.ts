@@ -1090,7 +1090,7 @@ export function abrirPantallaMapa(
   };
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
   function sonidoDe({ alerta, hecho, asesor, solicitud }: Suceso): Efecto {
-    if (solicitud) return 'avisoAsesor';
+    if (solicitud) return 'reunionPeticion';
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
     if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
     if (hecho?.accion && hecho.resultado === 'mal') return 'accionFallida';

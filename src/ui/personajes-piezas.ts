@@ -65,27 +65,33 @@ const FONDO: Record<ClasePersonaje, string> = {
 };
 const dibujados = new Map<string, string>();
 
-/** El retrato, con el gesto que tenga. */
+/** Cómo es su retrato, con el gesto que tenga. */
+export function rasgosDelPersonaje(personaje: Personaje, expresion?: Expresion): Rasgos {
+  const { clase, pais, semilla, id } = personaje;
+  const lider = clase === 'lider' ? liderDe(pais) : null;
+  const quien = quienEs(personaje);
+  return {
+    ...rasgosDe({
+      pais,
+      ...datosDelPais(pais),
+      sexo: lider ? lider.sexo : quien.sexo,
+      edad: quien.edad,
+      persona:
+        lider?.persona ?? (clase === 'ministro' ? `ministro-${semilla}` : `${id}-${semilla}`),
+    }),
+    ...(ROPA[clase]?.[quien.sexo] ?? {}),
+    ...(expresion ? { expresion } : {}),
+  };
+}
+
+/** El retrato, ya dibujado. */
 export function svgDelPersonaje(personaje: Personaje, expresion?: Expresion): string {
   const { clase, pais, semilla, id } = personaje;
   const lider = clase === 'lider' ? liderDe(pais) : null;
   const clave = `${lider?.persona ?? `${pais}-${id}-${semilla}`}-${expresion ?? ''}`;
   let svg = dibujados.get(clave);
   if (!svg) {
-    const quien = quienEs(personaje);
-    const rasgos: Rasgos = {
-      ...rasgosDe({
-        pais,
-        ...datosDelPais(pais),
-        sexo: lider ? lider.sexo : quien.sexo,
-        edad: quien.edad,
-        persona:
-          lider?.persona ?? (clase === 'ministro' ? `ministro-${semilla}` : `${id}-${semilla}`),
-      }),
-      ...(ROPA[clase]?.[quien.sexo] ?? {}),
-      ...(expresion ? { expresion } : {}),
-    };
-    svg = svgRetrato(rasgos, FONDO[clase]);
+    svg = svgRetrato(rasgosDelPersonaje(personaje, expresion), FONDO[clase]);
     if (dibujados.size > 200) dibujados.clear();
     dibujados.set(clave, svg);
   }

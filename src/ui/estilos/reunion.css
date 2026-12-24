@@ -7,7 +7,7 @@
 
 .reunion {
   display: grid;
-  grid-template-columns: 212px minmax(0, 1fr);
+  grid-template-columns: 262px minmax(0, 1fr);
   gap: 16px;
   font-size: 13px;
 }
@@ -20,15 +20,15 @@
   border-inline-end: 1px solid var(--borde);
 }
 
-.reunion__retrato {
-  inline-size: 150px;
-  block-size: 150px;
+.reunion__escena {
+  overflow: hidden;
+  border: 1px solid var(--borde);
   border-radius: var(--radio-pequeno);
 }
 
-.reunion__retrato svg {
-  inline-size: 100%;
-  block-size: 100%;
+.reunion__datos {
+  display: grid;
+  gap: 8px;
 }
 
 .reunion__nombre {

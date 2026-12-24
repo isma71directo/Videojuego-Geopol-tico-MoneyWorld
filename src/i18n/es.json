@@ -6454,7 +6454,7 @@
         "paro": {
           "bien": "El paro ha bajado y se nota en los barrios. Ahora hace falta que los empleos sean mejores.",
           "mal": "El paro no deja de subir. Cada mes hay más familias sin ingresos y no se ve una respuesta.",
-          "neutro": "El paro sigue igual que en 2010. Con eso no basta."
+          "neutro": "El paro no baja. Con buenas intenciones no basta."
         },
         "precios": {
           "bien": "Los precios están bajo control. Es una tranquilidad para todos.",
@@ -6464,7 +6464,7 @@
         "servicios": {
           "bien": "En {servicios} las cosas funcionan mejor que en 2010, y hay que reconocerlo.",
           "mal": "En {servicios} todo funciona peor que en 2010. Los recortes se notan.",
-          "neutro": "En {servicios} no ha cambiado casi nada desde 2010. Se esperaba más."
+          "neutro": "Sobre {servicios} ha habido muchos anuncios y pocas mejoras."
         },
         "impuestos": {
           "bien": "Se pagan menos impuestos que en 2010. Es un alivio.",
@@ -6539,7 +6539,7 @@
         "datos": {
           "paro": "«En 2010 el paro era del {antes}. Hoy es del {ahora}.»",
           "precios": "«Los precios suben un {ahora} al año.»",
-          "servicios": "«La calidad de esos servicios era de {antes} puntos. Hoy es de {ahora}.»",
+          "servicios": "«La calidad de esos servicios era de {antes} puntos de 100. Hoy es de {ahora}.»",
           "impuestos": "«En 2010 se pagaba de media un {antes}. Hoy, un {ahora}.»",
           "crecimiento": "«En el último año, la economía ha crecido un {ahora}.»",
           "cuentas": "«El saldo del Estado es del {ahora} de sus ingresos.»",
@@ -6547,7 +6547,12 @@
           "escandalos": "«En el último año ha habido {ahora} escándalos.»",
           "dinero": "«Las regiones recibían el {antes} del gasto del Estado. Hoy reciben el {ahora}.»",
           "sinDatos": "«Estos son los planes del Gobierno, con fechas y cantidades.»",
-          "igual": "«Las cifras son las mismas que en 2010: {ahora}.»"
+          "igual": {
+            "paro": "«El paro es del {ahora}. No ha subido con este Gobierno.»",
+            "servicios": "«La calidad de esos servicios es de {ahora} puntos de 100. No ha empeorado.»",
+            "impuestos": "«De media se paga un {ahora}. No se ha subido.»",
+            "dinero": "«Las regiones reciben el {ahora} del gasto del Estado. No se ha reducido.»"
+          }
         }
       },
       "reacciones": {
@@ -7183,6 +7188,13 @@
       "accionRetirada": "Acciones: retirar, cancelar o reducir",
       "accionHecha": "Acciones: se conoce el resultado",
       "accionFallida": "Acciones: un mal resultado",
+      "reunionEmpieza": "Reunión: empieza",
+      "reunionBien": "Reunión: la respuesta sienta bien",
+      "reunionMal": "Reunión: la respuesta sienta mal",
+      "reunionContra": "Reunión: contraoferta",
+      "reunionAcuerdo": "Reunión: acuerdo",
+      "reunionPlante": "Reunión: termina sin acuerdo",
+      "reunionPeticion": "Reunión: petición de un personaje",
       "finPartida": "Fin de la partida"
     },
     "economia": {
@@ -7383,6 +7395,26 @@
     "informes": {
       "titulo": "Ilustración del informe del mes",
       "nota": "La capital y la sede del Gobierno. Cada país tiene su perfil de edificios y su bandera; el cielo y las luces cambian con la situación del país."
+    },
+    "reuniones": {
+      "titulo": "Salas de reunión",
+      "nota": "Una sala por cada tipo de personaje. El gesto cambia según cómo va la reunión.",
+      "gestos": {
+        "reposo": "Neutral",
+        "abierto": "Receptivo",
+        "cruzado": "Molesto",
+        "acuerdo": "Acuerdo",
+        "levantada": "Se levanta"
+      },
+      "clases": {
+        "sindicatos": "Sindicatos",
+        "empresarios": "Patronal",
+        "oposicion": "Oposición",
+        "prensa": "Prensa",
+        "regiones": "Regiones",
+        "ministro": "Ministros",
+        "lider": "Líderes de otros países"
+      }
     }
   }
 }

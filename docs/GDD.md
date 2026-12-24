@@ -2025,6 +2025,8 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 - **Peticiones:** el primer día del mes, como mucho un personaje pide una reunión, y solo si tiene un motivo: algo que le importa va mal y su opinión es baja, un ministro con poca lealtad o un líder con muy buena o muy mala relación. Llega con una propuesta ya hecha, ocupa un día menos y viene con mejor actitud. Sin respuesta en el mes, su opinión baja 4 puntos; si se rechaza, 2. El mismo no insiste en seis meses. El aviso es una tarjeta que no para la partida, de un tipo propio («Reuniones») en los ajustes de avisos.
 - **Pestaña «Agenda»:** los días que quedan, quien pide hablar y lo que propone, la palabra del Gobierno, las promesas pendientes con lo que falta y los acuerdos, represalias y amenazas en vigor. El botón «Reunirse» está también en los ministros, en cada ministerio, en el Parlamento y en la ficha de los demás países.
 
+**La sala (f34-t4, `src/av/escena-reunion.ts`):** la ventana enseña la sala desde el sitio de quien gobierna, con el personaje al otro lado de la mesa. Cada tipo de personaje tiene la suya: carteles y pancarta (sindicatos), una ciudad tras el ventanal (patronal), las columnas de la cámara (oposición), portadas (prensa), un mapa (regiones), una estantería (ministros) y las dos banderas (líderes). La cara y los brazos cambian con la actitud: neutral, receptivo, molesto, la mano tendida si hay acuerdo y la silla vacía si se levanta. Asiente o niega al responder. Siete sonidos propios (empieza, sienta bien, sienta mal, contraoferta, acuerdo, sin acuerdo y petición) y cuatro iconos.
+
 Parámetros en `src/sim/config/reuniones.json`.
 
 #### Fase 35 — v0.36.0 · Demografía

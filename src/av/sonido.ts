@@ -96,6 +96,13 @@ export type Efecto =
   | 'accionIntervencion'
   | 'accionEmergencia'
   | 'accionRetirada'
+  | 'reunionEmpieza'
+  | 'reunionBien'
+  | 'reunionMal'
+  | 'reunionContra'
+  | 'reunionAcuerdo'
+  | 'reunionPlante'
+  | 'reunionPeticion'
   | 'accionHecha'
   | 'accionFallida'
   | 'propuesta'
@@ -731,6 +738,92 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
   accionRetirada: [
     { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 440, volumen: 0.13 },
     { forma: 'sine', inicio: 0.1, duracion: 0.19, frecuencia: 329.6, volumen: 0.13 },
+  ],
+  // Reuniones (tarea f34-t4). Empieza: la puerta que se cierra y la silla.
+  reunionEmpieza: [
+    {
+      forma: 'sine',
+      inicio: 0,
+      duracion: 0.09,
+      frecuencia: 160,
+      frecuenciaFinal: 105,
+      volumen: 0.24,
+    },
+    { forma: 'triangle', inicio: 0.13, duracion: 0.12, frecuencia: 233.1, volumen: 0.09 },
+  ],
+  // Le ha sentado bien o mal: dos notas que suben o que bajan, muy suaves.
+  reunionBien: [
+    { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 440, volumen: 0.12 },
+    { forma: 'sine', inicio: 0.1, duracion: 0.19, frecuencia: 554.4, volumen: 0.12 },
+  ],
+  reunionMal: [
+    { forma: 'triangle', inicio: 0, duracion: 0.12, frecuencia: 277.2, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.1, duracion: 0.19, frecuencia: 220, volumen: 0.13 },
+  ],
+  // Pone una condición: un papel sobre la mesa.
+  reunionContra: [
+    {
+      forma: 'triangle',
+      inicio: 0,
+      duracion: 0.04,
+      frecuencia: 1400,
+      frecuenciaFinal: 500,
+      volumen: 0.08,
+    },
+    { forma: 'sine', inicio: 0.07, duracion: 0.2, frecuencia: 392, volumen: 0.13 },
+  ],
+  // Hay acuerdo: un acorde que se abre.
+  reunionAcuerdo: [
+    { forma: 'sine', inicio: 0, duracion: 0.3, frecuencia: 293.7, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.1, duracion: 0.35, frecuencia: 440, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.22, duracion: 0.6, frecuencia: 587.3, volumen: 0.13 },
+  ],
+  // Se levanta: la silla que se arrastra y la puerta.
+  reunionPlante: [
+    {
+      forma: 'sawtooth',
+      inicio: 0,
+      duracion: 0.2,
+      frecuencia: 150,
+      frecuenciaFinal: 185,
+      volumen: 0.05,
+    },
+    {
+      forma: 'sine',
+      inicio: 0.42,
+      duracion: 0.16,
+      frecuencia: 175,
+      frecuenciaFinal: 102,
+      volumen: 0.25,
+    },
+    { forma: 'triangle', inicio: 0.42, duracion: 0.07, frecuencia: 311.1, volumen: 0.1 },
+  ],
+  // Alguien pide hablar: llaman a la puerta.
+  reunionPeticion: [
+    {
+      forma: 'sine',
+      inicio: 0,
+      duracion: 0.05,
+      frecuencia: 262,
+      frecuenciaFinal: 196,
+      volumen: 0.22,
+    },
+    {
+      forma: 'sine',
+      inicio: 0.14,
+      duracion: 0.05,
+      frecuencia: 262,
+      frecuenciaFinal: 196,
+      volumen: 0.22,
+    },
+    {
+      forma: 'sine',
+      inicio: 0.28,
+      duracion: 0.06,
+      frecuencia: 262,
+      frecuenciaFinal: 196,
+      volumen: 0.24,
+    },
   ],
   // Se sabe cómo ha salido: una llamada que se resuelve hacia arriba o que se queda a medias.
   accionHecha: [

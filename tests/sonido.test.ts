@@ -139,6 +139,10 @@ describe('motor de sonido', () => {
     'accionFallida',
     'obraInaugurada',
     'deudaPerdida',
+    // (El final de una reunión y quien la pide, tarea f34-t4.)
+    'reunionAcuerdo',
+    'reunionPlante',
+    'reunionPeticion',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

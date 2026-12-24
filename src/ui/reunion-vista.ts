@@ -4,7 +4,9 @@
  * probabilidad de que acepte y lo que cambiaría. Lo aplica el motor (src/sim/reuniones.ts).
  */
 import { icono, type NombreIcono } from '../av/iconos';
+import { escenaReunion, type GestoReunion } from '../av/escena-reunion';
 import type { Expresion } from '../av/retratos';
+import type { Efecto } from '../av/sonido';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
@@ -42,7 +44,7 @@ import { el, type Hijo } from './dom';
 import { boton, nota, porCiento } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
 import { conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
-import { nombreCaracter, quienEs, retratoDelPersonaje } from './personajes-piezas';
+import { nombreCaracter, quienEs, rasgosDelPersonaje } from './personajes-piezas';
 import { medidorDeOpinion } from './personajes-vista';
 import {
   comoLeSienta,
@@ -63,10 +65,10 @@ const c = 'juego.reuniones';
 const v = `${c}.ventana`;
 
 const ICONO_TONO: Record<Tono, NombreIcono> = {
-  escuchar: 'sonido',
+  escuchar: 'oreja',
   datos: 'informe',
   elogio: 'estrella',
-  firmeza: 'ley',
+  firmeza: 'puno',
 };
 
 export interface OpcionesReunion {
@@ -101,18 +103,42 @@ export const gestoDe = (mesa: Reunion): Expresion => {
   return mesa.actitud >= 9 ? 'sonrisa' : mesa.actitud >= 3 ? 'leve' : 'neutra';
 };
 
+/** Lo que hace con los brazos. */
+export const posturaDe = (mesa: Reunion): GestoReunion => {
+  if (mesa.fin === 'acuerdo' || mesa.fin === 'gesto') return 'acuerdo';
+  if (mesa.fin) return 'levantada';
+  if (mesa.actitud <= -4) return 'cruzado';
+  return mesa.actitud >= 3 ? 'abierto' : 'reposo';
+};
+
+/** Si lo último le ha sentado bien o mal (`null`: aún no ha pasado nada). */
+const reaccionDe = (mesa: Reunion): 'si' | 'no' | null => {
+  if (mesa.ultima) return mesa.contra ? null : 'no';
+  const dicho = mesa.dichos.at(-1);
+  return dicho ? (dicho.bien ? 'si' : 'no') : null;
+};
+
+/** Por dónde va la reunión: la escena y los sonidos solo cambian cuando cambia esto. */
+const momentoDe = (mesa: Reunion): string =>
+  [mesa.con, mesa.fecha, mesa.dichos.length, mesa.rondas, mesa.fin ?? ''].join('/');
+
+function sonidoDe(mesa: Reunion): Efecto | null {
+  if (mesa.fin === 'acuerdo' || mesa.fin === 'gesto') return 'reunionAcuerdo';
+  if (mesa.fin) return 'reunionPlante';
+  if (mesa.ultima) return mesa.contra ? 'reunionContra' : 'reunionMal';
+  const dicho = mesa.dichos.at(-1);
+  return dicho ? (dicho.bien ? 'reunionBien' : 'reunionMal') : null;
+}
+
 const apartado = (texto: string): HTMLElement => el('h3', { class: 'reunion__apartado' }, texto);
 
 /** Quién es y cómo está: lo que se ve siempre, a la izquierda. */
-function persona(partida: Partida, personaje: Personaje, mesa: Reunion): HTMLElement {
+function datosDe(partida: Partida, personaje: Personaje, mesa: Reunion): HTMLElement[] {
   const quien = quienEs(personaje);
   const { palabra } = propio(partida)!.reuniones!;
   const dato = (texto: string, medidor: HTMLElement): HTMLElement =>
     el('div', { class: 'reunion__dato' }, el('span', {}, texto), medidor);
-  return el(
-    'aside',
-    { class: 'reunion__persona' },
-    retratoDelPersonaje(personaje, 'reunion__retrato', gestoDe(mesa)),
+  return [
     el('strong', { class: 'reunion__nombre' }, quien.nombre),
     el('span', { class: 'gob__cargo' }, quien.cargo),
     dato(t(`${c}.opinion`), medidorDeOpinion(opinionDe(partida, personaje))),
@@ -129,7 +155,20 @@ function persona(partida: Partida, personaje: Personaje, mesa: Reunion): HTMLEle
       ' ',
       t(`${c}.caracteres.${personaje.caracter}.texto`),
     ),
-  );
+  ];
+}
+
+/** La sala, con el gesto que tenga ahora. */
+function sala(partida: Partida, personaje: Personaje, mesa: Reunion): SVGSVGElement {
+  const reaccion = reaccionDe(mesa);
+  return escenaReunion({
+    clase: personaje.clase,
+    suyo: personaje.pais,
+    propio: partida.jugador.paisId,
+    rasgos: rasgosDelPersonaje(personaje, gestoDe(mesa)),
+    gesto: posturaDe(mesa),
+    ...(reaccion ? { reaccion } : {}),
+  });
 }
 
 /** Lo último que se ha dicho, con cómo le ha sentado. */
@@ -498,7 +537,7 @@ function resultado(
     el(
       'div',
       { class: 'reunion__fin', 'data-tono': bien ? 'bien' : 'mal', role: 'status' },
-      icono(bien ? 'hecho' : 'salir'),
+      icono(bien ? 'apreton' : 'levantarse'),
       el('strong', {}, t(`${v}.fin.${fin}`)),
       el('p', {}, t(`${v}.finTexto.${fin}`)),
     ),
@@ -633,6 +672,11 @@ export function abrirReunion({ partida, decidir }: OpcionesReunion): void {
   if (!mesa || ventana?.abierta) return;
   const con = conQuien(mesa.con, nombrePais);
   let personaje: Personaje | null = null;
+  const escena = el('div', { class: 'reunion__escena' });
+  const datos = el('div', { class: 'reunion__datos' });
+  const lado = el('aside', { class: 'reunion__persona' }, escena, datos);
+  const centro = el('div', { class: 'reunion__centro' });
+  let momento: string | null = null;
   const vista = crearVista('reunion', (elemento) => {
     const actual = mesaDe(partida);
     // (Si ya no está, como un ministro cesado, se sigue viendo a quien estaba.)
@@ -650,16 +694,23 @@ export function abrirReunion({ partida, decidir }: OpcionesReunion): void {
             repintar: () => vista.actualizar(),
           })
         : conversacion(partida, personaje, actual, decidir);
-    elemento.replaceChildren(
-      persona(partida, personaje, actual),
-      el('div', { class: 'reunion__centro' }, ...partes),
-    );
+    // (La sala solo se vuelve a dibujar si ha pasado algo: si no, repetiría el gesto.)
+    const ahora = momentoDe(actual);
+    if (ahora !== momento) {
+      const efecto = momento === null ? 'reunionEmpieza' : sonidoDe(actual);
+      if (efecto) sonar(efecto);
+      escena.replaceChildren(sala(partida, personaje, actual));
+      momento = ahora;
+    }
+    datos.replaceChildren(...datosDe(partida, personaje, actual));
+    centro.replaceChildren(...partes.filter((x): x is Node => x instanceof Node));
+    if (!lado.parentElement) elemento.append(lado, centro);
   });
   ventana = abrirVentana({
     id: 'reunion',
     titulo: t(`${v}.titulo`, { con }),
     icono: 'mesa-redonda',
-    ancho: 900,
+    ancho: 960,
     contenido: [vista.elemento],
     alCerrar: () => {
       ventana = null;

@@ -195,7 +195,10 @@ export function loQueSeContesta(tema: Tema, tono: Dicho['tono'], frase: number):
   const { asunto, antes, ahora } = tema;
   if (ahora === undefined) return t(`${c}.respuestas.datos.sinDatos`);
   const [eran, son] = [antes === undefined ? '' : datoDe(asunto, antes), datoDe(asunto, ahora)];
-  return t(`${c}.respuestas.datos.${eran === son ? 'igual' : asunto}`, { antes: eran, ahora: son });
+  return t(`${c}.respuestas.datos.${eran === son ? `igual.${asunto}` : asunto}`, {
+    antes: eran,
+    ahora: son,
+  });
 }
 
 /** El aviso de quien pide una reunión: su nombre y lo que le preocupa. */
