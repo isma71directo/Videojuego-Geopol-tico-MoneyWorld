@@ -24,7 +24,8 @@ import {
   type Efecto,
 } from './efectos';
 import { negociar, type AccionNegociacion } from './acreedores';
-import { votarImpuestos, type Camara } from './parlamento';
+import { registrarImpuestos } from './medidas';
+import type { Camara } from './parlamento';
 import { ES_QUIEBRA, ayudar, hechoDe, responder, type Respuesta } from './respuestas';
 import { tomarMedida, type FinDePartida, type MedidaQuiebra } from './quiebra';
 import type { PresupuestoDecidido } from './hacienda';
@@ -461,9 +462,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       }
       if (orden.tipo === 'votarImpuestos') {
         if (!partida || !azar) return [];
-        const hecho = votarImpuestos(partida, structuredClone(orden.cambios), azar);
-        if (hecho?.votacion?.aprobada) recordarPrevision(partida);
-        return noticias();
+        const que = registrarImpuestos(partida, structuredClone(orden.cambios), azar);
+        if (que?.hecho?.votacion?.aprobada) recordarPrevision(partida);
+        return [...(que?.tramite ? gobierno() : []), ...noticias()];
       }
       if (orden.tipo === 'negociar') {
         if (!partida) return [];
@@ -609,7 +610,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         // (Y su Gobierno, si pasa algo en él: una votación, una filtración, una dimisión…)
         const cambiaElGobierno = nuevas.some(({ hechos }) =>
           hechos.some(
-            (h) => (h.ley || h.ministros || h.accion) && h.pais === partida!.jugador.paisId,
+            (h) =>
+              (h.ley || h.ministros || h.accion || h.votacion) &&
+              h.pais === partida!.jugador.paisId,
           ),
         );
         mensajes.push(
@@ -617,6 +620,17 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           ...(cambiaElGobierno ? gobierno() : []),
           ...nuevas,
         );
+        // (Lo que se espera de unos impuestos nuevos, para compararlo después.)
+        if (
+          nuevas.some(({ hechos }) =>
+            hechos.some(
+              ({ votacion: v, pais }) =>
+                v?.aprobada && v.cambios.length > 0 && pais === partida!.jugador.paisId,
+            ),
+          )
+        ) {
+          recordarPrevision(partida);
+        }
         // Una votación propia que llega en su fecha para el tiempo, como los sucesos importantes.
         const vota = nuevas.some(({ hechos }) =>
           hechos.some((h) => h.votacion && h.pais === partida!.jugador.paisId),

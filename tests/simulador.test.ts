@@ -24,7 +24,7 @@ import { sistemaPresupuesto, type CambioPresupuesto } from '../src/sim/presupues
 import { MESES_RECORDADOS, prever, recordarPrevision, simular } from '../src/sim/prevision';
 import { sistemaServicios } from '../src/sim/servicios';
 import {
-  impuestosVotados,
+  impuestosPresentados,
   vistaImpuestos,
   type BorradorImpuestos,
 } from '../src/ui/impuestos-vista';
@@ -198,7 +198,7 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
     expect(raiz.querySelector('.simulador__frase')!.textContent).toContain('sin cambios');
     expect(raiz.querySelectorAll('[data-medida]')).toHaveLength(Object.keys(MEDIDAS).length);
     expect(fila('recaudacion')[2]).toBe('—');
-    expect(boton('Presentar en el Parlamento').disabled).toBe(true);
+    expect(boton('Registrar la ley').disabled).toBe(true);
     expect(boton('Descartar').disabled).toBe(true);
   });
 
@@ -221,7 +221,7 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
     expect(pais.presupuesto).toEqual(antes);
     expect(ordenar).not.toHaveBeenCalled();
     // Y se lleva al Parlamento lo mismo que se ha probado.
-    boton('Presentar en el Parlamento').click();
+    boton('Registrar la ley').click();
     expect(ordenar).toHaveBeenCalledWith([
       { tipo: 'impuesto', impuesto: 'iva', valor: borrador.get('iva') },
     ]);
@@ -286,14 +286,8 @@ describe('la pestaña «Simulador» (tarea f25-t2)', () => {
     oculta.hidden = true;
     ventana.elemento.replaceWith(oculta);
     oculta.append(ventana.elemento);
-    impuestosVotados({
-      escanos: 350,
-      aFavor: 200,
-      enContra: 140,
-      abstenciones: 10,
-      aprobada: true,
+    impuestosPresentados({
       cambios: [{ tipo: 'impuesto', impuesto: 'iva', valor: borrador.get('iva')! }] as never,
-      dinero: 1e9,
     });
     expect(borrador.size).toBe(0);
     expect(raiz.querySelector('[role=status].presupuesto-editable__aviso')!.textContent).toContain(

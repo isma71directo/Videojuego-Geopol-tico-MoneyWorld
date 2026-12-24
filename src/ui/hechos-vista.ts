@@ -381,6 +381,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   escandaloMinistro: 'megafono',
   conspiracion: 'candado',
   leyRechazada: 'parlamento',
+  leyRetirada: 'parlamento',
   decretoConfirmado: 'parlamento',
   decretoAnulado: 'parlamento',
   ordenSuspendida: 'justicia',

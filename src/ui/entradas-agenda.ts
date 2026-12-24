@@ -4,6 +4,7 @@ import { diasEntre } from '../compartido/fechas';
 import { t } from '../i18n';
 import { finDe, type Cita } from '../sim/citas';
 import { sumarDias } from '../sim/efectos';
+import { fechasSenaladas, type FechaSenalada } from '../sim/fechas-senaladas';
 import type { Partida } from '../sim/partida';
 import type { IdPersonaje } from '../sim/personajes';
 import type { Ministerio } from '../sim/presupuesto';
@@ -12,6 +13,7 @@ import { propio } from './consejo-vista';
 import { nombrePais } from './hechos-vista';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien } from './nombres-reunion';
+import { nombreDelTramite } from './tramites-vista';
 
 const a = 'juego.reuniones.agenda';
 
@@ -25,6 +27,8 @@ export interface Entrada {
   corto: string;
   tono: NonNullable<MarcaDia['tono']>;
   cita?: Cita;
+  /** Dónde se ve (o se decide) todo lo de esa fecha: «parlamento/hemiciclo». */
+  ir?: string;
 }
 
 /** «Sindicatos», «Francia», «Sanidad». */
@@ -45,11 +49,27 @@ const deLaCita = (cita: Cita): Entrada => ({
   cita,
 });
 
+/** Una fecha señalada (tarea f34-a2). */
+function deLaFecha({ id, dia, clase, tramite }: FechaSenalada): Entrada {
+  const ley = nombreDelTramite(tramite);
+  return {
+    id: `fecha-${id}`,
+    desde: dia,
+    dias: 1,
+    icono: clase === 'votacion' ? 'urna' : 'ley',
+    texto: t(`${a}.fechas.${clase}`, { ley }),
+    corto: t(`${a}.cortas.${clase}`),
+    tono: 'fecha',
+    ir: clase === 'votacion' ? 'parlamento/hemiciclo' : 'consejo/orden',
+  };
+}
+
 /** Todo lo que hay en la agenda, por orden. */
 export const entradasDe = (partida: Partida): Entrada[] =>
-  (propio(partida)?.reuniones?.citas ?? [])
-    .map(deLaCita)
-    .sort((x, y) => x.desde.localeCompare(y.desde));
+  [
+    ...(propio(partida)?.reuniones?.citas ?? []).map(deLaCita),
+    ...fechasSenaladas(partida).map(deLaFecha),
+  ].sort((x, y) => x.desde.localeCompare(y.desde));
 
 export const enElDia = (entradas: readonly Entrada[], fecha: string): Entrada[] =>
   entradas.filter((x) => x.desde <= fecha && fecha < finDe(x));

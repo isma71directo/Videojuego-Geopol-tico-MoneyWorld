@@ -331,6 +331,8 @@ type PaisQueVota = Pick<
 export function preverVotacion(
   estado: PaisQueVota,
   cambios: readonly CambioPresupuesto[],
+  /** Lo que suma la campaña que se ha hecho para explicarlos. */
+  campana = 0,
 ): PrevisionVoto | null {
   const { economia, presupuesto, camara } = estado;
   if (!economia || !presupuesto || !camara) return null;
@@ -338,7 +340,8 @@ export function preverVotacion(
   const reaccion = reaccionALosCambios(presupuesto, economia, validos);
   const pib = pibNominal(economia);
   const deficit = pib > 0 ? -saldo(presupuesto) / pib : 0;
-  const { factores, apoyo } = apoyoA(estado, camara, { deficit, pib }, reaccion);
+  const propios = campana ? [{ factor: 'campana' as const, valor: campana }] : [];
+  const { factores, apoyo } = apoyoA(estado, camara, { deficit, pib }, reaccion, propios);
   return {
     factores,
     apoyo,
@@ -403,14 +406,15 @@ export function olvidar(camara: Camara): void {
 }
 
 /**
- * El jugador lleva sus cambios al Parlamento (o los aprueba por decreto). Se vota al momento: si
- * sale que sí, quedan ordenados y cada uno valdrá cuando le toque; si no, no se aplican. Queda
- * anotado en su historial, con los votos.
+ * Se votan los cambios del jugador (o se aprueban por decreto): si sale que sí, quedan ordenados y cada
+ * uno valdrá cuando le toque; si no, no se aplican. Queda anotado en su historial, con los votos. Antes
+ * pasan un tiempo en trámite: `registrarImpuestos`, en medidas.ts.
  */
 export function votarImpuestos(
   partida: Partida,
   cambios: readonly CambioPresupuesto[],
   azar: Azar,
+  { fecha = partida.fecha, campana = 0 }: { fecha?: string; campana?: number } = {},
 ): Acontecimiento | null {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais];
@@ -418,7 +422,7 @@ export function votarImpuestos(
   const validos = cambiosValidos(cambios, estado.presupuesto.impuestos);
   if (validos.length === 0) return null;
   const { camara } = estado;
-  const prevision = preverVotacion(estado, validos)!;
+  const prevision = preverVotacion(estado, validos, campana)!;
   const decreto = !camara.vota;
   const votos = decreto
     ? { aFavor: 0, enContra: 0, abstenciones: 0, aprobada: true }
@@ -436,7 +440,7 @@ export function votarImpuestos(
     pais,
     decreto ? 'impuestosDecreto' : votos.aprobada ? 'impuestosAprobados' : 'impuestosRechazados',
     {
-      fecha: partida.fecha,
+      fecha,
       popularidad: votos.aprobada ? prevision.siSale : prevision.siSePierde,
       votacion: {
         escanos: camara.escanos,

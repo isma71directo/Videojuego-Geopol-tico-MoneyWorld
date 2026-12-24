@@ -36,6 +36,7 @@ import {
   pesoPorLasCuentas,
   preverMedida,
   proponenMucho,
+  registrarImpuestos,
   vaMuyMal,
   viasDe,
   type PrevisionMedida,
@@ -52,7 +53,7 @@ import {
   type Ministro,
 } from './ministros';
 import type { Sistema } from './motor';
-import { votarImpuestos, type CambioImpuesto } from './parlamento';
+import type { CambioImpuesto } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
 import { numeroDe, personaDe } from './personas';
 import { decidirBanca, preverExposicion } from './politica-bancaria';
@@ -770,7 +771,7 @@ function aplicarSolucion(
       partida.cambiosPresupuesto = [...(partida.cambiosPresupuesto ?? []), cambio!];
       return true;
     case 'iva':
-      return votarImpuestos(partida, [cambio as CambioImpuesto], azar) !== null;
+      return registrarImpuestos(partida, [cambio as CambioImpuesto], azar) !== null;
     case 'campana':
       return hacerCampana(partida, pais, { ministerio: solucion.ministerio });
     case 'sustituir': {

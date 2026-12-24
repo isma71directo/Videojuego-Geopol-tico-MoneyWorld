@@ -56,10 +56,10 @@ export function olvidarAgenda(): void {
   dia = null;
   otro = '';
 }
-/** La agenda se verá en un día. */
-export function mirarDia(fecha: string): void {
+/** La agenda se verá en un día (null: hoy, y sigue siéndolo cuando pasan los días). */
+export function mirarDia(fecha: string | null): void {
   dia = fecha;
-  mes = fecha.slice(0, 7);
+  mes = null;
   refrescarResumenes();
 }
 
@@ -138,6 +138,15 @@ function entrada({ partida, decidir }: OpcionesReunion, x: Entrada): HTMLElement
               () => decidir({ tipo: 'cancelar', cita: cita.id }),
               { 'data-foco': `cancelar-${cita.id}`, 'data-que': 'cancelar' },
             ),
+          ),
+        ]
+      : []),
+    ...(x.ir
+      ? [
+          el(
+            'button',
+            { type: 'button', class: 'boton', 'data-ir': x.ir, 'data-foco': `ir-${x.id}` },
+            t(`${a}.verlo`),
           ),
         ]
       : []),
@@ -236,7 +245,7 @@ export function reunirseConSuLider(partida: Partida, pais: string): HTMLElement 
 
 export function vistaAgenda(opciones: OpcionesReunion): VistaRefrescable {
   const { partida } = opciones;
-  const vista = crearVista('gob reuniones agenda', (elemento) => {
+  const pintar = (elemento: HTMLElement): void => {
     const reuniones = propio(partida)?.reuniones;
     if (!reuniones) {
       elemento.replaceChildren(nota(t('juego.presupuesto.sinDatos')));
@@ -265,7 +274,7 @@ export function vistaAgenda(opciones: OpcionesReunion): VistaRefrescable {
         hoy,
         elegido: mirado,
         marcas: (fecha) => marcasDe(entradas, fecha),
-        alElegir: mirarDia,
+        alElegir: (fecha) => mirarDia(fecha === hoy ? null : fecha),
         alCambiarMes: (otroMes) => {
           mes = otroMes;
           vista.actualizar();
@@ -305,6 +314,7 @@ export function vistaAgenda(opciones: OpcionesReunion): VistaRefrescable {
         : nota(t(`${a}.sinProximas`)),
     ];
     elemento.replaceChildren(...partes.filter((x): x is Node => x instanceof Node));
-  });
+  };
+  const vista = crearVista('gob reuniones agenda', pintar, { diaria: true });
   return vista;
 }

@@ -1,0 +1,118 @@
+/**
+ * Lo que está en trámite (tareas f29-t2 y f34-a2): las leyes registradas, con el día en que se votan, cómo
+ * se votarían hoy y lo que se puede hacer hasta entonces (una campaña o retirarla). Se ve en el Consejo de
+ * Ministros y en el Parlamento.
+ */
+import { formatearFechaLarga } from '../compartido/fechas';
+import { dolares } from '../compartido/formato';
+import { t } from '../i18n';
+import type { AccionGobierno } from '../sim/gobierno';
+import config from '../sim/config/medidas.json';
+import { preverTramite, sePuedeRetirar, type Tramite } from '../sim/medidas';
+import type { Partida } from '../sim/partida';
+import { preverCampanaDeLey, sePuedeExplicar } from '../sim/presidencia';
+import { describirCambio } from './cambios-presupuesto';
+import { sonar } from './componentes/sonidos';
+import type { DecisionPendiente } from './cuadro-mando';
+import { el } from './dom';
+import { boton, porCiento } from './gobierno-piezas';
+import { conSigno, nombreDeLaLey } from './hechos-vista';
+import { previsionVoto } from './parlamento-vista';
+
+const c = 'juego.consejo';
+
+export interface OpcionesTramites {
+  partida: Partida;
+  decidir: (accion: AccionGobierno) => void;
+}
+
+/** «Ley de impuestos: IVA», «Ley de impuestos (3 cambios)» o el nombre de la medida. */
+export function nombreDelTramite(tramite: Tramite): string {
+  if (tramite.via !== 'impuestos') return nombreDeLaLey(tramite.ley);
+  const { cambios } = tramite;
+  return cambios.length === 1
+    ? t(`${c}.leyImpuesto`, { impuesto: t(`juego.impuestos.nombres.${cambios[0]!.impuesto}`) })
+    : t(`${c}.leyImpuestos`, { n: cambios.length });
+}
+
+function fila({ partida, decidir }: OpcionesTramites, tramite: Tramite): HTMLElement {
+  const estado = partida.paises[partida.jugador.paisId]!;
+  const voto = preverTramite(estado, tramite);
+  const campana = sePuedeExplicar(tramite) ? preverCampanaDeLey(estado) : null;
+  return el(
+    'li',
+    { class: 'gob__tramite' },
+    el(
+      'div',
+      { class: 'gob__tramite-que' },
+      el('strong', {}, nombreDelTramite(tramite)),
+      el(
+        'span',
+        { class: 'gob__detalle' },
+        t(`${c}.tramites.${tramite.via}`, {
+          fecha: formatearFechaLarga(tramite.vota),
+          n: porCiento(tramite.via === 'impuestos' ? 0 : (tramite.riesgo ?? 0)),
+        }),
+      ),
+      tramite.via === 'impuestos'
+        ? el(
+            'ul',
+            { class: 'gob__tramite-cambios' },
+            ...tramite.cambios.map((cambio) => el('li', {}, describirCambio(cambio))),
+          )
+        : null,
+    ),
+    voto && estado.camara ? previsionVoto(voto, estado.camara) : null,
+    el(
+      'div',
+      { class: 'gob__acciones' },
+      campana && voto
+        ? boton(
+            t(`${c}.explicar`, {
+              coste: dolares(campana.coste),
+              votos: conSigno(Math.round(campana.apoyo * (estado.camara?.escanos ?? 0))),
+            }),
+            () => {
+              sonar('presupuestoAprobado');
+              decidir({ tipo: 'campana', sobre: { tramite: tramite.id } });
+            },
+            { 'data-foco': `campana-${tramite.id}` },
+          )
+        : null,
+      sePuedeRetirar(tramite)
+        ? boton(
+            t(`${c}.retirar`, { puntos: conSigno(config.vias.retirar) }),
+            () => decidir({ tipo: 'retirar', tramite: tramite.id }),
+            { 'data-foco': `retirar-${tramite.id}`, 'data-que': 'retirar-ley' },
+          )
+        : null,
+    ),
+  );
+}
+
+const tramitesDe = (partida: Partida): readonly Tramite[] =>
+  partida.paises[partida.jugador.paisId]?.gabinete?.mesa?.tramites ?? [];
+
+/** La lista, por fecha (null si no hay nada; `soloVotos`: sin lo que deciden los tribunales). */
+export function listaDeTramites(
+  opciones: OpcionesTramites,
+  { soloVotos = false }: { soloVotos?: boolean } = {},
+): { cuantos: number; lista: HTMLElement } | null {
+  const suyos = tramitesDe(opciones.partida)
+    .filter(({ via }) => !soloVotos || via !== 'orden')
+    .toSorted((a, b) => a.vota.localeCompare(b.vota));
+  if (suyos.length === 0) return null;
+  return {
+    cuantos: suyos.length,
+    lista: el('ul', { class: 'gob__tramites' }, ...suyos.map((x) => fila(opciones, x))),
+  };
+}
+
+/** Lo que está en trámite, para el lateral del despacho. */
+export const pendientesDelConsejo = (partida: Partida): DecisionPendiente[] =>
+  tramitesDe(partida)
+    .filter(({ via }) => via !== 'orden')
+    .map((tramite) => ({
+      desde: tramite.vota,
+      texto: t(`${c}.pendiente`, { ley: nombreDelTramite(tramite) }),
+    }));

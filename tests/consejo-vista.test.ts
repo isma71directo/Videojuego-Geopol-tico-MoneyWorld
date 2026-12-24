@@ -9,17 +9,13 @@ import { decidirGobierno, type AccionGobierno } from '../src/sim/gobierno';
 import { mesaVacia, type Mesa } from '../src/sim/medidas';
 import type { Gabinete } from '../src/sim/ministros';
 import { crearPartida, type Partida } from '../src/sim/partida';
-import {
-  olvidarConsejo,
-  ordenDelDia,
-  panelDelConsejo,
-  pendientesDelConsejo,
-} from '../src/ui/consejo-vista';
+import { olvidarConsejo, ordenDelDia, panelDelConsejo } from '../src/ui/consejo-vista';
 import { ponerContexto } from '../src/ui/hechos-vista';
 import { mirarMinisterio, olvidarNombramientos, vistaMinistros } from '../src/ui/ministros-vista';
 import { ponerPaises } from '../src/ui/nombres-gobierno';
 import { olvidarPresidencia, vistaPresidencia } from '../src/ui/presidencia-vista';
 import { consejoMinistros, resumenMinisterio } from '../src/ui/resumen-ministerio';
+import { pendientesDelConsejo } from '../src/ui/tramites-vista';
 import { refrescarResumenes, type VistaRefrescable } from '../src/ui/vista-refrescable';
 
 const leer = (ruta: string) => JSON.parse(readFileSync(resolve(ruta), 'utf8'));

@@ -28,7 +28,8 @@ import {
   type ImpuestosPais,
   type ValorImpuesto,
 } from '../sim/impuestos';
-import { preverVotacion, type Votacion } from '../sim/parlamento';
+import { votaDeCada } from '../sim/medidas';
+import { preverVotacion } from '../sim/parlamento';
 import {
   basesDeIngresos,
   salarioMedio,
@@ -50,11 +51,12 @@ import {
   ICONO_IMPUESTO,
   PROPUESTA,
   type BorradorImpuestos,
+  type ImpuestosPresentados,
   type VistaImpuestos,
 } from './impuestos-vista';
 import { curvaImpuesto } from './curva-impuesto';
 import { mandosDeImpuesto } from './mandos-impuesto';
-import { previsionVoto } from './parlamento-vista';
+import { cuandoSeVota, previsionVoto } from './parlamento-vista';
 import { ordenadosEnElMes, sellar, type FuenteEditor } from './presupuesto-editable';
 import './estilos/presupuesto.css';
 import './estilos/impuestos.css';
@@ -286,10 +288,14 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
     const { impuestos } = d.presupuesto;
     const bases = basesDeIngresos(d.economia);
     const sueldo = salarioMedio(d.presupuesto, d.economia);
+    // (Lo que ya está en trámite no se puede volver a llevar: tarea f34-a2.)
+    const enTramite = votaDeCada(d.gabinete);
     const enMesa = [...new Set([...elegidos, ...borrador.keys()])];
 
     const ideas = Object.entries(IDEAS)
-      .filter(([, { k }]) => impuestos.activos[k] && valorDe(k, impuestos) !== null)
+      .filter(
+        ([, { k }]) => impuestos.activos[k] && !enTramite.has(k) && valorDe(k, impuestos) !== null,
+      )
       .map(([nombre, { k, cambiar }]) => {
         const boton = el(
           'button',
@@ -310,7 +316,10 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
       });
 
     const libres = IMPUESTOS.filter(
-      (k) => !enMesa.includes(k) && (impuestos.activos[k] || sePuedeCrear(impuestos, k)),
+      (k) =>
+        !enMesa.includes(k) &&
+        !enTramite.has(k) &&
+        (impuestos.activos[k] || sePuedeCrear(impuestos, k)),
     );
     const lista = el(
       'select',
@@ -608,10 +617,13 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
   };
 
   const pintarPie = (d: Datos, cambios: CambioPresupuesto[]): void => {
-    const { camara, popularidad, presupuesto, economia } = d;
+    const { camara, popularidad, presupuesto, economia, gabinete, reuniones } = d;
     const votos =
       cambios.length > 0 && camara
-        ? preverVotacion({ presupuesto, economia, camara, popularidad: popularidad ?? 50 }, cambios)
+        ? preverVotacion(
+            { presupuesto, economia, camara, popularidad: popularidad ?? 50, gabinete, reuniones },
+            cambios,
+          )
         : null;
     const llevar = el(
       'button',
@@ -643,7 +655,14 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
     });
     pie.replaceChildren(
       ...(votos && camara
-        ? [el('div', { class: 'impuestos__votos' }, previsionVoto(votos, camara))]
+        ? [
+            el(
+              'div',
+              { class: 'impuestos__votos' },
+              previsionVoto(votos, camara),
+              camara.vota ? cuandoSeVota(d.fecha) : null,
+            ),
+          ]
         : []),
       descartar,
       llevar,
@@ -660,28 +679,29 @@ export function vistaSimulador(opciones: OpcionesSimulador): VistaImpuestos {
       return;
     }
     if (cuerpo.parentElement !== elemento) elemento.replaceChildren(cabecera, cuerpo, pie);
+    for (const k of votaDeCada(d.gabinete).keys()) {
+      borrador.delete(k);
+      elegidos.delete(k);
+    }
     sinTocar = simulacion(d, []);
     pintarMesa(d);
     pintarResultado(d);
   };
 
-  const votado = (votacion: Votacion): void => {
-    const suyos = votacion.cambios.filter(({ impuesto }) => borrador.has(impuesto));
-    if (votacion.aprobada) {
-      for (const { impuesto } of votacion.cambios) {
-        borrador.delete(impuesto);
-        elegidos.delete(impuesto);
-      }
-    }
+  const presentados = ({ cambios, vota }: ImpuestosPresentados): void => {
+    const suyos = cambios.filter(({ impuesto }) => {
+      elegidos.delete(impuesto);
+      return borrador.delete(impuesto);
+    });
     pintar();
     if (suyos.length === 0) return;
-    aviso.textContent = t(
-      votacion.aprobada ? 'juego.simulador.aprobado' : 'juego.parlamento.perdida',
-    );
+    aviso.textContent = vota
+      ? t('juego.parlamento.registrada', { fecha: formatearFechaLarga(vota) })
+      : t('juego.simulador.aprobado');
     const boton = pie.querySelector<HTMLElement>('.presupuesto-editable__aprobar');
-    if (votacion.aprobada && boton) sellar(boton, 'impuestoAprobado');
+    if (boton) sellar(boton, 'impuestoAprobado', vota && t('juego.parlamento.sello'));
   };
-  const vista: VistaImpuestos = { elemento, actualizar: pintar, votado };
+  const vista: VistaImpuestos = { elemento, actualizar: pintar, presentados };
   pintar();
   anadirVista(vista);
   return vista;

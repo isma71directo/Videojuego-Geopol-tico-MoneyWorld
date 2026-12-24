@@ -26,6 +26,7 @@ import {
 import { crearAzar, type Azar } from '../src/sim/azar';
 import config from '../src/sim/config/asesores.json';
 import { LEY, LEYES } from '../src/sim/decisiones-ia';
+import type { TramiteLey } from '../src/sim/medidas';
 import type { Gabinete } from '../src/sim/ministros';
 import { crearMotor } from '../src/sim/motor';
 import { totalGastos } from '../src/sim/presupuesto';
@@ -394,7 +395,7 @@ describe('lo que se decide', () => {
     expect(aplicar('economia', 'empleoJoven', 'acuerdo')).toBe(true);
     expect(de(partida).leyes!.at(-1)!.extra).toBeGreaterThan(0.04);
     expect(aplicar('economia', 'reformaLaboral', 'proyecto')).toBe(true);
-    expect(de(partida).gabinete.mesa!.tramites.at(-1)!.extra).toBeGreaterThan(0.04);
+    expect((de(partida).gabinete.mesa!.tramites.at(-1) as TramiteLey).extra).toBeGreaterThan(0.04);
     // Una vía que el país no tiene, no.
     expect(aplicar('economia', 'reformaLaboral', 'acuerdo')).toBe(false);
   });

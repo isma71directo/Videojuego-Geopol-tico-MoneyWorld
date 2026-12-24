@@ -33,7 +33,9 @@ import {
   type Ministerio,
   type PresupuestoPais,
 } from '../sim/presupuesto';
+import type { Gabinete } from '../sim/ministros';
 import type { Camara } from '../sim/parlamento';
+import type { Reuniones } from '../sim/reuniones';
 import { cambioEnPorcentaje, listaDePendientes } from './cambios-presupuesto';
 import { animar } from './componentes/animacion';
 import { crearDeslizador } from './componentes/deslizador';
@@ -60,6 +62,9 @@ export type FuenteEditor = () => {
   /** Para votar los impuestos (tarea f24-t3): su popularidad y su Parlamento. */
   popularidad?: number;
   camara?: Camara;
+  /** Y lo que influye en el voto: su Gobierno y su relación con la oposición. */
+  gabinete?: Gabinete;
+  reuniones?: Reuniones;
   /** El banco central que fija sus tipos de interés (Fase 26). */
   banco?: BancoCentral;
   /** Su moneda, para prever el comercio y los precios (Fase 27). */
@@ -142,14 +147,14 @@ export function pendientesDe(presupuesto: PresupuestoPais, fecha: string): Cambi
   return [...presupuesto.pendientes, ...deEsteMes];
 }
 
-/** El sello «Aprobado» y su sonido (tarea f19-t4) sobre un botón. */
-export function sellar(boton: HTMLElement, efecto: Efecto = 'presupuestoAprobado'): void {
+/** El sello «Aprobado» (u otro) y su sonido (tarea f19-t4) sobre un botón. */
+export function sellar(
+  boton: HTMLElement,
+  efecto: Efecto = 'presupuestoAprobado',
+  texto = t('juego.hacienda.sello'),
+): void {
   sonar(efecto);
-  const sello = el(
-    'span',
-    { class: 'presupuesto-editable__sello', 'aria-hidden': 'true' },
-    t('juego.hacienda.sello'),
-  );
+  const sello = el('span', { class: 'presupuesto-editable__sello', 'aria-hidden': 'true' }, texto);
   boton.parentElement?.append(sello);
   void animar(
     sello,

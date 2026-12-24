@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
+import { MODELO_AVISOS } from '../src/sim/avisos';
 import { crearAzar } from '../src/sim/azar';
 import { miembrosDe, resultadoDeLaVotacion, votarTipos } from '../src/sim/banco-central';
 import config from '../src/sim/config/banco-central.json';
@@ -358,9 +359,13 @@ describe('el banco en manos del Gobierno', () => {
 });
 
 describe('en el motor', () => {
-  it('la orden responde con el banco como queda, y una votación en su fecha para el tiempo', () => {
+  it('la orden responde con el banco como queda, y una votación en su fecha para el tiempo si se pide', () => {
     const motor = crearMotor({ sistemas: [sistemaBancoCentral] });
-    motor.atender({ tipo: 'empezar', partida: con('USA') });
+    const avisos = structuredClone(MODELO_AVISOS.importante);
+    // (Si no se pide, una votación solo avisa: tarea f34-a2.)
+    expect(avisos.parlamento.graves).toBe('tarjeta');
+    avisos.parlamento.graves = 'para';
+    motor.atender({ tipo: 'empezar', partida: con('USA'), avisos });
     const [banco] = motor.atender({
       tipo: 'bancoCentral',
       accion: { tipo: 'reformar', independiente: false },

@@ -132,6 +132,7 @@ export const DECISIONES_HACIENDA = {
   // Lo que pasa con las medidas de los ministros (src/sim/medidas.ts).
   propuesta: 'presidencia',
   leyRechazada: 'presidencia',
+  leyRetirada: 'presidencia',
   decretoConfirmado: 'presidencia',
   decretoAnulado: 'presidencia',
   ordenSuspendida: 'presidencia',

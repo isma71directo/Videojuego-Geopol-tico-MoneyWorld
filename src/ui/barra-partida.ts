@@ -14,7 +14,7 @@ import { sinLeer } from '../sim/avisos';
 import type { Partida } from '../sim/partida';
 import { etiquetaHuso, textoHora } from '../sim/reloj';
 import { pedirConfirmacion } from './componentes/confirmacion';
-import { conInformacion } from './componentes/info';
+import { conInformacion, ocultarInformacion } from './componentes/info';
 import { crearRelojAnalogico } from './reloj-analogico';
 import { lineasEfectosDato } from './efectos-en-curso';
 import { el, type Hijo } from './dom';
@@ -200,7 +200,11 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
   if (alAbrirAgenda) {
     cajaFecha.setAttribute('role', 'button');
     cajaFecha.classList.add('partida-barra__dato--pulsable');
-    cajaFecha.addEventListener('click', alAbrirAgenda);
+    cajaFecha.addEventListener('click', () => {
+      // (La explicación taparía el calendario.)
+      ocultarInformacion(cajaFecha);
+      alAbrirAgenda();
+    });
     cajaFecha.addEventListener('keydown', (evento) => {
       if (evento.key !== 'Enter' && evento.key !== ' ') return;
       evento.preventDefault();

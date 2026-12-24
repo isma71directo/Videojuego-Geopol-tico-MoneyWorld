@@ -213,10 +213,12 @@ export function botonReunirse(
   }
   const n = diasDe(partida, personaje);
   const impide = impedimentoReunion(partida, personaje);
+  // (Hoy, sin fecha: mientras se pulsa puede haber pasado el día.)
+  const dia = fecha === partida.fecha ? {} : { fecha };
   const eseDia = fecha && !impide ? impedimentoFecha(partida, personaje, fecha) : null;
   return boton(
     t(`${texto}.${n === 1 ? 'uno' : 'varios'}`, { n }),
-    () => (fecha ? decidir({ tipo: 'convocar', con: id, fecha }) : elegirDia(id)),
+    () => (fecha ? decidir({ tipo: 'convocar', con: id, ...dia }) : elegirDia(id)),
     {
       ...comun,
       class: principal ? 'boton boton--principal' : 'boton',

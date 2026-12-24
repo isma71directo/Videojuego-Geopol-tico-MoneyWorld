@@ -3339,6 +3339,11 @@
           "nombre": "Pago oculto publicado",
           "titular": "Se publica un pago oculto del Gobierno de {pais} a {con}",
           "texto": "El dinero se entregó en una reunión para llegar a un acuerdo."
+        },
+        "leyRetirada": {
+          "nombre": "Ley retirada",
+          "titular": "El Gobierno de {pais} retira una ley antes de la votación",
+          "texto": "La propuesta no llega a votarse y las normas no cambian."
         }
       },
       "clases": {
@@ -3667,14 +3672,13 @@
         "oposicion": "Relación con la oposición",
         "acuerdos": "Acuerdos y represalias"
       },
-      "llevar": "Presentar en el Parlamento",
+      "llevar": "Registrar la ley",
       "decretar": "Aprobar por decreto",
       "aprobada": "Aprobado por {favor} votos a {contra}",
       "rechazada": "Rechazado por {contra} votos a {favor}",
       "decreto": "Aprobado por decreto",
       "balanceSi": "{dinero} al año. Popularidad: {puntos}.",
       "balanceNo": "Habría aportado {dinero} al año. Popularidad: {puntos}.",
-      "perdida": "El Parlamento ha rechazado la propuesta y los impuestos no cambian. Una subida menor o un mayor apoyo facilitarían su aprobación.",
       "votando": "Votando…",
       "votacionTitulo": "Parlamento · {pais}",
       "decretoTitulo": "Impuestos por decreto · {pais}",
@@ -3682,7 +3686,13 @@
       "ningunDecreto": "Todavía no se ha modificado ningún impuesto.",
       "balanceLey": "Popularidad: {puntos}.",
       "decretoLeyTitulo": "Decreto · {pais}",
-      "oposicion": "La oposición puede dar votos a cambio de algo."
+      "oposicion": "La oposición puede dar votos a cambio de algo.",
+      "enTramite": "Leyes en trámite ({n})",
+      "posicion": "Posición de la cámara",
+      "seVota": "Se votará el {fecha}. Hasta entonces se puede negociar, explicarla o retirarla.",
+      "registrada": "Ley registrada: se vota el {fecha}. Está en Política › Parlamento.",
+      "yaEnTramite": "En trámite: se vota el {fecha}.",
+      "sello": "Registrada"
     },
     "banco": {
       "titulo": "Banco central",
@@ -4875,7 +4885,8 @@
       "tramites": {
         "decretoLey": "Decreto ley en vigor. Se confirma o se anula el {fecha}.",
         "proyecto": "Proyecto de ley. Se vota el {fecha}.",
-        "orden": "Orden en vigor. Los tribunales deciden el {fecha} si la suspenden ({n})."
+        "orden": "Orden en vigor. Los tribunales deciden el {fecha} si la suspenden ({n}).",
+        "impuestos": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -4892,7 +4903,10 @@
       "enBreve": "{dinero} · {n} de salir bien",
       "enBreveIngresa": "Ingresa {dinero} · {n} de salir bien",
       "enBreveRecorte": "Ahorra {dinero} al año · {n} de salir bien",
-      "competencia": "Competencia: {n} de 100"
+      "competencia": "Competencia: {n} de 100",
+      "leyImpuesto": "Ley de impuestos: {impuesto}",
+      "leyImpuestos": "Ley de impuestos ({n} cambios)",
+      "retirar": "Retirar la ley ({puntos} de popularidad)"
     },
     "presidencia": {
       "calidad": "{n}",
@@ -6887,7 +6901,16 @@
         },
         "nadaAntes": "No hubo ninguna cita.",
         "proximas": "Próximas fechas",
-        "sinProximas": "No hay ninguna fecha prevista."
+        "sinProximas": "No hay ninguna fecha prevista.",
+        "fechas": {
+          "votacion": "Votación: {ley}",
+          "tribunales": "Decisión de los tribunales: {ley}"
+        },
+        "cortas": {
+          "votacion": "Votación",
+          "tribunales": "Tribunales"
+        },
+        "verlo": "Ver"
       }
     },
     "calendario": {

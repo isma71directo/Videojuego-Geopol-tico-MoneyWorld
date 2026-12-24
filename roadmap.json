@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.35.0",
-  "actualizado": "2026-12-24T01:03:59Z",
+  "actualizado": "2026-12-24T01:17:12Z",
   "faseActiva": "fase-35",
   "ultimaSesion": {
     "fecha": "2026-12-24",
     "resumen": "Fase 34 cerrada (v0.35.0, PR #57 abierto). En marcha la v0.35.1: agenda en forma de calendario, votaciones con fecha y fechas importantes.",
-    "siguientePaso": "f34-a2: votaciones con fecha",
+    "siguientePaso": "f34-a3: firmas de acuerdos comerciales con fecha y demás fechas importantes en la agenda",
     "pendienteDelJugador": ["Probar y fusionar el PR de la v0.35.0"]
   },
   "etapas": [
@@ -1941,17 +1941,17 @@
           "titulo": "Las votaciones del Parlamento tienen fecha: la ley se registra y se vota unas semanas después; hasta entonces se puede negociar o retirar",
           "version": "0.35.1",
           "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-24",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f34-a3",
           "titulo": "Fechas importantes en la agenda: votaciones, firma de acuerdos comerciales, decisiones del banco central, plazos y vencimientos",
           "version": "0.35.1",
           "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-24",
           "enlace": ""
         }
       ]

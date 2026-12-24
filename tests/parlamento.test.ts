@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { diasEntre } from '../src/compartido/fechas';
 import type { ConjuntoGobiernos } from '../src/datos/gobiernos';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { sistemaAcontecimientos } from '../src/sim/acontecimientos';
@@ -7,9 +8,20 @@ import { crearAzar, type Azar } from '../src/sim/azar';
 import { sistemaDecisiones } from '../src/sim/decisiones-ia';
 import { sistemaMercado } from '../src/sim/deuda';
 import { sistemaEconomia } from '../src/sim/economia';
+import { fechasSenaladas } from '../src/sim/fechas-senaladas';
+import { decidirGobierno } from '../src/sim/gobierno';
 import { sistemaHacienda } from '../src/sim/hacienda';
 import { DEFINICIONES, IMPUESTOS, valorDelImpuesto, type Impuesto } from '../src/sim/impuestos';
-import { crearMotor } from '../src/sim/motor';
+import {
+  diaDeVotacion,
+  impuestosEnTramite,
+  preverTramite,
+  registrarImpuestos,
+  sePuedeRetirar,
+  sistemaMedidas,
+} from '../src/sim/medidas';
+import type { Gabinete } from '../src/sim/ministros';
+import { crearMotor, type MensajeMotor } from '../src/sim/motor';
 import {
   cambiosValidos,
   completarCamaras,
@@ -23,7 +35,8 @@ import {
   type CambioImpuesto,
 } from '../src/sim/parlamento';
 import { crearPartida, type Partida } from '../src/sim/partida';
-import { sistemaPresupuesto } from '../src/sim/presupuesto';
+import { sistemaPresupuesto, type CambioPresupuesto } from '../src/sim/presupuesto';
+import { diaDeLaSemana } from '../src/sim/reloj';
 import { sistemaServicios } from '../src/sim/servicios';
 
 const leer = (ruta: string) =>
@@ -230,16 +243,134 @@ describe('la votación', () => {
     expect(popularidad - estado.popularidad).toBeGreaterThan(-votada.siSale);
   });
 
-  it('el motor responde al momento con los votos', () => {
-    const partida = nueva();
+  it('el motor responde al momento cuando se aprueba por decreto', () => {
+    const partida = nueva('CUB');
     const motor = crearMotor();
     motor.atender({ tipo: 'empezar', partida });
-    const [mensaje] = motor.atender({ tipo: 'votarImpuestos', cambios: [subirIva(partida, 1)] });
-    expect(mensaje).toMatchObject({ tipo: 'noticias', propio: { camara: { escanos: 350 } } });
-    const [hecho] = (mensaje as { hechos: { votacion: { escanos: number } }[] }).hechos;
-    expect(hecho!.votacion.escanos).toBe(350);
+    const orden = { tipo: 'votarImpuestos', cambios: [sube(partida, 'tabaco', 1.5)] } as const;
+    const [mensaje] = motor.atender({ ...orden, cambios: [...orden.cambios] });
+    expect(mensaje).toMatchObject({ tipo: 'noticias', propio: { camara: { vota: false } } });
     // Sin nada que votar, no pasa nada.
     expect(motor.atender({ tipo: 'votarImpuestos', cambios: [] })).toEqual([]);
+  });
+});
+
+describe('una ley de impuestos se vota en su fecha (tarea f34-a2)', () => {
+  const registrar = (partida: Partida, ...cambios: CambioPresupuesto[]) =>
+    registrarImpuestos(partida, cambios, crearAzar(1))?.tramite;
+  const elDia = (partida: Partida, { vota }: { vota: string }, semilla = 1): void => {
+    partida.fecha = vota;
+    sistemaMedidas([{ ritmo: 'diario', fecha: vota }], partida, crearAzar(semilla));
+  };
+
+  it('se registra, no cambia nada y se vota unas semanas después, nunca en fin de semana', () => {
+    const partida = nueva();
+    const estado = espana(partida);
+    const { popularidad } = estado;
+    const cambio = subirIva(partida, 1);
+    const ley = registrar(partida, cambio)!;
+    expect(partida.cambiosPresupuesto).toBeUndefined();
+    expect(estado.popularidad).toBe(popularidad);
+    expect(diasEntre(partida.fecha, ley.vota)).toBeGreaterThanOrEqual(30);
+    for (let d = 0; d < 7; d++) {
+      const vota = diaDeVotacion(`2010-03-0${d + 1}`, 30);
+      expect(diaDeLaSemana(vota), vota).toBeLessThan(5);
+    }
+    // Lo que está en trámite no se puede volver a llevar; otra cosa, sí.
+    expect(registrar(partida, cambio)).toBeUndefined();
+    expect(registrar(partida, cambio, sube(partida, 'tabaco', 1.1))!.cambios).toHaveLength(1);
+    // Y sale en la agenda.
+    expect(fechasSenaladas(partida).map(({ clase, dia }) => [clase, dia])).toEqual([
+      ['votacion', ley.vota],
+      ['votacion', ley.vota],
+    ]);
+    // El día anterior todavía no; el suyo, sí.
+    sistemaMedidas([{ ritmo: 'diario', fecha: '2010-01-20' }], partida, crearAzar(1));
+    expect(impuestosEnTramite(estado.gabinete)).toHaveLength(2);
+    estado.popularidad = 75;
+    elDia(partida, ley);
+    expect(impuestosEnTramite(estado.gabinete)).toHaveLength(0);
+    const votadas = estado.historial!.filter((h) => h.votacion);
+    expect(votadas.map(({ fecha }) => fecha)).toEqual([ley.vota, ley.vota]);
+    expect(votadas[0]!.tipo).toBe('impuestosAprobados');
+    expect(partida.cambiosPresupuesto).toContainEqual(cambio);
+  });
+
+  it('cuenta el apoyo del día: si mientras tanto se pierde popularidad, la misma ley se pierde', () => {
+    const vota = (popularidad: number) => {
+      const partida = nueva();
+      espana(partida).popularidad = 70;
+      const ley = registrar(partida, subirIva(partida, 2))!;
+      const antes = preverTramite(espana(partida), ley)!.probabilidad;
+      espana(partida).popularidad = popularidad;
+      elDia(partida, ley);
+      return { antes, tipo: espana(partida).historial!.at(-1)!.tipo };
+    };
+    expect(vota(70)).toEqual({ antes: vota(20).antes, tipo: 'impuestosAprobados' });
+    expect(vota(20).antes).toBeGreaterThan(0.9);
+    expect(vota(20).tipo).toBe('impuestosRechazados');
+  });
+
+  it('se puede explicar con una campaña, una vez, y suma votos ese día', () => {
+    const partida = nueva();
+    const estado = espana(partida);
+    const ley = registrar(partida, subirIva(partida, 3))!;
+    const antes = preverTramite(estado, ley)!;
+    const caja = estado.tesoreria;
+    const explicar = { tipo: 'campana', sobre: { tramite: ley.id } } as const;
+    expect(decidirGobierno(partida, explicar, crearAzar(1))).toBe(true);
+    expect(estado.tesoreria).toBeLessThan(caja);
+    expect(preverTramite(estado, ley)!.aFavor).toBeGreaterThan(antes.aFavor);
+    expect(decidirGobierno(partida, explicar, crearAzar(1))).toBe(false);
+  });
+
+  it('retirarla cuesta algo de popularidad, pero menos que perder la votación', () => {
+    const partida = nueva();
+    const estado = espana(partida);
+    const ley = registrar(partida, subirIva(partida, 6))!;
+    const { popularidad } = estado;
+    const retirar = { tipo: 'retirar', tramite: ley.id } as const;
+    expect(decidirGobierno(partida, retirar, crearAzar(1))).toBe(true);
+    const cuesta = popularidad - estado.popularidad;
+    expect(cuesta).toBeGreaterThan(0);
+    expect(cuesta).toBeLessThan(-preverTramite(estado, ley)!.siSePierde);
+    expect(estado.historial!.at(-1)!.tipo).toBe('leyRetirada');
+    expect(fechasSenaladas(partida)).toEqual([]);
+    expect(decidirGobierno(partida, retirar, crearAzar(1))).toBe(false);
+    // Ya no se vota, y se puede volver a presentar.
+    elDia(partida, ley);
+    expect(estado.historial!.filter((h) => h.votacion)).toEqual([]);
+    expect(registrar(partida, subirIva(partida, 6))).toBeDefined();
+  });
+
+  it('una orden que ya vale no se retira, pero un proyecto de ley, sí', () => {
+    expect(sePuedeRetirar({ via: 'proyecto' })).toBe(true);
+    expect(sePuedeRetirar({ via: 'decretoLey' })).toBe(false);
+    expect(sePuedeRetirar({ via: 'orden' })).toBe(false);
+  });
+
+  it('en el motor: se registra, no se para la partida y llega el resultado en su día', () => {
+    const partida = nueva();
+    espana(partida).popularidad = 80;
+    const motor = crearMotor({ sistemas: [sistemaMedidas] });
+    motor.atender({ tipo: 'empezar', partida });
+    const [mensaje] = motor.atender({ tipo: 'votarImpuestos', cambios: [subirIva(partida, 1)] });
+    const [ley] = impuestosEnTramite(
+      (mensaje as { propio: { gabinete: Gabinete } }).propio.gabinete,
+    );
+    motor.atender({ tipo: 'velocidad', velocidad: 3 });
+    const mensajes: MensajeMotor[] = [];
+    while (motor.partida!.fecha <= ley!.vota && motor.velocidad > 0) {
+      mensajes.push(...motor.avanzar(250));
+    }
+    expect(motor.velocidad).toBe(3);
+    const votada = mensajes
+      .flatMap((m) => (m.tipo === 'noticias' ? m.hechos : []))
+      .find((h) => h.votacion);
+    expect(votada).toMatchObject({ fecha: ley!.vota, tipo: 'impuestosAprobados' });
+    // Con lo que cambia en el Gobierno y lo que se esperaba, para compararlo.
+    expect(mensajes.some((m) => m.tipo === 'gobierno')).toBe(true);
+    expect(motor.partida!.paises.ESP!.presupuesto!.efectos!.prevista).toBeDefined();
   });
 });
 
