@@ -147,6 +147,12 @@ export const DECISIONES_HACIENDA = {
   accionOrdenada: 'presidencia',
   accionTerminada: 'presidencia',
   accionRetirada: 'presidencia',
+  // Las reuniones con los personajes (src/sim/acuerdos.ts).
+  acuerdoReunion: 'presidencia',
+  promesaCumplida: 'presidencia',
+  promesaRota: 'presidencia',
+  amenazaCumplida: 'presidencia',
+  pagoPublicado: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

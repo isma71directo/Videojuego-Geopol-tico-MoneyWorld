@@ -548,6 +548,17 @@ function dejarVacante(estado: PaisConDatos, pais: string, m: Ministerio, fecha: 
   return sale;
 }
 
+/** El jugador cesa a un ministro sin tener sustituto (tarea f34-t2). Dice si se ha podido. */
+export function cesarMinistro(partida: Partida, pais: string, m: Ministerio): boolean {
+  const estado = partida.paises[pais];
+  if (!conDatos(estado) || !estado.gabinete) return false;
+  if (!sePuedeCambiar(estado.gabinete, m) || vacante(estado.gabinete.ministros[m])) return false;
+  dejarVacante(estado, pais, m, partida.fecha);
+  sincronizar(estado.gabinete);
+  ponerRendimientos(estado, partida.fecha);
+  return true;
+}
+
 const riesgoPorLealtad = (
   lealtad: number,
   d: { desde: number; maximo: number; exponente?: number },

@@ -69,6 +69,7 @@ const DE_LOS_BANCOS: ReadonlySet<string> = new Set([
 export function tipoDelHecho(hecho: Acontecimiento, propio: string): TipoAviso {
   if (hecho.moneda || (hecho.banco && !hecho.votacion)) return 'moneda';
   if (hecho.pais !== propio) return 'paises';
+  if (hecho.reunion) return 'reuniones';
   switch (claseDe(hecho.tipo)) {
     case 'catastrofe':
     case 'accidente':

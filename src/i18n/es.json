@@ -3306,6 +3306,31 @@
           "nombre": "Fin de una acción",
           "titular": "{pais} pone fin a: {accion}",
           "texto": "{que}"
+        },
+        "acuerdoReunion": {
+          "nombre": "Acuerdo en una reunión",
+          "titular": "El Gobierno de {pais} llega a un acuerdo con {con}",
+          "texto": "Compromiso: {peticion}."
+        },
+        "promesaCumplida": {
+          "nombre": "Promesa cumplida",
+          "titular": "El Gobierno de {pais} cumple lo que prometió a {con}",
+          "texto": "Se había prometido: {promesa}. La palabra del Gobierno vale más."
+        },
+        "promesaRota": {
+          "nombre": "Promesa rota",
+          "titular": "El Gobierno de {pais} no cumple lo que prometió a {con}",
+          "texto": "Se había prometido: {promesa}. El acuerdo queda anulado, habrá represalias y la palabra del Gobierno vale menos."
+        },
+        "amenazaCumplida": {
+          "nombre": "Amenaza cumplida",
+          "titular": "El Gobierno de {pais} cumple su amenaza a {con}",
+          "texto": "{amenaza}"
+        },
+        "pagoPublicado": {
+          "nombre": "Pago oculto publicado",
+          "titular": "Se publica un pago oculto del Gobierno de {pais} a {con}",
+          "texto": "El dinero se entregó en una reunión para llegar a un acuerdo."
         }
       },
       "clases": {
@@ -3347,7 +3372,9 @@
         "importePrestamo": "Préstamo",
         "bonosComprados": "Vendido",
         "deudaVendida": "Deuda vendida",
-        "compensacion": "Dinero recibido"
+        "compensacion": "Dinero recibido",
+        "dineroRecibido": "Dinero recibido",
+        "dineroPagado": "Dinero pagado"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -3629,7 +3656,8 @@
         "ministro": "Imagen del ministro",
         "urgencia": "Forma de aprobarla",
         "campana": "Campaña para explicarla",
-        "oposicion": "Relación con la oposición"
+        "oposicion": "Relación con la oposición",
+        "acuerdos": "Acuerdos y represalias"
       },
       "llevar": "Presentar en el Parlamento",
       "decretar": "Aprobar por decreto",
@@ -5211,6 +5239,10 @@
         "informe": {
           "nombre": "Informe del mes",
           "texto": "Al detener la partida, el informe se abre solo."
+        },
+        "reuniones": {
+          "nombre": "Reuniones",
+          "texto": "Peticiones de los personajes, promesas y acuerdos."
         }
       },
       "ver": "Ver los datos",
@@ -6285,7 +6317,20 @@
         "acreedor": "La deuda suya que se ha comprado",
         "lealtad": "Su lealtad"
       },
-      "recuerdos": {},
+      "recuerdos": {
+        "conversacion": "La última conversación",
+        "acuerdo": "Un acuerdo con algo a cambio",
+        "favor": "Cedió sin recibir nada a cambio",
+        "regalo": "Un gesto del Gobierno",
+        "dinero": "Dinero recibido",
+        "sinAcuerdo": "Una reunión sin acuerdo",
+        "amenaza": "Una amenaza",
+        "amenazaCumplida": "Una amenaza cumplida",
+        "promesaCumplida": "Una promesa cumplida",
+        "promesaRota": "Una promesa rota",
+        "palabraRota": "El Gobierno faltó a su palabra con otros",
+        "destapado": "Se publicó un pago oculto"
+      },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
       "popularidadAlMes": "Popularidad cada mes",
@@ -6298,6 +6343,443 @@
         "regiones": "Con peor opinión que en 2010, se organizan más manifestaciones; con mejor, menos.",
         "ministro": "Con poca lealtad, puede filtrar documentos, conspirar o dimitir.",
         "lider": "Su opinión cuenta al negociar con su país."
+      },
+      "conQuien": {
+        "sindicatos": "los sindicatos",
+        "empresarios": "la patronal",
+        "oposicion": "la oposición",
+        "prensa": "la prensa",
+        "regiones": "los gobiernos regionales",
+        "ministro": "quien dirige {ministerio}",
+        "lider": "{pais}"
+      },
+      "reunirse": "Reunirse",
+      "ventana": {
+        "titulo": "Reunión con {con}",
+        "conversacion": "Conversación",
+        "mesa": "Mesa de negociación",
+        "resultado": "Resultado",
+        "turno": "Tema {n} de {total}",
+        "actitud": "Actitud en la reunión",
+        "actitudNota": "Se gana o se pierde al hablar. Suma o resta la misma cifra a la probabilidad de que acepte.",
+        "palabra": "Palabra del Gobierno",
+        "palabraNota": "De 0 a 100. Multiplica lo que valen las promesas y las amenazas: sube al cumplir lo dicho y baja al no cumplirlo.",
+        "responder": "Cómo responder",
+        "sentaBien": "Probabilidad de que le parezca bien",
+        "pasar": "Pasar a la mesa",
+        "levantarse": "Terminar la reunión",
+        "sePide": "Qué se pide",
+        "seDa": "Qué se ofrece a cambio",
+        "nada": "Nada",
+        "nadaTexto": "Es un gesto: mejora su opinión y no compromete a nada.",
+        "dinero": "Dinero",
+        "sinDinero": "Nada",
+        "promesa": "Promesa",
+        "sinPromesa": "Ninguna",
+        "plazo": "Plazo: {meses} meses. Se comprueba con las cifras del país.",
+        "amenaza": "Amenaza",
+        "amenazaNota": "Si no hay acuerdo, habrá que cumplirla o retirarla. Se recuerda en los dos casos.",
+        "probabilidad": "Probabilidad de que acepte",
+        "porQue": "De dónde sale",
+        "siAcepta": "Si acepta",
+        "dura": "Dura {meses} meses",
+        "alMomento": "Efecto inmediato",
+        "sinEfectos": "Mejora su opinión del Gobierno.",
+        "riesgo": "Riesgo de que se publique el pago",
+        "proponer": "Proponer",
+        "intentos": {
+          "1": "Queda 1 intento",
+          "2": "Quedan 2 intentos",
+          "3": "Quedan 3 intentos"
+        },
+        "faltaAlgo": "Un gesto necesita dinero o una promesa.",
+        "contra": "Aceptaría a cambio de:",
+        "contraNada": "Aceptaría sin cambiar nada más.",
+        "aceptar": "Aceptar sus condiciones",
+        "rechaza": "No acepta la propuesta.",
+        "impedimento": {
+          "vota": "El Parlamento de este país no vota las leyes.",
+          "apuros": "Solo si el país está en apuros: sin crédito, con un rescate o tras una catástrofe grave.",
+          "enVigor": "Ya hay un acuerdo sobre esto en vigor."
+        },
+        "fin": {
+          "acuerdo": "Hay acuerdo",
+          "gesto": "Agradece el gesto",
+          "sinAcuerdo": "No hay acuerdo",
+          "levantada": "Se levanta de la mesa"
+        },
+        "finTexto": {
+          "acuerdo": "Se cuenta desde hoy.",
+          "gesto": "Lo tendrá en cuenta en adelante.",
+          "sinAcuerdo": "La reunión termina sin nada firmado.",
+          "levantada": "No quiere seguir negociando hoy."
+        },
+        "prometido": "Promesa hecha: {promesa}. Plazo: {fecha}.",
+        "pagado": "Pagado: {dinero}.",
+        "queHacer": "Se ha hecho una amenaza y no hay acuerdo",
+        "queHacerTexto": "Cumplirla tiene un coste, pero refuerza la palabra del Gobierno. Retirarla la debilita.",
+        "cumplir": "Cumplir la amenaza",
+        "retirar": "Retirarla",
+        "palabraCambio": "Palabra del Gobierno",
+        "suOpinion": "Su opinión",
+        "enMarcha": "Hay una reunión en marcha con {con}.",
+        "volver": "Volver a la reunión"
+      },
+      "tonos": {
+        "escuchar": {
+          "nombre": "Escuchar",
+          "texto": "Suele sentar bien, pero mueve poco."
+        },
+        "datos": {
+          "nombre": "Dar datos",
+          "texto": "Convence si el país va bien en ese tema; si va mal, se vuelve en contra."
+        },
+        "elogio": {
+          "nombre": "Reconocer su labor",
+          "texto": "Agrada a quien busca reconocimiento."
+        },
+        "firmeza": {
+          "nombre": "Mostrar firmeza",
+          "texto": "Impone respeto o cierra la conversación."
+        }
+      },
+      "temas": {
+        "paro": {
+          "bien": "El paro ha bajado y se nota en los barrios. Ahora hace falta que los empleos sean mejores.",
+          "mal": "El paro no deja de subir. Cada mes hay más familias sin ingresos y no se ve una respuesta.",
+          "neutro": "El paro sigue igual que en 2010. Con eso no basta."
+        },
+        "precios": {
+          "bien": "Los precios están bajo control. Es una tranquilidad para todos.",
+          "mal": "Los precios suben cada mes y los sueldos no llegan. ¿Qué se va a hacer?",
+          "neutro": "Los precios suben lo de siempre, pero cualquier descuido se paga caro."
+        },
+        "servicios": {
+          "bien": "En {servicios} las cosas funcionan mejor que en 2010, y hay que reconocerlo.",
+          "mal": "En {servicios} todo funciona peor que en 2010. Los recortes se notan.",
+          "neutro": "En {servicios} no ha cambiado casi nada desde 2010. Se esperaba más."
+        },
+        "impuestos": {
+          "bien": "Se pagan menos impuestos que en 2010. Es un alivio.",
+          "mal": "Los impuestos han subido y el esfuerzo lo hacen siempre los mismos.",
+          "neutro": "Sobre los impuestos hay muchos rumores. Convendría aclararlos."
+        },
+        "crecimiento": {
+          "bien": "La economía crece y los pedidos aumentan. Así se puede trabajar.",
+          "mal": "La economía está parada. Sin confianza nadie se arriesga a invertir.",
+          "neutro": "La economía crece poco. Falta un impulso."
+        },
+        "cuentas": {
+          "bien": "Las cuentas del Estado están en orden. Eso da seguridad.",
+          "mal": "El Estado gasta mucho más de lo que ingresa. ¿Quién va a pagar esa deuda?",
+          "neutro": "Las cuentas del Estado preocupan, aunque todavía se pueden corregir."
+        },
+        "popularidad": {
+          "bien": "El Gobierno tiene el apoyo de la población. Es un buen momento para llegar a acuerdos.",
+          "mal": "El Gobierno pierde apoyo cada mes. En la calle se habla de un cambio.",
+          "neutro": "La población está dividida. Nadie sabe hacia dónde se inclinará."
+        },
+        "escandalos": {
+          "bien": "Hace tiempo que no hay escándalos. Ojalá siga así.",
+          "mal": "Los escándalos han dañado la confianza. Se espera una explicación.",
+          "neutro": "La transparencia siempre es una buena política."
+        },
+        "dinero": {
+          "bien": "El dinero que llega a las regiones ha aumentado, y se está notando.",
+          "mal": "Las regiones reciben menos dinero que en 2010 y tienen que atender los mismos servicios.",
+          "neutro": "El reparto del dinero entre las regiones sigue sin resolverse."
+        },
+        "futuro": {
+          "neutro": "Interesa saber qué piensa hacer el Gobierno en los próximos años."
+        },
+        "relacion": {
+          "bien": "Las relaciones entre los dos países pasan por un buen momento. Conviene aprovecharlo.",
+          "mal": "Las relaciones entre los dos países no son buenas. Hay asuntos que no se han olvidado.",
+          "neutro": "Las relaciones entre los dos países son correctas, pero podrían dar mucho más."
+        },
+        "comercio": {
+          "neutro": "Las empresas de los dos países quieren vender más. Los gobiernos pueden facilitarlo o impedirlo."
+        },
+        "catastrofe": {
+          "neutro": "El país atraviesa un momento muy duro tras la catástrofe. En estos días se ve quién es un amigo."
+        },
+        "equipo": {
+          "neutro": "El equipo trabaja al límite y no siempre se le reconoce."
+        },
+        "promesaRota": {
+          "mal": "La última vez se prometió algo y no se cumplió. ¿Por qué habría que creerlo ahora?"
+        },
+        "promesaCumplida": {
+          "bien": "La última promesa se cumplió. Eso facilita mucho esta conversación."
+        }
+      },
+      "respuestas": {
+        "escuchar": {
+          "0": "«Es un asunto importante. Interesa conocer su punto de vista antes de decidir nada.»",
+          "1": "«Se toma nota de todo. Conviene hablarlo con calma.»",
+          "2": "«Son razones que hay que tener en cuenta.»"
+        },
+        "elogio": {
+          "0": "«Su trabajo es imprescindible, y el país lo sabe.»",
+          "1": "«Pocas personas conocen este asunto tan bien.»",
+          "2": "«Sin su ayuda, muchas cosas no habrían salido adelante.»"
+        },
+        "firmeza": {
+          "0": "«El Gobierno tiene un plan y no va a cambiarlo por la presión.»",
+          "1": "«Las decisiones las toma el Gobierno, y las va a mantener.»",
+          "2": "«Hay límites que este Gobierno no va a cruzar.»"
+        },
+        "datos": {
+          "paro": "«En 2010 el paro era del {antes}. Hoy es del {ahora}.»",
+          "precios": "«Los precios suben un {ahora} al año.»",
+          "servicios": "«La calidad de esos servicios era de {antes} puntos. Hoy es de {ahora}.»",
+          "impuestos": "«En 2010 se pagaba de media un {antes}. Hoy, un {ahora}.»",
+          "crecimiento": "«En el último año, la economía ha crecido un {ahora}.»",
+          "cuentas": "«El saldo del Estado es del {ahora} de sus ingresos.»",
+          "popularidad": "«Los sondeos dan al Gobierno un {ahora} de apoyo.»",
+          "escandalos": "«En el último año ha habido {ahora} escándalos.»",
+          "dinero": "«Las regiones recibían el {antes} del gasto del Estado. Hoy reciben el {ahora}.»",
+          "sinDatos": "«Estos son los planes del Gobierno, con fechas y cantidades.»",
+          "igual": "«Las cifras son las mismas que en 2010: {ahora}.»"
+        }
+      },
+      "reacciones": {
+        "escuchar": {
+          "bien": {
+            "0": "Agradece que se le escuche.",
+            "1": "Se relaja y habla con franqueza."
+          },
+          "mal": {
+            "0": "Esperaba una respuesta, no buenas palabras.",
+            "1": "Le parece una forma de ganar tiempo."
+          }
+        },
+        "datos": {
+          "bien": {
+            "0": "Reconoce que las cifras son buenas.",
+            "1": "Anota los datos y asiente."
+          },
+          "mal": {
+            "0": "Las cifras no le convencen.",
+            "1": "Responde que la realidad es otra."
+          }
+        },
+        "elogio": {
+          "bien": {
+            "0": "Sonríe y agradece las palabras.",
+            "1": "Le agrada el reconocimiento."
+          },
+          "mal": {
+            "0": "No se fía de los elogios.",
+            "1": "Cree que se le intenta halagar para que ceda."
+          }
+        },
+        "firmeza": {
+          "bien": {
+            "0": "Respeta que se hable con claridad.",
+            "1": "Baja el tono y escucha."
+          },
+          "mal": {
+            "0": "Le ofende el tono.",
+            "1": "Se cruza de brazos y guarda silencio."
+          }
+        }
+      },
+      "factores": {
+        "base": "Lo que se pide",
+        "opinion": "Su opinión del Gobierno",
+        "actitud": "La conversación",
+        "dinero": "El dinero",
+        "promesa": "La promesa",
+        "amenaza": "La amenaza",
+        "situacion": "La fuerza del Gobierno",
+        "situacionLider": "El tamaño de los dos países",
+        "repetida": "Ya se ha conseguido antes",
+        "pendientes": "Promesas sin cumplir todavía",
+        "reciente": "Hace poco de la última reunión",
+        "gesto": "No se pide nada"
+      },
+      "peticiones": {
+        "pazSocial": {
+          "nombre": "Paz social",
+          "texto": "No convocar huelgas durante un año.",
+          "hecho": "no convocar huelgas durante un año"
+        },
+        "apoyoRecorte": {
+          "nombre": "Apoyo a un recorte",
+          "texto": "No protestar por los próximos recortes.",
+          "hecho": "no protestar por los próximos recortes"
+        },
+        "moderarSalarios": {
+          "nombre": "Moderar los salarios",
+          "texto": "Pedir subidas pequeñas. Los precios suben menos, pero a los trabajadores no les gusta.",
+          "hecho": "pedir subidas pequeñas de los salarios"
+        },
+        "mantenerEmpleo": {
+          "nombre": "Evitar despidos",
+          "texto": "No cerrar fábricas ni despedir durante un año.",
+          "hecho": "evitar los despidos durante un año"
+        },
+        "invertir": {
+          "nombre": "Invertir en el país",
+          "texto": "Abrir fábricas y contratar.",
+          "hecho": "invertir más en el país"
+        },
+        "apoyoImpuestos": {
+          "nombre": "Apoyo a los impuestos",
+          "texto": "Defender los cambios de impuestos ante el Parlamento.",
+          "hecho": "apoyar los cambios de impuestos"
+        },
+        "moderarPrecios": {
+          "nombre": "Contener los precios",
+          "texto": "No subir los precios durante medio año.",
+          "hecho": "contener los precios"
+        },
+        "votos": {
+          "nombre": "Votos en el Parlamento",
+          "texto": "Apoyar las leyes del Gobierno durante medio año.",
+          "hecho": "apoyar las leyes del Gobierno durante medio año"
+        },
+        "tregua": {
+          "nombre": "Tregua política",
+          "texto": "Rebajar las críticas durante ocho meses.",
+          "hecho": "rebajar las críticas al Gobierno"
+        },
+        "calmarCalle": {
+          "nombre": "Calmar las protestas",
+          "texto": "No llamar a manifestarse.",
+          "hecho": "no llamar a manifestarse"
+        },
+        "buenTrato": {
+          "nombre": "Buenas noticias",
+          "texto": "Destacar lo que el Gobierno hace bien.",
+          "hecho": "destacar los logros del Gobierno"
+        },
+        "discrecion": {
+          "nombre": "Discreción",
+          "texto": "No investigar los asuntos incómodos. Hay menos escándalos.",
+          "hecho": "no investigar algunos asuntos"
+        },
+        "explicarRecortes": {
+          "nombre": "Explicar los recortes",
+          "texto": "Contar por qué son necesarios. Molestan menos.",
+          "hecho": "explicar los motivos de los recortes"
+        },
+        "gastarMenos": {
+          "nombre": "Gastar menos",
+          "texto": "Reducir el gasto de las regiones sin que empeore tanto el servicio.",
+          "hecho": "reducir el gasto de las regiones"
+        },
+        "mejorarServicios": {
+          "nombre": "Reforzar los servicios",
+          "texto": "Dar prioridad a los hospitales y los colegios.",
+          "hecho": "reforzar los hospitales y los colegios"
+        },
+        "calmaRegional": {
+          "nombre": "Calma en las regiones",
+          "texto": "Evitar las protestas contra el Gobierno.",
+          "hecho": "evitar las protestas en las regiones"
+        },
+        "rendirMas": {
+          "nombre": "Mejores resultados",
+          "texto": "Exigir más a su ministerio durante un año.",
+          "hecho": "mejorar los resultados de su ministerio"
+        },
+        "noDimitir": {
+          "nombre": "Seguir en el Gobierno",
+          "texto": "Recuperar su lealtad para que no dimita.",
+          "hecho": "seguir en el Gobierno"
+        },
+        "ahorrar": {
+          "nombre": "Ahorrar",
+          "texto": "Gastar menos sin que se note tanto en el servicio.",
+          "hecho": "gastar menos en su ministerio"
+        },
+        "comercio": {
+          "nombre": "Acuerdo comercial",
+          "texto": "Quitar barreras. Ganan los dos países, más cuanto mayor sea el otro.",
+          "hecho": "facilitar el comercio entre los dos países"
+        },
+        "apoyoExterior": {
+          "nombre": "Apoyo público",
+          "texto": "Respaldar al Gobierno ante el mundo.",
+          "hecho": "respaldar al Gobierno en público"
+        },
+        "prestamo": {
+          "nombre": "Un préstamo",
+          "texto": "Dinero a cinco años, con un interés más bajo que el del mercado.",
+          "hecho": "prestar dinero a cinco años"
+        },
+        "ayuda": {
+          "nombre": "Una ayuda",
+          "texto": "Dinero que no hay que devolver.",
+          "hecho": "enviar una ayuda económica"
+        },
+        "gesto": {
+          "hecho": "mejorar la relación, sin pedir nada"
+        }
+      },
+      "promesas": {
+        "noRecortar": "No recortar el gasto de {ministerio} en un año",
+        "masGasto": "Aumentar un {cambio} el gasto de {ministerio}",
+        "noSubirImpuestos": "No subir los impuestos en un año",
+        "bajarImpuesto": "Bajar un {cambio} el {impuesto}",
+        "bajarParo": "Bajar el paro {puntos} puntos",
+        "menosDeficit": "Mejorar el saldo del Estado",
+        "seguir": "Mantener su puesto durante un año",
+        "prioridad": "Hacer de {ministerio} una prioridad del Gobierno",
+        "comprarDeuda": "Comprar deuda de su país",
+        "ayudaMutua": "Ayudar a su país si sufre una catástrofe"
+      },
+      "losImpuestos": {
+        "sociedades": "impuesto de sociedades",
+        "cotizaciones": "tipo de las cotizaciones"
+      },
+      "amenazas": {
+        "sindicatos": {
+          "nombre": "Imponer servicios mínimos",
+          "texto": "Limitar por ley las huelgas."
+        },
+        "empresarios": {
+          "nombre": "Inspecciones y multas",
+          "texto": "Revisar las cuentas de las grandes empresas."
+        },
+        "oposicion": {
+          "nombre": "Publicar sus asuntos incómodos",
+          "texto": "Dar a conocer lo que preferiría ocultar."
+        },
+        "prensa": {
+          "nombre": "Retirar la publicidad oficial",
+          "texto": "Dejar de pagar anuncios del Estado."
+        },
+        "regiones": {
+          "nombre": "Reducir su dinero",
+          "texto": "Recortar un 5 % lo que reciben."
+        },
+        "ministro": {
+          "nombre": "Cesar del cargo",
+          "texto": "El puesto quedaría vacante."
+        },
+        "lider": {
+          "nombre": "Subir los aranceles",
+          "texto": "Encarecer sus productos. Pierden los dos países."
+        }
+      },
+      "efectos": {
+        "popularidad": "Popularidad",
+        "precios": "Precios",
+        "paro": "Paro",
+        "confianza": "Confianza de las empresas",
+        "lealtad": "Lealtad",
+        "gasto": "Gasto de {ministerio}",
+        "produccion": "Economía, en un año",
+        "produccionOtro": "Economía de {pais}, en un año",
+        "ingresos": "Ingresos del Estado",
+        "recortes": "Protestas por los recortes",
+        "servicio": "Calidad de {ministerio}",
+        "prestamo": "Dinero prestado",
+        "ayuda": "Dinero recibido",
+        "cesa": "El ministerio queda sin titular"
       }
     }
   },

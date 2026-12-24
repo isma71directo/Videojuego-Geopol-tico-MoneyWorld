@@ -51,6 +51,8 @@ import {
 } from './hechos-vista';
 import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
 import { olvidarPersonajes, vistaPersonajes } from './personajes-vista';
+import type { AccionReunion } from '../sim/reuniones';
+import { abrirReunion, botonReunirse, olvidarReunion } from './reunion-vista';
 import {
   olvidarConsejo,
   ordenDelDia,
@@ -631,6 +633,12 @@ export function abrirPantallaMapa(
   }));
   olvidarConsejo();
   olvidarPersonajes();
+  olvidarReunion();
+  /** Las reuniones del jugador (Fase 34): las aplica el motor. */
+  const reuniones = {
+    partida: partida!,
+    decidir: (accion: AccionReunion) => motor?.enviar({ tipo: 'reunion', accion }),
+  };
   olvidarNombramientos();
   olvidarPresidencia();
   olvidarAsesores();
@@ -749,6 +757,8 @@ export function abrirPantallaMapa(
         refrescarPresupuestosMinisterio();
         refrescarResumenes();
         refrescarLateral();
+        // (Si acaba de empezar una reunión, su ventana: tarea f34-t2.)
+        abrirReunion(reuniones);
         return;
       }
       if (mensaje.tipo === 'fin') {
@@ -1410,7 +1420,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     );
     ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
     // Las reuniones (Fase 34): con quién se puede hablar.
-    ponerContenidoPestana('reuniones', 'personajes', () => vistaPersonajes({ partida }).elemento);
+    ponerContenidoPestana(
+      'reuniones',
+      'personajes',
+      () =>
+        vistaPersonajes({
+          partida,
+          acciones: (personaje) => [botonReunirse(reuniones, personaje)],
+        }).elemento,
+    );
     // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),

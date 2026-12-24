@@ -1,0 +1,292 @@
+{
+  "$comentario": "Las reuniones con los personajes (tarea f34-t2): una conversación corta que cambia su actitud y una mesa donde se pide algo a cambio de dinero, una promesa o una amenaza. Las probabilidades van de 0 a 1 y se suman por partes, para que en pantalla se vea lo que pone cada una.",
+  "$comentarioPalabra": "Lo que vale la palabra del Gobierno, de 0 a 100: multiplica lo que valen sus promesas y sus amenazas (con «normal», una vez).",
+  "palabra": {
+    "inicial": 60,
+    "normal": 60,
+    "maximo": 1.4,
+    "cumplida": 6,
+    "rota": -14,
+    "farol": -8,
+    "amenaza": 3,
+    "destapado": -3
+  },
+  "$comentarioConversacion": "Turnos y tonos: la probabilidad de acertar con cada uno («p»), lo que da y lo que quita a su actitud, y lo que cambia si los datos van bien o mal. Repetir un tono convence menos. Lo que piensa el personaje cuenta «opinion» por punto. La actitud, al acabar, deja un pequeño recuerdo.",
+  "conversacion": {
+    "turnos": 3,
+    "tonos": {
+      "escuchar": { "p": 0.72, "gana": 4, "pierde": -2 },
+      "datos": { "p": 0.5, "gana": 9, "pierde": -5, "bien": 0.28, "mal": -0.3 },
+      "elogio": { "p": 0.52, "gana": 7, "pierde": -5 },
+      "firmeza": { "p": 0.42, "gana": 11, "pierde": -8 }
+    },
+    "repetir": -0.22,
+    "opinion": 0.003,
+    "limites": [0.05, 0.95],
+    "actitudMaxima": 30,
+    "recuerda": 0.15,
+    "mesesRecuerdo": 8
+  },
+  "$comentarioMesa": "La mesa: cuántas veces se puede proponer algo, lo que suma cada punto de opinión y de actitud, lo que resta pedir otra vez lo mismo, tener promesas pendientes con él o haberse visto hace poco; lo que pesa la popularidad con la oposición y el tamaño de cada país entre líderes. «contra»: hasta dónde falta para que haga una contraoferta en vez de decir que no.",
+  "mesa": {
+    "rondas": 3,
+    "porOpinion": 0.006,
+    "porActitud": 0.01,
+    "repetida": -0.12,
+    "mesesRepetida": 24,
+    "pendiente": -0.08,
+    "reciente": -0.08,
+    "diasReciente": 60,
+    "porPopularidad": 0.003,
+    "popularidadNormal": 45,
+    "porTamano": 0.025,
+    "tamanoMaximo": 0.1,
+    "limites": [0.02, 0.97],
+    "contra": 0.35,
+    "contraDesde": 0.68,
+    "rechazo": -5
+  },
+  "$comentarioDinero": "Lo que convence el dinero: «valor» × (1 − e^(−cantidad / escala)). La escala es una parte de los ingresos del Estado (de lo que gasta su ministerio, con un ministro; de la media geométrica de los ingresos de los dos países, con un líder). «riesgo»: la probabilidad de que se publique un pago de una escala. «opinion»: los puntos que da.",
+  "dinero": {
+    "valor": 0.34,
+    "maximo": 3,
+    "escala": {
+      "sindicatos": 0.0012,
+      "empresarios": 0.0015,
+      "oposicion": 0.0012,
+      "prensa": 0.0006,
+      "regiones": 0.003,
+      "ministro": 0.015,
+      "lider": 0.002
+    },
+    "riesgo": {
+      "sindicatos": 0.05,
+      "empresarios": 0.06,
+      "oposicion": 0.14,
+      "prensa": 0.16,
+      "regiones": 0,
+      "ministro": 0,
+      "lider": 0
+    },
+    "destapado": { "popularidad": -3.5, "opinionPrensa": -5, "meses": [1, 6] },
+    "opinion": 8
+  },
+  "$comentarioRecuerdos": "Puntos de opinión que deja cada cosa y durante cuántos meses. «favor»: haber cedido sin recibir nada a cambio.",
+  "recuerdos": {
+    "acuerdo": { "puntos": 5, "meses": 18 },
+    "favor": { "puntos": -6, "meses": 12 },
+    "regalo": { "puntos": 4, "meses": 18 },
+    "sinAcuerdo": { "puntos": -2, "meses": 6 },
+    "amenaza": { "puntos": -8, "meses": 18 },
+    "amenazaCumplida": { "puntos": -20, "meses": 36 },
+    "promesaCumplida": { "puntos": 10, "meses": 30 },
+    "promesaRota": { "puntos": -26, "meses": 48 },
+    "destapado": { "puntos": -5, "meses": 12 }
+  },
+  "$comentarioPromesas": "Cada promesa: cuánto convence, en cuántos meses se tiene que cumplir y cuánto tiene que cambiar (tanto por uno del gasto o del impuesto; puntos de paro o de saldo, en tanto por uno). «popularidad»: lo que se gana al cumplirla y lo que se pierde al romperla.",
+  "promesas": {
+    "noRecortar": { "vale": 0.16, "meses": 12, "margen": 0.01 },
+    "masGasto": { "vale": 0.24, "meses": 9, "cambio": 0.06 },
+    "noSubirImpuestos": { "vale": 0.17, "meses": 12, "margen": 0.01 },
+    "bajarImpuesto": { "vale": 0.26, "meses": 12, "cambio": 0.08 },
+    "bajarParo": { "vale": 0.2, "meses": 12, "cambio": 0.005 },
+    "menosDeficit": { "vale": 0.2, "meses": 12, "cambio": 0.04 },
+    "seguir": { "vale": 0.22, "meses": 12 },
+    "prioridad": { "vale": 0.24, "meses": 3 },
+    "comprarDeuda": { "vale": 0.24, "meses": 6, "cambio": 0.004 },
+    "ayudaMutua": { "vale": 0.18, "meses": 24 }
+  },
+  "alCumplir": { "popularidad": 0.6 },
+  "alRomper": { "popularidad": -1.8, "otros": -3, "mesesOtros": 12 },
+  "$comentarioClases": "Qué promesas le interesan a cada clase, lo que hacen si se rompe una («represalia») y con qué se les puede amenazar. En las amenazas: lo que hace al cumplirla, de una vez (popularidad, ingresos en tanto por uno del PIB, confianza, producción de los dos países) y mientras dura.",
+  "clases": {
+    "sindicatos": {
+      "promesas": ["noRecortar", "masGasto", "bajarParo", "noSubirImpuestos"],
+      "represalia": { "meses": 9, "sucesos": { "huelga": 1.8, "manifestaciones": 1.3 } },
+      "amenaza": {
+        "vale": 0.24,
+        "meses": 12,
+        "popularidad": -2,
+        "sucesos": { "huelga": 0.6, "manifestaciones": 1.6 }
+      }
+    },
+    "empresarios": {
+      "promesas": ["bajarImpuesto", "noSubirImpuestos", "menosDeficit", "masGasto"],
+      "represalia": {
+        "meses": 9,
+        "sucesos": { "inversion": 0.6, "cierreEmpresas": 1.4, "traslado": 1.4 }
+      },
+      "amenaza": {
+        "vale": 0.24,
+        "meses": 12,
+        "popularidad": 0.6,
+        "ingresos": 0.0008,
+        "confianza": -4,
+        "sucesos": { "inversion": 0.6, "traslado": 1.4 }
+      }
+    },
+    "oposicion": {
+      "promesas": ["masGasto", "noSubirImpuestos", "menosDeficit", "bajarParo"],
+      "represalia": { "meses": 9, "votos": -0.04 },
+      "amenaza": { "vale": 0.24, "meses": 9, "popularidad": 1.2, "votos": -0.05 }
+    },
+    "prensa": {
+      "promesas": ["masGasto", "noRecortar", "noSubirImpuestos"],
+      "represalia": { "meses": 9, "alMes": -0.4 },
+      "amenaza": {
+        "vale": 0.24,
+        "meses": 9,
+        "popularidad": -1.5,
+        "ingresos": 0.00005,
+        "alMes": -0.3
+      }
+    },
+    "regiones": {
+      "promesas": ["masGasto", "noRecortar"],
+      "represalia": { "meses": 9, "sucesos": { "manifestaciones": 1.5, "disturbios": 1.3 } },
+      "amenaza": {
+        "vale": 0.24,
+        "meses": 12,
+        "popularidad": -1,
+        "gasto": -0.05,
+        "sucesos": { "manifestaciones": 1.5 }
+      }
+    },
+    "ministro": {
+      "promesas": ["masGasto", "noRecortar", "seguir", "prioridad"],
+      "represalia": { "meses": 9, "servicio": -3 },
+      "amenaza": { "vale": 0.24, "meses": 0, "popularidad": -0.5, "cesa": true }
+    },
+    "lider": {
+      "promesas": ["comprarDeuda", "ayudaMutua"],
+      "represalia": { "meses": 12, "sucesos": { "inversion": 0.85 } },
+      "amenaza": {
+        "vale": 0.24,
+        "meses": 18,
+        "popularidad": 0.4,
+        "produccion": -0.003,
+        "produccionOtro": -0.004,
+        "precios": 0.003
+      }
+    }
+  },
+  "$comentarioPeticiones": "Lo que se le puede pedir a cada uno. «base»: la probabilidad de la que se parte. De una vez: popularidad, precios y paro (tanto por uno), confianza, lealtad, gasto de su ministerio (tanto por uno) y producción (tanto por uno, en un año). Mientras dura: los sucesos que frena, los votos, la popularidad de cada mes, lo que molestan los recortes y los puntos de sus servicios. «exige»: lo que hace falta para poder pedirlo.",
+  "peticiones": {
+    "pazSocial": {
+      "clase": "sindicatos",
+      "base": 0.3,
+      "meses": 12,
+      "sucesos": { "huelga": 0.25, "manifestaciones": 0.7 }
+    },
+    "apoyoRecorte": {
+      "clase": "sindicatos",
+      "base": 0.14,
+      "meses": 9,
+      "sucesos": { "huelga": 0.6, "manifestaciones": 0.55 },
+      "recortes": 0.45
+    },
+    "moderarSalarios": {
+      "clase": "sindicatos",
+      "base": 0.18,
+      "meses": 12,
+      "precios": -0.008,
+      "paro": -0.004,
+      "popularidad": -1.2
+    },
+    "mantenerEmpleo": {
+      "clase": "empresarios",
+      "base": 0.24,
+      "meses": 12,
+      "sucesos": { "cierreEmpresas": 0.4, "traslado": 0.5 },
+      "paro": -0.003
+    },
+    "invertir": {
+      "clase": "empresarios",
+      "base": 0.18,
+      "meses": 12,
+      "produccion": 0.005,
+      "paro": -0.002,
+      "sucesos": { "inversion": 1.3 }
+    },
+    "apoyoImpuestos": { "clase": "empresarios", "base": 0.16, "meses": 6, "votos": 0.05 },
+    "moderarPrecios": { "clase": "empresarios", "base": 0.2, "meses": 6, "precios": -0.009 },
+    "votos": { "clase": "oposicion", "base": 0.18, "meses": 6, "votos": 0.07, "exige": "vota" },
+    "tregua": { "clase": "oposicion", "base": 0.24, "meses": 8, "alMes": 0.35 },
+    "calmarCalle": {
+      "clase": "oposicion",
+      "base": 0.22,
+      "meses": 9,
+      "sucesos": { "manifestaciones": 0.55, "disturbios": 0.5 }
+    },
+    "buenTrato": { "clase": "prensa", "base": 0.2, "meses": 6, "alMes": 0.6 },
+    "discrecion": {
+      "clase": "prensa",
+      "base": 0.16,
+      "meses": 12,
+      "sucesos": { "corrupcion": 0.4 }
+    },
+    "explicarRecortes": { "clase": "prensa", "base": 0.2, "meses": 9, "recortes": 0.55 },
+    "gastarMenos": {
+      "clase": "regiones",
+      "base": 0.16,
+      "meses": 12,
+      "gasto": -0.06,
+      "servicio": 3
+    },
+    "mejorarServicios": {
+      "clase": "regiones",
+      "base": 0.26,
+      "meses": 12,
+      "servicios": { "sanidad": 1.5, "educacion": 1.5 }
+    },
+    "calmaRegional": {
+      "clase": "regiones",
+      "base": 0.28,
+      "meses": 12,
+      "sucesos": { "manifestaciones": 0.6, "disturbios": 0.5 }
+    },
+    "rendirMas": { "clase": "ministro", "base": 0.4, "meses": 12, "servicio": 3 },
+    "noDimitir": { "clase": "ministro", "base": 0.42, "meses": 0, "lealtad": 14 },
+    "ahorrar": {
+      "clase": "ministro",
+      "base": 0.22,
+      "meses": 12,
+      "gasto": -0.04,
+      "servicio": 1.5
+    },
+    "comercio": {
+      "clase": "lider",
+      "base": 0.18,
+      "meses": 24,
+      "produccion": 0.006,
+      "produccionOtro": 0.004
+    },
+    "apoyoExterior": {
+      "clase": "lider",
+      "base": 0.28,
+      "meses": 12,
+      "popularidad": 1.2,
+      "confianza": 4,
+      "sucesos": { "inversion": 1.2 }
+    },
+    "prestamo": {
+      "clase": "lider",
+      "base": 0.12,
+      "meses": 0,
+      "prestamo": 0.05,
+      "prestamoOtro": 0.02,
+      "tipo": 0.7,
+      "plazo": 60
+    },
+    "ayuda": {
+      "clase": "lider",
+      "base": 0.08,
+      "meses": 0,
+      "ayuda": 0.015,
+      "ayudaOtro": 0.004,
+      "exige": "apuros"
+    }
+  },
+  "$comentarioFuerza": "Volver a conseguir lo mismo en poco tiempo hace menos: esto por cada vez.",
+  "fuerza": 0.7
+}

@@ -93,6 +93,7 @@ export type FactorVoto =
   | 'union'
   | 'gobierno'
   | 'oposicion'
+  | 'acuerdos'
   | 'medida'
   | 'ministro'
   | 'urgencia'
@@ -272,6 +273,7 @@ function apoyoA(
     { factor: 'gobierno', valor: estado.gabinete ? votosDelGobierno(estado.gabinete) : 0 },
     // (Lo que piensa la oposición: tarea f34-t1.)
     { factor: 'oposicion', valor: estado.reuniones?.votos?.oposicion ?? 0 },
+    { factor: 'acuerdos', valor: estado.reuniones?.votos?.acuerdos ?? 0 },
     { factor: 'cansancio', valor: -camara.cansancio },
     ...propios,
   ];

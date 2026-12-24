@@ -38,6 +38,7 @@ import {
 } from './politica-monetaria';
 import type { Banca } from './banca';
 import { decidirAccion, type OrdenAccion } from './acciones';
+import { decidirReunion, reunidoCon, type AccionReunion } from './reuniones';
 import { jugarConLaDeuda, type AccionDeuda } from './jugar-deuda';
 import { decidirGobierno, type AccionGobierno } from './gobierno';
 import type { Monedas } from './moneda';
@@ -104,6 +105,8 @@ export type OrdenMotor =
   | { tipo: 'gobierno'; accion: AccionGobierno }
   /** Lo que ordena a sus ministerios (Fase 33), al momento. */
   | { tipo: 'accion'; orden: OrdenAccion }
+  /** Lo que decide en una reunión (Fase 34), al momento; al empezar una, se para el tiempo. */
+  | { tipo: 'reunion'; accion: AccionReunion }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -485,6 +488,21 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!partida || partida.fin || !decidirAccion(partida, orden.orden)) return [];
         return [...gobierno(), ...noticias()];
       }
+      if (orden.tipo === 'reunion') {
+        if (!partida || !azar || partida.fin) return [];
+        const antes = reunidoCon(partida);
+        if (!decidirReunion(partida, structuredClone(orden.accion), azar)) return [];
+        const con = reunidoCon(partida) ?? antes;
+        if (orden.accion.tipo === 'convocar') {
+          velocidad = 0;
+          fraccion = 0;
+        }
+        return [
+          ...gobierno(con?.clase === 'lider' ? con.pais : undefined),
+          ...noticias(),
+          ...estado(),
+        ];
+      }
       if (orden.tipo === 'bancoCentral') {
         if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
         return [...banco(), ...noticias()];
@@ -546,6 +564,12 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!VELOCIDADES.includes(orden.velocidad)) return [];
         // (Una partida acabada ya no avanza.)
         velocidad = partida?.fin ? 0 : orden.velocidad;
+        // (Al volver a pasar el tiempo, la reunión que hubiera en marcha se acaba.)
+        if (velocidad > 0 && partida && azar) {
+          if (decidirReunion(partida, { tipo: 'terminar' }, azar)) {
+            return [...gobierno(), ...estado()];
+          }
+        }
         return estado();
       }
       if (orden.tipo === 'efecto') {

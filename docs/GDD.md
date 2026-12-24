@@ -2011,6 +2011,17 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 **Personajes (f34-t1, `src/sim/personajes.ts`):** cada uno tiene un carácter (dialogante, duro, interesado, idealista, orgulloso o prudente), unos intereses y una opinión del Gobierno de 0 a 100. La opinión se calcula sumando motivos, y en pantalla se ve cada uno con sus puntos: el paro, los precios, los impuestos, los servicios que le importan, el dinero que recibe, los escándalos y lo que recuerda. Cuenta también sin reuniones, frente a la que tenía en 2010: los sindicatos descontentos convocan más huelgas, las empresas cierran o se trasladan más, la oposición quita votos, la prensa resta popularidad y en las regiones hay más manifestaciones. Parámetros en `src/sim/config/personajes.json`.
 
+**Reuniones (f34-t2, `src/sim/reuniones.ts`):** al convocar una, el tiempo se para y se abre su ventana.
+
+- **Conversación (`conversacion.ts`):** tres temas, casi siempre lo que peor va para él. Se responde escuchando, con datos, reconociendo su labor o con firmeza. Cada respuesta enseña su probabilidad de sentar bien, y lo que suma o resta a su actitud (de −30 a 30). Los datos convencen si el país va bien en ese tema y se vuelven en contra si va mal; repetir un tono convence menos; el carácter cambia lo que funciona. Se puede pasar directamente a la mesa.
+- **Mesa (`negociacion.ts`):** hay tres intentos. La probabilidad se enseña sumada por partes: lo que se pide, su opinión, la conversación, el dinero, la promesa, la amenaza, la fuerza del Gobierno y lo que resta repetir lo mismo, tener promesas pendientes con él o haberse visto hace poco. Si le falta poco, hace una contraoferta, y aceptarla es seguro.
+- **Peticiones:** los sindicatos pueden frenar las huelgas, no protestar por un recorte o moderar los salarios; la patronal, evitar despidos, invertir, contener los precios o apoyar los impuestos; la oposición, dar votos o una tregua; la prensa, suavizar las noticias o explicar los recortes; las regiones, ahorrar o reforzar los servicios; un ministro, rendir más, ahorrar o no dimitir; un líder, comercio, apoyo, un préstamo o una ayuda si el país está en apuros.
+- **Promesas (`promesas.ts`):** todas se comprueban con las cifras del país y tienen un plazo. Cumplirla mejora su opinión y la «palabra del Gobierno» (de 0 a 100, multiplica lo que valen las promesas y las amenazas). Romperla anula el acuerdo, quita popularidad y palabra, la recuerdan todos y trae represalias durante meses.
+- **Amenazas:** suben la probabilidad con unos caracteres y la bajan con otros. Si no hay acuerdo, hay que cumplirla (tiene un coste) o retirarla (la palabra vale menos).
+- **Nada es gratis:** ceder sin recibir nada baja su opinión; pagar a los sindicatos, la patronal, la oposición o la prensa puede acabar publicándose, y volver a conseguir lo mismo hace cada vez menos.
+
+Parámetros en `src/sim/config/reuniones.json`.
+
 #### Fase 35 — v0.36.0 · Demografía
 **Objetivo:** población viva.
 **Tareas**

@@ -33,6 +33,8 @@ export interface ServiciosPais {
   rendimiento?: Record<Ministerio, number>;
   /** Los puntos que suman o restan las acciones en marcha (src/sim/acciones.ts). */
   acciones?: Partial<Record<Ministerio, number>>;
+  /** Y los acuerdos con los personajes (src/sim/reuniones.ts). */
+  acuerdos?: Partial<Record<Ministerio, number>>;
   /** La popularidad que han quitado (o dado) hasta ahora, en puntos (src/sim/peso-servicios.ts). */
   notada?: number;
 }
@@ -119,7 +121,8 @@ export function calidadObjetivo(
   // Y lo que hacen los programas y las intervenciones en marcha (tarea f33-t1).
   const tasas =
     (presupuesto.impuestos ? efectoEnServicio(presupuesto.impuestos, ministerio) : 0) +
-    (servicios.acciones?.[ministerio] ?? 0);
+    (servicios.acciones?.[ministerio] ?? 0) +
+    (servicios.acuerdos?.[ministerio] ?? 0);
   if (antes <= 0) return acotar(servicios.base[ministerio] + tasas);
   const exigencia = Math.pow(
     Math.max(1, rentaDe(presupuesto, economia) / servicios.renta),
