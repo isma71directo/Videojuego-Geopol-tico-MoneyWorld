@@ -38,6 +38,7 @@ import { comprarParaElEstado } from './inversion';
 import { cambiarConfianza, golpear, pibNominal } from './economia';
 import { sumarDias } from './efectos';
 import type { Partida } from './partida';
+import { perderHabitantes } from './demografia';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
 import { responderAlAcreedor, type RespuestaAcreedor } from './quien-presta';
 import { medidaDeLaIaAnteLaQuiebra, tomarMedida, type MedidaQuiebra } from './quiebra';
@@ -596,6 +597,7 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
     const parte = Math.min(0.02, muertos / habitantesDe(estado));
     golpear(estado.economia, { capital: 0, productividad: 0, trabajo: -parte });
     estado.presupuesto.activos *= 1 - parte;
+    if (estado.demografia) perderHabitantes(estado.demografia, muertos);
     hecho.fallecidos += muertos;
   }
   cambiarPopularidad(estado, hecho.id, popularidad);

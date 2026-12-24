@@ -2,7 +2,12 @@
  * Une las fuentes descargadas en el conjunto final de países de 2010 (tareas f1-t5 y f1-t8).
  * Es lógica pura (sin red ni archivos) para poder probarla con tests.
  */
-import type { ConjuntoPaises, NivelRenta, PaisDatos } from '../../../src/datos/paises.ts';
+import type {
+  ConjuntoPaises,
+  DemografiaPais,
+  NivelRenta,
+  PaisDatos,
+} from '../../../src/datos/paises.ts';
 import {
   CAMPOS,
   DERIVADOS,
@@ -13,7 +18,7 @@ import {
   type Archivo,
   type Campo,
 } from './campos.ts';
-import type { ArchivoFuente, PaisBase } from './tipos.ts';
+import type { ArchivoFuente, DemografiaFuente, PaisBase } from './tipos.ts';
 
 export interface PoblacionTerritorio {
   valor: number;
@@ -26,6 +31,8 @@ export interface Entradas {
   archivos: Record<Archivo, ArchivoFuente>;
   /** Población de los territorios sin datos oficiales (06-territorios.ts). */
   territorios: Record<string, { poblacion: PoblacionTerritorio }>;
+  /** Población por edades de cada país del juego (33-demografia.ts). */
+  demografia: Record<string, DemografiaFuente>;
   /** Superficie de cada país medida en el mapa (km²), para los que no tienen dato oficial. */
   superficiesMapa?: Record<string, number>;
 }
@@ -161,6 +168,15 @@ export interface Resultado {
 
 /** Fuera de este rango, la suma de los tres sectores de una fuente no es creíble. */
 const SUMA_SECTORES_CREIBLE: [number, number] = [60, 120];
+
+/** Lo de 2010; lo que pasó después no llega al juego. */
+function demografiaDe(entradas: Entradas, id: string): DemografiaPais {
+  const suya = entradas.demografia[id];
+  if (!suya) throw new Error(`Falta la población por edades de ${id}: ver 33-demografia.ts.`);
+  const demografia: Partial<DemografiaFuente> = { ...suya };
+  delete demografia.en2020;
+  return demografia as DemografiaPais;
+}
 
 export function construir(entradas: Entradas): Resultado {
   const incidencias: string[] = [];
@@ -337,6 +353,7 @@ export function construir(entradas: Entradas): Resultado {
       ...(pais.estatus !== undefined ? { estatus: pais.estatus } : {}),
       ...(pais.reclamadoPor !== undefined ? { reclamadoPor: pais.reclamadoPor } : {}),
       datos,
+      demografia: demografiaDe(entradas, pais.id),
       origen,
       datosEstimados: claves.filter((clave) => origen[clave] && esEstimacion(origen[clave])),
     };

@@ -85,6 +85,7 @@
           "regionNombre",
           "nivelRenta",
           "datos",
+          "demografia",
           "origen",
           "datosEstimados"
         ],
@@ -178,6 +179,98 @@
           "soberano": {
             "type": "string",
             "pattern": "^[A-Z]{3}$"
+          },
+          "demografia": {
+            "description": "Población por edades, nacimientos, muertes y migración de 2010.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "h",
+              "m",
+              "hijos",
+              "edadMadre",
+              "nacimientos",
+              "muertes",
+              "infantil",
+              "esperanza",
+              "migracion",
+              "inmigrantes",
+              "origenes"
+            ],
+            "properties": {
+              "h": {
+                "type": "array",
+                "minItems": 17,
+                "maxItems": 17,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "m": {
+                "type": "array",
+                "minItems": 17,
+                "maxItems": 17,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "hijos": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 9
+              },
+              "edadMadre": {
+                "type": "number",
+                "minimum": 20,
+                "maximum": 40
+              },
+              "nacimientos": {
+                "type": "number",
+                "minimum": 0
+              },
+              "muertes": {
+                "type": "number",
+                "minimum": 0
+              },
+              "infantil": {
+                "type": "number",
+                "minimum": 0
+              },
+              "esperanza": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 95
+              },
+              "migracion": {
+                "type": "number"
+              },
+              "inmigrantes": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "origenes": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  ]
+                }
+              }
+            }
           }
         }
       }

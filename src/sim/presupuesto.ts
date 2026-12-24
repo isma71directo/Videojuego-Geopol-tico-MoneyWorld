@@ -18,6 +18,7 @@ import configDeuda from './config/deuda.json';
 import configEconomia from './config/economia.json';
 import {
   brechaProduccion,
+  crecimientoDelTrabajo,
   nivelDe,
   pibNominal,
   type DatosEconomia,
@@ -26,6 +27,7 @@ import {
   type NivelRenta,
 } from './economia';
 import type { FuenteAyuda, Propuesta } from './acreedores';
+import { habitantes, type ConUsuarios, type Demografia } from './demografia';
 import type { MercadoDeuda } from './deuda';
 import {
   avanzarEstrenos,
@@ -180,6 +182,9 @@ export interface PresupuestoPais {
    * la población.
    */
   activos: number;
+  /** Lo que crecen al año los mayores, y los usuarios de cada servicio (Fase 35). */
+  crecimientoMayores?: number;
+  usuarios?: Record<ConUsuarios, number>;
   /**
    * Empleados públicos de cada ministerio (personas; ESTIMADOS con el sueldo medio de su nivel de
    * renta: ajuste f19-a1). Su gasto de personal, entre ellos, es su sueldo medio.
@@ -534,11 +539,13 @@ const anioDe = (meses: number): number => 2010 + Math.floor(meses / 12);
  * La población activa ESTIMADA (no hay datos abiertos en el conjunto de 2010): la población por la
  * tasa de actividad de su nivel de renta, crecida con la población los meses ya jugados.
  */
-/** Los habitantes de un país, por su población activa. */
+/** Los habitantes de un país (sin su población por edades, por su población activa). */
 export function habitantesDe(estado: {
   presupuesto: Pick<PresupuestoPais, 'activos'>;
   economia: Pick<EconomiaPais, 'nivelRenta'>;
+  demografia?: Pick<Demografia, 'h' | 'm'>;
 }): number {
+  if (estado.demografia) return habitantes(estado.demografia);
   return estado.presupuesto.activos / h.tasaActividad[estado.economia.nivelRenta];
 }
 
@@ -869,14 +876,10 @@ export function avanzarPresupuesto(
   // crisis de deuda los hace el mercado de la deuda). Las pensiones crecen con el envejecimiento
   // (más pensionistas; su subida de cada enero, en src/sim/hacienda.ts); el desempleo es la
   // prestación de cada parado por los parados; los intereses, la deuda por su tipo.
-  presupuesto.activos *= Math.pow(
-    1 + configEconomia.crecimientoPoblacion[economia.nivelRenta],
-    1 / 12,
-  );
-  presupuesto.transversales.pensiones *= Math.pow(
-    1 + e.envejecimiento[economia.nivelRenta],
-    1 / 12,
-  );
+  // (Los trabajadores y los mayores, según la población: Fase 35, src/sim/poblacion.ts.)
+  const mayores = presupuesto.crecimientoMayores ?? e.envejecimiento[economia.nivelRenta];
+  presupuesto.activos *= Math.pow(1 + crecimientoDelTrabajo(economia), 1 / 12);
+  presupuesto.transversales.pensiones *= Math.pow(1 + mayores, 1 / 12);
   presupuesto.transversales.desempleo =
     presupuesto.prestacionParado * economia.paro * presupuesto.activos;
   presupuesto.transversales.intereses = presupuesto.deuda * presupuesto.tipoInteres;

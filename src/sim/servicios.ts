@@ -54,9 +54,18 @@ export function nivelServicio(calidad: number): NivelServicio {
 
 type EconomiaParaServicios = Pick<EconomiaPais, 'nivelPrecios' | 'pib' | 'paro'>;
 type PresupuestoParaServicios = Pick<PresupuestoPais, 'ministerios' | 'empleados' | 'activos'> &
-  Partial<Pick<PresupuestoPais, 'impuestos'>>;
+  Partial<Pick<PresupuestoPais, 'impuestos' | 'usuarios'>>;
 
-/** Lo que se gasta de verdad en un ministerio por trabajador, sin los precios. */
+/** Entre cuántos se reparte lo de un ministerio: los que lo usan (Fase 35) o, sin saberlo, los activos. */
+function entreCuantos(presupuesto: PresupuestoParaServicios, ministerio: Ministerio): number {
+  const { usuarios, activos } = presupuesto;
+  if (!usuarios) return activos;
+  return ministerio === 'sanidad' || ministerio === 'educacion'
+    ? usuarios[ministerio]
+    : usuarios.todos;
+}
+
+/** Lo que se gasta de verdad en un ministerio por cada uno que lo usa, sin los precios. */
 export function esfuerzoDe(
   presupuesto: PresupuestoParaServicios,
   economia: EconomiaParaServicios,
@@ -65,10 +74,10 @@ export function esfuerzoDe(
 ): number {
   const gasto = presupuesto.ministerios[ministerio];
   const { partidas, puestos } = config;
-  const real = (dinero: number): number =>
-    Math.max(0, dinero) / economia.nivelPrecios / presupuesto.activos;
+  const cuantos = entreCuantos(presupuesto, ministerio);
+  const real = (dinero: number): number => Math.max(0, dinero) / economia.nivelPrecios / cuantos;
   // Los puestos cuentan más que lo que cobra cada uno.
-  const plantilla = (Math.max(0, presupuesto.empleados[ministerio]) * sueldo) / presupuesto.activos;
+  const plantilla = (Math.max(0, presupuesto.empleados[ministerio]) * sueldo) / cuantos;
   const personal = Math.pow(plantilla, puestos) * Math.pow(real(gasto.personal), 1 - puestos);
   return (
     partidas.personal * personal +

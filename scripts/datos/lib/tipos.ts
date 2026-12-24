@@ -1,4 +1,5 @@
 /** Tipos compartidos por los scripts de datos y sus tests. */
+import type { DemografiaPais } from '../../../src/datos/paises.ts';
 
 export type TipoPais = 'pais' | 'especial' | 'dependiente';
 
@@ -60,4 +61,17 @@ export interface TablaPaises {
   fuente: string;
   fechaEscenario: string;
   paises: PaisBase[];
+}
+
+/** La población de un país en 2010 y lo que la hace cambiar (33-demografia.ts). */
+export interface DemografiaFuente extends DemografiaPais {
+  /** Lo que pasó de verdad, solo para comprobar la simulación. */
+  en2020: { poblacion: number; mayores: number; hijos: number };
+}
+
+export interface ArchivoDemografia {
+  fuente: string;
+  url: string;
+  descargado: string;
+  paises: Record<string, DemografiaFuente>;
 }

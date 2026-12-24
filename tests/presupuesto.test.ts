@@ -1,5 +1,6 @@
 /** El presupuesto de cada país: ingresos por tipo y gastos por ministerio (Fase 17). */
 import { readFileSync } from 'node:fs';
+import { ponerPoblacion } from '../src/sim/poblacion';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
@@ -33,7 +34,7 @@ const paises = JSON.parse(
 const jugables = Object.values(paises.paises).filter((p) => p.jugable);
 const presupuestoDe = (id: string): PresupuestoPais => {
   const pais = paises.paises[id]!;
-  const economia = economiaInicial(pais.datos, pais.nivelRenta);
+  const economia = economiaInicial(pais.datos, pais.nivelRenta, pais.demografia);
   return presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia, id)!;
 };
 /** En % del PIB de 2010. */
@@ -173,8 +174,11 @@ describe('en la partida (tarea f17-t2)', () => {
     // (Y los servicios, con las instituciones del país: tarea f22-t2.)
     // (Y su desigualdad, tarea f25-t1.)
     // (Y a quién se debe, tarea f32-t2.)
-    const { tesoro, servicios, efectos, tenedores, ...presupuesto } =
+    // (Y lo que cambia con su población, Fase 35.)
+    const { tesoro, servicios, efectos, tenedores, usuarios, crecimientoMayores, ...presupuesto } =
       partida.paises.ESP!.presupuesto!;
+    expect(usuarios!.sanidad).toBeCloseTo(presupuesto.activos, 0);
+    expect(crecimientoMayores).toBeGreaterThan(0.01);
     expect(tenedores!.preferencia).toBe('equilibrado');
     expect(efectos!.gini).toBe(paises.paises.ESP!.datos.gini);
     expect(servicios!.calidad.sanidad).toBeGreaterThan(50);
@@ -197,6 +201,7 @@ describe('en la partida (tarea f17-t2)', () => {
     for (const estado of Object.values(antigua.paises)) {
       delete estado.presupuesto;
       delete estado.gabinete;
+      delete estado.demografia;
     }
     const cargada = desempaquetar({
       juego: JUEGO,
@@ -208,6 +213,8 @@ describe('en la partida (tarea f17-t2)', () => {
     expect(faltaPresupuesto(cargada)).toBe(true);
     completarPresupuesto(cargada, paises.paises);
     expect(faltaPresupuesto(cargada)).toBe(false);
+    // (Y su población por edades, Fase 35.)
+    ponerPoblacion(cargada, paises.paises);
     completarServicios(cargada);
     completarEfectos(cargada, paises.paises);
     ponerGabinetes(cargada, {});

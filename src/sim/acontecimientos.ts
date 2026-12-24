@@ -32,6 +32,7 @@ import type { HechoBanco } from './politica-monetaria';
 import type { Peticion } from './quien-presta';
 import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
+import { perderHabitantes } from './demografia';
 import { habitantesDe, type Ministerio, type PresupuestoPais } from './presupuesto';
 import { horaAbsoluta, momentoDe } from './reloj';
 import type { OrdenBanco } from './socio-bancos';
@@ -366,6 +367,7 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
     trabajo: -muertos,
   });
   presupuesto.activos *= 1 - muertos;
+  if (estado.demografia) perderHabitantes(estado.demografia, impacto.fallecidos);
   cambiarConfianza(economia, impacto.confianza);
   const danos = destruido * economia.nivelPrecios;
   const coste =

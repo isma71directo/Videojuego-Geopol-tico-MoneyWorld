@@ -2057,9 +2057,12 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 35 — v0.36.0 · Demografía
 **Objetivo:** población viva.
 **Tareas**
-1. Pirámide de edades, natalidad, mortalidad y envejecimiento.
-2. Migración entre países según la renta, la seguridad y las leyes.
-3. **Audiovisual:** pirámide de población animada.
+1. Pirámide de edades, natalidad, mortalidad y envejecimiento, con la pantalla de población y su proyección.
+2. Migración entre países según la renta, el paro, la seguridad y las leyes, y política migratoria con palancas.
+3. Medidas de población: ayudas por hijo, permisos y guarderías, planificación familiar y retorno de emigrados.
+4. **Audiovisual:** pirámide de población animada, iconos y sonidos, con los refugiados y los acuerdos migratorios con otros países.
+
+**Decisiones del jugador (24/12/2026):** la migración se decide con palancas con cifras y con acuerdos con otros países; hay cuatro medidas de población; ante una llegada grande de refugiados se decide con un aviso que no para la partida; y el ritmo es el real, con una proyección a 2030 y 2050 que enseña qué cambia cada decisión.
 
 **Tests:** 10 años de simulación dan cifras de población cercanas a las reales de 2020 (±5 % en los países grandes).
 **Prueba en el PC:** ver la pirámide de Japón y la de Nigeria.
@@ -2314,12 +2317,12 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 57 — v0.58.0 · Comercio: política comercial
 **Objetivo:** aranceles, tratados y sanciones.
 **Tareas**
-1. Aranceles por categoría, cuotas y subvenciones a la exportación.
-2. Tratados de libre comercio y uniones aduaneras; embargos y sanciones.
-3. Pantalla «Comercio» con los socios principales y las dependencias.
+1. Contratos de exportación e importación, como en Power & Revolution (decisión del jugador, 24/12/2026): se negocia un producto, una cantidad, un precio y una duración, y solo se puede vender lo que se tiene almacenado, lo que se produce o lo que se prevé producir. Si después no se produce lo vendido, hay que comprarlo fuera o incumplir. Sustituyen al acuerdo comercial general de la Fase 34.
+2. Aranceles por categoría, cuotas y subvenciones a la exportación.
+3. Tratados de libre comercio y uniones aduaneras, embargos y sanciones, y pantalla «Comercio» con los socios principales y las dependencias.
 4. **Audiovisual:** iconos de los bienes comerciados.
 
-**Tests:** sancionar a un socio reduce el comercio de ambos.
+**Tests:** sancionar a un socio reduce el comercio de ambos; no se puede vender más de lo que se tiene y se prevé producir, y vender de más obliga a comprar o a incumplir.
 **Prueba en el PC:** poner aranceles a China y ver los precios, las exportaciones y su reacción.
 **Hecho cuando:** la política comercial tiene efectos visibles.
 
@@ -3212,6 +3215,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Reuniones con conversación por turnos y mesa de negociación, con siete clases de personajes, pocas peticiones y una agenda con días (Fase 34) | Respuestas del jugador al plan de la fase |
 | 23/12/2026 | Lo que piensan los sindicatos, los empresarios, la oposición, la prensa y las regiones cuenta también sin reunirse (Fase 34) | Gobernar mal para un grupo tiene consecuencias, aunque no se hable con él (pilar 9) |
 | 24/12/2026 | La agenda pasa a ser un calendario: las reuniones se programan en cualquier día y ocupan los suyos, sin cupo mensual; las votaciones de impuestos y las firmas de acuerdos comerciales tienen fecha, y las fechas importantes salen en la agenda (v0.35.1). | Petición del jugador: como en Power & Revolution. |
+| 24/12/2026 | Los acuerdos de exportación e importación serán contratos por producto: se vende lo que se tiene, lo que se produce o lo que se prevé producir (Fase 57; usa la producción de las fases 50 y 52). | Petición del jugador: como en Power & Revolution. |
+| 24/12/2026 | Demografía (Fase 35): política migratoria con palancas y acuerdos con otros países, cuatro medidas de población, decisión ante cada llegada grande de refugiados y ritmo real con proyección. | Respuestas del jugador al plan de la fase. |
 
 ---
 

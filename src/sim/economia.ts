@@ -39,7 +39,9 @@
  */
 import banca from './config/banca.json';
 import monetario from './config/banco-central.json';
+import type { DemografiaPais } from '../datos/paises';
 import config from './config/economia.json';
+import { ritmoDelTrabajo } from './demografia';
 import moneda from './config/moneda.json';
 import type { SectorExterior } from './moneda';
 import type { Sistema } from './motor';
@@ -151,6 +153,8 @@ export interface EconomiaPais {
   pibPotencial: number;
   sectores: Record<Sector, SectorEconomia>;
   demanda: DemandaEconomia;
+  /** Lo que crecen al año los trabajadores que hay (Fase 35, src/sim/poblacion.ts). */
+  crecimientoTrabajo?: number;
   nivelRenta: NivelRenta;
   /**
    * Crecimiento anual de la productividad del país (con su convergencia hacia los más
@@ -478,6 +482,11 @@ function crecimientoProductividad(
 const tasaInversion = (demanda: DemandaEconomia): number =>
   recortar(demanda.inversion, [config.inversion.minimo, config.inversion.maximo]);
 
+/** Lo que crecen al año los trabajadores: según la población (Fase 35) o, sin ella, como su grupo. */
+export const crecimientoDelTrabajo = (
+  economia: Pick<EconomiaPais, 'crecimientoTrabajo' | 'nivelRenta'>,
+): number => economia.crecimientoTrabajo ?? config.crecimientoPoblacion[economia.nivelRenta];
+
 /**
  * Crecimiento potencial anual de una economía (el que tendría sin el impulso de 2010): el de la
  * productividad, el del capital (inversión menos desgaste) y el del trabajo, pesados por sector.
@@ -487,7 +496,7 @@ export function crecimientoPotencial(economia: EconomiaPais): number {
   if (capital <= 0 || economia.pib <= 0) return 0;
   const crecimientoCapital =
     (tasaInversion(economia.demanda) * economia.pib) / capital - config.depreciacion;
-  const crecimientoTrabajo = config.crecimientoPoblacion[economia.nivelRenta];
+  const crecimientoTrabajo = crecimientoDelTrabajo(economia);
   const total = SECTORES.reduce((suma, s) => suma + economia.sectores[s].valor, 0);
   if (total <= 0) return 0;
   return SECTORES.reduce((suma, s) => {
@@ -512,6 +521,8 @@ export function nivelDe(texto: string | null | undefined): NivelRenta {
 export function economiaInicial(
   datos: DatosEconomia,
   nivelRenta: string | null | undefined,
+  /** Su población por edades (Fase 35): de ella sale lo que crecen los trabajadores. */
+  demografia?: DemografiaPais,
 ): EconomiaPais | null {
   // (La confianza y la demanda con ella se calculan al final, con el potencial ya conocido.)
   const pib = dato(datos, 'pib');
@@ -576,6 +587,7 @@ export function economiaInicial(
     sectores,
     demanda,
     nivelRenta: nivel,
+    ...(demografia ? { crecimientoTrabajo: ritmoDelTrabajo(demografia, poblacion) } : {}),
     crecimientoProductividad: productividadDelPais(pib / poblacion, baseParaCrecer(datos)),
     impulsoInicial: 0,
     meses: 0,
@@ -753,14 +765,14 @@ export function impulsoEnMes(
  * pesa a través del mercado de la deuda (el crédito y la crisis de deuda, Fase 18).
  */
 export function avanzarMes(economia: EconomiaPais): void {
-  const { sectores, nivelRenta } = economia;
+  const { sectores } = economia;
   const potencialAntes = SECTORES.reduce((suma, s) => suma + produccion(sectores[s]), 0);
   const capitalTotal = SECTORES.reduce((suma, s) => suma + sectores[s].capital, 0);
   // La inversión del mes se reparte entre los sectores según su capital.
   const inversionMes = (tasaInversion(economia.demanda) * economia.pib) / 12;
   // Lo que queda del capital al cabo de un mes tras su desgaste.
   const desgaste = Math.pow(1 - config.depreciacion, 1 / 12);
-  const crecimientoTrabajo = 1 + mensual(config.crecimientoPoblacion[nivelRenta]);
+  const crecimientoTrabajo = 1 + mensual(crecimientoDelTrabajo(economia));
   // Lo que queda del impulso de 2010. Si crecía por encima de su potencial (rebote tras 2009 o
   // auge), se toma como capacidad nueva; si crecía por debajo, estaba en recesión: el PIB se queda
   // por debajo de lo que podría producir (brecha de producción, con más paro; tarea f16-t1).
@@ -1015,6 +1027,7 @@ export const sistemaEconomia: Sistema = (pasos, partida) => {
 /** Lo que hace falta de cada país para crear su economía. */
 export interface PaisParaEconomia {
   datos: DatosEconomia;
+  demografia?: DemografiaPais;
   nivelRenta?: string | null;
 }
 
@@ -1029,7 +1042,7 @@ export function completarEconomia(
   for (const [id, estado] of Object.entries(partida.paises)) {
     const pais = paises[id];
     if (estado.economia === undefined) {
-      estado.economia = pais ? economiaInicial(pais.datos, pais.nivelRenta) : null;
+      estado.economia = pais ? economiaInicial(pais.datos, pais.nivelRenta, pais.demografia) : null;
       continue;
     }
     if (!estado.economia || !pais) continue;

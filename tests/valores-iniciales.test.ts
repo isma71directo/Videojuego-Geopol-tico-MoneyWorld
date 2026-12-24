@@ -186,7 +186,7 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
     expect(Object.keys(partida.paises)).toEqual(jugables);
     // Y su economía de 2010 (tarea f15-t2), su presupuesto (Fase 17) y su mercado (Fase 18).
     const espana = paises.paises.ESP!;
-    const economia = economiaInicial(espana.datos, espana.nivelRenta)!;
+    const economia = economiaInicial(espana.datos, espana.nivelRenta, espana.demografia)!;
     const presupuesto = presupuestoInicial(
       espana.datos,
       nivelDe(espana.nivelRenta),
@@ -225,10 +225,15 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
         efectos: efectosIniciales(espana.datos.gini, presupuesto, economia),
         // (Y a quién se debe, tarea f32-t2.)
         tenedores: expect.objectContaining({ preferencia: 'equilibrado' }),
+        // (Y lo que cambia con su población, Fase 35.)
+        crecimientoMayores: expect.any(Number),
+        usuarios: partida.paises.ESP!.presupuesto!.usuarios,
       },
       mercado,
       // Y su Parlamento (Fase 24).
       camara: { escanos: 350, mayoria: -0.01, vota: true, cansancio: 0 },
+      // Y su población por edades (Fase 35).
+      demografia: partida.paises.ESP!.demografia,
       // Y sus bancos (Fase 28).
       banca: partida.paises.ESP!.banca,
       bolsa: partida.paises.ESP!.bolsa,

@@ -533,7 +533,7 @@ Datos que están dentro de lo posible pero fuera de lo habitual. Conviene compro
 ## Huecos conocidos
 
 - Venezuela: los sectores de la fuente suman 0.0 % del PIB; se descartan y se estiman.
-- Sin producción por país en 2010 en las fuentes accesibles: mineral de hierro, níquel, tierras raras. Pendiente para la Fase 50 (recursos naturales).
+- Sin producción por país en 2010 en las fuentes accesibles: mineral de hierro, níquel, tierras raras. Pendiente para la Fase 43 (recursos naturales).
 - Las reservas minerales por país solo se publican desde 2022; se guarda el primer año disponible.
 - Minería y energía = (CIIU C-E) − manufactura (D); las siete ramas suman el 100 % del valor añadido.
 - Si faltan ramas pero las demás suman al menos el 98 % del valor añadido, las que faltan valen 0.
