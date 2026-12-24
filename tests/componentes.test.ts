@@ -646,6 +646,26 @@ describe('animaciones y sonidos de navegación (tarea f7-t4)', () => {
     for (const efecto of Object.keys(EFECTOS)) expect(nombres[efecto], efecto).toBeTruthy();
   });
 
+  it('una ventana que crece sube lo justo para verse entera', () => {
+    const ventana = abrirVentana({
+      id: 'crece',
+      titulo: 'C',
+      contenido: [],
+      posicion: { x: 50, y: 200 },
+    });
+    const alto = (n: number) =>
+      Object.defineProperty(ventana.elemento, 'offsetHeight', { configurable: true, value: n });
+    const y = () => Number(/, (-?[\d.]+)px\)/.exec(ventana.elemento.style.transform)![1]);
+    alto(100);
+    ventana.encajar();
+    expect(y()).toBe(200);
+    alto(window.innerHeight - 100);
+    ventana.encajar();
+    expect(y()).toBeLessThanOrEqual(100);
+    expect(y()).toBeGreaterThan(0);
+    ventana.cerrar(true);
+  });
+
   it('las ventanas suenan al abrirse y al cerrarse, pero no al salir de una pantalla', () => {
     const ventana = abrirVentana({ id: 'sonora', titulo: 'S', contenido: [] });
     // Traer delante una que ya está abierta no suena.

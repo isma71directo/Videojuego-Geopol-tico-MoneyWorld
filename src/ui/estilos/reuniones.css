@@ -373,8 +373,21 @@
   margin-block: 4px 8px;
 }
 
-.reuniones__lider .reuniones__opinion {
+.reuniones__lider > div {
   flex: 1;
+}
+
+.reuniones__lider span {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.reuniones__lider .boton,
+.parlamento__oposicion .boton {
+  flex: none;
+  padding: 7px 12px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .parlamento__oposicion {

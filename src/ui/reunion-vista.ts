@@ -705,6 +705,7 @@ export function abrirReunion({ partida, decidir }: OpcionesReunion): void {
     datos.replaceChildren(...datosDe(partida, personaje, actual));
     centro.replaceChildren(...partes.filter((x): x is Node => x instanceof Node));
     if (!lado.parentElement) elemento.append(lado, centro);
+    ventana?.encajar();
   });
   ventana = abrirVentana({
     id: 'reunion',

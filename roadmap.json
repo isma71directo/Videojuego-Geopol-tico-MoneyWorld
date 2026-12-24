@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.34.1",
+  "versionActual": "0.35.0",
   "actualizado": "2026-12-24T00:22:50Z",
-  "faseActiva": "fase-34",
+  "faseActiva": "fase-35",
   "ultimaSesion": {
-    "fecha": "2026-12-23",
-    "resumen": "Fase 34 completa: personajes, reuniones con conversación y mesa, agenda con días y peticiones, y la sala con sus gestos y sonidos. Falta probarla a fondo y cerrar la versión.",
-    "siguientePaso": "Pruebas de la Fase 34, equilibrio y cierre de la versión 0.35.0",
-    "pendienteDelJugador": []
+    "fecha": "2026-12-24",
+    "resumen": "Cerrada la Fase 34 (v0.35.0): reuniones con personajes, agenda, promesas y la sala con sus gestos. Va en el mismo PR que la v0.34.1 (peso de los servicios).",
+    "siguientePaso": "Fase 35 (v0.36.0): Demografía. Antes de empezar, unas preguntas cortas sobre el plan",
+    "pendienteDelJugador": ["Probar y fusionar el PR de la v0.35.0"]
   },
   "etapas": [
     {
@@ -1895,7 +1895,7 @@
       "dependeDe": ["fase-33"],
       "hechoCuando": "Lo que se dice en una reunión cambia lo que pasa después",
       "pruebaJugador": "Reunirse con un sindicato antes de un recorte y con el líder de otro país",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f34-t1",
@@ -1915,14 +1915,14 @@
           "id": "f34-t3",
           "titulo": "Agenda: convocar reuniones y recibir a quien las pide",
           "estado": "hecha",
-          "fecha": "2026-12-23",
+          "fecha": "2026-12-24",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f34-t4",
           "titulo": "Audiovisual: escena de la reunión con los retratos y sus gestos",
           "estado": "hecha",
-          "fecha": "2026-12-23",
+          "fecha": "2026-12-24",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
@@ -5556,6 +5556,19 @@
       "fecha": "2026-12-23",
       "cambios": [
         "Los servicios que empeoran quitan popularidad y crecimiento poco a poco, y los que mejoran dan algo: se ve en el resumen de cada ministerio y en el informe del mes"
+      ]
+    },
+    {
+      "version": "0.35.0",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "Reuniones con sindicatos, empresarios, oposición, prensa, regiones, ministros y líderes de otros países. Cada uno tiene su carácter, sus intereses y una opinión del Gobierno",
+        "Una conversación corta cambia su actitud; después, en la mesa, se escoge qué pedir y qué dar a cambio (dinero, una promesa o una amenaza) con la probabilidad y los efectos en cifras",
+        "Recuerdan lo que se les dijo: las promesas tienen plazo y se comprueban con las cifras del país. Cumplirlas o romperlas cambia lo que vale la palabra del Gobierno",
+        "Agenda: diez días al mes para reuniones. Como mucho, un personaje al mes pide una, y solo si tiene un motivo",
+        "La opinión de los personajes también cuenta sin reunirse: más o menos huelgas, votos y noticias a favor o en contra",
+        "La sala de la reunión, distinta para cada tipo de personaje, con gestos y siete sonidos nuevos",
+        "Las ventanas que crecen se mantienen enteras en la pantalla"
       ]
     }
   ]

@@ -308,6 +308,7 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
     const mercado = actual.mercado ?? null;
     const tesoreria = actual.tesoreria ?? 0;
     const gastoMes = totalGastos(presupuesto) / 12;
+    const mesesDeGasto = decimal(gastoMes > 0 ? Math.max(0, tesoreria) / gastoMes : 0);
     const nivel = economia.nivelRenta;
     const fechaDe = (cambio: CambioPresupuesto): string =>
       formatearFechaLarga(fechaDeAplicacion(cambio, actual.fecha, nivel));
@@ -334,9 +335,9 @@ export function deudaTesoro(opciones: OpcionesDeudaTesoro): DeudaTesoro {
       fila(t('juego.tesoro.vidaMedia'), anios(vidaMediaRestante(presupuesto))),
       fila(
         t('juego.tesoro.tesoreria'),
-        t('juego.tesoro.tesoreriaValor', {
+        t(`juego.tesoro.tesoreriaValor.${mesesDeGasto === '1' ? 'uno' : 'varios'}`, {
           dinero: dolares(Math.max(0, tesoreria)),
-          meses: decimal(gastoMes > 0 ? Math.max(0, tesoreria) / gastoMes : 0),
+          meses: mesesDeGasto,
         }),
       ),
     );

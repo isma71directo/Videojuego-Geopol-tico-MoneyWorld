@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.35.0 - 2026-12-24
+
+Fase 34: reuniones con personajes.
+
+### Añadido
+
+- **Personajes:** sindicatos, empresarios, oposición, prensa, regiones, ministros y líderes de otros países. Cada uno
+  tiene su carácter, lo que le importa y una opinión del Gobierno, que cuenta también sin reunirse.
+- **Reuniones** en dos partes:
+  - **Conversación:** hasta tres temas y cuatro formas de responder, con la probabilidad de que siente bien o mal.
+  - **Mesa de negociación:** qué se pide y qué se da a cambio (dinero, una promesa o una amenaza). Antes de proponer se
+    ven la probabilidad de que acepte, de dónde sale y lo que cambiaría. Puede aceptar, rechazar o poner condiciones.
+- **Promesas y amenazas:** tienen plazo y se comprueban con las cifras del país. Cumplirlas o no cambia lo que vale la
+  palabra del Gobierno en las siguientes reuniones.
+- **Agenda:** diez días al mes. Un ministro ocupa dos; un personaje del país, tres; un líder de otro país, cinco. Como
+  mucho, uno al mes pide una reunión, y solo si tiene un motivo.
+- El botón «Reunirse» está también en los ministerios, en el Parlamento y en la ficha de los demás países.
+- **La sala**, distinta para cada tipo de personaje, con gestos que cambian según cómo va, siete sonidos y cuatro iconos.
+
+### Corregido
+
+- Una ventana que crece al cambiar su contenido ya no se sale por debajo de la pantalla.
+- «1 meses de gasto» en la tesorería.
+
 ## 0.34.1 - 2026-12-23
 
 Revisión de fallos y de equilibrio tras la Fase 33.

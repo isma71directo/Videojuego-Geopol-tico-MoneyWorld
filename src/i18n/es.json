@@ -1489,7 +1489,10 @@
       "anio": "{n} año",
       "anios": "{n} años",
       "tesoreria": "Tesorería",
-      "tesoreriaValor": "{dinero} · {meses} meses de gasto",
+      "tesoreriaValor": {
+        "uno": "{dinero} · {meses} mes de gasto",
+        "varios": "{dinero} · {meses} meses de gasto"
+      },
       "mercado": "Prima de riesgo de {prima} puntos",
       "tiposTitulo": "Interés que exige hoy el mercado",
       "plazo": "Plazo",
@@ -6843,7 +6846,8 @@
         "titular": "{nombre} pide una reunión",
         "ver": "Ver la agenda",
         "hoyMinimo": "Hoy: {hoy}. Mínimo: {meta}.",
-        "hoyMaximo": "Hoy: {hoy}. Máximo: {meta}."
+        "hoyMaximo": "Hoy: {hoy}. Máximo: {meta}.",
+        "opinion": "Opinión del Gobierno"
       }
     }
   },

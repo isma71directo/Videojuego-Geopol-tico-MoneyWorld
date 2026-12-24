@@ -209,7 +209,12 @@ export function reunirseConSuLider(partida: Partida, pais: string): HTMLElement 
   return crearVista('gob reuniones__lider', (elemento) => {
     const boton = botonReunirse(personaje.id);
     elemento.replaceChildren(
-      medidorDeOpinion(opinionDe(partida, personaje)),
+      el(
+        'div',
+        {},
+        el('span', {}, t(`${a}.opinion`)),
+        medidorDeOpinion(opinionDe(partida, personaje)),
+      ),
       ...(boton ? [boton] : []),
     );
   }).elemento;
