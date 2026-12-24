@@ -15,7 +15,8 @@ import { animar, retirar } from './componentes/animacion';
 import { el } from './dom';
 import { textoDelAviso, tituloDelAviso } from './asesores-vista';
 import { detalleDe, iconoDelHecho, titularDe } from './hechos-vista';
-import { claseDe } from '../sim/acontecimientos';
+import { claseDe, type Acontecimiento } from '../sim/acontecimientos';
+import { estaAbierta } from '../sim/respuestas';
 import { textoRating } from './rating';
 import { avisoDeSolicitud } from './reunion-piezas';
 import './estilos/alerta-economica.css';
@@ -122,6 +123,19 @@ export function cerrarAlertasEconomicas(): void {
   pila = null;
 }
 
+/**
+ * Quita las tarjetas que piden responder a algo que ya se ha decidido o cuyo plazo ha acabado (a la
+ * velocidad más rápida, unos días pasan antes de que la tarjeta se vaya sola).
+ */
+export function quitarDecididas(hechos: readonly Acontecimiento[]): void {
+  const cerrados = new Set(
+    hechos.filter((h) => h.emergencia && !estaAbierta(h)).map(({ id }) => id),
+  );
+  for (const tarjeta of pila?.querySelectorAll<HTMLElement>('[data-espera]') ?? []) {
+    if (cerrados.has(tarjeta.dataset.espera!)) tarjeta.remove();
+  }
+}
+
 /** Lo que se puede hacer desde un aviso (tarea f23-t3): responder, mandar ayuda… */
 export interface AccionAviso {
   texto: string;
@@ -159,6 +173,7 @@ export function mostrarAlertaEconomica(suceso: Suceso, accion?: AccionAviso): HT
       class: 'alerta-economica',
       'data-alerta': tipo ?? '',
       'data-grave': String(suceso.importante || Boolean(suceso.asesor?.grave)),
+      ...(suceso.hecho && estaAbierta(suceso.hecho) ? { 'data-espera': suceso.hecho.id } : {}),
     },
     el(
       'span',

@@ -118,6 +118,7 @@ import {
   DE_LA_DEUDA,
   iconoDelSuceso,
   mostrarAlertaEconomica,
+  quitarDecididas,
   SONIDO_ALERTA,
   traducirSuceso,
   type AccionAviso,
@@ -162,6 +163,7 @@ import {
   sinLeer,
   type AvisoGuardado,
   type TipoAviso,
+  tipoDelHecho,
 } from '../sim/avisos';
 import { crearContagio, flujosDe } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
@@ -803,6 +805,7 @@ export function abrirPantallaMapa(
       if (mensaje.tipo === 'noticias') {
         // Lo que acaba de pasar en el mundo (Fase 23), al historial de cada país.
         // (Los que ya estaban traen lo que ha cambiado.)
+        quitarDecididas(mensaje.hechos);
         for (const hecho of mensaje.hechos) {
           const estado = partida.paises[hecho.pais];
           if (!estado) continue;
@@ -916,7 +919,8 @@ export function abrirPantallaMapa(
     const acaba =
       propia &&
       hecho.emergencia.cerrada &&
-      hecho.emergencia.necesidad > 0 &&
+      // (De los refugiados, solo si acaba el plazo sin decidir: tarea f35-t4.)
+      (hecho.emergencia.necesidad > 0 || (hecho.refugiados && !hecho.emergencia.opcion)) &&
       antes !== undefined &&
       !antes.emergencia?.cerrada;
     if (!pide && !acaba) return;
@@ -928,7 +932,7 @@ export function abrirPantallaMapa(
         'evento',
       ),
       {
-        tipo: pide ? 'paises' : 'catastrofes',
+        tipo: pide ? 'paises' : tipoDelHecho(hecho, partida.jugador.paisId),
         grave: false,
         sonido: pide ? 'pidenAyuda' : null,
         accion: {
