@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.35.1",
+  "versionActual": "0.36.0",
   "actualizado": "2026-12-24T16:37:00Z",
-  "faseActiva": "fase-35",
+  "faseActiva": "fase-36",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Fase 35 terminada: población por edades, ley de migración, ley de familias, refugiados con decisión en cada llegada grande y acuerdos migratorios con otros países.",
-    "siguientePaso": "Cerrar la Fase 35 (v0.36.0): repaso final en el navegador, versión, CHANGELOG y PR.",
-    "pendienteDelJugador": []
+    "resumen": "Cerrada la Fase 35 (v0.36.0): población por edades, ley de migración, ley de familias, refugiados con decisión y acuerdos migratorios.",
+    "siguientePaso": "Preparar el plan de la Fase 36 (Población por región) y consultarlo con el jugador antes de empezar.",
+    "pendienteDelJugador": ["Revisar y fusionar el PR de la Fase 35"]
   },
   "etapas": [
     {
@@ -1965,7 +1965,7 @@
       "dependeDe": ["fase-34"],
       "hechoCuando": "La demografía evoluciona de forma creíble",
       "pruebaJugador": "Ver la pirámide de Japón y la de Nigeria",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f35-t1",
@@ -5623,6 +5623,20 @@
         "Los acuerdos comerciales se firman un mes después de acordarse. Si la relación empeora antes, la otra parte no firma",
         "Fechas importantes en la agenda: votaciones, firmas, decisiones del banco central, entrada en vigor de cambios, vencimientos de deuda y plazos",
         "Cada acuerdo comercial en vigor reduce lo que aporta el siguiente"
+      ]
+    },
+    {
+      "version": "0.36.0",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "Población por edades en cada país: nacimientos, fallecimientos y envejecimiento, con la pirámide y su previsión hasta 2050",
+        "La edad de la población cambia los trabajadores, las pensiones, los alumnos y el gasto en sanidad",
+        "Migración entre países según la renta, el paro, la seguridad y las leyes: quien cierra la frontera desvía llegadas a los demás",
+        "Ley de migración con seis medidas y ley de familias con cinco, con el efecto previsto antes de presentarlas",
+        "Refugiados: ante una llegada grande se decide si acoger a todos, fijar un cupo, cerrar la frontera o pagar a otro país para que los acoja",
+        "Acuerdos migratorios con otros países: vigilar sus fronteras o enviar trabajadores",
+        "La pirámide se puede ver cambiar año a año, y los que huyen se ven en el mapa",
+        "Un aviso que pide una respuesta se retira cuando ya se ha decidido o acaba el plazo"
       ]
     }
   ]
