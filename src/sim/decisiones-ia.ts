@@ -151,6 +151,7 @@ export const DECISIONES_HACIENDA = {
   // Las reuniones con los personajes (src/sim/acuerdos.ts).
   acuerdoReunion: 'presidencia',
   firmaComercial: 'exteriores',
+  firmaMigratoria: 'exteriores',
   firmaRechazada: 'exteriores',
   promesaCumplida: 'presidencia',
   promesaRota: 'presidencia',
@@ -159,6 +160,7 @@ export const DECISIONES_HACIENDA = {
   migracionAbierta: 'interior',
   migracionCerrada: 'interior',
   migracionRechazada: 'interior',
+  huidaRefugiados: 'interior',
   // Las medidas de población (src/sim/ley-familias.ts).
   familiasAprobada: 'igualdad',
   familiasRecortada: 'igualdad',

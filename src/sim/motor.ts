@@ -560,6 +560,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           ...(tipo && (ES_QUIEBRA.has(tipo) || tipo === 'presionAcreedor')
             ? [...gobierno(), ...banco()]
             : []),
+          // (Acoger a refugiados cambia la población y las cuentas.)
+          ...(tipo === 'llegadaRefugiados' ? gobierno() : []),
           ...noticias(),
         ];
       }

@@ -84,6 +84,7 @@ export function titularDe(hecho: Acontecimiento): string {
   }
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     ...datosDeLaReunion(hecho, contexto.nombreDe),
+    ...datosDeLosRefugiados(hecho),
     accion: accionDe(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
@@ -252,6 +253,16 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
     const [id, tono] = DINERO[hecho.tipo] ?? ['dineroCreado', 'neutro'];
     poner(id, dolares(hecho.dinero), tono);
   }
+  const { refugiados: r } = hecho;
+  // (Cuántos llegan o huyen ya lo dice el titular.)
+  if (r?.entran !== undefined) {
+    const { personas, entran, sinPermiso = 0 } = r;
+    poner('acogidos', enteros(entran), 'neutro');
+    if (sinPermiso > 0) poner('sinPermiso', enteros(sinPermiso), 'mal');
+    if (personas > entran + sinPermiso) {
+      poner('enOtros', enteros(personas - entran - sinPermiso), 'neutro');
+    }
+  }
   if (hecho.empleos) poner('empleos', enteros(hecho.empleos), hecho.empleos > 0 ? 'bien' : 'mal');
   if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
     const { de, tipo } = hecho.banco;
@@ -329,11 +340,13 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   impuestosRechazados: 'parlamento',
   impuestosDecreto: 'impuestos',
   impuestoNuevo: 'impuestos',
-  migracionAbierta: 'poblacion',
-  migracionCerrada: 'poblacion',
+  migracionAbierta: 'pasaporte',
+  migracionCerrada: 'pasaporte',
+  llegadaRefugiados: 'refugiados',
+  huidaRefugiados: 'refugiados',
   migracionRechazada: 'parlamento',
-  familiasAprobada: 'poblacion',
-  familiasRecortada: 'poblacion',
+  familiasAprobada: 'familia',
+  familiasRecortada: 'familia',
   familiasRechazada: 'parlamento',
   tiposSuben: 'tipoSube',
   tiposBajan: 'tipoBaja',
@@ -401,6 +414,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   campanaFallida: 'megafono',
   acuerdoReunion: 'mesa-redonda',
   firmaComercial: 'contrato',
+  firmaMigratoria: 'pasaporte',
   firmaRechazada: 'contrato',
   promesaCumplida: 'contrato',
   promesaRota: 'contrato',
@@ -456,6 +470,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   ministroDimite: 'escandalo',
   promesaRota: 'escandalo',
   firmaComercial: 'firmaAcuerdo',
+  firmaMigratoria: 'firmaAcuerdo',
+  llegadaRefugiados: 'alertaRefugiados',
   firmaRechazada: 'firmaRechazada',
   pagoPublicado: 'escandalo',
 };
@@ -463,10 +479,13 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
 /** Lo que ha pasado, con palabras (sin cifras). */
 export function lineasDe(hecho: Acontecimiento): string[] {
   const clase = claseDe(hecho.tipo);
-  const conGravedad = clase !== 'oportunidad' && clase !== 'decision';
+  // (A quienes llegan huyendo no se les pone nota.)
+  const conGravedad =
+    clase !== 'oportunidad' && clase !== 'decision' && hecho.tipo !== 'llegadaRefugiados';
   return [
     t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
       ...datosDeLaReunion(hecho, contexto.nombreDe),
+      ...datosDeLosRefugiados(hecho),
       ...datosDelBanco(hecho),
       ...datosDeLaMoneda(hecho),
       ...datosDeLaRegulacion(hecho),
@@ -484,6 +503,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
         : '',
     }),
     ...lineasDeLaPresion(hecho),
+    ...lineasDeLaLlegada(hecho),
     // (Contra una quiebra, la medida que se ha tomado.)
     ...(hecho.medida
       ? [
@@ -544,6 +564,33 @@ export function lineasDeLaPresion(hecho: Acontecimiento): string[] {
       ? [t(`juego.presion.opciones.${opcion}.${emergencia.falla ? 'falla' : 'hecho'}`, { pais })]
       : []),
     ...(opcion && dinero ? [t(`juego.presion.vendio`, { pais, dinero: dolares(dinero) })] : []),
+  ];
+}
+
+/** Lo que hace falta para contar una huida o una llegada de refugiados (tarea f35-t4). */
+function datosDeLosRefugiados({ refugiados }: Acontecimiento): Record<string, string> {
+  if (!refugiados) return {};
+  const { de, personas, por, llegan = [] } = refugiados;
+  return {
+    origen: contexto.nombreDe(de),
+    personas: enteros(personas),
+    causa: t(`juego.refugiados.causas.${por}`),
+    destinos: enumerar.format(llegan.slice(0, 3).map(({ pais }) => contexto.nombreDe(pais))),
+  };
+}
+const enumerar = new Intl.ListFormat('es', { type: 'conjunction' });
+
+/** Lo que decidió el Gobierno ante una llegada. */
+export function lineasDeLaLlegada({ tipo, refugiados, emergencia }: Acontecimiento): string[] {
+  if (tipo !== 'llegadaRefugiados' || !refugiados || !emergencia?.cerrada) return [];
+  const { opcion, falla } = emergencia;
+  return [
+    opcion
+      ? t(`juego.refugiados.opciones.${opcion}.${falla ? 'falla' : 'hecho'}`, {
+          cupo: `${Math.round(100 * (refugiados.cupo ?? 0))} %`,
+          vecino: refugiados.vecino ? contexto.nombreDe(refugiados.vecino) : '',
+        })
+      : t('juego.refugiados.vencida'),
   ];
 }
 

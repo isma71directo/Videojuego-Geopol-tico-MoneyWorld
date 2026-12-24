@@ -3360,8 +3360,8 @@
           "texto": "El comercio entre los dos países aumenta y la producción crece."
         },
         "firmaRechazada": {
-          "nombre": "Acuerdo comercial sin firmar",
-          "titular": "El acuerdo comercial de {pais} con {con} se queda sin firmar",
+          "nombre": "Acuerdo sin firmar",
+          "titular": "El acuerdo de {pais} con {con} se queda sin firmar",
           "texto": "La otra parte ha perdido confianza en el Gobierno y se retira antes de la firma."
         },
         "migracionAbierta": {
@@ -3393,6 +3393,21 @@
           "nombre": "Ley de familias rechazada",
           "titular": "El Parlamento de {pais} rechaza la ley de familias",
           "texto": "El Gobierno pierde la votación y las medidas de población no cambian."
+        },
+        "llegadaRefugiados": {
+          "nombre": "Llegada de refugiados",
+          "titular": "Llegan a {pais} {personas} refugiados de {origen}",
+          "texto": "Huyen de {causa}."
+        },
+        "huidaRefugiados": {
+          "nombre": "Huida de la población",
+          "titular": "{personas} personas huyen de {origen}",
+          "texto": "Huyen de {causa}. La mayoría va a {destinos}."
+        },
+        "firmaMigratoria": {
+          "nombre": "Acuerdo migratorio firmado",
+          "titular": "{pais} firma un acuerdo migratorio con {con}",
+          "texto": "Los dos países acuerdan {peticion}."
         }
       },
       "clases": {
@@ -3436,7 +3451,10 @@
         "deudaVendida": "Deuda vendida",
         "compensacion": "Dinero recibido",
         "dineroRecibido": "Dinero recibido",
-        "dineroPagado": "Dinero pagado"
+        "dineroPagado": "Dinero pagado",
+        "acogidos": "Acogidos",
+        "sinPermiso": "Entran sin permiso",
+        "enOtros": "Van a otros países"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -6411,7 +6429,9 @@
         "rechazada": "Se rechazó su petición de reunirse",
         "cancelada": "Se canceló una reunión",
         "aplazada": "Se cambió una reunión de día a última hora",
-        "firmaAnulada": "El Gobierno anuló una firma acordada"
+        "firmaAnulada": "El Gobierno anuló una firma acordada",
+        "refugiadosAcogidos": "El Gobierno acogió a refugiados",
+        "refugiadosDesviados": "El Gobierno no acogió a refugiados"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -6486,7 +6506,9 @@
           "vota": "El Parlamento de este país no vota las leyes.",
           "apuros": "Solo si el país está en apuros: sin crédito, con un rescate o tras una catástrofe grave.",
           "enVigor": "Ya hay un acuerdo sobre esto en vigor.",
-          "porFirmar": "Ya hay un acuerdo sobre esto pendiente de firma."
+          "porFirmar": "Ya hay un acuerdo sobre esto pendiente de firma.",
+          "procedencia": "Casi nadie entra sin permiso desde ese país.",
+          "trabajadores": "No quedan empleos para más personas de fuera, o ese país no tiene trabajadores que quieran venir."
         },
         "fin": {
           "acuerdo": "Hay acuerdo",
@@ -6811,6 +6833,16 @@
         },
         "gesto": {
           "hecho": "mejorar la relación, sin pedir nada"
+        },
+        "frenarSalidas": {
+          "nombre": "Vigilar sus fronteras",
+          "texto": "Evitar que salga o pase por su país gente sin permiso. También retiene a parte de los que huyan de allí.",
+          "hecho": "frenar las salidas de personas sin permiso"
+        },
+        "trabajadores": {
+          "nombre": "Enviar trabajadores",
+          "texto": "Seleccionar a trabajadores para los empleos que nadie cubre. Llegan con contrato, además de los que permite la ley.",
+          "hecho": "enviar trabajadores con contrato"
         }
       },
       "promesas": {
@@ -6823,7 +6855,8 @@
         "seguir": "Mantener su puesto durante un año",
         "prioridad": "Hacer de {ministerio} una prioridad del Gobierno",
         "comprarDeuda": "Comprar deuda de su país",
-        "ayudaMutua": "Ayudar a su país si sufre una catástrofe"
+        "ayudaMutua": "Ayudar a su país si sufre una catástrofe",
+        "visados": "Aumentar un {cambio} las entradas con permiso"
       },
       "losImpuestos": {
         "sociedades": "impuesto de sociedades",
@@ -6873,7 +6906,9 @@
         "servicio": "Calidad de {ministerio}",
         "prestamo": "Dinero prestado",
         "ayuda": "Dinero recibido",
-        "cesa": "El ministerio queda sin titular"
+        "cesa": "El ministerio queda sin titular",
+        "irregulares": "Entradas sin permiso",
+        "trabajadores": "Trabajadores al año"
       },
       "impedimento": {
         "enMarcha": "Hay otra reunión en marcha.",
@@ -6963,7 +6998,7 @@
         "fechas": {
           "votacion": "Votación: {ley}",
           "tribunales": "Decisión de los tribunales: {ley}",
-          "firma": "Firma del acuerdo comercial con {con}",
+          "firma": "Firma con {con}: {peticion}",
           "tipos": "{banco} decide los tipos de interés",
           "gobernador": "{banco}: fin del mandato del gobernador",
           "cambios": "Entrada en vigor: {cambio}",
@@ -7000,7 +7035,7 @@
         "noFirmaria": "Opinión: {opinion}. No firmará con menos de {minimo}."
       },
       "firma": {
-        "ventana": "Firma de un acuerdo comercial",
+        "ventana": "Firma de un acuerdo",
         "ver": "Ver la firma",
         "firmado": "Firmado el {fecha}. Desde ese día está en vigor.",
         "noFirma": "Prevista para el {fecha}. La otra parte ha perdido confianza en el Gobierno y no firma.",
@@ -7111,7 +7146,8 @@
         "muertes": "Muertes",
         "neta": "Saldo migratorio"
       },
-      "migracion": "Migración al año"
+      "migracion": "Migración al año",
+      "reproducir": "Ver cómo cambia"
     },
     "migracion": {
       "sinDatos": "Sin datos de migración de este país.",
@@ -7192,6 +7228,21 @@
         "irregulares": "Sin permiso",
         "convivencia": "Convivencia",
         "popularidad": "Popularidad"
+      },
+      "refugiados": {
+        "titulo": "Refugiados",
+        "personas": "{n} personas",
+        "cuestan": "La acogida cuesta {coste} al año y termina a los {meses} meses de llegar.",
+        "trabajan": "Trabaja el {parte}.",
+        "nota": "Cada mes una parte vuelve a su país."
+      },
+      "acuerdos": {
+        "titulo": "Acuerdos con otros países",
+        "nota": "Entre paréntesis, la probabilidad de que acepte sin nada a cambio. Aumenta con dinero o con más visados, y se firma unas semanas después.",
+        "frenarSalidas": "Vigilar sus fronteras: −{n} entradas sin permiso al año ({parte})",
+        "trabajadores": "Enviar trabajadores: +{n} al año ({parte})",
+        "vigente": "{peticion}: en vigor hasta el {fecha}",
+        "firma": "{peticion}: se firma el {fecha}"
       }
     },
     "leyPoblacion": {
@@ -7265,6 +7316,68 @@
         "coste": "Coste añadido",
         "nota": "El dinero, al año y a precios de hoy. Debajo de cada cifra, la diferencia frente a no aprobar la ley."
       }
+    },
+    "refugiados": {
+      "causas": {
+        "terremoto": "un terremoto",
+        "tsunami": "un tsunami",
+        "huracan": "un huracán",
+        "inundacion": "unas inundaciones",
+        "sequia": "una sequía",
+        "volcan": "la erupción de un volcán",
+        "epidemia": "una epidemia",
+        "accidenteNuclear": "un accidente nuclear",
+        "crisisAlimentaria": "la falta de alimentos",
+        "estallidoSocial": "un estallido social",
+        "disturbios": "unos disturbios",
+        "violencia": "la violencia"
+      },
+      "destinos": "También van a {paises}.",
+      "opciones": {
+        "acoger": {
+          "nombre": "Acoger a todos",
+          "texto": "Reciben alojamiento, escuela y permiso para trabajar.",
+          "hecho": "El Gobierno acogió a todos."
+        },
+        "fijarCupo": {
+          "nombre": "Fijar un cupo",
+          "texto": "Se acoge a una parte; el resto va a otros países.",
+          "hecho": "El Gobierno acogió al {cupo}."
+        },
+        "cerrarFrontera": {
+          "nombre": "Cerrar la frontera",
+          "texto": "No se acoge a nadie. Parte entra sin permiso.",
+          "hecho": "El Gobierno cerró la frontera."
+        },
+        "pagarVecino": {
+          "nombre": "Pagar a {vecino} para que los acoja",
+          "texto": "Probabilidad de que acepte: {acepta}. Si se niega, se aplica la ley de migración.",
+          "hecho": "{vecino} los acogió a cambio de dinero.",
+          "falla": "{vecino} no aceptó el acuerdo y se aplicó la ley de migración."
+        }
+      },
+      "cupo": "Se acoge al",
+      "cupoValor": "{parte} ({personas})",
+      "fijar": "Aprobar el cupo",
+      "cifras": {
+        "entran": "Acogidos",
+        "sinPermiso": "Sin permiso",
+        "coste": "Coste, un año",
+        "popularidad": "Popularidad",
+        "convivencia": "Convivencia",
+        "trabajadores": "Trabajarán",
+        "opinion": "Otros países"
+      },
+      "ayudas": {
+        "trabajadores": "Los que trabajarán dentro de dos años.",
+        "opinion": "Lo que cambia la opinión de los líderes de los países que también reciben refugiados.",
+        "convivencia": "Lo que cambia la convivencia, de 0 a 100."
+      },
+      "sinDecidir": "Sin decisión antes del plazo se aplica la ley de migración: se acoge a {entran} y otras {sinPermiso} personas entran sin permiso.",
+      "vencida": "No hubo decisión antes del plazo y se aplicó la ley de migración.",
+      "verMapa": "Ver en el mapa",
+      "aDonde": "A dónde van",
+      "cerrada": "Frontera cerrada"
     }
   },
   "hojaDeRuta": {
@@ -7497,7 +7610,10 @@
       "ampliar": "Ampliar",
       "reducir": "Reducir",
       "divisas": "Moneda y divisas",
-      "bolsa": "Bolsa"
+      "bolsa": "Bolsa",
+      "bebe": "Nacimientos",
+      "familia": "Familia",
+      "refugiados": "Refugiados"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -7617,7 +7733,11 @@
       "reunionPeticion": "Reunión: petición de un personaje",
       "finPartida": "Fin de la partida",
       "firmaAcuerdo": "Agenda: se firma un acuerdo",
-      "firmaRechazada": "Agenda: no se firma"
+      "firmaRechazada": "Agenda: no se firma",
+      "alertaRefugiados": "Población: llegan refugiados",
+      "huidaEnElMapa": "Población: huida en el mapa",
+      "fronteraAbre": "Población: se abre la frontera",
+      "fronteraCierra": "Población: se cierra la frontera"
     },
     "economia": {
       "titulo": "Economía de un país",

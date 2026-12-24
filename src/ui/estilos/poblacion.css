@@ -356,3 +356,64 @@
 .migracion__tabla td {
   white-space: nowrap;
 }
+
+/* Los acuerdos migratorios con otros países (tarea f35-t4). */
+.migracion__acuerdos ul {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.migracion__acuerdos li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 8px;
+}
+
+.migracion__acuerdos li:nth-child(odd) {
+  background: rgb(120 170 255 / 5%);
+}
+
+.migracion__acuerdos li img {
+  inline-size: 26px;
+}
+
+.migracion__acuerdos li span {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.migracion__acuerdos .boton {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+
+/* «Ver cómo cambia»: la pirámide pasa por todos los años (tarea f35-t4). */
+.poblacion__cine {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: none;
+  color: var(--acento);
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.poblacion__cine:hover {
+  border-color: var(--acento);
+}
+
+.poblacion__cine .icono {
+  width: 14px;
+  height: 14px;
+}

@@ -105,6 +105,10 @@ export type Efecto =
   | 'reunionPeticion'
   | 'firmaAcuerdo'
   | 'firmaRechazada'
+  | 'alertaRefugiados'
+  | 'huidaEnElMapa'
+  | 'fronteraAbre'
+  | 'fronteraCierra'
   | 'accionHecha'
   | 'accionFallida'
   | 'propuesta'
@@ -826,6 +830,46 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       frecuenciaFinal: 196,
       volumen: 0.24,
     },
+  ],
+  // Llegan refugiados (tarea f35-t4): unos pasos lentos y tres notas graves.
+  alertaRefugiados: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 260, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.2, duracion: 0.05, frecuencia: 220, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.4, duracion: 0.05, frecuencia: 260, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.02, duracion: 0.3, frecuencia: 220, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.24, duracion: 0.3, frecuencia: 261.6, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.46, duracion: 0.42, frecuencia: 196, volumen: 0.13 },
+  ],
+  // Los caminos de los que huyen aparecen en el mapa.
+  huidaEnElMapa: [
+    { forma: 'ruido', inicio: 0, duracion: 0.04, frecuencia: 260, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.02, duracion: 0.12, frecuencia: 261.6, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.12, duracion: 0.04, frecuencia: 220, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.14, duracion: 0.15, frecuencia: 220, volumen: 0.1 },
+  ],
+  // La barrera de la frontera: sube con un chirrido corto, o baja y golpea.
+  fronteraAbre: [
+    {
+      forma: 'triangle',
+      inicio: 0,
+      duracion: 0.16,
+      frecuencia: 240,
+      frecuenciaFinal: 420,
+      volumen: 0.12,
+    },
+    { forma: 'sine', inicio: 0.15, duracion: 0.14, frecuencia: 523.3, volumen: 0.1 },
+  ],
+  fronteraCierra: [
+    {
+      forma: 'triangle',
+      inicio: 0,
+      duracion: 0.14,
+      frecuencia: 400,
+      frecuenciaFinal: 190,
+      volumen: 0.12,
+    },
+    { forma: 'sine', inicio: 0.14, duracion: 0.12, frecuencia: 140, volumen: 0.22 },
+    { forma: 'ruido', inicio: 0.14, duracion: 0.05, frecuencia: 420, volumen: 0.1 },
   ],
   // Se firma un acuerdo (tarea f34-a3): la pluma, dos trazos, y el sello.
   firmaAcuerdo: [

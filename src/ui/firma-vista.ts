@@ -1,5 +1,5 @@
 /**
- * La firma de un acuerdo comercial (tarea f34-a3): el documento con las dos firmas y lo que cambia desde
+ * La firma de un acuerdo comercial o migratorio (tareas f34-a3 y f35-t4): el documento con las dos firmas y lo que cambia desde
  * ese día; o, si la otra parte no ha firmado, por qué.
  */
 import { escenaFirma } from '../av/escena-firma';
@@ -14,7 +14,7 @@ import { el } from './dom';
 import { cambioPorCiento, nota } from './gobierno-piezas';
 import { nombrePais, titularDe } from './hechos-vista';
 import { claseDelId, textoPromesa } from './nombres-reunion';
-import { lineas } from './reunion-piezas';
+import { lineas, lineasMientras, type Linea } from './reunion-piezas';
 
 import './estilos/reuniones.css';
 
@@ -22,12 +22,12 @@ const f = 'juego.reuniones.firma';
 
 /** ¿Es una firma, o que la otra parte no ha firmado? */
 export const esDeFirma = ({ tipo }: Pick<Acontecimiento, 'tipo'>): boolean =>
-  tipo === 'firmaComercial' || tipo === 'firmaRechazada';
+  tipo === 'firmaComercial' || tipo === 'firmaMigratoria' || tipo === 'firmaRechazada';
 
 export function mostrarFirma(partida: Partida, hecho: Acontecimiento): void {
   const { reunion } = hecho;
   if (!reunion) return;
-  const firmado = hecho.tipo === 'firmaComercial';
+  const firmado = hecho.tipo !== 'firmaRechazada';
   const pais = claseDelId(reunion.con).de ?? hecho.pais;
   const estado = propio(partida);
   const acuerdo = estado?.reuniones?.acuerdos?.find(({ id }) => id === hecho.id);
@@ -47,15 +47,24 @@ export function mostrarFirma(partida: Partida, hecho: Acontecimiento): void {
         fecha: formatearFechaLarga(hecho.fecha),
       }),
     ),
-    ...(produccion && acuerdo
+    ...(acuerdo
       ? [
           lineas([
-            [t('juego.reuniones.efectos.produccion'), cambioPorCiento(produccion.propia), 'bien'],
-            [
-              t('juego.reuniones.efectos.produccionOtro', { pais: nombrePais(pais) }),
-              cambioPorCiento(produccion.otra),
-              undefined,
-            ],
+            ...(produccion
+              ? ([
+                  [
+                    t('juego.reuniones.efectos.produccion'),
+                    cambioPorCiento(produccion.propia),
+                    'bien',
+                  ],
+                  [
+                    t('juego.reuniones.efectos.produccionOtro', { pais: nombrePais(pais) }),
+                    cambioPorCiento(produccion.otra),
+                    undefined,
+                  ],
+                ] satisfies Linea[])
+              : []),
+            ...lineasMientras(acuerdo.efectos),
           ]),
           nota(t(`${f}.dura`, { fecha: formatearFechaLarga(acuerdo.hasta) })),
         ]

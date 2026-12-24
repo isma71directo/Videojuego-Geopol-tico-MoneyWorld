@@ -163,7 +163,7 @@ import {
   type AvisoGuardado,
   type TipoAviso,
 } from '../sim/avisos';
-import { crearContagio } from './contagio-mapa';
+import { crearContagio, flujosDe } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
@@ -250,6 +250,14 @@ function cargaDePrueba(): number {
 function medidorActivo(): boolean {
   return medidorFpsActivo(location.search, import.meta.env.DEV, leerAjuste('medidorFps'));
 }
+
+/** Cómo suena lo que se decide ante una llegada de refugiados (tarea f35-t4). */
+const SONIDO_RESPUESTA: Readonly<Record<string, Efecto>> = {
+  acoger: 'fronteraAbre',
+  fijarCupo: 'fronteraAbre',
+  cerrarFrontera: 'fronteraCierra',
+  pagarVecino: 'ayudaEnviada',
+};
 
 export interface PantallaMapa {
   elemento: HTMLElement;
@@ -663,7 +671,10 @@ export function abrirPantallaMapa(
       enviar: (orden) => {
         motor.enviar(orden);
         if (orden.tipo === 'ayudar') reproducir('ayudaEnviada');
-        else if (orden.tipo === 'responder') reproducir('presupuestoAprobado');
+        else if (orden.tipo === 'responder') {
+          const { opcion = '' } = orden.respuesta;
+          reproducir(SONIDO_RESPUESTA[opcion] ?? 'presupuestoAprobado');
+        }
       },
       verEnElMapa: (hecho) => {
         const lugar = claseDe(hecho.tipo) === 'decision' ? null : lugarDe(hecho);
@@ -675,16 +686,17 @@ export function abrirPantallaMapa(
       },
       verContagio: (hecho) => {
         const lugar = lugarDe(hecho);
-        if (!lugar || !hecho.contagia) return;
+        const flujos = flujosDe(hecho);
+        if (!lugar || flujos.length === 0) return;
         // Con el mapa a la vista: ni el despacho ni la ficha del país delante.
         cerrarDespacho(true);
         mapa.seleccionar(null);
         contagio?.mostrar(hecho);
         mapa.encuadrarEnlaces(
           lugar,
-          hecho.contagia.map(({ pais }) => pais),
+          flujos.map(({ pais }) => pais),
         );
-        reproducir('contagio');
+        reproducir(hecho.contagia ? 'contagio' : 'huidaEnElMapa');
       },
       verAccion,
     });
@@ -1730,7 +1742,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   if (contagio) lienzo.after(contagio.elemento);
   function refrescarMarcas(): void {
     marcas?.refrescar();
-    if (contagio?.refrescar().length) reproducir('contagio');
+    const nuevos = contagio?.refrescar() ?? [];
+    if (nuevos.length > 0) {
+      reproducir(nuevos.some((h) => h.contagia) ? 'contagio' : 'huidaEnElMapa');
+    }
   }
   let franja: FranjaNoticias | null = null;
   function ponerNoticias(): void {

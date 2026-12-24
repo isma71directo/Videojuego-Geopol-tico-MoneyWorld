@@ -71,6 +71,8 @@ describe('qué puede pasar y dónde (tarea f23-t1)', () => {
         'caidaGobierno',
         // (Lo decide un país acreedor: tarea f32-t2.)
         'presionAcreedor',
+        // (Llegan de otro país del que huyen: tarea f35-t4.)
+        'llegadaRefugiados',
       ];
       if (noPorAzar.includes(tipo)) expect(d.frecuencia).toBe(0);
       else expect(d.frecuencia, tipo).toBeGreaterThan(0);

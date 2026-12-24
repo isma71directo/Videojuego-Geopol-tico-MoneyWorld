@@ -78,7 +78,9 @@ describe('la firma en la pantalla', () => {
     document.body.append(elemento);
     mirarDia(firma.dia);
     const anular = () => elemento.querySelector<HTMLButtonElement>('[data-que="anular-firma"]');
-    expect(elemento.querySelector('.agenda__fechas')!.textContent).toContain('Firma del acuerdo');
+    expect(elemento.querySelector('.agenda__fechas')!.textContent).toContain(
+      'Firma con FRA: acuerdo comercial',
+    );
     expect(elemento.textContent).not.toMatch(SIN_TRADUCIR);
     anular()!.click();
     expect(firmasDe(partida)).toEqual([]);

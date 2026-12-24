@@ -32,6 +32,7 @@ import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
 import type { Peticion } from './quien-presta';
+import type { HechoRefugiados } from './refugiados';
 import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { perderHabitantes } from './demografia';
@@ -143,6 +144,8 @@ export interface Acontecimiento {
   migracion?: { cambio: CambioMigracion; antes: PoliticaMigratoria; personas?: number };
   /** En una ley de familias: lo que cambia, cómo era antes y lo que cuesta de más al año (dólares). */
   familias?: { cambio: CambioFamilias; antes: PoliticaFamilias; coste: number };
+  /** Cuando sale o llega gente que huye: cuántos, de dónde y a dónde (src/sim/refugiados.ts). */
+  refugiados?: HechoRefugiados;
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
   sector?: Sector;
   empleos?: number;

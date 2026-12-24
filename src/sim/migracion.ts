@@ -19,6 +19,7 @@ import { enEdadDeTrabajar, habitantes, type Demografia } from './demografia';
 import { cambiarEmpleo, golpear, pibNominal, type EconomiaPais } from './economia';
 import { TRABAJAN_DE_MAS } from './familias';
 import type { EstadoPais, Partida } from './partida';
+import type { Refugiados } from './refugiados';
 
 const {
   ganas: G,
@@ -70,9 +71,16 @@ export interface Migracion {
   llamada?: { meses: number; fuerza: number };
   /** Cuándo cambió la ley por última vez. */
   desde?: string;
+  /** Los refugiados que acoge, y cuándo huyó gente de aquí por última vez (src/sim/refugiados.ts). */
+  refugiados?: Refugiados[];
+  huyeron?: string;
+  /** Cuándo se preguntó al Gobierno por una llegada de refugiados. */
+  preguntado?: string;
   /** Lo de 2010, que no cambia. Las personas, por cada 1.000 habitantes al año. */
   base: {
     politica: PoliticaMigratoria;
+    /** De qué países son los extranjeros, de más a menos (tanto por uno). */
+    origenes?: (readonly [pais: string, parte: number])[];
     /** Entradas con permiso, solicitudes de asilo, entradas sin permiso y salidas. */
     entradas: number;
     solicitudes: number;
@@ -89,8 +97,10 @@ export interface Migracion {
 
 type EstadoConMigracion = Pick<
   EstadoPais,
-  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias'
+  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias' | 'reuniones'
 >;
+/** De las personas de más, las que trabajan o buscan trabajo (tanto por uno). */
+export const PARTICIPAN = T.participa;
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const redondo = (n: number): number => Math.round(n);
@@ -167,6 +177,7 @@ export function migracionInicial(
     alAnio,
     base: {
       politica: { ...politica },
+      origenes: datos.origenes,
       entradas: legales,
       solicitudes,
       irregular: porAnio - rechazados,
@@ -309,9 +320,14 @@ export function entradasCon(
     miles *
     entre(presion, 0.2, 5) *
     (1 + (llamada?.fuerza ?? 0)) *
-    (activa(estado, 'controlFronteras') ? I.conControl : 1);
+    (activa(estado, 'controlFronteras') ? I.conControl : 1) *
+    // (Y lo que frenan otros países, si se ha acordado: src/sim/acuerdos-migratorios.ts.)
+    (1 - (estado.reuniones?.irregulares ?? 0));
   return {
-    trabajo: redondo(cola.entran.trabajo),
+    // (Con los que envían otros países, hasta los empleos que ofrecen las empresas.)
+    trabajo: redondo(
+      Math.min(cola.puestos, cola.entran.trabajo + (estado.reuniones?.trabajadores ?? 0)),
+    ),
     familia: redondo(cola.entran.familia),
     solicitudes: redondo(solicitudes),
     asilo: redondo(asilo),
@@ -479,6 +495,8 @@ export const malestarPorConvivencia = (convivencia: number): number =>
 export function mesDeMigracion(
   estado: EstadoConMigracion,
   mundo: MundoMigratorio,
+  /** Lo que cuesta al año acoger a los refugiados (dólares). */
+  refugiados = 0,
 ): { llegan: number; seVan: number } {
   const m = estado.migracion!;
   const e = entradasCon(estado, mundo);
@@ -501,7 +519,7 @@ export function mesDeMigracion(
   m.convivencia = Math.round(m.convivencia * 100) / 100;
   if (m.llamada && --m.llamada.meses <= 0) delete m.llamada;
   if (estado.presupuesto) {
-    const gasto = costeDe(estado, m.politica, e);
+    const gasto = costeDe(estado, m.politica, e) + refugiados;
     if (gasto > 0) estado.presupuesto.transversales.migracion = gasto;
     else delete estado.presupuesto.transversales.migracion;
   }

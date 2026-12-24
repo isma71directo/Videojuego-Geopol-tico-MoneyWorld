@@ -69,7 +69,7 @@ describe('Política › Población', () => {
 
   it('cada mes apunta la población del país del jugador, para los gráficos', () => {
     const partida = nueva();
-    const mes = [{ ritmo: 'mensual' }] as never;
+    const mes = [{ ritmo: 'mensual', fecha: partida.fecha }] as never;
     for (let i = 0; i < 3; i++) {
       sistemaPoblacion(mes, partida, crearAzar(1));
       sistemaEconomia(mes, partida, null as never);

@@ -3,7 +3,7 @@
  * cómo va, y los acuerdos en vigor.
  */
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dolares, porcentaje, puntos } from '../compartido/formato';
+import { dolares, enteros, porcentaje, puntos } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acuerdo } from '../sim/acuerdos';
 import { firmaria, opinionParaFirmar, type Firma } from '../sim/firmas';
@@ -32,6 +32,8 @@ function cifraDe({ tipo }: Promesa, n: number): string | null {
     case 'masGasto':
     case 'comprarDeuda':
       return dolares(n);
+    case 'visados':
+      return enteros(n);
     case 'bajarParo':
     case 'menosDeficit':
     case 'noSubirImpuestos':

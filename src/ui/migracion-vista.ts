@@ -1,10 +1,12 @@
 /**
  * Política › Población › Migración (tarea f35-t2): cuántas personas llegan y se van, cómo entran y de dónde
  * proceden, y la ley de migración con sus palancas: antes de presentarla se ve lo que cambiaría en dos
- * años y cómo se votaría.
+ * años y cómo se votaría. Debajo, los refugiados que se acogen y los acuerdos con otros países (f35-t4).
  */
+import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros, porcentaje, puntos } from '../compartido/formato';
 import { t } from '../i18n';
+import { acuerdosPosibles, type AcuerdoPosible } from '../sim/acuerdos-migratorios';
 import type { AccionGobierno } from '../sim/gobierno';
 import configLeyes from '../sim/config/medidas.json';
 import config from '../sim/config/migracion.json';
@@ -26,11 +28,18 @@ import {
   type CambioMigracion,
   type Migracion,
 } from '../sim/migracion';
+import { impedimentoPeticion, preverPropuesta } from '../sim/negociacion';
 import type { Partida } from '../sim/partida';
+import { idDelLider, personajeDe } from '../sim/personajes';
+import { costeDeAcoger } from '../sim/refugiados';
+import configRefugiados from '../sim/config/refugiados.json';
+import { botonReunirse } from './citar-vista';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import { cifra, nota, porCiento, titulo } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
+import { nombrePeticion } from './nombres-reunion';
+import { banderaDe } from './tenedores-vista';
 import {
   dinero,
   enDecimas,
@@ -143,8 +152,11 @@ function comoEntran(partida: Partida, estado: Estado): HTMLElement {
   );
 }
 
-function deDonde({ origenes = [], nombreDe = (x) => x }: OpcionesMigracion): HTMLElement | null {
-  const suyos = origenes.slice(0, 5);
+function deDonde(
+  { origenes, nombreDe = (x) => x }: OpcionesMigracion,
+  { migracion }: Estado,
+): HTMLElement | null {
+  const suyos = (origenes ?? migracion.base.origenes ?? []).slice(0, 5);
   if (suyos.length === 0) return null;
   return el(
     'section',
@@ -158,6 +170,95 @@ function deDonde({ origenes = [], nombreDe = (x) => x }: OpcionesMigracion): HTM
       })),
     ),
     nota(t(`${m}.origenes.nota`)),
+  );
+}
+
+/** Los refugiados que se acogen, de dónde vienen y lo que cuestan. */
+function losRefugiados(
+  { nombreDe = (x) => x }: OpcionesMigracion,
+  estado: Estado,
+): HTMLElement | null {
+  const r = `${m}.refugiados`;
+  const { refugiados = [] } = estado.migracion;
+  if (refugiados.length === 0) return null;
+  const porPais = new Map<string, number>();
+  let trabajan = 0;
+  for (const { de, personas, trabajan: parte } of refugiados) {
+    porPais.set(de, (porPais.get(de) ?? 0) + personas);
+    trabajan += personas * parte;
+  }
+  const total = refugiados.reduce((n, { personas }) => n + personas, 0);
+  return el(
+    'section',
+    { class: 'banco__panel', 'aria-label': t(`${r}.titulo`) },
+    titulo(`${t(`${r}.titulo`)}: ${t(`${r}.personas`, { n: enteros(total) })}`),
+    barras(
+      [...porPais]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([pais, n]) => ({ nombre: nombreDe(pais), valor: n, texto: enteros(n) })),
+    ),
+    nota(
+      [
+        t(`${r}.cuestan`, {
+          coste: dolares(costeDeAcoger(estado)),
+          meses: configRefugiados.acogida.meses,
+        }),
+        t(`${r}.trabajan`, { parte: porCiento(trabajan / Math.max(1, total)) }),
+        t(`${r}.nota`),
+      ].join(' '),
+    ),
+  );
+}
+
+/** Lo que se le puede pedir a un país, cómo está ya y el botón para reunirse con su líder. */
+function acuerdoPosible(
+  partida: Partida,
+  { pais, frena, trabajadores }: AcuerdoPosible,
+  nombreDe: (pais: string) => string,
+): HTMLElement {
+  const a = `${m}.acuerdos`;
+  const con = idDelLider(pais);
+  const lider = personajeDe(partida, con);
+  const { acuerdos = [], firmas = [] } = partida.paises[partida.jugador.paisId]!.reuniones ?? {};
+  const linea = (pide: 'frenarSalidas' | 'trabajadores', n: number): string[] => {
+    if (n <= 0 || !lider) return [];
+    const peticion = nombrePeticion(pide);
+    const suyo = acuerdos.find((x) => x.con === con && x.pide === pide && x.hasta > partida.fecha);
+    if (suyo) return [t(`${a}.vigente`, { peticion, fecha: formatearFechaLarga(suyo.hasta) })];
+    const firma = firmas.find((x) => x.con === con && x.propuesta.pide === pide);
+    if (firma) return [t(`${a}.firma`, { peticion, fecha: formatearFechaLarga(firma.dia) })];
+    if (impedimentoPeticion(partida, lider, pide)) return [];
+    const { probabilidad } = preverPropuesta(partida, lider, { pide, dinero: 0 });
+    return [t(`${a}.${pide}`, { n: enteros(n), parte: porCiento(probabilidad) })];
+  };
+  return el(
+    'li',
+    { 'data-pais': pais },
+    banderaDe(pais),
+    el(
+      'div',
+      {},
+      el('strong', {}, nombreDe(pais)),
+      ...[...linea('frenarSalidas', frena), ...linea('trabajadores', trabajadores)].map((x) =>
+        el('span', {}, x),
+      ),
+    ),
+    botonReunirse(con),
+  );
+}
+
+/** Los países con los que se puede acordar algo. */
+function losAcuerdos({ partida, nombreDe = (x) => x }: OpcionesMigracion): HTMLElement | null {
+  const posibles = acuerdosPosibles(partida).slice(0, 4);
+  if (posibles.length === 0) return null;
+  const a = `${m}.acuerdos`;
+  return el(
+    'section',
+    { class: 'banco__panel migracion__acuerdos', 'aria-label': t(`${a}.titulo`) },
+    titulo(t(`${a}.titulo`)),
+    el('ul', {}, ...posibles.map((x) => acuerdoPosible(partida, x, nombreDe))),
+    nota(t(`${a}.nota`)),
   );
 }
 
@@ -313,7 +414,9 @@ export function vistaMigracion(opciones: OpcionesMigracion): VistaRefrescable {
       return;
     }
     const suyo = estado as Estado;
-    const origen = deDonde(opciones);
+    const refugiados = losRefugiados(opciones, suyo);
+    const acuerdos = losAcuerdos(opciones);
+    const origen = deDonde(opciones, suyo);
     elemento.replaceChildren(
       lasCifras(suyo),
       laLey(
@@ -327,7 +430,9 @@ export function vistaMigracion(opciones: OpcionesMigracion): VistaRefrescable {
         { class: 'poblacion__cuerpo' },
         comoEntran(partida, suyo),
         ...(origen ? [origen] : []),
+        ...(refugiados ? [refugiados] : []),
       ),
+      ...(acuerdos ? [acuerdos] : []),
     );
   });
   return vista;

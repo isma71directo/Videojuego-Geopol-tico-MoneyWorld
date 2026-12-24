@@ -182,7 +182,7 @@ describe('la población en la partida', () => {
     const { JPN, NGA } = partida.paises;
     const activos = { JPN: JPN!.presupuesto!.activos, NGA: NGA!.presupuesto!.activos };
     const pensiones = JPN!.presupuesto!.transversales.pensiones;
-    const mes = [{ ritmo: 'mensual' }] as never;
+    const mes = [{ ritmo: 'mensual', fecha: partida.fecha }] as never;
     for (let i = 0; i < 60; i++) {
       sistemaPoblacion(mes, partida, crearAzar(1));
       sistemaEconomia(mes, partida, null as never);

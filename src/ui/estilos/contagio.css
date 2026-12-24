@@ -64,6 +64,27 @@
   display: none;
 }
 
+/* La gente que huye de un país (tarea f35-t4). */
+.contagio [data-de='personas'] .contagio__linea {
+  stroke: #f0b429;
+}
+
+.contagio [data-de='personas'] .contagio__flujo {
+  stroke: #fff1cc;
+}
+
+.contagio [data-de='personas'] .contagio__punto {
+  fill: #f0b429;
+}
+
+.contagio [data-de='personas'] .contagio__onda {
+  stroke: #f0b429;
+}
+
+.contagio [data-de='personas'] .contagio__cifra {
+  fill: #fff1cc;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* La línea sale del país en crisis… */
   .contagio__linea {

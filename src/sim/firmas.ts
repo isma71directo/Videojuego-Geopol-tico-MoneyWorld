@@ -1,5 +1,5 @@
 /**
- * Las firmas de los acuerdos comerciales (tarea f34-a3; petición del jugador, 24/12/2026: que la agenda
+ * Las firmas de los acuerdos comerciales y migratorios (tarea f34-a3; petición del jugador, 24/12/2026: que la agenda
  * avise del día de la firma):
  *
  * - En la reunión se acuerda y, unas semanas después, se firma: hasta ese día no cuenta nada.
@@ -14,7 +14,7 @@ import { cambiarPalabra, contar, firmar } from './acuerdos';
 import type { Azar } from './azar';
 import config from './config/reuniones.json';
 import { diaHabil, sumarDias } from './efectos';
-import type { Propuesta, TipoPeticion } from './negociacion';
+import { SE_FIRMAN, type Propuesta, type TipoPeticion } from './negociacion';
 import type { Partida } from './partida';
 import { opinionDe, personajeDe, recordarle, type IdPersonaje, type Personaje } from './personajes';
 import type { Reuniones } from './reuniones';
@@ -40,7 +40,8 @@ const reunionesDe = (partida: Partida): Reuniones | undefined =>
 export const firmasDe = (partida: Partida): readonly Firma[] => reunionesDe(partida)?.firmas ?? [];
 
 /** ¿Se firma otro día? */
-export const seFirmaDespues = (pide: TipoPeticion | null): boolean => pide === 'comercio';
+export const seFirmaDespues = (pide: TipoPeticion | null): boolean =>
+  pide !== null && SE_FIRMAN.has(pide);
 
 const idDelSuceso = (firma: string): string => `aviso-${firma}`;
 

@@ -44,6 +44,7 @@ import {
 import { balanceDelDesplome, desplomePropio } from './desplome-vista';
 import { balanceDeLaPeticion, balanceDeLaPresion, presionPropia } from './presion-vista';
 import { balanceDeLaQuiebra, quiebraPropia } from './quiebra-vista';
+import { aDondeHuyen, balanceDeLaLlegada, llegadaPropia } from './refugiados-vista';
 import { crearDeslizador } from './componentes/deslizador';
 import { emblemaBanco } from './componentes/emblema-banco';
 import { sonar } from './componentes/sonidos';
@@ -475,6 +476,7 @@ function balance(hecho: Acontecimiento): Hijo[] {
   if (ES_QUIEBRA.has(hecho.tipo)) return balanceDeLaQuiebra(hecho);
   // (Lo demás lo cuentan las líneas del suceso.)
   if (hecho.tipo === 'presionAcreedor') return balanceDeLaPresion(hecho);
+  if (hecho.tipo === 'llegadaRefugiados') return balanceDeLaLlegada(hecho);
   if (hecho.tipo === 'crisisMoneda') {
     const { opcion, hundida } = emergencia;
     return [
@@ -551,6 +553,15 @@ function verContagio(hecho: Acontecimiento): void {
   fuente!.verContagio!(hecho);
 }
 
+/** Dibuja en el mapa a dónde va la gente que huye, si la noticia sigue ahí (tarea f35-t4). */
+function verLaHuida({ refugiados, fecha }: Acontecimiento): (() => void) | undefined {
+  const { partida, verContagio: ver } = fuente!;
+  const huida = partida.paises[refugiados?.de ?? '']?.historial?.find(
+    (h) => h.tipo === 'huidaRefugiados' && h.fecha === fecha,
+  );
+  return ver && huida ? () => verContagio(huida) : undefined;
+}
+
 /** Las acciones de emergencia de los ministerios que se pueden ordenar ante algo propio (f33-t2). */
 function accionesAnte(hecho: Acontecimiento): HTMLElement | null {
   const { partida, verAccion } = fuente!;
@@ -621,13 +632,25 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
               ? presionPropia(fuente!.partida, hecho, (opcion) =>
                   fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
                 )
-              : ES_QUIEBRA.has(hecho.tipo)
-                ? quiebraPropia(fuente!.partida, hecho, (opcion) =>
-                    fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
+              : hecho.tipo === 'llegadaRefugiados'
+                ? llegadaPropia(
+                    fuente!.partida,
+                    hecho,
+                    (opcion, cupo) =>
+                      fuente!.enviar({
+                        tipo: 'responder',
+                        hecho: hecho.id,
+                        respuesta: { opcion, ...(cupo === undefined ? {} : { cupo }) },
+                      }),
+                    verLaHuida(hecho),
                   )
-                : protesta
-                  ? eleccionPropia(hecho, estado)
-                  : emergenciaPropia(hecho, estado)
+                : ES_QUIEBRA.has(hecho.tipo)
+                  ? quiebraPropia(fuente!.partida, hecho, (opcion) =>
+                      fuente!.enviar({ tipo: 'responder', hecho: hecho.id, respuesta: { opcion } }),
+                    )
+                  : protesta
+                    ? eleccionPropia(hecho, estado)
+                    : emergenciaPropia(hecho, estado)
       : accion === 'ayudar'
         ? emergenciaAjena(hecho)
         : hecho.emergencia?.cerrada
@@ -639,6 +662,7 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
               : []),
     accionesAnte(hecho),
     listaDeContagio(hecho, fuente!.verContagio && verContagio),
+    aDondeHuyen(hecho, fuente!.verContagio && (() => verContagio(hecho))),
     verEnElMapa(hecho),
   );
 }

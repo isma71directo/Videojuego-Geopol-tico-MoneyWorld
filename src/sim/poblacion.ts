@@ -22,6 +22,7 @@ import {
   type Demografia,
   type Entorno,
 } from './demografia';
+import { sumarMeses } from './efectos';
 import { familiasIniciales, medidasDe, mesDeFamilias } from './familias';
 import { familiasComoIa } from './ley-familias';
 import { migracionComoIa } from './ley-migracion';
@@ -38,10 +39,17 @@ import {
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe } from './presupuesto';
+import {
+  conMigracionYDatos,
+  costeDeAcoger,
+  huidasDelMes,
+  mesDeRefugiados,
+  salir,
+} from './refugiados';
 
 type EstadoConPoblacion = Pick<
   EstadoPais,
-  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias'
+  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias' | 'reuniones'
 >;
 
 /** Lo que hace nacer y morir más o menos en un país ahora mismo. */
@@ -78,13 +86,22 @@ function llevar(
 }
 
 /** Un mes de la población de un país. Sin el mundo, llegan y se van los de 2010. */
-export function avanzarPoblacion(estado: EstadoConPoblacion, mundo?: MundoMigratorio): void {
+export function avanzarPoblacion(
+  estado: EstadoConPoblacion,
+  mundo?: MundoMigratorio,
+  /** Los refugiados que vuelven a su país. */
+  alVolver?: (de: string, personas: number) => void,
+): void {
   const { demografia, migracion } = estado;
   if (!demografia) return;
+  // (Antes de mirar cuántos hay: lo que trabajan se cuenta aparte.)
+  const porRefugiados = mesDeRefugiados(estado, alVolver);
   const antes = { ...demografia, h: [...demografia.h], m: [...demografia.m] };
   const movimiento =
-    mundo && migracion ? mesDeMigracion(estado, mundo) : migracionDelMes(demografia);
-  const porMedidas = mesDeFamilias(estado);
+    mundo && migracion
+      ? mesDeMigracion(estado, mundo, costeDeAcoger(estado as EstadoPais))
+      : migracionDelMes(demografia);
+  const porMedidas = mesDeFamilias(estado) + porRefugiados;
   if (mundo && migracion) notarElParo(estado, movimiento, porMedidas);
   pasarMeses(demografia, entornoDe(estado), movimiento);
   llevar(estado, antes, demografia, demografia, porMedidas);
@@ -152,7 +169,10 @@ export function estrenarMigracion(
       estado.demografia!,
       fuera[id] ?? 0,
     );
-    if (estado.migracion) continue;
+    if (estado.migracion) {
+      estado.migracion.base.origenes ??= datos.origenes;
+      continue;
+    }
     const migracion = migracionInicial(id, datos, estado.demografia!, estado.economia!, renta);
     estado.migracion = migracion;
     // (Todos los que llegan y todos los que se van, y no solo la diferencia.)
@@ -180,8 +200,12 @@ export const sistemaPoblacion: Sistema = (pasos, partida, azar) => {
     const mes = suyo?.economia?.meses ?? 0;
     if (suyo?.demografia && !suyo.demografia.serie) apuntar(suyo.demografia, mes);
     const mundo = mundoMigratorio(partida);
+    const volver = (de: string, personas: number): void => {
+      const origen = partida.paises[de];
+      if (conMigracionYDatos(origen)) salir(origen, -personas);
+    };
     for (const [id, estado] of Object.entries(partida.paises)) {
-      avanzarPoblacion(estado, mundo);
+      avanzarPoblacion(estado, mundo, volver);
       if (!estado.migracion) continue;
       const puntos = popularidadPorConvivencia(estado.migracion.convivencia);
       estado.popularidad = Math.min(100, Math.max(0, estado.popularidad + puntos));
@@ -189,6 +213,7 @@ export const sistemaPoblacion: Sistema = (pasos, partida, azar) => {
       migracionComoIa(partida, id, paso.fecha, azar);
       familiasComoIa(partida, id, paso.fecha, azar);
     }
+    huidasDelMes(partida, sumarMeses(paso.fecha, -1), azar);
     if (suyo?.demografia) apuntar(suyo.demografia, mes + 1);
   }
 };

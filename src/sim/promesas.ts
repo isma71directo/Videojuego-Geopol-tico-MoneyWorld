@@ -6,10 +6,12 @@
  * Motor puro, sin interfaz; parámetros en src/sim/config/reuniones.json.
  */
 import { claseDe, conDatos, type PaisConDatos } from './acontecimientos';
+import { rentaFrenteALaPropia } from './acuerdos-migratorios';
 import config from './config/reuniones.json';
 import { tieneDe } from './deuda-ajena';
 import { sumarMeses } from './efectos';
 import { tipoMedio, type Impuesto } from './impuestos';
+import { limitesDe } from './migracion';
 import type { Partida } from './partida';
 import { cargaDeImpuestos, type IdPersonaje, type Personaje } from './personajes';
 import { prioridadesDesde } from './presidencia';
@@ -78,6 +80,8 @@ export function valorDe(partida: Partida, p: PromesaPedida, con: IdPersonaje): n
       return gabinete!.prioridades?.ministerios.includes(p.ministerio!) ? 1 : 0;
     case 'comprarDeuda':
       return tieneDe(partida, partida.jugador.paisId, con.slice('lider-'.length));
+    case 'visados':
+      return estado.migracion?.politica.entradas ?? 0;
     case 'ayudaMutua':
       return partida.paises[con.slice('lider-'.length)]?.ayudadoPor?.[partida.jugador.paisId] ?? 0;
   }
@@ -92,6 +96,7 @@ export function metaDe(partida: Partida, p: PromesaPedida, de: number): number {
     case 'noSubirImpuestos':
       return de * (1 + margen);
     case 'masGasto':
+    case 'visados':
       return de * (1 + cambio);
     case 'bajarImpuesto':
       return de * (1 - cambio);
@@ -134,6 +139,13 @@ export function sePuedePrometer(partida: Partida, con: IdPersonaje, p: PromesaPe
       );
     case 'comprarDeuda':
       return (partida.paises[con.slice('lider-'.length)]?.presupuesto?.deuda ?? 0) > 0;
+    case 'visados':
+      // (A un país más pobre, y si la ley deja subir las entradas.)
+      return (
+        valorDe(partida, p, con) > 0 &&
+        metaDe(partida, p, valorDe(partida, p, con)) <= limitesDe(estado).entradas[1] &&
+        rentaFrenteALaPropia(partida, con.slice('lider-'.length)) < 0.7
+      );
     case 'noRecortar':
     case 'masGasto':
       return gastoMinisterio(presupuesto, p.ministerio!) > 0;
@@ -201,6 +213,7 @@ export function comprobar(partida: Partida, p: Promesa, fecha = partida.fecha): 
     case 'noSubirImpuestos':
       return valor > p.meta * 1.0001 ? 'rota' : acaba ? 'cumplida' : 'sigue';
     case 'masGasto':
+    case 'visados':
     case 'comprarDeuda':
       return valor >= p.meta * 0.999 ? 'cumplida' : acaba ? 'rota' : 'sigue';
     case 'menosDeficit':

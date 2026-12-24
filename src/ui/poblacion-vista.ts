@@ -3,6 +3,7 @@
  * se van, la pirámide de edades de ahora y la que habrá en 2030 y en 2050 si todo sigue igual, y lo que
  * eso cambia en los trabajadores, las pensiones y los servicios.
  */
+import { icono } from '../av/iconos';
 import { dolares, puntos } from '../compartido/formato';
 import { t } from '../i18n';
 import config from '../sim/config/demografia.json';
@@ -33,6 +34,8 @@ import './estilos/poblacion.css';
 const C = 'juego.poblacion';
 /** El año que se enseña en la pirámide: el de ahora o uno de los que vienen. */
 let elegido: 'ahora' | number = 'ahora';
+/** «Ver cómo cambia»: los años de cada paso y lo que dura (milisegundos). */
+const PASO = { anios: 2, dura: 420 };
 
 export type EstadoConDemografia = EstadoPais & {
   economia: NonNullable<EstadoPais['economia']>;
@@ -190,6 +193,47 @@ function queCambia(estado: EstadoConDemografia): HTMLElement {
 export function vistaPoblacion({ partida }: { partida: Partida }): VistaRefrescable {
   const piramide = crearPiramide();
   let motivo: 'mes' | 'eleccion' | null = null;
+  // La pirámide pasa por todos los años, hasta el último de la proyección.
+  let pasando: ReturnType<typeof setTimeout> | null = null;
+  const cine = el('button', { type: 'button', class: 'poblacion__cine', 'data-foco': 'cine' });
+  const parar = (): void => {
+    if (pasando) clearTimeout(pasando);
+    pasando = null;
+    cine.replaceChildren(icono('seguir'), t(`${C}.reproducir`));
+  };
+  parar();
+  const pasar = (estado: EstadoConDemografia): void => {
+    const desde = estado.demografia;
+    const entorno = { ...entornoDe(estado), medidas: medidasDe(estado, true) };
+    const ultimo = Math.max(...proximosAnios(partida.fecha).map(({ anio }) => anio));
+    const maximo = maximoDe(desde, ...proyecciones(estado, partida.fecha).map(({ d }) => d));
+    let anio = Number(partida.fecha.slice(0, 4));
+    let d = desde;
+    const siguiente = (): void => {
+      if (!piramide.elemento.isConnected) return parar();
+      if (anio >= ultimo) {
+        parar();
+        elegido = ultimo;
+        vista.actualizar();
+        return;
+      }
+      const pasan = Math.min(PASO.anios, ultimo - anio);
+      anio += pasan;
+      d = proyectar(d, pasan, entorno);
+      piramide.poner(d, { maximo, marca: desde });
+      cine.replaceChildren(icono('pausa'), String(anio));
+      pasando = setTimeout(siguiente, PASO.dura);
+    };
+    piramide.poner(d, { maximo, marca: desde });
+    pasando = setTimeout(siguiente, PASO.dura);
+  };
+  cine.addEventListener('click', () => {
+    sonar('pestana');
+    const estado = partida.paises[partida.jugador.paisId];
+    if (!pasando && conDemografia(estado)) return pasar(estado);
+    parar();
+    vista.actualizar();
+  });
   const vista = crearVista('banco poblacion', (elemento) => {
     const estado = partida.paises[partida.jugador.paisId];
     if (!conDemografia(estado)) {
@@ -211,6 +255,7 @@ export function vistaPoblacion({ partida }: { partida: Partida }): VistaRefresca
         id === 'ahora' ? t(`${C}.ahora`) : String(id),
       );
       b.addEventListener('click', () => {
+        parar();
         sonar('pestana');
         elegido = id;
         vista.actualizar();
@@ -239,6 +284,7 @@ export function vistaPoblacion({ partida }: { partida: Partida }): VistaRefresca
               ver('ahora'),
               ...futuro.map(({ anio }) => ver(anio)),
             ),
+            futuro.length > 0 ? cine : null,
           ),
           piramide.elemento,
         ),
@@ -266,6 +312,8 @@ export function vistaPoblacion({ partida }: { partida: Partida }): VistaRefresca
       }),
     );
     motivo = 'mes';
+    // (Mientras pasan los años, la pirámide va por su cuenta.)
+    if (pasando) return;
     // (Las barras se mueven cuando ya están en la pantalla.)
     piramide.poner(suyo?.d ?? demografia, {
       maximo: maximoDe(demografia, ...futuro.map(({ d }) => d)),
@@ -296,9 +344,9 @@ function graficos(
   return [
     apartadoEvolucion(t(`${e}.titulo`), ahora, motivo, alElegir, [
       uno('poblacion', 'habitantes'),
-      uno('poblacion', 'neta'),
-      uno('poblacion', 'nacimientos'),
-      uno('poblacion', 'muertes'),
+      uno('maleta', 'neta'),
+      uno('bebe', 'nacimientos'),
+      uno('vela', 'muertes'),
     ]),
   ];
 }

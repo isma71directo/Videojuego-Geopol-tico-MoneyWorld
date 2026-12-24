@@ -91,6 +91,7 @@ export function contar(
   tipo:
     | 'acuerdoReunion'
     | 'firmaComercial'
+    | 'firmaMigratoria'
     | 'firmaRechazada'
     | 'promesaCumplida'
     | 'promesaRota'
@@ -197,7 +198,12 @@ export function firmar(
   estado.tesoreria -= dinero;
   const otro = personaje.clase === 'lider' ? partida.paises[personaje.pais]! : null;
   if (otro) otro.tesoreria += dinero;
-  const tipo = pide === 'comercio' ? 'firmaComercial' : 'acuerdoReunion';
+  const tipo =
+    pide === 'comercio'
+      ? 'firmaComercial'
+      : pide === 'frenarSalidas' || pide === 'trabajadores'
+        ? 'firmaMigratoria'
+        : 'acuerdoReunion';
   const hecho = contar(partida, tipo, personaje, {
     popularidad: deUnaVez.popularidad ?? 0,
     coste: dinero,
