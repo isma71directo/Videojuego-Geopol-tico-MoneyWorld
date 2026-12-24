@@ -7,6 +7,28 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.35.1 - 2026-12-24
+
+La agenda, como un calendario con todas las fechas importantes.
+
+### Añadido
+
+- **Calendario:** las reuniones se programan en cualquier día, hasta 120 días por delante. Se escoge un día y a quién
+  convocar, o al revés. El día de la cita la partida se para y empieza la reunión.
+- **Cambiar de día o cancelar** una cita, con un coste para la relación si es a última hora.
+- **Votaciones con fecha:** una ley de impuestos se registra y se vota un mes después. Hasta entonces se ve cómo se votaría,
+  se puede buscar apoyo o se puede retirar.
+- **Firmas con fecha:** un acuerdo comercial se firma un mes después de acordarse. Si la relación empeora mucho antes, la
+  otra parte no firma. También se puede anular.
+- **Fechas importantes:** votaciones, firmas, decisiones del banco central, entrada en vigor de cambios, vencimientos de
+  deuda, fin de medidas y plazos. Las tres próximas salen al pasar el ratón por la fecha.
+- La ventana de la firma, con el documento y las dos firmas, y dos sonidos nuevos.
+
+### Cambiado
+
+- Ya no hay un cupo de diez días al mes para reuniones: cada una ocupa sus días en el calendario.
+- Cada acuerdo comercial en vigor reduce lo que aporta el siguiente.
+
 ## 0.35.0 - 2026-12-24
 
 Fase 34: reuniones con personajes.

@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.35.0",
+  "versionActual": "0.35.1",
   "actualizado": "2026-12-24T01:32:30Z",
   "faseActiva": "fase-35",
   "ultimaSesion": {
     "fecha": "2026-12-24",
     "resumen": "Agenda como en Power & Revolution (v0.35.1): reuniones en cualquier día, votaciones de impuestos y firmas de acuerdos comerciales con fecha, y todas las fechas importantes en el calendario.",
-    "siguientePaso": "Cerrar la v0.35.1 y actualizar el PR",
-    "pendienteDelJugador": ["Probar y fusionar el PR de la v0.35.0"]
+    "siguientePaso": "Fase 35 (v0.36.0): Demografía. Antes de programar, preguntas del plan",
+    "pendienteDelJugador": ["Probar y fusionar el PR #57 (v0.35.0 y v0.35.1)"]
   },
   "etapas": [
     {
@@ -5598,6 +5598,18 @@
         "La opinión de los personajes también cuenta sin reunirse: más o menos huelgas, votos y noticias a favor o en contra",
         "La sala de la reunión, distinta para cada tipo de personaje, con gestos y siete sonidos nuevos",
         "Las ventanas que crecen se mantienen enteras en la pantalla"
+      ]
+    },
+    {
+      "version": "0.35.1",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "La agenda es un calendario: las reuniones se programan en cualquier día, hasta 120 días por delante, y ocupan los suyos. Ya no hay un cupo de días al mes",
+        "El día de la cita la partida se para y empieza la reunión. Se puede cambiar de día o cancelar, con un coste si es a última hora",
+        "Las leyes de impuestos se registran y se votan un mes después. Hasta entonces se puede buscar apoyo o retirarlas",
+        "Los acuerdos comerciales se firman un mes después de acordarse. Si la relación empeora antes, la otra parte no firma",
+        "Fechas importantes en la agenda: votaciones, firmas, decisiones del banco central, entrada en vigor de cambios, vencimientos de deuda y plazos",
+        "Cada acuerdo comercial en vigor reduce lo que aporta el siguiente"
       ]
     }
   ]
