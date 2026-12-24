@@ -92,6 +92,7 @@
       "icono": "mesa-redonda",
       "pestanas": {
         "agenda": 34,
+        "compromisos": 34,
         "personajes": 34
       }
     },

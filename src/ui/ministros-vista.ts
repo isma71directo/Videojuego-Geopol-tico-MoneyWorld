@@ -51,7 +51,7 @@ import {
 import { conSigno } from './hechos-vista';
 import { nombreMinisterio } from './nombres-gobierno';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
-import { botonReunirse } from './reunion-vista';
+import { botonReunirse } from './citar-vista';
 import { idDelMinistro } from '../sim/personajes';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 

@@ -1,9 +1,7 @@
 /**
- * La agenda de las reuniones (tarea f34-t3; decisiones del jugador, 23/12/2026):
- *
- * - Cada reunión ocupa unos días del mes, y la de un líder extranjero, más: no se puede hablar con todos.
- * - Un personaje puede pedir una reunión, como mucho uno al mes y solo si tiene un motivo. Llega con una
- *   propuesta. Si no se le atiende en ese mes, se molesta un poco.
+ * Quien pide una reunión (tarea f34-t3; decisión del jugador, 23/12/2026): como mucho uno al mes, solo si
+ * tiene un motivo, y llega con una propuesta. Si no se le atiende en ese mes, se molesta un poco. Los días
+ * de las reuniones están en citas.ts.
  *
  * Motor puro, sin interfaz; parámetros en «agenda», en src/sim/config/reuniones.json.
  */
@@ -27,7 +25,6 @@ import {
   opinionDe,
   personajeDe,
   recordarle,
-  type ClasePersonaje,
   type IdPersonaje,
   type Personaje,
 } from './personajes';
@@ -37,15 +34,6 @@ import type { Reuniones } from './reuniones';
 import { programar } from './sucesos';
 
 const A = config.agenda;
-/** Los días que se pueden dedicar a reuniones cada mes. */
-export const DIAS_AL_MES = A.dias;
-
-/** Lo que se lleva usado en un mes («2010-05»). */
-export interface Agenda {
-  mes: string;
-  usados: number;
-}
-
 /** Alguien que quiere hablar con el Gobierno, con lo que propone. */
 export interface Solicitud {
   id: string;
@@ -59,47 +47,12 @@ export interface Solicitud {
 
 const reunionesDe = (partida: Partida): Reuniones | undefined =>
   partida.paises[partida.jugador.paisId]?.reuniones;
-const mesDe = (fecha: string): string => fecha.slice(0, 7);
-
-export function diasLibres(partida: Partida): number {
-  const agenda = reunionesDe(partida)?.agenda;
-  const usados = agenda?.mes === mesDe(partida.fecha) ? agenda.usados : 0;
-  return Math.max(0, DIAS_AL_MES - usados);
-}
 
 /** Quien pide hablar, si sigue esperando. */
 export function solicitudDe(partida: Partida): Solicitud | null {
   const solicitud = reunionesDe(partida)?.solicitud;
   if (!solicitud || solicitud.hasta <= partida.fecha) return null;
   return personajeDe(partida, solicitud.con)?.semilla === solicitud.semilla ? solicitud : null;
-}
-
-/** Los días que ocupa una reunión: uno menos si la ha pedido él (viene a la capital). */
-export function diasDe(partida: Partida, { clase, id }: Personaje): number {
-  const dias = (A.ocupa as Partial<Record<ClasePersonaje, number>>)[clase] ?? A.ocupa.otros;
-  return Math.max(1, dias - (solicitudDe(partida)?.con === id ? 1 : 0));
-}
-
-export type ImpedimentoReunion = 'enMarcha' | 'yaVisto' | 'dias';
-
-/** Por qué no se puede convocar hoy, o null si se puede. */
-export function impedimentoReunion(
-  partida: Partida,
-  personaje: Personaje,
-): ImpedimentoReunion | null {
-  const reuniones = reunionesDe(partida);
-  if (reuniones?.mesa) return 'enMarcha';
-  const ultima = reuniones?.ultimas?.[personaje.id];
-  if (ultima && mesDe(ultima) === mesDe(partida.fecha)) return 'yaVisto';
-  return diasDe(partida, personaje) > diasLibres(partida) ? 'dias' : null;
-}
-
-/** Apunta los días de una reunión. */
-export function ocuparDias(partida: Partida, dias: number): void {
-  const reuniones = reunionesDe(partida);
-  if (!reuniones) return;
-  const usados = DIAS_AL_MES - diasLibres(partida);
-  reuniones.agenda = { mes: mesDe(partida.fecha), usados: usados + dias };
 }
 
 // ── Las peticiones ──
@@ -187,7 +140,9 @@ export function mesDeAgenda(partida: Partida, fecha: string, azar: Azar): void {
     }
   }
   if (reuniones.mesa) return;
-  const candidatos = quienTieneMotivo(partida);
+  // (Quien ya tiene día no pide otro.)
+  const citados = new Set(reuniones.citas?.filter(({ hecha }) => !hecha).map(({ con }) => con));
+  const candidatos = quienTieneMotivo(partida).filter(({ personaje: p }) => !citados.has(p.id));
   if (candidatos.length === 0 || !azar.probabilidad(A.probabilidad)) return;
   let resto = azar.siguiente() * candidatos.reduce((t, { peso }) => t + peso, 0);
   const quien = candidatos.find(({ peso }) => (resto -= peso) <= 0) ?? candidatos.at(-1)!;

@@ -497,7 +497,11 @@
         "pestanas": {
           "agenda": {
             "titulo": "Agenda",
-            "texto": "Los días disponibles del mes, quién pide una reunión, las promesas pendientes y los acuerdos en vigor."
+            "texto": "El calendario con las citas y las fechas importantes. Se puede programar una reunión en cualquier día."
+          },
+          "compromisos": {
+            "titulo": "Compromisos",
+            "texto": "Lo que vale la palabra del Gobierno, las promesas pendientes y los acuerdos en vigor."
           },
           "personajes": {
             "titulo": "Personajes",
@@ -1105,7 +1109,8 @@
           "rapida": "rápida",
           "muyRapida": "muy rápida"
         }
-      }
+      },
+      "fechaAgenda": "Un clic abre la agenda."
     },
     "efectos": {
       "intro": "Factores que modifican los datos del país (leyes, tecnologías, eventos…), con su fecha de inicio y de fin. Al concluir, cada efecto desaparece automáticamente.",
@@ -6335,7 +6340,9 @@
         "palabraRota": "El Gobierno faltó a su palabra con otros",
         "destapado": "Se publicó un pago oculto",
         "sinAtender": "No se le recibió cuando lo pidió",
-        "rechazada": "Se rechazó su petición de reunirse"
+        "rechazada": "Se rechazó su petición de reunirse",
+        "cancelada": "Se canceló una reunión",
+        "aplazada": "Se cambió una reunión de día a última hora"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -6798,27 +6805,19 @@
       },
       "impedimento": {
         "enMarcha": "Hay otra reunión en marcha.",
-        "yaVisto": "Ya ha habido una reunión este mes.",
-        "dias": "No quedan días suficientes este mes."
+        "citado": "Ya hay una cita programada.",
+        "dias": "No hay ningún día disponible en los próximos meses."
       },
       "agenda": {
-        "quedan": {
-          "uno": "Queda {n} día",
-          "varios": "Quedan {n} días"
-        },
-        "deTantos": "de {total} para reuniones este mes.",
-        "ocupa": "Un ministro ocupa {ministro}; un personaje del país, {otros}; un líder de otro país, {lider}. Los días vuelven el primer día de cada mes.",
         "piden": "Quién pide una reunión",
-        "nadie": "Nadie ha pedido una reunión este mes.",
         "ofrece": "Ofrece",
         "pide": "A cambio pide",
         "caduca": "Espera hasta el {fecha}. Sin respuesta, su opinión baja {puntos} puntos.",
         "recibir": {
-          "uno": "Recibir (1 día)",
-          "varios": "Recibir ({n} días)"
+          "uno": "Elegir día (1 día)",
+          "varios": "Elegir día ({n} días)"
         },
         "rechazar": "Rechazar (−{puntos} de opinión)",
-        "convocar": "Convocar una reunión",
         "quien": {
           "sindicatos": "Sindicatos",
           "empresarios": "Patronal",
@@ -6847,7 +6846,71 @@
         "ver": "Ver la agenda",
         "hoyMinimo": "Hoy: {hoy}. Mínimo: {meta}.",
         "hoyMaximo": "Hoy: {hoy}. Máximo: {meta}.",
-        "opinion": "Opinión del Gobierno"
+        "opinion": "Opinión del Gobierno",
+        "reunionCon": "Reunión con {con}",
+        "ocupa": {
+          "uno": "Ocupa 1 día.",
+          "varios": "Ocupa {n} días."
+        },
+        "antelacion": "Necesita {n} días de antelación.",
+        "delAl": "Del {desde} al {hasta}",
+        "impide": {
+          "pasado": "Ese día ya ha pasado.",
+          "antelacion": "Necesita {n} días de antelación.",
+          "lejos": "Es demasiado pronto para programarlo.",
+          "yaVisto": "Ya hay una reunión con la misma persona ese mes.",
+          "ocupado": "Coincide con otra cita."
+        },
+        "sinDias": "No hay ningún día disponible.",
+        "ahora": "Reunirse ahora",
+        "programar": "Programar la reunión",
+        "cambiar": "Cambiar de día",
+        "mover": "Cambiar de día",
+        "moverCuesta": "Con menos de una semana de antelación, su opinión baja {puntos} puntos.",
+        "cancelar": "Cancelar (−{puntos} de opinión)",
+        "cancelarSinCoste": "Cancelar",
+        "citado": "Cita: {fecha}",
+        "celebrada": "Celebrada. {fecha}",
+        "convocarHoy": {
+          "uno": "Ahora (1 día)",
+          "varios": "Ahora ({n} días)"
+        },
+        "convocarDia": {
+          "uno": "Convocar (1 día)",
+          "varios": "Convocar ({n} días)"
+        },
+        "otros": "Un ministro o un líder de otro país",
+        "grupos": {
+          "ministros": "Ministros",
+          "lideres": "Líderes más cercanos",
+          "mundo": "Otros países"
+        },
+        "nadaAntes": "No hubo ninguna cita.",
+        "proximas": "Próximas fechas",
+        "sinProximas": "No hay ninguna fecha prevista."
+      }
+    },
+    "calendario": {
+      "dia": "{semana}, {fecha}",
+      "anterior": "Mes anterior",
+      "siguiente": "Mes siguiente",
+      "semana": {
+        "0": "Lunes",
+        "1": "Martes",
+        "2": "Miércoles",
+        "3": "Jueves",
+        "4": "Viernes",
+        "5": "Sábado",
+        "6": "Domingo"
+      },
+      "corta": {
+        "0": "lun",
+        "1": "mar",
+        "2": "mié",
+        "3": "jue",
+        "4": "vie",
+        "5": "sáb",
+        "6": "dom"
       }
     }
   },

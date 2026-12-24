@@ -52,8 +52,10 @@ import {
 import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
 import { olvidarPersonajes, vistaPersonajes } from './personajes-vista';
 import type { AccionReunion } from '../sim/reuniones';
-import { abrirReunion, botonReunirse, olvidarReunion, prepararReuniones } from './reunion-vista';
-import { reunirseConSuLider, vistaAgenda } from './agenda-reuniones-vista';
+import { abrirReunion, olvidarReunion } from './reunion-vista';
+import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
+import { mirarDia, olvidarAgenda, reunirseConSuLider, vistaAgenda } from './agenda-reuniones-vista';
+import { vistaCompromisos } from './compromisos-vista';
 import {
   olvidarConsejo,
   ordenDelDia,
@@ -635,10 +637,16 @@ export function abrirPantallaMapa(
   olvidarConsejo();
   olvidarPersonajes();
   olvidarReunion();
+  olvidarCitar();
+  olvidarAgenda();
   /** Las reuniones del jugador (Fase 34): las aplica el motor. */
   const reuniones = {
     partida: partida!,
     decidir: (accion: AccionReunion) => motor?.enviar({ tipo: 'reunion', accion }),
+    verAgenda: (fecha: string) => {
+      mirarDia(fecha);
+      void abrirElemento('reuniones', 'agenda');
+    },
   };
   if (partida) prepararReuniones(reuniones);
   olvidarNombramientos();
@@ -1147,6 +1155,11 @@ export function abrirPantallaMapa(
   }
   /** Un suceso: si ha parado la partida, se avisa en una ventana en el centro (tarea f13-t3). */
   function atenderSuceso(sucesoMotor: Suceso, pausado: boolean): void {
+    // (El día de una cita, la ventana de la reunión ya se ha abierto: tarea f34-a1.)
+    if (sucesoMotor.cita) {
+      alPararse();
+      return;
+    }
     // Las alertas económicas (tarea f16-t4) llevan su título, su texto y su sonido.
     const suceso = traducirSuceso(sucesoMotor);
     temblar(suceso);
@@ -1244,6 +1257,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         alAbrirInforme: () => {
           reproducir('pagina');
           abrirInforme();
+        },
+        alAbrirAgenda: () => {
+          reproducir('boton');
+          reuniones.verAgenda(partida.fecha);
         },
         alAbrirAvisos: () => {
           reproducir('boton');
@@ -1430,6 +1447,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
     // Las reuniones (Fase 34): la agenda y con quién se puede hablar.
     ponerContenidoPestana('reuniones', 'agenda', () => vistaAgenda(reuniones).elemento);
+    ponerContenidoPestana('reuniones', 'compromisos', () => vistaCompromisos(partida).elemento);
     ponerContenidoPestana(
       'reuniones',
       'personajes',

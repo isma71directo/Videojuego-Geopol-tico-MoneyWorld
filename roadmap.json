@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.35.0",
-  "actualizado": "2026-12-24T00:22:50Z",
+  "actualizado": "2026-12-24T01:03:59Z",
   "faseActiva": "fase-35",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Cerrada la Fase 34 (v0.35.0): reuniones con personajes, agenda, promesas y la sala con sus gestos. Va en el mismo PR que la v0.34.1 (peso de los servicios).",
-    "siguientePaso": "Fase 35 (v0.36.0): Demografía. Antes de empezar, unas preguntas cortas sobre el plan",
+    "resumen": "Fase 34 cerrada (v0.35.0, PR #57 abierto). En marcha la v0.35.1: agenda en forma de calendario, votaciones con fecha y fechas importantes.",
+    "siguientePaso": "f34-a2: votaciones con fecha",
     "pendienteDelJugador": ["Probar y fusionar el PR de la v0.35.0"]
   },
   "etapas": [
@@ -1925,6 +1925,35 @@
           "fecha": "2026-12-24",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
+      ],
+      "ajustes": [
+        {
+          "id": "f34-a1",
+          "titulo": "Agenda en forma de calendario: las reuniones se programan en cualquier día y ocupan sus días, sin cupo mensual",
+          "version": "0.35.1",
+          "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
+          "estado": "hecha",
+          "fecha": "2026-12-24",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f34-a2",
+          "titulo": "Las votaciones del Parlamento tienen fecha: la ley se registra y se vota unas semanas después; hasta entonces se puede negociar o retirar",
+          "version": "0.35.1",
+          "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
+          "estado": "en-curso",
+          "fecha": "2026-12-24",
+          "enlace": ""
+        },
+        {
+          "id": "f34-a3",
+          "titulo": "Fechas importantes en la agenda: votaciones, firma de acuerdos comerciales, decisiones del banco central, plazos y vencimientos",
+          "version": "0.35.1",
+          "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        }
       ]
     },
     {
@@ -2873,7 +2902,7 @@
         },
         {
           "id": "f61-t2",
-          "titulo": "Votaciones, adhesiones, salidas y expulsiones",
+          "titulo": "Votaciones, adhesiones, salidas y expulsiones; sus reuniones salen en la agenda (petición del jugador)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3152,7 +3181,7 @@
         },
         {
           "id": "f69-t2",
-          "titulo": "Tramitación con plazos (petición del jugador): los impuestos, las leyes y los presupuestos se registran, se debaten y se votan en una fecha fijada, no al momento; hasta entonces los apoyos pueden cambiar y el Gobierno puede retirar la propuesta",
+          "titulo": "Tramitación con plazos (petición del jugador): los impuestos, las leyes y los presupuestos se registran, se debaten y se votan en una fecha fijada, no al momento; hasta entonces los apoyos pueden cambiar y el Gobierno puede retirar la propuesta. Los impuestos ya tienen fecha de votación desde la v0.35.1",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""

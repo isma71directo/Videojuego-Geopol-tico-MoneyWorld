@@ -1,58 +1,66 @@
 /**
- * Gobierno › Reuniones › Agenda (tarea f34-t3): los días que quedan este mes, quien pide una reunión y
- * lo que propone, lo que vale la palabra del Gobierno, lo prometido y cómo va, y los acuerdos en vigor.
+ * Gobierno › Reuniones › Agenda (tareas f34-t3 y f34-a1): el calendario con las citas, lo que hay cada
+ * día y a quién se puede convocar ese día, quien pide una reunión y las próximas fechas.
  */
 import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dolares, porcentaje, puntos } from '../compartido/formato';
 import { t } from '../i18n';
-import { DIAS_AL_MES, diasLibres, solicitudDe, type Solicitud } from '../sim/agenda-reuniones';
-import type { Acuerdo } from '../sim/acuerdos';
+import { solicitudDe, type Solicitud } from '../sim/agenda-reuniones';
+import { citaEn, impedimentoFecha } from '../sim/citas';
 import config from '../sim/config/reuniones.json';
 import type { Partida } from '../sim/partida';
-import { DEL_PAIS, idDelLider, opinionDe, personajeDe } from '../sim/personajes';
-import { avanceDe, comprobar, valorDe, type Promesa } from '../sim/promesas';
-import { enVigor } from '../sim/reuniones';
+import {
+  DEL_PAIS,
+  idDelLider,
+  lideresCercanos,
+  ministrosConQuienHablar,
+  opinionDe,
+  personajeDe,
+  type IdPersonaje,
+  type Personaje,
+} from '../sim/personajes';
+import {
+  botonReunirse,
+  elegirDia,
+  molestia,
+  primerMes,
+  textoTramo,
+  ultimoMes,
+} from './citar-vista';
+import { crearCalendario, diaCompleto } from './componentes/calendario';
 import { propio } from './consejo-vista';
 import { el, type Hijo } from './dom';
+import { enElDia, entradasDe, marcasDe, nombreCorto, type Entrada } from './entradas-agenda';
 import { boton, nota, titulo } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { quienEs, retratoDelPersonaje } from './personajes-piezas';
 import { medidorDeOpinion, mirarPersonaje } from './personajes-vista';
-import { lineas, lineasMientras, loQueDice, medidorDePalabra } from './reunion-piezas';
-import { botonReunirse, type OpcionesReunion } from './reunion-vista';
-import { crearVista, type VistaRefrescable } from './vista-refrescable';
+import { lineas, loQueDice } from './reunion-piezas';
+import type { OpcionesReunion } from './reunion-vista';
+import { crearVista, refrescarResumenes, type VistaRefrescable } from './vista-refrescable';
 import './estilos/reuniones.css';
 
 const c = 'juego.reuniones';
 const a = `${c}.agenda`;
+/** Las próximas fechas que se enseñan. */
+const PROXIMAS = 6;
 
-const nombreDe = (id: string): string => conQuien(id, nombrePais);
-
-/** Los días del mes para reuniones: los usados y los que quedan. */
-function dias(partida: Partida): HTMLElement {
-  const libres = diasLibres(partida);
-  const { ocupa } = config.agenda;
-  return el(
-    'section',
-    { class: 'agenda__dias' },
-    el(
-      'p',
-      {},
-      el('strong', {}, t(`${a}.quedan.${libres === 1 ? 'uno' : 'varios'}`, { n: libres })),
-      ' ',
-      t(`${a}.deTantos`, { total: DIAS_AL_MES }),
-    ),
-    el(
-      'ul',
-      { class: 'agenda__tira', 'aria-hidden': 'true' },
-      ...Array.from({ length: DIAS_AL_MES }, (_, i) =>
-        el('li', { 'data-usado': String(i < DIAS_AL_MES - libres) }),
-      ),
-    ),
-    nota(t(`${a}.ocupa`, { ministro: ocupa.ministro, otros: ocupa.otros, lider: ocupa.lider })),
-  );
+/** El mes y el día que se miran (sin escoger ninguno, hoy), y a quién más se convocaría. */
+let mes: string | null = null;
+let dia: string | null = null;
+let otro: IdPersonaje | '' = '';
+/** Olvida lo que se miraba (al empezar otra partida). */
+export function olvidarAgenda(): void {
+  mes = null;
+  dia = null;
+  otro = '';
+}
+/** La agenda se verá en un día. */
+export function mirarDia(fecha: string): void {
+  dia = fecha;
+  mes = fecha.slice(0, 7);
+  refrescarResumenes();
 }
 
 /** Quien pide hablar, por qué y lo que propone. */
@@ -96,110 +104,116 @@ function peticion(
   );
 }
 
-/** Lo que se mide en una promesa, con sus unidades. */
-function cifraDe({ tipo }: Promesa, n: number): string | null {
-  switch (tipo) {
-    case 'noRecortar':
-    case 'masGasto':
-    case 'comprarDeuda':
-      return dolares(n);
-    case 'bajarParo':
-    case 'menosDeficit':
-    case 'noSubirImpuestos':
-      return porcentaje(100 * n).replace('-', '−');
-    case 'bajarImpuesto':
-      return `${puntos(n)} %`;
-    default:
-      return null;
-  }
-}
-
-/** En las de aguantar, la cifra es un límite. */
-const LIMITE: Partial<Record<Promesa['tipo'], string>> = {
-  noRecortar: 'hoyMinimo',
-  noSubirImpuestos: 'hoyMaximo',
-};
-
-/** Una promesa pendiente, con lo que falta para cumplirla. */
-function promesaPendiente(partida: Partida, promesa: Promesa): HTMLElement {
-  const avance = avanceDe(partida, promesa);
-  const como = comprobar(partida, promesa);
-  const hoy = cifraDe(promesa, valorDe(partida, promesa, promesa.con));
-  const barra = el('i', {});
-  barra.style.inlineSize = `${100 * avance}%`;
+/** Algo que hay ese día, con lo que se puede hacer. */
+function entrada({ partida, decidir }: OpcionesReunion, x: Entrada): HTMLElement {
+  const { cita } = x;
+  const puntos = cita && !cita.hecha ? molestia(cita, 'cancelar') : null;
   return el(
     'li',
-    { 'data-estado': como },
+    { 'data-tono': x.tono },
+    icono(x.icono),
     el(
       'div',
       {},
-      el('strong', {}, textoPromesa(promesa)),
+      el('strong', {}, x.texto),
       el(
         'span',
         {},
-        t(`${a}.prometido`, {
-          con: nombreDe(promesa.con),
-          fecha: formatearFechaLarga(promesa.hasta),
-        }),
+        cita?.hecha && cita.desde < partida.fecha
+          ? t(`${a}.celebrada`, { fecha: textoTramo(x.desde, x.dias) })
+          : textoTramo(x.desde, x.dias),
       ),
     ),
-    el(
-      'div',
-      { class: 'agenda__avance' },
-      el('span', { class: 'gob__medidor' }, barra),
-      el(
-        'span',
-        {},
-        hoy === null
-          ? t(`${a}.estado.${como}`)
-          : t(`${a}.${LIMITE[promesa.tipo] ?? 'hoyMeta'}`, {
-              hoy,
-              meta: cifraDe(promesa, promesa.meta)!,
+    ...(cita && !cita.hecha
+      ? [
+          el(
+            'div',
+            { class: 'gob__acciones' },
+            boton(t(`${a}.mover`), () => elegirDia(cita.con, cita.id), {
+              'data-foco': `mover-${cita.id}`,
+              'data-que': 'mover',
             }),
-      ),
-    ),
+            boton(
+              puntos ? t(`${a}.cancelar`, { puntos }) : t(`${a}.cancelarSinCoste`),
+              () => decidir({ tipo: 'cancelar', cita: cita.id }),
+              { 'data-foco': `cancelar-${cita.id}`, 'data-que': 'cancelar' },
+            ),
+          ),
+        ]
+      : []),
   );
 }
 
-function acuerdo({ con, pide, hasta, efectos }: Acuerdo): HTMLElement {
-  const malo = pide === 'represalia' || pide === 'amenaza';
-  return el(
-    'li',
-    { 'data-tono': malo ? 'mal' : 'bien' },
+/** Los ministros y los líderes a los que se puede convocar ese día. */
+function otros(partida: Partida, fecha: string): HTMLElement {
+  const sePuede = (p: Personaje | null): p is Personaje =>
+    p !== null && !impedimentoFecha(partida, p, fecha);
+  const grupo = (cual: string, personajes: (Personaje | null)[]): HTMLElement | null => {
+    const suyos = personajes.filter(sePuede);
+    if (suyos.length === 0) return null;
+    return el(
+      'optgroup',
+      { label: t(`${a}.grupos.${cual}`) },
+      ...suyos.map(({ id }) => el('option', { value: id }, nombreCorto(id))),
+    );
+  };
+  const cercanos = lideresCercanos(partida);
+  const resto = Object.keys(partida.paises)
+    .filter((id) => !cercanos.includes(id))
+    .sort((x, y) => nombrePais(x).localeCompare(nombrePais(y), 'es'));
+  const deLider = (id: string): Personaje | null => personajeDe(partida, idDelLider(id));
+  const lista = el(
+    'select',
+    { 'data-foco': 'convocar-otro', 'aria-label': t(`${a}.otros`) },
+    el('option', { value: '' }, t(`${a}.otros`)),
+    grupo('ministros', ministrosConQuienHablar(partida)),
+    grupo('lideres', cercanos.map(deLider)),
+    grupo('mundo', resto.map(deLider)),
+  ) as HTMLSelectElement;
+  lista.value = otro;
+  if (lista.value !== otro) otro = lista.value = '';
+  const accion = el('span', {});
+  const pintar = (): void => {
+    const texto = `${a}.${fecha === partida.fecha ? 'convocarHoy' : 'convocarDia'}`;
+    const suyo = otro && botonReunirse(otro, { texto, fecha, principal: true });
+    accion.replaceChildren(...(suyo ? [suyo] : []));
+  };
+  lista.addEventListener('change', () => {
+    otro = lista.value as IdPersonaje | '';
+    pintar();
+  });
+  pintar();
+  return el('div', { class: 'agenda__otros' }, lista, accion);
+}
+
+/** A quién convocar el día que se mira: los cinco del país y, en una lista, los demás. */
+function convocar(partida: Partida, fecha: string): Hijo[] {
+  const texto = `${a}.${fecha === partida.fecha ? 'convocarHoy' : 'convocarDia'}`;
+  return [
     el(
-      'div',
-      {},
-      el('strong', {}, malo ? t(`${a}.${pide}`) : nombrePeticion(pide)),
-      el('span', {}, t(`${a}.hasta`, { con: nombreDe(con), fecha: formatearFechaLarga(hasta) })),
+      'ul',
+      { class: 'agenda__convocar' },
+      ...DEL_PAIS.flatMap((id) => {
+        const personaje = personajeDe(partida, id);
+        if (!personaje) return [];
+        const ver = el(
+          'button',
+          {
+            type: 'button',
+            class: 'agenda__quien',
+            'data-ir': 'reuniones/personajes',
+            'data-foco': `ver-${id}`,
+          },
+          retratoDelPersonaje(personaje),
+          el('strong', {}, nombreCorto(id)),
+          medidorDeOpinion(opinionDe(partida, personaje)),
+        );
+        ver.addEventListener('click', () => mirarPersonaje(id));
+        return [el('li', {}, ver, botonReunirse(id, { texto, fecha }))];
+      }),
     ),
-    lineas(lineasMientras(efectos)),
-  );
-}
-
-/** Los cinco del país, para convocarlos desde aquí. */
-function convocar(partida: Partida): HTMLElement {
-  return el(
-    'ul',
-    { class: 'agenda__convocar' },
-    ...DEL_PAIS.flatMap((id) => {
-      const personaje = personajeDe(partida, id);
-      if (!personaje) return [];
-      const ver = el(
-        'button',
-        {
-          type: 'button',
-          class: 'agenda__quien',
-          'data-ir': 'reuniones/personajes',
-          'data-foco': `ver-${id}`,
-        },
-        retratoDelPersonaje(personaje),
-        el('strong', {}, t(`${a}.quien.${id}`)),
-        medidorDeOpinion(opinionDe(partida, personaje)),
-      );
-      ver.addEventListener('click', () => mirarPersonaje(id));
-      return [el('li', {}, ver, botonReunirse(id))];
-    }),
-  );
+    otros(partida, fecha),
+  ];
 }
 
 /** En la ficha de otro país: lo que piensa quien lo gobierna y el botón para reunirse. */
@@ -207,7 +221,7 @@ export function reunirseConSuLider(partida: Partida, pais: string): HTMLElement 
   const personaje = personajeDe(partida, idDelLider(pais));
   if (!personaje) return null;
   return crearVista('gob reuniones__lider', (elemento) => {
-    const boton = botonReunirse(personaje.id);
+    const suyo = botonReunirse(personaje.id);
     elemento.replaceChildren(
       el(
         'div',
@@ -215,61 +229,82 @@ export function reunirseConSuLider(partida: Partida, pais: string): HTMLElement 
         el('span', {}, t(`${a}.opinion`)),
         medidorDeOpinion(opinionDe(partida, personaje)),
       ),
-      ...(boton ? [boton] : []),
+      ...(suyo ? [suyo] : []),
     );
   }).elemento;
 }
 
 export function vistaAgenda(opciones: OpcionesReunion): VistaRefrescable {
   const { partida } = opciones;
-  return crearVista('gob reuniones agenda', (elemento) => {
+  const vista = crearVista('gob reuniones agenda', (elemento) => {
     const reuniones = propio(partida)?.reuniones;
     if (!reuniones) {
       elemento.replaceChildren(nota(t('juego.presupuesto.sinDatos')));
       return;
     }
-    const { mesa, palabra, promesas = [] } = reuniones;
+    const hoy = partida.fecha;
+    const mirado = dia ?? hoy;
+    const { mesa } = reuniones;
     const solicitud = solicitudDe(partida);
-    const acuerdos = enVigor(reuniones, partida.fecha);
+    const entradas = entradasDe(partida);
+    const suyas = enElDia(entradas, mirado);
+    const proximas = entradas.filter(({ desde }) => desde > hoy).slice(0, PROXIMAS);
     const partes: Hijo[] = [
-      el(
-        'div',
-        { class: 'agenda__arriba' },
-        dias(partida),
-        el(
-          'section',
-          { class: 'agenda__palabra' },
-          el('p', {}, el('strong', {}, t(`${c}.ventana.palabra`))),
-          medidorDePalabra(palabra),
-          nota(t(`${c}.ventana.palabraNota`)),
-        ),
-      ),
       mesa
         ? el(
             'div',
             { class: 'agenda__enMarcha', role: 'status' },
             icono('mesa-redonda'),
-            el('span', {}, t(`${c}.ventana.enMarcha`, { con: nombreDe(mesa.con) })),
+            el('span', {}, t(`${c}.ventana.enMarcha`, { con: conQuien(mesa.con, nombrePais) })),
             botonReunirse(mesa.con),
           )
         : null,
-      titulo(t(`${a}.piden`)),
-      solicitud ? peticion(opciones, solicitud) : nota(t(`${a}.nadie`)),
-      titulo(t(`${a}.convocar`)),
-      convocar(partida),
-      titulo(t(`${a}.promesas`), promesas.length),
-      promesas.length > 0
+      ...(solicitud ? [titulo(t(`${a}.piden`)), peticion(opciones, solicitud)] : []),
+      crearCalendario({
+        mes: mes ?? mirado.slice(0, 7),
+        hoy,
+        elegido: mirado,
+        marcas: (fecha) => marcasDe(entradas, fecha),
+        alElegir: mirarDia,
+        alCambiarMes: (otroMes) => {
+          mes = otroMes;
+          vista.actualizar();
+        },
+        desde: primerMes(hoy),
+        hasta: ultimoMes(hoy),
+      }),
+      el(
+        'section',
+        { class: 'agenda__dia', 'aria-live': 'polite' },
+        titulo(diaCompleto(mirado)),
+        suyas.length > 0
+          ? el('ul', { class: 'agenda__fechas' }, ...suyas.map((x) => entrada(opciones, x)))
+          : mirado < hoy
+            ? nota(t(`${a}.nadaAntes`))
+            : null,
+        // (Un día ocupado por una cita no admite otra.)
+        ...(mirado >= hoy && !citaEn(partida, mirado) ? convocar(partida, mirado) : []),
+      ),
+      titulo(t(`${a}.proximas`), proximas.length),
+      proximas.length > 0
         ? el(
             'ul',
-            { class: 'agenda__lista' },
-            ...promesas.map((promesa) => promesaPendiente(partida, promesa)),
+            { class: 'agenda__proximas' },
+            ...proximas.map((x) => {
+              const ver = el(
+                'button',
+                { type: 'button', 'data-tono': x.tono, 'data-foco': `ver-${x.id}` },
+                icono(x.icono),
+                el('span', {}, x.texto),
+                el('time', { datetime: x.desde }, formatearFechaLarga(x.desde)),
+              );
+              ver.addEventListener('click', () => mirarDia(x.desde));
+              return el('li', {}, ver);
+            }),
           )
-        : nota(t(`${a}.sinPromesas`)),
-      titulo(t(`${a}.acuerdos`), acuerdos.length),
-      acuerdos.length > 0
-        ? el('ul', { class: 'agenda__lista' }, ...acuerdos.map(acuerdo))
-        : nota(t(`${a}.sinAcuerdos`)),
+        : nota(t(`${a}.sinProximas`)),
     ];
     elemento.replaceChildren(...partes.filter((x): x is Node => x instanceof Node));
   });
+  return vista;
 }

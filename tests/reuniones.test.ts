@@ -42,6 +42,7 @@ import {
   type AccionReunion,
 } from '../src/sim/reuniones';
 import { calidadObjetivo } from '../src/sim/servicios';
+import { reunirYa } from './ayudas/reunir';
 
 const leer = (ruta: string) => JSON.parse(readFileSync(resolve(ruta), 'utf8'));
 const { paises } = leer('public/data/paises-2010.json') as ConjuntoPaises;
@@ -72,7 +73,7 @@ const MAL = suerte(0.999);
 const orden = (partida: Partida, accion: AccionReunion, azar: Azar = BIEN): boolean =>
   decidirReunion(partida, accion, azar);
 const acordar = (partida: Partida, con: IdPersonaje, propuesta: Propuesta, azar = BIEN): void => {
-  expect(orden(partida, { tipo: 'convocar', con })).toBe(true);
+  expect(reunirYa(partida, con, BIEN)).toBe(true);
   expect(orden(partida, { tipo: 'proponer', propuesta }, azar)).toBe(true);
   orden(partida, { tipo: 'terminar' });
 };
@@ -93,7 +94,7 @@ describe('la conversación', () => {
       [MAL, -1],
     ] as const) {
       const partida = nueva();
-      orden(partida, { tipo: 'convocar', con: 'sindicatos' });
+      reunirYa(partida, 'sindicatos', BIEN);
       const { mesa } = reuniones(partida);
       expect(mesa!.temas).toHaveLength(TURNOS);
       for (const tono of ['escuchar', 'datos', 'firmeza'] as const) {
@@ -233,7 +234,7 @@ describe('la mesa', () => {
 
   it('si le falta poco, dice lo que quiere, y aceptarlo es seguro', () => {
     const partida = nueva();
-    orden(partida, { tipo: 'convocar', con: 'empresarios' });
+    reunirYa(partida, 'empresarios', BIEN);
     for (const tono of ['escuchar', 'datos', 'elogio'] as const) {
       orden(partida, { tipo: 'hablar', tono });
     }
@@ -252,7 +253,7 @@ describe('la mesa', () => {
 
   it('a la tercera negativa se levanta, y pedir lo mismo otra vez cuesta más', () => {
     const partida = nueva();
-    orden(partida, { tipo: 'convocar', con: 'prensa' });
+    reunirYa(partida, 'prensa', BIEN);
     const { mesa } = reuniones(partida);
     const propuesta: Propuesta = { pide: 'discrecion', dinero: 0 };
     for (let i = 0; i < 3; i++) {
@@ -432,7 +433,7 @@ describe('las promesas', () => {
 
 describe('las amenazas', () => {
   const amenazar = (partida: Partida, con: IdPersonaje, azar: Azar): void => {
-    orden(partida, { tipo: 'convocar', con });
+    reunirYa(partida, con, BIEN);
     const pide = peticionesPara(personajeDe(partida, con)!)[0]!;
     for (let i = 0; i < 3; i++) {
       orden(partida, { tipo: 'proponer', propuesta: { pide, dinero: 0, amenaza: true } }, azar);
@@ -523,7 +524,7 @@ describe('en el motor', () => {
 
   it('si pasa el día, la reunión se acaba sola', () => {
     const partida = nueva();
-    orden(partida, { tipo: 'convocar', con: 'sindicatos' });
+    reunirYa(partida, 'sindicatos', BIEN);
     const fecha = sumarMeses(partida.fecha, 1);
     partida.fecha = fecha;
     sistemaReuniones([{ ritmo: 'diario', fecha }], partida, crearAzar(1));

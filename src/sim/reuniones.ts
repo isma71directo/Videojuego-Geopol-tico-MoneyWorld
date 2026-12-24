@@ -19,17 +19,18 @@ import {
   mesDeAcuerdos,
   type Acuerdo,
 } from './acuerdos';
-import {
-  diasDe,
-  impedimentoReunion,
-  mesDeAgenda,
-  ocuparDias,
-  rechazarSolicitud,
-  solicitudDe,
-  type Agenda,
-  type Solicitud,
-} from './agenda-reuniones';
+import { mesDeAgenda, rechazarSolicitud, type Solicitud } from './agenda-reuniones';
 import type { Azar } from './azar';
+import {
+  cancelarCita,
+  citar,
+  citasPendientes,
+  impedimentoFecha,
+  impedimentoReunion,
+  moverCita,
+  olvidarCitas,
+  type Cita,
+} from './citas';
 import config from './config/reuniones.json';
 import { elegirTemas, preverTono, TURNOS, type Dicho, type Tema } from './conversacion';
 import type { Sistema } from './motor';
@@ -103,8 +104,9 @@ export interface Reuniones {
   /** La última vez que se habló con cada uno. */
   ultimas?: Record<string, string>;
   mesa?: Reunion;
-  /** Los días usados este mes, quien pide hablar y cuándo pidió hablar cada uno (tarea f34-t3). */
-  agenda?: Agenda;
+  /** Las citas de la agenda, pasadas y por celebrar (tarea f34-a1). */
+  citas?: Cita[];
+  /** Quien pide hablar y cuándo pidió hablar cada uno (tarea f34-t3). */
   solicitud?: Solicitud;
   pedidas?: Record<string, string>;
   // Lo que cambia hoy por todo ello (se calcula cada mes y con cada decisión):
@@ -119,7 +121,10 @@ export interface Reuniones {
 /** Prepara las reuniones del jugador (en una partida nueva o en una guardada sin ellas). */
 export function ponerReuniones(partida: Partida): void {
   const estado = partida.paises[partida.jugador.paisId];
-  if (!conDatos(estado) || estado.reuniones) return;
+  if (!conDatos(estado)) return;
+  // (El cupo de días al mes, que hubo hasta la v0.35.0.)
+  delete (estado.reuniones as { agenda?: unknown } | undefined)?.agenda;
+  if (estado.reuniones) return;
   estado.reuniones = { en2010: referenciaDe(estado), palabra: P.inicial, recuerdos: {} };
   estado.reuniones.en2010.opiniones = Object.fromEntries(
     DEL_PAIS.map((quien) => [quien, opinionDe(partida, personajeDe(partida, quien)!)]),
@@ -180,7 +185,11 @@ export function ponerAlDia(partida: Partida): void {
 // ── La reunión ──
 
 export type AccionReunion =
-  | { tipo: 'convocar'; con: IdPersonaje }
+  /** Convocar a alguien: ahora mismo o, con `fecha`, otro día. */
+  | { tipo: 'convocar'; con: IdPersonaje; fecha?: string }
+  /** Cambiar de día o cancelar una cita de la agenda. */
+  | { tipo: 'mover'; cita: string; fecha: string }
+  | { tipo: 'cancelar'; cita: string }
   /** Decir que no a quien ha pedido una. */
   | { tipo: 'rechazar' }
   /** Contestar al tema que ha sacado. */
@@ -208,11 +217,11 @@ export function reunidoCon(partida: Partida): Personaje | null {
 export const amenazaPendiente = (mesa: Reunion | undefined): boolean =>
   Boolean(mesa?.amenazado && mesa.fin && mesa.fin !== 'acuerdo');
 
-function empezar(partida: Partida, personaje: Personaje, azar: Azar): void {
+function empezar(partida: Partida, personaje: Personaje, cita: Cita, azar: Azar): void {
   const reuniones = reunionesDe(partida)!;
-  const solicitud = solicitudDe(partida);
-  const suya = solicitud?.con === personaje.id ? solicitud : null;
-  ocuparDias(partida, diasDe(partida, personaje));
+  cita.hecha = true;
+  // (Quien ocupa ahora el cargo no tiene por qué proponer lo mismo.)
+  const suya = cita.semilla === personaje.semilla ? cita.pedida : undefined;
   const temas = elegirTemas(partida, personaje, azar);
   reuniones.mesa = {
     con: personaje.id,
@@ -228,7 +237,24 @@ function empezar(partida: Partida, personaje: Personaje, azar: Azar): void {
     enLaMesa: false,
     ...(suya ? { pedida: true, contra: suya.propuesta } : {}),
   };
-  if (suya) delete reuniones.solicitud;
+}
+
+/**
+ * Llega el día de una cita: empieza la reunión con quien ocupe ahora el cargo. Null si ya no se puede
+ * (nadie lo ocupa): la cita se quita.
+ */
+export function celebrarCita(partida: Partida, id: string, azar: Azar): Personaje | null {
+  const reuniones = reunionesDe(partida);
+  const cita = citasPendientes(partida).find((x) => x.id === id);
+  if (!reuniones || !cita) return null;
+  const personaje = personajeDe(partida, cita.con);
+  if (!personaje) {
+    reuniones.citas = reuniones.citas!.filter((x) => x !== cita);
+    return null;
+  }
+  if (reuniones.mesa) terminar(partida, reuniones.mesa);
+  empezar(partida, personaje, cita, azar);
+  return personaje;
 }
 
 /** Lo que cambia su actitud. */
@@ -335,11 +361,17 @@ export function decidirReunion(partida: Partida, accion: AccionReunion, azar: Az
   if (!reuniones) return false;
   if (accion.tipo === 'convocar') {
     const personaje = personajeDe(partida, accion.con);
+    const dia = accion.fecha ?? partida.fecha;
     if (!personaje || impedimentoReunion(partida, personaje)) return false;
-    empezar(partida, personaje, azar);
+    if (impedimentoFecha(partida, personaje, dia)) return false;
+    const cita = citar(partida, personaje, dia);
+    // (La de hoy empieza ahora mismo.)
+    if (dia === partida.fecha) empezar(partida, personaje, cita, azar);
     return true;
   }
   if (accion.tipo === 'rechazar') return rechazarSolicitud(partida);
+  if (accion.tipo === 'cancelar') return cancelarCita(partida, accion.cita);
+  if (accion.tipo === 'mover') return moverCita(partida, accion.cita, accion.fecha);
   const { mesa } = reuniones;
   if (!mesa) return false;
   const personaje = reunidoCon(partida);
@@ -388,6 +420,7 @@ export const sistemaReuniones: Sistema = (pasos, partida, azar) => {
     if (ritmo !== 'mensual') continue;
     ponerReuniones(partida);
     mesDeAcuerdos(partida, fecha);
+    olvidarCitas(partida, fecha);
     mesDeAgenda(partida, fecha, azar);
     ponerAlDia(partida);
     for (const quien of DEL_PAIS) {

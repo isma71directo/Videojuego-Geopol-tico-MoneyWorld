@@ -10,7 +10,6 @@ import type { Efecto } from '../av/sonido';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
-import { diasDe, impedimentoReunion } from '../sim/agenda-reuniones';
 import config from '../sim/config/reuniones.json';
 import { preverTono, TURNOS } from '../sim/conversacion';
 import {
@@ -30,7 +29,6 @@ import {
   opinionDe,
   personajeDe,
   TONOS,
-  type IdPersonaje,
   type Personaje,
   type Tono,
 } from '../sim/personajes';
@@ -93,7 +91,6 @@ export function olvidarReunion(): void {
   ventana?.cerrar(true);
   ventana = null;
   borrador = null;
-  reuniones = null;
 }
 
 /** El gesto que pone según cómo va la reunión. */
@@ -626,42 +623,6 @@ function resultado(
           ),
         ]),
   ];
-}
-
-/** Las reuniones de la partida, para los botones que hay en otras pantallas. */
-let reuniones: OpcionesReunion | null = null;
-export function prepararReuniones(opciones: OpcionesReunion | null): void {
-  reuniones = opciones;
-}
-
-/** El botón para reunirse con alguien, con los días que ocupa (`texto`: la clave de otro que no sea «Reunirse»). */
-export function botonReunirse(
-  id: IdPersonaje,
-  { texto = `${c}.reunirse`, principal = false }: { texto?: string; principal?: boolean } = {},
-): HTMLElement | null {
-  const personaje = reuniones && personajeDe(reuniones.partida, id);
-  if (!reuniones || !personaje) return null;
-  const { partida, decidir } = reuniones;
-  if (mesaDe(partida)?.con === id) {
-    return boton(t(`${v}.volver`), () => abrirReunion({ partida, decidir }), {
-      class: 'boton boton--principal',
-      'data-foco': `reunirse-${id}`,
-      'data-que': 'volver',
-    });
-  }
-  const n = diasDe(partida, personaje);
-  const impide = impedimentoReunion(partida, personaje);
-  return boton(
-    t(`${texto}.${n === 1 ? 'uno' : 'varios'}`, { n }),
-    () => decidir({ tipo: 'convocar', con: id }),
-    {
-      class: principal ? 'boton boton--principal' : 'boton',
-      'data-foco': `reunirse-${id}`,
-      'data-que': 'reunirse',
-      disabled: impide !== null,
-      title: impide ? t(`${c}.impedimento.${impide}`) : undefined,
-    },
-  );
 }
 
 const mesaDe = (partida: Partida): Reunion | undefined => propio(partida)?.reuniones?.mesa;

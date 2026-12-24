@@ -11,17 +11,58 @@
     "amenaza": 3,
     "destapado": -3
   },
-  "$comentarioAgenda": "Días al mes para reuniones y los que ocupa cada una (uno menos si la pide el personaje). Peticiones: la probabilidad de que haya una en un mes si alguien tiene un motivo; por debajo de qué opinión («opinion») o lealtad se quejan; los meses que descansa cada uno; lo que pesa cada clase; lo que recuerdan si no se les atiende; la actitud con la que llegan, y lo que no ofrecen por su cuenta.",
+  "$comentarioAgenda": "Calendario (petición del jugador, 24/12/2026): los días que ocupa cada reunión («ocupa»; uno menos si la pide el personaje), los de antelación que necesita («antelacion»), hasta cuántos días por delante se puede programar («maximo») y la hora a la que empieza («hora»). Al cancelar o cambiar de día una cita, lo que piensa la otra parte: «pronto» o, si faltan menos de «cancelar.dias», «tarde». «recuerda»: los meses que se guardan las citas pasadas. Peticiones: la probabilidad de que haya una en un mes si alguien tiene un motivo; por debajo de qué opinión («opinion») o lealtad se quejan; los meses que descansa cada uno; lo que pesa cada clase; lo que recuerdan si no se les atiende; la actitud con la que llegan, y lo que no ofrecen por su cuenta.",
   "agenda": {
-    "dias": 10,
-    "ocupa": { "ministro": 2, "lider": 5, "otros": 3 },
+    "ocupa": {
+      "ministro": 2,
+      "lider": 5,
+      "otros": 3
+    },
+    "antelacion": {
+      "lider": 7,
+      "otros": 0
+    },
+    "maximo": 120,
+    "hora": 10,
+    "recuerda": 6,
+    "cancelar": {
+      "dias": 7,
+      "pronto": {
+        "puntos": -1,
+        "meses": 3
+      },
+      "tarde": {
+        "puntos": -4,
+        "meses": 8
+      }
+    },
+    "mover": {
+      "pronto": {
+        "puntos": 0,
+        "meses": 1
+      },
+      "tarde": {
+        "puntos": -2,
+        "meses": 4
+      }
+    },
     "probabilidad": 0.4,
     "opinion": 50,
     "lealtad": 42,
     "descansa": 6,
-    "pesos": { "pais": 1, "ministro": 0.5, "lider": 0.5 },
-    "sinAtender": { "puntos": -4, "meses": 8 },
-    "rechazada": { "puntos": -2, "meses": 6 },
+    "pesos": {
+      "pais": 1,
+      "ministro": 0.5,
+      "lider": 0.5
+    },
+    "sinAtender": {
+      "puntos": -4,
+      "meses": 8
+    },
+    "rechazada": {
+      "puntos": -2,
+      "meses": 6
+    },
     "actitud": 6,
     "noOfrecen": ["prestamo", "ayuda", "noDimitir", "discrecion"]
   },
@@ -29,10 +70,28 @@
   "conversacion": {
     "turnos": 3,
     "tonos": {
-      "escuchar": { "p": 0.72, "gana": 4, "pierde": -2 },
-      "datos": { "p": 0.5, "gana": 9, "pierde": -5, "bien": 0.28, "mal": -0.3 },
-      "elogio": { "p": 0.52, "gana": 7, "pierde": -5 },
-      "firmeza": { "p": 0.42, "gana": 11, "pierde": -8 }
+      "escuchar": {
+        "p": 0.72,
+        "gana": 4,
+        "pierde": -2
+      },
+      "datos": {
+        "p": 0.5,
+        "gana": 9,
+        "pierde": -5,
+        "bien": 0.28,
+        "mal": -0.3
+      },
+      "elogio": {
+        "p": 0.52,
+        "gana": 7,
+        "pierde": -5
+      },
+      "firmeza": {
+        "p": 0.42,
+        "gana": 11,
+        "pierde": -8
+      }
     },
     "repetir": -0.22,
     "opinion": 0.003,
@@ -82,53 +141,140 @@
       "ministro": 0,
       "lider": 0
     },
-    "destapado": { "popularidad": -3.5, "opinionPrensa": -5, "meses": [1, 6] },
+    "destapado": {
+      "popularidad": -3.5,
+      "opinionPrensa": -5,
+      "meses": [1, 6]
+    },
     "opinion": 8
   },
   "$comentarioRecuerdos": "Puntos de opinión que deja cada cosa y durante cuántos meses. «favor»: haber cedido sin recibir nada a cambio.",
   "recuerdos": {
-    "acuerdo": { "puntos": 5, "meses": 18 },
-    "favor": { "puntos": -6, "meses": 12 },
-    "regalo": { "puntos": 4, "meses": 18 },
-    "sinAcuerdo": { "puntos": -2, "meses": 6 },
-    "amenaza": { "puntos": -8, "meses": 18 },
-    "amenazaCumplida": { "puntos": -20, "meses": 36 },
-    "promesaCumplida": { "puntos": 10, "meses": 30 },
-    "promesaRota": { "puntos": -26, "meses": 48 },
-    "destapado": { "puntos": -5, "meses": 12 }
+    "acuerdo": {
+      "puntos": 5,
+      "meses": 18
+    },
+    "favor": {
+      "puntos": -6,
+      "meses": 12
+    },
+    "regalo": {
+      "puntos": 4,
+      "meses": 18
+    },
+    "sinAcuerdo": {
+      "puntos": -2,
+      "meses": 6
+    },
+    "amenaza": {
+      "puntos": -8,
+      "meses": 18
+    },
+    "amenazaCumplida": {
+      "puntos": -20,
+      "meses": 36
+    },
+    "promesaCumplida": {
+      "puntos": 10,
+      "meses": 30
+    },
+    "promesaRota": {
+      "puntos": -26,
+      "meses": 48
+    },
+    "destapado": {
+      "puntos": -5,
+      "meses": 12
+    }
   },
   "$comentarioPromesas": "Cada promesa: cuánto convence, en cuántos meses se tiene que cumplir y cuánto tiene que cambiar (tanto por uno del gasto o del impuesto; puntos de paro o de saldo, en tanto por uno). «popularidad»: lo que se gana al cumplirla y lo que se pierde al romperla.",
   "promesas": {
-    "noRecortar": { "vale": 0.16, "meses": 12, "margen": 0.01 },
-    "masGasto": { "vale": 0.24, "meses": 9, "cambio": 0.06 },
-    "noSubirImpuestos": { "vale": 0.17, "meses": 12, "margen": 0.01 },
-    "bajarImpuesto": { "vale": 0.26, "meses": 12, "cambio": 0.08 },
-    "bajarParo": { "vale": 0.2, "meses": 12, "cambio": 0.005 },
-    "menosDeficit": { "vale": 0.2, "meses": 12, "cambio": 0.04 },
-    "seguir": { "vale": 0.22, "meses": 12 },
-    "prioridad": { "vale": 0.24, "meses": 3 },
-    "comprarDeuda": { "vale": 0.24, "meses": 6, "cambio": 0.004 },
-    "ayudaMutua": { "vale": 0.18, "meses": 24 }
+    "noRecortar": {
+      "vale": 0.16,
+      "meses": 12,
+      "margen": 0.01
+    },
+    "masGasto": {
+      "vale": 0.24,
+      "meses": 9,
+      "cambio": 0.06
+    },
+    "noSubirImpuestos": {
+      "vale": 0.17,
+      "meses": 12,
+      "margen": 0.01
+    },
+    "bajarImpuesto": {
+      "vale": 0.26,
+      "meses": 12,
+      "cambio": 0.08
+    },
+    "bajarParo": {
+      "vale": 0.2,
+      "meses": 12,
+      "cambio": 0.005
+    },
+    "menosDeficit": {
+      "vale": 0.2,
+      "meses": 12,
+      "cambio": 0.04
+    },
+    "seguir": {
+      "vale": 0.22,
+      "meses": 12
+    },
+    "prioridad": {
+      "vale": 0.24,
+      "meses": 3
+    },
+    "comprarDeuda": {
+      "vale": 0.24,
+      "meses": 6,
+      "cambio": 0.004
+    },
+    "ayudaMutua": {
+      "vale": 0.18,
+      "meses": 24
+    }
   },
-  "alCumplir": { "popularidad": 0.6 },
-  "alRomper": { "popularidad": -1.8, "otros": -3, "mesesOtros": 12 },
+  "alCumplir": {
+    "popularidad": 0.6
+  },
+  "alRomper": {
+    "popularidad": -1.8,
+    "otros": -3,
+    "mesesOtros": 12
+  },
   "$comentarioClases": "Qué promesas le interesan a cada clase, lo que hacen si se rompe una («represalia») y con qué se les puede amenazar. En las amenazas: lo que hace al cumplirla, de una vez (popularidad, ingresos en tanto por uno del PIB, confianza, producción de los dos países) y mientras dura.",
   "clases": {
     "sindicatos": {
       "promesas": ["noRecortar", "masGasto", "bajarParo", "noSubirImpuestos"],
-      "represalia": { "meses": 9, "sucesos": { "huelga": 1.8, "manifestaciones": 1.3 } },
+      "represalia": {
+        "meses": 9,
+        "sucesos": {
+          "huelga": 1.8,
+          "manifestaciones": 1.3
+        }
+      },
       "amenaza": {
         "vale": 0.24,
         "meses": 12,
         "popularidad": -2,
-        "sucesos": { "huelga": 0.6, "manifestaciones": 1.6 }
+        "sucesos": {
+          "huelga": 0.6,
+          "manifestaciones": 1.6
+        }
       }
     },
     "empresarios": {
       "promesas": ["bajarImpuesto", "noSubirImpuestos", "menosDeficit", "masGasto"],
       "represalia": {
         "meses": 9,
-        "sucesos": { "inversion": 0.6, "cierreEmpresas": 1.4, "traslado": 1.4 }
+        "sucesos": {
+          "inversion": 0.6,
+          "cierreEmpresas": 1.4,
+          "traslado": 1.4
+        }
       },
       "amenaza": {
         "vale": 0.24,
@@ -136,44 +282,79 @@
         "popularidad": 0.6,
         "ingresos": 0.0008,
         "confianza": -4,
-        "sucesos": { "inversion": 0.6, "traslado": 1.4 }
+        "sucesos": {
+          "inversion": 0.6,
+          "traslado": 1.4
+        }
       }
     },
     "oposicion": {
       "promesas": ["masGasto", "noSubirImpuestos", "menosDeficit", "bajarParo"],
-      "represalia": { "meses": 9, "votos": -0.04 },
-      "amenaza": { "vale": 0.24, "meses": 9, "popularidad": 1.2, "votos": -0.05 }
+      "represalia": {
+        "meses": 9,
+        "votos": -0.04
+      },
+      "amenaza": {
+        "vale": 0.24,
+        "meses": 9,
+        "popularidad": 1.2,
+        "votos": -0.05
+      }
     },
     "prensa": {
       "promesas": ["masGasto", "noRecortar", "noSubirImpuestos"],
-      "represalia": { "meses": 9, "alMes": -0.4 },
+      "represalia": {
+        "meses": 9,
+        "alMes": -0.4
+      },
       "amenaza": {
         "vale": 0.24,
         "meses": 9,
         "popularidad": -1.5,
-        "ingresos": 0.00005,
+        "ingresos": 5e-5,
         "alMes": -0.3
       }
     },
     "regiones": {
       "promesas": ["masGasto", "noRecortar"],
-      "represalia": { "meses": 9, "sucesos": { "manifestaciones": 1.5, "disturbios": 1.3 } },
+      "represalia": {
+        "meses": 9,
+        "sucesos": {
+          "manifestaciones": 1.5,
+          "disturbios": 1.3
+        }
+      },
       "amenaza": {
         "vale": 0.24,
         "meses": 12,
         "popularidad": -1,
         "gasto": -0.05,
-        "sucesos": { "manifestaciones": 1.5 }
+        "sucesos": {
+          "manifestaciones": 1.5
+        }
       }
     },
     "ministro": {
       "promesas": ["masGasto", "noRecortar", "seguir", "prioridad"],
-      "represalia": { "meses": 9, "servicio": -3 },
-      "amenaza": { "vale": 0.24, "meses": 0, "popularidad": -0.5, "cesa": true }
+      "represalia": {
+        "meses": 9,
+        "servicio": -3
+      },
+      "amenaza": {
+        "vale": 0.24,
+        "meses": 0,
+        "popularidad": -0.5,
+        "cesa": true
+      }
     },
     "lider": {
       "promesas": ["comprarDeuda", "ayudaMutua"],
-      "represalia": { "meses": 12, "sucesos": { "inversion": 0.85 } },
+      "represalia": {
+        "meses": 12,
+        "sucesos": {
+          "inversion": 0.85
+        }
+      },
       "amenaza": {
         "vale": 0.24,
         "meses": 18,
@@ -190,13 +371,19 @@
       "clase": "sindicatos",
       "base": 0.3,
       "meses": 12,
-      "sucesos": { "huelga": 0.25, "manifestaciones": 0.7 }
+      "sucesos": {
+        "huelga": 0.25,
+        "manifestaciones": 0.7
+      }
     },
     "apoyoRecorte": {
       "clase": "sindicatos",
       "base": 0.14,
       "meses": 9,
-      "sucesos": { "huelga": 0.6, "manifestaciones": 0.55 },
+      "sucesos": {
+        "huelga": 0.6,
+        "manifestaciones": 0.55
+      },
       "recortes": 0.45
     },
     "moderarSalarios": {
@@ -211,7 +398,10 @@
       "clase": "empresarios",
       "base": 0.24,
       "meses": 12,
-      "sucesos": { "cierreEmpresas": 0.4, "traslado": 0.5 },
+      "sucesos": {
+        "cierreEmpresas": 0.4,
+        "traslado": 0.5
+      },
       "paro": -0.003
     },
     "invertir": {
@@ -220,26 +410,64 @@
       "meses": 12,
       "produccion": 0.005,
       "paro": -0.002,
-      "sucesos": { "inversion": 1.3 }
+      "sucesos": {
+        "inversion": 1.3
+      }
     },
-    "apoyoImpuestos": { "clase": "empresarios", "base": 0.16, "meses": 6, "votos": 0.05 },
-    "moderarPrecios": { "clase": "empresarios", "base": 0.2, "meses": 6, "precios": -0.009 },
-    "votos": { "clase": "oposicion", "base": 0.18, "meses": 6, "votos": 0.07, "exige": "vota" },
-    "tregua": { "clase": "oposicion", "base": 0.24, "meses": 8, "alMes": 0.35 },
+    "apoyoImpuestos": {
+      "clase": "empresarios",
+      "base": 0.16,
+      "meses": 6,
+      "votos": 0.05
+    },
+    "moderarPrecios": {
+      "clase": "empresarios",
+      "base": 0.2,
+      "meses": 6,
+      "precios": -0.009
+    },
+    "votos": {
+      "clase": "oposicion",
+      "base": 0.18,
+      "meses": 6,
+      "votos": 0.07,
+      "exige": "vota"
+    },
+    "tregua": {
+      "clase": "oposicion",
+      "base": 0.24,
+      "meses": 8,
+      "alMes": 0.35
+    },
     "calmarCalle": {
       "clase": "oposicion",
       "base": 0.22,
       "meses": 9,
-      "sucesos": { "manifestaciones": 0.55, "disturbios": 0.5 }
+      "sucesos": {
+        "manifestaciones": 0.55,
+        "disturbios": 0.5
+      }
     },
-    "buenTrato": { "clase": "prensa", "base": 0.2, "meses": 6, "alMes": 0.6 },
+    "buenTrato": {
+      "clase": "prensa",
+      "base": 0.2,
+      "meses": 6,
+      "alMes": 0.6
+    },
     "discrecion": {
       "clase": "prensa",
       "base": 0.16,
       "meses": 12,
-      "sucesos": { "corrupcion": 0.4 }
+      "sucesos": {
+        "corrupcion": 0.4
+      }
     },
-    "explicarRecortes": { "clase": "prensa", "base": 0.2, "meses": 9, "recortes": 0.55 },
+    "explicarRecortes": {
+      "clase": "prensa",
+      "base": 0.2,
+      "meses": 9,
+      "recortes": 0.55
+    },
     "gastarMenos": {
       "clase": "regiones",
       "base": 0.16,
@@ -251,16 +479,32 @@
       "clase": "regiones",
       "base": 0.26,
       "meses": 12,
-      "servicios": { "sanidad": 1.5, "educacion": 1.5 }
+      "servicios": {
+        "sanidad": 1.5,
+        "educacion": 1.5
+      }
     },
     "calmaRegional": {
       "clase": "regiones",
       "base": 0.28,
       "meses": 12,
-      "sucesos": { "manifestaciones": 0.6, "disturbios": 0.5 }
+      "sucesos": {
+        "manifestaciones": 0.6,
+        "disturbios": 0.5
+      }
     },
-    "rendirMas": { "clase": "ministro", "base": 0.4, "meses": 12, "servicio": 3 },
-    "noDimitir": { "clase": "ministro", "base": 0.42, "meses": 0, "lealtad": 14 },
+    "rendirMas": {
+      "clase": "ministro",
+      "base": 0.4,
+      "meses": 12,
+      "servicio": 3
+    },
+    "noDimitir": {
+      "clase": "ministro",
+      "base": 0.42,
+      "meses": 0,
+      "lealtad": 14
+    },
     "ahorrar": {
       "clase": "ministro",
       "base": 0.22,
@@ -281,7 +525,9 @@
       "meses": 12,
       "popularidad": 1.2,
       "confianza": 4,
-      "sucesos": { "inversion": 1.2 }
+      "sucesos": {
+        "inversion": 1.2
+      }
     },
     "prestamo": {
       "clase": "lider",

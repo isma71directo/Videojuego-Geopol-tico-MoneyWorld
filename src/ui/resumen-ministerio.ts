@@ -28,7 +28,7 @@ import { dependeDe } from '../sim/presidencia';
 import { listaDePendientes, tocaA } from './cambios-presupuesto';
 import { botonesDePedir, propio, propuestasDe, type OpcionesGobierno } from './consejo-vista';
 import { avisosDe, fichaDelMinistro, tonoDe, type ConGabinete } from './gobierno-piezas';
-import { botonReunirse } from './reunion-vista';
+import { botonReunirse } from './citar-vista';
 import { idDelMinistro } from '../sim/personajes';
 import { conSigno } from './hechos-vista';
 import { mirarMinisterio } from './ministros-vista';

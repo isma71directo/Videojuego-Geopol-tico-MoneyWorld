@@ -147,6 +147,14 @@
   margin-left: 4px;
 }
 
+.partida-barra__dato--pulsable {
+  cursor: pointer;
+}
+
+.partida-barra__dato--pulsable:hover {
+  background: rgb(120 170 255 / 10%);
+}
+
 .partida-barra__dato + .partida-barra__dato {
   box-shadow: -1px 0 0 rgb(255 255 255 / 8%);
 }

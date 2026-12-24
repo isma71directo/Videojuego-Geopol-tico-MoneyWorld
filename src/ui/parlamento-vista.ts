@@ -22,7 +22,7 @@ import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { el, type Hijo } from './dom';
 import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
-import { botonReunirse } from './reunion-vista';
+import { botonReunirse } from './citar-vista';
 import './estilos/parlamento.css';
 
 /** De qué lado está un diputado. */

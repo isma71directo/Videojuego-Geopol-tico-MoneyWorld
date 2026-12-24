@@ -38,7 +38,7 @@ import {
 } from './politica-monetaria';
 import type { Banca } from './banca';
 import { decidirAccion, type OrdenAccion } from './acciones';
-import { decidirReunion, reunidoCon, type AccionReunion } from './reuniones';
+import { celebrarCita, decidirReunion, reunidoCon, type AccionReunion } from './reuniones';
 import { jugarConLaDeuda, type AccionDeuda } from './jugar-deuda';
 import { decidirGobierno, type AccionGobierno } from './gobierno';
 import type { Monedas } from './moneda';
@@ -493,7 +493,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         const antes = reunidoCon(partida);
         if (!decidirReunion(partida, structuredClone(orden.accion), azar)) return [];
         const con = reunidoCon(partida) ?? antes;
-        if (orden.accion.tipo === 'convocar') {
+        // (Si empieza ahora, el tiempo se para; si es para otro día, no.)
+        if (!antes && reunidoCon(partida)) {
           velocidad = 0;
           fraccion = 0;
         }
@@ -643,6 +644,20 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (tramo === hastaSuceso) {
           const [suceso, ...resto] = partida.agenda;
           partida = { ...partida, agenda: resto };
+          // El día de una cita: la partida se para y empieza la reunión (tarea f34-a1).
+          if (suceso!.cita) {
+            const personaje = celebrarCita(partida, suceso!.cita, azar!);
+            if (!personaje) continue;
+            velocidad = 0;
+            fraccion = 0;
+            quedan = 0;
+            mensajes.push(
+              ...gobierno(personaje.clase === 'lider' ? personaje.pais : undefined),
+              ...estado(),
+              { tipo: 'suceso', suceso: suceso!, pausado: true },
+            );
+            continue;
+          }
           // Los que piden una decisión del jugador paran siempre (tarea f18-t3).
           // De los demás, los que haya elegido el jugador (tarea f30-t2).
           const pausado =

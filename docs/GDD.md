@@ -2009,6 +2009,13 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 - **Quién la pide:** casi siempre el jugador. Un personaje, como mucho una vez al mes y solo con un motivo; sale en la agenda con un aviso discreto y caduca con una pequeña consecuencia.
 - **Límite:** una agenda con días. Cada reunión ocupa unos cuantos; la de un líder extranjero, más.
 
+**Ajuste de la agenda (v0.35.1; decisión del jugador, 24/12/2026: «como en Power & Revolution, se puede programar en cualquier día» y que avise de las fechas importantes):**
+
+- **Días reales:** desaparece el cupo de diez días al mes. Cada cita ocupa sus días en el calendario, no puede haber dos a la vez y un líder de otro país necesita unos días de antelación.
+- **El día de la cita:** la partida se para y se abre la reunión. Las demás fechas (una votación, una firma…) avisan con una tarjeta que no la para.
+- **Votaciones con fecha:** una ley de impuestos se registra y se vota unas semanas después; hasta entonces se puede negociar o retirar. Las leyes, los partidos y los debates completos siguen en la Fase 69.
+- **Organismos:** en la agenda salen las reuniones que ya cambian algo (los tipos del banco central o del BCE); las demás llegarán con sus votaciones en la Fase 61.
+
 **Personajes (f34-t1, `src/sim/personajes.ts`):** cada uno tiene un carácter (dialogante, duro, interesado, idealista, orgulloso o prudente), unos intereses y una opinión del Gobierno de 0 a 100. La opinión se calcula sumando motivos, y en pantalla se ve cada uno con sus puntos: el paro, los precios, los impuestos, los servicios que le importan, el dinero que recibe, los escándalos y lo que recuerda. Cuenta también sin reuniones, frente a la que tenía en 2010: los sindicatos descontentos convocan más huelgas, las empresas cierran o se trasladan más, la oposición quita votos, la prensa resta popularidad y en las regiones hay más manifestaciones. Parámetros en `src/sim/config/personajes.json`.
 
 **Reuniones (f34-t2, `src/sim/reuniones.ts`):** al convocar una, el tiempo se para y se abre su ventana.
@@ -2020,10 +2027,12 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 - **Amenazas:** suben la probabilidad con unos caracteres y la bajan con otros. Si no hay acuerdo, hay que cumplirla (tiene un coste) o retirarla (la palabra vale menos).
 - **Nada es gratis:** ceder sin recibir nada baja su opinión; pagar a los sindicatos, la patronal, la oposición o la prensa puede acabar publicándose, y volver a conseguir lo mismo hace cada vez menos.
 
-**Agenda (f34-t3, `src/sim/agenda-reuniones.ts`):** hay 10 días al mes para reuniones. Un ministro ocupa 2; un personaje del país, 3; un líder de otro país, 5. Con la misma persona, una vez al mes como mucho.
+**Agenda (f34-t3 y f34-a1; `src/sim/citas.ts` y `src/sim/agenda-reuniones.ts`):** un calendario en el que se programan las reuniones, hasta 120 días por delante. Un ministro ocupa 2 días; un personaje del país, 3; un líder de otro país, 5, con 7 de antelación. No puede haber dos citas a la vez, ni dos con la misma persona en un mes. Con los demás también se puede hablar hoy mismo.
 
+- **El día de la cita,** a las 10:00, la partida se para y empieza la reunión con quien ocupe el cargo entonces.
+- **Cambiarla o cancelarla:** cancelar baja la opinión de la otra parte 1 punto, y 4 si falta menos de una semana. Cambiarla de día no cuesta nada con tiempo, y 2 puntos a última hora.
 - **Peticiones:** el primer día del mes, como mucho un personaje pide una reunión, y solo si tiene un motivo: algo que le importa va mal y su opinión es baja, un ministro con poca lealtad o un líder con muy buena o muy mala relación. Llega con una propuesta ya hecha, ocupa un día menos y viene con mejor actitud. Sin respuesta en el mes, su opinión baja 4 puntos; si se rechaza, 2. El mismo no insiste en seis meses. El aviso es una tarjeta que no para la partida, de un tipo propio («Reuniones») en los ajustes de avisos.
-- **Pestaña «Agenda»:** los días que quedan, quien pide hablar y lo que propone, la palabra del Gobierno, las promesas pendientes con lo que falta y los acuerdos, represalias y amenazas en vigor. El botón «Reunirse» está también en los ministros, en cada ministerio, en el Parlamento y en la ficha de los demás países.
+- **En pantalla:** la agenda se abre también con un clic en la fecha de la barra. Se escoge un día y a quién convocar, o al revés: el botón «Reunirse» (en los personajes, los ministros, cada ministerio, el Parlamento y la ficha de los demás países) abre el calendario con los días disponibles. La pestaña «Compromisos» enseña la palabra del Gobierno, las promesas pendientes con lo que falta y los acuerdos, represalias y amenazas en vigor.
 
 **La sala (f34-t4, `src/av/escena-reunion.ts`):** la ventana enseña la sala desde el sitio de quien gobierna, con el personaje al otro lado de la mesa. Cada tipo de personaje tiene la suya: carteles y pancarta (sindicatos), una ciudad tras el ventanal (patronal), las columnas de la cámara (oposición), portadas (prensa), un mapa (regiones), una estantería (ministros) y las dos banderas (líderes). La cara y los brazos cambian con la actitud: neutral, receptivo, molesto, la mano tendida si hay acuerdo y la silla vacía si se levanta. Asiente o niega al responder. Siete sonidos propios (empieza, sienta bien, sienta mal, contraoferta, acuerdo, sin acuerdo y petición) y cuatro iconos.
 
@@ -3186,6 +3195,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Los servicios que empeoran quitan popularidad y crecimiento, y los que mejoran, dan algo (v0.34.1) | Sin tocar el presupuesto, un país acumulaba varios años de ingresos sin que nadie notara el deterioro |
 | 23/12/2026 | Reuniones con conversación por turnos y mesa de negociación, con siete clases de personajes, pocas peticiones y una agenda con días (Fase 34) | Respuestas del jugador al plan de la fase |
 | 23/12/2026 | Lo que piensan los sindicatos, los empresarios, la oposición, la prensa y las regiones cuenta también sin reunirse (Fase 34) | Gobernar mal para un grupo tiene consecuencias, aunque no se hable con él (pilar 9) |
+| 24/12/2026 | La agenda pasa a ser un calendario: las reuniones se programan en cualquier día y ocupan los suyos, sin cupo mensual; las votaciones de impuestos y las firmas de acuerdos comerciales tienen fecha, y las fechas importantes salen en la agenda (v0.35.1). | Petición del jugador: como en Power & Revolution. |
 
 ---
 

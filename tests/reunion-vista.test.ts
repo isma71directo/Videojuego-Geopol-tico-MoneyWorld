@@ -27,6 +27,7 @@ import { textoPromesa } from '../src/ui/nombres-reunion';
 import { loQueDice, loQueSeContesta } from '../src/ui/reunion-piezas';
 import { abrirReunion, olvidarReunion } from '../src/ui/reunion-vista';
 import { refrescarResumenes } from '../src/ui/vista-refrescable';
+import { reunirYa } from './ayudas/reunir';
 
 const leer = (ruta: string) => JSON.parse(readFileSync(resolve(ruta), 'utf8'));
 const { paises } = leer('public/data/paises-2010.json') as ConjuntoPaises;
@@ -53,7 +54,7 @@ function reunirse(con: IdPersonaje, valor = 0) {
     decidirReunion(partida, accion, suerte(azar.valor));
     refrescarResumenes();
   };
-  decidir({ tipo: 'convocar', con });
+  reunirYa(partida, con, suerte(azar.valor));
   abrirReunion({ partida, decidir });
   const vista = () => document.querySelector<HTMLElement>('.reunion')!;
   const pulsar = (que: string): void =>

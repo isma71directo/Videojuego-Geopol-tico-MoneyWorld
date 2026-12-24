@@ -64,6 +64,8 @@ export interface OpcionesBarraPartida {
   alAbrirAvisos?: () => void;
   /** Abre el informe del mes (tarea f30-t3). */
   alAbrirInforme?: () => void;
+  /** Un clic en la fecha abre la agenda (tarea f34-a1). */
+  alAbrirAgenda?: () => void;
 }
 
 export interface BarraPartida {
@@ -161,6 +163,7 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
   };
 
   const fecha = el('time', { class: 'partida-barra__valor' });
+  const { alAbrirAgenda } = opciones;
   // La hora (tarea f11-t2): la local de la capital del jugador.
   const reloj = crearRelojAnalogico();
   const textoDeHora = el('span', {});
@@ -180,21 +183,35 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
   const popularidad = el('span', { class: 'partida-barra__valor' });
   const relleno = el('span', { class: 'partida-barra__relleno' });
   const medidor = el('span', { class: 'partida-barra__medidor', 'aria-hidden': 'true' }, relleno);
+  const cajaFecha = dato(
+    'fecha',
+    'calendario',
+    t('juego.partida.fecha'),
+    () => [
+      t('juego.partida.fechaAyuda', {
+        capital,
+        huso: etiquetaHuso(partida.huso.minutos),
+      }),
+      ...(alAbrirAgenda ? [' ', t('juego.partida.fechaAgenda')] : []),
+    ],
+    fecha,
+    hora,
+  );
+  if (alAbrirAgenda) {
+    cajaFecha.setAttribute('role', 'button');
+    cajaFecha.classList.add('partida-barra__dato--pulsable');
+    cajaFecha.addEventListener('click', alAbrirAgenda);
+    cajaFecha.addEventListener('keydown', (evento) => {
+      if (evento.key !== 'Enter' && evento.key !== ' ') return;
+      evento.preventDefault();
+      evento.stopPropagation();
+      alAbrirAgenda();
+    });
+  }
   const datos = el(
     'div',
     { class: 'partida-barra__datos' },
-    dato(
-      'fecha',
-      'calendario',
-      t('juego.partida.fecha'),
-      () =>
-        t('juego.partida.fechaAyuda', {
-          capital,
-          huso: etiquetaHuso(partida.huso.minutos),
-        }),
-      fecha,
-      hora,
-    ),
+    cajaFecha,
     opciones.controles ?? null,
     ...cifras.map(({ id, valor }) =>
       dato(
