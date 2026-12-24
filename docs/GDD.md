@@ -1129,7 +1129,7 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **Hijos por mujer:** bajan poco a poco, deprisa donde son muchos (hacia 1,15). Cada punto de paro por encima del de 2010 los baja un 0,8 %. Se notan con retraso: la mitad del cambio llega en año y medio.
 - **Mortalidad:** con la sanidad de 2010 baja un 1,4 % al año; por cada punto de calidad que se pierde, 0,12 puntos menos (con mala sanidad, sube y se vive menos).
 - **Qué cambia:** los trabajadores disponibles (con ellos, lo que la economía puede producir), los pensionistas (el gasto en pensiones) y los usuarios de la sanidad (sobre todo, mayores) y de la educación (jóvenes): con más usuarios, el mismo dinero da peor servicio. Sustituye al crecimiento fijo de cada nivel de renta.
-- **Comprobado:** diez años simulados dan la población de 2020 con menos de un 5 % de diferencia en los países de más de 40 millones de habitantes (salvo donde pasó algo que en la partida puede no pasar, como los refugiados de Siria en Turquía).
+- **Comprobado:** diez años simulados dan la población de 2020 con menos de un 5 % de diferencia en los países de más de 40 millones de habitantes (salvo en Turquía, Pakistán y Tanzania, entre un 6 y un 7 %; en Turquía, por los refugiados de Siria, que en la partida pueden no llegar).
 - **Pantalla «Política › Población»:** cifras del año, pirámide de edades de ahora, de 2030 y de 2050 (con la de ahora marcada), una tabla de lo que habrá si todo sigue igual (habitantes, trabajadores, mayores, pensiones, uso de la sanidad y alumnos), lo que cambia en un año y su evolución.
 
 **Migración (tarea f35-t2; motor en `src/sim/migracion.ts` y `ley-migracion.ts`, parámetros en `config/migracion.json`):**
