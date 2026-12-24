@@ -66,6 +66,8 @@ export interface OpcionesBarraPartida {
   alAbrirInforme?: () => void;
   /** Un clic en la fecha abre la agenda (tarea f34-a1). */
   alAbrirAgenda?: () => void;
+  /** Las próximas fechas de la agenda, para la explicación de la fecha (tarea f34-a3). */
+  proximasFechas?: () => string[];
 }
 
 export interface BarraPartida {
@@ -193,6 +195,9 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
         huso: etiquetaHuso(partida.huso.minutos),
       }),
       ...(alAbrirAgenda ? [' ', t('juego.partida.fechaAgenda')] : []),
+      ...(opciones.proximasFechas?.() ?? []).map((texto) =>
+        el('span', { class: 'info__linea' }, texto),
+      ),
     ],
     fecha,
     hora,

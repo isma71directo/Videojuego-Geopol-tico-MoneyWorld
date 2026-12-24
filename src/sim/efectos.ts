@@ -6,6 +6,7 @@
  * los efectos vigentes aplicados. Motor puro, sin interfaz.
  */
 import type { EstadoPais } from './partida';
+import { diaDeLaSemana } from './reloj';
 
 export const OPERACIONES = ['sumar', 'multiplicar', 'fijar'] as const;
 export type Operacion = (typeof OPERACIONES)[number];
@@ -64,6 +65,12 @@ const texto = (fecha: Date): string => fecha.toISOString().slice(0, 10);
 export function sumarDias(fecha: string, dias: number): string {
   const [a, m, d] = partes(fecha);
   return texto(new Date(Date.UTC(a, m - 1, d + dias)));
+}
+
+/** Ese día o, si cae en fin de semana, el lunes siguiente (para votar o firmar algo). */
+export function diaHabil(fecha: string): string {
+  const semana = diaDeLaSemana(fecha);
+  return semana >= 5 ? sumarDias(fecha, 7 - semana) : fecha;
 }
 
 /** Suma meses a una fecha; si el día no existe en el mes de llegada, el último del mes. */

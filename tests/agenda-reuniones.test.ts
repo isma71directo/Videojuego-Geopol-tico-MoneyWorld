@@ -319,7 +319,8 @@ describe('la pestaña «Agenda»', () => {
     expect(citaCon(partida, 'sindicatos')!.desde).toBe('2010-01-20');
     expect(marcas(elemento)).toBe(3);
     expect(dia(elemento, '2010-01-21').getAttribute('aria-label')).toContain('sindicatos');
-    expect(elemento.querySelectorAll('.agenda__proximas li')).toHaveLength(1);
+    // (La primera de las próximas fechas: las demás son del país.)
+    expect(elemento.querySelector('.agenda__proximas li')!.textContent).toContain('sindicatos');
     limpio(elemento);
     elemento.querySelector<HTMLButtonElement>('[data-que="cancelar"]')!.click();
     expect(marcas(elemento)).toBe(0);

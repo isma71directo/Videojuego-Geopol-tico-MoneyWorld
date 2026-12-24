@@ -308,7 +308,7 @@
 
 .agenda__fechas > li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 4px 11px;
   align-items: center;
   padding: 10px 12px;
@@ -349,8 +349,14 @@
 
 .agenda__fechas > li > .gob__acciones {
   display: flex;
-  grid-column: 2;
+  grid-column: auto;
+  flex-wrap: wrap;
   gap: 8px;
+  margin: 0;
+}
+
+.agenda__fechas > li > .gob__acciones[data-debajo] {
+  grid-column: 2 / -1;
   margin-block-start: 4px;
 }
 
@@ -479,6 +485,7 @@
   gap: 2px;
 }
 
+.agenda__lista > li > span,
 .agenda__lista > li > div > span,
 .agenda__avance {
   color: var(--texto-suave);
@@ -520,4 +527,15 @@
   align-items: center;
   justify-content: space-between;
   margin: 0;
+}
+
+/* La firma de un acuerdo comercial (tarea f34-a3). */
+.firma {
+  display: grid;
+  gap: 10px;
+}
+
+.firma__titular {
+  margin: 0;
+  font-size: 16px;
 }

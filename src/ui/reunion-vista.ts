@@ -23,6 +23,7 @@ import {
   type Propuesta,
   type TipoPeticion,
 } from '../sim/negociacion';
+import type { Acontecimiento } from '../sim/acontecimientos';
 import type { Partida } from '../sim/partida';
 import {
   CARACTER,
@@ -72,6 +73,8 @@ const ICONO_TONO: Record<Tono, NombreIcono> = {
 export interface OpcionesReunion {
   partida: Partida;
   decidir: (accion: AccionReunion) => void;
+  /** Abre lo que pasó: una votación, una firma… */
+  abrirHecho?: (hecho: Acontecimiento) => void;
 }
 
 /** Lo que se está preparando en la mesa. */
@@ -536,9 +539,17 @@ function resultado(
       { class: 'reunion__fin', 'data-tono': bien ? 'bien' : 'mal', role: 'status' },
       icono(bien ? 'apreton' : 'levantarse'),
       el('strong', {}, t(`${v}.fin.${fin}`)),
-      el('p', {}, t(`${v}.finTexto.${fin}`)),
+      el(
+        'p',
+        {},
+        mesa.firma
+          ? t(`${v}.finTexto.porFirmar`, { fecha: formatearFechaLarga(mesa.firma) })
+          : t(`${v}.finTexto.${fin}`),
+      ),
     ),
-    ...(bien && ultima
+    // (Un acuerdo que se firma otro día aún no ha cambiado nada: tarea f34-a3.)
+    ...(mesa.firma ? [nota(t(`${v}.firmaNota`))] : []),
+    ...(bien && ultima && !mesa.firma
       ? [
           ultima.dinero > 0 ? nota(t(`${v}.pagado`, { dinero: dolares(ultima.dinero) })) : null,
           promesa

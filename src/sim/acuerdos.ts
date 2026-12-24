@@ -86,9 +86,16 @@ export function dejarRecuerdo(
 }
 
 /** Algo de una reunión que queda en el historial del país. */
-function contar(
+export function contar(
   partida: Partida,
-  tipo: 'acuerdoReunion' | 'promesaCumplida' | 'promesaRota' | 'amenazaCumplida' | 'pagoPublicado',
+  tipo:
+    | 'acuerdoReunion'
+    | 'firmaComercial'
+    | 'firmaRechazada'
+    | 'promesaCumplida'
+    | 'promesaRota'
+    | 'amenazaCumplida'
+    | 'pagoPublicado',
   personaje: Personaje,
   datos: {
     popularidad?: number;
@@ -182,7 +189,7 @@ export function firmar(
   const { id } = personaje;
   const { fecha } = partida;
   const d = pide ? PETICION[pide] : null;
-  const fuerza = pide ? fuerzaDe(partida, personaje, pide) : 1;
+  const fuerza = pide ? fuerzaDe(partida, personaje, pide, { pendientes: false }) : 1;
   const deUnaVez = d ? inmediatos(d, fuerza) : {};
   const recibe = pide ? dineroQueDa(partida, personaje, pide) : 0;
   const riesgo = riesgoDePublicarse(partida, personaje, dinero);
@@ -190,7 +197,8 @@ export function firmar(
   estado.tesoreria -= dinero;
   const otro = personaje.clase === 'lider' ? partida.paises[personaje.pais]! : null;
   if (otro) otro.tesoreria += dinero;
-  const hecho = contar(partida, 'acuerdoReunion', personaje, {
+  const tipo = pide === 'comercio' ? 'firmaComercial' : 'acuerdoReunion';
+  const hecho = contar(partida, tipo, personaje, {
     popularidad: deUnaVez.popularidad ?? 0,
     coste: dinero,
     dinero: recibe,

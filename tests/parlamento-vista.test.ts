@@ -123,9 +123,10 @@ describe('Política › Parlamento', () => {
     expect(vista.querySelector('.gob__tramite .votos')).not.toBeNull();
     expect(pendientesDelConsejo(partida)[0]!.texto).toContain('Ley de impuestos');
     // En la agenda, su día.
-    expect(entradasDe(partida)).toMatchObject([
-      { desde: ley!.vota, icono: 'urna', tono: 'fecha', ir: 'parlamento/hemiciclo' },
-    ]);
+    expect(entradasDe(partida)[0]).toMatchObject({
+      ...{ desde: ley!.vota, icono: 'urna', tono: 'fecha' },
+      ir: 'parlamento/hemiciclo',
+    });
     vista.querySelector<HTMLElement>('[data-que="retirar-ley"]')!.click();
     expect(decidir).toHaveBeenCalledWith({ tipo: 'retirar', tramite: ley!.id });
     expect(vista.textContent).not.toContain('Leyes en trámite');

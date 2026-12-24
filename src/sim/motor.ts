@@ -39,7 +39,15 @@ import {
 } from './politica-monetaria';
 import type { Banca } from './banca';
 import { decidirAccion, type OrdenAccion } from './acciones';
-import { celebrarCita, decidirReunion, reunidoCon, type AccionReunion } from './reuniones';
+import { firmasDe } from './firmas';
+import { personajeDe } from './personajes';
+import {
+  celebrarCita,
+  decidirReunion,
+  reunidoCon,
+  type AccionReunion,
+  elDiaDeLaFirma,
+} from './reuniones';
 import { jugarConLaDeuda, type AccionDeuda } from './jugar-deuda';
 import { decidirGobierno, type AccionGobierno } from './gobierno';
 import type { Monedas } from './moneda';
@@ -670,6 +678,14 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
               ...estado(),
               { tipo: 'suceso', suceso: suceso!, pausado: true },
             );
+            continue;
+          }
+          // El de una firma no para: lo que ha pasado llega después, en su aviso (tarea f34-a3).
+          if (suceso!.firma) {
+            const con = firmasDe(partida).find(({ id }) => id === suceso!.firma)?.con;
+            elDiaDeLaFirma(partida, suceso!.firma, azar!);
+            const pais = con && personajeDe(partida, con)?.pais;
+            mensajes.push(...gobierno(pais), ...noticias(), ...estado());
             continue;
           }
           // Los que piden una decisión del jugador paran siempre (tarea f18-t3).

@@ -394,6 +394,8 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   campana: 'megafono',
   campanaFallida: 'megafono',
   acuerdoReunion: 'mesa-redonda',
+  firmaComercial: 'contrato',
+  firmaRechazada: 'contrato',
   promesaCumplida: 'contrato',
   promesaRota: 'contrato',
   amenazaCumplida: 'mesa-redonda',
@@ -447,6 +449,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   escandaloMinistro: 'escandalo',
   ministroDimite: 'escandalo',
   promesaRota: 'escandalo',
+  firmaComercial: 'firmaAcuerdo',
+  firmaRechazada: 'firmaRechazada',
   pagoPublicado: 'escandalo',
 };
 

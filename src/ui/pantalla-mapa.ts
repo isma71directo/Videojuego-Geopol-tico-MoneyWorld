@@ -53,6 +53,9 @@ import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno'
 import { olvidarPersonajes, vistaPersonajes } from './personajes-vista';
 import { impuestosEnTramite, type TramiteImpuestos } from '../sim/medidas';
 import type { AccionReunion } from '../sim/reuniones';
+import { formatearFecha } from '../compartido/fechas';
+import { proximasDe } from './entradas-agenda';
+import { esDeFirma, mostrarFirma } from './firma-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
 import { mirarDia, olvidarAgenda, reunirseConSuLider, vistaAgenda } from './agenda-reuniones-vista';
@@ -643,6 +646,7 @@ export function abrirPantallaMapa(
       mirarDia(fecha === partida!.fecha ? null : fecha);
       void abrirElemento('reuniones', 'agenda');
     },
+    abrirHecho: (hecho: Acontecimiento) => abrirNoticia(hecho),
   };
   if (partida) prepararReuniones(reuniones);
   olvidarNombramientos();
@@ -1154,6 +1158,12 @@ export function abrirPantallaMapa(
         },
       };
     }
+    if (hecho && partida && esDeFirma(hecho)) {
+      return {
+        texto: t('juego.reuniones.firma.ver'),
+        alPulsar: () => mostrarFirma(partida, hecho),
+      };
+    }
     if (solicitud || hecho?.reunion) return verAgenda;
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
@@ -1274,6 +1284,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           reproducir('boton');
           reuniones.verAgenda(partida.fecha);
         },
+        proximasFechas: () =>
+          proximasDe(partida, 3).map(({ desde, texto }) => `${formatearFecha(desde)}: ${texto}`),
         alAbrirAvisos: () => {
           reproducir('boton');
           void abrirElemento('noticias', 'notificaciones');
@@ -1689,6 +1701,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** La ventana de una noticia. */
   function abrirNoticia(hecho: Acontecimiento): void {
     if (hecho.votacion) abrirVotacion(hecho);
+    else if (partida && esDeFirma(hecho)) mostrarFirma(partida, hecho);
     else abrirRespuesta(hecho.pais, hecho.id);
   }
   // Las noticias (tarea f23-t4): la franja de abajo y las marcas en el mapa.

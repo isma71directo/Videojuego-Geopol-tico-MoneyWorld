@@ -1,18 +1,30 @@
-/** Lo que se ve en el calendario de la agenda (tarea f34-a1): cada cita y cada fecha, con su icono. */
+/** Lo que se ve en el calendario de la agenda (tareas f34-a1 a f34-a3): cada cita y cada fecha, con su icono. */
 import type { NombreIcono } from '../av/iconos';
 import { diasEntre } from '../compartido/fechas';
+import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
+import type { Acontecimiento } from '../sim/acontecimientos';
 import { finDe, type Cita } from '../sim/citas';
+import config from '../sim/config/reuniones.json';
 import { sumarDias } from '../sim/efectos';
-import { fechasSenaladas, type FechaSenalada } from '../sim/fechas-senaladas';
+import {
+  fechasPasadas,
+  fechasSenaladas,
+  type ClaseFecha,
+  type FechaSenalada,
+} from '../sim/fechas-senaladas';
+import type { Firma } from '../sim/firmas';
 import type { Partida } from '../sim/partida';
 import type { IdPersonaje } from '../sim/personajes';
 import type { Ministerio } from '../sim/presupuesto';
+import { describirCambio, ES_DE_IMPUESTOS } from './cambios-presupuesto';
 import type { MarcaDia } from './componentes/calendario';
 import { propio } from './consejo-vista';
-import { nombrePais } from './hechos-vista';
+import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
+import { elBancoInicial } from './nombres-banco';
 import { nombreMinisterio } from './nombres-gobierno';
-import { claseDelId, conQuien } from './nombres-reunion';
+import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
+import { elementoDeMinisterio } from './secciones';
 import { nombreDelTramite } from './tramites-vista';
 
 const a = 'juego.reuniones.agenda';
@@ -27,8 +39,12 @@ export interface Entrada {
   corto: string;
   tono: NonNullable<MarcaDia['tono']>;
   cita?: Cita;
+  /** La firma que se puede anular. */
+  firma?: Firma;
   /** Dónde se ve (o se decide) todo lo de esa fecha: «parlamento/hemiciclo». */
   ir?: string;
+  /** Lo que pasó, para abrirlo. */
+  hecho?: Acontecimiento;
 }
 
 /** «Sindicatos», «Francia», «Sanidad». */
@@ -37,42 +53,129 @@ export function nombreCorto(id: IdPersonaje): string {
   if (clase === 'ministro') return nombreMinisterio(de as Ministerio);
   return clase === 'lider' ? nombrePais(de!) : t(`${a}.quien.${clase}`);
 }
+const con = (id: IdPersonaje): string => conQuien(id, nombrePais);
 
 const deLaCita = (cita: Cita): Entrada => ({
   id: cita.id,
   desde: cita.desde,
   dias: cita.dias,
   icono: 'mesa-redonda',
-  texto: t(`${a}.reunionCon`, { con: conQuien(cita.con, nombrePais) }),
+  texto: t(`${a}.reunionCon`, { con: con(cita.con) }),
   corto: nombreCorto(cita.con),
   tono: cita.hecha ? 'pasada' : 'cita',
   cita,
 });
 
-/** Una fecha señalada (tarea f34-a2). */
-function deLaFecha({ id, dia, clase, tramite }: FechaSenalada): Entrada {
-  const ley = nombreDelTramite(tramite);
-  return {
-    id: `fecha-${id}`,
-    desde: dia,
-    dias: 1,
-    icono: clase === 'votacion' ? 'urna' : 'ley',
-    texto: t(`${a}.fechas.${clase}`, { ley }),
-    corto: t(`${a}.cortas.${clase}`),
-    tono: 'fecha',
-    ir: clase === 'votacion' ? 'parlamento/hemiciclo' : 'consejo/orden',
-  };
+const ICONOS: Record<ClaseFecha, NombreIcono> = {
+  votacion: 'urna',
+  tribunales: 'ley',
+  firma: 'contrato',
+  tipos: 'banco',
+  gobernador: 'banco',
+  cambios: 'presupuesto',
+  deuda: 'deuda',
+  promesa: 'reloj-arena',
+  finAcuerdo: 'contrato',
+  peticion: 'reloj-arena',
+  respuesta: 'reloj-arena',
+  finAccion: 'ministros',
+};
+/** Las que son un plazo que se acaba. */
+const PLAZOS: ReadonlySet<ClaseFecha> = new Set(['promesa', 'peticion', 'respuesta']);
+
+/** Lo que cambia de una clase a otra: cómo se dice y a dónde lleva. */
+function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
+  const texto = (datos: Record<string, string | number> = {}, clase: string = x.clase): string =>
+    t(`${a}.fechas.${clase}`, datos);
+  switch (x.clase) {
+    case 'votacion':
+      return { texto: texto({ ley: nombreDelTramite(x.tramite) }), ir: 'parlamento/hemiciclo' };
+    case 'tribunales':
+      return { texto: texto({ ley: nombreDelTramite(x.tramite) }), ir: 'consejo/orden' };
+    case 'firma':
+      return { texto: texto({ con: con(x.firma.con) }), firma: x.firma };
+    case 'tipos':
+    case 'gobernador':
+      return { texto: texto({ banco: elBancoInicial(x.banco) }), ir: 'economia/banco' };
+    case 'cambios': {
+      const { cambios } = x;
+      const deImpuestos = cambios.every(({ tipo }) => ES_DE_IMPUESTOS.has(tipo));
+      return {
+        texto:
+          cambios.length === 1
+            ? texto({ cambio: describirCambio(cambios[0]!) })
+            : texto({ n: cambios.length }, deImpuestos ? 'cambiosImpuestos' : 'cambiosPresupuesto'),
+        ...(deImpuestos ? { icono: 'impuestos' } : {}),
+        ir: deImpuestos ? 'impuestos' : 'presupuesto',
+      };
+    }
+    case 'deuda':
+      return {
+        texto: texto({ dinero: dolares(x.importe) }),
+        ir: `${elementoDeMinisterio('economia')}/deuda`,
+      };
+    case 'promesa':
+      return {
+        texto: texto({ con: con(x.promesa.con), promesa: textoPromesa(x.promesa) }),
+        ir: 'reuniones/compromisos',
+      };
+    case 'finAcuerdo': {
+      const { pide, con: quien } = x.acuerdo;
+      const malo = pide === 'represalia' || pide === 'amenaza';
+      return {
+        texto: malo
+          ? texto({ con: con(quien) }, `fin${pide === 'amenaza' ? 'Amenaza' : 'Represalia'}`)
+          : texto({ con: con(quien), peticion: nombrePeticion(pide) }),
+        ir: 'reuniones/compromisos',
+      };
+    }
+    case 'peticion':
+      return { texto: texto({ con: con(x.con) }) };
+    case 'respuesta':
+      return { texto: texto({ hecho: titularDe(x.hecho) }), hecho: x.hecho };
+    case 'finAccion':
+      return { texto: texto({ accion: nombreDeLaAccion(x.accion) }) };
+  }
 }
+
+const deLaFecha = (x: FechaSenalada): Entrada => ({
+  id: `fecha-${x.id}`,
+  desde: x.dia,
+  dias: 1,
+  icono: ICONOS[x.clase],
+  corto: t(`${a}.cortas.${x.clase}`),
+  tono: PLAZOS.has(x.clase) ? 'plazo' : 'fecha',
+  ...detalleDe(x),
+});
+
+/** Una votación o una firma de hace poco. */
+const deLoPasado = (hecho: Acontecimiento): Entrada => ({
+  id: `hecho-${hecho.id}`,
+  desde: hecho.fecha,
+  dias: 1,
+  icono: hecho.votacion ? 'urna' : 'contrato',
+  texto: titularDe(hecho),
+  corto: t(`${a}.cortas.${hecho.votacion ? 'votacion' : 'firma'}`),
+  tono: 'pasada',
+  hecho,
+});
 
 /** Todo lo que hay en la agenda, por orden. */
 export const entradasDe = (partida: Partida): Entrada[] =>
   [
     ...(propio(partida)?.reuniones?.citas ?? []).map(deLaCita),
     ...fechasSenaladas(partida).map(deLaFecha),
+    ...fechasPasadas(partida, config.agenda.recuerda).map(deLoPasado),
   ].sort((x, y) => x.desde.localeCompare(y.desde));
 
 export const enElDia = (entradas: readonly Entrada[], fecha: string): Entrada[] =>
   entradas.filter((x) => x.desde <= fecha && fecha < finDe(x));
+
+/** Las que quedan: hoy no, desde mañana. */
+export const proximasDe = (partida: Partida, cuantas: number): Entrada[] =>
+  entradasDe(partida)
+    .filter(({ desde }) => desde > partida.fecha)
+    .slice(0, cuantas);
 
 /** Las marcas de un día para el calendario. */
 export const marcasDe = (entradas: readonly Entrada[], fecha: string): MarcaDia[] =>

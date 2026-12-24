@@ -36,6 +36,8 @@ export interface Suceso {
   solicitud?: { personaje: Personaje; tema: Tema };
   /** Si es el día de una cita de la agenda (tarea f34-a1): la partida se para y empieza la reunión. */
   cita?: string;
+  /** Si es el día de la firma de un acuerdo (tarea f34-a3). */
+  firma?: string;
   /**
    * Si pide una decisión al jugador (tarea f18-t3): la partida se para siempre y la pantalla le
    * pregunta; lo que elija vuelve al motor con la orden «decidir» y esta `clave`.

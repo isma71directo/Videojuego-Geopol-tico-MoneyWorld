@@ -150,6 +150,8 @@ export const DECISIONES_HACIENDA = {
   accionRetirada: 'presidencia',
   // Las reuniones con los personajes (src/sim/acuerdos.ts).
   acuerdoReunion: 'presidencia',
+  firmaComercial: 'exteriores',
+  firmaRechazada: 'exteriores',
   promesaCumplida: 'presidencia',
   promesaRota: 'presidencia',
   amenazaCumplida: 'presidencia',

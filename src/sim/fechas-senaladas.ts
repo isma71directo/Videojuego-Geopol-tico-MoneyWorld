@@ -4,24 +4,138 @@
  *
  * Motor puro, sin interfaz.
  */
+import type { TipoAccion } from './acciones-datos';
+import type { Acontecimiento } from './acontecimientos';
+import type { Acuerdo } from './acuerdos';
+import { solicitudDe } from './agenda-reuniones';
+import { sumarMeses } from './efectos';
+import type { Firma } from './firmas';
 import type { Tramite } from './medidas';
 import type { Partida } from './partida';
+import type { IdPersonaje } from './personajes';
+import { mandoDe, proximaReunion } from './politica-monetaria';
+import type { CambioPresupuesto } from './presupuesto';
+import type { Promesa } from './promesas';
+import { bancoDelPais } from './uniones';
 
 /** Una fecha: qué pasa y cuándo. */
-export type FechaSenalada = { id: string; dia: string } & {
-  /** Se vota una ley, o los tribunales deciden sobre una orden. */
-  clase: 'votacion' | 'tribunales';
-  tramite: Tramite;
-};
+export type FechaSenalada = { id: string; dia: string } & (
+  | {
+      /** Se vota una ley, o los tribunales deciden sobre una orden. */
+      clase: 'votacion' | 'tribunales';
+      tramite: Tramite;
+    }
+  /** Se firma un acuerdo comercial. */
+  | { clase: 'firma'; firma: Firma }
+  /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
+  | { clase: 'tipos' | 'gobernador'; banco: string }
+  /** Entran en vigor unos cambios del presupuesto o de los impuestos. */
+  | { clase: 'cambios'; cambios: CambioPresupuesto[] }
+  /** Vence deuda del Estado (dólares). */
+  | { clase: 'deuda'; importe: number }
+  /** Acaba el plazo de una promesa, un acuerdo, una petición de reunión o una respuesta. */
+  | { clase: 'promesa'; promesa: Promesa }
+  | { clase: 'finAcuerdo'; acuerdo: Acuerdo }
+  | { clase: 'peticion'; con: IdPersonaje }
+  | { clase: 'respuesta'; hecho: Acontecimiento }
+  /** Acaba un programa o una intervención de un ministerio. */
+  | { clase: 'finAccion'; accion: TipoAccion }
+);
+export type ClaseFecha = FechaSenalada['clase'];
 
-/** Todas, por orden. */
+/** Si varias caen el mismo día, en este orden: antes lo que se puede decidir o perder. */
+const ORDEN: readonly ClaseFecha[] = [
+  'respuesta',
+  'votacion',
+  'firma',
+  'promesa',
+  'peticion',
+  'tribunales',
+  'cambios',
+  'tipos',
+  'finAccion',
+  'finAcuerdo',
+  'gobernador',
+  'deuda',
+];
+
+/** Todas las que quedan, por orden. */
 export function fechasSenaladas(partida: Partida): FechaSenalada[] {
-  const estado = partida.paises[partida.jugador.paisId];
-  const fechas = (estado?.gabinete?.mesa?.tramites ?? []).map((tramite): FechaSenalada => ({
-    id: tramite.id,
-    dia: tramite.vota,
-    clase: tramite.via === 'orden' ? 'tribunales' : 'votacion',
-    tramite,
-  }));
-  return fechas.sort((a, b) => a.dia.localeCompare(b.dia));
+  const { fecha: hoy, jugador } = partida;
+  const estado = partida.paises[jugador.paisId];
+  if (!estado) return [];
+  const fechas: FechaSenalada[] = [];
+
+  for (const tramite of estado.gabinete?.mesa?.tramites ?? []) {
+    const clase = tramite.via === 'orden' ? 'tribunales' : 'votacion';
+    fechas.push({ id: tramite.id, dia: tramite.vota, clase, tramite });
+  }
+
+  const { firmas = [], promesas = [], acuerdos = [] } = estado.reuniones ?? {};
+  for (const firma of firmas) fechas.push({ id: firma.id, dia: firma.dia, clase: 'firma', firma });
+  for (const promesa of promesas) {
+    fechas.push({ id: `promesa-${promesa.id}`, dia: promesa.hasta, clase: 'promesa', promesa });
+  }
+  for (const acuerdo of acuerdos) {
+    fechas.push({ id: `fin-${acuerdo.id}`, dia: acuerdo.hasta, clase: 'finAcuerdo', acuerdo });
+  }
+  const solicitud = solicitudDe(partida);
+  if (solicitud) {
+    const { con, hasta } = solicitud;
+    fechas.push({ id: `peticion-${con}`, dia: hasta, clase: 'peticion', con });
+  }
+
+  // (Solo la próxima: se decide cada mes.)
+  const uno = proximaReunion(hoy);
+  const mando = mandoDe(partida, jugador.paisId);
+  const idBanco = bancoDelPais(jugador.paisId, partida);
+  const banco = partida.bancos?.[idBanco];
+  if (mando === 'union' || mando === 'independiente') {
+    fechas.push({ id: 'tipos', dia: uno, clase: 'tipos', banco: idBanco });
+  }
+  if (banco && mando !== 'sigue') {
+    fechas.push({
+      id: 'mandato',
+      dia: banco.gobernador.hasta,
+      clase: 'gobernador',
+      banco: idBanco,
+    });
+  }
+
+  const { presupuesto } = estado;
+  if (presupuesto) {
+    const vence = presupuesto.vencimientos[0] ?? 0;
+    if (vence > 0) fechas.push({ id: 'deuda', dia: uno, clase: 'deuda', importe: vence });
+    // (Lo que se aplica el mismo día, junto.)
+    const porDia = new Map<string, CambioPresupuesto[]>();
+    for (const { cambio, desde } of presupuesto.pendientes) {
+      porDia.set(desde, [...(porDia.get(desde) ?? []), cambio]);
+    }
+    for (const [dia, cambios] of porDia) {
+      fechas.push({ id: `cambios-${dia}`, dia, clase: 'cambios', cambios });
+    }
+  }
+
+  for (const { id, tipo, hasta } of estado.acciones ?? []) {
+    if (hasta) fechas.push({ id: `accion-${id}`, dia: hasta, clase: 'finAccion', accion: tipo });
+  }
+  for (const { pais, hecho: id, limite } of partida.emergencias ?? []) {
+    const hecho = pais === jugador.paisId ? estado.historial?.find((h) => h.id === id) : undefined;
+    if (hecho) fechas.push({ id: `respuesta-${id}`, dia: limite, clase: 'respuesta', hecho });
+  }
+
+  return fechas
+    .filter(({ dia }) => dia >= hoy)
+    .sort((a, b) => a.dia.localeCompare(b.dia) || ORDEN.indexOf(a.clase) - ORDEN.indexOf(b.clase));
+}
+
+/** Las votaciones y las firmas de los últimos meses, para el calendario. */
+export function fechasPasadas(partida: Partida, meses: number): Acontecimiento[] {
+  const desde = sumarMeses(partida.fecha, -meses);
+  return (partida.paises[partida.jugador.paisId]?.historial ?? []).filter(
+    ({ fecha, votacion, reunion }) =>
+      fecha >= desde &&
+      fecha <= partida.fecha &&
+      ((votacion && !votacion.decreto) || reunion?.pide === 'comercio'),
+  );
 }

@@ -40,6 +40,7 @@ import {
   reunidoCon,
   sistemaReuniones,
   type AccionReunion,
+  elDiaDeLaFirma,
 } from '../src/sim/reuniones';
 import { calidadObjetivo } from '../src/sim/servicios';
 import { reunirYa } from './ayudas/reunir';
@@ -225,6 +226,11 @@ describe('la mesa', () => {
     const suma = (id: string): number =>
       (partida.paises[id]!.enCurso ?? []).reduce((t, x) => t + x.productividad * x.meses, 0);
     acordar(partida, idDelLider('FRA'), { pide: 'comercio', dinero: 0 });
+    // (Cuenta desde que se firma: tarea f34-a3.)
+    expect(suma('ESP')).toBe(0);
+    const [firma] = reuniones(partida).firmas!;
+    partida.fecha = firma!.dia;
+    elDiaDeLaFirma(partida, firma!.id, BIEN);
     expect(suma('ESP')).toBeGreaterThan(0.002);
     expect(suma('FRA')).toBeGreaterThan(0.001);
     pasar(partida, 25);

@@ -30,7 +30,14 @@ import {
 import { crearCalendario, diaCompleto } from './componentes/calendario';
 import { propio } from './consejo-vista';
 import { el, type Hijo } from './dom';
-import { enElDia, entradasDe, marcasDe, nombreCorto, type Entrada } from './entradas-agenda';
+import {
+  enElDia,
+  entradasDe,
+  marcasDe,
+  nombreCorto,
+  proximasDe,
+  type Entrada,
+} from './entradas-agenda';
 import { boton, nota, titulo } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
@@ -44,7 +51,7 @@ import './estilos/reuniones.css';
 const c = 'juego.reuniones';
 const a = `${c}.agenda`;
 /** Las próximas fechas que se enseñan. */
-const PROXIMAS = 6;
+const PROXIMAS = 8;
 
 /** El mes y el día que se miran (sin escoger ninguno, hoy), y a quién más se convocaría. */
 let mes: string | null = null;
@@ -105,40 +112,39 @@ function peticion(
 }
 
 /** Algo que hay ese día, con lo que se puede hacer. */
-function entrada({ partida, decidir }: OpcionesReunion, x: Entrada): HTMLElement {
-  const { cita } = x;
-  const puntos = cita && !cita.hecha ? molestia(cita, 'cancelar') : null;
-  return el(
-    'li',
-    { 'data-tono': x.tono },
-    icono(x.icono),
-    el(
-      'div',
-      {},
-      el('strong', {}, x.texto),
-      el(
-        'span',
-        {},
-        cita?.hecha && cita.desde < partida.fecha
-          ? t(`${a}.celebrada`, { fecha: textoTramo(x.desde, x.dias) })
-          : textoTramo(x.desde, x.dias),
-      ),
-    ),
-    ...(cita && !cita.hecha
+function entrada({ partida, decidir, abrirHecho }: OpcionesReunion, x: Entrada): HTMLElement {
+  const { cita, firma, hecho } = x;
+  const pendiente = cita && !cita.hecha ? cita : null;
+  const puntos = pendiente ? molestia(pendiente, 'cancelar') : null;
+  const botones = [
+    ...(pendiente
       ? [
-          el(
-            'div',
-            { class: 'gob__acciones' },
-            boton(t(`${a}.mover`), () => elegirDia(cita.con, cita.id), {
-              'data-foco': `mover-${cita.id}`,
-              'data-que': 'mover',
-            }),
-            boton(
-              puntos ? t(`${a}.cancelar`, { puntos }) : t(`${a}.cancelarSinCoste`),
-              () => decidir({ tipo: 'cancelar', cita: cita.id }),
-              { 'data-foco': `cancelar-${cita.id}`, 'data-que': 'cancelar' },
-            ),
+          boton(t(`${a}.mover`), () => elegirDia(pendiente.con, pendiente.id), {
+            'data-foco': `mover-${pendiente.id}`,
+            'data-que': 'mover',
+          }),
+          boton(
+            puntos ? t(`${a}.cancelar`, { puntos }) : t(`${a}.cancelarSinCoste`),
+            () => decidir({ tipo: 'cancelar', cita: pendiente.id }),
+            { 'data-foco': `cancelar-${pendiente.id}`, 'data-que': 'cancelar' },
           ),
+        ]
+      : []),
+    ...(firma
+      ? [
+          boton(
+            t(`${a}.anularFirma`, { puntos: String(-config.firma.anular.puntos) }),
+            () => decidir({ tipo: 'anularFirma', firma: firma.id }),
+            { 'data-foco': `anular-${firma.id}`, 'data-que': 'anular-firma' },
+          ),
+        ]
+      : []),
+    ...(hecho && abrirHecho
+      ? [
+          boton(t(`${a}.verlo`), () => abrirHecho(hecho), {
+            'data-foco': `ver-${x.id}`,
+            'data-que': 'ver-hecho',
+          }),
         ]
       : []),
     ...(x.ir
@@ -150,6 +156,33 @@ function entrada({ partida, decidir }: OpcionesReunion, x: Entrada): HTMLElement
           ),
         ]
       : []),
+  ];
+  return el(
+    'li',
+    { 'data-tono': x.tono },
+    icono(x.icono),
+    el(
+      'div',
+      {},
+      el('strong', {}, x.texto),
+      // (Lo de un solo día ya tiene su fecha en el título.)
+      x.dias > 1
+        ? el(
+            'span',
+            {},
+            cita?.hecha && cita.desde < partida.fecha
+              ? t(`${a}.celebrada`, { fecha: textoTramo(x.desde, x.dias) })
+              : textoTramo(x.desde, x.dias),
+          )
+        : null,
+    ),
+    botones.length > 0
+      ? el(
+          'div',
+          { class: 'gob__acciones', 'data-debajo': pendiente || firma ? 'true' : undefined },
+          ...botones,
+        )
+      : null,
   );
 }
 
@@ -257,7 +290,7 @@ export function vistaAgenda(opciones: OpcionesReunion): VistaRefrescable {
     const solicitud = solicitudDe(partida);
     const entradas = entradasDe(partida);
     const suyas = enElDia(entradas, mirado);
-    const proximas = entradas.filter(({ desde }) => desde > hoy).slice(0, PROXIMAS);
+    const proximas = proximasDe(partida, PROXIMAS);
     const partes: Hijo[] = [
       mesa
         ? el(

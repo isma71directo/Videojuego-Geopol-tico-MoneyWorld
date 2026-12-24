@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.35.0",
-  "actualizado": "2026-12-24T01:17:12Z",
+  "actualizado": "2026-12-24T01:32:30Z",
   "faseActiva": "fase-35",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Fase 34 cerrada (v0.35.0, PR #57 abierto). En marcha la v0.35.1: agenda en forma de calendario, votaciones con fecha y fechas importantes.",
-    "siguientePaso": "f34-a3: firmas de acuerdos comerciales con fecha y demás fechas importantes en la agenda",
+    "resumen": "Agenda como en Power & Revolution (v0.35.1): reuniones en cualquier día, votaciones de impuestos y firmas de acuerdos comerciales con fecha, y todas las fechas importantes en el calendario.",
+    "siguientePaso": "Cerrar la v0.35.1 y actualizar el PR",
     "pendienteDelJugador": ["Probar y fusionar el PR de la v0.35.0"]
   },
   "etapas": [
@@ -1950,9 +1950,9 @@
           "titulo": "Fechas importantes en la agenda: votaciones, firma de acuerdos comerciales, decisiones del banco central, plazos y vencimientos",
           "version": "0.35.1",
           "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-24",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },

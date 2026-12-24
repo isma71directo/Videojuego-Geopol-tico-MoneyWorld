@@ -2040,6 +2040,16 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 - **Mientras tanto:** en Política › Parlamento, en el Consejo de Ministros y en «Decisiones pendientes» sale con su fecha y con cómo se votaría hoy. Se puede hacer una campaña para explicarla, reunirse con la oposición o retirarla (−0,6 de popularidad, siempre menos que perder la votación).
 - **El día de la votación** cuenta el apoyo que haya entonces: si ha bajado la popularidad o se ha roto un acuerdo, una ley que se ganaba puede perderse. El resultado llega en una tarjeta que no para la partida y abre el recuento; en Ajustes se puede pedir que la pare.
 
+**Firmas (f34-a3; `src/sim/firmas.ts`):**
+
+- **Con fecha:** un acuerdo comercial se acuerda en la reunión y se firma a los 30 días, en día laborable. Hasta entonces no cambia nada y no se puede pedir otro al mismo país. Los demás acuerdos valen desde la reunión.
+- **Puede no firmarse:** si la opinión de la otra parte baja más de 8 puntos antes de ese día (una amenaza, una promesa rota…), no firma y se pierden 0,8 puntos de popularidad. En «Compromisos» se ve la opinión de hoy y la mínima.
+- **Anularla** baja su opinión 6 puntos durante un año y la palabra del Gobierno, 4.
+- **Tiene un límite:** cada acuerdo comercial en vigor deja en el 80 % lo que aporta el siguiente, para que firmar con todos los países no sea crecer sin fin.
+- **El día de la firma** no para la partida: llega una tarjeta con «Ver la firma», que enseña el documento con las dos banderas, las dos firmas (cada persona tiene la suya) y lo que cambia en cada país. Dos sonidos propios: se firma y no se firma.
+
+**Fechas importantes (f34-a3; `src/sim/fechas-senaladas.ts`):** la agenda enseña también, cada una con su icono y un botón que lleva a donde se decide: votaciones, decisiones de los tribunales, firmas, reuniones del banco central sobre los tipos de interés (solo las que influyen en el país), fin del mandato de su gobernador, entrada en vigor de cambios del presupuesto y de los impuestos, vencimientos de deuda, fin de las medidas de los ministerios, plazos de las promesas, de las peticiones y de las respuestas a una emergencia, y fin de los acuerdos. Las votaciones y las firmas pasadas se quedan seis meses en el calendario. Al pasar el ratón por la fecha de la barra salen las tres próximas. Las reuniones de los demás organismos llegan con ellos (Fase 61).
+
 **La sala (f34-t4, `src/av/escena-reunion.ts`):** la ventana enseña la sala desde el sitio de quien gobierna, con el personaje al otro lado de la mesa. Cada tipo de personaje tiene la suya: carteles y pancarta (sindicatos), una ciudad tras el ventanal (patronal), las columnas de la cámara (oposición), portadas (prensa), un mapa (regiones), una estantería (ministros) y las dos banderas (líderes). La cara y los brazos cambian con la actitud: neutral, receptivo, molesto, la mano tendida si hay acuerdo y la silla vacía si se levanta. Asiente o niega al responder. Siete sonidos propios (empieza, sienta bien, sienta mal, contraoferta, acuerdo, sin acuerdo y petición) y cuatro iconos.
 
 Parámetros en `src/sim/config/reuniones.json`.

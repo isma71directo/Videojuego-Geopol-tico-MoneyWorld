@@ -66,6 +66,20 @@
     "actitud": 6,
     "noOfrecen": ["prestamo", "ayuda", "noDimitir", "discrecion"]
   },
+  "$comentarioFirma": "Un acuerdo comercial se firma a los «dias» de acordarlo (o el lunes siguiente), a la «hora». La otra parte no firma si su opinión ha bajado más de «margen» puntos desde que se acordó. «anular»: lo que se recuerda y lo que pierde la palabra del Gobierno si el jugador se echa atrás; «noFirma»: lo que cuesta que no firme la otra parte.",
+  "firma": {
+    "dias": 30,
+    "hora": 12,
+    "margen": 8,
+    "anular": {
+      "puntos": -6,
+      "meses": 12,
+      "palabra": -4
+    },
+    "noFirma": {
+      "popularidad": -0.8
+    }
+  },
   "$comentarioConversacion": "Turnos y tonos: la probabilidad de acertar con cada uno («p»), lo que da y lo que quita a su actitud, y lo que cambia si los datos van bien o mal. Repetir un tono convence menos. Lo que piensa el personaje cuenta «opinion» por punto. La actitud, al acabar, deja un pequeño recuerdo.",
   "conversacion": {
     "turnos": 3,
@@ -548,5 +562,7 @@
     }
   },
   "$comentarioFuerza": "Volver a conseguir lo mismo en poco tiempo hace menos: esto por cada vez.",
-  "fuerza": 0.7
+  "fuerza": 0.7,
+  "$comentarioOtroComercio": "Cada acuerdo comercial en vigor con otro país deja esto de lo que aporta el siguiente: parte de lo que se vende a uno se deja de vender a otro. Así, firmar con todo el mundo tiene un límite.",
+  "otroComercio": 0.8
 }

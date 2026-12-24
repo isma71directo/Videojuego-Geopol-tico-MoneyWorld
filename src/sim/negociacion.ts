@@ -165,7 +165,7 @@ export function enApuros(
   );
 }
 
-export type Impedimento = 'vota' | 'apuros' | 'enVigor';
+export type Impedimento = 'vota' | 'apuros' | 'enVigor' | 'porFirmar';
 
 /** Por qué no se puede pedir algo hoy, o null si se puede. */
 export function impedimentoPeticion(
@@ -184,6 +184,9 @@ export function impedimentoPeticion(
   ) {
     return 'enVigor';
   }
+  if (estado.reuniones?.firmas?.some((x) => x.con === personaje.id && x.propuesta.pide === pide)) {
+    return 'porFirmar';
+  }
   return null;
 }
 
@@ -198,13 +201,33 @@ export function vecesConseguida(partida: Partida, con: string, pide: TipoPeticio
   ).length;
 }
 
-/** La fuerza que tendría un acuerdo: lo repetido hace menos; el comercio, según el tamaño del otro. */
-export function fuerzaDe(partida: Partida, personaje: Personaje, pide: TipoPeticion): number {
+/** Los acuerdos comerciales con otros países: los que están en vigor y, si se quiere, los que esperan su firma. */
+function otroComercio(partida: Partida, con: string, pendientes: boolean): number {
+  const { acuerdos = [], firmas = [] } = propio(partida).reuniones ?? {};
+  return (
+    acuerdos.filter((a) => a.pide === 'comercio' && a.con !== con && a.hasta > partida.fecha)
+      .length +
+    (pendientes ? firmas.filter((x) => x.con !== con && x.propuesta.pide === 'comercio').length : 0)
+  );
+}
+
+/**
+ * La fuerza que tendría un acuerdo: lo repetido hace menos; el comercio, según el tamaño del otro y los
+ * acuerdos que ya hay. Al firmar no se cuentan los `pendientes`: los de antes ya se han firmado, y los
+ * que se acordaron después no quitan nada a este.
+ */
+export function fuerzaDe(
+  partida: Partida,
+  personaje: Personaje,
+  pide: TipoPeticion,
+  { pendientes = true } = {},
+): number {
   const veces = config.fuerza ** vecesConseguida(partida, personaje.id, pide);
   if (pide !== 'comercio') return veces;
   const otro = partida.paises[personaje.pais] as PaisConDatos;
   const razon = pibNominal(otro.economia) / Math.max(1, pibNominal(propio(partida).economia));
-  return veces * entre(Math.sqrt(razon), 0.05, 1.2);
+  const otros = config.otroComercio ** otroComercio(partida, personaje.id, pendientes);
+  return veces * otros * entre(Math.sqrt(razon), 0.05, 1.2);
 }
 
 const porFuerza = (factor: number, f: number): number => factor ** f;

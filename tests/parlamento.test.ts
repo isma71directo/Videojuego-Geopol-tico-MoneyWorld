@@ -73,6 +73,10 @@ const suerte = (n: number): Azar => {
   return { ...crearAzar(1), siguiente: () => (i++ < 0 ? n : (i * 0.0667) % 1) };
 };
 
+/** De las fechas señaladas, las votaciones. */
+const votaciones = (partida: Partida) =>
+  fechasSenaladas(partida).filter(({ clase }) => clase === 'votacion');
+
 describe('la cámara de cada país', () => {
   it('España tiene 350 diputados; los que no se saben, según su población', () => {
     expect(espana(nueva()).camara).toEqual({
@@ -280,7 +284,7 @@ describe('una ley de impuestos se vota en su fecha (tarea f34-a2)', () => {
     expect(registrar(partida, cambio)).toBeUndefined();
     expect(registrar(partida, cambio, sube(partida, 'tabaco', 1.1))!.cambios).toHaveLength(1);
     // Y sale en la agenda.
-    expect(fechasSenaladas(partida).map(({ clase, dia }) => [clase, dia])).toEqual([
+    expect(votaciones(partida).map(({ clase, dia }) => [clase, dia])).toEqual([
       ['votacion', ley.vota],
       ['votacion', ley.vota],
     ]);
@@ -335,7 +339,7 @@ describe('una ley de impuestos se vota en su fecha (tarea f34-a2)', () => {
     expect(cuesta).toBeGreaterThan(0);
     expect(cuesta).toBeLessThan(-preverTramite(estado, ley)!.siSePierde);
     expect(estado.historial!.at(-1)!.tipo).toBe('leyRetirada');
-    expect(fechasSenaladas(partida)).toEqual([]);
+    expect(votaciones(partida)).toEqual([]);
     expect(decidirGobierno(partida, retirar, crearAzar(1))).toBe(false);
     // Ya no se vota, y se puede volver a presentar.
     elDia(partida, ley);

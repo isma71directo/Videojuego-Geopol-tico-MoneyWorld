@@ -3344,6 +3344,16 @@
           "nombre": "Ley retirada",
           "titular": "El Gobierno de {pais} retira una ley antes de la votación",
           "texto": "La propuesta no llega a votarse y las normas no cambian."
+        },
+        "firmaComercial": {
+          "nombre": "Acuerdo comercial firmado",
+          "titular": "{pais} firma un acuerdo comercial con {con}",
+          "texto": "El comercio entre los dos países aumenta y la producción crece."
+        },
+        "firmaRechazada": {
+          "nombre": "Acuerdo comercial sin firmar",
+          "titular": "El acuerdo comercial de {pais} con {con} se queda sin firmar",
+          "texto": "La otra parte ha perdido confianza en el Gobierno y se retira antes de la firma."
         }
       },
       "clases": {
@@ -6356,7 +6366,8 @@
         "sinAtender": "No se le recibió cuando lo pidió",
         "rechazada": "Se rechazó su petición de reunirse",
         "cancelada": "Se canceló una reunión",
-        "aplazada": "Se cambió una reunión de día a última hora"
+        "aplazada": "Se cambió una reunión de día a última hora",
+        "firmaAnulada": "El Gobierno anuló una firma acordada"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -6430,7 +6441,8 @@
         "impedimento": {
           "vota": "El Parlamento de este país no vota las leyes.",
           "apuros": "Solo si el país está en apuros: sin crédito, con un rescate o tras una catástrofe grave.",
-          "enVigor": "Ya hay un acuerdo sobre esto en vigor."
+          "enVigor": "Ya hay un acuerdo sobre esto en vigor.",
+          "porFirmar": "Ya hay un acuerdo sobre esto pendiente de firma."
         },
         "fin": {
           "acuerdo": "Hay acuerdo",
@@ -6442,7 +6454,8 @@
           "acuerdo": "Se cuenta desde hoy.",
           "gesto": "Lo tendrá en cuenta en adelante.",
           "sinAcuerdo": "La reunión termina sin nada firmado.",
-          "levantada": "No quiere seguir negociando hoy."
+          "levantada": "No quiere seguir negociando hoy.",
+          "porFirmar": "Se firma el {fecha}. Hasta ese día no tiene efecto."
         },
         "prometido": "Promesa hecha: {promesa}. Plazo: {fecha}.",
         "pagado": "Pagado: {dinero}.",
@@ -6454,7 +6467,8 @@
         "suOpinion": "Su opinión",
         "enMarcha": "Hay una reunión en marcha con {con}.",
         "volver": "Volver a la reunión",
-        "propone": "Propone este acuerdo, y espera a cambio:"
+        "propone": "Propone este acuerdo, y espera a cambio:",
+        "firmaNota": "La fecha está en la agenda. Si la opinión de la otra parte empeora mucho antes de ese día, no firmará."
       },
       "tonos": {
         "escuchar": {
@@ -6733,7 +6747,7 @@
         },
         "comercio": {
           "nombre": "Acuerdo comercial",
-          "texto": "Quitar barreras. Ganan los dos países, más cuanto mayor sea el otro.",
+          "texto": "Quitar barreras. Ganan los dos países, más cuanto mayor sea el otro. Cada acuerdo en vigor reduce lo que aporta el siguiente.",
           "hecho": "facilitar el comercio entre los dos países"
         },
         "apoyoExterior": {
@@ -6904,13 +6918,50 @@
         "sinProximas": "No hay ninguna fecha prevista.",
         "fechas": {
           "votacion": "Votación: {ley}",
-          "tribunales": "Decisión de los tribunales: {ley}"
+          "tribunales": "Decisión de los tribunales: {ley}",
+          "firma": "Firma del acuerdo comercial con {con}",
+          "tipos": "{banco} decide los tipos de interés",
+          "gobernador": "{banco}: fin del mandato del gobernador",
+          "cambios": "Entrada en vigor: {cambio}",
+          "cambiosImpuestos": "Entrada en vigor de {n} cambios de impuestos",
+          "cambiosPresupuesto": "Entrada en vigor de {n} cambios del presupuesto",
+          "deuda": "Vencimiento de deuda: {dinero}",
+          "promesa": "Fin del plazo de una promesa a {con}: {promesa}",
+          "finAcuerdo": "Fin del acuerdo con {con}: {peticion}",
+          "finRepresalia": "Fin de la represalia de {con}",
+          "finAmenaza": "Fin de las consecuencias de la amenaza a {con}",
+          "peticion": "Fin del plazo para recibir a {con}",
+          "respuesta": "Fin del plazo para responder: {hecho}",
+          "finAccion": "Fin de una medida: {accion}"
         },
         "cortas": {
           "votacion": "Votación",
-          "tribunales": "Tribunales"
+          "tribunales": "Tribunales",
+          "firma": "Firma",
+          "tipos": "Tipos",
+          "gobernador": "Gobernador",
+          "cambios": "En vigor",
+          "deuda": "Deuda",
+          "promesa": "Promesa",
+          "finAcuerdo": "Acuerdo",
+          "peticion": "Petición",
+          "respuesta": "Respuesta",
+          "finAccion": "Medida"
         },
-        "verlo": "Ver"
+        "verlo": "Ver",
+        "anularFirma": "Anular la firma (−{puntos} de opinión)",
+        "porFirmar": "Pendientes de firma",
+        "seFirma": "Con {con}. Firma: {fecha}.",
+        "firmaria": "Opinión: {opinion}. Firmará si no baja de {minimo}.",
+        "noFirmaria": "Opinión: {opinion}. No firmará con menos de {minimo}."
+      },
+      "firma": {
+        "ventana": "Firma de un acuerdo comercial",
+        "ver": "Ver la firma",
+        "firmado": "Firmado el {fecha}. Desde ese día está en vigor.",
+        "noFirma": "Prevista para el {fecha}. La otra parte ha perdido confianza en el Gobierno y no firma.",
+        "dura": "En vigor hasta el {fecha}.",
+        "cambio": "Compromiso del Gobierno: {promesa}."
       }
     },
     "calendario": {
@@ -7285,7 +7336,9 @@
       "reunionAcuerdo": "Reunión: acuerdo",
       "reunionPlante": "Reunión: termina sin acuerdo",
       "reunionPeticion": "Reunión: petición de un personaje",
-      "finPartida": "Fin de la partida"
+      "finPartida": "Fin de la partida",
+      "firmaAcuerdo": "Agenda: se firma un acuerdo",
+      "firmaRechazada": "Agenda: no se firma"
     },
     "economia": {
       "titulo": "Economía de un país",

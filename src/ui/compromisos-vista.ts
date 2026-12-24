@@ -6,7 +6,9 @@ import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, porcentaje, puntos } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acuerdo } from '../sim/acuerdos';
+import { firmaria, opinionParaFirmar, type Firma } from '../sim/firmas';
 import type { Partida } from '../sim/partida';
+import { opinionDe, personajeDe } from '../sim/personajes';
 import { avanceDe, comprobar, valorDe, type Promesa } from '../sim/promesas';
 import { enVigor } from '../sim/reuniones';
 import { propio } from './consejo-vista';
@@ -103,6 +105,34 @@ function acuerdo({ con, pide, hasta, efectos }: Acuerdo): HTMLElement {
   );
 }
 
+/** Un acuerdo que espera su firma, y si hoy se firmaría (tarea f34-a3). */
+function porFirmar(partida: Partida, firma: Firma): HTMLElement {
+  const personaje = personajeDe(partida, firma.con);
+  const si = firmaria(partida, firma);
+  return el(
+    'li',
+    { 'data-tono': si ? 'bien' : 'mal' },
+    el(
+      'div',
+      {},
+      el('strong', {}, firma.propuesta.pide ? nombrePeticion(firma.propuesta.pide) : ''),
+      el(
+        'span',
+        {},
+        t(`${a}.seFirma`, { con: nombreDe(firma.con), fecha: formatearFechaLarga(firma.dia) }),
+      ),
+    ),
+    el(
+      'span',
+      {},
+      t(`${a}.${si ? 'firmaria' : 'noFirmaria'}`, {
+        opinion: personaje ? Math.round(opinionDe(partida, personaje)) : 0,
+        minimo: Math.ceil(opinionParaFirmar(firma)),
+      }),
+    ),
+  );
+}
+
 export function vistaCompromisos(partida: Partida): VistaRefrescable {
   return crearVista('gob reuniones agenda', (elemento) => {
     const reuniones = propio(partida)?.reuniones;
@@ -110,7 +140,7 @@ export function vistaCompromisos(partida: Partida): VistaRefrescable {
       elemento.replaceChildren(nota(t('juego.presupuesto.sinDatos')));
       return;
     }
-    const { palabra, promesas = [] } = reuniones;
+    const { palabra, promesas = [], firmas = [] } = reuniones;
     const acuerdos = enVigor(reuniones, partida.fecha);
     elemento.replaceChildren(
       el(
@@ -120,6 +150,12 @@ export function vistaCompromisos(partida: Partida): VistaRefrescable {
         medidorDePalabra(palabra),
         nota(t(`${c}.ventana.palabraNota`)),
       ),
+      ...(firmas.length > 0
+        ? [
+            titulo(t(`${a}.porFirmar`), firmas.length),
+            el('ul', { class: 'agenda__lista' }, ...firmas.map((x) => porFirmar(partida, x))),
+          ]
+        : []),
       titulo(t(`${a}.promesas`), promesas.length),
       promesas.length > 0
         ? el(

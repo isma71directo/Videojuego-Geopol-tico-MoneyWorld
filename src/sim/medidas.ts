@@ -39,7 +39,7 @@ import {
   type TipoLey,
 } from './decisiones-ia';
 import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
-import { sumarDias, sumarMeses } from './efectos';
+import { diaHabil, sumarDias, sumarMeses } from './efectos';
 import {
   cohesionDe,
   competenciaDe,
@@ -70,7 +70,6 @@ import {
   type CambioPresupuesto,
 } from './presupuesto';
 import { calidadObjetivo } from './servicios';
-import { diaDeLaSemana } from './reloj';
 import type { Impuesto } from './impuestos';
 import type { Via } from './sistema-politico';
 
@@ -495,11 +494,8 @@ export function medidaComoIa(
 }
 
 /** El día en que se vota lo que se registra hoy: no se vota en fin de semana. */
-export function diaDeVotacion(fecha: string, dias: number): string {
-  const dia = sumarDias(fecha, dias);
-  const semana = diaDeLaSemana(dia);
-  return semana >= 5 ? sumarDias(dia, 7 - semana) : dia;
-}
+export const diaDeVotacion = (fecha: string, dias: number): string =>
+  diaHabil(sumarDias(fecha, dias));
 
 /** Las leyes de impuestos que están en trámite. */
 export const impuestosEnTramite = (

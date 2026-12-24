@@ -33,6 +33,7 @@ import {
 } from './citas';
 import config from './config/reuniones.json';
 import { elegirTemas, preverTono, TURNOS, type Dicho, type Tema } from './conversacion';
+import { anularFirma, celebrarFirma, programarFirma, seFirmaDespues, type Firma } from './firmas';
 import type { Sistema } from './motor';
 import {
   contraoferta,
@@ -87,8 +88,9 @@ export interface Reunion {
   fin?: FinReunion;
   /** La pidió él, con lo que propone (está en «contra» hasta que se propone otra cosa). */
   pedida?: true;
-  /** Lo firmado (el identificador del hecho). */
+  /** Lo firmado (el identificador del hecho), o el día en que se firmará. */
   acuerdo?: string;
+  firma?: string;
 }
 
 /** Lo que se sabe de las reuniones del Gobierno del jugador. */
@@ -106,6 +108,8 @@ export interface Reuniones {
   mesa?: Reunion;
   /** Las citas de la agenda, pasadas y por celebrar (tarea f34-a1). */
   citas?: Cita[];
+  /** Los acuerdos comerciales que esperan su firma (tarea f34-a3). */
+  firmas?: Firma[];
   /** Quien pide hablar y cuándo pidió hablar cada uno (tarea f34-t3). */
   solicitud?: Solicitud;
   pedidas?: Record<string, string>;
@@ -189,6 +193,8 @@ export type AccionReunion =
   | { tipo: 'convocar'; con: IdPersonaje; fecha?: string }
   /** Cambiar de día o cancelar una cita de la agenda. */
   | { tipo: 'mover'; cita: string; fecha: string }
+  /** Echarse atrás en un acuerdo que aún no se ha firmado. */
+  | { tipo: 'anularFirma'; firma: string }
   | { tipo: 'cancelar'; cita: string }
   /** Decir que no a quien ha pedido una. */
   | { tipo: 'rechazar' }
@@ -257,6 +263,11 @@ export function celebrarCita(partida: Partida, id: string, azar: Azar): Personaj
   return personaje;
 }
 
+/** Llega el día de una firma: lo acordado empieza a contar, si se firma. */
+export function elDiaDeLaFirma(partida: Partida, id: string, azar: Azar): void {
+  if (celebrarFirma(partida, id, azar)) ponerAlDia(partida);
+}
+
 /** Lo que cambia su actitud. */
 function mover(mesa: Reunion, puntos: number): void {
   mesa.actitud = Math.min(C.actitudMaxima, Math.max(-C.actitudMaxima, mesa.actitud + puntos));
@@ -288,10 +299,12 @@ function cerrarTrato(
   propuesta: Propuesta,
   azar: Azar,
 ): void {
-  const hecho = firmar(partida, personaje, propuesta, azar);
   mesa.ultima = propuesta;
   delete mesa.contra;
-  mesa.acuerdo = hecho.id;
+  // (Un acuerdo comercial se firma unas semanas después; lo demás, en el momento.)
+  if (seFirmaDespues(propuesta.pide))
+    mesa.firma = programarFirma(partida, personaje, propuesta).dia;
+  else mesa.acuerdo = firmar(partida, personaje, propuesta, azar).id;
   mesa.fin = propuesta.pide ? 'acuerdo' : 'gesto';
   ponerAlDia(partida);
 }
@@ -371,6 +384,7 @@ export function decidirReunion(partida: Partida, accion: AccionReunion, azar: Az
   }
   if (accion.tipo === 'rechazar') return rechazarSolicitud(partida);
   if (accion.tipo === 'cancelar') return cancelarCita(partida, accion.cita);
+  if (accion.tipo === 'anularFirma') return anularFirma(partida, accion.firma);
   if (accion.tipo === 'mover') return moverCita(partida, accion.cita, accion.fecha);
   const { mesa } = reuniones;
   if (!mesa) return false;
