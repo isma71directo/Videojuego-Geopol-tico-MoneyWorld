@@ -15,7 +15,7 @@
     "disturbios": 2.5
   },
   "porCinco": 2.2,
-  "porRenta": { "bajo": 1, "medio-bajo": 0.6, "medio-alto": 0.3, "alto": 0.05 },
+  "porRenta": { "bajo": 1, "medio-bajo": 0.6, "medio-alto": 0.3, "alto": 0.01 },
   "porSeguridad": 40,
   "violencia": { "desde": 30, "porDiez": 0.02, "porMil": 5, "meses": 12 },
   "limites": { "minimo": 9000, "parte": 0.03, "maximo": 1200000 },

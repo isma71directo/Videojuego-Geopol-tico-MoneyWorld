@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.35.1",
-  "actualizado": "2026-12-24T16:08:20Z",
+  "actualizado": "2026-12-24T16:37:00Z",
   "faseActiva": "fase-35",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Fase 35 (Demografía) en marcha: población por edades con pirámide y proyección, ley de migración con palancas y ley de familias con cinco medidas (ayuda por hijo, permiso, guarderías, planificación familiar y retorno de emigrados), con su efecto en dos años, en 2030 y en 2050.",
-    "siguientePaso": "Hacer f35-t4: llegadas grandes de refugiados con decisión, acuerdos migratorios con otros países en las reuniones con sus líderes, e iconos y sonidos de la fase.",
+    "resumen": "Fase 35 terminada: población por edades, ley de migración, ley de familias, refugiados con decisión en cada llegada grande y acuerdos migratorios con otros países.",
+    "siguientePaso": "Cerrar la Fase 35 (v0.36.0): repaso final en el navegador, versión, CHANGELOG y PR.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1991,9 +1991,9 @@
         {
           "id": "f35-t4",
           "titulo": "Audiovisual: pirámide de población animada, iconos y sonidos, con los refugiados y los acuerdos migratorios",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-24",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },

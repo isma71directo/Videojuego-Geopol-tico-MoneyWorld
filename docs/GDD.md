@@ -1155,6 +1155,27 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **La IA** da ayudas si nacen pocos niños y tiene las cuentas sanas, amplía la planificación familiar si nacen muchos y recorta con un déficit alto; una mala Presidencia recorta a veces sin motivo.
 - **Pantalla «Política › Población › Familias»,** con el mismo diseño que la de Migración.
 
+**Refugiados (tarea f35-t4; motor en `src/sim/refugiados.ts`, parámetros en `config/refugiados.json`; fronteras de cada país en `config/vecinos.json`, sacadas del mapa del juego):**
+- **Quién huye:** cada mes, tras una catástrofe, una crisis alimentaria, un estallido o unos disturbios de intensidad 4 o 5, o donde la seguridad es muy baja. Más cuanto más pobre e inseguro es el país; en los muy grandes, casi todos van a otra región. Son unas 25 oleadas al año en todo el mundo.
+- **A dónde van:** la mitad a los países vecinos; un tercio a donde ya viven compatriotas suyos; el resto, a donde más asilo se pide. Lo que un país no acepta va a los demás: nadie aparece ni desaparece.
+- **La decisión:** si llegan muchos al país del jugador (más cuanto más grande es, y como mucho una vez cada nueve meses) sale un aviso que no para la partida, con doce días para decidir y las cifras de cada opción:
+  - *acoger a todos:* trabajadores dentro de dos años y mejor opinión de los países que reciben a los demás; cuesta más y baja la convivencia;
+  - *fijar un cupo,* del 10 al 90 %: un término medio, el que mejor suele aceptarse;
+  - *cerrar la frontera:* cuesta poco, pero parte entra sin permiso y los otros países lo recuerdan dos años;
+  - *pagar a un país más pobre para que los acoja:* se ve la probabilidad de que acepte, según la opinión de su líder; si se niega, se aplica la ley de migración.
+- **Sin decidir a tiempo,** o si llegan pocos, se aplica la ley de migración: se acepta la parte del asilo y otra entra sin permiso.
+- **Después:** la acogida cuesta cada mes menos durante tres años; encuentran trabajo poco a poco (más con integración) y cada mes vuelve una parte.
+- **La IA** acoge, fija un cupo o cierra según lo que moleste en el país; los países pobres casi nunca pueden cerrar.
+
+**Acuerdos migratorios (tarea f35-t4; motor en `src/sim/acuerdos-migratorios.ts`, parámetros en «migratorios», en `config/reuniones.json`):**
+- Se piden en una reunión con el líder de un país del que viene gente, a cambio de dinero, de otra promesa o de **más visados** (subir un 10 % las entradas con permiso en un año: hay que aprobar la ley). Se firman unas semanas después, como los comerciales, y duran dos años.
+- **Vigilar sus fronteras:** entran menos personas sin permiso, según cuántas vienen de allí; si hay una huida, ese país retiene a la mitad.
+- **Enviar trabajadores:** llegan con contrato, además de los que permite la ley, hasta los empleos que ofrecen las empresas. Con mucho paro no hay nada que pedir.
+- Entre los países europeos con libre circulación no hay nada que acordar.
+- **Pantalla:** en «Migración», los refugiados que se acogen, lo que cuestan y, de cada país con el que se puede acordar algo, lo que traería, la probabilidad sin nada a cambio y el botón para reunirse.
+
+**Audiovisual (tarea f35-t4):** «Ver cómo cambia» pasa la pirámide de edades por todos los años hasta 2050; los que huyen se ven en el mapa con una línea hacia cada país y la cifra; el puesto fronterizo de la ventana cambia con lo que se decide; iconos de refugiados, familia y nacimientos, y cuatro sonidos.
+
 ### 6.15 Partidos, parlamento y elecciones
 
 **Ideología en 4 ejes** (de −100 a +100):
@@ -3251,6 +3272,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 24/12/2026 | Los acuerdos de exportación e importación serán contratos por producto: se vende lo que se tiene, lo que se produce o lo que se prevé producir (Fase 57; usa la producción de las fases 50 y 52). | Petición del jugador: como en Power & Revolution. |
 | 24/12/2026 | Demografía (Fase 35): política migratoria con palancas y acuerdos con otros países, cuatro medidas de población, decisión ante cada llegada grande de refugiados y ritmo real con proyección. | Respuestas del jugador al plan de la fase. |
 | 24/12/2026 | La migración cuadra en todo el mundo (quien cierra desvía llegadas a los demás) y hay un índice de convivencia que mueve la popularidad y las protestas (Fase 35). | Que cada palanca tenga ventajas y costes, y que lo que decide un país se note en los otros (pilar 9). |
+| 24/12/2026 | Los refugiados van sobre todo a los países vecinos, y lo que un país no acepta va a los demás. Se añade el acuerdo de enviar trabajadores, que solo sirve si hay empleos sin cubrir, y la promesa de dar más visados (Fase 35). | Que ninguna opción sea gratis y que también haya algo que ganar. |
 
 ---
 

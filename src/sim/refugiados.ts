@@ -255,7 +255,14 @@ export function vecinoAlQuePagar(
   const tope = G.rentaMaxima * rentaDe(propio);
   const sirve = (id: string): boolean => {
     const e = partida.paises[id];
-    return id !== de && id !== pais && conMigracionYDatos(e) && rentaDe(e) < tope;
+    // (Ni a uno del que también huye gente por la violencia.)
+    return (
+      id !== de &&
+      id !== pais &&
+      conMigracionYDatos(e) &&
+      rentaDe(e) < tope &&
+      servicioDe(e, 'interior') >= config.violencia.desde
+    );
   };
   const elegido = otros.find(sirve);
   if (elegido) return elegido;
