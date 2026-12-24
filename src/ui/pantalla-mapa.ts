@@ -1,6 +1,6 @@
 /** Pantalla del mapa del mundo a pantalla completa (Fases 3 y 4). */
 import { representante, type ConjuntoGobiernos } from '../datos/gobiernos';
-import type { ConjuntoPaises } from '../datos/paises';
+import type { ConjuntoPaises, PaisDatos } from '../datos/paises';
 import type { ConjuntoEconomiaRegiones } from '../datos/regiones-economia';
 import { t } from '../i18n';
 import {
@@ -102,6 +102,7 @@ import { refrescarBolsa, vistaBolsa } from './bolsa-vista';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
+import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
 import {
   editorPresupuesto,
@@ -1388,6 +1389,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         decidir: (accion) => motor?.enviar({ tipo: 'moneda', accion }),
       }),
     );
+    // Política › Población (tarea f35-t1).
+    ponerContenidoPestana('poblacion', 'poblacion', () => vistaPoblacion({ partida }).elemento);
     // Economía › Bancos (tarea f28-t1).
     ponerContenidoPestana('economia', 'bancos', () =>
       vistaBancos({
@@ -1913,6 +1916,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   };
 
   /** Panel de la derecha con la ficha de lo seleccionado; devuelve si hay algo que mostrar. */
+  /** Un país con los habitantes que tiene ahora en la partida (Fase 35). */
+  const conPoblacionDeAhora = (pais: PaisDatos): PaisDatos => ({
+    ...pais,
+    datos: {
+      ...pais.datos,
+      ...datosDePoblacion(partida?.paises[pais.id], pais.datos.superficie),
+    },
+  });
   const pintarPanel = (objetivo: Objetivo): boolean => {
     const pais = objetivo.tipo === 'pais' && conjunto ? conjunto.paises[objetivo.id] : undefined;
     if (objetivo.tipo === 'pais' && (!pais || !conjunto)) return false;
@@ -1946,7 +1957,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                   mapa.irA({ tipo: 'ciudad', nombre, pais: objetivo.region.pais }),
               },
             )
-          : contenidoPanel(pais!, conjunto!, quitar, {
+          : contenidoPanel(conPoblacionDeAhora(pais!), conjunto!, quitar, {
               gobiernos,
               colorPais: mapa.colorDePais(pais!.id),
               pestana: pestanaFicha,
@@ -2195,6 +2206,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('economia', 'moneda', null);
     ponerContenidoPestana('economia', 'bancos', null);
     ponerContenidoPestana('economia', 'bolsa', null);
+    ponerContenidoPestana('poblacion', 'poblacion', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

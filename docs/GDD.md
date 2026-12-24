@@ -216,7 +216,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Modelo de la Fase 15 (tarea f15-t2; parámetros en `src/sim/config/economia.json`):**
 - Cada sector produce A · K^0,35 · L^0,65. Al empezar, el capital es el de equilibrio con la inversión de 2010 del país (entre 1,5 y 4 veces el PIB), repartido según lo intensivo de cada sector; el empleo, la población activa sin parados, repartida según la productividad de cada sector; y la productividad A sale de que cada sector produzca lo que dicen los datos.
-- Cada mes: la inversión (su peso real en el PIB) se suma al capital, que se desgasta un 5 % al año; el trabajo crece con la población (por nivel de renta, hasta la Fase 35); y la productividad crece más en los países con menos renta por habitante, que se acercan a los más avanzados (convergencia), con un ajuste por sector.
+- Cada mes: la inversión (su peso real en el PIB) se suma al capital, que se desgasta un 5 % al año; el trabajo crece con la población (desde la Fase 35, según las edades de cada país: 6.14 bis); y la productividad crece más en los países con menos renta por habitante, que se acercan a los más avanzados (convergencia), con un ajuste por sector.
 - El PIB crece como el potencial más el impulso de 2010, que se apaga a la mitad cada 18 meses. Cada sector produce su parte del PIB según su producción potencial, así que su peso cambia con el tiempo.
 - Confianza de consumidores y empresas (tarea f15-t3): índice con 100 = normal, estimado al empezar con el crecimiento de 2010 frente al potencial (no hay datos de todos los países). Cada mes se acerca a la que corresponde al crecimiento del país frente a su potencial (2 puntos por cada punto en los consumidores y 3 en las empresas). Con más confianza suben el consumo y, sobre todo, la inversión, y la demanda mueve el PIB (multiplicador 0,8); la inversión mayor también acumula más capital. El ahorro nacional es lo que no consumen los hogares ni el Estado.
 - Se ve en vivo, y se pone al día cada mes, en la pestaña Economía de la ficha de cada país y en Economía › Economía para el del jugador: PIB real, crecimiento, crecimiento potencial, confianzas, consumo, inversión, ahorro, producción por sectores y gráfico del PIB desde 2010.
@@ -433,7 +433,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - El resto: el PIB nominal.
 - **Gastos:**
   - Ministerios: hasta la v0.19.0 crecían con el PIB potencial nominal. Desde la Fase 19, quedan fijos en dinero hasta que se decide otro presupuesto (ver «El presupuesto en dinero», más abajo).
-  - Pensiones: suben con los precios y con el envejecimiento (2 % real al año en los países de renta media-alta y alta).
+  - Pensiones: suben con los precios y con el envejecimiento (desde la Fase 35, con las personas de 65 años o más de cada país: 6.14 bis).
   - Desempleo: sigue al paro.
   - Intereses: la deuda por su tipo.
 - **Déficit → deuda:** el saldo de cada mes pasa por la tesorería. Si baja de un mes de gastos, el Estado emite deuda hasta tenerlo; si pasa de tres, paga deuda hasta quedarse con dos.
@@ -1121,6 +1121,16 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **Medios de comunicación:** libertad de prensa, medios públicos y privados, propaganda (en regímenes autoritarios).
 - **Protestas:** manifestaciones, huelgas, disturbios y revueltas, según la satisfacción y la movilización. Gestión: diálogo, concesiones, policía, represión (con consecuencias internas e internacionales).
 - **Estabilidad del régimen:** combina legitimidad, apoyo del ejército, satisfacción, economía y represión. Si es muy baja: golpe de Estado, revolución o guerra civil.
+
+### 6.14 bis Población y migraciones (Fase 35)
+**Población (tarea f35-t1; motor en `src/sim/demografia.ts` y `poblacion.ts`, parámetros en `config/demografia.json`):**
+- Cada país tiene su población por sexo y grupos de cinco años (0–4 a 75–79, y 80 o más), con los datos de 2010 de la ONU: edades, hijos por mujer, nacimientos, muertes, esperanza de vida, migración y de dónde proceden los inmigrantes.
+- **Cada mes:** nacen según las mujeres de 15 a 49 años y los hijos por mujer; mueren según la edad; una parte de cada grupo cumple años y pasa al siguiente; y llegan o se van, sobre todo, personas jóvenes.
+- **Hijos por mujer:** bajan poco a poco, deprisa donde son muchos (hacia 1,15). Cada punto de paro por encima del de 2010 los baja un 0,8 %. Se notan con retraso: la mitad del cambio llega en año y medio.
+- **Mortalidad:** con la sanidad de 2010 baja un 1,4 % al año; por cada punto de calidad que se pierde, 0,12 puntos menos (con mala sanidad, sube y se vive menos).
+- **Qué cambia:** los trabajadores disponibles (con ellos, lo que la economía puede producir), los pensionistas (el gasto en pensiones) y los usuarios de la sanidad (sobre todo, mayores) y de la educación (jóvenes): con más usuarios, el mismo dinero da peor servicio. Sustituye al crecimiento fijo de cada nivel de renta.
+- **Comprobado:** diez años simulados dan la población de 2020 con menos de un 5 % de diferencia en los países de más de 40 millones de habitantes (salvo donde pasó algo que en la partida puede no pasar, como los refugiados de Siria en Turquía).
+- **Pantalla «Política › Población»:** cifras del año, pirámide de edades de ahora, de 2030 y de 2050 (con la de ahora marcada), una tabla de lo que habrá si todo sigue igual (habitantes, trabajadores, mayores, pensiones, uso de la sanidad y alumnos), lo que cambia en un año y su evolución.
 
 ### 6.15 Partidos, parlamento y elecciones
 

@@ -144,7 +144,7 @@
     "poblacion": {
       "icono": "poblacion",
       "pestanas": {
-        "poblacion": 36
+        "poblacion": 35
       }
     },
     "regiones": {
@@ -392,6 +392,7 @@
     "30": "Asesores, noticias e informe del mes",
     "33": "Acciones de cada ministerio",
     "34": "Reuniones con personajes",
+    "35": "Demografía",
     "36": "Población por región",
     "42": "Infraestructuras",
     "53": "Política industrial",

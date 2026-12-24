@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.35.1",
-  "actualizado": "2026-12-24T15:26:53Z",
+  "actualizado": "2026-12-24T15:32:55Z",
   "faseActiva": "fase-35",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Fase 34 publicada (v0.35.1). En marcha la Fase 35 (Demografía): datos de la ONU de cada país y el motor de la población por edades, unido a los trabajadores, las pensiones y los servicios. Anotado en la Fase 57: los contratos de exportación e importación con lo que se tiene, se produce o se prevé producir.",
-    "siguientePaso": "Terminar f35-t1: la pantalla «Política › Población» con la pirámide y su proyección a 2030 y 2050.",
-    "pendienteDelJugador": ["Probar y fusionar el PR #57 (v0.35.0 y v0.35.1)"]
+    "resumen": "Fase 34 publicada (v0.35.1). En la Fase 35 (Demografía), hecha la población por edades de cada país (datos de la ONU), unida a los trabajadores, las pensiones y los servicios, y la pantalla «Política › Población» con la pirámide y su proyección. Anotado en la Fase 57: los contratos de exportación e importación con lo que se tiene, se produce o se prevé producir.",
+    "siguientePaso": "Hacer f35-t2: migración entre países y política migratoria con palancas, con votación donde hay Parlamento.",
+    "pendienteDelJugador": []
   },
   "etapas": [
     {
@@ -1970,15 +1970,15 @@
         {
           "id": "f35-t1",
           "titulo": "Pirámide de edades, natalidad, mortalidad y envejecimiento, con la pantalla de población y su proyección",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-24",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f35-t2",
           "titulo": "Migración entre países según la renta, el paro, la seguridad y las leyes, y política migratoria con palancas",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-24",
           "enlace": ""
         },
         {

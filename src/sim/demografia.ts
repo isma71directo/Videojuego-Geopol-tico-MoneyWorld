@@ -30,6 +30,15 @@ export interface AlAnio {
   salidas: number;
 }
 
+export interface SerieDemografia {
+  desde: number;
+  habitantes: number[];
+  nacimientos: number[];
+  muertes: number[];
+  /** Los que llegan menos los que se van. */
+  neta: number[];
+}
+
 export interface Demografia {
   /** Hombres y mujeres de cada edad: 0–4, 5–9… 80 o más. */
   h: number[];
@@ -40,6 +49,8 @@ export interface Demografia {
   /** Lo que se muere frente a 2010 (1: igual). */
   mortalidad: number;
   alAnio: AlAnio;
+  /** Cómo ha ido cambiando cada mes (solo el país del jugador), desde el mes `desde`. */
+  serie?: SerieDemografia;
   /** Lo propio de cada país, que no cambia: sale de sus datos de 2010. */
   base: {
     edadMadre: number;
@@ -301,6 +312,16 @@ export function crecimientos(antes: Demografia, ahora: Demografia, meses = 1): [
   ];
 }
 
+/** Apunta cómo está la población este mes, para los gráficos. */
+export function apuntar(d: Demografia, mes: number): void {
+  d.serie ??= { desde: mes, habitantes: [], nacimientos: [], muertes: [], neta: [] };
+  const { nacimientos, muertes, llegadas, salidas } = d.alAnio;
+  d.serie.habitantes.push(Math.round(habitantes(d)));
+  d.serie.nacimientos.push(nacimientos);
+  d.serie.muertes.push(muertes);
+  d.serie.neta.push(llegadas - salidas);
+}
+
 /** Los que llegan y se van en un mes, como en 2010. */
 export function migracionDelMes(d: Demografia): { llegan: number; seVan: number } {
   const neta = ((d.base.neta / 1000) * habitantes(d)) / 12;
@@ -320,7 +341,7 @@ export function ritmoDelTrabajo(datos: DemografiaPais, poblacion: number): numbe
  * medidas que haya y las mismas llegadas y salidas.
  */
 export function proyectar(d: Demografia, anios: number, entorno: Entorno = {}): Demografia {
-  const copia = structuredClone(d);
+  const copia = { ...d, h: [...d.h], m: [...d.m], base: { ...d.base } };
   const meses = 3;
   const { llegadas, salidas } = d.alAnio;
   const migracion = { llegan: (llegadas * meses) / 12, seVan: (salidas * meses) / 12 };

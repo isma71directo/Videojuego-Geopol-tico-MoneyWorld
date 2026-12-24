@@ -604,7 +604,7 @@
         "pestanas": {
           "poblacion": {
             "titulo": "Población",
-            "texto": "Población por región, urbanización y migraciones, con su capa del mapa."
+            "texto": "Habitantes, nacimientos, muertes y migración, con la pirámide de edades y su proyección a 2030 y 2050."
           }
         }
       },
@@ -6986,6 +6986,88 @@
         "5": "sáb",
         "6": "dom"
       }
+    },
+    "poblacion": {
+      "sinDatos": "No hay datos de la población de este país.",
+      "ahora": "Ahora",
+      "habitantes": "Habitantes",
+      "nacen": "Nacen al año",
+      "mueren": "Mueren al año",
+      "hijos": "Hijos por mujer",
+      "esperanza": "Esperanza de vida",
+      "mediana": "Edad mediana",
+      "anios": "{anios} años",
+      "millones": "M",
+      "milMillones": "mil M",
+      "miles": "mil",
+      "edades": "Pirámide de edades",
+      "anioDeLaPiramide": "Año de la pirámide",
+      "piramide": {
+        "ultimo": "80+",
+        "edad": "{edad} años",
+        "hombres": "{n} de hombres",
+        "mujeres": "{n} de mujeres",
+        "parte": "{parte} de la población",
+        "fila": "{edad} años: {hombres} de hombres y {mujeres} de mujeres",
+        "leyenda": {
+          "h": "Hombres",
+          "m": "Mujeres",
+          "marca": "Ahora"
+        },
+        "tramos": {
+          "mayores": "65 años o más",
+          "activos": "de 15 a 64 años",
+          "menores": "menores de 15"
+        }
+      },
+      "proyeccion": {
+        "titulo": "Si todo sigue igual",
+        "nota": "Con los nacimientos, la sanidad y la migración de ahora. Las pensiones, con su importe actual y sin contar los precios. La sanidad y los alumnos, con los de ahora como 100.",
+        "habitantes": "Habitantes",
+        "trabajadores": "Trabajadores",
+        "mayores": "65 años o más",
+        "porCadaMayor": "De 15 a 64 por cada mayor",
+        "pensiones": "Pensiones al año",
+        "sanidad": "Uso de la sanidad",
+        "alumnos": "Alumnos"
+      },
+      "cambia": {
+        "titulo": "Qué cambia en un año",
+        "trabajadores": {
+          "nombre": "Trabajadores disponibles",
+          "sube": "La economía puede producir más.",
+          "baja": "La economía puede producir menos.",
+          "igual": "Sin efecto en la economía."
+        },
+        "pensionistas": {
+          "nombre": "Pensionistas",
+          "sube": "Las pensiones costarán {dinero} más al año, además de su subida.",
+          "baja": "Las pensiones costarán {dinero} menos al año.",
+          "igual": "Las pensiones cuestan lo mismo."
+        },
+        "sanidad": {
+          "nombre": "Uso de la sanidad",
+          "sube": "Con el mismo dinero, hospitales y centros de salud atienden peor.",
+          "baja": "Con el mismo dinero, hospitales y centros de salud atienden mejor.",
+          "igual": "Sin efecto en la sanidad."
+        },
+        "alumnos": {
+          "nombre": "Alumnos",
+          "sube": "Con el mismo dinero, la educación empeora.",
+          "baja": "Con el mismo dinero, la educación mejora.",
+          "igual": "Sin efecto en la educación."
+        }
+      },
+      "evolucion": {
+        "titulo": "Evolución",
+        "unidad": "Personas",
+        "alAnio": "Personas al año",
+        "habitantes": "Habitantes",
+        "nacimientos": "Nacimientos",
+        "muertes": "Muertes",
+        "neta": "Saldo migratorio"
+      },
+      "migracion": "Migración al año"
     }
   },
   "hojaDeRuta": {

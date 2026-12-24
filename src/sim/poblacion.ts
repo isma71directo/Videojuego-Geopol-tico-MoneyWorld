@@ -11,6 +11,7 @@
  */
 import type { DemografiaPais } from '../datos/paises';
 import {
+  apuntar,
   crecimientos,
   demografiaInicial,
   migracionDelMes,
@@ -105,6 +106,10 @@ export function ponerPoblacion(
 export const sistemaPoblacion: Sistema = (pasos, partida) => {
   for (const paso of pasos) {
     if (paso.ritmo !== 'mensual') continue;
+    const suyo = partida.paises[partida.jugador.paisId];
+    const mes = suyo?.economia?.meses ?? 0;
+    if (suyo?.demografia && !suyo.demografia.serie) apuntar(suyo.demografia, mes);
     for (const estado of Object.values(partida.paises)) avanzarPoblacion(estado);
+    if (suyo?.demografia) apuntar(suyo.demografia, mes + 1);
   }
 };
