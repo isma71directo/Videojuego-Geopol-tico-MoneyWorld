@@ -1142,6 +1142,19 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **La IA** cierra con una crisis o mala convivencia, abre si le faltan trabajadores y a veces se equivoca, sobre todo con una mala Presidencia.
 - **Pantalla «Política › Población › Migración»:** cifras del año, palancas con su efecto al lado, probabilidad de la votación, cómo entran y de dónde proceden.
 
+**Medidas de población (tarea f35-t3; motor en `src/sim/familias.ts` y `ley-familias.ts`, parámetros en `config/familias.json`):**
+- **Una ley de familias con cinco medidas,** que se vota como la de migración (a los 45 días, o por decreto donde no hay Parlamento; una cada seis meses):
+  - *ayuda por hijo:* un pago al mes por cada menor de 15 años. Los nacimientos suben despacio, el gasto crece con ellos y, con la inflación, la misma cantidad vale menos;
+  - *permiso de nacimiento:* semanas pagadas. Más nacimientos; hasta unas 30 semanas más madres siguen en su empleo, y a partir de ahí faltan trabajadores. Baja la confianza de las empresas;
+  - *plazas de guardería:* se abren poco a poco (0,75 puntos al mes). Más nacimientos y más padres y madres que trabajan;
+  - *planificación familiar:* solo en los países con más de 2,3 hijos por mujer. Bajan los nacimientos, los alumnos y, con los años, los que buscan trabajo; una parte de la población se opone;
+  - *ayuda para volver:* un pago a cada emigrado que regresa. Vuelven con formación, pero solo si hay empleo; con mucho paro, la medida molesta.
+- **Lo de 2010 ya está en los presupuestos:** sin decisiones no cambia nada. Solo se paga lo que se añade; quitar ahorra dinero, pero nacen menos niños y molesta más de lo que gustó dar.
+- **El Parlamento mira las cuentas:** cuanto más cuesta la ley frente a los ingresos, y más déficit hay, menos votos.
+- **Efecto previsto** en dos años (con las reglas de la partida) y en 2030 y 2050 (nacimientos, habitantes, alumnos, trabajadores, pensiones y coste).
+- **La IA** da ayudas si nacen pocos niños y tiene las cuentas sanas, amplía la planificación familiar si nacen muchos y recorta con un déficit alto; una mala Presidencia recorta a veces sin motivo.
+- **Pantalla «Política › Población › Familias»,** con el mismo diseño que la de Migración.
+
 ### 6.15 Partidos, parlamento y elecciones
 
 **Ideología en 4 ejes** (de −100 a +100):

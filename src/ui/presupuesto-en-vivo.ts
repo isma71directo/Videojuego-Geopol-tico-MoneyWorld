@@ -277,8 +277,9 @@ function contenido(vista: Vista, opciones: OpcionesPresupuesto, primera: boolean
     educacion: gastoMinisterio(presupuesto, 'educacion'),
     defensa: gastoMinisterio(presupuesto, 'defensa'),
     resto: restoMinisterios,
-    // (Lo que se paga de más por la migración: Fase 35.)
-    poblacion: presupuesto.transversales.migracion ?? 0,
+    // (Lo que se paga de más por la migración y las medidas de población: Fase 35.)
+    poblacion:
+      (presupuesto.transversales.migracion ?? 0) + (presupuesto.transversales.familias ?? 0),
   };
   const gastos = barraDePartes({
     titulo: t('juego.presupuesto.gastosTitulo'),

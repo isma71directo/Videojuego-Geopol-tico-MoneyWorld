@@ -26,6 +26,7 @@ import type { Sistema } from './motor';
 import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
+import type { CambioFamilias, PoliticaFamilias } from './familias';
 import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
@@ -140,6 +141,8 @@ export interface Acontecimiento {
   parte?: number;
   /** En una ley de migración: lo que cambia, cómo era antes y a cuántos se regulariza. */
   migracion?: { cambio: CambioMigracion; antes: PoliticaMigratoria; personas?: number };
+  /** En una ley de familias: lo que cambia, cómo era antes y lo que cuesta de más al año (dólares). */
+  familias?: { cambio: CambioFamilias; antes: PoliticaFamilias; coste: number };
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
   sector?: Sector;
   empleos?: number;

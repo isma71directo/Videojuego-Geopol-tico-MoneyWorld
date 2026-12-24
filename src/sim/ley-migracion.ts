@@ -16,21 +16,19 @@ import type { Azar } from './azar';
 import config from './config/migracion.json';
 import { anotarDecision } from './decisiones-ia';
 import { habitantes } from './demografia';
-import { cambiarConfianza, crecimientoDelTrabajo, durezaDe } from './economia';
+import { cambiarConfianza, crecimientoDelTrabajo } from './economia';
 import { sumarMeses } from './efectos';
 import {
   cambioValido,
-  mundoMigratorio,
   ponerPolitica,
-  popularidadPorConvivencia,
   redondearCupo,
   type CambioMigracion,
   type Migracion,
 } from './migracion';
 import { contarVotos, preverLey, recordar, type PrevisionVoto } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
-import { avanzarPoblacion } from './poblacion';
-import { simular, type MesPrevisto } from './prevision';
+import type { MesPrevisto } from './prevision';
+import { MESES_POBLACION, preverPoblacion } from './prevision-poblacion';
 import { calidadObjetivo } from './servicios';
 
 const { ley: W, ia: Q } = config;
@@ -167,8 +165,6 @@ export function votarMigracion(
 
 // ── Qué se prevé ──
 
-export const MESES_MIGRACION = 24;
-
 /** Cómo estaría el país al cabo de unos meses. */
 export interface PrevisionMigracion {
   mes: MesPrevisto;
@@ -195,52 +191,33 @@ export function preverMigracion(
   partida: Partida,
   pais: string,
   pide: CambioMigracion | null,
-  meses = MESES_MIGRACION,
+  meses = MESES_POBLACION,
 ): PrevisionMigracion | null {
   const estado = partida.paises[pais];
   if (!conMigracion(estado)) return null;
-  const mundo = mundoMigratorio(partida);
   const cambio = pide && cambioValido(estado, pide);
-  const copia = structuredClone({
-    demografia: estado.demografia,
-    migracion: estado.migracion,
-    acciones: estado.acciones,
-  }) as EstadoConMigracion;
-  let popularidad = cambio ? gustoDe(estado, cambio) : 0;
-  const { economia, presupuesto, mercado, tesoreria } = estado;
-  const { meses: previstos } = simular(
+  const { copia, mes, popularidad } = preverPoblacion(
+    partida,
     pais,
-    { economia, presupuesto, mercado: mercado ?? null, tesoreria },
-    {
-      fecha: partida.fecha,
-      meses,
-      dureza: durezaDe(partida.opciones.dificultad),
-      popularidad: estado.popularidad,
-      cadaMes: (mes, suyo) => {
-        copia.economia = suyo.economia;
-        copia.presupuesto = suyo.presupuesto;
-        if (mes === 0 && cambio) aplicar(copia, cambio, partida.fecha);
-        avanzarPoblacion(copia, mundo);
-        popularidad += popularidadPorConvivencia(copia.migracion.convivencia);
-        return undefined;
-      },
-    },
+    estado,
+    cambio && ((suyo) => aplicar(suyo, cambio, partida.fecha)),
+    meses,
   );
   const { servicios, activos, transversales } = copia.presupuesto;
   return {
-    mes: previstos.at(-1)!,
+    mes,
     habitantes: habitantes(copia.demografia!),
     llegadas: copia.demografia!.alAnio.llegadas,
     salidas: copia.demografia!.alAnio.salidas,
     irregulares: copia.migracion.irregulares,
     convivencia: copia.migracion.convivencia,
     gasto: transversales.migracion ?? 0,
-    ingresos: previstos.at(-1)!.recaudacion,
+    ingresos: mes.recaudacion,
     activos,
     sanidad: servicios
       ? calidadObjetivo(servicios, copia.presupuesto, copia.economia, 'sanidad')
       : 0,
-    popularidad: redondo(popularidad),
+    popularidad: redondo(popularidad + (cambio ? gustoDe(estado, cambio) : 0)),
   };
 }
 

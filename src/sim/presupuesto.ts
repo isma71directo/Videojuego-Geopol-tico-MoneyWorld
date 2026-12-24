@@ -157,8 +157,8 @@ export interface CambioProgramado {
 /** Gastos que no son de un ministerio. */
 export const TRANSVERSALES = ['pensiones', 'desempleo', 'intereses'] as const;
 export type Transversal = (typeof TRANSVERSALES)[number];
-/** Lo que se paga aparte solo si se decide (Fase 35): la política migratoria. */
-export const TRANSVERSALES_NUEVOS = ['migracion'] as const;
+/** Lo que se paga aparte solo si se decide (Fase 35): la política migratoria y las medidas de población. */
+export const TRANSVERSALES_NUEVOS = ['migracion', 'familias'] as const;
 export type TransversalNuevo = (typeof TRANSVERSALES_NUEVOS)[number];
 
 export interface PresupuestoPais {

@@ -17,6 +17,7 @@ import type { DemografiaPais } from '../datos/paises';
 import config from './config/migracion.json';
 import { enEdadDeTrabajar, habitantes, type Demografia } from './demografia';
 import { cambiarEmpleo, golpear, pibNominal, type EconomiaPais } from './economia';
+import { TRABAJAN_DE_MAS } from './familias';
 import type { EstadoPais, Partida } from './partida';
 
 const {
@@ -53,6 +54,8 @@ export interface Entradas {
   asilo: number;
   irregular: number;
   expulsados: number;
+  /** Los nacionales que vuelven con la ayuda del Estado (src/sim/familias.ts). */
+  retorno?: number;
 }
 
 export interface Migracion {
@@ -86,7 +89,7 @@ export interface Migracion {
 
 type EstadoConMigracion = Pick<
   EstadoPais,
-  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones'
+  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias'
 >;
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -288,6 +291,7 @@ export function entradasCon(
   politica: PoliticaMigratoria = estado.migracion!.politica,
 ): Entradas {
   const { base, llamada, irregulares } = estado.migracion!;
+  const vuelven = estado.familias?.vuelven;
   const miles = habitantes(estado.demografia!) / 1000;
   const cola = colaDe(estado, mundo, politica);
   const solicitudes =
@@ -313,9 +317,12 @@ export function entradasCon(
     asilo: redondo(asilo),
     irregular: redondo(sinPermiso + (solicitudes - asilo) * A.seQuedan),
     expulsados: redondo(Math.min(politica.expulsiones, M.expulsiones[1]! * irregulares)),
+    ...(vuelven ? { retorno: vuelven } : {}),
   };
 }
-export const llegan = (e: Entradas): number => e.trabajo + e.familia + e.asilo + e.irregular;
+/** Todos los que llegan, con los nacionales que vuelven. */
+export const llegan = (e: Entradas): number => extranjerosDe(e) + (e.retorno ?? 0);
+const extranjerosDe = (e: Entradas): number => e.trabajo + e.familia + e.asilo + e.irregular;
 
 /** Quién se quiere ir de cada país y a cuántos dejan entrar los demás, este mes. */
 export function mundoMigratorio(partida: Pick<Partida, 'paises'>): MundoMigratorio {
@@ -400,10 +407,13 @@ type Clase = keyof typeof T.usa;
 const CLASES = Object.keys(T.usa) as Clase[];
 /** Lo que trabajan de más o de menos los que llegan, frente a una persona de su edad (personas). */
 function trabajoDe(e: Entradas, integracion: number): number {
-  return CLASES.reduce((total, clase) => {
-    const extra = clase in T.porIntegracion ? T.porIntegracion[clase as 'familia' | 'asilo'] : 0;
-    return total + e[clase] * (T.usa[clase] + extra * (integracion - 1) - 1);
-  }, 0);
+  return CLASES.reduce(
+    (total, clase) => {
+      const extra = clase in T.porIntegracion ? T.porIntegracion[clase as 'familia' | 'asilo'] : 0;
+      return total + e[clase] * (T.usa[clase] + extra * (integracion - 1) - 1);
+    },
+    TRABAJAN_DE_MAS * (e.retorno ?? 0),
+  );
 }
 /** Lo que crecen los trabajadores al año por cómo entran, frente a 2010 (tanto por uno). */
 export function trabajoPorLaMigracion(estado: EstadoConMigracion): number {
@@ -439,7 +449,7 @@ export function convivenciaObjetivo(estado: EstadoConMigracion): number {
   if (!migracion || !demografia) return V.normal;
   const { alAnio, politica, base, irregulares } = migracion;
   const personas = habitantes(demografia);
-  const porMil = (1000 * llegan(alAnio)) / personas;
+  const porMil = (1000 * extranjerosDe(alAnio)) / personas;
   const en2010 =
     base.entradas +
     base.irregular +
@@ -481,7 +491,7 @@ export function mesDeMigracion(
     Math.max(
       m.irregulares,
       m.extranjeros +
-        (X.llegan * llegan(e) -
+        (X.llegan * extranjerosDe(e) -
           e.expulsados -
           (X.seVan * loQueEmpuja(estado, mundo) + X.mueren) * m.extranjeros) /
           12,
@@ -505,6 +515,8 @@ export function mesDeMigracion(
 export function notarElParo(
   estado: EstadoConMigracion,
   movimiento: { llegan: number; seVan: number },
+  /** Lo que crecen los trabajadores al año por las medidas de población. */
+  porMedidas = 0,
 ): void {
   const { economia, demografia } = estado;
   if (!economia || !demografia) return;
@@ -513,7 +525,7 @@ export function notarElParo(
     movimiento.llegan - movimiento.seVan - ((demografia.base.neta / 1000) * personas) / 12;
   const deMas =
     (T.participa * neta) / Math.max(1, enEdadDeTrabajar(demografia)) +
-    trabajoPorLaMigracion(estado) / 12;
+    (trabajoPorLaMigracion(estado) + porMedidas) / 12;
   const puntos = deMas * sinPuesto(economia.paro);
   if (Math.abs(puntos) > 1e-9) cambiarEmpleo(economia, -puntos);
 }

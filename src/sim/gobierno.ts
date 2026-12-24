@@ -5,7 +5,14 @@
  */
 import { decidirAsesores, type AccionAsesores } from './asesores';
 import type { Azar } from './azar';
-import { decidirConsejo, registrarMigracion, retirarTramite, type AccionConsejo } from './medidas';
+import {
+  decidirConsejo,
+  registrarFamilias,
+  registrarMigracion,
+  retirarTramite,
+  type AccionConsejo,
+} from './medidas';
+import type { CambioFamilias } from './familias';
 import type { CambioMigracion } from './migracion';
 import { nombrar, type Nombramiento } from './ministros';
 import type { Partida } from './partida';
@@ -29,6 +36,7 @@ export type AccionGobierno =
   | { tipo: 'retirar'; tramite: string }
   /** Presentar una ley de migración (tarea f35-t2). */
   | { tipo: 'migracion'; cambio: CambioMigracion }
+  | { tipo: 'familias'; cambio: CambioFamilias }
   | AccionAsesores
   | AccionConsejo;
 
@@ -53,6 +61,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return retirarTramite(partida, pais, accion.tramite);
     case 'migracion':
       return registrarMigracion(partida, accion.cambio, azar) !== null;
+    case 'familias':
+      return registrarFamilias(partida, accion.cambio, azar) !== null;
     case 'contratar':
     case 'aplicarAviso':
     case 'descartarAviso':

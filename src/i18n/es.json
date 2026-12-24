@@ -609,6 +609,10 @@
           "migracion": {
             "titulo": "Migración",
             "texto": "Quién llega, quién se va y la ley de migración: entradas, visados de trabajo, asilo, integración, expulsiones y regularización."
+          },
+          "familias": {
+            "titulo": "Familias",
+            "texto": "Ayudas por hijo, permiso de nacimiento, guarderías, planificación familiar y retorno de emigrados."
           }
         }
       },
@@ -1235,7 +1239,7 @@
         "educacion": "Educación",
         "defensa": "Defensa",
         "resto": "Otros ministerios",
-        "poblacion": "Migración"
+        "poblacion": "Migración y familias"
       },
       "partidas": {
         "personal": "Personal",
@@ -3374,6 +3378,21 @@
           "nombre": "Ley de migración rechazada",
           "titular": "El Parlamento de {pais} rechaza la ley de migración",
           "texto": "El Gobierno pierde la votación y la política migratoria no cambia."
+        },
+        "familiasAprobada": {
+          "nombre": "Medidas de población",
+          "titular": "{pais} aprueba nuevas medidas para las familias",
+          "texto": "La nueva ley cambia las ayudas a las familias. Los nacimientos responden despacio: se nota en unos años."
+        },
+        "familiasRecortada": {
+          "nombre": "Recorte en las ayudas a las familias",
+          "titular": "{pais} recorta las ayudas a las familias",
+          "texto": "El Estado gasta menos en las familias. Con los años nacerán menos niños."
+        },
+        "familiasRechazada": {
+          "nombre": "Ley de familias rechazada",
+          "titular": "El Parlamento de {pais} rechaza la ley de familias",
+          "texto": "El Gobierno pierde la votación y las medidas de población no cambian."
         }
       },
       "clases": {
@@ -3700,7 +3719,8 @@
         "urgencia": "Forma de aprobarla",
         "campana": "Campaña para explicarla",
         "oposicion": "Relación con la oposición",
-        "acuerdos": "Acuerdos y represalias"
+        "acuerdos": "Acuerdos y represalias",
+        "coste": "Coste de la medida"
       },
       "llevar": "Registrar la ley",
       "decretar": "Aprobar por decreto",
@@ -3903,7 +3923,8 @@
           "bancoIntervenido": "Ley que quita la independencia al banco central",
           "salidaUnion": "Ley para dejar de compartir la moneda",
           "fusionMinisterios": "Unión de ministerios",
-          "migracion": "Ley de migración"
+          "migracion": "Ley de migración",
+          "familias": "Ley de familias"
         }
       },
       "fijar": {
@@ -4918,7 +4939,8 @@
         "proyecto": "Proyecto de ley. Se vota el {fecha}.",
         "orden": "Orden en vigor. Los tribunales deciden el {fecha} si la suspenden ({n}).",
         "impuestos": "Se vota el {fecha}.",
-        "migracion": "Se vota el {fecha}."
+        "migracion": "Se vota el {fecha}.",
+        "familias": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -4938,8 +4960,7 @@
       "competencia": "Competencia: {n} de 100",
       "leyImpuesto": "Ley de impuestos: {impuesto}",
       "leyImpuestos": "Ley de impuestos ({n} cambios)",
-      "retirar": "Retirar la ley ({puntos} de popularidad)",
-      "leyMigracion": "Ley de migración"
+      "retirar": "Retirar la ley ({puntos} de popularidad)"
     },
     "presidencia": {
       "calidad": "{n}",
@@ -7116,21 +7137,15 @@
         "irregular": "Sin permiso",
         "solicitudes": "{n} solicitudes de asilo al año.",
         "expulsados": "{n} expulsiones al año.",
-        "puestos": "Las empresas ofrecen {puestos} empleos al año a personas de fuera; hay {visados} visados de trabajo."
+        "puestos": "Las empresas ofrecen {puestos} empleos al año a personas de fuera; hay {visados} visados de trabajo.",
+        "retorno": "Emigrados que vuelven"
       },
       "origenes": {
         "titulo": "De dónde proceden",
         "nota": "Parte de los extranjeros que viven en el país."
       },
       "ley": {
-        "titulo": "Ley de migración",
-        "nota": "Lo que no se modifica queda como está. La previsión compara dos años con la ley y sin ella.",
-        "enTramite": "La ley está en trámite: se vota el {fecha}.",
-        "espera": "La ley cambió hace poco. Se puede presentar otra a partir del {fecha}.",
-        "sinCambios": "Con algún cambio en las palancas aparecen aquí el efecto previsto y la votación.",
-        "presentar": "Presentar la ley (votación el {fecha})",
-        "decretar": "Aprobar la ley por decreto",
-        "deshacer": "Deshacer los cambios"
+        "titulo": "Ley de migración"
       },
       "palancas": {
         "entradas": {
@@ -7164,12 +7179,8 @@
         "todos": "Todos ({personas})"
       },
       "veces": "{n} de lo de 2010",
-      "cambia": "{que}: de {antes} a {ahora}",
       "regulariza": "Regularización de {personas} personas",
       "prevision": {
-        "titulo": "Efecto previsto en dos años",
-        "sin": "Sin la ley",
-        "con": "Con la ley",
         "llegadas": "Llegan al año",
         "activos": "Trabajadores",
         "paro": "Paro",
@@ -7180,8 +7191,79 @@
         "sanidad": "Sanidad (calidad)",
         "irregulares": "Sin permiso",
         "convivencia": "Convivencia",
-        "popularidad": "Popularidad",
-        "nota": "El dinero, al año."
+        "popularidad": "Popularidad"
+      }
+    },
+    "leyPoblacion": {
+      "nota": "Lo que no se modifica queda como está. La previsión compara dos años con la ley y sin ella.",
+      "enTramite": "La ley está en trámite: se vota el {fecha}.",
+      "espera": "La ley cambió hace poco. Se puede presentar otra a partir del {fecha}.",
+      "sinCambios": "Con algún cambio en las palancas aparecen aquí el efecto previsto y la votación.",
+      "presentar": "Presentar la ley (votación el {fecha})",
+      "decretar": "Aprobar la ley por decreto",
+      "deshacer": "Deshacer los cambios",
+      "dosAnios": "Efecto previsto en dos años",
+      "sin": "Sin la ley",
+      "con": "Con la ley",
+      "alAnio": "El dinero, al año.",
+      "cambia": "{que}: de {antes} a {ahora}"
+    },
+    "familias": {
+      "alMes": "{dinero} al mes",
+      "semanas": "{n} semanas",
+      "cifras": {
+        "hijos": "Hijos por mujer",
+        "nacimientos": "Nacen al año",
+        "menores": "Menores de 15 años",
+        "fuera": "Nacionales en otros países",
+        "vuelven": "Vuelven con ayuda",
+        "coste": "Coste añadido al año"
+      },
+      "ley": {
+        "titulo": "Ley de familias"
+      },
+      "medidas": {
+        "ayuda": {
+          "nombre": "Ayuda por hijo",
+          "ayuda": "Pago por cada menor de 15 años ({menores}). Los nacimientos suben despacio y el gasto crece con ellos. Con la inflación pierde valor."
+        },
+        "permiso": {
+          "nombre": "Permiso de nacimiento",
+          "ayuda": "Semanas pagadas, entre los dos progenitores. Cada semana cuesta {dinero} al año y a las empresas les preocupa sustituir a quien falta."
+        },
+        "guarderias": {
+          "nombre": "Plazas de guardería",
+          "ayuda": "Menores de 3 años con plaza pública. Ahora, el {hoy}. Se abren {puntos} puntos al mes y cada plaza cuesta {dinero} al año. Más padres y madres pueden trabajar."
+        },
+        "planificacion": {
+          "nombre": "Planificación familiar",
+          "ayuda": "Mujeres con acceso a métodos anticonceptivos y consulta médica. Ahora, el {hoy}. Bajan los nacimientos y habrá menos alumnos. Una parte de la población se opone."
+        },
+        "retorno": {
+          "nombre": "Ayuda para volver",
+          "ayuda": "Pago a cada emigrado que regresa. Hay {fuera} en otros países. Vuelven con formación, pero solo si hay empleo."
+        }
+      },
+      "prevision": {
+        "nacimientos": "Nacen al año",
+        "activos": "Trabajadores",
+        "paro": "Paro",
+        "pib": "Economía",
+        "gasto": "Coste añadido",
+        "saldo": "Saldo del Estado",
+        "vuelven": "Vuelven con ayuda",
+        "popularidad": "Popularidad"
+      },
+      "futuro": {
+        "titulo": "Efecto a largo plazo",
+        "nacimientos": "Nacen al año",
+        "habitantes": "Habitantes",
+        "alumnos": "Alumnos (ahora, 100)",
+        "trabajadores": "Trabajadores",
+        "porCadaMayor": "Trabajadores por cada mayor de 65",
+        "pensiones": "Pensiones",
+        "coste": "Coste añadido",
+        "nota": "El dinero, al año y a precios de hoy. Debajo de cada cifra, la diferencia frente a no aprobar la ley."
       }
     }
   },

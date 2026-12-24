@@ -22,6 +22,8 @@ import {
   type Demografia,
   type Entorno,
 } from './demografia';
+import { familiasIniciales, medidasDe, mesDeFamilias } from './familias';
+import { familiasComoIa } from './ley-familias';
 import { migracionComoIa } from './ley-migracion';
 import {
   llegan,
@@ -39,14 +41,16 @@ import { habitantesDe } from './presupuesto';
 
 type EstadoConPoblacion = Pick<
   EstadoPais,
-  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones'
+  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias'
 >;
 
 /** Lo que hace nacer y morir más o menos en un país ahora mismo. */
-export function entornoDe({ economia, presupuesto }: EstadoConPoblacion): Entorno {
+export function entornoDe(estado: EstadoConPoblacion): Entorno {
+  const { economia, presupuesto, familias } = estado;
   return {
     ...(economia ? { paro: economia.paro } : {}),
     ...(presupuesto?.servicios ? { sanidad: presupuesto.servicios.calidad.sanidad } : {}),
+    ...(familias ? { medidas: medidasDe(estado) } : {}),
   };
 }
 
@@ -56,10 +60,12 @@ function llevar(
   antes: Demografia,
   despues: Demografia,
   ahora: Demografia,
+  /** Lo que crecen los trabajadores al año por las medidas de población. */
+  porMedidas = 0,
 ): void {
   const [trabajadores, pensionistas] = crecimientos(antes, despues);
   if (estado.economia) {
-    estado.economia.crecimientoTrabajo = trabajadores + trabajoPorLaMigracion(estado);
+    estado.economia.crecimientoTrabajo = trabajadores + trabajoPorLaMigracion(estado) + porMedidas;
   }
   if (estado.presupuesto) {
     estado.presupuesto.crecimientoMayores = pensionistas;
@@ -78,9 +84,10 @@ export function avanzarPoblacion(estado: EstadoConPoblacion, mundo?: MundoMigrat
   const antes = { ...demografia, h: [...demografia.h], m: [...demografia.m] };
   const movimiento =
     mundo && migracion ? mesDeMigracion(estado, mundo) : migracionDelMes(demografia);
-  if (mundo && migracion) notarElParo(estado, movimiento);
+  const porMedidas = mesDeFamilias(estado);
+  if (mundo && migracion) notarElParo(estado, movimiento, porMedidas);
   pasarMeses(demografia, entornoDe(estado), movimiento);
-  llevar(estado, antes, demografia, demografia);
+  llevar(estado, antes, demografia, demografia, porMedidas);
 }
 
 /** Pone la población de un país: la de 2010 o, en una partida ya empezada, la que tenga ahora. */
@@ -111,12 +118,12 @@ function alMesSiguiente(d: Demografia, estado: EstadoConPoblacion): Demografia {
 
 export const faltaPoblacion = (partida: Partida): boolean =>
   Object.values(partida.paises).some(
-    (estado) => estado.economia && (!estado.demografia || !estado.migracion),
+    (estado) => estado.economia && (!estado.demografia || !estado.migracion || !estado.familias),
   );
 
 type DatosDePoblacion = Readonly<Record<string, { demografia?: DemografiaPais } | undefined>>;
 
-/** Pone lo que llega y se va de cada país (al empezar, o al cargar una partida que no lo tiene). */
+/** Pone lo que llega y se va de cada país y sus medidas de población (al empezar, o al cargar una partida que no las tiene). */
 export function estrenarMigracion(
   partida: Pick<Partida, 'paises'>,
   paises: DatosDePoblacion,
@@ -126,9 +133,26 @@ export function estrenarMigracion(
   );
   const personas = estados.reduce((t, [, x]) => t + habitantes(x.demografia!), 0);
   const renta = estados.reduce((t, [, x]) => t + x.economia!.pib, 0) / Math.max(1, personas);
+  // Los nacionales de cada país que viven en otros.
+  const fuera: Record<string, number> = {};
+  for (const [id, { demografia }] of estados) {
+    const datos = paises[id]?.demografia;
+    if (!datos) continue;
+    const extranjeros = (datos.inmigrantes / 100) * habitantes(demografia!);
+    for (const [origen, parte] of datos.origenes) {
+      fuera[origen] = (fuera[origen] ?? 0) + parte * extranjeros;
+    }
+  }
   for (const [id, estado] of estados) {
     const datos = paises[id]?.demografia;
-    if (!datos || estado.migracion) continue;
+    if (!datos) continue;
+    estado.familias ??= familiasIniciales(
+      id,
+      estado.economia!.nivelRenta,
+      estado.demografia!,
+      fuera[id] ?? 0,
+    );
+    if (estado.migracion) continue;
     const migracion = migracionInicial(id, datos, estado.demografia!, estado.economia!, renta);
     estado.migracion = migracion;
     // (Todos los que llegan y todos los que se van, y no solo la diferencia.)
@@ -161,7 +185,9 @@ export const sistemaPoblacion: Sistema = (pasos, partida, azar) => {
       if (!estado.migracion) continue;
       const puntos = popularidadPorConvivencia(estado.migracion.convivencia);
       estado.popularidad = Math.min(100, Math.max(0, estado.popularidad + puntos));
-      if (id !== partida.jugador.paisId) migracionComoIa(partida, id, paso.fecha, azar);
+      if (id === partida.jugador.paisId) continue;
+      migracionComoIa(partida, id, paso.fecha, azar);
+      familiasComoIa(partida, id, paso.fecha, azar);
     }
     if (suyo?.demografia) apuntar(suyo.demografia, mes + 1);
   }

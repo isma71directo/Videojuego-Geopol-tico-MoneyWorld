@@ -29,6 +29,7 @@ import { mercadoInicial, type MercadoDeuda } from './deuda';
 import { ponerAsesores } from './asesores';
 import type { DemografiaPais } from '../datos/paises';
 import type { Demografia } from './demografia';
+import type { Familias } from './familias';
 import type { Migracion } from './migracion';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
@@ -166,6 +167,8 @@ export interface EstadoPais extends ValoresIniciales {
   demografia?: Demografia;
   /** Quién llega y quién se va, y lo que decide su Gobierno sobre ello (tarea f35-t2). */
   migracion?: Migracion;
+  /** Las medidas de población: ayudas por hijo, permisos, guarderías… (src/sim/familias.ts). */
+  familias?: Familias;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */

@@ -145,7 +145,8 @@
       "icono": "poblacion",
       "pestanas": {
         "poblacion": 35,
-        "migracion": 35
+        "migracion": 35,
+        "familias": 35
       }
     },
     "regiones": {

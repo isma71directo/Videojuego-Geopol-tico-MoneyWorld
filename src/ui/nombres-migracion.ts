@@ -27,7 +27,7 @@ export function describirMigracion({
   personas?: number;
 }): string[] {
   const lineas = PALANCAS.filter((p) => cambio[p] !== undefined).map((p) =>
-    t(`${m}.cambia`, {
+    t('juego.leyPoblacion.cambia', {
       que: t(`${m}.palancas.${p}.nombre`),
       antes: valorDePalanca(p, antes[p]),
       ahora: valorDePalanca(p, cambio[p]!),

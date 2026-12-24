@@ -16,6 +16,7 @@ import {
   usuarios,
   type Demografia,
 } from '../sim/demografia';
+import { medidasDe } from '../sim/familias';
 import type { EstadoPais, Partida } from '../sim/partida';
 import { entornoDe } from '../sim/poblacion';
 import { crearPiramide, maximoDe } from './componentes/piramide';
@@ -50,14 +51,17 @@ export function proyecciones(
   estado: EstadoConDemografia,
   fecha: string,
 ): { anio: number; d: Demografia }[] {
-  const entorno = entornoDe(estado);
-  return config.proyeccion
-    .filter((anio) => aniosHasta(anio, fecha) > 0.5)
-    .map((anio) => ({
-      anio,
-      d: proyectar(estado.demografia, aniosHasta(anio, fecha), entorno),
-    }));
+  const entorno = { ...entornoDe(estado), medidas: medidasDe(estado, true) };
+  return proximosAnios(fecha).map(({ anio, faltan }) => ({
+    anio,
+    d: proyectar(estado.demografia, faltan, entorno),
+  }));
 }
+/** Los años de la proyección que aún no han llegado, y lo que falta para cada uno. */
+export const proximosAnios = (fecha: string): { anio: number; faltan: number }[] =>
+  config.proyeccion
+    .map((anio) => ({ anio, faltan: aniosHasta(anio, fecha) }))
+    .filter(({ faltan }) => faltan > 0.5);
 
 /** Personas de 15 a 64 años por cada una de 65 o más. */
 const porCadaMayor = (d: Demografia): number => {

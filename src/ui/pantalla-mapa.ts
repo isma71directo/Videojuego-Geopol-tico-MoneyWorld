@@ -102,6 +102,7 @@ import { refrescarBolsa, vistaBolsa } from './bolsa-vista';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
+import { vistaFamilias } from './familias-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -1479,6 +1480,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           nombreDe,
         }).elemento,
     );
+    ponerContenidoPestana('poblacion', 'familias', () => vistaFamilias(gobierno).elemento);
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
     ponerContenidoPestana(
@@ -2221,6 +2223,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('economia', 'bolsa', null);
     ponerContenidoPestana('poblacion', 'poblacion', null);
     ponerContenidoPestana('poblacion', 'migracion', null);
+    ponerContenidoPestana('poblacion', 'familias', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

@@ -242,6 +242,10 @@
   .poblacion__cuerpo {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
   }
+
+  .migracion__ley .poblacion__cuerpo {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
 }
 
 @media (min-width: 1600px) {

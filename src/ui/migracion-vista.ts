@@ -3,7 +3,6 @@
  * proceden, y la ley de migración con sus palancas: antes de presentarla se ve lo que cambiaría en dos
  * años y cómo se votaría.
  */
-import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros, porcentaje, puntos } from '../compartido/formato';
 import { t } from '../i18n';
 import type { AccionGobierno } from '../sim/gobierno';
@@ -17,7 +16,7 @@ import {
   preverVotoMigracion,
   type PrevisionMigracion,
 } from '../sim/ley-migracion';
-import { diaDeVotacion, migracionEnTramite } from '../sim/medidas';
+import { migracionEnTramite } from '../sim/medidas';
 import {
   cambioValido,
   limitesDe,
@@ -28,15 +27,22 @@ import {
   type Migracion,
 } from '../sim/migracion';
 import type { Partida } from '../sim/partida';
-import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import { cifra, nota, porCiento, titulo } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
+import {
+  dinero,
+  enDecimas,
+  enPersonas,
+  enPorciento,
+  leyDePoblacion,
+  masDinero,
+  tablaPrevision,
+  type FilaPrevista,
+} from './ley-poblacion';
 import { PALANCAS, valorDePalanca, type Palanca } from './nombres-migracion';
-import { previsionVoto } from './parlamento-vista';
 import { conDemografia, corto, type EstadoConDemografia } from './poblacion-vista';
-import { listaDeTramites } from './tramites-vista';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/banco-central.css';
 import './estilos/gobierno.css';
@@ -109,7 +115,21 @@ function comoEntran(partida: Partida, estado: Estado): HTMLElement {
     'section',
     { class: 'banco__panel', 'aria-label': t(`${m}.entran.titulo`) },
     titulo(t(`${m}.entran.titulo`)),
-    barras([fila('trabajo'), fila('familia'), fila('asilo'), fila('irregular')]),
+    barras([
+      fila('trabajo'),
+      fila('familia'),
+      fila('asilo'),
+      fila('irregular'),
+      ...(alAnio.retorno
+        ? [
+            {
+              nombre: t(`${m}.entran.retorno`),
+              valor: alAnio.retorno,
+              texto: enteros(alAnio.retorno),
+            },
+          ]
+        : []),
+    ]),
     nota(
       [
         t(`${m}.entran.puestos`, {
@@ -141,30 +161,16 @@ function deDonde({ origenes = [], nombreDe = (x) => x }: OpcionesMigracion): HTM
   );
 }
 
-type Fila = [
-  clave: string,
-  valor: (p: PrevisionMigracion) => number,
-  texto: (n: number) => string,
-  /** Cómo se dice lo que cambia, y si es mejor que suba. */
-  cambia: (n: number, antes: number) => string,
-  bueno: 1 | -1 | 0,
-];
-const dePorciento = (n: number, antes: number): string =>
-  `${conSigno(Math.round((1000 * n) / Math.max(1, antes)) / 10)} %`;
-const conPersonas = (n: number): string => `${n > 0 ? '+' : ''}${corto(n)}`;
-/** «+765 M$», «−91.474 M$». */
-const dinero = (n: number): string => (n < 0 ? `−${dolares(-n)}` : dolares(n));
-const masDinero = (n: number): string => (n > 0 ? '+' : '') + dinero(n);
-const FILAS: readonly Fila[] = [
-  ['llegadas', (p) => p.llegadas, corto, conPersonas, 0],
-  ['activos', (p) => p.activos, corto, dePorciento, 1],
-  ['paro', (p) => 100 * p.mes.paro, porcentaje, (n) => conSigno(Math.round(10 * n) / 10), -1],
-  ['pib', (p) => p.mes.pib, dolares, dePorciento, 1],
+const FILAS: readonly FilaPrevista<PrevisionMigracion>[] = [
+  ['llegadas', (p) => p.llegadas, corto, enPersonas, 0],
+  ['activos', (p) => p.activos, corto, enPorciento, 1],
+  ['paro', (p) => 100 * p.mes.paro, porcentaje, enDecimas, -1],
+  ['pib', (p) => p.mes.pib, dolares, enPorciento, 1],
   ['ingresos', (p) => p.ingresos, dinero, masDinero, 1],
   ['gasto', (p) => p.gasto, dinero, masDinero, -1],
   ['saldo', (p) => p.mes.saldo, dinero, masDinero, 1],
-  ['sanidad', (p) => p.sanidad, puntos, (n) => conSigno(Math.round(10 * n) / 10), 1],
-  ['irregulares', (p) => p.irregulares, corto, conPersonas, -1],
+  ['sanidad', (p) => p.sanidad, puntos, enDecimas, 1],
+  ['irregulares', (p) => p.irregulares, corto, enPersonas, -1],
   [
     'convivencia',
     (p) => p.convivencia,
@@ -172,54 +178,8 @@ const FILAS: readonly Fila[] = [
     (n) => conSigno(Math.round(n)),
     1,
   ],
-  ['popularidad', (p) => p.popularidad, conSigno, (n) => conSigno(Math.round(10 * n) / 10), 1],
+  ['popularidad', (p) => p.popularidad, conSigno, enDecimas, 1],
 ];
-
-/** Dentro de dos años, sin la ley y con ella. */
-export function tablaPrevision(
-  sin: PrevisionMigracion,
-  con: PrevisionMigracion | null,
-): HTMLElement {
-  const v = `${m}.prevision`;
-  return el(
-    'table',
-    { class: 'banco__tabla migracion__tabla' },
-    el(
-      'thead',
-      {},
-      el(
-        'tr',
-        {},
-        el('th', { scope: 'col' }, ''),
-        el('th', { scope: 'col' }, t(`${v}.sin`)),
-        el('th', { scope: 'col' }, con ? t(`${v}.con`) : ''),
-        el('th', { scope: 'col' }, ''),
-      ),
-    ),
-    el(
-      'tbody',
-      {},
-      ...FILAS.map(([clave, valor, texto, cambia, bueno]) => {
-        const antes = valor(sin);
-        const dicho = con ? cambia(valor(con) - antes, antes) : '';
-        const nada = !con || /^[+−-]?0([,.]0+)?( %| \$)?$/.test(dicho);
-        const sube = con !== null && valor(con) > antes;
-        return el(
-          'tr',
-          { 'data-medida': clave },
-          el('th', { scope: 'row' }, t(`${v}.${clave}`)),
-          el('td', {}, texto(antes)),
-          el('td', {}, con ? texto(valor(con)) : '—'),
-          el(
-            'td',
-            { 'data-tono': nada || !bueno ? 'igual' : sube === bueno > 0 ? 'bien' : 'mal' },
-            nada ? (con ? '=' : '') : dicho,
-          ),
-        );
-      }),
-    ),
-  );
-}
 
 /** Los pasos de cada palanca. */
 function pasoDe(palanca: Palanca, maximo: number): number {
@@ -235,65 +195,13 @@ function laLey(
   repintar: () => void,
 ): HTMLElement {
   const pais = partida.jugador.paisId;
-  const { migracion, camara, economia, demografia } = estado;
+  const { migracion, camara, economia, demografia, gabinete } = estado;
   const { politica, irregulares, alAnio } = migracion;
-  const enTramite = migracionEnTramite(estado.gabinete);
-  // (Con una ley en trámite, las palancas y el efecto son los suyos.)
-  const cambio = enTramite ? { ...enTramite.cambio } : borrador.cambio;
-  const espera = migracionDesde(estado, partida.fecha);
-  const parada = Boolean(enTramite ?? espera);
   const limites = limitesDe(estado);
   const renta = pibNominal(economia) / Math.max(1, habitantes(demografia));
   const { integracion, expulsion } = config.costes;
   const sin = preverMigracion(partida, pais, null)!;
-  const efecto = el('div', { class: 'migracion__efecto', 'aria-live': 'polite' });
-
-  const probar = (): void => {
-    const valido = cambioValido(estado, cambio);
-    const con = valido && preverMigracion(partida, pais, valido);
-    const voto = valido && preverVotoMigracion(estado, valido);
-    const vota = diaDeVotacion(partida.fecha, configLeyes.vias.migracion.dias);
-    const seVota = camara?.vota === true;
-    const presentar = el(
-      'button',
-      { type: 'button', class: 'boton boton--principal', 'data-foco': 'presentar-migracion' },
-      seVota
-        ? t(`${m}.ley.presentar`, { fecha: formatearFechaLarga(vota) })
-        : t(`${m}.ley.decretar`),
-    );
-    presentar.addEventListener('click', () => {
-      if (!valido) return;
-      borrador.cambio = {};
-      sonar('presupuestoAprobado');
-      decidir({ tipo: 'migracion', cambio: valido });
-      repintar();
-    });
-    const deshacer = el(
-      'button',
-      { type: 'button', class: 'boton', 'data-foco': 'deshacer-migracion' },
-      t(`${m}.ley.deshacer`),
-    );
-    deshacer.addEventListener('click', () => {
-      borrador.cambio = {};
-      sonar('pestana');
-      repintar();
-    });
-    efecto.replaceChildren(
-      titulo(t(`${m}.prevision.titulo`)),
-      tablaPrevision(sin, con || null),
-      nota(t(`${m}.prevision.nota`)),
-      ...(parada
-        ? []
-        : !valido
-          ? [nota(t(`${m}.ley.sinCambios`))]
-          : [
-              ...(voto && camara ? [previsionVoto(voto, camara)] : []),
-              el('div', { class: 'gob__acciones' }, presentar, deshacer),
-            ]),
-    );
-  };
-
-  const ayudas: Record<Palanca, string> = {
+  const ayudas = (cambio: CambioMigracion): Record<Palanca, string> => ({
     entradas: t(`${m}.palancas.entradas.ayuda`, {
       ahora: enteros(alAnio.trabajo + alAnio.familia),
     }),
@@ -303,35 +211,54 @@ function laLey(
       dinero: dolares(integracion * renta * (cambio.integracion ?? politica.integracion)),
     }),
     expulsiones: t(`${m}.palancas.expulsiones.ayuda`, { dinero: dolares(expulsion * renta) }),
-  };
-  const mandos = PALANCAS.map((palanca) => {
-    const [min, max] = limites[palanca];
-    const tope = Math.max(max, politica[palanca]);
-    const mando = crearDeslizador({
-      etiqueta: t(`${m}.palancas.${palanca}.nombre`),
-      ayuda: ayudas[palanca],
-      min,
-      max: tope,
-      paso: pasoDe(palanca, tope),
-      valor: cambio[palanca] ?? politica[palanca],
-      formato: (n) => valorDePalanca(palanca, n),
-      alCambiar: (n) => {
-        alMover(true);
-        // (Muy cerca de lo que hay ahora, lo de ahora.)
-        if (Math.abs(n - politica[palanca]) < pasoDe(palanca, tope) / 2) delete cambio[palanca];
-        else cambio[palanca] = n;
-      },
-      alSoltar: () => {
-        alMover(false);
-        probar();
-      },
-    });
-    mando.control.disabled = parada || tope <= min;
-    mando.control.dataset.foco = `palanca-${palanca}`;
-    return mando.elemento;
   });
+  return leyDePoblacion<CambioMigracion, Palanca>({
+    via: 'migracion',
+    partida,
+    camara,
+    decidir,
+    borrador,
+    enTramite: migracionEnTramite(gabinete),
+    espera: migracionDesde(estado, partida.fecha),
+    dias: configLeyes.vias.migracion.dias,
+    palancas: (cambio) =>
+      PALANCAS.map((id) => ({
+        id,
+        nombre: t(`${m}.palancas.${id}.nombre`),
+        ayuda: ayudas(cambio)[id],
+        limites: limites[id],
+        paso: pasoDe(id, Math.max(limites[id][1], politica[id])),
+        ahora: politica[id],
+        formato: (n) => valorDePalanca(id, n),
+      })),
+    otras: (cambio, parada) => regularizar(cambio, irregulares, parada, repintar),
+    valido: (cambio) => cambioValido(estado, cambio),
+    votos: (cambio) => preverVotoMigracion(estado, cambio),
+    efecto: (cambio) => [
+      titulo(t('juego.leyPoblacion.dosAnios')),
+      tablaPrevision(
+        `${m}.prevision`,
+        FILAS,
+        sin,
+        cambio && preverMigracion(partida, pais, cambio),
+      ),
+      nota(t('juego.leyPoblacion.alAnio')),
+    ],
+    presentar: (cambio) => ({ tipo: 'migracion', cambio }),
+    alMover,
+    repintar,
+  });
+}
 
+/** A cuántas de las personas sin permiso de residencia se les da. */
+function regularizar(
+  cambio: CambioMigracion,
+  irregulares: number,
+  parada: boolean,
+  repintar: () => void,
+): HTMLElement {
   const { partes, meses } = config.regularizacion;
+  const nombre = t(`${m}.palancas.regularizar.nombre`);
   const opcion = (parte: number): HTMLElement => {
     const personas = corto(Math.round(irregulares * parte));
     const b = el(
@@ -356,52 +283,19 @@ function laLey(
     });
     return b;
   };
-  probar();
-  const tramites = enTramite && listaDeTramites({ partida, decidir }, { solo: enTramite.id });
   return el(
-    'section',
-    { class: 'banco__panel migracion__ley', 'aria-label': t(`${m}.ley.titulo`) },
-    titulo(t(`${m}.ley.titulo`)),
-    ...(enTramite
-      ? [
-          nota(t(`${m}.ley.enTramite`, { fecha: formatearFechaLarga(enTramite.vota) })),
-          ...(tramites ? [tramites.lista] : []),
-        ]
-      : [
-          nota(
-            espera
-              ? t(`${m}.ley.espera`, { fecha: formatearFechaLarga(espera) })
-              : t(`${m}.ley.nota`),
-          ),
-        ]),
+    'div',
+    { class: 'migracion__regularizar' },
     el(
       'div',
-      { class: 'poblacion__cuerpo' },
-      el(
-        'div',
-        { class: 'migracion__palancas' },
-        ...mandos,
-        el(
-          'div',
-          { class: 'migracion__regularizar' },
-          el(
-            'div',
-            { class: 'deslizador__etiqueta' },
-            el('span', {}, t(`${m}.palancas.regularizar.nombre`)),
-            el('small', {}, t(`${m}.palancas.regularizar.ayuda`, { meses })),
-          ),
-          el(
-            'div',
-            {
-              class: 'indicadores__periodos',
-              role: 'group',
-              'aria-label': t(`${m}.palancas.regularizar.nombre`),
-            },
-            ...[0, ...partes].map(opcion),
-          ),
-        ),
-      ),
-      efecto,
+      { class: 'deslizador__etiqueta' },
+      el('span', {}, nombre),
+      el('small', {}, t(`${m}.palancas.regularizar.ayuda`, { meses })),
+    ),
+    el(
+      'div',
+      { class: 'indicadores__periodos', role: 'group', 'aria-label': nombre },
+      ...[0, ...partes].map(opcion),
     ),
   );
 }

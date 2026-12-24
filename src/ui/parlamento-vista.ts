@@ -25,6 +25,7 @@ import { abrirVentana, type Ventana } from './componentes/ventana';
 import { el, type Hijo } from './dom';
 import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
 import { botonReunirse } from './citar-vista';
+import { describirFamilias } from './nombres-familias';
 import { describirMigracion } from './nombres-migracion';
 import './estilos/parlamento.css';
 
@@ -248,6 +249,7 @@ export function contenidoVotacion(
           ...[
             nombreDeLaLey(v.ley),
             ...(hecho.migracion ? describirMigracion(hecho.migracion) : []),
+            ...(hecho.familias ? describirFamilias(hecho.familias) : []),
           ].map((linea) => el('li', {}, el('span', {}, linea))),
         )
       : null,
@@ -383,7 +385,7 @@ export function mostrarVotacion(
     }),
     icono: hecho.banco
       ? 'banco'
-      : hecho.migracion
+      : (hecho.migracion ?? hecho.familias)
         ? 'poblacion'
         : hecho.votacion?.decreto
           ? 'impuestos'
