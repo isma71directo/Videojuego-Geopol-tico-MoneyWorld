@@ -39,7 +39,7 @@ import {
   type TipoLey,
 } from './decisiones-ia';
 import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
-import { sumarDias, sumarMeses } from './efectos';
+import { diaHabil, sumarDias, sumarMeses } from './efectos';
 import {
   cohesionDe,
   competenciaDe,
@@ -49,11 +49,28 @@ import {
   type Gabinete,
 } from './ministros';
 import type { Sistema } from './motor';
-import { contarVotos, preverLey, recordar, type PrevisionVoto, type Votacion } from './parlamento';
+import {
+  cambiosValidos,
+  contarVotos,
+  preverLey,
+  preverVotacion,
+  recordar,
+  votarImpuestos,
+  type CambioImpuesto,
+  type PrevisionVoto,
+  type Votacion,
+} from './parlamento';
 import type { EstadoPais, Partida } from './partida';
 import { personaDe } from './personas';
-import { MINISTERIOS, saldo, totalIngresos, type Ministerio } from './presupuesto';
+import {
+  MINISTERIOS,
+  saldo,
+  totalIngresos,
+  type Ministerio,
+  type CambioPresupuesto,
+} from './presupuesto';
 import { calidadObjetivo } from './servicios';
+import type { Impuesto } from './impuestos';
 import type { Via } from './sistema-politico';
 
 /** Una medida que propone un ministro y espera respuesta. */
@@ -80,23 +97,31 @@ export interface Choque {
   caduca: string;
 }
 
-/** Algo que está esperando a que decida otro: el Parlamento o los tribunales. */
-export interface Tramite {
+interface EnTramite {
   id: string;
-  ley: TipoLey;
-  via: 'decretoLey' | 'proyecto' | 'orden';
   fecha: string;
   /** Cuándo se decide. */
   vota: string;
+  /** Lo que suma en la votación la campaña que se ha hecho (src/sim/presidencia.ts). */
+  campana?: number;
+}
+/** Una ley de impuestos registrada, que se votará en su fecha (tarea f34-a2). */
+export interface TramiteImpuestos extends EnTramite {
+  via: 'impuestos';
+  cambios: CambioImpuesto[];
+}
+/** Una medida del Consejo que espera a que decida otro: el Parlamento o los tribunales. */
+export interface TramiteLey extends EnTramite {
+  ley: TipoLey;
+  via: 'decretoLey' | 'proyecto' | 'orden';
   /** La ley que ya está en marcha (decreto ley u orden). */
   hecho?: string;
   /** En una orden, la probabilidad de que la suspendan los tribunales. */
   riesgo?: number;
   /** Lo que mejora o empeora por quien la ha preparado (src/sim/asesores.ts). */
   extra?: number;
-  /** Lo que suma en la votación la campaña que se ha hecho (src/sim/presidencia.ts). */
-  campana?: number;
 }
+export type Tramite = TramiteLey | TramiteImpuestos;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
 export interface Mesa {
@@ -182,6 +207,7 @@ function votoDeLaMedida(
 /** La votación que le espera a algo que está en trámite (null en una orden). */
 export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVoto | null {
   if (!conDatos(estado) || !estado.gabinete) return null;
+  if (tramite.via === 'impuestos') return preverVotacion(estado, tramite.cambios, tramite.campana);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -467,8 +493,84 @@ export function medidaComoIa(
   }
 }
 
+/** El día en que se vota lo que se registra hoy: no se vota en fin de semana. */
+export const diaDeVotacion = (fecha: string, dias: number): string =>
+  diaHabil(sumarDias(fecha, dias));
+
+/** Las leyes de impuestos que están en trámite. */
+export const impuestosEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteImpuestos[] =>
+  (gabinete?.mesa?.tramites ?? []).filter((x): x is TramiteImpuestos => x.via === 'impuestos');
+
+/** Los impuestos que están en trámite, con el día en que se votan. */
+export const votaDeCada = (gabinete: Pick<Gabinete, 'mesa'> | undefined): Map<Impuesto, string> =>
+  new Map(
+    impuestosEnTramite(gabinete).flatMap(({ cambios, vota }) =>
+      cambios.map(({ impuesto }) => [impuesto, vota] as const),
+    ),
+  );
+
+/**
+ * El jugador lleva unos cambios de impuestos al Parlamento (tarea f34-a2; decisión suya, 24/12/2026: se
+ * votan unas semanas después, y hasta entonces se puede negociar o retirar la ley). Donde no se vota, se
+ * aprueban por decreto en el momento. Un impuesto que ya está en trámite no se puede volver a llevar.
+ */
+export function registrarImpuestos(
+  partida: Partida,
+  cambios: readonly CambioPresupuesto[],
+  azar: Azar,
+): { hecho?: Acontecimiento | null; tramite?: TramiteImpuestos } | null {
+  const estado = conGobierno(partida, partida.jugador.paisId);
+  if (!estado?.camara?.vota) {
+    const hecho = votarImpuestos(partida, cambios, azar);
+    return hecho && { hecho };
+  }
+  const ocupados = votaDeCada(estado.gabinete);
+  const validos = cambiosValidos(cambios, estado.presupuesto.impuestos).filter(
+    ({ impuesto }) => !ocupados.has(impuesto),
+  );
+  if (validos.length === 0) return null;
+  const { fecha } = partida;
+  const mesa = mesaDe(estado.gabinete);
+  const tramite: TramiteImpuestos = {
+    id: nuevoId(partida),
+    via: 'impuestos',
+    cambios: structuredClone(validos),
+    fecha,
+    vota: diaDeVotacion(fecha, V.impuestos.dias),
+  };
+  mesa.tramites = [...mesa.tramites, tramite];
+  return { tramite };
+}
+
+/** ¿Se puede retirar? Solo lo que aún no vale. */
+export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
+  via === 'proyecto' || via === 'impuestos';
+
+/** Retira una ley antes de que se vote: cuesta algo de popularidad, menos que perder la votación. */
+export function retirarTramite(partida: Partida, pais: string, id: string): boolean {
+  const estado = conGobierno(partida, pais);
+  const tramite = estado?.gabinete.mesa?.tramites.find((x) => x.id === id);
+  if (!estado || !tramite || !sePuedeRetirar(tramite)) return false;
+  const mesa = mesaDe(estado.gabinete);
+  mesa.tramites = mesa.tramites.filter((x) => x !== tramite);
+  anotarDecision(partida, pais, 'leyRetirada', {
+    fecha: partida.fecha,
+    intensidad: 1,
+    popularidad: V.retirar,
+    ...(tramite.via === 'impuestos' ? {} : { ley: tramite.ley }),
+  });
+  return true;
+}
+
 /** Llega el día de un trámite. */
 function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar: Azar): void {
+  if (tramite.via === 'impuestos') {
+    const { cambios, vota, campana = 0 } = tramite;
+    votarImpuestos(partida, cambios, azar, { fecha: vota, campana });
+    return;
+  }
   const estado = conGobierno(partida, pais)!;
   const { ley, via, hecho } = tramite;
   const fecha = tramite.vota;

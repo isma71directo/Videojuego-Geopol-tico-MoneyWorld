@@ -33,15 +33,50 @@
     "servicioPor": 20
   },
   "$comentarioLealtad": "Puntos de lealtad del ministro al aceptar, rechazar o dejar caducar su propuesta. Rechazar una que se ha pedido cuesta el doble. Pedirle un recorte («pedirRecorte») le molesta, y aprobárselo no se lo compensa.",
-  "lealtad": { "aceptar": 5, "rechazar": -6, "caducar": -4, "pedirRecorte": -3 },
-  "$comentarioVias": "Cada forma de aprobar: «apoyo» que suma o resta en la votación, «nota» que mejora o empeora el resultado y «alcance» de sus efectos y su coste. «dias»: lo que tarda en votarse un proyecto de ley. Los tribunales pueden suspender una orden a los «dias» con esa probabilidad, que sube «porOtra» por cada una reciente.",
+  "lealtad": {
+    "aceptar": 5,
+    "rechazar": -6,
+    "caducar": -4,
+    "pedirRecorte": -3
+  },
+  "$comentarioVias": "Cada forma de aprobar: «apoyo» que suma o resta en la votación, «nota» que mejora o empeora el resultado y «alcance» de sus efectos y su coste. «dias»: lo que tarda en votarse un proyecto de ley. Los tribunales pueden suspender una orden a los «dias» con esa probabilidad, que sube «porOtra» por cada una reciente. Una ley de impuestos se vota a los «impuestos.dias» de registrarla (o el lunes siguiente, si cae en fin de semana). «retirar»: los puntos de popularidad que cuesta retirar una ley antes de que se vote.",
   "vias": {
-    "acuerdo": { "nota": 0, "alcance": 1 },
-    "decreto": { "nota": 0, "alcance": 1, "molesta": 1.4 },
-    "orden": { "nota": 0, "alcance": 0.6, "dias": 90, "suspende": 0.12, "porOtra": 0.08 },
-    "decretoLey": { "nota": -0.02, "alcance": 1, "apoyo": -0.02 },
-    "urgente": { "nota": -0.03, "alcance": 1, "apoyo": -0.035 },
-    "proyecto": { "nota": 0.06, "alcance": 1, "apoyo": 0.01, "dias": 60 }
+    "acuerdo": {
+      "nota": 0,
+      "alcance": 1
+    },
+    "decreto": {
+      "nota": 0,
+      "alcance": 1,
+      "molesta": 1.4
+    },
+    "orden": {
+      "nota": 0,
+      "alcance": 0.6,
+      "dias": 90,
+      "suspende": 0.12,
+      "porOtra": 0.08
+    },
+    "decretoLey": {
+      "nota": -0.02,
+      "alcance": 1,
+      "apoyo": -0.02
+    },
+    "urgente": {
+      "nota": -0.03,
+      "alcance": 1,
+      "apoyo": -0.035
+    },
+    "proyecto": {
+      "nota": 0.06,
+      "alcance": 1,
+      "apoyo": 0.01,
+      "dias": 60
+    },
+    "impuestos": {
+      "dias": 30
+    },
+    "retirar": -0.6
   },
   "$comentarioVoto": "Lo que suma o resta la medida en la votación: «base» (la oposición no da su voto a cambio de nada), «porPopularidad» por cada punto de popularidad que da, «porCoste» por lo que cuesta (en tanto por uno), «porImagen» por cada punto de imagen del ministro y «porUrgencia» por cada decreto ley, orden o vía de urgencia de los últimos meses.",
   "voto": {
@@ -53,14 +88,23 @@
     "olvidoUrgencias": 0.0833
   },
   "$comentarioIa": "Un gobierno de la IA que no tiene los votos (con menos de esta probabilidad de ganar) firma una orden, si puede, o casi siempre desiste.",
-  "ia": { "sinVotos": 0.35, "desiste": 0.8 },
+  "ia": {
+    "sinVotos": 0.35,
+    "desiste": 0.8
+  },
   "$comentarioChoques": "Dos ministros que no se entienden: con «alMes» de probabilidad (más «porCohesion» por cada punto de cohesión por debajo de 60). Apoyar a uno gana su lealtad y pierde la del otro; mediar sale bien con «mediar» + «mediarPorCohesion» × la cohesión.",
   "choques": {
     "alMes": 0.07,
     "porCohesion": 0.003,
     "meses": 2,
-    "gana": { "lealtad": 7, "servicio": 1.5 },
-    "pierde": { "lealtad": -10, "servicio": -1.2 },
+    "gana": {
+      "lealtad": 7,
+      "servicio": 1.5
+    },
+    "pierde": {
+      "lealtad": -10,
+      "servicio": -1.2
+    },
     "mediar": 0.2,
     "mediarPorCohesion": 0.007,
     "bien": 3,

@@ -1,0 +1,202 @@
+/* La sala de una reunión (tarea f34-t4). */
+.escena-reunion {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-reunion__mastil {
+  fill: none;
+  stroke: #c9a24a;
+  stroke-width: 2;
+}
+
+.escena-reunion__cuadro {
+  fill: #e5dfd0;
+  stroke: rgb(0 0 0 / 0.45);
+  stroke-width: 1.6;
+}
+
+.escena-reunion__pancarta {
+  fill: #b5413b;
+}
+
+.escena-reunion__letras {
+  fill: none;
+  stroke: rgb(20 20 28 / 0.7);
+  stroke-width: 2.4;
+}
+
+.escena-reunion__pancarta + .escena-reunion__letras {
+  stroke: #f3e9d8;
+}
+
+.escena-reunion__cartel {
+  fill: none;
+  stroke: #b5413b;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.escena-reunion__cielo {
+  fill: #6d93b4;
+}
+
+.escena-reunion__edificios {
+  fill: #24384c;
+}
+
+.escena-reunion__luces {
+  fill: #ffe2a0;
+}
+
+.escena-reunion__marco {
+  fill: none;
+  stroke: #16222e;
+  stroke-width: 3;
+}
+
+.escena-reunion__columnas {
+  fill: rgb(255 255 255 / 0.1);
+}
+
+.escena-reunion__foto {
+  fill: rgb(20 20 28 / 0.35);
+}
+
+.escena-reunion__mapa {
+  fill: #7fa07a;
+}
+
+.escena-reunion__fronteras {
+  fill: none;
+  stroke: #e5dfd0;
+  stroke-width: 1.4;
+}
+
+.escena-reunion__libros {
+  fill: rgb(214 170 110 / 0.55);
+}
+
+.escena-reunion__silla {
+  fill: rgb(12 16 28 / 0.75);
+}
+
+.escena-reunion__mesa {
+  fill: #6a4c35;
+}
+
+.escena-reunion__canto {
+  fill: #8a6547;
+}
+
+.escena-reunion__papel {
+  fill: #e6e9f0;
+}
+
+.escena-reunion__vaso {
+  fill: rgb(190 214 240 / 0.6);
+}
+
+.escena-reunion__manga {
+  fill: none;
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+.escena-reunion__propia {
+  fill: none;
+  stroke: #0f1828;
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+.escena-reunion__jugador {
+  fill: #0f1828;
+  opacity: 0.94;
+}
+
+.escena-reunion__persona {
+  animation: reunion-respira 4.5s ease-in-out infinite;
+}
+
+.escena-reunion__persona[data-reaccion='si'] {
+  animation:
+    reunion-asiente 0.45s ease-in-out 2,
+    reunion-respira 4.5s ease-in-out 0.9s infinite;
+}
+
+.escena-reunion__persona[data-reaccion='no'] {
+  animation:
+    reunion-niega 0.4s ease-in-out 2,
+    reunion-respira 4.5s ease-in-out 0.8s infinite;
+}
+
+.escena-reunion__abre {
+  animation: reunion-manos 3.6s ease-in-out infinite;
+}
+
+.escena-reunion__apreton {
+  animation: reunion-apreton 0.5s ease-in-out 3;
+}
+
+.escena-reunion[data-gesto='levantada'] .escena-reunion__persona {
+  animation: reunion-se-va 1s ease-in 0.25s forwards;
+}
+
+@keyframes reunion-respira {
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes reunion-asiente {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes reunion-niega {
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes reunion-manos {
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes reunion-apreton {
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes reunion-se-va {
+  40% {
+    opacity: 1;
+    transform: translateY(-16px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-70px, -16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena-reunion :is(.escena-reunion__persona, .escena-reunion__abre, .escena-reunion__apreton) {
+    animation: none;
+  }
+
+  .escena-reunion[data-gesto='levantada'] .escena-reunion__persona {
+    opacity: 0;
+  }
+}

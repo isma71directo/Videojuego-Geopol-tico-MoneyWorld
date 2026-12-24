@@ -24,7 +24,8 @@ import {
   type Efecto,
 } from './efectos';
 import { negociar, type AccionNegociacion } from './acreedores';
-import { votarImpuestos, type Camara } from './parlamento';
+import { registrarImpuestos } from './medidas';
+import type { Camara } from './parlamento';
 import { ES_QUIEBRA, ayudar, hechoDe, responder, type Respuesta } from './respuestas';
 import { tomarMedida, type FinDePartida, type MedidaQuiebra } from './quiebra';
 import type { PresupuestoDecidido } from './hacienda';
@@ -38,6 +39,15 @@ import {
 } from './politica-monetaria';
 import type { Banca } from './banca';
 import { decidirAccion, type OrdenAccion } from './acciones';
+import { firmasDe } from './firmas';
+import { personajeDe } from './personajes';
+import {
+  celebrarCita,
+  decidirReunion,
+  reunidoCon,
+  type AccionReunion,
+  elDiaDeLaFirma,
+} from './reuniones';
 import { jugarConLaDeuda, type AccionDeuda } from './jugar-deuda';
 import { decidirGobierno, type AccionGobierno } from './gobierno';
 import type { Monedas } from './moneda';
@@ -104,6 +114,8 @@ export type OrdenMotor =
   | { tipo: 'gobierno'; accion: AccionGobierno }
   /** Lo que ordena a sus ministerios (Fase 33), al momento. */
   | { tipo: 'accion'; orden: OrdenAccion }
+  /** Lo que decide en una reunión (Fase 34), al momento; al empezar una, se para el tiempo. */
+  | { tipo: 'reunion'; accion: AccionReunion }
   /** Responder a una emergencia o a una protesta propias (tarea f23-t3), al momento. */
   | { tipo: 'responder'; hecho: string; respuesta: Respuesta }
   /** Mandar ayuda a la emergencia de otro país (tarea f23-t3), al momento. */
@@ -192,6 +204,7 @@ export interface GobiernoMotor {
     | 'pedido'
     | 'acciones'
     | 'prevencion'
+    | 'reuniones'
     | 'enCurso'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
@@ -330,7 +343,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     if (!propio?.gabinete) return [];
     const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
       propio;
-    const { deudaAjena, pedido, acciones, prevencion, enCurso } = propio;
+    const { deudaAjena, pedido, acciones, prevencion, reuniones, enCurso } = propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
@@ -348,6 +361,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           pedido,
           acciones,
           prevencion,
+          reuniones,
           enCurso,
         },
         ...(suyo
@@ -456,9 +470,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       }
       if (orden.tipo === 'votarImpuestos') {
         if (!partida || !azar) return [];
-        const hecho = votarImpuestos(partida, structuredClone(orden.cambios), azar);
-        if (hecho?.votacion?.aprobada) recordarPrevision(partida);
-        return noticias();
+        const que = registrarImpuestos(partida, structuredClone(orden.cambios), azar);
+        if (que?.hecho?.votacion?.aprobada) recordarPrevision(partida);
+        return [...(que?.tramite ? gobierno() : []), ...noticias()];
       }
       if (orden.tipo === 'negociar') {
         if (!partida) return [];
@@ -482,6 +496,22 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
       if (orden.tipo === 'accion') {
         if (!partida || partida.fin || !decidirAccion(partida, orden.orden)) return [];
         return [...gobierno(), ...noticias()];
+      }
+      if (orden.tipo === 'reunion') {
+        if (!partida || !azar || partida.fin) return [];
+        const antes = reunidoCon(partida);
+        if (!decidirReunion(partida, structuredClone(orden.accion), azar)) return [];
+        const con = reunidoCon(partida) ?? antes;
+        // (Si empieza ahora, el tiempo se para; si es para otro día, no.)
+        if (!antes && reunidoCon(partida)) {
+          velocidad = 0;
+          fraccion = 0;
+        }
+        return [
+          ...gobierno(con?.clase === 'lider' ? con.pais : undefined),
+          ...noticias(),
+          ...estado(),
+        ];
       }
       if (orden.tipo === 'bancoCentral') {
         if (!partida || !azar || !decidirBanco(partida, orden.accion, azar)) return [];
@@ -544,6 +574,12 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (!VELOCIDADES.includes(orden.velocidad)) return [];
         // (Una partida acabada ya no avanza.)
         velocidad = partida?.fin ? 0 : orden.velocidad;
+        // (Al volver a pasar el tiempo, la reunión que hubiera en marcha se acaba.)
+        if (velocidad > 0 && partida && azar) {
+          if (decidirReunion(partida, { tipo: 'terminar' }, azar)) {
+            return [...gobierno(), ...estado()];
+          }
+        }
         return estado();
       }
       if (orden.tipo === 'efecto') {
@@ -582,7 +618,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         // (Y su Gobierno, si pasa algo en él: una votación, una filtración, una dimisión…)
         const cambiaElGobierno = nuevas.some(({ hechos }) =>
           hechos.some(
-            (h) => (h.ley || h.ministros || h.accion) && h.pais === partida!.jugador.paisId,
+            (h) =>
+              (h.ley || h.ministros || h.accion || h.votacion) &&
+              h.pais === partida!.jugador.paisId,
           ),
         );
         mensajes.push(
@@ -590,6 +628,17 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           ...(cambiaElGobierno ? gobierno() : []),
           ...nuevas,
         );
+        // (Lo que se espera de unos impuestos nuevos, para compararlo después.)
+        if (
+          nuevas.some(({ hechos }) =>
+            hechos.some(
+              ({ votacion: v, pais }) =>
+                v?.aprobada && v.cambios.length > 0 && pais === partida!.jugador.paisId,
+            ),
+          )
+        ) {
+          recordarPrevision(partida);
+        }
         // Una votación propia que llega en su fecha para el tiempo, como los sucesos importantes.
         const vota = nuevas.some(({ hechos }) =>
           hechos.some((h) => h.votacion && h.pais === partida!.jugador.paisId),
@@ -617,6 +666,28 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         if (tramo === hastaSuceso) {
           const [suceso, ...resto] = partida.agenda;
           partida = { ...partida, agenda: resto };
+          // El día de una cita: la partida se para y empieza la reunión (tarea f34-a1).
+          if (suceso!.cita) {
+            const personaje = celebrarCita(partida, suceso!.cita, azar!);
+            if (!personaje) continue;
+            velocidad = 0;
+            fraccion = 0;
+            quedan = 0;
+            mensajes.push(
+              ...gobierno(personaje.clase === 'lider' ? personaje.pais : undefined),
+              ...estado(),
+              { tipo: 'suceso', suceso: suceso!, pausado: true },
+            );
+            continue;
+          }
+          // El de una firma no para: lo que ha pasado llega después, en su aviso (tarea f34-a3).
+          if (suceso!.firma) {
+            const con = firmasDe(partida).find(({ id }) => id === suceso!.firma)?.con;
+            elDiaDeLaFirma(partida, suceso!.firma, azar!);
+            const pais = con && personajeDe(partida, con)?.pais;
+            mensajes.push(...gobierno(pais), ...noticias(), ...estado());
+            continue;
+          }
           // Los que piden una decisión del jugador paran siempre (tarea f18-t3).
           // De los demás, los que haya elegido el jugador (tarea f30-t2).
           const pausado =

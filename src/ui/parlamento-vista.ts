@@ -11,7 +11,9 @@ import { formatearFecha, formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
+import medidas from '../sim/config/medidas.json';
 import { fechaDeAplicacion } from '../sim/hacienda';
+import { diaDeVotacion } from '../sim/medidas';
 import { preverVotacion, type Camara, type PrevisionVoto, type Votacion } from '../sim/parlamento';
 import type { Partida } from '../sim/partida';
 import { describirCambio } from './cambios-presupuesto';
@@ -22,6 +24,7 @@ import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { el, type Hijo } from './dom';
 import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
+import { botonReunirse } from './citar-vista';
 import './estilos/parlamento.css';
 
 /** De qué lado está un diputado. */
@@ -204,6 +207,16 @@ export function previsionVoto(prevision: PrevisionVoto, camara: Camara): HTMLEle
   return elemento;
 }
 
+/** Cuándo se votaría lo que se registre hoy (tarea f34-a2). */
+export const cuandoSeVota = (hoy: string): HTMLElement =>
+  el(
+    'p',
+    { class: 'votos__cuando' },
+    t('juego.parlamento.seVota', {
+      fecha: formatearFechaLarga(diaDeVotacion(hoy, medidas.vias.impuestos.dias)),
+    }),
+  );
+
 /** El título de una votación: «Se aprueba por 188 a 140». */
 export function resultadoDe(v: Votacion): string {
   if (v.decreto) return t('juego.parlamento.decreto');
@@ -382,6 +395,8 @@ export interface OpcionesParlamento {
   abrir: (hecho: Acontecimiento) => void;
   /** Abre Gobierno › Impuestos, para preparar unos cambios. */
   proponer: () => void;
+  /** Las leyes que esperan su votación (tarea f34-a2). */
+  tramites?: () => { cuantos: number; lista: HTMLElement } | null;
 }
 
 const vistas = new Set<{ elemento: HTMLElement; pintar: () => void }>();
@@ -397,7 +412,12 @@ export function refrescarParlamento(): void {
 /** Cuántas votaciones se enseñan. */
 const EN_LA_LISTA = 12;
 
-export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento): HTMLElement {
+export function vistaParlamento({
+  partida,
+  abrir,
+  proponer,
+  tramites,
+}: OpcionesParlamento): HTMLElement {
   const elemento = el('section', {
     class: 'parlamento',
     'aria-label': t('juego.parlamento.titulo'),
@@ -422,7 +442,19 @@ export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento
       .filter((hecho) => hecho.votacion)
       .slice(-EN_LA_LISTA)
       .reverse();
+    const enTramite = tramites?.();
     elemento.replaceChildren(
+      ...(enTramite
+        ? [
+            el(
+              'h3',
+              { class: 'panel-pais__apartado' },
+              t('juego.parlamento.enTramite', { n: enTramite.cuantos }),
+            ),
+            enTramite.lista,
+            el('h3', { class: 'panel-pais__apartado' }, t('juego.parlamento.posicion')),
+          ]
+        : []),
       ...(camara.vota
         ? [
             el(
@@ -435,6 +467,8 @@ export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento
             el('h3', { class: 'panel-pais__apartado' }, t('juego.parlamento.porQue')),
             factoresDelVoto(prevision, camara.escanos),
             el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.parlamento.nota')),
+            // (Hablar con la oposición puede dar votos: Fase 34.)
+            conLaOposicion(),
           ]
         : [el('p', { class: 'parlamento__entrada' }, t('juego.parlamento.sinVoto'))]),
       boton,
@@ -455,6 +489,16 @@ export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento
   pintar();
   vistas.add({ elemento, pintar });
   return elemento;
+}
+
+/** Lo que se puede hacer para tener más votos. */
+function conLaOposicion(): HTMLElement {
+  return el(
+    'p',
+    { class: 'parlamento__oposicion' },
+    el('span', {}, t('juego.parlamento.oposicion')),
+    botonReunirse('oposicion'),
+  );
 }
 
 /** Una votación en la lista. */

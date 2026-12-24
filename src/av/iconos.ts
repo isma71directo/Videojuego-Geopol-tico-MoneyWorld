@@ -21,6 +21,10 @@ import barrera from './iconos/barrera.svg?raw';
 import luna from './iconos/luna.svg?raw';
 import wifi from './iconos/wifi.svg?raw';
 import ordenador from './iconos/ordenador.svg?raw';
+import oreja from './iconos/oreja.svg?raw';
+import apreton from './iconos/apreton.svg?raw';
+import puno from './iconos/puno.svg?raw';
+import levantarse from './iconos/levantarse.svg?raw';
 import ojo from './iconos/ojo.svg?raw';
 import balon from './iconos/balon.svg?raw';
 import corazon from './iconos/corazon.svg?raw';
@@ -347,6 +351,10 @@ const ICONOS = {
   luna,
   wifi,
   ordenador,
+  oreja,
+  apreton,
+  puno,
+  levantarse,
   ojo,
   balon,
   corazon,

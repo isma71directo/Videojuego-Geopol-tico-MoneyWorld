@@ -1,16 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.34.0",
-  "actualizado": "2026-12-23T13:47:54Z",
-  "faseActiva": "fase-34",
+  "versionActual": "0.35.1",
+  "actualizado": "2026-12-24T01:32:30Z",
+  "faseActiva": "fase-35",
   "ultimaSesion": {
-    "fecha": "2026-12-23",
-    "resumen": "Fase 33 cerrada (v0.34.0): acciones de los ministerios, con su lugar en el mapa, la opinión del ministro, las de la IA, iconos y sonidos.",
-    "siguientePaso": "Preguntar al jugador el plan de la Fase 34 (reuniones con personajes) y empezarla",
-    "pendienteDelJugador": [
-      "Revisar y fusionar el PR de la v0.34.0",
-      "Probar en el PC: ordenar una acción en tres ministerios distintos"
-    ]
+    "fecha": "2026-12-24",
+    "resumen": "Agenda como en Power & Revolution (v0.35.1): reuniones en cualquier día, votaciones de impuestos y firmas de acuerdos comerciales con fecha, y todas las fechas importantes en el calendario.",
+    "siguientePaso": "Fase 35 (v0.36.0): Demografía. Antes de programar, preguntas del plan",
+    "pendienteDelJugador": ["Probar y fusionar el PR #57 (v0.35.0 y v0.35.1)"]
   },
   "etapas": [
     {
@@ -1876,6 +1873,17 @@
           "fecha": "2026-12-23",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commit/7a2595e0abde738368962311e25ef8255485a2ac"
         }
+      ],
+      "ajustes": [
+        {
+          "id": "f33-a1",
+          "titulo": "Los servicios que empeoran quitan popularidad y crecimiento: no gastar ya no sale gratis",
+          "version": "0.34.1",
+          "origen": "Revisión de fallos y mejoras que pidió el jugador al fusionar la v0.34.0",
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        }
       ]
     },
     {
@@ -1887,35 +1895,64 @@
       "dependeDe": ["fase-33"],
       "hechoCuando": "Lo que se dice en una reunión cambia lo que pasa después",
       "pruebaJugador": "Reunirse con un sindicato antes de un recorte y con el líder de otro país",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f34-t1",
           "titulo": "Personajes: ministros, sindicatos, empresarios, oposición, prensa y líderes de otros países, con su carácter, sus intereses y lo que piensan del jugador",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f34-t2",
           "titulo": "Reuniones: pedir, ofrecer, prometer o amenazar; recuerdan lo que se les dijo y si se cumplió",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-23",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f34-t3",
           "titulo": "Agenda: convocar reuniones y recibir a quien las pide",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-24",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f34-t4",
           "titulo": "Audiovisual: escena de la reunión con los retratos y sus gestos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-24",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f34-a1",
+          "titulo": "Agenda en forma de calendario: las reuniones se programan en cualquier día y ocupan sus días, sin cupo mensual",
+          "version": "0.35.1",
+          "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
+          "estado": "hecha",
+          "fecha": "2026-12-24",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f34-a2",
+          "titulo": "Las votaciones del Parlamento tienen fecha: la ley se registra y se vota unas semanas después; hasta entonces se puede negociar o retirar",
+          "version": "0.35.1",
+          "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
+          "estado": "hecha",
+          "fecha": "2026-12-24",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f34-a3",
+          "titulo": "Fechas importantes en la agenda: votaciones, firma de acuerdos comerciales, decisiones del banco central, plazos y vencimientos",
+          "version": "0.35.1",
+          "origen": "Mensaje del jugador, 24/12/2026: la agenda, como en Power & Revolution",
+          "estado": "hecha",
+          "fecha": "2026-12-24",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2865,7 +2902,7 @@
         },
         {
           "id": "f61-t2",
-          "titulo": "Votaciones, adhesiones, salidas y expulsiones",
+          "titulo": "Votaciones, adhesiones, salidas y expulsiones; sus reuniones salen en la agenda (petición del jugador)",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -3144,7 +3181,7 @@
         },
         {
           "id": "f69-t2",
-          "titulo": "Tramitación con plazos (petición del jugador): los impuestos, las leyes y los presupuestos se registran, se debaten y se votan en una fecha fijada, no al momento; hasta entonces los apoyos pueden cambiar y el Gobierno puede retirar la propuesta",
+          "titulo": "Tramitación con plazos (petición del jugador): los impuestos, las leyes y los presupuestos se registran, se debaten y se votan en una fecha fijada, no al momento; hasta entonces los apoyos pueden cambiar y el Gobierno puede retirar la propuesta. Los impuestos ya tienen fecha de votación desde la v0.35.1",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
@@ -5541,6 +5578,38 @@
         "Los Gobiernos de la IA ordenan las suyas con las mismas reglas: según su situación, su dinero y lo competentes que son",
         "Un icono distinto para cada acción de un ministerio y siete sonidos nuevos",
         "Corregida la población de las regiones de Portugal"
+      ]
+    },
+    {
+      "version": "0.34.1",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Los servicios que empeoran quitan popularidad y crecimiento poco a poco, y los que mejoran dan algo: se ve en el resumen de cada ministerio y en el informe del mes"
+      ]
+    },
+    {
+      "version": "0.35.0",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "Reuniones con sindicatos, empresarios, oposición, prensa, regiones, ministros y líderes de otros países. Cada uno tiene su carácter, sus intereses y una opinión del Gobierno",
+        "Una conversación corta cambia su actitud; después, en la mesa, se escoge qué pedir y qué dar a cambio (dinero, una promesa o una amenaza) con la probabilidad y los efectos en cifras",
+        "Recuerdan lo que se les dijo: las promesas tienen plazo y se comprueban con las cifras del país. Cumplirlas o romperlas cambia lo que vale la palabra del Gobierno",
+        "Agenda: diez días al mes para reuniones. Como mucho, un personaje al mes pide una, y solo si tiene un motivo",
+        "La opinión de los personajes también cuenta sin reunirse: más o menos huelgas, votos y noticias a favor o en contra",
+        "La sala de la reunión, distinta para cada tipo de personaje, con gestos y siete sonidos nuevos",
+        "Las ventanas que crecen se mantienen enteras en la pantalla"
+      ]
+    },
+    {
+      "version": "0.35.1",
+      "fecha": "2026-12-24",
+      "cambios": [
+        "La agenda es un calendario: las reuniones se programan en cualquier día, hasta 120 días por delante, y ocupan los suyos. Ya no hay un cupo de días al mes",
+        "El día de la cita la partida se para y empieza la reunión. Se puede cambiar de día o cancelar, con un coste si es a última hora",
+        "Las leyes de impuestos se registran y se votan un mes después. Hasta entonces se puede buscar apoyo o retirarlas",
+        "Los acuerdos comerciales se firman un mes después de acordarse. Si la relación empeora antes, la otra parte no firma",
+        "Fechas importantes en la agenda: votaciones, firmas, decisiones del banco central, entrada en vigor de cambios, vencimientos de deuda y plazos",
+        "Cada acuerdo comercial en vigor reduce lo que aporta el siguiente"
       ]
     }
   ]

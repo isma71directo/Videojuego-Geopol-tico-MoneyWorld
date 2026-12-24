@@ -5,7 +5,7 @@
       "id": "gobierno",
       "tecla": "g",
       "icono": "gobierno",
-      "elementos": ["presidencia", "consejo", "presupuesto", "impuestos"]
+      "elementos": ["presidencia", "consejo", "reuniones", "presupuesto", "impuestos"]
     },
     {
       "id": "ministerios",
@@ -86,6 +86,14 @@
         "ministros": 29,
         "ministerios": 22,
         "asesores": 30
+      }
+    },
+    "reuniones": {
+      "icono": "mesa-redonda",
+      "pestanas": {
+        "agenda": 34,
+        "compromisos": 34,
+        "personajes": 34
       }
     },
     "presupuesto": {
@@ -383,6 +391,7 @@
     "29": "Consejo de Ministros",
     "30": "Asesores, noticias e informe del mes",
     "33": "Acciones de cada ministerio",
+    "34": "Reuniones con personajes",
     "36": "Población por región",
     "42": "Infraestructuras",
     "53": "Política industrial",

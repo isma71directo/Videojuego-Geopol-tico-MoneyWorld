@@ -1,5 +1,5 @@
 /** Pantalla del mapa del mundo a pantalla completa (Fases 3 y 4). */
-import type { ConjuntoGobiernos } from '../datos/gobiernos';
+import { representante, type ConjuntoGobiernos } from '../datos/gobiernos';
 import type { ConjuntoPaises } from '../datos/paises';
 import type { ConjuntoEconomiaRegiones } from '../datos/regiones-economia';
 import { t } from '../i18n';
@@ -49,14 +49,19 @@ import {
   SONIDO_TIPO,
   nombreDeLaAccion,
 } from './hechos-vista';
-import { ponerPaises, nombreMinisterio } from './nombres-gobierno';
-import {
-  olvidarConsejo,
-  ordenDelDia,
-  panelDelConsejo,
-  pendientesDelConsejo,
-  propio,
-} from './consejo-vista';
+import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
+import { olvidarPersonajes, vistaPersonajes } from './personajes-vista';
+import { impuestosEnTramite, type TramiteImpuestos } from '../sim/medidas';
+import type { AccionReunion } from '../sim/reuniones';
+import { formatearFecha } from '../compartido/fechas';
+import { proximasDe } from './entradas-agenda';
+import { esDeFirma, mostrarFirma } from './firma-vista';
+import { abrirReunion, olvidarReunion } from './reunion-vista';
+import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
+import { mirarDia, olvidarAgenda, reunirseConSuLider, vistaAgenda } from './agenda-reuniones-vista';
+import { vistaCompromisos } from './compromisos-vista';
+import { listaDeTramites, pendientesDelConsejo } from './tramites-vista';
+import { olvidarConsejo, ordenDelDia, panelDelConsejo, propio } from './consejo-vista';
 import type { AccionGobierno } from '../sim/gobierno';
 import { olvidarNombramientos, vistaMinistros } from './ministros-vista';
 import { olvidarPresidencia, vistaPresidencia } from './presidencia-vista';
@@ -70,13 +75,13 @@ import {
 import { ICONO_ACCION } from './iconos-acciones';
 import { crearLugares } from './lugares-accion';
 import { ACCION, ACCIONES, type TipoAccion } from '../sim/acciones-datos';
-import { refrescarResumenes } from './vista-refrescable';
+import { refrescarDiarias, refrescarResumenes } from './vista-refrescable';
 import { consejoMinistros, estadoServicio, resumenMinisterio } from './resumen-ministerio';
 import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
 import {
-  impuestosVotados,
+  impuestosPresentados,
   refrescarImpuestos,
   vistaImpuestos,
   type BorradorImpuestos,
@@ -629,6 +634,21 @@ export function abrirPantallaMapa(
     regimen: partida?.paises[id]?.gabinete?.regimen ?? null,
   }));
   olvidarConsejo();
+  olvidarPersonajes();
+  olvidarReunion();
+  olvidarCitar();
+  olvidarAgenda();
+  /** Las reuniones del jugador (Fase 34): las aplica el motor. */
+  const reuniones = {
+    partida: partida!,
+    decidir: (accion: AccionReunion) => motor?.enviar({ tipo: 'reunion', accion }),
+    verAgenda: (fecha: string) => {
+      mirarDia(fecha === partida!.fecha ? null : fecha);
+      void abrirElemento('reuniones', 'agenda');
+    },
+    abrirHecho: (hecho: Acontecimiento) => abrirNoticia(hecho),
+  };
+  if (partida) prepararReuniones(reuniones);
   olvidarNombramientos();
   olvidarPresidencia();
   olvidarAsesores();
@@ -737,7 +757,14 @@ export function abrirPantallaMapa(
       }
       if (mensaje.tipo === 'gobierno') {
         // Lo que acaba de decidir sobre su Gobierno (Fase 29).
+        const enTramite = (): TramiteImpuestos[] =>
+          impuestosEnTramite(partida.paises[partida.jugador.paisId]?.gabinete);
+        const antes = new Set(enTramite().map(({ id }) => id));
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        // (Una ley de impuestos que se acaba de registrar: tarea f34-a2.)
+        for (const { id, cambios, vota } of enTramite()) {
+          if (!antes.has(id)) impuestosPresentados({ cambios, vota });
+        }
         if (mensaje.otro) {
           Object.assign(partida.paises[mensaje.otro.pais] ?? {}, mensaje.otro.estado);
         }
@@ -747,6 +774,8 @@ export function abrirPantallaMapa(
         refrescarPresupuestosMinisterio();
         refrescarResumenes();
         refrescarLateral();
+        // (Si acaba de empezar una reunión, su ventana: tarea f34-t2.)
+        abrirReunion(reuniones);
         return;
       }
       if (mensaje.tipo === 'fin') {
@@ -784,18 +813,22 @@ export function abrirPantallaMapa(
           refrescarMarcas();
           refrescarLateral();
         };
-        const votacion = mensaje.hechos.find(
+        const votaciones = mensaje.hechos.filter(
           (h) => h.votacion && h.pais === partida.jugador.paisId,
         );
         // (Una votación propia se cuenta cuando acaba el recuento: antes no se sabe el resultado.)
-        if (votacion) void contarVotacion(votacion).then(contar);
-        else contar();
+        if (votaciones.length > 0) {
+          void (async () => {
+            for (const votacion of votaciones) await contarVotacion(votacion);
+            contar();
+          })();
+        } else contar();
         return;
       }
       // Un día nuevo o efectos distintos cambian lo que dice «Efectos en curso» (tarea f13-t2).
+      const otroDia = partida.fecha !== mensaje.fecha;
       const cambian =
-        partida.fecha !== mensaje.fecha ||
-        JSON.stringify(partida.efectos) !== JSON.stringify(mensaje.efectos);
+        otroDia || JSON.stringify(partida.efectos) !== JSON.stringify(mensaje.efectos);
       partida.fecha = mensaje.fecha;
       partida.hora = mensaje.hora;
       partida.efectos = mensaje.efectos;
@@ -806,6 +839,7 @@ export function abrirPantallaMapa(
       if (cambian) {
         refrescarElemento('efectos');
         avanzarAcciones(partida.fecha);
+        if (otroDia) refrescarDiarias();
       }
       if (animacion === null) animar();
     };
@@ -828,9 +862,10 @@ export function abrirPantallaMapa(
     const votacion = hecho.votacion!;
     const nivel = partida?.paises[hecho.pais]?.economia?.nivelRenta;
     if (nivel && votacion.aprobada) anotarOrdenados(hecho.fecha, nivel, votacion.cambios);
-    // (Los impuestos se votan al pedirlo: el recuento se ve siempre. El de una ley, que llega en su
-    // fecha, según lo que se haya elegido: tarea f30-t2.)
-    const cuenta = votacion.ley ? nivelDe(preferenciasAvisos(), 'parlamento', true) : 'para';
+    // (Un decreto vale en el momento y se enseña siempre. Lo que se vota llega en su fecha: según lo que
+    // se haya elegido para los avisos, tarea f30-t2.)
+    const alMomento = votacion.decreto && !votacion.ley;
+    const cuenta = alMomento ? 'para' : nivelDe(preferenciasAvisos(), 'parlamento', true);
     const suceso = sucesoDe(hecho, `votacion-${hecho.id}`, hecho.fecha, 'evento');
     if (cuenta === 'para') {
       anotarAviso(suceso, { tipo: 'parlamento', grave: true });
@@ -840,10 +875,13 @@ export function abrirPantallaMapa(
         tipo: 'parlamento',
         grave: true,
         sonido: votacion.aprobada ? 'votacionGanada' : 'votacionPerdida',
-        accion: { texto: t('juego.avisos.verVotacion'), alPulsar: () => abrirVotacion(hecho) },
+        accion: {
+          texto: t('juego.avisos.verVotacion'),
+          alPulsar: () => mostrarVotacion(hecho, nivel, { contar: true }),
+        },
       });
     }
-    if (!votacion.ley) impuestosVotados(votacion);
+    if (alMomento) impuestosPresentados(votacion);
   }
   function abrirVotacion(hecho: Acontecimiento): void {
     // (Desde cuándo vale cada cambio, solo en el propio: la IA los aplica en enero.)
@@ -1054,6 +1092,11 @@ export function abrirPantallaMapa(
     ir: 'consejo/orden',
     alPulsar: () => void abrirElemento('consejo', 'orden'),
   };
+  const verAgenda = {
+    texto: t('juego.reuniones.agenda.ver'),
+    ir: 'reuniones/agenda',
+    alPulsar: () => void abrirElemento('reuniones', 'agenda'),
+  };
   const verMinistros = {
     texto: t('juego.gobierno.verMinistros'),
     ir: 'consejo/ministros',
@@ -1070,7 +1113,8 @@ export function abrirPantallaMapa(
     alPulsar: () => void abrirElemento('economia', 'banco'),
   };
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
-  function sonidoDe({ alerta, hecho, asesor }: Suceso): Efecto {
+  function sonidoDe({ alerta, hecho, asesor, solicitud }: Suceso): Efecto {
+    if (solicitud) return 'reunionPeticion';
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
     if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
     if (hecho?.accion && hecho.resultado === 'mal') return 'accionFallida';
@@ -1092,7 +1136,7 @@ export function abrirPantallaMapa(
     );
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
-  function accionDe({ hecho, asesor, alerta }: Suceso): AccionAviso | undefined {
+  function accionDe({ hecho, asesor, alerta, solicitud }: Suceso): AccionAviso | undefined {
     if (alerta) {
       const ir = DE_LA_DEUDA.has(alerta.tipo)
         ? `${elementoDeMinisterio('economia')}/deuda`
@@ -1114,6 +1158,13 @@ export function abrirPantallaMapa(
         },
       };
     }
+    if (hecho && partida && esDeFirma(hecho)) {
+      return {
+        texto: t('juego.reuniones.firma.ver'),
+        alPulsar: () => mostrarFirma(partida, hecho),
+      };
+    }
+    if (solicitud || hecho?.reunion) return verAgenda;
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.moneda) return verMoneda;
@@ -1126,6 +1177,11 @@ export function abrirPantallaMapa(
   }
   /** Un suceso: si ha parado la partida, se avisa en una ventana en el centro (tarea f13-t3). */
   function atenderSuceso(sucesoMotor: Suceso, pausado: boolean): void {
+    // (El día de una cita, la ventana de la reunión ya se ha abierto: tarea f34-a1.)
+    if (sucesoMotor.cita) {
+      alPararse();
+      return;
+    }
     // Las alertas económicas (tarea f16-t4) llevan su título, su texto y su sonido.
     const suceso = traducirSuceso(sucesoMotor);
     temblar(suceso);
@@ -1224,6 +1280,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           reproducir('pagina');
           abrirInforme();
         },
+        alAbrirAgenda: () => {
+          reproducir('boton');
+          reuniones.verAgenda(partida.fecha);
+        },
+        proximasFechas: () =>
+          proximasDe(partida, 3).map(({ desde, texto }) => `${formatearFecha(desde)}: ${texto}`),
         alAbrirAvisos: () => {
           reproducir('boton');
           void abrirElemento('noticias', 'notificaciones');
@@ -1285,6 +1347,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       mercado: estado?.mercado ?? null,
       popularidad: estado?.popularidad,
       camara: estado?.camara,
+      gabinete: estado?.gabinete,
+      reuniones: estado?.reuniones,
       // Para las previsiones (tarea f26-t1): el banco central que fija sus tipos.
       banco: partida.bancos?.[bancoDelPais(id, partida)],
       cambio: cambioPara(partida, id),
@@ -1407,6 +1471,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => consejoMinistros(propia, () => propio(partida)).elemento,
     );
     ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
+    // Las reuniones (Fase 34): la agenda y con quién se puede hablar.
+    ponerContenidoPestana('reuniones', 'agenda', () => vistaAgenda(reuniones).elemento);
+    ponerContenidoPestana('reuniones', 'compromisos', () => vistaCompromisos(partida).elemento);
+    ponerContenidoPestana(
+      'reuniones',
+      'personajes',
+      () =>
+        vistaPersonajes({
+          partida,
+          acciones: (personaje) => [botonReunirse(personaje.id, { principal: true })],
+        }).elemento,
+    );
     // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),
@@ -1516,6 +1592,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         partida,
         abrir: abrirVotacion,
         proponer: () => abrirElemento('impuestos'),
+        tramites: () => listaDeTramites(gobierno, { soloVotos: true }),
       }),
     );
     // Economía y Hacienda › Deuda y Tesoro (tarea f20-t2).
@@ -1624,6 +1701,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** La ventana de una noticia. */
   function abrirNoticia(hecho: Acontecimiento): void {
     if (hecho.votacion) abrirVotacion(hecho);
+    else if (partida && esDeFirma(hecho)) mostrarFirma(partida, hecho);
     else abrirRespuesta(hecho.pais, hecho.id);
   }
   // Las noticias (tarea f23-t4): la franja de abajo y las marcas en el mapa.
@@ -1886,6 +1964,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {
+                          // (Hablar con quien lo gobierna: Fase 34.)
+                          reunirse: () => reunirseConSuLider(partida, pais!.id),
                           comparar: {
                             con: conjunto!.paises[partida.jugador.paisId]!.nombre,
                             alPulsar: () => {
@@ -1955,6 +2035,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     )
     .then((datos) => {
       gobiernos = datos;
+      ponerLideres((pais) => {
+        const cargo = datos.paises[pais] && representante(datos.paises[pais]);
+        const persona = cargo && datos.personas[cargo.persona];
+        return persona
+          ? {
+              persona: cargo.persona,
+              nombre: persona.nombre,
+              sexo: persona.sexo,
+              edad: persona.nacimiento === null ? null : 2010 - persona.nacimiento,
+              cargo: cargo.cargo,
+            }
+          : null;
+      });
       // Si ya había un país abierto, su ficha se completa con el gobierno.
       if (seleccion?.tipo === 'pais') pintarPanel(seleccion);
     })

@@ -1124,7 +1124,13 @@ function tocado(r: Rasgos): string {
  * SVG del retrato (busto) con un fondo del color dado. `titulo` se anuncia a los lectores de
  * pantalla; sin él, el retrato es decorativo.
  */
-export function svgRetrato(rasgos: Rasgos, fondo: string, titulo?: string): string {
+/** `recortado`: sin el fondo, para ponerlo en una escena (tarea f34-t4). */
+export function svgRetrato(
+  rasgos: Rasgos,
+  fondo: string,
+  titulo?: string,
+  recortado = false,
+): string {
   const piel = colorPiel(rasgos.piel, rasgos.matiz);
   const sx = rasgos.anchoCara ?? 1;
   const sy = rasgos.largoCara ?? 1;
@@ -1142,8 +1148,10 @@ export function svgRetrato(rasgos: Rasgos, fondo: string, titulo?: string): stri
     : 'aria-hidden="true"';
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" ${accesible}>` +
-    `<rect width="100" height="100" fill="${fondo}"/>` +
-    `<circle cx="50" cy="38" r="34" fill="${tono(fondo, 1.18)}" opacity="0.5"/>` +
+    (recortado
+      ? ''
+      : `<rect width="100" height="100" fill="${fondo}"/>` +
+        `<circle cx="50" cy="38" r="34" fill="${tono(fondo, 1.18)}" opacity="0.5"/>`) +
     escala(veloDetras(rasgos) + (rasgos.tocado === 'hiyab' ? '' : peloDetras(rasgos, pelo))) +
     cuerpo(rasgos, piel, fondo) +
     (rasgos.collar ? collar() : '') +

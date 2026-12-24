@@ -134,7 +134,13 @@ describe('lo que cuenta', () => {
     ]);
     const { popularidad, hechos } = informeDe(partida, '2010-03')!;
     expect(hechos.map(({ id }) => id)).toEqual(['h2', 'h1']);
-    expect(popularidad).toEqual({ sucesos: -1.5, decisiones: 2, deuda: 0, resto: 1.5 });
+    expect(popularidad).toEqual({
+      sucesos: -1.5,
+      decisiones: 2,
+      deuda: 0,
+      servicios: 0,
+      resto: 1.5,
+    });
   });
 
   it('el titular lo da lo más importante del mes', () => {

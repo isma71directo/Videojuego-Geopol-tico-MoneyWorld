@@ -1,0 +1,211 @@
+/* El calendario de la agenda (tarea f34-a1). */
+.calendario {
+  container: calendario / inline-size;
+  display: grid;
+  gap: 8px;
+}
+
+.calendario__mes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+
+.calendario__flecha {
+  inline-size: 34px;
+  block-size: 30px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 6%);
+  color: var(--texto);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calendario__flecha:hover:enabled {
+  border-color: var(--acento);
+}
+
+.calendario__flecha:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.calendario__tabla {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0 3px;
+  table-layout: fixed;
+}
+
+.calendario__tabla th {
+  padding: 2px 0;
+  color: var(--texto-suave);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.calendario__tabla td {
+  block-size: 1px;
+  padding: 0;
+}
+
+.calendario__dia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 50px;
+  padding: 3px 0 4px;
+  border: 1px solid rgb(120 170 255 / 10%);
+  border-radius: 0;
+  background: rgb(120 170 255 / 4%);
+  color: var(--texto);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.calendario__dia:hover {
+  border-color: var(--acento);
+}
+
+.calendario__dia:focus-visible {
+  z-index: 1;
+}
+
+.calendario__dia[data-pasado] {
+  background: transparent;
+  color: var(--texto-suave);
+}
+
+.calendario__dia[data-fuera] {
+  opacity: 0.45;
+}
+
+.calendario__dia[aria-disabled='true'] {
+  background: transparent;
+  color: color-mix(in srgb, var(--texto-suave) 65%, transparent);
+  cursor: not-allowed;
+}
+
+.calendario__dia[aria-disabled='true']:hover {
+  border-color: rgb(120 170 255 / 10%);
+}
+
+.calendario__dia[data-elegido] {
+  border-block-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 26%, transparent);
+}
+
+.calendario__dia[data-elegido='primero'] {
+  border-inline-start-color: var(--acento);
+}
+
+.calendario__numero {
+  inline-size: fit-content;
+  margin-inline-start: 5px;
+  padding-inline: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendario__dia[data-hoy] .calendario__numero {
+  padding-inline: 6px;
+  border-radius: 9px;
+  background: var(--en-curso);
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Lo que hay cada día: con sitio, el icono y el nombre; si no, solo el icono. */
+.calendario__marca {
+  --tono: var(--texto-suave);
+
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  block-size: 17px;
+  margin-inline: 3px;
+  padding-inline: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tono) 26%, transparent);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.calendario__marca[data-tono='cita'] {
+  --tono: var(--acento);
+
+  background: color-mix(in srgb, var(--tono) 55%, transparent);
+}
+
+.calendario__marca[data-tono='fecha'] {
+  --tono: var(--en-curso);
+}
+
+.calendario__marca[data-tono='plazo'] {
+  --tono: var(--peligro);
+}
+
+.calendario__marca .icono {
+  flex: none;
+  inline-size: 13px;
+  block-size: 13px;
+}
+
+.calendario__marca > span {
+  display: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendario__marca[data-tramo='inicio'],
+.calendario__marca[data-tramo='medio'] {
+  margin-inline-end: -1px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.calendario__marca[data-tramo='medio'],
+.calendario__marca[data-tramo='fin'] {
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* (El nombre de lo que dura varios días ocupa el sitio de todos ellos.) */
+.calendario__marca[data-nombre] {
+  position: relative;
+  z-index: 1;
+}
+
+.calendario__marca[data-nombre] > span {
+  display: block;
+  flex: none;
+  max-inline-size: calc(var(--dias) * 100cqi / 7 - 30px);
+}
+
+.calendario__mas {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-end: 4px;
+  color: var(--texto-suave);
+  font-size: 10.5px;
+}
+
+@container calendario (inline-size > 620px) {
+  .calendario__marca > span {
+    display: block;
+  }
+
+  .calendario__dia {
+    min-block-size: 58px;
+  }
+}

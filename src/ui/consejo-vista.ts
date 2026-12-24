@@ -12,7 +12,6 @@ import { LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { AccionGobierno } from '../sim/gobierno';
 import {
   preverMedida,
-  preverTramite,
   probabilidadDeMediar,
   proponenMucho,
   sePuedePedir,
@@ -21,14 +20,11 @@ import {
   type LadoChoque,
   type PrevisionMedida,
   type Propuesta,
-  type Tramite,
 } from '../sim/medidas';
 import { sistemaPolitico, vacante } from '../sim/ministros';
 import type { Partida } from '../sim/partida';
-import { preverCampanaDeLey, sePuedeExplicar } from '../sim/presidencia';
 import { MINISTERIOS, saldo, type Ministerio } from '../sim/presupuesto';
 import type { Via } from '../sim/sistema-politico';
-import type { DecisionPendiente } from './cuadro-mando';
 import { conInformacion } from './componentes/info';
 import { sonar } from './componentes/sonidos';
 import { el, type Hijo } from './dom';
@@ -50,6 +46,7 @@ import {
 import { conSigno, nombreDeLaLey, textoDeLaLey } from './hechos-vista';
 import { conCargo, nombreMinisterio } from './nombres-gobierno';
 import { previsionVoto } from './parlamento-vista';
+import { listaDeTramites } from './tramites-vista';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 
 const c = 'juego.consejo';
@@ -432,47 +429,6 @@ function tarjetaChoque(
   );
 }
 
-/** Algo que espera una votación o a los tribunales. */
-function filaTramite(
-  { decidir }: OpcionesGobierno,
-  estado: ConGabinete,
-  tramite: Tramite,
-): HTMLElement {
-  const voto = preverTramite(estado, tramite);
-  const campana = sePuedeExplicar(tramite) ? preverCampanaDeLey(estado) : null;
-  return el(
-    'li',
-    { class: 'gob__tramite' },
-    el(
-      'div',
-      { class: 'gob__tramite-que' },
-      el('strong', {}, nombreDeLaLey(tramite.ley)),
-      el(
-        'span',
-        { class: 'gob__detalle' },
-        t(`${c}.tramites.${tramite.via}`, {
-          fecha: formatearFechaLarga(tramite.vota),
-          n: porCiento(tramite.riesgo ?? 0),
-        }),
-      ),
-    ),
-    voto && estado.camara ? previsionVoto(voto, estado.camara) : null,
-    campana && voto
-      ? boton(
-          t(`${c}.explicar`, {
-            coste: dolares(campana.coste),
-            votos: conSigno(Math.round(campana.apoyo * (estado.camara?.escanos ?? 0))),
-          }),
-          () => {
-            sonar('presupuestoAprobado');
-            decidir({ tipo: 'campana', sobre: { tramite: tramite.id } });
-          },
-          { 'data-foco': `campana-${tramite.id}` },
-        )
-      : null,
-  );
-}
-
 /** El ministerio al que se va a pedir una propuesta. */
 let aQuien: Ministerio | null = null;
 
@@ -573,7 +529,7 @@ export function ordenDelDia(opciones: OpcionesGobierno): VistaRefrescable {
     const mesa = estado.gabinete.mesa;
     const propuestas = mesa?.propuestas ?? [];
     const choques = mesa?.choques ?? [];
-    const tramites = mesa?.tramites ?? [];
+    const tramites = listaDeTramites(opciones);
     // (Si la que estaba abierta ya se ha decidido, se abre la siguiente.)
     const suya =
       abierta === null ? null : (propuestas.find((x) => x.id === abierta) ?? propuestas[0])?.id;
@@ -614,30 +570,11 @@ export function ordenDelDia(opciones: OpcionesGobierno): VistaRefrescable {
             ...choques.map((x) => tarjetaChoque(opciones, estado, x)),
           ]
         : []),
-      ...(tramites.length > 0
-        ? [
-            titulo(t(`${c}.enTramite`), tramites.length),
-            el(
-              'ul',
-              { class: 'gob__tramites' },
-              ...tramites.map((x) => filaTramite(opciones, estado, x)),
-            ),
-          ]
-        : []),
+      ...(tramites ? [titulo(t(`${c}.enTramite`), tramites.cuantos), tramites.lista] : []),
       ...pedirPropuesta(opciones, estado).filter((x): x is HTMLElement => x instanceof HTMLElement),
     );
   });
   return vista;
-}
-
-/** Lo que está en trámite, para el lateral del despacho. */
-export function pendientesDelConsejo(partida: Partida): DecisionPendiente[] {
-  return (propio(partida)?.gabinete.mesa?.tramites ?? [])
-    .filter(({ via }) => via !== 'orden')
-    .map(({ vota, ley }) => ({
-      desde: vota,
-      texto: t(`${c}.pendiente`, { ley: nombreDeLaLey(ley) }),
-    }));
 }
 
 /** Lo que espera una respuesta: cada cosa lleva al orden del día. */

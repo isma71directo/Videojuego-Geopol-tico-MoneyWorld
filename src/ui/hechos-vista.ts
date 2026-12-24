@@ -17,6 +17,7 @@ import { el } from './dom';
 import { elBancoInicial } from './nombres-banco';
 import { datosDelGobierno } from './nombres-gobierno';
 import { nombreDelBanco } from './nombres-bancos';
+import { datosDeLaReunion } from './nombres-reunion';
 import { codigoDelBanco, nombreMoneda } from './nombres-moneda';
 
 /** Lo que hace falta de una ciudad para poner un suceso en ella. */
@@ -82,6 +83,7 @@ export function titularDe(hecho: Acontecimiento): string {
     return t(`juego.hechos.titularAccion.${hecho.resultado}`, { accion: accionDe(hecho), pais });
   }
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
+    ...datosDeLaReunion(hecho, contexto.nombreDe),
     accion: accionDe(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
@@ -211,6 +213,8 @@ const DINERO: Partial<Record<TipoHecho, [string, Cifra['tono']]>> = {
   deudaVendida: ['dineroCobrado', 'neutro'],
   deudaPerdida: ['dineroPerdido', 'mal'],
   presionHecha: ['compensacion', 'neutro'],
+  acuerdoReunion: ['dineroRecibido', 'neutro'],
+  pagoPublicado: ['dineroPagado', 'neutro'],
 };
 
 /** En lo que se vende, los «daños» son lo que se ha perdido. */
@@ -377,6 +381,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   escandaloMinistro: 'megafono',
   conspiracion: 'candado',
   leyRechazada: 'parlamento',
+  leyRetirada: 'parlamento',
   decretoConfirmado: 'parlamento',
   decretoAnulado: 'parlamento',
   ordenSuspendida: 'justicia',
@@ -388,6 +393,13 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   fusionRechazada: 'parlamento',
   campana: 'megafono',
   campanaFallida: 'megafono',
+  acuerdoReunion: 'mesa-redonda',
+  firmaComercial: 'contrato',
+  firmaRechazada: 'contrato',
+  promesaCumplida: 'contrato',
+  promesaRota: 'contrato',
+  amenazaCumplida: 'mesa-redonda',
+  pagoPublicado: 'microfono',
 };
 
 export function iconoDe(tipo: TipoHecho): NombreIcono {
@@ -436,6 +448,10 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   filtracion: 'escandalo',
   escandaloMinistro: 'escandalo',
   ministroDimite: 'escandalo',
+  promesaRota: 'escandalo',
+  firmaComercial: 'firmaAcuerdo',
+  firmaRechazada: 'firmaRechazada',
+  pagoPublicado: 'escandalo',
 };
 
 /** Lo que ha pasado, con palabras (sin cifras). */
@@ -444,6 +460,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
   const conGravedad = clase !== 'oportunidad' && clase !== 'decision';
   return [
     t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
+      ...datosDeLaReunion(hecho, contexto.nombreDe),
       ...datosDelBanco(hecho),
       ...datosDeLaMoneda(hecho),
       ...datosDeLaRegulacion(hecho),

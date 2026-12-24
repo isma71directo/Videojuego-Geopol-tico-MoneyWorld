@@ -69,6 +69,7 @@ const DE_LOS_BANCOS: ReadonlySet<string> = new Set([
 export function tipoDelHecho(hecho: Acontecimiento, propio: string): TipoAviso {
   if (hecho.moneda || (hecho.banco && !hecho.votacion)) return 'moneda';
   if (hecho.pais !== propio) return 'paises';
+  if (hecho.reunion) return 'reuniones';
   switch (claseDe(hecho.tipo)) {
     case 'catastrofe':
     case 'accidente':
@@ -90,10 +91,12 @@ export function tipoDelHecho(hecho: Acontecimiento, propio: string): TipoAviso {
 
 /** De qué tipo es un suceso y si es grave. (Null: los que no son de ninguno, como los de prueba.) */
 export function clasificar(
-  suceso: Pick<Suceso, 'alerta' | 'hecho' | 'asesor' | 'importante'>,
+  suceso: Pick<Suceso, 'alerta' | 'hecho' | 'asesor' | 'solicitud' | 'cita' | 'importante'>,
   propio: string,
 ): { tipo: TipoAviso | null; grave: boolean } {
-  const { alerta, hecho, asesor, importante } = suceso;
+  const { alerta, hecho, asesor, solicitud, importante } = suceso;
+  if (solicitud) return { tipo: 'reuniones', grave: false };
+  if (suceso.cita) return { tipo: 'reuniones', grave: true };
   if (asesor) return { tipo: 'asesores', grave: asesor.grave };
   if (hecho) return { tipo: tipoDelHecho(hecho, propio), grave: importante };
   return { tipo: alerta ? 'economia' : null, grave: importante };

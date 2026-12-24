@@ -1,0 +1,541 @@
+/* Las reuniones con los personajes (Fase 34). */
+.reuniones__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reuniones__ficha {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 5%);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.reuniones__ficha:hover {
+  border-color: var(--acento);
+}
+
+.reuniones__ficha[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 16%, transparent);
+}
+
+.reuniones__nombre {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+.reuniones__nombre > strong {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reuniones__nombre > span:nth-child(2) {
+  color: var(--texto-suave);
+}
+
+.reuniones__nombre > span:nth-child(2)::first-letter {
+  text-transform: uppercase;
+}
+
+.reuniones__opinion {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.reuniones__opinion .gob__medidor {
+  flex: 1;
+}
+
+.reuniones__opinion strong {
+  min-inline-size: 20px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.reuniones__otro {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-self: start;
+  color: var(--texto-suave);
+}
+
+.reuniones__otro select {
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--fondo-elevado, #16233b);
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+}
+
+.reuniones__otro .icono {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.reuniones__detalle {
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--linea, var(--borde));
+  border-inline-start: 3px solid var(--acento);
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 4%);
+}
+
+.reuniones__cabecera {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(130px, 190px);
+  gap: 14px;
+  align-items: center;
+}
+
+.reuniones__piensa {
+  display: grid;
+  gap: 4px;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.reuniones__piensa .reuniones__opinion strong {
+  color: var(--texto);
+  font-size: 18px;
+}
+
+.reuniones__piensa em {
+  font-style: normal;
+}
+
+.reuniones__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 22px;
+}
+
+.reuniones__columnas > div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.reuniones h5 {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.reuniones__motivos,
+.reuniones__valora {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+}
+
+.reuniones__motivos li,
+.reuniones__valora li {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding-block-end: 3px;
+  border-block-end: 1px solid rgb(255 255 255 / 6%);
+}
+
+.reuniones__motivos small {
+  color: var(--texto-suave);
+}
+
+.reuniones__motivos strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reuniones__motivos [data-tono='bien'] strong,
+.reuniones__valora [data-valor='mucho'] strong {
+  color: var(--hecha);
+}
+
+.reuniones__motivos [data-tono='mal'] strong,
+.reuniones__valora [data-valor='mal'] strong {
+  color: var(--peligro);
+}
+
+.reuniones__valora [data-valor='poco'] strong {
+  color: var(--texto-suave);
+}
+
+@container (max-width: 520px) {
+  .reuniones__cabecera {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .reuniones__piensa {
+    grid-column: 1 / -1;
+  }
+}
+
+/* La agenda (tarea f34-t3). */
+.agenda__palabra {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  padding: 11px 13px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 4%);
+}
+
+.agenda__palabra p {
+  margin: 0;
+}
+
+.agenda__enMarcha {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--en-curso);
+  border-radius: var(--radio-pequeno);
+}
+
+.agenda__enMarcha span {
+  flex: 1;
+}
+
+.agenda__peticion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--en-curso);
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--en-curso) 7%, transparent);
+}
+
+.agenda__peticion > div {
+  display: grid;
+  gap: 6px;
+}
+
+.agenda__peticion blockquote {
+  margin: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--acento);
+}
+
+.agenda__convocar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__convocar li {
+  display: grid;
+  gap: 6px;
+}
+
+.agenda__convocar .boton {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.agenda__quien {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  padding: 9px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 5%);
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.agenda__quien:hover {
+  border-color: var(--acento);
+}
+
+.agenda__quien .reuniones__opinion {
+  inline-size: 100%;
+}
+
+/* El día que se mira, en el calendario (tarea f34-a1). */
+.agenda__dia {
+  display: grid;
+  gap: 10px;
+}
+
+.agenda__fechas,
+.agenda__proximas {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__fechas > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 11px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--linea, var(--borde));
+  border-inline-start: 3px solid var(--en-curso);
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 4%);
+}
+
+.agenda__fechas .icono,
+.agenda__proximas .icono {
+  inline-size: 19px;
+  block-size: 19px;
+  color: var(--texto-suave);
+}
+
+.agenda__fechas > li[data-tono='cita'] {
+  border-inline-start-color: var(--acento);
+}
+
+.agenda__fechas > li[data-tono='plazo'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.agenda__fechas > li[data-tono='pasada'] {
+  border-inline-start-color: var(--texto-suave);
+}
+
+.agenda__fechas > li > div {
+  display: grid;
+  gap: 2px;
+}
+
+.agenda__fechas > li > div > span {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.agenda__fechas > li > .gob__acciones {
+  display: flex;
+  grid-column: auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.agenda__fechas > li > .gob__acciones[data-debajo] {
+  grid-column: 2 / -1;
+  margin-block-start: 4px;
+}
+
+.agenda__fechas .boton {
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.agenda__otros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.agenda__otros select {
+  flex: 1 1 200px;
+  min-inline-size: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie, #0f1a2c);
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+}
+
+.agenda__proximas button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  inline-size: 100%;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-inline-start: 3px solid var(--en-curso);
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 5%);
+  color: var(--texto);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.agenda__proximas button[data-tono='cita'] {
+  border-inline-start-color: var(--acento);
+}
+
+.agenda__proximas button[data-tono='plazo'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.agenda__proximas button:hover {
+  border-color: var(--acento);
+}
+
+.agenda__proximas time {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+/* La ventana para escoger el día. */
+.citar {
+  display: grid;
+  gap: 12px;
+}
+
+.citar__quien {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.citar__quien > div {
+  display: grid;
+  gap: 3px;
+}
+
+.citar__quien > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.citar__pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.agenda__lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__lista > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--linea, var(--borde));
+  border-inline-start: 3px solid var(--acento);
+  border-radius: var(--radio-pequeno);
+}
+
+.agenda__lista > li[data-tono='bien'] {
+  border-inline-start-color: var(--hecha);
+}
+
+.agenda__lista > li[data-tono='mal'],
+.agenda__lista > li[data-estado='rota'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.agenda__lista > li > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+.agenda__lista > li > span,
+.agenda__lista > li > div > span,
+.agenda__avance {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.agenda__avance {
+  display: grid;
+  gap: 4px;
+}
+
+.reuniones__lider {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-block: 4px 8px;
+}
+
+.reuniones__lider > div {
+  flex: 1;
+}
+
+.reuniones__lider span {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.reuniones__lider .boton,
+.parlamento__oposicion .boton {
+  flex: none;
+  padding: 7px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.parlamento__oposicion {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+/* La firma de un acuerdo comercial (tarea f34-a3). */
+.firma {
+  display: grid;
+  gap: 10px;
+}
+
+.firma__titular {
+  margin: 0;
+  font-size: 16px;
+}

@@ -1,0 +1,89 @@
+/* La firma de un acuerdo (tarea f34-a3). */
+.escena-firma {
+  display: block;
+  inline-size: 100%;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-firma__mesa {
+  fill: #3a2a20;
+}
+
+.escena-firma__sombra {
+  fill: #1a120d;
+  opacity: 0.6;
+}
+
+.escena-firma__papel {
+  fill: #f3ecdc;
+}
+
+.escena-firma__renglon {
+  fill: #8d8371;
+  opacity: 0.55;
+}
+
+.escena-firma__linea {
+  stroke: #6b6252;
+  stroke-width: 0.8;
+}
+
+.escena-firma__trazo {
+  fill: none;
+  stroke: #1c3a78;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  animation: trazar-firma 700ms ease-in-out both;
+}
+
+.escena-firma__trazo[data-cual='segunda'] {
+  animation-delay: 750ms;
+}
+
+.escena-firma__sello {
+  fill: #b03a2e;
+  stroke: #7f241b;
+  stroke-width: 1.5;
+}
+
+.escena-firma__cinta {
+  fill: #b03a2e;
+}
+
+.escena-firma__sello,
+.escena-firma__cinta {
+  animation: aparecer-sello 260ms 1450ms ease-out both;
+  transform-origin: 120px 118px;
+}
+
+@keyframes trazar-firma {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aparecer-sello {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena-firma__trazo,
+  .escena-firma__sello,
+  .escena-firma__cinta {
+    animation: none;
+  }
+}

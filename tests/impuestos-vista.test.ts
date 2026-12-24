@@ -14,6 +14,9 @@ import {
   propuestaDe,
   recaudacionCon,
 } from '../src/sim/impuestos';
+import { mesaVacia } from '../src/sim/medidas';
+import type { Gabinete } from '../src/sim/ministros';
+import type { CambioImpuesto } from '../src/sim/parlamento';
 import {
   basesDeIngresos,
   MINISTERIOS,
@@ -23,7 +26,7 @@ import {
   type Ministerio,
 } from '../src/sim/presupuesto';
 import { sonidosDeComponentes } from '../src/ui/componentes/sonidos';
-import { ICONO_IMPUESTO, impuestosVotados, vistaImpuestos } from '../src/ui/impuestos-vista';
+import { ICONO_IMPUESTO, impuestosPresentados, vistaImpuestos } from '../src/ui/impuestos-vista';
 import { anotarOrdenados } from '../src/ui/presupuesto-editable';
 import { pestanasDe } from '../src/ui/secciones';
 import { paisCompleto } from './ayudas/pais-completo';
@@ -37,9 +40,10 @@ function ventana(
   id = 'ESP',
   fecha = '2010-05-15',
   ministerio?: Ministerio,
-  { sale = true, vota = true } = {},
+  { vota = true, registra }: { vota?: boolean; registra?: string } = {},
 ) {
   const camara = { escanos: 350, mayoria: 0, vota, cansancio: 0 };
+  const mesa = mesaVacia();
   const pais = paisCompleto(paises, id, 1, { jugador: true });
   const ordenados: CambioPresupuesto[][] = [];
   const vista = vistaImpuestos({
@@ -49,20 +53,16 @@ function ventana(
       fecha,
       popularidad: 45,
       camara,
+      ...(mesa.tramites.length > 0 ? { gabinete: { mesa } as Gabinete } : {}),
     }),
-    // (Como la pantalla cuando el motor dice que ha salido que sí o que no.)
+    // (Como la pantalla cuando el motor responde: aprobado, o registrado para votarse un día.)
     ordenar: (cambios) => {
       ordenados.push(cambios);
-      if (sale) anotarOrdenados(fecha, pais.economia.nivelRenta, cambios);
-      impuestosVotados({
-        escanos: 350,
-        aFavor: sale ? 200 : 140,
-        enContra: sale ? 140 : 200,
-        abstenciones: 10,
-        aprobada: sale,
-        cambios: cambios as never,
-        dinero: 1e9,
-      });
+      const suyos = cambios as CambioImpuesto[];
+      if (registra) {
+        mesa.tramites = [{ id: 't1', via: 'impuestos', cambios: suyos, fecha, vota: registra }];
+      } else anotarOrdenados(fecha, pais.economia.nivelRenta, cambios);
+      impuestosPresentados({ cambios: suyos, ...(registra ? { vota: registra } : {}) });
     },
     ministerio,
   });
@@ -102,12 +102,12 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
 
   it('subir el IVA: lo que recaudaría, desde cuándo, y se aprueba', () => {
     const { raiz, ordenados, abrir, mover, boton } = ventana();
-    expect(boton('Presentar en el Parlamento').disabled).toBe(true);
+    expect(boton('Registrar la ley').disabled).toBe(true);
     const iva = abrir('iva');
     mover('iva', 0, 21);
     expect(iva.textContent).toMatch(/\+[\d.]+ M\$ al año\. Entra en vigor el 1 de junio de 2010/);
     expect(raiz.textContent).toMatch(/Con estos cambios: \+[\d.]+ M\$ al año/);
-    boton('Presentar en el Parlamento').click();
+    boton('Registrar la ley').click();
     expect(ordenados[0]).toEqual([
       {
         tipo: 'impuesto',
@@ -135,17 +135,25 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     expect(votos()).toContain('Probabilidad: 0 %');
   });
 
-  it('si el Parlamento dice que no, nada cambia y lo preparado se queda para probar con menos', () => {
-    const { raiz, abrir, mover, boton, ordenados } = ventana('ESP', '2010-07-15', undefined, {
-      sale: false,
-    });
+  it('al registrarla se dice cuándo se vota, y mientras tanto no se puede tocar (tarea f34-a2)', () => {
+    const { raiz, abrir, impuesto, mover, boton, ordenados } = ventana(
+      'ESP',
+      '2010-07-15',
+      undefined,
+      { registra: '2010-08-16' },
+    );
     abrir('iva');
     mover('iva', 0, 28);
-    boton('Presentar en el Parlamento').click();
+    expect(raiz.textContent).toContain('Se votará el 16 de agosto de 2010');
+    boton('Registrar la ley').click();
     expect(ordenados).toHaveLength(1);
+    // Aún no vale nada.
     expect(raiz.querySelector('.cambios-pendientes')).toBeNull();
-    expect(raiz.textContent).toContain('El Parlamento ha rechazado la propuesta');
-    expect(raiz.textContent).toMatch(/Con estos cambios: \+/);
+    expect(raiz.textContent).toContain('Ley registrada: se vota el 16 de agosto de 2010');
+    expect(raiz.textContent).toContain('Sin cambios preparados');
+    expect(impuesto('iva').textContent).toContain('En trámite: se vota el 16 de agosto de 2010');
+    expect(impuesto('iva').querySelector('input')).toBeNull();
+    expect(abrir('tabaco').querySelector('input')).not.toBeNull();
   });
 
   it('donde no se vota, se aprueba por decreto', () => {
@@ -182,7 +190,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     expect(impuesto('irpf').textContent).toContain(
       'Los primeros 20.000 $ de cada sueldo están exentos',
     );
-    boton('Presentar en el Parlamento').click();
+    boton('Registrar la ley').click();
     const [cambio] = ordenados[0]!;
     expect(cambio).toMatchObject({ tipo: 'impuesto', impuesto: 'irpf' });
     expect((cambio as { valor: unknown[] }).valor).toHaveLength(6);
@@ -201,7 +209,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
     abrir('alcohol');
     boton('Suprimir este impuesto', impuesto('alcohol')).click();
     expect(impuesto('alcohol').textContent).toContain('Se suprime');
-    boton('Presentar en el Parlamento').click();
+    boton('Registrar la ley').click();
     expect(ordenados[0]).toEqual([
       { tipo: 'crearImpuesto', impuesto: 'carbono', valor: 20 },
       { tipo: 'quitarImpuesto', impuesto: 'alcohol' },
@@ -244,7 +252,7 @@ describe('la ventana Gobierno › Impuestos (tarea f21-t3)', () => {
       abrir('iva');
       mover('iva', 0, 21);
       mover('iva', 0, 10);
-      boton('Presentar en el Parlamento').click();
+      boton('Registrar la ley').click();
       expect(sonidos).toEqual(
         expect.arrayContaining(['impuestoSube', 'impuestoBaja', 'impuestoAprobado']),
       );
@@ -284,7 +292,7 @@ describe('los impuestos de cada ministerio y los filtros (tarea f24-t2)', () => 
     mover('copagoSanitario', 0, 40);
     // Se avisa antes de aprobarlo de lo que le hace al servicio.
     expect(servicio().textContent).toMatch(/Servicio de Sanidad: −\d,\d puntos/);
-    boton('Presentar en el Parlamento').click();
+    boton('Registrar la ley').click();
     expect(ordenados[0]).toEqual([{ tipo: 'impuesto', impuesto: 'copagoSanitario', valor: 40 }]);
     // Y también se ve en Hacienda, pero no en otro ministerio.
     const enCamino = (ministerio?: Ministerio) => {

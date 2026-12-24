@@ -897,7 +897,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 - **Partidas guardadas:** formato 13; las anteriores reciben las tasas al cargar y recaudan lo mismo.
 - **Dónde se ven (tarea f24-t2):** en la pestaña «Impuestos y tasas» de cada ministerio, solo los suyos, con lo que recaudan y qué parte de su gasto cubren; y en Gobierno › Impuestos, todos, con filtros por nombre, ministerio, clase, quién los paga y los que se tienen o se pueden crear. Al mover uno se ve quién lo paga, cuánto dinero cambia y lo que le hace al servicio de su ministerio. El resumen de cada ministerio dice lo que recauda.
 - **Un mínimo de «otros impuestos»** (viviendas, coches, seguros, herencias): entre el 2,5 % de los ingresos en los países pobres y el 7 % en los ricos, porque muchos los cobran los ayuntamientos y las regiones. Lo que falte sale de las demás categorías y el total de cada país no cambia.
-- **Se votan en el Parlamento (tarea f24-t3; decisión del jugador: votación sencilla ya):** crear, quitar o cambiar un impuesto se lleva al Parlamento desde cualquier ventana de impuestos y se vota al momento.
+- **Se votan en el Parlamento (tarea f24-t3; decisión del jugador: votación sencilla ya):** crear, quitar o cambiar un impuesto se lleva al Parlamento desde cualquier ventana de impuestos. Desde la v0.35.1 la ley se registra y se vota en su fecha (Fase 34, «Votaciones con fecha»).
   - **Antes de votar** se ve cuántos diputados están a favor, en contra y dudando, la probabilidad de que salga y los puntos de popularidad que se juegan. Cuentan la mayoría del Gobierno en 2010, la popularidad, cuánto dinero se sube y a quién (molesta más lo que pagan todos que lo que pagan los bancos), cómo están las cuentas (con mucho déficit una subida se entiende y una bajada, no) y las subidas y derrotas de los últimos meses.
   - **Los que dudan** (8 de cada 100) deciden el día de la votación, casi todos en el mismo sentido.
   - **Si sale**, cada cambio vale en su fecha y una subida quita popularidad (una bajada da algo). **Si se pierde**, no cambia nada, se pierde popularidad y durante unos meses cuesta más ganar otra. Subir a trocitos tampoco sale gratis: la cámara lo recuerda.
@@ -1247,6 +1247,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - Cada ministerio tiene un servicio de **0 a 100**. Empieza en el que dan las instituciones del país en 2010 (de unos 20 a unos 85).
 - **Va hacia el que da su gasto:** puestos (cuentan más que los sueldos), mantenimiento, programas e inversión, por trabajador y sin los precios. Con un 30 % menos, pierde más de 5 puntos el primer año; con un 30 % más, gana menos y más despacio.
 - **Lo que hoy es bueno, mañana es normal:** si el gasto no sube con los precios y con parte del crecimiento de la renta, empeora.
+- **Lo que pesa (v0.34.1):** si los servicios empeoran frente a 2010, quitan popularidad (hasta 18 puntos; sobre todo Sanidad, Educación e Interior) y crecimiento (hasta un 1,4 % al año; sobre todo Educación, Ciencia, Transportes y Energía), poco a poco. Mejorarlos hace lo contrario, a la mitad. Así, no gastar nunca más ahorra dinero, pero no sale gratis (pilar 9). Se ve en el resumen de cada ministerio y en el informe del mes. `src/sim/peso-servicios.ts`.
 - Con él se responde a las catástrofes (sección 6.23): bomberos y policía (Interior), hospitales (Sanidad), carreteras (Transportes)…
 
 ### 6.22 Medio ambiente y desastres
@@ -2000,6 +2001,58 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 **Tests:** una promesa incumplida se recuerda y perjudica; una cumplida ayuda.
 **Prueba en el PC:** reunirse con un sindicato antes de un recorte y con el líder de otro país.
 **Hecho cuando:** lo que se dice en una reunión cambia lo que pasa después.
+
+**Plan aprobado por el jugador (23/12/2026):**
+
+- **Cómo es una reunión:** las dos cosas. Una conversación corta por turnos cambia la actitud del personaje; después, una mesa con cifras: qué se pide y qué se da a cambio (dinero, una promesa, una amenaza). Antes de proponer se ve la probabilidad de que acepte y lo que cambia. Puede aceptar, rechazar o hacer una contraoferta.
+- **Con quién:** sindicatos, empresarios, oposición, prensa, regiones, ministros y líderes de otros países.
+- **Quién la pide:** casi siempre el jugador. Un personaje, como mucho una vez al mes y solo con un motivo; sale en la agenda con un aviso discreto y caduca con una pequeña consecuencia.
+- **Límite:** una agenda con días. Cada reunión ocupa unos cuantos; la de un líder extranjero, más.
+
+**Ajuste de la agenda (v0.35.1; decisión del jugador, 24/12/2026: «como en Power & Revolution, se puede programar en cualquier día» y que avise de las fechas importantes):**
+
+- **Días reales:** desaparece el cupo de diez días al mes. Cada cita ocupa sus días en el calendario, no puede haber dos a la vez y un líder de otro país necesita unos días de antelación.
+- **El día de la cita:** la partida se para y se abre la reunión. Las demás fechas (una votación, una firma…) avisan con una tarjeta que no la para.
+- **Votaciones con fecha:** una ley de impuestos se registra y se vota unas semanas después; hasta entonces se puede negociar o retirar. Las leyes, los partidos y los debates completos siguen en la Fase 69.
+- **Organismos:** en la agenda salen las reuniones que ya cambian algo (los tipos del banco central o del BCE); las demás llegarán con sus votaciones en la Fase 61.
+
+**Personajes (f34-t1, `src/sim/personajes.ts`):** cada uno tiene un carácter (dialogante, duro, interesado, idealista, orgulloso o prudente), unos intereses y una opinión del Gobierno de 0 a 100. La opinión se calcula sumando motivos, y en pantalla se ve cada uno con sus puntos: el paro, los precios, los impuestos, los servicios que le importan, el dinero que recibe, los escándalos y lo que recuerda. Cuenta también sin reuniones, frente a la que tenía en 2010: los sindicatos descontentos convocan más huelgas, las empresas cierran o se trasladan más, la oposición quita votos, la prensa resta popularidad y en las regiones hay más manifestaciones. Parámetros en `src/sim/config/personajes.json`.
+
+**Reuniones (f34-t2, `src/sim/reuniones.ts`):** al convocar una, el tiempo se para y se abre su ventana.
+
+- **Conversación (`conversacion.ts`):** tres temas, casi siempre lo que peor va para él. Se responde escuchando, con datos, reconociendo su labor o con firmeza. Cada respuesta enseña su probabilidad de sentar bien, y lo que suma o resta a su actitud (de −30 a 30). Los datos convencen si el país va bien en ese tema y se vuelven en contra si va mal; repetir un tono convence menos; el carácter cambia lo que funciona. Se puede pasar directamente a la mesa.
+- **Mesa (`negociacion.ts`):** hay tres intentos. La probabilidad se enseña sumada por partes: lo que se pide, su opinión, la conversación, el dinero, la promesa, la amenaza, la fuerza del Gobierno y lo que resta repetir lo mismo, tener promesas pendientes con él o haberse visto hace poco. Si le falta poco, hace una contraoferta, y aceptarla es seguro.
+- **Peticiones:** los sindicatos pueden frenar las huelgas, no protestar por un recorte o moderar los salarios; la patronal, evitar despidos, invertir, contener los precios o apoyar los impuestos; la oposición, dar votos o una tregua; la prensa, suavizar las noticias o explicar los recortes; las regiones, ahorrar o reforzar los servicios; un ministro, rendir más, ahorrar o no dimitir; un líder, comercio, apoyo, un préstamo o una ayuda si el país está en apuros.
+- **Promesas (`promesas.ts`):** todas se comprueban con las cifras del país y tienen un plazo. Cumplirla mejora su opinión y la «palabra del Gobierno» (de 0 a 100, multiplica lo que valen las promesas y las amenazas). Romperla anula el acuerdo, quita popularidad y palabra, la recuerdan todos y trae represalias durante meses.
+- **Amenazas:** suben la probabilidad con unos caracteres y la bajan con otros. Si no hay acuerdo, hay que cumplirla (tiene un coste) o retirarla (la palabra vale menos).
+- **Nada es gratis:** ceder sin recibir nada baja su opinión; pagar a los sindicatos, la patronal, la oposición o la prensa puede acabar publicándose, y volver a conseguir lo mismo hace cada vez menos.
+
+**Agenda (f34-t3 y f34-a1; `src/sim/citas.ts` y `src/sim/agenda-reuniones.ts`):** un calendario en el que se programan las reuniones, hasta 120 días por delante. Un ministro ocupa 2 días; un personaje del país, 3; un líder de otro país, 5, con 7 de antelación. No puede haber dos citas a la vez, ni dos con la misma persona en un mes. Con los demás también se puede hablar hoy mismo.
+
+- **El día de la cita,** a las 10:00, la partida se para y empieza la reunión con quien ocupe el cargo entonces.
+- **Cambiarla o cancelarla:** cancelar baja la opinión de la otra parte 1 punto, y 4 si falta menos de una semana. Cambiarla de día no cuesta nada con tiempo, y 2 puntos a última hora.
+- **Peticiones:** el primer día del mes, como mucho un personaje pide una reunión, y solo si tiene un motivo: algo que le importa va mal y su opinión es baja, un ministro con poca lealtad o un líder con muy buena o muy mala relación. Llega con una propuesta ya hecha, ocupa un día menos y viene con mejor actitud. Sin respuesta en el mes, su opinión baja 4 puntos; si se rechaza, 2. El mismo no insiste en seis meses. El aviso es una tarjeta que no para la partida, de un tipo propio («Reuniones») en los ajustes de avisos.
+- **En pantalla:** la agenda se abre también con un clic en la fecha de la barra. Se escoge un día y a quién convocar, o al revés: el botón «Reunirse» (en los personajes, los ministros, cada ministerio, el Parlamento y la ficha de los demás países) abre el calendario con los días disponibles. La pestaña «Compromisos» enseña la palabra del Gobierno, las promesas pendientes con lo que falta y los acuerdos, represalias y amenazas en vigor.
+
+**Votaciones con fecha (f34-a2; `registrarImpuestos` y `retirarTramite` en `src/sim/medidas.ts`):**
+
+- **Registrar:** una ley de impuestos se vota a los 30 días (el lunes siguiente si cae en fin de semana). Hasta entonces no cambia nada, y ese impuesto no se puede llevar en otra ley. Por decreto, donde no se vota, sigue valiendo en el momento.
+- **Mientras tanto:** en Política › Parlamento, en el Consejo de Ministros y en «Decisiones pendientes» sale con su fecha y con cómo se votaría hoy. Se puede hacer una campaña para explicarla, reunirse con la oposición o retirarla (−0,6 de popularidad, siempre menos que perder la votación).
+- **El día de la votación** cuenta el apoyo que haya entonces: si ha bajado la popularidad o se ha roto un acuerdo, una ley que se ganaba puede perderse. El resultado llega en una tarjeta que no para la partida y abre el recuento; en Ajustes se puede pedir que la pare.
+
+**Firmas (f34-a3; `src/sim/firmas.ts`):**
+
+- **Con fecha:** un acuerdo comercial se acuerda en la reunión y se firma a los 30 días, en día laborable. Hasta entonces no cambia nada y no se puede pedir otro al mismo país. Los demás acuerdos valen desde la reunión.
+- **Puede no firmarse:** si la opinión de la otra parte baja más de 8 puntos antes de ese día (una amenaza, una promesa rota…), no firma y se pierden 0,8 puntos de popularidad. En «Compromisos» se ve la opinión de hoy y la mínima.
+- **Anularla** baja su opinión 6 puntos durante un año y la palabra del Gobierno, 4.
+- **Tiene un límite:** cada acuerdo comercial en vigor deja en el 80 % lo que aporta el siguiente, para que firmar con todos los países no sea crecer sin fin.
+- **El día de la firma** no para la partida: llega una tarjeta con «Ver la firma», que enseña el documento con las dos banderas, las dos firmas (cada persona tiene la suya) y lo que cambia en cada país. Dos sonidos propios: se firma y no se firma.
+
+**Fechas importantes (f34-a3; `src/sim/fechas-senaladas.ts`):** la agenda enseña también, cada una con su icono y un botón que lleva a donde se decide: votaciones, decisiones de los tribunales, firmas, reuniones del banco central sobre los tipos de interés (solo las que influyen en el país), fin del mandato de su gobernador, entrada en vigor de cambios del presupuesto y de los impuestos, vencimientos de deuda, fin de las medidas de los ministerios, plazos de las promesas, de las peticiones y de las respuestas a una emergencia, y fin de los acuerdos. Las votaciones y las firmas pasadas se quedan seis meses en el calendario. Al pasar el ratón por la fecha de la barra salen las tres próximas. Las reuniones de los demás organismos llegan con ellos (Fase 61).
+
+**La sala (f34-t4, `src/av/escena-reunion.ts`):** la ventana enseña la sala desde el sitio de quien gobierna, con el personaje al otro lado de la mesa. Cada tipo de personaje tiene la suya: carteles y pancarta (sindicatos), una ciudad tras el ventanal (patronal), las columnas de la cámara (oposición), portadas (prensa), un mapa (regiones), una estantería (ministros) y las dos banderas (líderes). La cara y los brazos cambian con la actitud: neutral, receptivo, molesto, la mano tendida si hay acuerdo y la silla vacía si se levanta. Asiente o niega al responder. Siete sonidos propios (empieza, sienta bien, sienta mal, contraoferta, acuerdo, sin acuerdo y petición) y cuatro iconos.
+
+Parámetros en `src/sim/config/reuniones.json`.
 
 #### Fase 35 — v0.36.0 · Demografía
 **Objetivo:** población viva.
@@ -3155,6 +3208,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | 124 acciones de los ministerios en cuatro clases: operaciones, programas, intervenciones y emergencias, con su tamaño, su duración y su lugar (Fase 33) | Respuestas del jugador al plan de la fase |
 | 23/12/2026 | Repetir una acción o encadenar anuncios da cada vez menos popularidad y menos crecimiento (Fase 33) | Con el dinero como único límite, sin esto bastaría con ordenarlo todo |
 | 23/12/2026 | La IA ordena acciones de los ministerios con las mismas reglas que el jugador: según su situación, su dinero y la competencia de su Gobierno (Fase 33) | Los demás países también deciden, y pueden equivocarse |
+| 23/12/2026 | Los servicios que empeoran quitan popularidad y crecimiento, y los que mejoran, dan algo (v0.34.1) | Sin tocar el presupuesto, un país acumulaba varios años de ingresos sin que nadie notara el deterioro |
+| 23/12/2026 | Reuniones con conversación por turnos y mesa de negociación, con siete clases de personajes, pocas peticiones y una agenda con días (Fase 34) | Respuestas del jugador al plan de la fase |
+| 23/12/2026 | Lo que piensan los sindicatos, los empresarios, la oposición, la prensa y las regiones cuenta también sin reunirse (Fase 34) | Gobernar mal para un grupo tiene consecuencias, aunque no se hable con él (pilar 9) |
+| 24/12/2026 | La agenda pasa a ser un calendario: las reuniones se programan en cualquier día y ocupan los suyos, sin cupo mensual; las votaciones de impuestos y las firmas de acuerdos comerciales tienen fecha, y las fechas importantes salen en la agenda (v0.35.1). | Petición del jugador: como en Power & Revolution. |
 
 ---
 

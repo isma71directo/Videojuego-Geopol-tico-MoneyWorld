@@ -14,13 +14,23 @@ import {
   type Ministerio,
 } from '../sim/presupuesto';
 import { recaudaMinisterio } from '../sim/presupuesto';
-import { calidadObjetivo, nivelServicio, type NivelServicio } from '../sim/servicios';
+import { durezaDe } from '../sim/economia';
+import { efectoDelServicio } from '../sim/peso-servicios';
+import {
+  calidadObjetivo,
+  nivelServicio,
+  type NivelServicio,
+  type ServiciosPais,
+} from '../sim/servicios';
 import { sePuedeCambiar, vacante, type Gabinete } from '../sim/ministros';
 import { personaDe } from '../sim/personas';
 import { dependeDe } from '../sim/presidencia';
 import { listaDePendientes, tocaA } from './cambios-presupuesto';
 import { botonesDePedir, propio, propuestasDe, type OpcionesGobierno } from './consejo-vista';
-import { avisosDe, fichaDelMinistro, type ConGabinete } from './gobierno-piezas';
+import { avisosDe, fichaDelMinistro, tonoDe, type ConGabinete } from './gobierno-piezas';
+import { botonReunirse } from './citar-vista';
+import { idDelMinistro } from '../sim/personajes';
+import { conSigno } from './hechos-vista';
 import { mirarMinisterio } from './ministros-vista';
 import { barraDePartes } from './componentes/graficos';
 import { flecha, type Tendencia } from './cuadro-mando';
@@ -89,10 +99,10 @@ export function medidorServicio(estado: EstadoServicio): HTMLElement {
 
 const minuscula = (texto: string): string => texto.charAt(0).toLowerCase() + texto.slice(1);
 
-const dato = (nombre: string, valor: string, nota?: string): HTMLElement =>
+const dato = (nombre: string, valor: string, nota?: string, tono?: string): HTMLElement =>
   el(
     'div',
-    { class: 'fichas__dato' },
+    { class: 'fichas__dato', 'data-tono': tono },
     el('dt', {}, nombre),
     el('dd', {}, el('strong', {}, valor), nota ? el('span', {}, nota) : null),
   );
@@ -117,8 +127,48 @@ function suMinistro(opciones: OpcionesGobierno, ministerio: Ministerio): HTMLEle
       opciones.partida.fecha,
       cambiar,
       ...botonesDePedir(opciones, ministerio),
+      botonReunirse(idDelMinistro(ministerio)),
     ),
     ...propuestasDe(opciones, ministerio),
+  ];
+}
+
+/** (El crecimiento, con dos decimales: lo de un ministerio es poco.) */
+const centesimas = new Intl.NumberFormat('es-ES', {
+  signDisplay: 'exceptZero',
+  maximumFractionDigits: 2,
+});
+const redondo = (n: number, decimales: number): number =>
+  Math.round(n * 10 ** decimales) / 10 ** decimales;
+
+/** Lo que da o quita a la popularidad y al crecimiento la calidad de un servicio, frente a 2010. */
+function datosDelEfecto(
+  ministerio: Ministerio,
+  servicios: ServiciosPais | undefined,
+  gobierno: OpcionesGobierno | undefined,
+): HTMLElement[] {
+  if (!servicios) return [];
+  const efecto = efectoDelServicio(
+    servicios,
+    ministerio,
+    gobierno ? durezaDe(gobierno.partida.opciones.dificultad) : 1,
+  );
+  const nota = t('juego.servicios.frente2010');
+  return [
+    dato(
+      t('juego.servicios.enPopularidad'),
+      conSigno(redondo(efecto.popularidad, 1)),
+      nota,
+      tonoDe(redondo(efecto.popularidad, 1)),
+    ),
+    dato(
+      t('juego.servicios.enCrecimiento'),
+      t('juego.servicios.alAnio', {
+        n: centesimas.format(100 * efecto.crecimiento).replace('-', '−'),
+      }),
+      nota,
+      tonoDe(redondo(100 * efecto.crecimiento, 2)),
+    ),
   ];
 }
 
@@ -197,6 +247,8 @@ export function resumenMinisterio(
           t('juego.servicios.sueldo'),
           `${enteros(Math.round(sueldoMedio(presupuesto, ministerio)))} $`,
         ),
+        // Lo que cambia por cómo está su servicio (ajuste f33-a1).
+        ...datosDelEfecto(ministerio, presupuesto.servicios, gobierno),
         // Lo que entra por sus impuestos y sus tasas (tarea f24-t2).
         ...(actual.economia
           ? [

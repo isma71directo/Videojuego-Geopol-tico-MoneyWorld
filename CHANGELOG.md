@@ -7,6 +7,62 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.35.1 - 2026-12-24
+
+La agenda, como un calendario con todas las fechas importantes.
+
+### Añadido
+
+- **Calendario:** las reuniones se programan en cualquier día, hasta 120 días por delante. Se escoge un día y a quién
+  convocar, o al revés. El día de la cita la partida se para y empieza la reunión.
+- **Cambiar de día o cancelar** una cita, con un coste para la relación si es a última hora.
+- **Votaciones con fecha:** una ley de impuestos se registra y se vota un mes después. Hasta entonces se ve cómo se votaría,
+  se puede buscar apoyo o se puede retirar.
+- **Firmas con fecha:** un acuerdo comercial se firma un mes después de acordarse. Si la relación empeora mucho antes, la
+  otra parte no firma. También se puede anular.
+- **Fechas importantes:** votaciones, firmas, decisiones del banco central, entrada en vigor de cambios, vencimientos de
+  deuda, fin de medidas y plazos. Las tres próximas salen al pasar el ratón por la fecha.
+- La ventana de la firma, con el documento y las dos firmas, y dos sonidos nuevos.
+
+### Cambiado
+
+- Ya no hay un cupo de diez días al mes para reuniones: cada una ocupa sus días en el calendario.
+- Cada acuerdo comercial en vigor reduce lo que aporta el siguiente.
+
+## 0.35.0 - 2026-12-24
+
+Fase 34: reuniones con personajes.
+
+### Añadido
+
+- **Personajes:** sindicatos, empresarios, oposición, prensa, regiones, ministros y líderes de otros países. Cada uno
+  tiene su carácter, lo que le importa y una opinión del Gobierno, que cuenta también sin reunirse.
+- **Reuniones** en dos partes:
+  - **Conversación:** hasta tres temas y cuatro formas de responder, con la probabilidad de que siente bien o mal.
+  - **Mesa de negociación:** qué se pide y qué se da a cambio (dinero, una promesa o una amenaza). Antes de proponer se
+    ven la probabilidad de que acepte, de dónde sale y lo que cambiaría. Puede aceptar, rechazar o poner condiciones.
+- **Promesas y amenazas:** tienen plazo y se comprueban con las cifras del país. Cumplirlas o no cambia lo que vale la
+  palabra del Gobierno en las siguientes reuniones.
+- **Agenda:** diez días al mes. Un ministro ocupa dos; un personaje del país, tres; un líder de otro país, cinco. Como
+  mucho, uno al mes pide una reunión, y solo si tiene un motivo.
+- El botón «Reunirse» está también en los ministerios, en el Parlamento y en la ficha de los demás países.
+- **La sala**, distinta para cada tipo de personaje, con gestos que cambian según cómo va, siete sonidos y cuatro iconos.
+
+### Corregido
+
+- Una ventana que crece al cambiar su contenido ya no se sale por debajo de la pantalla.
+- «1 meses de gasto» en la tesorería.
+
+## 0.34.1 - 2026-12-23
+
+Revisión de fallos y de equilibrio tras la Fase 33.
+
+### Cambiado
+
+- **Lo que pesan los servicios:** si empeoran frente a 2010, quitan popularidad y crecimiento poco a poco. Mejorarlos da
+  algo a cambio. Antes, un país que no tocaba su presupuesto acumulaba varios años de ingresos sin consecuencias.
+- El resumen de cada ministerio muestra ese efecto, y el informe del mes lo separa de las demás causas.
+
 ## 0.34.0 - 2026-12-23
 
 Fase 33: acciones de cada ministerio.

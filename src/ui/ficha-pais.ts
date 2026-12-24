@@ -167,6 +167,8 @@ const FUENTES_ELECTRICAS: readonly [string[], string][] = [
 const twh = (valor: number): string => `${decimal1.format(valor)} TWh`;
 
 export interface OpcionesFicha {
+  /** Lo que piensa quien lo gobierna y el botón para reunirse (tarea f34-t3). */
+  reunirse?: () => HTMLElement | null;
   gobiernos?: ConjuntoGobiernos | null;
   /** Color del país en el mapa: fondo de los retratos. */
   colorPais?: string;
@@ -459,6 +461,7 @@ export function contenidoPanel(
     ),
     estatus ? el('p', { class: 'panel-pais__estatus' }, estatus) : null,
     pais.jugable ? null : el('p', { class: 'panel-pais__estatus' }, t('juego.mapa.pais.noJugable')),
+    opciones.reunirse?.() ?? null,
     pestanas.elemento,
   ];
 }

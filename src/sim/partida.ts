@@ -30,6 +30,7 @@ import { ponerAsesores } from './asesores';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
+import { ponerReuniones, type Reuniones } from './reuniones';
 import { camaraInicial, type Camara } from './parlamento';
 import type { Accion } from './acciones-datos';
 import type { Acontecimiento, EnCurso, Previsto, TipoAcontecimiento } from './acontecimientos';
@@ -182,6 +183,8 @@ export interface EstadoPais extends ValoresIniciales {
   gabinete?: Gabinete;
   /** Cómo ha cerrado cada mes el país del jugador, para el informe (tarea f30-t3). */
   cierres?: CierreMes[];
+  /** Las reuniones del Gobierno del jugador y lo que recuerda cada personaje (Fase 34). */
+  reuniones?: Reuniones;
   /** Lo que le ha pasado, y lo que sigue haciendo efecto (Fase 23). */
   historial?: Acontecimiento[];
   enCurso?: EnCurso[];
@@ -295,6 +298,7 @@ export function crearPartida(
   ponerTenedores(partida);
   ponerGabinetes(partida, gobiernos);
   ponerAsesores(partida);
+  ponerReuniones(partida);
   return partida;
 }
 

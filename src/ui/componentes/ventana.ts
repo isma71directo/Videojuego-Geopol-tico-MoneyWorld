@@ -41,6 +41,8 @@ export interface Ventana {
   cerrar(alInstante?: boolean): void;
   alFrente(): void;
   mover(x: number, y: number): void;
+  /** La sube lo justo para que se vea entera, si su contenido ha crecido. */
+  encajar(): void;
   /** Posición actual (esquina superior izquierda), en píxeles. */
   posicion(): { x: number; y: number };
 }
@@ -142,6 +144,12 @@ export function abrirVentana(
     if (guardar) guardarPosicion(opciones.id, { x, y });
   };
 
+  /** Entera a la vista, si cabe: sube lo que haga falta. */
+  const encajada = (ny: number): number => {
+    const sobra = ny + elemento.offsetHeight - (pantalla().alto - MARGEN_PANTALLA);
+    return sobra > 0 ? Math.max(MARGEN_PANTALLA, ny - sobra) : ny;
+  };
+
   const ventana: Ventana = {
     id: opciones.id,
     elemento,
@@ -168,6 +176,10 @@ export function abrirVentana(
       ordenDe.set(opciones.id, ordenZ);
       // Por encima de la capa de ventanas del tema (var(--capa-ventana) = 30).
       elemento.style.setProperty('z-index', String(30 + ordenZ));
+    },
+    encajar() {
+      const ny = encajada(y);
+      if (ny !== y) colocar(x, ny, false);
     },
     mover(nx, ny) {
       colocar(nx, ny, true);
@@ -229,10 +241,8 @@ export function abrirVentana(
     leerPosicion(opciones.id) ??
     opciones.posicion ??
     posicionEnCascada(creadas++, pantalla(), ancho);
-  // Al abrirse, entera a la vista si cabe: sube lo que haga falta (después se puede bajar).
-  const alto = elemento.offsetHeight;
-  const sobra = inicial.y + alto - (pantalla().alto - MARGEN_PANTALLA);
-  colocar(inicial.x, sobra > 0 ? Math.max(MARGEN_PANTALLA, inicial.y - sobra) : inicial.y, false);
+  // (Después se puede bajar.)
+  colocar(inicial.x, encajada(inicial.y), false);
   elemento.focus({ preventScroll: true });
   void animar(elemento, FOTOGRAMAS.ventana, DURACIONES.abrirVentana);
   sonar('abrirVentana');

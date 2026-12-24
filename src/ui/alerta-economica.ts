@@ -17,6 +17,7 @@ import { textoDelAviso, tituloDelAviso } from './asesores-vista';
 import { detalleDe, iconoDelHecho, titularDe } from './hechos-vista';
 import { claseDe } from '../sim/acontecimientos';
 import { textoRating } from './rating';
+import { avisoDeSolicitud } from './reunion-piezas';
 import './estilos/alerta-economica.css';
 
 /** El icono de cada alerta. */
@@ -62,7 +63,8 @@ const EN_DINERO: ReadonlySet<TipoAlerta> = new Set([
 export const DE_LA_DEUDA: ReadonlySet<TipoAlerta> = new Set([...EN_PUNTOS, ...EN_DINERO]);
 
 /** El icono con el que se cuenta un suceso. */
-export function iconoDelSuceso({ alerta, hecho, asesor }: Suceso): NombreIcono {
+export function iconoDelSuceso({ alerta, hecho, asesor, solicitud }: Suceso): NombreIcono {
+  if (solicitud) return 'mesa-redonda';
   if (alerta) return ICONO_ALERTA[alerta.tipo];
   if (hecho) return iconoDelHecho(hecho);
   return asesor ? 'ministros' : 'informe';
@@ -82,7 +84,9 @@ const MAXIMO_A_LA_VISTA = 3;
 
 /** El suceso con el título y el texto de su alerta (los demás sucesos, tal cual). */
 export function traducirSuceso(suceso: Suceso): Suceso {
-  const { alerta, hecho, asesor } = suceso;
+  const { alerta, hecho, asesor, solicitud } = suceso;
+  // (Alguien pide una reunión, tarea f34-t3.)
+  if (solicitud) return { ...suceso, ...avisoDeSolicitud(solicitud) };
   // (Lo que pasa en el país, Fase 23.)
   if (hecho) return { ...suceso, titulo: titularDe(hecho), texto: detalleDe(hecho) };
   // (Lo que ha visto un asesor, tarea f30-t1.)
@@ -101,12 +105,14 @@ export function traducirSuceso(suceso: Suceso): Suceso {
 }
 
 /** «Alerta económica», o la clase de lo que ha pasado («Catástrofe», «Protesta»…). */
-const etiquetaDe = ({ hecho, asesor }: Suceso): string =>
-  asesor
-    ? t('juego.asesores.etiqueta', { area: t(`juego.asesores.cargoDe.${asesor.area}`) })
-    : hecho
-      ? t(`juego.hechos.clases.${claseDe(hecho.tipo)}`)
-      : t('juego.alertas.etiqueta');
+const etiquetaDe = ({ hecho, asesor, solicitud }: Suceso): string =>
+  solicitud || hecho?.reunion
+    ? t('juego.reuniones.agenda.etiqueta')
+    : asesor
+      ? t('juego.asesores.etiqueta', { area: t(`juego.asesores.cargoDe.${asesor.area}`) })
+      : hecho
+        ? t(`juego.hechos.clases.${claseDe(hecho.tipo)}`)
+        : t('juego.alertas.etiqueta');
 
 let pila: HTMLElement | null = null;
 

@@ -17,7 +17,7 @@ import { capaPorId, COLOR_SIN_RESERVAS } from '../src/map/capas';
 import { etiquetaCapa, opcionesCapas, POLITICA } from '../src/ui/selector-capas';
 import { preferenciasDeColor } from '../src/map/colores';
 import tablaColores from '../src/map/config/colores-pais.json';
-import { rasgosDe, svgRetrato, tieneHomenaje, tono } from '../src/av/retratos';
+import { rasgosDe, svgRetrato, tieneHomenaje, tono, type Expresion } from '../src/av/retratos';
 import { edadEn2010, jefeGobierno, type ConjuntoGobiernos } from '../src/datos/gobiernos';
 
 /** Color de cada país en el mapa político (fondo de los retratos). */
@@ -41,7 +41,9 @@ import '../src/ui/estilos/moneda.css';
 import { girarMoneda, monedaDibujada } from '../src/ui/componentes/moneda-dibujada';
 import { nombreMoneda, simboloDibujado } from '../src/ui/nombres-moneda';
 import { escenaInforme } from '../src/av/escena-informe';
+import { escenaReunion, type GestoReunion } from '../src/av/escena-reunion';
 import { SITUACIONES } from '../src/sim/informe';
+import type { ClasePersonaje } from '../src/sim/personajes';
 import { emblemaBanco } from '../src/ui/componentes/emblema-banco';
 import { crearContagio } from '../src/ui/contagio-mapa';
 import { bancosConNombre, nombreDelBanco } from '../src/ui/nombres-bancos';
@@ -455,6 +457,57 @@ function informes(conjunto: ConjuntoPaises): HTMLElement {
             'span',
             {},
             `${conjunto.paises[paises[i]!]?.nombre ?? paises[i]} · ${t(`juego.informe.situaciones.${situacion}.nombre`)}`,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/** Las salas de las reuniones y sus gestos (tarea f34-t4). */
+function reuniones(): HTMLElement {
+  const salas: [ClasePersonaje, string, GestoReunion, Expresion][] = [
+    ['sindicatos', 'ESP', 'cruzado', 'seria'],
+    ['empresarios', 'USA', 'acuerdo', 'sonrisa'],
+    ['oposicion', 'FRA', 'reposo', 'neutra'],
+    ['prensa', 'BRA', 'abierto', 'leve'],
+    ['regiones', 'ITA', 'abierto', 'sonrisa'],
+    ['ministro', 'JPN', 'reposo', 'leve'],
+    ['lider', 'DEU', 'acuerdo', 'leve'],
+    ['lider', 'NGA', 'levantada', 'seria'],
+  ];
+  return seccion(
+    t('galeria.reuniones.titulo'),
+    t('galeria.reuniones.nota'),
+    el(
+      'ul',
+      { class: 'galeria__escenas' },
+      ...salas.map(([clase, pais, gesto, expresion], i) =>
+        el(
+          'li',
+          {},
+          escenaReunion({
+            clase,
+            suyo: pais,
+            propio: 'ESP',
+            gesto,
+            raiz: RAIZ,
+            rasgos: {
+              ...rasgosDe({
+                pais,
+                region: 'ECS',
+                regimen: null,
+                sexo: i % 2 ? 'm' : 'h',
+                edad: 44 + 3 * i,
+                persona: `sala-${i}`,
+              }),
+              expresion,
+            },
+          }),
+          el(
+            'span',
+            {},
+            `${t(`galeria.reuniones.clases.${clase}`)} · ${t(`galeria.reuniones.gestos.${gesto}`)}`,
           ),
         ),
       ),
@@ -1201,6 +1254,7 @@ async function iniciar(): Promise<void> {
       emblemas(conjunto),
       contagio(conjunto),
       informes(conjunto),
+      reuniones(),
       guardarCargar(conjunto),
       economia(conjunto),
       retratos(gobiernos, conjunto),

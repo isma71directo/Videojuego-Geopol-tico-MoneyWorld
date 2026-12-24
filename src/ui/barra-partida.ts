@@ -14,7 +14,7 @@ import { sinLeer } from '../sim/avisos';
 import type { Partida } from '../sim/partida';
 import { etiquetaHuso, textoHora } from '../sim/reloj';
 import { pedirConfirmacion } from './componentes/confirmacion';
-import { conInformacion } from './componentes/info';
+import { conInformacion, ocultarInformacion } from './componentes/info';
 import { crearRelojAnalogico } from './reloj-analogico';
 import { lineasEfectosDato } from './efectos-en-curso';
 import { el, type Hijo } from './dom';
@@ -64,6 +64,10 @@ export interface OpcionesBarraPartida {
   alAbrirAvisos?: () => void;
   /** Abre el informe del mes (tarea f30-t3). */
   alAbrirInforme?: () => void;
+  /** Un clic en la fecha abre la agenda (tarea f34-a1). */
+  alAbrirAgenda?: () => void;
+  /** Las próximas fechas de la agenda, para la explicación de la fecha (tarea f34-a3). */
+  proximasFechas?: () => string[];
 }
 
 export interface BarraPartida {
@@ -161,6 +165,7 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
   };
 
   const fecha = el('time', { class: 'partida-barra__valor' });
+  const { alAbrirAgenda } = opciones;
   // La hora (tarea f11-t2): la local de la capital del jugador.
   const reloj = crearRelojAnalogico();
   const textoDeHora = el('span', {});
@@ -180,21 +185,42 @@ export function crearBarraPartida(opciones: OpcionesBarraPartida): BarraPartida 
   const popularidad = el('span', { class: 'partida-barra__valor' });
   const relleno = el('span', { class: 'partida-barra__relleno' });
   const medidor = el('span', { class: 'partida-barra__medidor', 'aria-hidden': 'true' }, relleno);
+  const cajaFecha = dato(
+    'fecha',
+    'calendario',
+    t('juego.partida.fecha'),
+    () => [
+      t('juego.partida.fechaAyuda', {
+        capital,
+        huso: etiquetaHuso(partida.huso.minutos),
+      }),
+      ...(alAbrirAgenda ? [' ', t('juego.partida.fechaAgenda')] : []),
+      ...(opciones.proximasFechas?.() ?? []).map((texto) =>
+        el('span', { class: 'info__linea' }, texto),
+      ),
+    ],
+    fecha,
+    hora,
+  );
+  if (alAbrirAgenda) {
+    cajaFecha.setAttribute('role', 'button');
+    cajaFecha.classList.add('partida-barra__dato--pulsable');
+    cajaFecha.addEventListener('click', () => {
+      // (La explicación taparía el calendario.)
+      ocultarInformacion(cajaFecha);
+      alAbrirAgenda();
+    });
+    cajaFecha.addEventListener('keydown', (evento) => {
+      if (evento.key !== 'Enter' && evento.key !== ' ') return;
+      evento.preventDefault();
+      evento.stopPropagation();
+      alAbrirAgenda();
+    });
+  }
   const datos = el(
     'div',
     { class: 'partida-barra__datos' },
-    dato(
-      'fecha',
-      'calendario',
-      t('juego.partida.fecha'),
-      () =>
-        t('juego.partida.fechaAyuda', {
-          capital,
-          huso: etiquetaHuso(partida.huso.minutos),
-        }),
-      fecha,
-      hora,
-    ),
+    cajaFecha,
     opciones.controles ?? null,
     ...cifras.map(({ id, valor }) =>
       dato(

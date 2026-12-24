@@ -6,6 +6,11 @@ import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { institucionesDe2010 } from '../src/sim/instituciones';
 import { crearPartida } from '../src/sim/partida';
+import {
+  efectoDelServicio,
+  efectoDeLosServicios,
+  notarLosServicios,
+} from '../src/sim/peso-servicios';
 import { MINISTERIOS, PARTIDAS, type Ministerio } from '../src/sim/presupuesto';
 import {
   avanzarServicios,
@@ -138,5 +143,63 @@ describe('el resumen de un ministerio y el Consejo (tarea f22-t2)', () => {
     expect(estadoServicio(fuente(), 'sanidad')).toBeNull();
     expect(resumenMinisterio('sanidad', fuente).elemento.textContent).toContain('Gasto anual');
     expect(consejoMinistros(fuente).elemento.textContent).toContain('Sanidad');
+  });
+});
+
+describe('lo que pesan los servicios (ajuste f33-a1)', () => {
+  const con = (cambio: number, solo?: Ministerio) => {
+    const { servicios } = conServicios('ESP').presupuesto;
+    for (const m of MINISTERIOS) {
+      servicios!.base[m] = 60;
+      servicios!.calidad[m] = 60 + (!solo || m === solo ? cambio : 0);
+    }
+    return servicios!;
+  };
+
+  it('en 2010 nadie nota nada; si empeoran, quitan popularidad y crecimiento', () => {
+    expect(efectoDeLosServicios(con(0), 1)).toEqual({ popularidad: 0, crecimiento: 0 });
+    const peor = efectoDeLosServicios(con(-20), 1);
+    expect(peor.popularidad).toBeCloseTo(-10);
+    expect(peor.crecimiento).toBeCloseTo(-0.008);
+    // Mejorarlos ayuda, pero la mitad; y todo tiene un máximo.
+    const mejor = efectoDeLosServicios(con(20), 1);
+    expect(mejor.popularidad).toBeGreaterThan(0);
+    expect(mejor.popularidad).toBeLessThan(-peor.popularidad);
+    expect(mejor.crecimiento).toBeGreaterThan(0);
+    expect(efectoDeLosServicios(con(-57), 2).popularidad).toBe(-18);
+  });
+
+  it('a la gente le importa más Sanidad que Exteriores, y a la economía, más Educación que Cultura', () => {
+    const efecto = (m: Ministerio) => efectoDelServicio(con(-20, m), m, 1);
+    expect(efecto('sanidad').popularidad).toBeLessThan(efecto('exteriores').popularidad);
+    expect(efecto('educacion').crecimiento).toBeLessThan(efecto('cultura').crecimiento);
+    expect(efecto('defensa').crecimiento).toBeCloseTo(0);
+  });
+
+  it('se nota poco a poco, y al recuperarse el servicio se devuelve', () => {
+    const { economia } = conServicios('ESP');
+    const servicios = con(-20);
+    const antes = economia.pib;
+    const primero = notarLosServicios(servicios, economia, 1);
+    expect(primero).toBeLessThan(0);
+    expect(primero).toBeGreaterThan(-1);
+    for (let i = 0; i < 60; i++) notarLosServicios(servicios, economia, 1);
+    expect(servicios.notada).toBeCloseTo(-10, 0);
+    expect(economia.pib).toBeLessThan(antes);
+    for (const m of MINISTERIOS) servicios.calidad[m] = 60;
+    for (let i = 0; i < 90; i++) notarLosServicios(servicios, economia, 1);
+    expect(servicios.notada).toBeCloseTo(0, 1);
+  });
+
+  it('se ve en el resumen de cada ministerio', () => {
+    const pais = conServicios('ESP');
+    pais.presupuesto.servicios!.calidad.sanidad -= 30;
+    const vista = resumenMinisterio('sanidad', () => ({ ...pais, fecha: '2012-01-01' }) as never);
+    const datos = [...vista.elemento.querySelectorAll('[data-tono="mal"]')].map(
+      (d) => d.textContent,
+    );
+    expect(datos).toHaveLength(2);
+    expect(datos[0]).toMatch(/Efecto en la popularidad−\d,\dfrente a 2010/);
+    expect(datos[1]).toMatch(/Efecto en el crecimiento−0,\d+ % al año/);
   });
 });

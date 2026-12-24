@@ -2,10 +2,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { formatearFechaLarga } from '../src/compartido/fechas';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { crearAzar } from '../src/sim/azar';
 import { anotarDecision } from '../src/sim/decisiones-ia';
 import { valorDelImpuesto } from '../src/sim/impuestos';
+import { decidirGobierno, type AccionGobierno } from '../src/sim/gobierno';
+import { registrarImpuestos } from '../src/sim/medidas';
 import { votarImpuestos, type Votacion } from '../src/sim/parlamento';
 import { crearPartida } from '../src/sim/partida';
 import { sonidosDeComponentes } from '../src/ui/componentes/sonidos';
@@ -18,7 +21,9 @@ import {
   refrescarParlamento,
   vistaParlamento,
 } from '../src/ui/parlamento-vista';
+import { entradasDe } from '../src/ui/entradas-agenda';
 import { pestanasDe } from '../src/ui/secciones';
+import { listaDeTramites, pendientesDelConsejo } from '../src/ui/tramites-vista';
 
 const { paises } = JSON.parse(
   readFileSync(resolve('public/data/paises-2010.json'), 'utf8'),
@@ -94,6 +99,38 @@ describe('Política › Parlamento', () => {
     expect(fila.textContent).toContain(`Aprobado por ${aFavor} votos a ${enContra}`);
     fila.click();
     expect(abrir).toHaveBeenCalledWith(hecho);
+  });
+
+  it('las leyes en trámite: cuándo se votan, cómo se votarían hoy y retirarlas (tarea f34-a2)', () => {
+    const partida = nueva();
+    const { impuestos } = partida.paises.ESP!.presupuesto!;
+    const valor = (valorDelImpuesto(impuestos, 'museos') as number) + 1;
+    registrarImpuestos(partida, [{ tipo: 'impuesto', impuesto: 'museos', valor }], crearAzar(1));
+    const decidir = vi.fn((accion: AccionGobierno) => {
+      decidirGobierno(partida, accion, crearAzar(1));
+      refrescarParlamento();
+    });
+    const vista = vistaParlamento({
+      partida,
+      abrir: vi.fn(),
+      proponer: vi.fn(),
+      tramites: () => listaDeTramites({ partida, decidir }, { soloVotos: true }),
+    });
+    document.body.replaceChildren(vista);
+    const [ley] = partida.paises.ESP!.gabinete!.mesa!.tramites;
+    expect(vista.textContent).toContain('Leyes en trámite (1)');
+    expect(vista.textContent).toContain(`Se vota el ${formatearFechaLarga(ley!.vota)}`);
+    expect(vista.querySelector('.gob__tramite .votos')).not.toBeNull();
+    expect(pendientesDelConsejo(partida)[0]!.texto).toContain('Ley de impuestos');
+    // En la agenda, su día.
+    expect(entradasDe(partida)[0]).toMatchObject({
+      ...{ desde: ley!.vota, icono: 'urna', tono: 'fecha' },
+      ir: 'parlamento/hemiciclo',
+    });
+    vista.querySelector<HTMLElement>('[data-que="retirar-ley"]')!.click();
+    expect(decidir).toHaveBeenCalledWith({ tipo: 'retirar', tramite: ley!.id });
+    expect(vista.textContent).not.toContain('Leyes en trámite');
+    expect(vista.textContent).not.toMatch(/juego\.|undefined|NaN/);
   });
 
   it('en un régimen de partido único no hay votos que contar', () => {

@@ -132,6 +132,7 @@ export const DECISIONES_HACIENDA = {
   // Lo que pasa con las medidas de los ministros (src/sim/medidas.ts).
   propuesta: 'presidencia',
   leyRechazada: 'presidencia',
+  leyRetirada: 'presidencia',
   decretoConfirmado: 'presidencia',
   decretoAnulado: 'presidencia',
   ordenSuspendida: 'presidencia',
@@ -147,6 +148,14 @@ export const DECISIONES_HACIENDA = {
   accionOrdenada: 'presidencia',
   accionTerminada: 'presidencia',
   accionRetirada: 'presidencia',
+  // Las reuniones con los personajes (src/sim/acuerdos.ts).
+  acuerdoReunion: 'presidencia',
+  firmaComercial: 'exteriores',
+  firmaRechazada: 'exteriores',
+  promesaCumplida: 'presidencia',
+  promesaRota: 'presidencia',
+  amenazaCumplida: 'presidencia',
+  pagoPublicado: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
 

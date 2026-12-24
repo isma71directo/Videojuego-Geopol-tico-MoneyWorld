@@ -530,6 +530,17 @@ button.gob__cabecera:hover .gob__quien > strong {
   font-size: 13.5px;
 }
 
+.gob__tramite-cambios {
+  margin: 3px 0 0;
+  padding-inline-start: 16px;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+
+.gob__tramite > .gob__acciones {
+  flex: 1 1 100%;
+}
+
 .gob__tramite > .votos {
   flex: 1 1 260px;
 }

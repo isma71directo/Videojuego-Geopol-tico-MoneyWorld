@@ -5,7 +5,7 @@
  */
 import { decidirAsesores, type AccionAsesores } from './asesores';
 import type { Azar } from './azar';
-import { decidirConsejo, type AccionConsejo } from './medidas';
+import { decidirConsejo, retirarTramite, type AccionConsejo } from './medidas';
 import { nombrar, type Nombramiento } from './ministros';
 import type { Partida } from './partida';
 import {
@@ -24,6 +24,8 @@ export type AccionGobierno =
   | { tipo: 'separar'; ministerio: Ministerio }
   /** Una campaña sobre lo que hace un ministerio o sobre una ley que se va a votar. */
   | { tipo: 'campana'; sobre: { ministerio: Ministerio } | { tramite: string } }
+  /** Retirar una ley antes de que se vote (tarea f34-a2). */
+  | { tipo: 'retirar'; tramite: string }
   | AccionAsesores
   | AccionConsejo;
 
@@ -44,6 +46,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return separarMinisterio(partida, pais, accion.ministerio);
     case 'campana':
       return hacerCampana(partida, pais, accion.sobre);
+    case 'retirar':
+      return retirarTramite(partida, pais, accion.tramite);
     case 'contratar':
     case 'aplicarAviso':
     case 'descartarAviso':

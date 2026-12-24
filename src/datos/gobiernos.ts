@@ -62,3 +62,15 @@ export function jefeGobierno(gobierno: GobiernoPais): CargoOcupado | null {
 export function edadEn2010(persona: Persona | undefined): number | null {
   return persona?.nacimiento ? 2010 - persona.nacimiento : null;
 }
+
+/** Los regímenes en los que la política exterior la lleva el jefe de Gobierno. */
+const LLEVA_EL_GOBIERNO: readonly (Regimen | null)[] = [
+  'parlamentario',
+  'monarquia-parlamentaria',
+  null,
+];
+/** Quien habla en nombre de un país con los demás (tarea f34-t1). */
+export const representante = (gobierno: GobiernoPais): CargoOcupado | null =>
+  LLEVA_EL_GOBIERNO.includes(gobierno.regimen)
+    ? (jefeGobierno(gobierno) ?? gobierno.estado)
+    : (gobierno.estado ?? jefeGobierno(gobierno));

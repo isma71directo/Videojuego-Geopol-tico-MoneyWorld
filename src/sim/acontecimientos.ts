@@ -12,6 +12,7 @@
  *
  * Motor puro, sin interfaz; parámetros en src/sim/config/acontecimientos.json.
  */
+import type { PromesaPedida } from './promesas';
 import type { Azar } from './azar';
 import type { MedidaQuiebra } from './quiebra';
 import type { TipoAccion } from './acciones-datos';
@@ -144,6 +145,8 @@ export interface Acontecimiento {
   /** En una acción de un ministerio (src/sim/acciones.ts): cuál es y en qué región o ciudad. */
   accion?: TipoAccion;
   sitio?: string;
+  /** En lo que sale de una reunión (src/sim/acuerdos.ts): con quién, lo que se logró y lo prometido. */
+  reunion?: { con: string; semilla: number; pide?: string; promesa?: PromesaPedida };
   /** El país al que se le debe: el que presiona, y lo que pide, o al que se le ha vendido deuda. */
   acreedor?: { pais: string; pide?: Peticion };
   /** En una ayuda a otro país: a cuál y por qué. */
@@ -223,7 +226,7 @@ export function malestar(estado: PaisConDatos): number {
       m.porParo * Math.max(0, economia.paro - m.paro) +
       m.porPrecios * Math.max(0, economia.inflacion - m.precios) +
       m.porPopularidad * (m.popularidad - popularidad) +
-      m.porRecortes * Math.max(0, recortes) +
+      m.porRecortes * Math.max(0, recortes) * (estado.reuniones?.recortes ?? 1) +
       m.porDesigualdad * (efectos ? efectos.gini - efectos.base.gini : 0),
     m.minimo,
     m.maximo,
@@ -252,7 +255,9 @@ export function probabilidadAlMes(
     // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
     tentacion(tipo, estado.presupuesto) *
     // (Y lo que se hace para evitarlo: tarea f33-t1.)
-    (estado.prevencion?.[tipo] ?? 1);
+    (estado.prevencion?.[tipo] ?? 1) *
+    // (Y lo que hacen los sindicatos, las empresas o las regiones: tarea f34-t1.)
+    (estado.reuniones?.sucesos?.[tipo] ?? 1);
   return Math.min(0.5, alAnio / 12);
 }
 
