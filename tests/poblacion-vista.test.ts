@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { habitantes } from '../src/sim/demografia';
 import { crearPartida, type Partida } from '../src/sim/partida';
+import { crearAzar } from '../src/sim/azar';
 import { sistemaPoblacion } from '../src/sim/poblacion';
 import { sistemaEconomia } from '../src/sim/economia';
 import { datosDePoblacion, vistaPoblacion } from '../src/ui/poblacion-vista';
@@ -70,7 +71,7 @@ describe('Política › Población', () => {
     const partida = nueva();
     const mes = [{ ritmo: 'mensual' }] as never;
     for (let i = 0; i < 3; i++) {
-      sistemaPoblacion(mes, partida, null as never);
+      sistemaPoblacion(mes, partida, crearAzar(1));
       sistemaEconomia(mes, partida, null as never);
     }
     const { ESP, FRA } = partida.paises;

@@ -202,6 +202,7 @@ describe('en la partida (tarea f17-t2)', () => {
       delete estado.presupuesto;
       delete estado.gabinete;
       delete estado.demografia;
+      delete estado.migracion;
     }
     const cargada = desempaquetar({
       juego: JUEGO,

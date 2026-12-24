@@ -48,6 +48,8 @@ import {
   vacante,
   type Gabinete,
 } from './ministros';
+import { cambioValido, type CambioMigracion } from './migracion';
+import { migracionDesde, preverVotoMigracion, votarMigracion } from './ley-migracion';
 import type { Sistema } from './motor';
 import {
   cambiosValidos,
@@ -121,7 +123,12 @@ export interface TramiteLey extends EnTramite {
   /** Lo que mejora o empeora por quien la ha preparado (src/sim/asesores.ts). */
   extra?: number;
 }
-export type Tramite = TramiteLey | TramiteImpuestos;
+/** Una ley de migración registrada, que se votará en su fecha (tarea f35-t2). */
+export interface TramiteMigracion extends EnTramite {
+  via: 'migracion';
+  cambio: CambioMigracion;
+}
+export type Tramite = TramiteLey | TramiteImpuestos | TramiteMigracion;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
 export interface Mesa {
@@ -208,6 +215,9 @@ function votoDeLaMedida(
 export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVoto | null {
   if (!conDatos(estado) || !estado.gabinete) return null;
   if (tramite.via === 'impuestos') return preverVotacion(estado, tramite.cambios, tramite.campana);
+  if (tramite.via === 'migracion') {
+    return preverVotoMigracion(estado, tramite.cambio, tramite.campana);
+  }
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -546,7 +556,45 @@ export function registrarImpuestos(
 
 /** ¿Se puede retirar? Solo lo que aún no vale. */
 export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
-  via === 'proyecto' || via === 'impuestos';
+  via === 'proyecto' || via === 'impuestos' || via === 'migracion';
+
+/** La ley de migración que está en trámite. */
+export const migracionEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteMigracion | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteMigracion => x.via === 'migracion') ??
+  null;
+
+/**
+ * El jugador presenta una ley de migración (tarea f35-t2): se vota unas semanas después o, donde no se vota,
+ * vale desde hoy. Solo puede haber una en trámite, y entre una y otra pasan unos meses.
+ */
+export function registrarMigracion(
+  partida: Partida,
+  pide: CambioMigracion,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteMigracion } | null {
+  const pais = partida.jugador.paisId;
+  const estado = conGobierno(partida, pais);
+  const cambio = estado && cambioValido(estado, pide);
+  const { fecha } = partida;
+  if (!estado || !cambio || migracionDesde(estado, fecha)) return null;
+  if (migracionEnTramite(estado.gabinete)) return null;
+  if (!estado.camara?.vota) {
+    const hecho = votarMigracion(partida, pais, cambio, azar);
+    return hecho && { hecho };
+  }
+  const tramite: TramiteMigracion = {
+    id: nuevoId(partida),
+    via: 'migracion',
+    cambio,
+    fecha,
+    vota: diaDeVotacion(fecha, V.migracion.dias),
+  };
+  const mesa = mesaDe(estado.gabinete);
+  mesa.tramites = [...mesa.tramites, tramite];
+  return { tramite };
+}
 
 /** Retira una ley antes de que se vote: cuesta algo de popularidad, menos que perder la votación. */
 export function retirarTramite(partida: Partida, pais: string, id: string): boolean {
@@ -559,7 +607,7 @@ export function retirarTramite(partida: Partida, pais: string, id: string): bool
     fecha: partida.fecha,
     intensidad: 1,
     popularidad: V.retirar,
-    ...(tramite.via === 'impuestos' ? {} : { ley: tramite.ley }),
+    ...('ley' in tramite ? { ley: tramite.ley } : {}),
   });
   return true;
 }
@@ -569,6 +617,11 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'impuestos') {
     const { cambios, vota, campana = 0 } = tramite;
     votarImpuestos(partida, cambios, azar, { fecha: vota, campana });
+    return;
+  }
+  if (tramite.via === 'migracion') {
+    const { cambio, vota, campana = 0 } = tramite;
+    votarMigracion(partida, pais, cambio, azar, { fecha: vota, campana });
     return;
   }
   const estado = conGobierno(partida, pais)!;

@@ -9,7 +9,7 @@ import { t } from '../i18n';
 import type { AccionGobierno } from '../sim/gobierno';
 import config from '../sim/config/medidas.json';
 import { preverTramite, sePuedeRetirar, type Tramite } from '../sim/medidas';
-import type { Partida } from '../sim/partida';
+import type { EstadoPais, Partida } from '../sim/partida';
 import { preverCampanaDeLey, sePuedeExplicar } from '../sim/presidencia';
 import { describirCambio } from './cambios-presupuesto';
 import { sonar } from './componentes/sonidos';
@@ -17,6 +17,7 @@ import type { DecisionPendiente } from './cuadro-mando';
 import { el } from './dom';
 import { boton, porCiento } from './gobierno-piezas';
 import { conSigno, nombreDeLaLey } from './hechos-vista';
+import { describirMigracion } from './nombres-migracion';
 import { previsionVoto } from './parlamento-vista';
 
 const c = 'juego.consejo';
@@ -26,8 +27,19 @@ export interface OpcionesTramites {
   decidir: (accion: AccionGobierno) => void;
 }
 
+/** Lo que cambia una ley de impuestos o de migración, línea a línea. */
+function cambiosDe(tramite: Tramite, estado: EstadoPais): string[] {
+  if (tramite.via === 'impuestos') return tramite.cambios.map(describirCambio);
+  if (tramite.via !== 'migracion' || !estado.migracion) return [];
+  const { politica, irregulares } = estado.migracion;
+  const { cambio } = tramite;
+  const personas = Math.round(irregulares * (cambio.regularizar ?? 0));
+  return describirMigracion({ cambio, antes: politica, personas });
+}
+
 /** «Ley de impuestos: IVA», «Ley de impuestos (3 cambios)» o el nombre de la medida. */
 export function nombreDelTramite(tramite: Tramite): string {
+  if (tramite.via === 'migracion') return t(`${c}.leyMigracion`);
   if (tramite.via !== 'impuestos') return nombreDeLaLey(tramite.ley);
   const { cambios } = tramite;
   return cambios.length === 1
@@ -38,6 +50,7 @@ export function nombreDelTramite(tramite: Tramite): string {
 function fila({ partida, decidir }: OpcionesTramites, tramite: Tramite): HTMLElement {
   const estado = partida.paises[partida.jugador.paisId]!;
   const voto = preverTramite(estado, tramite);
+  const cambios = cambiosDe(tramite, estado);
   const campana = sePuedeExplicar(tramite) ? preverCampanaDeLey(estado) : null;
   return el(
     'li',
@@ -51,15 +64,11 @@ function fila({ partida, decidir }: OpcionesTramites, tramite: Tramite): HTMLEle
         { class: 'gob__detalle' },
         t(`${c}.tramites.${tramite.via}`, {
           fecha: formatearFechaLarga(tramite.vota),
-          n: porCiento(tramite.via === 'impuestos' ? 0 : (tramite.riesgo ?? 0)),
+          n: porCiento('riesgo' in tramite ? (tramite.riesgo ?? 0) : 0),
         }),
       ),
-      tramite.via === 'impuestos'
-        ? el(
-            'ul',
-            { class: 'gob__tramite-cambios' },
-            ...tramite.cambios.map((cambio) => el('li', {}, describirCambio(cambio))),
-          )
+      cambios.length > 0
+        ? el('ul', { class: 'gob__tramite-cambios' }, ...cambios.map((x) => el('li', {}, x)))
         : null,
     ),
     voto && estado.camara ? previsionVoto(voto, estado.camara) : null,
@@ -96,10 +105,10 @@ const tramitesDe = (partida: Partida): readonly Tramite[] =>
 /** La lista, por fecha (null si no hay nada; `soloVotos`: sin lo que deciden los tribunales). */
 export function listaDeTramites(
   opciones: OpcionesTramites,
-  { soloVotos = false }: { soloVotos?: boolean } = {},
+  { soloVotos = false, solo }: { soloVotos?: boolean; solo?: string } = {},
 ): { cuantos: number; lista: HTMLElement } | null {
   const suyos = tramitesDe(opciones.partida)
-    .filter(({ via }) => !soloVotos || via !== 'orden')
+    .filter(({ id, via }) => (!soloVotos || via !== 'orden') && (!solo || id === solo))
     .toSorted((a, b) => a.vota.localeCompare(b.vota));
   if (suyos.length === 0) return null;
   return {

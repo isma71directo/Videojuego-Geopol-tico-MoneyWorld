@@ -1,0 +1,137 @@
+{
+  "$comentario": "La migración entre países (Fase 35, tarea f35-t2). Se empieza con lo que llegaba y se iba en 2010; cambia con la renta, el paro, la seguridad y la política de cada país. Lo que llega a unos países es lo que se va de otros.",
+  "$comentarioRotacion": "Además de la diferencia de 2010, siempre hay quien llega y quien se va: por cada 1.000 habitantes al año, «fija» + «porExtranjero» × el porcentaje de extranjeros.",
+  "rotacion": { "fija": 0.4, "porExtranjero": 0.3, "maxima": 12 },
+  "ganas": {
+    "$comentario": "Lo que atrae un país y lo que empuja a irse de él, frente a 2010: por cada punto de paro de más, por la renta por habitante frente a la del mundo (exponente) y por cada punto de seguridad.",
+    "atrae": { "paro": 0.05, "renta": 1.2, "seguridad": 0.008, "limites": [0.3, 2.5] },
+    "empuja": { "paro": 0.045, "renta": 0.9, "seguridad": 0.012, "limites": [0.4, 4] },
+    "$comentarioCola": "Cuántas personas querrían entrar por cada una que entra: más, cuanto mayor es la renta frente a la del mundo.",
+    "cola": { "minima": 1.1, "porRenta": 0.5, "maxima": 3 },
+    "$comentarioDesvio": "De los que no pueden entrar en un país que cierra, los que prueban en otro.",
+    "desvio": 0.35
+  },
+  "legales": {
+    "$comentario": "Parte de las entradas con visado de trabajo en 2010, y cómo se llena el cupo (con más gente en la cola, más cerca del máximo).",
+    "trabajo": 0.45,
+    "llenar": 1.5,
+    "$comentarioPuestos": "Lo que cambian los puestos que ofrecen las empresas por cada punto de paro.",
+    "puestos": 0.07
+  },
+  "asilo": {
+    "porMil": 0.15,
+    "rentaMaxima": 3,
+    "parteMaxima": 0.25,
+    "aceptadas": 0.35,
+    "$comentarioLlama": "Con más solicitudes aceptadas llegan más (exponente); de los rechazados, los que se quedan sin permiso.",
+    "llama": 0.5,
+    "seQuedan": 0.5
+  },
+  "irregulares": {
+    "$comentario": "Parte de los extranjeros sin permiso de residencia en 2010; en algún país, la suya. Cada año se va o consigue el permiso «sale»; «expulsados», los que se expulsaban.",
+    "parte": 0.1,
+    "propias": { "USA": 0.25, "RUS": 0.3, "ZAF": 0.3, "MYS": 0.3, "IND": 0.3 },
+    "parteMaximaDeLlegadas": 0.35,
+    "sale": 0.1,
+    "expulsados": 0.02,
+    "$comentarioCierre": "Cuando no se puede entrar con permiso, más personas entran sin él (exponente).",
+    "porCola": 0.8,
+    "conControl": 0.7,
+    "conVisados": 0.8
+  },
+  "extranjeros": {
+    "$comentario": "De los que llegan, los que son extranjeros; y los que se van o mueren cada año.",
+    "llegan": 0.9,
+    "seVan": 0.03,
+    "mueren": 0.007
+  },
+  "trabajo": {
+    "$comentario": "Cuánto trabaja cada uno que llega frente a una persona de su edad: con visado de trabajo, más; sin permiso, menos y sin cotizar. «porIntegracion»: lo que suma cada vez el dinero de 2010 en integración.",
+    "participa": 0.68,
+    "usa": { "trabajo": 1.25, "familia": 0.75, "asilo": 0.5, "irregular": 0.45 },
+    "porIntegracion": { "familia": 0.09, "asilo": 0.14 },
+    "$comentarioParo": "Con más paro que «paroNormal», parte de los trabajadores de más no encuentra trabajo («porPunto» por cada punto; como mucho, «maximo»). Con menos trabajadores, al revés.",
+    "paroNormal": 0.07,
+    "porPunto": 0.03,
+    "maximo": 0.65
+  },
+  "costes": {
+    "$comentario": "En renta por habitante del país: la integración de cada recién llegado (con el nivel 1, el de 2010), la acogida de cada solicitante de asilo y cada expulsión. Solo se paga aparte lo que pasa de lo de 2010.",
+    "integracion": 0.04,
+    "acogida": 0.35,
+    "expulsion": 0.3
+  },
+  "convivencia": {
+    "$comentario": "De 0 a 100. Baja cuando llegan muchos de golpe (por cada persona de más por 1.000 habitantes; menos donde ya llegaban muchas: se divide por 1 + las de 2010 / «acostumbra»), con el paro, con más personas sin permiso (por cada punto de los habitantes) y con muchas expulsiones; sube con dinero para la integración.",
+    "normal": 60,
+    "porLlegada": 6,
+    "acostumbra": 10,
+    "porParo": 0.9,
+    "porIrregular": 7,
+    "porIntegracion": 9,
+    "integracionDesde": 3,
+    "porExpulsion": 4,
+    "alMes": 0.07,
+    "$comentarioPopularidad": "Puntos de popularidad al mes con la convivencia en 0 (en 100, «alivio» veces menos).",
+    "popularidad": 0.35,
+    "alivio": 0.4,
+    "$comentarioMalestar": "Lo que suma al malestar (y al riesgo de protestas) una convivencia mala.",
+    "malestar": 0.5
+  },
+  "limites": {
+    "$comentario": "Lo que se puede decidir: las entradas, frente a las de 2010; la parte con visado de trabajo y la de asilo (tanto por uno); la integración, frente a la de 2010; las expulsiones, frente a los que hay sin permiso.",
+    "entradas": [0, 3],
+    "trabajo": [0.1, 0.9],
+    "asilo": [0, 1],
+    "integracion": [0, 4],
+    "expulsiones": [0, 0.3]
+  },
+  "regularizacion": {
+    "$comentario": "Dar el permiso de residencia a una parte de los que no lo tienen: trabajan más y cotizan, pero durante unos meses llegan más sin permiso, esperando otra.",
+    "partes": [0.25, 0.5, 1],
+    "meses": 24,
+    "llama": 0.5
+  },
+  "ley": {
+    "meses": 6,
+    "$comentarioGusto": "Lo que gusta abrir o cerrar depende del paro (por encima de «paroNormal») y de la convivencia: «rechazo» es lo que molesta abrir (tanto por uno).",
+    "rechazo": {
+      "base": 0.25,
+      "paroNormal": 0.08,
+      "porParo": 4,
+      "porConvivencia": 0.025,
+      "limites": [-0.5, 1.2]
+    },
+    "apertura": {
+      "entradas": 0.6,
+      "asilo": 0.5,
+      "regularizar": 0.8,
+      "expulsiones": 0.25,
+      "maxima": 1.6
+    },
+    "popularidad": 4,
+    "alCerrar": 0.7,
+    "voto": { "base": -0.02, "porPopularidad": 0.016, "porTamano": 0.02 },
+    "confianza": { "porTrabajo": 1, "maxima": 1.5 }
+  },
+  "ia": {
+    "$comentario": "Cada cuántos meses, de media, se lo plantea un Gobierno de la IA, y qué lo mueve a cerrar o a abrir. Con una mala Presidencia, a veces hace lo contrario de lo que conviene.",
+    "cadaMeses": 15,
+    "espera": 12,
+    "cierra": {
+      "convivencia": 50,
+      "paro": 0.025,
+      "entradas": 0.75,
+      "asilo": 0.75,
+      "expulsiones": 1.4
+    },
+    "abre": {
+      "convivencia": 56,
+      "trabajo": 0.003,
+      "paro": 0.09,
+      "entradas": 1.25,
+      "integracion": 1.2
+    },
+    "alReves": 0.25
+  }
+}

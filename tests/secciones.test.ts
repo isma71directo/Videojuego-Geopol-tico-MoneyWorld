@@ -315,8 +315,8 @@ describe('el despacho central (tarea f22-t1)', () => {
     tarjetas[1]!.click();
     expect(despachoAbierto()!.actual).toBe('ministerio-economia');
     // Las secciones de una sola pestaña no llevan barra de pestañas.
-    expect(abrirElemento('poblacion')!.cuerpo.querySelector('[role="tablist"]')).toBeNull();
-    expect(SECCIONES.has('poblacion')).toBe(true);
+    expect(abrirElemento('presupuesto')!.cuerpo.querySelector('[role="tablist"]')).toBeNull();
+    expect(SECCIONES.has('presupuesto')).toBe(true);
   });
 });
 

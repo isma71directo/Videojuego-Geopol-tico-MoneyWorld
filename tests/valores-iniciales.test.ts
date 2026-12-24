@@ -234,6 +234,7 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       camara: { escanos: 350, mayoria: -0.01, vota: true, cansancio: 0 },
       // Y su población por edades (Fase 35).
       demografia: partida.paises.ESP!.demografia,
+      migracion: partida.paises.ESP!.migracion,
       // Y sus bancos (Fase 28).
       banca: partida.paises.ESP!.banca,
       bolsa: partida.paises.ESP!.bolsa,

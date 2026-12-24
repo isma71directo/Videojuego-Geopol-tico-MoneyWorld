@@ -102,6 +102,7 @@ import { refrescarBolsa, vistaBolsa } from './bolsa-vista';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
+import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
 import {
@@ -1466,6 +1467,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         motor?.enviar({ tipo: 'gobierno', accion });
       },
     };
+    // Política › Población › Migración (tarea f35-t2).
+    ponerContenidoPestana(
+      'poblacion',
+      'migracion',
+      () =>
+        vistaMigracion({
+          partida,
+          decidir: gobierno.decidir,
+          origenes: conjunto?.paises[partida.jugador.paisId]?.demografia?.origenes,
+          nombreDe,
+        }).elemento,
+    );
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
     ponerContenidoPestana(
@@ -2207,6 +2220,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('economia', 'bancos', null);
     ponerContenidoPestana('economia', 'bolsa', null);
     ponerContenidoPestana('poblacion', 'poblacion', null);
+    ponerContenidoPestana('poblacion', 'migracion', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

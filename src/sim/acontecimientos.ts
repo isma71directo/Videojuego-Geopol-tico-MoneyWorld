@@ -26,6 +26,7 @@ import type { Sistema } from './motor';
 import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
+import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
@@ -137,6 +138,8 @@ export interface Acontecimiento {
   /** Lo que se ofrece a los bancos de fuera (0 a 2), o los que se han ido (%). */
   nivel?: number;
   parte?: number;
+  /** En una ley de migración: lo que cambia, cómo era antes y a cuántos se regulariza. */
+  migracion?: { cambio: CambioMigracion; antes: PoliticaMigratoria; personas?: number };
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
   sector?: Sector;
   empleos?: number;
@@ -228,7 +231,8 @@ export function malestar(estado: PaisConDatos): number {
       m.porPrecios * Math.max(0, economia.inflacion - m.precios) +
       m.porPopularidad * (m.popularidad - popularidad) +
       m.porRecortes * Math.max(0, recortes) * (estado.reuniones?.recortes ?? 1) +
-      m.porDesigualdad * (efectos ? efectos.gini - efectos.base.gini : 0),
+      m.porDesigualdad * (efectos ? efectos.gini - efectos.base.gini : 0) +
+      (estado.migracion ? malestarPorConvivencia(estado.migracion.convivencia) : 0),
     m.minimo,
     m.maximo,
   );

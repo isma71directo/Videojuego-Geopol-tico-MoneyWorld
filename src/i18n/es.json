@@ -605,6 +605,10 @@
           "poblacion": {
             "titulo": "Población",
             "texto": "Habitantes, nacimientos, muertes y migración, con la pirámide de edades y su proyección a 2030 y 2050."
+          },
+          "migracion": {
+            "titulo": "Migración",
+            "texto": "Quién llega, quién se va y la ley de migración: entradas, visados de trabajo, asilo, integración, expulsiones y regularización."
           }
         }
       },
@@ -1230,7 +1234,8 @@
         "sanidad": "Sanidad",
         "educacion": "Educación",
         "defensa": "Defensa",
-        "resto": "Otros ministerios"
+        "resto": "Otros ministerios",
+        "poblacion": "Migración"
       },
       "partidas": {
         "personal": "Personal",
@@ -3354,6 +3359,21 @@
           "nombre": "Acuerdo comercial sin firmar",
           "titular": "El acuerdo comercial de {pais} con {con} se queda sin firmar",
           "texto": "La otra parte ha perdido confianza en el Gobierno y se retira antes de la firma."
+        },
+        "migracionAbierta": {
+          "nombre": "Migración: más apertura",
+          "titular": "{pais} facilita la entrada de extranjeros",
+          "texto": "La nueva ley de migración amplía las entradas o los permisos de residencia."
+        },
+        "migracionCerrada": {
+          "nombre": "Migración: más restricciones",
+          "titular": "{pais} limita la entrada de extranjeros",
+          "texto": "La nueva ley de migración reduce las entradas o endurece las condiciones."
+        },
+        "migracionRechazada": {
+          "nombre": "Ley de migración rechazada",
+          "titular": "El Parlamento de {pais} rechaza la ley de migración",
+          "texto": "El Gobierno pierde la votación y la política migratoria no cambia."
         }
       },
       "clases": {
@@ -3882,7 +3902,8 @@
           "bancoIndependiente": "Ley de independencia del banco central",
           "bancoIntervenido": "Ley que quita la independencia al banco central",
           "salidaUnion": "Ley para dejar de compartir la moneda",
-          "fusionMinisterios": "Unión de ministerios"
+          "fusionMinisterios": "Unión de ministerios",
+          "migracion": "Ley de migración"
         }
       },
       "fijar": {
@@ -4896,7 +4917,8 @@
         "decretoLey": "Decreto ley en vigor. Se confirma o se anula el {fecha}.",
         "proyecto": "Proyecto de ley. Se vota el {fecha}.",
         "orden": "Orden en vigor. Los tribunales deciden el {fecha} si la suspenden ({n}).",
-        "impuestos": "Se vota el {fecha}."
+        "impuestos": "Se vota el {fecha}.",
+        "migracion": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -4916,7 +4938,8 @@
       "competencia": "Competencia: {n} de 100",
       "leyImpuesto": "Ley de impuestos: {impuesto}",
       "leyImpuestos": "Ley de impuestos ({n} cambios)",
-      "retirar": "Retirar la ley ({puntos} de popularidad)"
+      "retirar": "Retirar la ley ({puntos} de popularidad)",
+      "leyMigracion": "Ley de migración"
     },
     "presidencia": {
       "calidad": "{n}",
@@ -7068,6 +7091,98 @@
         "neta": "Saldo migratorio"
       },
       "migracion": "Migración al año"
+    },
+    "migracion": {
+      "sinDatos": "Sin datos de migración de este país.",
+      "cifras": {
+        "llegan": "Llegan al año",
+        "seVan": "Se van al año",
+        "extranjeros": "Extranjeros",
+        "irregulares": "Sin permiso",
+        "convivencia": "Convivencia"
+      },
+      "convivencia": {
+        "ayuda": "De 0 a 100. Mide cómo se vive la llegada de extranjeros: baja con llegadas muy rápidas, paro alto, muchas personas sin permiso o expulsiones masivas, y sube con dinero para la integración. Por debajo de {normal} resta popularidad cada mes.",
+        "buena": "buena",
+        "normal": "normal",
+        "tensa": "tensa",
+        "mala": "mala"
+      },
+      "entran": {
+        "titulo": "Cómo entran",
+        "trabajo": "Con visado de trabajo",
+        "familia": "Familia y estudios",
+        "asilo": "Asilo concedido",
+        "irregular": "Sin permiso",
+        "solicitudes": "{n} solicitudes de asilo al año.",
+        "expulsados": "{n} expulsiones al año.",
+        "puestos": "Las empresas ofrecen {puestos} empleos al año a personas de fuera; hay {visados} visados de trabajo."
+      },
+      "origenes": {
+        "titulo": "De dónde proceden",
+        "nota": "Parte de los extranjeros que viven en el país."
+      },
+      "ley": {
+        "titulo": "Ley de migración",
+        "nota": "Lo que no se modifica queda como está. La previsión compara dos años con la ley y sin ella.",
+        "enTramite": "La ley está en trámite: se vota el {fecha}.",
+        "espera": "La ley cambió hace poco. Se puede presentar otra a partir del {fecha}.",
+        "sinCambios": "Con algún cambio en las palancas aparecen aquí el efecto previsto y la votación.",
+        "presentar": "Presentar la ley (votación el {fecha})",
+        "decretar": "Aprobar la ley por decreto",
+        "deshacer": "Deshacer los cambios"
+      },
+      "palancas": {
+        "entradas": {
+          "nombre": "Entradas al año",
+          "ayuda": "El máximo de personas que entran con permiso, sin contar el asilo. Ahora entran {ahora}."
+        },
+        "trabajo": {
+          "nombre": "Con visado de trabajo",
+          "ayuda": "Quien entra con contrato trabaja y cotiza desde el primer día. El resto viene por familia o estudios."
+        },
+        "asilo": {
+          "nombre": "Asilo aceptado",
+          "ayuda": "La parte de las solicitudes que se acepta. Cuanto más se acepta, más solicitudes llegan."
+        },
+        "integracion": {
+          "nombre": "Dinero para la integración",
+          "ayuda": "Cursos, vivienda y orientación laboral para cada recién llegado: {dinero} al año por persona."
+        },
+        "expulsiones": {
+          "nombre": "Expulsiones al año",
+          "ayuda": "Personas sin permiso que se devuelven a su país. Cada una cuesta {dinero}."
+        },
+        "regularizar": {
+          "nombre": "Regularización",
+          "ayuda": "Permiso de residencia para quien ya vive en el país sin él: trabaja más y cotiza, pero durante {meses} meses llegan más personas sin permiso."
+        }
+      },
+      "regularizar": {
+        "nada": "Ninguna",
+        "parte": "{parte} ({personas})",
+        "todos": "Todos ({personas})"
+      },
+      "veces": "{n} de lo de 2010",
+      "cambia": "{que}: de {antes} a {ahora}",
+      "regulariza": "Regularización de {personas} personas",
+      "prevision": {
+        "titulo": "Efecto previsto en dos años",
+        "sin": "Sin la ley",
+        "con": "Con la ley",
+        "llegadas": "Llegan al año",
+        "activos": "Trabajadores",
+        "paro": "Paro",
+        "pib": "Economía",
+        "ingresos": "Ingresos del Estado",
+        "gasto": "Gasto en migración",
+        "saldo": "Saldo del Estado",
+        "sanidad": "Sanidad (calidad)",
+        "irregulares": "Sin permiso",
+        "convivencia": "Convivencia",
+        "popularidad": "Popularidad",
+        "nota": "El dinero, al año."
+      }
     }
   },
   "hojaDeRuta": {

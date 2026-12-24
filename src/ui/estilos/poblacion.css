@@ -260,3 +260,95 @@
     transition: none;
   }
 }
+
+/* Política › Población › Migración (tarea f35-t2). */
+.migracion__barras {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.migracion__barras li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 10px;
+  font-size: 13px;
+}
+
+.migracion__barras strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.migracion__barras i {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 7%);
+  overflow: hidden;
+}
+
+.migracion__barras i::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--parte, 0));
+  border-radius: 3px;
+  background: #3987e5;
+  content: '';
+}
+
+.migracion__ley,
+.migracion__palancas {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* (Al bajar por las palancas, el efecto sigue a la vista.) */
+.migracion__efecto {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+.migracion__efecto .panel-pais__apartado {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.migracion__regularizar,
+.migracion__efecto {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.migracion__regularizar .indicadores__periodos {
+  flex-wrap: wrap;
+  justify-self: start;
+}
+
+.migracion__regularizar .indicadores__periodos button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.migracion .migracion__tabla {
+  font-size: 12px;
+}
+
+.migracion .migracion__tabla :is(th, td) {
+  padding: 4px 0 4px 6px;
+}
+
+.migracion .migracion__tabla :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.migracion__tabla td {
+  white-space: nowrap;
+}

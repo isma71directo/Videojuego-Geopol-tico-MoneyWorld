@@ -89,6 +89,7 @@ const GRUPOS_GASTO = [
   'educacion',
   'defensa',
   'resto',
+  'poblacion',
 ] as const;
 const ICONO_GRUPO: Record<(typeof GRUPOS_GASTO)[number], NombreIcono> = {
   pensiones: 'pensiones',
@@ -98,6 +99,7 @@ const ICONO_GRUPO: Record<(typeof GRUPOS_GASTO)[number], NombreIcono> = {
   educacion: 'educacion',
   defensa: 'ejercito',
   resto: 'ministros',
+  poblacion: 'poblacion',
 };
 
 const bloques = new Set<BloquePresupuesto>();
@@ -275,6 +277,8 @@ function contenido(vista: Vista, opciones: OpcionesPresupuesto, primera: boolean
     educacion: gastoMinisterio(presupuesto, 'educacion'),
     defensa: gastoMinisterio(presupuesto, 'defensa'),
     resto: restoMinisterios,
+    // (Lo que se paga de más por la migración: Fase 35.)
+    poblacion: presupuesto.transversales.migracion ?? 0,
   };
   const gastos = barraDePartes({
     titulo: t('juego.presupuesto.gastosTitulo'),

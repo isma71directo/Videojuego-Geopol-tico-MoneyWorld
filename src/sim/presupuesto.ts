@@ -157,6 +157,9 @@ export interface CambioProgramado {
 /** Gastos que no son de un ministerio. */
 export const TRANSVERSALES = ['pensiones', 'desempleo', 'intereses'] as const;
 export type Transversal = (typeof TRANSVERSALES)[number];
+/** Lo que se paga aparte solo si se decide (Fase 35): la política migratoria. */
+export const TRANSVERSALES_NUEVOS = ['migracion'] as const;
+export type TransversalNuevo = (typeof TRANSVERSALES_NUEVOS)[number];
 
 export interface PresupuestoPais {
   /** Ingresos por tipo, en dólares corrientes al ritmo de un año. */
@@ -164,7 +167,7 @@ export interface PresupuestoPais {
   /** Gasto de cada ministerio por partidas, en dólares corrientes al ritmo de un año. */
   ministerios: Record<Ministerio, Record<Partida, number>>;
   /** Pensiones, prestaciones por desempleo e intereses de la deuda. */
-  transversales: Record<Transversal, number>;
+  transversales: Record<Transversal, number> & Partial<Record<TransversalNuevo, number>>;
   /** Deuda pública, en dólares corrientes. */
   deuda: number;
   /** Tipo de interés medio de la deuda (tanto por uno al año): el implícito de 2010. */
@@ -589,6 +592,7 @@ export function transferencias(presupuesto: PresupuestoPais, paroReferencia: num
   return (
     porPartidas(presupuesto).programas +
     presupuesto.transversales.pensiones +
+    suma(TRANSVERSALES_NUEVOS.map((x) => presupuesto.transversales[x] ?? 0)) +
     presupuesto.prestacionParado * paroReferencia * presupuesto.activos
   );
 }

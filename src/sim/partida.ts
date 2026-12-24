@@ -29,7 +29,8 @@ import { mercadoInicial, type MercadoDeuda } from './deuda';
 import { ponerAsesores } from './asesores';
 import type { DemografiaPais } from '../datos/paises';
 import type { Demografia } from './demografia';
-import { estrenarPoblacion } from './poblacion';
+import type { Migracion } from './migracion';
+import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
@@ -163,6 +164,8 @@ export interface EstadoPais extends ValoresIniciales {
   mercado: MercadoDeuda | null;
   /** Su población por edades (Fase 35); las partidas anteriores a la v0.36 la reciben al cargar. */
   demografia?: Demografia;
+  /** Quién llega y quién se va, y lo que decide su Gobierno sobre ello (tarea f35-t2). */
+  migracion?: Migracion;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
@@ -300,6 +303,7 @@ export function crearPartida(
     agenda: [],
     paises: estados,
   };
+  estrenarMigracion(partida, paises);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

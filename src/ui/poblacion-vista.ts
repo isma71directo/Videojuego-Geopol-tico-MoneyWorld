@@ -299,7 +299,7 @@ function graficos(
   ];
 }
 /** Las personas, en corto, para el eje: «46,6 M», «482 mil». */
-function corto(n: number): string {
+export function corto(n: number): string {
   const signo = n < 0 ? '−' : '';
   const m = Math.abs(n);
   if (m >= 1e9) return `${signo}${puntos(m / 1e9)} ${t(`${C}.milMillones`)}`;

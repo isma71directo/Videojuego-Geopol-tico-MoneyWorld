@@ -155,6 +155,10 @@ export const DECISIONES_HACIENDA = {
   promesaCumplida: 'presidencia',
   promesaRota: 'presidencia',
   amenazaCumplida: 'presidencia',
+  // La política migratoria (src/sim/ley-migracion.ts).
+  migracionAbierta: 'interior',
+  migracionCerrada: 'interior',
+  migracionRechazada: 'interior',
   pagoPublicado: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
@@ -268,6 +272,7 @@ export function anotarDecision(
     regulacion?: Acontecimiento['regulacion'];
     ministros?: Acontecimiento['ministros'];
     ley?: TipoLey;
+    migracion?: Acontecimiento['migracion'];
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
     fin?: Acontecimiento['fin'];
@@ -296,6 +301,7 @@ export function anotarDecision(
     ...(datos.regulacion ? { regulacion: datos.regulacion } : {}),
     ...(datos.ministros ? { ministros: datos.ministros } : {}),
     ...(datos.ley ? { ley: datos.ley } : {}),
+    ...(datos.migracion ? { migracion: datos.migracion } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),
     ...(datos.fin ? { fin: datos.fin } : {}),

@@ -1132,6 +1132,16 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **Comprobado:** diez años simulados dan la población de 2020 con menos de un 5 % de diferencia en los países de más de 40 millones de habitantes (salvo donde pasó algo que en la partida puede no pasar, como los refugiados de Siria en Turquía).
 - **Pantalla «Política › Población»:** cifras del año, pirámide de edades de ahora, de 2030 y de 2050 (con la de ahora marcada), una tabla de lo que habrá si todo sigue igual (habitantes, trabajadores, mayores, pensiones, uso de la sanidad y alumnos), lo que cambia en un año y su evolución.
 
+**Migración (tarea f35-t2; motor en `src/sim/migracion.ts` y `ley-migracion.ts`, parámetros en `config/migracion.json`):**
+- **Quién se mueve:** cada mes, de cada país se va más gente si sube el paro, baja la renta o empeora la seguridad, y llega más a donde se vive mejor y hay empleo. Lo que llega a unos países sale de otros: el mundo cuadra siempre. En enero de 2010 las cifras son las reales de cada país.
+- **Cómo entran:** con visado de trabajo (hasta donde las empresas ofrezcan empleos), por familia y estudios, con asilo o sin permiso. Si un país cierra, una parte prueba en los demás y otra entra sin permiso.
+- **Ley de migración, con cinco palancas y una medida única:** entradas al año, parte con visado de trabajo, asilo aceptado, dinero para la integración, expulsiones al año y regularización (del 25 %, el 50 % o todas las personas sin permiso). Donde hay Parlamento se vota a los 45 días; donde no, se aprueba por decreto. Entre una ley y la siguiente pasan seis meses.
+- **Efecto previsto en dos años,** calculado con las mismas reglas de la partida: llegadas, trabajadores, paro, economía, ingresos, gasto, saldo, sanidad, personas sin permiso, convivencia y popularidad, con la ley y sin ella.
+- **Ninguna opción es gratis:** abrir da trabajadores e ingresos donde hay empleo, y paro donde no lo hay; cerrar gusta con mucho paro, pero deja menos trabajadores y más personas sin permiso; regularizar da cotizaciones y atrae más entradas sin permiso; expulsar e integrar cuestan dinero.
+- **Convivencia (de 0 a 100):** baja con llegadas muy rápidas, paro, muchas personas sin permiso, poco dinero para la integración y expulsiones masivas, y se recupera cuando la población se acostumbra. Si es mala, quita popularidad cada mes y da motivos para protestar.
+- **La IA** cierra con una crisis o mala convivencia, abre si le faltan trabajadores y a veces se equivoca, sobre todo con una mala Presidencia.
+- **Pantalla «Política › Población › Migración»:** cifras del año, palancas con su efecto al lado, probabilidad de la votación, cómo entran y de dónde proceden.
+
 ### 6.15 Partidos, parlamento y elecciones
 
 **Ideología en 4 ejes** (de −100 a +100):
@@ -3227,6 +3237,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 24/12/2026 | La agenda pasa a ser un calendario: las reuniones se programan en cualquier día y ocupan los suyos, sin cupo mensual; las votaciones de impuestos y las firmas de acuerdos comerciales tienen fecha, y las fechas importantes salen en la agenda (v0.35.1). | Petición del jugador: como en Power & Revolution. |
 | 24/12/2026 | Los acuerdos de exportación e importación serán contratos por producto: se vende lo que se tiene, lo que se produce o lo que se prevé producir (Fase 57; usa la producción de las fases 50 y 52). | Petición del jugador: como en Power & Revolution. |
 | 24/12/2026 | Demografía (Fase 35): política migratoria con palancas y acuerdos con otros países, cuatro medidas de población, decisión ante cada llegada grande de refugiados y ritmo real con proyección. | Respuestas del jugador al plan de la fase. |
+| 24/12/2026 | La migración cuadra en todo el mundo (quien cierra desvía llegadas a los demás) y hay un índice de convivencia que mueve la popularidad y las protestas (Fase 35). | Que cada palanca tenga ventajas y costes, y que lo que decide un país se note en los otros (pilar 9). |
 
 ---
 

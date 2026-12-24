@@ -25,6 +25,7 @@ import { abrirVentana, type Ventana } from './componentes/ventana';
 import { el, type Hijo } from './dom';
 import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
 import { botonReunirse } from './citar-vista';
+import { describirMigracion } from './nombres-migracion';
 import './estilos/parlamento.css';
 
 /** De qué lado está un diputado. */
@@ -241,7 +242,14 @@ export function contenidoVotacion(
     ),
     ...(v.decreto ? [] : [hemiciclo(reparto, true), leyenda(reparto, true)]),
     v.ley
-      ? el('ul', { class: 'votacion__cambios' }, el('li', {}, el('span', {}, nombreDeLaLey(v.ley))))
+      ? el(
+          'ul',
+          { class: 'votacion__cambios' },
+          ...[
+            nombreDeLaLey(v.ley),
+            ...(hecho.migracion ? describirMigracion(hecho.migracion) : []),
+          ].map((linea) => el('li', {}, el('span', {}, linea))),
+        )
       : null,
     v.cambios.length > 0
       ? el(
@@ -373,7 +381,13 @@ export function mostrarVotacion(
     titulo: t(`juego.parlamento.${tituloDe(hecho.votacion)}Titulo`, {
       pais: nombrePais(hecho.pais),
     }),
-    icono: hecho.banco ? 'banco' : hecho.votacion?.decreto ? 'impuestos' : 'parlamento',
+    icono: hecho.banco
+      ? 'banco'
+      : hecho.migracion
+        ? 'poblacion'
+        : hecho.votacion?.decreto
+          ? 'impuestos'
+          : 'parlamento',
     ancho: ANCHO_VOTACION,
     posicion: {
       x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),

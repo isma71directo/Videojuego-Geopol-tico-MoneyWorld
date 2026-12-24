@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.35.1",
-  "actualizado": "2026-12-24T15:32:55Z",
+  "actualizado": "2026-12-24T15:55:33Z",
   "faseActiva": "fase-35",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Fase 34 publicada (v0.35.1). En la Fase 35 (Demografía), hecha la población por edades de cada país (datos de la ONU), unida a los trabajadores, las pensiones y los servicios, y la pantalla «Política › Población» con la pirámide y su proyección. Anotado en la Fase 57: los contratos de exportación e importación con lo que se tiene, se produce o se prevé producir.",
-    "siguientePaso": "Hacer f35-t2: migración entre países y política migratoria con palancas, con votación donde hay Parlamento.",
+    "resumen": "Fase 35 (Demografía) en marcha: población viva por edades con su pirámide y proyección, y política migratoria con palancas, efecto previsto en dos años y ley con fecha de votación. La migración cuadra en todo el mundo y hay un índice de convivencia.",
+    "siguientePaso": "Hacer f35-t3: las cuatro medidas de población (ayudas por hijo, permisos y guarderías, planificación familiar y retorno de emigrados), con su coste, su efecto lento y quién se opone.",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1977,15 +1977,15 @@
         {
           "id": "f35-t2",
           "titulo": "Migración entre países según la renta, el paro, la seguridad y las leyes, y política migratoria con palancas",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-24",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f35-t3",
           "titulo": "Medidas de población: ayudas por hijo, permisos y guarderías, planificación familiar y retorno de emigrados",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-24",
           "enlace": ""
         },
         {

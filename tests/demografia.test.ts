@@ -20,6 +20,7 @@ import {
   type Demografia,
   type Entorno,
 } from '../src/sim/demografia';
+import { crearAzar } from '../src/sim/azar';
 import { avanzarMes, sistemaEconomia } from '../src/sim/economia';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import {
@@ -183,7 +184,7 @@ describe('la población en la partida', () => {
     const pensiones = JPN!.presupuesto!.transversales.pensiones;
     const mes = [{ ritmo: 'mensual' }] as never;
     for (let i = 0; i < 60; i++) {
-      sistemaPoblacion(mes, partida, null as never);
+      sistemaPoblacion(mes, partida, crearAzar(1));
       sistemaEconomia(mes, partida, null as never);
       sistemaPresupuesto(mes, partida, null as never);
     }
