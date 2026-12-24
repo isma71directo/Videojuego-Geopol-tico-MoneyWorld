@@ -28,6 +28,8 @@ import { dependeDe } from '../sim/presidencia';
 import { listaDePendientes, tocaA } from './cambios-presupuesto';
 import { botonesDePedir, propio, propuestasDe, type OpcionesGobierno } from './consejo-vista';
 import { avisosDe, fichaDelMinistro, tonoDe, type ConGabinete } from './gobierno-piezas';
+import { botonReunirse } from './reunion-vista';
+import { idDelMinistro } from '../sim/personajes';
 import { conSigno } from './hechos-vista';
 import { mirarMinisterio } from './ministros-vista';
 import { barraDePartes } from './componentes/graficos';
@@ -125,6 +127,7 @@ function suMinistro(opciones: OpcionesGobierno, ministerio: Ministerio): HTMLEle
       opciones.partida.fecha,
       cambiar,
       ...botonesDePedir(opciones, ministerio),
+      botonReunirse(idDelMinistro(ministerio)),
     ),
     ...propuestasDe(opciones, ministerio),
   ];

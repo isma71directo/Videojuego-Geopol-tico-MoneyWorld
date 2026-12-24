@@ -22,6 +22,7 @@ import { el } from './dom';
 import { cambioPorCiento, nivelDe, puntos } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
 import { nombreMinisterio } from './nombres-gobierno';
+import { quienEs } from './personajes-piezas';
 
 const c = 'juego.reuniones';
 export type Tono = 'bien' | 'mal' | undefined;
@@ -196,6 +197,18 @@ export function loQueSeContesta(tema: Tema, tono: Dicho['tono'], frase: number):
   const [eran, son] = [antes === undefined ? '' : datoDe(asunto, antes), datoDe(asunto, ahora)];
   return t(`${c}.respuestas.datos.${eran === son ? 'igual' : asunto}`, { antes: eran, ahora: son });
 }
+
+/** El aviso de quien pide una reunión: su nombre y lo que le preocupa. */
+export const avisoDeSolicitud = ({
+  personaje,
+  tema,
+}: {
+  personaje: Personaje;
+  tema: Tema;
+}): { titulo: string; texto: string } => ({
+  titulo: t(`${c}.agenda.titular`, { nombre: quienEs(personaje).nombre }),
+  texto: loQueDice(tema, personaje),
+});
 
 /** Cómo le ha sentado. */
 export const comoLeSienta = ({ tono, bien, frase }: Dicho): string =>

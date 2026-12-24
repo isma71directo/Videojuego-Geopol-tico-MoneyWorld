@@ -2020,6 +2020,11 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 - **Amenazas:** suben la probabilidad con unos caracteres y la bajan con otros. Si no hay acuerdo, hay que cumplirla (tiene un coste) o retirarla (la palabra vale menos).
 - **Nada es gratis:** ceder sin recibir nada baja su opinión; pagar a los sindicatos, la patronal, la oposición o la prensa puede acabar publicándose, y volver a conseguir lo mismo hace cada vez menos.
 
+**Agenda (f34-t3, `src/sim/agenda-reuniones.ts`):** hay 10 días al mes para reuniones. Un ministro ocupa 2; un personaje del país, 3; un líder de otro país, 5. Con la misma persona, una vez al mes como mucho.
+
+- **Peticiones:** el primer día del mes, como mucho un personaje pide una reunión, y solo si tiene un motivo: algo que le importa va mal y su opinión es baja, un ministro con poca lealtad o un líder con muy buena o muy mala relación. Llega con una propuesta ya hecha, ocupa un día menos y viene con mejor actitud. Sin respuesta en el mes, su opinión baja 4 puntos; si se rechaza, 2. El mismo no insiste en seis meses. El aviso es una tarjeta que no para la partida, de un tipo propio («Reuniones») en los ajustes de avisos.
+- **Pestaña «Agenda»:** los días que quedan, quien pide hablar y lo que propone, la palabra del Gobierno, las promesas pendientes con lo que falta y los acuerdos, represalias y amenazas en vigor. El botón «Reunirse» está también en los ministros, en cada ministerio, en el Parlamento y en la ficha de los demás países.
+
 Parámetros en `src/sim/config/reuniones.json`.
 
 #### Fase 35 — v0.36.0 · Demografía

@@ -5,6 +5,8 @@
  * si son importantes y la pausa automática está activada (decisión del jugador), para el tiempo
  * justo en ese momento. Motor puro, sin interfaz.
  */
+import type { Tema } from './conversacion';
+import type { Personaje } from './personajes';
 import type { Acontecimiento } from './acontecimientos';
 import type { AlertaEconomica } from './alertas';
 import type { AvisoAsesor } from './asesores';
@@ -30,6 +32,8 @@ export interface Suceso {
   hecho?: Acontecimiento;
   /** Si es un problema que ha visto un asesor (tarea f30-t1). */
   asesor?: AvisoAsesor;
+  /** Si alguien pide una reunión (tarea f34-t3). */
+  solicitud?: { personaje: Personaje; tema: Tema };
   /**
    * Si pide una decisión al jugador (tarea f18-t3): la partida se para siempre y la pantalla le
    * pregunta; lo que elija vuelve al motor con la orden «decidir» y esta `clave`.

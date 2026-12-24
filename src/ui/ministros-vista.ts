@@ -51,6 +51,8 @@ import {
 import { conSigno } from './hechos-vista';
 import { nombreMinisterio } from './nombres-gobierno';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
+import { botonReunirse } from './reunion-vista';
+import { idDelMinistro } from '../sim/personajes';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 
 const c = 'juego.gobierno';
@@ -378,7 +380,7 @@ export function vistaMinistros(opciones: OpcionesGobierno): VistaRefrescable {
       el(
         'div',
         { class: 'gob__elegido' },
-        fichaDelMinistro(gabinete, m, fecha),
+        fichaDelMinistro(gabinete, m, fecha, botonReunirse(idDelMinistro(m))),
         vacante(actual)
           ? nota(t(`${c}.vacanteNota`))
           : cifras(

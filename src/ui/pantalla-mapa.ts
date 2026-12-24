@@ -52,7 +52,8 @@ import {
 import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
 import { olvidarPersonajes, vistaPersonajes } from './personajes-vista';
 import type { AccionReunion } from '../sim/reuniones';
-import { abrirReunion, botonReunirse, olvidarReunion } from './reunion-vista';
+import { abrirReunion, botonReunirse, olvidarReunion, prepararReuniones } from './reunion-vista';
+import { reunirseConSuLider, vistaAgenda } from './agenda-reuniones-vista';
 import {
   olvidarConsejo,
   ordenDelDia,
@@ -639,6 +640,7 @@ export function abrirPantallaMapa(
     partida: partida!,
     decidir: (accion: AccionReunion) => motor?.enviar({ tipo: 'reunion', accion }),
   };
+  if (partida) prepararReuniones(reuniones);
   olvidarNombramientos();
   olvidarPresidencia();
   olvidarAsesores();
@@ -1066,6 +1068,11 @@ export function abrirPantallaMapa(
     ir: 'consejo/orden',
     alPulsar: () => void abrirElemento('consejo', 'orden'),
   };
+  const verAgenda = {
+    texto: t('juego.reuniones.agenda.ver'),
+    ir: 'reuniones/agenda',
+    alPulsar: () => void abrirElemento('reuniones', 'agenda'),
+  };
   const verMinistros = {
     texto: t('juego.gobierno.verMinistros'),
     ir: 'consejo/ministros',
@@ -1082,7 +1089,8 @@ export function abrirPantallaMapa(
     alPulsar: () => void abrirElemento('economia', 'banco'),
   };
   /** El sonido de un suceso: el de su alerta, el de su clase (tarea f23-t4) o la campanada. */
-  function sonidoDe({ alerta, hecho, asesor }: Suceso): Efecto {
+  function sonidoDe({ alerta, hecho, asesor, solicitud }: Suceso): Efecto {
+    if (solicitud) return 'avisoAsesor';
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
     if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
     if (hecho?.accion && hecho.resultado === 'mal') return 'accionFallida';
@@ -1104,7 +1112,7 @@ export function abrirPantallaMapa(
     );
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
-  function accionDe({ hecho, asesor, alerta }: Suceso): AccionAviso | undefined {
+  function accionDe({ hecho, asesor, alerta, solicitud }: Suceso): AccionAviso | undefined {
     if (alerta) {
       const ir = DE_LA_DEUDA.has(alerta.tipo)
         ? `${elementoDeMinisterio('economia')}/deuda`
@@ -1126,6 +1134,7 @@ export function abrirPantallaMapa(
         },
       };
     }
+    if (solicitud || hecho?.reunion) return verAgenda;
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.moneda) return verMoneda;
@@ -1419,14 +1428,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => consejoMinistros(propia, () => propio(partida)).elemento,
     );
     ponerContenidoPestana('consejo', 'asesores', () => vistaAsesores(gobierno).elemento);
-    // Las reuniones (Fase 34): con quién se puede hablar.
+    // Las reuniones (Fase 34): la agenda y con quién se puede hablar.
+    ponerContenidoPestana('reuniones', 'agenda', () => vistaAgenda(reuniones).elemento);
     ponerContenidoPestana(
       'reuniones',
       'personajes',
       () =>
         vistaPersonajes({
           partida,
-          acciones: (personaje) => [botonReunirse(reuniones, personaje)],
+          acciones: (personaje) => [botonReunirse(personaje.id, { principal: true })],
         }).elemento,
     );
     // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
@@ -1908,6 +1918,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {
+                          // (Hablar con quien lo gobierna: Fase 34.)
+                          reunirse: () => reunirseConSuLider(partida, pais!.id),
                           comparar: {
                             con: conjunto!.paises[partida.jugador.paisId]!.nombre,
                             alPulsar: () => {

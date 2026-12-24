@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.34.1",
-  "actualizado": "2026-12-24T00:12:35Z",
+  "actualizado": "2026-12-24T00:17:52Z",
   "faseActiva": "fase-34",
   "ultimaSesion": {
     "fecha": "2026-12-23",
-    "resumen": "Fase 34 en marcha: personajes (f34-t1) y reuniones con conversación, mesa, promesas, amenazas y acuerdos (f34-t2).",
-    "siguientePaso": "f34-t3: agenda con días, peticiones de los personajes y seguimiento de promesas y acuerdos",
+    "resumen": "Fase 34 en marcha: personajes (f34-t1), reuniones con conversación y mesa (f34-t2) y agenda con días y peticiones (f34-t3).",
+    "siguientePaso": "f34-t4: escena de la reunión con los retratos y sus gestos, sonidos e iconos",
     "pendienteDelJugador": []
   },
   "etapas": [
@@ -1914,15 +1914,15 @@
         {
           "id": "f34-t3",
           "titulo": "Agenda: convocar reuniones y recibir a quien las pide",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-23",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f34-t4",
           "titulo": "Audiovisual: escena de la reunión con los retratos y sus gestos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-23",
           "enlace": ""
         }
       ]

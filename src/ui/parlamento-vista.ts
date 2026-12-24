@@ -22,6 +22,7 @@ import { sonar } from './componentes/sonidos';
 import { abrirVentana, type Ventana } from './componentes/ventana';
 import { el, type Hijo } from './dom';
 import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
+import { botonReunirse } from './reunion-vista';
 import './estilos/parlamento.css';
 
 /** De qué lado está un diputado. */
@@ -435,6 +436,8 @@ export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento
             el('h3', { class: 'panel-pais__apartado' }, t('juego.parlamento.porQue')),
             factoresDelVoto(prevision, camara.escanos),
             el('p', { class: 'presupuesto-ministerio__nota' }, t('juego.parlamento.nota')),
+            // (Hablar con la oposición puede dar votos: Fase 34.)
+            conLaOposicion(),
           ]
         : [el('p', { class: 'parlamento__entrada' }, t('juego.parlamento.sinVoto'))]),
       boton,
@@ -455,6 +458,16 @@ export function vistaParlamento({ partida, abrir, proponer }: OpcionesParlamento
   pintar();
   vistas.add({ elemento, pintar });
   return elemento;
+}
+
+/** Lo que se puede hacer para tener más votos. */
+function conLaOposicion(): HTMLElement {
+  return el(
+    'p',
+    { class: 'parlamento__oposicion' },
+    el('span', {}, t('juego.parlamento.oposicion')),
+    botonReunirse('oposicion'),
+  );
 }
 
 /** Una votación en la lista. */

@@ -11,6 +11,20 @@
     "amenaza": 3,
     "destapado": -3
   },
+  "$comentarioAgenda": "Días al mes para reuniones y los que ocupa cada una (uno menos si la pide el personaje). Peticiones: la probabilidad de que haya una en un mes si alguien tiene un motivo; por debajo de qué opinión («opinion») o lealtad se quejan; los meses que descansa cada uno; lo que pesa cada clase; lo que recuerdan si no se les atiende; la actitud con la que llegan, y lo que no ofrecen por su cuenta.",
+  "agenda": {
+    "dias": 10,
+    "ocupa": { "ministro": 2, "lider": 5, "otros": 3 },
+    "probabilidad": 0.4,
+    "opinion": 50,
+    "lealtad": 42,
+    "descansa": 6,
+    "pesos": { "pais": 1, "ministro": 0.5, "lider": 0.5 },
+    "sinAtender": { "puntos": -4, "meses": 8 },
+    "rechazada": { "puntos": -2, "meses": 6 },
+    "actitud": 6,
+    "noOfrecen": ["prestamo", "ayuda", "noDimitir", "discrecion"]
+  },
   "$comentarioConversacion": "Turnos y tonos: la probabilidad de acertar con cada uno («p»), lo que da y lo que quita a su actitud, y lo que cambia si los datos van bien o mal. Repetir un tono convence menos. Lo que piensa el personaje cuenta «opinion» por punto. La actitud, al acabar, deja un pequeño recuerdo.",
   "conversacion": {
     "turnos": 3,

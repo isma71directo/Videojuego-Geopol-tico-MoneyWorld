@@ -91,10 +91,11 @@ export function tipoDelHecho(hecho: Acontecimiento, propio: string): TipoAviso {
 
 /** De qué tipo es un suceso y si es grave. (Null: los que no son de ninguno, como los de prueba.) */
 export function clasificar(
-  suceso: Pick<Suceso, 'alerta' | 'hecho' | 'asesor' | 'importante'>,
+  suceso: Pick<Suceso, 'alerta' | 'hecho' | 'asesor' | 'solicitud' | 'importante'>,
   propio: string,
 ): { tipo: TipoAviso | null; grave: boolean } {
-  const { alerta, hecho, asesor, importante } = suceso;
+  const { alerta, hecho, asesor, solicitud, importante } = suceso;
+  if (solicitud) return { tipo: 'reuniones', grave: false };
   if (asesor) return { tipo: 'asesores', grave: asesor.grave };
   if (hecho) return { tipo: tipoDelHecho(hecho, propio), grave: importante };
   return { tipo: alerta ? 'economia' : null, grave: importante };

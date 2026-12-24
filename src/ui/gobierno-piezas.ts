@@ -239,7 +239,7 @@ export function fichaDelMinistro(
       el('span', { class: 'gob__avisos' }, ...avisosDe(gabinete, m, fecha)),
     ),
     libre ? null : medidoresDe(ministro, fecha),
-    acciones.length > 0 ? el('div', { class: 'gob__acciones' }, ...acciones) : null,
+    acciones.some(Boolean) ? el('div', { class: 'gob__acciones' }, ...acciones) : null,
   );
 }
 

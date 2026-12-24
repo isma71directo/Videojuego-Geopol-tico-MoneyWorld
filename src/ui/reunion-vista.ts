@@ -8,6 +8,7 @@ import type { Expresion } from '../av/retratos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
+import { diasDe, impedimentoReunion } from '../sim/agenda-reuniones';
 import config from '../sim/config/reuniones.json';
 import { preverTono, TURNOS } from '../sim/conversacion';
 import {
@@ -27,6 +28,7 @@ import {
   opinionDe,
   personajeDe,
   TONOS,
+  type IdPersonaje,
   type Personaje,
   type Tono,
 } from '../sim/personajes';
@@ -89,6 +91,7 @@ export function olvidarReunion(): void {
   ventana?.cerrar(true);
   ventana = null;
   borrador = null;
+  reuniones = null;
 }
 
 /** El gesto que pone según cómo va la reunión. */
@@ -260,7 +263,7 @@ function contraoferta(mesa: Reunion, decidir: OpcionesReunion['decidir']): HTMLE
       'div',
       {},
       el('strong', {}, nombrePeticion(contra.pide!)),
-      el('p', {}, t(`${v}.${nada ? 'contraNada' : 'contra'}`)),
+      el('p', {}, t(`${v}.${nada ? 'contraNada' : mesa.ultima ? 'contra' : 'propone'}`)),
       nada ? null : el('ul', { class: 'reunion__condiciones' }, ...condiciones(contra)),
     ),
     boton(t(`${v}.aceptar`), () => decidir({ tipo: 'aceptar' }), {
@@ -586,22 +589,38 @@ function resultado(
   ];
 }
 
-/** El botón para reunirse con alguien. */
+/** Las reuniones de la partida, para los botones que hay en otras pantallas. */
+let reuniones: OpcionesReunion | null = null;
+export function prepararReuniones(opciones: OpcionesReunion | null): void {
+  reuniones = opciones;
+}
+
+/** El botón para reunirse con alguien, con los días que ocupa (`texto`: la clave de otro que no sea «Reunirse»). */
 export function botonReunirse(
-  { partida, decidir }: OpcionesReunion,
-  personaje: Personaje,
-): HTMLElement {
-  const enMarcha = mesaDe(partida)?.con === personaje.id;
-  return boton(
-    t(enMarcha ? `${v}.volver` : `${c}.reunirse`),
-    () => {
-      if (enMarcha) abrirReunion({ partida, decidir });
-      else decidir({ tipo: 'convocar', con: personaje.id });
-    },
-    {
+  id: IdPersonaje,
+  { texto = `${c}.reunirse`, principal = false }: { texto?: string; principal?: boolean } = {},
+): HTMLElement | null {
+  const personaje = reuniones && personajeDe(reuniones.partida, id);
+  if (!reuniones || !personaje) return null;
+  const { partida, decidir } = reuniones;
+  if (mesaDe(partida)?.con === id) {
+    return boton(t(`${v}.volver`), () => abrirReunion({ partida, decidir }), {
       class: 'boton boton--principal',
-      'data-foco': `reunirse-${personaje.id}`,
+      'data-foco': `reunirse-${id}`,
+      'data-que': 'volver',
+    });
+  }
+  const n = diasDe(partida, personaje);
+  const impide = impedimentoReunion(partida, personaje);
+  return boton(
+    t(`${texto}.${n === 1 ? 'uno' : 'varios'}`, { n }),
+    () => decidir({ tipo: 'convocar', con: id }),
+    {
+      class: principal ? 'boton boton--principal' : 'boton',
+      'data-foco': `reunirse-${id}`,
       'data-que': 'reunirse',
+      disabled: impide !== null,
+      title: impide ? t(`${c}.impedimento.${impide}`) : undefined,
     },
   );
 }

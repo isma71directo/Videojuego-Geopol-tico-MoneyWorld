@@ -19,6 +19,16 @@ import {
   mesDeAcuerdos,
   type Acuerdo,
 } from './acuerdos';
+import {
+  diasDe,
+  impedimentoReunion,
+  mesDeAgenda,
+  ocuparDias,
+  rechazarSolicitud,
+  solicitudDe,
+  type Agenda,
+  type Solicitud,
+} from './agenda-reuniones';
 import type { Azar } from './azar';
 import config from './config/reuniones.json';
 import { elegirTemas, preverTono, TURNOS, type Dicho, type Tema } from './conversacion';
@@ -74,6 +84,8 @@ export interface Reunion {
   /** Se le ha amenazado: si no hay acuerdo, hay que cumplirlo o retirarlo. */
   amenazado?: true;
   fin?: FinReunion;
+  /** La pidió él, con lo que propone (está en «contra» hasta que se propone otra cosa). */
+  pedida?: true;
   /** Lo firmado (el identificador del hecho). */
   acuerdo?: string;
 }
@@ -91,6 +103,10 @@ export interface Reuniones {
   /** La última vez que se habló con cada uno. */
   ultimas?: Record<string, string>;
   mesa?: Reunion;
+  /** Los días usados este mes, quien pide hablar y cuándo pidió hablar cada uno (tarea f34-t3). */
+  agenda?: Agenda;
+  solicitud?: Solicitud;
+  pedidas?: Record<string, string>;
   // Lo que cambia hoy por todo ello (se calcula cada mes y con cada decisión):
   /** Cuántas veces más o menos frecuentes son algunos sucesos. */
   sucesos?: Partial<Record<TipoAcontecimiento, number>>;
@@ -165,6 +181,8 @@ export function ponerAlDia(partida: Partida): void {
 
 export type AccionReunion =
   | { tipo: 'convocar'; con: IdPersonaje }
+  /** Decir que no a quien ha pedido una. */
+  | { tipo: 'rechazar' }
   /** Contestar al tema que ha sacado. */
   | { tipo: 'hablar'; tono: Tono }
   /** Dejar de hablar y pasar a la mesa. */
@@ -192,16 +210,25 @@ export const amenazaPendiente = (mesa: Reunion | undefined): boolean =>
 
 function empezar(partida: Partida, personaje: Personaje, azar: Azar): void {
   const reuniones = reunionesDe(partida)!;
+  const solicitud = solicitudDe(partida);
+  const suya = solicitud?.con === personaje.id ? solicitud : null;
+  ocuparDias(partida, diasDe(partida, personaje));
+  const temas = elegirTemas(partida, personaje, azar);
   reuniones.mesa = {
     con: personaje.id,
     semilla: personaje.semilla,
     fecha: partida.fecha,
-    temas: elegirTemas(partida, personaje, azar),
+    // (Quien la ha pedido empieza por lo que le preocupa.)
+    temas: suya
+      ? [suya.tema, ...temas.filter(({ asunto }) => asunto !== suya.tema.asunto)].slice(0, TURNOS)
+      : temas,
     dichos: [],
-    actitud: 0,
+    actitud: suya ? config.agenda.actitud : 0,
     rondas: M.rondas,
     enLaMesa: false,
+    ...(suya ? { pedida: true, contra: suya.propuesta } : {}),
   };
+  if (suya) delete reuniones.solicitud;
 }
 
 /** Lo que cambia su actitud. */
@@ -308,10 +335,11 @@ export function decidirReunion(partida: Partida, accion: AccionReunion, azar: Az
   if (!reuniones) return false;
   if (accion.tipo === 'convocar') {
     const personaje = personajeDe(partida, accion.con);
-    if (reuniones.mesa || !personaje) return false;
+    if (!personaje || impedimentoReunion(partida, personaje)) return false;
     empezar(partida, personaje, azar);
     return true;
   }
+  if (accion.tipo === 'rechazar') return rechazarSolicitud(partida);
   const { mesa } = reuniones;
   if (!mesa) return false;
   const personaje = reunidoCon(partida);
@@ -350,7 +378,7 @@ export function decidirReunion(partida: Partida, accion: AccionReunion, azar: Az
 // ── Mes a mes ──
 
 /** Cada mes: se mira lo prometido y lo acordado, y cada uno hace lo suyo. */
-export const sistemaReuniones: Sistema = (pasos, partida) => {
+export const sistemaReuniones: Sistema = (pasos, partida, azar) => {
   const estado = partida.paises[partida.jugador.paisId];
   for (const { ritmo, fecha } of pasos) {
     if (!conDatos(estado)) continue;
@@ -360,6 +388,7 @@ export const sistemaReuniones: Sistema = (pasos, partida) => {
     if (ritmo !== 'mensual') continue;
     ponerReuniones(partida);
     mesDeAcuerdos(partida, fecha);
+    mesDeAgenda(partida, fecha, azar);
     ponerAlDia(partida);
     for (const quien of DEL_PAIS) {
       const { alMes } = loQueInfluye(partida, quien);

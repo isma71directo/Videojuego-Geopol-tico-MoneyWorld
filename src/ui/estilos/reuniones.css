@@ -200,3 +200,187 @@
     grid-column: 1 / -1;
   }
 }
+
+/* La agenda (tarea f34-t3). */
+.agenda__arriba {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.agenda__arriba > section {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  padding: 11px 13px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 4%);
+}
+
+.agenda__arriba p {
+  margin: 0;
+}
+
+.agenda__dias > p > strong {
+  font-size: 17px;
+}
+
+.agenda__tira {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__tira li {
+  flex: 1;
+  block-size: 16px;
+  border: 1px solid var(--acento);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--acento) 45%, transparent);
+}
+
+.agenda__tira li[data-usado='true'] {
+  border-color: var(--borde);
+  background: transparent;
+}
+
+.agenda__enMarcha {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--en-curso);
+  border-radius: var(--radio-pequeno);
+}
+
+.agenda__enMarcha span {
+  flex: 1;
+}
+
+.agenda__peticion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--en-curso);
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--en-curso) 7%, transparent);
+}
+
+.agenda__peticion > div {
+  display: grid;
+  gap: 6px;
+}
+
+.agenda__peticion blockquote {
+  margin: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--acento);
+}
+
+.agenda__convocar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__convocar li {
+  display: grid;
+  gap: 6px;
+}
+
+.agenda__convocar .boton {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.agenda__quien {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  padding: 9px;
+  border: 1px solid var(--linea, var(--borde));
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 5%);
+  color: var(--texto);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.agenda__quien:hover {
+  border-color: var(--acento);
+}
+
+.agenda__quien .reuniones__opinion {
+  inline-size: 100%;
+}
+
+.agenda__lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__lista > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--linea, var(--borde));
+  border-inline-start: 3px solid var(--acento);
+  border-radius: var(--radio-pequeno);
+}
+
+.agenda__lista > li[data-tono='bien'] {
+  border-inline-start-color: var(--hecha);
+}
+
+.agenda__lista > li[data-tono='mal'],
+.agenda__lista > li[data-estado='rota'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.agenda__lista > li > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+.agenda__lista > li > div > span,
+.agenda__avance {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.agenda__avance {
+  display: grid;
+  gap: 4px;
+}
+
+.reuniones__lider {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-block: 4px 8px;
+}
+
+.reuniones__lider .reuniones__opinion {
+  flex: 1;
+}
+
+.parlamento__oposicion {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
