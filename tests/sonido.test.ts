@@ -151,6 +151,10 @@ describe('motor de sonido', () => {
     // Los apagones y los cortes de luz (tarea f46-t3).
     'apagon',
     'corteLuz',
+    // El suministro de petróleo y gas (Fase 47).
+    'corteSuministro',
+    'vuelveSuministro',
+    'yacimientoEncontrado',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

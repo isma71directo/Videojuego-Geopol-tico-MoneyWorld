@@ -119,6 +119,7 @@ export const CAMPOS_VIVOS = [
   'estadoEdificios',
   'conexionRegiones',
   'margenElectrico',
+  'energiaComprada',
 ] as const;
 export type CampoVivo = (typeof CAMPOS_VIVOS)[number];
 export const esCampoVivo = (campo: string): campo is CampoVivo =>
@@ -177,6 +178,13 @@ export function datoVivo(
       if (!energia) return null;
       const falta = energia.falta / Math.max(1e-6, energia.demanda);
       return 100 * (falta > 0.005 ? Math.min(energia.margen, 1 - falta) : energia.margen);
+    }
+    case 'energiaComprada': {
+      // (El petróleo y el gas que se compran a otros países, de cada cien que se gastan.)
+      const suyos = Object.values(estado.energia?.combustibles ?? {});
+      const gasta = suyos.reduce((n, c) => n + c.gasta, 0);
+      const compra = suyos.reduce((n, c) => n + Math.max(0, c.gasta - c.saca), 0);
+      return gasta > 0 ? (100 * compra) / gasta : null;
     }
     case 'nivelAlumnos':
       return estado.educacion?.nota ?? null;

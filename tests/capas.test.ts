@@ -93,6 +93,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'transporte',
       // La electricidad (Fase 46).
       'electricidad',
+      // El petróleo y el gas (Fase 47).
+      'dependencia',
       'crecimiento',
       'paro',
       'deuda',

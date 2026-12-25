@@ -158,3 +158,32 @@
 .energia .obras__eleccion {
   flex-wrap: wrap;
 }
+
+/* El petróleo y el gas (Fase 47). */
+.combustible__parte {
+  --suyo: var(--acento);
+}
+
+.red__tabla td .red__carga {
+  white-space: nowrap;
+}
+
+.red__tabla td[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.red__tabla td[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.red__tabla tr[data-elegida='true'] {
+  background: color-mix(in srgb, var(--acento) 12%, transparent);
+}
+
+.combustible__buscar {
+  align-items: center;
+}
+
+.combustible__buscar small {
+  color: var(--texto-suave);
+}

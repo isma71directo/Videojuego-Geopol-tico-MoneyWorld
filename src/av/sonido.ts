@@ -110,6 +110,11 @@ export type Efecto =
   | 'firmaRechazada'
   | 'alertaRefugiados'
   | 'huidaEnElMapa'
+  | 'flujosEnElMapa'
+  | 'corteSuministro'
+  | 'vuelveSuministro'
+  | 'buscaYacimiento'
+  | 'yacimientoEncontrado'
   | 'alertaHuelga'
   | 'alertaConvocatoria'
   | 'planRegional'
@@ -520,6 +525,43 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sawtooth', inicio: 0, duracion: 0.12, frecuencia: 110, volumen: 0.05 },
     { forma: 'triangle', inicio: 0.13, duracion: 0.06, frecuencia: 1244.5, volumen: 0.1 },
     { forma: 'triangle', inicio: 0.21, duracion: 0.08, frecuencia: 1108.7, volumen: 0.1 },
+  ],
+  // Los recorridos del petróleo y el gas aparecen en el mapa: tres gotas (Fase 47).
+  flujosEnElMapa: [
+    { forma: 'sine', inicio: 0, duracion: 0.07, frecuencia: 392, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.09, duracion: 0.07, frecuencia: 494, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.18, duracion: 0.1, frecuencia: 622, volumen: 0.09 },
+  ],
+  // Un país corta el suministro: la llave que gira, chirría y deja de pasar nada.
+  corteSuministro: [
+    { forma: 'ruido', inicio: 0, duracion: 0.3, frecuencia: 2400, volumen: 0.07 },
+    { forma: 'sawtooth', inicio: 0.06, duracion: 0.1, frecuencia: 740, volumen: 0.05 },
+    { forma: 'sawtooth', inicio: 0.22, duracion: 0.12, frecuencia: 660, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.3, duracion: 0.16, frecuencia: 1200, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.46, duracion: 0.3, frecuencia: 130.8, volumen: 0.18 },
+    { forma: 'ruido', inicio: 0.46, duracion: 0.08, frecuencia: 240, volumen: 0.16 },
+  ],
+  // Vuelve a llegar: la llave se abre y el tubo se llena.
+  vuelveSuministro: [
+    { forma: 'triangle', inicio: 0, duracion: 0.08, frecuencia: 196, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.06, duracion: 0.4, frecuencia: 900, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.14, duracion: 0.1, frecuencia: 330, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.26, duracion: 0.1, frecuencia: 415, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.38, duracion: 0.2, frecuencia: 523.3, volumen: 0.11 },
+  ],
+  // Se empieza a buscar un yacimiento: la perforadora.
+  buscaYacimiento: [
+    { forma: 'sawtooth', inicio: 0, duracion: 0.26, frecuencia: 116.5, volumen: 0.06 },
+    { forma: 'ruido', inicio: 0, duracion: 0.08, frecuencia: 420, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.1, duracion: 0.08, frecuencia: 380, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.2, duracion: 0.08, frecuencia: 340, volumen: 0.11 },
+  ],
+  // Se ha encontrado: brota y suenan tres notas que suben.
+  yacimientoEncontrado: [
+    { forma: 'ruido', inicio: 0, duracion: 0.4, frecuencia: 700, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.16, duracion: 0.12, frecuencia: 440, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.12, frecuencia: 554.4, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.34, frecuencia: 659.3, volumen: 0.13 },
   ],
   // Una obra que se inaugura: la tijera en la cinta y una fanfarria corta.
   obraInaugurada: [

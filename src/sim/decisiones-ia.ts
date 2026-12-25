@@ -209,6 +209,7 @@ export const DECISIONES_HACIENDA = {
   cortaCombustible: 'energia',
   vuelveCombustible: 'energia',
   paroPozos: 'energia',
+  busquedaAcaba: 'energia',
   faltaCombustible: 'energia',
   subeCombustible: 'energia',
   bajaCombustible: 'energia',

@@ -6,18 +6,21 @@
 import { avisar, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import {
+  comprar,
   conCombustibles,
   contratosDe,
   diasGuardados,
   diasQueSeQuieren,
   enDolares,
   loQueCompra,
+  loQuePagaria,
   loQuePueden,
   loQueVale,
   mesDeCombustibles,
   mesDelMundo,
   USOS_RESERVA,
   type Combustible,
+  type Compras,
   type EstadoConCombustibles,
   type RitmoSacar,
   type UsoReserva,
@@ -41,6 +44,7 @@ const P = config.paron;
 const V = config.aviso;
 const I = config.ia;
 const R = config.reserva;
+const B = config.buscar;
 
 export const PASO_CONTRATO = K.paso;
 export const MAXIMO_CONTRATO = K.maximo;
@@ -56,6 +60,8 @@ export interface CambioCombustible {
   ritmo?: RitmoSacar;
   /** Dejar de vender a un país, o volver a hacerlo. */
   corta?: { a: string; si: boolean };
+  /** Buscar yacimientos nuevos. */
+  busca?: true;
 }
 export interface AccionCombustible {
   combustible: TipoCombustible;
@@ -72,6 +78,9 @@ export interface HechoCombustible {
   uso?: UsoReserva;
   ritmo?: [antes: RitmoSacar, ahora: RitmoSacar];
   corta?: boolean;
+  /** Se empieza a buscar; al acabar, lo que se ha encontrado (TWh; 0, nada). */
+  busca?: true;
+  encontrado?: number;
   /** Lo que se paga por un barril o por mil m³, antes y ahora (dólares). */
   precio?: [antes: number, ahora: number];
   /** La parte que falta o la que deja de llegar (tanto por uno). */
@@ -132,8 +141,25 @@ export function cambioDeCombustible(
     const vendia = (clientesDe(paises, pais, que).find((x) => x.pais === a)?.twh ?? 0) > 0;
     if (si !== !!c.corta?.[a] && (vendia || !si)) valido.corta = { a, si };
   }
+  if (cambio.busca && !c.busca) valido.busca = true;
   return Object.keys(valido).length > 0 ? valido : null;
 }
+/** Lo que cuesta buscar yacimientos (dólares). */
+export const costeDeBuscar = (
+  { economia }: Pick<EstadoPais, 'economia'>,
+  c: Pick<Combustible, 'saca'>,
+  que: TipoCombustible,
+): number =>
+  economia
+    ? Math.round(
+        (B.pib * economia.pib + B.saca * loQueVale(que, c.saca, 1)) * economia.nivelPrecios,
+      )
+    : 0;
+/** La probabilidad de encontrar algo. */
+export const suerteAlBuscar = ({
+  reservas,
+  gasta,
+}: Pick<Combustible, 'reservas' | 'gasta'>): number => (reservas > 0.5 * gasta ? B.prob : B.sin);
 
 export type ImpedimentoContrato = 'corta' | 'noTiene' | 'mismo';
 /** Por qué un país no puede vender más; null si puede. */
@@ -142,13 +168,14 @@ export function impedimentoContrato(
   pais: string,
   que: TipoCombustible,
   vendedor: string,
+  puede = loQuePueden(paises, que),
 ): ImpedimentoContrato | null {
   if (vendedor === pais) return 'mismo';
   const c = paises[pais]?.energia?.combustibles?.[que];
   if (c?.cortan?.[vendedor]) return 'corta';
   const suyo = paises[vendedor]?.energia?.combustibles?.[que];
   if (!suyo || suyo.saca < 1.05 * suyo.gasta || (suyo.paro?.parte ?? 0) > 0.4) return 'noTiene';
-  return loQuePueden(paises, que)(vendedor) < 0.9 ? 'noTiene' : null;
+  return puede(vendedor) < 0.9 ? 'noTiene' : null;
 }
 
 /** A quién vende un país con contrato, y cuánto (TWh al año). */
@@ -212,6 +239,7 @@ export function condicionesDeCombustible(
     tener = R.tener * vale(faltan);
   }
   if (cambio.uso === 'vender') reserva -= vale(c.guarda);
+  if (cambio.busca) coste += costeDeBuscar(estado, c, que);
   if (cambio.corta?.si) {
     const suyo = clientesDe(partida.paises, pais, que).find((x) => x.pais === cambio.corta!.a);
     pierde = vale(suyo?.twh ?? 0);
@@ -224,6 +252,50 @@ export function condicionesDeCombustible(
     pierde: Math.round(pierde),
     popularidad: decimas(popularidad),
   };
+}
+
+/** Lo que llega de cada país, hoy o con otros contratos, y lo que se pagará (frente a 2010). */
+export function comprasDe(
+  partida: Pick<Partida, 'paises' | 'combustibles' | 'fecha'>,
+  pais: string,
+  que: TipoCombustible,
+  compra?: { a: string; parte: number },
+): (Compras & { precio: number }) | null {
+  const estado = partida.paises[pais];
+  if (!completo(estado)) return null;
+  const { combustibles } = estado.energia;
+  const suyo = combustibles[que];
+  const c = compra
+    ? { ...suyo, compra: { ...contratosDe(suyo, pais, que), [compra.a]: compra.parte } }
+    : suyo;
+  const nuevo = {
+    ...estado,
+    energia: { ...estado.energia, combustibles: { ...combustibles, [que]: c } },
+  };
+  const paises = compra ? { ...partida.paises, [pais]: nuevo } : partida.paises;
+  const compras = comprar(nuevo, pais, que, loQuePueden(paises, que), partida.fecha);
+  const mundo = partida.combustibles?.precio[que] ?? 1;
+  return { ...compras, precio: loQuePagaria(que, c, compras.mercado, compras.falta, mundo) };
+}
+/** Los que pueden vender más, de más a menos: los que tienen de sobra y no han cortado. */
+export function quienPuedeVender(
+  paises: Partida['paises'],
+  pais: string,
+  que: TipoCombustible,
+): string[] {
+  const puede = loQuePueden(paises, que);
+  return Object.entries(paises)
+    .filter(([id, e]) => {
+      const c = e.energia?.combustibles?.[que];
+      return id !== pais && !!c && c.saca - c.gasta > 5 && c.saca > 1.05 * c.gasta;
+    })
+    .filter(([id]) => !impedimentoContrato(paises, pais, que, id, puede))
+    .sort(([, a], [, b]) => {
+      const sobra = (e: EstadoPais): number =>
+        e.energia!.combustibles![que].saca - e.energia!.combustibles![que].gasta;
+      return sobra(b) - sobra(a);
+    })
+    .map(([id]) => id);
 }
 
 /** Para siempre, hasta que se diga otra cosa. */
@@ -272,6 +344,10 @@ export function decidirCombustible(
     hecho.corta = si;
     cortar(partida.paises, pais, a, que, si ? SIN_FECHA : null, fecha);
   }
+  if (cambio.busca) {
+    hecho.busca = true;
+    c.busca = sumarMeses(fecha, B.meses);
+  }
   estado.tesoreria -= condiciones.coste;
   mirarEnergia(estado);
   return anotarDecision(partida, pais, 'combustible', {
@@ -314,6 +390,7 @@ function cortar(
 export function combustiblesDelMundo(partida: Partida, fecha: string, azar: Azar): void {
   if (!partida.combustibles) return;
   acabarCortes(partida, fecha);
+  acabarBusquedas(partida, fecha, azar);
   puedeCortar(partida, fecha, azar);
   puedeParar(partida, fecha, azar);
   mesDelMundo(partida, fecha, azar);
@@ -336,6 +413,34 @@ function acabarCortes(partida: Partida, fecha: string): void {
         });
         avisar(partida, hecho, false);
       }
+    }
+  }
+}
+
+/** Lo que se encuentra al buscar yacimientos: a veces, nada. */
+function acabarBusquedas(partida: Partida, fecha: string, azar: Azar): void {
+  for (const [pais, estado] of Object.entries(partida.paises)) {
+    if (!completo(estado)) continue;
+    for (const que of COMBUSTIBLES) {
+      const c = estado.energia.combustibles[que];
+      if (!c.busca || c.busca > fecha) continue;
+      delete c.busca;
+      const hay = c.reservas > 0.5 * c.gasta;
+      let encontrado = 0;
+      if (azar.probabilidad(suerteAlBuscar(c))) {
+        const [min, max] = (hay ? B.encuentra : B.anios) as [number, number];
+        const cuanto = min + azar.siguiente() * (max - min);
+        encontrado = Math.round(cuanto * (hay ? c.reservas : c.gasta));
+        // (Se puede sacar más, poco a poco.)
+        c.puede = (c.puede ?? c.saca) + (hay ? B.sube * cuanto * c.saca : encontrado / B.dura);
+        c.reservas += encontrado;
+      }
+      const hecho = anotarDecision(partida, pais, 'busquedaAcaba', {
+        fecha,
+        popularidad: encontrado > 0 ? 1 : -0.5,
+        energia: { combustible: { que, encontrado } },
+      });
+      if (pais === partida.jugador.paisId) avisar(partida, hecho, false);
     }
   }
 }
@@ -495,6 +600,10 @@ function cadaEnero(partida: Partida, fecha: string, azar: Azar): void {
         if (quiere !== (c.ritmo ?? 0) && azar.probabilidad(I.probabilidad)) {
           decidirCombustible(partida, pais, { combustible: que, cambio: { ritmo: quiere } }, fecha);
         }
+      }
+      // Al que se le agotan, busca más.
+      if (c.saca > 5 && c.reservas < 15 * c.saca && !c.busca && azar.probabilidad(B.ia)) {
+        decidirCombustible(partida, pais, { combustible: que, cambio: { busca: true } }, fecha);
       }
       buscarOtros(paises, pais, que, c, venden, puede, azar);
       if (que === 'gas' && c.falta > I.obras * c.gasta) traerMasGas(partida, pais, estado, fecha);

@@ -88,6 +88,19 @@
       "rampa": { "tipo": "secuencial", "desde": [0.45, 0.13, 25], "hasta": [0.93, 0.15, 105] }
     },
     {
+      "id": "dependencia",
+      "campo": "energiaComprada",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [10, 25, 45, 65, 85],
+      "rampa": {
+        "tipo": "secuencial",
+        "desde": [0.4, 0.1, 250],
+        "hasta": [0.9, 0.15, 75]
+      },
+      "cero": true
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

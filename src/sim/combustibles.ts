@@ -70,6 +70,8 @@ export interface Combustible {
   ritmo?: RitmoSacar;
   /** Lo que se podría sacar sin que el Gobierno diga nada (TWh al año); sin decirlo, lo que se saca. */
   puede?: number;
+  /** Se buscan yacimientos nuevos, hasta esa fecha. */
+  busca?: string;
   /** Un paro: la parte que no se saca y hasta cuándo. */
   paro?: { parte: number; hasta: string };
   /** Los países que han cortado, y hasta cuándo. */
@@ -239,6 +241,16 @@ function loQuePaga(
   const propio = 1 + sigue * (mundo - 1);
   return (1 - fuera) * propio + (fuera - enMercado) * mundo + enMercado * mundo * T[que].mercado;
 }
+
+/** Lo que se pagará, frente a 2010, si se compra tanto en el mercado. */
+export const loQuePagaria = (
+  que: TipoCombustible,
+  c: Combustible,
+  suelto: number,
+  falta: number,
+  mundo: number,
+): number =>
+  (loQuePaga(que, c, suelto, mundo) / c.base.paga) * (1 + 1.5 * (falta / Math.max(1e-6, c.gasta)));
 
 // ── Empezar ──
 
@@ -498,8 +510,7 @@ export function mesDeCombustibles(
     // Lo que se paga.
     const falta = c.falta / Math.max(1e-6, c.gasta);
     const paga =
-      (loQuePaga(que, c, c.suelto, P) / c.base.paga) *
-      (1 + 1.5 * falta) *
+      loQuePagaria(que, c, c.suelto, c.falta, P) *
       (1 - R.abarata * entre(vende / Math.max(1e-6, c.gasta), 0, 0.3));
     const antes = c.precio;
     c.precio = corto(antes + (paga - antes) / 2);

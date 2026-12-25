@@ -69,6 +69,19 @@
   },
   "$comentarioContratos": "Los contratos con otros países: lo que se paga por romperlos (parte de lo que valen al año), la parte más alta que puede vender un país y los puntos de cada paso.",
   "contratos": { "romper": 0.08, "maximo": 0.6, "paso": 0.05 },
+  "$comentarioBuscar": "Buscar yacimientos nuevos: los meses que tarda, lo que cuesta (parte de la producción del país y de lo que vale lo que se saca), la probabilidad de encontrar algo donde ya hay y donde no, lo que se encuentra (parte de lo que queda; o años de consumo, si no quedaba nada) y lo que sube lo que se puede sacar por cada parte encontrada.",
+  "buscar": {
+    "meses": 24,
+    "pib": 0.0003,
+    "saca": 0.008,
+    "prob": 0.6,
+    "sin": 0.18,
+    "encuentra": [0.08, 0.4],
+    "anios": [1, 6],
+    "sube": 0.45,
+    "dura": 25,
+    "ia": 0.12
+  },
   "$comentarioCorte": "Cuando un vendedor corta: la probabilidad al mes de cada país que vende mucho (más, si su Gobierno no se elige), a quién (el que le compra al menos esa parte), los meses que dura y lo que disgusta. «vuelve»: lo que se tarda en volver a venderle.",
   "corte": {
     "alMes": 0.0012,

@@ -23,9 +23,11 @@ function sufijo(capa: CapaDatos): string {
   return '';
 }
 
-/** El valor 0, si tiene su propio color: «Sin reservas» o «Sin contagios». */
+/** El valor 0, si tiene su propio color: «Sin reservas», «Sin contagios» o «No compra nada». */
 const textoCero = ({ formato }: CapaDatos): string =>
-  t(`juego.mapa.capas.${formato === 'cadaCienMil' ? 'sinContagios' : 'sinReservas'}`);
+  t(
+    `juego.mapa.capas.${{ cadaCienMil: 'sinContagios', porcentaje: 'sinCompras' }[formato as string] ?? 'sinReservas'}`,
+  );
 
 /** «Menos de 1.000 $», «1.000 a 2.500 $», «40.000 $ o más» o «Sin reservas». */
 export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {

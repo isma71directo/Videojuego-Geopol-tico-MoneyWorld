@@ -48,7 +48,7 @@ import {
   lugarDe,
   ponerContexto,
   SONIDO_CLASE,
-  SONIDO_TIPO,
+  sonidoDelHecho,
   nombreDeLaAccion,
 } from './hechos-vista';
 import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
@@ -114,6 +114,7 @@ import { crearObrasMapa } from './obras-mapa';
 import { vistaObras } from './obras-vista';
 import { vistaPanorama } from './panorama-infra';
 import { crearApagonMapa } from './apagon-mapa';
+import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-mapa';
 import { crearRedDeLuz } from './red-mapa';
 import { crearRedes } from './redes-mapa';
 import { vistaEnergia } from './energia-vista';
@@ -1201,7 +1202,7 @@ export function abrirPantallaMapa(
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
     if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
     if (hecho?.accion && hecho.resultado === 'mal') return 'accionFallida';
-    const propio = hecho && SONIDO_TIPO[hecho.tipo];
+    const propio = hecho && sonidoDelHecho(hecho);
     if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);
     return clase && clase !== 'decision' ? SONIDO_CLASE[clase] : 'aviso';
@@ -1706,6 +1707,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           },
         }).elemento,
     );
+    /** De dónde viene y a dónde va el petróleo y el gas, en el mapa del mundo (tarea f47-t3). */
+    const verCombustibles = (): void => {
+      const { paisId } = partida.jugador;
+      cerrarDespacho(true);
+      mapa.seleccionar(null);
+      selector.marcar('dependencia');
+      ponerCapa('dependencia');
+      const otros = trazosDeCombustible(partida, paisId).map(({ de, a }) =>
+        de === paisId ? a : de,
+      );
+      if (otros.length > 0) mapa.encuadrarEnlaces(paisId, otros);
+      reproducir('flujosEnElMapa');
+    };
     // La electricidad, con sus centrales (Fase 45); lo mismo, en su ministerio.
     ponerContenidoPestana(
       'infraestructuras',
@@ -1722,13 +1736,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             const vista = lugares.lugares?.vista;
             if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
           },
+          verCombustibles,
         }).elemento,
     );
     // Las infraestructuras que lleva cada uno (Fase 42).
     for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'infraestructuras', () =>
         ministerio === 'energia'
-          ? vistaEnergia({ ...gobierno, lugares, enElMinisterio: true }).elemento
+          ? vistaEnergia({ ...gobierno, lugares, enElMinisterio: true, verCombustibles }).elemento
           : vistaInfraestructuras(gobierno, ministerio).elemento,
       );
     }
@@ -1964,6 +1979,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ? crearRedDeLuz(mapa, partida, () => (capa?.id === 'electricidad' ? paisQueSeMira() : null))
     : null;
   if (redDeLuz) lienzo.after(redDeLuz.elemento);
+  // De dónde viene el petróleo y el gas, con su capa (tarea f47-t3).
+  const flujos = partida
+    ? crearFlujosDeCombustible(mapa, partida, () =>
+        capa?.id === 'dependencia' ? paisQueSeMira() : null,
+      )
+    : null;
+  if (flujos) lienzo.after(flujos.elemento);
   const apagones = partida
     ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
     : null;
@@ -2020,10 +2042,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     movimientos?.refrescar();
     redes?.refrescar();
     redDeLuz?.refrescar();
+    flujos?.refrescar();
     apagones?.refrescar();
     movimientos?.colocar();
     redes?.colocar();
     redDeLuz?.colocar();
+    flujos?.colocar();
     apagones?.colocar();
     obras?.refrescar();
     obras?.colocar();

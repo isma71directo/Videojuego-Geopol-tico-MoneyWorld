@@ -427,6 +427,7 @@
         "oMas": "{valor} o más",
         "sinReservas": "Sin reservas",
         "sinContagios": "Sin contagios",
+        "sinCompras": "No necesita comprar",
         "sinDatos": "Sin datos",
         "datos2010": "A 1 de enero de 2010",
         "leyenda": "Leyenda de la capa del mapa",
@@ -453,6 +454,12 @@
           "nombre": "Electricidad",
           "unidad": "Capacidad eléctrica frente al consumo (%)",
           "unidadViva": "Capacidad eléctrica frente al consumo (%)",
+          "valor": "{valor} del consumo"
+        },
+        "dependencia": {
+          "nombre": "Petróleo y gas comprados",
+          "unidad": "Petróleo y gas que se compran a otros países (% del consumo)",
+          "unidadViva": "Petróleo y gas que se compran a otros países (% del consumo)",
           "valor": "{valor} del consumo"
         }
       },
@@ -3786,6 +3793,11 @@
           "nombre": "Baja el combustible",
           "titular": "El {combustible} se abarata un {cambiaCombustible} % en {pais}",
           "texto": "Bajan los costes de las empresas, el transporte y la electricidad. Los países que lo venden ingresan menos."
+        },
+        "busquedaAcaba": {
+          "nombre": "Fin de una búsqueda",
+          "titular": "{pais} {decisionCombustible}",
+          "texto": "Buscar yacimientos es caro y no siempre da resultado. Lo encontrado se puede extraer durante años."
         }
       },
       "clases": {
@@ -3854,7 +3866,8 @@
         "faltaCombustible": "Combustible que falta",
         "dejaDeSacar": "Producción parada",
         "dependia": "Parte del consumo que llegaba de ese país",
-        "duraParo": "Duración prevista"
+        "duraParo": "Duración prevista",
+        "encontrado": "Encontrado"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -9201,7 +9214,8 @@
         "produccion": "Producción y consumo",
         "centrales": "Centrales",
         "red": "Red eléctrica",
-        "precio": "Precio y cortes"
+        "precio": "Precio y cortes",
+        "combustibles": "Petróleo y gas"
       },
       "red": {
         "titulo": "Red eléctrica",
@@ -9356,7 +9370,10 @@
             "mas": "aumenta su producción de {combustible}"
           },
           "corta": "deja de vender {combustible} a {otro}",
-          "vuelve": "vuelve a vender {combustible} a {otro}"
+          "vuelve": "vuelve a vender {combustible} a {otro}",
+          "busca": "busca nuevos yacimientos de {combustible}",
+          "encuentra": "encuentra nuevos yacimientos de {combustible}",
+          "noEncuentra": "no encuentra {combustible} que compense extraer"
         },
         "por": {
           "petroleo": "{n} $ por barril",
@@ -9370,7 +9387,134 @@
           "nota": "Un gasoducto deja comprar más gas a ese país, pero no obliga a venderlo: lo que se compra se decide en los contratos.",
           "ninguno": "Ningún país con gas de sobra está lo bastante cerca. Queda la opción de una planta de gas licuado en la costa.",
           "porAqui": "Por esta región no entra ningún gasoducto posible."
-        }
+        },
+        "medidas": {
+          "alDia": "{n} mil barriles al día",
+          "millonesAlDia": "{n} millones de barriles al día",
+          "barriles": "{n} millones de barriles",
+          "gas": "{n} mil millones de m³"
+        },
+        "cual": "Combustible",
+        "titulos": {
+          "petroleo": "Petróleo",
+          "gas": "Gas natural"
+        },
+        "gasta": "Consumo",
+        "saca": "Producción propia",
+        "compra": "Comprado a otros países",
+        "cuesta": "Lo que cuestan las compras",
+        "vende": "Vendido a otros países",
+        "ingresa": "Valor de las ventas",
+        "precio": "Precio en el país",
+        "produccion": "Efecto del petróleo y el gas en la producción",
+        "falta": "Falta el {parte} de lo que se necesita. Las centrales que lo queman se detienen y suben los precios.",
+        "grafico": {
+          "petroleo": "Precio mundial del barril",
+          "gas": "Precio mundial del gas (mil m³)"
+        },
+        "mundo": "Precio mundial",
+        "aplicar": "Aplicar los cambios",
+        "comoFunciona": "El precio mundial sube si los países que compran piden más de lo que pueden vender los demás, y baja si sobra. Si se encarece, suben el transporte, la electricidad y los precios, y crece menos la producción del país que compra. Quien lo vende gana más.",
+        "vendedores": {
+          "titulo": "A quién se compra",
+          "columnas": {
+            "pais": "País",
+            "parte": "Parte de las compras",
+            "llega": "Llega al año",
+            "situacion": "Situación",
+            "contrato": "Contrato"
+          },
+          "mercado": "Mercado, sin contrato",
+          "masCaro": "Un {n} % más caro",
+          "alDia": "Al día",
+          "llegaMenos": "Llega menos de lo acordado",
+          "cortado": "Suministro cortado",
+          "cortadoHasta": "Cortado hasta {fecha}",
+          "faltan": "Faltan {n}",
+          "cambiar": "Cambiar",
+          "otros": "Otros países con cantidad de sobra",
+          "cuanto": "Parte que se compra a {pais}",
+          "deEse": "Llega de {pais}",
+          "enMercado": "En el mercado",
+          "faltara": "Falta",
+          "romper": "Indemnización por romper el contrato",
+          "noPuede": "Ese país no puede vender más ahora.",
+          "nota": "Con contrato se paga el precio mundial. Lo que queda sin contrato se busca en el mercado, más caro. Depender de un solo país es barato hasta que deja de vender."
+        },
+        "entra": {
+          "titulo": "Por dónde entra el gas",
+          "columnas": {
+            "camino": "Camino",
+            "cabe": "Capacidad",
+            "pasa": "Llega hoy",
+            "carga": "Carga"
+          },
+          "gasoducto": "Gasoducto desde {pais}",
+          "plantas": "Barcos, en las plantas de gas licuado",
+          "pocos": "Camiones y barcos pequeños",
+          "nueva": {
+            "gasoductos": "Construir o ampliar un gasoducto",
+            "regasificadoras": "Construir o ampliar una planta"
+          },
+          "region": "Región",
+          "sinMar": "El país no tiene mar: no puede recibir barcos.",
+          "nota": "El gas solo llega por un gasoducto o en barco. Con más caminos y capacidad de sobra, un corte se puede cubrir con otro vendedor."
+        },
+        "reserva": {
+          "titulo": "Reserva de emergencia",
+          "hay": "Días de consumo guardados",
+          "guarda": "Cantidad guardada",
+          "dias": "Días que se quieren guardar",
+          "uso": "Uso",
+          "usos": {
+            "siFalta": "Solo si falta",
+            "guardar": "No tocarla",
+            "vender": "Venderla"
+          },
+          "notas": {
+            "siFalta": "Si un vendedor corta, la reserva cubre lo que falta hasta que se acaba. Después se vuelve a llenar.",
+            "guardar": "La reserva se conserva aunque falte: útil si se espera un corte peor.",
+            "vender": "Se vende poco a poco: el Estado ingresa dinero y el precio baja algo en el país. Al acabarse no queda nada para un corte."
+          },
+          "llenar": "Coste de llenarla",
+          "vaciar": "Ingreso por lo que se vende",
+          "tener": "Almacenes"
+        },
+        "yacimientos": {
+          "titulo": "Producción y yacimientos",
+          "quedan": "Reservas en los yacimientos",
+          "duran": "Al ritmo de hoy, duran",
+          "anios": "{n} años",
+          "ritmo": "Producción",
+          "ritmos": {
+            "menos": "Reducir",
+            "normal": "Normal",
+            "mas": "Aumentar"
+          },
+          "notas": {
+            "menos": "Se produce un {n} % menos. Si el país vende mucho, sube el precio mundial; a cambio, se vende menos y los yacimientos duran más.",
+            "normal": "Se produce lo que las empresas consideran rentable con el precio de cada momento.",
+            "mas": "Se produce un {n} % más. Se vende o se ahorra más ahora, los yacimientos se agotan antes y el precio mundial tiende a bajar."
+          },
+          "paro": "Un paro tiene detenido el {parte} de la producción hasta {fecha}.",
+          "buscar": "Buscar yacimientos ({coste})",
+          "buscando": "Se buscan nuevos yacimientos. El resultado se conocerá en {fecha}.",
+          "suerte": "Tarda {meses} meses. Probabilidad de encontrar algo que compense: {parte}."
+        },
+        "clientes": {
+          "titulo": "A quién se vende",
+          "columnas": {
+            "pais": "País",
+            "compra": "Compra al año",
+            "vale": "Valor",
+            "depende": "Parte de sus compras",
+            "venta": "Suministro"
+          },
+          "cortar": "Cortar",
+          "volver": "Volver a vender",
+          "nota": "Cortar el suministro hace daño al país que depende de él, pero se deja de ingresar lo que pagaba. El otro país buscará más vendedores."
+        },
+        "enElMapa": "Ver los recorridos en el mapa"
       }
     }
   },
@@ -9775,7 +9919,12 @@
       "vacunaLista": "Sanidad: vacuna lista",
       "contagiosEnElMapa": "Sanidad: contagios en el mapa",
       "apagon": "Electricidad: apagón",
-      "corteLuz": "Electricidad: falta y hay cortes"
+      "corteLuz": "Electricidad: falta y hay cortes",
+      "flujosEnElMapa": "Petróleo y gas: recorridos en el mapa",
+      "corteSuministro": "Petróleo y gas: corte de suministro",
+      "vuelveSuministro": "Petróleo y gas: vuelve el suministro",
+      "buscaYacimiento": "Petróleo y gas: se busca un yacimiento",
+      "yacimientoEncontrado": "Petróleo y gas: yacimiento encontrado"
     },
     "economia": {
       "titulo": "Economía de un país",

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.47.0",
-  "actualizado": "2026-12-25T23:09:53Z",
+  "actualizado": "2026-12-25T23:21:37Z",
   "faseActiva": "fase-47",
   "ultimaSesion": {
     "fecha": "2026-12-25",
     "resumen": "Fase 47 en marcha: motor del petróleo y el gas (consumo, producción, contratos con otros países, mercado mundial, reserva de emergencia, cortes y paros), con gasoductos y plantas de gas licuado como obras.",
-    "siguientePaso": "Fase 47: la parte «Combustibles» de la pestaña Energía, la capa del mapa de la dependencia y las acciones del ministerio (f47-t2); después, los residuos nucleares (f47-t4) y lo audiovisual (f47-t3).",
+    "siguientePaso": "f47-t4: residuos nucleares (se acumulan y hay que decidir dónde se guardan); después cerrar la fase 47 (v0.48.0)",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.47.0 (fases 36 a 46). Mientras tanto se sigue con la Fase 47 en la misma rama.",
       "Preguntas de energía, escritas en el chat (sin respuesta se hace la opción A): 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo.",
@@ -2417,9 +2417,9 @@
         {
           "id": "f47-t2",
           "titulo": "Pantalla «Energía» (mix, demanda, red y precios), capa del mapa y acciones del Ministerio de Energía",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f47-t4",
@@ -2431,8 +2431,8 @@
         {
           "id": "f47-t3",
           "titulo": "Audiovisual: gráficos animados de la pantalla de Energía y, si aporta al juego, maqueta 3D de cada tipo de central",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         }
       ]

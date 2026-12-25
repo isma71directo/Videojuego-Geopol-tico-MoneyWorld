@@ -521,7 +521,12 @@ export class MapaMundo {
     return enlacesVisibles(this.camara, a, b);
   }
 
-  /** Encuadra un punto y varios países a la vez, sin seleccionar ninguno (tarea f28-t4). */
+  /** Lo mismo, entre dos países (tarea f47-t3). */
+  enlacesDePaises(de: string, a: string): [[number, number], [number, number]][] {
+    const [desde, hasta] = [this.centroDe(de), this.centroDe(a)];
+    return desde && hasta ? enlacesVisibles(this.camara, desde, hasta) : [];
+  }
+
   /**
    * Dónde se ven en la pantalla las etiquetas de dos regiones de un país (tarea f36-t3); nada si el país
    * se ve de lejos, sin sus regiones.
@@ -557,8 +562,10 @@ export class MapaMundo {
     const camara = this.camara;
     this.volarA(this.aLaVista({ ...camara, cx: x + ancho / 2, cy: y + alto / 2, k: cerca }));
   }
-  encuadrarEnlaces(desde: { lat: number; lon: number }, paises: readonly string[]): void {
-    const a = this.proyeccion([desde.lon, desde.lat]);
+  /** Encuadra un punto (o un país) y varios países a la vez, sin seleccionar ninguno (tarea f28-t4). */
+  encuadrarEnlaces(desde: { lat: number; lon: number } | string, paises: readonly string[]): void {
+    const a =
+      typeof desde === 'string' ? this.centroDe(desde) : this.proyeccion([desde.lon, desde.lat]);
     if (!a) return;
     const puntos = paises.flatMap((pais) => {
       const b = this.centroDe(pais);

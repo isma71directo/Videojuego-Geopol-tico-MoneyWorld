@@ -44,6 +44,7 @@ import {
   type InfraRegional,
 } from '../sim/infraestructuras';
 import type { EstadoPais, Partida } from '../sim/partida';
+import { losCombustibles } from './combustibles-vista';
 import { barraDePartes } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
@@ -91,6 +92,7 @@ const PARTES = {
   centrales: 'central-eolica',
   red: 'linea-electrica',
   precio: 'billete',
+  combustibles: 'barril',
 } as const satisfies Record<string, NombreIcono>;
 type Parte = keyof typeof PARTES;
 
@@ -118,6 +120,11 @@ export function mirarCentral(partida: Partida, tipo: TipoCentral, region?: strin
     tipo,
     ...(region === undefined ? {} : { region }),
   };
+}
+
+/** Al llegar desde un aviso: la parte que se enseña. */
+export function mirarParte(partida: Partida, parte: Parte): void {
+  mirada = { ...nueva(partida.id), parte };
 }
 
 /** Lo previsto sin cambiar nada: se guarda mientras no cambie el mes ni lo decidido. */
@@ -201,6 +208,7 @@ const enCadaParte: Readonly<
   centrales: (opciones, estado, repintar) => [lasCentrales(opciones, estado, repintar)],
   red: laRed,
   precio: elPrecio,
+  combustibles: losCombustibles,
 };
 
 /** Lo principal: lo que se gasta, lo que cuesta, lo que contamina y lo que se paga. */

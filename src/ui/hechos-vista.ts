@@ -500,6 +500,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   cortaCombustible: 'gasoducto',
   vuelveCombustible: 'gasoducto',
   paroPozos: 'petroleo',
+  busquedaAcaba: 'petroleo',
   faltaCombustible: 'barril',
   subeCombustible: 'carburantes',
   bajaCombustible: 'carburantes',
@@ -635,6 +636,10 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   huelgaConvocada: 'alertaConvocatoria',
   apagon: 'apagon',
   faltaLuz: 'corteLuz',
+  cortaCombustible: 'corteSuministro',
+  faltaCombustible: 'corteSuministro',
+  vuelveCombustible: 'vuelveSuministro',
+  paroPozos: 'alertaConvocatoria',
   epidemiaNueva: 'avisoEpidemia',
   epidemiaLlega: 'alertaEpidemia',
   epidemiaAcaba: 'alertaBuenaNoticia',
@@ -647,6 +652,12 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   firmaRechazada: 'firmaRechazada',
   pagoPublicado: 'escandalo',
 };
+
+/** Cómo suena un hecho; nada especial si no está en la lista. */
+export const sonidoDelHecho = (hecho: Acontecimiento): Efecto | undefined =>
+  (hecho.energia?.combustible?.encontrado ?? 0) > 0
+    ? 'yacimientoEncontrado'
+    : SONIDO_TIPO[hecho.tipo];
 
 /** Lo que ha pasado, con palabras (sin cifras). */
 export function lineasDe(hecho: Acontecimiento): string[] {

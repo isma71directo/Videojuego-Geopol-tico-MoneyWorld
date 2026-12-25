@@ -4,6 +4,7 @@ import { formatearMes } from '../compartido/fechas';
 import { enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
+import { enSuMedida } from '../sim/combustibles';
 import type { TipoCombustible } from '../sim/combustibles-2010';
 import type { HechoCombustible } from '../sim/decidir-combustibles';
 import type { HechoEnergia } from '../sim/decidir-energia';
@@ -152,7 +153,13 @@ function loDelCombustible(c: HechoCombustible): Record<string, string> {
           ? 'dias'
           : c.uso
             ? `uso.${c.uso}`
-            : '';
+            : c.busca
+              ? 'busca'
+              : c.encontrado !== undefined
+                ? c.encontrado > 0
+                  ? 'encuentra'
+                  : 'noEncuentra'
+                : '';
   return {
     combustible,
     otroPais: otro,
@@ -165,6 +172,16 @@ function loDelCombustible(c: HechoCombustible): Record<string, string> {
 /** «82 $ por barril», «310 $ por mil m³». */
 export const porUnidad = (que: TipoCombustible, precio: number): string =>
   t(`juego.energia.combustibles.por.${que}`, { n: enteros(precio) });
+/** «530 mil barriles al día», «32 mil millones de m³»; lo que se guarda o queda, «480 millones de barriles». */
+export function cantidadCombustible(que: TipoCombustible, twh: number, total = false): string {
+  const v = 'juego.energia.combustibles.medidas';
+  const n = enSuMedida(que, twh);
+  if (que === 'gas') return t(`${v}.gas`, { n: conPocos(n) });
+  if (total) return t(`${v}.barriles`, { n: conPocos((n * 365) / 1000) });
+  return n >= 2000
+    ? t(`${v}.millonesAlDia`, { n: conPocos(n / 1000) })
+    : t(`${v}.alDia`, { n: conPocos(n) });
+}
 const porCien = (n: number): string => `${enteros(100 * n)} %`;
 /** Las cifras de un hecho sobre el petróleo o el gas. */
 export function cifrasDelCombustible(
@@ -207,6 +224,9 @@ export function cifrasDelCombustible(
             'mal',
           ] as const,
         ]
+      : []),
+    ...(c.encontrado
+      ? [['encontrado', cantidadCombustible(c.que, c.encontrado, true), 'bien'] as const]
       : []),
     ...(c.meses
       ? [['duraParo', t('juego.infraestructuras.meses', { n: String(c.meses) }), 'neutro'] as const]

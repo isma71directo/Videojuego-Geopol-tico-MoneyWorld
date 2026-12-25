@@ -32,6 +32,8 @@ export interface OpcionesPanorama extends OpcionesObras {
   lugares: ReturnType<typeof crearLugares>;
   /** Enseñar la capa en el mapa del mundo. */
   verEnElMapa?: () => void;
+  /** Enseñar de dónde viene el petróleo y el gas, en el mapa del mundo (Fase 47). */
+  verCombustibles?: () => void;
 }
 const MIRAR = { edificios: 'mantenimiento', uso: 'poblacion' } as const;
 

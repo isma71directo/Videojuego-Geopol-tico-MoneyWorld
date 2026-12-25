@@ -185,12 +185,12 @@ function elMapa(
 }
 
 /** Una barra con lo llena que va, y el tanto por ciento. */
-function laCarga(llena: number): HTMLElement {
+export function laCarga(llena: number): HTMLElement {
   const barra = el('i', {});
   barra.style.setProperty('--parte', String(Math.min(1, llena)));
   return el('span', { class: 'red__carga', 'data-carga': cargaDe(llena) }, barra, porCiento(llena));
 }
-const tabla = (columnas: readonly string[], filas: HTMLElement[]): HTMLElement =>
+export const tabla = (columnas: readonly string[], filas: HTMLElement[]): HTMLElement =>
   el(
     'table',
     { class: 'banco__tabla infra__tabla red__tabla' },
