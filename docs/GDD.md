@@ -1106,6 +1106,24 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Pensiones:** sistema de reparto o capitalización, edad de jubilación, cálculo de la pensión y fondo de reserva. Sostenibilidad según la pirámide de edad.
 - **Huelgas:** generales o sectoriales, convocadas por sindicatos según la satisfacción y las reformas; paralizan sectores durante días.
 
+### 6.13 bis Mercado laboral (Fase 37)
+Motor en `src/sim/laboral.ts` y `ley-laboral.ts`; parámetros en `config/laboral.json`.
+
+- **Cada país empieza con su ley de 2010:** nueve medidas, según su nivel de renta y con las suyas propias en unos cincuenta países. Solo cuenta lo que se cambia: con la ley de 2010 no pasa nada.
+- **Contratos y salarios:** salario mínimo (frente al medio), jornada máxima, indemnización por despido, contratos temporales permitidos y trabajadores con convenio.
+- **Prestaciones:** cuantía y duración de la prestación por desempleo, renta mínima y atención a la dependencia (las plazas se abren poco a poco).
+- **Nada es gratis:**
+  - **Salario mínimo:** sube los salarios bajos y baja la desigualdad. Hasta un 42 % del salario medio no destruye empleo; desde ahí, el paro sube cada vez más. Parte del coste pasa a los precios y parte la pagan las empresas.
+  - **Jornada más corta:** reparte algo de empleo y se produce menos.
+  - **Despido barato y contratos temporales:** baja el paro en épocas normales, pero una crisis lo sube más, se forma menos a los trabajadores y baja la fuerza de los sindicatos.
+  - **Convenios:** suben los salarios y la fuerza de los sindicatos; cuestan a las empresas y algo de empleo.
+  - **Prestaciones:** bajan la desigualdad y sostienen a los hogares; se pagan cada año y suben un poco el paro.
+  - Donde mucho empleo es informal, la ley llega a menos trabajadores y hace menos.
+- **La ley:** se preparan los cambios, se ve lo que harían en dos años y cómo se votaría, y se presenta: se vota a los 45 días (o se aprueba por decreto). Hay que esperar seis meses entre una y otra.
+- **Sindicatos y empresarios:** su opinión del Gobierno cambia mientras dura la ley, y casi nunca en el mismo sentido. Una reforma que molesta a los sindicatos puede acabar en huelga general.
+- **Pactarla (decisión del jugador):** la ley preparada se puede llevar a una reunión con los sindicatos o con los empresarios. Pactada, tiene más votos y más apoyo; con los sindicatos, además, no hay huelga por ella. El pacto vale seis meses; si se presenta otra ley que les gusta menos, se rompe, y cuesta su opinión y la palabra del Gobierno.
+- **La IA** reforma según su situación (paro alto, cuentas malas, poca popularidad o cuentas sanas), rara vez presenta leyes sin votos y, con una mala Presidencia, a veces se equivoca.
+
 ### 6.14 Sociedad, grupos sociales y opinión pública
 
 **Demografía:** población por grupos de edad (pirámide), natalidad, mortalidad, migración (entrada y salida, según la renta, la seguridad y las leyes), urbanización y población por región.
@@ -3305,6 +3323,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 24/12/2026 | La migración cuadra en todo el mundo (quien cierra desvía llegadas a los demás) y hay un índice de convivencia que mueve la popularidad y las protestas (Fase 35). | Que cada palanca tenga ventajas y costes, y que lo que decide un país se note en los otros (pilar 9). |
 | 24/12/2026 | Los refugiados van sobre todo a los países vecinos, y lo que un país no acepta va a los demás. Se añade el acuerdo de enviar trabajadores, que solo sirve si hay empleos sin cubrir, y la promesa de dar más visados (Fase 35). | Que ninguna opción sea gratis y que también haya algo que ganar. |
 | 25/12/2026 | Regiones (Fase 36): planes para una región que pierde habitantes y palanca para repartir o concentrar la inversión, con un índice de cohesión territorial. | Respuestas del jugador al plan de la fase. |
+| 25/12/2026 | Mercado laboral (Fase 37): una ley con nueve medidas y sus consecuencias, que se puede pactar antes con los sindicatos o los empresarios para tener más votos y evitar huelgas. | Respuestas del jugador al plan de la fase. |
 | 25/12/2026 | En las fases siguientes, las preguntas de diseño se escriben al terminar cada fase, pero el trabajo sigue con la opción recomendada; si el jugador responde otra cosa, se cambia. | Petición del jugador: «Lanzar estas preguntas pero sin parar». |
 
 ---

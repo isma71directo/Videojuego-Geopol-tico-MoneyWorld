@@ -238,6 +238,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       familias: partida.paises.ESP!.familias,
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
+      // Y su ley laboral (Fase 37).
+      laboral: partida.paises.ESP!.laboral,
       // Y sus bancos (Fase 28).
       banca: partida.paises.ESP!.banca,
       bolsa: partida.paises.ESP!.bolsa,

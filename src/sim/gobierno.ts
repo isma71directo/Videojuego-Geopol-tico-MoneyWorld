@@ -8,11 +8,13 @@ import type { Azar } from './azar';
 import {
   decidirConsejo,
   registrarFamilias,
+  registrarLaboral,
   registrarMigracion,
   retirarTramite,
   type AccionConsejo,
 } from './medidas';
 import type { CambioFamilias } from './familias';
+import { cambioLaboral, type CambioLaboral } from './laboral';
 import { decidirRegiones, type AccionRegional } from './decidir-regiones';
 import type { CambioMigracion } from './migracion';
 import { nombrar, type Nombramiento } from './ministros';
@@ -40,6 +42,8 @@ export type AccionGobierno =
   | { tipo: 'familias'; cambio: CambioFamilias }
   /** Repartir la inversión, ayudar a una región o retirar su plan (tarea f36-t1). */
   | { tipo: 'regiones'; accion: AccionRegional }
+  /** Presentar una ley laboral, o guardarla como borrador para negociarla en una reunión (Fase 37). */
+  | { tipo: 'laboral'; cambio: CambioLaboral; borrador?: true }
   | AccionAsesores
   | AccionConsejo;
 
@@ -68,6 +72,15 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return registrarFamilias(partida, accion.cambio, azar) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
+    case 'laboral': {
+      const { cambio, borrador } = accion;
+      if (!borrador) return registrarLaboral(partida, cambio, azar) !== null;
+      const { laboral } = partida.paises[pais]!;
+      const valido = cambioLaboral({ laboral }, cambio);
+      if (!laboral || !valido) return false;
+      laboral.borrador = valido;
+      return true;
+    }
     case 'contratar':
     case 'aplicarAviso':
     case 'descartarAviso':

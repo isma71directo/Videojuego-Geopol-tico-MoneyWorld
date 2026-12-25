@@ -1,6 +1,7 @@
 /** Economía de cada país: producción por sector y demanda, mes a mes (tarea f15-t2). */
 import { readFileSync } from 'node:fs';
 import { ponerPoblacion } from '../src/sim/poblacion';
+import { ponerLaboral } from '../src/sim/laboral';
 import { ponerRegiones } from '../src/sim/regiones';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -366,6 +367,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerReuniones(cargada);
     // (Y sus regiones, Fase 36.)
     ponerRegiones(cargada);
+    // (Y su ley laboral, Fase 37.)
+    ponerLaboral(cargada);
     expect(cargada).toEqual(partida);
   });
 
@@ -435,6 +438,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerReuniones(cargada);
     // (Y sus regiones, Fase 36.)
     ponerRegiones(cargada);
+    // (Y su ley laboral, Fase 37.)
+    ponerLaboral(cargada);
     expect(cargada).toEqual(partida);
   });
 });

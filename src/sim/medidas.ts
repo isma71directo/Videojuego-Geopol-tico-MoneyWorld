@@ -49,7 +49,16 @@ import {
   type Gabinete,
 } from './ministros';
 import { cambioDeFamilias, type CambioFamilias } from './familias';
+import { recordarle } from './personajes';
+import { cambioLaboral, type Agente, type CambioLaboral } from './laboral';
 import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
+import {
+  laboralDesde,
+  PACTO_ROTO,
+  pactosPara,
+  preverVotoLaboral,
+  votarLaboral,
+} from './ley-laboral';
 import { cambioValido, type CambioMigracion } from './migracion';
 import { migracionDesde, preverVotoMigracion, votarMigracion } from './ley-migracion';
 import type { Sistema } from './motor';
@@ -135,7 +144,15 @@ export interface TramiteFamilias extends EnTramite {
   via: 'familias';
   cambio: CambioFamilias;
 }
-export type Tramite = TramiteLey | TramiteImpuestos | TramiteMigracion | TramiteFamilias;
+/** Una ley laboral registrada, con quienes la han pactado (Fase 37). */
+export interface TramiteLaboral extends EnTramite {
+  via: 'laboral';
+  cambio: CambioLaboral;
+  pactos?: Agente[];
+}
+/** Las leyes con palancas: se presentan con lo que cambian. */
+export type TramiteDePalancas = TramiteMigracion | TramiteFamilias | TramiteLaboral;
+export type Tramite = TramiteLey | TramiteImpuestos | TramiteDePalancas;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
 export interface Mesa {
@@ -228,6 +245,7 @@ export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVo
   if (tramite.via === 'familias') {
     return preverVotoFamilias(estado, tramite.cambio, tramite.campana);
   }
+  if (tramite.via === 'laboral') return preverVotoLaboral(estado, tramite.cambio, tramite);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -566,7 +584,11 @@ export function registrarImpuestos(
 
 /** ¿Se puede retirar? Solo lo que aún no vale. */
 export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
-  via === 'proyecto' || via === 'impuestos' || via === 'migracion' || via === 'familias';
+  via === 'proyecto' ||
+  via === 'impuestos' ||
+  via === 'migracion' ||
+  via === 'familias' ||
+  via === 'laboral';
 
 /** La ley de migración o de familias que está en trámite. */
 export const migracionEnTramite = (
@@ -578,12 +600,16 @@ export const familiasEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteFamilias | null =>
   (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteFamilias => x.via === 'familias') ?? null;
+export const laboralEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteLaboral | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteLaboral => x.via === 'laboral') ?? null;
 
 /**
- * El jugador presenta una ley de población (tareas f35-t2 y f35-t3): se vota unas semanas después o, donde no
+ * El jugador presenta una ley con palancas (migración, familias o laboral): se vota unas semanas después o, donde no
  * se vota, vale desde hoy. Solo puede haber una de cada en trámite, y entre una y otra pasan unos meses.
  */
-function registrarDePoblacion<T extends TramiteMigracion | TramiteFamilias>(
+function registrarDePalancas<T extends TramiteDePalancas>(
   partida: Partida,
   via: T['via'],
   cambio: T['cambio'] | null,
@@ -611,7 +637,7 @@ export function registrarMigracion(
 ): { hecho?: Acontecimiento; tramite?: TramiteMigracion } | null {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais]!;
-  return registrarDePoblacion<TramiteMigracion>(
+  return registrarDePalancas<TramiteMigracion>(
     partida,
     'migracion',
     cambioValido(estado, pide),
@@ -626,13 +652,52 @@ export function registrarFamilias(
 ): { hecho?: Acontecimiento; tramite?: TramiteFamilias } | null {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais]!;
-  return registrarDePoblacion<TramiteFamilias>(
+  return registrarDePalancas<TramiteFamilias>(
     partida,
     'familias',
     cambioDeFamilias(estado, pide),
     familiasDesde(estado, partida.fecha),
     (cambio) => votarFamilias(partida, pais, cambio, azar),
   );
+}
+
+/**
+ * La ley laboral (Fase 37): si se pactó, cuenta con quienes la pactaron; si se presenta otra que les gusta
+ * menos, el pacto se rompe.
+ */
+export function registrarLaboral(
+  partida: Partida,
+  pide: CambioLaboral,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteLaboral } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  const cambio = cambioLaboral(estado, pide);
+  const { valen, rotos } =
+    cambio && estado.laboral
+      ? pactosPara(estado.laboral, cambio, partida.fecha)
+      : { valen: [], rotos: [] };
+  const registrada = registrarDePalancas<TramiteLaboral>(
+    partida,
+    'laboral',
+    cambio,
+    laboralDesde(estado, partida.fecha),
+    (suyo) => votarLaboral(partida, pais, suyo, azar, { pactos: valen }),
+  );
+  if (!registrada) return null;
+  if (registrada.tramite && valen.length > 0) registrada.tramite.pactos = valen;
+  const { opinion, palabra } = PACTO_ROTO;
+  for (const quien of rotos) {
+    recordarle(estado, quien, { tipo: 'pactoRoto', puntos: opinion, meses: 18 }, partida.fecha);
+    if (estado.reuniones) {
+      estado.reuniones.palabra = Math.max(0, estado.reuniones.palabra + palabra);
+    }
+  }
+  if (estado.laboral) {
+    delete estado.laboral.pactos;
+    delete estado.laboral.borrador;
+  }
+  return registrada;
 }
 
 /** Retira una ley antes de que se vote: cuesta algo de popularidad, menos que perder la votación. */
@@ -666,6 +731,11 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'familias') {
     const { cambio, vota, campana = 0 } = tramite;
     votarFamilias(partida, pais, cambio, azar, { fecha: vota, campana });
+    return;
+  }
+  if (tramite.via === 'laboral') {
+    const { cambio, vota, campana = 0, pactos = [] } = tramite;
+    votarLaboral(partida, pais, cambio, azar, { fecha: vota, campana, pactos });
     return;
   }
   const estado = conGobierno(partida, pais)!;

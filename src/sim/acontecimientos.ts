@@ -28,6 +28,7 @@ import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
 import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
+import type { CambioLaboral, PoliticaLaboral } from './laboral';
 import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
@@ -145,6 +146,8 @@ export interface Acontecimiento {
   migracion?: { cambio: CambioMigracion; antes: PoliticaMigratoria; personas?: number };
   /** En una ley de familias: lo que cambia, cómo era antes y lo que cuesta de más al año (dólares). */
   familias?: { cambio: CambioFamilias; antes: PoliticaFamilias; coste: number };
+  /** Lo mismo, en una ley laboral (Fase 37). */
+  laboral?: { cambio: CambioLaboral; antes: PoliticaLaboral; coste: number };
   /** En una decisión sobre las regiones: cuál, y qué cambia (src/sim/decidir-regiones.ts). */
   territorio?: HechoRegional;
   /** Cuando sale o llega gente que huye: cuántos, de dónde y a dónde (src/sim/refugiados.ts). */

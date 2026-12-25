@@ -82,6 +82,9 @@
     "familias": {
       "dias": 45
     },
+    "laboral": {
+      "dias": 45
+    },
     "retirar": -0.6
   },
   "$comentarioVoto": "Lo que suma o resta la medida en la votación: «base» (la oposición no da su voto a cambio de nada), «porPopularidad» por cada punto de popularidad que da, «porCoste» por lo que cuesta (en tanto por uno), «porImagen» por cada punto de imagen del ministro y «porUrgencia» por cada decreto ley, orden o vía de urgencia de los últimos meses.",

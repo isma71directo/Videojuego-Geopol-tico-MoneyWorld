@@ -78,7 +78,7 @@ export interface Votacion {
 export type LeyBanco = 'bancoIndependiente' | 'bancoIntervenido';
 /** Las leyes que no son de impuestos. */
 export type LeyVotada =
-  LeyBanco | 'salidaUnion' | 'fusionMinisterios' | 'migracion' | 'familias' | TipoLey;
+  LeyBanco | 'salidaUnion' | 'fusionMinisterios' | 'migracion' | 'familias' | 'laboral' | TipoLey;
 
 export type FactorVoto =
   | 'base'
@@ -100,6 +100,7 @@ export type FactorVoto =
   | 'urgencia'
   | 'campana'
   | 'coste'
+  | 'pacto'
   | 'crisis';
 
 /** Lo que se sabe antes de votar. */

@@ -30,6 +30,7 @@ import { ponerAsesores } from './asesores';
 import type { DemografiaPais } from '../datos/paises';
 import type { Demografia } from './demografia';
 import type { Familias } from './familias';
+import { ponerLaboral, type Laboral } from './laboral';
 import type { Migracion } from './migracion';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
@@ -172,6 +173,8 @@ export interface EstadoPais extends ValoresIniciales {
   familias?: Familias;
   /** Sus regiones, a dónde va la inversión y los planes en marcha (Fase 36). */
   territorio?: Territorio;
+  /** La ley laboral y lo que ya ha cambiado (Fase 37). */
+  laboral?: Laboral;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
@@ -311,6 +314,7 @@ export function crearPartida(
   };
   estrenarMigracion(partida, paises);
   ponerRegiones(partida);
+  ponerLaboral(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

@@ -1255,7 +1255,7 @@
         "educacion": "Educación",
         "defensa": "Defensa",
         "resto": "Otros ministerios",
-        "poblacion": "Migración y familias"
+        "poblacion": "Migración, familias y trabajo"
       },
       "partidas": {
         "personal": "Personal",
@@ -3410,6 +3410,21 @@
           "titular": "El Parlamento de {pais} rechaza la ley de familias",
           "texto": "El Gobierno pierde la votación y las medidas de población no cambian."
         },
+        "laboralAprobada": {
+          "nombre": "Más derechos laborales",
+          "titular": "{pais} aprueba una ley laboral que protege más a los trabajadores",
+          "texto": "La ley cambia las condiciones de trabajo o las prestaciones. Los salarios lo notan pronto; el empleo, a lo largo de un año."
+        },
+        "laboralRecortada": {
+          "nombre": "Reforma laboral",
+          "titular": "{pais} aprueba una reforma laboral",
+          "texto": "La ley da más facilidades a las empresas o recorta las prestaciones. El empleo lo nota a lo largo de un año."
+        },
+        "laboralRechazada": {
+          "nombre": "Ley laboral rechazada",
+          "titular": "El Parlamento de {pais} rechaza la ley laboral",
+          "texto": "El Gobierno pierde la votación y las condiciones de trabajo no cambian."
+        },
         "repartoInversion": {
           "nombre": "Reparto de la inversión",
           "titular": "{pais} cambia el reparto de la inversión pública",
@@ -3777,7 +3792,8 @@
         "campana": "Campaña para explicarla",
         "oposicion": "Relación con la oposición",
         "acuerdos": "Acuerdos y represalias",
-        "coste": "Coste de la medida"
+        "coste": "Coste de la medida",
+        "pacto": "Pacto con sindicatos o empresarios"
       },
       "llevar": "Registrar la ley",
       "decretar": "Aprobar por decreto",
@@ -3981,7 +3997,8 @@
           "salidaUnion": "Ley para dejar de compartir la moneda",
           "fusionMinisterios": "Unión de ministerios",
           "migracion": "Ley de migración",
-          "familias": "Ley de familias"
+          "familias": "Ley de familias",
+          "laboral": "Ley laboral"
         }
       },
       "fijar": {
@@ -4997,7 +5014,8 @@
         "orden": "Orden en vigor. Los tribunales deciden el {fecha} si la suspenden ({n}).",
         "impuestos": "Se vota el {fecha}.",
         "migracion": "Se vota el {fecha}.",
-        "familias": "Se vota el {fecha}."
+        "familias": "Se vota el {fecha}.",
+        "laboral": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -6450,7 +6468,8 @@
         "presion": "La presión sobre su deuda",
         "acreedor": "La deuda suya que se ha comprado",
         "lealtad": "Su lealtad",
-        "cohesion": "La diferencia entre las regiones"
+        "cohesion": "La diferencia entre las regiones",
+        "laboral": "La ley laboral, frente a la de 2010"
       },
       "recuerdos": {
         "conversacion": "La última conversación",
@@ -6548,7 +6567,8 @@
           "enVigor": "Ya hay un acuerdo sobre esto en vigor.",
           "porFirmar": "Ya hay un acuerdo sobre esto pendiente de firma.",
           "procedencia": "Casi nadie entra sin permiso desde ese país.",
-          "trabajadores": "No quedan empleos para más personas de fuera, o ese país no tiene trabajadores que quieran venir."
+          "trabajadores": "No quedan empleos para más personas de fuera, o ese país no tiene trabajadores que quieran venir.",
+          "borrador": "Primero hay que preparar la ley en Economía › Trabajo."
         },
         "fin": {
           "acuerdo": "Hay acuerdo",
@@ -6753,7 +6773,8 @@
         "repetida": "Ya se ha conseguido antes",
         "pendientes": "Promesas sin cumplir todavía",
         "reciente": "Hace poco de la última reunión",
-        "gesto": "No se pide nada"
+        "gesto": "No se pide nada",
+        "ley": "Lo que le parece la ley"
       },
       "peticiones": {
         "pazSocial": {
@@ -6771,10 +6792,20 @@
           "texto": "Pedir subidas pequeñas. Los precios suben menos, pero a los trabajadores no les gusta.",
           "hecho": "pedir subidas pequeñas de los salarios"
         },
+        "pactoSindical": {
+          "nombre": "Pactar la ley laboral",
+          "texto": "Acordar la ley que se ha preparado en Economía › Trabajo. Tendrá más votos y no habrá huelga por ella.",
+          "hecho": "pactar la ley laboral"
+        },
         "mantenerEmpleo": {
           "nombre": "Evitar despidos",
           "texto": "No cerrar fábricas ni despedir durante un año.",
           "hecho": "evitar los despidos durante un año"
+        },
+        "pactoPatronal": {
+          "nombre": "Pactar la ley laboral",
+          "texto": "Acordar la ley que se ha preparado en Economía › Trabajo. Tendrá más votos.",
+          "hecho": "pactar la ley laboral"
         },
         "invertir": {
           "nombre": "Invertir en el país",
@@ -7530,6 +7561,43 @@
         "renta": "Renta",
         "paro": "Paro",
         "conPlan": "con plan"
+      }
+    },
+    "laboral": {
+      "sinMinimo": "Sin salario mínimo",
+      "unidades": {
+        "jornada": "{n} horas",
+        "despido": "{n} días",
+        "duracion": "{n} meses"
+      },
+      "medidas": {
+        "minimo": {
+          "nombre": "Salario mínimo"
+        },
+        "jornada": {
+          "nombre": "Jornada máxima a la semana"
+        },
+        "despido": {
+          "nombre": "Indemnización por despido"
+        },
+        "temporales": {
+          "nombre": "Contratos temporales permitidos"
+        },
+        "convenios": {
+          "nombre": "Trabajadores con convenio"
+        },
+        "cuantia": {
+          "nombre": "Prestación por desempleo"
+        },
+        "duracion": {
+          "nombre": "Duración de la prestación"
+        },
+        "renta": {
+          "nombre": "Renta mínima"
+        },
+        "dependencia": {
+          "nombre": "Atención a la dependencia"
+        }
       }
     }
   },

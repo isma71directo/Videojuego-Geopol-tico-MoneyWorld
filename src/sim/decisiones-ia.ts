@@ -165,6 +165,10 @@ export const DECISIONES_HACIENDA = {
   familiasAprobada: 'igualdad',
   familiasRecortada: 'igualdad',
   familiasRechazada: 'igualdad',
+  // La ley laboral (src/sim/ley-laboral.ts).
+  laboralAprobada: 'trabajo',
+  laboralRecortada: 'trabajo',
+  laboralRechazada: 'trabajo',
   // Las regiones (src/sim/decidir-regiones.ts).
   repartoInversion: 'territorial',
   planRegional: 'territorial',
@@ -285,6 +289,7 @@ export function anotarDecision(
     ley?: TipoLey;
     migracion?: Acontecimiento['migracion'];
     familias?: Acontecimiento['familias'];
+    laboral?: Acontecimiento['laboral'];
     territorio?: Acontecimiento['territorio'];
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
@@ -316,6 +321,7 @@ export function anotarDecision(
     ...(datos.ley ? { ley: datos.ley } : {}),
     ...(datos.migracion ? { migracion: datos.migracion } : {}),
     ...(datos.familias ? { familias: datos.familias } : {}),
+    ...(datos.laboral ? { laboral: datos.laboral } : {}),
     ...(datos.territorio ? { territorio: datos.territorio } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),
@@ -372,19 +378,22 @@ export function aprobarLey(
     },
   ];
   // Algunas acaban en una huelga unos días después.
-  if (azar.probabilidad(ley.protesta ?? 0)) {
-    const huelga: Previsto = {
-      tipo: 'huelga',
-      pais,
-      fecha: sumarDias(fecha, azar.entero(5, 25)),
-      lugar: 0,
-      intensidad: azar.entero(2, 4),
-    };
-    partida.previstos = [...(partida.previstos ?? []), huelga].sort((a, b) =>
-      a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0,
-    );
-  }
+  if (azar.probabilidad(ley.protesta ?? 0)) preverHuelga(partida, pais, fecha, azar);
   return id;
+}
+
+/** Unos días después de lo que se ha aprobado hay una huelga general. */
+export function preverHuelga(partida: Partida, pais: string, fecha: string, azar: Azar): void {
+  const huelga: Previsto = {
+    tipo: 'huelga',
+    pais,
+    fecha: sumarDias(fecha, azar.entero(5, 25)),
+    lugar: 0,
+    intensidad: azar.entero(2, 4),
+  };
+  partida.previstos = [...(partida.previstos ?? []), huelga].sort((a, b) =>
+    a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0,
+  );
 }
 
 /** Se ve cómo ha salido una ley: cambia la productividad, la popularidad y su ministerio. */

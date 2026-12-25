@@ -12,6 +12,7 @@
  */
 import { conDatos, type PaisConDatos, type TipoAcontecimiento } from './acontecimientos';
 import { crearAzar } from './azar';
+import { opinionLaboral } from './laboral';
 import config from './config/personajes.json';
 import territorio from './config/regiones.json';
 import { crecimientoInteranual, pibNominal } from './economia';
@@ -101,6 +102,7 @@ export type MotivoOpinion =
   | 'escandalo'
   | 'dinero'
   | 'cohesion'
+  | 'laboral'
   | 'cercania'
   | 'ayuda'
   | 'presion'
@@ -261,7 +263,7 @@ export function motivosDeOpinion(
   const estado = partida.paises[propio];
   if (!conDatos(estado)) return [];
   const { clase, id, semilla, intereses } = personaje;
-  const { economia, presupuesto, popularidad, reuniones } = estado;
+  const { economia, presupuesto, popularidad, reuniones, laboral } = estado;
   const motivos: { motivo: MotivoOpinion; puntos: number }[] = [];
   const sumar = (motivo: MotivoOpinion, puntos: number, maximo: number = o.maximo): void => {
     const n = redondo(entre(puntos, -maximo, maximo));
@@ -289,11 +291,15 @@ export function motivosDeOpinion(
       sumar('paro', o.paro * 100 * (economia.paro - de2010.paro));
       sumar('precios', o.precios * 100 * Math.max(0, economia.inflacion - o.preciosDesde));
       sumar('impuestos', o.impuestos * 100 * (impuestos.personas - de2010.impuestos.personas));
+      if (laboral)
+        sumar('laboral', opinionLaboral('sindicatos', laboral.politica, laboral.base), 40);
       break;
     case 'empresarios': {
       const crece = crecimientoInteranual(economia);
       if (crece !== null) sumar('crecimiento', o.crecimiento * 100 * (crece - o.crecimientoNormal));
       sumar('impuestos', o.impuestos * 100 * (impuestos.empresas - de2010.impuestos.empresas));
+      if (laboral)
+        sumar('laboral', opinionLaboral('empresarios', laboral.politica, laboral.base), 40);
       break;
     }
     case 'oposicion': {
@@ -361,13 +367,19 @@ export interface Influencia {
 }
 
 /** Lo que cambia por lo que piensa uno de los del país, frente a lo que pensaba en 2010. */
-export function influenciaDe(clase: DelPais, opinion: number, en2010: number): Influencia {
+export function influenciaDe(
+  clase: DelPais,
+  opinion: number,
+  en2010: number,
+  /** La fuerza que tiene, frente a la de 2010 (los sindicatos, según la ley laboral). */
+  fuerza = 1,
+): Influencia {
   const d = influye[clase] as {
     sucesos?: Partial<Record<TipoAcontecimiento, number>>;
     votos?: number;
     alMes?: number;
   };
-  const disgusto = entre((en2010 - opinion) / 50, -1, 1);
+  const disgusto = entre((en2010 - opinion) / 50, -1, 1) * fuerza;
   return {
     ...(d.sucesos
       ? {

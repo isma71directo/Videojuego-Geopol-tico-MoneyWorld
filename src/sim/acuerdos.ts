@@ -15,10 +15,12 @@ import config from './config/reuniones.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, cambiarEmpleo, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
+import { pactar, type Agente } from './laboral';
 import { cesarMinistro, ponerRendimientos } from './ministros';
 import {
   dineroQueDa,
   duraderos,
+  exigeBorrador,
   escalaDe,
   fuerzaDe,
   inmediatos,
@@ -212,6 +214,8 @@ export function firmar(
     ...(pide ? { pide } : {}),
   });
   aplicar(partida, personaje, deUnaVez, hecho.id);
+  // (El pacto de una ley laboral: vale para la que se ha llevado a la reunión.)
+  if (exigeBorrador(pide) && estado.laboral) pactar(estado.laboral, id as Agente, fecha);
   if (recibe > 0 && otro) {
     if (d!.prestamo) {
       const { presupuesto } = estado;

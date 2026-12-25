@@ -12,6 +12,7 @@ import config from './config/reuniones.json';
 import { tutelado } from './decisiones-ia';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
+import { AGENTES, ganasDePactar, type Agente } from './laboral';
 import { sePuedeCambiar } from './ministros';
 import type { Partida } from './partida';
 import { CARACTER, opinionDe, type ClasePersonaje, type Personaje } from './personajes';
@@ -67,7 +68,7 @@ interface Definicion extends EfectosInmediatos, Omit<EfectosDuraderos, 'servicio
 export interface DefinicionPeticion extends Definicion {
   clase: ClasePersonaje;
   base: number;
-  exige?: 'vota' | 'apuros' | 'procedencia' | 'trabajadores';
+  exige?: 'vota' | 'apuros' | 'procedencia' | 'trabajadores' | 'borrador';
   /** Un préstamo o una ayuda: tanto por uno de los ingresos propios y de los del otro. */
   prestamo?: number;
   prestamoOtro?: number;
@@ -111,10 +112,17 @@ export type FactorMesa =
   | 'promesa'
   | 'amenaza'
   | 'situacion'
+  | 'ley'
   | 'repetida'
   | 'pendientes'
   | 'reciente'
   | 'gesto';
+
+/** ¿Es el pacto de una ley laboral? */
+export const exigeBorrador = (pide: TipoPeticion | null): boolean =>
+  pide !== null && PETICION[pide].exige === 'borrador';
+const esAgente = (clase: ClasePersonaje): clase is Agente =>
+  (AGENTES as readonly string[]).includes(clase);
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const propio = (partida: Partida): PaisConDatos =>
@@ -176,7 +184,7 @@ export function enApuros(
 }
 
 export type Impedimento =
-  'vota' | 'apuros' | 'procedencia' | 'trabajadores' | 'enVigor' | 'porFirmar';
+  'vota' | 'apuros' | 'procedencia' | 'trabajadores' | 'borrador' | 'enVigor' | 'porFirmar';
 
 /** Por qué no se puede pedir algo hoy, o null si se puede. */
 export function impedimentoPeticion(
@@ -194,6 +202,8 @@ export function impedimentoPeticion(
   if (exige === 'trabajadores' && !tieneSentido(partida, personaje.pais, 'trabajadores')) {
     return 'trabajadores';
   }
+  // (Para pactar una ley laboral hay que llevarla preparada: Fase 37.)
+  if (exige === 'borrador' && !estado.laboral?.borrador) return 'borrador';
   if (
     estado.reuniones?.acuerdos?.some(
       (a) => a.con === personaje.id && a.pide === pide && a.hasta > partida.fecha,
@@ -358,6 +368,9 @@ export function preverPropuesta(
     if (promesa) sumar('promesa', caracter.promesa * PROMESA[promesa.tipo].vale * palabra);
     if (propuesta.amenaza) {
       sumar('amenaza', caracter.amenaza * POR_CLASE[clase].amenaza.vale * palabra);
+    }
+    if (esAgente(clase) && exigeBorrador(pide) && estado.laboral?.borrador) {
+      sumar('ley', ganasDePactar(clase, estado.laboral, estado.laboral.borrador));
     }
     if (clase === 'oposicion') {
       // (A un Gobierno popular cuesta más decirle que no.)

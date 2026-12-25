@@ -18,6 +18,7 @@ import { el } from './dom';
 import { boton, porCiento } from './gobierno-piezas';
 import { conSigno, nombreDeLaLey } from './hechos-vista';
 import { describirFamilias } from './nombres-familias';
+import { describirLaboral } from './nombres-laborales';
 import { describirMigracion } from './nombres-migracion';
 import { previsionVoto } from './parlamento-vista';
 
@@ -35,6 +36,10 @@ function cambiosDe(tramite: Tramite, estado: EstadoPais): string[] {
     const antes = estado.familias?.politica;
     return antes ? describirFamilias({ cambio: tramite.cambio, antes }) : [];
   }
+  if (tramite.via === 'laboral') {
+    const antes = estado.laboral?.politica;
+    return antes ? describirLaboral({ cambio: tramite.cambio, antes }) : [];
+  }
   if (tramite.via !== 'migracion' || !estado.migracion) return [];
   const { politica, irregulares } = estado.migracion;
   const { cambio } = tramite;
@@ -44,8 +49,8 @@ function cambiosDe(tramite: Tramite, estado: EstadoPais): string[] {
 
 /** «Ley de impuestos: IVA», «Ley de impuestos (3 cambios)» o el nombre de la medida. */
 export function nombreDelTramite(tramite: Tramite): string {
-  if (tramite.via === 'migracion' || tramite.via === 'familias') return nombreDeLaLey(tramite.via);
-  if (tramite.via !== 'impuestos') return nombreDeLaLey(tramite.ley);
+  if ('ley' in tramite) return nombreDeLaLey(tramite.ley);
+  if (tramite.via !== 'impuestos') return nombreDeLaLey(tramite.via);
   const { cambios } = tramite;
   return cambios.length === 1
     ? t(`${c}.leyImpuesto`, { impuesto: t(`juego.impuestos.nombres.${cambios[0]!.impuesto}`) })

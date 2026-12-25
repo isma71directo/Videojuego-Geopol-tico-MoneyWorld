@@ -144,8 +144,11 @@ export function loQueInfluye(partida: Partida, quien: DelPais): Influencia {
   const personaje = personajeDe(partida, quien);
   if (!personaje) return {};
   const opinion = opinionDe(partida, personaje);
-  const { opiniones } = partida.paises[partida.jugador.paisId]!.reuniones!.en2010;
-  return influenciaDe(quien, opinion, opiniones?.[quien] ?? opinion);
+  const { reuniones, laboral } = partida.paises[partida.jugador.paisId]!;
+  const { opiniones } = reuniones!.en2010;
+  const fuerza =
+    quien === 'sindicatos' && laboral ? laboral.sindical / Math.max(1, laboral.base.sindical) : 1;
+  return influenciaDe(quien, opinion, opiniones?.[quien] ?? opinion, Math.min(2, fuerza));
 }
 
 /** Los acuerdos, las represalias y las amenazas que siguen contando. */

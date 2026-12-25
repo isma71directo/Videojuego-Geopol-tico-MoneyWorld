@@ -87,6 +87,9 @@ export interface EfectosImpuestos {
   serie: { gini: number[]; empresas: number[] };
   /** Los puntos de Gini que pone o quita lo que se separan las rentas de las regiones (Fase 36). */
   territorio?: number;
+  /** Los que pone o quita la ley laboral, y lo que pagan de más las empresas por ella (% del PIB; Fase 37). */
+  laboral?: number;
+  costeLaboral?: number;
   /** Lo previsto con los últimos impuestos aprobados (tarea f25-t2; solo el jugador). */
   prevista?: PrevisionRecordada;
 }
@@ -162,7 +165,9 @@ export function efectosIniciales(
 /** Lo que pagan de más las empresas que al empezar (% del PIB; negativo, de menos). */
 export function presionEmpresas(presupuesto: PresupuestoPais): number {
   const { efectos, impuestos } = presupuesto;
-  return efectos ? pesoDeLosImpuestos(impuestos).empresas - efectos.base.empresas : 0;
+  return efectos
+    ? pesoDeLosImpuestos(impuestos).empresas - efectos.base.empresas + (efectos.costeLaboral ?? 0)
+    : 0;
 }
 
 /** El Gini al que lleva lo que hay ahora. */
@@ -176,7 +181,8 @@ export function giniObjetivo(presupuesto: PresupuestoPais, economia: EconomiaPai
       (pesoDeLosImpuestos(impuestos).reparto - base.reparto) +
       d.porParo * (economia.paro * 100 - base.paro) +
       d.porAyudas * (ayudasDe(presupuesto, economia) - base.ayudas) +
-      (efectos.territorio ?? 0),
+      (efectos.territorio ?? 0) +
+      (efectos.laboral ?? 0),
     Math.min(d.minimo, base.gini),
     Math.max(d.maximo, base.gini),
   );

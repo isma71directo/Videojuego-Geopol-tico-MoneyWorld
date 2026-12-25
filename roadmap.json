@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.37.0",
-  "actualizado": "2026-12-25T11:32:59Z",
+  "actualizado": "2026-12-25T11:45:29Z",
   "faseActiva": "fase-37",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fase 36 (v0.37.0) terminada: la población se reparte entre las regiones de cada país y se mueve entre ellas. En Política › Regiones se ve en un mapa, se decide a dónde va la inversión y se aprueban planes para las regiones que pierden gente; los movimientos se ven animados en el mapa.",
-    "siguientePaso": "Fase 37 (mercado laboral): f37-t1, motor de la ley laboral (salario mínimo, jornada, despido, temporalidad y convenios), que se puede pactar con sindicatos y empresarios en una reunión.",
+    "resumen": "Fase 37 en curso. Hecha la tarea f37-t1: el motor de la ley laboral (nueve medidas), lo que cuesta y lo que da cada una, la votación, el pacto con sindicatos y empresarios y lo que hace la IA.",
+    "siguientePaso": "f37-t2: pantalla «Economía › Trabajo» con la ley laboral, las prestaciones y los botones para pactarla.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR de la v0.37.0 (Fase 36). Mientras tanto se sigue con la Fase 37 en la misma rama."
     ]
@@ -2042,20 +2042,20 @@
       "dependeDe": ["fase-36"],
       "hechoCuando": "El mercado laboral responde a las leyes y al salario mínimo",
       "pruebaJugador": "Subir el salario mínimo y ver el paro al cabo de un año",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f37-t1",
           "titulo": "Salario mínimo y medio, jornada, despido, temporalidad, convenios colectivos y poder sindical",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f37-t2",
           "titulo": "Prestación por desempleo, renta mínima y dependencia",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         },
         {
