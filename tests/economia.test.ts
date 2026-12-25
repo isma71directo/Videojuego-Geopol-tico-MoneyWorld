@@ -7,6 +7,7 @@ import { ponerRegiones } from '../src/sim/regiones';
 import { ponerEducacion } from '../src/sim/educacion';
 import { ponerCombustibles } from '../src/sim/combustibles';
 import { ponerResiduos } from '../src/sim/residuos';
+import { ponerTelecom } from '../src/sim/telecom';
 import { ponerEnergia } from '../src/sim/energia';
 import { ponerInfraestructuras } from '../src/sim/infraestructuras';
 import { ponerConexion } from '../src/sim/transporte';
@@ -388,6 +389,8 @@ describe('en la partida (tarea f15-t2)', () => {
     // (Y su petróleo y su gas, Fase 47.)
     ponerCombustibles(cargada);
     ponerResiduos(cargada.paises);
+    // (E internet, Fase 48.)
+    ponerTelecom(cargada);
     ponerConexion(cargada);
     expect(cargada).toEqual(partida);
   });

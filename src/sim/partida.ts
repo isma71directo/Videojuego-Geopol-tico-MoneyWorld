@@ -39,6 +39,7 @@ import { ponerRegiones, type Territorio } from './regiones';
 import { ponerEducacion, type Educacion } from './educacion';
 import { ponerConexion } from './transporte';
 import { ponerResiduos } from './residuos';
+import { ponerTelecom, type Telecom } from './telecom';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
 import { ponerEnergia, type Energia } from './energia';
 import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
@@ -204,6 +205,8 @@ export interface EstadoPais extends ValoresIniciales {
   infraestructuras?: Infraestructuras;
   /** La electricidad: lo que se gasta, lo que se produce y lo que se decide para las centrales (Fase 45). */
   energia?: Energia;
+  /** Internet y las telecomunicaciones (Fase 48). */
+  telecom?: Telecom;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -354,6 +357,7 @@ export function crearPartida(
   ponerEnergia(partida);
   ponerCombustibles(partida);
   ponerResiduos(partida.paises);
+  ponerTelecom(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

@@ -115,6 +115,9 @@ export type Efecto =
   | 'vuelveSuministro'
   | 'buscaYacimiento'
   | 'yacimientoEncontrado'
+  | 'redNueva'
+  | 'ciberataque'
+  | 'coberturaEnElMapa'
   | 'alertaHuelga'
   | 'alertaConvocatoria'
   | 'planRegional'
@@ -562,6 +565,34 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.16, duracion: 0.12, frecuencia: 440, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.3, duracion: 0.12, frecuencia: 554.4, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.44, duracion: 0.34, frecuencia: 659.3, volumen: 0.13 },
+  ],
+  // Una red nueva que empieza a funcionar: la señal busca y engancha.
+  redNueva: [
+    { forma: 'sine', inicio: 0, duracion: 0.07, frecuencia: 880, volumen: 0.08 },
+    { forma: 'sine', inicio: 0.11, duracion: 0.07, frecuencia: 880, volumen: 0.08 },
+    { forma: 'triangle', inicio: 0.24, duracion: 0.12, frecuencia: 1174.7, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.35, duracion: 0.3, frecuencia: 1568, volumen: 0.11 },
+  ],
+  // Un ciberataque: datos que se atropellan y un tono que cae.
+  ciberataque: [
+    { forma: 'square', inicio: 0, duracion: 0.04, frecuencia: 1500, volumen: 0.05 },
+    { forma: 'square', inicio: 0.06, duracion: 0.04, frecuencia: 1100, volumen: 0.05 },
+    { forma: 'square', inicio: 0.12, duracion: 0.04, frecuencia: 1800, volumen: 0.05 },
+    { forma: 'square', inicio: 0.18, duracion: 0.04, frecuencia: 700, volumen: 0.05 },
+    {
+      forma: 'sawtooth',
+      inicio: 0.26,
+      duracion: 0.44,
+      frecuencia: 260,
+      frecuenciaFinal: 110,
+      volumen: 0.1,
+    },
+  ],
+  // La cobertura que se extiende por el mapa: tres ondas cada vez más lejos.
+  coberturaEnElMapa: [
+    { forma: 'sine', inicio: 0, duracion: 0.1, frecuencia: 659.3, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.09, duracion: 0.1, frecuencia: 784, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.18, duracion: 0.12, frecuencia: 987.8, volumen: 0.05 },
   ],
   // Una obra que se inaugura: la tijera en la cinta y una fanfarria corta.
   obraInaugurada: [

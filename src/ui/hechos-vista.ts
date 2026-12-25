@@ -19,6 +19,7 @@ import {
   nombreInfra,
   porMwh,
 } from './nombres-infraestructuras';
+import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
@@ -112,6 +113,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeLasInfraestructuras(hecho),
     accion: accionDe(hecho),
     region: hecho.territorio?.region ? nombreRegion(hecho.territorio.region) : '',
+    ...datosDeInternet(hecho, pais),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -355,6 +357,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   const { precio, apagon, combustible } = hecho.energia ?? {};
   for (const c of cifrasDelCombustible(combustible, hecho.tipo)) poner(...c);
   for (const c of cifrasDeLaNuclear(hecho.energia ?? {})) poner(...c);
+  for (const c of cifrasDeInternet(hecho.telecom)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -515,6 +518,12 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   residuos: 'almacen-nuclear',
   residuosCasi: 'uranio',
   residuosLlenos: 'uranio',
+  telecom: 'telecomunicaciones',
+  redMovil: 'antena',
+  redMovilLista: 'antena',
+  internetRegion: 'wifi',
+  tribunalInternet: 'justicia',
+  rescateDatos: 'escudo-digital',
   faltaCombustible: 'barril',
   subeCombustible: 'carburantes',
   bajaCombustible: 'carburantes',
@@ -656,6 +665,9 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   paroPozos: 'alertaConvocatoria',
   residuosCasi: 'alertaConvocatoria',
   residuosLlenos: 'corteLuz',
+  redMovilLista: 'alertaConvocatoria',
+  internetRegion: 'redNueva',
+  ciberataque: 'ciberataque',
   epidemiaNueva: 'avisoEpidemia',
   epidemiaLlega: 'alertaEpidemia',
   epidemiaAcaba: 'alertaBuenaNoticia',

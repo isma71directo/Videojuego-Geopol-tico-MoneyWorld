@@ -169,6 +169,7 @@ export const TRANSVERSALES_NUEVOS = [
   'educacion',
   'infraestructuras',
   'energia',
+  'telecomunicaciones',
 ] as const;
 export type TransversalNuevo = (typeof TRANSVERSALES_NUEVOS)[number];
 

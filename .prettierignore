@@ -17,5 +17,7 @@ src/sim/config/energia-2010.json
 # Generado por scripts/datos/40-red-electrica.ts (una línea por país).
 src/sim/config/red-electrica-2010.json
 
+# Generado por scripts/datos/42-telecom.ts (una línea por país).
+src/sim/config/telecom-2010.json
 # Generado por scripts/datos/41-combustibles.ts (una línea por país).
 src/sim/config/combustibles-2010.json

@@ -872,6 +872,25 @@ export function golpear(
   return destruido;
 }
 
+/** Cambia lo que produce cada sector (por uno: 1, igual); el PIB, con ellos. */
+export function moverSectores(economia: EconomiaPais, veces: (sector: Sector) => number): void {
+  const { sectores } = economia;
+  let antes = 0;
+  let ahora = 0;
+  for (const s of SECTORES) {
+    const sector = sectores[s];
+    const era = produccion(sector);
+    const por = veces(s);
+    sector.productividad *= por;
+    sector.valor *= por;
+    antes += era;
+    ahora += era * por;
+  }
+  const factor = antes > 0 ? ahora / antes : 1;
+  economia.pib *= factor;
+  economia.pibPotencial *= factor;
+}
+
 /**
  * Se va una parte de las empresas (negativa: llegan; tarea f25-t1), con su capital y con «empleos»
  * puestos por cada parte. Los que se quedan sin trabajo no encuentran otro enseguida: el paro

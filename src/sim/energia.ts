@@ -137,6 +137,8 @@ export interface Energia {
   /** El petróleo y el gas (Fase 47), lo que cambian la producción del país y lo que cuestan al Estado al año. */
   combustibles?: Combustibles;
   puestoCombustibles?: number;
+  /** Lo que gastan de más que en 2010 los centros de datos (TWh al año, Fase 48), y los megavatios de entonces. */
+  centros?: [demas: number, de2010: number];
   gastoCombustibles?: number;
   /** Los residuos nucleares (Fase 47). */
   residuos?: Residuos;
@@ -441,8 +443,14 @@ export function demandaDeHoy(estado: EstadoConEnergia): Record<UsoEnergia, numbe
     transporte: (hoy.pib / base.pib) ** D.transporte,
     campo: (hoy.campo / base.campo) ** D.campo,
   };
+  // (Los centros de datos, con los servicios.)
+  const centros = energia.centros?.[0] ?? 0;
   return Object.fromEntries(
-    USOS_ENERGIA.map((uso) => [uso, usos[uso] * veces[uso] * (uso === 'hogares' ? casas : resto)]),
+    USOS_ENERGIA.map((uso) => [
+      uso,
+      usos[uso] * veces[uso] * (uso === 'hogares' ? casas : resto) +
+        (uso === 'servicios' ? Math.max(-0.1 * usos.servicios, centros) : 0),
+    ]),
   ) as Record<UsoEnergia, number>;
 }
 

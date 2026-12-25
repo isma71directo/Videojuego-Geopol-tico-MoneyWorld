@@ -218,6 +218,13 @@ export const DECISIONES_HACIENDA = {
   bajaCombustible: 'energia',
   subeLuz: 'energia',
   bajaLuz: 'energia',
+  // Internet (src/sim/decidir-telecom.ts).
+  telecom: 'telecomunicaciones',
+  redMovil: 'telecomunicaciones',
+  redMovilLista: 'telecomunicaciones',
+  internetRegion: 'telecomunicaciones',
+  tribunalInternet: 'telecomunicaciones',
+  rescateDatos: 'telecomunicaciones',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',
@@ -353,6 +360,7 @@ export function anotarDecision(
     educacion?: Acontecimiento['educacion'];
     infraestructuras?: Acontecimiento['infraestructuras'];
     energia?: Acontecimiento['energia'];
+    telecom?: Acontecimiento['telecom'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -394,6 +402,7 @@ export function anotarDecision(
     ...(datos.educacion ? { educacion: datos.educacion } : {}),
     ...(datos.infraestructuras ? { infraestructuras: datos.infraestructuras } : {}),
     ...(datos.energia ? { energia: datos.energia } : {}),
+    ...(datos.telecom ? { telecom: datos.telecom } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

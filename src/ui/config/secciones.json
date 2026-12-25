@@ -173,7 +173,8 @@
         "obras": 43,
         "situacion": 43,
         "transporte": 44,
-        "energia": 45
+        "energia": 45,
+        "internet": 48
       }
     },
     "sanidad": {

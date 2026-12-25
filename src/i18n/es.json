@@ -701,6 +701,10 @@
           "energia": {
             "titulo": "Energía",
             "texto": "El mix eléctrico, el consumo y las centrales de cada tipo."
+          },
+          "internet": {
+            "titulo": "Internet",
+            "texto": "La fibra y las antenas de cada región, la ciberseguridad y los centros de datos."
           }
         }
       },
@@ -1369,7 +1373,7 @@
         "educacion": "Educación",
         "defensa": "Defensa",
         "resto": "Otros ministerios",
-        "poblacion": "Población, trabajo, obras y energía"
+        "poblacion": "Población, trabajo, obras, energía e internet"
       },
       "partidas": {
         "personal": "Personal",
@@ -2502,7 +2506,7 @@
         "ciberataque": {
           "nombre": "Ciberataque",
           "titular": "Ciberataque en {pais}",
-          "texto": "Bancos, empresas y ministerios pierden el acceso a sus sistemas."
+          "texto": "Bancos, empresas y ministerios pierden el acceso a sus sistemas. Con más ciberseguridad hay menos ataques."
         },
         "crisisBancaria": {
           "nombre": "Crisis de un banco",
@@ -3808,6 +3812,36 @@
           "nombre": "Sin sitio para los residuos",
           "titular": "Las centrales nucleares de {pais} empiezan a parar: no cabe más residuo",
           "texto": "Cada mes se detiene una parte de las centrales, hasta que haya sitio donde guardar lo que gastan."
+        },
+        "telecom": {
+          "nombre": "Decisión sobre internet",
+          "titular": "{pais} {decisionInternet}",
+          "texto": "Las redes tardan años en llegar a todas partes: el efecto se nota poco a poco."
+        },
+        "redMovil": {
+          "nombre": "Frecuencias de telefonía móvil",
+          "titular": "{pais} reparte las frecuencias {redMovil}",
+          "texto": "Las antenas nuevas empiezan por las ciudades. Hasta que lleguen a todas partes, se mantiene la red anterior."
+        },
+        "redMovilLista": {
+          "nombre": "Red móvil nueva",
+          "titular": "La red {redMovil} ya se puede instalar en {pais}",
+          "texto": "Falta repartir las frecuencias. Cuanto más se tarde, más se adelantan los demás países. Se decide en Política › Infraestructuras › Internet."
+        },
+        "internetRegion": {
+          "nombre": "Llegada de internet a una región",
+          "titular": "{redInternet} {region}",
+          "texto": "La red pública está terminada. El Estado cobra un alquiler a las empresas que la utilizan."
+        },
+        "tribunalInternet": {
+          "nombre": "Sentencia sobre internet",
+          "titular": "La justicia anula el control de internet en {pais}",
+          "texto": "Los jueces consideran que la medida es contraria a los derechos fundamentales y ordenan retirarla."
+        },
+        "rescateDatos": {
+          "nombre": "Respuesta a un ciberataque",
+          "titular": "{pais} {decisionInternet}",
+          "texto": "Pagar resuelve antes el problema, pero anima a otros atacantes. Recuperar los datos lleva meses."
         }
       },
       "clases": {
@@ -3884,7 +3918,13 @@
         "residuosAnios": "Años hasta llenarse",
         "residuosFuera": "Los trata",
         "cierranReactores": "Centrales cerradas para siempre",
-        "paranReactores": "Centrales paradas para revisarlas"
+        "paranReactores": "Centrales paradas para revisarlas",
+        "internetCobertura": "Cobertura prevista",
+        "internetMeses": "Listo en",
+        "internetIngreso": "Ingresos del Estado",
+        "ataqueObjetivo": "Servicio bloqueado",
+        "ataqueRescate": "Rescate que piden",
+        "ataqueMeses": "Tiempo de recuperación"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7923,6 +7963,11 @@
           "nombre": "Electricidad",
           "menos": "Recibe de otras",
           "mas": "Le sobra"
+        },
+        "internet": {
+          "nombre": "Conexión a internet",
+          "menos": "Sin conexión",
+          "mas": "Bien conectada"
         }
       },
       "region": {
@@ -9618,6 +9663,283 @@
         "aplicar": "Aplicar",
         "nota": "Cada central guarda lo que gasta en sus piscinas. Si se llenan y no hay otro sitio, tiene que parar."
       }
+    },
+    "internet": {
+      "sinDatos": "No hay datos de las telecomunicaciones de este país.",
+      "partes": {
+        "titulo": "Partes de Internet",
+        "cobertura": "Cobertura",
+        "empresas": "Red y empresas",
+        "control": "Control y seguridad",
+        "centros": "Centros de datos"
+      },
+      "conexion": "Conexión del país",
+      "de100": "{n} de 100",
+      "ventaja": "Frente a países de renta parecida",
+      "usan": "Usan internet",
+      "precio": "Precio al mes",
+      "desde2010": "{n} desde 2010",
+      "igual": "Como en 2010",
+      "enLaProduccion": "Efecto en la producción",
+      "gasto": "Coste para el Estado",
+      "ingreso": "Ingreso para el Estado",
+      "alAnio": "{n} al año",
+      "comoFunciona": "La conexión reúne el internet fijo, el móvil y la parte de la población que lo usa. Un país peor conectado que otros de su renta produce menos; uno mejor conectado, más.",
+      "red": {
+        "fibra": "Fibra",
+        "movil": "Móvil {n}G"
+      },
+      "cobertura": {
+        "titulo": "Cobertura por regiones",
+        "queVer": "Ver en el mapa",
+        "ver": {
+          "nota": "Conexión",
+          "fibra": "Fibra",
+          "movil": "Móvil"
+        },
+        "region": "Región",
+        "fibra": "Hogares con fibra",
+        "movil": "Población con {n}G",
+        "nota": "Conexión",
+        "obras": "Red pública",
+        "elegir": "Desplegar",
+        "cerrar": "Cerrar",
+        "enObras": "En marcha",
+        "media": "Media del país",
+        "enElMapa": "Ver en el mapa del mundo"
+      },
+      "despliega": {
+        "titulo": "Red pública en {region}",
+        "tituloPais": "Red pública",
+        "que": "Red",
+        "hasta": "Cobertura",
+        "hoy": "Cobertura actual",
+        "solas": "Llegarían las empresas",
+        "llega": {
+          "fibra": "Hogares nuevos",
+          "movil": "Población nueva"
+        },
+        "coste": "Coste",
+        "dura": "Duración",
+        "popularidad": "Popularidad",
+        "empezar": "Empezar el despliegue",
+        "nota": "El coste se reparte entre los meses que dura. Después, el Estado cobra un alquiler a las empresas.",
+        "impide": {
+          "yaEsta": "La región ya tiene esa cobertura.",
+          "enMarcha": "Ya hay un despliegue de esta red en la región.",
+          "muchas": "Como máximo puede haber {n} despliegues a la vez."
+        }
+      },
+      "enMarcha": {
+        "titulo": "Despliegues en marcha",
+        "uno": {
+          "fibra": "Fibra en {region}, hasta el {n} %",
+          "movil": "Antenas en {region}, hasta el {n} %"
+        },
+        "faltan": "Faltan {n} meses",
+        "falta": "Falta un mes",
+        "cancelar": "Cancelar"
+      },
+      "espera": {
+        "titulo": "Red móvil {n}G",
+        "aviso": "La red {n}G ya se puede instalar. Falta repartir las frecuencias.",
+        "decidir": "Decidir",
+        "texto": "Las antenas no se instalan hasta que el Estado reparte las frecuencias. La forma de repartirlas cambia lo que ingresa, el ritmo y el precio.",
+        "textoPublica": "La red es del Estado: no hay subasta ni ingresos. Las antenas empiezan a instalarse en cuanto se decide.",
+        "empezar": "Instalar la red {n}G",
+        "repartir": "Repartir las frecuencias",
+        "ingreso": "Ingresos",
+        "ritmo": "Ritmo de instalación",
+        "precio": "Precio al mes",
+        "minimo": "Cobertura mínima en cada región",
+        "sinMinimo": "Ninguna",
+        "normal": "Normal"
+      },
+      "subasta": {
+        "titulo": "Reparto de las frecuencias",
+        "caras": {
+          "nombre": "A la mejor oferta",
+          "texto": "El máximo de ingresos. A las empresas les queda menos dinero para antenas y suben el precio."
+        },
+        "medias": {
+          "nombre": "Precio moderado",
+          "texto": "Menos ingresos y un despliegue a ritmo normal."
+        },
+        "cobertura": {
+          "nombre": "Con cobertura obligatoria",
+          "texto": "Pocos ingresos. A cambio, las antenas tienen que llegar también al campo."
+        }
+      },
+      "dueno": {
+        "titulo": "Propiedad de la red",
+        "competencia": {
+          "nombre": "Varias empresas",
+          "texto": "Compiten entre sí: buen precio y ritmo rápido donde hay clientes. Al campo llegan tarde."
+        },
+        "privada": {
+          "nombre": "Una sola empresa",
+          "texto": "Sin competencia, cobra más y despliega más despacio. El Estado ingresa dinero al concederla."
+        },
+        "publica": {
+          "nombre": "Empresa pública",
+          "texto": "Llega a más sitios y cobra menos, pero va más despacio y el Estado paga parte cada año."
+        },
+        "espera": "La propiedad ha cambiado hace poco. Se podrá cambiar otra vez dentro de {n} meses."
+      },
+      "ayuda": {
+        "titulo": "Ayudas a la red",
+        "0": "Ninguna",
+        "1": "20 % del coste",
+        "2": "40 % del coste",
+        "3": "60 % del coste"
+      },
+      "obliga": {
+        "titulo": "Cobertura obligatoria",
+        "0": "Ninguna",
+        "1": "92 % en móvil",
+        "2": "99 % en móvil"
+      },
+      "politica": "Normas para la red",
+      "control": {
+        "titulo": "Control de internet",
+        "libre": {
+          "nombre": "Libre",
+          "texto": "Sin control. Atrae empresas y centros de datos; las protestas y las malas noticias se conocen enseguida."
+        },
+        "vigilada": {
+          "nombre": "Vigilado",
+          "texto": "El Estado puede leer las comunicaciones. Hay menos protestas y menos ciberataques, y algo menos de confianza."
+        },
+        "censurada": {
+          "nombre": "Censurado",
+          "texto": "Páginas y redes sociales bloqueadas. Las protestas y las malas noticias se notan menos, pero las empresas se van."
+        },
+        "cortada": {
+          "nombre": "Cortado",
+          "texto": "Internet deja de funcionar. Casi no hay protestas, pero la producción cae y la popularidad baja cada mes."
+        },
+        "tribunal": "Donde hay elecciones, la justicia puede anular la censura o el corte.",
+        "protestas": "Protestas",
+        "ataques": "Ciberataques",
+        "produccion": "Producción",
+        "malasNoticias": "Efecto de las malas noticias"
+      },
+      "ciber": {
+        "titulo": "Ciberseguridad",
+        "0": "Mínima",
+        "1": "Básica",
+        "2": "Alta",
+        "3": "Muy alta",
+        "protege": "Protección",
+        "riesgo": "Ciberataques previstos",
+        "cadaAnio": "{n} al año",
+        "cada": "Uno cada {n} años",
+        "nota": "Los ciberataques aumentan todos los años. Con el mismo gasto, cada vez protege menos.",
+        "caido": "{ministerio}: servicios afectados hasta {fecha}"
+      },
+      "ataque": {
+        "titulo": "Ciberataque sin resolver",
+        "aviso": "Los atacantes han bloqueado {objetivo} y piden un rescate. Hay que decidir antes del {fecha}; si no, se recuperan los datos sin pagar.",
+        "objetivos": {
+          "hospitales": "los hospitales",
+          "hacienda": "la agencia de impuestos",
+          "transporte": "la red de transporte",
+          "energia": "las empresas de energía",
+          "universidades": "las universidades",
+          "policia": "los archivos de la policía"
+        },
+        "nombres": {
+          "hospitales": "Hospitales",
+          "hacienda": "Agencia de impuestos",
+          "transporte": "Red de transporte",
+          "energia": "Empresas de energía",
+          "universidades": "Universidades",
+          "policia": "Archivos de la policía"
+        },
+        "pagar": "Pagar el rescate",
+        "recuperar": "Recuperar los datos",
+        "siPagar": "Los servicios vuelven en pocos días, salvo que no devuelvan los datos: ocurre una de cada cinco veces. Durante dos años habrá más ataques.",
+        "siRecuperar": "Los servicios funcionan mal durante {n} meses. No anima a otros atacantes.",
+        "siRecuperar1": "Los servicios funcionan mal durante un mes. No anima a otros atacantes.",
+        "coste": "Coste",
+        "calidad": "Calidad del servicio",
+        "popularidad": "Popularidad"
+      },
+      "centros": {
+        "titulo": "Centros de datos",
+        "hay": "Potencia instalada",
+        "normales": "Con el atractivo de 2010",
+        "luz": "Electricidad que gastan",
+        "empleos": "Empleo",
+        "atrae": "Qué los atrae",
+        "factores": {
+          "luz": "Precio de la electricidad",
+          "conexion": "Conexión del país",
+          "control": "Control de internet",
+          "ayudas": "Ayudas"
+        },
+        "ayudas": {
+          "titulo": "Ayudas a los centros de datos",
+          "0": "Ninguna",
+          "1": "Moderadas",
+          "2": "Grandes"
+        },
+        "nota": "Se instalan donde la electricidad es barata, la conexión es buena e internet es libre. Dan trabajo e inversión, y gastan mucha electricidad."
+      },
+      "prevision": {
+        "hoy": "Hoy",
+        "en": "En {n} años",
+        "nota": "Conexión del país",
+        "fibra": "Hogares con fibra",
+        "movil": "Población con la red móvil más nueva",
+        "usan": "Usan internet",
+        "precio": "Precio al mes, frente a hoy",
+        "invierten": "Inversión de las empresas, al año",
+        "gasto": "Coste para el Estado, al año"
+      },
+      "cuestaAhora": "Coste inmediato",
+      "ingresaAhora": "Ingreso inmediato",
+      "cambiaGasto": "Gasto al año",
+      "confianza": "Confianza de las empresas",
+      "popularidad": "Popularidad",
+      "produccion": "Producción en {n} años",
+      "aplicar": "Aplicar",
+      "noticia": {
+        "dueno": {
+          "competencia": "abre la red de internet a varias empresas",
+          "privada": "deja la red de internet en manos de una sola empresa",
+          "publica": "pasa la red de internet a una empresa pública"
+        },
+        "ayudaSube": "aumenta las ayudas para llevar internet al campo",
+        "ayudaBaja": "reduce las ayudas para llevar internet al campo",
+        "obligaSube": "obliga a las empresas a dar más cobertura",
+        "obligaBaja": "exige menos cobertura a las empresas",
+        "control": {
+          "libre": "retira el control de internet",
+          "vigilada": "vigila las comunicaciones por internet",
+          "censurada": "censura internet",
+          "cortada": "corta internet"
+        },
+        "ciberSube": "refuerza la ciberseguridad",
+        "ciberBaja": "recorta la ciberseguridad",
+        "centrosSube": "aumenta las ayudas a los centros de datos",
+        "centrosBaja": "reduce las ayudas a los centros de datos",
+        "despliega": {
+          "fibra": "lleva la fibra a {region}",
+          "movil": "instala antenas en {region}"
+        },
+        "cancela": {
+          "fibra": "cancela la fibra en {region}",
+          "movil": "cancela las antenas en {region}"
+        },
+        "llega": {
+          "fibra": "La fibra llega a",
+          "movil": "La cobertura móvil llega a"
+        },
+        "pagar": "paga el rescate de sus datos",
+        "falla": "paga el rescate, pero no recupera los datos",
+        "recuperar": "recupera sus datos sin pagar el rescate"
+      }
     }
   },
   "hojaDeRuta": {
@@ -9887,7 +10209,12 @@
       "regasificadora": "Planta de gas licuado",
       "barril": "Barril de petróleo",
       "almacen-nuclear": "Almacén de residuos nucleares",
-      "almacen-profundo": "Almacén profundo de residuos"
+      "almacen-profundo": "Almacén profundo de residuos",
+      "antena": "Antena de telefonía móvil",
+      "escudo-digital": "Ciberseguridad",
+      "fibra": "Fibra óptica",
+      "red-cortada": "Internet cortado",
+      "servidores": "Centro de datos"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -10028,7 +10355,10 @@
       "corteSuministro": "Petróleo y gas: corte de suministro",
       "vuelveSuministro": "Petróleo y gas: vuelve el suministro",
       "buscaYacimiento": "Petróleo y gas: se busca un yacimiento",
-      "yacimientoEncontrado": "Petróleo y gas: yacimiento encontrado"
+      "yacimientoEncontrado": "Petróleo y gas: yacimiento encontrado",
+      "redNueva": "Internet: red nueva en marcha",
+      "ciberataque": "Internet: ciberataque",
+      "coberturaEnElMapa": "Internet: cobertura en el mapa"
     },
     "economia": {
       "titulo": "Economía de un país",

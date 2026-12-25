@@ -29,7 +29,9 @@ import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
 import type { HechoInfra } from './decidir-infraestructuras';
 import type { HechoEnergia } from './decidir-energia';
+import { trasElCiberataque, type HechoTelecom } from './decidir-telecom';
 import { conEnergia, riesgoNuclear } from './energia';
+import { conTelecom, frenaElControl } from './telecom';
 import { trasElAccidente } from './residuos';
 import { dondeSeVa, riesgoDeApagon } from './precio-luz';
 import type { HechoRegional } from './decidir-regiones';
@@ -168,6 +170,8 @@ export interface Acontecimiento {
   infraestructuras?: HechoInfra;
   /** En una decisión sobre las centrales, o si falta electricidad (Fase 45). */
   energia?: HechoEnergia;
+  /** Una decisión sobre internet, o un ciberataque (Fase 48). */
+  telecom?: HechoTelecom;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
@@ -298,7 +302,8 @@ export function probabilidadAlMes(
       : tipo === 'apagon' && conEnergia(estado)
         ? // (Y un apagón, según cómo está la red eléctrica: tarea f46-t2.)
           riesgoDeApagon(estado, riesgoDe(tipo, id))
-        : riesgoDe(tipo, id);
+        : // (Los ciberataques crecen cada año, más si el país no se protege: tarea f48-t2.)
+          riesgoDe(tipo, id) * (tipo === 'ciberataque' ? (estado.telecom?.amenaza ?? 1) : 1);
   if (riesgo <= 0) return 0;
   const servicio = servicioDe(estado, definicion.ministerio);
   const alAnio =
@@ -309,7 +314,8 @@ export function probabilidadAlMes(
       ? tamanoDe(habitantesDe(estado))
       : 1) *
     Math.exp(((definicion.prevencion ?? 0) * (50 - servicio)) / 30) *
-    (definicion.clase === 'protesta' ? malestar(estado) : 1) *
+    // (Con internet vigilado o cortado, cuesta más organizarse.)
+    (definicion.clase === 'protesta' ? malestar(estado) * frenaElControl(estado, 'protestas') : 1) *
     // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
     tentacion(tipo, estado.presupuesto) *
     // (Y lo que se hace para evitarlo: tarea f33-t1.)
@@ -423,6 +429,8 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
   const { economia, presupuesto } = estado;
   const d = DEFINICION[previsto.tipo];
   const impacto = impactoDe(previsto, estado);
+  // (Con internet censurado, las malas noticias se conocen menos.)
+  if (impacto.popularidad < 0) impacto.popularidad *= frenaElControl(estado, 'noticias');
   const pibAntes = economia.pib;
   const habitantes = habitantesDe(estado);
   const muertos = habitantes > 0 ? impacto.fallecidos / habitantes : 0;
@@ -466,6 +474,10 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
   if (tipo === 'accidenteNuclear' && conEnergia(estado)) {
     const accidente = trasElAccidente(estado, intensidad, lugar, fecha);
     if (accidente) hecho.energia = { accidente };
+  }
+  if (tipo === 'ciberataque' && conTelecom(estado)) {
+    const decide = pais === partida.jugador.paisId;
+    hecho.telecom = trasElCiberataque(estado, intensidad, lugar, fecha, decide);
   }
   // Lo que se va recuperando: la producción, parte de lo destruido y el enfado (o la alegría).
   const meses = d.meses ?? 6;

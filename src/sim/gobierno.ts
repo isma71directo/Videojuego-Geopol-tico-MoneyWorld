@@ -23,6 +23,7 @@ import { decidirMedidas, type CambioMedidas } from './alerta-sanitaria';
 import { decidirPersonal } from './ley-sanidad';
 import { cambioDePensiones, type CambioPensiones } from './pensiones';
 import { decidirEnergia, type AccionEnergia } from './decidir-energia';
+import { decidirTelecom, type AccionTelecom } from './decidir-telecom';
 import { decidirInfraestructuras, type AccionInfra } from './decidir-infraestructuras';
 import type { CambioEducacion, CambioPoliticaEducativa } from './educacion';
 import type { CambioPersonal, CambioSanidad } from './sanidad';
@@ -63,6 +64,7 @@ export type AccionGobierno =
   | { tipo: 'infraestructuras'; accion: AccionInfra }
   /** Permisos, ayudas y cierres de las centrales (Fase 45). */
   | { tipo: 'energia'; accion: AccionEnergia }
+  | { tipo: 'telecom'; accion: AccionTelecom }
   | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
@@ -119,6 +121,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirInfraestructuras(partida, pais, accion.accion) !== null;
     case 'energia':
       return decidirEnergia(partida, pais, accion.accion) !== null;
+    case 'telecom':
+      return decidirTelecom(partida, pais, accion.accion) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
     case 'laboral':

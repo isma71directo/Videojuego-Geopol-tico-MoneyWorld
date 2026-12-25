@@ -155,6 +155,8 @@ describe('motor de sonido', () => {
     'corteSuministro',
     'vuelveSuministro',
     'yacimientoEncontrado',
+    'redNueva',
+    'ciberataque',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

@@ -223,6 +223,11 @@ import gasoducto from './iconos/gasoducto.svg?raw';
 import regasificadora from './iconos/regasificadora.svg?raw';
 import barril from './iconos/barril.svg?raw';
 import almacenNuclear from './iconos/almacen-nuclear.svg?raw';
+import antena from './iconos/antena.svg?raw';
+import escudoDigital from './iconos/escudo-digital.svg?raw';
+import fibra from './iconos/fibra.svg?raw';
+import redCortada from './iconos/red-cortada.svg?raw';
+import servidores from './iconos/servidores.svg?raw';
 import almacenProfundo from './iconos/almacen-profundo.svg?raw';
 import centralSolar from './iconos/central-solar.svg?raw';
 import centralBiomasa from './iconos/central-biomasa.svg?raw';
@@ -489,6 +494,11 @@ const ICONOS = {
   regasificadora,
   barril,
   'almacen-nuclear': almacenNuclear,
+  antena,
+  'escudo-digital': escudoDigital,
+  fibra,
+  'red-cortada': redCortada,
+  servidores,
   'almacen-profundo': almacenProfundo,
   apagon,
   'central-solar': centralSolar,

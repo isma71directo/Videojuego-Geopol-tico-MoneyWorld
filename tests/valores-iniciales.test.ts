@@ -238,6 +238,7 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       familias: partida.paises.ESP!.familias,
       // Y su electricidad (Fase 45).
       energia: partida.paises.ESP!.energia,
+      telecom: partida.paises.ESP!.telecom,
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
       // Y su ley laboral (Fase 37).
