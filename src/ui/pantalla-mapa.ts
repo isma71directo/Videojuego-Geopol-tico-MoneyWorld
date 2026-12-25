@@ -1,6 +1,6 @@
 /** Pantalla del mapa del mundo a pantalla completa (Fases 3 y 4). */
 import { representante, type ConjuntoGobiernos } from '../datos/gobiernos';
-import type { ConjuntoPaises } from '../datos/paises';
+import type { ConjuntoPaises, PaisDatos } from '../datos/paises';
 import type { ConjuntoEconomiaRegiones } from '../datos/regiones-economia';
 import { t } from '../i18n';
 import {
@@ -102,6 +102,9 @@ import { refrescarBolsa, vistaBolsa } from './bolsa-vista';
 import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vista';
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
+import { vistaFamilias } from './familias-vista';
+import { vistaMigracion } from './migracion-vista';
+import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
 import {
   editorPresupuesto,
@@ -115,6 +118,7 @@ import {
   DE_LA_DEUDA,
   iconoDelSuceso,
   mostrarAlertaEconomica,
+  quitarDecididas,
   SONIDO_ALERTA,
   traducirSuceso,
   type AccionAviso,
@@ -159,8 +163,9 @@ import {
   sinLeer,
   type AvisoGuardado,
   type TipoAviso,
+  tipoDelHecho,
 } from '../sim/avisos';
-import { crearContagio } from './contagio-mapa';
+import { crearContagio, flujosDe } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
@@ -247,6 +252,14 @@ function cargaDePrueba(): number {
 function medidorActivo(): boolean {
   return medidorFpsActivo(location.search, import.meta.env.DEV, leerAjuste('medidorFps'));
 }
+
+/** Cómo suena lo que se decide ante una llegada de refugiados (tarea f35-t4). */
+const SONIDO_RESPUESTA: Readonly<Record<string, Efecto>> = {
+  acoger: 'fronteraAbre',
+  fijarCupo: 'fronteraAbre',
+  cerrarFrontera: 'fronteraCierra',
+  pagarVecino: 'ayudaEnviada',
+};
 
 export interface PantallaMapa {
   elemento: HTMLElement;
@@ -660,7 +673,10 @@ export function abrirPantallaMapa(
       enviar: (orden) => {
         motor.enviar(orden);
         if (orden.tipo === 'ayudar') reproducir('ayudaEnviada');
-        else if (orden.tipo === 'responder') reproducir('presupuestoAprobado');
+        else if (orden.tipo === 'responder') {
+          const { opcion = '' } = orden.respuesta;
+          reproducir(SONIDO_RESPUESTA[opcion] ?? 'presupuestoAprobado');
+        }
       },
       verEnElMapa: (hecho) => {
         const lugar = claseDe(hecho.tipo) === 'decision' ? null : lugarDe(hecho);
@@ -672,16 +688,17 @@ export function abrirPantallaMapa(
       },
       verContagio: (hecho) => {
         const lugar = lugarDe(hecho);
-        if (!lugar || !hecho.contagia) return;
+        const flujos = flujosDe(hecho);
+        if (!lugar || flujos.length === 0) return;
         // Con el mapa a la vista: ni el despacho ni la ficha del país delante.
         cerrarDespacho(true);
         mapa.seleccionar(null);
         contagio?.mostrar(hecho);
         mapa.encuadrarEnlaces(
           lugar,
-          hecho.contagia.map(({ pais }) => pais),
+          flujos.map(({ pais }) => pais),
         );
-        reproducir('contagio');
+        reproducir(hecho.contagia ? 'contagio' : 'huidaEnElMapa');
       },
       verAccion,
     });
@@ -788,6 +805,7 @@ export function abrirPantallaMapa(
       if (mensaje.tipo === 'noticias') {
         // Lo que acaba de pasar en el mundo (Fase 23), al historial de cada país.
         // (Los que ya estaban traen lo que ha cambiado.)
+        quitarDecididas(mensaje.hechos);
         for (const hecho of mensaje.hechos) {
           const estado = partida.paises[hecho.pais];
           if (!estado) continue;
@@ -901,7 +919,8 @@ export function abrirPantallaMapa(
     const acaba =
       propia &&
       hecho.emergencia.cerrada &&
-      hecho.emergencia.necesidad > 0 &&
+      // (De los refugiados, solo si acaba el plazo sin decidir: tarea f35-t4.)
+      (hecho.emergencia.necesidad > 0 || (hecho.refugiados && !hecho.emergencia.opcion)) &&
       antes !== undefined &&
       !antes.emergencia?.cerrada;
     if (!pide && !acaba) return;
@@ -913,7 +932,7 @@ export function abrirPantallaMapa(
         'evento',
       ),
       {
-        tipo: pide ? 'paises' : 'catastrofes',
+        tipo: pide ? 'paises' : tipoDelHecho(hecho, partida.jugador.paisId),
         grave: false,
         sonido: pide ? 'pidenAyuda' : null,
         accion: {
@@ -1388,6 +1407,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         decidir: (accion) => motor?.enviar({ tipo: 'moneda', accion }),
       }),
     );
+    // Política › Población (tarea f35-t1).
+    ponerContenidoPestana('poblacion', 'poblacion', () => vistaPoblacion({ partida }).elemento);
     // Economía › Bancos (tarea f28-t1).
     ponerContenidoPestana('economia', 'bancos', () =>
       vistaBancos({
@@ -1463,6 +1484,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         motor?.enviar({ tipo: 'gobierno', accion });
       },
     };
+    // Política › Población › Migración (tarea f35-t2).
+    ponerContenidoPestana(
+      'poblacion',
+      'migracion',
+      () =>
+        vistaMigracion({
+          partida,
+          decidir: gobierno.decidir,
+          origenes: conjunto?.paises[partida.jugador.paisId]?.demografia?.origenes,
+          nombreDe,
+        }).elemento,
+    );
+    ponerContenidoPestana('poblacion', 'familias', () => vistaFamilias(gobierno).elemento);
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
     ponerContenidoPestana(
@@ -1712,7 +1746,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   if (contagio) lienzo.after(contagio.elemento);
   function refrescarMarcas(): void {
     marcas?.refrescar();
-    if (contagio?.refrescar().length) reproducir('contagio');
+    const nuevos = contagio?.refrescar() ?? [];
+    if (nuevos.length > 0) {
+      reproducir(nuevos.some((h) => h.contagia) ? 'contagio' : 'huidaEnElMapa');
+    }
   }
   let franja: FranjaNoticias | null = null;
   function ponerNoticias(): void {
@@ -1913,6 +1950,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   };
 
   /** Panel de la derecha con la ficha de lo seleccionado; devuelve si hay algo que mostrar. */
+  /** Un país con los habitantes que tiene ahora en la partida (Fase 35). */
+  const conPoblacionDeAhora = (pais: PaisDatos): PaisDatos => ({
+    ...pais,
+    datos: {
+      ...pais.datos,
+      ...datosDePoblacion(partida?.paises[pais.id], pais.datos.superficie),
+    },
+  });
   const pintarPanel = (objetivo: Objetivo): boolean => {
     const pais = objetivo.tipo === 'pais' && conjunto ? conjunto.paises[objetivo.id] : undefined;
     if (objetivo.tipo === 'pais' && (!pais || !conjunto)) return false;
@@ -1946,7 +1991,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                   mapa.irA({ tipo: 'ciudad', nombre, pais: objetivo.region.pais }),
               },
             )
-          : contenidoPanel(pais!, conjunto!, quitar, {
+          : contenidoPanel(conPoblacionDeAhora(pais!), conjunto!, quitar, {
               gobiernos,
               colorPais: mapa.colorDePais(pais!.id),
               pestana: pestanaFicha,
@@ -2195,6 +2240,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('economia', 'moneda', null);
     ponerContenidoPestana('economia', 'bancos', null);
     ponerContenidoPestana('economia', 'bolsa', null);
+    ponerContenidoPestana('poblacion', 'poblacion', null);
+    ponerContenidoPestana('poblacion', 'migracion', null);
+    ponerContenidoPestana('poblacion', 'familias', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

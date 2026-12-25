@@ -48,6 +48,10 @@ import {
   vacante,
   type Gabinete,
 } from './ministros';
+import { cambioDeFamilias, type CambioFamilias } from './familias';
+import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
+import { cambioValido, type CambioMigracion } from './migracion';
+import { migracionDesde, preverVotoMigracion, votarMigracion } from './ley-migracion';
 import type { Sistema } from './motor';
 import {
   cambiosValidos,
@@ -121,7 +125,17 @@ export interface TramiteLey extends EnTramite {
   /** Lo que mejora o empeora por quien la ha preparado (src/sim/asesores.ts). */
   extra?: number;
 }
-export type Tramite = TramiteLey | TramiteImpuestos;
+/** Una ley de migración registrada, que se votará en su fecha (tarea f35-t2). */
+export interface TramiteMigracion extends EnTramite {
+  via: 'migracion';
+  cambio: CambioMigracion;
+}
+/** Una ley de familias registrada, que se votará en su fecha (tarea f35-t3). */
+export interface TramiteFamilias extends EnTramite {
+  via: 'familias';
+  cambio: CambioFamilias;
+}
+export type Tramite = TramiteLey | TramiteImpuestos | TramiteMigracion | TramiteFamilias;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
 export interface Mesa {
@@ -208,6 +222,12 @@ function votoDeLaMedida(
 export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVoto | null {
   if (!conDatos(estado) || !estado.gabinete) return null;
   if (tramite.via === 'impuestos') return preverVotacion(estado, tramite.cambios, tramite.campana);
+  if (tramite.via === 'migracion') {
+    return preverVotoMigracion(estado, tramite.cambio, tramite.campana);
+  }
+  if (tramite.via === 'familias') {
+    return preverVotoFamilias(estado, tramite.cambio, tramite.campana);
+  }
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -546,7 +566,74 @@ export function registrarImpuestos(
 
 /** ¿Se puede retirar? Solo lo que aún no vale. */
 export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
-  via === 'proyecto' || via === 'impuestos';
+  via === 'proyecto' || via === 'impuestos' || via === 'migracion' || via === 'familias';
+
+/** La ley de migración o de familias que está en trámite. */
+export const migracionEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteMigracion | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteMigracion => x.via === 'migracion') ??
+  null;
+export const familiasEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteFamilias | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteFamilias => x.via === 'familias') ?? null;
+
+/**
+ * El jugador presenta una ley de población (tareas f35-t2 y f35-t3): se vota unas semanas después o, donde no
+ * se vota, vale desde hoy. Solo puede haber una de cada en trámite, y entre una y otra pasan unos meses.
+ */
+function registrarDePoblacion<T extends TramiteMigracion | TramiteFamilias>(
+  partida: Partida,
+  via: T['via'],
+  cambio: T['cambio'] | null,
+  espera: string | null,
+  votar: (cambio: T['cambio']) => Acontecimiento | null,
+): { hecho?: Acontecimiento; tramite?: T } | null {
+  const estado = conGobierno(partida, partida.jugador.paisId);
+  if (!estado || !cambio || espera) return null;
+  const mesa = mesaDe(estado.gabinete);
+  if (mesa.tramites.some((x) => x.via === via)) return null;
+  if (!estado.camara?.vota) {
+    const hecho = votar(cambio);
+    return hecho && { hecho };
+  }
+  const { fecha } = partida;
+  const vota = diaDeVotacion(fecha, V[via].dias);
+  const tramite = { id: nuevoId(partida), via, cambio, fecha, vota } as T;
+  mesa.tramites = [...mesa.tramites, tramite];
+  return { tramite };
+}
+export function registrarMigracion(
+  partida: Partida,
+  pide: CambioMigracion,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteMigracion } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  return registrarDePoblacion<TramiteMigracion>(
+    partida,
+    'migracion',
+    cambioValido(estado, pide),
+    migracionDesde(estado, partida.fecha),
+    (cambio) => votarMigracion(partida, pais, cambio, azar),
+  );
+}
+export function registrarFamilias(
+  partida: Partida,
+  pide: CambioFamilias,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteFamilias } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  return registrarDePoblacion<TramiteFamilias>(
+    partida,
+    'familias',
+    cambioDeFamilias(estado, pide),
+    familiasDesde(estado, partida.fecha),
+    (cambio) => votarFamilias(partida, pais, cambio, azar),
+  );
+}
 
 /** Retira una ley antes de que se vote: cuesta algo de popularidad, menos que perder la votación. */
 export function retirarTramite(partida: Partida, pais: string, id: string): boolean {
@@ -559,7 +646,7 @@ export function retirarTramite(partida: Partida, pais: string, id: string): bool
     fecha: partida.fecha,
     intensidad: 1,
     popularidad: V.retirar,
-    ...(tramite.via === 'impuestos' ? {} : { ley: tramite.ley }),
+    ...('ley' in tramite ? { ley: tramite.ley } : {}),
   });
   return true;
 }
@@ -569,6 +656,16 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'impuestos') {
     const { cambios, vota, campana = 0 } = tramite;
     votarImpuestos(partida, cambios, azar, { fecha: vota, campana });
+    return;
+  }
+  if (tramite.via === 'migracion') {
+    const { cambio, vota, campana = 0 } = tramite;
+    votarMigracion(partida, pais, cambio, azar, { fecha: vota, campana });
+    return;
+  }
+  if (tramite.via === 'familias') {
+    const { cambio, vota, campana = 0 } = tramite;
+    votarFamilias(partida, pais, cambio, azar, { fecha: vota, campana });
     return;
   }
   const estado = conGobierno(partida, pais)!;

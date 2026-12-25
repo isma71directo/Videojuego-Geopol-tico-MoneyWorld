@@ -361,6 +361,17 @@
       "confianza": -0.5,
       "popularidad": 0
     },
+    "llegadaRefugiados": {
+      "clase": "crisis",
+      "ministerio": "interior",
+      "frecuencia": 0,
+      "general": 0,
+      "capital": 0,
+      "golpe": 0,
+      "fallecidos": 0,
+      "confianza": 0,
+      "popularidad": 0
+    },
     "caidaGobierno": {
       "clase": "crisis",
       "ministerio": "economia",

@@ -5,7 +5,15 @@
  */
 import { decidirAsesores, type AccionAsesores } from './asesores';
 import type { Azar } from './azar';
-import { decidirConsejo, retirarTramite, type AccionConsejo } from './medidas';
+import {
+  decidirConsejo,
+  registrarFamilias,
+  registrarMigracion,
+  retirarTramite,
+  type AccionConsejo,
+} from './medidas';
+import type { CambioFamilias } from './familias';
+import type { CambioMigracion } from './migracion';
 import { nombrar, type Nombramiento } from './ministros';
 import type { Partida } from './partida';
 import {
@@ -26,6 +34,9 @@ export type AccionGobierno =
   | { tipo: 'campana'; sobre: { ministerio: Ministerio } | { tramite: string } }
   /** Retirar una ley antes de que se vote (tarea f34-a2). */
   | { tipo: 'retirar'; tramite: string }
+  /** Presentar una ley de migración (tarea f35-t2). */
+  | { tipo: 'migracion'; cambio: CambioMigracion }
+  | { tipo: 'familias'; cambio: CambioFamilias }
   | AccionAsesores
   | AccionConsejo;
 
@@ -48,6 +59,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return hacerCampana(partida, pais, accion.sobre);
     case 'retirar':
       return retirarTramite(partida, pais, accion.tramite);
+    case 'migracion':
+      return registrarMigracion(partida, accion.cambio, azar) !== null;
+    case 'familias':
+      return registrarFamilias(partida, accion.cambio, azar) !== null;
     case 'contratar':
     case 'aplicarAviso':
     case 'descartarAviso':

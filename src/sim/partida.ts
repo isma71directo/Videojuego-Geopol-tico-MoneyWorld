@@ -27,6 +27,11 @@ import {
 } from './presupuesto';
 import { mercadoInicial, type MercadoDeuda } from './deuda';
 import { ponerAsesores } from './asesores';
+import type { DemografiaPais } from '../datos/paises';
+import type { Demografia } from './demografia';
+import type { Familias } from './familias';
+import type { Migracion } from './migracion';
+import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
@@ -158,6 +163,12 @@ export interface EstadoPais extends ValoresIniciales {
   presupuesto: PresupuestoPais | null;
   /** El mercado de su deuda: prima de riesgo y rating (Fase 18); null sin presupuesto. */
   mercado: MercadoDeuda | null;
+  /** Su población por edades (Fase 35); las partidas anteriores a la v0.36 la reciben al cargar. */
+  demografia?: Demografia;
+  /** Quién llega y quién se va, y lo que decide su Gobierno sobre ello (tarea f35-t2). */
+  migracion?: Migracion;
+  /** Las medidas de población: ayudas por hijo, permisos, guarderías… (src/sim/familias.ts). */
+  familias?: Familias;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
@@ -196,9 +207,9 @@ function estadoInicial(
   pais: PaisParaPartida,
   gobierno: Parameters<typeof valoresIniciales>[1],
 ): EstadoPais {
-  const economia = economiaInicial(pais.datos, pais.nivelRenta);
+  const economia = economiaInicial(pais.datos, pais.nivelRenta, pais.demografia);
   const presupuesto = presupuestoInicial(pais.datos, nivelDe(pais.nivelRenta), economia, id);
-  return {
+  const estado: EstadoPais = {
     ...valoresIniciales(pais.datos, gobierno, FECHA_INICIO),
     economia,
     presupuesto,
@@ -212,6 +223,8 @@ function estadoInicial(
       gobierno?.regimen,
     ),
   };
+  if (pais.demografia) estrenarPoblacion(estado, pais.demografia, pais.datos.poblacion);
+  return estado;
 }
 
 /** Lo que el motor necesita saber de cada país para crear la partida. */
@@ -219,6 +232,8 @@ export interface PaisParaPartida {
   jugable: boolean;
   /** Datos de 2010 (paises-2010.json). */
   datos: DatosParaInicio;
+  /** Su población por edades (Fase 35). */
+  demografia?: DemografiaPais;
   /** Nivel de renta de 2010 (para el crecimiento de su economía). */
   nivelRenta?: string | null;
   /** Región del Banco Mundial (para el contagio de las crisis de deuda, Fase 18). */
@@ -291,6 +306,7 @@ export function crearPartida(
     agenda: [],
     paises: estados,
   };
+  estrenarMigracion(partida, paises);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

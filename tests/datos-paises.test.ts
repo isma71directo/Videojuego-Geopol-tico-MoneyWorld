@@ -5,7 +5,12 @@ import { CAMPOS, DERIVADOS } from '../scripts/datos/lib/campos.ts';
 import { jsonCompacto, leerJson } from '../scripts/datos/lib/comun.ts';
 import { construir, mediana, type Entradas } from '../scripts/datos/lib/construir.ts';
 import { superficiesDelMapa } from '../scripts/datos/lib/geometria.ts';
-import type { ArchivoFuente, PaisBase, SeriePorPais } from '../scripts/datos/lib/tipos.ts';
+import type {
+  ArchivoDemografia,
+  ArchivoFuente,
+  PaisBase,
+  SeriePorPais,
+} from '../scripts/datos/lib/tipos.ts';
 import { ESTADOS_2010, cobertura, validar } from '../scripts/datos/lib/validar.ts';
 import { esEstimado, type ConjuntoPaises } from '../src/datos/paises.ts';
 
@@ -153,6 +158,7 @@ describe('paises-2010.json (datos publicados)', () => {
       territorios: leerJson<{ territorios: Entradas['territorios'] }>(
         'fuentes/datos/territorios.json',
       ).territorios,
+      demografia: leerJson<ArchivoDemografia>('fuentes/datos/onu-demografia.json').paises,
       superficiesMapa: superficiesDelMapa(leerJson('public/data/mapa-2010-detalle.json')),
     };
     expect(`${jsonCompacto(construir(entradas).conjunto, 3)}\n`).toBe(texto);
@@ -202,6 +208,21 @@ function paisDePrueba(id: string, extra: Partial<PaisBase> = {}): PaisBase {
 const en2010 = (valores: Record<string, number>): SeriePorPais =>
   Object.fromEntries(Object.entries(valores).map(([id, valor]) => [id, { '2010': valor }]));
 
+const DEMOGRAFIA: ArchivoDemografia['paises'][string] = {
+  h: Array(17).fill(2900),
+  m: Array(17).fill(2900),
+  hijos: 1.6,
+  edadMadre: 30,
+  nacimientos: 10,
+  muertes: 9,
+  infantil: 4,
+  esperanza: 80,
+  migracion: 1,
+  inmigrantes: 5,
+  origenes: [],
+  en2020: { poblacion: 1e6, mayores: 20, hijos: 1.5 },
+};
+
 /** Cuatro países iguales de renta alta; cada test cambia lo que necesita. */
 function mundo(cambios: {
   bm?: Record<string, SeriePorPais>;
@@ -238,6 +259,9 @@ function mundo(cambios: {
       recursos: fuente(cambios.recursos ?? {}),
       superficie: fuente({}),
     },
+    demografia: Object.fromEntries(
+      (cambios.paises?.map((p) => p.id) ?? ids).map((id) => [id, DEMOGRAFIA]),
+    ),
     territorios: {},
   };
 }

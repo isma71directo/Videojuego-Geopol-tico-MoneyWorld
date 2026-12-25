@@ -2,7 +2,7 @@
  * Piezas de las reuniones (tarea f34-t2): lo que cambia un acuerdo en números, los factores de la
  * probabilidad, lo que dice cada uno y los medidores. Las usan la ventana de la reunión y la agenda.
  */
-import { dineroConSigno, dolares, porcentaje } from '../compartido/formato';
+import { dineroConSigno, dolares, enteros, porcentaje } from '../compartido/formato';
 import { t } from '../i18n';
 import type { PaisConDatos } from '../sim/acontecimientos';
 import type { Dicho, Tema } from '../sim/conversacion';
@@ -98,6 +98,12 @@ export function lineasMientras(e: EfectosDuraderos): Linea[] {
             segun(e.recortes < 1),
           ] satisfies Linea,
         ]
+      : []),
+    ...(e.irregulares
+      ? [[t(`${c}.efectos.irregulares`), cambioPorCiento(-e.irregulares), 'bien'] satisfies Linea]
+      : []),
+    ...(e.trabajadores
+      ? [[t(`${c}.efectos.trabajadores`), `+${enteros(e.trabajadores)}`, 'bien'] satisfies Linea]
       : []),
     ...(Object.entries(e.servicios ?? {}) as [Ministerio, number][]).map(([m, n]): Linea => [
       t(`${c}.efectos.servicio`, { ministerio: nombreMinisterio(m) }),

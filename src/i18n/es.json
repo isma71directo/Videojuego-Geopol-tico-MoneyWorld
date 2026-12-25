@@ -604,7 +604,15 @@
         "pestanas": {
           "poblacion": {
             "titulo": "Población",
-            "texto": "Población por región, urbanización y migraciones, con su capa del mapa."
+            "texto": "Habitantes, nacimientos, muertes y migración, con la pirámide de edades y su proyección a 2030 y 2050."
+          },
+          "migracion": {
+            "titulo": "Migración",
+            "texto": "Quién llega, quién se va y la ley de migración: entradas, visados de trabajo, asilo, integración, expulsiones y regularización."
+          },
+          "familias": {
+            "titulo": "Familias",
+            "texto": "Ayudas por hijo, permiso de nacimiento, guarderías, planificación familiar y retorno de emigrados."
           }
         }
       },
@@ -1230,7 +1238,8 @@
         "sanidad": "Sanidad",
         "educacion": "Educación",
         "defensa": "Defensa",
-        "resto": "Otros ministerios"
+        "resto": "Otros ministerios",
+        "poblacion": "Migración y familias"
       },
       "partidas": {
         "personal": "Personal",
@@ -3351,9 +3360,54 @@
           "texto": "El comercio entre los dos países aumenta y la producción crece."
         },
         "firmaRechazada": {
-          "nombre": "Acuerdo comercial sin firmar",
-          "titular": "El acuerdo comercial de {pais} con {con} se queda sin firmar",
+          "nombre": "Acuerdo sin firmar",
+          "titular": "El acuerdo de {pais} con {con} se queda sin firmar",
           "texto": "La otra parte ha perdido confianza en el Gobierno y se retira antes de la firma."
+        },
+        "migracionAbierta": {
+          "nombre": "Migración: más apertura",
+          "titular": "{pais} facilita la entrada de extranjeros",
+          "texto": "La nueva ley de migración amplía las entradas o los permisos de residencia."
+        },
+        "migracionCerrada": {
+          "nombre": "Migración: más restricciones",
+          "titular": "{pais} limita la entrada de extranjeros",
+          "texto": "La nueva ley de migración reduce las entradas o endurece las condiciones."
+        },
+        "migracionRechazada": {
+          "nombre": "Ley de migración rechazada",
+          "titular": "El Parlamento de {pais} rechaza la ley de migración",
+          "texto": "El Gobierno pierde la votación y la política migratoria no cambia."
+        },
+        "familiasAprobada": {
+          "nombre": "Medidas de población",
+          "titular": "{pais} aprueba nuevas medidas para las familias",
+          "texto": "La nueva ley cambia las ayudas a las familias. Los nacimientos responden despacio: se nota en unos años."
+        },
+        "familiasRecortada": {
+          "nombre": "Recorte en las ayudas a las familias",
+          "titular": "{pais} recorta las ayudas a las familias",
+          "texto": "El Estado gasta menos en las familias. Con los años nacerán menos niños."
+        },
+        "familiasRechazada": {
+          "nombre": "Ley de familias rechazada",
+          "titular": "El Parlamento de {pais} rechaza la ley de familias",
+          "texto": "El Gobierno pierde la votación y las medidas de población no cambian."
+        },
+        "llegadaRefugiados": {
+          "nombre": "Llegada de refugiados",
+          "titular": "Llegan a {pais} {personas} refugiados de {origen}",
+          "texto": "Huyen de {causa}."
+        },
+        "huidaRefugiados": {
+          "nombre": "Huida de la población",
+          "titular": "{personas} personas huyen de {origen}",
+          "texto": "Huyen de {causa}. La mayoría va a {destinos}."
+        },
+        "firmaMigratoria": {
+          "nombre": "Acuerdo migratorio firmado",
+          "titular": "{pais} firma un acuerdo migratorio con {con}",
+          "texto": "Los dos países acuerdan {peticion}."
         }
       },
       "clases": {
@@ -3397,7 +3451,10 @@
         "deudaVendida": "Deuda vendida",
         "compensacion": "Dinero recibido",
         "dineroRecibido": "Dinero recibido",
-        "dineroPagado": "Dinero pagado"
+        "dineroPagado": "Dinero pagado",
+        "acogidos": "Acogidos",
+        "sinPermiso": "Entran sin permiso",
+        "enOtros": "Van a otros países"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -3680,7 +3737,8 @@
         "urgencia": "Forma de aprobarla",
         "campana": "Campaña para explicarla",
         "oposicion": "Relación con la oposición",
-        "acuerdos": "Acuerdos y represalias"
+        "acuerdos": "Acuerdos y represalias",
+        "coste": "Coste de la medida"
       },
       "llevar": "Registrar la ley",
       "decretar": "Aprobar por decreto",
@@ -3882,7 +3940,9 @@
           "bancoIndependiente": "Ley de independencia del banco central",
           "bancoIntervenido": "Ley que quita la independencia al banco central",
           "salidaUnion": "Ley para dejar de compartir la moneda",
-          "fusionMinisterios": "Unión de ministerios"
+          "fusionMinisterios": "Unión de ministerios",
+          "migracion": "Ley de migración",
+          "familias": "Ley de familias"
         }
       },
       "fijar": {
@@ -4896,7 +4956,9 @@
         "decretoLey": "Decreto ley en vigor. Se confirma o se anula el {fecha}.",
         "proyecto": "Proyecto de ley. Se vota el {fecha}.",
         "orden": "Orden en vigor. Los tribunales deciden el {fecha} si la suspenden ({n}).",
-        "impuestos": "Se vota el {fecha}."
+        "impuestos": "Se vota el {fecha}.",
+        "migracion": "Se vota el {fecha}.",
+        "familias": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -6367,7 +6429,9 @@
         "rechazada": "Se rechazó su petición de reunirse",
         "cancelada": "Se canceló una reunión",
         "aplazada": "Se cambió una reunión de día a última hora",
-        "firmaAnulada": "El Gobierno anuló una firma acordada"
+        "firmaAnulada": "El Gobierno anuló una firma acordada",
+        "refugiadosAcogidos": "El Gobierno acogió a refugiados",
+        "refugiadosDesviados": "El Gobierno no acogió a refugiados"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -6442,7 +6506,9 @@
           "vota": "El Parlamento de este país no vota las leyes.",
           "apuros": "Solo si el país está en apuros: sin crédito, con un rescate o tras una catástrofe grave.",
           "enVigor": "Ya hay un acuerdo sobre esto en vigor.",
-          "porFirmar": "Ya hay un acuerdo sobre esto pendiente de firma."
+          "porFirmar": "Ya hay un acuerdo sobre esto pendiente de firma.",
+          "procedencia": "Casi nadie entra sin permiso desde ese país.",
+          "trabajadores": "No quedan empleos para más personas de fuera, o ese país no tiene trabajadores que quieran venir."
         },
         "fin": {
           "acuerdo": "Hay acuerdo",
@@ -6767,6 +6833,16 @@
         },
         "gesto": {
           "hecho": "mejorar la relación, sin pedir nada"
+        },
+        "frenarSalidas": {
+          "nombre": "Vigilar sus fronteras",
+          "texto": "Evitar que salga o pase por su país gente sin permiso. También retiene a parte de los que huyan de allí.",
+          "hecho": "frenar las salidas de personas sin permiso"
+        },
+        "trabajadores": {
+          "nombre": "Enviar trabajadores",
+          "texto": "Seleccionar a trabajadores para los empleos que nadie cubre. Llegan con contrato, además de los que permite la ley.",
+          "hecho": "enviar trabajadores con contrato"
         }
       },
       "promesas": {
@@ -6779,7 +6855,8 @@
         "seguir": "Mantener su puesto durante un año",
         "prioridad": "Hacer de {ministerio} una prioridad del Gobierno",
         "comprarDeuda": "Comprar deuda de su país",
-        "ayudaMutua": "Ayudar a su país si sufre una catástrofe"
+        "ayudaMutua": "Ayudar a su país si sufre una catástrofe",
+        "visados": "Aumentar un {cambio} las entradas con permiso"
       },
       "losImpuestos": {
         "sociedades": "impuesto de sociedades",
@@ -6829,7 +6906,9 @@
         "servicio": "Calidad de {ministerio}",
         "prestamo": "Dinero prestado",
         "ayuda": "Dinero recibido",
-        "cesa": "El ministerio queda sin titular"
+        "cesa": "El ministerio queda sin titular",
+        "irregulares": "Entradas sin permiso",
+        "trabajadores": "Trabajadores al año"
       },
       "impedimento": {
         "enMarcha": "Hay otra reunión en marcha.",
@@ -6919,7 +6998,7 @@
         "fechas": {
           "votacion": "Votación: {ley}",
           "tribunales": "Decisión de los tribunales: {ley}",
-          "firma": "Firma del acuerdo comercial con {con}",
+          "firma": "Firma con {con}: {peticion}",
           "tipos": "{banco} decide los tipos de interés",
           "gobernador": "{banco}: fin del mandato del gobernador",
           "cambios": "Entrada en vigor: {cambio}",
@@ -6956,7 +7035,7 @@
         "noFirmaria": "Opinión: {opinion}. No firmará con menos de {minimo}."
       },
       "firma": {
-        "ventana": "Firma de un acuerdo comercial",
+        "ventana": "Firma de un acuerdo",
         "ver": "Ver la firma",
         "firmado": "Firmado el {fecha}. Desde ese día está en vigor.",
         "noFirma": "Prevista para el {fecha}. La otra parte ha perdido confianza en el Gobierno y no firma.",
@@ -6986,6 +7065,319 @@
         "5": "sáb",
         "6": "dom"
       }
+    },
+    "poblacion": {
+      "sinDatos": "No hay datos de la población de este país.",
+      "ahora": "Ahora",
+      "habitantes": "Habitantes",
+      "nacen": "Nacen al año",
+      "mueren": "Mueren al año",
+      "hijos": "Hijos por mujer",
+      "esperanza": "Esperanza de vida",
+      "mediana": "Edad mediana",
+      "anios": "{anios} años",
+      "millones": "M",
+      "milMillones": "mil M",
+      "miles": "mil",
+      "edades": "Pirámide de edades",
+      "anioDeLaPiramide": "Año de la pirámide",
+      "piramide": {
+        "ultimo": "80+",
+        "edad": "{edad} años",
+        "hombres": "{n} de hombres",
+        "mujeres": "{n} de mujeres",
+        "parte": "{parte} de la población",
+        "fila": "{edad} años: {hombres} de hombres y {mujeres} de mujeres",
+        "leyenda": {
+          "h": "Hombres",
+          "m": "Mujeres",
+          "marca": "Ahora"
+        },
+        "tramos": {
+          "mayores": "65 años o más",
+          "activos": "de 15 a 64 años",
+          "menores": "menores de 15"
+        }
+      },
+      "proyeccion": {
+        "titulo": "Si todo sigue igual",
+        "nota": "Con los nacimientos, la sanidad y la migración de ahora. Las pensiones, con su importe actual y sin contar los precios. La sanidad y los alumnos, con los de ahora como 100.",
+        "habitantes": "Habitantes",
+        "trabajadores": "Trabajadores",
+        "mayores": "65 años o más",
+        "porCadaMayor": "De 15 a 64 por cada mayor",
+        "pensiones": "Pensiones al año",
+        "sanidad": "Uso de la sanidad",
+        "alumnos": "Alumnos"
+      },
+      "cambia": {
+        "titulo": "Qué cambia en un año",
+        "trabajadores": {
+          "nombre": "Trabajadores disponibles",
+          "sube": "La economía puede producir más.",
+          "baja": "La economía puede producir menos.",
+          "igual": "Sin efecto en la economía."
+        },
+        "pensionistas": {
+          "nombre": "Pensionistas",
+          "sube": "Las pensiones costarán {dinero} más al año, además de su subida.",
+          "baja": "Las pensiones costarán {dinero} menos al año.",
+          "igual": "Las pensiones cuestan lo mismo."
+        },
+        "sanidad": {
+          "nombre": "Uso de la sanidad",
+          "sube": "Con el mismo dinero, hospitales y centros de salud atienden peor.",
+          "baja": "Con el mismo dinero, hospitales y centros de salud atienden mejor.",
+          "igual": "Sin efecto en la sanidad."
+        },
+        "alumnos": {
+          "nombre": "Alumnos",
+          "sube": "Con el mismo dinero, la educación empeora.",
+          "baja": "Con el mismo dinero, la educación mejora.",
+          "igual": "Sin efecto en la educación."
+        }
+      },
+      "evolucion": {
+        "titulo": "Evolución",
+        "unidad": "Personas",
+        "alAnio": "Personas al año",
+        "habitantes": "Habitantes",
+        "nacimientos": "Nacimientos",
+        "muertes": "Muertes",
+        "neta": "Saldo migratorio"
+      },
+      "migracion": "Migración al año",
+      "reproducir": "Ver cómo cambia"
+    },
+    "migracion": {
+      "sinDatos": "Sin datos de migración de este país.",
+      "cifras": {
+        "llegan": "Llegan al año",
+        "seVan": "Se van al año",
+        "extranjeros": "Extranjeros",
+        "irregulares": "Sin permiso",
+        "convivencia": "Convivencia"
+      },
+      "convivencia": {
+        "ayuda": "De 0 a 100. Mide cómo se vive la llegada de extranjeros: baja con llegadas muy rápidas, paro alto, muchas personas sin permiso o expulsiones masivas, y sube con dinero para la integración. Por debajo de {normal} resta popularidad cada mes.",
+        "buena": "buena",
+        "normal": "normal",
+        "tensa": "tensa",
+        "mala": "mala"
+      },
+      "entran": {
+        "titulo": "Cómo entran",
+        "trabajo": "Con visado de trabajo",
+        "familia": "Familia y estudios",
+        "asilo": "Asilo concedido",
+        "irregular": "Sin permiso",
+        "solicitudes": "{n} solicitudes de asilo al año.",
+        "expulsados": "{n} expulsiones al año.",
+        "puestos": "Las empresas ofrecen {puestos} empleos al año a personas de fuera; hay {visados} visados de trabajo.",
+        "retorno": "Emigrados que vuelven"
+      },
+      "origenes": {
+        "titulo": "De dónde proceden",
+        "nota": "Parte de los extranjeros que viven en el país."
+      },
+      "ley": {
+        "titulo": "Ley de migración"
+      },
+      "palancas": {
+        "entradas": {
+          "nombre": "Entradas al año",
+          "ayuda": "El máximo de personas que entran con permiso, sin contar el asilo. Ahora entran {ahora}."
+        },
+        "trabajo": {
+          "nombre": "Con visado de trabajo",
+          "ayuda": "Quien entra con contrato trabaja y cotiza desde el primer día. El resto viene por familia o estudios."
+        },
+        "asilo": {
+          "nombre": "Asilo aceptado",
+          "ayuda": "La parte de las solicitudes que se acepta. Cuanto más se acepta, más solicitudes llegan."
+        },
+        "integracion": {
+          "nombre": "Dinero para la integración",
+          "ayuda": "Cursos, vivienda y orientación laboral para cada recién llegado: {dinero} al año por persona."
+        },
+        "expulsiones": {
+          "nombre": "Expulsiones al año",
+          "ayuda": "Personas sin permiso que se devuelven a su país. Cada una cuesta {dinero}."
+        },
+        "regularizar": {
+          "nombre": "Regularización",
+          "ayuda": "Permiso de residencia para quien ya vive en el país sin él: trabaja más y cotiza, pero durante {meses} meses llegan más personas sin permiso."
+        }
+      },
+      "regularizar": {
+        "nada": "Ninguna",
+        "parte": "{parte} ({personas})",
+        "todos": "Todos ({personas})"
+      },
+      "veces": "{n} de lo de 2010",
+      "regulariza": "Regularización de {personas} personas",
+      "prevision": {
+        "llegadas": "Llegan al año",
+        "activos": "Trabajadores",
+        "paro": "Paro",
+        "pib": "Economía",
+        "ingresos": "Ingresos del Estado",
+        "gasto": "Gasto en migración",
+        "saldo": "Saldo del Estado",
+        "sanidad": "Sanidad (calidad)",
+        "irregulares": "Sin permiso",
+        "convivencia": "Convivencia",
+        "popularidad": "Popularidad"
+      },
+      "refugiados": {
+        "titulo": "Refugiados",
+        "personas": "{n} personas",
+        "cuestan": "La acogida cuesta {coste} al año y termina a los {meses} meses de llegar.",
+        "trabajan": "Trabaja el {parte}.",
+        "nota": "Cada mes una parte vuelve a su país."
+      },
+      "acuerdos": {
+        "titulo": "Acuerdos con otros países",
+        "nota": "Entre paréntesis, la probabilidad de que acepte sin nada a cambio. Aumenta con dinero o con más visados, y se firma unas semanas después.",
+        "frenarSalidas": "Vigilar sus fronteras: −{n} entradas sin permiso al año ({parte})",
+        "trabajadores": "Enviar trabajadores: +{n} al año ({parte})",
+        "vigente": "{peticion}: en vigor hasta el {fecha}",
+        "firma": "{peticion}: se firma el {fecha}"
+      }
+    },
+    "leyPoblacion": {
+      "nota": "Lo que no se modifica queda como está. La previsión compara dos años con la ley y sin ella.",
+      "enTramite": "La ley está en trámite: se vota el {fecha}.",
+      "espera": "La ley cambió hace poco. Se puede presentar otra a partir del {fecha}.",
+      "sinCambios": "Con algún cambio en las palancas aparecen aquí el efecto previsto y la votación.",
+      "presentar": "Presentar la ley (votación el {fecha})",
+      "decretar": "Aprobar la ley por decreto",
+      "deshacer": "Deshacer los cambios",
+      "dosAnios": "Efecto previsto en dos años",
+      "sin": "Sin la ley",
+      "con": "Con la ley",
+      "alAnio": "El dinero, al año.",
+      "cambia": "{que}: de {antes} a {ahora}"
+    },
+    "familias": {
+      "alMes": "{dinero} al mes",
+      "semanas": "{n} semanas",
+      "cifras": {
+        "hijos": "Hijos por mujer",
+        "nacimientos": "Nacen al año",
+        "menores": "Menores de 15 años",
+        "fuera": "Nacionales en otros países",
+        "vuelven": "Vuelven con ayuda",
+        "coste": "Coste añadido al año"
+      },
+      "ley": {
+        "titulo": "Ley de familias"
+      },
+      "medidas": {
+        "ayuda": {
+          "nombre": "Ayuda por hijo",
+          "ayuda": "Pago por cada menor de 15 años ({menores}). Los nacimientos suben despacio y el gasto crece con ellos. Con la inflación pierde valor."
+        },
+        "permiso": {
+          "nombre": "Permiso de nacimiento",
+          "ayuda": "Semanas pagadas, entre los dos progenitores. Cada semana cuesta {dinero} al año y a las empresas les preocupa sustituir a quien falta."
+        },
+        "guarderias": {
+          "nombre": "Plazas de guardería",
+          "ayuda": "Menores de 3 años con plaza pública. Ahora, el {hoy}. Se abren {puntos} puntos al mes y cada plaza cuesta {dinero} al año. Más padres y madres pueden trabajar."
+        },
+        "planificacion": {
+          "nombre": "Planificación familiar",
+          "ayuda": "Mujeres con acceso a métodos anticonceptivos y consulta médica. Ahora, el {hoy}. Bajan los nacimientos y habrá menos alumnos. Una parte de la población se opone."
+        },
+        "retorno": {
+          "nombre": "Ayuda para volver",
+          "ayuda": "Pago a cada emigrado que regresa. Hay {fuera} en otros países. Vuelven con formación, pero solo si hay empleo."
+        }
+      },
+      "prevision": {
+        "nacimientos": "Nacen al año",
+        "activos": "Trabajadores",
+        "paro": "Paro",
+        "pib": "Economía",
+        "gasto": "Coste añadido",
+        "saldo": "Saldo del Estado",
+        "vuelven": "Vuelven con ayuda",
+        "popularidad": "Popularidad"
+      },
+      "futuro": {
+        "titulo": "Efecto a largo plazo",
+        "nacimientos": "Nacen al año",
+        "habitantes": "Habitantes",
+        "alumnos": "Alumnos (ahora, 100)",
+        "trabajadores": "Trabajadores",
+        "porCadaMayor": "Trabajadores por cada mayor de 65",
+        "pensiones": "Pensiones",
+        "coste": "Coste añadido",
+        "nota": "El dinero, al año y a precios de hoy. Debajo de cada cifra, la diferencia frente a no aprobar la ley."
+      }
+    },
+    "refugiados": {
+      "causas": {
+        "terremoto": "un terremoto",
+        "tsunami": "un tsunami",
+        "huracan": "un huracán",
+        "inundacion": "unas inundaciones",
+        "sequia": "una sequía",
+        "volcan": "la erupción de un volcán",
+        "epidemia": "una epidemia",
+        "accidenteNuclear": "un accidente nuclear",
+        "crisisAlimentaria": "la falta de alimentos",
+        "estallidoSocial": "un estallido social",
+        "disturbios": "unos disturbios",
+        "violencia": "la violencia"
+      },
+      "destinos": "También van a {paises}.",
+      "opciones": {
+        "acoger": {
+          "nombre": "Acoger a todos",
+          "texto": "Reciben alojamiento, escuela y permiso para trabajar.",
+          "hecho": "El Gobierno acogió a todos."
+        },
+        "fijarCupo": {
+          "nombre": "Fijar un cupo",
+          "texto": "Se acoge a una parte; el resto va a otros países.",
+          "hecho": "El Gobierno acogió al {cupo}."
+        },
+        "cerrarFrontera": {
+          "nombre": "Cerrar la frontera",
+          "texto": "No se acoge a nadie. Parte entra sin permiso.",
+          "hecho": "El Gobierno cerró la frontera."
+        },
+        "pagarVecino": {
+          "nombre": "Pagar a {vecino} para que los acoja",
+          "texto": "Probabilidad de que acepte: {acepta}. Si se niega, se aplica la ley de migración.",
+          "hecho": "{vecino} los acogió a cambio de dinero.",
+          "falla": "{vecino} no aceptó el acuerdo y se aplicó la ley de migración."
+        }
+      },
+      "cupo": "Se acoge al",
+      "cupoValor": "{parte} ({personas})",
+      "fijar": "Aprobar el cupo",
+      "cifras": {
+        "entran": "Acogidos",
+        "sinPermiso": "Sin permiso",
+        "coste": "Coste, un año",
+        "popularidad": "Popularidad",
+        "convivencia": "Convivencia",
+        "trabajadores": "Trabajarán",
+        "opinion": "Otros países"
+      },
+      "ayudas": {
+        "trabajadores": "Los que trabajarán dentro de dos años.",
+        "opinion": "Lo que cambia la opinión de los líderes de los países que también reciben refugiados.",
+        "convivencia": "Lo que cambia la convivencia, de 0 a 100."
+      },
+      "sinDecidir": "Sin decisión antes del plazo se aplica la ley de migración: se acoge a {entran} y otras {sinPermiso} personas entran sin permiso.",
+      "vencida": "No hubo decisión antes del plazo y se aplicó la ley de migración.",
+      "verMapa": "Ver en el mapa",
+      "aDonde": "A dónde van",
+      "cerrada": "Frontera cerrada"
     }
   },
   "hojaDeRuta": {
@@ -7218,7 +7610,10 @@
       "ampliar": "Ampliar",
       "reducir": "Reducir",
       "divisas": "Moneda y divisas",
-      "bolsa": "Bolsa"
+      "bolsa": "Bolsa",
+      "bebe": "Nacimientos",
+      "familia": "Familia",
+      "refugiados": "Refugiados"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -7338,7 +7733,11 @@
       "reunionPeticion": "Reunión: petición de un personaje",
       "finPartida": "Fin de la partida",
       "firmaAcuerdo": "Agenda: se firma un acuerdo",
-      "firmaRechazada": "Agenda: no se firma"
+      "firmaRechazada": "Agenda: no se firma",
+      "alertaRefugiados": "Población: llegan refugiados",
+      "huidaEnElMapa": "Población: huida en el mapa",
+      "fronteraAbre": "Población: se abre la frontera",
+      "fronteraCierra": "Población: se cierra la frontera"
     },
     "economia": {
       "titulo": "Economía de un país",

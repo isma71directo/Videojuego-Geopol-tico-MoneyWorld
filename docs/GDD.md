@@ -216,7 +216,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
 
 **Modelo de la Fase 15 (tarea f15-t2; parámetros en `src/sim/config/economia.json`):**
 - Cada sector produce A · K^0,35 · L^0,65. Al empezar, el capital es el de equilibrio con la inversión de 2010 del país (entre 1,5 y 4 veces el PIB), repartido según lo intensivo de cada sector; el empleo, la población activa sin parados, repartida según la productividad de cada sector; y la productividad A sale de que cada sector produzca lo que dicen los datos.
-- Cada mes: la inversión (su peso real en el PIB) se suma al capital, que se desgasta un 5 % al año; el trabajo crece con la población (por nivel de renta, hasta la Fase 35); y la productividad crece más en los países con menos renta por habitante, que se acercan a los más avanzados (convergencia), con un ajuste por sector.
+- Cada mes: la inversión (su peso real en el PIB) se suma al capital, que se desgasta un 5 % al año; el trabajo crece con la población (desde la Fase 35, según las edades de cada país: 6.14 bis); y la productividad crece más en los países con menos renta por habitante, que se acercan a los más avanzados (convergencia), con un ajuste por sector.
 - El PIB crece como el potencial más el impulso de 2010, que se apaga a la mitad cada 18 meses. Cada sector produce su parte del PIB según su producción potencial, así que su peso cambia con el tiempo.
 - Confianza de consumidores y empresas (tarea f15-t3): índice con 100 = normal, estimado al empezar con el crecimiento de 2010 frente al potencial (no hay datos de todos los países). Cada mes se acerca a la que corresponde al crecimiento del país frente a su potencial (2 puntos por cada punto en los consumidores y 3 en las empresas). Con más confianza suben el consumo y, sobre todo, la inversión, y la demanda mueve el PIB (multiplicador 0,8); la inversión mayor también acumula más capital. El ahorro nacional es lo que no consumen los hogares ni el Estado.
 - Se ve en vivo, y se pone al día cada mes, en la pestaña Economía de la ficha de cada país y en Economía › Economía para el del jugador: PIB real, crecimiento, crecimiento potencial, confianzas, consumo, inversión, ahorro, producción por sectores y gráfico del PIB desde 2010.
@@ -433,7 +433,7 @@ Los datos los **descarga y procesa Claude Code** con scripts en `/scripts`. Cada
   - El resto: el PIB nominal.
 - **Gastos:**
   - Ministerios: hasta la v0.19.0 crecían con el PIB potencial nominal. Desde la Fase 19, quedan fijos en dinero hasta que se decide otro presupuesto (ver «El presupuesto en dinero», más abajo).
-  - Pensiones: suben con los precios y con el envejecimiento (2 % real al año en los países de renta media-alta y alta).
+  - Pensiones: suben con los precios y con el envejecimiento (desde la Fase 35, con las personas de 65 años o más de cada país: 6.14 bis).
   - Desempleo: sigue al paro.
   - Intereses: la deuda por su tipo.
 - **Déficit → deuda:** el saldo de cada mes pasa por la tesorería. Si baja de un mes de gastos, el Estado emite deuda hasta tenerlo; si pasa de tres, paga deuda hasta quedarse con dos.
@@ -1121,6 +1121,60 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **Medios de comunicación:** libertad de prensa, medios públicos y privados, propaganda (en regímenes autoritarios).
 - **Protestas:** manifestaciones, huelgas, disturbios y revueltas, según la satisfacción y la movilización. Gestión: diálogo, concesiones, policía, represión (con consecuencias internas e internacionales).
 - **Estabilidad del régimen:** combina legitimidad, apoyo del ejército, satisfacción, economía y represión. Si es muy baja: golpe de Estado, revolución o guerra civil.
+
+### 6.14 bis Población y migraciones (Fase 35)
+**Población (tarea f35-t1; motor en `src/sim/demografia.ts` y `poblacion.ts`, parámetros en `config/demografia.json`):**
+- Cada país tiene su población por sexo y grupos de cinco años (0–4 a 75–79, y 80 o más), con los datos de 2010 de la ONU: edades, hijos por mujer, nacimientos, muertes, esperanza de vida, migración y de dónde proceden los inmigrantes.
+- **Cada mes:** nacen según las mujeres de 15 a 49 años y los hijos por mujer; mueren según la edad; una parte de cada grupo cumple años y pasa al siguiente; y llegan o se van, sobre todo, personas jóvenes.
+- **Hijos por mujer:** bajan poco a poco, deprisa donde son muchos (hacia 1,15). Cada punto de paro por encima del de 2010 los baja un 0,8 %. Se notan con retraso: la mitad del cambio llega en año y medio.
+- **Mortalidad:** con la sanidad de 2010 baja un 1,4 % al año; por cada punto de calidad que se pierde, 0,12 puntos menos (con mala sanidad, sube y se vive menos).
+- **Qué cambia:** los trabajadores disponibles (con ellos, lo que la economía puede producir), los pensionistas (el gasto en pensiones) y los usuarios de la sanidad (sobre todo, mayores) y de la educación (jóvenes): con más usuarios, el mismo dinero da peor servicio. Sustituye al crecimiento fijo de cada nivel de renta.
+- **Comprobado:** diez años simulados dan la población de 2020 con menos de un 5 % de diferencia en los países de más de 40 millones de habitantes (salvo en Turquía, Pakistán y Tanzania, entre un 6 y un 7 %; en Turquía, por los refugiados de Siria, que en la partida pueden no llegar).
+- **Pantalla «Política › Población»:** cifras del año, pirámide de edades de ahora, de 2030 y de 2050 (con la de ahora marcada), una tabla de lo que habrá si todo sigue igual (habitantes, trabajadores, mayores, pensiones, uso de la sanidad y alumnos), lo que cambia en un año y su evolución.
+
+**Migración (tarea f35-t2; motor en `src/sim/migracion.ts` y `ley-migracion.ts`, parámetros en `config/migracion.json`):**
+- **Quién se mueve:** cada mes, de cada país se va más gente si sube el paro, baja la renta o empeora la seguridad, y llega más a donde se vive mejor y hay empleo. Lo que llega a unos países sale de otros: el mundo cuadra siempre. En enero de 2010 las cifras son las reales de cada país.
+- **Cómo entran:** con visado de trabajo (hasta donde las empresas ofrezcan empleos), por familia y estudios, con asilo o sin permiso. Si un país cierra, una parte prueba en los demás y otra entra sin permiso.
+- **Ley de migración, con cinco palancas y una medida única:** entradas al año, parte con visado de trabajo, asilo aceptado, dinero para la integración, expulsiones al año y regularización (del 25 %, el 50 % o todas las personas sin permiso). Donde hay Parlamento se vota a los 45 días; donde no, se aprueba por decreto. Entre una ley y la siguiente pasan seis meses.
+- **Efecto previsto en dos años,** calculado con las mismas reglas de la partida: llegadas, trabajadores, paro, economía, ingresos, gasto, saldo, sanidad, personas sin permiso, convivencia y popularidad, con la ley y sin ella.
+- **Ninguna opción es gratis:** abrir da trabajadores e ingresos donde hay empleo, y paro donde no lo hay; cerrar gusta con mucho paro, pero deja menos trabajadores y más personas sin permiso; regularizar da cotizaciones y atrae más entradas sin permiso; expulsar e integrar cuestan dinero.
+- **Convivencia (de 0 a 100):** baja con llegadas muy rápidas, paro, muchas personas sin permiso, poco dinero para la integración y expulsiones masivas, y se recupera cuando la población se acostumbra. Si es mala, quita popularidad cada mes y da motivos para protestar.
+- **La IA** cierra con una crisis o mala convivencia, abre si le faltan trabajadores y a veces se equivoca, sobre todo con una mala Presidencia.
+- **Pantalla «Política › Población › Migración»:** cifras del año, palancas con su efecto al lado, probabilidad de la votación, cómo entran y de dónde proceden.
+
+**Medidas de población (tarea f35-t3; motor en `src/sim/familias.ts` y `ley-familias.ts`, parámetros en `config/familias.json`):**
+- **Una ley de familias con cinco medidas,** que se vota como la de migración (a los 45 días, o por decreto donde no hay Parlamento; una cada seis meses):
+  - *ayuda por hijo:* un pago al mes por cada menor de 15 años. Los nacimientos suben despacio, el gasto crece con ellos y, con la inflación, la misma cantidad vale menos;
+  - *permiso de nacimiento:* semanas pagadas. Más nacimientos; hasta unas 30 semanas más madres siguen en su empleo, y a partir de ahí faltan trabajadores. Baja la confianza de las empresas;
+  - *plazas de guardería:* se abren poco a poco (0,75 puntos al mes). Más nacimientos y más padres y madres que trabajan;
+  - *planificación familiar:* solo en los países con más de 2,3 hijos por mujer. Bajan los nacimientos, los alumnos y, con los años, los que buscan trabajo; una parte de la población se opone;
+  - *ayuda para volver:* un pago a cada emigrado que regresa. Vuelven con formación, pero solo si hay empleo; con mucho paro, la medida molesta.
+- **Lo de 2010 ya está en los presupuestos:** sin decisiones no cambia nada. Solo se paga lo que se añade; quitar ahorra dinero, pero nacen menos niños y molesta más de lo que gustó dar.
+- **El Parlamento mira las cuentas:** cuanto más cuesta la ley frente a los ingresos, y más déficit hay, menos votos.
+- **Efecto previsto** en dos años (con las reglas de la partida) y en 2030 y 2050 (nacimientos, habitantes, alumnos, trabajadores, pensiones y coste).
+- **La IA** da ayudas si nacen pocos niños y tiene las cuentas sanas, amplía la planificación familiar si nacen muchos y recorta con un déficit alto; una mala Presidencia recorta a veces sin motivo.
+- **Pantalla «Política › Población › Familias»,** con el mismo diseño que la de Migración.
+
+**Refugiados (tarea f35-t4; motor en `src/sim/refugiados.ts`, parámetros en `config/refugiados.json`; fronteras de cada país en `config/vecinos.json`, sacadas del mapa del juego):**
+- **Quién huye:** cada mes, tras una catástrofe, una crisis alimentaria, un estallido o unos disturbios de intensidad 4 o 5, o donde la seguridad es muy baja. Más cuanto más pobre e inseguro es el país; en los muy grandes, casi todos van a otra región. Son unas 25 oleadas al año en todo el mundo.
+- **A dónde van:** la mitad a los países vecinos; un tercio a donde ya viven compatriotas suyos; el resto, a donde más asilo se pide. Lo que un país no acepta va a los demás: nadie aparece ni desaparece.
+- **La decisión:** si llegan muchos al país del jugador (más cuanto más grande es, y como mucho una vez cada nueve meses) sale un aviso que no para la partida, con doce días para decidir y las cifras de cada opción:
+  - *acoger a todos:* trabajadores dentro de dos años y mejor opinión de los países que reciben a los demás; cuesta más y baja la convivencia;
+  - *fijar un cupo,* del 10 al 90 %: un término medio, el que mejor suele aceptarse;
+  - *cerrar la frontera:* cuesta poco, pero parte entra sin permiso y los otros países lo recuerdan dos años;
+  - *pagar a un país más pobre para que los acoja:* se ve la probabilidad de que acepte, según la opinión de su líder; si se niega, se aplica la ley de migración.
+- **Sin decidir a tiempo,** o si llegan pocos, se aplica la ley de migración: se acepta la parte del asilo y otra entra sin permiso.
+- **Después:** la acogida cuesta cada mes menos durante tres años; encuentran trabajo poco a poco (más con integración) y cada mes vuelve una parte.
+- **La IA** acoge, fija un cupo o cierra según lo que moleste en el país; los países pobres casi nunca pueden cerrar.
+
+**Acuerdos migratorios (tarea f35-t4; motor en `src/sim/acuerdos-migratorios.ts`, parámetros en «migratorios», en `config/reuniones.json`):**
+- Se piden en una reunión con el líder de un país del que viene gente, a cambio de dinero, de otra promesa o de **más visados** (subir un 10 % las entradas con permiso en un año: hay que aprobar la ley). Se firman unas semanas después, como los comerciales, y duran dos años.
+- **Vigilar sus fronteras:** entran menos personas sin permiso, según cuántas vienen de allí; si hay una huida, ese país retiene a la mitad.
+- **Enviar trabajadores:** llegan con contrato, además de los que permite la ley, hasta los empleos que ofrecen las empresas. Con mucho paro no hay nada que pedir.
+- Entre los países europeos con libre circulación no hay nada que acordar.
+- **Pantalla:** en «Migración», los refugiados que se acogen, lo que cuestan y, de cada país con el que se puede acordar algo, lo que traería, la probabilidad sin nada a cambio y el botón para reunirse.
+
+**Audiovisual (tarea f35-t4):** «Ver cómo cambia» pasa la pirámide de edades por todos los años hasta 2050; los que huyen se ven en el mapa con una línea hacia cada país y la cifra; el puesto fronterizo de la ventana cambia con lo que se decide; iconos de refugiados, familia y nacimientos, y cuatro sonidos.
 
 ### 6.15 Partidos, parlamento y elecciones
 
@@ -2057,9 +2111,12 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 35 — v0.36.0 · Demografía
 **Objetivo:** población viva.
 **Tareas**
-1. Pirámide de edades, natalidad, mortalidad y envejecimiento.
-2. Migración entre países según la renta, la seguridad y las leyes.
-3. **Audiovisual:** pirámide de población animada.
+1. Pirámide de edades, natalidad, mortalidad y envejecimiento, con la pantalla de población y su proyección.
+2. Migración entre países según la renta, el paro, la seguridad y las leyes, y política migratoria con palancas.
+3. Medidas de población: ayudas por hijo, permisos y guarderías, planificación familiar y retorno de emigrados.
+4. **Audiovisual:** pirámide de población animada, iconos y sonidos, con los refugiados y los acuerdos migratorios con otros países.
+
+**Decisiones del jugador (24/12/2026):** la migración se decide con palancas con cifras y con acuerdos con otros países; hay cuatro medidas de población; ante una llegada grande de refugiados se decide con un aviso que no para la partida; y el ritmo es el real, con una proyección a 2030 y 2050 que enseña qué cambia cada decisión.
 
 **Tests:** 10 años de simulación dan cifras de población cercanas a las reales de 2020 (±5 % en los países grandes).
 **Prueba en el PC:** ver la pirámide de Japón y la de Nigeria.
@@ -2314,12 +2371,12 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 57 — v0.58.0 · Comercio: política comercial
 **Objetivo:** aranceles, tratados y sanciones.
 **Tareas**
-1. Aranceles por categoría, cuotas y subvenciones a la exportación.
-2. Tratados de libre comercio y uniones aduaneras; embargos y sanciones.
-3. Pantalla «Comercio» con los socios principales y las dependencias.
+1. Contratos de exportación e importación, como en Power & Revolution (decisión del jugador, 24/12/2026): se negocia un producto, una cantidad, un precio y una duración, y solo se puede vender lo que se tiene almacenado, lo que se produce o lo que se prevé producir. Si después no se produce lo vendido, hay que comprarlo fuera o incumplir. Sustituyen al acuerdo comercial general de la Fase 34.
+2. Aranceles por categoría, cuotas y subvenciones a la exportación.
+3. Tratados de libre comercio y uniones aduaneras, embargos y sanciones, y pantalla «Comercio» con los socios principales y las dependencias.
 4. **Audiovisual:** iconos de los bienes comerciados.
 
-**Tests:** sancionar a un socio reduce el comercio de ambos.
+**Tests:** sancionar a un socio reduce el comercio de ambos; no se puede vender más de lo que se tiene y se prevé producir, y vender de más obliga a comprar o a incumplir.
 **Prueba en el PC:** poner aranceles a China y ver los precios, las exportaciones y su reacción.
 **Hecho cuando:** la política comercial tiene efectos visibles.
 
@@ -3212,6 +3269,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 23/12/2026 | Reuniones con conversación por turnos y mesa de negociación, con siete clases de personajes, pocas peticiones y una agenda con días (Fase 34) | Respuestas del jugador al plan de la fase |
 | 23/12/2026 | Lo que piensan los sindicatos, los empresarios, la oposición, la prensa y las regiones cuenta también sin reunirse (Fase 34) | Gobernar mal para un grupo tiene consecuencias, aunque no se hable con él (pilar 9) |
 | 24/12/2026 | La agenda pasa a ser un calendario: las reuniones se programan en cualquier día y ocupan los suyos, sin cupo mensual; las votaciones de impuestos y las firmas de acuerdos comerciales tienen fecha, y las fechas importantes salen en la agenda (v0.35.1). | Petición del jugador: como en Power & Revolution. |
+| 24/12/2026 | Los acuerdos de exportación e importación serán contratos por producto: se vende lo que se tiene, lo que se produce o lo que se prevé producir (Fase 57; usa la producción de las fases 50 y 52). | Petición del jugador: como en Power & Revolution. |
+| 24/12/2026 | Demografía (Fase 35): política migratoria con palancas y acuerdos con otros países, cuatro medidas de población, decisión ante cada llegada grande de refugiados y ritmo real con proyección. | Respuestas del jugador al plan de la fase. |
+| 24/12/2026 | La migración cuadra en todo el mundo (quien cierra desvía llegadas a los demás) y hay un índice de convivencia que mueve la popularidad y las protestas (Fase 35). | Que cada palanca tenga ventajas y costes, y que lo que decide un país se note en los otros (pilar 9). |
+| 24/12/2026 | Los refugiados van sobre todo a los países vecinos, y lo que un país no acepta va a los demás. Se añade el acuerdo de enviar trabajadores, que solo sirve si hay empleos sin cubrir, y la promesa de dar más visados (Fase 35). | Que ninguna opción sea gratis y que también haya algo que ganar. |
 
 ---
 

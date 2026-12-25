@@ -1,0 +1,83 @@
+{
+  "$comentario": "Las personas que huyen de un país por una catástrofe, una crisis o la violencia y a qué países llegan (Fase 35, tarea f35-t4).",
+  "$comentarioHuyen": "Por cada 1.000 habitantes, con intensidad 4 (con 5, «porCinco» veces más) y según la renta y la seguridad del país. «violencia»: cada mes, donde la seguridad está por debajo de «desde», la probabilidad por cada 10 puntos que falten.",
+  "huyen": {
+    "terremoto": 4,
+    "tsunami": 4,
+    "huracan": 3,
+    "inundacion": 2.5,
+    "sequia": 4,
+    "volcan": 3,
+    "epidemia": 2,
+    "accidenteNuclear": 4,
+    "crisisAlimentaria": 7,
+    "estallidoSocial": 8,
+    "disturbios": 2.5
+  },
+  "porCinco": 2.2,
+  "porRenta": { "bajo": 1, "medio-bajo": 0.6, "medio-alto": 0.3, "alto": 0.01 },
+  "porSeguridad": 40,
+  "violencia": { "desde": 30, "porDiez": 0.02, "porMil": 5, "meses": 12 },
+  "limites": { "minimo": 9000, "parte": 0.03, "maximo": 1200000 },
+  "$comentarioReparto": "A dónde van: «vecinos», a los países con los que comparte frontera; «compatriotas», según los que ya viven en cada país; el resto, donde más asilo se pide. No se cuentan los grupos de menos de «poco» personas y, a cada país, como mucho una parte de sus habitantes («maximo»); los demás no salen. En un país muy grande, casi todos los que huyen se quedan en otra región de él.",
+  "reparto": {
+    "vecinos": 0.5,
+    "compatriotas": 0.32,
+    "exponente": 0.8,
+    "destinos": 7,
+    "poco": 300,
+    "maximo": 0.015
+  },
+  "$comentarioGrande": "Al Gobierno del jugador se le pregunta si llegan más de «porRaiz» × la raíz cuadrada de los habitantes, y como mucho una vez cada «cada» meses. Lo demás lo resuelve la ley de migración.",
+  "grande": { "porRaiz": 1.1, "cada": 9 },
+  "$comentarioAcogida": "La acogida cuesta «coste» rentas por habitante al año por persona el primer mes y nada a los «meses» meses. Trabajan cada vez más, hasta «trabajan» de lo que trabaja una persona de su edad (más, con más integración), a los «hastaTrabajar» meses. Cada mes vuelve a su país una parte: «vuelven» tras una catástrofe, «vuelvenViolencia» en lo demás.",
+  "acogida": {
+    "coste": 0.55,
+    "meses": 36,
+    "trabajan": 0.6,
+    "hastaTrabajar": 24,
+    "porIntegracion": 0.12,
+    "vuelven": 0.018,
+    "vuelvenViolencia": 0.007
+  },
+  "$comentarioConvivencia": "Lo que baja la convivencia por cada persona que llega por 1.000 habitantes (menos donde ya llegan muchas); los que entran sin permiso cuentan más.",
+  "convivencia": { "porMil": 4.5, "acostumbra": 10, "sinPermiso": 1.7, "maxima": 22 },
+  "$comentarioPopularidad": "Los puntos según lo que moleste hoy abrir la puerta (de −0,5 a 1,2) y los que llegan, frente a «referencia» por 1.000 habitantes.",
+  "popularidad": {
+    "referencia": 1,
+    "puntos": 3.2,
+    "maxima": 1.6,
+    "acoger": 0.15,
+    "cerrar": 0.45,
+    "cerrarParte": 0.9,
+    "cupo": 0.12,
+    "pagar": 0.12,
+    "pagarParte": 0.35
+  },
+  "$comentarioCerrar": "Con la frontera cerrada, los que entran sin permiso (menos con más control), lo que cuesta vigilarla (rentas por habitante por persona) y lo que piensan los países que reciben a los demás.",
+  "cerrar": { "sinPermiso": 0.22, "conControl": 0.55, "vigilar": 0.08 },
+  "cupo": { "normal": 0.5, "sinPermiso": 0.16, "minimo": 0.1, "maximo": 0.9 },
+  "sinDecidir": { "sinPermiso": 0.35 },
+  "$comentarioPagar": "Lo que se paga al otro país por cada persona, en rentas por habitante de allí (y como mínimo, dólares), y la probabilidad de que acepte, según lo que opine su líder.",
+  "pagar": {
+    "porPersona": 1.1,
+    "minimo": 1800,
+    "base": 0.62,
+    "porOpinion": 0.012,
+    "probabilidad": [0.08, 0.95],
+    "sinPermiso": 0.06,
+    "rentaMaxima": 0.7
+  },
+  "$comentarioOpinion": "Los puntos que cambia lo que piensan los líderes de los demás países a los que llegan, y los meses que lo recuerdan.",
+  "opinion": {
+    "acoger": 6,
+    "cupo": 1,
+    "pagar": 0,
+    "cerrar": -8,
+    "sinDecidir": -2,
+    "meses": 24,
+    "cuantos": 3
+  },
+  "$comentarioIa": "La IA acoge, fija un cupo o cierra según lo que moleste; los países pobres casi nunca pueden cerrar.",
+  "ia": { "acoge": 0.22, "cupo": 0.6, "azar": 0.3, "pobres": 0.35 }
+}

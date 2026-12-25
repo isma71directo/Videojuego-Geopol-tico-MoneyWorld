@@ -7,6 +7,7 @@
  */
 import { claseDe, type PaisConDatos, type TipoAcontecimiento } from './acontecimientos';
 import { dineroDisponible } from './acciones';
+import { parteQueViene, tieneSentido, trabajadoresQueEnviaria } from './acuerdos-migratorios';
 import config from './config/reuniones.json';
 import { tutelado } from './decisiones-ia';
 import { pibNominal } from './economia';
@@ -36,6 +37,9 @@ export interface EfectosDuraderos {
   /** Cuánto molestan los recortes (veces lo normal). */
   recortes?: number;
   servicios?: Partial<Record<Ministerio, number>>;
+  /** Los que entran sin permiso, de menos (tanto por uno), y los trabajadores que llegan al año. */
+  irregulares?: number;
+  trabajadores?: number;
 }
 
 /** Lo que cambia de una vez. */
@@ -63,7 +67,7 @@ interface Definicion extends EfectosInmediatos, Omit<EfectosDuraderos, 'servicio
 export interface DefinicionPeticion extends Definicion {
   clase: ClasePersonaje;
   base: number;
-  exige?: 'vota' | 'apuros';
+  exige?: 'vota' | 'apuros' | 'procedencia' | 'trabajadores';
   /** Un préstamo o una ayuda: tanto por uno de los ingresos propios y de los del otro. */
   prestamo?: number;
   prestamoOtro?: number;
@@ -72,6 +76,12 @@ export interface DefinicionPeticion extends Definicion {
   ayuda?: number;
   ayudaOtro?: number;
 }
+/** Lo que se firma otro día, unas semanas después de acordarlo. */
+export const SE_FIRMAN: ReadonlySet<string> = new Set([
+  'comercio',
+  'frenarSalidas',
+  'trabajadores',
+]);
 export const PETICION = config.peticiones as unknown as Record<TipoPeticion, DefinicionPeticion>;
 export interface DefinicionAmenaza extends Definicion {
   vale: number;
@@ -165,7 +175,8 @@ export function enApuros(
   );
 }
 
-export type Impedimento = 'vota' | 'apuros' | 'enVigor' | 'porFirmar';
+export type Impedimento =
+  'vota' | 'apuros' | 'procedencia' | 'trabajadores' | 'enVigor' | 'porFirmar';
 
 /** Por qué no se puede pedir algo hoy, o null si se puede. */
 export function impedimentoPeticion(
@@ -177,6 +188,12 @@ export function impedimentoPeticion(
   const estado = propio(partida);
   if (exige === 'vota' && !estado.camara?.vota) return 'vota';
   if (exige === 'apuros' && !enApuros(partida, partida.jugador.paisId)) return 'apuros';
+  if (exige === 'procedencia' && !tieneSentido(partida, personaje.pais, 'frenarSalidas')) {
+    return 'procedencia';
+  }
+  if (exige === 'trabajadores' && !tieneSentido(partida, personaje.pais, 'trabajadores')) {
+    return 'trabajadores';
+  }
   if (
     estado.reuniones?.acuerdos?.some(
       (a) => a.con === personaje.id && a.pide === pide && a.hasta > partida.fecha,
@@ -223,6 +240,8 @@ export function fuerzaDe(
   { pendientes = true } = {},
 ): number {
   const veces = config.fuerza ** vecesConseguida(partida, personaje.id, pide);
+  if (pide === 'frenarSalidas') return veces * parteQueViene(partida, personaje.pais);
+  if (pide === 'trabajadores') return veces * trabajadoresQueEnviaria(partida, personaje.pais);
   if (pide !== 'comercio') return veces;
   const otro = partida.paises[personaje.pais] as PaisConDatos;
   const razon = pibNominal(otro.economia) / Math.max(1, pibNominal(propio(partida).economia));
@@ -254,6 +273,8 @@ export function duraderos(d: Definicion, personaje: Personaje, fuerza = 1): Efec
     ...(d.alMes ? { alMes: d.alMes * fuerza } : {}),
     ...(d.recortes ? { recortes: porFuerza(d.recortes, fuerza) } : {}),
     ...(Object.keys(servicios).length > 0 ? { servicios } : {}),
+    ...(d.irregulares ? { irregulares: d.irregulares * fuerza } : {}),
+    ...(d.trabajadores ? { trabajadores: Math.round(d.trabajadores * fuerza) } : {}),
   };
 }
 

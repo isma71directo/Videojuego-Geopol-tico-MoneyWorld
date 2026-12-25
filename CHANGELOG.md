@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.36.0 - 2026-12-24
+
+Fase 35: demografía.
+
+### Añadido
+
+- **Población por edades** en cada país: nacimientos, fallecimientos y envejecimiento, a su ritmo real. La edad de la
+  población cambia los trabajadores, las pensiones, los alumnos y el gasto en sanidad.
+- **Pantalla «Política › Población»:** la pirámide de edades de hoy y la prevista hasta 2050, que también se puede ver
+  cambiar año a año.
+- **Migración entre países** según la renta, el paro, la seguridad y las leyes. Quien cierra la frontera desvía llegadas a
+  los demás.
+- **Ley de migración:** entradas, visados de trabajo, asilo, integración, expulsiones y regularización.
+- **Ley de familias:** ayuda por hijo, permiso de nacimiento, guarderías, planificación familiar y ayuda para volver.
+- **Convivencia:** baja si llega mucha gente en poco tiempo o con mucho paro, y sube con la integración.
+- **Refugiados:** ante una llegada grande se decide si acoger a todos, fijar un cupo, cerrar la frontera o pagar a otro
+  país para que los acoja. El aviso no para la partida y hay doce días para responder.
+- **Acuerdos migratorios** en las reuniones con otros líderes: vigilar sus fronteras o enviar trabajadores.
+- Los que huyen, en el mapa; el puesto fronterizo, que cambia con lo que se decide; e iconos y sonidos nuevos.
+
+### Corregido
+
+- Un aviso que pide una respuesta se retira cuando ya se ha decidido o acaba el plazo.
+
 ## 0.35.1 - 2026-12-24
 
 La agenda, como un calendario con todas las fechas importantes.

@@ -15,6 +15,29 @@ export interface DefinicionCampo {
   grupo: GrupoCampo;
 }
 
+/** La población de un país en 2010 y lo que la hace cambiar (Fase 35). */
+export interface DemografiaPais {
+  /** De cada 100.000 habitantes, cuántos hombres y cuántas mujeres hay de cada edad: 0–4, 5–9… 80 o más. */
+  h: number[];
+  m: number[];
+  /** Hijos por mujer y edad media de las madres. */
+  hijos: number;
+  edadMadre: number;
+  /** Al año, por cada 1.000 habitantes. */
+  nacimientos: number;
+  muertes: number;
+  /** De cada 1.000 nacidos, los que mueren antes de los cinco años. */
+  infantil: number;
+  /** Esperanza de vida (años). */
+  esperanza: number;
+  /** Los que llegan menos los que se van, al año, por cada 1.000 habitantes. */
+  migracion: number;
+  /** Habitantes nacidos en otro país (%). */
+  inmigrantes: number;
+  /** De dónde vienen, y qué parte de todos son. */
+  origenes: [pais: string, parte: number][];
+}
+
 export interface PaisDatos {
   /** ISO3 cuando existe; código propio en territorios sin ISO (p. ej. «SOL», Somalilandia). */
   id: string;
@@ -34,6 +57,8 @@ export interface PaisDatos {
   reclamadoPor?: string | null;
   /** Valor de cada campo; null si no hay dato ni estimación. */
   datos: Record<string, number | null>;
+  /** Su población por edades, sus nacimientos, sus muertes y su migración (Fase 35). */
+  demografia: DemografiaPais;
   /**
    * De dónde sale cada valor:
    *  - «BM:2010», «FMI:2009», «OWID:2010», «WD:2010»: dato real, con su fuente y su año.

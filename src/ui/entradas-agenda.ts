@@ -93,7 +93,13 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
     case 'tribunales':
       return { texto: texto({ ley: nombreDelTramite(x.tramite) }), ir: 'consejo/orden' };
     case 'firma':
-      return { texto: texto({ con: con(x.firma.con) }), firma: x.firma };
+      return {
+        texto: texto({
+          con: con(x.firma.con),
+          peticion: nombrePeticion(x.firma.propuesta.pide!).toLowerCase(),
+        }),
+        firma: x.firma,
+      };
     case 'tipos':
     case 'gobernador':
       return { texto: texto({ banco: elBancoInicial(x.banco) }), ir: 'economia/banco' };

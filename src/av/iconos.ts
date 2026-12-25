@@ -18,6 +18,9 @@ import inspeccion from './iconos/inspeccion.svg?raw';
 import ventanilla from './iconos/ventanilla.svg?raw';
 import pasaporte from './iconos/pasaporte.svg?raw';
 import barrera from './iconos/barrera.svg?raw';
+import bebe from './iconos/bebe.svg?raw';
+import familia from './iconos/familia.svg?raw';
+import refugiados from './iconos/refugiados.svg?raw';
 import luna from './iconos/luna.svg?raw';
 import wifi from './iconos/wifi.svg?raw';
 import ordenador from './iconos/ordenador.svg?raw';
@@ -348,6 +351,9 @@ const ICONOS = {
   ventanilla,
   pasaporte,
   barrera,
+  bebe,
+  familia,
+  refugiados,
   luna,
   wifi,
   ordenador,

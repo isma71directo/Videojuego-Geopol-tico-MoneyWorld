@@ -15,7 +15,7 @@ import { construir, type Entradas } from './lib/construir.ts';
 import { superficiesDelMapa } from './lib/geometria.ts';
 import { informeCobertura } from './lib/informe.ts';
 import { leerPaises } from './lib/paises.ts';
-import type { ArchivoFuente } from './lib/tipos.ts';
+import type { ArchivoDemografia, ArchivoFuente } from './lib/tipos.ts';
 import { validar } from './lib/validar.ts';
 
 const archivo = (nombre: string): ArchivoFuente =>
@@ -47,6 +47,7 @@ const entradas: Entradas = {
   },
   territorios: leerJson<{ territorios: Entradas['territorios'] }>('fuentes/datos/territorios.json')
     .territorios,
+  demografia: leerJson<ArchivoDemografia>('fuentes/datos/onu-demografia.json').paises,
   superficiesMapa,
 };
 

@@ -151,10 +151,20 @@ export const DECISIONES_HACIENDA = {
   // Las reuniones con los personajes (src/sim/acuerdos.ts).
   acuerdoReunion: 'presidencia',
   firmaComercial: 'exteriores',
+  firmaMigratoria: 'exteriores',
   firmaRechazada: 'exteriores',
   promesaCumplida: 'presidencia',
   promesaRota: 'presidencia',
   amenazaCumplida: 'presidencia',
+  // La política migratoria (src/sim/ley-migracion.ts).
+  migracionAbierta: 'interior',
+  migracionCerrada: 'interior',
+  migracionRechazada: 'interior',
+  huidaRefugiados: 'interior',
+  // Las medidas de población (src/sim/ley-familias.ts).
+  familiasAprobada: 'igualdad',
+  familiasRecortada: 'igualdad',
+  familiasRechazada: 'igualdad',
   pagoPublicado: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
@@ -268,6 +278,8 @@ export function anotarDecision(
     regulacion?: Acontecimiento['regulacion'];
     ministros?: Acontecimiento['ministros'];
     ley?: TipoLey;
+    migracion?: Acontecimiento['migracion'];
+    familias?: Acontecimiento['familias'];
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
     fin?: Acontecimiento['fin'];
@@ -296,6 +308,8 @@ export function anotarDecision(
     ...(datos.regulacion ? { regulacion: datos.regulacion } : {}),
     ...(datos.ministros ? { ministros: datos.ministros } : {}),
     ...(datos.ley ? { ley: datos.ley } : {}),
+    ...(datos.migracion ? { migracion: datos.migracion } : {}),
+    ...(datos.familias ? { familias: datos.familias } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),
     ...(datos.fin ? { fin: datos.fin } : {}),

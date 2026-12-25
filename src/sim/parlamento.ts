@@ -77,7 +77,8 @@ export interface Votacion {
 /** Hacer independiente el banco central, o que dependa del Gobierno. */
 export type LeyBanco = 'bancoIndependiente' | 'bancoIntervenido';
 /** Las leyes que no son de impuestos. */
-export type LeyVotada = LeyBanco | 'salidaUnion' | 'fusionMinisterios' | TipoLey;
+export type LeyVotada =
+  LeyBanco | 'salidaUnion' | 'fusionMinisterios' | 'migracion' | 'familias' | TipoLey;
 
 export type FactorVoto =
   | 'base'
@@ -98,6 +99,7 @@ export type FactorVoto =
   | 'ministro'
   | 'urgencia'
   | 'campana'
+  | 'coste'
   | 'crisis';
 
 /** Lo que se sabe antes de votar. */

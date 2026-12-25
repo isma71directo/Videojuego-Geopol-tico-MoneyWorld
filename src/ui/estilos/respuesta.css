@@ -182,3 +182,31 @@
 .alerta-economica__accion {
   margin-top: 8px;
 }
+
+/* El cupo de refugiados: una opción con su deslizador (tarea f35-t4). */
+.refugiados__cupo {
+  display: grid;
+  gap: 4px;
+  padding: 9px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: rgb(120 170 255 / 5%);
+}
+
+.refugiados__cupo .deslizador {
+  margin-block: 4px;
+}
+
+.refugiados__cupo button.boton {
+  justify-self: start;
+  width: auto;
+  margin-block-start: 4px;
+}
+
+.refugiados__destinos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+}

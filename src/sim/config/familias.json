@@ -1,0 +1,114 @@
+{
+  "$comentario": "Las medidas de población (Fase 35, tarea f35-t3): ayudas por hijo, permiso de nacimiento, guarderías, planificación familiar y retorno de emigrados. Sin decisiones no cambia nada: lo de 2010 ya está en los presupuestos y en los nacimientos de cada país.",
+  "inicio": {
+    "$comentario": "Lo que había en 2010, según el nivel de renta: ayuda por hijo (dólares al mes), permiso retribuido entre los dos progenitores (semanas) y niños menores de 3 años con plaza pública (tanto por uno). En «propios», lo de algunos países.",
+    "alto": { "ayuda": 40, "permiso": 18, "guarderias": 0.26 },
+    "medio-alto": { "ayuda": 10, "permiso": 16, "guarderias": 0.12 },
+    "medio-bajo": { "ayuda": 0, "permiso": 12, "guarderias": 0.05 },
+    "bajo": { "ayuda": 0, "permiso": 10, "guarderias": 0.02 },
+    "propios": {
+      "ESP": { "ayuda": 30, "permiso": 18, "guarderias": 0.36 },
+      "FRA": { "ayuda": 110, "permiso": 28, "guarderias": 0.44 },
+      "DEU": { "ayuda": 240, "permiso": 56, "guarderias": 0.23 },
+      "GBR": { "ayuda": 120, "permiso": 40, "guarderias": 0.28 },
+      "ITA": { "ayuda": 60, "permiso": 26, "guarderias": 0.22 },
+      "PRT": { "ayuda": 35, "permiso": 24, "guarderias": 0.36 },
+      "SWE": { "ayuda": 150, "permiso": 64, "guarderias": 0.5 },
+      "NOR": { "ayuda": 160, "permiso": 56, "guarderias": 0.53 },
+      "DNK": { "ayuda": 170, "permiso": 50, "guarderias": 0.64 },
+      "FIN": { "ayuda": 140, "permiso": 48, "guarderias": 0.28 },
+      "ISL": { "ayuda": 90, "permiso": 39, "guarderias": 0.55 },
+      "NLD": { "ayuda": 110, "permiso": 17, "guarderias": 0.48 },
+      "BEL": { "ayuda": 130, "permiso": 17, "guarderias": 0.4 },
+      "AUT": { "ayuda": 170, "permiso": 52, "guarderias": 0.16 },
+      "POL": { "ayuda": 25, "permiso": 24, "guarderias": 0.07 },
+      "HUN": { "ayuda": 60, "permiso": 72, "guarderias": 0.1 },
+      "RUS": { "ayuda": 15, "permiso": 52, "guarderias": 0.18 },
+      "JPN": { "ayuda": 140, "permiso": 40, "guarderias": 0.24 },
+      "KOR": { "ayuda": 0, "permiso": 40, "guarderias": 0.38 },
+      "USA": { "ayuda": 80, "permiso": 0, "guarderias": 0.12 },
+      "CAN": { "ayuda": 100, "permiso": 50, "guarderias": 0.22 },
+      "AUS": { "ayuda": 140, "permiso": 18, "guarderias": 0.28 }
+    },
+    "$comentarioPlanificacion": "Mujeres de 15 a 49 años con acceso a métodos anticonceptivos en 2010 (tanto por uno): menos, cuantos más hijos por mujer.",
+    "planificacion": { "maxima": 0.78, "hijos": 1.4, "porHijo": 0.135, "minima": 0.08 }
+  },
+  "limites": {
+    "$comentario": "Lo que se puede decidir. La ayuda por hijo, como mucho, esta parte de la renta por habitante al mes (o lo de 2010, si era más); el retorno, por persona, en rentas por habitante de un año.",
+    "ayuda": 0.25,
+    "permiso": [0, 104],
+    "guarderias": [0, 0.9],
+    "planificacion": [0, 0.9],
+    "retorno": 1.5,
+    "$comentarioDesde": "La planificación familiar se ofrece en los países con más hijos por mujer que estos.",
+    "planificacionDesde": 2.3
+  },
+  "ritmo": {
+    "$comentario": "Las plazas y los centros se abren (o se cierran) poco a poco: como mucho, esta parte de la población al mes.",
+    "guarderias": 0.0075,
+    "planificacion": 0.01,
+    "$comentarioTrabajo": "De los padres y madres que pueden volver a trabajar (o dejan de poder), los que lo hacen cada mes.",
+    "trabajo": 0.15
+  },
+  "nacimientos": {
+    "$comentario": "Lo que suben los hijos por mujer (tanto por uno). Ayuda: hasta «maxima», según lo que da al año frente a la renta por habitante (con «mitad», algo más de la mitad del efecto). Permiso: por semana, hasta «semanas». Guarderías: con plaza para todos.",
+    "ayuda": { "maxima": 0.24, "mitad": 0.18 },
+    "permiso": { "porSemana": 0.0013, "semanas": 60 },
+    "guarderias": 0.2,
+    "$comentarioPlanificacion": "Lo que bajan si todas las mujeres pasan a tener acceso; entero con «plena» o más hijos por mujer y nada con «desde».",
+    "planificacion": { "maxima": 0.95, "desde": 2.1, "plena": 5 }
+  },
+  "trabajo": {
+    "$comentario": "Padres y madres que pueden trabajar. Guarderías: por cada plaza. Permiso: hasta «semanas», más madres siguen en su empleo («sigue», por semana y nacimiento); a la vez, quien está de permiso no trabaja («conEmpleo»: los que lo piden, por nacimiento).",
+    "porPlaza": 0.2,
+    "permiso": { "sigue": 0.012, "semanas": 30, "conEmpleo": 0.55 }
+  },
+  "retorno": {
+    "$comentario": "De los nacionales que viven fuera, los que vuelven al año con mucha ayuda («maximo»); con una ayuda igual a una renta por habitante, dos tercios de ellos. Con paro vuelven menos («porParo», por cada punto por encima de «paroNormal»). Vuelven formados: trabajan más que la media.",
+    "maximo": 0.022,
+    "porParo": 0.12,
+    "paroNormal": 0.06,
+    "trabaja": 1.35,
+    "$comentarioFuera": "Los que se van siguen contando fuera: esta parte de las salidas.",
+    "nacionales": 0.6
+  },
+  "costes": {
+    "$comentario": "En renta por habitante: una plaza de guardería al año, una semana de permiso (por nacimiento) y dar acceso a la planificación familiar a una mujer al año (más «fijo», en dólares).",
+    "guarderia": 0.27,
+    "semana": 0.0105,
+    "planificacion": 0.009,
+    "fijo": 9
+  },
+  "ley": {
+    "meses": 6,
+    "$comentarioGusto": "Puntos de popularidad: por la ayuda (según lo que sube frente a la renta), por semana de permiso, por cada punto de plazas, y lo que molesta la planificación familiar a una parte de la población (más, donde se tienen más hijos). «quitar»: lo que pesa quitar frente a dar.",
+    "gusto": {
+      "ayuda": 24,
+      "permiso": 0.035,
+      "guarderias": 0.035,
+      "planificacion": -0.055,
+      "retorno": 0.5,
+      "retornoPorParo": 7,
+      "quitar": 1.5,
+      "limites": [-6, 4.5]
+    },
+    "voto": { "base": 0.02, "porPopularidad": 0.02, "porCoste": 2, "porDeficit": 2 },
+    "$comentarioEmpresas": "Lo que baja la confianza por cada semana de permiso de más (y, a medias, sube al quitarla).",
+    "empresas": { "porSemana": 0.05, "maxima": 2.5 }
+  },
+  "ia": {
+    "$comentario": "Cada cuántos meses, de media, se lo plantea un Gobierno de la IA. Da ayudas con pocos nacimientos y cuentas sanas; amplía la planificación familiar con muchos nacimientos; y recorta con un déficit alto. Con una mala Presidencia, a veces no hace nada o hace lo contrario.",
+    "cadaMeses": 22,
+    "espera": 18,
+    "pocos": 1.6,
+    "muchos": 4,
+    "cuentasSanas": -0.045,
+    "cuentasMalas": -0.07,
+    "ayuda": 0.012,
+    "permiso": 4,
+    "guarderias": 0.05,
+    "planificacion": 0.08,
+    "recorta": 0.5,
+    "alReves": 0.3
+  }
+}

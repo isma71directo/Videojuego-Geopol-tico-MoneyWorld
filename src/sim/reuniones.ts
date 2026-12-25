@@ -120,6 +120,9 @@ export interface Reuniones {
   votos?: { oposicion: number; acuerdos: number };
   /** Cuánto molestan los recortes (veces lo normal). */
   recortes?: number;
+  /** Los que entran sin permiso, de menos (tanto por uno), y los trabajadores que envían otros países al año. */
+  irregulares?: number;
+  trabajadores?: number;
 }
 
 /** Prepara las reuniones del jugador (en una partida nueva o en una guardada sin ellas). */
@@ -158,6 +161,8 @@ export function ponerAlDia(partida: Partida): void {
   const votos = { oposicion: 0, acuerdos: 0 };
   const servicios: Partial<Record<Ministerio, number>> = {};
   let recortes = 1;
+  let entran = 1;
+  let trabajadores = 0;
   const frecuencia = (cambios: EfectosDuraderos['sucesos']): void => {
     for (const [tipo, factor] of Object.entries(cambios ?? {}) as [TipoAcontecimiento, number][]) {
       sucesos[tipo] = Math.min(4, Math.max(0.1, (sucesos[tipo] ?? 1) * factor));
@@ -172,6 +177,8 @@ export function ponerAlDia(partida: Partida): void {
     frecuencia(e.sucesos);
     votos.acuerdos += e.votos ?? 0;
     recortes *= e.recortes ?? 1;
+    entran *= 1 - (e.irregulares ?? 0);
+    trabajadores += e.trabajadores ?? 0;
     for (const [m, puntos] of Object.entries(e.servicios ?? {}) as [Ministerio, number][]) {
       servicios[m] = (servicios[m] ?? 0) + puntos;
     }
@@ -180,6 +187,10 @@ export function ponerAlDia(partida: Partida): void {
   reuniones.votos = votos;
   if (recortes !== 1) reuniones.recortes = recortes;
   else delete reuniones.recortes;
+  if (entran < 1) reuniones.irregulares = 1 - entran;
+  else delete reuniones.irregulares;
+  if (trabajadores > 0) reuniones.trabajadores = trabajadores;
+  else delete reuniones.trabajadores;
   const suyos = estado.presupuesto.servicios;
   if (!suyos) return;
   if (Object.keys(servicios).length > 0) suyos.acuerdos = servicios;

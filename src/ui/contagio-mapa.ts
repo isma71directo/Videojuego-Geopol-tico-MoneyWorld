@@ -2,14 +2,38 @@
  * El contagio de una crisis en el mapa (tarea f28-t4): desde el país en el que empieza salen líneas
  * hacia los que pierden dinero en ella, más gruesas cuanto más pierden, y al llegar aparece la cifra.
  * Se dibuja solo cuando la crisis acaba de contagiarse, o al pedirlo en su ventana.
+ * De la misma manera se ve a dónde va la gente que huye de un país (tarea f35-t4), en otro color.
  */
-import { dolares } from '../compartido/formato';
+import { dolares, enteros } from '../compartido/formato';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { Partida } from '../sim/partida';
 import { svg } from './componentes/graficos';
 import { lugarDe } from './hechos-vista';
 import { importanciaDe, IMPORTANTE } from './noticias';
 import './estilos/contagio.css';
+
+/** Lo que sale de un país hacia otro: el dinero que se pierde o las personas que huyen. */
+export interface Flujo {
+  pais: string;
+  /** Cuánto ocupa la línea: 1, la de 20.000 M$ o la de 200.000 personas. */
+  peso: number;
+  texto: string;
+  personas: boolean;
+}
+export const flujosDe = ({ contagia, refugiados }: Acontecimiento): Flujo[] => [
+  ...(contagia ?? []).map(({ pais, dinero }) => ({
+    pais,
+    peso: dinero / 2e10,
+    texto: `−${dolares(dinero)}`,
+    personas: false,
+  })),
+  ...(refugiados?.llegan ?? []).map(({ pais, personas }) => ({
+    pais,
+    peso: personas / 2e5,
+    texto: enteros(personas),
+    personas: true,
+  })),
+];
 
 export type PuntoPantalla = readonly [number, number];
 /** Lo que hace falta del mapa: dónde empiezan y acaban en la pantalla las líneas hasta un país. */
@@ -47,7 +71,7 @@ export function contagiosALaVista(partida: Partida, pedido: string | null): Acon
   const hace = (h: Acontecimiento): number => (hoy - Date.parse(h.fecha)) / 86_400_000;
   const todos = Object.values(partida.paises)
     .flatMap((estado) => estado.historial ?? [])
-    .filter((h) => h.contagia?.length && hace(h) <= DIAS_PEDIDO);
+    .filter((h) => hace(h) <= DIAS_PEDIDO && flujosDe(h).length > 0);
   const elegido = todos.find((h) => h.id === pedido);
   if (elegido) return [elegido];
   return todos
@@ -55,7 +79,7 @@ export function contagiosALaVista(partida: Partida, pedido: string | null): Acon
       (h) =>
         hace(h) <= DIAS &&
         (h.pais === paisId ||
-          h.contagia!.some(({ pais }) => pais === paisId) ||
+          flujosDe(h).some(({ pais }) => pais === paisId) ||
           importanciaDe(h, partida) >= IMPORTANTE),
     )
     .sort((a, b) => (a.fecha < b.fecha ? 1 : -1))
@@ -72,8 +96,7 @@ export function curva([x1, y1]: PuntoPantalla, [x2, y2]: PuntoPantalla): string 
 interface Linea {
   hecho: string;
   desde: { lat: number; lon: number };
-  pais: string;
-  dinero: number;
+  flujo: Flujo;
   /** Un dibujo por cada vez que se ve el mundo. */
   dibujos: { grupo: SVGElement; trazos: SVGElement[]; llegada: SVGElement }[];
   retraso: number;
@@ -93,7 +116,7 @@ export function crearContagio(
 
   const dibujar = (linea: Linea): Linea['dibujos'][number] => {
     // De 1,5 a 6 píxeles: por la raíz, para que se distingan también las pequeñas.
-    const grueso = Math.min(6, 1.5 + Math.sqrt(linea.dinero / 2e10) * 2.2);
+    const grueso = Math.min(6, 1.5 + Math.sqrt(linea.flujo.peso) * 2.2);
     const trazo = (clase: string): SVGElement =>
       svg('path', { class: `contagio__${clase}`, pathLength: 1, 'stroke-width': grueso });
     const trazos = [trazo('linea'), trazo('flujo')];
@@ -105,16 +128,17 @@ export function crearContagio(
       svg(
         'text',
         { class: 'contagio__cifra', y: 20 + grueso / 2, 'text-anchor': 'middle' },
-        `−${dolares(linea.dinero)}`,
+        linea.flujo.texto,
       ),
     );
     const grupo = svg(
       'g',
-      { 'data-pais': linea.pais, style: `--turno: ${linea.retraso}ms; --viaje: ${VIAJE}ms` },
+      { 'data-pais': linea.flujo.pais, style: `--turno: ${linea.retraso}ms; --viaje: ${VIAJE}ms` },
       ...trazos,
       llegada,
     );
-    if (linea.pais === partida.jugador.paisId) grupo.setAttribute('data-propio', 'true');
+    if (linea.flujo.pais === partida.jugador.paisId) grupo.setAttribute('data-propio', 'true');
+    if (linea.flujo.personas) grupo.setAttribute('data-de', 'personas');
     elemento.append(grupo);
     return { grupo, trazos, llegada };
   };
@@ -122,7 +146,7 @@ export function crearContagio(
   const colocar = (): void => {
     const puestas: PuntoPantalla[] = [];
     for (const linea of lineas) {
-      const enlaces = mapa.enlacesEnPantalla(linea.desde, linea.pais);
+      const enlaces = mapa.enlacesEnPantalla(linea.desde, linea.flujo.pais);
       while (linea.dibujos.length < enlaces.length) linea.dibujos.push(dibujar(linea));
       linea.dibujos.forEach(({ grupo, trazos, llegada }, i) => {
         const enlace = enlaces[i];
@@ -146,11 +170,10 @@ export function crearContagio(
     lineas = hechos.flatMap((hecho) => {
       const desde = lugar(hecho);
       if (!desde) return [];
-      return hecho.contagia!.map(({ pais, dinero }, i) => ({
+      return flujosDe(hecho).map((flujo, i) => ({
         hecho: hecho.id,
         desde,
-        pais,
-        dinero,
+        flujo,
         dibujos: [],
         retraso: i * TURNO,
       }));
@@ -164,7 +187,7 @@ export function crearContagio(
     refrescar() {
       const hechos = contagiosALaVista(partida, pedido);
       if (pedido && !hechos.some((h) => h.id === pedido)) pedido = null;
-      const ahora = hechos.map((h) => `${h.id}:${h.contagia!.length}`).join();
+      const ahora = hechos.map((h) => `${h.id}:${flujosDe(h).length}`).join();
       if (ahora === vistos) return [];
       vistos = ahora;
       poner(hechos);
@@ -175,8 +198,8 @@ export function crearContagio(
     mostrar(hecho) {
       pedido = hecho.id;
       conocidos.add(hecho.id);
-      vistos = `${hecho.id}:${hecho.contagia?.length ?? 0}`;
-      poner(hecho.contagia?.length ? [hecho] : []);
+      vistos = `${hecho.id}:${flujosDe(hecho).length}`;
+      poner([hecho]);
     },
   };
 }

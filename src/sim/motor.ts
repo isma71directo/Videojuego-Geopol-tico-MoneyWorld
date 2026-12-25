@@ -206,6 +206,9 @@ export interface GobiernoMotor {
     | 'prevencion'
     | 'reuniones'
     | 'enCurso'
+    | 'demografia'
+    | 'migracion'
+    | 'familias'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
@@ -344,6 +347,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
       propio;
     const { deudaAjena, pedido, acciones, prevencion, reuniones, enCurso } = propio;
+    const { demografia, migracion, familias } = propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
@@ -363,6 +367,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           prevencion,
           reuniones,
           enCurso,
+          demografia,
+          migracion,
+          familias,
         },
         ...(suyo
           ? {
@@ -553,6 +560,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           ...(tipo && (ES_QUIEBRA.has(tipo) || tipo === 'presionAcreedor')
             ? [...gobierno(), ...banco()]
             : []),
+          // (Acoger a refugiados cambia la población y las cuentas.)
+          ...(tipo === 'llegadaRefugiados' ? gobierno() : []),
           ...noticias(),
         ];
       }

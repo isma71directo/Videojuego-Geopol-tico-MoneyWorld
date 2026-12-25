@@ -14,6 +14,7 @@ import type { Tramite } from './medidas';
 import type { Partida } from './partida';
 import type { IdPersonaje } from './personajes';
 import { mandoDe, proximaReunion } from './politica-monetaria';
+import { SE_FIRMAN } from './negociacion';
 import type { CambioPresupuesto } from './presupuesto';
 import type { Promesa } from './promesas';
 import { bancoDelPais } from './uniones';
@@ -25,7 +26,7 @@ export type FechaSenalada = { id: string; dia: string } & (
       clase: 'votacion' | 'tribunales';
       tramite: Tramite;
     }
-  /** Se firma un acuerdo comercial. */
+  /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
   | { clase: 'tipos' | 'gobernador'; banco: string }
@@ -136,6 +137,6 @@ export function fechasPasadas(partida: Partida, meses: number): Acontecimiento[]
     ({ fecha, votacion, reunion }) =>
       fecha >= desde &&
       fecha <= partida.fecha &&
-      ((votacion && !votacion.decreto) || reunion?.pide === 'comercio'),
+      ((votacion && !votacion.decreto) || SE_FIRMAN.has(reunion?.pide ?? '')),
   );
 }

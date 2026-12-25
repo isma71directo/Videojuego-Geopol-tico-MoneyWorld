@@ -38,8 +38,10 @@ import { comprarParaElEstado } from './inversion';
 import { cambiarConfianza, golpear, pibNominal } from './economia';
 import { sumarDias } from './efectos';
 import type { Partida } from './partida';
+import { perderHabitantes } from './demografia';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
 import { responderAlAcreedor, type RespuestaAcreedor } from './quien-presta';
+import { aplicarLaLey, decidirLlegada, type OpcionRefugiados } from './refugiados';
 import { medidaDeLaIaAnteLaQuiebra, tomarMedida, type MedidaQuiebra } from './quiebra';
 
 /** Lo que manda un país a otro. */
@@ -69,6 +71,8 @@ export const OPCIONES = {
   estallidoSocial: ['pacto', 'rescate', 'esperar', 'policia', 'mediaPaga'],
   // Un país al que se le debe dinero pide algo (tarea f32-t2, src/sim/quien-presta.ts).
   presionAcreedor: ['negociar', 'ceder', 'nada', 'plantarse'],
+  // Llegan muchos refugiados (tarea f35-t4, src/sim/refugiados.ts).
+  llegadaRefugiados: ['acoger', 'fijarCupo', 'cerrarFrontera', 'pagarVecino'],
 } as const;
 export type Opcion = (typeof OPCIONES)[keyof typeof OPCIONES][number];
 
@@ -104,6 +108,8 @@ export interface Respuesta {
   extra?: number;
   pedirAyuda?: boolean;
   opcion?: Opcion;
+  /** Al fijar un cupo de refugiados: la parte que se acoge (tanto por uno). */
+  cupo?: number;
 }
 
 interface EfectoOpcion {
@@ -320,6 +326,9 @@ export function responder(
     } else if (hecho.tipo === 'presionAcreedor') {
       const opcion = respuesta.opcion as RespuestaAcreedor;
       if (!responderAlAcreedor(partida, hecho, opcion, azar)) return false;
+    } else if (hecho.tipo === 'llegadaRefugiados') {
+      const opcion = respuesta.opcion as OpcionRefugiados;
+      if (!decidirLlegada(partida, hecho, opcion, azar, respuesta.cupo)) return false;
     } else elegirOpcion(partida, estado, hecho, respuesta.opcion, azar);
     contar(partida, hecho);
     return true;
@@ -582,6 +591,12 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
     contar(partida, hecho);
     return;
   }
+  if (hecho.tipo === 'llegadaRefugiados') {
+    // Sin decidir, se aplica la ley de migración.
+    aplicarLaLey(partida, hecho);
+    contar(partida, hecho);
+    return;
+  }
   if (seElige(hecho)) {
     // (Quien calla, otorga: la opción de no hacer nada es siempre la tercera.)
     elegirOpcion(partida, estado, hecho, opcionesDe(hecho)[2]!, azar);
@@ -596,6 +611,7 @@ export function cerrarEmergencia(partida: Partida, hecho: Acontecimiento, azar: 
     const parte = Math.min(0.02, muertos / habitantesDe(estado));
     golpear(estado.economia, { capital: 0, productividad: 0, trabajo: -parte });
     estado.presupuesto.activos *= 1 - parte;
+    if (estado.demografia) perderHabitantes(estado.demografia, muertos);
     hecho.fallecidos += muertos;
   }
   cambiarPopularidad(estado, hecho.id, popularidad);

@@ -1,0 +1,122 @@
+/* El puesto fronterizo al que llegan refugiados (tarea f35-t4). */
+.escena-frontera {
+  display: block;
+  inline-size: 100%;
+  block-size: 132px;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-frontera__monte {
+  fill: #2a3853;
+  opacity: 0.75;
+}
+
+.escena-frontera__monte--cerca {
+  fill: #1d283d;
+}
+
+.escena-frontera__suelo {
+  fill: #141c2b;
+}
+
+.escena-frontera__camino {
+  fill: #2b3447;
+}
+
+.escena-frontera__persona {
+  fill: #080d18;
+  animation: frontera-espera 4s ease-in-out infinite;
+}
+
+.escena-frontera__persona--dentro {
+  fill: #1c2a44;
+}
+
+.escena-frontera__caseta {
+  fill: #46546f;
+}
+
+.escena-frontera__techo {
+  fill: #6b7a97;
+}
+
+.escena-frontera__luz,
+.escena-frontera__entrada {
+  fill: #ffd38a;
+  animation: frontera-luz 5s ease-in-out infinite;
+}
+
+.escena-frontera__tienda {
+  fill: #c9d2e2;
+}
+
+.escena-frontera__valla {
+  fill: none;
+  stroke: #7d879c;
+  stroke-width: 1.6;
+}
+
+.escena-frontera__chapa {
+  fill: #d8dee9;
+}
+
+.escena-frontera__cristal {
+  fill: #33496b;
+}
+
+.escena-frontera__rueda {
+  fill: #0a0f1a;
+  stroke: #59657c;
+  stroke-width: 2.5;
+}
+
+.escena-frontera__autobus {
+  animation: frontera-autobus 1.4s ease-in-out infinite;
+}
+
+.escena-frontera__poste {
+  fill: #5d6a84;
+}
+
+.escena-frontera__palo {
+  fill: #eef1f6;
+}
+
+.escena-frontera__franjas {
+  fill: #d0453a;
+}
+
+.escena-frontera__barrera {
+  transform: rotate(var(--abre));
+  animation: frontera-abre 1.6s ease-in-out;
+}
+
+@keyframes frontera-espera {
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes frontera-luz {
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes frontera-autobus {
+  50% {
+    transform: translateY(-0.8px);
+  }
+}
+
+@keyframes frontera-abre {
+  from {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena-frontera * {
+    animation: none;
+  }
+}

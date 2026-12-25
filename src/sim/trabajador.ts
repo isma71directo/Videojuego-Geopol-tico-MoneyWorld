@@ -16,6 +16,7 @@ import { sistemaBancoCentral } from './politica-monetaria';
 import { sistemaMoneda } from './sistema-moneda';
 import { sistemaBanca } from './sistema-banca';
 import { sistemaEconomia } from './economia';
+import { sistemaPoblacion } from './poblacion';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
@@ -47,6 +48,7 @@ const sistemas = [
   sistemaBancoCentral,
   sistemaMoneda,
   sistemaBanca,
+  sistemaPoblacion,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

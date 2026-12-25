@@ -1,0 +1,50 @@
+{
+  "$comentario": "La población de cada país (Fase 35). Se cuenta por grupos de cinco años (0–4 a 75–79, y 80 o más) y sexo, y cambia cada mes con los nacimientos, las muertes, el paso de los años y la migración. Empieza con los datos de 2010 de cada país.",
+  "participacion": [
+    0, 0, 0, 0.25, 0.64, 0.8, 0.83, 0.83, 0.83, 0.82, 0.78, 0.64, 0.4, 0.14, 0.05, 0, 0
+  ],
+  "$comentarioParticipacion": "Parte de cada edad que trabaja o busca trabajo. Solo cuenta cómo cambia: la población activa de 2010 sale de la economía y del presupuesto de cada país.",
+  "trabajoLimites": [-0.05, 0.08],
+  "nacimientos": {
+    "$comentario": "Edades de las madres: una campana con esta anchura (años) alrededor de su edad media.",
+    "anchura": 6,
+    "ninos": 0.512,
+    "$comentarioTendencia": "Hijos por mujer: al año bajan «caida» × (1 − suelo / hijos). En los países con muchos hijos bajan deprisa; en los demás, muy poco.",
+    "caida": 0.026,
+    "suelo": 1.15,
+    "$comentarioParo": "Por cada punto de paro por encima del de 2010, tanto por uno de hijos menos.",
+    "paro": 0.008,
+    "limitesParo": [0.85, 1.08],
+    "mesesMitad": 18
+  },
+  "muertes": {
+    "$comentario": "La mortalidad adulta crece con la edad: la pendiente va de «pendientes» mínima a máxima, que es la de los países donde se vive «larga» años o más; por cada año menos, «porEsperanza» menos. «fondo»: la que hay a cualquier edad, frente a la infantil. «hombres» y «mujeres»: frente a la media. «mejora»: lo que baja al año con la sanidad de 2010; con peor sanidad baja menos o sube, y con mejor, baja más («porPunto» de calidad).",
+    "pendientes": [0.07, 0.1],
+    "larga": 72,
+    "porEsperanza": 0.0012,
+    "fondo": 0.1,
+    "hombres": 1.3,
+    "mujeres": 0.76,
+    "mejora": 0.014,
+    "porPunto": 0.0012,
+    "limites": [-0.02, 0.03],
+    "minima": 0.35
+  },
+  "migracion": {
+    "$comentario": "Edades de quienes emigran (suma 1): sobre todo jóvenes, y algunos con hijos.",
+    "edades": [
+      0.05, 0.05, 0.04, 0.08, 0.17, 0.19, 0.14, 0.09, 0.06, 0.04, 0.03, 0.02, 0.015, 0.01, 0.007,
+      0.004, 0.004
+    ],
+    "hombres": 0.52,
+    "maxima": 45
+  },
+  "$comentarioUsuarios": "Quién usa los servicios de cada ministerio, por edad: la sanidad la usan más los mayores y la educación, los jóvenes. Los demás, todos por igual. Con más usuarios, el mismo dinero da peor servicio.",
+  "usuarios": {
+    "sanidad": [
+      1.2, 0.5, 0.5, 0.5, 0.6, 0.6, 0.7, 0.7, 0.8, 0.9, 1.1, 1.4, 1.8, 2.3, 2.9, 3.5, 4.2
+    ],
+    "educacion": [0.35, 1, 1, 0.9, 0.35, 0.08, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  "proyeccion": [2030, 2050]
+}

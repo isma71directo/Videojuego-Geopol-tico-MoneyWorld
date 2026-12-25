@@ -1,0 +1,419 @@
+/* Política › Población: la pirámide de edades y su proyección (tarea f35-t1). */
+.piramide {
+  --hombres: #3987e5;
+  --mujeres: #d95926;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+}
+
+.piramide__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 4px 16px;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.piramide__leyenda span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.piramide__leyenda span::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--hombres);
+  content: '';
+}
+
+.piramide__leyenda [data-sexo='m']::before {
+  background: var(--mujeres);
+}
+
+.piramide__leyenda [data-sexo='marca']::before {
+  width: 2px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--texto);
+}
+
+.piramide:not([data-marca]) :is([data-sexo='marca'], .piramide__lado b) {
+  display: none;
+}
+
+.piramide__filas,
+.piramide__tramos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.piramide__filas {
+  display: grid;
+  gap: 2px;
+}
+
+.piramide__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  align-items: center;
+  border-radius: 3px;
+}
+
+.piramide__fila:hover {
+  background: rgb(255 255 255 / 6%);
+}
+
+.piramide__edad {
+  color: var(--texto-suave);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  text-align: center;
+}
+
+.piramide__lado {
+  position: relative;
+  display: block;
+  height: 14px;
+}
+
+.piramide__lado i,
+.piramide__lado b {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+.piramide__lado i {
+  width: calc(100% * var(--parte, 0));
+  border-radius: 0 3px 3px 0;
+  background: var(--mujeres);
+  transition: width 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+/* (Lo de ahora, con una raya, cuando se enseña un año que viene.) */
+.piramide__lado b {
+  left: calc(100% * var(--marca, 0) - 1px);
+  width: 2px;
+  background: var(--texto);
+}
+
+.piramide__lado[data-sexo='h'] i,
+.piramide__lado[data-sexo='h'] b {
+  right: 0;
+  left: auto;
+}
+
+.piramide__lado[data-sexo='h'] i {
+  border-radius: 3px 0 0 3px;
+  background: var(--hombres);
+}
+
+.piramide__lado[data-sexo='h'] b {
+  right: calc(100% * var(--marca, 0) - 1px);
+}
+
+.piramide__tramos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 92px;
+}
+
+.piramide__tramos li {
+  display: grid;
+  align-content: center;
+  padding-left: 9px;
+  border-left: 2px solid var(--borde);
+}
+
+.piramide__tramos strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.piramide__tramos span {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+.poblacion__cuerpo,
+.poblacion__lado {
+  display: grid;
+  gap: 14px 26px;
+  align-content: start;
+}
+
+.poblacion .poblacion__cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px 10px;
+}
+
+.poblacion__cifras li {
+  align-content: start;
+}
+
+.poblacion .indicadores__mandos .panel-pais__apartado,
+.poblacion__lado .banco__panel:first-child > .panel-pais__apartado {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.poblacion__proyeccion table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.poblacion__proyeccion :is(th, td) {
+  padding: 4px 0 4px 8px;
+  border-bottom: 1px solid var(--borde);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.poblacion__proyeccion :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.poblacion__proyeccion thead th {
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.poblacion__proyeccion tbody th {
+  font-weight: 400;
+}
+
+.poblacion__proyeccion td small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.poblacion :is(small, strong)[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.poblacion :is(small, strong)[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.poblacion__cambia {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.poblacion__cambia li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 10px;
+}
+
+.poblacion__cambia strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.poblacion__cambia small {
+  grid-column: 1 / -1;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+@container banco (min-width: 640px) {
+  .poblacion__cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  }
+
+  .migracion__ley .poblacion__cuerpo {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}
+
+@media (min-width: 1600px) {
+  .piramide__lado {
+    height: 19px;
+  }
+
+  .piramide__edad {
+    font-size: 12px;
+    line-height: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piramide__lado i {
+    transition: none;
+  }
+}
+
+/* Política › Población › Migración (tarea f35-t2). */
+.migracion__barras {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.migracion__barras li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 10px;
+  font-size: 13px;
+}
+
+.migracion__barras strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.migracion__barras i {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 7%);
+  overflow: hidden;
+}
+
+.migracion__barras i::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--parte, 0));
+  border-radius: 3px;
+  background: #3987e5;
+  content: '';
+}
+
+.migracion__ley,
+.migracion__palancas {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* (Al bajar por las palancas, el efecto sigue a la vista.) */
+.migracion__efecto {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+.migracion__efecto .panel-pais__apartado {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.migracion__regularizar,
+.migracion__efecto {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.migracion__regularizar .indicadores__periodos {
+  flex-wrap: wrap;
+  justify-self: start;
+}
+
+.migracion__regularizar .indicadores__periodos button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.migracion .migracion__tabla {
+  font-size: 12px;
+}
+
+.migracion .migracion__tabla :is(th, td) {
+  padding: 4px 0 4px 6px;
+}
+
+.migracion .migracion__tabla :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.migracion__tabla td {
+  white-space: nowrap;
+}
+
+/* Los acuerdos migratorios con otros países (tarea f35-t4). */
+.migracion__acuerdos ul {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.migracion__acuerdos li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 8px;
+}
+
+.migracion__acuerdos li:nth-child(odd) {
+  background: rgb(120 170 255 / 5%);
+}
+
+.migracion__acuerdos li img {
+  inline-size: 26px;
+}
+
+.migracion__acuerdos li span {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.migracion__acuerdos .boton {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+
+/* «Ver cómo cambia»: la pirámide pasa por todos los años (tarea f35-t4). */
+.poblacion__cine {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: none;
+  color: var(--acento);
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.poblacion__cine:hover {
+  border-color: var(--acento);
+}
+
+.poblacion__cine .icono {
+  width: 14px;
+  height: 14px;
+}

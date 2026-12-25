@@ -1,5 +1,6 @@
 /** Economía de cada país: producción por sector y demanda, mes a mes (tarea f15-t2). */
 import { readFileSync } from 'node:fs';
+import { ponerPoblacion } from '../src/sim/poblacion';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
@@ -335,6 +336,8 @@ describe('en la partida (tarea f15-t2)', () => {
     expect(faltaEconomia(cargada)).toBe(false);
     // (Y su presupuesto y el mercado de su deuda, como al cargarla en la pantalla: Fases 17 y 18.)
     completarPresupuesto(cargada, paises.paises);
+    // (Y su población por edades, Fase 35.)
+    ponerPoblacion(cargada, paises.paises);
     completarMercado(cargada, paises.paises);
     completarServicios(cargada);
     completarEfectos(cargada, paises.paises);

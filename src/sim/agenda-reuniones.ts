@@ -67,7 +67,7 @@ const PROMESAS_DE: Partial<Record<AsuntoTema, readonly TipoPromesa[]>> = {
   dinero: ['masGasto', 'noRecortar'],
   equipo: ['prioridad', 'masGasto', 'seguir'],
   popularidad: ['seguir', 'bajarParo', 'masGasto'],
-  relacion: ['ayudaMutua', 'comprarDeuda'],
+  relacion: ['visados', 'ayudaMutua', 'comprarDeuda'],
   comercio: ['comprarDeuda', 'ayudaMutua'],
 };
 

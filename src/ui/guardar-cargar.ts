@@ -22,6 +22,7 @@ import { faltanGabinetes, ponerGabinetes } from '../sim/ministros';
 import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
 import { completarEfectos, faltanEfectos } from '../sim/efectos-impuestos';
+import { faltaPoblacion, ponerPoblacion } from '../sim/poblacion';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
 import {
@@ -405,6 +406,15 @@ export async function cambiarDePartida(
       () => ({}),
     );
     ponerMonedas(partida, paises);
+  }
+  if (faltaPoblacion(partida)) {
+    // Guardada antes de la v0.36.0: su población por edades (tarea f35-t1). Sin los datos, sigue como
+    // hasta ahora.
+    const paises = await cargarDatosPaises().then(
+      (datos) => datos.paises,
+      () => ({}),
+    );
+    ponerPoblacion(partida, paises);
   }
   // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
   ponerTenedores(partida);
