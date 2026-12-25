@@ -1185,6 +1185,34 @@ Los parámetros están en `src/sim/config/energia.json` y las centrales de 2010,
 
 Los parámetros están en `src/sim/config/red-electrica.json` y `src/sim/config/precio-luz.json`.
 
+### 6.6 quater Cómo funcionan el petróleo, el gas y los residuos nucleares (Fase 47)
+
+**El petróleo y el gas.** Cada país gasta, saca, compra y vende. Lo que gasta crece con su producción y baja si se encarece; lo que saca sigue al precio y se acaba cuando se agotan sus yacimientos.
+
+- **Contratos con otros países:** se elige a quién se compra y qué parte. Es más barato que el mercado, pero si ese país corta el suministro, falta esa parte. Romper un contrato cuesta dinero.
+- **El mercado mundial:** lo que no se compra con contrato se paga al precio del momento, que sube si faltan vendedores y baja si sobran.
+- **El gas necesita camino:** gasoducto con un país vecino, o plantas que descarguen los barcos. Se construyen como las demás obras.
+- **La reserva de emergencia** se mide en días de consumo. Se llena y se vacía poco a poco, cuesta dinero al año y cubre lo que falta. También se puede vender para bajar el precio un tiempo.
+- **Sacar más o menos,** y **buscar yacimientos nuevos:** cuesta dinero, tarda dos años y puede no encontrarse nada.
+- **Quien vende también gana:** si sube el precio, ingresa más el Estado y crece el país; si baja, lo contrario.
+
+**Los residuos nucleares.** Las centrales nucleares producen residuos todos los años y los guardan en sus piscinas. Si se llenan y no hay otro sitio, tienen que parar. Hay cuatro salidas, y se pueden combinar:
+
+| Salida                         | A favor                                     | En contra                                              |
+| ------------------------------ | ------------------------------------------- | ------------------------------------------------------ |
+| Más sitio en las centrales     | Barato y en un año                          | Sube el riesgo de accidente                            |
+| Almacén en una región          | Las centrales quedan más libres             | La región protesta: menos, si vive poca gente en ella  |
+| Almacén profundo               | Es para siempre y baja el riesgo            | Muy caro y tarda ocho años                             |
+| Tratarlos en otro país (o en casa, si se sabe) | No hay que construir nada   | Se paga todos los años, y dejarlo tiene multa          |
+
+**Los accidentes nucleares** son raros. Cierran para siempre parte de las centrales de una región y paran las demás del país unos meses para revisarlas. Hay más riesgo con centrales en mal estado o con los residuos amontonados en ellas.
+
+**Los demás países** cambian de vendedor si les cortan, llenan su reserva, buscan yacimientos y hacen sitio para sus residuos. No siempre llegan a tiempo.
+
+**Dónde se ve.** En «Petróleo y gas» y en «Centrales › Nuclear», dentro de la pestaña «Energía», y en el mapa del mundo con la capa «Energía que compra fuera», que enseña de dónde viene.
+
+Los parámetros están en `src/sim/config/combustibles.json` y `src/sim/config/residuos.json`.
+
 ### 6.7 Red y telecomunicaciones
 
 - **Cobertura y velocidad:** banda ancha fija (cobre → fibra) y móvil (3G → 4G → 5G → futuras, según tecnología).
@@ -3577,6 +3605,11 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Cortes de electricidad (Fase 46): si falta, se elige si se corta por turnos, primero a la industria o primero a los hogares. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Red eléctrica (Fase 46): las líneas entre regiones y con otros países tienen un máximo; se construyen y se amplían como las demás obras. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Apagones (Fase 46): dejan de ser solo mala suerte. Dependen del estado de las líneas, de lo llenas que van y del margen, y se extienden por las regiones unidas. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Petróleo y gas (Fase 47): cada país gasta, saca, compra y vende. Se elige a quién se compra; si un vendedor corta, falta su parte. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Reserva de emergencia (Fase 47): se mide en días de consumo, cuesta dinero al año, cubre lo que falta y se puede vender para bajar el precio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Búsqueda de yacimientos (Fase 47): cuesta dinero, tarda dos años y puede no encontrarse nada. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Residuos nucleares (Fase 47): se acumulan. Si no caben, las centrales paran. Se guardan en las centrales, en un almacén, bajo tierra o se envían a tratar. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Accidentes nucleares (Fase 47): raros. Cierran parte de las centrales de una región y paran las demás unos meses. Los residuos amontonados suben el riesgo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

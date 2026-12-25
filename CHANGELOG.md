@@ -7,6 +7,27 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.48.0 - 2026-12-25
+
+Fase 47: combustibles y pantalla de Energía.
+
+### Añadido
+
+- **Petróleo y gas:** cada país gasta, saca, compra y vende. El precio mundial sube si faltan vendedores.
+- **Contratos con otros países:** se elige a quién se compra y qué parte. Si un vendedor corta, falta esa parte.
+- **Gasoductos** con los países vecinos y **plantas para descargar gas** de los barcos.
+- **Reserva de emergencia** en días de consumo, que cubre lo que falta o se vende para bajar el precio.
+- **Sacar más o menos** petróleo y gas, y **buscar yacimientos nuevos.**
+- **Residuos nucleares:** se acumulan y, si no caben, las centrales paran. Hay cuatro maneras de guardarlos.
+- **Almacenes de residuos** por regiones, con sus maquetas de obra.
+- **Capa «Energía que compra fuera»** en el mapa, con los recorridos en movimiento.
+
+### Cambiado
+
+- Las centrales de gas y de petróleo dependen de lo que llega de combustible y de su precio.
+- Un accidente nuclear cierra parte de las centrales de una región y para las demás unos meses.
+- Donde no hay nada construido, la ficha de obras ofrece solo «Construir».
+
 ## 0.47.0 - 2026-12-25
 
 Fase 46: red eléctrica, precios y apagones.
