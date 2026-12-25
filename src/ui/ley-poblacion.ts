@@ -58,6 +58,8 @@ export function tablaPrevision<P>(
   filas: readonly FilaPrevista<P>[],
   sin: P,
   con: P | null,
+  /** Los nombres de las columnas (por defecto, los de una ley). */
+  columnas = { sin: t('juego.leyPoblacion.sin'), con: t('juego.leyPoblacion.con') },
 ): HTMLElement {
   return el(
     'table',
@@ -69,8 +71,8 @@ export function tablaPrevision<P>(
         'tr',
         {},
         el('th', { scope: 'col' }, ''),
-        el('th', { scope: 'col' }, t('juego.leyPoblacion.sin')),
-        el('th', { scope: 'col' }, con ? t('juego.leyPoblacion.con') : ''),
+        el('th', { scope: 'col' }, columnas.sin),
+        el('th', { scope: 'col' }, con ? columnas.con : ''),
         el('th', { scope: 'col' }, ''),
       ),
     ),

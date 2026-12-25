@@ -103,6 +103,8 @@ import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vis
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { vistaFamilias } from './familias-vista';
+import { regionesEnVivo } from './regiones-en-vivo';
+import { vistaRegiones } from './regiones-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -1497,6 +1499,21 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     ponerContenidoPestana('poblacion', 'familias', () => vistaFamilias(gobierno).elemento);
+    // Las regiones (Fase 36), con el mismo mapa pequeño que las acciones de los ministerios.
+    const lugares = crearLugares(partida.jugador.paisId, {
+      regiones: () => mapa.pedirRegiones(),
+      datos: async () => {
+        const respuesta = await fetch('./data/regiones-2010-datos.json');
+        if (!respuesta.ok) throw new Error(String(respuesta.status));
+        return ((await respuesta.json()) as ConjuntoRegiones).regiones;
+      },
+      ciudades: () => mapa.listaCiudades,
+    });
+    ponerContenidoPestana(
+      'regiones',
+      'territorio',
+      () => vistaRegiones({ ...gobierno, lugares }).elemento,
+    );
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
     ponerContenidoPestana(
@@ -1518,15 +1535,6 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
-    const lugares = crearLugares(partida.jugador.paisId, {
-      regiones: () => mapa.pedirRegiones(),
-      datos: async () => {
-        const respuesta = await fetch('./data/regiones-2010-datos.json');
-        if (!respuesta.ok) throw new Error(String(respuesta.status));
-        return ((await respuesta.json()) as ConjuntoRegiones).regiones;
-      },
-      ciudades: () => mapa.listaCiudades,
-    });
     const accionesDelMinisterio = (ministerio: (typeof MINISTERIOS)[number]) =>
       vistaAcciones({
         partida,
@@ -1824,7 +1832,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** Los datos de la partida que ya no son los de 2010 (tarea f26-t3). */
   const vivos: DatosVivos = (campo, pais) =>
     partida?.paises[pais.id]?.economia && esCampoVivo(campo)
-      ? datoVivo(partida, pais.id, campo, pais.datos.crecimientoPib ?? 0)
+      ? datoVivo(partida, pais.id, campo, pais.datos)
       : undefined;
   const pintarCapa = (): void => {
     if (!capa || !conjunto) {
@@ -1838,7 +1846,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Las capas por región necesitan los datos de las regiones; al llegar, se vuelve a pintar.
     if (capa.porRegion) cargarDatosRegiones();
     const coloreado = colorearCapa(capa, conjunto.paises, vivos);
-    if (datosRegiones) coloreado.region = colorearRegiones(capa, datosRegiones.regiones);
+    if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
     mapa.capa = coloreado;
     reemplazar(
       leyenda,
@@ -1861,7 +1869,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   let senalado: { objetivo: Objetivo; x: number; y: number } | null = null;
   let seleccion: Objetivo | null = null;
   const datosDe = (region: RegionSenalada): DatosRegion | null =>
-    datosRegiones?.regiones[region.id] ?? null;
+    datosRegiones ? (lasRegiones()[region.id] ?? null) : null;
+  /** Las regiones como están ahora en la partida (Fase 36); se rehacen cada mes. */
+  let regionesDeAhora: { fecha: string; regiones: ConjuntoRegiones['regiones'] } | null = null;
+  const lasRegiones = (): ConjuntoRegiones['regiones'] => {
+    const de2010 = datosRegiones?.regiones ?? {};
+    if (!partida) return de2010;
+    const fecha = partida.fecha.slice(0, 7);
+    if (regionesDeAhora?.fecha !== fecha) {
+      regionesDeAhora = { fecha, regiones: regionesEnVivo(partida, de2010) };
+    }
+    return regionesDeAhora.regiones;
+  };
   const cargarDatosRegiones = (): void => {
     if (datosRegiones || cargandoDatosRegiones) return;
     cargandoDatosRegiones = true;
@@ -1869,6 +1888,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       .then((r) => (r.ok ? (r.json() as Promise<ConjuntoRegiones>) : Promise.reject(new Error())))
       .then((datos) => {
         datosRegiones = datos;
+        regionesDeAhora = null;
         if (capa?.porRegion) pintarCapa();
         // Se repintan la ficha y el panel que esperaban los datos.
         recuadroDe = null;
@@ -2243,6 +2263,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('poblacion', 'poblacion', null);
     ponerContenidoPestana('poblacion', 'migracion', null);
     ponerContenidoPestana('poblacion', 'familias', null);
+    ponerContenidoPestana('regiones', 'territorio', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

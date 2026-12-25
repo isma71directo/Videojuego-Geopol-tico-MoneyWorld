@@ -31,6 +31,22 @@
       "rampa": { "tipo": "secuencial", "desde": [0.45, 0.13, 330], "hasta": [0.92, 0.08, 420] }
     },
     {
+      "id": "cambioPoblacion",
+      "grupo": "poblacion",
+      "campo": "cambioPoblacion",
+      "formato": "cambio",
+      "porRegion": true,
+      "soloPartida": true,
+      "tramos": [-10, -5, -2, 0, 2, 5, 10, 20],
+      "centro": 0,
+      "rampa": {
+        "tipo": "divergente",
+        "centro": [0.46, 0.01, 260],
+        "bajo": { "extremo": [0.84, 0.15, 55] },
+        "alto": { "extremo": [0.85, 0.15, 305] }
+      }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

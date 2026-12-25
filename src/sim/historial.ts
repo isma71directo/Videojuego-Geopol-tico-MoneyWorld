@@ -6,6 +6,7 @@
  * mapa.
  */
 import { bancoDelPais } from './banco-central';
+import { habitantes } from './demografia';
 import { pibNominal, type EconomiaPais } from './economia';
 import type { Partida } from './partida';
 import { saldo } from './presupuesto';
@@ -107,6 +108,10 @@ export const CAMPOS_VIVOS = [
   'inflacion',
   'deudaPib',
   'tipoInteres',
+  'pibPerCapita',
+  'poblacion',
+  'densidad',
+  'cambioPoblacion',
 ] as const;
 export type CampoVivo = (typeof CAMPOS_VIVOS)[number];
 export const esCampoVivo = (campo: string): campo is CampoVivo =>
@@ -114,13 +119,14 @@ export const esCampoVivo = (campo: string): campo is CampoVivo =>
 
 /**
  * Un dato de un país a día de hoy (en %), o null si no se sabe. El crecimiento es el de los últimos
- * 12 meses; mientras no haya pasado un año, los que faltan cuentan con el de 2010.
+ * 12 meses; mientras no haya pasado un año, los que faltan cuentan con el de 2010. `de2010`: los datos
+ * del país con los que se compara.
  */
 export function datoVivo(
   partida: Partida,
   pais: string,
   campo: CampoVivo,
-  crecimiento2010 = 0,
+  de2010: Readonly<Record<string, number | null>> = {},
 ): number | null {
   const estado = partida.paises[pais];
   const economia = estado?.economia;
@@ -129,7 +135,7 @@ export function datoVivo(
     case 'crecimientoPib': {
       const { serie } = economia;
       const meses = Math.min(12, serie.length - 1);
-      const faltan = Math.pow(1 + crecimiento2010 / 100, (12 - meses) / 12);
+      const faltan = Math.pow(1 + (de2010.crecimientoPib ?? 0) / 100, (12 - meses) / 12);
       return ((serie.at(-1)! / serie.at(-1 - meses)!) * faltan - 1) * 100;
     }
     case 'paro':
@@ -140,5 +146,17 @@ export function datoVivo(
       return estado.presupuesto ? (estado.presupuesto.deuda / pibNominal(economia)) * 100 : null;
     case 'tipoInteres':
       return partida.bancos?.[bancoDelPais(pais, partida)]?.tipo ?? null;
+    case 'pibPerCapita':
+      return estado.demografia ? economia.pib / habitantes(estado.demografia) : null;
+    case 'poblacion':
+      return estado.demografia ? habitantes(estado.demografia) : null;
+    case 'densidad':
+      return estado.demografia && de2010.superficie
+        ? habitantes(estado.demografia) / de2010.superficie
+        : null;
+    case 'cambioPoblacion':
+      return estado.demografia && de2010.poblacion
+        ? (habitantes(estado.demografia) / de2010.poblacion - 1) * 100
+        : null;
   }
 }

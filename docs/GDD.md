@@ -1199,6 +1199,8 @@ Los 203 países con regiones reparten entre ellas su población. De cada región
 
 **Cohesión territorial** (de 0 a 100; 50, como en 2010): sube si las rentas se acercan, si las regiones pierden menos gente, si se reparte la inversión y con los planes. Mueve la popularidad cada mes, la desigualdad y la opinión de los presidentes de las regiones.
 
+**Pantalla (Política › Regiones):** cifras del territorio; mapa de las regiones por población, renta o paro; la región elegida, con su plan y lo que cambiaría en cuatro años; la palanca de la inversión, con su efecto en ocho; y la tabla de todas. En el mapa del mundo hay una capa de cambio de población desde 2010, y las de riqueza, población y densidad usan los habitantes de ahora, también en la ficha de cada región.
+
 **La IA** cambia el reparto si las regiones están descontentas o si la economía no crece, y ayuda a la región que más gente pierde si sus cuentas lo permiten.
 
 ### 6.15 Partidos, parlamento y elecciones

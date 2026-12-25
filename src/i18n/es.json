@@ -217,6 +217,17 @@
       "region": {
         "regionDe": "Región de {pais}",
         "poblacion": "Población",
+        "cambio": "Cambio desde 2010",
+        "urbana": "Vive en ciudades",
+        "ciudades": {
+          "titulo": "Ciudades principales",
+          "vacia": "No hay en el mapa ciudades de más de 100 000 habitantes ni capitales en esta región.",
+          "capitalPais": "Capital del país",
+          "capitalRegion": "Capital de la región",
+          "ir": "Ir a {ciudad} en el mapa",
+          "sinPoblacion": "Sin dato"
+        },
+        "paro": "Paro",
         "pib": "PIB",
         "pibPorHabitante": "PIB por habitante",
         "sinDato": "Sin dato",
@@ -242,8 +253,8 @@
         "destaca": "Destaca {sector}: {peso} de su economía, más que la media de {pais} ({media}).",
         "cargandoEconomia": "Cargando la economía y los recursos de la región…",
         "explicacion": {
-          "poblacion": "Habitantes en 2010.",
-          "pib": "Producto interior bruto de la región en 2010, en dólares.",
+          "poblacion": "Habitantes de la región.",
+          "pib": "Producto interior bruto de la región, en dólares de 2010.",
           "superficie": "Extensión de la región.",
           "densidad": "Habitantes por km².",
           "actividad": "Sector con más peso en el valor añadido de la región en 2010: agricultura, industria o servicios.",
@@ -327,14 +338,6 @@
             "granate": "Granate",
             "otros-minerales": "Otros minerales"
           }
-        },
-        "ciudades": {
-          "titulo": "Ciudades principales",
-          "vacia": "No hay en el mapa ciudades de más de 100 000 habitantes ni capitales en esta región.",
-          "capitalPais": "Capital del país",
-          "capitalRegion": "Capital de la región",
-          "ir": "Ir a {ciudad} en el mapa",
-          "sinPoblacion": "Sin dato"
         }
       },
       "capas": {
@@ -345,17 +348,26 @@
         },
         "riqueza": {
           "nombre": "Riqueza",
-          "unidad": "PIB por habitante, en dólares de 2010"
+          "unidad": "PIB por habitante, en dólares de 2010",
+          "unidadViva": "PIB por habitante, en dólares de 2010"
         },
         "poblacion": {
           "nombre": "Población",
           "unidad": "Millones de habitantes",
-          "opcion": "Población total"
+          "opcion": "Población total",
+          "unidadViva": "Millones de habitantes"
         },
         "densidad": {
           "nombre": "Densidad de población",
           "unidad": "Habitantes por km² de tierra",
-          "valor": "{valor} hab./km²"
+          "valor": "{valor} hab./km²",
+          "unidadViva": "Habitantes por km² de tierra"
+        },
+        "cambioPoblacion": {
+          "nombre": "Cambio de población",
+          "unidad": "Habitantes frente a 2010",
+          "unidadViva": "Habitantes frente a 2010",
+          "opcion": "Cambio de población desde 2010"
         },
         "crecimiento": {
           "nombre": "Crecimiento",
@@ -619,8 +631,12 @@
       "regiones": {
         "titulo": "Regiones",
         "pestanas": {
+          "territorio": {
+            "titulo": "Población e inversión",
+            "texto": "La población de cada región, el reparto de la inversión pública y los planes para una región."
+          },
           "regiones": {
-            "titulo": "Regiones",
+            "titulo": "Autonomía",
             "texto": "Autonomía, competencias y financiación de cada región; gobiernos y elecciones regionales."
           },
           "independentismo": {
@@ -7402,6 +7418,115 @@
       "verMapa": "Ver en el mapa",
       "aDonde": "A dónde van",
       "cerrada": "Frontera cerrada"
+    },
+    "regiones": {
+      "sinRegiones": "Este país no se divide en regiones.",
+      "sobreCien": "{n} / 100",
+      "cifras": {
+        "cohesion": "Cohesión territorial",
+        "brecha": "Diferencia de renta, desde 2010",
+        "semueven": "Cambian de región al año",
+        "ciudades": "Vive en ciudades",
+        "planes": "Planes en marcha",
+        "coste": "Coste de los planes al año"
+      },
+      "mapa": {
+        "titulo": "Mapa de las regiones",
+        "que": "Dato del mapa",
+        "lista": "Región",
+        "cargando": "Cargando el mapa…",
+        "cambio": {
+          "nombre": "Población",
+          "menos": "Pierde",
+          "mas": "Gana",
+          "dato": "{n} % desde 2010"
+        },
+        "renta": {
+          "nombre": "Renta",
+          "menos": "Menos renta",
+          "mas": "Más renta",
+          "dato": "{n} % de la renta media"
+        },
+        "paro": {
+          "nombre": "Paro",
+          "menos": "Menos paro",
+          "mas": "Más paro",
+          "dato": "{n} de paro"
+        }
+      },
+      "region": {
+        "hab": "Habitantes",
+        "cambio": "Desde 2010",
+        "alAnio": "Al año, ahora",
+        "renta": "Renta (media, 100 %)",
+        "paro": "Paro",
+        "ciudades": "En ciudades",
+        "pib": "Produce al año"
+      },
+      "plan": {
+        "titulo": "Plan de ayuda",
+        "tamano": "Tamaño del plan",
+        "tamanos": {
+          "pequeno": "Plan pequeño",
+          "mediano": "Plan mediano",
+          "grande": "Plan grande"
+        },
+        "alAnio": "{dinero} al año",
+        "hasta": "hasta el {fecha}",
+        "gastado": "Gastado",
+        "ganaRenta": "Renta, desde el inicio",
+        "ganaHab": "Habitantes, desde el inicio",
+        "retirar": "Retirar el plan ({puntos} de popularidad)",
+        "aprobar": "Aprobar el plan para {region}",
+        "sin": "Sin el plan",
+        "con": "Con el plan",
+        "dentroDe": "Dentro de {n} años, cuando termina.",
+        "aprovecha": "La administración territorial aprovecha el {parte} del dinero.",
+        "impide": {
+          "yaHay": "La región ya tiene un plan en marcha.",
+          "muchos": "Ya hay {n} planes en marcha, el máximo. Para aprobar otro, uno de ellos debe terminar o retirarse.",
+          "sinRegion": "No hay datos de la región."
+        }
+      },
+      "reparto": {
+        "titulo": "Inversión pública por regiones",
+        "palanca": "Destino de la inversión",
+        "ayuda": "Obras, empresas públicas y ayudas del Estado. Cuesta lo mismo; cambia dónde se gasta, poco a poco.",
+        "equilibrado": "Equilibrado",
+        "ciudades": "{n} % a las ciudades",
+        "regiones": "{n} % a las regiones",
+        "extremoCiudades": "Grandes ciudades",
+        "extremoRegiones": "Regiones con menos renta",
+        "enCamino": "Ahora: {hoy}. Avanza cada mes hacia lo decidido: {a}.",
+        "concentrar": "En las ciudades: más crecimiento, pero también más desigualdad, vivienda más cara y regiones que se vacían.",
+        "repartir": "En las regiones: se va menos gente y mejora la cohesión, pero la economía crece algo menos.",
+        "ahora": "Como ahora",
+        "nuevo": "Con el cambio",
+        "dentroDe": "Dentro de {n} años.",
+        "aplicar": "Cambiar el destino"
+      },
+      "prevision": {
+        "produccion": "Efecto en la economía",
+        "brecha": "Diferencia de renta (2010 = 100)",
+        "semueven": "Cambian de región al año",
+        "cohesion": "Cohesión territorial",
+        "popularidad": "Popularidad"
+      },
+      "previsionPlan": {
+        "hab": "Habitantes de la región",
+        "renta": "Renta (media, 100 %)",
+        "gasto": "Coste total",
+        "popularidad": "Popularidad"
+      },
+      "tabla": {
+        "titulo": "Todas las regiones",
+        "nombre": "Región",
+        "hab": "Habitantes",
+        "cambio": "Desde 2010",
+        "renta": "Renta",
+        "paro": "Paro",
+        "conPlan": "con plan"
+      }
     }
   },
   "hojaDeRuta": {

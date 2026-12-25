@@ -9,7 +9,8 @@ import type { PaisDatos } from '../datos/paises';
 import configuracion from './config/capas.json';
 import { hexDeOklch, rampaDivergente, rampaSecuencial, type Brazo, type Oklch } from './rampas';
 
-export type FormatoCapa = 'dolaresPorPersona' | 'personas' | 'porcentaje' | 'reservas' | 'densidad';
+export type FormatoCapa =
+  'dolaresPorPersona' | 'personas' | 'porcentaje' | 'cambio' | 'reservas' | 'densidad';
 
 type RampaConfig =
   | { tipo: 'secuencial'; desde: Oklch; hasta: Oklch }
@@ -141,6 +142,8 @@ export function valorPais(capa: CapaDatos, pais: PaisDatos, vivos?: DatosVivos):
 export interface DatosRegionCapa {
   poblacion: number | null;
   pib: number | null;
+  /** Lo que ha cambiado su población en la partida (%). */
+  cambio?: number;
 }
 
 /**
@@ -158,6 +161,8 @@ export function valorRegion(
       return datos.pib ? datos.pib / datos.poblacion : null;
     case 'poblacion':
       return datos.poblacion;
+    case 'cambioPoblacion':
+      return datos.cambio ?? null;
     case 'densidad':
       return superficie !== undefined && superficie >= SUPERFICIE_MINIMA_KM2
         ? datos.poblacion / superficie

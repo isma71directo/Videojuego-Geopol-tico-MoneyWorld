@@ -1,0 +1,618 @@
+/**
+ * Política › Regiones (tarea f36-t2): cómo cambia la población de cada región, su renta y su paro; a dónde
+ * va la inversión pública y los planes para una región, con lo que se prevé de cada decisión.
+ */
+import { formatearFechaLarga } from '../compartido/fechas';
+import { dolares, enteros, porcentaje } from '../compartido/formato';
+import { t } from '../i18n';
+import config from '../sim/config/regiones.json';
+import {
+  preverRegiones,
+  type AccionRegional,
+  type PrevisionRegional,
+} from '../sim/decidir-regiones';
+import type { AccionGobierno } from '../sim/gobierno';
+import type { Partida } from '../sim/partida';
+import {
+  brechaDe,
+  conTerritorio,
+  costeDeLosPlanes,
+  costeDelPlan,
+  creceAlAnio,
+  impedimentoPlan,
+  loQueSeAprovecha,
+  nombreRegion,
+  paroPorRegion,
+  parteUrbana,
+  pibDeRegion,
+  regionesEn2010,
+  TAMANOS_PLAN,
+  type EstadoConTerritorio,
+  type PlanRegional,
+  type TamanoPlan,
+} from '../sim/regiones';
+import { crearDeslizador } from './componentes/deslizador';
+import { sonar } from './componentes/sonidos';
+import { el } from './dom';
+import { boton, cambioPorCiento, cifra, nota, porCiento, titulo, tonoDe } from './gobierno-piezas';
+import { conSigno } from './hechos-vista';
+import {
+  dinero,
+  enDecimas,
+  enPersonas,
+  enPorciento,
+  masDinero,
+  tablaPrevision,
+  type FilaPrevista,
+} from './ley-poblacion';
+import type { crearLugares } from './lugares-accion';
+import { mapaDeRegiones, QUE_SE_MIRA, type QueSeMira } from './mapa-regiones';
+import { corto } from './poblacion-vista';
+import { crearVista, type VistaRefrescable } from './vista-refrescable';
+import './estilos/banco-central.css';
+import './estilos/gobierno.css';
+import './estilos/poblacion.css';
+import './estilos/regiones.css';
+
+const r = 'juego.regiones';
+/** Hasta cuándo se prevé el reparto (años); un plan, hasta que acaba. */
+const ANIOS_REPARTO = 8;
+const ANIOS_PLAN = config.planes.meses / 12;
+
+export interface OpcionesRegiones {
+  partida: Partida;
+  decidir: (accion: AccionGobierno) => void;
+  lugares: ReturnType<typeof crearLugares>;
+}
+
+type Columna = 'nombre' | 'hab' | 'cambio' | 'renta' | 'paro';
+/** Lo que se está mirando y probando, y en qué partida. */
+interface Mirada {
+  partida: string;
+  region?: string;
+  que: QueSeMira;
+  tamano: TamanoPlan;
+  reparto?: number;
+  orden: Columna;
+}
+const nueva = (partida: string): Mirada => ({
+  partida,
+  que: 'cambio',
+  tamano: 'mediano',
+  orden: 'cambio',
+});
+let mirada: Mirada = nueva('');
+
+/** Lo que ha cambiado la población de cada región desde 2010 (tanto por uno). */
+export function cambioDesde2010(
+  pais: string,
+  { territorio }: Pick<EstadoConTerritorio, 'territorio'>,
+): Record<string, number> {
+  const antes = regionesEn2010(pais);
+  return Object.fromEntries(
+    Object.entries(territorio.regiones).map(([id, { hab }]) => [
+      id,
+      antes[id] ? hab / antes[id] - 1 : 0,
+    ]),
+  );
+}
+
+/** «−100»: todo a las grandes ciudades. «Equilibrado», en el medio. */
+export const textoReparto = (n: number): string => {
+  const cien = Math.round(100 * n);
+  if (cien === 0) return t(`${r}.reparto.equilibrado`);
+  return t(`${r}.reparto.${cien < 0 ? 'ciudades' : 'regiones'}`, { n: Math.abs(cien) });
+};
+
+function lasCifras(estado: EstadoConTerritorio): HTMLElement {
+  const { territorio } = estado;
+  const { cohesion, base, semueven, planes } = territorio;
+  const brecha = base.brecha > 0.01 ? brechaDe(territorio.regiones) / base.brecha - 1 : 0;
+  return el(
+    'ul',
+    { class: 'gob__cifras poblacion__cifras' },
+    cifra(
+      t(`${r}.cifras.cohesion`),
+      t(`${r}.sobreCien`, { n: Math.round(cohesion) }),
+      Math.abs(cohesion - 50) < 2 ? undefined : tonoDe(cohesion - 50),
+    ),
+    cifra(
+      t(`${r}.cifras.brecha`),
+      cambioPorCiento(brecha),
+      Math.abs(brecha) < 0.005 ? undefined : tonoDe(-brecha),
+    ),
+    cifra(t(`${r}.cifras.semueven`), corto(semueven)),
+    cifra(t(`${r}.cifras.ciudades`), porCiento(parteUrbana(territorio))),
+    cifra(t(`${r}.cifras.planes`), `${planes.length} / ${config.planes.maximo}`),
+    cifra(t(`${r}.cifras.coste`), dinero(costeDeLosPlanes(estado))),
+  );
+}
+
+// ── A dónde va la inversión ──
+
+const FILAS_REPARTO: readonly FilaPrevista<PrevisionRegional>[] = [
+  [
+    'produccion',
+    (p) => 100 * p.produccion,
+    (n) => `${conSigno(Math.round(10 * n) / 10)} %`,
+    enDecimas,
+    1,
+  ],
+  ['brecha', (p) => 100 * p.brecha, (n) => String(Math.round(n)), enPorciento, -1],
+  ['semueven', (p) => p.semueven, corto, enPorciento, -1],
+  ['cohesion', (p) => p.cohesion, (n) => String(Math.round(n)), enDecimas, 1],
+  ['popularidad', (p) => p.popularidad, conSigno, enDecimas, 1],
+];
+
+function elReparto(
+  { partida, decidir }: OpcionesRegiones,
+  estado: EstadoConTerritorio,
+  alMover: (seMueve: boolean) => void,
+  repintar: () => void,
+): HTMLElement {
+  const { objetivo, reparto } = estado.territorio;
+  const prevision = (valor?: number): PrevisionRegional =>
+    preverRegiones(
+      estado,
+      partida.fecha,
+      ANIOS_REPARTO,
+      valor === undefined ? {} : { reparto: valor },
+    );
+  const sin = prevision();
+  const efecto = el('div', { class: 'migracion__efecto', 'aria-live': 'polite' });
+  const probar = (): void => {
+    const valor = mirada.reparto ?? objetivo;
+    const cambia = Math.abs(valor - objetivo) >= 0.05;
+    efecto.replaceChildren(
+      tablaPrevision(`${r}.prevision`, FILAS_REPARTO, sin, cambia ? prevision(valor) : null, {
+        sin: t(`${r}.reparto.ahora`),
+        con: t(`${r}.reparto.nuevo`),
+      }),
+      nota(t(`${r}.reparto.dentroDe`, { n: ANIOS_REPARTO })),
+      ...(cambia
+        ? [
+            el(
+              'div',
+              { class: 'gob__acciones' },
+              boton(
+                t(`${r}.reparto.aplicar`),
+                () => {
+                  delete mirada.reparto;
+                  sonar('presupuestoAprobado');
+                  decidir({ tipo: 'regiones', accion: { tipo: 'reparto', valor } });
+                  repintar();
+                },
+                { class: 'boton boton--principal', 'data-foco': 'reparto-aplicar' },
+              ),
+              boton(
+                t('juego.leyPoblacion.deshacer'),
+                () => {
+                  delete mirada.reparto;
+                  sonar('pestana');
+                  repintar();
+                },
+                { 'data-foco': 'reparto-deshacer' },
+              ),
+            ),
+          ]
+        : []),
+    );
+  };
+  const mando = crearDeslizador({
+    etiqueta: t(`${r}.reparto.palanca`),
+    ayuda: t(`${r}.reparto.ayuda`),
+    min: -100,
+    max: 100,
+    paso: 10,
+    valor: Math.round(100 * (mirada.reparto ?? objetivo)),
+    formato: (n) => textoReparto(n / 100),
+    alCambiar: (n) => {
+      alMover(true);
+      mirada.reparto = n / 100;
+    },
+    alSoltar: () => {
+      alMover(false);
+      probar();
+    },
+  });
+  mando.control.dataset.foco = 'reparto-palanca';
+  probar();
+  return el(
+    'section',
+    { class: 'banco__panel regiones__reparto', 'aria-label': t(`${r}.reparto.titulo`) },
+    titulo(t(`${r}.reparto.titulo`)),
+    el(
+      'div',
+      { class: 'poblacion__cuerpo' },
+      el(
+        'div',
+        { class: 'migracion__palancas' },
+        mando.elemento,
+        el(
+          'div',
+          { class: 'regiones__extremos', 'aria-hidden': 'true' },
+          el('span', {}, t(`${r}.reparto.extremoCiudades`)),
+          el('span', {}, t(`${r}.reparto.extremoRegiones`)),
+        ),
+        Math.abs(objetivo - reparto) > 0.005
+          ? nota(
+              t(`${r}.reparto.enCamino`, { hoy: textoReparto(reparto), a: textoReparto(objetivo) }),
+            )
+          : null,
+        el(
+          'ul',
+          { class: 'regiones__pros' },
+          el('li', {}, t(`${r}.reparto.concentrar`)),
+          el('li', {}, t(`${r}.reparto.repartir`)),
+        ),
+      ),
+      efecto,
+    ),
+  );
+}
+
+// ── La región elegida y su plan ──
+
+function lasDeLaRegion(estado: EstadoConTerritorio, pais: string, id: string): HTMLElement {
+  const region = estado.territorio.regiones[id]!;
+  const cambio = cambioDesde2010(pais, estado)[id]!;
+  const alAnio = creceAlAnio(estado)[id]!;
+  return el(
+    'ul',
+    { class: 'gob__cifras regiones__cifras' },
+    cifra(t(`${r}.region.hab`), corto(region.hab)),
+    cifra(t(`${r}.region.cambio`), cambioPorCiento(cambio), tonoDe(Math.round(1000 * cambio))),
+    cifra(t(`${r}.region.alAnio`), cambioPorCiento(alAnio), tonoDe(Math.round(1000 * alAnio))),
+    cifra(t(`${r}.region.renta`), porCiento(region.renta)),
+    cifra(t(`${r}.region.paro`), porcentaje(100 * paroPorRegion(estado)[id]!)),
+    cifra(t(`${r}.region.ciudades`), porCiento(region.urb)),
+    cifra(t(`${r}.region.pib`), dolares(pibDeRegion(estado, id))),
+  );
+}
+
+function planEnMarcha(
+  { partida, decidir }: OpcionesRegiones,
+  estado: EstadoConTerritorio,
+  plan: PlanRegional,
+  repintar: () => void,
+): HTMLElement[] {
+  const { hab, renta } = estado.territorio.regiones[plan.region]!;
+  const [desde, ahora, hasta] = [plan.desde, partida.fecha, plan.hasta].map(Date.parse) as [
+    number,
+    number,
+    number,
+  ];
+  const barra = el('span', { class: 'regiones__avance' }, el('i', {}));
+  barra.style.setProperty('--parte', String(Math.min(1, (ahora - desde) / (hasta - desde))));
+  const accion: AccionRegional = { tipo: 'retirarPlan', region: plan.region };
+  return [
+    el(
+      'p',
+      { class: 'regiones__enMarcha' },
+      el('strong', {}, t(`${r}.plan.tamanos.${plan.tamano}`)),
+      ` ${t(`${r}.plan.hasta`, { fecha: formatearFechaLarga(plan.hasta) })}`,
+    ),
+    barra,
+    el(
+      'ul',
+      { class: 'gob__cifras regiones__cifras' },
+      cifra(t(`${r}.plan.gastado`), dolares(plan.gastado)),
+      cifra(
+        t(`${r}.plan.ganaRenta`),
+        cambioPorCiento(renta / plan.de.renta - 1),
+        tonoDe(renta - plan.de.renta),
+      ),
+      cifra(t(`${r}.plan.ganaHab`), enPersonas(hab - plan.de.hab), tonoDe(hab - plan.de.hab)),
+    ),
+    el(
+      'div',
+      { class: 'gob__acciones' },
+      boton(
+        t(`${r}.plan.retirar`, { puntos: conSigno(-config.planes.cancelar) }),
+        () => {
+          sonar('deseleccionar');
+          decidir({ tipo: 'regiones', accion });
+          repintar();
+        },
+        { 'data-foco': 'plan-retirar' },
+      ),
+    ),
+  ];
+}
+
+type PrevisionPlan = { hab: number; renta: number; gasto: number; popularidad: number };
+const FILAS_PLAN: readonly FilaPrevista<PrevisionPlan>[] = [
+  ['hab', (p) => p.hab, corto, enPersonas, 1],
+  ['renta', (p) => 100 * p.renta, (n) => `${Math.round(n)} %`, enDecimas, 1],
+  ['gasto', (p) => p.gasto, dinero, masDinero, -1],
+  ['popularidad', (p) => p.popularidad, conSigno, enDecimas, 1],
+];
+
+function planNuevo(
+  { partida, decidir }: OpcionesRegiones,
+  estado: EstadoConTerritorio,
+  region: string,
+  repintar: () => void,
+): HTMLElement[] {
+  const impide = impedimentoPlan(estado, region);
+  if (impide) return [nota(t(`${r}.plan.impide.${impide}`, { n: config.planes.maximo }))];
+  const prevision = (tamano?: TamanoPlan): PrevisionPlan => {
+    const p = preverRegiones(
+      estado,
+      partida.fecha,
+      ANIOS_PLAN,
+      tamano ? { plan: { region, tamano } } : {},
+    );
+    const { hab, renta } = p.regiones[region]!;
+    return { hab, renta, gasto: p.gasto, popularidad: p.popularidad };
+  };
+  const { tamano } = mirada;
+  const aprovecha = loQueSeAprovecha(estado);
+  return [
+    el(
+      'div',
+      { class: 'regiones__tamanos', role: 'group', 'aria-label': t(`${r}.plan.tamano`) },
+      ...TAMANOS_PLAN.map((id) => {
+        const b = el(
+          'button',
+          {
+            type: 'button',
+            class: 'regiones__tamano',
+            'aria-pressed': String(id === tamano),
+            'data-foco': `plan-${id}`,
+          },
+          el('strong', {}, t(`${r}.plan.tamanos.${id}`)),
+          el(
+            'span',
+            {},
+            t(`${r}.plan.alAnio`, { dinero: dolares(costeDelPlan(estado, region, id)) }),
+          ),
+        );
+        b.addEventListener('click', () => {
+          sonar('boton');
+          mirada.tamano = id;
+          repintar();
+        });
+        return b;
+      }),
+    ),
+    tablaPrevision(`${r}.previsionPlan`, FILAS_PLAN, prevision(), prevision(tamano), {
+      sin: t(`${r}.plan.sin`),
+      con: t(`${r}.plan.con`),
+    }),
+    nota(
+      `${t(`${r}.plan.dentroDe`, { n: ANIOS_PLAN })} ${t(`${r}.plan.aprovecha`, { parte: porCiento(aprovecha) })}`,
+    ),
+    el(
+      'div',
+      { class: 'gob__acciones' },
+      boton(
+        t(`${r}.plan.aprobar`, { region: nombreRegion(region) }),
+        () => {
+          sonar('presupuestoAprobado');
+          decidir({ tipo: 'regiones', accion: { tipo: 'plan', region, tamano } });
+          repintar();
+        },
+        { class: 'boton boton--principal', 'data-foco': 'plan-aprobar' },
+      ),
+    ),
+  ];
+}
+
+// ── La tabla ──
+
+function laTabla(
+  estado: EstadoConTerritorio,
+  pais: string,
+  elegir: (region: string) => void,
+  repintar: () => void,
+): HTMLElement {
+  const cambio = cambioDesde2010(pais, estado);
+  const paro = paroPorRegion(estado);
+  const { regiones, planes } = estado.territorio;
+  const valor: Record<Exclude<Columna, 'nombre'>, (id: string) => number> = {
+    hab: (id) => regiones[id]!.hab,
+    cambio: (id) => cambio[id]!,
+    renta: (id) => regiones[id]!.renta,
+    paro: (id) => paro[id]!,
+  };
+  const { orden } = mirada;
+  const ids = Object.keys(regiones).sort((a, b) =>
+    orden === 'nombre'
+      ? nombreRegion(a).localeCompare(nombreRegion(b), 'es')
+      : valor[orden](b) - valor[orden](a),
+  );
+  const columnas: readonly Columna[] = ['nombre', 'hab', 'cambio', 'renta', 'paro'];
+  return el(
+    'div',
+    { class: 'regiones__tabla' },
+    el(
+      'table',
+      { class: 'banco__tabla' },
+      el(
+        'thead',
+        {},
+        el(
+          'tr',
+          {},
+          ...columnas.map((columna) =>
+            el(
+              'th',
+              { scope: 'col', 'aria-sort': columna === orden ? 'descending' : 'none' },
+              boton(
+                t(`${r}.tabla.${columna}`),
+                () => {
+                  sonar('pestana');
+                  mirada.orden = columna;
+                  repintar();
+                },
+                { class: 'regiones__orden', 'data-foco': `orden-${columna}` },
+              ),
+            ),
+          ),
+        ),
+      ),
+      el(
+        'tbody',
+        {},
+        ...ids.map((id) => {
+          const plan = planes.some(({ region }) => region === id);
+          return el(
+            'tr',
+            { 'data-region': id, ...(id === mirada.region ? { 'data-elegida': '' } : {}) },
+            el(
+              'th',
+              { scope: 'row' },
+              boton(nombreRegion(id), () => elegir(id), {
+                class: 'regiones__nombre',
+                'data-foco': `region-${id}`,
+              }),
+              plan ? el('small', {}, t(`${r}.tabla.conPlan`)) : null,
+            ),
+            el('td', {}, enteros(regiones[id]!.hab)),
+            el(
+              'td',
+              { 'data-tono': tonoDe(Math.round(1000 * cambio[id]!)) ?? 'igual' },
+              cambioPorCiento(cambio[id]!),
+            ),
+            el('td', {}, porCiento(regiones[id]!.renta)),
+            el('td', {}, porcentaje(100 * paro[id]!)),
+          );
+        }),
+      ),
+    ),
+  );
+}
+
+// ── La vista ──
+
+export function vistaRegiones(opciones: OpcionesRegiones): VistaRefrescable {
+  const { partida, lugares } = opciones;
+  const pais = partida.jugador.paisId;
+  if (mirada.partida !== partida.id) mirada = nueva(partida.id);
+  let seMueve = false;
+  const vista = crearVista('banco poblacion regiones', (elemento) => {
+    if (seMueve) return;
+    const estado = partida.paises[pais];
+    if (!conTerritorio(estado)) {
+      elemento.replaceChildren(nota(t(`${r}.sinRegiones`)));
+      return;
+    }
+    const repintar = (): void => vista.actualizar();
+    const crece = creceAlAnio(estado);
+    // (Al abrir, la región que más gente pierde.)
+    if (!mirada.region || !estado.territorio.regiones[mirada.region]) {
+      mirada.region = Object.keys(crece).sort((a, b) => crece[a]! - crece[b]!)[0]!;
+    }
+    const region = mirada.region;
+    const elegir = (id: string): void => {
+      mirada.region = id;
+      repintar();
+    };
+    const plan = estado.territorio.planes.find((p) => p.region === region);
+    elemento.replaceChildren(
+      lasCifras(estado),
+      el(
+        'section',
+        { class: 'banco__panel', 'aria-label': t(`${r}.mapa.titulo`) },
+        el(
+          'div',
+          { class: 'poblacion__cuerpo' },
+          elMapa(estado, pais, lugares, elegir, repintar),
+          el(
+            'div',
+            { class: 'regiones__region' },
+            titulo(nombreRegion(region)),
+            lasDeLaRegion(estado, pais, region),
+            el('h4', { class: 'regiones__plan' }, t(`${r}.plan.titulo`)),
+            ...(plan
+              ? planEnMarcha(opciones, estado, plan, repintar)
+              : planNuevo(opciones, estado, region, repintar)),
+          ),
+        ),
+      ),
+      elReparto(opciones, estado, (mueve) => (seMueve = mueve), repintar),
+      el(
+        'section',
+        { class: 'banco__panel', 'aria-label': t(`${r}.tabla.titulo`) },
+        titulo(t(`${r}.tabla.titulo`), Object.keys(crece).length),
+        laTabla(estado, pais, elegir, repintar),
+      ),
+    );
+  });
+  if (!lugares.lugares) lugares.pedir().then(vista.actualizar, () => undefined);
+  return vista;
+}
+
+function elMapa(
+  estado: EstadoConTerritorio,
+  pais: string,
+  { lugares }: OpcionesRegiones['lugares'],
+  elegir: (region: string) => void,
+  repintar: () => void,
+): HTMLElement {
+  const { que, region } = mirada;
+  const { regiones } = estado.territorio;
+  const suyos = (valor: (id: string) => number): Record<string, number> =>
+    Object.fromEntries(Object.keys(regiones).map((id) => [id, valor(id)]));
+  const cambio = cambioDesde2010(pais, estado);
+  const paro = paroPorRegion(estado);
+  const mapa =
+    lugares &&
+    mapaDeRegiones({
+      lugares,
+      que,
+      valores: suyos((id) =>
+        que === 'cambio'
+          ? 100 * cambio[id]!
+          : que === 'renta'
+            ? regiones[id]!.renta
+            : 100 * paro[id]!,
+      ),
+      texto: (n) =>
+        t(`${r}.mapa.${que}.dato`, {
+          n:
+            que === 'cambio'
+              ? conSigno(Math.round(10 * n) / 10)
+              : que === 'renta'
+                ? Math.round(100 * n)
+                : porcentaje(n),
+        }),
+      elegida: region,
+      alElegir: elegir,
+    });
+  const lista = el(
+    'select',
+    { class: 'lugar__lista', 'aria-label': t(`${r}.mapa.lista`), 'data-foco': 'regiones-lista' },
+    ...Object.keys(regiones)
+      .sort((a, b) => nombreRegion(a).localeCompare(nombreRegion(b), 'es'))
+      .map((id) => el('option', { value: id }, nombreRegion(id))),
+  ) as HTMLSelectElement;
+  lista.value = region ?? '';
+  lista.addEventListener('change', () => elegir(lista.value));
+  return el(
+    'div',
+    { class: 'lugar regiones__mapa' },
+    el(
+      'div',
+      { class: 'regiones__que', role: 'group', 'aria-label': t(`${r}.mapa.que`) },
+      ...QUE_SE_MIRA.map((id) =>
+        boton(
+          t(`${r}.mapa.${id}.nombre`),
+          () => {
+            sonar('pestana');
+            mirada.que = id;
+            repintar();
+          },
+          {
+            class: 'regiones__opcion',
+            'aria-pressed': String(id === que),
+            'data-foco': `que-${id}`,
+          },
+        ),
+      ),
+    ),
+    mapa?.elemento ?? (lugares ? null : nota(t(`${r}.mapa.cargando`))),
+    lista,
+  );
+}

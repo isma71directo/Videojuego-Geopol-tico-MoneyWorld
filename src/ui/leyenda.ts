@@ -19,7 +19,7 @@ const numero = { format: (valor: number): string => formatoNumero.format(valor).
 /** Lo que sigue a cada cifra de la leyenda: « $», « %» o nada (la unidad va en el título). */
 function sufijo(capa: CapaDatos): string {
   if (capa.formato === 'dolaresPorPersona') return ' $';
-  if (capa.formato === 'porcentaje') return ' %';
+  if (capa.formato === 'porcentaje' || capa.formato === 'cambio') return ' %';
   return '';
 }
 
@@ -53,6 +53,8 @@ export function textoValorCapa(capa: CapaDatos, valor: number): string {
       return personas(valor);
     case 'porcentaje':
       return porcentaje(valor);
+    case 'cambio':
+      return `${valor > 0.05 ? '+' : ''}${porcentaje(valor)}`;
     case 'densidad':
       return t('juego.mapa.capas.densidad.valor', {
         valor: valor < 10 ? numero.format(Math.round(valor * 10) / 10) : enteros(valor),

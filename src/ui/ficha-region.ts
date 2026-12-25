@@ -24,12 +24,17 @@ import { barraDePartes } from './componentes/graficos';
 import { conInformacion } from './componentes/info';
 import { crearPestanas } from './componentes/pestanas';
 import { icono, type NombreIcono } from '../av/iconos';
+import { cambioPorCiento } from './gobierno-piezas';
 import { nombreCapa, textoValorCapa } from './leyenda';
 
 /** Datos de una región en /public/data/regiones-2010-datos.json. */
 export interface DatosRegion {
   poblacion: number | null;
   pib: number | null;
+  /** En una partida: lo que ha cambiado su población desde 2010, su paro y los que viven en ciudades (%). */
+  cambio?: number;
+  paro?: number;
+  ciudades?: number;
 }
 
 export interface ConjuntoRegiones {
@@ -201,6 +206,13 @@ function pestanaResumen(
         datos.poblacion === null ? sinDato : enteros(datos.poblacion),
         t('juego.mapa.region.explicacion.poblacion'),
       ),
+      datos.cambio === undefined
+        ? null
+        : fila(t('juego.mapa.region.cambio'), cambioPorCiento(datos.cambio / 100)),
+      datos.ciudades === undefined
+        ? null
+        : fila(t('juego.mapa.region.urbana'), porcentaje(datos.ciudades)),
+      datos.paro === undefined ? null : fila(t('juego.mapa.region.paro'), porcentaje(datos.paro)),
       fila(
         t('juego.mapa.region.pib'),
         datos.pib === null ? sinDato : dolares(datos.pib),

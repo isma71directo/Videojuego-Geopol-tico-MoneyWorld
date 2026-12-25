@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.36.0",
-  "actualizado": "2026-12-25T11:19:14Z",
+  "actualizado": "2026-12-25T11:25:55Z",
   "faseActiva": "fase-36",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Fase 36 (v0.37.0): cada país reparte su población entre sus regiones. La gente se mueve hacia las que tienen más renta y más ciudad, las ciudades crecen y se decide a dónde va la inversión pública y qué regiones reciben un plan de ayuda.",
-    "siguientePaso": "Hacer f36-t2: pantalla Política › Regiones (mapa, tabla, reparto y planes), ficha de región con datos vivos y capa «cambio de población».",
+    "resumen": "Fase 36 (v0.37.0): la población se reparte entre las regiones de cada país y se mueve entre ellas. En Política › Regiones se ve en un mapa, se decide a dónde va la inversión y se aprueban planes para las regiones que pierden gente. Nueva capa del mapa: cambio de población.",
+    "siguientePaso": "Hacer f36-t3: movimientos entre regiones animados en el mapa, «Ver diez años», iconos y sonidos; después, cerrar la v0.37.0 con su PR y seguir con la Fase 37.",
     "pendienteDelJugador": ["Nada pendiente: la PR #58 (v0.36.0) ya está fusionada."]
   },
   "etapas": [
@@ -2018,15 +2018,15 @@
         {
           "id": "f36-t2",
           "titulo": "Pantalla de población y capa del mapa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f36-t3",
           "titulo": "Audiovisual: flujos migratorios animados en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         }
       ]

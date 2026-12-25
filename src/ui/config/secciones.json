@@ -152,6 +152,7 @@
     "regiones": {
       "icono": "regiones",
       "pestanas": {
+        "territorio": 36,
         "regiones": 79,
         "independentismo": 80
       }

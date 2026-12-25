@@ -18,6 +18,7 @@ const ICONO_CAPA: Record<string, NombreIcono> = {
   riqueza: 'pib',
   poblacion: 'poblacion',
   densidad: 'densidad',
+  cambioPoblacion: 'traslado',
   crecimiento: 'crecimiento',
   paro: 'paro',
   deuda: 'deuda',

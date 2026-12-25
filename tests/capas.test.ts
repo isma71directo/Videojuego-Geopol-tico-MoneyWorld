@@ -84,6 +84,7 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'riqueza',
       'poblacion',
       'densidad',
+      'cambioPoblacion',
       'crecimiento',
       'paro',
       'deuda',
@@ -218,7 +219,9 @@ describe('rampas accesibles (tarea f6-t1)', () => {
   });
 
   it('en las capas secuenciales, más claro es siempre más', () => {
-    for (const c of CAPAS.filter((capa) => !['crecimiento', 'inflacion'].includes(capa.id))) {
+    for (const c of CAPAS.filter(
+      (capa) => !['crecimiento', 'inflacion', 'cambioPoblacion'].includes(capa.id),
+    )) {
       const luz = c.colores.map((color) => oklabDeHex(color)[0]);
       for (let i = 1; i < luz.length; i++) expect(luz[i], c.id).toBeGreaterThan(luz[i - 1]!);
     }
@@ -239,11 +242,12 @@ describe('densidad y capas por región (tarea f6-t2)', () => {
     expect(colorearCapa(densidad, conjunto.paises).colores.has('VAT')).toBe(false);
   });
 
-  it('solo riqueza, población y densidad se ven por regiones', () => {
+  it('solo riqueza y las de población se ven por regiones', () => {
     expect(CAPAS.filter((c) => c.porRegion).map((c) => c.id)).toEqual([
       'riqueza',
       'poblacion',
       'densidad',
+      'cambioPoblacion',
     ]);
     expect(colorearRegiones(capa('paro'), {})).toBeUndefined();
   });
@@ -257,6 +261,9 @@ describe('densidad y capas por región (tarea f6-t2)', () => {
     expect(valorRegion(capa('densidad'), datos, SUPERFICIE_MINIMA_KM2 / 2)).toBeNull();
     expect(valorRegion(capa('paro'), datos)).toBeNull();
     expect(valorRegion(capa('riqueza'), { ...datos, pib: null })).toBeNull();
+    // Lo que ha cambiado la población solo se sabe en una partida (tarea f36-t2).
+    expect(valorRegion(capa('cambioPoblacion'), datos)).toBeNull();
+    expect(valorRegion(capa('cambioPoblacion'), { ...datos, cambio: -3 })).toBe(-3);
   });
 
   it('colorea las regiones con los datos de 2010', () => {
