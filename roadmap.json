@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.37.0",
-  "actualizado": "2026-12-25T11:45:29Z",
+  "actualizado": "2026-12-25T11:48:59Z",
   "faseActiva": "fase-37",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fase 37 en curso. Hecha la tarea f37-t1: el motor de la ley laboral (nueve medidas), lo que cuesta y lo que da cada una, la votación, el pacto con sindicatos y empresarios y lo que hace la IA.",
-    "siguientePaso": "f37-t2: pantalla «Economía › Trabajo» con la ley laboral, las prestaciones y los botones para pactarla.",
+    "resumen": "Fase 37 en curso. Hechas f37-t1 (motor de la ley laboral, pacto e IA) y f37-t2 (prestaciones y pantalla «Economía › Trabajo»).",
+    "siguientePaso": "f37-t3: iconos de las medidas laborales y escala de los salarios; después, cerrar la v0.38.0.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR de la v0.37.0 (Fase 36). Mientras tanto se sigue con la Fase 37 en la misma rama."
     ]
@@ -2054,15 +2054,15 @@
         {
           "id": "f37-t2",
           "titulo": "Prestación por desempleo, renta mínima y dependencia",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f37-t3",
           "titulo": "Audiovisual: iconos del mercado laboral y de las prestaciones",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         }
       ]

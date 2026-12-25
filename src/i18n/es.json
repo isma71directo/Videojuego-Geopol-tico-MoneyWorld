@@ -670,6 +670,23 @@
           }
         }
       },
+      "trabajo": {
+        "titulo": "Trabajo",
+        "pestanas": {
+          "mercado": {
+            "titulo": "Ley laboral",
+            "texto": "Salarios, contratos y prestaciones: la ley laboral, su efecto previsto y el pacto con sindicatos y empresarios."
+          },
+          "pensiones": {
+            "titulo": "Pensiones",
+            "texto": "La edad de jubilación, el sistema de pensiones, el fondo de reserva y su proyección."
+          },
+          "huelgas": {
+            "titulo": "Huelgas",
+            "texto": "Las huelgas convocadas, los servicios mínimos y lo que puede hacer el Gobierno."
+          }
+        }
+      },
       "sectores": {
         "titulo": "Sectores y empresas",
         "pestanas": {
@@ -7572,31 +7589,90 @@
       },
       "medidas": {
         "minimo": {
-          "nombre": "Salario mínimo"
+          "nombre": "Salario mínimo",
+          "ayuda": "Frente al salario medio. Sube los salarios bajos. Hasta el {umbral} apenas afecta al empleo; desde ahí, el paro sube cada vez más."
         },
         "jornada": {
-          "nombre": "Jornada máxima a la semana"
+          "nombre": "Jornada máxima a la semana",
+          "ayuda": "Con menos horas se reparte algo de empleo y se produce menos."
         },
         "despido": {
-          "nombre": "Indemnización por despido"
+          "nombre": "Indemnización por despido",
+          "ayuda": "Días de salario por cada año trabajado. Con menos, se contrata más en épocas normales y se despide más en una crisis."
         },
         "temporales": {
-          "nombre": "Contratos temporales permitidos"
+          "nombre": "Contratos temporales permitidos",
+          "ayuda": "Parte de los trabajadores que puede tener contrato temporal. Con más, baja el paro, pero una crisis destruye más empleo y los trabajadores reciben menos formación."
         },
         "convenios": {
-          "nombre": "Trabajadores con convenio"
+          "nombre": "Trabajadores con convenio",
+          "ayuda": "Trabajadores cubiertos por un convenio colectivo. Con más, suben los salarios, la fuerza de los sindicatos y los costes de las empresas."
         },
         "cuantia": {
-          "nombre": "Prestación por desempleo"
+          "nombre": "Prestación por desempleo",
+          "ayuda": "Frente al salario anterior. Ahora cada persona en paro recibe, de media, {dinero} al año."
         },
         "duracion": {
-          "nombre": "Duración de la prestación"
+          "nombre": "Duración de la prestación",
+          "ayuda": "Tiempo máximo que se cobra. Tiene derecho a ella el {parte} de las personas en paro."
         },
         "renta": {
-          "nombre": "Renta mínima"
+          "nombre": "Renta mínima",
+          "ayuda": "Pago mensual a los hogares sin ingresos, frente al salario medio. La pueden recibir {hogares} hogares."
         },
         "dependencia": {
-          "nombre": "Atención a la dependencia"
+          "nombre": "Atención a la dependencia",
+          "ayuda": "Personas dependientes que atiende el Estado. Ahora, el {hoy} de {personas}. Cada plaza cuesta {dinero} al año y se abren poco a poco."
+        }
+      },
+      "sinDatos": "No hay datos del mercado laboral de este país.",
+      "conDinero": "{parte} ({dinero} al mes)",
+      "sobreCien": "{n} de 100",
+      "y": "y",
+      "informal": "Una parte del empleo es informal: la ley llega al {parte} de los trabajadores.",
+      "grupos": {
+        "contratos": "Contratos y salarios",
+        "prestaciones": "Prestaciones"
+      },
+      "cifras": {
+        "medio": "Salario medio al mes",
+        "bajo": "Salarios bajos al mes",
+        "minimo": "Salario mínimo al mes",
+        "parados": "Personas en paro",
+        "sindical": "Fuerza de los sindicatos",
+        "gasto": "Prestaciones al año"
+      },
+      "ley": {
+        "titulo": "Ley laboral"
+      },
+      "prevision": {
+        "paro": "Paro",
+        "medio": "Salario medio",
+        "bajo": "Salarios bajos",
+        "gini": "Desigualdad",
+        "pib": "Economía",
+        "crisis": "Paro que añade una crisis",
+        "gasto": "Prestaciones",
+        "saldo": "Saldo del Estado",
+        "sindical": "Fuerza de los sindicatos",
+        "popularidad": "Popularidad",
+        "nota": "Los salarios, al mes; el resto del dinero, al año. Los salarios bajos son los del 20 % que menos gana. La crisis de referencia es una caída de la economía del 3 %."
+      },
+      "pacto": {
+        "titulo": "Pactar la ley antes de presentarla",
+        "sindicatos": "Sindicatos",
+        "empresarios": "Empresarios",
+        "opinion": "Opinión del Gobierno con esta ley: {puntos}",
+        "aceptaria": "Probabilidad de pactarla hoy: {parte}",
+        "firmado": "Pactada hasta el {fecha}",
+        "seRompe": "Esta ley les gusta menos que la pactada: al presentarla se rompe el pacto.",
+        "huelga": "Probabilidad de huelga general si se aprueba: {parte}.",
+        "sinHuelga": "No se espera una huelga por esta ley.",
+        "nota": "La ley se lleva a la reunión tal como está ahora. Cada pacto suma votos y popularidad; el de los sindicatos evita la huelga.",
+        "con": "Ley pactada con {quienes}.",
+        "los": {
+          "sindicatos": "los sindicatos",
+          "empresarios": "los empresarios"
         }
       }
     }

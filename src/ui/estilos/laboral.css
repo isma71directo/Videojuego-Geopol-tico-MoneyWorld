@@ -1,0 +1,51 @@
+/* Economía › Trabajo (Fase 37): la ley laboral y el pacto con los sindicatos y los empresarios. */
+.laboral__pacto {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 3%);
+}
+
+.laboral__pacto ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.laboral__pacto li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.laboral__pacto li > div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.laboral__pacto li strong {
+  font-size: 13px;
+}
+
+.laboral__pacto li .boton {
+  flex: none;
+}
+
+.laboral__pacto [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.laboral__pacto :is([data-tono='mal'], [data-estado='roto']) {
+  color: var(--peligro);
+}
+
+.migracion__palancas .gob__titulo:not(:first-child) {
+  margin-top: 8px;
+}

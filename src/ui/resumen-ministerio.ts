@@ -285,6 +285,14 @@ export function resumenMinisterio(
           },
           t('juego.servicios.cambiar'),
         ),
+        // (La ley laboral está en Economía › Trabajo: tarea f37-t2.)
+        ministerio === 'trabajo'
+          ? el(
+              'button',
+              { class: 'boton', type: 'button', 'data-ir': 'trabajo/mercado' },
+              t('juego.laboral.ley.titulo'),
+            )
+          : null,
       ),
       ...(pendientes ? [pendientes] : []),
     );
