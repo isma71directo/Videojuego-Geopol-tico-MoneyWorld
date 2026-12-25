@@ -201,6 +201,9 @@ import type { Efecto } from '../av/sonido';
 import { animar as animarElemento } from './componentes/animacion';
 import './estilos/mapa.css';
 
+/** «?prueba=epidemia» (Fase 40): solo la epidemia de prueba. */
+const deEpidemia = (): boolean => new URLSearchParams(location.search).get('prueba') === 'epidemia';
+
 /** Modo de prueba (tarea f13-t3): «?prueba» en la dirección. */
 function modoPrueba(): boolean {
   return new URLSearchParams(location.search).has('prueba');
@@ -242,7 +245,7 @@ function programarPrueba(motor: ConexionMotor, partida: Partida): void {
  */
 function sucesosDePrueba(partida: Partida): void {
   const { paisId } = partida.jugador;
-  if (new URLSearchParams(location.search).get('prueba') === 'epidemia') {
+  if (deEpidemia()) {
     epidemiaDePrueba(partida);
     return;
   }
@@ -263,7 +266,7 @@ function epidemiaDePrueba(partida: Partida): void {
   const origen = partida.jugador.paisId === 'CHN' ? 'IND' : 'CHN';
   const epidemia = empezarEpidemia(partida, 'neumonia', origen, partida.fecha, crearAzar(40));
   if (!epidemia) return;
-  epidemia.paises[origen]!.contagiados = 0.0002;
+  epidemia.paises[origen]!.contagiados = 0.00003;
   epidemia.vacuna.avance = 0.7;
 }
 
@@ -913,7 +916,7 @@ export function abrirPantallaMapa(
       // Y qué se hace con cada tipo de aviso (tarea f30-t2).
       avisos: preferenciasAvisos(),
     });
-    if (enPrueba) programarPrueba(motor, partida);
+    if (enPrueba && !deEpidemia()) programarPrueba(motor, partida);
   }
   /** El resultado de una votación propia: queda pendiente lo aprobado y se enseña (tarea f24-t3). */
   async function contarVotacion(hecho: Acontecimiento): Promise<void> {
@@ -1569,6 +1572,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             mapa.seleccionar(null);
             selector.marcar('contagios');
             ponerCapa('contagios');
+            mapa.verMundo();
             reproducir('contagiosEnElMapa');
           },
         }).elemento,

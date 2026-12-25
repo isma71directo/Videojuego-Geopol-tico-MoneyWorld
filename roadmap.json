@@ -1,20 +1,23 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.40.0",
-  "actualizado": "2026-12-25T13:03:32Z",
-  "faseActiva": "fase-40",
+  "versionActual": "0.41.0",
+  "actualizado": "2026-12-25T13:15:44Z",
+  "faseActiva": "fase-41",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fase 40 (epidemias), en marcha. Hecho el motor: cinco enfermedades que se contagian entre países según la vecindad, los viajes y el comercio; hospitales que se llenan, medidas que frenan los contagios y cansan, vacunas que se investigan y se reparten, y los demás países reaccionan según su rigor. La pestaña «Epidemias» y el mapa de contagios están conectados y en revisión.",
-    "siguientePaso": "Fase 40 (epidemias): f40-t2, revisar la pestaña «Epidemias» en el navegador y cerrar sus medidas y vacunas.",
+    "resumen": "Cerrada la Fase 40 (v0.41.0): epidemias que se contagian entre países, con medidas que cansan, vacunas que se investigan y se reparten, y una capa del mapa con la propagación.",
+    "siguientePaso": "Fase 41 (educación): f41-t1, niveles educativos, escolarización, abandono, calidad y universitarios.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.40.0 (fases 36 a 39). Mientras tanto se sigue con la Fase 40 en la misma rama.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.41.0 (fases 36 a 40). Mientras tanto se sigue con la Fase 41 en la misma rama.",
       "Fase 39, ¿cómo se cambia el modelo sanitario? Hecho con: una ley con dos palancas (cobertura y centros concertados) y tres sistemas de partida; el copago sigue entre las tasas del ministerio.",
       "Fase 39, ¿qué se decide del personal sanitario? Hecho con: plazas para estudiar (tardan seis años), incentivo salarial y contratación en otros países, sin votación.",
       "Fase 39, ¿qué se hace con las listas de espera? Hecho con: el plan de choque de las acciones del ministerio, que las acorta mientras dura.",
-      "Fase 40, ¿cómo se combate una epidemia? Se sigue con: tres niveles de restricciones, control de fronteras y rastreo, que se cambian cuando se quiera y cansan a la población con el tiempo.",
-      "Fase 40, ¿cómo se consiguen las vacunas? Se sigue con: se puede pagar la investigación para que lleguen antes, comprar dosis (o fabricarlas) y elegir a quién se vacuna primero.",
-      "Fase 40, ¿con qué frecuencia? Se sigue con: varios brotes al año en el mundo, casi todos pequeños, y una pandemia cada bastantes años."
+      "Fase 40, ¿cómo se combate una epidemia? Hecho con: cuatro niveles de restricciones, control de fronteras, rastreo, campaña, hospitales y ayudas, que se cambian cuando se quiera y cansan a la población con el tiempo.",
+      "Fase 40, ¿cómo se consiguen las vacunas? Hecho con: se puede pagar la investigación para que lleguen antes, comprar dosis y elegir a quién se vacuna primero.",
+      "Fase 40, ¿con qué frecuencia? Hecho con: brotes pequeños casi todos los años y una pandemia cada bastantes años.",
+      "Fase 41, ¿cómo se cambia el sistema educativo? Se sigue con: una ley con votación (hasta qué edad es obligatorio estudiar, cuánta enseñanza dan los centros concertados y qué parte de la universidad pagan las tasas).",
+      "Fase 41, ¿qué se decide sin votar? Se sigue con: alumnos por profesor, sueldo de los profesores, becas y plazas de formación profesional.",
+      "Fase 41, ¿cuánto tarda en notarse? Se sigue con: tiempos reales; el abandono cambia en pocos años y la productividad, en muchos, con una previsión a 5, 10 y 20 años."
     ]
   },
   "etapas": [
@@ -2157,7 +2160,7 @@
       "dependeDe": ["fase-39"],
       "hechoCuando": "Las epidemias se propagan y se pueden contener",
       "pruebaJugador": "En una partida de prueba con una epidemia, seguirla en el mapa y vacunar",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f40-t1",
@@ -2169,16 +2172,16 @@
         {
           "id": "f40-t2",
           "titulo": "Acciones: contratar personal, vacunación, cuarentenas y campañas de prevención",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f40-t3",
           "titulo": "Audiovisual: animación de la propagación en el mapa y sonidos de alerta sanitaria",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5702,6 +5705,20 @@
         "El asesor de sociedad avisa cuando crecen las listas de espera",
         "Los demás países amplían, reforman o recortan su sanidad según sus cuentas",
         "Ilustración animada de la sala de espera y tres iconos nuevos"
+      ]
+    },
+    {
+      "version": "0.41.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Epidemias que se extienden por el mundo: gripe nueva, neumonía vírica, cólera, fiebre hemorrágica y sarampión",
+        "Llegan antes a los países vecinos y a los que más viajan y comercian",
+        "Política › Sanidad › Epidemias: restricciones, fronteras, rastreo, hospitales, ayudas y campañas, sin votación",
+        "Vacunas: pagar la investigación, comprar dosis, pagar más por recibirlas antes y elegir a quién se vacuna primero",
+        "Previsión a un año de enfermos, muertes, hospitales, producción, coste y popularidad",
+        "Los demás países toman sus propias medidas, unos antes y otros tarde o nunca",
+        "Capa «Contagios» en el mapa, con la propagación animada, y cuatro sonidos nuevos",
+        "El suceso «Epidemia» pasa a llamarse «Brote infeccioso»: una emergencia local"
       ]
     }
   ]

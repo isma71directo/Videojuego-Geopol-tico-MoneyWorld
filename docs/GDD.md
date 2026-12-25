@@ -1105,6 +1105,24 @@ Está en **Política › Sanidad**, en tres pestañas; también se llega desde e
 - **Avisos:** el asesor de sociedad avisa cuando la espera crece un 35 % (antes si es bueno) y propone el plan de choque.
 - **Los demás países** amplían la cobertura si les sobra dinero, recurren a los centros concertados o recortan cobertura si les falta, y toman medidas si tienen muchas vacantes.
 
+### 6.11 ter Cómo funcionan las epidemias (Fase 40)
+
+Están en **Política › Sanidad › Epidemias** y en la capa «Contagios» del mapa. El motor las calcula por semanas, por separado para cada país.
+
+- **Cinco enfermedades:** gripe nueva, neumonía vírica, cólera, fiebre hemorrágica y sarampión. Cada una tiene su facilidad de contagio, su letalidad, la gente a la que afecta más y el tiempo que tarda su vacuna (el cólera y el sarampión ya la tienen). Hay brotes pequeños casi todos los años y una pandemia cada bastantes años.
+- **Contagio entre países:** pasa antes a los vecinos y a los países que más viajan y comercian. Empieza con más facilidad donde hay más población, peor sanidad y menos prevención.
+- **En cada país:** los enfermos crecen mientras cada uno contagia a más de una persona. Quien la pasa o se vacuna queda protegido durante un tiempo. Si los hospitales se llenan, muere más gente y crecen las listas de espera. Los enfermos, el miedo y las restricciones reducen la producción, que se recupera al terminar.
+- **Medidas (sin votación, se cambian cuando convenga):**
+  - Frenar: restricciones en cuatro niveles (hasta el confinamiento), fronteras en tres, pruebas y rastreo, y campaña de información. Las fronteras cerradas retrasan la llegada, pero apenas sirven con la epidemia dentro; el rastreo solo funciona con pocos enfermos.
+  - Hospitales y economía: refuerzo de camas y personal, y ayudas a empresas y trabajadores.
+  - Vacunas: pagar la investigación (la adelanta y reserva dosis), parte de la población que se quiere vacunar, pagar más para recibirlas antes y a quién se vacuna primero: mayores (menos muertes), personal sanitario (más camas) o trabajadores (menos contagios).
+- **Nada es gratis:** las restricciones cuestan producción y popularidad, y cansan: con los meses se cumplen menos. Cerrar sin contagios molesta; no hacer nada, cuando la gente muere, molesta más.
+- **Al terminar** se compara el número de muertes por habitante con el de los demás países: hacerlo mejor que ellos da popularidad y hacerlo peor la quita. Queda en «Epidemias anteriores».
+- **Previsión:** antes de aplicar unas medidas se ve lo que cambiaría en un año: enfermos, muertes, hospitales, producción, coste, popularidad y vacunados.
+- **Los demás países** deciden según sus hospitales, su riqueza y su rigor, que es distinto en cada uno: unos cierran pronto y otros tarde o nunca.
+- **Otros ministerios:** los programas de salud pública, la vacunación, el comité de expertos, la cuarentena y los hospitales de campaña de la Fase 33 también cuentan.
+- **Prueba:** con `?prueba=epidemia` en la dirección, la partida empieza con una neumonía en otro continente.
+
 ### 6.12 Educación
 
 - **Indicadores:** alfabetización, tasa de escolarización por nivel, abandono escolar, nivel educativo medio, calidad (tipo PISA), universitarios, investigadores.
@@ -3376,6 +3394,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Sanidad (Fase 39): el modelo sanitario se cambia con una ley de dos palancas (cobertura y centros concertados), con tres sistemas de partida; el copago sigue entre las tasas del ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Personal sanitario (Fase 39): plazas para estudiar, incentivo salarial y contratación en otros países, sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Listas de espera (Fase 39): dependen de la calidad, el personal, las camas y el modelo, y se acortan con el plan de choque que ya existía entre las acciones del ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Epidemias (Fase 40): se combaten con niveles de restricciones, fronteras y rastreo, que frenan los contagios, cuestan producción y cansan. Se aplican sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Vacunas (Fase 40): se paga la investigación, se compran dosis (al precio normal o pagando más) y se elige a quién se vacuna primero. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Frecuencia de las epidemias (Fase 40): brotes pequeños casi todos los años y una pandemia cada bastantes años. El suceso «Epidemia» de la Fase 23 pasa a llamarse «Brote infeccioso»: es una emergencia local. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

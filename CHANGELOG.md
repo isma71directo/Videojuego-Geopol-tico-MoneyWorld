@@ -7,6 +7,29 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.41.0 - 2026-12-25
+
+Fase 40: epidemias.
+
+### Añadido
+
+- **Epidemias que se extienden entre países:** cinco enfermedades distintas que pasan antes a los vecinos y a los países
+  que más viajan y comercian. Llenan los hospitales, paran parte de la producción y se acaban con el tiempo, las medidas
+  o las vacunas.
+- **Política › Sanidad › Epidemias:** restricciones en cuatro niveles, fronteras, pruebas y rastreo, campaña, refuerzo de
+  los hospitales y ayudas. Se aplican sin votación y se ve antes lo que cambiarían en un año.
+- **Vacunas:** pagar la investigación, decidir a cuánta gente se vacuna, pagar más para recibirlas antes y elegir a quién
+  primero.
+- Al terminar, el país se compara con los demás, y queda en «Epidemias anteriores».
+- Los demás países toman sus propias medidas, cada uno con su rigor.
+- **Capa «Contagios» del mapa,** con la propagación animada, y cuatro sonidos nuevos.
+- Una partida de prueba con una epidemia: `?prueba=epidemia` en la dirección.
+
+### Cambiado
+
+- Los hospitales llenos por una epidemia alargan las listas de espera.
+- El suceso «Epidemia» se llama ahora «Brote infeccioso»: es una emergencia local.
+
 ## 0.40.0 - 2026-12-25
 
 Fase 39: sanidad.

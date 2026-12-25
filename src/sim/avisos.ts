@@ -70,6 +70,8 @@ export function tipoDelHecho(hecho: Acontecimiento, propio: string): TipoAviso {
   if (hecho.moneda || (hecho.banco && !hecho.votacion)) return 'moneda';
   if (hecho.pais !== propio) return 'paises';
   if (hecho.reunion) return 'reuniones';
+  // (Una epidemia llega como una catástrofe: Fase 40.)
+  if (hecho.epidemia) return 'catastrofes';
   switch (claseDe(hecho.tipo)) {
     case 'catastrofe':
     case 'accidente':

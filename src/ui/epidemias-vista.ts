@@ -23,6 +23,7 @@ import {
   EPIDEMIA,
   fichaDe,
   PRIMERO,
+  protegidos,
   totalDe,
   type Epidemia,
   type EpidemiaPasada,
@@ -158,7 +159,10 @@ function tarjeta(partida: Partida, epidemia: Epidemia, ficha: Ficha | null): HTM
               decimal(real ?? 0),
               (real ?? 0) > 1.05 ? 'mal' : 'bien',
             ),
-            cifra(t(`${e}.cifras.protegidos`), porCiento(brote.inmunes + brote.vacunados)),
+            cifra(
+              t(`${e}.cifras.protegidos`),
+              porCiento(protegidos(epidemia.tipo, brote, medidas)),
+            ),
           ]
         : [cifra(t(`${e}.cifras.aqui`), t(`${e}.noHaLlegado`), 'bien')]),
     ),
@@ -251,6 +255,14 @@ export function vistaEpidemias({
   let seMueve = false;
   const { paisId } = partida.jugador;
 
+  /** El mes de una semana, contada desde hoy: «03/2010». */
+  const mesDeLaSemana = (semana: number): string =>
+    sumarDias(partida.fecha, 7 * semana)
+      .slice(0, 7)
+      .split('-')
+      .reverse()
+      .join('/');
+
   /** Las palancas, con lo que se prevé. */
   const lasMedidas = (): HTMLElement => {
     const estado = partida.paises[paisId]!;
@@ -262,12 +274,6 @@ export function vistaEpidemias({
       const con = cambio && preverEpidemia(partida, paisId, cambio, SEMANAS);
       if (!sin) return;
       const serie = (p: PrevisionEpidemia): [number, number][] => p.serie.map((n, i) => [i + 1, n]);
-      const dia = (semana: number): string =>
-        sumarDias(partida.fecha, 7 * semana)
-          .slice(0, 7)
-          .split('-')
-          .reverse()
-          .join('/');
       efecto.replaceChildren(
         titulo(t(`${e}.prevision.titulo`)),
         graficoLineas({
@@ -277,7 +283,7 @@ export function vistaEpidemias({
             ...(con ? [{ nombre: t(`${e}.prevision.con`), puntos: serie(con) }] : []),
           ],
           alto: 150,
-          formatoX: dia,
+          formatoX: mesDeLaSemana,
           formatoY: corto,
           marcasX: [1, 13, 26, 39, 52],
           nombreX: t(`${e}.prevision.semana`),
@@ -380,9 +386,29 @@ export function vistaEpidemias({
             ...(id === 'vacunar' ? [primero] : []),
           ]),
         ),
-        efecto,
+        el('div', { class: 'epidemia__previsto' }, efecto, laHistoria()),
       ),
     );
+  };
+  /** Los enfermos de cada semana, desde que llegó. */
+  const laHistoria = (): HTMLElement | null => {
+    const serie = partida.paises[paisId]!.alerta?.serie ?? [];
+    if (serie.length < 3) return null;
+    const ultima = serie.length - 1;
+    return graficoLineas({
+      titulo: t(`${e}.historia`),
+      series: [
+        {
+          nombre: t(`${e}.enfermos`),
+          puntos: serie.map(([n], i) => [i - ultima, n] as [number, number]),
+        },
+      ],
+      alto: 150,
+      formatoX: mesDeLaSemana,
+      formatoY: corto,
+      marcasX: [-ultima, Math.round(-ultima / 2), 0],
+      nombreX: t(`${e}.prevision.semana`),
+    });
   };
 
   const vista = crearVista('banco poblacion migracion sanidad epidemias', (elemento) => {
@@ -409,7 +435,6 @@ export function vistaEpidemias({
       );
       return;
     }
-    const { serie = [] } = alerta ?? {};
     elemento.replaceChildren(
       ...(alerta
         ? [
@@ -442,27 +467,6 @@ export function vistaEpidemias({
         boton(t(`${e}.verMapa`), verEnElMapa, { 'data-foco': 'ver-mapa-epidemias' }),
       ),
       lasMedidas(),
-      ...(serie.length > 2
-        ? [
-            graficoLineas({
-              titulo: t(`${e}.historia`),
-              series: [
-                {
-                  nombre: t(`${e}.cifras.aqui`),
-                  puntos: serie.map(([n], i) => [i, n] as [number, number]),
-                },
-              ],
-              alto: 140,
-              formatoX: (i) =>
-                sumarDias(partida.fecha, 7 * (i - serie.length + 1))
-                  .slice(0, 7)
-                  .split('-')
-                  .reverse()
-                  .join('/'),
-              formatoY: corto,
-            }),
-          ]
-        : []),
       ...(pasadas.length > 0 ? [lasPasadas(pasadas)] : []),
     );
   });

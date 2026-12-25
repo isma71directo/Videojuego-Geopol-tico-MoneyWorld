@@ -11,7 +11,7 @@ import './estilos/epidemias.css';
 
 /** Los días que se ve cómo ha llegado, y cuántas líneas y focos se dibujan. */
 const DIAS = 70;
-const CAMINOS = 40;
+const CAMINOS = 30;
 const FOCOS = 14;
 const TURNO = 70;
 
