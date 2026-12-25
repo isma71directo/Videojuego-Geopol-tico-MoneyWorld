@@ -44,7 +44,8 @@
         "sociedad",
         "poblacion",
         "regiones",
-        "sanidad"
+        "sanidad",
+        "educacion"
       ]
     },
     {
@@ -172,6 +173,14 @@
         "modelo": 39,
         "personal": 39,
         "epidemias": 40
+      }
+    },
+    "educacion": {
+      "icono": "educacion",
+      "pestanas": {
+        "estado": 41,
+        "sistema": 41,
+        "profesores": 41
       }
     },
     "economia": {
@@ -426,6 +435,7 @@
     "38": "Pensiones y huelgas",
     "39": "Sanidad",
     "40": "Epidemias",
+    "41": "Educación",
     "42": "Infraestructuras",
     "53": "Política industrial",
     "54": "Empresas",

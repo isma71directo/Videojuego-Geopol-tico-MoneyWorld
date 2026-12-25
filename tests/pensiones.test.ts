@@ -279,6 +279,18 @@ describe('La reforma', () => {
     expect(real / cinco!.gasto).toBeLessThan(1.03);
   });
 
+  it('si nadie cobra pensión, se gasta casi nada y se puede volver a pagar (tarea f41-t1)', () => {
+    const partida = nueva('NGA');
+    const estado = suyo(partida, 'NGA');
+    const antes = gasto(estado);
+    estado.pensiones.politica.cobertura = 0;
+    pasar(partida, 60);
+    expect(gasto(estado)).toBeLessThan(antes / 100);
+    estado.pensiones.politica.cobertura = estado.pensiones.base.cobertura;
+    pasar(partida, 60);
+    expect(gasto(estado) / antes).toBeGreaterThan(0.8);
+  });
+
   it('la IA retrasa la jubilación si las cuentas no salen, y ahorra si le sobra', () => {
     const estado = suyo(nueva(), 'DEU');
     expect(loQueHariaConLasPensiones(estado)).toEqual({

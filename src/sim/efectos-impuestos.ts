@@ -94,6 +94,8 @@ export interface EfectosImpuestos {
   pensiones?: number;
   /** Los que pone o quita la cobertura de la sanidad pública (Fase 39). */
   sanidad?: number;
+  /** Y los que pone o quita la educación con los años (Fase 41). */
+  educacion?: number;
   /** Lo previsto con los últimos impuestos aprobados (tarea f25-t2; solo el jugador). */
   prevista?: PrevisionRecordada;
 }
@@ -188,7 +190,8 @@ export function giniObjetivo(presupuesto: PresupuestoPais, economia: EconomiaPai
       (efectos.territorio ?? 0) +
       (efectos.laboral ?? 0) +
       (efectos.pensiones ?? 0) +
-      (efectos.sanidad ?? 0),
+      (efectos.sanidad ?? 0) +
+      (efectos.educacion ?? 0),
     Math.min(d.minimo, base.gini),
     Math.max(d.maximo, base.gini),
   );

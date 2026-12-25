@@ -16,7 +16,8 @@ export type FormatoCapa =
   | 'cambio'
   | 'reservas'
   | 'densidad'
-  | 'cadaCienMil';
+  | 'cadaCienMil'
+  | 'nota';
 
 type RampaConfig =
   | { tipo: 'secuencial'; desde: Oklch; hasta: Oklch }

@@ -375,6 +375,12 @@
           "unidadViva": "Enfermos por cada 100.000 habitantes",
           "valor": "{valor} por 100.000 hab."
         },
+        "nivelAlumnos": {
+          "nombre": "Nivel de los alumnos",
+          "unidad": "Nota en los exámenes (500 = países ricos)",
+          "unidadViva": "Nota en los exámenes (500 = países ricos)",
+          "valor": "{valor} puntos"
+        },
         "crecimiento": {
           "nombre": "Crecimiento",
           "unidad": "Crecimiento del PIB real en 2010",
@@ -670,6 +676,23 @@
           "epidemias": {
             "titulo": "Epidemias",
             "texto": "Las epidemias que hay en el mundo, las medidas para frenarlas y las vacunas."
+          }
+        }
+      },
+      "educacion": {
+        "titulo": "Educación",
+        "pestanas": {
+          "estado": {
+            "titulo": "Situación",
+            "texto": "Los alumnos de cada nivel, el abandono, la nota y los efectos previstos a veinte años."
+          },
+          "sistema": {
+            "titulo": "Sistema educativo",
+            "texto": "La edad obligatoria y los centros concertados: la ley de educación."
+          },
+          "profesores": {
+            "titulo": "Profesores y plazas",
+            "texto": "Profesores, sueldos, plazas de formación profesional y de universidad."
           }
         }
       },
@@ -3505,6 +3528,21 @@
           "titular": "{pais} aprueba medidas para sus médicos y enfermeros",
           "texto": "Cambian la formación, los sueldos o la contratación en otros países."
         },
+        "leyEducacion": {
+          "nombre": "Ley de educación",
+          "titular": "{pais} aprueba una ley de educación",
+          "texto": "Cambia la edad obligatoria o el peso de los centros concertados. Se notará dentro de varios años."
+        },
+        "educacionRechazada": {
+          "nombre": "Ley de educación rechazada",
+          "titular": "El Parlamento de {pais} rechaza la ley de educación",
+          "texto": "El Gobierno pierde la votación y el sistema educativo no cambia."
+        },
+        "medidasEducacion": {
+          "nombre": "Medidas para la educación",
+          "titular": "{pais} aprueba medidas para profesores y alumnos",
+          "texto": "Cambian los profesores, sus sueldos o las plazas para estudiar."
+        },
         "epidemiaNueva": {
           "nombre": "Epidemia nueva",
           "titular": "{enfermedad}: primeros casos en {pais}",
@@ -4117,7 +4155,8 @@
           "familias": "Ley de familias",
           "laboral": "Ley laboral",
           "pensiones": "Reforma de las pensiones",
-          "sanidad": "Ley del modelo sanitario"
+          "sanidad": "Ley del modelo sanitario",
+          "educacion": "Ley de educación"
         }
       },
       "fijar": {
@@ -5136,7 +5175,8 @@
         "familias": "Se vota el {fecha}.",
         "laboral": "Se vota el {fecha}.",
         "pensiones": "Se vota el {fecha}.",
-        "sanidad": "Se vota el {fecha}."
+        "sanidad": "Se vota el {fecha}.",
+        "educacion": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -5343,6 +5383,10 @@
         "listas": {
           "titulo": "Las listas de espera han crecido",
           "texto": "Una operación tarda ya {valor} días de media. Quienes esperan pierden la confianza en el Gobierno. Las causas están en Política › Sanidad."
+        },
+        "abandono": {
+          "titulo": "Más jóvenes dejan los estudios",
+          "texto": "De cada 100 jóvenes, {valor} no terminan la secundaria. Dentro de unos años habrá más paro y menos producción. Las causas están en Política › Educación."
         },
         "vivienda": {
           "titulo": "La vivienda está un {valor} por encima de su precio normal",
@@ -6596,7 +6640,8 @@
         "cohesion": "La diferencia entre las regiones",
         "laboral": "La ley laboral, frente a la de 2010",
         "pensiones": "El sistema de pensiones, frente al de 2010",
-        "sanidad": "El modelo sanitario, frente al de 2010"
+        "sanidad": "El modelo sanitario, frente al de 2010",
+        "educacion": "El sistema educativo, frente al de 2010"
       },
       "recuerdos": {
         "conversacion": "La última conversación",
@@ -8155,6 +8200,138 @@
         }
       }
     },
+    "educacion": {
+      "sinDatos": "No hay datos de la educación de este país.",
+      "abrir": "Alumnos, ley y profesores",
+      "hastaLos": "Hasta los {n} años",
+      "cambiaEdad": "Edad obligatoria: de los {antes} a los {ahora} años",
+      "presupuesto": "Presupuesto de Educación",
+      "acciones": "Acciones de Educación",
+      "grafico": "Abandono de los estudios desde el comienzo de la partida",
+      "cifras": {
+        "nota": "Nota de los alumnos (500 = países ricos)",
+        "abandono": "Abandono de los estudios",
+        "ratio": "Alumnos por profesor",
+        "calidad": "Calidad de la educación (0 a 100)",
+        "medios": "Adultos con secundaria",
+        "superiores": "Adultos con estudios superiores",
+        "investigadores": "Investigadores por millón de hab."
+      },
+      "niveles": {
+        "titulo": "De cada 100 jóvenes",
+        "infantil": "Van a educación infantil",
+        "primaria": "Van a primaria",
+        "secundaria": "Terminan la secundaria",
+        "fp": "Estudian formación profesional",
+        "universidad": "Terminan la universidad",
+        "igual": "como en 2010",
+        "antes": "{n} en 2010",
+        "nota": "La raya marca la situación de 2010."
+      },
+      "causas": {
+        "titulo": "Causas del abandono",
+        "nada": "El abandono está como en 2010.",
+        "nota": "Diferencia con 2010. El abandono cambia en unos tres años; la nota de los alumnos, en siete.",
+        "calidad": "Calidad de los colegios",
+        "obligatoria": "Edad obligatoria",
+        "fp": "Plazas de formación profesional",
+        "acciones": "Acciones del Ministerio en marcha"
+      },
+      "futuro": {
+        "titulo": "Los próximos veinte años",
+        "gasto": "Dinero para la educación",
+        "gastoAyuda": "Es solo una previsión: el presupuesto no cambia hasta que se apruebe en el ministerio. Ahora son {dinero} al año.",
+        "igual": "Como ahora",
+        "colores": "En rojo, peor que con el gasto actual; en verde, mejor.",
+        "hoy": "Hoy",
+        "en": "En {n} a.",
+        "sin": "Ahora",
+        "con": "{cambio}",
+        "calidad": "Calidad de la educación",
+        "abandono": "Abandono de los estudios",
+        "nota": "Nota de los alumnos",
+        "universidad": "Terminan la universidad",
+        "produccion": "Efecto en la producción",
+        "paro": "Efecto en el paro (puntos)"
+      },
+      "efectos": {
+        "titulo": "Efecto en la producción, año a año",
+        "nota": "Los jóvenes tardan en llegar al trabajo: cada año se renueva solo una pequeña parte de los trabajadores."
+      },
+      "ley": {
+        "titulo": "Ley de educación"
+      },
+      "medidas": {
+        "obligatoria": {
+          "nombre": "Edad obligatoria",
+          "ayuda": "Más años en clase reducen el abandono y el paro juvenil. Cuestan dinero y, sin más medios, las aulas se llenan y baja algo la calidad."
+        },
+        "concertada": {
+          "nombre": "Alumnos en centros concertados",
+          "ayuda": "Centros privados que paga el Estado. Hasta un 40 % ahorra dinero; por encima cuesta más, baja la calidad y aumenta la desigualdad. Cambia 5 puntos al año."
+        }
+      },
+      "nota": "La previsión compara dentro de {n} años el sistema de ahora y el de la ley, con el mismo presupuesto en el ministerio.",
+      "tasas": {
+        "nombre": "Tasas universitarias",
+        "nota": "Parte de los estudios que paga cada estudiante. Si suben, menos jóvenes van a la universidad. Es una tasa del ministerio.",
+        "cambiar": "Cambiar las tasas"
+      },
+      "huelga": "Probabilidad de huelga de los profesores antes de la votación: {parte}.",
+      "prevision": {
+        "titulo": "La educación en {anio}",
+        "opinion": "Al aprobarla",
+        "coste": "Coste al año",
+        "calidad": "Calidad de la educación",
+        "abandono": "Abandono de los estudios",
+        "nota": "Nota de los alumnos",
+        "universidad": "Terminan la universidad",
+        "produccion": "Efecto en la producción",
+        "paro": "Efecto en el paro (puntos)",
+        "popularidad": "Popularidad",
+        "sindicatos": "Opinión de los sindicatos",
+        "empresarios": "Opinión de los empresarios"
+      },
+      "profesores": {
+        "titulo": "Medidas para profesores y alumnos",
+        "nota": "Se aplican sin votación, cada {meses} meses como mucho. Los puestos de trabajo se deciden en el presupuesto del ministerio; aquí se añaden otros.",
+        "igual": "Como en 2010",
+        "sin": "Ahora",
+        "con": "Con las medidas",
+        "aplicar": "Aplicar las medidas",
+        "sinCambios": "Con las palancas se ve lo que cambiaría.",
+        "espera": "Las medidas se pueden cambiar de nuevo desde el {fecha}.",
+        "huelga": "Probabilidad de huelga de los profesores: {parte}.",
+        "cifras": {
+          "profesores": "Empleados de la educación",
+          "fp": "Estudian formación profesional"
+        },
+        "medidas": {
+          "profesores": {
+            "nombre": "Profesores",
+            "ayuda": "Con más profesores hay menos alumnos por aula: suben la nota y la calidad. Cada 10 % cuesta {coste} al año."
+          },
+          "sueldo": {
+            "nombre": "Sueldo de los profesores",
+            "ayuda": "Un sueldo mayor atrae a mejores profesores, pero se nota con los años. Cada 10 % cuesta {coste} al año."
+          },
+          "fp": {
+            "nombre": "Plazas de formación profesional",
+            "ayuda": "Frente a las de 2010. Reducen el abandono y el paro juvenil. Cada 10 % cuesta {coste} al año."
+          },
+          "plazas": {
+            "nombre": "Plazas de universidad",
+            "ayuda": "Frente a las de 2010. Más titulados e investigadores; con más de un 125 %, la enseñanza pierde calidad. Cada 10 % cuesta {coste} al año."
+          }
+        }
+      },
+      "programas": {
+        "titulo": "Ayudas a los alumnos",
+        "enMarcha": "En marcha",
+        "parado": "Sin aplicar",
+        "nota": "Mientras duran, reducen el abandono o llevan a más jóvenes a la universidad."
+      }
+    },
     "huelgas": {
       "ver": "Ver la huelga",
       "convocadas": "Huelgas convocadas",
@@ -8178,6 +8355,8 @@
         "laboral": "Contra la ley laboral del Gobierno.",
         "pensiones": "Contra la reforma de las pensiones.",
         "sanidad": "Contra la ley del modelo sanitario.",
+        "educacion": "Contra la ley de educación.",
+        "profesores": "Los profesores rechazan las medidas del Gobierno.",
         "medida": "Contra una medida del Gobierno.",
         "salarios": "Los trabajadores piden sueldos más altos.",
         "recortes": "Los trabajadores piden que se retiren los recortes en su servicio.",
@@ -8451,6 +8630,11 @@
       "telefono": "Teléfono",
       "semaforo": "Semáforo",
       "cubiertos": "Cubiertos",
+      "cubos": "Educación infantil",
+      "lapiz": "Primaria",
+      "libro": "Secundaria",
+      "taller": "Formación profesional",
+      "universidad": "Universidad",
       "pizarra": "Pizarra",
       "entrada": "Entrada",
       "disco": "Disco",

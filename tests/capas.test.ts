@@ -86,6 +86,7 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'densidad',
       'cambioPoblacion',
       'contagios',
+      'nivelAlumnos',
       'crecimiento',
       'paro',
       'deuda',

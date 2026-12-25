@@ -4,6 +4,7 @@ import { ponerPoblacion } from '../src/sim/poblacion';
 import { ponerLaboral } from '../src/sim/laboral';
 import { ponerPensiones } from '../src/sim/pensiones';
 import { ponerRegiones } from '../src/sim/regiones';
+import { ponerEducacion } from '../src/sim/educacion';
 import { ponerSanidad } from '../src/sim/sanidad';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -373,8 +374,9 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerLaboral(cargada);
     // (Y su sistema de pensiones, Fase 38.)
     ponerPensiones(cargada);
-    // (Y su sanidad, Fase 39.)
+    // (Y su sanidad, Fase 39, y su educación, Fase 41.)
     ponerSanidad(cargada);
+    ponerEducacion(cargada);
     expect(cargada).toEqual(partida);
   });
 
@@ -448,8 +450,9 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerLaboral(cargada);
     // (Y su sistema de pensiones, Fase 38.)
     ponerPensiones(cargada);
-    // (Y su sanidad, Fase 39.)
+    // (Y su sanidad, Fase 39, y su educación, Fase 41.)
     ponerSanidad(cargada);
+    ponerEducacion(cargada);
     expect(cargada).toEqual(partida);
   });
 });

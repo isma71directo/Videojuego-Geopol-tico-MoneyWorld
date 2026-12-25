@@ -109,6 +109,7 @@ import { vistaLaboral } from './laboral-vista';
 import { vistaPensiones } from './pensiones-vista';
 import { refrescarEpidemias, vistaEpidemias } from './epidemias-vista';
 import { crearPropagacion } from './epidemia-mapa';
+import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
 import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
@@ -1577,6 +1578,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           },
         }).elemento,
     );
+    // Política › Educación (Fase 41).
+    ponerContenidoPestana('educacion', 'estado', () => vistaEducacion(gobierno).elemento);
+    ponerContenidoPestana('educacion', 'sistema', () => vistaSistemaEducativo(gobierno).elemento);
+    ponerContenidoPestana('educacion', 'profesores', () => vistaProfesores(gobierno).elemento);
     // Las regiones (Fase 36), con el mismo mapa pequeño que las acciones de los ministerios.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),
@@ -2384,6 +2389,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('sanidad', 'estado', null);
     ponerContenidoPestana('sanidad', 'modelo', null);
     ponerContenidoPestana('sanidad', 'personal', null);
+    ponerContenidoPestana('educacion', 'estado', null);
+    ponerContenidoPestana('educacion', 'sistema', null);
+    ponerContenidoPestana('educacion', 'profesores', null);
     ponerContenidoPestana('sanidad', 'epidemias', null);
     ponerContenidoPestana('regiones', 'territorio', null);
     ponerContenido('presupuesto', null);

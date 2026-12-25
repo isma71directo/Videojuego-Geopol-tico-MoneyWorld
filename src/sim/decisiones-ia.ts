@@ -179,6 +179,10 @@ export const DECISIONES_HACIENDA = {
   sanidadReforma: 'sanidad',
   sanidadRechazada: 'sanidad',
   personalSanitario: 'sanidad',
+  // La educación (src/sim/ley-educacion.ts).
+  leyEducacion: 'educacion',
+  educacionRechazada: 'educacion',
+  medidasEducacion: 'educacion',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',
@@ -311,6 +315,8 @@ export function anotarDecision(
     laboral?: Acontecimiento['laboral'];
     pensiones?: Acontecimiento['pensiones'];
     sanidad?: Acontecimiento['sanidad'];
+    educacion?: Acontecimiento['educacion'];
+    medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
     huelga?: Acontecimiento['huelga'];
@@ -348,6 +354,8 @@ export function anotarDecision(
     ...(datos.laboral ? { laboral: datos.laboral } : {}),
     ...(datos.pensiones ? { pensiones: datos.pensiones } : {}),
     ...(datos.sanidad ? { sanidad: datos.sanidad } : {}),
+    ...(datos.educacion ? { educacion: datos.educacion } : {}),
+    ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),
     ...(datos.huelga ? { huelga: datos.huelga } : {}),

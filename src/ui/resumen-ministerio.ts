@@ -301,6 +301,14 @@ export function resumenMinisterio(
               t('juego.sanidad.abrir'),
             )
           : null,
+        // (Y los alumnos, la ley y los profesores, en Política › Educación: tarea f41-t2.)
+        ministerio === 'educacion'
+          ? el(
+              'button',
+              { class: 'boton', type: 'button', 'data-ir': 'educacion/estado' },
+              t('juego.educacion.abrir'),
+            )
+          : null,
       ),
       ...(pendientes ? [pendientes] : []),
     );

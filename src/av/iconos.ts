@@ -53,6 +53,11 @@ import paquete from './iconos/paquete.svg?raw';
 import claqueta from './iconos/claqueta.svg?raw';
 import pueblo from './iconos/pueblo.svg?raw';
 import lazo from './iconos/lazo.svg?raw';
+import cubos from './iconos/cubos.svg?raw';
+import lapiz from './iconos/lapiz.svg?raw';
+import libro from './iconos/libro.svg?raw';
+import taller from './iconos/taller.svg?raw';
+import universidad from './iconos/universidad.svg?raw';
 import edificio from './iconos/edificio.svg?raw';
 import sello from './iconos/sello.svg?raw';
 import casco from './iconos/casco.svg?raw';
@@ -400,6 +405,11 @@ const ICONOS = {
   claqueta,
   pueblo,
   lazo,
+  cubos,
+  lapiz,
+  libro,
+  taller,
+  universidad,
   edificio,
   sello,
   casco,

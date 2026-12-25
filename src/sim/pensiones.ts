@@ -260,7 +260,8 @@ export function mesDePensiones(estado: EstadoConPensiones): void {
       Math.abs(cubren - hoy.cuentas) < 5e-5
         ? redondo(cubren)
         : redondo(hoy.cuentas + ((cubren - hoy.cuentas) * R.cuentas) / 12);
-    const veces = redondo(vecesElGasto(d, p));
+    // (Nunca cero, aunque nadie cobre pensión: si no, no se sabría cuánto volver a pagar después.)
+    const veces = Math.max(0.001, redondo(vecesElGasto(d, p)));
     presupuesto.transversales.pensiones *= veces / p.puesto;
     p.puesto = veces;
     // Lo que va al fondo y a las cuentas.

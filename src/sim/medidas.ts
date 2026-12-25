@@ -52,7 +52,15 @@ import { cambioDeFamilias, type CambioFamilias } from './familias';
 import { recordarle } from './personajes';
 import { cambioLaboral, type Agente, type CambioLaboral } from './laboral';
 import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
+import { cambioDeEducacion, type CambioEducacion, type CambioPoliticaEducativa } from './educacion';
 import { convocar, desconvocarPorLey } from './huelgas';
+import {
+  decidirPoliticaEducativa,
+  educacionDesde,
+  preverVotoEducacion,
+  riesgoPorEducacion,
+  votarEducacion,
+} from './ley-educacion';
 import { laboralDesde, preverVotoLaboral, riesgoDeHuelga, votarLaboral } from './ley-laboral';
 import {
   pensionesDesde,
@@ -169,9 +177,19 @@ export interface TramiteSanidad extends EnTramite {
   via: 'sanidad';
   cambio: CambioSanidad;
 }
+/** Una ley de educación (Fase 41): se vota en su día. */
+export interface TramiteEducacion extends EnTramite {
+  via: 'educacion';
+  cambio: CambioEducacion;
+}
 /** Las leyes con palancas: se presentan con lo que cambian. */
 export type TramiteDePalancas =
-  TramiteMigracion | TramiteFamilias | TramiteLaboral | TramitePensiones | TramiteSanidad;
+  | TramiteMigracion
+  | TramiteFamilias
+  | TramiteLaboral
+  | TramitePensiones
+  | TramiteSanidad
+  | TramiteEducacion;
 export type Tramite = TramiteLey | TramiteImpuestos | TramiteDePalancas;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
@@ -268,6 +286,7 @@ export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVo
   if (tramite.via === 'laboral') return preverVotoLaboral(estado, tramite.cambio, tramite);
   if (tramite.via === 'pensiones') return preverVotoPensiones(estado, tramite.cambio, tramite);
   if (tramite.via === 'sanidad') return preverVotoSanidad(estado, tramite.cambio, tramite);
+  if (tramite.via === 'educacion') return preverVotoEducacion(estado, tramite.cambio, tramite);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -612,7 +631,8 @@ export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
   via === 'familias' ||
   via === 'laboral' ||
   via === 'pensiones' ||
-  via === 'sanidad';
+  via === 'sanidad' ||
+  via === 'educacion';
 
 /** La ley de migración o de familias que está en trámite. */
 export const migracionEnTramite = (
@@ -637,6 +657,11 @@ export const sanidadEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteSanidad | null =>
   (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteSanidad => x.via === 'sanidad') ?? null;
+export const educacionEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteEducacion | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteEducacion => x.via === 'educacion') ??
+  null;
 
 /**
  * El jugador presenta una ley con palancas (migración, familias o laboral): se vota unas semanas después o, donde no
@@ -783,6 +808,48 @@ export function registrarSanidad(
   return registrada;
 }
 
+/** La ley de educación: si pasa alumnos a centros concertados o quita años de clase, puede haber huelga. */
+export function registrarEducacion(
+  partida: Partida,
+  pide: CambioEducacion,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteEducacion } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  const cambio = cambioDeEducacion(estado, pide);
+  const riesgo = cambio ? riesgoPorEducacion(estado, cambio) : 0;
+  const registrada = registrarDePalancas<TramiteEducacion>(
+    partida,
+    'educacion',
+    cambio,
+    educacionDesde(estado, partida.fecha),
+    (suyo) => votarEducacion(partida, pais, suyo, azar),
+  );
+  if (registrada && azar.probabilidad(riesgo)) {
+    const antesDe = registrada.tramite?.vota;
+    convocar(
+      partida,
+      { motivo: 'educacion', alcance: 'educacion', ...(antesDe ? { antesDe } : {}) },
+      azar,
+    );
+  }
+  return registrada;
+}
+/** Las medidas de educación que no se votan: menos profesores o peor pagados también traen huelgas. */
+export function registrarPoliticaEducativa(
+  partida: Partida,
+  pide: CambioPoliticaEducativa,
+  azar: Azar,
+): boolean {
+  const pais = partida.jugador.paisId;
+  const riesgo = riesgoPorEducacion(partida.paises[pais]!, pide);
+  if (!decidirPoliticaEducativa(partida, pais, pide)) return false;
+  if (azar.probabilidad(riesgo)) {
+    convocar(partida, { motivo: 'profesores', alcance: 'educacion' }, azar);
+  }
+  return true;
+}
+
 /** Retira una ley antes de que se vote: cuesta algo de popularidad, menos que perder la votación. */
 export function retirarTramite(partida: Partida, pais: string, id: string): boolean {
   const estado = conGobierno(partida, pais);
@@ -830,6 +897,11 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'sanidad') {
     const { cambio, vota: fecha, huelga: votosDeHuelga, campana } = tramite;
     votarSanidad(partida, pais, cambio, azar, { fecha, campana, votosDeHuelga });
+    return;
+  }
+  if (tramite.via === 'educacion') {
+    const { cambio, vota: fecha, huelga: votosDeHuelga, campana } = tramite;
+    votarEducacion(partida, pais, cambio, azar, { fecha, campana, votosDeHuelga });
     return;
   }
   const estado = conGobierno(partida, pais)!;

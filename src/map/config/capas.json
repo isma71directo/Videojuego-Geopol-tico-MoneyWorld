@@ -56,6 +56,14 @@
       "rampa": { "tipo": "secuencial", "desde": [0.48, 0.13, 320], "hasta": [0.92, 0.08, 450] }
     },
     {
+      "id": "nivelAlumnos",
+      "campo": "nivelAlumnos",
+      "formato": "nota",
+      "soloPartida": true,
+      "tramos": [325, 375, 425, 475, 500, 525],
+      "rampa": { "tipo": "secuencial", "desde": [0.45, 0.11, 285], "hasta": [0.92, 0.17, 110] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

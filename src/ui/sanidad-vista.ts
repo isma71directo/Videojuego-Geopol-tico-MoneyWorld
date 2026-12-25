@@ -71,6 +71,7 @@ import {
 } from './ley-poblacion';
 import { valorPersonal } from './nombres-sanidad';
 import { corto } from './poblacion-vista';
+import { tablaDeAnios, type FilaDeAnios } from './prevision-anios';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/banco-central.css';
 import './estilos/gobierno.css';
@@ -188,66 +189,24 @@ function lasCausas(estado: EstadoSanidad): HTMLElement {
 }
 
 /** Lo que se ve de cada año previsto. */
-const PREVISTAS: readonly [
-  clave: string,
-  valor: (p: PrevisionSanidad) => number,
-  texto: (n: number) => string,
-  bueno: 1 | -1,
-  /** Lo que tiene que cambiar para darle color. */
-  desde: number,
-][] = [
+const PREVISTAS: readonly FilaDeAnios<PrevisionSanidad>[] = [
   ['espera', (p) => p.espera, dias, -1, 3],
   ['calidad', (p) => p.calidad, (n) => String(Math.round(n)), 1, 1],
   ['vacantes', (p) => 100 * p.vacantes, (n) => `${Math.round(n)} %`, -1, 1],
   ['vida', (p) => esperanzaDeVida(p.demografia), anios, 1, 0.1],
   ['infantil', (p) => mortalidadInfantil(p.estado) ?? 0, decimal, -1, 0.05],
 ];
-function tablaDeAnios(estado: EstadoSanidad, veces: number): HTMLElement {
-  const v = `${s}.futuro`;
-  const [hoy, ...previstos] = [0, ...ANIOS].map((n) => preverSanidad(estado, { gasto: veces }, n));
-  const iguales = [0, ...ANIOS].map((n) => preverSanidad(estado, {}, n));
-  return el(
-    'table',
-    { class: 'banco__tabla migracion__tabla sanidad__tabla' },
-    el(
-      'thead',
-      {},
-      el(
-        'tr',
-        {},
-        el('th', { scope: 'col' }, ''),
-        el('th', { scope: 'col' }, t(`${v}.hoy`)),
-        ...ANIOS.map((n) => el('th', { scope: 'col' }, t(`${v}.en`, { n: String(n) }))),
-      ),
-    ),
-    el(
-      'tbody',
-      {},
-      ...PREVISTAS.map(([clave, valor, texto, bueno, desde]) =>
-        el(
-          'tr',
-          { 'data-medida': clave },
-          el('th', { scope: 'row' }, t(`${v}.${clave}`)),
-          el('td', {}, texto(valor(hoy!))),
-          ...previstos.map((p, i) => {
-            const cambia = valor(p) - valor(iguales[i + 1]!);
-            return el(
-              'td',
-              {
-                'data-tono':
-                  veces === 1 || Math.abs(cambia) < desde
-                    ? undefined
-                    : cambia > 0 === bueno > 0
-                      ? 'bien'
-                      : 'mal',
-              },
-              texto(valor(p)),
-            );
-          }),
-        ),
-      ),
-    ),
-  );
+function losAnios(estado: EstadoSanidad, veces: number): HTMLElement {
+  const con = (cambio: { gasto?: number }): PrevisionSanidad[] =>
+    ANIOS.map((n) => preverSanidad(estado, cambio, n));
+  return tablaDeAnios({
+    v: `${s}.futuro`,
+    anios: ANIOS,
+    filas: PREVISTAS,
+    hoy: preverSanidad(estado, {}, 0),
+    previstos: con({ gasto: veces }),
+    iguales: veces === 1 ? null : con({}),
+  });
 }
 
 /** Lo que pasaría con más o menos dinero en el Ministerio. */
@@ -257,7 +216,7 @@ function conOtroGasto(estado: EstadoSanidad, alMover: (mueve: boolean) => void):
   const tabla = el('div', { 'aria-live': 'polite' });
   const pintar = (): void =>
     tabla.replaceChildren(
-      tablaDeAnios(estado, gasto.veces),
+      losAnios(estado, gasto.veces),
       ...(gasto.veces === 1 ? [] : [nota(t(`${v}.colores`))]),
     );
   const mando = crearDeslizador({

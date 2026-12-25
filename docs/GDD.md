@@ -1131,6 +1131,19 @@ Están en **Política › Sanidad › Epidemias** y en la capa «Contagios» del
 - **Efectos (con retraso de años):** productividad, investigación, innovación, menor paro estructural, valores sociales y voto.
 - **Leyes:** educación obligatoria hasta X años, tasas universitarias, educación religiosa, idioma vehicular (relacionado con las regiones), educación privada y concertada.
 
+### 6.12 bis Cómo funciona la educación (Fase 41)
+
+Está en **Política › Educación**, con tres pestañas, y en la capa «Nivel de los alumnos» del mapa. El motor la calcula cada mes.
+
+- **Situación:** nota de los alumnos (500 es la media de los países ricos), abandono de los estudios, alumnos por profesor, estudios de los adultos e investigadores. Un gráfico enseña, de cada 100 jóvenes, cuántos pasan por cada nivel (infantil, primaria, secundaria, formación profesional y universidad), frente a 2010. Se ven las causas del abandono y lo que pasaría a 5, 10 y 20 años con más o menos dinero.
+- **Sistema educativo (ley, se vota a los 60 días):** edad obligatoria (de 10 a 18 años) y parte de los alumnos en centros concertados. Más años en clase bajan el abandono y el paro, pero cuestan dinero y, sin más medios, llenan las aulas. La concertada ahorra hasta un 40 %; por encima cuesta más, baja la calidad y sube la desigualdad. Puede haber huelga de profesores antes de la votación.
+- **Profesores y plazas (sin votación, cada tres meses):** profesores de más o de menos, su sueldo, plazas de formación profesional y plazas de universidad. Recortar ahorra dinero, empeora la enseñanza y puede traer una huelga.
+- **Tasas universitarias:** siguen siendo una tasa del Ministerio; si suben, menos jóvenes van a la universidad.
+- **Acciones del Ministerio:** becas, clases de refuerzo, comedores, contratación de profesores y matrículas congeladas reducen el abandono o llevan a más jóvenes a la universidad mientras están en marcha.
+- **Todo tarda.** El abandono cambia en unos tres años y la nota, en siete. Cada año se renueva solo una pequeña parte de los trabajadores (del 2 % al 5 %, según la edad de la población): por eso una reforma apenas se nota en la economía a los cinco años y se nota mucho a los veinte. Un recorte funciona igual: ahorra ahora y se paga después.
+- **Efectos a largo plazo:** los años de estudio de los trabajadores cambian la producción; los jóvenes sin secundaria, el paro y la desigualdad; los titulados y la calidad de la ciencia, los investigadores, que mejoran el servicio del Ministerio de Ciencia.
+- **Los demás países** recortan profesores o amplían la concertada con malas cuentas, y suben la edad obligatoria, abren plazas o contratan con buenas.
+
 ### 6.13 Trabajo, pensiones y Seguridad Social
 
 - **Mercado laboral:** salario mínimo, salario medio, jornada máxima, tipo de despido (indemnización), contratación temporal, convenios colectivos y poder sindical.
@@ -3397,6 +3410,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Epidemias (Fase 40): se combaten con niveles de restricciones, fronteras y rastreo, que frenan los contagios, cuestan producción y cansan. Se aplican sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Vacunas (Fase 40): se paga la investigación, se compran dosis (al precio normal o pagando más) y se elige a quién se vacuna primero. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Frecuencia de las epidemias (Fase 40): brotes pequeños casi todos los años y una pandemia cada bastantes años. El suceso «Epidemia» de la Fase 23 pasa a llamarse «Brote infeccioso»: es una emergencia local. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Educación (Fase 41): la edad obligatoria y los centros concertados se cambian con una ley que se vota; los profesores, sus sueldos y las plazas, sin votación. Las tasas y las becas siguen en el Ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Efectos de la educación (Fase 41): con tiempos reales. El gasto en educación deja de mejorar el crecimiento de un año para otro y pasa a hacerlo durante décadas, según se renuevan los trabajadores. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

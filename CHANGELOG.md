@@ -7,6 +7,33 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.42.0 - 2026-12-25
+
+Fase 41: educación.
+
+### Añadido
+
+- **Política › Educación › Situación:** de cada 100 jóvenes, cuántos pasan por cada nivel; abandono, nota, alumnos por
+  profesor e investigadores; las causas del abandono y lo que pasaría a 5, 10 y 20 años con más o menos dinero.
+- **Ley de educación:** edad obligatoria y centros concertados. Se vota a los 60 días y puede traer una huelga de
+  profesores.
+- **Profesores y plazas,** sin votación: profesores, sueldos, plazas de formación profesional y de universidad.
+- **Efectos con retraso:** los trabajadores se renuevan poco a poco, y la producción, el paro y los investigadores tardan
+  décadas en notar del todo una reforma o un recorte.
+- El asesor de sociedad avisa cuando crece el abandono.
+- **Capa «Nivel de los alumnos» del mapa** e iconos de cada nivel educativo.
+
+### Cambiado
+
+- El gasto en educación ya no mejora el crecimiento de un año para otro: lo hace con los años, al llegar los jóvenes al
+  trabajo.
+- Las tasas universitarias y las acciones del Ministerio (becas, refuerzo, comedores, profesores y matrículas) cambian el
+  abandono y los universitarios.
+
+### Corregido
+
+- Si una reforma dejaba sin pensión a todos los mayores, las cuentas del Estado se rompían.
+
 ## 0.41.0 - 2026-12-25
 
 Fase 40: epidemias.

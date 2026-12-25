@@ -13,6 +13,7 @@
 import { conDatos, type PaisConDatos, type TipoAcontecimiento } from './acontecimientos';
 import { crearAzar } from './azar';
 import { opinionLaboral } from './laboral';
+import { opinionEducacion } from './ley-educacion';
 import { opinionSanidad } from './ley-sanidad';
 import { opinionPensiones } from './pensiones';
 import config from './config/personajes.json';
@@ -107,6 +108,7 @@ export type MotivoOpinion =
   | 'laboral'
   | 'pensiones'
   | 'sanidad'
+  | 'educacion'
   | 'cercania'
   | 'ayuda'
   | 'presion'
@@ -267,7 +269,8 @@ export function motivosDeOpinion(
   const estado = partida.paises[propio];
   if (!conDatos(estado)) return [];
   const { clase, id, semilla, intereses } = personaje;
-  const { economia, presupuesto, popularidad, reuniones, laboral, pensiones, sanidad } = estado;
+  const { economia, presupuesto, popularidad, reuniones, laboral, pensiones, sanidad, educacion } =
+    estado;
   const motivos: { motivo: MotivoOpinion; puntos: number }[] = [];
   const sumar = (motivo: MotivoOpinion, puntos: number, maximo: number = o.maximo): void => {
     const n = redondo(entre(puntos, -maximo, maximo));
@@ -301,6 +304,8 @@ export function motivosDeOpinion(
       if (pensiones)
         sumar('pensiones', opinionPensiones('sindicatos', pensiones.politica, pensiones.base), 40);
       if (sanidad) sumar('sanidad', opinionSanidad('sindicatos', sanidad.modelo, sanidad.base), 40);
+      if (educacion)
+        sumar('educacion', opinionEducacion('sindicatos', educacion.modelo, educacion.base), 40);
       break;
     case 'empresarios': {
       const crece = crecimientoInteranual(economia);
@@ -313,6 +318,8 @@ export function motivosDeOpinion(
         sumar('pensiones', opinionPensiones('empresarios', pensiones.politica, pensiones.base), 40);
       if (sanidad)
         sumar('sanidad', opinionSanidad('empresarios', sanidad.modelo, sanidad.base), 40);
+      if (educacion)
+        sumar('educacion', opinionEducacion('empresarios', educacion.modelo, educacion.base), 40);
       break;
     }
     case 'oposicion': {

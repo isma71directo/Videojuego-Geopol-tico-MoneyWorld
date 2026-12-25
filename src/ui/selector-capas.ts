@@ -15,6 +15,7 @@ export const POLITICA = 'politica';
 
 const ICONO_CAPA: Record<string, NombreIcono> = {
   contagios: 'virus',
+  nivelAlumnos: 'educacion',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',

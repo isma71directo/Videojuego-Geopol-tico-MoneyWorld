@@ -1,23 +1,26 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.41.0",
-  "actualizado": "2026-12-25T13:15:44Z",
-  "faseActiva": "fase-41",
+  "versionActual": "0.42.0",
+  "actualizado": "2026-12-25T13:39:38Z",
+  "faseActiva": "fase-42",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Cerrada la Fase 40 (v0.41.0): epidemias que se contagian entre países, con medidas que cansan, vacunas que se investigan y se reparten, y una capa del mapa con la propagación.",
-    "siguientePaso": "Fase 41 (educación): f41-t1, niveles educativos, escolarización, abandono, calidad y universitarios.",
+    "resumen": "Cerrada la Fase 41 (v0.42.0): educación por niveles, ley con votación, medidas para profesores y plazas, y efectos en la economía que tardan décadas. Corregido un fallo de las pensiones.",
+    "siguientePaso": "Fase 42 (infraestructuras): f42-t1, modelo genérico de infraestructura.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.41.0 (fases 36 a 40). Mientras tanto se sigue con la Fase 41 en la misma rama.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.42.0 (fases 36 a 41). Mientras tanto se sigue con la Fase 42 en la misma rama.",
       "Fase 39, ¿cómo se cambia el modelo sanitario? Hecho con: una ley con dos palancas (cobertura y centros concertados) y tres sistemas de partida; el copago sigue entre las tasas del ministerio.",
       "Fase 39, ¿qué se decide del personal sanitario? Hecho con: plazas para estudiar (tardan seis años), incentivo salarial y contratación en otros países, sin votación.",
       "Fase 39, ¿qué se hace con las listas de espera? Hecho con: el plan de choque de las acciones del ministerio, que las acorta mientras dura.",
       "Fase 40, ¿cómo se combate una epidemia? Hecho con: cuatro niveles de restricciones, control de fronteras, rastreo, campaña, hospitales y ayudas, que se cambian cuando se quiera y cansan a la población con el tiempo.",
       "Fase 40, ¿cómo se consiguen las vacunas? Hecho con: se puede pagar la investigación para que lleguen antes, comprar dosis y elegir a quién se vacuna primero.",
       "Fase 40, ¿con qué frecuencia? Hecho con: brotes pequeños casi todos los años y una pandemia cada bastantes años.",
-      "Fase 41, ¿cómo se cambia el sistema educativo? Se sigue con: una ley con votación (hasta qué edad es obligatorio estudiar, cuánta enseñanza dan los centros concertados y qué parte de la universidad pagan las tasas).",
-      "Fase 41, ¿qué se decide sin votar? Se sigue con: alumnos por profesor, sueldo de los profesores, becas y plazas de formación profesional.",
-      "Fase 41, ¿cuánto tarda en notarse? Se sigue con: tiempos reales; el abandono cambia en pocos años y la productividad, en muchos, con una previsión a 5, 10 y 20 años."
+      "Fase 41, ¿cómo se cambia el sistema educativo? Hecho con: una ley con votación (edad obligatoria y centros concertados); las tasas universitarias siguen entre las tasas del ministerio.",
+      "Fase 41, ¿qué se decide sin votar? Hecho con: profesores, sus sueldos, y plazas de formación profesional y de universidad; las becas siguen entre las acciones del ministerio.",
+      "Fase 41, ¿cuánto tarda en notarse? Hecho con: tiempos reales; el abandono cambia en pocos años y la producción, en décadas, con una previsión a 5, 10 y 20 años.",
+      "Fase 42, ¿qué se decide de las infraestructuras? Se sigue con: cuánto se mantiene cada tipo (hospitales, colegios, universidades, prisiones y comisarías) y las reparaciones urgentes en una región.",
+      "Fase 42, ¿qué pasa si no se mantienen? Se sigue con: envejecen durante años, pierden capacidad y calidad y, en mal estado, algunas cierran.",
+      "Fase 42, ¿dónde se ven? Se sigue con: una pantalla con todas las regiones y, en cada una, sus edificios y su estado."
     ]
   },
   "etapas": [
@@ -2194,35 +2197,35 @@
       "dependeDe": ["fase-40"],
       "hechoCuando": "La educación alimenta la economía a largo plazo",
       "pruebaJugador": "Comparar la calidad educativa de varios países en una capa del mapa",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f41-t1",
           "titulo": "Niveles educativos, escolarización, abandono, calidad y universitarios",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f41-t2",
           "titulo": "Profesorado, becas, tasas y acciones del Ministerio de Educación",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f41-t3",
           "titulo": "Efectos con retraso en la productividad, el paro estructural y los investigadores",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f41-t4",
           "titulo": "Audiovisual: iconos de los niveles educativos y gráficos de los efectos con retraso",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5719,6 +5722,21 @@
         "Los demás países toman sus propias medidas, unos antes y otros tarde o nunca",
         "Capa «Contagios» en el mapa, con la propagación animada, y cuatro sonidos nuevos",
         "El suceso «Epidemia» pasa a llamarse «Brote infeccioso»: una emergencia local"
+      ]
+    },
+    {
+      "version": "0.42.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Política › Educación: situación, sistema educativo, y profesores y plazas",
+        "Alumnos de cada nivel, abandono, nota, alumnos por profesor, estudios de los adultos e investigadores de cada país",
+        "Ley de educación, con votación: edad obligatoria y centros concertados; puede traer una huelga de profesores",
+        "Medidas sin votación: profesores, sueldos, plazas de formación profesional y de universidad",
+        "Efectos con retraso: la producción, el paro y los investigadores cambian durante décadas, con un gráfico a veinte años",
+        "Las tasas universitarias, las becas y otras acciones del Ministerio cambian el abandono y los universitarios",
+        "Los demás países reforman su educación según sus cuentas",
+        "Capa «Nivel de los alumnos» en el mapa e iconos de cada nivel educativo",
+        "Corregido: si una reforma dejaba sin pensión a todos los mayores, las cuentas del Estado se rompían"
       ]
     }
   ]

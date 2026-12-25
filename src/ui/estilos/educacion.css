@@ -1,0 +1,114 @@
+/* Política › Educación (Fase 41). */
+.educacion__niveles,
+.educacion__programas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.educacion__niveles li {
+  display: grid;
+  grid-template-columns: 22px minmax(120px, 1.1fr) minmax(70px, 1.2fr) 30px minmax(64px, auto);
+  gap: 10px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.educacion__niveles svg,
+.educacion__programas svg {
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--acento);
+}
+
+.educacion__niveles strong {
+  text-align: right;
+}
+
+.educacion__niveles small {
+  color: var(--texto-suave);
+}
+
+.educacion__niveles [data-tono='bien'] strong {
+  color: var(--hecha);
+}
+
+.educacion__niveles [data-tono='mal'] strong {
+  color: var(--peligro);
+}
+
+/* La barra de ahora y, encima, la raya de 2010. */
+.educacion__barra {
+  position: relative;
+  block-size: 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--borde) 60%, transparent);
+}
+
+.educacion__barra::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--parte);
+  border-radius: 6px;
+  background: var(--acento);
+  content: '';
+  animation: educacion-crece 0.6s ease-out backwards;
+  animation-delay: calc(var(--turno) * 90ms);
+}
+
+.educacion__barra::after {
+  position: absolute;
+  inset-block: -3px;
+  inset-inline-start: calc(var(--antes) - 1px);
+  inline-size: 2px;
+  background: var(--texto);
+  content: '';
+}
+
+@keyframes educacion-crece {
+  from {
+    inline-size: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .educacion__barra::before {
+    animation: none;
+  }
+}
+
+.educacion__programas {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.educacion__programas li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  font-size: 0.86rem;
+}
+
+.educacion__programas svg {
+  grid-row: span 2;
+}
+
+.educacion__programas strong {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.educacion__programas [data-marcha='true'] {
+  border-color: var(--hecha);
+}
+
+.educacion__programas [data-marcha='true'] strong {
+  color: var(--hecha);
+}

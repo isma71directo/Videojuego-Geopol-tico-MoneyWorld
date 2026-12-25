@@ -31,6 +31,7 @@ import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
 import type { CambioLaboral, PoliticaLaboral } from './laboral';
 import type { CambioPensiones, PoliticaPensiones } from './pensiones';
+import type { CambioEducacion, CambioPoliticaEducativa, SistemaEducativo } from './educacion';
 import type { CambioPersonal, CambioSanidad, ModeloSanitario } from './sanidad';
 import { convocarPorElPais, type HechoHuelga } from './huelgas';
 import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
@@ -157,6 +158,9 @@ export interface Acontecimiento {
   /** En una ley del modelo sanitario, y en las medidas para el personal (Fase 39). */
   sanidad?: { cambio: CambioSanidad; antes: ModeloSanitario; coste: number };
   personalSanitario?: { cambio: CambioPersonal; coste: number };
+  /** En una ley de educación, y en las medidas que no se votan (Fase 41). */
+  educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
+  medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
   epidemia?: {
     id: string;

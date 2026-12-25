@@ -9,6 +9,8 @@ import {
   decidirConsejo,
   registrarFamilias,
   registrarPactable,
+  registrarEducacion,
+  registrarPoliticaEducativa,
   registrarSanidad,
   registrarMigracion,
   retirarTramite,
@@ -20,6 +22,7 @@ import { cambioLaboral, type CambioLaboral } from './laboral';
 import { decidirMedidas, type CambioMedidas } from './alerta-sanitaria';
 import { decidirPersonal } from './ley-sanidad';
 import { cambioDePensiones, type CambioPensiones } from './pensiones';
+import type { CambioEducacion, CambioPoliticaEducativa } from './educacion';
 import type { CambioPersonal, CambioSanidad } from './sanidad';
 import { decidirRegiones, type AccionRegional } from './decidir-regiones';
 import type { CambioMigracion } from './migracion';
@@ -54,6 +57,8 @@ export type AccionGobierno =
   | { tipo: 'pensiones'; cambio: CambioPensiones; borrador?: true }
   /** Presentar una ley del modelo sanitario, y cambiar las medidas para el personal (Fase 39). */
   | { tipo: 'sanidad'; cambio: CambioSanidad }
+  | { tipo: 'educacion'; cambio: CambioEducacion }
+  | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
   | { tipo: 'epidemia'; cambio: CambioMedidas }
@@ -112,6 +117,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirPactable(partida, accion, azar);
     case 'sanidad':
       return registrarSanidad(partida, accion.cambio, azar) !== null;
+    case 'educacion':
+      return registrarEducacion(partida, accion.cambio, azar) !== null;
+    case 'politicaEducativa':
+      return registrarPoliticaEducativa(partida, accion.cambio, azar);
     case 'personalSanitario':
       return decidirPersonal(partida, pais, accion.cambio);
     case 'epidemia':

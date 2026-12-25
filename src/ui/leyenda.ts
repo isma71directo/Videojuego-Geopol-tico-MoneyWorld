@@ -69,6 +69,8 @@ export function textoValorCapa(capa: CapaDatos, valor: number): string {
         : t(`juego.mapa.capas.${capa.id}.valor`, {
             valor: numero.format(valor < 10 ? Math.round(valor * 10) / 10 : Math.round(valor)),
           });
+    case 'nota':
+      return t(`juego.mapa.capas.${capa.id}.valor`, { valor: enteros(valor) });
     case 'reservas':
       return valor <= 0
         ? textoCero(capa)

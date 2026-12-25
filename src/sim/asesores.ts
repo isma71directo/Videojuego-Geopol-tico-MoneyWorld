@@ -389,6 +389,15 @@ export function problemasDe(partida: Partida, pais: string): Visto[] {
   // (Las listas de espera, frente a las de 2010: tarea f39-t1.)
   const { sanidad } = estado;
   if (sanidad) mirar('listas', sanidad.espera / sanidad.base.espera, sanidad.espera);
+  // (El abandono de los estudios, frente al de 2010: tarea f41-t1.)
+  const { educacion } = estado;
+  if (educacion) {
+    mirar(
+      'abandono',
+      educacion.abandono / Math.max(0.05, educacion.base.abandono),
+      100 * educacion.abandono,
+    );
+  }
   for (const m of MINISTERIOS) {
     const calidad = servicioDe(estado, m);
     mirar('servicio', -calidad, calidad, { ministerio: m });

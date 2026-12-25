@@ -36,6 +36,7 @@ import type { Migracion } from './migracion';
 import { ponerPensiones, type Pensiones } from './pensiones';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
+import { ponerEducacion, type Educacion } from './educacion';
 import { ponerSanidad, type Sanidad } from './sanidad';
 import type { AlertaSanitaria } from './alerta-sanitaria';
 import type { Epidemia, EpidemiaPasada } from './epidemias';
@@ -190,6 +191,8 @@ export interface EstadoPais extends ValoresIniciales {
   pensiones?: Pensiones;
   /** El personal, las listas de espera y el modelo de su sanidad (Fase 39). */
   sanidad?: Sanidad;
+  /** Los alumnos, los profesores y lo que se nota con los años (Fase 41). */
+  educacion?: Educacion;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -334,6 +337,7 @@ export function crearPartida(
   ponerLaboral(partida);
   ponerPensiones(partida);
   ponerSanidad(partida);
+  ponerEducacion(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

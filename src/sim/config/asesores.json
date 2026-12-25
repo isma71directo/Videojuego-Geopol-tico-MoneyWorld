@@ -170,6 +170,13 @@
       "medidas": ["listasEspera"],
       "otras": []
     },
+    "abandono": {
+      "area": "sociedad",
+      "desde": 1.2,
+      "por": 0.5,
+      "medidas": ["becas"],
+      "otras": []
+    },
     "vivienda": {
       "area": "sociedad",
       "desde": 0,

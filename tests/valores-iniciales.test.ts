@@ -244,6 +244,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       pensiones: partida.paises.ESP!.pensiones,
       // Y su sanidad (Fase 39).
       sanidad: partida.paises.ESP!.sanidad,
+      // Y su educación (Fase 41).
+      educacion: partida.paises.ESP!.educacion,
       // Y sus bancos (Fase 28).
       banca: partida.paises.ESP!.banca,
       bolsa: partida.paises.ESP!.bolsa,
