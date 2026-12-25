@@ -31,6 +31,7 @@ import type { DemografiaPais } from '../datos/paises';
 import type { Demografia } from './demografia';
 import type { Familias } from './familias';
 import { ponerLaboral, type Laboral } from './laboral';
+import type { Huelgas } from './huelgas';
 import type { Migracion } from './migracion';
 import { ponerPensiones, type Pensiones } from './pensiones';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
@@ -176,6 +177,8 @@ export interface EstadoPais extends ValoresIniciales {
   territorio?: Territorio;
   /** La ley laboral y lo que ya ha cambiado (Fase 37). */
   laboral?: Laboral;
+  /** Las huelgas convocadas en el país del jugador (Fase 38). */
+  huelgas?: Huelgas;
   /** Su sistema de pensiones y el fondo de reserva (Fase 38). */
   pensiones?: Pensiones;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */

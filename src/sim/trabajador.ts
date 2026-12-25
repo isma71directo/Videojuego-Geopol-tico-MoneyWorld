@@ -18,6 +18,7 @@ import { sistemaBanca } from './sistema-banca';
 import { sistemaEconomia } from './economia';
 import { sistemaPoblacion } from './poblacion';
 import { sistemaRegiones } from './decidir-regiones';
+import { sistemaHuelgas } from './huelgas';
 import { sistemaLaboral } from './ley-laboral';
 import { sistemaPensiones } from './ley-pensiones';
 import { sistemaDecisiones } from './decisiones-ia';
@@ -44,6 +45,7 @@ const ambito = self as unknown as {
 const sistemas = [
   sistemaDecisiones,
   sistemaAcontecimientos,
+  sistemaHuelgas,
   sistemaMinistros,
   sistemaMedidas,
   sistemaAcciones,

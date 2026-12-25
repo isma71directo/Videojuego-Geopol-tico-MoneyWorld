@@ -108,6 +108,7 @@ export type FactorVoto =
   | 'campana'
   | 'coste'
   | 'pacto'
+  | 'huelga'
   | 'crisis';
 
 /** Lo que se sabe antes de votar. */

@@ -15,6 +15,7 @@ import config from './config/reuniones.json';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, cambiarEmpleo, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
+import { desconvocarPorPacto } from './huelgas';
 import type { Agente } from './laboral';
 import { pactar } from './pactos';
 import { cesarMinistro, ponerRendimientos } from './ministros';
@@ -218,6 +219,7 @@ export function firmar(
   // (El pacto de una ley: vale para la que se ha llevado a la reunión.)
   const ley = leyQuePacta(pide);
   if (ley) pactar(estado, ley, id as Agente, fecha);
+  if (id === 'sindicatos') desconvocarPorPacto(partida, pide);
   if (recibe > 0 && otro) {
     if (d!.prestamo) {
       const { presupuesto } = estado;

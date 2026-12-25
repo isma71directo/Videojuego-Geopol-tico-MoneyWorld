@@ -9,6 +9,7 @@ import type { Efecto } from '../av/sonido';
 import type { NombreIcono } from '../av/iconos';
 import type { TipoAccion } from '../sim/acciones-datos';
 import { ICONO_ACCION } from './iconos-acciones';
+import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
@@ -74,6 +75,8 @@ export const textoDeLaLey = (ley: TipoLey): string => t(`juego.hechos.tipos.${le
 /** «Inundaciones en Valencia». */
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
+  const deHuelga = titularDeHuelga(hecho, pais);
+  if (deHuelga) return deHuelga;
   if (hecho.resultado && familiaDelResultado(hecho) === 'resultados') {
     return t(`juego.hechos.titularResultado.${hecho.resultado}`, {
       ley: t(`juego.hechos.tipos.${hecho.tipo}.nombre`),
@@ -373,6 +376,8 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   pensionesMejora: 'pensiones',
   pensionesReforma: 'pensiones',
   pensionesRechazada: 'parlamento',
+  huelgaConvocada: 'megafono',
+  huelgaDesconvocada: 'apreton',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
   planRetirado: 'plan-regional',
@@ -512,25 +517,36 @@ export function lineasDe(hecho: Acontecimiento): string[] {
   const conGravedad =
     clase !== 'oportunidad' && clase !== 'decision' && hecho.tipo !== 'llegadaRefugiados';
   return [
-    t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
-      ...datosDeLaReunion(hecho, contexto.nombreDe),
-      ...datosDeLosRefugiados(hecho),
-      ...datosDelBanco(hecho),
-      ...datosDeLaMoneda(hecho),
-      ...datosDeLaRegulacion(hecho),
-      ...datosDelGobierno(hecho.pais, hecho.ministros),
-      entidad: entidadDe(hecho),
-      destino: destinoDe(hecho),
-      sector: sectorDe(hecho),
-      acreedor: acreedorDe(hecho),
-      parte: hecho.parte ?? '',
-      cae: caeDe(hecho),
-      que: hecho.ley ? textoDeLaLey(hecho.ley) : hecho.accion ? textoDeLaAccion(hecho.accion) : '',
-      motivo: hecho.tema ? t(`juego.consejo.choques.${hecho.tema}.motivo`) : '',
-      resuelto: hecho.como
-        ? t(`juego.consejo.resuelto.${hecho.como}`, datosDelGobierno(hecho.pais, hecho.ministros))
-        : '',
-    }),
+    ...(hecho.huelga
+      ? lineasDeHuelga(hecho)
+      : [
+          t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
+            ...datosDeLaReunion(hecho, contexto.nombreDe),
+            ...datosDeLosRefugiados(hecho),
+            ...datosDelBanco(hecho),
+            ...datosDeLaMoneda(hecho),
+            ...datosDeLaRegulacion(hecho),
+            ...datosDelGobierno(hecho.pais, hecho.ministros),
+            entidad: entidadDe(hecho),
+            destino: destinoDe(hecho),
+            sector: sectorDe(hecho),
+            acreedor: acreedorDe(hecho),
+            parte: hecho.parte ?? '',
+            cae: caeDe(hecho),
+            que: hecho.ley
+              ? textoDeLaLey(hecho.ley)
+              : hecho.accion
+                ? textoDeLaAccion(hecho.accion)
+                : '',
+            motivo: hecho.tema ? t(`juego.consejo.choques.${hecho.tema}.motivo`) : '',
+            resuelto: hecho.como
+              ? t(
+                  `juego.consejo.resuelto.${hecho.como}`,
+                  datosDelGobierno(hecho.pais, hecho.ministros),
+                )
+              : '',
+          }),
+        ]),
     ...lineasDeLaPresion(hecho),
     ...lineasDeLaLlegada(hecho),
     // (Contra una quiebra, la medida que se ha tomado.)

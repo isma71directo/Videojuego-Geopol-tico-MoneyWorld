@@ -3457,6 +3457,16 @@
           "titular": "El Parlamento de {pais} rechaza la reforma de las pensiones",
           "texto": "El Gobierno pierde la votación y el sistema de pensiones no cambia."
         },
+        "huelgaConvocada": {
+          "nombre": "Huelga convocada",
+          "titular": "Huelga convocada en {pais}",
+          "texto": "Los sindicatos convocan una huelga."
+        },
+        "huelgaDesconvocada": {
+          "nombre": "Huelga desconvocada",
+          "titular": "Huelga desconvocada en {pais}",
+          "texto": "La huelga no se celebrará."
+        },
         "repartoInversion": {
           "nombre": "Reparto de la inversión",
           "titular": "{pais} cambia el reparto de la inversión pública",
@@ -3543,6 +3553,7 @@
         "reparto": "Reparto (−100 a +100)"
       },
       "puntos": "{puntos} puntos",
+      "punto": "{puntos} punto",
       "resultados": {
         "espera": "El resultado se conocerá en unos meses.",
         "bien": "Resultado favorable: aumenta el crecimiento y mejora el servicio.",
@@ -3825,7 +3836,8 @@
         "oposicion": "Relación con la oposición",
         "acuerdos": "Acuerdos y represalias",
         "coste": "Coste de la medida",
-        "pacto": "Pacto con sindicatos o empresarios"
+        "pacto": "Pacto con sindicatos o empresarios",
+        "huelga": "Seguimiento de la huelga contra la ley"
       },
       "llevar": "Registrar la ley",
       "decretar": "Aprobar por decreto",
@@ -7113,6 +7125,7 @@
         "sinProximas": "No hay ninguna fecha prevista.",
         "fechas": {
           "votacion": "Votación: {ley}",
+          "huelga": "{huelga}",
           "tribunales": "Decisión de los tribunales: {ley}",
           "firma": "Firma con {con}: {peticion}",
           "tipos": "{banco} decide los tipos de interés",
@@ -7131,6 +7144,7 @@
         },
         "cortas": {
           "votacion": "Votación",
+          "huelga": "Huelga",
           "tribunales": "Tribunales",
           "firma": "Firma",
           "tipos": "Tipos",
@@ -7775,6 +7789,91 @@
         "animo": "Satisfacción de los mayores",
         "popularidad": "Popularidad",
         "nota": "El dinero, al año y a precios de hoy. Lo que falta para pagar las pensiones lo pone el Estado con el resto de sus ingresos."
+      }
+    },
+    "huelgas": {
+      "ver": "Ver la huelga",
+      "convocadas": "Huelgas convocadas",
+      "ninguna": "No hay ninguna huelga convocada. Una buena relación con los sindicatos, un acuerdo de paz social y servicios públicos sin recortes reducen el riesgo.",
+      "ultimas": "Últimas huelgas",
+      "cifras": {
+        "fuerza": "Fuerza de los sindicatos",
+        "opinion": "Opinión de los sindicatos",
+        "riesgo": "Riesgo de huelga en un año"
+      },
+      "alcances": {
+        "general": "Huelga general",
+        "transportes": "Huelga de transportes",
+        "sanidad": "Huelga de la sanidad",
+        "educacion": "Huelga de la educación",
+        "industria": "Huelga de la industria",
+        "energia": "Huelga de la energía",
+        "agricultura": "Huelga del campo"
+      },
+      "motivos": {
+        "laboral": "Contra la ley laboral del Gobierno.",
+        "pensiones": "Contra la reforma de las pensiones.",
+        "medida": "Contra una medida del Gobierno.",
+        "salarios": "Los trabajadores piden sueldos más altos.",
+        "recortes": "Los trabajadores piden que se retiren los recortes en su servicio.",
+        "paro": "Los sindicatos piden medidas contra el desempleo.",
+        "opinion": "Los sindicatos están en contra de la política del Gobierno."
+      },
+      "del": "Del {desde} al {hasta}",
+      "quedan": {
+        "hoy": "Hoy",
+        "uno": "Falta 1 día",
+        "n": "Faltan {n} días"
+      },
+      "sigue": "Seguimiento previsto",
+      "para": "Actividad que para",
+      "dano": "Coste para el país",
+      "popularidad": "Popularidad",
+      "siguieron": "Seguimiento: {parte}",
+      "servicios": {
+        "nombre": "Servicios mínimos",
+        "ayuda": "Trabajadores que deben acudir a su puesto. Con más, el país para menos y los sindicatos se molestan.",
+        "anula": "Son excesivos: hay un {parte} de probabilidad de que un tribunal los anule."
+      },
+      "prohibida": "La huelga está prohibida, pero los sindicatos la mantienen. La seguirán menos trabajadores y puede haber disturbios.",
+      "opciones": {
+        "reunirse": {
+          "nombre": "Reunirse con los sindicatos",
+          "texto": "Un acuerdo antes de ese día desconvoca la huelga."
+        },
+        "ceder": {
+          "nombre": "Ceder",
+          "boton": "Ceder",
+          "ley": "Se retira la ley y no hay huelga. {puntos} de popularidad.",
+          "sueldos": "Se suben los sueldos del sector: {dinero} más cada año. {puntos} de popularidad.",
+          "ayudas": "Se dan ayudas al sector: {dinero}, una vez. {puntos} de popularidad."
+        },
+        "campana": {
+          "nombre": "Campaña de opinión",
+          "boton": "Hacer campaña",
+          "texto": "Cuesta {dinero}. Hay un {bien} de probabilidad de que baje el seguimiento; si sale mal, sube.",
+          "bien": "La campaña ha convencido: la seguirán menos trabajadores.",
+          "mal": "La campaña no ha convencido: la seguirán más trabajadores."
+        },
+        "prohibir": {
+          "nombre": "Prohibir la huelga",
+          "boton": "Prohibir",
+          "texto": "{puntos} de popularidad y mala relación con los sindicatos. Hay un {sigue} de probabilidad de que se haga igual, con riesgo de disturbios."
+        }
+      },
+      "titulares": {
+        "convocada": "{huelga} convocada en {pais}",
+        "hecha": "{huelga} en {pais}",
+        "no": "{huelga} desconvocada en {pais}"
+      },
+      "textos": {
+        "convocada": "Está convocada para el {fecha}. Hasta ese día se puede negociar, fijar los servicios mínimos o tomar otras medidas.",
+        "cede": "El Gobierno ha cedido y la huelga no se celebrará.",
+        "pacto": "Hay un acuerdo con los sindicatos y la huelga no se celebrará.",
+        "prohibida": "La huelga estaba prohibida.",
+        "hecha": "La ha seguido el {apoyo} de los trabajadores y ha parado el {para} de la actividad.",
+        "anulados": "Un tribunal ha anulado los servicios mínimos por excesivos.",
+        "noPermitida": "El Gobierno la ha prohibido y los sindicatos la han desconvocado."
       }
     }
   },

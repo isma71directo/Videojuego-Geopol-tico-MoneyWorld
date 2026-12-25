@@ -30,6 +30,7 @@ import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
 import type { CambioLaboral, PoliticaLaboral } from './laboral';
 import type { CambioPensiones, PoliticaPensiones } from './pensiones';
+import { convocarPorElPais, type HechoHuelga } from './huelgas';
 import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
@@ -151,6 +152,8 @@ export interface Acontecimiento {
   laboral?: { cambio: CambioLaboral; antes: PoliticaLaboral; coste: number };
   /** Y en una reforma de las pensiones (Fase 38). */
   pensiones?: { cambio: CambioPensiones; antes: PoliticaPensiones; coste: number };
+  /** En una huelga del país del jugador (src/sim/huelgas.ts): quién para, por qué y cuánto. */
+  huelga?: HechoHuelga;
   /** En una decisión sobre las regiones: cuál, y qué cambia (src/sim/decidir-regiones.ts). */
   territorio?: HechoRegional;
   /** Cuando sale o llega gente que huye: cuántos, de dónde y a dónde (src/sim/refugiados.ts). */
@@ -179,6 +182,8 @@ export interface Previsto {
   fecha: string;
   lugar: number;
   intensidad: number;
+  /** Su fuerza exacta, de 1 a 5, si no es la de su intensidad (una huelga, según lo que para). */
+  exacta?: number;
 }
 
 /** Algo que sigue haciendo efecto durante unos meses. */
@@ -319,15 +324,23 @@ export function sortearMes(partida: Partida, fecha: string, azar: Azar): Previst
   return previstos.sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
 }
 
+/** El valor de una lista de cinco (de 1 a 5), también entre dos de ellos. */
+function entreDos(lista: readonly number[], n: number): number {
+  const abajo = Math.floor(n);
+  const uno = lista[abajo - 1]!;
+  return uno + (n - abajo) * ((lista[abajo] ?? uno) - uno);
+}
+
 /** Lo que destruye, para, cuesta y a cuántos mata algo así en un país con los servicios de ahora. */
 export function impactoDe(
-  previsto: Pick<Previsto, 'tipo' | 'intensidad'>,
+  previsto: Pick<Previsto, 'tipo' | 'intensidad' | 'exacta'>,
   estado: PaisConDatos,
 ): { capital: number; golpe: number; fallecidos: number; popularidad: number; confianza: number } {
   const d = DEFINICION[previsto.tipo];
   const { fuerza, peso } = config.intensidad;
-  const f = fuerza[previsto.intensidad - 1]!;
-  const p = peso[previsto.intensidad - 1]!;
+  const exacta = previsto.exacta ?? previsto.intensidad;
+  const f = entreDos(fuerza, exacta);
+  const p = entreDos(peso, exacta);
   const s = config.servicio;
   const servicio = servicioDe(estado, d.ministerio);
   const buena = d.clase === 'oportunidad';
@@ -393,8 +406,13 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
     Math.max(0, danos) * config.publico +
     (d.costePib ?? 0) * pibNominal(economia) * config.intensidad.peso[previsto.intensidad - 1]!;
   estado.tesoreria -= coste;
+  const { tipo, pais, fecha, lugar, intensidad } = previsto;
   const hecho: Acontecimiento = {
-    ...previsto,
+    tipo,
+    pais,
+    fecha,
+    lugar,
+    intensidad,
     id: `h${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
     fallecidos: impacto.fallecidos,
     danos: Math.round(danos),
@@ -468,7 +486,12 @@ export const sistemaAcontecimientos: Sistema = (pasos, partida, azar) => {
   for (const paso of pasos) {
     if (paso.ritmo === 'mensual') {
       for (const estado of Object.values(partida.paises)) avanzarEnCurso(estado);
-      partida.previstos = [...(partida.previstos ?? []), ...sortearMes(partida, paso.fecha, azar)];
+      // (En el país del jugador, las huelgas no ocurren sin más: se convocan, tarea f38-t2.)
+      const suya = ({ tipo, pais }: Previsto): boolean =>
+        tipo === 'huelga' && pais === partida.jugador.paisId;
+      const nuevos = sortearMes(partida, paso.fecha, azar);
+      if (nuevos.some(suya)) convocarPorElPais(partida, paso.fecha, azar);
+      partida.previstos = [...(partida.previstos ?? []), ...nuevos.filter((x) => !suya(x))];
     }
     if (paso.ritmo !== 'diario') continue;
     cerrarVencidas(partida, paso.fecha, azar);

@@ -1,0 +1,152 @@
+{
+  "$comentario": "Las huelgas en el país del jugador (Fase 38): se convocan con fecha y, hasta ese día, se puede hacer algo. Son parámetros de calibración.",
+  "$comentarioAviso": "Los días que hay entre la convocatoria y la huelga; cuántas puede haber convocadas a la vez, y los días que pasan como mínimo entre dos que no son por una ley.",
+  "aviso": [14, 32],
+  "maximo": 2,
+  "descanso": 75,
+  "$comentarioAlcances": "Quién para. «ministerio»: el servicio que se resiente; «parte»: del daño de una huelga general; «dias»: lo que dura; «servicio»: los puntos de calidad que pierde si paran todos; «publico»: si los sueldos los paga el Estado (ceder es subirlos); «peso»: lo probable que es entre las que no son por recortes.",
+  "alcances": {
+    "general": {
+      "ministerio": "trabajo",
+      "parte": 1,
+      "dias": [1, 1],
+      "servicio": 3,
+      "publico": false,
+      "peso": 1.4
+    },
+    "transportes": {
+      "ministerio": "transportes",
+      "parte": 0.5,
+      "dias": [2, 6],
+      "servicio": 9,
+      "publico": true,
+      "peso": 1.2
+    },
+    "sanidad": {
+      "ministerio": "sanidad",
+      "parte": 0.3,
+      "dias": [2, 5],
+      "servicio": 8,
+      "publico": true,
+      "peso": 1
+    },
+    "educacion": {
+      "ministerio": "educacion",
+      "parte": 0.22,
+      "dias": [2, 5],
+      "servicio": 8,
+      "publico": true,
+      "peso": 1
+    },
+    "industria": {
+      "ministerio": "industria",
+      "parte": 0.5,
+      "dias": [3, 8],
+      "servicio": 4,
+      "publico": false,
+      "peso": 1.1
+    },
+    "energia": {
+      "ministerio": "energia",
+      "parte": 0.42,
+      "dias": [2, 5],
+      "servicio": 7,
+      "publico": false,
+      "peso": 0.6
+    },
+    "agricultura": {
+      "ministerio": "agricultura",
+      "parte": 0.24,
+      "dias": [3, 7],
+      "servicio": 6,
+      "publico": false,
+      "peso": 0.6
+    }
+  },
+  "$comentarioApoyo": "La parte de los trabajadores que la sigue (tanto por uno): «base» + «sindical» × su fuerza (de 0 a 1) + «malestar» × el malestar de más + lo suyo de cada motivo ± «azar».",
+  "apoyo": {
+    "base": 0.2,
+    "sindical": 0.45,
+    "malestar": 0.1,
+    "motivos": {
+      "laboral": 0.08,
+      "pensiones": 0.12,
+      "salarios": 0.05,
+      "recortes": 0.06,
+      "paro": 0,
+      "opinion": 0,
+      "medida": 0.05
+    },
+    "azar": 0.1,
+    "limites": [0.08, 0.95]
+  },
+  "$comentarioServicios": "Los servicios mínimos: «normales», los que se fijan si no se dice nada; hasta «legal» no los discute nadie; desde ahí, donde hay Parlamento, un tribunal los puede anular («anula» por cada unidad de más) y quedan en «normales». «frenan»: lo que evitan del daño. «enfado»: puntos de opinión de los sindicatos por cada unidad por encima de «legal».",
+  "servicios": {
+    "normales": 0.3,
+    "maximo": 0.8,
+    "legal": 0.5,
+    "anula": 2,
+    "anulados": -1.2,
+    "frenan": 0.85,
+    "enfado": -22
+  },
+  "$comentarioIntensidad": "La gravedad de 1 a 5: 1 + «pendiente» × la parte del país que para. «votos»: lo que quita a una ley sin votar una huelga general por ella (tanto por uno del apoyo).",
+  "intensidad": {
+    "pendiente": 6
+  },
+  "votos": -0.12,
+  "$comentarioCeder": "Ceder la acaba. Con una ley sin votar, se retira. Si no: «sueldos» sube la nómina de su ministerio para siempre; «ayudas» se pagan una vez (tanto por uno del PIB, por su parte).",
+  "ceder": {
+    "sueldos": 0.05,
+    "ayudas": 0.0022,
+    "popularidad": 0.8,
+    "ley": -1,
+    "sindicatos": 6,
+    "empresarios": -4
+  },
+  "$comentarioCampana": "La campaña de opinión: lo que cuesta (tanto por uno del PIB, con «suelo» para las sectoriales) y la probabilidad de que salga bien: «base» + «popularidad» por cada punto por encima de 50 + lo de cada motivo. Bien, baja el seguimiento; mal, lo sube y quita popularidad.",
+  "campana": {
+    "coste": 0.00012,
+    "suelo": 0.4,
+    "base": 0.55,
+    "popularidad": 0.01,
+    "motivos": {
+      "laboral": 0,
+      "pensiones": -0.08,
+      "salarios": 0.05,
+      "recortes": -0.12,
+      "paro": -0.08,
+      "opinion": -0.05,
+      "medida": 0
+    },
+    "limites": [0.12, 0.85],
+    "bien": [0.1, 0.2],
+    "mal": [0.03, 0.09],
+    "popularidadMal": -1
+  },
+  "$comentarioProhibir": "Prohibirla. «popularidad»: puntos con Parlamento y sin él (por la raíz de su parte); «sigue»: la probabilidad de que se haga igual («base» + «sindical» × su fuerza + «apoyo» × el seguimiento; sin Parlamento, × «sinParlamento»). Una huelga prohibida la siguen menos («menos») y puede acabar en disturbios.",
+  "prohibir": {
+    "popularidad": [-6, -1.8],
+    "sindicatos": -16,
+    "sigue": {
+      "base": 0.1,
+      "sindical": 0.4,
+      "apoyo": 0.45,
+      "sinParlamento": 0.55,
+      "limites": [0.05, 0.95]
+    },
+    "menos": 0.65,
+    "disturbios": 0.45
+  },
+  "$comentarioMotivos": "Por qué se convoca, cuando no es por una ley: el peso de cada motivo según cómo está el país.",
+  "motivos": {
+    "salarios": 0.6,
+    "porPrecios": 18,
+    "precios": 0.02,
+    "recortes": 0.35,
+    "paro": 6,
+    "desdeParo": 0.1,
+    "opinion": 0.05,
+    "desdeOpinion": 45
+  }
+}

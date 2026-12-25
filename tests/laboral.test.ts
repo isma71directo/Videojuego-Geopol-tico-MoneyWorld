@@ -255,7 +255,8 @@ describe('La ley', () => {
     expect(riesgoDeHuelga(laboral, { minimo: 0.4 })).toBe(0);
     const partida = nueva();
     aprobar(partida, dura);
-    expect(partida.previstos?.some((p) => p.tipo === 'huelga' && p.pais === 'ESP')).toBe(true);
+    // (En el país del jugador, convocada con fecha: tarea f38-t2.)
+    expect(partida.paises.ESP!.huelgas!.convocadas[0]).toMatchObject({ motivo: 'laboral' });
   });
 
   it('la opinión de los sindicatos y los empresarios cambia mientras dura la ley', () => {

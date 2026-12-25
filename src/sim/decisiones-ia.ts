@@ -28,6 +28,7 @@ import config from './config/decisiones-ia.json';
 import type { MercadoDeuda } from './deuda';
 import { pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
+import { convocar, type MotivoHuelga } from './huelgas';
 import { medidaComoIa } from './medidas';
 import { notaDelMinistro } from './ministros';
 import { loQueCuenta } from './presidencia';
@@ -173,6 +174,9 @@ export const DECISIONES_HACIENDA = {
   pensionesMejora: 'trabajo',
   pensionesReforma: 'trabajo',
   pensionesRechazada: 'trabajo',
+  // Las huelgas del país del jugador (src/sim/huelgas.ts).
+  huelgaConvocada: 'trabajo',
+  huelgaDesconvocada: 'trabajo',
   // Las regiones (src/sim/decidir-regiones.ts).
   repartoInversion: 'territorial',
   planRegional: 'territorial',
@@ -295,6 +299,7 @@ export function anotarDecision(
     familias?: Acontecimiento['familias'];
     laboral?: Acontecimiento['laboral'];
     pensiones?: Acontecimiento['pensiones'];
+    huelga?: Acontecimiento['huelga'];
     territorio?: Acontecimiento['territorio'];
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
@@ -328,6 +333,7 @@ export function anotarDecision(
     ...(datos.familias ? { familias: datos.familias } : {}),
     ...(datos.laboral ? { laboral: datos.laboral } : {}),
     ...(datos.pensiones ? { pensiones: datos.pensiones } : {}),
+    ...(datos.huelga ? { huelga: datos.huelga } : {}),
     ...(datos.territorio ? { territorio: datos.territorio } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),
@@ -389,7 +395,18 @@ export function aprobarLey(
 }
 
 /** Unos días después de lo que se ha aprobado hay una huelga general. */
-export function preverHuelga(partida: Partida, pais: string, fecha: string, azar: Azar): void {
+export function preverHuelga(
+  partida: Partida,
+  pais: string,
+  fecha: string,
+  azar: Azar,
+  motivo: MotivoHuelga = 'medida',
+): void {
+  // (En el país del jugador se convoca, y hasta ese día se puede hacer algo: tarea f38-t2.)
+  if (pais === partida.jugador.paisId) {
+    convocar(partida, { motivo, alcance: 'general' }, azar, fecha);
+    return;
+  }
   const huelga: Previsto = {
     tipo: 'huelga',
     pais,

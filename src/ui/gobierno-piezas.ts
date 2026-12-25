@@ -44,7 +44,10 @@ export function boton(
   b.addEventListener('click', alPulsar);
   return b as HTMLButtonElement;
 }
-export const puntos = (n: number): string => t('juego.hechos.puntos', { puntos: conSigno(n) });
+export function puntos(n: number): string {
+  const texto = conSigno(n);
+  return t(`juego.hechos.${/^\D1$/.test(texto) ? 'punto' : 'puntos'}`, { puntos: texto });
+}
 export const porCiento = (n: number): string => `${Math.round(100 * n)} %`;
 /** Un porcentaje con signo: «+8 %». */
 export const cambioPorCiento = (n: number): string => `${conSigno(Math.round(1000 * n) / 10)} %`;

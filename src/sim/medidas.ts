@@ -52,8 +52,14 @@ import { cambioDeFamilias, type CambioFamilias } from './familias';
 import { recordarle } from './personajes';
 import { cambioLaboral, type Agente, type CambioLaboral } from './laboral';
 import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
-import { laboralDesde, preverVotoLaboral, votarLaboral } from './ley-laboral';
-import { pensionesDesde, preverVotoPensiones, votarPensiones } from './ley-pensiones';
+import { convocar, desconvocarPorLey } from './huelgas';
+import { laboralDesde, preverVotoLaboral, riesgoDeHuelga, votarLaboral } from './ley-laboral';
+import {
+  pensionesDesde,
+  preverVotoPensiones,
+  riesgoPorPensiones,
+  votarPensiones,
+} from './ley-pensiones';
 import { PACTO_ROTO, pactosPara } from './pactos';
 import { cambioDePensiones, type CambioPensiones } from './pensiones';
 import { cambioValido, type CambioMigracion } from './migracion';
@@ -114,6 +120,9 @@ interface EnTramite {
   vota: string;
   /** Lo que suma en la votación la campaña que se ha hecho (src/sim/presidencia.ts). */
   campana?: number;
+  /** Los votos que le ha quitado una huelga, y si ya se ha visto si la provoca (tarea f38-t2). */
+  huelga?: number;
+  sinHuelga?: true;
 }
 /** Una ley de impuestos registrada, que se votará en su fecha (tarea f34-a2). */
 export interface TramiteImpuestos extends EnTramite {
@@ -708,7 +717,19 @@ export function registrarPactable(
           (cambio) => votarPensiones(partida, pais, cambio, azar, { pactos: valen }),
         );
   if (!registrada) return null;
-  if (registrada.tramite && valen.length > 0) registrada.tramite.pactos = valen;
+  const { tramite } = registrada;
+  if (tramite) {
+    if (valen.length > 0) tramite.pactos = valen;
+    // (Los sindicatos no esperan a la votación: la huelga se convoca para antes.)
+    const riesgo =
+      tramite.via === 'laboral'
+        ? riesgoDeHuelga(estado.laboral!, tramite.cambio, valen)
+        : riesgoPorPensiones(estado, tramite.cambio, valen);
+    if (azar.probabilidad(riesgo)) {
+      convocar(partida, { motivo: tramite.via, alcance: 'general', antesDe: tramite.vota }, azar);
+    }
+    tramite.sinHuelga = true;
+  }
   const { opinion, palabra } = PACTO_ROTO;
   for (const quien of rotos) {
     recordarle(estado, quien, { tipo: 'pactoRoto', puntos: opinion, meses: 18 }, fecha);
@@ -728,6 +749,7 @@ export function retirarTramite(partida: Partida, pais: string, id: string): bool
   if (!estado || !tramite || !sePuedeRetirar(tramite)) return false;
   const mesa = mesaDe(estado.gabinete);
   mesa.tramites = mesa.tramites.filter((x) => x !== tramite);
+  if (pais === partida.jugador.paisId) desconvocarPorLey(partida, tramite.via);
   anotarDecision(partida, pais, 'leyRetirada', {
     fecha: partida.fecha,
     intensidad: 1,
@@ -755,13 +777,13 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
     return;
   }
   if (tramite.via === 'laboral') {
-    const { cambio, vota, campana = 0, pactos = [] } = tramite;
-    votarLaboral(partida, pais, cambio, azar, { fecha: vota, campana, pactos });
+    const { cambio, vota: fecha, huelga: votosDeHuelga, ...resto } = tramite;
+    votarLaboral(partida, pais, cambio, azar, { ...resto, fecha, votosDeHuelga });
     return;
   }
   if (tramite.via === 'pensiones') {
-    const { cambio, vota, campana = 0, pactos = [] } = tramite;
-    votarPensiones(partida, pais, cambio, azar, { fecha: vota, campana, pactos });
+    const { cambio, vota: fecha, huelga: votosDeHuelga, ...resto } = tramite;
+    votarPensiones(partida, pais, cambio, azar, { ...resto, fecha, votosDeHuelga });
     return;
   }
   const estado = conGobierno(partida, pais)!;

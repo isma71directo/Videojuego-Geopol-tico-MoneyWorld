@@ -105,6 +105,7 @@ import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { vistaFamilias } from './familias-vista';
 import { vistaLaboral } from './laboral-vista';
 import { vistaPensiones } from './pensiones-vista';
+import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
 import { vistaRegiones } from './regiones-vista';
 import { vistaMigracion } from './migracion-vista';
@@ -1134,6 +1135,11 @@ export function abrirPantallaMapa(
     ir: 'economia/moneda',
     alPulsar: () => void abrirElemento('economia', 'moneda'),
   };
+  const verHuelgas = {
+    texto: t('juego.huelgas.ver'),
+    ir: 'trabajo/huelgas',
+    alPulsar: () => void abrirElemento('trabajo', 'huelgas'),
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1194,6 +1200,7 @@ export function abrirPantallaMapa(
     if (solicitud || hecho?.reunion) return verAgenda;
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
+    if (hecho?.tipo === 'huelgaConvocada') return verHuelgas;
     if (hecho?.moneda) return verMoneda;
     if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
@@ -1508,6 +1515,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Economía › Trabajo (Fase 37).
     ponerContenidoPestana('trabajo', 'mercado', () => vistaLaboral(gobierno).elemento);
     ponerContenidoPestana('trabajo', 'pensiones', () => vistaPensiones(gobierno).elemento);
+    ponerContenidoPestana('trabajo', 'huelgas', () => vistaHuelgas(gobierno).elemento);
     // Las regiones (Fase 36), con el mismo mapa pequeño que las acciones de los ministerios.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),
@@ -1710,6 +1718,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           ...pendientesDelBanco(partida),
           ...pendientesDeLaMoneda(partida),
           ...pendientesDelConsejo(partida),
+          ...huelgasPendientes(partida),
         ]),
         panelAccesos(elementoAbierto),
       ];
@@ -2303,6 +2312,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('poblacion', 'familias', null);
     ponerContenidoPestana('trabajo', 'mercado', null);
     ponerContenidoPestana('trabajo', 'pensiones', null);
+    ponerContenidoPestana('trabajo', 'huelgas', null);
     ponerContenidoPestana('regiones', 'territorio', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {

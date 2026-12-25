@@ -73,7 +73,11 @@ export function costeDelCambioLaboral(estado: EstadoLaboral, cambio: CambioLabor
 export function preverVotoLaboral(
   estado: EstadoPais,
   cambio: CambioLaboral,
-  { campana = 0, pactos = [] }: { campana?: number; pactos?: readonly Agente[] } = {},
+  {
+    campana = 0,
+    pactos = [],
+    huelga = 0,
+  }: { campana?: number; pactos?: readonly Agente[]; huelga?: number } = {},
 ): PrevisionVoto | null {
   if (!conLaboral(estado)) return null;
   const { base, porPopularidad, porCoste, porDeficit, pacto } = W.voto;
@@ -89,6 +93,7 @@ export function preverVotoLaboral(
       { factor: 'coste', valor: cuentas },
       ...(pactos.length ? [{ factor: 'pacto' as const, valor: pacto * pactos.length }] : []),
       ...(campana ? [{ factor: 'campana' as const, valor: campana }] : []),
+      ...(huelga ? [{ factor: 'huelga' as const, valor: huelga }] : []),
     ],
     gusto,
   );
@@ -162,7 +167,16 @@ export function votarLaboral(
     fecha = partida.fecha,
     campana = 0,
     pactos = [],
-  }: { fecha?: string; campana?: number; pactos?: readonly Agente[] } = {},
+    votosDeHuelga = 0,
+    sinHuelga = false,
+  }: {
+    fecha?: string;
+    campana?: number;
+    pactos?: readonly Agente[];
+    /** Los votos que le ha quitado una huelga, y si ya se ha visto antes si la provoca. */
+    votosDeHuelga?: number;
+    sinHuelga?: boolean;
+  } = {},
 ): Acontecimiento | null {
   const estado = partida.paises[pais];
   if (!conLaboral(estado)) return null;
@@ -170,7 +184,9 @@ export function votarLaboral(
   if (!cambio) return null;
   const { camara, laboral } = estado;
   const seVota = camara?.vota === true;
-  const prevision = seVota ? preverVotoLaboral(estado, cambio, { campana, pactos }) : null;
+  const prevision = seVota
+    ? preverVotoLaboral(estado, cambio, { campana, pactos, huelga: votosDeHuelga })
+    : null;
   const votos = prevision
     ? contarVotos(prevision, azar)
     : { aFavor: 0, enContra: 0, abstenciones: 0, aprobada: true };
@@ -201,7 +217,9 @@ export function votarLaboral(
       laboral: { cambio, antes, coste },
     },
   );
-  if (huelga > 0 && azar.probabilidad(huelga)) preverHuelga(partida, pais, fecha, azar);
+  if (!sinHuelga && huelga > 0 && azar.probabilidad(huelga)) {
+    preverHuelga(partida, pais, fecha, azar, 'laboral');
+  }
   return hecho;
 }
 

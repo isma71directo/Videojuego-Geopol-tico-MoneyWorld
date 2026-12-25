@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.38.0",
-  "actualizado": "2026-12-25T12:04:37Z",
+  "actualizado": "2026-12-25T12:17:50Z",
   "faseActiva": "fase-38",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fases 36 y 37 cerradas (PR #59). De la 38 está la reforma de las pensiones: edad de jubilación, pensión al jubilarse, mayores con pensión, cuentas de los trabajadores y fondo de reserva, con la proyección a veinte años y el pacto con sindicatos y empresarios.",
-    "siguientePaso": "Fase 38 (pensiones y huelgas): f38-t2, huelgas convocadas con fecha (ceder, reunirse, servicios mínimos, prohibir o campaña de opinión).",
+    "resumen": "Fases 36 y 37 cerradas (PR #59). De la 38 están la reforma de las pensiones, con su proyección a veinte años, y las huelgas: se convocan con fecha y, antes, se puede ceder, reunirse, fijar los servicios mínimos, hacer una campaña o prohibirlas.",
+    "siguientePaso": "Fase 38 (pensiones y huelgas): f38-t3, animación y sonido de las huelgas; después, cerrar la fase con la versión 0.39.0.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 (Fase 36) y 0.38.0 (Fase 37). Mientras tanto se sigue con la Fase 38 en la misma rama."
     ]
@@ -2088,15 +2088,15 @@
         {
           "id": "f38-t2",
           "titulo": "Huelgas sectoriales y generales (versión básica; se amplía en la Fase 66) y acciones del Ministerio de Trabajo",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f38-t3",
           "titulo": "Audiovisual: gráfico de la proyección de las pensiones y animación y sonido de las huelgas",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         }
       ]

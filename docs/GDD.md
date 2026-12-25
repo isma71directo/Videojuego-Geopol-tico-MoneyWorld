@@ -1141,6 +1141,21 @@ Motor en `src/sim/laboral.ts` y `ley-laboral.ts`; parámetros en `config/laboral
 - **Pantalla «Economía › Trabajo › Pensiones»:** pensionistas, pensión media, trabajadores por pensionista, satisfacción de los mayores, fondo y saldo; las cinco medidas, y los próximos veinte años con la reforma y sin ella (gráfico y tabla).
 - **La IA** retrasa la jubilación si las pensiones pesan mucho y las cuentas no salen, las sube si ha perdido el apoyo y ahorra si le sobra. Con las cuentas mal las congela un año; si ya lo hizo el anterior, suben la mitad que los precios.
 
+**Huelgas (tarea f38-t2; motor en `src/sim/huelgas.ts`, parámetros en `config/huelgas.json`):**
+
+- **Se convocan con fecha,** entre dos semanas y un mes antes, y salen en la agenda. Son generales o de un sector: transportes, sanidad, educación, industria, energía o campo. Como mucho hay dos convocadas a la vez y, entre dos que no son por una ley, pasan al menos dos meses y medio.
+- **Por qué:** una ley laboral, una reforma de las pensiones u otra medida que molesta a los sindicatos; sueldos que pierden frente a los precios; recortes en un servicio público; mucho paro, o una mala relación con el Gobierno. Las que son contra una ley se hacen antes de que se vote y, si la siguen muchos, le quitan votos.
+- **Seguimiento:** depende de la fuerza de los sindicatos, del malestar del país y del motivo. De quienes la siguen se descuentan los servicios mínimos, y lo que queda es la actividad que para: daña la economía, quita popularidad y empeora el servicio de ese sector.
+- **Antes del día se puede (decisiones del jugador, 25/12/2026):**
+  - *ceder:* retirar la ley, subir los sueldos del sector para siempre o dar ayudas una vez. Se desconvoca, y molesta a los empresarios;
+  - *reunirse con los sindicatos:* un acuerdo de paz social desconvoca todas; el pacto de una ley, la suya;
+  - *servicios mínimos:* con más, para menos el país y los sindicatos se molestan. Donde hay Parlamento, por encima del 50 % un tribunal los puede anular;
+  - *campaña de opinión:* cuesta dinero y puede salir bien o mal, sobre todo según la popularidad;
+  - *prohibirla:* cuesta popularidad (más donde hay Parlamento) y la relación con los sindicatos. A veces se hace igual, con menos seguimiento y riesgo de disturbios.
+- **El día de la huelga** se puede responder como a cualquier protesta (negociar, ceder, reprimir o esperar).
+- **Pantalla «Economía › Trabajo › Huelgas»:** fuerza y opinión de los sindicatos, riesgo de huelga en un año, las convocadas con lo que pararían y sus opciones, y las últimas.
+- En los demás países las huelgas ocurren sin convocatoria, según las mismas causas.
+
 ### 6.14 Sociedad, grupos sociales y opinión pública
 
 **Demografía:** población por grupos de edad (pirámide), natalidad, mortalidad, migración (entrada y salida, según la renta, la seguridad y las leyes), urbanización y población por región.
