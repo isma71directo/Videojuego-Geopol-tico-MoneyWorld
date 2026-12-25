@@ -13,6 +13,7 @@ import {
   type AccionConsejo,
 } from './medidas';
 import type { CambioFamilias } from './familias';
+import { decidirRegiones, type AccionRegional } from './decidir-regiones';
 import type { CambioMigracion } from './migracion';
 import { nombrar, type Nombramiento } from './ministros';
 import type { Partida } from './partida';
@@ -37,6 +38,8 @@ export type AccionGobierno =
   /** Presentar una ley de migración (tarea f35-t2). */
   | { tipo: 'migracion'; cambio: CambioMigracion }
   | { tipo: 'familias'; cambio: CambioFamilias }
+  /** Repartir la inversión, ayudar a una región o retirar su plan (tarea f36-t1). */
+  | { tipo: 'regiones'; accion: AccionRegional }
   | AccionAsesores
   | AccionConsejo;
 
@@ -63,6 +66,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return registrarMigracion(partida, accion.cambio, azar) !== null;
     case 'familias':
       return registrarFamilias(partida, accion.cambio, azar) !== null;
+    case 'regiones':
+      return decidirRegiones(partida, pais, accion.accion) !== null;
     case 'contratar':
     case 'aplicarAviso':
     case 'descartarAviso':

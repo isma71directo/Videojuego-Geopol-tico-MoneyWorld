@@ -1,13 +1,13 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.36.0",
-  "actualizado": "2026-12-24T16:37:00Z",
+  "actualizado": "2026-12-25T11:19:14Z",
   "faseActiva": "fase-36",
   "ultimaSesion": {
     "fecha": "2026-12-24",
-    "resumen": "Cerrada la Fase 35 (v0.36.0): población por edades, ley de migración, ley de familias, refugiados con decisión y acuerdos migratorios.",
-    "siguientePaso": "Preparar el plan de la Fase 36 (Población por región) y consultarlo con el jugador antes de empezar.",
-    "pendienteDelJugador": ["Revisar y fusionar el PR de la Fase 35"]
+    "resumen": "Fase 36 (v0.37.0): cada país reparte su población entre sus regiones. La gente se mueve hacia las que tienen más renta y más ciudad, las ciudades crecen y se decide a dónde va la inversión pública y qué regiones reciben un plan de ayuda.",
+    "siguientePaso": "Hacer f36-t2: pantalla Política › Regiones (mapa, tabla, reparto y planes), ficha de región con datos vivos y capa «cambio de población».",
+    "pendienteDelJugador": ["Nada pendiente: la PR #58 (v0.36.0) ya está fusionada."]
   },
   "etapas": [
     {
@@ -2006,20 +2006,20 @@
       "dependeDe": ["fase-35"],
       "hechoCuando": "La población de cada región evoluciona",
       "pruebaJugador": "Ver en la capa de población cómo crecen las capitales en 5 años",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f36-t1",
           "titulo": "Población por región y urbanización",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f36-t2",
           "titulo": "Pantalla de población y capa del mapa",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         },
         {

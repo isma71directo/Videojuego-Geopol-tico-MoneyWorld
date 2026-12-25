@@ -23,6 +23,7 @@ import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
 import { completarEfectos, faltanEfectos } from '../sim/efectos-impuestos';
 import { faltaPoblacion, ponerPoblacion } from '../sim/poblacion';
+import { faltanRegiones, ponerRegiones } from '../sim/regiones';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
 import {
@@ -416,6 +417,8 @@ export async function cambiarDePartida(
     );
     ponerPoblacion(partida, paises);
   }
+  // Guardada antes de la v0.37.0: sus regiones (tarea f36-t1).
+  if (faltanRegiones(partida)) ponerRegiones(partida);
   // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
   ponerTenedores(partida);
   if (faltaBanca(partida)) {

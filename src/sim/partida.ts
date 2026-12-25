@@ -32,6 +32,7 @@ import type { Demografia } from './demografia';
 import type { Familias } from './familias';
 import type { Migracion } from './migracion';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
+import { ponerRegiones, type Territorio } from './regiones';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
@@ -169,6 +170,8 @@ export interface EstadoPais extends ValoresIniciales {
   migracion?: Migracion;
   /** Las medidas de población: ayudas por hijo, permisos, guarderías… (src/sim/familias.ts). */
   familias?: Familias;
+  /** Sus regiones, a dónde va la inversión y los planes en marcha (Fase 36). */
+  territorio?: Territorio;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
@@ -307,6 +310,7 @@ export function crearPartida(
     paises: estados,
   };
   estrenarMigracion(partida, paises);
+  ponerRegiones(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

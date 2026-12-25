@@ -10,3 +10,5 @@ public/av/
 docs/creditos.md
 # Generado por scripts/datos/18-colores-banderas.ts (una línea por país).
 src/map/config/colores-banderas.json
+# Generado por scripts/datos/35-regiones-motor.ts (una línea).
+src/sim/config/regiones-iniciales.json

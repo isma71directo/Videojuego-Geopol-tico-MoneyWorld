@@ -13,6 +13,7 @@
 import { conDatos, type PaisConDatos, type TipoAcontecimiento } from './acontecimientos';
 import { crearAzar } from './azar';
 import config from './config/personajes.json';
+import territorio from './config/regiones.json';
 import { crecimientoInteranual, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import {
@@ -99,6 +100,7 @@ export type MotivoOpinion =
   | 'deficit'
   | 'escandalo'
   | 'dinero'
+  | 'cohesion'
   | 'cercania'
   | 'ayuda'
   | 'presion'
@@ -311,6 +313,9 @@ export function motivosDeOpinion(
     }
     case 'regiones':
       sumar('dinero', o.dinero * 100 * (parteDeLasRegiones(estado) / de2010.regiones - 1));
+      if (estado.territorio) {
+        sumar('cohesion', territorio.cohesion.opinion * (estado.territorio.cohesion - 50));
+      }
       break;
     case 'lider': {
       const otro = partida.paises[personaje.pais] as PaisConDatos;

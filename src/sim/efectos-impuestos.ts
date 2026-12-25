@@ -85,6 +85,8 @@ export interface EfectosImpuestos {
   };
   /** Cada mes desde que empezó (para los gráficos). */
   serie: { gini: number[]; empresas: number[] };
+  /** Los puntos de Gini que pone o quita lo que se separan las rentas de las regiones (Fase 36). */
+  territorio?: number;
   /** Lo previsto con los últimos impuestos aprobados (tarea f25-t2; solo el jugador). */
   prevista?: PrevisionRecordada;
 }
@@ -173,7 +175,8 @@ export function giniObjetivo(presupuesto: PresupuestoPais, economia: EconomiaPai
     base.gini +
       (pesoDeLosImpuestos(impuestos).reparto - base.reparto) +
       d.porParo * (economia.paro * 100 - base.paro) +
-      d.porAyudas * (ayudasDe(presupuesto, economia) - base.ayudas),
+      d.porAyudas * (ayudasDe(presupuesto, economia) - base.ayudas) +
+      (efectos.territorio ?? 0),
     Math.min(d.minimo, base.gini),
     Math.max(d.maximo, base.gini),
   );

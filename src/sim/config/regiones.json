@@ -1,0 +1,58 @@
+{
+  "$comentario": "La población de cada región (Fase 36; decisiones del jugador, 25/12/2026: ayudar a una región y repartir la inversión). Cifras al año. Motor en src/sim/regiones.ts.",
+  "$comentarioMueve": "Cuánta gente cambia de región: «ritmo», la parte que se va al año de una región por cada unidad de atractivo que le falta, según la renta del país. Atraen la renta («renta»; a partir de «saturaRenta», en logaritmo, apenas atrae más), las ciudades, sobre todo en los países con más campo («ciudades»), y un plan regional («plan»); frena que una región haya crecido mucho más que las demás («llena»). «maximo»: lo que puede cambiar una región en un año.",
+  "mueve": {
+    "ritmo": { "bajo": 0.03, "medio-bajo": 0.026, "medio-alto": 0.026, "alto": 0.021 },
+    "renta": 1,
+    "saturaRenta": 0.45,
+    "ciudades": 0.9,
+    "plan": 0.45,
+    "inversion": 0.5,
+    "llena": 0.8,
+    "maximo": 0.035,
+    "extranjeros": 1.4
+  },
+  "$comentarioUrbaniza": "La parte que vive en ciudades sube «base» más lo que crezca la economía por «crece», y cada vez menos cuanto más cerca está de «tope».",
+  "urbaniza": { "base": 0.012, "crece": 0.45, "limites": [0.004, 0.055], "tope": 0.96 },
+  "$comentarioInversion": "El reparto de la inversión pública: −1, toda la nueva a las grandes ciudades; 1, a las regiones con menos renta. «alMes»: lo que cambia cada mes hacia lo decidido. «brecha»: lo que se acercan (o alejan) al año las rentas de las regiones. «productividad»: lo que gana la economía al año al concentrar; deja de ganar cuando la brecha ha crecido «agota» y, al repartir, pierde «pierde» hasta que baja en la misma medida. «vivienda»: lo que se encarece al concentrar. «popularidad»: puntos al mes en las regiones que salen perdiendo.",
+  "inversion": {
+    "alMes": 0.08,
+    "brecha": 0.022,
+    "productividad": 0.0022,
+    "pierde": 0.0014,
+    "agota": 0.35,
+    "vivienda": 0.012,
+    "popularidad": 0.09
+  },
+  "$comentarioPlanes": "Los planes para una región: «gasto», lo que cuesta al año (tanto por uno de lo que produce la región), «crece», lo que crece de más su renta al año si todo se aprovecha, y «meses». «maximo»: cuántos a la vez. «critican»: puntos de popularidad que se pierden en las demás regiones; «gusta», los que se ganan en la suya. «empleo»: los puestos que da el gasto, por unidad de lo que produce el país. «aprovecha»: la parte del dinero que se nota, según la calidad de la administración territorial (de 0 a 100). «cancelar»: lo que cuesta retirarlo antes.",
+  "planes": {
+    "maximo": 3,
+    "meses": 48,
+    "tamanos": {
+      "pequeno": { "gasto": 0.012, "crece": 0.006 },
+      "mediano": { "gasto": 0.025, "crece": 0.012 },
+      "grande": { "gasto": 0.045, "crece": 0.019 }
+    },
+    "gusta": { "pequeno": 2, "mediano": 3.5, "grande": 5 },
+    "critican": { "pequeno": 0.25, "mediano": 0.6, "grande": 1.1 },
+    "empleo": 0.7,
+    "aprovecha": [0.35, 1],
+    "cancelar": 1.2
+  },
+  "$comentarioCohesion": "La cohesión territorial, de 0 a 100 (50, lo normal): sube si se acercan las rentas, si las regiones pierden menos gente que en 2010, si se reparte la inversión y si hay planes. «meses»: lo que tarda en notarse. «popularidad»: puntos al mes por cada 50 de diferencia. «gini»: puntos de desigualdad por la brecha.",
+  "cohesion": {
+    "brecha": 140,
+    "pierden": 900,
+    "reparto": 14,
+    "planes": 22,
+    "meses": 14,
+    "limites": [5, 95],
+    "popularidad": 0.12,
+    "gini": 5,
+    "opinion": 0.35
+  },
+  "$comentarioParo": "El paro de una región sube cuanto menor es su renta.",
+  "paro": { "renta": 0.85, "limites": [0.45, 2.2] },
+  "$comentarioIa": "Los demás países: la probabilidad al año de cambiar el reparto o de aprobar un plan.",
+  "ia": { "reparto": 0.12, "plan": 0.1, "deficit": 0.06 }
+}

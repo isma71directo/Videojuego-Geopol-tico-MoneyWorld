@@ -9,6 +9,7 @@ import type { Efecto } from '../av/sonido';
 import type { NombreIcono } from '../av/iconos';
 import type { TipoAccion } from '../sim/acciones-datos';
 import { ICONO_ACCION } from './iconos-acciones';
+import { nombreRegion } from '../sim/regiones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
 import type { ClaseHecho, TipoHecho } from '../sim/acontecimientos';
 import type { LeyVotada } from '../sim/parlamento';
@@ -86,6 +87,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeLaReunion(hecho, contexto.nombreDe),
     ...datosDeLosRefugiados(hecho),
     accion: accionDe(hecho),
+    region: hecho.territorio?.region ? nombreRegion(hecho.territorio.region) : '',
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -263,6 +265,23 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
       poner('enOtros', enteros(personas - entran - sinPermiso), 'neutro');
     }
   }
+  const { territorio } = hecho;
+  if (territorio?.renta !== undefined) {
+    const { renta, personas = 0 } = territorio;
+    poner('rentaRegion', `${conSigno(renta * 100)} %`, renta < 0 ? 'mal' : 'bien');
+    poner(
+      'habitantesRegion',
+      `${personas > 0 ? '+' : ''}${enteros(personas)}`,
+      personas < 0 ? 'mal' : 'bien',
+    );
+  }
+  if (territorio?.reparto !== undefined) {
+    poner(
+      'reparto',
+      `${conSigno(territorio.antes! * 100)} → ${conSigno(territorio.reparto * 100)}`,
+      'neutro',
+    );
+  }
   if (hecho.empleos) poner('empleos', enteros(hecho.empleos), hecho.empleos > 0 ? 'bien' : 'mal');
   if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
     const { de, tipo } = hecho.banco;
@@ -348,6 +367,10 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   familiasAprobada: 'familia',
   familiasRecortada: 'familia',
   familiasRechazada: 'parlamento',
+  repartoInversion: 'regiones',
+  planRegional: 'regiones',
+  planRetirado: 'regiones',
+  planRegionalAcaba: 'regiones',
   tiposSuben: 'tipoSube',
   tiposBajan: 'tipoBaja',
   peticionLograda: 'banco',

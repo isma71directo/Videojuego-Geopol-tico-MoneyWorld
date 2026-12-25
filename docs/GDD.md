@@ -1176,6 +1176,31 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 
 **Audiovisual (tarea f35-t4):** «Ver cómo cambia» pasa la pirámide de edades por todos los años hasta 2050; los que huyen se ven en el mapa con una línea hacia cada país y la cifra; el puesto fronterizo de la ventana cambia con lo que se decide; iconos de refugiados, familia y nacimientos, y cuatro sonidos.
 
+### 6.14 ter Las regiones de cada país (Fase 36)
+
+Los 203 países con regiones reparten entre ellas su población. De cada región se sabe cuántos viven en ella, su renta frente a la media del país y la parte que vive en ciudades. **La suma de las regiones es siempre la población del país.**
+
+**Cada mes:**
+- Lo que nace y muere se reparte según los habitantes; los que llegan de otros países van más a las regiones con más renta.
+- La gente cambia de región hacia las que tienen más renta y más ciudad, más deprisa en los países con menos renta. Una región que ya ha crecido mucho atrae menos (vivienda, servicios llenos).
+- Las ciudades crecen, y más deprisa cuanto más crece la economía.
+- El paro de cada región depende de su renta; la media es la del país.
+
+**A dónde va la inversión pública.** Una palanca de −100 (concentrar en las grandes ciudades) a +100 (repartir por las regiones con menos renta). Cambia poco a poco, un 8 % al mes.
+- **Concentrar:** la economía crece algo más hasta que la diferencia entre regiones ha subido un tercio; a cambio, las regiones con menos renta se vacían, la vivienda se encarece, hay más desigualdad y baja la cohesión.
+- **Repartir:** las rentas se acercan, se va menos gente y sube la cohesión; a cambio, la economía crece algo menos.
+- Lo critican las regiones que salen perdiendo, según cuánta gente vive en ellas.
+
+**Plan para una región.** Empresas, ayudas y obras durante cuatro años, en tres tamaños (1,2 %, 2,5 % y 4,5 % al año de lo que produce la región), tres a la vez como mucho.
+- Da empleos mientras dura, sube la renta de la región y se va menos gente (o vuelve).
+- Lo que se aprovecha depende de la administración territorial: con una mala, dos tercios del dinero se pierden.
+- Gusta en la región y se critica en las demás, más si la región ya tiene una renta alta.
+- Al acabar se van los empleos que pagaba el Estado y queda lo que la región ha crecido. Retirarlo antes cuesta popularidad.
+
+**Cohesión territorial** (de 0 a 100; 50, como en 2010): sube si las rentas se acercan, si las regiones pierden menos gente, si se reparte la inversión y con los planes. Mueve la popularidad cada mes, la desigualdad y la opinión de los presidentes de las regiones.
+
+**La IA** cambia el reparto si las regiones están descontentas o si la economía no crece, y ayuda a la región que más gente pierde si sus cuentas lo permiten.
+
 ### 6.15 Partidos, parlamento y elecciones
 
 **Ideología en 4 ejes** (de −100 a +100):
@@ -2123,11 +2148,13 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Hecho cuando:** la demografía evoluciona de forma creíble.
 
 #### Fase 36 — v0.37.0 · Población por región
-**Objetivo:** la población se reparte y se mueve dentro de cada país.
+**Objetivo:** la población se reparte y se mueve dentro de cada país (6.14 ter).
 **Tareas**
-1. Población por región y urbanización.
-2. Pantalla de población y capa del mapa.
+1. Población por región y urbanización, con el reparto de la inversión y los planes para una región.
+2. Pantalla de las regiones, ficha de cada región y capa del mapa.
 3. **Audiovisual:** flujos migratorios animados en el mapa.
+
+**Decisiones del jugador (25/12/2026):** se puede ayudar a una región que pierde habitantes (cuesta dinero y las demás lo critican) y repartir la inversión pública entre las grandes ciudades y las regiones con menos renta.
 
 **Tests:** la suma de la población de las regiones es igual a la del país en todo momento.
 **Prueba en el PC:** ver en la capa de población cómo crecen las capitales en 5 años.
@@ -3273,6 +3300,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 24/12/2026 | Demografía (Fase 35): política migratoria con palancas y acuerdos con otros países, cuatro medidas de población, decisión ante cada llegada grande de refugiados y ritmo real con proyección. | Respuestas del jugador al plan de la fase. |
 | 24/12/2026 | La migración cuadra en todo el mundo (quien cierra desvía llegadas a los demás) y hay un índice de convivencia que mueve la popularidad y las protestas (Fase 35). | Que cada palanca tenga ventajas y costes, y que lo que decide un país se note en los otros (pilar 9). |
 | 24/12/2026 | Los refugiados van sobre todo a los países vecinos, y lo que un país no acepta va a los demás. Se añade el acuerdo de enviar trabajadores, que solo sirve si hay empleos sin cubrir, y la promesa de dar más visados (Fase 35). | Que ninguna opción sea gratis y que también haya algo que ganar. |
+| 25/12/2026 | Regiones (Fase 36): planes para una región que pierde habitantes y palanca para repartir o concentrar la inversión, con un índice de cohesión territorial. | Respuestas del jugador al plan de la fase. |
+| 25/12/2026 | En las fases siguientes, las preguntas de diseño se escriben al terminar cada fase, pero el trabajo sigue con la opción recomendada; si el jugador responde otra cosa, se cambia. | Petición del jugador: «Lanzar estas preguntas pero sin parar». |
 
 ---
 

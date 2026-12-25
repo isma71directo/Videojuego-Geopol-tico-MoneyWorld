@@ -3394,6 +3394,26 @@
           "titular": "El Parlamento de {pais} rechaza la ley de familias",
           "texto": "El Gobierno pierde la votación y las medidas de población no cambian."
         },
+        "repartoInversion": {
+          "nombre": "Reparto de la inversión",
+          "titular": "{pais} cambia el reparto de la inversión pública",
+          "texto": "El dinero de las obras y las ayudas del Estado cambia de destino poco a poco. Las regiones que reciben menos lo critican."
+        },
+        "planRegional": {
+          "nombre": "Plan regional",
+          "titular": "{pais} aprueba un plan para {region}",
+          "texto": "El Estado paga empresas, ayudas y obras en la región durante cuatro años. Las demás regiones lo critican."
+        },
+        "planRetirado": {
+          "nombre": "Plan regional retirado",
+          "titular": "{pais} retira el plan para {region}",
+          "texto": "El Estado deja de pagar el plan antes de tiempo y se pierden los empleos que daba."
+        },
+        "planRegionalAcaba": {
+          "nombre": "Fin de un plan regional",
+          "titular": "Termina el plan para {region}",
+          "texto": "Han pasado los cuatro años del plan. Los empleos que pagaba el Estado se acaban, pero queda lo que la región ha crecido."
+        },
         "llegadaRefugiados": {
           "nombre": "Llegada de refugiados",
           "titular": "Llegan a {pais} {personas} refugiados de {origen}",
@@ -3454,7 +3474,10 @@
         "dineroPagado": "Dinero pagado",
         "acogidos": "Acogidos",
         "sinPermiso": "Entran sin permiso",
-        "enOtros": "Van a otros países"
+        "enOtros": "Van a otros países",
+        "rentaRegion": "Renta de la región",
+        "habitantesRegion": "Habitantes de la región",
+        "reparto": "Reparto (−100 a +100)"
       },
       "puntos": "{puntos} puntos",
       "resultados": {
@@ -6410,7 +6433,8 @@
         "ayuda": "La ayuda recibida en sus catástrofes",
         "presion": "La presión sobre su deuda",
         "acreedor": "La deuda suya que se ha comprado",
-        "lealtad": "Su lealtad"
+        "lealtad": "Su lealtad",
+        "cohesion": "La diferencia entre las regiones"
       },
       "recuerdos": {
         "conversacion": "La última conversación",

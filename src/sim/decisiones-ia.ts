@@ -165,6 +165,11 @@ export const DECISIONES_HACIENDA = {
   familiasAprobada: 'igualdad',
   familiasRecortada: 'igualdad',
   familiasRechazada: 'igualdad',
+  // Las regiones (src/sim/decidir-regiones.ts).
+  repartoInversion: 'territorial',
+  planRegional: 'territorial',
+  planRetirado: 'territorial',
+  planRegionalAcaba: 'territorial',
   pagoPublicado: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
@@ -280,6 +285,7 @@ export function anotarDecision(
     ley?: TipoLey;
     migracion?: Acontecimiento['migracion'];
     familias?: Acontecimiento['familias'];
+    territorio?: Acontecimiento['territorio'];
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
     fin?: Acontecimiento['fin'];
@@ -310,6 +316,7 @@ export function anotarDecision(
     ...(datos.ley ? { ley: datos.ley } : {}),
     ...(datos.migracion ? { migracion: datos.migracion } : {}),
     ...(datos.familias ? { familias: datos.familias } : {}),
+    ...(datos.territorio ? { territorio: datos.territorio } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),
     ...(datos.fin ? { fin: datos.fin } : {}),

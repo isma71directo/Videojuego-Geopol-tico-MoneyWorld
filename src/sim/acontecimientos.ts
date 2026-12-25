@@ -26,6 +26,7 @@ import type { Sistema } from './motor';
 import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
+import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
 import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
 import type { CambioDeMinistro } from './ministros';
@@ -144,6 +145,8 @@ export interface Acontecimiento {
   migracion?: { cambio: CambioMigracion; antes: PoliticaMigratoria; personas?: number };
   /** En una ley de familias: lo que cambia, cómo era antes y lo que cuesta de más al año (dólares). */
   familias?: { cambio: CambioFamilias; antes: PoliticaFamilias; coste: number };
+  /** En una decisión sobre las regiones: cuál, y qué cambia (src/sim/decidir-regiones.ts). */
+  territorio?: HechoRegional;
   /** Cuando sale o llega gente que huye: cuántos, de dónde y a dónde (src/sim/refugiados.ts). */
   refugiados?: HechoRefugiados;
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
