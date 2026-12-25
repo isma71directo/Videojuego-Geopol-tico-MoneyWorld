@@ -12,3 +12,5 @@ docs/creditos.md
 src/map/config/colores-banderas.json
 # Generado por scripts/datos/35-regiones-motor.ts (una línea).
 src/sim/config/regiones-iniciales.json
+# Generado por scripts/datos/39-energia.ts (una línea por país).
+src/sim/config/energia-2010.json

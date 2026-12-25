@@ -211,6 +211,14 @@ import metro from './iconos/metro.svg?raw';
 import puerto from './iconos/puerto.svg?raw';
 import aeropuerto from './iconos/aeropuerto.svg?raw';
 import peaje from './iconos/peaje.svg?raw';
+import centralCarbon from './iconos/central-carbon.svg?raw';
+import centralGas from './iconos/central-gas.svg?raw';
+import centralPetroleo from './iconos/central-petroleo.svg?raw';
+import centralNuclear from './iconos/central-nuclear.svg?raw';
+import centralHidraulica from './iconos/central-hidraulica.svg?raw';
+import centralEolica from './iconos/central-eolica.svg?raw';
+import centralSolar from './iconos/central-solar.svg?raw';
+import centralBiomasa from './iconos/central-biomasa.svg?raw';
 import hospital from './iconos/hospital.svg?raw';
 import tarjetaSanitaria from './iconos/tarjeta-sanitaria.svg?raw';
 import enfermera from './iconos/enfermera.svg?raw';
@@ -463,6 +471,14 @@ const ICONOS = {
   puerto,
   aeropuerto,
   peaje,
+  'central-carbon': centralCarbon,
+  'central-gas': centralGas,
+  'central-petroleo': centralPetroleo,
+  'central-nuclear': centralNuclear,
+  'central-hidraulica': centralHidraulica,
+  'central-eolica': centralEolica,
+  'central-solar': centralSolar,
+  'central-biomasa': centralBiomasa,
   hospital,
   'tarjeta-sanitaria': tarjetaSanitaria,
   enfermera,

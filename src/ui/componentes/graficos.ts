@@ -567,6 +567,8 @@ export interface Parte {
    * siempre el mismo color aunque falten otras (la leyenda sigue al ente, no a su posición).
    */
   color?: number;
+  /** Un color propio, fuera de los de las series (cada tipo de central tiene el suyo). */
+  tinta?: string;
   /** El valor que tenía la última vez que se vio: el bloque crece o mengua desde ahí. */
   antes?: number;
   /** Icono que acompaña a la parte en la leyenda (p. ej. cada sector, tarea f15-t4). */
@@ -584,7 +586,10 @@ export function barraDePartes(opciones: {
   formato?: (valor: number) => string;
 }): HTMLElement {
   const formato = opciones.formato ?? formatoPorDefecto;
-  const partes = opciones.partes.filter((p) => p.valor > 0).slice(0, COLORES_SERIES.length);
+  const partes = opciones.partes
+    .filter((p) => p.valor > 0)
+    .filter((p, i) => p.tinta || i < COLORES_SERIES.length);
+  const colorDe = (p: Parte, i: number): string => p.tinta ?? COLORES_SERIES[p.color ?? i]!;
   const total = partes.reduce((suma, p) => suma + p.valor, 0) || 1;
   const porcentaje = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 0 });
   const bloques = partes.map((parte, i) => {
@@ -601,7 +606,8 @@ export function barraDePartes(opciones: {
       cuota >= 0.1 ? porcentaje.format(cuota) : '',
     );
     bloque.style.flexGrow = String(parte.antes ?? parte.valor);
-    bloque.style.background = COLORES_SERIES[parte.color ?? i]!;
+    bloque.style.background = colorDe(parte, i);
+    if (parte.tinta) bloque.dataset.tinta = '';
     return bloque;
   });
   const barra = el('div', { class: 'partes__barra' }, ...bloques);
@@ -618,7 +624,7 @@ export function barraDePartes(opciones: {
     { class: 'grafico__leyenda grafico__leyenda--partes' },
     ...partes.map((parte, i) => {
       const muestra = el('span', { class: 'grafico__muestra grafico__muestra--cuadro' });
-      muestra.style.background = COLORES_SERIES[parte.color ?? i]!;
+      muestra.style.background = colorDe(parte, i);
       return el(
         'li',
         {},
@@ -662,7 +668,7 @@ export function barraDePartes(opciones: {
     const mostrar = (): void => {
       info.replaceChildren(
         filaInfo(
-          COLORES_SERIES[parte.color ?? i]!,
+          colorDe(parte, i),
           `${formato(parte.valor)} (${porcentaje.format(parte.valor / total)})`,
           parte.etiqueta,
         ),

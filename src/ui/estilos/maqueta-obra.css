@@ -123,6 +123,98 @@
   }
 }
 
+.maqueta__sombra {
+  fill: rgb(0 0 0 / 0.22);
+}
+
+.maqueta__cupula {
+  fill: #d7dfeb;
+  stroke: #9fb0c8;
+  stroke-width: 0.6;
+}
+
+.maqueta__monton {
+  fill: #2b2d33;
+  stroke: #45484f;
+  stroke-width: 0.6;
+}
+
+.maqueta__monton[data-de='biomasa'] {
+  fill: #7a5b35;
+  stroke: #9c7a4d;
+}
+
+.maqueta__mastil,
+.maqueta__palas {
+  fill: #eef3fa;
+  stroke: #8fa0ba;
+  stroke-width: 0.4;
+}
+
+.maqueta[data-momento='terminada'] .maqueta__palas {
+  animation: maqueta-palas 4s linear infinite;
+}
+
+.maqueta__panel > path:first-child {
+  fill: #23508f;
+  stroke: #c4d2e8;
+  stroke-width: 0.6;
+}
+
+.maqueta__rejilla {
+  fill: none;
+  stroke: #6f9be0;
+  stroke-width: 0.5;
+}
+
+.maqueta__orilla {
+  fill: #1f5e8f;
+}
+
+.maqueta__salto {
+  fill: none;
+  stroke: #dff1ff;
+  stroke-width: 2.4;
+  stroke-dasharray: 5 3;
+  animation: maqueta-salto 0.7s linear infinite;
+}
+
+.maqueta__humo circle {
+  fill: #9aa3b2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: maqueta-humo 4.2s linear infinite;
+}
+
+.maqueta__humo[data-que='vapor'] circle {
+  fill: #e9eff8;
+}
+
+@keyframes maqueta-palas {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes maqueta-salto {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+@keyframes maqueta-humo {
+  from {
+    opacity: 0.7;
+    transform: translate(0, 0) scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(16px, -20px) scale(1.7);
+  }
+}
+
 .maqueta__arbol {
   fill: #4b9a62;
   stroke: #7a5a3a;

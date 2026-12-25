@@ -35,6 +35,8 @@
   "mantener": 0.06,
   "$comentarioCerrar": "Cerrar edificios de una región: como mucho «maximo» de los que hay. «popularidad»: puntos que se pierden al cerrar el 10 % en una región con todo el país.",
   "cerrar": { "maximo": 0.4, "popularidad": 2.2 },
+  "$comentarioCentral": "Las centrales eléctricas: de una vez se pueden pedir «cuantas» como mucho, hasta «maximo» de lo que gasta el país. «nuclear»: la renta por habitante ($ de 2010) desde la que un país sin centrales nucleares puede hacer una; con menos, hace falta dar ayudas antes.",
+  "central": { "maximo": 0.3, "cuantas": 6, "nuclear": 9000 },
   "$comentarioCancelar": "Dejar una obra a medias quita estos puntos (según la parte hecha); lo gastado se pierde.",
   "cancelar": 1.5,
   "$comentarioRegion": "Lo que nota la región: «empleo», los puestos de trabajo por unidad de lo que produce el país; «renta», lo que crece al año por cada unidad gastada de lo que produce la región; «estado» y «plazas», cuánto atrae tener mejores servicios que en 2010 frente a las demás.",

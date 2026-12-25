@@ -1,0 +1,150 @@
+/* La electricidad: el mix, la demanda y las centrales (Fase 45). */
+.mix-anios {
+  margin: 0.9rem 0 0;
+}
+
+.mix-anios figcaption {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  margin-block-end: 0.4rem;
+}
+
+.mix-anios ol {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(4px, 1vw, 14px);
+  block-size: 190px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--borde);
+}
+
+.mix-anios li {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.mix-anios__hueco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: 0;
+}
+
+.mix-anios__hueco b {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.mix-anios__columna {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  inline-size: min(100%, 46px);
+  margin-inline: auto;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+  transform-origin: bottom;
+  animation: mix-crece 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.mix-anios__columna i {
+  flex: 1 1 0;
+  min-block-size: 1px;
+}
+
+.mix-anios li > span {
+  font-size: 0.74rem;
+  color: var(--texto-suave);
+  padding-block: 0.25rem;
+  white-space: nowrap;
+}
+
+.mix-anios li[data-previsto] .mix-anios__columna {
+  opacity: 0.62;
+}
+
+.mix-anios li[data-previsto] > span {
+  font-style: italic;
+}
+
+@keyframes mix-crece {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.energia__central {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+.energia__estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.energia__estado li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.energia__estado li[data-tono='mal'] {
+  border-color: var(--peligro);
+}
+
+.energia__estado li[data-tono='bien'] {
+  border-color: var(--hecha);
+}
+
+.energia__falta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--peligro);
+  border-radius: var(--radio-pequeno);
+}
+
+.energia__falta svg {
+  flex: none;
+  color: var(--en-curso);
+  animation: bombilla-falla 2.8s steps(1) infinite;
+}
+
+@keyframes bombilla-falla {
+  0%,
+  46%,
+  54%,
+  72%,
+  100% {
+    opacity: 1;
+  }
+
+  50%,
+  70% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mix-anios__columna,
+  .energia__falta svg {
+    animation: none;
+  }
+}

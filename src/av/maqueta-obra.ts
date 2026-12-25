@@ -4,6 +4,7 @@
  * adorno: lo que cuenta está escrito al lado.
  */
 import { crearAzar } from '../sim/azar';
+import type { TipoCentral } from '../sim/energia-2010';
 import { INFRA, type TipoInfra } from '../sim/infraestructuras';
 import { svg } from '../ui/componentes/graficos';
 import '../ui/estilos/maqueta-obra.css';
@@ -57,6 +58,65 @@ const EDIFICIOS: Readonly<Partial<Record<TipoInfra, readonly Cuerpo[]>>> = {
     { x: 6.4, y: 0.6, ancho: 0.8, fondo: 0.8, plantas: 6, tono: 'pared' },
     { x: 2, y: 2.1, ancho: 0.8, fondo: 1, plantas: 1, tono: 'acento' },
     { x: 4, y: 2.1, ancho: 0.8, fondo: 1, plantas: 1, tono: 'acento' },
+  ],
+};
+/** Las centrales eléctricas (tarea f45-t3): sus naves y, aparte, lo que las distingue. */
+const NAVES: Readonly<Partial<Record<TipoCentral, readonly Cuerpo[]>>> = {
+  carbon: [
+    { x: 0.7, y: 0.8, ancho: 2.4, fondo: 2.4, plantas: 5, tono: 'pared', ciego: true },
+    { x: 3.1, y: 0.8, ancho: 2.6, fondo: 2.4, plantas: 2, tono: 'claro' },
+  ],
+  gas: [
+    { x: 0.7, y: 1, ancho: 4.6, fondo: 2.2, plantas: 2, tono: 'claro' },
+    { x: 0.7, y: 3.8, ancho: 2.2, fondo: 1.4, plantas: 1, tono: 'acento' },
+  ],
+  petroleo: [{ x: 0.7, y: 0.8, ancho: 3.4, fondo: 2.2, plantas: 3, tono: 'pared' }],
+  nuclear: [{ x: 3.4, y: 4.4, ancho: 3.8, fondo: 1.6, plantas: 2, tono: 'claro' }],
+  biomasa: [
+    { x: 0.7, y: 1, ancho: 3.2, fondo: 2.4, plantas: 3, tono: 'ladrillo' },
+    { x: 3.9, y: 1.4, ancho: 1.6, fondo: 1.6, plantas: 1, tono: 'claro' },
+  ],
+};
+/** Lo que no es un cuerpo: chimeneas, torres de refrigeración, tanques, molinos, paneles y la presa. */
+interface Pieza {
+  que: 'chimenea' | 'torre' | 'tanque' | 'cupula' | 'monton' | 'molino' | 'paneles' | 'presa';
+  x: number;
+  y: number;
+  radio: number;
+  alto: number;
+}
+const PIEZAS: Readonly<Record<TipoCentral, readonly Pieza[]>> = {
+  carbon: [
+    { que: 'chimenea', x: 6.4, y: 1.4, radio: 0.42, alto: 74 },
+    { que: 'monton', x: 2, y: 5.2, radio: 1.2, alto: 15 },
+    { que: 'monton', x: 4.6, y: 5.4, radio: 1, alto: 12 },
+  ],
+  gas: [
+    { que: 'chimenea', x: 6.2, y: 1.6, radio: 0.4, alto: 46 },
+    { que: 'chimenea', x: 6.2, y: 3.2, radio: 0.4, alto: 46 },
+    { que: 'tanque', x: 5, y: 5.2, radio: 0.9, alto: 14 },
+  ],
+  petroleo: [
+    { que: 'chimenea', x: 5.4, y: 1.4, radio: 0.42, alto: 66 },
+    { que: 'tanque', x: 2, y: 4.9, radio: 1.15, alto: 20 },
+    { que: 'tanque', x: 5, y: 4.9, radio: 1.15, alto: 20 },
+  ],
+  nuclear: [
+    { que: 'torre', x: 2, y: 1.8, radio: 1.35, alto: 50 },
+    { que: 'torre', x: 5.6, y: 1.6, radio: 1.35, alto: 50 },
+    { que: 'cupula', x: 1.7, y: 5, radio: 1.05, alto: 28 },
+  ],
+  hidraulica: [{ que: 'presa', x: 4, y: 3.4, radio: 1, alto: 44 }],
+  eolica: [
+    { que: 'molino', x: 1.6, y: 1.6, radio: 20, alto: 50 },
+    { que: 'molino', x: 5.8, y: 2.2, radio: 21, alto: 54 },
+    { que: 'molino', x: 3.4, y: 5.2, radio: 21, alto: 54 },
+  ],
+  solar: [{ que: 'paneles', x: 0, y: 0, radio: 1, alto: 9 }],
+  biomasa: [
+    { que: 'chimenea', x: 6.3, y: 1.4, radio: 0.36, alto: 52 },
+    { que: 'tanque', x: 4.6, y: 4.8, radio: 0.85, alto: 30 },
+    { que: 'monton', x: 2, y: 5.2, radio: 1.1, alto: 10 },
   ],
 };
 /** Las que se alargan en vez de crecer: a qué altura van (píxeles), lo anchas que son y lo que pasa por ellas. */
@@ -332,6 +392,197 @@ function delante(tipo: TipoInfra, acabada: boolean): SVGElement[] {
   ];
 }
 
+/** Una elipse en el suelo, o a una altura: lo que se ve de un círculo. */
+const elipse = (x: number, y: number, radio: number, z = 0): [Punto, number, number] => [
+  iso(x, y, z),
+  radio * U * 1.3,
+  radio * U * 0.7,
+];
+/** Un cuerpo redondo, con otro radio abajo, en medio y arriba. */
+function redondo(
+  { x, y, radio, alto }: Pieza,
+  tono: string,
+  [abajo, medio, arriba]: readonly [number, number, number] = [1, 1, 1],
+): SVGElement {
+  const [[cx, base], a, b] = elipse(x, y, radio);
+  const tapa = base - alto;
+  const lado = (s: 1 | -1): string => {
+    const [r0, r1, r2] = [abajo * a * s, medio * a * s, arriba * a * s];
+    return s < 0
+      ? `M${n1(cx + r0)} ${n1(base)}Q${n1(cx + 2 * r1 - (r0 + r2) / 2)} ${n1(base - alto * 0.55)} ${n1(cx + r2)} ${n1(tapa)}`
+      : `L${n1(cx + r2)} ${n1(tapa)}Q${n1(cx + 2 * r1 - (r0 + r2) / 2)} ${n1(base - alto * 0.55)} ${n1(cx + r0)} ${n1(base)}`;
+  };
+  const suelo = `A${n1(abajo * a)} ${n1(abajo * b)} 0 0 1 ${n1(cx - abajo * a)} ${n1(base)}z`;
+  return svg(
+    'g',
+    { 'data-tono': tono },
+    svg('path', { class: 'maqueta__izquierda', d: `${lado(-1)}${lado(1)}${suelo}` }),
+    // (La sombra, en la mitad derecha.)
+    svg('path', {
+      class: 'maqueta__sombra',
+      d: `M${n1(cx + arriba * a * 0.25)} ${n1(tapa)}${lado(1)}A${n1(abajo * a)} ${n1(abajo * b)} 0 0 1 ${n1(cx + abajo * a * 0.25)} ${n1(base + abajo * b * 0.97)}z`,
+    }),
+    svg('ellipse', {
+      class: 'maqueta__techo',
+      cx: n1(cx),
+      cy: n1(tapa),
+      rx: n1(arriba * a),
+      ry: n1(arriba * b),
+    }),
+  );
+}
+/** El humo o el vapor que sale de una pieza. */
+function humo({ x, y, alto }: Pieza, que: 'humo' | 'vapor'): SVGElement {
+  const [cx, base] = iso(x, y, alto);
+  return svg(
+    'g',
+    { class: 'maqueta__humo', 'data-que': que },
+    ...[0, 1, 2].map((i) =>
+      svg('circle', {
+        cx: n1(cx),
+        cy: n1(base - 2),
+        r: que === 'vapor' ? 8 : 4.5,
+        style: `animation-delay: ${-1.4 * i}s`,
+      }),
+    ),
+  );
+}
+function pieza(p: Pieza, tipo: TipoCentral, acabada: boolean): SVGElement[] {
+  const [cx, base] = iso(p.x, p.y);
+  if (p.que === 'chimenea') {
+    return [
+      redondo(p, tipo === 'gas' ? 'claro' : 'ladrillo', [1.15, 0.95, 0.8]),
+      ...(acabada ? [humo(p, 'humo')] : []),
+    ];
+  }
+  if (p.que === 'torre') {
+    return [redondo(p, 'claro', [1, 0.66, 0.74]), ...(acabada ? [humo(p, 'vapor')] : [])];
+  }
+  if (p.que === 'tanque') return [redondo(p, tipo === 'petroleo' ? 'pared' : 'claro')];
+  if (p.que === 'cupula') {
+    const [, a] = elipse(p.x, p.y, p.radio);
+    const cuerpoAlto = p.alto * 0.55;
+    const y = base - cuerpoAlto;
+    return [
+      redondo({ ...p, alto: cuerpoAlto }, 'claro'),
+      svg('path', {
+        class: 'maqueta__cupula',
+        d: `M${n1(cx - a)} ${n1(y)}A${n1(a)} ${n1(p.alto * 0.62)} 0 0 1 ${n1(cx + a)} ${n1(y)}A${n1(a)} ${n1(p.radio * U * 0.7)} 0 0 1 ${n1(cx - a)} ${n1(y)}z`,
+      }),
+    ];
+  }
+  if (p.que === 'monton') {
+    const [, a, b] = elipse(p.x, p.y, p.radio);
+    return [
+      svg('path', {
+        class: 'maqueta__monton',
+        'data-de': tipo,
+        d: `M${n1(cx - a)} ${n1(base)}Q${n1(cx - a * 0.3)} ${n1(base - p.alto * 1.5)} ${n1(cx + a * 0.2)} ${n1(base - p.alto)}T${n1(cx + a)} ${n1(base)}A${n1(a)} ${n1(b)} 0 0 1 ${n1(cx - a)} ${n1(base)}z`,
+      }),
+    ];
+  }
+  if (p.que === 'molino') {
+    const eje = base - p.alto;
+    const pala = `M${n1(cx - 1.1)} ${n1(eje)}L${n1(cx)} ${n1(eje - p.radio)}L${n1(cx + 1.6)} ${n1(eje - 5)}z`;
+    return [
+      svg('path', {
+        class: 'maqueta__mastil',
+        d: `M${n1(cx - 1.7)} ${n1(base)}L${n1(cx - 0.9)} ${n1(eje)}h1.8L${n1(cx + 1.7)} ${n1(base)}z`,
+      }),
+      ...(p.alto > 40
+        ? [
+            svg(
+              'g',
+              {
+                class: 'maqueta__palas',
+                style: `transform-origin: ${n1(cx)}px ${n1(eje)}px; animation-delay: ${n1(-p.x)}s`,
+              },
+              ...[0, 120, 240].map((g) =>
+                svg('path', { d: pala, transform: `rotate(${g} ${n1(cx)} ${n1(eje)})` }),
+              ),
+              svg('circle', { cx: n1(cx), cy: n1(eje), r: 1.9 }),
+            ),
+          ]
+        : []),
+    ];
+  }
+  return [];
+}
+/** Los paneles, en filas: se ponen de una en una. */
+function paneles(hecho: number, alto: number): SVGElement[] {
+  const filas: [number, number][] = [];
+  for (let y = 0.6; y < 6.2; y += 1.45) for (const x of [0.5, 4.2]) filas.push([x, y]);
+  return filas.slice(0, Math.ceil(hecho * filas.length)).map(([x, y]) => {
+    const placa = [
+      iso(x, y, alto),
+      iso(x + 3.3, y, alto),
+      iso(x + 3.3, y + 0.95, 1.5),
+      iso(x, y + 0.95, 1.5),
+    ];
+    const rayas = [1, 2, 3, 4].map((i) => {
+      const [a, b] = [iso(x + 0.66 * i, y, alto), iso(x + 0.66 * i, y + 0.95, 1.5)];
+      return `M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}`;
+    });
+    return svg(
+      'g',
+      { class: 'maqueta__panel' },
+      svg('path', { d: camino(placa) }),
+      svg('path', { class: 'maqueta__rejilla', d: rayas.join('') }),
+    );
+  });
+}
+/** La presa: el agua que sujeta, el muro, que sube, y lo que cae por él. */
+function presa(hecho: number, alto: number, acabada: boolean): SVGElement[] {
+  const [w, d] = SOLAR;
+  const z = Math.max(1, hecho * alto);
+  const lleno = acabada ? alto * 0.8 : 0;
+  const [y0, y1] = [3, 4];
+  return [
+    // El agua de arriba, por detrás del muro.
+    ...(lleno > 0
+      ? [
+          svg('path', {
+            class: 'maqueta__mar',
+            d: camino([iso(0, 0, lleno), iso(w, 0, lleno), iso(w, y0, lleno), iso(0, y0, lleno)]),
+          }),
+          svg('path', {
+            class: 'maqueta__orilla',
+            d: camino([iso(w, 0), iso(w, y0), iso(w, y0, lleno), iso(w, 0, lleno)]),
+          }),
+        ]
+      : []),
+    // El río, por delante.
+    svg('path', {
+      class: 'maqueta__mar',
+      d: camino([iso(2.6, y1), iso(5.4, y1), iso(5.4, d), iso(2.6, d)]),
+    }),
+    cuerpo({ x: 0, y: y0, ancho: w, fondo: y1 - y0, plantas: 4, tono: 'claro', ciego: true }, z),
+    ...(acabada
+      ? [
+          svg('path', {
+            class: 'maqueta__salto',
+            d: [3.1, 3.7, 4.3, 4.9]
+              .map((x) => {
+                const [a, b] = [iso(x, y1, alto * 0.78), iso(x, y1 + 0.2)];
+                return `M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}`;
+              })
+              .join(''),
+          }),
+        ]
+      : []),
+  ];
+}
+/** Lo propio de cada central, según lo que está hecho. */
+function deLaCentral(tipo: TipoCentral, hecho: number, acabada: boolean): SVGElement[] {
+  const parte = Math.max(0, Math.min(1, acabada ? 1 : hecho));
+  if (tipo === 'hidraulica') return presa(parte, PIEZAS.hidraulica[0]!.alto, acabada);
+  if (tipo === 'solar') return paneles(parte, PIEZAS.solar[0]!.alto);
+  if (parte < 0.04) return [];
+  return [...PIEZAS[tipo]]
+    .sort((a, b) => a.x + a.y - (b.x + b.y))
+    .flatMap((p) => pieza({ ...p, alto: p.alto * parte }, tipo, acabada));
+}
+
 export type MomentoObra = 'solar' | 'obras' | 'parada' | 'terminada';
 
 /**
@@ -339,7 +590,9 @@ export type MomentoObra = 'solar' | 'obras' | 'parada' | 'terminada';
  * parada o se inaugura.
  */
 export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra): SVGSVGElement {
-  const cuerpos = [...(EDIFICIOS[tipo] ?? [])].sort((a, b) => a.x + a.y - (b.x + b.y));
+  const cuerpos = [...(EDIFICIOS[tipo] ?? NAVES[tipo as TipoCentral] ?? [])].sort(
+    (a, b) => a.x + a.y - (b.x + b.y),
+  );
   const total = cuerpos.reduce((t, c) => t + c.plantas, 0);
   // Se levantan de uno en uno, por plantas; lo primero, los cimientos.
   let queda = momento === 'terminada' ? total : Math.max(0, Math.min(1, hecho)) * total;
@@ -365,6 +618,12 @@ export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra
   const via = VIAS[tipo];
   if (via) piezas.push(...trazado(via, acabada ? 1 : hecho, acabada));
   piezas.unshift(...delante(tipo, acabada));
+  if (INFRA[tipo].central) {
+    const suyas = deLaCentral(tipo as TipoCentral, hecho, acabada);
+    // (Las torres de una nuclear van detrás de sus naves; lo demás, delante.)
+    if (tipo === 'nuclear') piezas.unshift(...suyas);
+    else piezas.push(...suyas);
+  }
   const [w, d] = SOLAR;
   const azar = crearAzar(7);
   return svg(

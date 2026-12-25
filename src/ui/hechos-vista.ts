@@ -320,6 +320,13 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
       });
     }
   }
+  if (hecho.energia?.falta) {
+    poner(
+      'faltaElectricidad',
+      `${Math.round(1000 * hecho.energia.falta) / 10} %`.replace('.', ','),
+      'mal',
+    );
+  }
   if (hecho.empleos) poner('empleos', enteros(hecho.empleos), hecho.empleos > 0 ? 'bien' : 'mal');
   if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
     const { de, tipo } = hecho.banco;
@@ -440,6 +447,8 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   empresaQuiebra: 'peaje',
   peajesDecididos: 'peaje',
   peajesFin: 'peaje',
+  politicaEnergia: 'energia',
+  faltaLuz: 'bombilla',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
   planRetirado: 'plan-regional',

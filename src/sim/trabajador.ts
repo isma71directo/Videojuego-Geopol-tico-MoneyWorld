@@ -23,6 +23,7 @@ import { sistemaLaboral } from './ley-laboral';
 import { sistemaPensiones } from './ley-pensiones';
 import { sistemaEducacion } from './ley-educacion';
 import { sistemaInfraestructuras } from './decidir-infraestructuras';
+import { sistemaEnergia } from './decidir-energia';
 import { sistemaSanidad } from './ley-sanidad';
 import { sistemaEpidemias } from './alerta-sanitaria';
 import { sistemaDecisiones } from './decisiones-ia';
@@ -62,6 +63,7 @@ const sistemas = [
   sistemaLaboral,
   sistemaPensiones,
   sistemaInfraestructuras,
+  sistemaEnergia,
   sistemaSanidad,
   sistemaEducacion,
   sistemaEpidemias,

@@ -9,7 +9,7 @@ import {
   INFRA,
   porRegiones,
   resumenDe,
-  TIPOS_INFRA,
+  SIN_CENTRALES,
   type TipoInfra,
 } from '../sim/infraestructuras';
 import { sonar } from './componentes/sonidos';
@@ -94,7 +94,7 @@ export function vistaPanorama(opciones: OpcionesPanorama): VistaRefrescable {
         el(
           'tbody',
           {},
-          ...TIPOS_INFRA.map((id) => {
+          ...SIN_CENTRALES.map((id) => {
             const r = resumenDe(estado, id);
             const cambio = Math.round(r.estado - base[id].estado);
             return el(

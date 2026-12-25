@@ -714,6 +714,10 @@
   height: 28px;
 }
 
+.partes__bloque[data-tinta] {
+  color: #0b1322;
+}
+
 .partes__bloque {
   display: flex;
   flex-basis: 0;

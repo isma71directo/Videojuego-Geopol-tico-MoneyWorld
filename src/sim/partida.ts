@@ -38,6 +38,7 @@ import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
 import { ponerEducacion, type Educacion } from './educacion';
 import { ponerConexion } from './transporte';
+import { ponerEnergia, type Energia } from './energia';
 import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
 import { ponerSanidad, type Sanidad } from './sanidad';
 import type { AlertaSanitaria } from './alerta-sanitaria';
@@ -197,6 +198,8 @@ export interface EstadoPais extends ValoresIniciales {
   educacion?: Educacion;
   /** Sus hospitales, colegios, universidades, prisiones y comisarías, por regiones (Fase 42). */
   infraestructuras?: Infraestructuras;
+  /** La electricidad: lo que se gasta, lo que se produce y lo que se decide para las centrales (Fase 45). */
+  energia?: Energia;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -344,6 +347,7 @@ export function crearPartida(
   ponerEducacion(partida);
   ponerInfraestructuras(partida);
   ponerConexion(partida);
+  ponerEnergia(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

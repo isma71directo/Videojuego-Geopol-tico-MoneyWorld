@@ -114,6 +114,7 @@ import { crearObrasMapa } from './obras-mapa';
 import { vistaObras } from './obras-vista';
 import { vistaPanorama } from './panorama-infra';
 import { crearRedes } from './redes-mapa';
+import { vistaEnergia } from './energia-vista';
 import { vistaTransporte } from './transporte-vista';
 import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
@@ -1690,12 +1691,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           },
         }).elemento,
     );
+    // La electricidad, con sus centrales (Fase 45); lo mismo, en su ministerio.
+    ponerContenidoPestana(
+      'infraestructuras',
+      'energia',
+      () => vistaEnergia({ ...gobierno, lugares }).elemento,
+    );
     // Las infraestructuras que lleva cada uno (Fase 42).
     for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
-      ponerContenidoPestana(
-        elementoDeMinisterio(ministerio),
-        'infraestructuras',
-        () => vistaInfraestructuras(gobierno, ministerio).elemento,
+      ponerContenidoPestana(elementoDeMinisterio(ministerio), 'infraestructuras', () =>
+        ministerio === 'energia'
+          ? vistaEnergia({ ...gobierno, lugares, enElMinisterio: true }).elemento
+          : vistaInfraestructuras(gobierno, ministerio).elemento,
       );
     }
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.

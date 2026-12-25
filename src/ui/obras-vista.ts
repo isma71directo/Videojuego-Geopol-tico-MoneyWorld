@@ -25,19 +25,24 @@ import {
   obrasEnMarcha,
   parteHecha,
   tiposDe,
+  zonasDe,
   type InfraRegional,
   type ObraInfra,
   type TipoInfra,
 } from '../sim/infraestructuras';
 import { sumarMeses } from '../sim/efectos';
+import { riosLibres } from '../sim/energia';
+import type { TipoCentral } from '../sim/energia-2010';
 import {
   condicionesDeCierre,
   condicionesDeObra,
   disgustoDeCancelar,
+  impedimentoNueva,
   maximoDeCierre,
   maximoDeObra,
   mesesDeRetraso,
   plazasDeUno,
+  recursoEn,
   riesgosDe,
   trasLaObra,
   type AccionObra,
@@ -48,9 +53,27 @@ import { MINISTERIOS, type Ministerio } from '../sim/presupuesto';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
-import { boton, botonesDePartes, cifra, nota, porCiento, puntos, tonoDe } from './gobierno-piezas';
+import {
+  boton,
+  botonesDePartes,
+  cambioPorCiento,
+  cifra,
+  nota,
+  porCiento,
+  puntos,
+  tonoDe,
+} from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
-import { cuantasInfra, ICONO_INFRA, nombreEnlace, unidadInfra } from './nombres-infraestructuras';
+import {
+  cuantasInfra,
+  ICONO_INFRA,
+  nombreEnlace,
+  nombreInfra,
+  porMwh,
+  potencia,
+  teravatios,
+  unidadInfra,
+} from './nombres-infraestructuras';
 import { conUnaVecina, puedeEmpresa, quienPaga } from './enlaces-vista';
 import { esEnlace, loHariaUnaEmpresa } from '../sim/transporte';
 import { nombreMinisterio } from './nombres-gobierno';
@@ -149,9 +172,12 @@ export function pedirObra(
           { class: 'gob__cifras' },
           cifra(t(`${v}.ahorro`), t(`${v}.alAnio`, { n: dolares(c.ahorra) }), 'bien'),
           ...loQueCambia(suya, tras, tipo),
+          ...(c.indemniza
+            ? [cifra(t('juego.energia.indemniza'), dolares(c.indemniza), 'mal')]
+            : []),
           cifra(t(`${v}.popularidad`), conSigno(c.popularidad), tonoDe(c.popularidad)),
         ),
-        nota(t(`${v}.notaCerrar`)),
+        nota(t(INFRA[tipo].central ? 'juego.energia.notaCerrar' : `${v}.notaCerrar`)),
         empezar(
           { tipo: 'cerrar', que: tipo, region, edificios: c.edificios },
           t(`${v}.cerrar`, { cuantos: cuantasInfra(tipo, c.edificios) }),
@@ -200,9 +226,18 @@ export function pedirObra(
         { class: 'gob__cifras' },
         cifra(t(`${v}.coste`), p.paga ? t('juego.transporte.pagaEmpresa') : dolares(c.coste)),
         cifra(t(`${v}.acaba`), formatearMes(sumarMeses(partida.fecha, dura))),
-        cifra(t(`${v}.plazas`, { unidad: unidadInfra(tipo) }), `+${enteros(c.plazas)}`, 'bien'),
+        INFRA[tipo].central
+          ? cifra(t('juego.energia.nuevaPotencia'), `+${potencia(c.plazas)}`, 'bien')
+          : cifra(t(`${v}.plazas`, { unidad: unidadInfra(tipo) }), `+${enteros(c.plazas)}`, 'bien'),
+        ...elRecurso(estado, tipo, region),
         ...loQueCambia(suya, tras, tipo),
-        cifra(t(`${v}.mantener`), t(`${v}.alAnio`, { n: dolares(p.paga ? 0 : c.mantener) })),
+        INFRA[tipo].central
+          ? cifra(
+              t(`juego.energia.${c.mantener > 0 ? 'costara' : 'dara'}`),
+              t(`${v}.alAnio`, { n: dolares(Math.abs(c.mantener)) }),
+              c.mantener > 0 ? 'mal' : 'bien',
+            )
+          : cifra(t(`${v}.mantener`), t(`${v}.alAnio`, { n: dolares(p.paga ? 0 : c.mantener) })),
         cifra(t(`${v}.empleos`), enteros(empleosDe(estado, (12 * c.coste) / dura))),
         cifra(
           t(`${v}.popularidad`),
@@ -242,7 +277,10 @@ export function pedirObra(
   }
   if (esEnlace(tipo))
     return [partes, ...conUnaVecina({ partida, decidir }, estado, tipo, region, repintar)];
-  const impide = impedimentoObra(estado, tipo, region);
+  const impide =
+    hacer === 'cerrar'
+      ? impedimentoObra(estado, tipo, region)
+      : impedimentoNueva(estado, tipo, region);
   if (impide) return [partes, nota(t(`${v}.impide.${impide}`, { n: String(obras.cola.maximo) }))];
   const maximo =
     hacer === 'cerrar'
@@ -254,10 +292,12 @@ export function pedirObra(
   if (maximo === 1) return [partes, cuerpo];
   const cuantos = crearDeslizador({
     etiqueta: t(`${v}.${INFRA[tipo].red ? 'cuanto' : 'cuantos'}.${hacer}`),
-    ayuda: t(`${v}.cuantos.ayuda`, {
-      n: enteros(plazasDeUno(estado, tipo)),
-      unidad: unidadInfra(tipo),
-    }),
+    ayuda: INFRA[tipo].central
+      ? t('juego.energia.cadaUna', { n: potencia(plazasDeUno(estado, tipo)) })
+      : t(`${v}.cuantos.ayuda`, {
+          n: enteros(plazasDeUno(estado, tipo)),
+          unidad: unidadInfra(tipo),
+        }),
     min: 1,
     max: maximo,
     paso: maximo > 200 ? 10 : 1,
@@ -272,12 +312,55 @@ export function pedirObra(
   return [partes, cuantos.elemento, cuerpo];
 }
 
+/** El viento, el sol o los ríos de la región de una central. */
+function elRecurso(estado: EstadoInfra, tipo: TipoInfra, region: string): HTMLElement[] {
+  if (tipo === 'hidraulica') {
+    const libres = riosLibres(estado)[zonasDe(estado).indexOf(region)] ?? 0;
+    return [cifra(t('juego.energia.recurso.hidraulica'), potencia(libres))];
+  }
+  if (tipo !== 'eolica' && tipo !== 'solar') return [];
+  const da = recursoEn(estado, tipo, region) - 1;
+  return [cifra(t(`juego.energia.recurso.${tipo}`), cambioPorCiento(da), tonoDe(redondo(10 * da)))];
+}
+/** Lo que produce ese tipo, lo que cuesta la electricidad y lo que se puede producir: antes y después. */
+function loQueCambiaLaLuz(
+  [antes, tras]: NonNullable<ReturnType<typeof trasLaObra>['energia']>,
+  tipo: TipoCentral,
+): HTMLElement[] {
+  const falta = redondo(tras.falta - antes.falta);
+  return [
+    cifra(
+      t('juego.energia.produce', { tipo: nombreInfra(tipo) }),
+      deAa(teravatios(antes.genera[tipo]), teravatios(tras.genera[tipo])),
+    ),
+    cifra(
+      t('juego.energia.cuesta'),
+      deAa(porMwh(antes.coste), porMwh(tras.coste)),
+      tonoDe(redondo(antes.coste - tras.coste)),
+    ),
+    cifra(
+      t('juego.energia.margen'),
+      deAa(porCiento(antes.margen), porCiento(tras.margen)),
+      tras.margen < 1 ? 'mal' : undefined,
+    ),
+    ...(falta || tras.falta > 0.01
+      ? [
+          cifra(
+            t('juego.energia.falta'),
+            deAa(teravatios(antes.falta), teravatios(tras.falta)),
+            tonoDe(-falta),
+          ),
+        ]
+      : []),
+  ];
+}
 /** La ocupación, el estado y la calidad: antes y después. */
 function loQueCambia(
   antes: InfraRegional,
-  { region: despues, servicio, conexion }: ReturnType<typeof trasLaObra>,
+  { region: despues, servicio, conexion, energia }: ReturnType<typeof trasLaObra>,
   tipo: TipoInfra,
 ): HTMLElement[] {
+  if (energia) return loQueCambiaLaLuz(energia, tipo as TipoCentral);
   return [
     cifra(
       t('juego.infraestructuras.cifras.uso'),

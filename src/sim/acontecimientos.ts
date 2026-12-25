@@ -28,6 +28,8 @@ import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
 import type { HechoInfra } from './decidir-infraestructuras';
+import type { HechoEnergia } from './decidir-energia';
+import { riesgoNuclear } from './energia';
 import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
 import type { CambioLaboral, PoliticaLaboral } from './laboral';
@@ -162,6 +164,8 @@ export interface Acontecimiento {
   /** En una ley de educación, y en las medidas que no se votan (Fase 41). */
   /** En una decisión sobre las infraestructuras, o en lo que pasa con ellas (Fase 42). */
   infraestructuras?: HechoInfra;
+  /** En una decisión sobre las centrales, o si falta electricidad (Fase 45). */
+  energia?: HechoEnergia;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
@@ -285,7 +289,11 @@ export function probabilidadAlMes(
   estado: PaisConDatos,
 ): number {
   const definicion = DEFINICION[tipo];
-  const riesgo = riesgoDe(tipo, id);
+  // (Un accidente nuclear, solo donde hay centrales nucleares.)
+  const riesgo =
+    tipo === 'accidenteNuclear' && estado.energia
+      ? riesgoNuclear(estado, riesgoDe(tipo, id))
+      : riesgoDe(tipo, id);
   if (riesgo <= 0) return 0;
   const servicio = servicioDe(estado, definicion.ministerio);
   const alAnio =

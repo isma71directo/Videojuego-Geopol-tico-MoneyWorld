@@ -17,7 +17,7 @@ import { ponerRedes, type Trazo } from './redes-mapa';
 export const QUE_SE_MIRA = ['cambio', 'renta', 'paro'] as const;
 export type QueSeMira = (typeof QUE_SE_MIRA)[number];
 /** Y, en las infraestructuras, su estado y su ocupación (tarea f43-t2). */
-export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso' | 'conexion';
+export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso' | 'conexion' | 'central';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -46,6 +46,7 @@ const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   edificios: 'infraestructuras',
   uso: 'paro',
   conexion: 'transporte',
+  central: 'transporte',
 };
 function capaDe(que: EnElMapaRegional): CapaDatos | null {
   const capa = que === 'renta' ? null : capaPorId(CAPA[que]);

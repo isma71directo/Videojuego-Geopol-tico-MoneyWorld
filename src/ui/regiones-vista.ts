@@ -33,6 +33,7 @@ import {
   type PlanRegional,
   type TamanoPlan,
 } from '../sim/regiones';
+import { esCentral } from '../sim/energia-2010';
 import { conInfraestructuras, INFRA, porRegiones, TIPOS_INFRA } from '../sim/infraestructuras';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
@@ -51,8 +52,9 @@ import {
 import type { crearLugares } from './lugares-accion';
 import { mapaDeRegiones, QUE_SE_MIRA, type MapaDeRegiones, type QueSeMira } from './mapa-regiones';
 import { CAMINOS } from './movimientos-mapa';
+import { mirarCentral } from './energia-vista';
 import { barraDeEstado, mirarInfra } from './infraestructuras-vista';
-import { ICONO_INFRA, nombreInfra } from './nombres-infraestructuras';
+import { cantidadInfra, ICONO_INFRA, nombreInfra } from './nombres-infraestructuras';
 import { corto } from './poblacion-vista';
 import { elementoDeMinisterio } from './secciones';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
@@ -287,8 +289,10 @@ function susEdificios(partida: Partida, estado: EstadoConTerritorio, id: string)
     el(
       'ul',
       { class: 'infra__region' },
-      ...TIPOS_INFRA.map((tipo) => {
+      ...TIPOS_INFRA.flatMap((tipo) => {
         const suya = porRegiones(estado, tipo).find((x) => x.region === id)!;
+        // (De las centrales, solo las que hay.)
+        if (INFRA[tipo].central && !(suya.cap > 0)) return [];
         const b = el(
           'button',
           {
@@ -297,7 +301,7 @@ function susEdificios(partida: Partida, estado: EstadoConTerritorio, id: string)
             'data-tipo': tipo,
           },
           icono(ICONO_INFRA[tipo]),
-          el('span', {}, `${nombreInfra(tipo)}: ${enteros(suya.edificios)}`),
+          el('span', {}, `${nombreInfra(tipo)}: ${cantidadInfra(tipo, suya)}`),
           el(
             'span',
             {
@@ -308,8 +312,10 @@ function susEdificios(partida: Partida, estado: EstadoConTerritorio, id: string)
           ),
           barraDeEstado(suya.estado),
         );
-        b.addEventListener('click', () => mirarInfra(partida, tipo, id));
-        return el('li', {}, b);
+        b.addEventListener('click', () =>
+          esCentral(tipo) ? mirarCentral(partida, tipo, id) : mirarInfra(partida, tipo, id),
+        );
+        return [el('li', {}, b)];
       }),
     ),
   ];

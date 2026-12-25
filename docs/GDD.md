@@ -1126,6 +1126,41 @@ Los parámetros están en `src/sim/config/transporte.json` y las redes de 2010, 
 
 **Acciones:** construir o cerrar centrales, primas a las renovables, impuestos sobre la energía, precio regulado o libre, nacionalizar eléctricas, acuerdos de suministro, construir gasoductos o interconexiones, reservas estratégicas, plan de ahorro energético.
 
+### 6.6 bis Cómo funciona la electricidad (Fase 45)
+
+**Las centrales.** Cada región empieza con las suyas de 2010, de ocho tipos: carbón, gas, petróleo, nuclear, hidráulica, eólica, solar y biomasa. Cada tipo tiene su potencia, la parte del año que trabaja, lo que cuesta construirla y producir con ella, el CO₂ que emite, los años que dura y lo que gusta o disgusta.
+
+**El consumo** se reparte entre industria, comercios y oficinas, hogares, transporte y agricultura. Crece con la producción, la población y la renta, y baja algo si la electricidad se encarece.
+
+**Cada mes** se cubre el consumo con lo que produce lo renovable y lo nuclear, y después con las centrales que queman combustible. Si sobra, se vende algo a los vecinos; si falta, se compra; y si no basta, falta electricidad.
+
+- **La capacidad frente al consumo** dice si hay margen. Por debajo del 100 % hay que comprar fuera.
+- **El coste de producirla** cuenta el combustible y lo que se debe de las centrales. Si sube, el país produce menos; si baja, un poco más.
+- **Si falta,** baja la producción (cuatro décimas por cada punto que falta), empeora el servicio del Ministerio de Energía y se pierde popularidad.
+
+**Quién construye**
+
+- **Las empresas,** lo que les sale a cuenta: cuando falta margen, donde ya hay centrales de ese tipo y donde hay más viento, sol o ríos. Las centrales viejas cierran con los años.
+- **El Estado,** por regiones, como las demás obras. La electricidad de sus centrales se vende: pueden dar dinero o perderlo. Antes de empezar se ve lo que producirán, lo que dejarán al año y cómo queda el país.
+
+**Lo que se decide de cada tipo**
+
+- **Permitir o prohibir** las nuevas.
+- **Ayudas** en tres niveles, que se pagan durante 15 años por cada central nueva. Se puede dejar de pagar lo prometido, pero las empresas pierden confianza y la popularidad baja.
+- **Cerrar** todas en 5, 10 o 20 años. Cuanto menos plazo, más se paga a sus dueños.
+
+La pantalla enseña lo que se prevé a 5, 10 y 20 años con cada cambio, junto a lo que pasaría sin él.
+
+**La técnica.** La solar es muy cara en 2010 y se abarata cuanta más hay en el mundo; la eólica también, menos.
+
+**El riesgo nuclear.** Solo hay accidentes nucleares donde hay centrales nucleares, y el riesgo crece si son muchas o están en mal estado.
+
+**Los demás países** construyen o dan ayudas si les falta margen, apoyan la solar y la eólica si tienen dinero y recortan las ayudas si salen caras. Empiezan con sus normas de 2010.
+
+**Dónde se ve.** En Política › Infraestructuras › Energía y en el Ministerio de Energía: el mix eléctrico, su evolución con la previsión, el consumo y las centrales.
+
+Los parámetros están en `src/sim/config/energia.json` y las centrales de 2010, en `src/sim/config/energia-2010.json`.
+
 ### 6.7 Red y telecomunicaciones
 
 - **Cobertura y velocidad:** banda ancha fija (cobre → fibra) y móvil (3G → 4G → 5G → futuras, según tecnología).
@@ -3509,6 +3544,11 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Obras heredadas (Fase 44): las líneas de alta velocidad que estaban en obras en 2010 continúan y no son un gasto nuevo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Maquetas de las obras (Fase 43): en perspectiva isométrica y en dos dimensiones, dibujadas con código, en lugar de 3D. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Sección nueva Política › Infraestructuras (Fase 43): junta las obras y los edificios de todos los ministerios. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Electricidad (Fase 45): si falta, primero se compra a los vecinos; lo que no se cubre baja la producción y quita popularidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Ayudas a las centrales (Fase 45): tres niveles que se pagan durante 15 años por cada central nueva. Dejar de pagar lo prometido ahorra dinero y quita confianza y popularidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Cierre de un tipo de central (Fase 45): en 5, 10 o 20 años, con una compensación mayor cuanto menor es el plazo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Pantalla de la electricidad (Fase 45): pestaña «Energía» en Política › Infraestructuras, la misma que en el Ministerio de Energía. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Accidentes nucleares (Fase 45): solo donde hay centrales nucleares, con más riesgo si son muchas o están en mal estado. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

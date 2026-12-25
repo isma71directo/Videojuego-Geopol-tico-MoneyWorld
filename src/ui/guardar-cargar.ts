@@ -29,6 +29,7 @@ import { faltanRegiones, ponerRegiones } from '../sim/regiones';
 import { ponerEducacion } from '../sim/educacion';
 import { ponerInfraestructuras } from '../sim/infraestructuras';
 import { ponerConexion } from '../sim/transporte';
+import { ponerEnergia } from '../sim/energia';
 import { ponerSanidad } from '../sim/sanidad';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
@@ -437,6 +438,8 @@ export async function cambiarDePartida(
   ponerInfraestructuras(partida);
   // (Y lo que unen sus redes de transporte, tarea f44-t2.)
   ponerConexion(partida);
+  // (Y su electricidad, tarea f45-t1.)
+  ponerEnergia(partida);
   // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
   ponerTenedores(partida);
   if (faltaBanca(partida)) {

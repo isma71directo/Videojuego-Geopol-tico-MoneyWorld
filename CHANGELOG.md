@@ -7,6 +7,26 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.46.0 - 2026-12-25
+
+Fase 45: energía, centrales y demanda.
+
+### Añadido
+
+- **Centrales eléctricas** de cada región en 2010: carbón, gas, petróleo, nuclear, hidráulica, eólica, solar y biomasa.
+- **Consumo** por usos, que crece con la producción, la población y la renta.
+- **Normas para las empresas** en cada tipo de central: permitir o prohibir las nuevas, ayudas en tres niveles y cierre en
+  5, 10 o 20 años. Antes de aplicarlas se ve lo que cuestan y la previsión a 5, 10 y 20 años.
+- **Centrales del Estado,** por regiones, con el viento, el sol o los ríos de cada una. Su electricidad se vende.
+- **Consecuencias:** si falta electricidad o se encarece, el país produce menos.
+- **La solar y la eólica se abaratan** cuanta más hay en el mundo.
+- **Pestaña «Energía»** en Política › Infraestructuras y en el Ministerio de Energía, con el mix eléctrico por años.
+
+### Cambiado
+
+- Los accidentes nucleares solo ocurren donde hay centrales nucleares.
+- Los cálculos de las infraestructuras son un tercio más rápidos.
+
 ## 0.45.0 - 2026-12-25
 
 Fase 44: transporte.

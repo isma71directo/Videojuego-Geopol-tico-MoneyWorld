@@ -684,6 +684,10 @@
           "transporte": {
             "titulo": "Transporte",
             "texto": "Autopistas, trenes, puertos y aeropuertos de cada región."
+          },
+          "energia": {
+            "titulo": "Energía",
+            "texto": "El mix eléctrico, el consumo y las centrales de cada tipo."
           }
         }
       },
@@ -1352,7 +1356,7 @@
         "educacion": "Educación",
         "defensa": "Defensa",
         "resto": "Otros ministerios",
-        "poblacion": "Población, trabajo y obras"
+        "poblacion": "Población, trabajo, obras y energía"
       },
       "partidas": {
         "personal": "Personal",
@@ -3716,6 +3720,16 @@
           "nombre": "Fin de unos peajes",
           "titular": "Terminan los peajes: {explota}",
           "texto": "Acaba el plazo de la empresa. El uso es gratuito y la conservación pasa al Estado."
+        },
+        "politicaEnergia": {
+          "nombre": "Decisión sobre la electricidad",
+          "titular": "{pais} {decisionEnergia}",
+          "texto": "Las centrales tardan años en construirse y en cerrarse: el efecto en el mix eléctrico llega poco a poco."
+        },
+        "faltaLuz": {
+          "nombre": "Falta electricidad",
+          "titular": "Falta electricidad en {pais}",
+          "texto": "Las centrales no cubren el consumo y no se puede comprar más fuera. Fábricas y comercios paran a ciertas horas. Se decide en Política › Infraestructuras › Energía."
         }
       },
       "clases": {
@@ -3770,7 +3784,8 @@
         "habitantesRegion": "Habitantes de la región",
         "reparto": "Reparto (−100 a +100)",
         "plazasObra": "Plazas",
-        "distancia": "Tamaño"
+        "distancia": "Tamaño",
+        "faltaElectricidad": "Consumo sin cubrir"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7799,6 +7814,11 @@
           "nombre": "Conexión",
           "menos": "Aislada",
           "mas": "Bien conectada"
+        },
+        "central": {
+          "nombre": "Centrales",
+          "menos": "Ninguna",
+          "mas": "Más potencia"
         }
       },
       "region": {
@@ -8553,6 +8573,62 @@
           "los": "los aeropuertos",
           "uno": "terminal",
           "varios": "terminales"
+        },
+        "carbon": {
+          "nombre": "Carbón",
+          "unidad": "MW",
+          "los": "las centrales de carbón",
+          "uno": "central de carbón",
+          "varios": "centrales de carbón"
+        },
+        "gas": {
+          "nombre": "Gas",
+          "unidad": "MW",
+          "los": "las centrales de gas",
+          "uno": "central de gas",
+          "varios": "centrales de gas"
+        },
+        "petroleo": {
+          "nombre": "Petróleo",
+          "unidad": "MW",
+          "los": "las centrales de petróleo",
+          "uno": "central de petróleo",
+          "varios": "centrales de petróleo"
+        },
+        "nuclear": {
+          "nombre": "Nuclear",
+          "unidad": "MW",
+          "los": "las centrales nucleares",
+          "uno": "central nuclear",
+          "varios": "centrales nucleares"
+        },
+        "hidraulica": {
+          "nombre": "Hidráulica",
+          "unidad": "MW",
+          "los": "las centrales hidráulicas",
+          "uno": "central hidráulica",
+          "varios": "centrales hidráulicas"
+        },
+        "eolica": {
+          "nombre": "Eólica",
+          "unidad": "MW",
+          "los": "los parques eólicos",
+          "uno": "parque eólico",
+          "varios": "parques eólicos"
+        },
+        "solar": {
+          "nombre": "Solar",
+          "unidad": "MW",
+          "los": "las plantas solares",
+          "uno": "planta solar",
+          "varios": "plantas solares"
+        },
+        "biomasa": {
+          "nombre": "Biomasa",
+          "unidad": "MW",
+          "los": "las centrales de biomasa",
+          "uno": "central de biomasa",
+          "varios": "centrales de biomasa"
         }
       },
       "cifras": {
@@ -8571,7 +8647,15 @@
         "altaVelocidad": "Líneas de alta velocidad",
         "metro": "Líneas de metro",
         "puertos": "Mercancías al año",
-        "aeropuertos": "Viajeros al año"
+        "aeropuertos": "Viajeros al año",
+        "carbon": "Potencia instalada",
+        "gas": "Potencia instalada",
+        "petroleo": "Potencia instalada",
+        "nuclear": "Potencia instalada",
+        "hidraulica": "Potencia instalada",
+        "eolica": "Potencia instalada",
+        "solar": "Potencia instalada",
+        "biomasa": "Potencia instalada"
       },
       "niveles": {
         "ruina": "En ruinas: buena parte está cerrada",
@@ -8673,7 +8757,10 @@
         "sinMar": "La región no tiene mar.",
         "sinVecina": "Las dos regiones no limitan entre sí.",
         "yaHay": "Ya existe ese enlace.",
-        "sinEmpresa": "Ninguna empresa lo haría: los usuarios previstos son pocos para cobrar peajes."
+        "sinEmpresa": "Ninguna empresa lo haría: los usuarios previstos son pocos para cobrar peajes.",
+        "sinRio": "No quedan ríos con agua suficiente en la región.",
+        "prohibida": "Las centrales nuevas de este tipo están prohibidas o tienen fecha de cierre. Antes hay que permitirlas.",
+        "sinTecnica": "El país no tiene la técnica necesaria. Hace falta más renta por habitante, o un programa de ayudas para esta energía."
       },
       "situaciones": {
         "caso": "Parada: caso de corrupción",
@@ -8707,7 +8794,7 @@
         "esperan": "Paradas o en espera",
         "gasto": "Gasto al año"
       },
-      "ninguna": "No hay obras. Se piden en las pestañas Situación y Transporte, o en las infraestructuras de cada ministerio.",
+      "ninguna": "No hay obras. Se piden en las pestañas Situación, Transporte y Energía, o en las infraestructuras de cada ministerio.",
       "comoFunciona": "Cada ministerio hace hasta {n} obras a la vez, en el orden de la lista. Van más despacio si el ministerio invierte menos que en 2010.",
       "faltaDinero": "Falta inversión en el ministerio: las obras van al {parte} de su ritmo.",
       "marca": "Obras en {titulo}. Abrir la lista de obras",
@@ -8878,6 +8965,134 @@
       "cerrar": "Cerrar el enlace de {tipo}",
       "notaCerrar": "Se ahorra la conservación. Para recuperar el enlace hay que construirlo de nuevo.",
       "comoFunciona": "Una región bien conectada produce más, comercia más y atrae a más gente. El uso real se conoce al inaugurar: puede quedar por debajo del previsto."
+    },
+    "energia": {
+      "sinDatos": "No hay datos de la electricidad de este país.",
+      "twh": "{n} TWh",
+      "gw": "{n} GW",
+      "mw": "{n} MW",
+      "porMwh": "{n} $ por MWh",
+      "alAnio": "{n} al año",
+      "toneladas": "{n} Mt",
+      "produccion": "Producción de electricidad",
+      "mix": "Mix eléctrico: con qué se produce",
+      "porAnios": "Mix eléctrico por años (TWh)",
+      "hoy": "Hoy",
+      "notaAnios": "Las columnas más tenues son la previsión si no cambia nada.",
+      "comprada": "Comprada a otros países",
+      "demanda": "Consumo",
+      "margen": "Capacidad frente al consumo",
+      "cuesta": "Coste de producirla",
+      "sinEmisiones": "Producción sin CO₂",
+      "co2": "CO₂ de las centrales al año",
+      "seCompra": "Se compra fuera",
+      "seVende": "Se vende fuera",
+      "enLaProduccion": "Efecto en la producción del país",
+      "pagaAyudas": "Ayudas a las empresas",
+      "ganaElEstado": "Ingresos de las centrales del Estado",
+      "falta": "Electricidad que falta",
+      "avisoFalta": "Faltan {n} al año, el {parte} del consumo. La producción del país baja hasta que haya más centrales.",
+      "usos": {
+        "titulo": "Consumo de electricidad",
+        "quien": "Quién la consume",
+        "industria": "Industria",
+        "servicios": "Comercios y oficinas",
+        "hogares": "Hogares",
+        "transporte": "Transporte",
+        "campo": "Agricultura",
+        "desde2010": "{uso}, desde 2010",
+        "nota": "El consumo crece con la producción, la población y la renta. Si la electricidad se encarece, se ahorra algo."
+      },
+      "centrales": "Centrales",
+      "cuales": "Tipo de central",
+      "potencia": "Potencia",
+      "produceHoy": "Producción",
+      "parteDelMix": "{n} al año ({parte})",
+      "trabaja": "Uso de su capacidad",
+      "nueva": "Coste con una nueva",
+      "construyen": "Las empresas construyen",
+      "delEstado": "Construida por el Estado",
+      "como": {
+        "prohibida": "Prohibidas las nuevas",
+        "cierra": "Cierre completo: {fecha}",
+        "ayuda": "Ayudas: {nivel}"
+      },
+      "asi": {
+        "carbon": "Barata y constante, pero es la que más CO₂ emite. Las centrales viejas cierran con los años.",
+        "gas": "Se enciende y se apaga con rapidez, y cubre lo que no dan las demás. Depende del precio del gas.",
+        "petroleo": "Cara. Se usa en islas y en países que no tienen otra cosa.",
+        "nuclear": "Constante y sin CO₂. Construirla cuesta mucho y lleva casi diez años. Gusta poco, y existe un riesgo pequeño de accidente.",
+        "hidraulica": "Barata y sin CO₂, solo donde quedan ríos por aprovechar.",
+        "eolica": "Sin CO₂ y rápida de construir, pero solo produce con viento: no basta para cubrir las horas de más consumo.",
+        "solar": "Sin CO₂. En 2010 es muy cara, y se abarata cuanta más hay en el mundo. Solo produce de día.",
+        "biomasa": "Quema madera y restos del campo. Constante, pero de poco tamaño."
+      },
+      "politica": "Normas para las empresas",
+      "permisos": {
+        "titulo": "Centrales nuevas",
+        "permitir": "Permitidas",
+        "prohibir": "Prohibidas"
+      },
+      "ayudas": {
+        "titulo": "Ayudas a las nuevas",
+        "0": "Ninguna",
+        "1": "Pequeñas",
+        "2": "Medias",
+        "3": "Grandes"
+      },
+      "cierre": {
+        "titulo": "Cierre de las que hay",
+        "no": "Sin fecha",
+        "en": "En {n} años"
+      },
+      "primas": {
+        "titulo": "Ayudas ya prometidas",
+        "pagar": "Seguir pagando",
+        "dejar": "Dejar de pagar"
+      },
+      "prevision": {
+        "hoy": "Hoy",
+        "en": "En {n} años",
+        "mw": "Potencia de este tipo",
+        "parte": "Parte de la producción",
+        "coste": "Coste de producirla",
+        "margen": "Capacidad frente al consumo",
+        "falta": "Electricidad que falta",
+        "co2": "CO₂ de todas las centrales",
+        "ayudas": "Ayudas al año"
+      },
+      "indemniza": "Compensación a sus dueños",
+      "ahorra": "Ahorro",
+      "confianza": "Confianza de las empresas",
+      "aplicar": "Aplicar las normas",
+      "notaPolitica": "Las empresas construyen lo que les sale a cuenta. Las ayudas se pagan durante {n} años por cada central nueva.",
+      "regiones": {
+        "titulo": "Centrales del Estado, por regiones",
+        "region": "Región"
+      },
+      "recurso": {
+        "eolica": "Viento, frente a la media",
+        "solar": "Sol, frente a la media",
+        "hidraulica": "Ríos sin aprovechar"
+      },
+      "nuevaPotencia": "Nueva potencia",
+      "produce": "Producción: {tipo}",
+      "dara": "Dará al Estado",
+      "costara": "Costará al Estado",
+      "notaCerrar": "Una central cerrada no vuelve a abrir: hay que construirla de nuevo.",
+      "comoFunciona": "Si la capacidad queda por debajo del consumo, se compra fuera y, si no basta, falta electricidad: baja la producción y hay protestas. Con la electricidad cara, el país produce menos. El coste se mide a precios de 2010, para comparar unos años con otros.",
+      "noticia": {
+        "prohibe": "prohíbe {los} nuevas",
+        "prohibeLos": "prohíbe {los} nuevos",
+        "permite": "permite construir {varios}",
+        "cierra": "cerrará {los} antes de {fecha}",
+        "sigue": "anula el cierre de {los}",
+        "sube": "sube las ayudas a {los}",
+        "baja": "recorta las ayudas a {los}",
+        "deja": "deja de pagar las ayudas prometidas a {los}",
+        "y": " y "
+      },
+      "cadaUna": "Cada una tiene unos {n}."
     }
   },
   "hojaDeRuta": {
@@ -9132,7 +9347,15 @@
       "metro": "Metro",
       "puerto": "Puerto",
       "aeropuerto": "Aeropuerto",
-      "peaje": "Peaje"
+      "peaje": "Peaje",
+      "central-carbon": "Central de carbón",
+      "central-gas": "Central de gas",
+      "central-petroleo": "Central de petróleo",
+      "central-nuclear": "Central nuclear",
+      "central-hidraulica": "Central hidráulica",
+      "central-eolica": "Parque eólico",
+      "central-solar": "Planta solar",
+      "central-biomasa": "Central de biomasa"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

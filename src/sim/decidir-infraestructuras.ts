@@ -23,6 +23,7 @@ import {
   porRegiones,
   puntosDeEdificios,
   resumenDe,
+  SIN_CENTRALES,
   TIPOS_INFRA,
   zonasDe,
   notarEnLasRegiones,
@@ -95,7 +96,7 @@ export function cambioDeConservacion(
   pide: Conservacion,
 ): Conservacion | null {
   const valido: Conservacion = {};
-  for (const tipo of TIPOS_INFRA) {
+  for (const tipo of SIN_CENTRALES) {
     const n = pide[tipo];
     if (typeof n !== 'number' || !Number.isFinite(n)) continue;
     const nuevo = decimas(Math.round(entre(n, V.min, V.max) / V.paso) * V.paso);
@@ -209,7 +210,8 @@ export function enPeligro(
   estado: InfraCompleta,
 ): (InfraRegional & { que: TipoInfra; p: number })[] {
   const { base, obras } = estado.infraestructuras;
-  return TIPOS_INFRA.flatMap((que) =>
+  // (Las centrales las conservan sus dueños.)
+  return SIN_CENTRALES.flatMap((que) =>
     porRegiones(estado, que)
       .filter(
         ({ estado: como, region, cap }) =>
@@ -254,15 +256,18 @@ export const sistemaInfraestructuras: Sistema = (pasos, partida, azar) => {
     if (ritmo !== 'mensual') continue;
     for (const [id, estado] of Object.entries(partida.paises)) {
       if (!completo(estado)) continue;
-      for (const obra of mesDeInfraestructuras(estado)) acabaLaObra(partida, id, obra, fecha);
+      const esDelJugador = id === partida.jugador.paisId;
+      const aFondo = esDelJugador || Number(fecha.slice(5, 7)) % 3 === 1;
+      for (const obra of mesDeInfraestructuras(estado, aFondo)) {
+        acabaLaObra(partida, id, obra, fecha);
+      }
       if (estado.infraestructuras.obras.length > 0) {
         problemasDelMes(partida, id, estado, fecha, azar);
       }
       if (estado.infraestructuras.concesiones) mesDePeajes(partida, id, estado, fecha, azar);
-      const esDelJugador = id === partida.jugador.paisId;
       if (esDelJugador || fecha.slice(5, 7) === '01') mirarConexion(estado);
       notarConexion(estado);
-      notarEnLasRegiones(estado);
+      notarEnLasRegiones(estado, aFondo);
       if (esDelJugador) cierreDeUrgencia(partida, estado, fecha, azar);
       else if (fecha.slice(5, 7) === '01') comoIa(partida, id, estado, fecha, azar);
     }
@@ -347,7 +352,7 @@ export function loQueHariaConLasInfraestructuras(estado: EstadoInfra): AccionInf
   const saldo = saldoDe(estado);
   if (saldo < Q.cuentasMuyMalas || tutelado(mercado)) {
     const cambio = Object.fromEntries(
-      TIPOS_INFRA.filter((tipo) => i.conserva[tipo] > Q.minimo).map((tipo) => [
+      SIN_CENTRALES.filter((tipo) => i.conserva[tipo] > Q.minimo).map((tipo) => [
         tipo,
         Math.max(Q.minimo, i.conserva[tipo] - Q.recorte),
       ]),
@@ -356,15 +361,15 @@ export function loQueHariaConLasInfraestructuras(estado: EstadoInfra): AccionInf
   }
   if (saldo < Q.cuentasSanas) return null;
   // Con dinero, primero lo que está peor.
-  const peor = TIPOS_INFRA.flatMap((que) => porRegiones(estado, que).map((r) => ({ ...r, que })))
+  const peor = SIN_CENTRALES.flatMap((que) => porRegiones(estado, que).map((r) => ({ ...r, que })))
     .filter((r) => r.estado < Q.ruina && !impedimentoReparar(estado, r.que, r.region))
     .sort((a, b) => a.estado - b.estado)[0];
   if (peor) return { tipo: 'reparar', que: peor.que, region: peor.region };
   // Después, plazas donde no caben.
-  const nueva = loQueConstruiria(estado, TIPOS_INFRA);
+  const nueva = loQueConstruiria(estado, SIN_CENTRALES);
   if (nueva) return nueva;
   const cambio = Object.fromEntries(
-    TIPOS_INFRA.filter((tipo) => i.conserva[tipo] < Q.maximo).map((tipo) => [
+    SIN_CENTRALES.filter((tipo) => i.conserva[tipo] < Q.maximo).map((tipo) => [
       tipo,
       Math.min(Q.maximo, i.conserva[tipo] + Q.recorte / 2),
     ]),

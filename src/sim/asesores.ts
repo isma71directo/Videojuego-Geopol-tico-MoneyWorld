@@ -26,7 +26,7 @@ import { UMBRAL_CIERRE } from './deuda';
 import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
 import { sumarMeses } from './efectos';
 import type { ValorImpuesto } from './impuestos';
-import { conInfraestructuras, INFRA, resumenDe, TIPOS_INFRA } from './infraestructuras';
+import { conInfraestructuras, INFRA, resumenDe, SIN_CENTRALES } from './infraestructuras';
 import {
   aprietoDe,
   aprobarMedida,
@@ -392,7 +392,7 @@ export function problemasDe(partida: Partida, pais: string): Visto[] {
   if (sanidad) mirar('listas', sanidad.espera / sanidad.base.espera, sanidad.espera);
   // (Los edificios que más han envejecido, por ministerio: tarea f42-t3.)
   if (conInfraestructuras(estado)) {
-    for (const tipo of TIPOS_INFRA) {
+    for (const tipo of SIN_CENTRALES) {
       const { estado: como } = resumenDe(estado, tipo);
       mirar('edificios', estado.infraestructuras.base[tipo].estado - como, como, {
         ministerio: INFRA[tipo].ministerio,

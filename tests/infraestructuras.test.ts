@@ -86,8 +86,9 @@ describe('las infraestructuras de 2010 (tareas f42-t1 y f42-t2)', () => {
           expect(r.edificios, `${id} ${tipo} ${r.region}`).toBeGreaterThan(0);
           expect(r.estado).toBeGreaterThan(5);
           expect(r.estado).toBeLessThan(97);
-          expect(r.llenas).toBeGreaterThan(0.3);
-          expect(r.llenas).toBeLessThan(6);
+          // (Una central no trabaja todo el año; las de petróleo, a veces, casi nada.)
+          expect(r.llenas).toBeGreaterThan(INFRA[tipo].central ? 0 : 0.3);
+          expect(r.llenas).toBeLessThan(INFRA[tipo].central ? 1 : 6);
         }
       }
       for (const ministerio of ['sanidad', 'educacion', 'justicia', 'interior'] as const) {
@@ -299,8 +300,10 @@ describe('lo que se decide (Fase 42)', () => {
 
   it('cada tipo tiene su ministerio, su coste y su plazo', () => {
     for (const tipo of TIPOS_INFRA) {
-      const { coste, meses: dura, mantiene, tamano } = INFRA[tipo];
-      expect(Math.min(coste, dura, mantiene, tamano), tipo).toBeGreaterThan(0);
+      const { coste, meses: dura, mantiene, tamano, central, dolares } = INFRA[tipo];
+      expect(Math.min(dura, tamano), tipo).toBeGreaterThan(0);
+      // (Una central cuesta lo que su potencia, y la mantiene lo que vende.)
+      expect(central ? dolares : Math.min(coste, mantiene), tipo).toBeGreaterThan(0);
     }
   });
 });

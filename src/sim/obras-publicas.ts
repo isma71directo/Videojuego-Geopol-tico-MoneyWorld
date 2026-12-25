@@ -20,6 +20,7 @@ import {
   obrasEnMarcha,
   parteHecha,
   ponerLoNuevo,
+  paisDe,
   porRegiones,
   puntosDeEdificios,
   resumenDe,
@@ -34,6 +35,21 @@ import {
   type TipoInfra,
   type TipoProblema,
 } from './infraestructuras';
+import centrales from './config/energia.json';
+import { apuntarCentral } from './decidir-energia';
+import {
+  conEnergia,
+  loQueGanaria,
+  mediaDe,
+  mirarEnergia,
+  producirCon,
+  recursoDe,
+  riosLibres,
+  type EstadoConEnergia,
+  type Produccion,
+} from './energia';
+import { energiaDe2010, esCentral, type TipoCentral } from './energia-2010';
+import { habitantes } from './demografia';
 import { competenciaDe } from './ministros';
 import transporte from './config/transporte.json';
 import {
@@ -105,8 +121,14 @@ const deRegion = (
 // ── Lo que se puede y lo que cuesta ──
 
 /** Las plazas de un edificio normal (en un país muy pequeño, uno a su medida). */
-export function plazasDeUno({ infraestructuras: i }: InfraCompleta, tipo: TipoInfra): number {
+export function plazasDeUno(estado: InfraCompleta, tipo: TipoInfra): number {
+  const { infraestructuras: i } = estado;
   const { tamano, red } = INFRA[tipo];
+  if (esCentral(tipo)) {
+    if (!conEnergia(estado)) return tamano;
+    const suya = Math.min(tamano, (0.25 * mediaDe(estado)) / estado.energia.base.carga[tipo]);
+    return suya >= 10 ? 10 * Math.round(suya / 10) : Math.max(0.1, decimas(suya));
+  }
   const total = i.redes[tipo].cap.reduce((t, n) => t + n, 0);
   if (red) return total > 0 ? Math.max(0.1, decimas(Math.min(tamano, 0.6 * total))) : tamano;
   return Math.max(1, Math.round(Math.min(tamano, 0.6 * total)));
@@ -121,9 +143,28 @@ export function maximoDeObra(
   const suya = deRegion(estado, tipo, region);
   // (Un enlace se hace con otra región: src/sim/transporte.ts.)
   if (!suya || esEnlace(tipo) || (clase === 'ampliar' && !(suya.cap > 0))) return 0;
+  if (esCentral(tipo)) return maximoDeCentral(estado, clase, tipo, suya);
   if (!(suya.cap > 0)) return tipo === 'metro' ? 3 : 1;
   const caben = (config.clases[clase].maximo * suya.cap) / plazasDeUno(estado, tipo);
   return Math.max(1, Math.round(caben));
+}
+/** Las centrales que se pueden pedir de una vez: hasta una parte de lo que gasta el país, y los ríos que haya. */
+function maximoDeCentral(
+  estado: InfraCompleta,
+  clase: ClaseNueva,
+  tipo: TipoCentral,
+  suya: InfraRegional,
+): number {
+  if (!conEnergia(estado)) return 0;
+  const uno = plazasDeUno(estado, tipo);
+  const pide = (config.central.maximo * mediaDe(estado)) / estado.energia.base.carga[tipo] / uno;
+  const caben = clase === 'ampliar' ? (config.clases.ampliar.maximo * suya.cap) / uno : Infinity;
+  const rios =
+    tipo === 'hidraulica'
+      ? (riosLibres(estado)[zonasDe(estado).indexOf(suya.region)] ?? 0) / uno
+      : Infinity;
+  if (rios < 0.2) return 0;
+  return Math.max(1, Math.min(config.central.cuantas, Math.round(Math.min(pide, caben, rios))));
 }
 /** Cuántos edificios se pueden cerrar en una región. */
 export function maximoDeCierre(estado: InfraCompleta, tipo: TipoInfra, region: string): number {
@@ -151,7 +192,11 @@ export function condicionesDeObra(
   { que, region, edificios: pide, ritmo }: PedidoObra,
 ): CondicionesObra {
   const edificios = entre(Math.round(pide), 1, maximoDeObra(estado, clase, que, region));
-  const plazas = edificios * plazasDeUno(estado, que);
+  let plazas = edificios * plazasDeUno(estado, que);
+  if (que === 'hidraulica') {
+    const libres = riosLibres(estado)[zonasDe(estado).indexOf(region)] ?? 0;
+    plazas = Math.min(plazas, Math.round(libres));
+  }
   const C = config.clases[clase];
   const nuevo = costeDeConstruir(estado, que, plazas);
   return {
@@ -162,9 +207,19 @@ export function condicionesDeObra(
       3,
       Math.round(INFRA[que].meses * C.meses * (1 + config.varios * Math.log2(edificios))),
     ),
-    mantener: Math.round(nuevo * (INFRA[que].mantiene + config.mantener)),
+    // (Una central vende lo que produce: puede dar dinero.)
+    mantener: Math.round(
+      esCentral(que) && conEnergia(estado)
+        ? -loQueGanaria(estado, que, plazas * recursoEn(estado, que, region)) || 0
+        : nuevo * (INFRA[que].mantiene + config.mantener),
+    ),
     popularidad: gustoDeLaObra(estado, que, region, plazas),
   };
+}
+/** Lo que da el viento o el sol de una región, frente a la media del país. */
+export function recursoEn(estado: InfraCompleta, tipo: TipoCentral, region: string): number {
+  const zonas = zonasDe(estado);
+  return recursoDe(paisDe(estado, zonas), tipo)?.[zonas.indexOf(region)] ?? 1;
 }
 /** Los puntos de popularidad de una obra: más, cuanta más gente la nota y más falta hacía. */
 export function gustoDeLaObra(
@@ -175,6 +230,7 @@ export function gustoDeLaObra(
 ): [number, number] {
   const suya = deRegion(estado, tipo, region);
   if (!suya) return [0, 0];
+  if (esCentral(tipo)) return conEnergia(estado) ? gustoDeLaCentral(estado, tipo, plazas) : [0, 0];
   const [min, max] = G.limites as [number, number];
   const [poca, mucha] = G.falta as [number, number];
   const tamano = entre(plazas / Math.max(0.01, suya.cap) / G.plazas, min, max);
@@ -184,13 +240,49 @@ export function gustoDeLaObra(
   return [decimas(G.puntos[0]! * cuenta), decimas(G.puntos[1]! * cuenta)];
 }
 
+/** Una central gusta o disgusta según su tipo y su tamaño; y más, si hace falta. */
+function gustoDeLaCentral(
+  estado: EstadoConEnergia,
+  tipo: TipoCentral,
+  mw: number,
+): [number, number] {
+  const { base, margen } = estado.energia;
+  const parte = (mw * base.carga[tipo]) / Math.max(0.01, mediaDe(estado));
+  const cuenta = entre(parte / 0.04, 0.3, 1.6);
+  const falta = entre((1.15 - margen) / 0.15, 0, 1.5);
+  const { opinion } = centrales.tipos[tipo];
+  return [decimas(0.6 * opinion * cuenta), decimas((0.7 * opinion + falta) * cuenta)];
+}
 /** Por qué no se puede empezar una obra; null si se puede. */
 export const impedimentoNueva = (
   estado: InfraCompleta,
   tipo: TipoInfra,
   region: string,
 ): ImpedimentoObra | null =>
-  zonasDe(estado).includes(region) ? impedimentoObra(estado, tipo, region) : 'bien';
+  zonasDe(estado).includes(region)
+    ? ((esCentral(tipo) ? impedimentoCentral(estado, tipo, region) : null) ??
+      impedimentoObra(estado, tipo, region))
+    : 'bien';
+/** Y una central: la ley no deja, no hay ríos o el país no sabe hacerla. */
+function impedimentoCentral(
+  estado: InfraCompleta,
+  tipo: TipoCentral,
+  region: string,
+): ImpedimentoObra | null {
+  if (!conEnergia(estado)) return 'bien';
+  const zonas = zonasDe(estado);
+  const p = estado.energia.politica[tipo];
+  if (p?.sinPermiso || p?.cierre) return 'prohibida';
+  if (tipo === 'hidraulica') {
+    const libres = riosLibres(estado)[zonas.indexOf(region)] ?? 0;
+    return libres < 0.2 * plazasDeUno(estado, tipo) ? 'sinRio' : null;
+  }
+  if (tipo !== 'nuclear' || p?.ayuda) return null;
+  const habia = (energiaDe2010(paisDe(estado, zonas))?.genera.nuclear ?? 0) > 0;
+  const { economia, demografia } = estado;
+  const renta = economia.pib / Math.max(1, habitantes(demografia));
+  return habia || renta > config.central.nuclear ? null : 'sinTecnica';
+}
 
 /** Cómo quedarían las de una región y las del país con una obra terminada, o con un cierre (plazas negativas). */
 export interface TrasLaObra {
@@ -200,6 +292,8 @@ export interface TrasLaObra {
   servicio: number;
   /** En el transporte, lo conectada que está la región: antes y después (0 a 100). */
   conexion?: [number, number];
+  /** En una central, lo que se produce y lo que cuesta: antes y después. */
+  energia?: [Produccion, Produccion];
 }
 export function trasLaObra(
   estado: InfraCompleta,
@@ -213,11 +307,18 @@ export function trasLaObra(
   if (clase === 'cerrar') quitarPlazas(copia, tipo, region, plazas);
   else ponerLoNuevo(copia, { tipo, region, clase, plazas, ritmo } as ObraInfra);
   const { ministerio } = INFRA[tipo];
+  const luz: { energia?: [Produccion, Produccion] } =
+    INFRA[tipo].central && conEnergia(estado) && conEnergia(copia)
+      ? { energia: [producirCon(estado), producirCon(copia)] }
+      : {};
   return {
+    ...luz,
     region: deRegion(copia, tipo, region)!,
     llenas: resumenDe(copia, tipo).llenas,
     servicio: decimas(puntosDeEdificios(copia, ministerio) - puntosDeEdificios(estado, ministerio)),
-    ...(INFRA[tipo].red ? { conexion: dosConexiones(estado, copia, region) } : {}),
+    ...(INFRA[tipo].red && !INFRA[tipo].central
+      ? { conexion: dosConexiones(estado, copia, region) }
+      : {}),
   };
 }
 const dosConexiones = (
@@ -248,11 +349,14 @@ export function condicionesDeCierre(
   tipo: TipoInfra,
   region: string,
   pide: number,
-): { edificios: number; plazas: number; ahorra: number; popularidad: number } {
+): { edificios: number; plazas: number; ahorra: number; popularidad: number; indemniza?: number } {
   const suya = deRegion(estado, tipo, region)!;
   const edificios = entre(Math.round(pide), 0, maximoDeCierre(estado, tipo, region));
   const plazas = (suya.cap * edificios) / Math.max(1, suya.edificios);
   const parte = plazas / Math.max(0.01, suya.cap);
+  if (esCentral(tipo) && conEnergia(estado)) {
+    return { edificios, plazas, ...cierreDeCentral(estado, tipo, plazas) };
+  }
   // (Disgusta más si los demás se quedan llenos.)
   const quedan = suya.llenas / Math.max(0.2, 1 - parte);
   return {
@@ -267,6 +371,27 @@ export function condicionesDeCierre(
         (parte / 0.1) ** 0.7 *
         (0.2 + 0.8 * suya.gente ** 0.5) *
         entre(1 + 2 * (quedan - 0.9), 0.6, 2.5),
+    ),
+  };
+}
+
+/** Cerrar centrales: se paga a sus dueños lo que les quedaba, y gusta o no según el tipo y si hacen falta. */
+function cierreDeCentral(
+  estado: EstadoConEnergia,
+  tipo: TipoCentral,
+  mw: number,
+): { ahorra: number; popularidad: number; indemniza: number } {
+  const total = estado.infraestructuras.redes[tipo].cap.reduce((t, n) => t + n, 0);
+  const publica = energiaDe2010(paisDe(estado, zonasDe(estado)))?.publica ?? 0;
+  const suyas = Math.min(1, (estado.energia.estatales[tipo] ?? 0) / Math.max(0.01, total));
+  const tras = producirCon(estado, { mas: { [tipo]: -mw } });
+  const falta = tras.falta / Math.max(1e-6, estado.energia.demanda);
+  const [gusta] = gustoDeLaCentral(estado, tipo, mw);
+  return {
+    ahorra: 0,
+    popularidad: decimas(-gusta - 40 * falta),
+    indemniza: Math.round(
+      costeDeConstruir(estado, tipo, mw) * (1 - suyas) * (1 - publica) * centrales.cierre.indemniza,
     ),
   };
 }
@@ -303,11 +428,18 @@ export function decidirObra(
   if (accion.tipo === 'cerrar') {
     const c = condicionesDeCierre(estado, que, region, edificios);
     if (c.edificios < 1) return null;
+    if (esCentral(que) && conEnergia(estado)) {
+      const { estatales } = estado.energia;
+      const total = i.redes[que].cap.reduce((t, n) => t + n, 0);
+      if (estatales[que]) estatales[que] *= 1 - Math.min(1, c.plazas / Math.max(0.01, total));
+    }
     quitarPlazas(estado, que, region, c.plazas);
+    if (conEnergia(estado)) mirarEnergia(estado);
+    estado.tesoreria -= c.indemniza ?? 0;
     notarLasInfraestructuras(estado);
     return anotarDecision(partida, pais, 'cierreDecidido', {
       fecha,
-      coste: -c.ahorra,
+      coste: c.indemniza ?? -c.ahorra,
       popularidad: c.popularidad,
       infraestructuras: {
         que,
@@ -747,7 +879,8 @@ export function inaugurar(partida: Partida, pais: string, obra: ObraInfra, fecha
       van: i.usan[tipo],
     });
   }
-  if (INFRA[tipo].red) mirarConexion(estado);
+  if (INFRA[tipo].central) apuntarCentral(estado, tipo, plazas);
+  else if (INFRA[tipo].red) mirarConexion(estado);
   // (Con mucho retraso se celebra menos.)
   const tarde = prevista ? mesesDeRetraso(prevista, fecha) : 0;
   const hecho = anotarDecision(partida, pais, 'inauguracion', {
