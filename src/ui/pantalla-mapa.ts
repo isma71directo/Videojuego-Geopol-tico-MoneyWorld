@@ -167,6 +167,7 @@ import {
   type TipoAviso,
   tipoDelHecho,
 } from '../sim/avisos';
+import { crearMovimientos } from './movimientos-mapa';
 import { crearContagio, flujosDe } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
@@ -343,18 +344,21 @@ export function abrirPantallaMapa(
   pintarBotonSonido();
   botonSonido.addEventListener('click', alternarSonido);
   // Desplegable de capas (tarea f6-t2): un clic o la tecla C lo abren; al elegir, cambia el mapa.
+  const ponerCapa = (id: string): void => {
+    capa = capaPorId(id);
+    guardarAjuste('capaMapa', capa?.id ?? POLITICA);
+    pintarCapa();
+    // La leyenda nueva entra con una animación corta.
+    leyenda.classList.remove('leyenda--cambio');
+    void leyenda.offsetWidth;
+    leyenda.classList.add('leyenda--cambio');
+    lienzo.focus({ preventScroll: true });
+  };
   const selector = crearSelectorCapas(
     POLITICA,
     (id) => {
-      capa = capaPorId(id);
-      guardarAjuste('capaMapa', capa?.id ?? POLITICA);
       reproducir('capa');
-      pintarCapa();
-      // La leyenda nueva entra con una animación corta.
-      leyenda.classList.remove('leyenda--cambio');
-      void leyenda.offsetWidth;
-      leyenda.classList.add('leyenda--cambio');
-      lienzo.focus({ preventScroll: true });
+      ponerCapa(id);
     },
     () => reproducir('boton'),
     partida !== null,
@@ -1512,7 +1516,20 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana(
       'regiones',
       'territorio',
-      () => vistaRegiones({ ...gobierno, lugares }).elemento,
+      () =>
+        vistaRegiones({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('cambioPoblacion');
+            ponerCapa('cambioPoblacion');
+            const vista = lugares.lugares?.vista;
+            if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
+            reproducir('movimientosEnElMapa');
+          },
+        }).elemento,
     );
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
@@ -1752,6 +1769,20 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // El contagio de una crisis (tarea f28-t4), entre el mapa y las marcas.
   const contagio = partida ? crearContagio(mapa, partida) : null;
   if (contagio) lienzo.after(contagio.elemento);
+  // Los movimientos entre regiones (tarea f36-t3): del país elegido o, si no, del propio.
+  const movimientos = partida
+    ? crearMovimientos(mapa, partida, () => {
+        if (capa?.id !== 'cambioPoblacion') return null;
+        const elegido =
+          seleccion?.tipo === 'pais'
+            ? seleccion.id
+            : seleccion?.tipo === 'region'
+              ? seleccion.region.pais
+              : null;
+        return elegido ?? partida.jugador.paisId;
+      })
+    : null;
+  if (movimientos) lienzo.after(movimientos.elemento);
   function refrescarMarcas(): void {
     marcas?.refrescar();
     const nuevos = contagio?.refrescar() ?? [];
@@ -1796,6 +1827,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   mapa.alDibujar = ({ fps, msUltimo, nivel }) => {
     marcas?.colocar();
     contagio?.colocar();
+    movimientos?.refrescar();
+    movimientos?.colocar();
     if (!medidor.hidden) medidor.textContent = `${fps} fps · ${msUltimo.toFixed(1)} ms · ${nivel}`;
   };
   const alternarMedidor = (evento: KeyboardEvent): void => {

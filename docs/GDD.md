@@ -1201,6 +1201,8 @@ Los 203 países con regiones reparten entre ellas su población. De cada región
 
 **Pantalla (Política › Regiones):** cifras del territorio; mapa de las regiones por población, renta o paro; la región elegida, con su plan y lo que cambiaría en cuatro años; la palanca de la inversión, con su efecto en ocho; y la tabla de todas. En el mapa del mundo hay una capa de cambio de población desde 2010, y las de riqueza, población y densidad usan los habitantes de ahora, también en la ficha de cada región.
 
+**Audiovisual (tarea f36-t3):** los movimientos entre regiones se ven en el mapa con líneas de puntos que van de la que pierde gente a la que la gana, más gruesas cuanta más gente se mueve: en el mapa pequeño de la pantalla y, con la capa de cambio de población, en el mapa del mundo, con lo que gana cada región al año. «Ver diez años» hace pasar los años en el mapa pequeño con la inversión como está en la palanca. Iconos del reparto, de los planes y del movimiento, y tres sonidos.
+
 **La IA** cambia el reparto si las regiones están descontentas o si la economía no crece, y ayuda a la región que más gente pierde si sus cuentas lo permiten.
 
 ### 6.15 Partidos, parlamento y elecciones

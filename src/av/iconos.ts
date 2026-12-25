@@ -21,6 +21,9 @@ import barrera from './iconos/barrera.svg?raw';
 import bebe from './iconos/bebe.svg?raw';
 import familia from './iconos/familia.svg?raw';
 import refugiados from './iconos/refugiados.svg?raw';
+import reparto from './iconos/reparto.svg?raw';
+import planRegional from './iconos/plan-regional.svg?raw';
+import movimiento from './iconos/movimiento.svg?raw';
 import luna from './iconos/luna.svg?raw';
 import wifi from './iconos/wifi.svg?raw';
 import ordenador from './iconos/ordenador.svg?raw';
@@ -354,6 +357,9 @@ const ICONOS = {
   bebe,
   familia,
   refugiados,
+  reparto,
+  'plan-regional': planRegional,
+  movimiento,
   luna,
   wifi,
   ordenador,

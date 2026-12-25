@@ -1,13 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.36.0",
-  "actualizado": "2026-12-25T11:25:55Z",
-  "faseActiva": "fase-36",
+  "versionActual": "0.37.0",
+  "actualizado": "2026-12-25T11:32:59Z",
+  "faseActiva": "fase-37",
   "ultimaSesion": {
-    "fecha": "2026-12-24",
-    "resumen": "Fase 36 (v0.37.0): la población se reparte entre las regiones de cada país y se mueve entre ellas. En Política › Regiones se ve en un mapa, se decide a dónde va la inversión y se aprueban planes para las regiones que pierden gente. Nueva capa del mapa: cambio de población.",
-    "siguientePaso": "Hacer f36-t3: movimientos entre regiones animados en el mapa, «Ver diez años», iconos y sonidos; después, cerrar la v0.37.0 con su PR y seguir con la Fase 37.",
-    "pendienteDelJugador": ["Nada pendiente: la PR #58 (v0.36.0) ya está fusionada."]
+    "fecha": "2026-12-25",
+    "resumen": "Fase 36 (v0.37.0) terminada: la población se reparte entre las regiones de cada país y se mueve entre ellas. En Política › Regiones se ve en un mapa, se decide a dónde va la inversión y se aprueban planes para las regiones que pierden gente; los movimientos se ven animados en el mapa.",
+    "siguientePaso": "Fase 37 (mercado laboral): f37-t1, motor de la ley laboral (salario mínimo, jornada, despido, temporalidad y convenios), que se puede pactar con sindicatos y empresarios en una reunión.",
+    "pendienteDelJugador": [
+      "Probar y fusionar la PR de la v0.37.0 (Fase 36). Mientras tanto se sigue con la Fase 37 en la misma rama."
+    ]
   },
   "etapas": [
     {
@@ -2006,7 +2008,7 @@
       "dependeDe": ["fase-35"],
       "hechoCuando": "La población de cada región evoluciona",
       "pruebaJugador": "Ver en la capa de población cómo crecen las capitales en 5 años",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f36-t1",
@@ -2025,9 +2027,9 @@
         {
           "id": "f36-t3",
           "titulo": "Audiovisual: flujos migratorios animados en el mapa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5637,6 +5639,20 @@
         "Acuerdos migratorios con otros países: vigilar sus fronteras o enviar trabajadores",
         "La pirámide se puede ver cambiar año a año, y los que huyen se ven en el mapa",
         "Un aviso que pide una respuesta se retira cuando ya se ha decidido o acaba el plazo"
+      ]
+    },
+    {
+      "version": "0.37.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Población, renta y paro por regiones en 203 países: la gente se muda a donde hay más renta y empleo",
+        "Pantalla Política › Regiones, con el mapa, la ficha de cada región y la tabla de todas",
+        "La inversión pública se puede llevar a las grandes ciudades o repartir entre las regiones con menos renta, con el efecto previsto",
+        "Planes para las regiones que pierden habitantes, que cuestan dinero y las demás critican",
+        "Cohesión territorial: mueve la popularidad, la desigualdad y la opinión de los presidentes de las regiones",
+        "Capa del mapa con el cambio de población desde 2010, con los movimientos entre regiones animados",
+        "«Ver diez años»: el mapa de las regiones cambia año a año",
+        "Corregido el reparto de la población en unas 570 regiones de países con datos poco fiables"
       ]
     }
   ]

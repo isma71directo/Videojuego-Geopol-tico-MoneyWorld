@@ -37,6 +37,18 @@
   max-block-size: 260px;
 }
 
+.regiones__ver {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+}
+
+.regiones__ver .gob__nota {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .regiones__pie {
   min-block-size: 1.35em;
 }

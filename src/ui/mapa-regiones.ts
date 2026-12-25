@@ -6,20 +6,15 @@
 import { t } from '../i18n';
 import { capaPorId, colorDe, type CapaDatos } from '../map/capas';
 import { nombreRegion } from '../sim/regiones';
+import { svg } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import type { LugaresPais } from './lugares-accion';
 import { tramoDeRenta } from './mapa-lugar';
+import { ponerMovimientos } from './movimientos-mapa';
 
 export const QUE_SE_MIRA = ['cambio', 'renta', 'paro'] as const;
 export type QueSeMira = (typeof QUE_SE_MIRA)[number];
-
-const SVG = 'http://www.w3.org/2000/svg';
-export const svg = (nombre: string, atributos: Record<string, string | number>): SVGElement => {
-  const e = document.createElementNS(SVG, nombre);
-  for (const [clave, valor] of Object.entries(atributos)) e.setAttribute(clave, String(valor));
-  return e;
-};
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -29,19 +24,28 @@ export interface OpcionesMapaRegiones {
   texto: (valor: number) => string;
   elegida: string | undefined;
   alElegir: (region: string) => void;
+  /** Los caminos por los que se mueve la gente (con el cambio de población). */
+  caminos?: Parameters<typeof ponerMovimientos>[2];
+}
+/** El mapa, y cómo cambiar lo que enseña sin volver a dibujarlo. */
+export interface MapaDeRegiones {
+  elemento: HTMLElement;
+  poner(valores: Readonly<Record<string, number>>): void;
 }
 
 const capaDe = (que: QueSeMira): CapaDatos | null =>
   que === 'renta' ? null : capaPorId(que === 'cambio' ? 'cambioPoblacion' : 'paro');
 
 export function mapaDeRegiones({
-  lugares: { regiones, vista },
+  lugares,
   que,
   valores,
   texto,
   elegida,
   alElegir,
-}: OpcionesMapaRegiones): { elemento: HTMLElement; dibujo: SVGElement } | null {
+  caminos: movimientos,
+}: OpcionesMapaRegiones): MapaDeRegiones | null {
+  const { regiones, vista } = lugares;
   if (!vista || regiones.length === 0) return null;
   const [x, y, ancho, alto] = vista;
   const dibujo = svg('svg', {
@@ -50,18 +54,21 @@ export function mapaDeRegiones({
     'aria-hidden': 'true',
   });
   const pie = el('p', { class: 'lugar__pie regiones__pie' });
+  let ahora = valores;
   const contar = (id: string | undefined): void => {
     pie.replaceChildren(
       el('strong', {}, id ? nombreRegion(id) : ''),
-      id && valores[id] !== undefined ? ` ${texto(valores[id])}` : '',
+      id && ahora[id] !== undefined ? ` ${texto(ahora[id])}` : '',
     );
   };
   const capa = capaDe(que);
-  const caminos = regiones.map((r) => {
-    const camino = svg('path', { d: r.camino ?? '', class: 'lugar__region' });
-    const valor = valores[r.id];
+  const colorear = (camino: SVGElement, valor: number | undefined): void => {
     if (capa) camino.style.fill = colorDe(capa, valor);
     else camino.dataset.renta = String(tramoDeRenta(valor ?? 1));
+  };
+  const caminos = regiones.map((r) => {
+    const camino = svg('path', { d: r.camino ?? '', class: 'lugar__region' });
+    colorear(camino, valores[r.id]);
     camino.dataset.lugar = r.id;
     if (r.id === elegida) camino.dataset.elegido = '';
     camino.addEventListener('pointerenter', () => contar(r.id));
@@ -75,6 +82,7 @@ export function mapaDeRegiones({
   // (La elegida, encima, para que se vea entero su contorno.)
   caminos.sort((a, b) => Number('elegido' in a.dataset) - Number('elegido' in b.dataset));
   dibujo.append(...caminos);
+  if (movimientos) ponerMovimientos(dibujo, lugares, movimientos);
   contar(elegida);
   const colores = capa
     ? capa.colores.map((color) => {
@@ -96,5 +104,12 @@ export function mapaDeRegiones({
     pie,
   );
   elemento.prepend(dibujo);
-  return { elemento, dibujo };
+  return {
+    elemento,
+    poner(nuevos) {
+      ahora = nuevos;
+      for (const camino of caminos) colorear(camino, nuevos[camino.dataset.lugar!]);
+      contar(elegida);
+    },
+  };
 }

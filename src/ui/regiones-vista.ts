@@ -2,6 +2,7 @@
  * Política › Regiones (tarea f36-t2): cómo cambia la población de cada región, su renta y su paro; a dónde
  * va la inversión pública y los planes para una región, con lo que se prevé de cada decisión.
  */
+import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros, porcentaje } from '../compartido/formato';
 import { t } from '../i18n';
@@ -19,6 +20,7 @@ import {
   costeDeLosPlanes,
   costeDelPlan,
   creceAlAnio,
+  flujosEntreRegiones,
   impedimentoPlan,
   loQueSeAprovecha,
   nombreRegion,
@@ -46,7 +48,8 @@ import {
   type FilaPrevista,
 } from './ley-poblacion';
 import type { crearLugares } from './lugares-accion';
-import { mapaDeRegiones, QUE_SE_MIRA, type QueSeMira } from './mapa-regiones';
+import { mapaDeRegiones, QUE_SE_MIRA, type MapaDeRegiones, type QueSeMira } from './mapa-regiones';
+import { CAMINOS } from './movimientos-mapa';
 import { corto } from './poblacion-vista';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/banco-central.css';
@@ -63,6 +66,8 @@ export interface OpcionesRegiones {
   partida: Partida;
   decidir: (accion: AccionGobierno) => void;
   lugares: ReturnType<typeof crearLugares>;
+  /** Enseñar los movimientos en el mapa del mundo (tarea f36-t3). */
+  verEnElMapa?: () => void;
 }
 
 type Columna = 'nombre' | 'hab' | 'cambio' | 'renta' | 'paro';
@@ -389,7 +394,7 @@ function planNuevo(
       boton(
         t(`${r}.plan.aprobar`, { region: nombreRegion(region) }),
         () => {
-          sonar('presupuestoAprobado');
+          sonar('planRegional');
           decidir({ tipo: 'regiones', accion: { tipo: 'plan', region, tamano } });
           repintar();
         },
@@ -491,14 +496,21 @@ export function vistaRegiones(opciones: OpcionesRegiones): VistaRefrescable {
   const pais = partida.jugador.paisId;
   if (mirada.partida !== partida.id) mirada = nueva(partida.id);
   let seMueve = false;
+  const cine: Cine = { pasando: null };
   const vista = crearVista('banco poblacion regiones', (elemento) => {
-    if (seMueve) return;
+    // (Ni mientras pasan los años en el mapa.)
+    if (seMueve || cine.pasando) return;
     const estado = partida.paises[pais];
     if (!conTerritorio(estado)) {
       elemento.replaceChildren(nota(t(`${r}.sinRegiones`)));
       return;
     }
-    const repintar = (): void => vista.actualizar();
+    // (Al tocar algo, los años dejan de pasar.)
+    const repintar = (): void => {
+      if (cine.pasando) clearTimeout(cine.pasando);
+      cine.pasando = null;
+      vista.actualizar();
+    };
     const crece = creceAlAnio(estado);
     // (Al abrir, la región que más gente pierde.)
     if (!mirada.region || !estado.territorio.regiones[mirada.region]) {
@@ -518,7 +530,7 @@ export function vistaRegiones(opciones: OpcionesRegiones): VistaRefrescable {
         el(
           'div',
           { class: 'poblacion__cuerpo' },
-          elMapa(estado, pais, lugares, elegir, repintar),
+          elMapa(opciones, estado, pais, elegir, repintar, cine),
           el(
             'div',
             { class: 'regiones__region' },
@@ -544,12 +556,75 @@ export function vistaRegiones(opciones: OpcionesRegiones): VistaRefrescable {
   return vista;
 }
 
-function elMapa(
+/** «Ver diez años»: lo que se ve pasar y lo que dura cada año (milisegundos). */
+const ANIOS_CINE = 10;
+const DURA_ANIO = 650;
+interface Cine {
+  pasando: ReturnType<typeof setTimeout> | null;
+}
+
+/** El botón que hace pasar diez años en el mapa, con la inversión como está en la palanca. */
+function botonCine(
   estado: EstadoConTerritorio,
   pais: string,
-  { lugares }: OpcionesRegiones['lugares'],
+  fecha: string,
+  mapa: MapaDeRegiones,
+  cine: Cine,
+  repintar: () => void,
+): HTMLElement {
+  const boton = el('button', { type: 'button', class: 'poblacion__cine', 'data-foco': 'cine' });
+  const poner = (ico: 'seguir' | 'pausa', texto: string): void =>
+    boton.replaceChildren(icono(ico), texto);
+  poner('seguir', t(`${r}.mapa.reproducir`));
+  const parar = (): void => {
+    if (cine.pasando) clearTimeout(cine.pasando);
+    cine.pasando = null;
+  };
+  boton.addEventListener('click', () => {
+    if (cine.pasando) {
+      parar();
+      sonar('pestana');
+      return repintar();
+    }
+    const { reparto } = mirada;
+    const anios: Record<string, number>[] = [];
+    preverRegiones(
+      estado,
+      fecha,
+      ANIOS_CINE,
+      reparto === undefined ? {} : { reparto },
+      (_, regiones) => {
+        const cambio = cambioDesde2010(pais, { territorio: { ...estado.territorio, regiones } });
+        anios.push(Object.fromEntries(Object.entries(cambio).map(([id, n]) => [id, 100 * n])));
+      },
+    );
+    let i = 0;
+    const siguiente = (): void => {
+      if (!mapa.elemento.isConnected) return parar();
+      const valores = anios[i];
+      if (!valores) {
+        parar();
+        return repintar();
+      }
+      mapa.poner(valores);
+      sonar('pasaAnio');
+      i++;
+      poner('pausa', String(Number(fecha.slice(0, 4)) + i));
+      // (El último año se queda un rato a la vista.)
+      cine.pasando = setTimeout(siguiente, i === anios.length ? 5 * DURA_ANIO : DURA_ANIO);
+    };
+    siguiente();
+  });
+  return boton;
+}
+
+function elMapa(
+  { partida, lugares: { lugares }, verEnElMapa }: OpcionesRegiones,
+  estado: EstadoConTerritorio,
+  pais: string,
   elegir: (region: string) => void,
   repintar: () => void,
+  cine: Cine,
 ): HTMLElement {
   const { que, region } = mirada;
   const { regiones } = estado.territorio;
@@ -580,6 +655,7 @@ function elMapa(
         }),
       elegida: region,
       alElegir: elegir,
+      ...(que === 'cambio' ? { caminos: flujosEntreRegiones(estado, CAMINOS) } : {}),
     });
   const lista = el(
     'select',
@@ -613,6 +689,24 @@ function elMapa(
       ),
     ),
     mapa?.elemento ?? (lugares ? null : nota(t(`${r}.mapa.cargando`))),
+    que === 'cambio' && mapa
+      ? el(
+          'div',
+          { class: 'regiones__ver' },
+          botonCine(estado, pais, partida.fecha, mapa, cine, repintar),
+          verEnElMapa
+            ? boton(t(`${r}.mapa.enElMapa`), verEnElMapa, {
+                class: 'poblacion__cine',
+                'data-foco': 'ver-en-el-mapa',
+              })
+            : null,
+          nota(
+            mirada.reparto === undefined
+              ? t(`${r}.mapa.caminos`)
+              : t(`${r}.mapa.conPalanca`, { reparto: textoReparto(mirada.reparto) }),
+          ),
+        )
+      : null,
     lista,
   );
 }

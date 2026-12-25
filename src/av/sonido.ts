@@ -107,6 +107,9 @@ export type Efecto =
   | 'firmaRechazada'
   | 'alertaRefugiados'
   | 'huidaEnElMapa'
+  | 'planRegional'
+  | 'pasaAnio'
+  | 'movimientosEnElMapa'
   | 'fronteraAbre'
   | 'fronteraCierra'
   | 'accionHecha'
@@ -846,6 +849,28 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0.02, duracion: 0.12, frecuencia: 261.6, volumen: 0.13 },
     { forma: 'ruido', inicio: 0.12, duracion: 0.04, frecuencia: 220, volumen: 0.07 },
     { forma: 'sine', inicio: 0.14, duracion: 0.15, frecuencia: 220, volumen: 0.1 },
+  ],
+  // Se aprueba un plan para una región (tarea f36-t3): dos golpes de obra y una nota que sube.
+  planRegional: [
+    { forma: 'ruido', inicio: 0, duracion: 0.04, frecuencia: 900, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.09, duracion: 0.04, frecuencia: 900, volumen: 0.1 },
+    {
+      forma: 'triangle',
+      inicio: 0.13,
+      duracion: 0.16,
+      frecuencia: 330,
+      frecuenciaFinal: 494,
+      volumen: 0.14,
+    },
+  ],
+  // Pasa un año en el mapa de las regiones.
+  pasaAnio: [{ forma: 'triangle', inicio: 0, duracion: 0.05, frecuencia: 659.3, volumen: 0.06 }],
+  // Los caminos entre regiones aparecen en el mapa: unos pasos ligeros.
+  movimientosEnElMapa: [
+    { forma: 'ruido', inicio: 0, duracion: 0.03, frecuencia: 420, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.01, duracion: 0.1, frecuencia: 392, volumen: 0.11 },
+    { forma: 'ruido', inicio: 0.1, duracion: 0.03, frecuencia: 380, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.12, duracion: 0.14, frecuencia: 523.3, volumen: 0.11 },
   ],
   // La barrera de la frontera: sube con un chirrido corto, o baja y golpea.
   fronteraAbre: [

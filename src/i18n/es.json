@@ -7452,7 +7452,11 @@
           "menos": "Menos paro",
           "mas": "Más paro",
           "dato": "{n} de paro"
-        }
+        },
+        "reproducir": "Ver diez años",
+        "enElMapa": "Ver en el mapa grande",
+        "conPalanca": "Con la inversión así: {reparto}.",
+        "caminos": "Los puntos van de las regiones que pierden gente a las que la ganan."
       },
       "region": {
         "hab": "Habitantes",
@@ -7886,7 +7890,10 @@
       "alertaRefugiados": "Población: llegan refugiados",
       "huidaEnElMapa": "Población: huida en el mapa",
       "fronteraAbre": "Población: se abre la frontera",
-      "fronteraCierra": "Población: se cierra la frontera"
+      "fronteraCierra": "Población: se cierra la frontera",
+      "planRegional": "Regiones: se aprueba un plan",
+      "pasaAnio": "Regiones: pasa un año en el mapa",
+      "movimientosEnElMapa": "Regiones: movimientos en el mapa"
     },
     "economia": {
       "titulo": "Economía de un país",

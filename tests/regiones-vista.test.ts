@@ -89,6 +89,35 @@ describe('Política › Regiones', () => {
     ).toBe('2');
   });
 
+  it('«Ver diez años» hace pasar los años en el mapa y vuelve a hoy (tarea f36-t3)', () => {
+    vi.useFakeTimers();
+    try {
+      const { raiz, pulsar, decidir } = montar();
+      const boton = (): string => raiz.querySelector('[data-foco="cine"]')!.textContent!.trim();
+      const color = (): string =>
+        raiz.querySelector<SVGElement>('path[data-lugar="ESP-comunidad-de-madrid"]')!.style.fill;
+      const [hoy, texto] = [color(), boton()];
+      expect(raiz.querySelectorAll('.movimientos__gente').length).toBeGreaterThan(3);
+      pulsar('cine');
+      expect(boton()).toBe('2011');
+      vi.advanceTimersByTime(650 * 9);
+      expect(boton()).toBe('2020');
+      expect(color()).not.toBe(hoy);
+      // El último año se queda un rato a la vista, y después vuelve el mapa de ahora.
+      vi.advanceTimersByTime(650 * 5);
+      expect([color(), boton()]).toEqual([hoy, texto]);
+      // Solo se mira: no se ha decidido nada.
+      expect(decidir).not.toHaveBeenCalled();
+      // Un segundo clic lo para.
+      pulsar('cine');
+      vi.advanceTimersByTime(650);
+      pulsar('cine');
+      expect([color(), boton()]).toEqual([hoy, texto]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('se elige una región en el mapa, en la lista o en la tabla', () => {
     const { raiz, pulsar } = montar();
     const elegida = (): string | null | undefined =>

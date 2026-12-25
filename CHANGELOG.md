@@ -7,6 +7,26 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.37.0 - 2026-12-25
+
+Fase 36: población por región.
+
+### Añadido
+
+- **Población, renta y paro por regiones** en 203 países. La gente se muda dentro del país a donde hay más renta y empleo,
+  y las ciudades crecen.
+- **Pantalla «Política › Regiones»:** mapa por población, renta o paro, la ficha de cada región y la tabla de todas.
+- **Destino de la inversión:** llevarla a las grandes ciudades hace crecer más la economía, pero aumenta las diferencias;
+  repartirla sube la cohesión y frena un poco el crecimiento.
+- **Planes para una región:** dan empleo y frenan la salida de gente. Cuestan dinero, y las demás regiones los critican.
+- **Cohesión territorial:** mueve la popularidad, la desigualdad y la opinión de los presidentes de las regiones.
+- **Capa «Cambio de población»** en el mapa, por regiones. Las de riqueza, población y densidad usan los datos de ahora.
+- Los movimientos entre regiones, animados en el mapa; «Ver diez años», que hace pasar los años; e iconos y sonidos nuevos.
+
+### Corregido
+
+- El reparto de la población en unas 570 regiones de países con datos poco fiables, como Nepal, Fiyi, Guinea o Kosovo.
+
 ## 0.36.0 - 2026-12-24
 
 Fase 35: demografía.
