@@ -31,6 +31,7 @@ import {
 } from './energia-2010';
 import type { EstadoPais, Partida } from './partida';
 import type { Ministerio, PresupuestoPais } from './presupuesto';
+import { plantasDe2010 } from './combustibles-2010';
 import { lineasDe2010 } from './red-electrica-2010';
 import {
   enObrasEn2010,
@@ -67,7 +68,7 @@ export interface DefinicionInfra {
   varia: [number, number];
   ciudad: number;
   /** Las de transporte: su letra en red-2010.json, si solo cambian con obras y si unen dos regiones. */
-  red?: LetraRed | 'e' | 'l';
+  red?: LetraRed | 'e' | 'l' | 'g' | 'r';
   fija?: boolean;
   enlace?: boolean;
   /** Las centrales eléctricas (Fase 45): se miden en megavatios y uno cuesta lo mismo en casi todas partes. */
@@ -287,11 +288,15 @@ function repartoDe2010(pais: string, zonas: readonly string[], tipo: TipoInfra):
   const suyas =
     red === 'l'
       ? lineasDe2010(pais)
-      : esCentral(tipo)
-        ? centralesDe2010(pais, tipo)
-        : red && red !== 'e'
-          ? redDe2010(pais, red)
-          : null;
+      : red === 'g' || red === 'r'
+        ? red === 'r'
+          ? plantasDe2010(pais)
+          : null
+        : esCentral(tipo)
+          ? centralesDe2010(pais, tipo)
+          : red && red !== 'e'
+            ? redDe2010(pais, red)
+            : null;
   const filas = zonas.map((id, k) => {
     const { hab = 1, renta = 1, urb = 0.5 } = de2010[id] ?? {};
     const azar = crearAzar(semilla(`${id}${tipo}`));
@@ -375,6 +380,9 @@ function losQueUsan(
     ...losQueViajan(gente, economia),
     // (Por las líneas eléctricas, lo que gasta el país: GWh al año.)
     lineas: 1000 * (luz?.demanda ?? energiaDe2010(pais)?.demanda ?? 1),
+    // (Estas no se llenan de gente: se cuentan en src/sim/combustibles.ts.)
+    gasoductos: 1,
+    regasificadoras: 1,
     colegios:
       0.4 * edad(0) * (e?.infantil ?? 0.5) +
       edad(1) * (e?.primaria ?? 0.9) +
@@ -850,7 +858,9 @@ export type ImpedimentoObra =
   | 'sinRio'
   | 'prohibida'
   | 'sinTecnica'
-  | 'sinAcuerdo';
+  | 'sinAcuerdo'
+  | 'sinCompras'
+  | 'sinGas';
 export function impedimentoReparar(
   estado: InfraCompleta,
   tipo: TipoInfra,
@@ -867,7 +877,7 @@ export function impedimentoObra(
   tipo: TipoInfra,
   region: string,
 ): ImpedimentoObra | null {
-  if (tipo === 'puertos') {
+  if (tipo === 'puertos' || tipo === 'regasificadoras') {
     const zonas = zonasDe({ territorio });
     const puertos = redDe2010(paisDe({ infraestructuras: i }, zonas), 'p') ?? [];
     if (!((puertos[zonas.indexOf(region)] ?? 0) > 0)) return 'sinMar';
@@ -971,6 +981,11 @@ export function ponerLoNuevo(
   const { tipo, region, hasta, clase, plazas = 0, ritmo = 'normal', paga } = obra;
   const { infraestructuras: i } = estado;
   const zonas = zonasDe(estado);
+  if (tipo === 'gasoductos' && hasta !== undefined) {
+    // (Viene de otro país: todo en la región por la que entra.)
+    ponerLoNuevo(estado, { ...obra, hasta: undefined });
+    return;
+  }
   if (hasta !== undefined && clase !== 'reparar') {
     // (Un enlace nuevo: la mitad de los kilómetros en cada región.)
     for (const una of [region, hasta]) {

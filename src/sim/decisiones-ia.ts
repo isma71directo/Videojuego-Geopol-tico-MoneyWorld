@@ -205,6 +205,13 @@ export const DECISIONES_HACIENDA = {
   politicaEnergia: 'energia',
   faltaLuz: 'energia',
   precioLuz: 'energia',
+  combustible: 'energia',
+  cortaCombustible: 'energia',
+  vuelveCombustible: 'energia',
+  paroPozos: 'energia',
+  faltaCombustible: 'energia',
+  subeCombustible: 'energia',
+  bajaCombustible: 'energia',
   subeLuz: 'energia',
   bajaLuz: 'energia',
   // Las epidemias (src/sim/alerta-sanitaria.ts).

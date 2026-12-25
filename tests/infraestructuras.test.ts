@@ -303,7 +303,7 @@ describe('lo que se decide (Fase 42)', () => {
       const { coste, meses: dura, mantiene, tamano, central, dolares } = INFRA[tipo];
       expect(Math.min(dura, tamano), tipo).toBeGreaterThan(0);
       // (Una central cuesta lo que su potencia, y la mantiene lo que vende.)
-      expect(central ? dolares : Math.min(coste, mantiene), tipo).toBeGreaterThan(0);
+      expect(central ? dolares : Math.min(dolares ?? coste, mantiene), tipo).toBeGreaterThan(0);
     }
   });
 });

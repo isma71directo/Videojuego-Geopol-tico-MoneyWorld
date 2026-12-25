@@ -415,3 +415,50 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* Un gasoducto (Fase 47): la zanja, los apoyos y el tubo, con lo que pasa por él. */
+.maqueta__zanja {
+  fill: #6b563f;
+  opacity: 0.75;
+}
+
+.maqueta__apoyo,
+.maqueta__tubo,
+.maqueta__brillo,
+.maqueta__flujo {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.maqueta__apoyo {
+  stroke: #8a94a6;
+  stroke-width: 1.6;
+}
+
+.maqueta__tubo {
+  stroke: #c9d3e0;
+  stroke-width: 10;
+}
+
+.maqueta__brillo {
+  stroke: #f4f7fb;
+  stroke-width: 2;
+}
+
+.maqueta__flujo {
+  stroke: #e0912f;
+  stroke-width: 2.4;
+  stroke-dasharray: 5 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maqueta__flujo {
+    animation: maqueta-flujo 0.9s linear infinite;
+  }
+}
+
+@keyframes maqueta-flujo {
+  to {
+    stroke-dashoffset: -14;
+  }
+}

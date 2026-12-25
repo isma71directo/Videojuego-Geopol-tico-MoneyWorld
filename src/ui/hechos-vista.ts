@@ -13,6 +13,7 @@ import { datosDeLaEpidemia } from './nombres-epidemias';
 import { INFRA } from '../sim/infraestructuras';
 import {
   cantidadInfra,
+  cifrasDelCombustible,
   datosDeLasInfraestructuras,
   nombreInfra,
   porMwh,
@@ -341,7 +342,8 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
       'mal',
     );
   }
-  const { precio, apagon } = hecho.energia ?? {};
+  const { precio, apagon, combustible } = hecho.energia ?? {};
+  for (const c of cifrasDelCombustible(combustible, hecho.tipo)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -494,6 +496,13 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   precioLuz: 'bombilla',
   subeLuz: 'bombilla',
   bajaLuz: 'bombilla',
+  combustible: 'barril',
+  cortaCombustible: 'gasoducto',
+  vuelveCombustible: 'gasoducto',
+  paroPozos: 'petroleo',
+  faltaCombustible: 'barril',
+  subeCombustible: 'carburantes',
+  bajaCombustible: 'carburantes',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
   planRetirado: 'plan-regional',

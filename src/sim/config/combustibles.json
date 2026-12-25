@@ -1,0 +1,106 @@
+{
+  "$comentario": "El petróleo y el gas (Fase 47). Cantidades en TWh al año; precios en dólares de 2010 por MWh.",
+  "$comentarioTipos": "De cada uno: el precio de 2010, la unidad en que se enseña (un barril, 1,587 MWh; mil m³ de gas, 10 MWh), lo que rinde al hacer electricidad («central»), lo que crece su consumo con la producción del país («crece») y lo que se ahorra cada año («ahorro»), lo que baja si se encarece, los meses que tarda en notarse, lo que sigue el precio de lo que se saca en casa al del mundo («propio») y lo que se paga de más en el mercado que con un contrato («mercado»). «sube»: lo más que se puede comprar de más en el mercado cada mes, frente a lo que se compra.",
+  "tipos": {
+    "petroleo": {
+      "precio": 50.4,
+      "unidad": 1.587,
+      "central": 0.36,
+      "crece": 0.75,
+      "ahorro": 0.005,
+      "baja": 0.13,
+      "meses": 10,
+      "propio": 0.75,
+      "mercado": 1.05,
+      "sube": 0.3
+    },
+    "gas": {
+      "precio": 24,
+      "unidad": 10,
+      "central": 0.48,
+      "crece": 0.7,
+      "ahorro": 0.003,
+      "baja": 0.16,
+      "meses": 10,
+      "propio": 0.4,
+      "mercado": 1.12,
+      "sube": 0.15
+    }
+  },
+  "$comentarioSacar": "Lo que se saca: lo que crece al año con el precio de 2010, lo que lo cambia el precio (por cada vez que se dobla, según su logaritmo), y lo que baja cuando a los yacimientos les quedan menos de unos años. «mira»: los meses que tarda en seguir al precio. «descubre»: la parte de lo que se saca que se encuentra en yacimientos nuevos. «ritmo»: lo que cambia si el Gobierno manda sacar menos o más, y los meses que tarda.",
+  "sacar": {
+    "crece": 0.008,
+    "precio": 0.12,
+    "mira": 20,
+    "anios": 9,
+    "agota": 0.09,
+    "limites": [-0.12, 0.09],
+    "descubre": 0.88,
+    "ritmo": [0.85, 1, 1.12],
+    "tarda": 6
+  },
+  "$comentarioMundo": "El precio del mundo sigue a lo que piden los que compran frente a lo que pueden vender los demás («sensible», elevado a esa potencia), con lo que tarda en moverse, sus límites y lo que baila cada mes. El del gas sigue en parte al del petróleo («ligado»).",
+  "mundo": {
+    "sensible": { "petroleo": 7, "gas": 5.5 },
+    "tarda": 4,
+    "limites": [0.35, 4],
+    "baila": 0.085,
+    "vuelve": 0.9,
+    "ligado": 0.4
+  },
+  "$comentarioTubos": "Los gasoductos y las plantas que descargan barcos: lo que cabe por los de 2010 frente a lo que pasaba, lo que cabe en un país del que no se sabe y lo que se puede llevar siempre en camiones (parte de la electricidad que gasta).",
+  "caben": { "tubo": 1.25, "sinDatos": 1.3, "barcos": 1.2, "poco": 0.06 },
+  "$comentarioObras": "Un gasoducto nuevo: lo que cabe por él (TWh al año, o la parte de lo que gasta el país, si es menos), los que se pueden pedir de una vez, los meses (y uno más por cada tantos km) y la popularidad.",
+  "obras": { "twh": 80, "parte": 0.35, "tubos": 2, "meses": [14, 60], "popularidad": [0.2, 0.6] },
+  "$comentarioReserva": "La reserva de emergencia, en días de consumo: lo más que se puede guardar, lo más que se llena y se vacía al mes, lo que cuesta tenerla al año (parte de lo que vale) y lo que baja el precio en el país por cada parte del consumo que se vende («abarata»).",
+  "reserva": { "maximo": 180, "llena": 8, "vacia": 20, "tener": 0.02, "vende": 6, "abarata": 0.5 },
+  "$comentarioEfectos": "Lo que nota la economía: «compra», lo que baja la producción por cada vez que se dobla el precio, según lo que pesa lo que se gasta en el país; «vende», lo que cambia con lo que se vende fuera; «falta», por todo lo que falta: siempre y según lo que pesa. «precios»: la parte del encarecimiento que llega a los precios. «estado»: la parte de lo que se vende de más que ingresa el Estado. «luz»: lo que se paran sus centrales cada mes por cada parte que falta (son lo primero que se corta), y «vuelven», lo que vuelve a funcionar.",
+  "efectos": {
+    "compra": 0.35,
+    "vende": 0.13,
+    "falta": [0.04, 3],
+    "limites": [-0.15, 0.12],
+    "meses": 5,
+    "precios": 0.55,
+    "estado": 0.5,
+    "crecido": 0.4,
+    "luz": 1.5,
+    "vuelven": 0.08
+  },
+  "$comentarioContratos": "Los contratos con otros países: lo que se paga por romperlos (parte de lo que valen al año), la parte más alta que puede vender un país y los puntos de cada paso.",
+  "contratos": { "romper": 0.08, "maximo": 0.6, "paso": 0.05 },
+  "$comentarioCorte": "Cuando un vendedor corta: la probabilidad al mes de cada país que vende mucho (más, si su Gobierno no se elige), a quién (el que le compra al menos esa parte), los meses que dura y lo que disgusta. «vuelve»: lo que se tarda en volver a venderle.",
+  "corte": {
+    "alMes": 0.0012,
+    "cerrado": 2.5,
+    "desde": 0.12,
+    "meses": [2, 8],
+    "popularidad": -1.5,
+    "vende": 250
+  },
+  "$comentarioParon": "Un paro en un país que vende (una huelga o un sabotaje): la probabilidad al mes en todo el mundo, lo que deja de sacar y los meses.",
+  "paron": { "alMes": 0.045, "parte": [0.25, 0.8], "meses": [2, 9], "vende": 300 },
+  "$comentarioAviso": "Cuándo se cuenta que el precio ha subido o bajado (frente al último aviso) y lo que cambia la popularidad; y cuándo se avisa de que falta (parte de lo que se gasta; menos, si lo que se gasta pesa en la producción del país menos que «pesa»).",
+  "aviso": {
+    "sube": 0.25,
+    "baja": 0.25,
+    "meses": 6,
+    "popularidad": 3,
+    "limites": [-4, 2],
+    "falta": 0.02,
+    "disgusta": 18,
+    "pesa": 0.006,
+    "maximo": 5,
+    "cada": 5
+  },
+  "$comentarioIa": "Los demás países, cada enero: con qué precio los que más venden sacan menos o más, la parte del mundo desde la que se nota, los que cambian de vendedor si les cortan, y los que hacen un gasoducto o una planta si les falta gas («obras», desde qué parte; «saldo», con qué cuentas).",
+  "ia": {
+    "menos": 0.72,
+    "mas": 1.45,
+    "grande": 0.02,
+    "probabilidad": 0.45,
+    "deja": 0.6,
+    "obras": 0.02,
+    "saldo": -0.07
+  }
+}

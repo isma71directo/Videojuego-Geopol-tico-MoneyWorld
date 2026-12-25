@@ -4,6 +4,8 @@ import { formatearMes } from '../compartido/fechas';
 import { enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
+import type { TipoCombustible } from '../sim/combustibles-2010';
+import type { HechoCombustible } from '../sim/decidir-combustibles';
 import type { HechoEnergia } from '../sim/decidir-energia';
 import type { HechoPrecio } from '../sim/decidir-precio';
 import { INFRA, type TipoInfra } from '../sim/infraestructuras';
@@ -32,6 +34,8 @@ export const ICONO_INFRA: Readonly<Record<TipoInfra, NombreIcono>> = {
   solar: 'central-solar',
   biomasa: 'central-biomasa',
   lineas: 'linea-electrica',
+  gasoductos: 'gasoducto',
+  regasificadoras: 'regasificadora',
 };
 /** Lo que se cuenta: edificios o, en el transporte, kilómetros, toneladas o viajeros. */
 export const cantidadInfra = (
@@ -123,12 +127,99 @@ function loDelPrecio({ regimen, cortes, hogares, industria }: HechoPrecio): Reco
     cambiaLuz: n,
   };
 }
+/** «petróleo», «gas». */
+export const nombreCombustible = (que: TipoCombustible): string =>
+  t(`juego.energia.combustibles.nombres.${que}`);
+/** «comprará menos gas a Rusia», «guardará 90 días de petróleo». */
+function loDelCombustible(c: HechoCombustible): Record<string, string> {
+  const v = 'juego.energia.combustibles.noticia';
+  const combustible = nombreCombustible(c.que);
+  const otro = c.otro ? nombrePais(c.otro) : '';
+  const cambia = c.precio ? Math.round(100 * Math.abs(c.precio[1] / c.precio[0] - 1)) : 0;
+  const cual = c.compra
+    ? c.compra[1] > c.compra[0]
+      ? 'compraMas'
+      : c.compra[1] > 0
+        ? 'compraMenos'
+        : 'compraNada'
+    : c.corta !== undefined
+      ? c.corta
+        ? 'corta'
+        : 'vuelve'
+      : c.ritmo
+        ? `ritmo.${(['menos', 'normal', 'mas'] as const)[c.ritmo[1] + 1]!}`
+        : c.dias
+          ? 'dias'
+          : c.uso
+            ? `uso.${c.uso}`
+            : '';
+  return {
+    combustible,
+    otroPais: otro,
+    cambiaCombustible: String(cambia),
+    decisionCombustible: cual
+      ? t(`${v}.${cual}`, { combustible, otro, n: String(c.dias?.[1] ?? 0) })
+      : '',
+  };
+}
+/** «82 $ por barril», «310 $ por mil m³». */
+export const porUnidad = (que: TipoCombustible, precio: number): string =>
+  t(`juego.energia.combustibles.por.${que}`, { n: enteros(precio) });
+const porCien = (n: number): string => `${enteros(100 * n)} %`;
+/** Las cifras de un hecho sobre el petróleo o el gas. */
+export function cifrasDelCombustible(
+  c: HechoCombustible | undefined,
+  tipo: Acontecimiento['tipo'],
+): [id: string, valor: string, tono: 'bien' | 'mal' | 'neutro'][] {
+  if (!c) return [];
+  const dias = (n: number): string => t('juego.energia.precio.dias', { n: String(n) });
+  return [
+    ...(c.compra
+      ? [['parteContrato', `${porCien(c.compra[0])} → ${porCien(c.compra[1])}`, 'neutro'] as const]
+      : []),
+    ...(c.dias
+      ? [
+          [
+            'reservaDias',
+            `${c.dias[0]} → ${dias(c.dias[1])}`,
+            c.dias[1] > c.dias[0] ? 'bien' : 'mal',
+          ] as const,
+        ]
+      : []),
+    ...(c.precio
+      ? [
+          [
+            c.que === 'petroleo' ? 'precioBarril' : 'precioGas',
+            `${enteros(c.precio[0])} → ${enteros(c.precio[1])} $`,
+            c.precio[1] > c.precio[0] ? 'mal' : 'bien',
+          ] as const,
+        ]
+      : []),
+    ...(c.falta
+      ? [
+          [
+            tipo === 'cortaCombustible'
+              ? 'dependia'
+              : tipo === 'paroPozos'
+                ? 'dejaDeSacar'
+                : 'faltaCombustible',
+            porCien(c.falta),
+            'mal',
+          ] as const,
+        ]
+      : []),
+    ...(c.meses
+      ? [['duraParo', t('juego.infraestructuras.meses', { n: String(c.meses) }), 'neutro'] as const]
+      : []),
+  ].map(([id, valor, tono]) => [id, valor, tono]);
+}
 /** Lo que hace falta para contar una decisión sobre ellas, o lo que les pasa. */
 export function datosDeLasInfraestructuras({
   infraestructuras: i,
   energia,
 }: Pick<Acontecimiento, 'infraestructuras' | 'energia'>): Record<string, string> {
   if (energia?.precio) return loDelPrecio(energia.precio);
+  if (energia?.combustible) return loDelCombustible(energia.combustible);
   if (energia) return { decisionEnergia: loQueSeDecide(energia) };
   if (!i) return {};
   const { que, region, hasta, conserva = [], clase, edificios, meses, decision } = i;

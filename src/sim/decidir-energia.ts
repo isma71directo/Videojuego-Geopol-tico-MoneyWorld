@@ -9,6 +9,14 @@ import type { Azar } from './azar';
 import config from './config/energia.json';
 import configRed from './config/red-electrica.json';
 import { anotarDecision, tutelado } from './decisiones-ia';
+import { hayPara } from './combustibles';
+import {
+  combustiblesDelMundo,
+  decidirCombustible,
+  mesDeCombustiblesDe,
+  type AccionCombustible,
+  type HechoCombustible,
+} from './decidir-combustibles';
 import {
   decidirPrecio,
   notarElCorte,
@@ -70,8 +78,8 @@ export interface CambioEnergia {
   sinPrimas?: true;
 }
 export type AccionCentral = { que: TipoCentral; cambio: CambioEnergia };
-/** De un tipo de central, o del precio y de a quién se corta (Fase 46). */
-export type AccionEnergia = AccionCentral | { precio: CambioPrecio };
+/** De un tipo de central, del precio y de a quién se corta (Fase 46), o del petróleo y el gas (Fase 47). */
+export type AccionEnergia = AccionCentral | { precio: CambioPrecio } | AccionCombustible;
 
 /** Lo que se cuenta de una decisión sobre la electricidad, o de lo que pasa con ella. */
 export interface HechoEnergia {
@@ -87,6 +95,8 @@ export interface HechoEnergia {
   /** Lo que cambia el precio (Fase 46), y las regiones a oscuras en un apagón. */
   precio?: HechoPrecio;
   apagon?: Apagon;
+  /** El petróleo o el gas (Fase 47). */
+  combustible?: HechoCombustible;
 }
 
 type EstadoE = EstadoPais & EstadoConEnergia;
@@ -199,6 +209,7 @@ export function decidirEnergia(
   const estado = partida.paises[pais];
   if (!completo(estado)) return null;
   if ('precio' in accion) return decidirPrecio(partida, pais, accion.precio, fecha);
+  if ('combustible' in accion) return decidirCombustible(partida, pais, accion, fecha);
   const cambio = cambioDeEnergia(estado, accion);
   if (!cambio) return null;
   const { que } = accion;
@@ -273,7 +284,7 @@ const fotoDe = (estado: EstadoConEnergia): PrevisionEnergia => {
 /** Cómo estará dentro de unos años si se cambia algo y todo lo demás sigue igual (con las cuentas de la partida). */
 export function preverEnergia(
   estado: EstadoConEnergia,
-  accion: AccionEnergia | null,
+  accion: Exclude<AccionEnergia, AccionCombustible> | null,
   anios: readonly number[],
   fecha: string,
 ): PrevisionEnergia[] {
@@ -343,6 +354,7 @@ export const sistemaEnergia: Sistema = (pasos, partida, azar) => {
     const mes = Number(fecha.slice(5, 7));
     if (mes % 3 === 1) avanzarLaTecnica(partida.paises);
     intercambiar(partida.paises);
+    combustiblesDelMundo(partida, fecha, azar);
     for (const [id, estado] of Object.entries(partida.paises)) {
       if (!completo(estado)) continue;
       const { energia } = estado;
@@ -354,6 +366,7 @@ export const sistemaEnergia: Sistema = (pasos, partida, azar) => {
       }
       if (energia.apagon && fecha > energia.apagon.hasta) delete energia.apagon;
       const { hogares = 1, industria = 1 } = energia.precio ?? {};
+      mesDeCombustiblesDe(partida, id, fecha);
       mesDeEnergia(estado, fecha, loQueCreceraLaDemanda(estado));
       notarElPrecio(partida, id, estado, { hogares, industria }, fecha);
       avisarDeLaFalta(partida, id, estado, fecha);
@@ -375,6 +388,8 @@ export function lasMasBaratas(estado: EstadoConEnergia): TipoCentral[] {
   return CENTRALES.filter((tipo) => {
     const p = energia.politica[tipo];
     if (p?.sinPermiso || p?.cierre) return false;
+    // (Sin gas que llegue, una central de gas no sirve.)
+    if (!hayPara(energia, tipo)) return false;
     if (tipo === 'nuclear') return (de2010?.genera.nuclear ?? 0) > 0 || !!p?.ayuda;
     // (El viento y el sol solos no bastan si falta potencia.)
     return tipo !== 'eolica' && tipo !== 'solar';

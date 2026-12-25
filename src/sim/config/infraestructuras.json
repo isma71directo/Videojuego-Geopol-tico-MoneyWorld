@@ -133,6 +133,36 @@
       "ciudad": 0,
       "red": "l"
     },
+    "gasoductos": {
+      "ministerio": "energia",
+      "tamano": 80,
+      "coste": 0,
+      "dolares": 50000000,
+      "mantiene": 0.012,
+      "meses": 24,
+      "peso": 0,
+      "llenas": { "alto": 0.7, "medio-alto": 0.7, "medio-bajo": 0.7, "bajo": 0.7 },
+      "estado": 8,
+      "varia": [0, 0],
+      "ciudad": 0,
+      "red": "g",
+      "fija": true
+    },
+    "regasificadoras": {
+      "ministerio": "energia",
+      "tamano": 80,
+      "coste": 0,
+      "dolares": 11000000,
+      "mantiene": 0.02,
+      "meses": 32,
+      "peso": 0,
+      "llenas": { "alto": 0.4, "medio-alto": 0.4, "medio-bajo": 0.4, "bajo": 0.4 },
+      "estado": 10,
+      "varia": [0, 0],
+      "ciudad": 0,
+      "red": "r",
+      "fija": true
+    },
     "metro": {
       "ministerio": "transportes",
       "tamano": 10,

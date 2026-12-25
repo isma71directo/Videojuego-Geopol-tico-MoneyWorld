@@ -337,7 +337,7 @@ function trazado(
 /** El mar de un puerto, o la pista de un aeropuerto, con lo que llega. */
 function delante(tipo: TipoInfra, acabada: boolean): SVGElement[] {
   const [w, d] = SOLAR;
-  if (tipo === 'puertos') {
+  if (tipo === 'puertos' || tipo === 'regasificadoras') {
     const casco = [iso(1.4, 5.1, 6), iso(6, 5.1, 6), iso(5.6, 5.1), iso(1.8, 5.1)];
     return [
       svg('path', {
@@ -357,7 +357,7 @@ function delante(tipo: TipoInfra, acabada: boolean): SVGElement[] {
                   ancho: 2.4,
                   fondo: 0.6,
                   plantas: 1,
-                  tono: 'ladrillo',
+                  tono: tipo === 'puertos' ? 'ladrillo' : 'claro',
                   ciego: true,
                 },
                 12,
@@ -583,6 +583,44 @@ function deLaCentral(tipo: TipoCentral, hecho: number, acabada: boolean): SVGEle
     .flatMap((p) => pieza({ ...p, alto: p.alto * parte }, tipo, acabada));
 }
 
+/** Los depósitos de una planta de gas licuado: crecen con la obra. */
+const DEPOSITOS: readonly Pieza[] = [
+  { que: 'cupula', x: 1.9, y: 1.7, radio: 1.25, alto: 34 },
+  { que: 'cupula', x: 4.9, y: 1.7, radio: 1.25, alto: 34 },
+];
+/** Un gasoducto: se abre la zanja y se tiende el tubo de un lado a otro, con su estación de bombeo. */
+function tubo(hecho: number, acabada: boolean): SVGElement[] {
+  const [w] = SOLAR;
+  const y = 3.6;
+  const parte = Math.max(0, Math.min(1, acabada ? 1 : hecho));
+  const hasta = Math.max(0.3, parte * w);
+  const linea = (x0: number, x1: number, dy: number, z: number): string => {
+    const [a, b] = [iso(x0, y + dy, z), iso(x1, y + dy, z)];
+    return `M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}`;
+  };
+  const apoyos = Array.from({ length: Math.floor(hasta / 1.3) }, (_, i) => 0.7 + 1.3 * i);
+  return [
+    svg('path', {
+      class: 'maqueta__zanja',
+      d: camino([iso(0, y - 0.75), iso(w, y - 0.75), iso(w, y + 0.75), iso(0, y + 0.75)]),
+    }),
+    svg('path', {
+      class: 'maqueta__apoyo',
+      d: apoyos
+        .map((x) => {
+          const [a, b] = [iso(x, y, 0), iso(x, y, 11)];
+          return `M${n1(a[0] - 5)} ${n1(a[1])}h10M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}`;
+        })
+        .join(''),
+    }),
+    svg('path', { class: 'maqueta__tubo', d: linea(0, hasta, 0, 14) }),
+    svg('path', { class: 'maqueta__brillo', d: linea(0, hasta, -0.12, 16.5) }),
+    ...(acabada ? [svg('path', { class: 'maqueta__flujo', d: linea(0, w, 0, 14) })] : []),
+    ...(parte > 0.55
+      ? [cuerpo({ x: 5.2, y: 4.7, ancho: 1.9, fondo: 1.3, plantas: 1, tono: 'acento' }, 13)]
+      : []),
+  ];
+}
 /** Una línea de alta tensión: tres torres, que se levantan una a una, y los cables, al acabar. */
 function tendido(hecho: number, acabada: boolean): SVGElement[] {
   const sitios = [0.9, 3.9, 6.9];
@@ -654,6 +692,11 @@ export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra
   const acabada = momento === 'terminada';
   const via = VIAS[tipo];
   if (via) piezas.push(...trazado(via, acabada ? 1 : hecho, acabada));
+  if (tipo === 'gasoductos') piezas.push(...tubo(hecho, acabada));
+  if (tipo === 'regasificadoras') {
+    const parte = Math.max(0.04, Math.min(1, acabada ? 1 : hecho));
+    piezas.push(...DEPOSITOS.flatMap((p) => pieza({ ...p, alto: p.alto * parte }, 'gas', acabada)));
+  }
   if (tipo === 'lineas') piezas.push(...tendido(Math.max(0, Math.min(1, hecho)), acabada));
   piezas.unshift(...delante(tipo, acabada));
   if (INFRA[tipo].central) {

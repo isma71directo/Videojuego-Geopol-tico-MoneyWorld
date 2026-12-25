@@ -291,8 +291,8 @@ function susEdificios(partida: Partida, estado: EstadoConTerritorio, id: string)
       { class: 'infra__region' },
       ...TIPOS_INFRA.flatMap((tipo) => {
         const suya = porRegiones(estado, tipo).find((x) => x.region === id)!;
-        // (De las centrales, solo las que hay.)
-        if (INFRA[tipo].central && !(suya.cap > 0)) return [];
+        // (De las centrales y de lo del gas, solo lo que hay.)
+        if (INFRA[tipo].ministerio === 'energia' && !(suya.cap > 0)) return [];
         const b = el(
           'button',
           {

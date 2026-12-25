@@ -38,6 +38,7 @@ import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
 import { ponerEducacion, type Educacion } from './educacion';
 import { ponerConexion } from './transporte';
+import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
 import { ponerEnergia, type Energia } from './energia';
 import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
 import { ponerSanidad, type Sanidad } from './sanidad';
@@ -156,6 +157,8 @@ export interface Partida {
   informeVisto?: string;
   /** Lo que aún se puede atender, con su plazo. */
   emergencias?: { pais: string; hecho: string; limite: string }[];
+  /** El mercado del petróleo y del gas (Fase 47). */
+  combustibles?: MercadoDelMundo;
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];
@@ -348,6 +351,7 @@ export function crearPartida(
   ponerInfraestructuras(partida);
   ponerConexion(partida);
   ponerEnergia(partida);
+  ponerCombustibles(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

@@ -77,6 +77,19 @@ import {
   obraDeLinea,
   type CondicionesLinea,
 } from './obras-red';
+import { conCombustibles } from './combustibles';
+import {
+  apuntarGasoducto,
+  cabeEnUno,
+  compraGas,
+  condicionesDeGasoducto,
+  esDeCombustible,
+  esGasoducto,
+  gustoDeLaPlanta,
+  impedimentoGasoducto,
+  obraDeGasoducto,
+  sitiosDeGasoducto,
+} from './obras-gas';
 import type { EstadoPais, Partida } from './partida';
 
 const P = config.problemas;
@@ -136,10 +149,14 @@ export function plazasDeUno(estado: InfraCompleta, tipo: TipoInfra): number {
     const suya = Math.min(tamano, (0.25 * mediaDe(estado)) / estado.energia.base.carga[tipo]);
     return suya >= 10 ? 10 * Math.round(suya / 10) : Math.max(0.1, decimas(suya));
   }
+  if (esDeCombustible(tipo)) return cabeEnUno(estado);
   const total = i.redes[tipo].cap.reduce((t, n) => t + n, 0);
   if (red) return total > 0 ? Math.max(0.1, decimas(Math.min(tamano, 0.6 * total))) : tamano;
   return Math.max(1, Math.round(Math.min(tamano, 0.6 * total)));
 }
+/** Las obras que unen una región con otra o con otro país. */
+export const conOtroSitio = (tipo: TipoInfra): boolean =>
+  esEnlace(tipo) || esLinea(tipo) || esGasoducto(tipo);
 /** Lo más que se puede construir o ampliar de una vez en una región (en edificios). */
 export function maximoDeObra(
   estado: InfraCompleta,
@@ -149,8 +166,7 @@ export function maximoDeObra(
 ): number {
   const suya = deRegion(estado, tipo, region);
   // (Un enlace se hace con otra región: src/sim/transporte.ts.)
-  if (!suya || esEnlace(tipo) || esLinea(tipo) || (clase === 'ampliar' && !(suya.cap > 0)))
-    return 0;
+  if (!suya || conOtroSitio(tipo) || (clase === 'ampliar' && !(suya.cap > 0))) return 0;
   if (esCentral(tipo)) return maximoDeCentral(estado, clase, tipo, suya);
   if (!(suya.cap > 0)) return tipo === 'metro' ? 3 : 1;
   const caben = (config.clases[clase].maximo * suya.cap) / plazasDeUno(estado, tipo);
@@ -177,7 +193,7 @@ function maximoDeCentral(
 /** Cuántos edificios se pueden cerrar en una región. */
 export function maximoDeCierre(estado: InfraCompleta, tipo: TipoInfra, region: string): number {
   const suya = deRegion(estado, tipo, region);
-  return suya && !suya.obra && !esEnlace(tipo) && !esLinea(tipo)
+  return suya && !suya.obra && !conOtroSitio(tipo)
     ? Math.floor(config.cerrar.maximo * suya.edificios)
     : 0;
 }
@@ -239,6 +255,7 @@ export function gustoDeLaObra(
   const suya = deRegion(estado, tipo, region);
   if (!suya) return [0, 0];
   if (esCentral(tipo)) return conEnergia(estado) ? gustoDeLaCentral(estado, tipo, plazas) : [0, 0];
+  if (esDeCombustible(tipo)) return gustoDeLaPlanta();
   const [min, max] = G.limites as [number, number];
   const [poca, mucha] = G.falta as [number, number];
   const tamano = entre(plazas / Math.max(0.01, suya.cap) / G.plazas, min, max);
@@ -268,8 +285,11 @@ export const impedimentoNueva = (
   region: string,
 ): ImpedimentoObra | null =>
   zonasDe(estado).includes(region)
-    ? ((esCentral(tipo) ? impedimentoCentral(estado, tipo, region) : null) ??
-      impedimentoObra(estado, tipo, region))
+    ? ((esCentral(tipo)
+        ? impedimentoCentral(estado, tipo, region)
+        : tipo === 'regasificadoras' && !compraGas(estado)
+          ? 'sinCompras'
+          : null) ?? impedimentoObra(estado, tipo, region))
     : 'bien';
 /** Y una central: la ley no deja, no hay ríos o el país no sabe hacerla. */
 function impedimentoCentral(
@@ -324,7 +344,7 @@ export function trasLaObra(
     region: deRegion(copia, tipo, region)!,
     llenas: resumenDe(copia, tipo).llenas,
     servicio: decimas(puntosDeEdificios(copia, ministerio) - puntosDeEdificios(estado, ministerio)),
-    ...(INFRA[tipo].red && !INFRA[tipo].central && !esLinea(tipo)
+    ...(INFRA[tipo].red && ministerio !== 'energia'
       ? { conexion: dosConexiones(estado, copia, region) }
       : {}),
   };
@@ -435,6 +455,7 @@ export function decidirObra(
   const { infraestructuras: i } = estado;
   if (esEnlace(que)) return decidirEnlace(partida, pais, estado, accion, fecha);
   if (esLinea(que)) return decidirLinea(partida, pais, estado, accion, fecha);
+  if (esGasoducto(que)) return decidirGasoducto(partida, pais, estado, accion, fecha);
   if (accion.tipo === 'cerrar') {
     const c = condicionesDeCierre(estado, que, region, edificios);
     if (c.edificios < 1) return null;
@@ -533,6 +554,46 @@ function decidirLinea(
     infraestructuras: {
       ...datosDe(obra),
       plazas: c.km,
+      meses: Math.ceil(c.meses / config.ritmos[ritmo].avanza),
+    },
+  });
+}
+/** Hacer un gasoducto desde un país que vende gas (Fase 47). */
+function decidirGasoducto(
+  partida: Partida,
+  pais: string,
+  estado: EstadoInfra,
+  accion: Exclude<AccionObra, { tipo: 'obra' | 'peajes' }>,
+  fecha: string,
+): Acontecimiento | null {
+  const { hasta, edificios: tubos } = accion;
+  if (accion.tipo !== 'construir' || !hasta || accion.paga) return null;
+  const { ritmo } = accion;
+  if (ritmo !== 'normal' && ritmo !== 'rapida') return null;
+  if (impedimentoGasoducto(estado, hasta, partida.paises[hasta])) return null;
+  const c = condicionesDeGasoducto(estado, { hasta, tubos }, ritmo);
+  const sitio = sitiosDeGasoducto(estado).find((s) => s.otro === hasta);
+  if (!c || !sitio) return null;
+  const { infraestructuras: i } = estado;
+  i.contador = (i.contador ?? 0) + 1;
+  const obra: ObraInfra = {
+    id: `o${i.contador}`,
+    ...obraDeGasoducto({ region: sitio.region, hasta, tubos }, c, estado),
+    desde: fecha,
+    meses: c.meses,
+    quedan: c.meses,
+    coste: c.coste,
+    gastado: 0,
+    ritmo,
+  };
+  empezar(estado, obra, fecha);
+  return anotarDecision(partida, pais, 'obraNueva', {
+    fecha,
+    coste: c.coste,
+    popularidad: c.popularidad[0],
+    infraestructuras: {
+      ...datosDe(obra),
+      plazas: c.twh,
       meses: Math.ceil(c.meses / config.ritmos[ritmo].avanza),
     },
   });
@@ -924,7 +985,7 @@ export function inaugurar(partida: Partida, pais: string, obra: ObraInfra, fecha
   const { infraestructuras: i } = estado;
   const [, alAcabar] = esLinea(tipo)
     ? [0, gustoDeLaLinea(estado, obra)]
-    : hasta
+    : hasta && !esGasoducto(tipo)
       ? gustoDelEnlace(estado, region, hasta, obra.usan ?? 0.6, paga)
       : gustoDeLaObra(estado, tipo, region, plazas);
   if (paga) {
@@ -944,6 +1005,8 @@ export function inaugurar(partida: Partida, pais: string, obra: ObraInfra, fecha
   if (INFRA[tipo].central) apuntarCentral(estado, tipo, plazas);
   else if (esLinea(tipo)) {
     if (conEnergia(estado)) apuntarLinea(partida, estado, obra);
+  } else if (esDeCombustible(tipo)) {
+    if (conCombustibles(estado)) apuntarGasoducto(estado, obra);
   } else if (INFRA[tipo].red) mirarConexion(estado);
   // (Con mucho retraso se celebra menos.)
   const tarde = prevista ? mesesDeRetraso(prevista, fecha) : 0;
@@ -974,7 +1037,7 @@ export function loQueConstruiria(
   tipos: readonly TipoInfra[],
 ): AccionObra | null {
   const peor = tipos
-    .filter((que) => !esEnlace(que) && !esLinea(que))
+    .filter((que) => !conOtroSitio(que) && !esDeCombustible(que))
     .flatMap((que) => porRegiones(estado, que).map((r) => ({ ...r, que })))
     .filter((r) => r.llenas > config.ia.llenas && !impedimentoNueva(estado, r.que, r.region))
     .sort((a, b) => b.gente * (b.llenas - 1) - a.gente * (a.llenas - 1))[0];

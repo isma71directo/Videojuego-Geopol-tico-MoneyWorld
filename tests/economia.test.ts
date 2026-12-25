@@ -5,6 +5,7 @@ import { ponerLaboral } from '../src/sim/laboral';
 import { ponerPensiones } from '../src/sim/pensiones';
 import { ponerRegiones } from '../src/sim/regiones';
 import { ponerEducacion } from '../src/sim/educacion';
+import { ponerCombustibles } from '../src/sim/combustibles';
 import { ponerEnergia } from '../src/sim/energia';
 import { ponerInfraestructuras } from '../src/sim/infraestructuras';
 import { ponerConexion } from '../src/sim/transporte';
@@ -383,6 +384,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerInfraestructuras(cargada);
     // (Y su electricidad, Fase 45.)
     ponerEnergia(cargada);
+    // (Y su petróleo y su gas, Fase 47.)
+    ponerCombustibles(cargada);
     ponerConexion(cargada);
     expect(cargada).toEqual(partida);
   });

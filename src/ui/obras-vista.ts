@@ -36,6 +36,7 @@ import type { TipoCentral } from '../sim/energia-2010';
 import {
   condicionesDeCierre,
   condicionesDeObra,
+  conOtroSitio as uneDosSitios,
   disgustoDeCancelar,
   impedimentoNueva,
   maximoDeCierre,
@@ -49,6 +50,7 @@ import {
   type OrdenObra,
   type PedidoObra,
 } from '../sim/obras-publicas';
+import { esDeCombustible, esGasoducto } from '../sim/obras-gas';
 import { MINISTERIOS, type Ministerio } from '../sim/presupuesto';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
@@ -63,6 +65,7 @@ import {
   puntos,
   tonoDe,
 } from './gobierno-piezas';
+import { conUnPaisQueVende } from './gasoducto-vista';
 import { conSigno } from './hechos-vista';
 import {
   cuantasInfra,
@@ -122,7 +125,7 @@ export function pedirObra(
 ): HTMLElement[] {
   const { region } = suya;
   // (Un enlace se hace con una región vecina: en su sitio, se elige con cuál.)
-  if ((esEnlace(tipo) || esLinea(tipo)) && pedido.hacer !== 'reparar') pedido.hacer = 'construir';
+  if (uneDosSitios(tipo) && pedido.hacer !== 'reparar') pedido.hacer = 'construir';
   const { hacer } = pedido;
   const cuerpo = el('div', { class: 'obras__pedido' });
   const mandar = (accion: AccionObra | { tipo: 'reparar'; que: TipoInfra; region: string }) => {
@@ -266,7 +269,7 @@ export function pedirObra(
     repintar();
   };
   const partes = botonesDePartes(
-    (esEnlace(tipo) || esLinea(tipo)
+    (uneDosSitios(tipo)
       ? { reparar: QUE_HACER.reparar, construir: QUE_HACER.construir }
       : QUE_HACER) as typeof QUE_HACER,
     hacer,
@@ -279,6 +282,9 @@ export function pedirObra(
   }
   if (esLinea(tipo) && conEnergia(estado)) {
     return [partes, ...conOtroSitio({ partida, decidir }, estado, region, repintar)];
+  }
+  if (esGasoducto(tipo)) {
+    return [partes, ...conUnPaisQueVende({ partida, decidir }, estado, region, repintar)];
   }
   if (esEnlace(tipo))
     return [partes, ...conUnaVecina({ partida, decidir }, estado, tipo, region, repintar)];
@@ -366,6 +372,7 @@ function loQueCambia(
   tipo: TipoInfra,
 ): HTMLElement[] {
   if (energia) return loQueCambiaLaLuz(energia, tipo as TipoCentral);
+  if (esDeCombustible(tipo)) return [];
   return [
     cifra(
       t('juego.infraestructuras.cifras.uso'),

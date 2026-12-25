@@ -16,6 +16,7 @@
 import config from './config/energia.json';
 import precios from './config/precio-luz.json';
 import { habitantes } from './demografia';
+import { combustibleQueLlega, encareceLaCentral, hayPara, type Combustibles } from './combustibles';
 import { golpear, produccion, type EconomiaPais, type Sector } from './economia';
 import {
   CENTRALES,
@@ -127,6 +128,10 @@ export interface Energia {
   precio?: PrecioLuz;
   /** Un apagón en marcha: dónde y hasta cuándo. */
   apagon?: { regiones: string[]; hasta: string };
+  /** El petróleo y el gas (Fase 47), lo que cambian la producción del país y lo que cuestan al Estado al año. */
+  combustibles?: Combustibles;
+  puestoCombustibles?: number;
+  gastoCombustibles?: number;
   /** La última vez que se avisó de que falta. */
   aviso?: string;
   /** Lo que ha producido cada tipo al empezar cada año (en el país del jugador, para el gráfico). */
@@ -200,7 +205,7 @@ export interface Produccion {
 const maximoDe = (tipo: TipoCentral, carga: number): number => Math.max(T[tipo].maximo, carga);
 /** Con lo que se produce una demanda (TWh), lo que se compra, lo que falta y lo que cuesta. */
 export function producir(
-  luz: Pick<Energia, 'base' | 'pagado' | 'red'>,
+  luz: Pick<Energia, 'base' | 'pagado' | 'red' | 'combustibles'>,
   de2010: Energia2010,
   resto2010: number,
   potencia: Readonly<Record<TipoCentral, number>>,
@@ -248,18 +253,22 @@ export function producir(
     margen: (fijas + mucho + Math.max(0, de2010.compra)) / Math.max(1e-6, demanda),
   };
 }
+/** Lo que cuesta que funcione una central ($ de 2010 por MWh): sobre todo, lo que quema. */
+const loQueQuema = (luz: Pick<Energia, 'combustibles'>, tipo: TipoCentral): number =>
+  T[tipo].variable * encareceLaCentral(luz, tipo);
 /** Lo que cuesta de media cada MWh que llega. */
 function loQueCuesta(
-  { base, pagado }: Pick<Energia, 'base' | 'pagado'>,
+  luz: Pick<Energia, 'base' | 'pagado' | 'combustibles'>,
   potencia: Readonly<Record<TipoCentral, number>>,
   genera: Readonly<Record<TipoCentral, number>>,
   compra: number,
   servida: number,
 ): number {
+  const { base, pagado } = luz;
   let paga = compra * (compra > 0 ? C.compra : C.vende);
   for (const tipo of CENTRALES) {
     const anual = INFRA[tipo].dolares! * base.local * C.anual * C.pagadas * (pagado?.[tipo] ?? 1);
-    paga += genera[tipo] * T[tipo].variable + (potencia[tipo] * anual) / 1e6;
+    paga += genera[tipo] * loQueQuema(luz, tipo) + (potencia[tipo] * anual) / 1e6;
   }
   // (Quien vende mucho fuera la tiene casi regalada.)
   return Math.max(C.minimo, paga / Math.max(1e-6, servida));
@@ -339,6 +348,11 @@ export function producirCon(
   const zonas = zonasDe(estado);
   const pais = paisDe(estado, zonas);
   const util = utilesPorRegion(estado);
+  // (Si falta gas o petróleo, sus centrales paran.)
+  for (const tipo of ['gas', 'petroleo'] as const) {
+    const llega = combustibleQueLlega(energia, tipo);
+    if (llega < 1) util[tipo] = util[tipo].map((n) => n * llega);
+  }
   const potencia = porTipo((tipo) => potenciaDe(estado, tipo));
   for (const [tipo, mw] of Object.entries(mas ?? {}) as [TipoCentral, number][]) {
     const era = potencia[tipo];
@@ -518,7 +532,7 @@ export function costeDeNueva(
   // (Las que queman algo se hacen para trabajar lo normal, aunque las de hoy estén paradas.)
   const horas = 8760 * recurso * (esTermica(tipo) ? Math.max(carga, T[tipo].carga) : carga);
   const caro = INFRA[tipo].dolares! * energia.base.local * (energia.tecnica?.[tipo] ?? 1);
-  return (caro * C.anual) / horas + T[tipo].variable;
+  return (caro * C.anual) / horas + loQueQuema(energia, tipo);
 }
 /** Lo que les interesa un tipo (0 a 1), con las ayudas que hay. */
 export function loQueInteresa(
@@ -526,6 +540,8 @@ export function loQueInteresa(
   tipo: TipoCentral,
   ayuda: NivelAyuda = estado.energia.politica[tipo]?.ayuda ?? 0,
 ): number {
+  // (Si no llega bastante combustible, nadie construye más.)
+  if (!hayPara(estado.energia, tipo)) return 0;
   const { coste, margen } = estado.energia;
   const [desde, mucho] = X.escasez as [number, number];
   const escasea = 1 + (mucho - 1) * entre((desde - margen) / 0.25, 0, 1);
@@ -544,7 +560,7 @@ export function ahorranCombustible(
   if (tipo !== 'hidraulica' && tipo !== 'eolica' && tipo !== 'solar') return false;
   const queman = suma(TERMICAS.map((t) => energia.genera[t]));
   if (queman < 0.08 * energia.demanda) return false;
-  const cuesta = suma(TERMICAS.map((t) => energia.genera[t] * T[t].variable)) / queman;
+  const cuesta = suma(TERMICAS.map((t) => energia.genera[t] * loQueQuema(energia, t))) / queman;
   return costeDeNueva({ energia }, tipo) < cuesta;
 }
 
@@ -745,7 +761,7 @@ export function loQueGanaElEstado({
     const hay = suma(i.redes[tipo].cap);
     if (!(hay > 0)) continue;
     const da = (energia.genera[tipo] * Math.min(mw, hay)) / hay;
-    gana += 1e6 * da * (C.venta * loQueCobran(energia) - T[tipo].variable);
+    gana += 1e6 * da * (C.venta * loQueCobran(energia) - loQueQuema(energia, tipo));
   }
   return gana * economia.nivelPrecios;
 }
@@ -758,7 +774,7 @@ export const loQueGanaria = (
   mw *
   energia.base.carga[tipo] *
   8760 *
-  (C.venta * loQueCobran(energia) - T[tipo].variable) *
+  (C.venta * loQueCobran(energia) - loQueQuema(energia, tipo)) *
   economia.nivelPrecios;
 /** Los megavatios que hacen falta de media para lo que se gasta. */
 export const mediaDe = ({ energia }: Pick<EstadoConEnergia, 'energia'>): number =>
@@ -785,7 +801,8 @@ export function mirarEnergia(estado: EstadoConEnergia, unMes = false): void {
   const gasto = Math.round(
     costeDeLasAyudas(estado) -
       loQueGanaElEstado(estado) +
-      pagaDeMas(energia) * estado.economia.nivelPrecios,
+      pagaDeMas(energia) * estado.economia.nivelPrecios +
+      (energia.gastoCombustibles ?? 0),
   );
   if (gasto) presupuesto.transversales.energia = gasto;
   else delete presupuesto.transversales.energia;

@@ -3751,6 +3751,41 @@
           "nombre": "Baja la electricidad",
           "titular": "La electricidad se abarata un {cambiaLuz} % en {pais}",
           "texto": "Producirla cuesta menos, y se nota en los recibos de los hogares y de las empresas."
+        },
+        "combustible": {
+          "nombre": "Decisión sobre el petróleo o el gas",
+          "titular": "{pais} {decisionCombustible}",
+          "texto": "El efecto en los precios y en el suministro se nota en los meses siguientes."
+        },
+        "cortaCombustible": {
+          "nombre": "Corte de suministro",
+          "titular": "{pais} deja de vender {combustible} a {otroPais}",
+          "texto": "El país afectado tiene que buscar otro vendedor, usar su reserva o gastar menos. Un corte suele durar varios meses."
+        },
+        "vuelveCombustible": {
+          "nombre": "Fin de un corte",
+          "titular": "{pais} vuelve a vender {combustible} a {otroPais}",
+          "texto": "Se recupera lo acordado en los contratos."
+        },
+        "paroPozos": {
+          "nombre": "Paro en los yacimientos",
+          "titular": "Se detiene parte de la producción de {combustible} en {pais}",
+          "texto": "Una huelga o un sabotaje deja parados varios yacimientos. Llega menos al mercado y el precio mundial sube."
+        },
+        "faltaCombustible": {
+          "nombre": "Falta combustible",
+          "titular": "Falta {combustible} en {pais}",
+          "texto": "No llega todo lo que se necesita. Primero se detienen las centrales que lo queman; después, fábricas y transportes. Se decide en Política › Infraestructuras › Energía."
+        },
+        "subeCombustible": {
+          "nombre": "Sube el combustible",
+          "titular": "El {combustible} se encarece un {cambiaCombustible} % en {pais}",
+          "texto": "Suben los costes de las empresas, el transporte y la electricidad. A los países que lo venden les entra más dinero."
+        },
+        "bajaCombustible": {
+          "nombre": "Baja el combustible",
+          "titular": "El {combustible} se abarata un {cambiaCombustible} % en {pais}",
+          "texto": "Bajan los costes de las empresas, el transporte y la electricidad. Los países que lo venden ingresan menos."
         }
       },
       "clases": {
@@ -3811,7 +3846,15 @@
         "luzEmpresas": "Pagan las empresas",
         "luzEstado": "Coste para el Estado, al año",
         "sinLuzRegiones": "Sin electricidad",
-        "sinLuzDias": "Duración"
+        "sinLuzDias": "Duración",
+        "parteContrato": "Parte de las compras",
+        "reservaDias": "Reserva",
+        "precioBarril": "Barril de petróleo",
+        "precioGas": "Mil m³ de gas",
+        "faltaCombustible": "Combustible que falta",
+        "dejaDeSacar": "Producción parada",
+        "dependia": "Parte del consumo que llegaba de ese país",
+        "duraParo": "Duración prevista"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -8668,6 +8711,21 @@
           "uno": "línea eléctrica",
           "varios": "líneas eléctricas",
           "enlace": "Línea eléctrica"
+        },
+        "gasoductos": {
+          "nombre": "Gasoductos",
+          "unidad": "TWh al año",
+          "los": "los gasoductos",
+          "uno": "gasoducto",
+          "varios": "gasoductos",
+          "enlace": "Gasoducto"
+        },
+        "regasificadoras": {
+          "nombre": "Plantas de gas licuado",
+          "unidad": "TWh al año",
+          "los": "las plantas de gas licuado",
+          "uno": "planta de gas licuado",
+          "varios": "plantas de gas licuado"
         }
       },
       "cifras": {
@@ -8695,7 +8753,9 @@
         "eolica": "Potencia instalada",
         "solar": "Potencia instalada",
         "biomasa": "Potencia instalada",
-        "lineas": "Red de alta tensión"
+        "lineas": "Red de alta tensión",
+        "gasoductos": "Capacidad de los nuevos",
+        "regasificadoras": "Gas que pueden descargar"
       },
       "niveles": {
         "ruina": "En ruinas: buena parte está cerrada",
@@ -8801,7 +8861,9 @@
         "sinRio": "No quedan ríos con agua suficiente en la región.",
         "prohibida": "Las centrales nuevas de este tipo están prohibidas o tienen fecha de cierre. Antes hay que permitirlas.",
         "sinTecnica": "El país no tiene la técnica necesaria. Hace falta más renta por habitante, o un programa de ayudas para esta energía.",
-        "sinAcuerdo": "El otro país está en quiebra y no puede pagar su mitad de la línea."
+        "sinAcuerdo": "El otro país está en quiebra y no puede pagar su mitad de la línea.",
+        "sinCompras": "El país no compra gas a otros: no hace falta.",
+        "sinGas": "Ese país no tiene gas de sobra para vender o ha cortado el suministro."
       },
       "situaciones": {
         "caso": "Parada: caso de corrupción",
@@ -9272,6 +9334,43 @@
             "hogares": "cortará primero la electricidad a los hogares"
           }
         }
+      },
+      "combustibles": {
+        "nombres": {
+          "petroleo": "petróleo",
+          "gas": "gas"
+        },
+        "noticia": {
+          "compraMas": "comprará más {combustible} a {otro}",
+          "compraMenos": "comprará menos {combustible} a {otro}",
+          "compraNada": "deja de comprar {combustible} a {otro}",
+          "dias": "guardará {n} días de consumo de {combustible}",
+          "uso": {
+            "siFalta": "usará su reserva de {combustible} solo si falta",
+            "guardar": "no tocará su reserva de {combustible}",
+            "vender": "vende su reserva de {combustible}"
+          },
+          "ritmo": {
+            "menos": "reduce su producción de {combustible}",
+            "normal": "recupera su producción normal de {combustible}",
+            "mas": "aumenta su producción de {combustible}"
+          },
+          "corta": "deja de vender {combustible} a {otro}",
+          "vuelve": "vuelve a vender {combustible} a {otro}"
+        },
+        "por": {
+          "petroleo": "{n} $ por barril",
+          "gas": "{n} $ por mil m³"
+        },
+        "gasoducto": {
+          "con": "Con",
+          "tubos": "Tubos",
+          "entra": "Entra por",
+          "cabe": "Capacidad desde ese país",
+          "nota": "Un gasoducto deja comprar más gas a ese país, pero no obliga a venderlo: lo que se compra se decide en los contratos.",
+          "ninguno": "Ningún país con gas de sobra está lo bastante cerca. Queda la opción de una planta de gas licuado en la costa.",
+          "porAqui": "Por esta región no entra ningún gasoducto posible."
+        }
       }
     }
   },
@@ -9537,7 +9636,10 @@
       "linea-electrica": "Línea eléctrica",
       "central-solar": "Planta solar",
       "central-biomasa": "Central de biomasa",
-      "apagon": "Apagón"
+      "apagon": "Apagón",
+      "gasoducto": "Gasoducto",
+      "regasificadora": "Planta de gas licuado",
+      "barril": "Barril de petróleo"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
