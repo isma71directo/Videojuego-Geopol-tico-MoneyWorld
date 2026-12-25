@@ -169,6 +169,124 @@
   }
 }
 
+/* Las carreteras, las vías, los puertos y los aeropuertos (tarea f44-t3). */
+.maqueta__via {
+  --cara: #a9b0ba;
+}
+
+.maqueta__via[data-pasa='coches'] {
+  --cara: #59616d;
+}
+
+.maqueta__pilar {
+  fill: #7d8694;
+}
+
+.maqueta__raya {
+  fill: none;
+  stroke: #f2f4f7;
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.maqueta__railes {
+  fill: none;
+  stroke: #4a525e;
+  stroke-width: 1.1;
+}
+
+.maqueta__traviesas {
+  fill: none;
+  stroke: #7a6a58;
+  stroke-width: 7;
+  stroke-dasharray: 1.6 3;
+  opacity: 0.8;
+}
+
+.maqueta__mar {
+  fill: #2f6f9f;
+}
+
+.maqueta__casco {
+  fill: #b9483d;
+}
+
+.maqueta__pista {
+  fill: #4b525c;
+}
+
+.maqueta__avion path {
+  fill: #eef3fa;
+}
+
+.maqueta__pasa {
+  animation: maqueta-pasa 5s linear infinite;
+}
+
+.maqueta__pasa[data-pasa='tren'] {
+  animation-duration: 6.5s;
+}
+
+.maqueta__pasa[data-pasa='veloz'] {
+  animation-duration: 2.6s;
+}
+
+.maqueta__barco {
+  animation: maqueta-gancho 2.6s ease-in-out infinite alternate;
+  animation-name: maqueta-barco;
+}
+
+.maqueta__avion {
+  animation: maqueta-avion 5s ease-in infinite;
+}
+
+@keyframes maqueta-pasa {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * -0.1), calc(var(--dy) * -0.1));
+  }
+
+  10%,
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 0.9), calc(var(--dy) * 0.9));
+  }
+}
+
+@keyframes maqueta-barco {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes maqueta-avion {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, -3px);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  55% {
+    transform: translate(36px, 18px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(110px, 12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .maqueta * {
     animation: none !important;

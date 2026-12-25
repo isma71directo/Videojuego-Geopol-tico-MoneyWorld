@@ -10,11 +10,10 @@ import { t } from '../i18n';
 import config from '../sim/config/infraestructuras.json';
 import obras from '../sim/config/obras-publicas.json';
 import { gustoDeReparar, type EstadoInfra } from '../sim/decidir-infraestructuras';
-import type { AccionGobierno } from '../sim/gobierno';
 import {
   colaDe,
   conInfraestructuras,
-  costeAlAnio,
+  gastoAlAnio,
   costeDeLasObras,
   costeDeReparar,
   empleosDe,
@@ -45,16 +44,17 @@ import {
   type OrdenObra,
   type PedidoObra,
 } from '../sim/obras-publicas';
-import type { Partida } from '../sim/partida';
 import { MINISTERIOS, type Ministerio } from '../sim/presupuesto';
-import { nombreRegion } from '../sim/regiones';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import { boton, botonesDePartes, cifra, nota, porCiento, puntos, tonoDe } from './gobierno-piezas';
-import { conSigno, nombrePais } from './hechos-vista';
-import { cuantasInfra, ICONO_INFRA, unidadInfra } from './nombres-infraestructuras';
+import { conSigno } from './hechos-vista';
+import { cuantasInfra, ICONO_INFRA, nombreEnlace, unidadInfra } from './nombres-infraestructuras';
+import { conUnaVecina, puedeEmpresa, quienPaga } from './enlaces-vista';
+import { esEnlace, loHariaUnaEmpresa } from '../sim/transporte';
 import { nombreMinisterio } from './nombres-gobierno';
+import { deAa, eleccion, meses, nombreZona, redondo, type OpcionesObras } from './obras-piezas';
 import { elementoDeMinisterio, iconoElemento } from './secciones';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/banco-central.css';
@@ -66,15 +66,6 @@ import './estilos/infraestructuras.css';
 import './estilos/obras.css';
 
 const v = 'juego.obras';
-
-export interface OpcionesObras {
-  partida: Partida;
-  decidir: (accion: AccionGobierno) => void;
-}
-
-/** El nombre de una región; sin regiones, el del país. */
-export const nombreZona = (region: string, partida: Partida): string =>
-  region ? nombreRegion(region) : nombrePais(partida.jugador.paisId);
 
 // ── Pedir una obra ──
 
@@ -91,36 +82,10 @@ interface Pedido {
   hacer: QueHacer;
   edificios: number;
   ritmo: PedidoObra['ritmo'];
+  /** Que la haga una empresa a cambio de peajes. */
+  paga?: boolean;
 }
 let pedido: Pedido = { hacer: 'reparar', edificios: 1, ritmo: 'normal' };
-
-const meses = (n: number): string =>
-  n === 1 ? t(`${v}.unMes`) : t('juego.infraestructuras.meses', { n: String(n) });
-
-/** Dos o tres opciones en una fila. */
-function eleccion<P extends string>(
-  nombre: string,
-  opciones: readonly P[],
-  actual: P,
-  de: (p: P) => string,
-  alElegir: (p: P) => void,
-): HTMLElement {
-  return el(
-    'div',
-    { class: 'obras__eleccion', role: 'group', 'aria-label': nombre },
-    el('span', {}, nombre),
-    ...opciones.map((p) =>
-      boton(
-        de(p),
-        () => {
-          sonar('pestana');
-          alElegir(p);
-        },
-        { 'aria-pressed': String(p === actual), 'data-foco': `obra-${p}` },
-      ),
-    ),
-  );
-}
 
 /** El formulario para pedir una obra (o un cierre) en una región. */
 export function pedirObra(
@@ -131,6 +96,8 @@ export function pedirObra(
   repintar: () => void,
 ): HTMLElement[] {
   const { region } = suya;
+  // (Un enlace se hace con una región vecina: en su sitio, se elige con cuál.)
+  if (esEnlace(tipo) && pedido.hacer !== 'reparar') pedido.hacer = 'construir';
   const { hacer } = pedido;
   const cuerpo = el('div', { class: 'obras__pedido' });
   const mandar = (accion: AccionObra | { tipo: 'reparar'; que: TipoInfra; region: string }) => {
@@ -197,6 +164,7 @@ export function pedirObra(
       region,
       edificios: pedido.edificios,
       ritmo: pedido.ritmo,
+      ...(pedido.paga && puedeEmpresa(tipo) ? { paga: 'empresa' } : {}),
     };
     const c = condicionesDeObra(estado, hacer, p);
     const tras = trasLaObra(estado, hacer, tipo, region, c.plazas, p.ritmo);
@@ -206,7 +174,16 @@ export function pedirObra(
     const riesgo = riesgosDe(estado, { tipo, ritmo: p.ritmo }, partida.fecha);
     // (La probabilidad de que pase alguna vez mientras dura.)
     const alguna = (n: number): number => 1 - (1 - n) ** dura;
+    const sinEmpresa = p.paga && !loHariaUnaEmpresa(estado, tipo, tras.region.llenas);
     cuerpo.replaceChildren(
+      ...(puedeEmpresa(tipo)
+        ? [
+            quienPaga(p.paga ? 'empresa' : 'estado', (x) => {
+              pedido = { ...pedido, paga: x === 'empresa' };
+              pintar();
+            }),
+          ]
+        : []),
       eleccion(
         t(`${v}.ritmo`),
         ['normal', 'rapida'] as const,
@@ -221,11 +198,11 @@ export function pedirObra(
       el(
         'ul',
         { class: 'gob__cifras' },
-        cifra(t(`${v}.coste`), dolares(c.coste)),
+        cifra(t(`${v}.coste`), p.paga ? t('juego.transporte.pagaEmpresa') : dolares(c.coste)),
         cifra(t(`${v}.acaba`), formatearMes(sumarMeses(partida.fecha, dura))),
         cifra(t(`${v}.plazas`, { unidad: unidadInfra(tipo) }), `+${enteros(c.plazas)}`, 'bien'),
         ...loQueCambia(suya, tras, tipo),
-        cifra(t(`${v}.mantener`), t(`${v}.alAnio`, { n: dolares(c.mantener) })),
+        cifra(t(`${v}.mantener`), t(`${v}.alAnio`, { n: dolares(p.paga ? 0 : c.mantener) })),
         cifra(t(`${v}.empleos`), enteros(empleosDe(estado, (12 * c.coste) / dura))),
         cifra(
           t(`${v}.popularidad`),
@@ -240,7 +217,9 @@ export function pedirObra(
         cifra(t(`${v}.riesgos.sobrecoste`), porCiento(alguna(riesgo.sobrecoste))),
         cifra(t(`${v}.riesgos.corrupcion`), porCiento(alguna(riesgo.corrupcion))),
       ),
-      empezar({ tipo: hacer, ...p }, t(`${v}.empezar`)),
+      sinEmpresa
+        ? nota(t(`${v}.impide.sinEmpresa`))
+        : empezar({ tipo: hacer, ...p }, t(`${v}.empezar`)),
     );
   };
 
@@ -250,7 +229,9 @@ export function pedirObra(
     repintar();
   };
   const partes = botonesDePartes(
-    QUE_HACER,
+    (esEnlace(tipo)
+      ? { reparar: QUE_HACER.reparar, construir: QUE_HACER.construir }
+      : QUE_HACER) as typeof QUE_HACER,
     hacer,
     { etiqueta: t(`${v}.queHacer`), de: (x) => t(`${v}.hacer.${x}`) },
     alElegir,
@@ -259,6 +240,8 @@ export function pedirObra(
     pintar();
     return [partes, cuerpo];
   }
+  if (esEnlace(tipo))
+    return [partes, ...conUnaVecina({ partida, decidir }, estado, tipo, region, repintar)];
   const impide = impedimentoObra(estado, tipo, region);
   if (impide) return [partes, nota(t(`${v}.impide.${impide}`, { n: String(obras.cola.maximo) }))];
   const maximo =
@@ -270,7 +253,7 @@ export function pedirObra(
   pintar();
   if (maximo === 1) return [partes, cuerpo];
   const cuantos = crearDeslizador({
-    etiqueta: t(`${v}.cuantos.${hacer}`),
+    etiqueta: t(`${v}.${INFRA[tipo].red ? 'cuanto' : 'cuantos'}.${hacer}`),
     ayuda: t(`${v}.cuantos.ayuda`, {
       n: enteros(plazasDeUno(estado, tipo)),
       unidad: unidadInfra(tipo),
@@ -279,7 +262,7 @@ export function pedirObra(
     max: maximo,
     paso: maximo > 200 ? 10 : 1,
     valor: pedido.edificios,
-    formato: enteros,
+    formato: (n) => (INFRA[tipo].red ? cuantasInfra(tipo, n) : enteros(n)),
     alCambiar: (n) => {
       pedido = { ...pedido, edificios: n };
       pintar();
@@ -288,15 +271,13 @@ export function pedirObra(
   cuantos.control.dataset.foco = 'obra-cuantos';
   return [partes, cuantos.elemento, cuerpo];
 }
-const redondo = (n: number): number => Math.round(10 * n) / 10;
 
 /** La ocupación, el estado y la calidad: antes y después. */
 function loQueCambia(
   antes: InfraRegional,
-  { region: despues, servicio }: ReturnType<typeof trasLaObra>,
+  { region: despues, servicio, conexion }: ReturnType<typeof trasLaObra>,
   tipo: TipoInfra,
 ): HTMLElement[] {
-  const deAa = (a: string, b: string): string => (a === b ? a : `${a} → ${b}`);
   return [
     cifra(
       t('juego.infraestructuras.cifras.uso'),
@@ -308,6 +289,15 @@ function loQueCambia(
       deAa(String(Math.round(antes.estado)), String(Math.round(despues.estado))),
       tonoDe(Math.round(despues.estado) - Math.round(antes.estado)),
     ),
+    ...(conexion
+      ? [
+          cifra(
+            t('juego.transporte.conexion'),
+            deAa(String(Math.round(conexion[0])), String(Math.round(conexion[1]))),
+            tonoDe(redondo(conexion[1] - conexion[0])),
+          ),
+        ]
+      : []),
     ...(servicio
       ? [
           cifra(
@@ -340,7 +330,9 @@ const MOMENTO: Readonly<Record<SituacionObra, MomentoObra>> = {
   obras: 'obras',
 };
 export const tituloDeObra = (o: ObraInfra): string =>
-  t(`${v}.titulos.${o.clase}`, { cuantos: cuantasInfra(o.tipo, o.edificios) });
+  o.hasta
+    ? nombreEnlace(o.tipo, o.region, o.hasta)
+    : t(`${v}.titulos.${o.clase}`, { cuantos: cuantasInfra(o.tipo, o.edificios) });
 
 /** Una obra con su maqueta, su avance, lo que ha salido mal y lo que se puede ordenar. */
 export function tarjetaDeObra(
@@ -387,7 +379,7 @@ export function tarjetaDeObra(
         'h4',
         {},
         icono(ICONO_INFRA[o.tipo]),
-        conRegion
+        conRegion && !o.hasta
           ? t(`${v}.enRegion`, {
               obra: tituloDeObra(o),
               region: nombreZona(o.region, partida),
@@ -410,11 +402,13 @@ export function tarjetaDeObra(
           tarde > 0 ? 'mal' : undefined,
         ),
         ...(tarde > 0 ? [cifra(t(`${v}.retraso`), meses(tarde), 'mal')] : []),
-        cifra(t(`${v}.gastado`), `${dolares(o.gastado)} / ${dolares(o.coste)}`),
+        o.paga
+          ? cifra(t(`${v}.coste`), t('juego.transporte.pagaEmpresa'))
+          : cifra(t(`${v}.gastado`), `${dolares(o.gastado)} / ${dolares(o.coste)}`),
         ...(deMas > 0 ? [cifra(t(`${v}.deMas`), `+${dolares(deMas)}`, 'mal')] : []),
         cifra(
           t(`${v}.empleos`),
-          enteros(empleosDe(estado, situacion === 'obras' ? costeAlAnio(estado, o) : 0)),
+          enteros(empleosDe(estado, situacion === 'obras' ? gastoAlAnio(estado, o) : 0)),
         ),
       ),
       ...(o.problemas?.length

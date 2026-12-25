@@ -25,12 +25,16 @@ const gobiernos = (
   }
 ).paises;
 let semilla = 31;
-const nueva = (paisId = 'ESP'): Partida =>
-  crearPartida(
+/** (Sin las obras de alta velocidad que España ya tenía en marcha.) */
+const nueva = (paisId = 'ESP'): Partida => {
+  const partida = crearPartida(
     { paisId, dificultad: 'normal', eventosHistoricos: true, semilla: semilla++ },
     paises,
     gobiernos,
   );
+  partida.paises[paisId]!.infraestructuras!.obras = [];
+  return partida;
+};
 const texto = (e: Element | null | undefined): string =>
   (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
 

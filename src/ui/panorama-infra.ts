@@ -3,7 +3,6 @@
  * las regiones según su estado o su ocupación. Desde aquí se pide también cualquier obra.
  */
 import { icono } from '../av/iconos';
-import { enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import {
   conInfraestructuras,
@@ -20,9 +19,10 @@ import { conSigno } from './hechos-vista';
 import { barraDeEstado } from './infraestructuras-vista';
 import type { crearLugares } from './lugares-accion';
 import { mapaDeRegiones } from './mapa-regiones';
-import { ICONO_INFRA, nombreInfra } from './nombres-infraestructuras';
+import { cantidadInfra, ICONO_INFRA, nombreInfra } from './nombres-infraestructuras';
 import { nombreMinisterio } from './nombres-gobierno';
-import { nombreZona, pedirObra, tarjetaDeObra, type OpcionesObras } from './obras-vista';
+import { nombreZona, type OpcionesObras } from './obras-piezas';
+import { pedirObra, tarjetaDeObra } from './obras-vista';
 import { elementoDeMinisterio } from './secciones';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 
@@ -117,7 +117,7 @@ export function vistaPanorama(opciones: OpcionesPanorama): VistaRefrescable {
                   },
                 ),
               ),
-              el('td', {}, enteros(r.edificios)),
+              el('td', {}, cantidadInfra(id, r)),
               el('td', { 'data-tono': r.llenas > 1.005 ? 'mal' : undefined }, porCiento(r.llenas)),
               el('td', {}, barraDeEstado(r.estado)),
               el('td', { 'data-tono': tonoDe(cambio) }, conSigno(cambio)),
@@ -140,7 +140,7 @@ export function vistaPanorama(opciones: OpcionesPanorama): VistaRefrescable {
           },
         ),
         mapa?.elemento ?? (filas.length > 1 ? nota(t('juego.regiones.mapa.cargando')) : null),
-        ...(filas.length > 1 ? [laLista(filas, opciones, elegir)] : []),
+        ...(filas.length > 1 ? [laLista(filas, opciones, mirada.region, elegir)] : []),
         ...(suya
           ? [
               el(
@@ -177,9 +177,10 @@ export function vistaPanorama(opciones: OpcionesPanorama): VistaRefrescable {
   return vista;
 }
 /** Las regiones en una lista: lo mismo que el mapa, también con el teclado. */
-function laLista(
-  filas: ReturnType<typeof porRegiones>,
+export function laLista(
+  filas: readonly { region: string }[],
   { partida }: OpcionesPanorama,
+  elegida: string | undefined,
   elegir: (region: string) => void,
 ): HTMLElement {
   const lista = el(
@@ -194,9 +195,9 @@ function laLista(
       .map((r) => [r.region, nombreZona(r.region, partida)] as const)
       .sort((a, b) => a[1].localeCompare(b[1], 'es'))
       .map(([id, nombre]) =>
-        el('option', { value: id, ...(id === mirada.region ? { selected: '' } : {}) }, nombre),
+        el('option', { value: id, ...(id === elegida ? { selected: '' } : {}) }, nombre),
       ),
   ) as HTMLSelectElement;
-  lista.addEventListener('change', () => elegir(lista.value || (mirada.region ?? '')));
+  lista.addEventListener('change', () => elegir(lista.value || (elegida ?? '')));
   return lista;
 }

@@ -9,7 +9,8 @@ import type { Partida } from '../sim/partida';
 import type { PuntoPantalla } from './contagio-mapa';
 import { el } from './dom';
 import type { MapaConRegiones } from './movimientos-mapa';
-import { nombreZona, tituloDeObra } from './obras-vista';
+import { nombreZona } from './obras-piezas';
+import { tituloDeObra } from './obras-vista';
 
 export interface ObrasMapa {
   readonly elemento: HTMLElement;

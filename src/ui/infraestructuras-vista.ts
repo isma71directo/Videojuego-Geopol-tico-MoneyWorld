@@ -35,9 +35,10 @@ import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import { boton, botonesDePartes, cifra, nota, porCiento, titulo, tonoDe } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
-import { ICONO_INFRA, nombreInfra, unidadInfra } from './nombres-infraestructuras';
+import { cantidadInfra, ICONO_INFRA, nombreInfra, unidadInfra } from './nombres-infraestructuras';
 import { nombreMinisterio } from './nombres-gobierno';
-import { nombreZona, pedirObra, situacionDe, tarjetaDeObra } from './obras-vista';
+import { nombreZona } from './obras-piezas';
+import { pedirObra, situacionDe, tarjetaDeObra } from './obras-vista';
 import { tablaDeAnios, type FilaDeAnios } from './prevision-anios';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/banco-central.css';
@@ -341,11 +342,13 @@ function lasRegiones(
                 el(
                   'small',
                   {},
-                  t(`${v}.regiones.tiene`, {
-                    n: enteros(r.edificios),
-                    cap: enteros(r.abiertas),
-                    unidad: unidadInfra(tipo),
-                  }),
+                  INFRA[tipo].red
+                    ? cantidadInfra(tipo, r)
+                    : t(`${v}.regiones.tiene`, {
+                        n: enteros(r.edificios),
+                        cap: enteros(r.abiertas),
+                        unidad: unidadInfra(tipo),
+                      }),
                 ),
               ),
               el('td', { 'data-tono': r.llenas > 1.005 ? 'mal' : undefined }, porCiento(r.llenas)),
@@ -436,8 +439,11 @@ export function vistaInfraestructuras(
         el(
           'ul',
           { class: 'gob__cifras poblacion__cifras' },
-          cifra(nombreInfra(tipo), enteros(r.edificios)),
-          cifra(t(`${v}.cifras.${tipo}`), enteros(r.abiertas)),
+          ...(INFRA[tipo].red ? [] : [cifra(nombreInfra(tipo), enteros(r.edificios))]),
+          cifra(
+            t(`${v}.cifras.${tipo}`),
+            INFRA[tipo].red ? cantidadInfra(tipo, r) : enteros(r.abiertas),
+          ),
           cifra(
             t(`${v}.cifras.uso`),
             porCiento(r.llenas),

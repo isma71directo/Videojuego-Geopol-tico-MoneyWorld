@@ -9,6 +9,7 @@ import { bancoDelPais } from './banco-central';
 import { habitantes } from './demografia';
 import { pibNominal, type EconomiaPais } from './economia';
 import { conInfraestructuras, estadoDeTodas } from './infraestructuras';
+import { mediaDelPais } from './transporte';
 import type { Partida } from './partida';
 import { saldo } from './presupuesto';
 
@@ -116,6 +117,7 @@ export const CAMPOS_VIVOS = [
   'contagios',
   'nivelAlumnos',
   'estadoEdificios',
+  'conexionRegiones',
 ] as const;
 export type CampoVivo = (typeof CAMPOS_VIVOS)[number];
 export const esCampoVivo = (campo: string): campo is CampoVivo =>
@@ -164,6 +166,10 @@ export function datoVivo(
         : null;
     case 'estadoEdificios':
       return conInfraestructuras(estado) ? estadoDeTodas(estado) : null;
+    case 'conexionRegiones':
+      return conInfraestructuras(estado) && estado.infraestructuras.conexion
+        ? mediaDelPais(estado, estado.infraestructuras.conexion.ahora)
+        : null;
     case 'nivelAlumnos':
       return estado.educacion?.nota ?? null;
     case 'contagios':

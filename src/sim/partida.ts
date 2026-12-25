@@ -37,6 +37,7 @@ import { ponerPensiones, type Pensiones } from './pensiones';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
 import { ponerEducacion, type Educacion } from './educacion';
+import { ponerConexion } from './transporte';
 import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
 import { ponerSanidad, type Sanidad } from './sanidad';
 import type { AlertaSanitaria } from './alerta-sanitaria';
@@ -342,6 +343,7 @@ export function crearPartida(
   ponerSanidad(partida);
   ponerEducacion(partida);
   ponerInfraestructuras(partida);
+  ponerConexion(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

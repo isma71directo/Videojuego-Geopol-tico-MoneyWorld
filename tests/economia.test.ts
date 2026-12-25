@@ -6,6 +6,7 @@ import { ponerPensiones } from '../src/sim/pensiones';
 import { ponerRegiones } from '../src/sim/regiones';
 import { ponerEducacion } from '../src/sim/educacion';
 import { ponerInfraestructuras } from '../src/sim/infraestructuras';
+import { ponerConexion } from '../src/sim/transporte';
 import { ponerSanidad } from '../src/sim/sanidad';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -379,6 +380,7 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerSanidad(cargada);
     ponerEducacion(cargada);
     ponerInfraestructuras(cargada);
+    ponerConexion(cargada);
     expect(cargada).toEqual(partida);
   });
 
@@ -456,6 +458,7 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerSanidad(cargada);
     ponerEducacion(cargada);
     ponerInfraestructuras(cargada);
+    ponerConexion(cargada);
     expect(cargada).toEqual(partida);
   });
 });

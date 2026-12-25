@@ -4,7 +4,7 @@
  * adorno: lo que cuenta está escrito al lado.
  */
 import { crearAzar } from '../sim/azar';
-import type { TipoInfra } from '../sim/infraestructuras';
+import { INFRA, type TipoInfra } from '../sim/infraestructuras';
 import { svg } from '../ui/componentes/graficos';
 import '../ui/estilos/maqueta-obra.css';
 
@@ -19,7 +19,7 @@ interface Cuerpo {
   /** Sin ventanas (un muro, una torre). */
   ciego?: boolean;
 }
-const EDIFICIOS: Readonly<Record<TipoInfra, readonly Cuerpo[]>> = {
+const EDIFICIOS: Readonly<Partial<Record<TipoInfra, readonly Cuerpo[]>>> = {
   hospitales: [
     { x: 0.6, y: 0.6, ancho: 3, fondo: 5, plantas: 5, tono: 'claro' },
     { x: 3.6, y: 1.6, ancho: 3.6, fondo: 3, plantas: 3, tono: 'pared' },
@@ -46,6 +46,28 @@ const EDIFICIOS: Readonly<Record<TipoInfra, readonly Cuerpo[]>> = {
     { x: 1, y: 1, ancho: 2, fondo: 2, plantas: 3, tono: 'pared' },
     { x: 3.2, y: 4.2, ancho: 1.8, fondo: 0.9, plantas: 1, tono: 'acento' },
   ],
+  puertos: [
+    { x: 0.5, y: 0.5, ancho: 2, fondo: 2.2, plantas: 2, tono: 'pared' },
+    { x: 3, y: 0.6, ancho: 1, fondo: 2.2, plantas: 2, tono: 'ladrillo', ciego: true },
+    { x: 4.2, y: 0.6, ancho: 1, fondo: 2.2, plantas: 3, tono: 'acento', ciego: true },
+    { x: 5.4, y: 0.6, ancho: 1, fondo: 2.2, plantas: 1, tono: 'claro', ciego: true },
+  ],
+  aeropuertos: [
+    { x: 0.6, y: 0.5, ancho: 5.4, fondo: 1.6, plantas: 2, tono: 'claro' },
+    { x: 6.4, y: 0.6, ancho: 0.8, fondo: 0.8, plantas: 6, tono: 'pared' },
+    { x: 2, y: 2.1, ancho: 0.8, fondo: 1, plantas: 1, tono: 'acento' },
+    { x: 4, y: 2.1, ancho: 0.8, fondo: 1, plantas: 1, tono: 'acento' },
+  ],
+};
+/** Las que se alargan en vez de crecer: a qué altura van (píxeles), lo anchas que son y lo que pasa por ellas. */
+const VIAS: Readonly<
+  Partial<Record<TipoInfra, { alto: number; fondo: number; pasa: 'coches' | 'tren' | 'veloz' }>>
+> = {
+  carreteras: { alto: 0, fondo: 1.8, pasa: 'coches' },
+  autopistas: { alto: 16, fondo: 3, pasa: 'coches' },
+  trenes: { alto: 3, fondo: 1.7, pasa: 'tren' },
+  altaVelocidad: { alto: 26, fondo: 1.8, pasa: 'veloz' },
+  metro: { alto: 2, fondo: 1.8, pasa: 'tren' },
 };
 /** El solar mide 8 × 7; cada planta, 11 píxeles. */
 const SOLAR = [8, 7] as const;
@@ -147,6 +169,169 @@ function grua(alto: number): SVGElement {
   );
 }
 
+/** Una carretera o una vía: avanza de un lado a otro del solar, sobre pilares si va en alto. */
+function trazado(
+  { alto, fondo, pasa }: NonNullable<(typeof VIAS)[TipoInfra]>,
+  hecho: number,
+  acabada: boolean,
+): SVGElement[] {
+  const [w, d] = SOLAR;
+  const [y0, y1] = [(d - fondo) / 2, (d + fondo) / 2];
+  const largo = Math.max(0, Math.min(1, hecho)) * w;
+  const canto = 3;
+  const linea = (y: number, z = alto): string => {
+    const [p, q] = [iso(0, y, z), iso(largo, y, z)];
+    return `M${n1(p[0])} ${n1(p[1])}L${n1(q[0])} ${n1(q[1])}`;
+  };
+  const piezas: SVGElement[] = [
+    // Lo que falta, marcado en el suelo.
+    svg('path', {
+      class: 'maqueta__cimiento',
+      d: camino([iso(0, y0), iso(w, y0), iso(w, y1), iso(0, y1)]),
+    }),
+  ];
+  if (largo < 0.05) return piezas;
+  if (alto > canto) {
+    for (let x = 1; x < largo; x += 2) {
+      const medio = (y0 + y1) / 2;
+      const [a, b] = [iso(x - 0.2, medio + 0.3), iso(x + 0.2, medio + 0.3)];
+      const arriba = alto - canto;
+      piezas.push(
+        svg('path', {
+          class: 'maqueta__pilar',
+          d: camino([a, b, [b[0], b[1] - arriba], [a[0], a[1] - arriba]]),
+        }),
+      );
+    }
+  }
+  piezas.push(
+    svg(
+      'g',
+      { class: 'maqueta__via', 'data-pasa': pasa },
+      svg('path', {
+        class: 'maqueta__izquierda',
+        d: camino([
+          iso(0, y1, alto),
+          iso(largo, y1, alto),
+          iso(largo, y1, alto - canto),
+          iso(0, y1, alto - canto),
+        ]),
+      }),
+      svg('path', {
+        class: 'maqueta__derecha',
+        d: camino([
+          iso(largo, y0, alto),
+          iso(largo, y1, alto),
+          iso(largo, y1, alto - canto),
+          iso(largo, y0, alto - canto),
+        ]),
+      }),
+      svg('path', {
+        class: 'maqueta__techo',
+        d: camino([iso(0, y0, alto), iso(largo, y0, alto), iso(largo, y1, alto), iso(0, y1, alto)]),
+      }),
+      ...(pasa === 'coches'
+        ? [svg('path', { class: 'maqueta__raya', d: linea((y0 + y1) / 2) })]
+        : [
+            svg('path', { class: 'maqueta__traviesas', d: linea((y0 + y1) / 2) }),
+            svg('path', { class: 'maqueta__railes', d: linea(y0 + 0.5) + linea(y1 - 0.5) }),
+          ]),
+    ),
+  );
+  if (!acabada) return piezas;
+  // Lo que pasa por ella: varios coches, o un tren con sus vagones.
+  const cuantos = pasa === 'coches' ? 3 : pasa === 'tren' ? 3 : 4;
+  const mide = pasa === 'coches' ? 0.7 : 1.05;
+  const [dx, dy] = [w * U * 0.92, w * U * 0.5];
+  const vagones = Array.from({ length: cuantos }, (_, i) =>
+    cuerpo(
+      {
+        x: pasa === 'coches' ? 0 : i * (mide + 0.06),
+        y: pasa === 'coches' ? (i % 2 ? y0 + 0.3 : y1 - 0.8) : (y0 + y1) / 2 - 0.35,
+        ancho: mide,
+        fondo: 0.7,
+        plantas: 1,
+        tono: pasa === 'coches' ? (['acento', 'ladrillo', 'claro'] as const)[i % 3]! : 'claro',
+        ciego: true,
+      },
+      pasa === 'coches' ? 4 : 7,
+    ),
+  );
+  const mueve = (dentro: SVGElement[], i = 0): SVGElement =>
+    svg(
+      'g',
+      { transform: `translate(0 ${-alto})` },
+      svg(
+        'g',
+        {
+          class: 'maqueta__pasa',
+          'data-pasa': pasa,
+          style: `--dx: ${n1(dx)}px; --dy: ${n1(dy)}px; animation-delay: ${n1(-1.7 * i)}s`,
+        },
+        ...dentro,
+      ),
+    );
+  piezas.push(...(pasa === 'coches' ? vagones.map((c, i) => mueve([c], i)) : [mueve(vagones)]));
+  return piezas;
+}
+/** El mar de un puerto, o la pista de un aeropuerto, con lo que llega. */
+function delante(tipo: TipoInfra, acabada: boolean): SVGElement[] {
+  const [w, d] = SOLAR;
+  if (tipo === 'puertos') {
+    const casco = [iso(1.4, 5.1, 6), iso(6, 5.1, 6), iso(5.6, 5.1), iso(1.8, 5.1)];
+    return [
+      svg('path', {
+        class: 'maqueta__mar',
+        d: camino([iso(0, 3.6), iso(w, 3.6), iso(w, d), iso(0, d)]),
+      }),
+      ...(acabada
+        ? [
+            svg(
+              'g',
+              { class: 'maqueta__barco' },
+              svg('path', { class: 'maqueta__casco', d: camino(casco) }),
+              cuerpo(
+                {
+                  x: 2.2,
+                  y: 4.5,
+                  ancho: 2.4,
+                  fondo: 0.6,
+                  plantas: 1,
+                  tono: 'ladrillo',
+                  ciego: true,
+                },
+                12,
+              ),
+            ),
+          ]
+        : []),
+    ];
+  }
+  if (tipo !== 'aeropuertos') return [];
+  const [a, b] = [iso(0.3, 5.4), iso(w - 0.3, 5.4)];
+  return [
+    svg('path', {
+      class: 'maqueta__pista',
+      d: camino([iso(0, 4.5), iso(w, 4.5), iso(w, 6.3), iso(0, 6.3)]),
+    }),
+    svg('path', {
+      class: 'maqueta__raya',
+      d: `M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}`,
+    }),
+    ...(acabada
+      ? [
+          svg(
+            'g',
+            { class: 'maqueta__avion' },
+            svg('path', {
+              d: `M${n1(a[0])} ${n1(a[1] - 3)}l18 9.8 4 .4-2 2.3-20-9.5-4-6 2-.4zm9 6-5 7 3 .4 8-4.500zm3-1 7-3.5 2.5 1.2-5.5 4z`,
+            }),
+          ),
+        ]
+      : []),
+  ];
+}
+
 export type MomentoObra = 'solar' | 'obras' | 'parada' | 'terminada';
 
 /**
@@ -154,7 +339,7 @@ export type MomentoObra = 'solar' | 'obras' | 'parada' | 'terminada';
  * parada o se inaugura.
  */
 export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra): SVGSVGElement {
-  const cuerpos = [...EDIFICIOS[tipo]].sort((a, b) => a.x + a.y - (b.x + b.y));
+  const cuerpos = [...(EDIFICIOS[tipo] ?? [])].sort((a, b) => a.x + a.y - (b.x + b.y));
   const total = cuerpos.reduce((t, c) => t + c.plantas, 0);
   // Se levantan de uno en uno, por plantas; lo primero, los cimientos.
   let queda = momento === 'terminada' ? total : Math.max(0, Math.min(1, hecho)) * total;
@@ -176,6 +361,10 @@ export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra
     const levantando = plantas > 0 && plantas < c.plantas;
     if (levantando && momento !== 'terminada') piezas.push(andamio(c, altura));
   }
+  const acabada = momento === 'terminada';
+  const via = VIAS[tipo];
+  if (via) piezas.push(...trazado(via, acabada ? 1 : hecho, acabada));
+  piezas.unshift(...delante(tipo, acabada));
   const [w, d] = SOLAR;
   const azar = crearAzar(7);
   return svg(
@@ -200,11 +389,14 @@ export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra
     ...(momento === 'terminada'
       ? [
           // Árboles y confeti.
-          ...[
-            [7.4, 6.2],
-            [6.4, 6.4],
-            [7.5, 5],
-          ].map(([x, y]) => {
+          ...(INFRA[tipo].red
+            ? []
+            : [
+                [7.4, 6.2],
+                [6.4, 6.4],
+                [7.5, 5],
+              ]
+          ).map(([x, y]) => {
             const [px, py] = iso(x!, y!);
             return svg('path', {
               class: 'maqueta__arbol',

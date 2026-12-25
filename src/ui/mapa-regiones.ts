@@ -12,11 +12,12 @@ import { el } from './dom';
 import type { LugaresPais } from './lugares-accion';
 import { tramoDeRenta } from './mapa-lugar';
 import { ponerMovimientos } from './movimientos-mapa';
+import { ponerRedes, type Trazo } from './redes-mapa';
 
 export const QUE_SE_MIRA = ['cambio', 'renta', 'paro'] as const;
 export type QueSeMira = (typeof QUE_SE_MIRA)[number];
 /** Y, en las infraestructuras, su estado y su ocupación (tarea f43-t2). */
-export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso';
+export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso' | 'conexion';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -28,6 +29,8 @@ export interface OpcionesMapaRegiones {
   alElegir: (region: string) => void;
   /** Los caminos por los que se mueve la gente (con el cambio de población). */
   caminos?: Parameters<typeof ponerMovimientos>[2];
+  /** Las autopistas y las vías que las unen (tarea f44-t3). */
+  red?: readonly Trazo[];
 }
 /** El mapa, y cómo cambiar lo que enseña sin volver a dibujarlo. */
 export interface MapaDeRegiones {
@@ -42,6 +45,7 @@ const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   paro: 'paro',
   edificios: 'infraestructuras',
   uso: 'paro',
+  conexion: 'transporte',
 };
 function capaDe(que: EnElMapaRegional): CapaDatos | null {
   const capa = que === 'renta' ? null : capaPorId(CAPA[que]);
@@ -56,6 +60,7 @@ export function mapaDeRegiones({
   elegida,
   alElegir,
   caminos: movimientos,
+  red,
 }: OpcionesMapaRegiones): MapaDeRegiones | null {
   const { regiones, vista } = lugares;
   if (!vista || regiones.length === 0) return null;
@@ -64,6 +69,7 @@ export function mapaDeRegiones({
     viewBox: `${x} ${y} ${ancho} ${alto}`,
     class: 'lugar__mapa regiones__dibujo',
     'aria-hidden': 'true',
+    ...(red ? { 'data-red': '' } : {}),
   });
   const pie = el('p', { class: 'lugar__pie regiones__pie' });
   let ahora = valores;
@@ -95,6 +101,10 @@ export function mapaDeRegiones({
   caminos.sort((a, b) => Number('elegido' in a.dataset) - Number('elegido' in b.dataset));
   dibujo.append(...caminos);
   if (movimientos) ponerMovimientos(dibujo, lugares, movimientos);
+  if (red) {
+    const punto = new Map(regiones.map((r) => [r.id, r.punto]));
+    ponerRedes(dibujo, red, (id) => punto.get(id), Math.max(ancho, alto) / 100);
+  }
   contar(elegida);
   const colores = capa
     ? capa.colores.map((color) => {

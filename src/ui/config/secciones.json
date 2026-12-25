@@ -171,7 +171,8 @@
       "icono": "infraestructuras",
       "pestanas": {
         "obras": 43,
-        "situacion": 43
+        "situacion": 43,
+        "transporte": 44
       }
     },
     "sanidad": {

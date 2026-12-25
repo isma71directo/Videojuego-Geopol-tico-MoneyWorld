@@ -45,12 +45,16 @@ const gobiernos = (
     paises: Parameters<typeof crearPartida>[2];
   }
 ).paises;
-const nueva = (paisId = 'ESP'): Partida =>
-  crearPartida(
+/** (Sin las obras de alta velocidad que España ya tenía en marcha.) */
+const nueva = (paisId = 'ESP'): Partida => {
+  const partida = crearPartida(
     { paisId, dificultad: 'normal', eventosHistoricos: true, semilla: 5 },
     paises,
     gobiernos,
   );
+  partida.paises[paisId]!.infraestructuras!.obras = [];
+  return partida;
+};
 const de = (partida: Partida): EstadoInfra & EstadoConTerritorio =>
   partida.paises[partida.jugador.paisId] as EstadoInfra & EstadoConTerritorio;
 /** Un azar que da siempre lo mismo: 0, todo sale mal; 0,999, nada. */

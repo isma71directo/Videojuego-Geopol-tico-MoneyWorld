@@ -17,6 +17,7 @@ const ICONO_CAPA: Record<string, NombreIcono> = {
   contagios: 'virus',
   nivelAlumnos: 'educacion',
   infraestructuras: 'infraestructuras',
+  transporte: 'autopista',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',

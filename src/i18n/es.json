@@ -442,7 +442,13 @@
           "unidad": "Tipo del banco central",
           "unidadViva": "Tipo que fija el banco central de cada país"
         },
-        "alDia": "A {fecha}"
+        "alDia": "A {fecha}",
+        "transporte": {
+          "nombre": "Red de transporte",
+          "unidad": "Conexión de las regiones, de 0 a 100",
+          "unidadViva": "Conexión de las regiones, de 0 a 100",
+          "valor": "{valor} sobre 100"
+        }
       },
       "menu": {
         "etiqueta": "Acciones del mapa",
@@ -674,6 +680,10 @@
           "situacion": {
             "titulo": "Situación",
             "texto": "El estado y la ocupación de los edificios de cada región."
+          },
+          "transporte": {
+            "titulo": "Transporte",
+            "texto": "Autopistas, trenes, puertos y aeropuertos de cada región."
           }
         }
       },
@@ -3645,7 +3655,7 @@
         "inauguracion": {
           "nombre": "Inauguración",
           "titular": "Se inaugura la obra{enLa}: {obra}",
-          "texto": "Las plazas nuevas ya se usan. Hay que conservarlas para que no envejezcan antes de tiempo."
+          "texto": "Ya está en servicio. Hay que conservarlo para que no envejezca antes de tiempo."
         },
         "obraRetrasada": {
           "nombre": "Retraso en una obra",
@@ -3673,9 +3683,9 @@
           "texto": "El dinero gastado se pierde."
         },
         "cierreDecidido": {
-          "nombre": "Cierre de edificios",
+          "nombre": "Cierre de infraestructuras",
           "titular": "{pais} cierra {cuantos}{enLa}",
-          "texto": "El Estado ahorra cada año, y los demás edificios de la región se llenan más."
+          "texto": "El Estado ahorra cada año, pero el servicio de la región empeora."
         },
         "llegadaRefugiados": {
           "nombre": "Llegada de refugiados",
@@ -3691,6 +3701,21 @@
           "nombre": "Acuerdo migratorio firmado",
           "titular": "{pais} firma un acuerdo migratorio con {con}",
           "texto": "Los dos países acuerdan {peticion}."
+        },
+        "empresaQuiebra": {
+          "nombre": "Empresa de peajes en crisis",
+          "titular": "La empresa que explota «{explota}» no cubre gastos",
+          "texto": "Los peajes no pagan la conservación. El Estado puede rescatarla o permitir que cierre. Se decide en Política › Infraestructuras › Transporte."
+        },
+        "peajesDecididos": {
+          "nombre": "Decisión sobre los peajes",
+          "titular": "Decisión sobre los peajes: {explota}",
+          "texto": "{decisionPeajes}"
+        },
+        "peajesFin": {
+          "nombre": "Fin de unos peajes",
+          "titular": "Terminan los peajes: {explota}",
+          "texto": "Acaba el plazo de la empresa. El uso es gratuito y la conservación pasa al Estado."
         }
       },
       "clases": {
@@ -3744,7 +3769,8 @@
         "mesesObras": "Duración de las obras",
         "habitantesRegion": "Habitantes de la región",
         "reparto": "Reparto (−100 a +100)",
-        "plazasObra": "Plazas"
+        "plazasObra": "Plazas",
+        "distancia": "Tamaño"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7768,6 +7794,11 @@
           "nombre": "Ocupación",
           "menos": "Con sitio",
           "mas": "Llenas"
+        },
+        "conexion": {
+          "nombre": "Conexión",
+          "menos": "Aislada",
+          "mas": "Bien conectada"
         }
       },
       "region": {
@@ -8470,6 +8501,58 @@
           "los": "las comisarías",
           "uno": "comisaría",
           "varios": "comisarías"
+        },
+        "carreteras": {
+          "nombre": "Carreteras",
+          "unidad": "km",
+          "los": "las carreteras",
+          "uno": "tramo de carretera",
+          "varios": "tramos de carretera"
+        },
+        "autopistas": {
+          "nombre": "Autopistas",
+          "unidad": "km",
+          "los": "las autopistas",
+          "uno": "tramo de autopista",
+          "varios": "tramos de autopista",
+          "enlace": "Autopista"
+        },
+        "trenes": {
+          "nombre": "Trenes",
+          "unidad": "km",
+          "los": "las vías de tren",
+          "uno": "tramo de vía",
+          "varios": "tramos de vía",
+          "enlace": "Tren"
+        },
+        "altaVelocidad": {
+          "nombre": "Alta velocidad",
+          "unidad": "km",
+          "los": "las líneas de alta velocidad",
+          "uno": "tramo de alta velocidad",
+          "varios": "tramos de alta velocidad",
+          "enlace": "Alta velocidad"
+        },
+        "metro": {
+          "nombre": "Metro",
+          "unidad": "km",
+          "los": "las líneas de metro",
+          "uno": "línea de metro",
+          "varios": "líneas de metro"
+        },
+        "puertos": {
+          "nombre": "Puertos",
+          "unidad": "Mt",
+          "los": "los puertos",
+          "uno": "muelle",
+          "varios": "muelles"
+        },
+        "aeropuertos": {
+          "nombre": "Aeropuertos",
+          "unidad": "M de viajeros",
+          "los": "los aeropuertos",
+          "uno": "terminal",
+          "varios": "terminales"
         }
       },
       "cifras": {
@@ -8481,7 +8564,14 @@
         "uso": "Ocupación",
         "estado": "Estado de conservación",
         "obras": "Regiones en obras",
-        "servicio": "Puntos en la calidad de {ministerio}"
+        "servicio": "Puntos en la calidad de {ministerio}",
+        "carreteras": "Red de carreteras",
+        "autopistas": "Red de autopistas",
+        "trenes": "Vías de tren",
+        "altaVelocidad": "Líneas de alta velocidad",
+        "metro": "Líneas de metro",
+        "puertos": "Mercancías al año",
+        "aeropuertos": "Viajeros al año"
       },
       "niveles": {
         "ruina": "En ruinas: buena parte está cerrada",
@@ -8579,7 +8669,11 @@
         "enObras": "Ya hay una obra de este tipo en la región.",
         "demasiadas": "La lista del ministerio está llena: caben {n} obras.",
         "grande": "La obra es demasiado grande para la región.",
-        "pocos": "Quedan muy pocos edificios para cerrar alguno."
+        "pocos": "Quedan muy pocos edificios para cerrar alguno.",
+        "sinMar": "La región no tiene mar.",
+        "sinVecina": "Las dos regiones no limitan entre sí.",
+        "yaHay": "Ya existe ese enlace.",
+        "sinEmpresa": "Ninguna empresa lo haría: los usuarios previstos son pocos para cobrar peajes."
       },
       "situaciones": {
         "caso": "Parada: caso de corrupción",
@@ -8613,14 +8707,14 @@
         "esperan": "Paradas o en espera",
         "gasto": "Gasto al año"
       },
-      "ninguna": "No hay obras. Se piden en la pestaña Situación o en las infraestructuras de cada ministerio.",
+      "ninguna": "No hay obras. Se piden en las pestañas Situación y Transporte, o en las infraestructuras de cada ministerio.",
       "comoFunciona": "Cada ministerio hace hasta {n} obras a la vez, en el orden de la lista. Van más despacio si el ministerio invierte menos que en 2010.",
       "faltaDinero": "Falta inversión en el ministerio: las obras van al {parte} de su ritmo.",
       "marca": "Obras en {titulo}. Abrir la lista de obras",
       "panorama": {
         "columnas": {
           "tipo": "Tipo",
-          "edificios": "Edificios",
+          "edificios": "Cantidad",
           "uso": "Ocupación",
           "estado": "Estado",
           "cambio": "Desde 2010"
@@ -8640,6 +8734,11 @@
         "ninguna": "Todas las regiones",
         "alMinisterio": "Ver en el Ministerio de {ministerio}",
         "enElMapa": "Ver en el mapa del mundo"
+      },
+      "cuanto": {
+        "construir": "Obra nueva",
+        "ampliar": "Ampliación",
+        "cerrar": "Cierre"
       }
     },
     "huelgas": {
@@ -8729,6 +8828,56 @@
         "anulados": "Un tribunal ha anulado los servicios mínimos por excesivos.",
         "noPermitida": "El Gobierno la ha prohibido y los sindicatos la han desconvocado."
       }
+    },
+    "transporte": {
+      "enlace": "{tipo} {a} – {b}",
+      "km": "{n} km",
+      "conexion": "Conexión",
+      "conexionDe": "Conexión de {region}",
+      "conexionMedia": "Conexión media de las regiones",
+      "desde2010": "Desde 2010",
+      "enLaProduccion": "Efecto en la producción del país",
+      "empresas": "Empresas con peajes",
+      "red": "Red de transporte",
+      "dato": "{n} sobre 100",
+      "enObras": "En obras",
+      "elige": "Una región del mapa o de la lista muestra sus enlaces.",
+      "vecina": "Región vecina",
+      "sinTierra": "La región no limita con otras: solo la unen sus puertos y sus aeropuertos.",
+      "sinVecinas": "Todas las regiones vecinas ya tienen este enlace.",
+      "con": "Enlace con",
+      "enLaRegion": "Transporte de la región",
+      "celda": {
+        "si": "En servicio",
+        "peaje": "Con peaje",
+        "obras": "En obras",
+        "no": "Construir"
+      },
+      "quienPaga": "Pago",
+      "pagan": {
+        "estado": "El Estado",
+        "empresa": "Una empresa, con peajes"
+      },
+      "pagaEmpresa": "Lo paga la empresa",
+      "notaEmpresa": "La empresa construye, conserva y cobra peajes durante {n} años. Se usa menos y gusta menos. Si no cubre gastos, puede abandonarlo.",
+      "distancia": "Longitud",
+      "usaran": "Uso previsto",
+      "usan": "Uso",
+      "hasta": "Fin de los peajes",
+      "cuestaRescatar": "Coste de quitar los peajes",
+      "deEmpresa": "Lo explota una empresa. Se puede rescatar en la lista de empresas con peajes.",
+      "crisis": "La empresa no cubre gastos. Sin decisión, cierra en {fecha}.",
+      "ordenes": {
+        "rescatar": "Rescatar y quitar los peajes ({puntos})",
+        "dejar": "Permitir el cierre ({puntos})"
+      },
+      "decisiones": {
+        "rescatar": "El Estado compra la explotación, la conserva y quita los peajes.",
+        "dejar": "La empresa cierra y el servicio desaparece."
+      },
+      "cerrar": "Cerrar el enlace de {tipo}",
+      "notaCerrar": "Se ahorra la conservación. Para recuperar el enlace hay que construirlo de nuevo.",
+      "comoFunciona": "Una región bien conectada produce más, comercia más y atrae a más gente. El uso real se conoce al inaugurar: puede quedar por debajo del previsto."
     }
   },
   "hojaDeRuta": {
@@ -8977,7 +9126,13 @@
       "bolsa": "Bolsa",
       "bebe": "Nacimientos",
       "familia": "Familia",
-      "refugiados": "Refugiados"
+      "refugiados": "Refugiados",
+      "autopista": "Autopista",
+      "alta-velocidad": "Tren de alta velocidad",
+      "metro": "Metro",
+      "puerto": "Puerto",
+      "aeropuerto": "Aeropuerto",
+      "peaje": "Peaje"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

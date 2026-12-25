@@ -32,6 +32,7 @@ import {
   type TipoInfra,
 } from '../src/sim/infraestructuras';
 import { crearPartida, type Partida } from '../src/sim/partida';
+import { ponerConexion } from '../src/sim/transporte';
 import { mesDeSanidad } from '../src/sim/sanidad';
 
 const { paises } = JSON.parse(
@@ -42,12 +43,16 @@ const gobiernos = (
     paises: Parameters<typeof crearPartida>[2];
   }
 ).paises;
-const nueva = (paisId = 'ESP'): Partida =>
-  crearPartida(
+/** (Sin las obras de alta velocidad que España ya tenía en marcha: tests/transporte.test.ts.) */
+const nueva = (paisId = 'ESP'): Partida => {
+  const partida = crearPartida(
     { paisId, dificultad: 'normal', eventosHistoricos: true, semilla: 5 },
     paises,
     gobiernos,
   );
+  partida.paises[paisId]!.infraestructuras!.obras = [];
+  return partida;
+};
 const de = (partida: Partida, id = partida.jugador.paisId): EstadoInfra =>
   partida.paises[id] as EstadoInfra;
 const siempre = (n: number): Azar => ({
@@ -76,6 +81,8 @@ describe('las infraestructuras de 2010 (tareas f42-t1 y f42-t2)', () => {
         const filas = porRegiones(estado as EstadoInfra, tipo);
         expect(filas, `${id} ${tipo}`).toHaveLength(regiones);
         for (const r of filas) {
+          // (Hay sitios sin metro, sin mar o sin autopistas.)
+          if (INFRA[tipo].red && r.cap === 0) continue;
           expect(r.edificios, `${id} ${tipo} ${r.region}`).toBeGreaterThan(0);
           expect(r.estado).toBeGreaterThan(5);
           expect(r.estado).toBeLessThan(97);
@@ -115,6 +122,7 @@ describe('las infraestructuras de 2010 (tareas f42-t1 y f42-t2)', () => {
     const antes = structuredClone(partida.paises.FRA!.infraestructuras);
     for (const estado of Object.values(partida.paises)) delete estado.infraestructuras;
     ponerInfraestructuras(partida);
+    ponerConexion(partida);
     expect(partida.paises.FRA!.infraestructuras).toEqual(antes);
   });
 });

@@ -72,6 +72,14 @@
       "rampa": { "tipo": "secuencial", "desde": [0.42, 0.11, 25], "hasta": [0.92, 0.16, 165] }
     },
     {
+      "id": "transporte",
+      "campo": "conexionRegiones",
+      "formato": "nota",
+      "soloPartida": true,
+      "tramos": [15, 25, 35, 50, 65, 78],
+      "rampa": { "tipo": "secuencial", "desde": [0.42, 0.12, 300], "hasta": [0.9, 0.12, 205] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

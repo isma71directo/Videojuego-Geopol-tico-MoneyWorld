@@ -531,6 +531,16 @@ export class MapaMundo {
     if (!desde || !hasta || (this.paisesConRegiones.get(desde.pais) ?? 0) < 0.4) return [];
     return enlacesVisibles(this.camara, desde.etiqueta, hasta.etiqueta);
   }
+  /** Lo mismo, entre dos ciudades de un país: [longitud, latitud] (tarea f44-t3). */
+  enlacesDeNudos(
+    pais: string,
+    de: readonly [number, number],
+    a: readonly [number, number],
+  ): [[number, number], [number, number]][] {
+    if ((this.paisesConRegiones.get(pais) ?? 0) < 0.4) return [];
+    const [desde, hasta] = [this.proyeccion([...de]), this.proyeccion([...a])];
+    return desde && hasta ? enlacesVisibles(this.camara, desde, hasta) : [];
+  }
   /**
    * Lleva el mapa a la parte principal de un país (sin sus islas lejanas), tan cerca como para que se
    * vean sus regiones. `caja`: x, y, ancho y alto, en coordenadas de mundo.

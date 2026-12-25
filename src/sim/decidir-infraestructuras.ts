@@ -8,8 +8,8 @@ import { avisar, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import config from './config/infraestructuras.json';
 import { anotarDecision, tutelado } from './decisiones-ia';
-import { proyectar, usuarios } from './demografia';
-import { pibNominal } from './economia';
+import { habitantes, proyectar, usuarios } from './demografia';
+import { crecimientoPotencial, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import {
   conInfraestructuras,
@@ -38,11 +38,14 @@ import {
   decidirObra,
   inaugurar,
   loQueConstruiria,
+  mesDePeajes,
   problemasDelMes,
   type AccionObra,
 } from './obras-publicas';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos, totalIngresos, type Ministerio } from './presupuesto';
+import transporte from './config/transporte.json';
+import { elEnlaceQueFalta, mirarConexion, notarConexion } from './transporte';
 
 const V = config.conserva;
 const O = config.reparar;
@@ -60,6 +63,9 @@ export type AccionInfra =
 export interface HechoInfra {
   que?: TipoInfra;
   region?: string;
+  /** En un enlace, la otra región; y si lo hace una empresa a cambio de peajes. */
+  hasta?: string;
+  paga?: 'empresa';
   /** Los edificios que se reparan o se cierran, y los meses de obras. */
   edificios?: number;
   meses?: number;
@@ -73,7 +79,7 @@ export interface HechoInfra {
   obra?: string;
   plazas?: number;
   /** Lo que se decide en un caso de corrupción. */
-  decision?: 'seguir' | 'cambiar';
+  decision?: 'seguir' | 'cambiar' | 'rescatar' | 'dejar';
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -206,7 +212,8 @@ export function enPeligro(
   return TIPOS_INFRA.flatMap((que) =>
     porRegiones(estado, que)
       .filter(
-        ({ estado: como, region }) =>
+        ({ estado: como, region, cap }) =>
+          cap > 0 &&
           como < X.desde &&
           como < base[que].estado - X.menos &&
           !obras.some((o) => o.tipo === que && o.region === region),
@@ -251,8 +258,12 @@ export const sistemaInfraestructuras: Sistema = (pasos, partida, azar) => {
       if (estado.infraestructuras.obras.length > 0) {
         problemasDelMes(partida, id, estado, fecha, azar);
       }
+      if (estado.infraestructuras.concesiones) mesDePeajes(partida, id, estado, fecha, azar);
+      const esDelJugador = id === partida.jugador.paisId;
+      if (esDelJugador || fecha.slice(5, 7) === '01') mirarConexion(estado);
+      notarConexion(estado);
       notarEnLasRegiones(estado);
-      if (id === partida.jugador.paisId) cierreDeUrgencia(partida, estado, fecha, azar);
+      if (esDelJugador) cierreDeUrgencia(partida, estado, fecha, azar);
       else if (fecha.slice(5, 7) === '01') comoIa(partida, id, estado, fecha, azar);
     }
   }
@@ -332,8 +343,8 @@ export function preverInfraestructuras(
 
 /** Lo que haría hoy un Gobierno de la IA; null si no ve motivo. */
 export function loQueHariaConLasInfraestructuras(estado: EstadoInfra): AccionInfra | null {
-  const { economia, presupuesto, infraestructuras: i, mercado } = estado;
-  const saldo = (totalIngresos(presupuesto) - totalGastos(presupuesto)) / pibNominal(economia);
+  const { infraestructuras: i, mercado } = estado;
+  const saldo = saldoDe(estado);
   if (saldo < Q.cuentasMuyMalas || tutelado(mercado)) {
     const cambio = Object.fromEntries(
       TIPOS_INFRA.filter((tipo) => i.conserva[tipo] > Q.minimo).map((tipo) => [
@@ -360,6 +371,10 @@ export function loQueHariaConLasInfraestructuras(estado: EstadoInfra): AccionInf
   );
   return Object.keys(cambio).length > 0 ? { tipo: 'conservar', cambio } : null;
 }
+/** El saldo de las cuentas, frente a lo que produce el país. */
+const saldoDe = ({ presupuesto, economia }: InfraCompleta): number =>
+  (totalIngresos(presupuesto) - totalGastos(presupuesto)) / pibNominal(economia);
+
 function comoIa(
   partida: Partida,
   pais: string,
@@ -367,7 +382,26 @@ function comoIa(
   fecha: string,
   azar: Azar,
 ): void {
-  if (!azar.probabilidad(Q.repara)) return;
-  const accion = loQueHariaConLasInfraestructuras(estado);
-  if (accion) decidirInfraestructuras(partida, pais, accion, fecha);
+  if (azar.probabilidad(Q.repara)) {
+    const accion = loQueHariaConLasInfraestructuras(estado);
+    if (accion) decidirInfraestructuras(partida, pais, accion, fecha);
+  }
+  // Un enlace nuevo: con las cuentas sanas, y más a menudo cuanto más crece el país.
+  const { alAnio, mucho } = transporte.ia;
+  const crece = Math.max(0, crecimientoPotencial(estado.economia));
+  if (saldoDe(estado) < Q.cuentasSanas || estado.mercado?.quiebra) return;
+  if (!azar.probabilidad(Math.min(mucho, alAnio * (0.5 + 25 * crece)))) return;
+  const { economia } = estado;
+  const falta = elEnlaceQueFalta(
+    estado,
+    pibNominal(economia) / Math.max(1, habitantes(estado.demografia)),
+  );
+  if (!falta) return;
+  const { tipo: que, a: region, b: hasta } = falta;
+  decidirInfraestructuras(
+    partida,
+    pais,
+    { tipo: 'construir', que, region, hasta, edificios: 1, ritmo: 'normal' },
+    fecha,
+  );
 }

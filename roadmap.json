@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.44.0",
-  "actualizado": "2026-12-25T21:05:00Z",
+  "actualizado": "2026-12-25T21:29:51Z",
   "faseActiva": "fase-44",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Cerrada la Fase 43 (v0.44.0): obras en cada región (construir, ampliar, reparar y cerrar) con cola, retrasos, sobrecostes y corrupción, maquetas y grúas en el mapa. El jugador ha respondido las preguntas de las fases 43 a 45.",
-    "siguientePaso": "Fase 44 (transporte): f44-t1, redes de carreteras, ferrocarril, alta velocidad, metro, puertos y aeropuertos por región.",
+    "resumen": "Fase 44 (transporte) en curso: redes de cada región, enlaces entre regiones que paga el Estado o una empresa con peajes, conexión de 0 a 100 con efecto en la producción, la renta y las ventas al exterior, y pestaña Transporte.",
+    "siguientePaso": "Terminar f44-t3 (fotos, partidas largas) y cerrar la v0.45.0.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.44.0 (fases 36 a 43). Mientras tanto se sigue con la Fase 44 en la misma rama.",
       "Respondido el 25/12/2026: obras sin elegir contrato (1B); la corrupción para la obra y se decide (2A); el jugador lleva las obras una a una (3A); transporte por conexiones entre regiones (4A); lo paga el Estado o una empresa con peajes (5A); el Estado construye sus centrales y regula las de las empresas (6A).",
@@ -2303,27 +2303,27 @@
       "dependeDe": ["fase-43"],
       "hechoCuando": "El transporte influye en la economía regional",
       "pruebaJugador": "Ver la red de alta velocidad de España en 2010 en la capa de transporte",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f44-t1",
           "titulo": "Carreteras, autopistas, ferrocarril convencional y de alta velocidad, metro, puertos y aeropuertos por región",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f44-t2",
           "titulo": "Índice de conectividad regional (productividad, turismo y comercio) y conexiones entre regiones y con otros países",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f44-t3",
           "titulo": "Audiovisual: trazado de las redes en el mapa con tráfico animado, iconos de cada medio y capa de transporte",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         }
       ]

@@ -205,6 +205,12 @@ import personal from './iconos/personal.svg?raw';
 import mantenimiento from './iconos/mantenimiento.svg?raw';
 import programas from './iconos/programas.svg?raw';
 import pensiones from './iconos/pensiones.svg?raw';
+import autopista from './iconos/autopista.svg?raw';
+import altaVelocidad from './iconos/alta-velocidad.svg?raw';
+import metro from './iconos/metro.svg?raw';
+import puerto from './iconos/puerto.svg?raw';
+import aeropuerto from './iconos/aeropuerto.svg?raw';
+import peaje from './iconos/peaje.svg?raw';
 import hospital from './iconos/hospital.svg?raw';
 import tarjetaSanitaria from './iconos/tarjeta-sanitaria.svg?raw';
 import enfermera from './iconos/enfermera.svg?raw';
@@ -451,6 +457,12 @@ const ICONOS = {
   mantenimiento,
   programas,
   pensiones,
+  autopista,
+  'alta-velocidad': altaVelocidad,
+  metro,
+  puerto,
+  aeropuerto,
+  peaje,
   hospital,
   'tarjeta-sanitaria': tarjetaSanitaria,
   enfermera,

@@ -17,10 +17,21 @@ import { crearAzar } from './azar';
 import config from './config/infraestructuras.json';
 import obras from './config/obras-publicas.json';
 import servicios from './config/servicios.json';
+import transporte from './config/transporte.json';
 import { habitantes, usuarios, type Demografia } from './demografia';
 import { cambiarEmpleo, pibNominal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
 import type { Ministerio, PresupuestoPais } from './presupuesto';
+import {
+  enObrasEn2010,
+  redDe2010,
+  rentaDe2010,
+  TIPOS_ENLACE,
+  vecindadesDe,
+  type LetraRed,
+  type TipoEnlace,
+  type Vecindad,
+} from './red';
 import { regionesIniciales } from './regiones';
 
 const E = config.estado;
@@ -45,8 +56,14 @@ export interface DefinicionInfra {
   estado: number;
   varia: [number, number];
   ciudad: number;
+  /** Las de transporte: su letra en red-2010.json, si solo cambian con obras y si unen dos regiones. */
+  red?: LetraRed;
+  fija?: boolean;
+  enlace?: boolean;
 }
 export const INFRA = config.tipos as unknown as Record<TipoInfra, DefinicionInfra>;
+/** Las que no son de transporte. */
+const EDIFICIOS = TIPOS_INFRA.filter((tipo) => !INFRA[tipo].red);
 /** Los tipos que lleva un ministerio. */
 export const tiposDe = (ministerio: Ministerio): TipoInfra[] =>
   TIPOS_INFRA.filter((tipo) => INFRA[tipo].ministerio === ministerio);
@@ -57,6 +74,10 @@ export interface RedInfra {
   estado: number[];
   /** Las plazas que ha construido (o cerrado) el Gobierno en cada región, además de las que hacen falta. */
   propias?: number[];
+  /** Los que atraen en cada región las obras de transporte (en las mismas unidades que lo que cabe). */
+  trae?: number[];
+  /** Lo que explotan empresas en todo el país: no le cuesta nada al Estado. */
+  empresa?: number;
 }
 
 export const CLASES_OBRA = ['construir', 'ampliar', 'reparar'] as const;
@@ -75,6 +96,12 @@ export interface ObraInfra {
   id: string;
   tipo: TipoInfra;
   region: string;
+  /** En un enlace, la otra región. */
+  hasta?: string;
+  /** La hace una empresa a cambio de cobrar peajes (tarea f44-t2). */
+  paga?: 'empresa';
+  /** Ya estaba en marcha en 2010: su dinero está en el presupuesto. */
+  heredada?: true;
   clase: ClaseObra;
   desde: string;
   meses: number;
@@ -88,6 +115,9 @@ export interface ObraInfra {
   /** Las plazas y los edificios que añade (construir y ampliar). */
   plazas?: number;
   edificios?: number;
+  /** En un enlace: los que lo usarán de verdad, frente a los que caben, y los que se esperaban. */
+  usan?: number;
+  previstos?: number;
   /** Los meses que faltan para contratar otra empresa: hasta entonces no se avanza ni se paga. */
   tramite?: number;
   ritmo?: RitmoObra;
@@ -96,6 +126,38 @@ export interface ObraInfra {
   problemas?: ProblemaObra[];
   /** Hay un caso de corrupción sin resolver desde esta fecha: está parada. */
   caso?: string;
+}
+
+/** Un enlace que ha cambiado desde 2010: hecho (con peaje o sin él) o cerrado. */
+export interface EnlaceCambiado {
+  a: string;
+  b: string;
+  tipo: TipoEnlace;
+  cerrado?: true;
+  peaje?: true;
+}
+/** Algo que explota una empresa: lo que pagó, desde cuándo, hasta cuándo y los que lo usan (1, está lleno). */
+export interface Concesion {
+  id: string;
+  tipo: TipoInfra;
+  region: string;
+  hasta?: string;
+  plazas: number;
+  coste: number;
+  desde: string;
+  acaba: string;
+  usan: number;
+  /** Los que se movían en el país cuando se inauguró. */
+  van: number;
+  /** No le salen las cuentas desde esta fecha: hay que decidir. */
+  crisis?: string;
+}
+/** Lo que unen las redes a cada región (0 a 100), en 2010 y hoy. */
+export interface Conexion {
+  de2010: number[];
+  ahora: number[];
+  /** Lo que ha cambiado la producción del país. */
+  puesto: number;
 }
 
 export interface Infraestructuras {
@@ -110,6 +172,9 @@ export interface Infraestructuras {
   /** Los puestos de trabajo que dan hoy las obras (tanto por uno). */
   empleo?: number;
   contador?: number;
+  enlaces?: EnlaceCambiado[];
+  concesiones?: Concesion[];
+  conexion?: Conexion;
   /** Cómo estaba todo al empezar. */
   base: Record<TipoInfra, BaseInfra>;
 }
@@ -168,6 +233,9 @@ function partes({ territorio }: Pick<EstadoConInfra, 'territorio'>): number[] {
 
 /** Cómo se repartían en 2010 las de un tipo: la parte de las plazas, de los habitantes, su uso y su estado. */
 interface Reparto {
+  /** Lo que hay en total, si se sabe (transporte), y lo que piden las regiones que no tienen. */
+  total?: number;
+  pide: number[];
   cap: number[];
   hab: number[];
   llenas: number[];
@@ -182,26 +250,35 @@ function repartoDe2010(zonas: readonly string[], tipo: TipoInfra): Reparto {
   const clave = `${pais}-${tipo}`;
   const hecho = REPARTOS.get(clave);
   if (hecho && hecho.cap.length === zonas.length) return hecho;
-  const { varia, ciudad } = INFRA[tipo];
+  const { varia, ciudad, red } = INFRA[tipo];
   const de2010 = regionesIniciales(pais);
-  const filas = zonas.map((id) => {
+  const suyas = red ? redDe2010(pais, red) : null;
+  const filas = zonas.map((id, k) => {
     const { hab = 1, renta = 1, urb = 0.5 } = de2010[id] ?? {};
     const azar = crearAzar(semilla(`${id}${tipo}`));
     const mas = (): number => azar.siguiente() * 2 - 1;
     return {
       hab,
       // (Más plazas donde hay más ciudad, y unas regiones con más que otras.)
-      cap: hab * Math.exp(ciudad * (urb - 0.5) + varia[0] * mas()),
+      cap: suyas
+        ? (suyas[k] ?? 0)
+        : red
+          ? 0
+          : hab * Math.exp(ciudad * (urb - 0.5) + varia[0] * mas()),
+      pide: tipo === 'metro' ? metroQuePide((hab * urb) / 1e6, rentaDe2010(pais) * renta) : 0,
       llenas: 1 + varia[1] * mas(),
       estado: E.region * mas() + E.renta * Math.tanh(Math.log(Math.max(0.05, renta))),
     };
   });
   const habitan = suma(filas.map((f) => f.hab)) || 1;
-  const caben = suma(filas.map((f) => f.cap)) || 1;
+  const total = suma(filas.map((f) => f.cap));
+  const caben = total || 1;
   const cap = filas.map((f) => f.cap / caben);
   const usan = suma(filas.map((f, i) => cap[i]! * f.llenas)) || 1;
   const media = suma(filas.map((f, i) => cap[i]! * f.estado));
   const reparto: Reparto = {
+    ...(red ? { total } : {}),
+    pide: filas.map((f) => (f.cap > 0 ? 0 : f.pide)),
     cap,
     hab: filas.map((f) => f.hab / habitan),
     llenas: filas.map((f) => f.llenas / usan),
@@ -213,12 +290,40 @@ function repartoDe2010(zonas: readonly string[], tipo: TipoInfra): Reparto {
 
 // ── Quién las usa ──
 
+/** Los kilómetros de metro que piden las ciudades de una región que no lo tiene. */
+const metroQuePide = (urbanos: number, renta: number): number =>
+  urbanos < config.demanda.desde
+    ? 0
+    : config.demanda.metro * urbanos * Math.min(1.3, renta / config.demanda.renta) ** 0.5;
+/** Lo que se mueve: más, con más gente y con más producción (los puertos y los aviones, sobre todo esta). */
+function losQueViajan(
+  gente: number,
+  { pib }: EconomiaPais,
+): Record<'metro' | 'carreteras' | 'puertos' | 'aeropuertos' | TipoEnlace, number> {
+  const van = Math.sqrt(Math.max(1, gente)) * Math.sqrt(Math.max(1, pib));
+  const produce = Math.max(1, pib);
+  return {
+    carreteras: van,
+    autopistas: van,
+    trenes: van,
+    altaVelocidad: van,
+    metro: gente,
+    puertos: produce,
+    aeropuertos: produce,
+  };
+}
+
 /** Los que usan cada tipo: enfermos, alumnos, universitarios, presos y habitantes. */
-function losQueUsan({ demografia: d, educacion: e }: InfraCompleta): Record<TipoInfra, number> {
+function losQueUsan({
+  demografia: d,
+  educacion: e,
+  economia,
+}: InfraCompleta): Record<TipoInfra, number> {
   const edad = (grupo: number): number => (d.h[grupo] ?? 0) + (d.m[grupo] ?? 0);
   const gente = habitantes(d);
   return {
     hospitales: usuarios(d, 'sanidad'),
+    ...losQueViajan(gente, economia),
     colegios:
       0.4 * edad(0) * (e?.infantil ?? 0.5) +
       edad(1) * (e?.primaria ?? 0.9) +
@@ -250,19 +355,24 @@ const porUso = (
 const rentaReal = ({ economia, presupuesto }: Pick<InfraCompleta, 'economia' | 'presupuesto'>) =>
   economia.pib / Math.max(1, presupuesto.activos);
 
-/** Pone las de 2010 a los países que no las tienen (al empezar o al cargar una partida anterior). */
-export function ponerInfraestructuras(partida: Pick<Partida, 'paises'>): void {
+/**
+ * Pone las de 2010 a los países que no las tienen (al empezar o al cargar una partida anterior; en esta, si
+ * solo faltan las de algún tipo, esas).
+ */
+export function ponerInfraestructuras(partida: Pick<Partida, 'paises' | 'fecha'>): void {
   for (const [pais, estado] of Object.entries(partida.paises)) {
     const { economia, presupuesto, demografia } = estado;
-    if (!economia || !presupuesto || !demografia || estado.infraestructuras) continue;
+    const antes = estado.infraestructuras;
+    const faltan = TIPOS_INFRA.filter((tipo) => !antes?.redes[tipo]);
+    if (!economia || !presupuesto || !demografia || faltan.length === 0) continue;
     const completo = estado as unknown as InfraCompleta;
     const usan = losQueUsan(completo);
     const zonas = zonasDe(estado);
     const gente = habitantes(demografia);
     const [presos, llenas, policias] = PROPIOS[pais] ?? ENTEROS[economia.nivelRenta];
-    const redes = {} as Infraestructuras['redes'];
-    const base = {} as Infraestructuras['base'];
-    for (const tipo of TIPOS_INFRA) {
+    const redes = antes?.redes ?? ({} as Infraestructuras['redes']);
+    const base = antes?.base ?? ({} as Infraestructuras['base']);
+    for (const tipo of faltan) {
       const D = INFRA[tipo];
       const r = repartoDe2010(zonas, tipo);
       const media = entre(
@@ -273,42 +383,91 @@ export function ponerInfraestructuras(partida: Pick<Partida, 'paises'>): void {
       const estados = r.estado.map((mas) => redondo(entre(media + mas, 8, 94), 2));
       const uso = (tipo === 'prisiones' ? llenas : null) ?? D.llenas[economia.nivelRenta];
       // Lo que se usa de verdad (con el estado que tienen) da las plazas que hay.
-      const enUso = {
+      const edificios = {
         hospitales: ((estado.sanidad?.camas ?? 2.5) * gente) / 1000,
         colegios: usan.colegios / uso,
         universidades: usan.universidades / uso,
         prisiones: ((presos / 1e5) * gente) / uso,
         comisarias: ((policias / 1e5) * gente) / uso,
-      }[tipo];
+      } as Partial<Record<TipoInfra, number>>;
       const abiertas = suma(r.cap.map((parte, i) => parte * parteAbierta(estados[i]!)));
-      const cap = enUso / abiertas;
+      const cap = r.total ?? edificios[tipo]! / abiertas;
       redes[tipo] = { cap: r.cap.map((parte) => redondo(cap * parte, 2)), estado: estados };
       base[tipo] = {
         cap: redondo(cap, 2),
         usan: redondo(usan[tipo], 1),
         llenas: uso,
         exceso: 0,
-        estado: redondo(suma(r.cap.map((parte, i) => parte * estados[i]!)), 2),
+        // (Si no hay ninguna, el que tendrían.)
+        estado: redondo(cap > 0 ? suma(r.cap.map((parte, i) => parte * estados[i]!)) : media, 2),
         mantiene: redondo(porUso(completo, tipo, 'mantenimiento', usan[tipo]), 4),
         invierte: redondo(porUso(completo, tipo, 'inversion', usan[tipo]), 4),
         renta: redondo(rentaReal(completo), 2),
       };
     }
+    const todos = <T>(de: (tipo: TipoInfra) => T): Record<TipoInfra, T> =>
+      Object.fromEntries(TIPOS_INFRA.map((tipo) => [tipo, de(tipo)])) as Record<TipoInfra, T>;
     estado.infraestructuras = {
+      ...antes,
       redes,
-      conserva: Object.fromEntries(TIPOS_INFRA.map((tipo) => [tipo, 1])) as Record<
-        TipoInfra,
-        number
-      >,
-      obras: [],
-      usan: Object.fromEntries(TIPOS_INFRA.map((tipo) => [tipo, redondo(usan[tipo], 1)])) as Record<
-        TipoInfra,
-        number
-      >,
+      conserva: todos((tipo) => antes?.conserva[tipo] ?? 1),
+      obras: antes?.obras ?? [],
+      usan: todos((tipo) => antes?.usan[tipo] ?? redondo(usan[tipo], 1)),
       base,
     };
-    for (const tipo of TIPOS_INFRA) base[tipo].exceso = redondo(excesoDe(completo, tipo), 4);
+    for (const tipo of faltan) base[tipo].exceso = redondo(excesoDe(completo, tipo), 4);
+    if (faltan.includes('altaVelocidad')) seguirConLasDe2010(completo, pais, zonas, partida.fecha);
   }
+}
+
+/** Las líneas de alta velocidad que estaban en obras: siguen (o, si se carga una partida posterior, ya están). */
+function seguirConLasDe2010(
+  estado: InfraCompleta,
+  pais: string,
+  zonas: readonly string[],
+  fecha: string,
+): void {
+  const { infraestructuras: i } = estado;
+  const tipo = 'altaVelocidad';
+  const pasados = 12 * (Number(fecha.slice(0, 4)) - 2010) + Number(fecha.slice(5, 7)) - 1;
+  for (const { a, b, km, meses: faltan } of enObrasEn2010(pais, zonas)) {
+    const meses = Math.max(
+      faltan + 6,
+      Math.round(INFRA[tipo].meses * (1 + 0.3 * (faltan > 40 ? 1 : 0))),
+    );
+    const coste = Math.round(costeDeConstruir(estado, tipo, km));
+    i.contador = (i.contador ?? 0) + 1;
+    const obra: ObraInfra = {
+      id: `o${i.contador}`,
+      tipo,
+      region: a,
+      hasta: b,
+      heredada: true,
+      clase: 'construir',
+      desde: masMeses(fecha, faltan - meses - pasados),
+      meses,
+      quedan: faltan - pasados,
+      coste,
+      gastado: Math.round(coste * (1 - faltan / meses)),
+      antes: Math.round(i.base[tipo].estado),
+      plazas: km,
+      edificios: 1,
+      ritmo: 'normal',
+      usan: 0.6,
+      previstos: 0.6,
+    };
+    if (obra.quedan <= 0) {
+      ponerLoNuevo(estado, obra);
+      continue;
+    }
+    i.obras.push(obra);
+    obra.prevista = masMeses(fecha, mesesQueFaltan(estado, obra) ?? obra.quedan);
+  }
+}
+/** Una fecha, unos meses después (o antes). */
+function masMeses(fecha: string, meses: number): string {
+  const n = 12 * Number(fecha.slice(0, 4)) + Number(fecha.slice(5, 7)) - 1 + meses;
+  return `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, '0')}-01`;
 }
 
 // ── Cómo están ──
@@ -339,20 +498,27 @@ export function porRegiones(estado: InfraCompleta, tipo: TipoInfra): InfraRegion
   const { cap, estado: estados } = i.redes[tipo];
   const base = i.base[tipo];
   /** Los que las usan, frente a las plazas de 2010. */
-  const usan = (i.usan[tipo] / Math.max(0.1, base.usan)) * base.llenas * abiertasDe2010(i, tipo, r);
+  const mas = i.usan[tipo] / Math.max(0.1, base.usan);
+  const usan = base.llenas * abiertasDe2010(i, tipo, r);
+  const { trae } = i.redes[tipo];
   const marchan = obrasEnMarcha(i);
   return zonas.map((region, k) => {
-    const obra = i.obras.find((o) => o.tipo === tipo && o.region === region);
+    const obra = i.obras.find(
+      (o) => o.tipo === tipo && (o.region === region || o.hasta === region),
+    );
     const plazas = cap[k] ?? 0;
     const abiertas = plazas * parteAbierta(estados[k] ?? 0) * (1 - loQueCierra(obra, marchan));
-    const suyos = usan * r.cap[k]! * r.llenas[k]! * (viven[k]! / Math.max(1e-9, r.hab[k]!));
+    const suyos =
+      (usan * r.cap[k]! * r.llenas[k]! + r.pide[k]! + (trae?.[k] ?? 0)) *
+      mas *
+      (viven[k]! / Math.max(1e-9, r.hab[k]!));
     return {
       region,
       edificios: Math.max(plazas > 0 ? 1 : 0, Math.round(plazas / INFRA[tipo].tamano)),
       cap: plazas,
       abiertas,
       estado: estados[k] ?? 0,
-      llenas: suyos / Math.max(0.01, abiertas),
+      llenas: plazas > 0 ? suyos / Math.max(0.01, abiertas) : 0,
       gente: viven[k]!,
       ...(obra ? { obra } : {}),
     };
@@ -383,27 +549,32 @@ export interface ResumenInfra {
 }
 export function resumenDe(estado: InfraCompleta, tipo: TipoInfra): ResumenInfra {
   const filas = porRegiones(estado, tipo);
-  const cap = suma(filas.map((f) => f.cap)) || 1;
+  const cap = suma(filas.map((f) => f.cap));
   const abiertas = suma(filas.map((f) => f.abiertas));
   return {
     edificios: suma(filas.map((f) => f.edificios)),
     cap,
     abiertas,
-    estado: suma(filas.map((f) => f.cap * f.estado)) / cap,
+    // (Si no hay, el que tendrían en 2010.)
+    estado:
+      cap > 0
+        ? suma(filas.map((f) => f.cap * f.estado)) / cap
+        : estado.infraestructuras.base[tipo].estado,
     llenas: suma(filas.map((f) => f.llenas * f.abiertas)) / Math.max(0.01, abiertas),
     exceso: suma(filas.map((f) => f.gente * entre(f.llenas - 1, 0, 1.5))),
     obras: filas.filter((f) => f.obra).length,
   };
 }
 
-/** El estado de todas las del país (0 a 100): la media de los cinco tipos. */
-export const estadoDeTodas = (estado: InfraCompleta): number =>
-  suma(
-    TIPOS_INFRA.map((tipo) => {
-      const { cap, estado: estados } = estado.infraestructuras.redes[tipo];
-      return suma(cap.map((n, k) => n * estados[k]!)) / Math.max(0.01, suma(cap));
-    }),
-  ) / TIPOS_INFRA.length;
+/** El estado de todas las del país (0 a 100): la media de los tipos que tiene. */
+export function estadoDeTodas(estado: InfraCompleta): number {
+  const medias = TIPOS_INFRA.flatMap((tipo) => {
+    const { cap, estado: estados } = estado.infraestructuras.redes[tipo];
+    const total = suma(cap);
+    return total > 0 ? [suma(cap.map((n, k) => n * estados[k]!)) / total] : [];
+  });
+  return suma(medias) / Math.max(1, medias.length);
+}
 
 /** Las camas de hospital que se pueden usar por cada 1.000 habitantes (para la sanidad). */
 export function camasPorMil(estado: InfraCompleta): number {
@@ -478,9 +649,15 @@ export function costeDeConservar(
   const plazas = suma(estado.infraestructuras.redes[tipo].cap);
   return Math.round(costeDeConstruir(estado, tipo, plazas) * INFRA[tipo].mantiene * cuanto);
 }
-/** Lo que cuesta al año una obra mientras avanza (dólares). */
-export const costeAlAnio = (estado: InfraCompleta, o: ObraInfra): number =>
+/** Lo que se gasta al año en una obra mientras avanza, lo pague quien lo pague (dólares). */
+export const gastoAlAnio = (estado: InfraCompleta, o: ObraInfra): number =>
   (o.tramite ?? 0) > 0 ? 0 : ((12 * o.coste) / o.meses) * avanceDe(estado, o);
+/** Y lo que le cuesta de más al Estado: nada si la hace una empresa o si ya se pagaba en 2010. */
+export const costeAlAnio = (estado: InfraCompleta, o: ObraInfra): number =>
+  o.paga || o.heredada ? 0 : gastoAlAnio(estado, o);
+/** Lo que se gasta en obras que no estaban en 2010 (lo de antes ya daba empleo). */
+const loNuevo = (estado: InfraCompleta, o: ObraInfra): number =>
+  o.heredada ? 0 : gastoAlAnio(estado, o);
 /** Lo que cuestan al año las obras de ahora (dólares). */
 export const costeDeLasObras = (estado: InfraCompleta): number =>
   Math.round(suma([...obrasEnMarcha(estado.infraestructuras)].map((o) => costeAlAnio(estado, o))));
@@ -489,7 +666,12 @@ export const costeDeLasPropias = (estado: InfraCompleta): number =>
   suma(
     TIPOS_INFRA.map(
       (tipo) =>
-        costeDeConstruir(estado, tipo, suma(estado.infraestructuras.redes[tipo].propias ?? [])) *
+        costeDeConstruir(
+          estado,
+          tipo,
+          suma(estado.infraestructuras.redes[tipo].propias ?? []) -
+            (estado.infraestructuras.redes[tipo].empresa ?? 0),
+        ) *
         (INFRA[tipo].mantiene + obras.mantener),
     ),
   );
@@ -545,7 +727,7 @@ export function fondosParaObras(estado: InfraCompleta, tipo: TipoInfra): number 
 }
 /** Los meses de obra que se hacen en un mes. */
 export const avanceDe = (estado: InfraCompleta, o: ObraInfra): number =>
-  obras.ritmos[o.ritmo ?? 'normal'].avanza * fondosParaObras(estado, o.tipo);
+  obras.ritmos[o.ritmo ?? 'normal'].avanza * (o.paga ? 1 : fondosParaObras(estado, o.tipo));
 /** Los meses que faltan para que acabe, al ritmo de ahora (null: está parada o espera su turno). */
 export function mesesQueFaltan(estado: InfraCompleta, o: ObraInfra): number | null {
   if (!obrasEnMarcha(estado.infraestructuras).has(o)) return null;
@@ -558,23 +740,29 @@ export const parteHecha = (o: Pick<ObraInfra, 'quedan' | 'meses'>): number =>
 // ── Reparar ──
 
 /** Por qué no se pueden reparar las de una región; null si se puede. */
-export type ImpedimentoObra = 'enObras' | 'bien' | 'demasiadas' | 'grande';
+export type ImpedimentoObra =
+  'enObras' | 'bien' | 'demasiadas' | 'grande' | 'sinMar' | 'sinVecina' | 'yaHay' | 'sinEmpresa';
 export function impedimentoReparar(
   estado: InfraCompleta,
   tipo: TipoInfra,
   region: string,
 ): ImpedimentoObra | null {
   const k = zonasDe(estado).indexOf(region);
-  if (k < 0 || (estado.infraestructuras.redes[tipo].estado[k] ?? 100) >= O.desde) return 'bien';
+  const red = estado.infraestructuras.redes[tipo];
+  if (k < 0 || (red.estado[k] ?? 100) >= O.desde || !(red.cap[k]! > 0)) return 'bien';
   return impedimentoObra(estado, tipo, region);
 }
 /** Por qué no cabe otra obra: ya hay una de ese tipo en la región o la cola está llena. */
 export function impedimentoObra(
-  { infraestructuras: i }: Pick<InfraCompleta, 'infraestructuras'>,
+  { infraestructuras: i, territorio }: Pick<InfraCompleta, 'infraestructuras' | 'territorio'>,
   tipo: TipoInfra,
   region: string,
 ): ImpedimentoObra | null {
-  if (i.obras.some((o) => o.tipo === tipo && o.region === region)) return 'enObras';
+  if (tipo === 'puertos' && region) {
+    const puertos = redDe2010(region.slice(0, 3), 'p') ?? [];
+    if (!((puertos[zonasDe({ territorio }).indexOf(region)] ?? 0) > 0)) return 'sinMar';
+  }
+  if (i.obras.some((o) => o.tipo === tipo && !o.hasta && o.region === region)) return 'enObras';
   return colaDe(i, INFRA[tipo].ministerio).length >= obras.cola.maximo ? 'demasiadas' : null;
 }
 /** Las obras de un ministerio, en su orden. */
@@ -621,10 +809,13 @@ export function mesDeInfraestructuras(estado: EstadoConInfra): ObraInfra[] {
       exigencia(estado, tipo);
     const hacen = entre(Math.max(0.001, invierte) ** C.inversion, min, max);
     const usan = ahora[tipo] / Math.max(0.1, base.usan);
+    const { fija } = INFRA[tipo];
     for (let k = 0; k < zonas.length; k++) {
+      if (!(red.cap[k]! > 0)) continue;
       const meta = estadoAlQueVa(estadoDe2010(base.estado, r, k), cuida);
       const como = red.estado[k]!;
       red.estado[k] = redondo(como + ((meta - como) * E.ritmo) / 12, 3);
+      if (fija) continue;
       const cap = red.cap[k]! * (invierte > 0.2 ? mas : 1);
       const hacenFalta =
         base.cap * r.cap[k]! * (viven[k]! / Math.max(1e-9, r.hab[k]!)) * usan * hacen;
@@ -662,12 +853,25 @@ export function mesDeInfraestructuras(estado: EstadoConInfra): ObraInfra[] {
 /** Lo que deja una obra al terminar: los edificios reparados, o las plazas nuevas. */
 export function ponerLoNuevo(
   estado: Pick<InfraCompleta, 'infraestructuras' | 'territorio'>,
-  { tipo, region, clase, plazas = 0, ritmo = 'normal' }: ObraInfra,
+  obra: ObraInfra,
 ): void {
+  const { tipo, region, hasta, clase, plazas = 0, ritmo = 'normal', paga } = obra;
+  const { infraestructuras: i } = estado;
   const zonas = zonasDe(estado);
+  if (hasta !== undefined && clase !== 'reparar') {
+    // (Un enlace nuevo: la mitad de los kilómetros en cada región.)
+    for (const una of [region, hasta]) {
+      ponerLoNuevo(estado, { ...obra, region: una, hasta: undefined, plazas: plazas / 2 });
+    }
+    i.enlaces = [
+      ...(i.enlaces ?? []).filter((e) => !mismoEnlace(e, region, hasta, tipo)),
+      { a: region, b: hasta, tipo: tipo as TipoEnlace, ...(paga ? { peaje: true as const } : {}) },
+    ];
+    return;
+  }
   const k = zonas.indexOf(region);
   if (k < 0) return;
-  const red = estado.infraestructuras.redes[tipo];
+  const red = i.redes[tipo];
   if (clase === 'reparar') {
     red.estado[k] = Math.max(red.estado[k]!, O.deja);
     return;
@@ -681,6 +885,49 @@ export function ponerLoNuevo(
   red.cap[k] = redondo(total, 2);
   red.propias ??= zonas.map(() => 0);
   red.propias[k] = redondo(red.propias[k]! + plazas, 2);
+  // (Lo que explota una empresa no le cuesta nada al Estado, pero se queda.)
+  if (paga) red.empresa = redondo((red.empresa ?? 0) + plazas, 2);
+  if (obra.usan) {
+    red.trae ??= zonas.map(() => 0);
+    red.trae[k] = redondo(red.trae[k]! + obra.usan * plazas, 2);
+  }
+}
+
+// ── Los enlaces entre regiones (Fase 44) ──
+
+export const mismoEnlace = (
+  e: { a: string; b: string; tipo: TipoInfra },
+  a: string,
+  b: string,
+  tipo: TipoInfra,
+): boolean => e.tipo === tipo && ((e.a === a && e.b === b) || (e.a === b && e.b === a));
+/** Un enlace posible entre dos regiones vecinas, con lo que hay hoy. */
+export interface EnlaceDeHoy extends Vecindad {
+  /** Los que cobran peajes. */
+  peajes: TipoEnlace[];
+}
+/** Los enlaces entre las regiones de un país, con lo que hay hoy en cada uno. */
+export function enlacesDe(
+  estado: Pick<InfraCompleta, 'infraestructuras' | 'territorio'>,
+): EnlaceDeHoy[] {
+  const zonas = zonasDe(estado);
+  const cambiados = estado.infraestructuras.enlaces ?? [];
+  return vecindadesDe(zonas[0]!.slice(0, 3), zonas).map((v) => {
+    const suyos = cambiados.filter(
+      (e) => (e.a === v.a && e.b === v.b) || (e.a === v.b && e.b === v.a),
+    );
+    if (suyos.length === 0) return { ...v, peajes: [] };
+    const hay = new Set(v.hay);
+    for (const e of suyos) {
+      if (e.cerrado) hay.delete(e.tipo);
+      else hay.add(e.tipo);
+    }
+    return {
+      ...v,
+      hay: TIPOS_ENLACE.filter((tipo) => hay.has(tipo)),
+      peajes: suyos.filter((e) => e.peaje && !e.cerrado).map((e) => e.tipo),
+    };
+  });
 }
 
 /** Lo que notan las regiones: los empleos de las obras y lo que atraen unos servicios mejores. */
@@ -688,7 +935,7 @@ export function notarEnLasRegiones(estado: InfraCompleta): void {
   const { infraestructuras: i, economia, territorio } = estado;
   const pib = Math.max(1, pibNominal(economia));
   const marchan = [...obrasEnMarcha(i)].filter((o) => !((o.tramite ?? 0) > 0));
-  const empleo = redondo((G.empleo * suma(marchan.map((o) => costeAlAnio(estado, o)))) / pib, 7);
+  const empleo = redondo((G.empleo * suma(marchan.map((o) => loNuevo(estado, o)))) / pib, 7);
   if (empleo !== (i.empleo ?? 0)) cambiarEmpleo(economia, empleo - (i.empleo ?? 0));
   if (empleo) i.empleo = empleo;
   else delete i.empleo;
@@ -700,7 +947,7 @@ export function notarEnLasRegiones(estado: InfraCompleta): void {
     const k = zonas.indexOf(o.region);
     if (k < 0) continue;
     const suya = pib * viven[k]! * territorio.regiones[o.region]!.renta;
-    enObras[o.region] = (enObras[o.region] ?? 0) + costeAlAnio(estado, o) / Math.max(1, suya);
+    enObras[o.region] = (enObras[o.region] ?? 0) + loNuevo(estado, o) / Math.max(1, suya);
   }
   for (const [region, parte] of Object.entries(enObras)) {
     territorio.regiones[region]!.renta *= 1 + (G.renta * Math.min(0.2, parte)) / 12;
@@ -719,7 +966,7 @@ export function notarEnLasRegiones(estado: InfraCompleta): void {
 function loQueAtraen(estado: InfraCompleta): number[] {
   const zonas = zonasDe(estado);
   const total = zonas.map(() => 0);
-  for (const tipo of TIPOS_INFRA) {
+  for (const tipo of EDIFICIOS) {
     const r = repartoDe2010(zonas, tipo);
     const filas = porRegiones(estado, tipo);
     // (La media del país, como en resumenDe.)
@@ -733,8 +980,16 @@ function loQueAtraen(estado: InfraCompleta): number[] {
       total[k]! +=
         (G.estado * (f.estado - media.estado - r.estado[k]!) -
           G.plazas * entre(f.llenas / Math.max(0.01, media.llenas) - r.llenas[k]!, -1, 1)) /
-        TIPOS_INFRA.length;
+        EDIFICIOS.length;
     });
+  }
+  // (Las de transporte, por lo que unen a cada región.)
+  const { conexion } = estado.infraestructuras;
+  if (conexion) {
+    const cambio = conexion.ahora.map((n, k) => n - (conexion.de2010[k] ?? n));
+    const viven = partes(estado);
+    const media = suma(cambio.map((n, k) => n * viven[k]!));
+    cambio.forEach((n, k) => (total[k]! += (transporte.efectos.atrae * (n - media)) / 100));
   }
   return total;
 }

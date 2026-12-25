@@ -10,7 +10,8 @@ import type { NombreIcono } from '../av/iconos';
 import type { TipoAccion } from '../sim/acciones-datos';
 import { ICONO_ACCION } from './iconos-acciones';
 import { datosDeLaEpidemia } from './nombres-epidemias';
-import { datosDeLasInfraestructuras, nombreInfra } from './nombres-infraestructuras';
+import { INFRA } from '../sim/infraestructuras';
+import { cantidadInfra, datosDeLasInfraestructuras, nombreInfra } from './nombres-infraestructuras';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
@@ -291,8 +292,16 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   }
   const { infraestructuras: i } = hecho;
   if (i) {
-    if (i.edificios) poner('edificios', enteros(i.edificios), 'neutro');
-    if (i.plazas) {
+    if (i.edificios && !(i.que && INFRA[i.que].red))
+      poner('edificios', enteros(i.edificios), 'neutro');
+    if (i.plazas && i.que && INFRA[i.que].red) {
+      const mas = hecho.tipo !== 'cierreDecidido' && i.decision !== 'dejar';
+      poner(
+        'distancia',
+        cantidadInfra(i.que, { edificios: 0, cap: i.plazas }),
+        mas ? 'bien' : 'mal',
+      );
+    } else if (i.plazas) {
       const mas = hecho.tipo !== 'cierreDecidido';
       poner('plazasObra', `${mas ? '+' : '−'}${enteros(i.plazas)}`, mas ? 'bien' : 'mal');
     }
@@ -428,6 +437,9 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   obraCaso: 'justicia',
   obraCancelada: 'grua',
   cierreDecidido: 'reducir',
+  empresaQuiebra: 'peaje',
+  peajesDecididos: 'peaje',
+  peajesFin: 'peaje',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
   planRetirado: 'plan-regional',
@@ -564,6 +576,7 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   vacunaLista: 'vacunaLista',
   reparacionAcaba: 'accionHecha',
   cierreEdificios: 'alertaAccidente',
+  empresaQuiebra: 'alertaAccidente',
   inauguracion: 'obraInaugurada',
   obraCorrupta: 'escandalo',
   firmaRechazada: 'firmaRechazada',

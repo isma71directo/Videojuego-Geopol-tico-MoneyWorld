@@ -5,7 +5,7 @@
  * config/obras-publicas.json. Motor puro, sin interfaz.
  */
 import { avisar, type Acontecimiento } from './acontecimientos';
-import type { Azar } from './azar';
+import { crearAzar, type Azar } from './azar';
 import config from './config/obras-publicas.json';
 import type { EstadoInfra, HechoInfra } from './decidir-infraestructuras';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
@@ -24,6 +24,7 @@ import {
   puntosDeEdificios,
   resumenDe,
   zonasDe,
+  type Concesion,
   type ImpedimentoObra,
   type InfraCompleta,
   type InfraRegional,
@@ -34,6 +35,25 @@ import {
   type TipoProblema,
 } from './infraestructuras';
 import { competenciaDe } from './ministros';
+import transporte from './config/transporte.json';
+import {
+  condicionesDeCerrarEnlace,
+  conexiones,
+  costeDeRescatar,
+  enlaceEntre,
+  esEnlace,
+  gustoDelEnlace,
+  impedimentoEnlace,
+  loHariaUnaEmpresa,
+  mesesDeEnlace,
+  mirarConexion,
+  parteDe,
+  pasarAlEstado,
+  quitarEnlace,
+  traficoPrevisto,
+  usoDe,
+  type PedidoEnlace,
+} from './transporte';
 import type { EstadoPais, Partida } from './partida';
 
 const P = config.problemas;
@@ -50,6 +70,10 @@ export interface PedidoObra {
   /** Cuántos edificios se construyen, o cuánto se amplían los que hay (en edificios normales). */
   edificios: number;
   ritmo: 'normal' | 'rapida';
+  /** En un enlace, la región vecina a la que llega. */
+  hasta?: string;
+  /** La hace una empresa a cambio de cobrar peajes. */
+  paga?: 'empresa';
 }
 /** Lo que se ordena sobre una obra: su sitio en la cola, su ritmo, o qué hacer con un caso de corrupción. */
 export const ORDENES_OBRA = [
@@ -65,7 +89,8 @@ export type OrdenObra = (typeof ORDENES_OBRA)[number];
 
 export type AccionObra =
   | ({ tipo: ClaseNueva } & PedidoObra)
-  | { tipo: 'cerrar'; que: TipoInfra; region: string; edificios: number }
+  | { tipo: 'cerrar'; que: TipoInfra; region: string; edificios: number; hasta?: string }
+  | { tipo: 'peajes'; id: string; orden: 'rescatar' | 'dejar' }
   | { tipo: 'obra'; id: string; orden: OrdenObra };
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -81,8 +106,10 @@ const deRegion = (
 
 /** Las plazas de un edificio normal (en un país muy pequeño, uno a su medida). */
 export function plazasDeUno({ infraestructuras: i }: InfraCompleta, tipo: TipoInfra): number {
+  const { tamano, red } = INFRA[tipo];
   const total = i.redes[tipo].cap.reduce((t, n) => t + n, 0);
-  return Math.max(1, Math.round(Math.min(INFRA[tipo].tamano, 0.6 * total)));
+  if (red) return total > 0 ? Math.max(0.1, decimas(Math.min(tamano, 0.6 * total))) : tamano;
+  return Math.max(1, Math.round(Math.min(tamano, 0.6 * total)));
 }
 /** Lo más que se puede construir o ampliar de una vez en una región (en edificios). */
 export function maximoDeObra(
@@ -92,14 +119,18 @@ export function maximoDeObra(
   region: string,
 ): number {
   const suya = deRegion(estado, tipo, region);
-  if (!suya) return 0;
+  // (Un enlace se hace con otra región: src/sim/transporte.ts.)
+  if (!suya || esEnlace(tipo) || (clase === 'ampliar' && !(suya.cap > 0))) return 0;
+  if (!(suya.cap > 0)) return tipo === 'metro' ? 3 : 1;
   const caben = (config.clases[clase].maximo * suya.cap) / plazasDeUno(estado, tipo);
   return Math.max(1, Math.round(caben));
 }
 /** Cuántos edificios se pueden cerrar en una región. */
 export function maximoDeCierre(estado: InfraCompleta, tipo: TipoInfra, region: string): number {
   const suya = deRegion(estado, tipo, region);
-  return suya && !suya.obra ? Math.floor(config.cerrar.maximo * suya.edificios) : 0;
+  return suya && !suya.obra && !esEnlace(tipo)
+    ? Math.floor(config.cerrar.maximo * suya.edificios)
+    : 0;
 }
 
 export interface CondicionesObra {
@@ -146,9 +177,10 @@ export function gustoDeLaObra(
   if (!suya) return [0, 0];
   const [min, max] = G.limites as [number, number];
   const [poca, mucha] = G.falta as [number, number];
-  const tamano = entre(plazas / Math.max(1, suya.cap) / G.plazas, min, max);
+  const tamano = entre(plazas / Math.max(0.01, suya.cap) / G.plazas, min, max);
+  const llenas = suya.cap > 0 ? suya.llenas : 1;
   const cuenta =
-    (0.2 + 0.8 * suya.gente ** 0.5) * tamano * entre(1 + 2.5 * (suya.llenas - 0.95), poca, mucha);
+    (0.2 + 0.8 * suya.gente ** 0.5) * tamano * entre(1 + 2.5 * (llenas - 0.95), poca, mucha);
   return [decimas(G.puntos[0]! * cuenta), decimas(G.puntos[1]! * cuenta)];
 }
 
@@ -166,6 +198,8 @@ export interface TrasLaObra {
   llenas: number;
   /** Lo que cambia la calidad del ministerio (puntos). */
   servicio: number;
+  /** En el transporte, lo conectada que está la región: antes y después (0 a 100). */
+  conexion?: [number, number];
 }
 export function trasLaObra(
   estado: InfraCompleta,
@@ -183,8 +217,17 @@ export function trasLaObra(
     region: deRegion(copia, tipo, region)!,
     llenas: resumenDe(copia, tipo).llenas,
     servicio: decimas(puntosDeEdificios(copia, ministerio) - puntosDeEdificios(estado, ministerio)),
+    ...(INFRA[tipo].red ? { conexion: dosConexiones(estado, copia, region) } : {}),
   };
 }
+const dosConexiones = (
+  antes: InfraCompleta,
+  tras: InfraCompleta,
+  region: string,
+): [number, number] => {
+  const k = zonasDe(antes).indexOf(region);
+  return [conexiones(antes)[k] ?? 0, conexiones(tras)[k] ?? 0];
+};
 function quitarPlazas(
   { infraestructuras: i, territorio }: Pick<InfraCompleta, 'infraestructuras' | 'territorio'>,
   tipo: TipoInfra,
@@ -209,7 +252,7 @@ export function condicionesDeCierre(
   const suya = deRegion(estado, tipo, region)!;
   const edificios = entre(Math.round(pide), 0, maximoDeCierre(estado, tipo, region));
   const plazas = (suya.cap * edificios) / Math.max(1, suya.edificios);
-  const parte = plazas / Math.max(1, suya.cap);
+  const parte = plazas / Math.max(0.01, suya.cap);
   // (Disgusta más si los demás se quedan llenos.)
   const quedan = suya.llenas / Math.max(0.2, 1 - parte);
   return {
@@ -233,6 +276,8 @@ export function condicionesDeCierre(
 const datosDe = (obra: ObraInfra): HechoInfra => ({
   que: obra.tipo,
   ...(obra.region ? { region: obra.region } : {}),
+  ...(obra.hasta ? { hasta: obra.hasta } : {}),
+  ...(obra.paga ? { paga: obra.paga } : {}),
   clase: obra.clase,
   obra: obra.id,
   ...(obra.edificios ? { edificios: obra.edificios } : {}),
@@ -248,11 +293,13 @@ export function decidirObra(
   const estado = partida.paises[pais];
   if (!conInfraestructuras<EstadoPais>(estado)) return null;
   if (accion.tipo === 'obra') return ordenar(partida, pais, estado, accion, fecha);
+  if (accion.tipo === 'peajes') return decidirPeajes(partida, pais, estado, accion, fecha);
   const { que, region, edificios } = accion;
   if (!(que in INFRA) || !Number.isFinite(edificios) || !zonasDe(estado).includes(region)) {
     return null;
   }
   const { infraestructuras: i } = estado;
+  if (esEnlace(que)) return decidirEnlace(partida, pais, estado, accion, fecha);
   if (accion.tipo === 'cerrar') {
     const c = condicionesDeCierre(estado, que, region, edificios);
     if (c.edificios < 1) return null;
@@ -270,10 +317,14 @@ export function decidirObra(
       },
     });
   }
-  const { tipo: clase, ritmo } = accion;
+  const { tipo: clase, ritmo, paga } = accion;
   if (ritmo !== 'normal' && ritmo !== 'rapida') return null;
+  if (maximoDeObra(estado, clase, que, region) < 1) return null;
   if (impedimentoNueva(estado, que, region)) return null;
   const c = condicionesDeObra(estado, clase, accion);
+  const tras = trasLaObra(estado, clase, que, region, c.plazas, ritmo).region.llenas;
+  if (paga !== undefined && (paga !== 'empresa' || !loHariaUnaEmpresa(estado, que, tras)))
+    return null;
   i.contador = (i.contador ?? 0) + 1;
   const obra: ObraInfra = {
     id: `o${i.contador}`,
@@ -289,13 +340,9 @@ export function decidirObra(
     plazas: c.plazas,
     edificios: c.edificios,
     ritmo,
+    ...(paga ? { paga, previstos: Math.round(100 * tras) / 100 } : {}),
   };
-  i.obras.push(obra);
-  obra.prevista = sumarMeses(
-    fecha,
-    mesesQueFaltan(estado, obra) ?? Math.ceil(c.meses / config.ritmos[ritmo].avanza),
-  );
-  notarLasInfraestructuras(estado);
+  empezar(estado, obra, fecha);
   return anotarDecision(partida, pais, 'obraNueva', {
     fecha,
     coste: c.coste,
@@ -308,13 +355,210 @@ export function decidirObra(
   });
 }
 
+/** Pone una obra en la cola y calcula cuándo acabará. */
+function empezar(estado: EstadoInfra, obra: ObraInfra, fecha: string): void {
+  estado.infraestructuras.obras.push(obra);
+  obra.prevista = sumarMeses(
+    fecha,
+    mesesQueFaltan(estado, obra) ??
+      Math.ceil(obra.meses / config.ritmos[obra.ritmo ?? 'normal'].avanza),
+  );
+  notarLasInfraestructuras(estado);
+}
+
+// ── Los enlaces entre regiones y los peajes (Fase 44) ──
+
+/** Lo que costará un enlace, lo que tardará, quién lo usará y lo que gustará. */
+export interface CondicionesEnlace {
+  km: number;
+  coste: number;
+  meses: number;
+  /** Lo que cuesta al año conservarlo y que funcione (con peaje, lo paga la empresa). */
+  mantener: number;
+  /** Los que lo usarán (1, lleno): con peaje, menos. */
+  usan: number;
+  popularidad: [number, number];
+}
+export function condicionesDeEnlace(
+  estado: InfraCompleta,
+  pedido: PedidoEnlace,
+  ritmo: PedidoObra['ritmo'],
+  paga?: 'empresa',
+): CondicionesEnlace {
+  const { tipo, a, b } = pedido;
+  const km = enlaceEntre(estado, a, b)?.km ?? 0;
+  const nuevo = costeDeConstruir(estado, tipo, km);
+  const usan = traficoPrevisto(estado, pedido) * (paga ? transporte.trafico.peaje : 1);
+  return {
+    km,
+    coste: Math.round(nuevo * config.ritmos[ritmo].coste),
+    meses: mesesDeEnlace(tipo, km),
+    mantener: paga ? 0 : Math.round(nuevo * (INFRA[tipo].mantiene + config.mantener)),
+    usan,
+    popularidad: gustoDelEnlace(estado, a, b, usan, paga),
+  };
+}
+
+/** Hacer un enlace entre dos regiones, o cerrarlo. */
+function decidirEnlace(
+  partida: Partida,
+  pais: string,
+  estado: EstadoInfra,
+  accion: Exclude<AccionObra, { tipo: 'obra' | 'peajes' }>,
+  fecha: string,
+): Acontecimiento | null {
+  const { que, region: a, hasta: b } = accion;
+  if (!esEnlace(que) || !b) return null;
+  const { infraestructuras: i } = estado;
+  const pedido = { tipo: que, a, b };
+  if (accion.tipo === 'cerrar') {
+    const c = condicionesDeCerrarEnlace(estado, pedido);
+    if (!c) return null;
+    quitarEnlace(estado, pedido, c.km);
+    mirarConexion(estado);
+    notarLasInfraestructuras(estado);
+    return anotarDecision(partida, pais, 'cierreDecidido', {
+      fecha,
+      coste: -c.ahorra,
+      popularidad: c.popularidad,
+      infraestructuras: { que, region: a, hasta: b, edificios: 1, plazas: c.km },
+    });
+  }
+  const { tipo: clase, ritmo, paga } = accion;
+  if (clase !== 'construir' || (ritmo !== 'normal' && ritmo !== 'rapida')) return null;
+  if (paga !== undefined && paga !== 'empresa') return null;
+  if (impedimentoEnlace(estado, pedido, paga)) return null;
+  const c = condicionesDeEnlace(estado, pedido, ritmo, paga);
+  const [min, max] = transporte.trafico.real as [number, number];
+  i.contador = (i.contador ?? 0) + 1;
+  const obra: ObraInfra = {
+    id: `o${i.contador}`,
+    tipo: que,
+    region: a,
+    hasta: b,
+    clase,
+    desde: fecha,
+    meses: c.meses,
+    quedan: c.meses,
+    coste: c.coste,
+    gastado: 0,
+    antes: Math.round(estado.infraestructuras.base[que].estado),
+    plazas: c.km,
+    edificios: 1,
+    ritmo,
+    ...(paga ? { paga } : {}),
+    // (Los que lo usarán de verdad no se saben hasta que se inaugura.)
+    previstos: Math.round(1000 * c.usan) / 1000,
+    usan:
+      Math.round(1000 * c.usan * (min + (max - min) * suerteDe(`${pais}${fecha}${a}${b}`))) / 1000,
+  };
+  empezar(estado, obra, fecha);
+  return anotarDecision(partida, pais, 'obraNueva', {
+    fecha,
+    coste: paga ? 0 : c.coste,
+    popularidad: c.popularidad[0],
+    infraestructuras: {
+      ...datosDe(obra),
+      plazas: c.km,
+      meses: Math.ceil(c.meses / config.ritmos[ritmo].avanza),
+    },
+  });
+}
+const suerteDe = (texto: string): number =>
+  crearAzar([...texto].reduce((n, x) => (n * 31 + x.charCodeAt(0)) % 2147483647, 11)).siguiente();
+
+/** Los puntos de popularidad de quedarse con lo que explota una empresa, o de dejar que cierre. */
+export function gustoDePeajes(
+  estado: InfraCompleta,
+  { region, hasta }: Pick<Concesion, 'region' | 'hasta'>,
+  orden: 'rescatar' | 'dejar',
+): number {
+  const [bien, mal] = transporte.peajes.popularidad as [number, number];
+  const parte = parteDe(estado, region, ...(hasta ? [hasta] : []));
+  return decimas((orden === 'rescatar' ? bien : mal) * (0.2 + 0.8 * parte ** 0.5));
+}
+const datosDePeajes = ({ tipo, region, hasta, plazas }: Concesion): HechoInfra => ({
+  que: tipo,
+  ...(region ? { region } : {}),
+  ...(hasta ? { hasta } : {}),
+  edificios: 1,
+  plazas: Math.round(plazas),
+});
+
+/** El Estado se queda con lo que explota una empresa, o deja que cierre si no le salen las cuentas. */
+function decidirPeajes(
+  partida: Partida,
+  pais: string,
+  estado: EstadoInfra,
+  { id, orden }: { id: string; orden: 'rescatar' | 'dejar' },
+  fecha: string,
+): Acontecimiento | null {
+  const c = estado.infraestructuras.concesiones?.find((x) => x.id === id);
+  if (!c || (orden !== 'rescatar' && orden !== 'dejar') || (orden === 'dejar' && !c.crisis)) {
+    return null;
+  }
+  const coste = orden === 'rescatar' ? costeDeRescatar(c, fecha) : 0;
+  const popularidad = gustoDePeajes(estado, c, orden);
+  estado.tesoreria -= coste;
+  pasarAlEstado(estado, c);
+  if (orden === 'dejar') {
+    if (c.hasta && esEnlace(c.tipo)) {
+      quitarEnlace(estado, { tipo: c.tipo, a: c.region, b: c.hasta }, c.plazas);
+    } else quitarPlazas(estado, c.tipo, c.region, c.plazas);
+  }
+  mirarConexion(estado);
+  notarLasInfraestructuras(estado);
+  return anotarDecision(partida, pais, 'peajesDecididos', {
+    fecha,
+    coste,
+    popularidad,
+    infraestructuras: { ...datosDePeajes(c), decision: orden },
+  });
+}
+
+/** Cada mes: las empresas que terminan su plazo y, cada enero, las que no pueden seguir. */
+export function mesDePeajes(
+  partida: Partida,
+  pais: string,
+  estado: EstadoInfra,
+  fecha: string,
+  azar: Azar,
+): void {
+  const J = transporte.peajes;
+  const esDelJugador = pais === partida.jugador.paisId;
+  for (const c of [...(estado.infraestructuras.concesiones ?? [])]) {
+    if (fecha >= c.acaba) {
+      pasarAlEstado(estado, c);
+      const hecho = anotarDecision(partida, pais, 'peajesFin', {
+        fecha,
+        popularidad: decimas(0.7 * gustoDePeajes(estado, c, 'rescatar')),
+        infraestructuras: datosDePeajes(c),
+      });
+      if (esDelJugador) avisar(partida, hecho, false);
+    } else if (c.crisis) {
+      if (fecha >= sumarMeses(c.crisis, J.espera)) {
+        decidirPeajes(partida, pais, estado, { id: c.id, orden: 'dejar' }, fecha);
+      }
+    } else if (
+      fecha.slice(5, 7) === '01' &&
+      fecha >= sumarMeses(c.desde, J.gracia) &&
+      usoDe(estado, c) < J.quiebra &&
+      azar.probabilidad(J.alAnio)
+    ) {
+      c.crisis = fecha;
+      const hecho = anotarDecision(partida, pais, 'empresaQuiebra', {
+        fecha,
+        coste: costeDeRescatar(c, fecha),
+        infraestructuras: datosDePeajes(c),
+      });
+      if (esDelJugador) avisar(partida, hecho, false);
+    }
+  }
+}
+
 /** Lo que se pierde de popularidad al dejar una obra a medias. */
 export const disgustoDeCancelar = (estado: InfraCompleta, obra: ObraInfra): number =>
-  -decimas(
-    config.cancelar *
-      parteHecha(obra) ** 0.5 *
-      (0.2 + 0.8 * (deRegion(estado, obra.tipo, obra.region)?.gente ?? 0) ** 0.5),
-  );
+  -decimas(config.cancelar * parteHecha(obra) ** 0.5 * (0.2 + 0.8 * genteDe(estado, obra) ** 0.5));
 
 /** Una orden sobre una obra en marcha o en cola. */
 function ordenar(
@@ -388,7 +632,10 @@ function resolverCaso(
 }
 /** Lo que importa una obra en todo el país: según la gente de su región. */
 const peso = (estado: InfraCompleta, obra: ObraInfra): number =>
-  decimas(0.3 + 0.7 * (deRegion(estado, obra.tipo, obra.region)?.gente ?? 0) ** 0.5);
+  decimas(0.3 + 0.7 * genteDe(estado, obra) ** 0.5);
+/** La parte de la gente del país que nota una obra: la de su región o la de las dos que une. */
+const genteDe = (estado: InfraCompleta, { region, hasta }: ObraInfra): number =>
+  parteDe(estado, region, ...(hasta ? [hasta] : []));
 
 // ── Cada mes ──
 
@@ -441,7 +688,8 @@ export function problemasDelMes(
     const riesgos = riesgosDe(estado, obra, fecha);
     let suerte = azar.siguiente();
     const tipo = (Object.keys(riesgos) as TipoProblema[]).find((x) => (suerte -= riesgos[x]) < 0);
-    if (!tipo) continue;
+    // (Lo que se encarece una obra de una empresa lo paga ella.)
+    if (!tipo || (obra.paga && tipo === 'sobrecoste')) continue;
     const [min, max] = P.mas[tipo] as [number, number];
     const mas = min + (max - min) * azar.siguiente();
     const problema: ProblemaObra = { tipo, fecha };
@@ -480,13 +728,31 @@ export function problemasDelMes(
 /** Se inaugura una obra nueva. */
 export function inaugurar(partida: Partida, pais: string, obra: ObraInfra, fecha: string): void {
   const estado = partida.paises[pais] as EstadoInfra;
-  const { plazas = 0, tipo, region, prevista } = obra;
-  const [, alAcabar] = gustoDeLaObra(estado, tipo, region, plazas);
+  const { plazas = 0, tipo, region, hasta, prevista, paga } = obra;
+  const { infraestructuras: i } = estado;
+  const [, alAcabar] = hasta
+    ? gustoDelEnlace(estado, region, hasta, obra.usan ?? 0.6, paga)
+    : gustoDeLaObra(estado, tipo, region, plazas);
+  if (paga) {
+    (i.concesiones ??= []).push({
+      id: obra.id,
+      tipo,
+      region,
+      ...(hasta ? { hasta } : {}),
+      plazas,
+      coste: obra.gastado,
+      desde: fecha,
+      acaba: sumarMeses(fecha, 12 * transporte.peajes.anios),
+      usan: obra.usan ?? decimas(10 * (deRegion(estado, tipo, region)?.llenas ?? 0.6)) / 10,
+      van: i.usan[tipo],
+    });
+  }
+  if (INFRA[tipo].red) mirarConexion(estado);
   // (Con mucho retraso se celebra menos.)
   const tarde = prevista ? mesesDeRetraso(prevista, fecha) : 0;
   const hecho = anotarDecision(partida, pais, 'inauguracion', {
     fecha,
-    coste: obra.gastado,
+    coste: paga ? 0 : obra.gastado,
     popularidad: decimas(alAcabar * entre(1 - tarde / 40, 0.4, 1)),
     infraestructuras: {
       ...datosDe(obra),
@@ -511,6 +777,7 @@ export function loQueConstruiria(
   tipos: readonly TipoInfra[],
 ): AccionObra | null {
   const peor = tipos
+    .filter((que) => !esEnlace(que))
     .flatMap((que) => porRegiones(estado, que).map((r) => ({ ...r, que })))
     .filter((r) => r.llenas > config.ia.llenas && !impedimentoNueva(estado, r.que, r.region))
     .sort((a, b) => b.gente * (b.llenas - 1) - a.gente * (a.llenas - 1))[0];

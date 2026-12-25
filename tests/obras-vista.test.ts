@@ -23,12 +23,16 @@ const gobiernos = (
   }
 ).paises;
 let semilla = 71;
-const nueva = (paisId = 'ESP'): Partida =>
-  crearPartida(
+/** (Sin las obras de alta velocidad que España ya tenía en marcha.) */
+const nueva = (paisId = 'ESP'): Partida => {
+  const partida = crearPartida(
     { paisId, dificultad: 'normal', eventosHistoricos: true, semilla: semilla++ },
     paises,
     gobiernos,
   );
+  partida.paises[paisId]!.infraestructuras!.obras = [];
+  return partida;
+};
 const texto = (e: Element | null | undefined): string =>
   (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
 const de = (partida: Partida): EstadoInfra => partida.paises[partida.jugador.paisId] as EstadoInfra;
@@ -118,10 +122,10 @@ describe('Política › Infraestructuras › Obras', () => {
 describe('Política › Infraestructuras › Situación', () => {
   beforeEach(() => document.body.replaceChildren());
 
-  it('junta los cinco tipos y pide obras en cualquier región, sin elegir contrato', () => {
+  it('junta todos los tipos y pide obras en cualquier región, sin elegir contrato', () => {
     const partida = nueva();
     const { elemento, boton, parte } = montar(partida, 'situacion');
-    expect(elemento.querySelectorAll('tbody tr[data-tipo]')).toHaveLength(5);
+    expect(elemento.querySelectorAll('tbody tr[data-tipo]')).toHaveLength(12);
     expect(texto(elemento)).not.toContain('juego.');
     boton('panorama-colegios')!.click();
     const lista = elemento.querySelector<HTMLSelectElement>('select')!;

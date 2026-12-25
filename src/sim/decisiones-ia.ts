@@ -197,6 +197,10 @@ export const DECISIONES_HACIENDA = {
   obraCaso: 'transportes',
   obraCancelada: 'transportes',
   cierreDecidido: 'transportes',
+  // Lo que hacen las empresas a cambio de peajes (src/sim/transporte.ts).
+  empresaQuiebra: 'transportes',
+  peajesDecididos: 'transportes',
+  peajesFin: 'transportes',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',

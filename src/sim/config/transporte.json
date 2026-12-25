@@ -1,0 +1,50 @@
+{
+  "$comentario": "El transporte (Fase 44; decisiones del jugador, 25/12/2026: conexiones entre regiones, que paga el Estado o hace una empresa a cambio de peajes). Motor en src/sim/transporte.ts.",
+  "$comentarioConexion": "Lo conectada que está una región (0 a 100): suman sus carreteras, sus aeropuertos, sus puertos y su metro, según su estado y su sitio, y cada enlace con una vecina, más si produce mucho («vecina»: mínimo y cuánto más). Con peaje cuenta «peaje»; un paso de frontera, «frontera». «satura»: con esos puntos se llega al 63 de 100. «estado»: el de un buen servicio.",
+  "conexion": {
+    "carreteras": 14,
+    "autopistas": 10,
+    "trenes": 6,
+    "altaVelocidad": 13,
+    "metro": 6,
+    "puertos": 7,
+    "aeropuertos": 9,
+    "vecina": [0.55, 1.3],
+    "peaje": 0.75,
+    "frontera": 0.5,
+    "satura": 55,
+    "estado": 75
+  },
+  "$comentarioEfectos": "Por cada 100 puntos más de conexión que en 2010 (de media, según la gente): «produccion», lo que sube la producción del país, que se nota en unos «anios»; «ventas», lo que suben sus exportaciones; «renta», lo que crece al año la renta de una región que mejora más que las demás; «atrae», lo que atrae a la gente.",
+  "efectos": { "produccion": 0.16, "ventas": 0.25, "anios": 2.5, "renta": 0.12, "atrae": 1.2 },
+  "$comentarioTrafico": "Los que usarán un enlace nuevo (1: lleno): según la gente y la producción que une, contando con «alcance» las vecinas de cada lado que ya tienen el mismo medio, y según la distancia. «real»: lo que de verdad pasa, frente a lo previsto. «peaje»: los que quedan si se cobra.",
+  "trafico": {
+    "alcance": 0.35,
+    "distancia": 0.5,
+    "autopistas": 0.22,
+    "trenes": 0.2,
+    "altaVelocidad": 0.18,
+    "limites": [0.02, 1.3],
+    "real": [0.62, 1.1],
+    "peaje": 0.8
+  },
+  "$comentarioMeses": "Lo que se tarda en hacer un enlace, frente a lo normal de su tipo: «base» y lo que suma cada kilómetro (entre «km»).",
+  "meses": { "base": 0.6, "km": 500 },
+  "$comentarioGusta": "Puntos de popularidad al empezar y al inaugurar un enlace que usa mucha gente en todo el país; con peaje, «peaje» de ellos. «cerrar»: lo que se pierde al cerrar uno.",
+  "gusta": { "puntos": [1, 4], "peaje": 0.5, "cerrar": 3 },
+  "$comentarioPeajes": "Una empresa lo hace si se usará por encima de «minimo» y lo explota durante «anios». Si a los «gracia» meses lo usan menos de «quiebra», cada enero puede dejarlo («alAnio»): se rescata (cuesta «rescateBarato» de lo que le falta por cobrar) o se cierra; hay que decidirlo en «espera» meses. Rescatarlo antes cuesta «rescate». «popularidad»: puntos al rescatar y al cerrar, en todo el país.",
+  "peajes": {
+    "tipos": ["autopistas", "altaVelocidad", "metro", "puertos", "aeropuertos"],
+    "minimo": 0.35,
+    "anios": 25,
+    "gracia": 24,
+    "quiebra": 0.33,
+    "alAnio": 0.55,
+    "espera": 4,
+    "rescate": 1.2,
+    "rescateBarato": 0.7,
+    "popularidad": [1.8, -2.5]
+  },
+  "$comentarioIa": "Los demás países, cada enero y con las cuentas sanas, empiezan un enlace con probabilidad «alAnio»; si crecen mucho, hasta «mucho». Alta velocidad, solo con una renta (en miles de dólares) y una población (en millones) desde estas.",
+  "ia": { "alAnio": 0.15, "mucho": 0.85, "minimo": 0.3, "altaVelocidad": [4, 15] }
+}

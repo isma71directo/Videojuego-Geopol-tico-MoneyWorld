@@ -89,6 +89,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'nivelAlumnos',
       // Las infraestructuras (Fase 43).
       'infraestructuras',
+      // El transporte (Fase 44).
+      'transporte',
       'crecimiento',
       'paro',
       'deuda',

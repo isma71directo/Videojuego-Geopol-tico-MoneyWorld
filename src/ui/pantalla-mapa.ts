@@ -113,6 +113,8 @@ import { vistaInfraestructuras } from './infraestructuras-vista';
 import { crearObrasMapa } from './obras-mapa';
 import { vistaObras } from './obras-vista';
 import { vistaPanorama } from './panorama-infra';
+import { crearRedes } from './redes-mapa';
+import { vistaTransporte } from './transporte-vista';
 import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
 import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
@@ -1670,6 +1672,24 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           },
         }).elemento,
     );
+    // Las redes y los enlaces entre regiones (Fase 44).
+    ponerContenidoPestana(
+      'infraestructuras',
+      'transporte',
+      () =>
+        vistaTransporte({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('transporte');
+            ponerCapa('transporte');
+            const vista = lugares.lugares?.vista;
+            if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
+          },
+        }).elemento,
+    );
     // Las infraestructuras que lleva cada uno (Fase 42).
     for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
       ponerContenidoPestana(
@@ -1879,17 +1899,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // El contagio de una crisis (tarea f28-t4), entre el mapa y las marcas.
   const contagio = partida ? crearContagio(mapa, partida) : null;
   if (contagio) lienzo.after(contagio.elemento);
+  /** El país elegido en el mapa o, si no hay, el propio. */
+  const paisQueSeMira = (): string | null =>
+    (seleccion?.tipo === 'pais'
+      ? seleccion.id
+      : seleccion?.tipo === 'region'
+        ? seleccion.region.pais
+        : null) ??
+    partida?.jugador.paisId ??
+    null;
   // Los movimientos entre regiones (tarea f36-t3): del país elegido o, si no, del propio.
   const movimientos = partida
     ? crearMovimientos(mapa, partida, () => {
-        if (capa?.id !== 'cambioPoblacion') return null;
-        const elegido =
-          seleccion?.tipo === 'pais'
-            ? seleccion.id
-            : seleccion?.tipo === 'region'
-              ? seleccion.region.pais
-              : null;
-        return elegido ?? partida.jugador.paisId;
+        return capa?.id === 'cambioPoblacion' ? paisQueSeMira() : null;
       })
     : null;
   if (movimientos) lienzo.after(movimientos.elemento);
@@ -1898,6 +1920,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ? crearObrasMapa(mapa, partida, () => abrirElemento('infraestructuras'))
     : null;
   if (obras) lienzo.after(obras.elemento);
+  // Las redes de transporte (tarea f44-t3), con su capa: del país elegido o, si no, del propio.
+  const redes = partida
+    ? crearRedes(mapa, partida, () => (capa?.id === 'transporte' ? paisQueSeMira() : null))
+    : null;
+  if (redes) lienzo.after(redes.elemento);
   // Los contagios de una epidemia (tarea f40-t3), con su capa.
   const propagacion = partida
     ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
@@ -1948,7 +1975,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     marcas?.colocar();
     contagio?.colocar();
     movimientos?.refrescar();
+    redes?.refrescar();
     movimientos?.colocar();
+    redes?.colocar();
     obras?.refrescar();
     obras?.colocar();
     propagacion?.colocar();
