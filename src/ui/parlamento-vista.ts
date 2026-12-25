@@ -27,6 +27,7 @@ import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
 import { botonReunirse } from './citar-vista';
 import { describirFamilias } from './nombres-familias';
 import { describirLaboral } from './nombres-laborales';
+import { describirPensiones } from './nombres-pensiones';
 import { describirMigracion } from './nombres-migracion';
 import './estilos/parlamento.css';
 
@@ -252,6 +253,7 @@ export function contenidoVotacion(
             ...(hecho.migracion ? describirMigracion(hecho.migracion) : []),
             ...(hecho.familias ? describirFamilias(hecho.familias) : []),
             ...(hecho.laboral ? describirLaboral(hecho.laboral) : []),
+            ...(hecho.pensiones ? describirPensiones(hecho.pensiones) : []),
           ].map((linea) => el('li', {}, el('span', {}, linea))),
         )
       : null,
@@ -389,7 +391,7 @@ export function mostrarVotacion(
       ? 'banco'
       : (hecho.migracion ?? hecho.familias)
         ? 'poblacion'
-        : hecho.laboral
+        : (hecho.laboral ?? hecho.pensiones)
           ? 'trabajo'
           : hecho.votacion?.decreto
             ? 'impuestos'

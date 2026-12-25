@@ -142,6 +142,8 @@ export function presupuestoDeLaIa(
   const conLaEconomia = (1 + inflacion) * (1 + Math.max(0, crecimientoPotencial(economia)));
   let factor = conLaEconomia;
   let revalorizacion: number | null = null;
+  // (Congela las pensiones un año; si ya lo hizo el anterior, suben la mitad que los precios.)
+  const congeladas = presupuesto.revalorizacion === 0 ? inflacion / 2 : 0;
   // (Con una ayuda que pide bajar el déficit, la IA recorta hasta cumplirlo: tarea f20-t3.)
   const objetivo = ayudaActiva(mercado?.ayuda) ? mercado!.ayuda!.objetivoDeficit : null;
   if (
@@ -149,7 +151,7 @@ export function presupuestoDeLaIa(
     (objetivo !== null && deficit > objetivo)
   ) {
     factor = 1 - h.ia.recorte;
-    revalorizacion = 0;
+    revalorizacion = congeladas;
   } else if (postura === 'derroche') {
     // Derrocha: gasta más de lo que crece la economía, tenga el déficit que tenga.
     factor = conLaEconomia + configIa.presupuesto.extra;
@@ -161,7 +163,7 @@ export function presupuestoDeLaIa(
     // el gasto no pierde peso (ajuste f20-a2). Recorta hasta que, descontados los precios, el gasto
     // baje «recorteReal»; con una inflación mayor, congelar ya recorta de sobra.
     factor = Math.min(1, 1 + inflacion - h.ia.recorteReal);
-    if (factor < 1) revalorizacion = 0;
+    if (factor < 1) revalorizacion = congeladas;
   } else if (deficit >= h.ia.deficitAlto) {
     factor = 1;
   } else if (deficit >= h.ia.deficitMargen) {

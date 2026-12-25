@@ -3442,6 +3442,21 @@
           "titular": "El Parlamento de {pais} rechaza la ley laboral",
           "texto": "El Gobierno pierde la votación y las condiciones de trabajo no cambian."
         },
+        "pensionesMejora": {
+          "nombre": "Mejora de las pensiones",
+          "titular": "{pais} mejora su sistema de pensiones",
+          "texto": "La reforma da más protección a los mayores. El gasto sube poco a poco."
+        },
+        "pensionesReforma": {
+          "nombre": "Reforma de las pensiones",
+          "titular": "{pais} reforma las pensiones para gastar menos",
+          "texto": "El gasto crecerá más despacio en los próximos años. A los mayores y a quienes están cerca de jubilarse no les gusta."
+        },
+        "pensionesRechazada": {
+          "nombre": "Reforma de las pensiones rechazada",
+          "titular": "El Parlamento de {pais} rechaza la reforma de las pensiones",
+          "texto": "El Gobierno pierde la votación y el sistema de pensiones no cambia."
+        },
         "repartoInversion": {
           "nombre": "Reparto de la inversión",
           "titular": "{pais} cambia el reparto de la inversión pública",
@@ -4015,7 +4030,8 @@
           "fusionMinisterios": "Unión de ministerios",
           "migracion": "Ley de migración",
           "familias": "Ley de familias",
-          "laboral": "Ley laboral"
+          "laboral": "Ley laboral",
+          "pensiones": "Reforma de las pensiones"
         }
       },
       "fijar": {
@@ -5032,7 +5048,8 @@
         "impuestos": "Se vota el {fecha}.",
         "migracion": "Se vota el {fecha}.",
         "familias": "Se vota el {fecha}.",
-        "laboral": "Se vota el {fecha}."
+        "laboral": "Se vota el {fecha}.",
+        "pensiones": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -6486,7 +6503,8 @@
         "acreedor": "La deuda suya que se ha comprado",
         "lealtad": "Su lealtad",
         "cohesion": "La diferencia entre las regiones",
-        "laboral": "La ley laboral, frente a la de 2010"
+        "laboral": "La ley laboral, frente a la de 2010",
+        "pensiones": "El sistema de pensiones, frente al de 2010"
       },
       "recuerdos": {
         "conversacion": "La última conversación",
@@ -6814,6 +6832,11 @@
           "texto": "Acordar la ley que se ha preparado en Economía › Trabajo. Tendrá más votos y no habrá huelga por ella.",
           "hecho": "pactar la ley laboral"
         },
+        "pensionesSindical": {
+          "nombre": "Pactar la reforma de las pensiones",
+          "texto": "Acordar la reforma que se ha preparado en Economía › Trabajo. Tendrá más votos y no habrá huelga por ella.",
+          "hecho": "pactar la reforma de las pensiones"
+        },
         "mantenerEmpleo": {
           "nombre": "Evitar despidos",
           "texto": "No cerrar fábricas ni despedir durante un año.",
@@ -6823,6 +6846,11 @@
           "nombre": "Pactar la ley laboral",
           "texto": "Acordar la ley que se ha preparado en Economía › Trabajo. Tendrá más votos.",
           "hecho": "pactar la ley laboral"
+        },
+        "pensionesPatronal": {
+          "nombre": "Pactar la reforma de las pensiones",
+          "texto": "Acordar la reforma que se ha preparado en Economía › Trabajo. Tendrá más votos.",
+          "hecho": "pactar la reforma de las pensiones"
         },
         "invertir": {
           "nombre": "Invertir en el país",
@@ -7628,7 +7656,6 @@
       "sinDatos": "No hay datos del mercado laboral de este país.",
       "conDinero": "{parte} · {dinero}",
       "sobreCien": "{n} de 100",
-      "y": "y",
       "informal": "Una parte del empleo es informal: la ley llega al {parte} de los trabajadores.",
       "grupos": {
         "contratos": "Contratos y salarios",
@@ -7658,28 +7685,96 @@
         "popularidad": "Popularidad",
         "nota": "Los salarios, al mes; el resto del dinero, al año. Los salarios bajos son los del 20 % que menos gana. La crisis de referencia es una caída de la economía del 3 %."
       },
-      "pacto": {
-        "titulo": "Pactar la ley antes de presentarla",
-        "sindicatos": "Sindicatos",
-        "empresarios": "Empresarios",
-        "opinion": "Opinión del Gobierno con esta ley: {puntos}",
-        "aceptaria": "Probabilidad de pactarla hoy: {parte}",
-        "firmado": "Pactada hasta el {fecha}",
-        "seRompe": "Esta ley les gusta menos que la pactada: al presentarla se rompe el pacto.",
-        "huelga": "Probabilidad de huelga general si se aprueba: {parte}.",
-        "sinHuelga": "No se espera una huelga por esta ley.",
-        "nota": "La ley se lleva a la reunión tal como está ahora. Cada pacto suma votos y popularidad; el de los sindicatos evita la huelga.",
-        "con": "Ley pactada con {quienes}.",
-        "los": {
-          "sindicatos": "los sindicatos",
-          "empresarios": "los empresarios"
-        }
-      },
       "escala": {
         "minimo": "Mínimo",
         "bajo": "Bajos",
         "medio": "Medio",
         "nota": "Salarios al mes. En la zona marcada, cada subida del salario mínimo destruye más empleo."
+      }
+    },
+    "pacto": {
+      "titulo": "Pactar la ley antes de presentarla",
+      "sindicatos": "Sindicatos",
+      "empresarios": "Empresarios",
+      "opinion": "Opinión del Gobierno con esta ley: {puntos}",
+      "aceptaria": "Probabilidad de pactarla hoy: {parte}",
+      "firmado": "Pactada hasta el {fecha}",
+      "seRompe": "Esta ley les gusta menos que la pactada: al presentarla se rompe el pacto.",
+      "huelga": "Probabilidad de huelga general si se aprueba: {parte}.",
+      "sinHuelga": "No se espera una huelga por esta ley.",
+      "nota": "La ley se lleva a la reunión tal como está ahora. Cada pacto suma votos y popularidad; el de los sindicatos evita la huelga.",
+      "con": "Ley pactada con {quienes}.",
+      "los": {
+        "sindicatos": "los sindicatos",
+        "empresarios": "los empresarios"
+      },
+      "y": "y"
+    },
+    "pensiones": {
+      "anios": "{n} años",
+      "fondo": {
+        "nada": "Ni se mete ni se saca",
+        "mete": "Meter el {parte} de los ingresos",
+        "saca": "Sacar el {parte} de los ingresos",
+        "cambia": "Fondo de reserva: {que}"
+      },
+      "ley": {
+        "titulo": "Reforma de las pensiones"
+      },
+      "medidas": {
+        "edad": {
+          "nombre": "Edad de jubilación",
+          "ayuda": "Ahora, {hoy}. Cambia {meses} meses cada año. Con más, hay menos pensionistas y más trabajadores, aunque con mucho paro no todos encuentran empleo."
+        },
+        "cuantia": {
+          "nombre": "Pensión al jubilarse",
+          "ayuda": "Frente al último salario. Solo cambia para quienes se jubilen desde ahora, así que el ahorro o el gasto llegan despacio."
+        },
+        "cobertura": {
+          "nombre": "Mayores con pensión",
+          "ayuda": "Mayores que reciben una pensión, aunque no hayan cotizado lo suficiente. Ahora, el {hoy}. Baja la pobreza y cuesta dinero cada año."
+        },
+        "cuentas": {
+          "nombre": "Cuentas de los trabajadores",
+          "ayuda": "Parte de las cotizaciones que va a una cuenta de cada trabajador y no a pagar las pensiones de hoy. Cada 10 % cuesta {dinero} al año. A largo plazo, el Estado paga menos y la pensión depende de la bolsa."
+        },
+        "ahorro": {
+          "nombre": "Fondo de reserva",
+          "ayuda": "Tiene {fondo}. Cada 1 % son {dinero} al año. Se llena en los años buenos y se usa en los malos."
+        }
+      },
+      "sinDatos": "No hay datos de las pensiones de este país.",
+      "nota": "Lo que no se modifica queda como está. La previsión compara los próximos veinte años con la reforma y sin ella.",
+      "revaloriza": "La subida de las pensiones de cada enero se decide en el presupuesto del ministerio.",
+      "presupuesto": "Presupuesto de Trabajo",
+      "cifras": {
+        "pensionistas": "Pensionistas",
+        "media": "Pensión media al mes",
+        "porPensionista": "Trabajadores por pensionista",
+        "animo": "Satisfacción de los mayores",
+        "fondo": "Fondo de reserva",
+        "saldo": "Cotizaciones menos pensiones"
+      },
+      "grafico": {
+        "titulo": "Lo que se paga y lo que entra cada año",
+        "gasto": "Pensiones",
+        "gastoSin": "Pensiones, sin la reforma",
+        "gastoCon": "Pensiones, con la reforma",
+        "cotizaciones": "Cotizaciones para pensiones"
+      },
+      "prevision": {
+        "titulo": "El sistema en {anio}",
+        "ahora": "Al aprobarla",
+        "pensionistas": "Pensionistas",
+        "porPensionista": "Trabajadores por pensionista",
+        "gasto": "Pensiones",
+        "cotizaciones": "Cotizaciones para pensiones",
+        "saldo": "Cotizaciones menos pensiones",
+        "fondo": "Fondo de reserva",
+        "coste": "Coste al año, de media en diez años",
+        "animo": "Satisfacción de los mayores",
+        "popularidad": "Popularidad",
+        "nota": "El dinero, al año y a precios de hoy. Lo que falta para pagar las pensiones lo pone el Estado con el resto de sus ingresos."
       }
     }
   },

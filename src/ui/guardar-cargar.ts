@@ -24,6 +24,7 @@ import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
 import { completarEfectos, faltanEfectos } from '../sim/efectos-impuestos';
 import { faltaPoblacion, ponerPoblacion } from '../sim/poblacion';
 import { ponerLaboral } from '../sim/laboral';
+import { ponerPensiones } from '../sim/pensiones';
 import { faltanRegiones, ponerRegiones } from '../sim/regiones';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
@@ -422,6 +423,8 @@ export async function cambiarDePartida(
   if (faltanRegiones(partida)) ponerRegiones(partida);
   // Guardada antes de la v0.38.0: su ley laboral (tarea f37-t1).
   ponerLaboral(partida);
+  // (Y su sistema de pensiones, tarea f38-t1.)
+  ponerPensiones(partida);
   // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
   ponerTenedores(partida);
   if (faltaBanca(partida)) {

@@ -32,6 +32,7 @@ import type { Demografia } from './demografia';
 import type { Familias } from './familias';
 import { ponerLaboral, type Laboral } from './laboral';
 import type { Migracion } from './migracion';
+import { ponerPensiones, type Pensiones } from './pensiones';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
@@ -175,6 +176,8 @@ export interface EstadoPais extends ValoresIniciales {
   territorio?: Territorio;
   /** La ley laboral y lo que ya ha cambiado (Fase 37). */
   laboral?: Laboral;
+  /** Su sistema de pensiones y el fondo de reserva (Fase 38). */
+  pensiones?: Pensiones;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
@@ -315,6 +318,7 @@ export function crearPartida(
   estrenarMigracion(partida, paises);
   ponerRegiones(partida);
   ponerLaboral(partida);
+  ponerPensiones(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

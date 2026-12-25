@@ -123,6 +123,8 @@ export interface OpcionesLey<C, K extends string & keyof C> {
   enTramite: TramiteDePalancas | null;
   /** Hasta cuándo no se puede presentar otra. */
   espera: string | null;
+  /** Lo que se dice al principio (por defecto, que se comparan dos años). */
+  nota?: string;
   /** Los días que tarda en votarse. */
   dias: number;
   palancas: (cambio: C) => PalancaDeLey<K>[];
@@ -239,7 +241,7 @@ export function leyDePoblacion<C extends object, K extends string & keyof C>(
         ? t(`${c}.enTramite`, { fecha: formatearFechaLarga(enTramite.vota) })
         : espera
           ? t(`${c}.espera`, { fecha: formatearFechaLarga(espera) })
-          : t(`${c}.nota`),
+          : (opciones.nota ?? t(`${c}.nota`)),
     ),
     ...(tramites ? [tramites.lista] : []),
     el(

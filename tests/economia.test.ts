@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { ponerPoblacion } from '../src/sim/poblacion';
 import { ponerLaboral } from '../src/sim/laboral';
+import { ponerPensiones } from '../src/sim/pensiones';
 import { ponerRegiones } from '../src/sim/regiones';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -369,6 +370,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerRegiones(cargada);
     // (Y su ley laboral, Fase 37.)
     ponerLaboral(cargada);
+    // (Y su sistema de pensiones, Fase 38.)
+    ponerPensiones(cargada);
     expect(cargada).toEqual(partida);
   });
 
@@ -440,6 +443,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerRegiones(cargada);
     // (Y su ley laboral, Fase 37.)
     ponerLaboral(cargada);
+    // (Y su sistema de pensiones, Fase 38.)
+    ponerPensiones(cargada);
     expect(cargada).toEqual(partida);
   });
 });

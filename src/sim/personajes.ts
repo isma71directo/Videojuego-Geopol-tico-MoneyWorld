@@ -13,6 +13,7 @@
 import { conDatos, type PaisConDatos, type TipoAcontecimiento } from './acontecimientos';
 import { crearAzar } from './azar';
 import { opinionLaboral } from './laboral';
+import { opinionPensiones } from './pensiones';
 import config from './config/personajes.json';
 import territorio from './config/regiones.json';
 import { crecimientoInteranual, pibNominal } from './economia';
@@ -103,6 +104,7 @@ export type MotivoOpinion =
   | 'dinero'
   | 'cohesion'
   | 'laboral'
+  | 'pensiones'
   | 'cercania'
   | 'ayuda'
   | 'presion'
@@ -263,7 +265,7 @@ export function motivosDeOpinion(
   const estado = partida.paises[propio];
   if (!conDatos(estado)) return [];
   const { clase, id, semilla, intereses } = personaje;
-  const { economia, presupuesto, popularidad, reuniones, laboral } = estado;
+  const { economia, presupuesto, popularidad, reuniones, laboral, pensiones } = estado;
   const motivos: { motivo: MotivoOpinion; puntos: number }[] = [];
   const sumar = (motivo: MotivoOpinion, puntos: number, maximo: number = o.maximo): void => {
     const n = redondo(entre(puntos, -maximo, maximo));
@@ -293,6 +295,9 @@ export function motivosDeOpinion(
       sumar('impuestos', o.impuestos * 100 * (impuestos.personas - de2010.impuestos.personas));
       if (laboral)
         sumar('laboral', opinionLaboral('sindicatos', laboral.politica, laboral.base), 40);
+
+      if (pensiones)
+        sumar('pensiones', opinionPensiones('sindicatos', pensiones.politica, pensiones.base), 40);
       break;
     case 'empresarios': {
       const crece = crecimientoInteranual(economia);
@@ -300,6 +305,9 @@ export function motivosDeOpinion(
       sumar('impuestos', o.impuestos * 100 * (impuestos.empresas - de2010.impuestos.empresas));
       if (laboral)
         sumar('laboral', opinionLaboral('empresarios', laboral.politica, laboral.base), 40);
+
+      if (pensiones)
+        sumar('pensiones', opinionPensiones('empresarios', pensiones.politica, pensiones.base), 40);
       break;
     }
     case 'oposicion': {

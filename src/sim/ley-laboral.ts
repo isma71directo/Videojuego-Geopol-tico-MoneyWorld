@@ -17,7 +17,6 @@ import { anotarDecision, preverHuelga } from './decisiones-ia';
 import { cambiarConfianza, durezaDe, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import {
-  AGENTES,
   aplicarLaboral,
   cambioLaboral,
   costeLaboral,
@@ -205,23 +204,6 @@ export function votarLaboral(
   if (huelga > 0 && azar.probabilidad(huelga)) preverHuelga(partida, pais, fecha, azar);
   return hecho;
 }
-
-// ── El pacto ──
-
-/** Los pactos que valen hoy para una ley, y los que se rompen si se presenta. */
-export function pactosPara(
-  laboral: Laboral,
-  cambio: CambioLaboral,
-  fecha: string,
-): { valen: Agente[]; rotos: Agente[] } {
-  const suyos = AGENTES.filter((quien) => (laboral.pactos?.[quien]?.hasta ?? '') > fecha);
-  const vale = (quien: Agente): boolean =>
-    gustaA(quien, laboral, cambio) >=
-    gustaA(quien, laboral, laboral.pactos![quien]!.cambio) - T.margen;
-  return { valen: suyos.filter(vale), rotos: suyos.filter((quien) => !vale(quien)) };
-}
-/** Lo que cuesta romper un pacto: puntos de opinión y de la palabra del Gobierno. */
-export const PACTO_ROTO = { opinion: T.roto, palabra: T.palabra } as const;
 
 // ── Qué se prevé ──
 

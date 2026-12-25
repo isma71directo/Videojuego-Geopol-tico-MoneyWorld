@@ -1126,6 +1126,21 @@ Motor en `src/sim/laboral.ts` y `ley-laboral.ts`; parámetros en `config/laboral
 - **Audiovisual:** siete iconos de las medidas laborales y una escala con el salario mínimo, los bajos y el medio, con la zona en la que subir el mínimo destruye empleo; con una ley preparada, las marcas se mueven a donde llegarían.
 - **La IA** reforma según su situación (paro alto, cuentas malas, poca popularidad o cuentas sanas), rara vez presenta leyes sin votos y, con una mala Presidencia, a veces se equivoca.
 
+### 6.13 ter Pensiones y huelgas (Fase 38)
+**Pensiones (tarea f38-t1; motor en `src/sim/pensiones.ts` y `ley-pensiones.ts`, parámetros en `config/pensiones.json`):**
+
+- **Cada país empieza con su sistema de 2010:** edad de jubilación, pensión frente al último salario, mayores con pensión, parte de las cotizaciones que va a cuentas de los trabajadores y fondo de reserva. Sin reformas no cambia nada: el gasto sigue a la población y a lo que suban las pensiones cada enero.
+- **Una reforma con cinco medidas,** que se vota a los 60 días (o se aprueba por decreto; una al año):
+  - *edad de jubilación:* cambia unos cuatro meses cada año. Más tarde, hay menos pensionistas y más trabajadores, pero con mucho paro no todos encuentran empleo;
+  - *pensión al jubilarse:* solo para quienes se jubilen desde ahora, así que el ahorro o el gasto llegan despacio;
+  - *mayores con pensión:* la cobran más personas, baja la desigualdad y se paga cada año. Cuenta sobre todo en los países pobres;
+  - *cuentas de los trabajadores (capitalización):* esa parte de las cotizaciones deja de pagar las pensiones de hoy, y la pone el Estado. Con los años, el Estado paga menos y las empresas tienen más ahorro para invertir, pero la pensión depende de la bolsa;
+  - *fondo de reserva:* se llena con una parte de los ingresos y se saca hasta que se acaba. Rinde un 2 % al año por encima de los precios.
+- **Satisfacción de los mayores (de 0 a 100; 50 en 2010):** depende de lo que se puede comprar con la pensión, de la edad de jubilación, de cuántos la cobran y de la sanidad. Da o quita popularidad cada mes, según la parte de la población que son.
+- **Sindicatos y empresarios** no opinan lo mismo, y la reforma se puede pactar con ellos como la ley laboral (6.13 bis). Sin pacto, una que molesta a los sindicatos puede acabar en huelga general.
+- **Pantalla «Economía › Trabajo › Pensiones»:** pensionistas, pensión media, trabajadores por pensionista, satisfacción de los mayores, fondo y saldo; las cinco medidas, y los próximos veinte años con la reforma y sin ella (gráfico y tabla).
+- **La IA** retrasa la jubilación si las pensiones pesan mucho y las cuentas no salen, las sube si ha perdido el apoyo y ahorra si le sobra. Con las cuentas mal las congela un año; si ya lo hizo el anterior, suben la mitad que los precios.
+
 ### 6.14 Sociedad, grupos sociales y opinión pública
 
 **Demografía:** población por grupos de edad (pirámide), natalidad, mortalidad, migración (entrada y salida, según la renta, la seguridad y las leyes), urbanización y población por región.

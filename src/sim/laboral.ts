@@ -18,7 +18,6 @@ import type { NivelRenta } from '../datos/paises';
 import config from './config/laboral.json';
 import { habitantes, mayores, type Demografia } from './demografia';
 import { cambiarEmpleo, golpear, type EconomiaPais } from './economia';
-import { sumarMeses } from './efectos';
 import type { EstadoPais, Partida } from './partida';
 import { salarioMedio, type PresupuestoPais } from './presupuesto';
 
@@ -36,7 +35,6 @@ const {
   dependencia: A,
   sindical: F,
   ley: W,
-  pacto: T,
 } = config;
 
 /** Lo que dice la ley laboral de un país. */
@@ -67,10 +65,6 @@ export type CambioLaboral = Partial<PoliticaLaboral>;
 /** Con quién se puede pactar. */
 export const AGENTES = ['sindicatos', 'empresarios'] as const;
 export type Agente = (typeof AGENTES)[number];
-export interface PactoLaboral {
-  cambio: CambioLaboral;
-  hasta: string;
-}
 
 export interface Laboral {
   politica: PoliticaLaboral;
@@ -91,7 +85,7 @@ export interface Laboral {
   desde?: string;
   /** La ley que se está preparando, para llevarla a una reunión, y con quién se ha pactado ya. */
   borrador?: CambioLaboral;
-  pactos?: Partial<Record<Agente, PactoLaboral>>;
+  pactos?: Partial<Record<Agente, { cambio: CambioLaboral; hasta: string }>>;
   /** Lo de 2010, que no cambia. */
   base: PoliticaLaboral & {
     sindical: number;
@@ -450,19 +444,4 @@ export function gustoLaboral({ politica }: Laboral, cambio: CambioLaboral): numb
     suma += puntos < 0 ? g.quitar * puntos : puntos;
   }
   return redondo(entre(suma, g.limites[0]!, g.limites[1]!), 1);
-}
-
-// ── El pacto ──
-
-/** Lo que suma o quita la ley a la probabilidad de que acepten pactarla (tanto por uno). */
-export const ganasDePactar = (quien: Agente, laboral: Laboral, cambio: CambioLaboral): number =>
-  redondo(entre(T.porPunto * gustaA(quien, laboral, cambio), T.minimo, T.maximo), 2);
-
-/** Se firma el pacto: vale unos meses para la ley que se ha enseñado. */
-export function pactar(laboral: Laboral, quien: Agente, fecha: string): void {
-  if (!laboral.borrador) return;
-  laboral.pactos = {
-    ...laboral.pactos,
-    [quien]: { cambio: { ...laboral.borrador }, hasta: sumarMeses(fecha, T.meses) },
-  };
 }

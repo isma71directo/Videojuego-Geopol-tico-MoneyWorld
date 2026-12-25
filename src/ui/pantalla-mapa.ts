@@ -104,6 +104,7 @@ import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { vistaFamilias } from './familias-vista';
 import { vistaLaboral } from './laboral-vista';
+import { vistaPensiones } from './pensiones-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
 import { vistaRegiones } from './regiones-vista';
 import { vistaMigracion } from './migracion-vista';
@@ -1506,6 +1507,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('poblacion', 'familias', () => vistaFamilias(gobierno).elemento);
     // Economía › Trabajo (Fase 37).
     ponerContenidoPestana('trabajo', 'mercado', () => vistaLaboral(gobierno).elemento);
+    ponerContenidoPestana('trabajo', 'pensiones', () => vistaPensiones(gobierno).elemento);
     // Las regiones (Fase 36), con el mismo mapa pequeño que las acciones de los ministerios.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),
@@ -2300,6 +2302,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('poblacion', 'migracion', null);
     ponerContenidoPestana('poblacion', 'familias', null);
     ponerContenidoPestana('trabajo', 'mercado', null);
+    ponerContenidoPestana('trabajo', 'pensiones', null);
     ponerContenidoPestana('regiones', 'territorio', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {

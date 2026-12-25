@@ -8,13 +8,14 @@ import type { Azar } from './azar';
 import {
   decidirConsejo,
   registrarFamilias,
-  registrarLaboral,
+  registrarPactable,
   registrarMigracion,
   retirarTramite,
   type AccionConsejo,
 } from './medidas';
 import type { CambioFamilias } from './familias';
 import { cambioLaboral, type CambioLaboral } from './laboral';
+import { cambioDePensiones, type CambioPensiones } from './pensiones';
 import { decidirRegiones, type AccionRegional } from './decidir-regiones';
 import type { CambioMigracion } from './migracion';
 import { nombrar, type Nombramiento } from './ministros';
@@ -44,8 +45,30 @@ export type AccionGobierno =
   | { tipo: 'regiones'; accion: AccionRegional }
   /** Presentar una ley laboral, o guardarla como borrador para negociarla en una reunión (Fase 37). */
   | { tipo: 'laboral'; cambio: CambioLaboral; borrador?: true }
+  /** Lo mismo, con la reforma de las pensiones (Fase 38). */
+  | { tipo: 'pensiones'; cambio: CambioPensiones; borrador?: true }
   | AccionAsesores
   | AccionConsejo;
+
+/** Presenta una ley que se puede pactar, o la guarda para llevarla a una reunión. */
+function decidirPactable(
+  partida: Partida,
+  accion: Extract<AccionGobierno, { tipo: 'laboral' | 'pensiones' }>,
+  azar: Azar,
+): boolean {
+  if (!accion.borrador) return registrarPactable(partida, accion, azar) !== null;
+  const { laboral, pensiones } = partida.paises[partida.jugador.paisId]!;
+  if (accion.tipo === 'laboral') {
+    const valido = cambioLaboral({ laboral }, accion.cambio);
+    if (!laboral || !valido) return false;
+    laboral.borrador = valido;
+    return true;
+  }
+  const valido = cambioDePensiones({ pensiones }, accion.cambio);
+  if (!pensiones || !valido) return false;
+  pensiones.borrador = valido;
+  return true;
+}
 
 /** Aplica lo que decide el jugador; dice si se ha podido. */
 export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: Azar): boolean {
@@ -72,15 +95,9 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return registrarFamilias(partida, accion.cambio, azar) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
-    case 'laboral': {
-      const { cambio, borrador } = accion;
-      if (!borrador) return registrarLaboral(partida, cambio, azar) !== null;
-      const { laboral } = partida.paises[pais]!;
-      const valido = cambioLaboral({ laboral }, cambio);
-      if (!laboral || !valido) return false;
-      laboral.borrador = valido;
-      return true;
-    }
+    case 'laboral':
+    case 'pensiones':
+      return decidirPactable(partida, accion, azar);
     case 'contratar':
     case 'aplicarAviso':
     case 'descartarAviso':

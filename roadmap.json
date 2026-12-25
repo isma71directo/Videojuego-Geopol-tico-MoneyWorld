@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.38.0",
-  "actualizado": "2026-12-25T11:52:27Z",
+  "actualizado": "2026-12-25T12:04:37Z",
   "faseActiva": "fase-38",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Cerrada la Fase 37 (v0.38.0): ley laboral con nueve medidas, pacto con sindicatos y empresarios y pantalla «Economía › Trabajo».",
-    "siguientePaso": "Fase 38 (pensiones y huelgas): f38-t1, motor de las pensiones (edad de jubilación, reparto o capitalización, fondo de reserva) con proyección a 20 años.",
+    "resumen": "Fases 36 y 37 cerradas (PR #59). De la 38 está la reforma de las pensiones: edad de jubilación, pensión al jubilarse, mayores con pensión, cuentas de los trabajadores y fondo de reserva, con la proyección a veinte años y el pacto con sindicatos y empresarios.",
+    "siguientePaso": "Fase 38 (pensiones y huelgas): f38-t2, huelgas convocadas con fecha (ceder, reunirse, servicios mínimos, prohibir o campaña de opinión).",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 (Fase 36) y 0.38.0 (Fase 37). Mientras tanto se sigue con la Fase 38 en la misma rama."
     ]
@@ -2076,20 +2076,20 @@
       "dependeDe": ["fase-37"],
       "hechoCuando": "El sistema de pensiones responde a la demografía y a las reformas",
       "pruebaJugador": "Reformar las pensiones y ver la proyección a 20 años",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f38-t1",
           "titulo": "Pensiones: reparto o capitalización, edad de jubilación, fondo de reserva y sostenibilidad según la demografía",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f38-t2",
           "titulo": "Huelgas sectoriales y generales (versión básica; se amplía en la Fase 66) y acciones del Ministerio de Trabajo",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         },
         {

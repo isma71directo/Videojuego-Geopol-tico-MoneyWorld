@@ -19,6 +19,7 @@ import { sistemaEconomia } from './economia';
 import { sistemaPoblacion } from './poblacion';
 import { sistemaRegiones } from './decidir-regiones';
 import { sistemaLaboral } from './ley-laboral';
+import { sistemaPensiones } from './ley-pensiones';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
@@ -53,6 +54,7 @@ const sistemas = [
   sistemaPoblacion,
   sistemaRegiones,
   sistemaLaboral,
+  sistemaPensiones,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

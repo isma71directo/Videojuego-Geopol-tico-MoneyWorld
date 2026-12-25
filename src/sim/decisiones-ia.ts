@@ -169,6 +169,10 @@ export const DECISIONES_HACIENDA = {
   laboralAprobada: 'trabajo',
   laboralRecortada: 'trabajo',
   laboralRechazada: 'trabajo',
+  // La reforma de las pensiones (src/sim/ley-pensiones.ts).
+  pensionesMejora: 'trabajo',
+  pensionesReforma: 'trabajo',
+  pensionesRechazada: 'trabajo',
   // Las regiones (src/sim/decidir-regiones.ts).
   repartoInversion: 'territorial',
   planRegional: 'territorial',
@@ -290,6 +294,7 @@ export function anotarDecision(
     migracion?: Acontecimiento['migracion'];
     familias?: Acontecimiento['familias'];
     laboral?: Acontecimiento['laboral'];
+    pensiones?: Acontecimiento['pensiones'];
     territorio?: Acontecimiento['territorio'];
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
@@ -322,6 +327,7 @@ export function anotarDecision(
     ...(datos.migracion ? { migracion: datos.migracion } : {}),
     ...(datos.familias ? { familias: datos.familias } : {}),
     ...(datos.laboral ? { laboral: datos.laboral } : {}),
+    ...(datos.pensiones ? { pensiones: datos.pensiones } : {}),
     ...(datos.territorio ? { territorio: datos.territorio } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),

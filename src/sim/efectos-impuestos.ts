@@ -90,6 +90,8 @@ export interface EfectosImpuestos {
   /** Los que pone o quita la ley laboral, y lo que pagan de más las empresas por ella (% del PIB; Fase 37). */
   laboral?: number;
   costeLaboral?: number;
+  /** Los que pone o quita el sistema de pensiones (Fase 38). */
+  pensiones?: number;
   /** Lo previsto con los últimos impuestos aprobados (tarea f25-t2; solo el jugador). */
   prevista?: PrevisionRecordada;
 }
@@ -182,7 +184,8 @@ export function giniObjetivo(presupuesto: PresupuestoPais, economia: EconomiaPai
       d.porParo * (economia.paro * 100 - base.paro) +
       d.porAyudas * (ayudasDe(presupuesto, economia) - base.ayudas) +
       (efectos.territorio ?? 0) +
-      (efectos.laboral ?? 0),
+      (efectos.laboral ?? 0) +
+      (efectos.pensiones ?? 0),
     Math.min(d.minimo, base.gini),
     Math.max(d.maximo, base.gini),
   );

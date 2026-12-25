@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { crearAzar } from '../src/sim/azar';
 import { decidirGobierno, type AccionGobierno } from '../src/sim/gobierno';
-import { pactar } from '../src/sim/laboral';
+import { pactar } from '../src/sim/pactos';
 import { votarLaboral } from '../src/sim/ley-laboral';
 import { laboralEnTramite } from '../src/sim/medidas';
 import { crearPartida, type Partida } from '../src/sim/partida';
@@ -120,7 +120,7 @@ describe('Economía › Trabajo › Ley laboral', () => {
     const partida = nueva();
     const laboral = partida.paises.ESP!.laboral!;
     laboral.borrador = { despido: 30 };
-    pactar(laboral, 'sindicatos', partida.fecha);
+    pactar(partida.paises.ESP!, 'laboral', 'sindicatos', partida.fecha);
     // (La ley preparada sigue ahí al abrir la pantalla.)
     const { mover, boton, pacto } = montar(partida);
     expect(pacto('sindicatos')).toContain('Pactada hasta el 1 de julio de 2010');

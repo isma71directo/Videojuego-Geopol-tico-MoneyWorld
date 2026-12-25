@@ -52,13 +52,10 @@ import { cambioDeFamilias, type CambioFamilias } from './familias';
 import { recordarle } from './personajes';
 import { cambioLaboral, type Agente, type CambioLaboral } from './laboral';
 import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
-import {
-  laboralDesde,
-  PACTO_ROTO,
-  pactosPara,
-  preverVotoLaboral,
-  votarLaboral,
-} from './ley-laboral';
+import { laboralDesde, preverVotoLaboral, votarLaboral } from './ley-laboral';
+import { pensionesDesde, preverVotoPensiones, votarPensiones } from './ley-pensiones';
+import { PACTO_ROTO, pactosPara } from './pactos';
+import { cambioDePensiones, type CambioPensiones } from './pensiones';
 import { cambioValido, type CambioMigracion } from './migracion';
 import { migracionDesde, preverVotoMigracion, votarMigracion } from './ley-migracion';
 import type { Sistema } from './motor';
@@ -150,8 +147,15 @@ export interface TramiteLaboral extends EnTramite {
   cambio: CambioLaboral;
   pactos?: Agente[];
 }
+/** Una reforma de las pensiones registrada (Fase 38). */
+export interface TramitePensiones extends EnTramite {
+  via: 'pensiones';
+  cambio: CambioPensiones;
+  pactos?: Agente[];
+}
 /** Las leyes con palancas: se presentan con lo que cambian. */
-export type TramiteDePalancas = TramiteMigracion | TramiteFamilias | TramiteLaboral;
+export type TramiteDePalancas =
+  TramiteMigracion | TramiteFamilias | TramiteLaboral | TramitePensiones;
 export type Tramite = TramiteLey | TramiteImpuestos | TramiteDePalancas;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
@@ -246,6 +250,7 @@ export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVo
     return preverVotoFamilias(estado, tramite.cambio, tramite.campana);
   }
   if (tramite.via === 'laboral') return preverVotoLaboral(estado, tramite.cambio, tramite);
+  if (tramite.via === 'pensiones') return preverVotoPensiones(estado, tramite.cambio, tramite);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -588,7 +593,8 @@ export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
   via === 'impuestos' ||
   via === 'migracion' ||
   via === 'familias' ||
-  via === 'laboral';
+  via === 'laboral' ||
+  via === 'pensiones';
 
 /** La ley de migración o de familias que está en trámite. */
 export const migracionEnTramite = (
@@ -604,6 +610,11 @@ export const laboralEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteLaboral | null =>
   (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteLaboral => x.via === 'laboral') ?? null;
+export const pensionesEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramitePensiones | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramitePensiones => x.via === 'pensiones') ??
+  null;
 
 /**
  * El jugador presenta una ley con palancas (migración, familias o laboral): se vota unas semanas después o, donde no
@@ -662,41 +673,51 @@ export function registrarFamilias(
 }
 
 /**
- * La ley laboral (Fase 37): si se pactó, cuenta con quienes la pactaron; si se presenta otra que les gusta
- * menos, el pacto se rompe.
+ * Una ley que se puede pactar (la laboral y la de pensiones): si se pactó, cuenta con quienes la pactaron; si
+ * se presenta otra que les gusta menos, el pacto se rompe.
  */
-export function registrarLaboral(
+export function registrarPactable(
   partida: Partida,
-  pide: CambioLaboral,
+  pide: { tipo: 'laboral'; cambio: CambioLaboral } | { tipo: 'pensiones'; cambio: CambioPensiones },
   azar: Azar,
-): { hecho?: Acontecimiento; tramite?: TramiteLaboral } | null {
+): { hecho?: Acontecimiento; tramite?: TramiteLaboral | TramitePensiones } | null {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais]!;
-  const cambio = cambioLaboral(estado, pide);
-  const { valen, rotos } =
-    cambio && estado.laboral
-      ? pactosPara(estado.laboral, cambio, partida.fecha)
-      : { valen: [], rotos: [] };
-  const registrada = registrarDePalancas<TramiteLaboral>(
-    partida,
-    'laboral',
-    cambio,
-    laboralDesde(estado, partida.fecha),
-    (suyo) => votarLaboral(partida, pais, suyo, azar, { pactos: valen }),
-  );
+  const { fecha } = partida;
+  const suyo =
+    pide.tipo === 'laboral'
+      ? cambioLaboral(estado, pide.cambio)
+      : cambioDePensiones(estado, pide.cambio);
+  const { valen, rotos } = suyo
+    ? pactosPara(estado, pide.tipo, suyo, fecha)
+    : { valen: [], rotos: [] };
+  const registrada =
+    pide.tipo === 'laboral'
+      ? registrarDePalancas<TramiteLaboral>(
+          partida,
+          'laboral',
+          suyo as CambioLaboral | null,
+          laboralDesde(estado, fecha),
+          (cambio) => votarLaboral(partida, pais, cambio, azar, { pactos: valen }),
+        )
+      : registrarDePalancas<TramitePensiones>(
+          partida,
+          'pensiones',
+          suyo as CambioPensiones | null,
+          pensionesDesde(estado, fecha),
+          (cambio) => votarPensiones(partida, pais, cambio, azar, { pactos: valen }),
+        );
   if (!registrada) return null;
   if (registrada.tramite && valen.length > 0) registrada.tramite.pactos = valen;
   const { opinion, palabra } = PACTO_ROTO;
   for (const quien of rotos) {
-    recordarle(estado, quien, { tipo: 'pactoRoto', puntos: opinion, meses: 18 }, partida.fecha);
+    recordarle(estado, quien, { tipo: 'pactoRoto', puntos: opinion, meses: 18 }, fecha);
     if (estado.reuniones) {
       estado.reuniones.palabra = Math.max(0, estado.reuniones.palabra + palabra);
     }
   }
-  if (estado.laboral) {
-    delete estado.laboral.pactos;
-    delete estado.laboral.borrador;
-  }
+  delete estado[pide.tipo]?.pactos;
+  delete estado[pide.tipo]?.borrador;
   return registrada;
 }
 
@@ -736,6 +757,11 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'laboral') {
     const { cambio, vota, campana = 0, pactos = [] } = tramite;
     votarLaboral(partida, pais, cambio, azar, { fecha: vota, campana, pactos });
+    return;
+  }
+  if (tramite.via === 'pensiones') {
+    const { cambio, vota, campana = 0, pactos = [] } = tramite;
+    votarPensiones(partida, pais, cambio, azar, { fecha: vota, campana, pactos });
     return;
   }
   const estado = conGobierno(partida, pais)!;
