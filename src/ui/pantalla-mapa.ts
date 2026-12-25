@@ -110,6 +110,9 @@ import { vistaPensiones } from './pensiones-vista';
 import { refrescarEpidemias, vistaEpidemias } from './epidemias-vista';
 import { crearPropagacion } from './epidemia-mapa';
 import { vistaInfraestructuras } from './infraestructuras-vista';
+import { crearObrasMapa } from './obras-mapa';
+import { vistaObras } from './obras-vista';
+import { vistaPanorama } from './panorama-infra';
 import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
 import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
@@ -1650,6 +1653,23 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           : accionesDelMinisterio(ministerio),
       );
     }
+    // Todas las infraestructuras y la cola de obras (Fase 43).
+    ponerContenidoPestana('infraestructuras', 'obras', () => vistaObras(gobierno).elemento);
+    ponerContenidoPestana(
+      'infraestructuras',
+      'situacion',
+      () =>
+        vistaPanorama({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('infraestructuras');
+            ponerCapa('infraestructuras');
+          },
+        }).elemento,
+    );
     // Las infraestructuras que lleva cada uno (Fase 42).
     for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
       ponerContenidoPestana(
@@ -1873,6 +1893,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       })
     : null;
   if (movimientos) lienzo.after(movimientos.elemento);
+  // Las obras en marcha, con una grúa en su región (tarea f43-t3).
+  const obras = partida
+    ? crearObrasMapa(mapa, partida, () => abrirElemento('infraestructuras'))
+    : null;
+  if (obras) lienzo.after(obras.elemento);
   // Los contagios de una epidemia (tarea f40-t3), con su capa.
   const propagacion = partida
     ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
@@ -1924,6 +1949,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     contagio?.colocar();
     movimientos?.refrescar();
     movimientos?.colocar();
+    obras?.refrescar();
+    obras?.colocar();
     propagacion?.colocar();
     if (!medidor.hidden) medidor.textContent = `${fps} fps · ${msUltimo.toFixed(1)} ms · ${nivel}`;
   };

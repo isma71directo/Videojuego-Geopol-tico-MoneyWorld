@@ -25,6 +25,8 @@ import {
   resumenDe,
   TIPOS_INFRA,
   zonasDe,
+  notarEnLasRegiones,
+  type ClaseObra,
   type InfraCompleta,
   type InfraRegional,
   type ObraInfra,
@@ -32,6 +34,13 @@ import {
   type TipoInfra,
 } from './infraestructuras';
 import type { Sistema } from './motor';
+import {
+  decidirObra,
+  inaugurar,
+  loQueConstruiria,
+  problemasDelMes,
+  type AccionObra,
+} from './obras-publicas';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos, totalIngresos, type Ministerio } from './presupuesto';
 
@@ -43,7 +52,9 @@ const Q = config.ia;
 export type Conservacion = Partial<Record<TipoInfra, number>>;
 /** Lo que puede hacer el Gobierno con las infraestructuras. */
 export type AccionInfra =
-  { tipo: 'conservar'; cambio: Conservacion } | { tipo: 'reparar'; que: TipoInfra; region: string };
+  | { tipo: 'conservar'; cambio: Conservacion }
+  | { tipo: 'reparar'; que: TipoInfra; region: string }
+  | AccionObra;
 
 /** Lo que se cuenta de una decisión, o de lo que pasa con ellas. */
 export interface HechoInfra {
@@ -57,6 +68,12 @@ export interface HechoInfra {
   ahora?: number;
   /** Lo que se conserva cada tipo que ha cambiado: antes y ahora (1, como en 2010). */
   conserva?: { que: TipoInfra; antes: number; ahora: number }[];
+  /** En una obra: de qué clase, cuál es y las plazas que añade (o que se cierran). */
+  clase?: ClaseObra;
+  obra?: string;
+  plazas?: number;
+  /** Lo que se decide en un caso de corrupción. */
+  decision?: 'seguir' | 'cambiar';
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -100,10 +117,13 @@ export function decidirInfraestructuras(
   pais: string,
   accion: AccionInfra,
   fecha = partida.fecha,
-): Acontecimiento | null {
+): Acontecimiento | true | null {
   const estado = partida.paises[pais];
   if (!completo(estado)) return null;
   const { infraestructuras: i } = estado;
+  if (accion.tipo !== 'conservar' && accion.tipo !== 'reparar') {
+    return decidirObra(partida, pais, accion, fecha);
+  }
   if (accion.tipo === 'conservar') {
     const cambio = cambioDeConservacion(estado, accion.cambio);
     if (!cambio) return null;
@@ -156,6 +176,7 @@ export function decidirInfraestructuras(
 
 /** Terminan unas obras. */
 function acabaLaObra(partida: Partida, pais: string, obra: ObraInfra, fecha: string): void {
+  if (obra.clase !== 'reparar') return inaugurar(partida, pais, obra, fecha);
   const estado = partida.paises[pais] as EstadoInfra;
   const { antes, region, tipo: que } = obra;
   const suya = porRegiones(estado, que).find((r) => r.region === region);
@@ -227,6 +248,10 @@ export const sistemaInfraestructuras: Sistema = (pasos, partida, azar) => {
     for (const [id, estado] of Object.entries(partida.paises)) {
       if (!completo(estado)) continue;
       for (const obra of mesDeInfraestructuras(estado)) acabaLaObra(partida, id, obra, fecha);
+      if (estado.infraestructuras.obras.length > 0) {
+        problemasDelMes(partida, id, estado, fecha, azar);
+      }
+      notarEnLasRegiones(estado);
       if (id === partida.jugador.paisId) cierreDeUrgencia(partida, estado, fecha, azar);
       else if (fecha.slice(5, 7) === '01') comoIa(partida, id, estado, fecha, azar);
     }
@@ -254,6 +279,7 @@ export function preverInfraestructuras(
     presupuesto: estado.presupuesto,
     demografia: estado.demografia,
     territorio: estado.territorio,
+    mercado: estado.mercado,
     educacion: estado.educacion,
     infraestructuras: estado.infraestructuras,
   }) as unknown as InfraCompleta;
@@ -323,6 +349,9 @@ export function loQueHariaConLasInfraestructuras(estado: EstadoInfra): AccionInf
     .filter((r) => r.estado < Q.ruina && !impedimentoReparar(estado, r.que, r.region))
     .sort((a, b) => a.estado - b.estado)[0];
   if (peor) return { tipo: 'reparar', que: peor.que, region: peor.region };
+  // Después, plazas donde no caben.
+  const nueva = loQueConstruiria(estado, TIPOS_INFRA);
+  if (nueva) return nueva;
   const cambio = Object.fromEntries(
     TIPOS_INFRA.filter((tipo) => i.conserva[tipo] < Q.maximo).map((tipo) => [
       tipo,

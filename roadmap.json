@@ -1,29 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.43.0",
-  "actualizado": "2026-12-25T13:57:56Z",
-  "faseActiva": "fase-43",
+  "versionActual": "0.44.0",
+  "actualizado": "2026-12-25T21:05:00Z",
+  "faseActiva": "fase-44",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Cerrada la Fase 42 (v0.43.0): infraestructuras por región que envejecen, con conservación, reparaciones, cierres de urgencia y una pestaña en cuatro ministerios.",
-    "siguientePaso": "Fase 43 (obras): f43-t1, cola de obras por ministerio, prioridades y retrasos.",
+    "resumen": "Cerrada la Fase 43 (v0.44.0): obras en cada región (construir, ampliar, reparar y cerrar) con cola, retrasos, sobrecostes y corrupción, maquetas y grúas en el mapa. El jugador ha respondido las preguntas de las fases 43 a 45.",
+    "siguientePaso": "Fase 44 (transporte): f44-t1, redes de carreteras, ferrocarril, alta velocidad, metro, puertos y aeropuertos por región.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.43.0 (fases 36 a 42). Mientras tanto se sigue con la Fase 43 en la misma rama.",
-      "Fase 39, ¿cómo se cambia el modelo sanitario? Hecho con: una ley con dos palancas (cobertura y centros concertados) y tres sistemas de partida; el copago sigue entre las tasas del ministerio.",
-      "Fase 39, ¿qué se decide del personal sanitario? Hecho con: plazas para estudiar (tardan seis años), incentivo salarial y contratación en otros países, sin votación.",
-      "Fase 39, ¿qué se hace con las listas de espera? Hecho con: el plan de choque de las acciones del ministerio, que las acorta mientras dura.",
-      "Fase 40, ¿cómo se combate una epidemia? Hecho con: cuatro niveles de restricciones, control de fronteras, rastreo, campaña, hospitales y ayudas, que se cambian cuando se quiera y cansan a la población con el tiempo.",
-      "Fase 40, ¿cómo se consiguen las vacunas? Hecho con: se puede pagar la investigación para que lleguen antes, comprar dosis y elegir a quién se vacuna primero.",
-      "Fase 40, ¿con qué frecuencia? Hecho con: brotes pequeños casi todos los años y una pandemia cada bastantes años.",
-      "Fase 41, ¿cómo se cambia el sistema educativo? Hecho con: una ley con votación (edad obligatoria y centros concertados); las tasas universitarias siguen entre las tasas del ministerio.",
-      "Fase 41, ¿qué se decide sin votar? Hecho con: profesores, sus sueldos, y plazas de formación profesional y de universidad; las becas siguen entre las acciones del ministerio.",
-      "Fase 41, ¿cuánto tarda en notarse? Hecho con: tiempos reales; el abandono cambia en pocos años y la producción, en décadas, con una previsión a 5, 10 y 20 años.",
-      "Fase 42, ¿qué se decide de las infraestructuras? Hecho con: cuánto se conserva cada tipo y qué se repara en cada región, sin votación.",
-      "Fase 42, ¿qué pasa si no se mantienen? Hecho con: envejecen durante años, por debajo de 45 se cierra una parte y puede haber cierres de urgencia.",
-      "Fase 42, ¿dónde se ven? Hecho con: una pestaña en cada ministerio, con todas las regiones, y la ficha de cada región en Política › Regiones.",
-      "Fase 43, ¿qué se puede hacer? Se sigue con: construir, ampliar, reparar y cerrar, en cualquier región.",
-      "Fase 43, ¿cómo se ordenan las obras? Se sigue con: una cola por ministerio con prioridades y un ritmo de obra (normal o acelerado).",
-      "Fase 43, ¿por qué se retrasan? Se sigue con: falta de fondos, mala gestión del ministerio y corrupción, con sobrecostes que se conocen poco a poco."
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.44.0 (fases 36 a 43). Mientras tanto se sigue con la Fase 44 en la misma rama.",
+      "Respondido el 25/12/2026: obras sin elegir contrato (1B); la corrupción para la obra y se decide (2A); el jugador lleva las obras una a una (3A); transporte por conexiones entre regiones (4A); lo paga el Estado o una empresa con peajes (5A); el Estado construye sus centrales y regula las de las empresas (6A).",
+      "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
   "etapas": [
@@ -2282,28 +2269,28 @@
       "dependeDe": ["fase-42"],
       "hechoCuando": "Las obras se construyen, cuestan y afectan a los indicadores regionales",
       "pruebaJugador": "Construir un hospital en una región y seguirlo hasta su inauguración",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f43-t1",
           "titulo": "Cola de obras por ministerio, prioridades y retrasos por falta de presupuesto o corrupción",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f43-t2",
           "titulo": "Pantalla «Infraestructuras» y capa del mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f43-t3",
           "titulo": "Audiovisual: animación de la obra en curso y de la inauguración, sonidos de construcción y, si aporta al juego, maquetas 3D sencillas de los edificios en la ficha de región",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5754,6 +5741,19 @@
         "Las camas abiertas cambian las listas de espera, y el estado de los edificios, la calidad de cada ministerio",
         "Los demás países conservan y reparan según sus cuentas",
         "Las infraestructuras de cada región, también en Política › Regiones; cinco iconos nuevos"
+      ]
+    },
+    {
+      "version": "0.44.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Obras en cada región: construir, ampliar, reparar y cerrar hospitales, colegios, universidades, prisiones y comisarías",
+        "Se piden y empiezan ese mismo mes, con coste, fecha de fin y riesgos a la vista",
+        "Cola de obras de cada ministerio: orden, ritmo, paradas y cancelaciones",
+        "Retrasos, sobrecostes y casos de corrupción, que paran la obra hasta que se decide",
+        "Las obras dan empleo y renta a su región; una región con mejores servicios atrae a más gente",
+        "Sección nueva Política › Infraestructuras, con las obras y la situación de todos los ministerios",
+        "Maquetas que crecen por plantas, grúas en el mapa del mundo y una capa con el estado de las infraestructuras"
       ]
     }
   ]

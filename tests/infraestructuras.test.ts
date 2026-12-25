@@ -4,6 +4,7 @@ import { problemasDe } from '../src/sim/asesores';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { crearAzar, type Azar } from '../src/sim/azar';
 import config from '../src/sim/config/infraestructuras.json';
+import obras from '../src/sim/config/obras-publicas.json';
 import {
   decidirInfraestructuras,
   enPeligro,
@@ -21,6 +22,7 @@ import {
   impedimentoReparar,
   INFRA,
   mesDeInfraestructuras,
+  obrasEnMarcha,
   parteAbierta,
   ponerInfraestructuras,
   porRegiones,
@@ -243,14 +245,15 @@ describe('lo que se decide (Fase 42)', () => {
     expect(suya().estado).toBeLessThan(88);
   });
 
-  it('hay un máximo de obras a la vez en cada ministerio', () => {
+  it('hay un máximo de obras a la vez en cada ministerio: las demás esperan su turno', () => {
     const partida = nueva();
     const esp = de(partida);
     const ids = porRegiones(esp, 'colegios').map((r) => r.region);
     const hechas = ids.map((region) =>
       decidirInfraestructuras(partida, 'ESP', { tipo: 'reparar', que: 'colegios', region }),
     );
-    expect(hechas.filter(Boolean)).toHaveLength(config.reparar.maximo);
+    expect(hechas.filter(Boolean)).toHaveLength(obras.cola.maximo);
+    expect(obrasEnMarcha(esp.infraestructuras).size).toBe(obras.cola.aLaVez);
     expect(impedimentoReparar(esp, 'universidades', ids[0]!)).toBe('demasiadas');
     expect(impedimentoReparar(esp, 'hospitales', ids[0]!)).toBeNull();
     expect(impedimentoReparar(esp, 'hospitales', 'FRA-bretana')).toBe('bien');

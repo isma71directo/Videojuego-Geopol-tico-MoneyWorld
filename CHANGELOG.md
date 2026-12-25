@@ -7,6 +7,28 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.44.0 - 2026-12-25
+
+Fase 43: construcción y gestión de obras.
+
+### Añadido
+
+- **Construir, ampliar y cerrar** hospitales, colegios, universidades, prisiones y comisarías en cada región, además de
+  repararlos. La obra se pide y empieza ese mismo mes.
+- **Cola de obras** de cada ministerio: cinco a la vez y el resto en espera. Se cambia el orden, se aceleran, se paran o se
+  cancelan.
+- **Retrasos, sobrecostes y corrupción,** según el ministro, el ritmo y la justicia. Un caso de corrupción para la obra
+  hasta decidir si continúa la misma empresa o se contrata otra.
+- **Política › Infraestructuras,** con las obras de todos los ministerios y la situación de los edificios en el mapa de las
+  regiones.
+- Maquetas de las obras que crecen por plantas, grúas en el mapa del mundo y la capa «Estado de las infraestructuras».
+
+### Cambiado
+
+- Las obras dan empleo mientras duran y suben la renta de su región.
+- Las regiones con mejores servicios que en 2010 atraen a más gente.
+- Los demás países construyen donde no caben, si sus cuentas lo permiten.
+
 ## 0.43.0 - 2026-12-25
 
 Fase 42: infraestructuras.

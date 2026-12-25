@@ -44,6 +44,7 @@
         "sociedad",
         "poblacion",
         "regiones",
+        "infraestructuras",
         "sanidad",
         "educacion"
       ]
@@ -164,6 +165,13 @@
         "territorio": 36,
         "regiones": 79,
         "independentismo": 80
+      }
+    },
+    "infraestructuras": {
+      "icono": "infraestructuras",
+      "pestanas": {
+        "obras": 43,
+        "situacion": 43
       }
     },
     "sanidad": {
@@ -437,6 +445,7 @@
     "40": "Epidemias",
     "41": "Educación",
     "42": "Infraestructuras",
+    "43": "Obras",
     "44": "Transporte",
     "45": "Energía: centrales y demanda",
     "48": "Telecomunicaciones",

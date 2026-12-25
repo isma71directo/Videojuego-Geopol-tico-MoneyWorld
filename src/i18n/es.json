@@ -381,6 +381,12 @@
           "unidadViva": "Nota en los exámenes (500 = países ricos)",
           "valor": "{valor} puntos"
         },
+        "infraestructuras": {
+          "nombre": "Estado de las infraestructuras",
+          "unidad": "Conservación, de 0 a 100",
+          "unidadViva": "Conservación, de 0 a 100",
+          "valor": "{valor} sobre 100"
+        },
         "crecimiento": {
           "nombre": "Crecimiento",
           "unidad": "Crecimiento del PIB real en 2010",
@@ -655,6 +661,19 @@
           "independentismo": {
             "titulo": "Independentismo",
             "texto": "Apoyo a la independencia por región y acciones del gobierno central: diálogo, referéndum o intervención."
+          }
+        }
+      },
+      "infraestructuras": {
+        "titulo": "Infraestructuras",
+        "pestanas": {
+          "obras": {
+            "titulo": "Obras",
+            "texto": "Las obras de todos los ministerios, su orden, sus retrasos y sus sobrecostes."
+          },
+          "situacion": {
+            "titulo": "Situación",
+            "texto": "El estado y la ocupación de los edificios de cada región."
           }
         }
       },
@@ -3618,6 +3637,46 @@
           "titular": "Cierre de urgencia en {los}{donde}",
           "texto": "El mal estado obliga a cerrar una parte y se pierden plazas. Pueden cerrar más si no se reparan."
         },
+        "obraNueva": {
+          "nombre": "Obra nueva",
+          "titular": "{pais} empieza una obra{enLa}: {obra}",
+          "texto": "Las obras dan empleo mientras duran. Al terminar, el servicio cuesta dinero cada año."
+        },
+        "inauguracion": {
+          "nombre": "Inauguración",
+          "titular": "Se inaugura la obra{enLa}: {obra}",
+          "texto": "Las plazas nuevas ya se usan. Hay que conservarlas para que no envejezcan antes de tiempo."
+        },
+        "obraRetrasada": {
+          "nombre": "Retraso en una obra",
+          "titular": "Retraso de {mesesObra} en una obra{enLa}: {obra}",
+          "texto": "Los problemas del proyecto alargan las obras."
+        },
+        "obraEncarecida": {
+          "nombre": "Sobrecoste de una obra",
+          "titular": "Sobrecoste en una obra{enLa}: {obra}",
+          "texto": "La obra cuesta más de lo previsto."
+        },
+        "obraCorrupta": {
+          "nombre": "Corrupción en una obra",
+          "titular": "Caso de corrupción en una obra{enLa}: {obra}",
+          "texto": "La obra queda parada hasta decidir si continúa la misma empresa. Se decide en Política › Infraestructuras."
+        },
+        "obraCaso": {
+          "nombre": "Decisión sobre una obra",
+          "titular": "Decisión sobre la obra con un caso de corrupción{enLa}",
+          "texto": "{decisionObra}"
+        },
+        "obraCancelada": {
+          "nombre": "Obra cancelada",
+          "titular": "{pais} cancela una obra{enLa}: {obra}",
+          "texto": "El dinero gastado se pierde."
+        },
+        "cierreDecidido": {
+          "nombre": "Cierre de edificios",
+          "titular": "{pais} cierra {cuantos}{enLa}",
+          "texto": "El Estado ahorra cada año, y los demás edificios de la región se llenan más."
+        },
         "llegadaRefugiados": {
           "nombre": "Llegada de refugiados",
           "titular": "Llegan a {pais} {personas} refugiados de {origen}",
@@ -3684,7 +3743,8 @@
         "edificios": "Edificios",
         "mesesObras": "Duración de las obras",
         "habitantesRegion": "Habitantes de la región",
-        "reparto": "Reparto (−100 a +100)"
+        "reparto": "Reparto (−100 a +100)",
+        "plazasObra": "Plazas"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7698,7 +7758,17 @@
         "reproducir": "Ver diez años",
         "enElMapa": "Ver en el mapa grande",
         "conPalanca": "Con la inversión así: {reparto}.",
-        "caminos": "Los puntos van de las regiones que pierden gente a las que la ganan."
+        "caminos": "Los puntos van de las regiones que pierden gente a las que la ganan.",
+        "edificios": {
+          "nombre": "Estado",
+          "menos": "Mal estado",
+          "mas": "Buen estado"
+        },
+        "uso": {
+          "nombre": "Ocupación",
+          "menos": "Con sitio",
+          "mas": "Llenas"
+        }
       },
       "region": {
         "hab": "Habitantes",
@@ -8369,27 +8439,37 @@
         "hospitales": {
           "nombre": "Hospitales",
           "unidad": "camas",
-          "los": "los hospitales"
+          "los": "los hospitales",
+          "uno": "hospital",
+          "varios": "hospitales"
         },
         "colegios": {
           "nombre": "Colegios e institutos",
           "unidad": "plazas",
-          "los": "los colegios e institutos"
+          "los": "los colegios e institutos",
+          "uno": "colegio",
+          "varios": "colegios"
         },
         "universidades": {
           "nombre": "Universidades",
           "unidad": "plazas",
-          "los": "las universidades"
+          "los": "las universidades",
+          "uno": "universidad",
+          "varios": "universidades"
         },
         "prisiones": {
           "nombre": "Prisiones",
           "unidad": "plazas",
-          "los": "las prisiones"
+          "los": "las prisiones",
+          "uno": "prisión",
+          "varios": "prisiones"
         },
         "comisarias": {
           "nombre": "Comisarías",
           "unidad": "agentes",
-          "los": "las comisarías"
+          "los": "las comisarías",
+          "uno": "comisaría",
+          "varios": "comisarías"
         }
       },
       "cifras": {
@@ -8431,30 +8511,136 @@
         "nombre": "Región",
         "uso": "Ocupación",
         "estado": "Estado",
-        "obras": "Reparar",
+        "obras": "Obras",
         "tiene": "{n} · {cap} {unidad}",
         "peores": "Reparar las {n} en peor estado: {dinero}",
-        "bien": "En buen estado",
-        "reparar": "Coste de la reparación: ver los detalles"
-      },
-      "reparar": {
-        "coste": "Coste",
-        "dura": "Duración",
-        "estado": "Estado al terminar",
-        "empleos": "Empleos en las obras",
-        "popularidad": "Popularidad",
-        "quedan": "Tiempo restante",
-        "gastado": "Gastado",
-        "nota": "Mientras duran las obras se cierra un {parte} de la capacidad.",
-        "empezar": "Empezar las obras",
-        "impide": {
-          "bien": "Están en buen estado: no necesitan una reparación.",
-          "enObras": "Ya están en obras.",
-          "demasiadas": "El ministerio ya tiene {n} obras en marcha."
-        }
+        "elegir": "Obras…",
+        "cerrar": "Ocultar"
       },
       "comoFunciona": "Las infraestructuras envejecen: sin conservación, en unos diez años quedan por debajo de {n} y se cierran plantas y aulas. Si la ocupación pasa del 100 %, baja la calidad del servicio.",
       "deLaRegion": "Infraestructuras"
+    },
+    "obras": {
+      "unMes": "1 mes",
+      "en": " en {region}",
+      "enRegion": "{obra} · {region}",
+      "titulos": {
+        "construir": "Construir {cuantos}",
+        "ampliar": "Ampliar {cuantos}",
+        "reparar": "Reparar {cuantos}"
+      },
+      "queHacer": "Qué hacer en la región",
+      "hacer": {
+        "reparar": "Reparar",
+        "construir": "Construir",
+        "ampliar": "Ampliar",
+        "cerrar": "Cerrar"
+      },
+      "cuantos": {
+        "construir": "Edificios nuevos",
+        "ampliar": "Edificios que se amplían",
+        "cerrar": "Edificios que se cierran",
+        "ayuda": "Cada uno tiene unas {n} {unidad}."
+      },
+      "ritmo": "Ritmo",
+      "ritmos": {
+        "normal": "Normal",
+        "rapida": "Acelerado"
+      },
+      "notaRitmo": {
+        "normal": "Las obras empiezan este mes.",
+        "rapida": "Acaba antes, pero cuesta un 20 % más, falla más a menudo y el resultado envejece antes."
+      },
+      "coste": "Coste",
+      "dura": "Duración",
+      "acaba": "Fin previsto",
+      "sinFecha": "Sin fecha",
+      "retraso": "Retraso",
+      "gastado": "Gastado",
+      "deMas": "Sobrecoste",
+      "estado": "Estado",
+      "plazas": "Nuevas {unidad}",
+      "mantener": "Mantenerlo después",
+      "alAnio": "{n} al año",
+      "ahorro": "Ahorro",
+      "empleos": "Empleos en las obras",
+      "popularidad": "Popularidad",
+      "riesgos": {
+        "retraso": "Riesgo de retraso",
+        "sobrecoste": "Riesgo de sobrecoste",
+        "corrupcion": "Riesgo de corrupción"
+      },
+      "cierraMientras": "Mientras duran las obras se cierra un {parte} de la capacidad.",
+      "empezar": "Empezar las obras",
+      "cerrar": "Cerrar {cuantos}",
+      "notaCerrar": "Se ahorra en personal y en conservación. Las plazas cerradas no vuelven a abrir: hay que construirlas de nuevo.",
+      "impide": {
+        "bien": "Están en buen estado: no necesitan una reparación.",
+        "enObras": "Ya hay una obra de este tipo en la región.",
+        "demasiadas": "La lista del ministerio está llena: caben {n} obras.",
+        "grande": "La obra es demasiado grande para la región.",
+        "pocos": "Quedan muy pocos edificios para cerrar alguno."
+      },
+      "situaciones": {
+        "caso": "Parada: caso de corrupción",
+        "parada": "Parada",
+        "espera": "En espera de su turno",
+        "contrata": "Contratando otra empresa",
+        "obras": "En obras"
+      },
+      "problemas": {
+        "retraso": "{fecha}: retraso de {meses}",
+        "sobrecoste": "{fecha}: cuesta {dinero} más",
+        "corrupcion": "{fecha}: caso de corrupción, {dinero} de más"
+      },
+      "caso": "Se investiga un cobro indebido. Contratar otra empresa recupera {dinero}, pero retrasa la obra {meses}. Sin decisión, la misma empresa continúa a los {espera}.",
+      "decisiones": {
+        "seguir": "La misma empresa continúa la obra.",
+        "cambiar": "Se contrata otra empresa y se recupera parte del dinero."
+      },
+      "ordenes": {
+        "primera": "Dar prioridad",
+        "normal": "Ritmo normal",
+        "rapida": "Acelerar",
+        "parada": "Parar",
+        "reanudar": "Reanudar",
+        "cancelar": "Cancelar ({puntos})",
+        "seguir": "Continuar con la misma",
+        "cambiar": "Contratar otra empresa"
+      },
+      "cifras": {
+        "marchan": "Obras en marcha",
+        "esperan": "Paradas o en espera",
+        "gasto": "Gasto al año"
+      },
+      "ninguna": "No hay obras. Se piden en la pestaña Situación o en las infraestructuras de cada ministerio.",
+      "comoFunciona": "Cada ministerio hace hasta {n} obras a la vez, en el orden de la lista. Van más despacio si el ministerio invierte menos que en 2010.",
+      "faltaDinero": "Falta inversión en el ministerio: las obras van al {parte} de su ritmo.",
+      "marca": "Obras en {titulo}. Abrir la lista de obras",
+      "panorama": {
+        "columnas": {
+          "tipo": "Tipo",
+          "edificios": "Edificios",
+          "uso": "Ocupación",
+          "estado": "Estado",
+          "cambio": "Desde 2010"
+        },
+        "mapa": "Por regiones",
+        "que": "Dato del mapa",
+        "edificios": {
+          "nombre": "Estado",
+          "dato": "{n} sobre 100"
+        },
+        "uso": {
+          "nombre": "Ocupación",
+          "dato": "{n} % de ocupación"
+        },
+        "deRegion": "{tipo} · {region}",
+        "elige": "Una región del mapa o de la lista muestra sus obras posibles.",
+        "ninguna": "Todas las regiones",
+        "alMinisterio": "Ver en el Ministerio de {ministerio}",
+        "enElMapa": "Ver en el mapa del mundo"
+      }
     },
     "huelgas": {
       "ver": "Ver la huelga",
@@ -8891,6 +9077,7 @@
       "prestamoFirmado": "Deuda: se firma un préstamo",
       "bonosALaVenta": "Deuda: bonos para la población",
       "presionAcreedor": "Deuda: un país acreedor presiona",
+      "obraEmpieza": "Obras: empieza una obra",
       "obraInaugurada": "Deuda: se inaugura una obra",
       "deudaPerdida": "Deuda: otro país no paga",
       "alertaImpago": "Alerta: el Estado deja de pagar",

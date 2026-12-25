@@ -1,12 +1,13 @@
 {
   "$comentario": "La población de cada región (Fase 36; decisiones del jugador, 25/12/2026: ayudar a una región y repartir la inversión). Cifras al año. Motor en src/sim/regiones.ts.",
-  "$comentarioMueve": "Cuánta gente cambia de región: «ritmo», la parte que se va al año de una región por cada unidad de atractivo que le falta, según la renta del país. Atraen la renta («renta»; a partir de «saturaRenta», en logaritmo, apenas atrae más), las ciudades, sobre todo en los países con más campo («ciudades»), y un plan regional («plan»); frena que una región haya crecido mucho más que las demás («llena»). «maximo»: lo que puede cambiar una región en un año.",
+  "$comentarioMueve": "Cuánta gente cambia de región: «ritmo», la parte que se va al año de una región por cada unidad de atractivo que le falta, según la renta del país. Atraen la renta («renta»; a partir de «saturaRenta», en logaritmo, apenas atrae más), las ciudades, sobre todo en los países con más campo («ciudades»), y un plan regional («plan»), y unos hospitales y colegios que mejoren más que los de las demás («servicios»); frena que una región haya crecido mucho más que las demás («llena»). «maximo»: lo que puede cambiar una región en un año.",
   "mueve": {
     "ritmo": { "bajo": 0.03, "medio-bajo": 0.026, "medio-alto": 0.026, "alto": 0.021 },
     "renta": 1,
     "saturaRenta": 0.45,
     "ciudades": 0.9,
     "plan": 0.45,
+    "servicios": 0.6,
     "inversion": 0.5,
     "llena": 0.8,
     "maximo": 0.035,

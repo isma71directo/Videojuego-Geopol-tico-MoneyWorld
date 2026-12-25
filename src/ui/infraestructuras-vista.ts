@@ -8,7 +8,6 @@ import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import config from '../sim/config/infraestructuras.json';
 import {
-  gustoDeReparar,
   preverInfraestructuras,
   type EstadoInfra,
   type PrevisionInfra,
@@ -18,27 +17,27 @@ import {
   conInfraestructuras,
   costeDeConservar,
   costeDeReparar,
-  empleosDe,
   impedimentoReparar,
   INFRA,
+  mesesQueFaltan,
   porRegiones,
   puntosDeEdificios,
   resumenDe,
   tiposDe,
   type InfraRegional,
+  type ObraInfra,
   type TipoInfra,
 } from '../sim/infraestructuras';
 import type { Partida } from '../sim/partida';
 import type { Ministerio } from '../sim/presupuesto';
-import { nombreRegion } from '../sim/regiones';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import { boton, botonesDePartes, cifra, nota, porCiento, titulo, tonoDe } from './gobierno-piezas';
-import { conSigno, nombrePais } from './hechos-vista';
-import { dinero } from './ley-poblacion';
+import { conSigno } from './hechos-vista';
 import { ICONO_INFRA, nombreInfra, unidadInfra } from './nombres-infraestructuras';
 import { nombreMinisterio } from './nombres-gobierno';
+import { nombreZona, pedirObra, situacionDe, tarjetaDeObra } from './obras-vista';
 import { tablaDeAnios, type FilaDeAnios } from './prevision-anios';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/banco-central.css';
@@ -80,9 +79,6 @@ export function mirarInfra(partida: Partida, tipo: TipoInfra, region?: string): 
   mirada.tipo[INFRA[tipo].ministerio] = tipo;
   if (region) mirada.region = region;
 }
-
-const nombreZona = (region: string, partida: Partida): string =>
-  region ? nombreRegion(region) : nombrePais(partida.jugador.paisId);
 
 /** Cómo están, en una palabra: de 0 a 100. */
 export const NIVELES_ESTADO = ['ruina', 'malo', 'regular', 'bueno'] as const;
@@ -236,70 +232,18 @@ const peores = (estado: EstadoInfra, tipo: TipoInfra): InfraRegional[] => {
 };
 
 function reparar({ decidir }: OpcionesInfra, tipo: TipoInfra, regiones: readonly string[]): void {
-  sonar('accionPrograma');
+  sonar('obraEmpieza');
   for (const region of regiones) {
     decidir({ tipo: 'infraestructuras', accion: { tipo: 'reparar', que: tipo, region } });
   }
 }
 
-/** Lo que cambia al reparar las de una región, con su botón. */
-function laReparacion(
-  opciones: OpcionesInfra,
-  estado: EstadoInfra,
-  tipo: TipoInfra,
-  suya: InfraRegional,
-  repintar: () => void,
-): HTMLElement[] {
-  const { obra, region } = suya;
-  if (obra) {
-    const barra = el('span', { class: 'regiones__avance' }, el('i', {}));
-    barra.style.setProperty('--parte', String(1 - obra.quedan / obra.meses));
-    return [
-      barra,
-      el(
-        'ul',
-        { class: 'gob__cifras' },
-        cifra(t(`${v}.reparar.quedan`), t(`${v}.meses`, { n: String(obra.quedan) })),
-        cifra(t(`${v}.reparar.gastado`), `${dolares(obra.gastado)} / ${dolares(obra.coste)}`),
-        cifra(
-          t(`${v}.reparar.empleos`),
-          enteros(empleosDe(estado, (12 * obra.coste) / obra.meses)),
-        ),
-      ),
-    ];
-  }
-  const impide = impedimentoReparar(estado, tipo, region);
-  if (impide) return [nota(t(`${v}.reparar.impide.${impide}`, { n: String(O.maximo) }))];
-  const { coste, meses } = costeDeReparar(estado, tipo, region);
-  const [alEmpezar, alAcabar] = gustoDeReparar(estado, tipo, region);
-  return [
-    el(
-      'ul',
-      { class: 'gob__cifras' },
-      cifra(t(`${v}.reparar.coste`), dolares(coste)),
-      cifra(t(`${v}.reparar.dura`), t(`${v}.meses`, { n: String(meses) })),
-      cifra(t(`${v}.reparar.estado`), `${Math.round(suya.estado)} → ${O.deja}`, 'bien'),
-      cifra(t(`${v}.reparar.empleos`), enteros(empleosDe(estado, (12 * coste) / meses))),
-      cifra(
-        t(`${v}.reparar.popularidad`),
-        conSigno(Math.round(10 * (alEmpezar + alAcabar)) / 10),
-        tonoDe(alEmpezar + alAcabar),
-      ),
-    ),
-    nota(t(`${v}.reparar.nota`, { parte: porCiento(O.cierra) })),
-    el(
-      'div',
-      { class: 'gob__acciones' },
-      boton(
-        t(`${v}.reparar.empezar`),
-        () => {
-          reparar(opciones, tipo, [region]);
-          repintar();
-        },
-        { class: 'boton boton--principal', 'data-foco': 'reparar-empezar' },
-      ),
-    ),
-  ];
+/** «14 meses», o que espera su turno. */
+function loQueLeFalta(estado: EstadoInfra, obra: ObraInfra): string {
+  const n = mesesQueFaltan(estado, obra);
+  return n === null
+    ? t(`juego.obras.situaciones.${situacionDe(estado, obra)}`)
+    : t(`${v}.mesesCorto`, { n: String(n) });
 }
 
 function lasRegiones(
@@ -383,7 +327,6 @@ function lasRegiones(
               else mirada.region = r.region;
               repintar();
             };
-            const impide = impedimentoReparar(estado, tipo, r.region);
             const fila = el(
               'tr',
               { 'data-region': r.region, ...(elegida ? { 'data-elegida': '' } : {}) },
@@ -415,20 +358,12 @@ function lasRegiones(
                       'span',
                       { class: 'infra__obra' },
                       icono('grua'),
-                      t(`${v}.mesesCorto`, { n: String(r.obra.quedan) }),
+                      loQueLeFalta(estado, r.obra),
                     )
-                  : boton(
-                      impide === 'bien'
-                        ? t(`${v}.regiones.bien`)
-                        : dinero(costeDeReparar(estado, tipo, r.region).coste),
-                      abrir,
-                      {
-                        class: 'boton infra__reparar',
-                        'data-foco': `reparar-${r.region}`,
-                        ...(impide ? { disabled: '' } : {}),
-                        title: t(`${v}.regiones.reparar`),
-                      },
-                    ),
+                  : boton(t(`${v}.regiones.${elegida ? 'cerrar' : 'elegir'}`), abrir, {
+                      class: 'boton infra__reparar',
+                      'data-foco': `obras-${r.region}`,
+                    }),
               ),
             );
             if (!elegida) return [fila];
@@ -437,7 +372,13 @@ function lasRegiones(
               el(
                 'tr',
                 { class: 'infra__detalle' },
-                el('td', { colspan: '4' }, ...laReparacion(opciones, estado, tipo, r, repintar)),
+                el(
+                  'td',
+                  { colspan: '4' },
+                  ...(r.obra
+                    ? [tarjetaDeObra(opciones, estado, r.obra, repintar, { conRegion: false })]
+                    : pedirObra(opciones, estado, tipo, r, repintar)),
+                ),
               ),
             ];
           }),

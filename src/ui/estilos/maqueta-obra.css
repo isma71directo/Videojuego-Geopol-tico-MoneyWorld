@@ -1,0 +1,176 @@
+/* La maqueta isométrica de una obra (tarea f43-t3). */
+.maqueta {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 260px;
+  overflow: hidden;
+}
+
+.maqueta__solar {
+  fill: #2c3b34;
+  stroke: #43564c;
+}
+
+.maqueta[data-momento='obras'] .maqueta__solar,
+.maqueta[data-momento='parada'] .maqueta__solar,
+.maqueta[data-momento='solar'] .maqueta__solar {
+  fill: #4a3f30;
+  stroke: #6b5a42;
+}
+
+.maqueta__canto {
+  fill: #1c2430;
+}
+
+.maqueta__cimiento {
+  fill: #6d6558;
+  stroke: #8d8470;
+  stroke-dasharray: 3 2;
+}
+
+.maqueta [data-tono='claro'] {
+  --cara: #c9d4e4;
+}
+
+.maqueta [data-tono='pared'] {
+  --cara: #93a5bf;
+}
+
+.maqueta [data-tono='ladrillo'] {
+  --cara: #b9785c;
+}
+
+.maqueta [data-tono='acento'] {
+  --cara: #4f9fe8;
+}
+
+.maqueta__techo {
+  fill: color-mix(in srgb, var(--cara) 88%, white);
+}
+
+.maqueta__izquierda {
+  fill: color-mix(in srgb, var(--cara) 82%, black);
+}
+
+.maqueta__derecha {
+  fill: color-mix(in srgb, var(--cara) 62%, black);
+}
+
+.maqueta__ventanas {
+  fill: #20304a;
+  opacity: 0.75;
+}
+
+.maqueta[data-momento='terminada'] .maqueta__ventanas {
+  fill: #ffe19a;
+  opacity: 0.9;
+}
+
+.maqueta__andamio {
+  fill: none;
+  stroke: #f0b429;
+  stroke-width: 0.7;
+  opacity: 0.85;
+}
+
+.maqueta__torre,
+.maqueta__pluma > path,
+.maqueta__gancho > path:first-child {
+  fill: none;
+  stroke: #f0b429;
+  stroke-width: 1;
+}
+
+.maqueta__pluma > .maqueta__contrapeso {
+  fill: #8d8470;
+  stroke: none;
+}
+
+.maqueta__carga {
+  fill: #c9d4e4;
+}
+
+.maqueta[data-momento='obras'] .maqueta__pluma {
+  animation: maqueta-pluma 9s ease-in-out infinite alternate;
+}
+
+.maqueta[data-momento='obras'] .maqueta__gancho {
+  animation: maqueta-gancho 4.5s ease-in-out infinite alternate;
+}
+
+.maqueta[data-momento='parada'] {
+  filter: saturate(0.45) brightness(0.8);
+}
+
+@keyframes maqueta-pluma {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes maqueta-gancho {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(16px);
+  }
+}
+
+.maqueta__arbol {
+  fill: #4b9a62;
+  stroke: #7a5a3a;
+}
+
+.maqueta__confeti {
+  opacity: 0;
+  animation: maqueta-confeti 3s linear infinite;
+}
+
+.maqueta__confeti[data-color='0'] {
+  fill: #ffd166;
+}
+
+.maqueta__confeti[data-color='1'] {
+  fill: #5aa9ff;
+}
+
+.maqueta__confeti[data-color='2'] {
+  fill: #ff7a6b;
+}
+
+.maqueta__confeti[data-color='3'] {
+  fill: #5fd39a;
+}
+
+.maqueta__confeti[data-color='4'] {
+  fill: #d99bff;
+}
+
+@keyframes maqueta-confeti {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(150px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maqueta * {
+    animation: none !important;
+  }
+}

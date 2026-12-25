@@ -292,6 +292,10 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   const { infraestructuras: i } = hecho;
   if (i) {
     if (i.edificios) poner('edificios', enteros(i.edificios), 'neutro');
+    if (i.plazas) {
+      const mas = hecho.tipo !== 'cierreDecidido';
+      poner('plazasObra', `${mas ? '+' : '−'}${enteros(i.plazas)}`, mas ? 'bien' : 'mal');
+    }
     if (i.meses) {
       poner('mesesObras', t('juego.infraestructuras.meses', { n: String(i.meses) }), 'neutro');
     }
@@ -416,6 +420,14 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   reparacion: 'grua',
   reparacionAcaba: 'grua',
   cierreEdificios: 'grieta',
+  obraNueva: 'grua',
+  inauguracion: 'infraestructuras',
+  obraRetrasada: 'reloj-arena',
+  obraEncarecida: 'billete',
+  obraCorrupta: 'esposas',
+  obraCaso: 'justicia',
+  obraCancelada: 'grua',
+  cierreDecidido: 'reducir',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
   planRetirado: 'plan-regional',
@@ -552,6 +564,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   vacunaLista: 'vacunaLista',
   reparacionAcaba: 'accionHecha',
   cierreEdificios: 'alertaAccidente',
+  inauguracion: 'obraInaugurada',
+  obraCorrupta: 'escandalo',
   firmaRechazada: 'firmaRechazada',
   pagoPublicado: 'escandalo',
 };

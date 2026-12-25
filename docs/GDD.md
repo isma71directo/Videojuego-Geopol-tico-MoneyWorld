@@ -1050,7 +1050,34 @@ Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o 
 
 **Los demás países** conservan menos cuando les faltan ingresos y, si les sobran, reparan lo que está peor.
 
-Los parámetros están en `src/sim/config/infraestructuras.json`. La construcción, la ampliación y el cierre llegan en la Fase 43.
+Los parámetros están en `src/sim/config/infraestructuras.json`.
+
+### 6.5 ter Cómo funcionan las obras (Fase 43)
+
+**Qué se puede hacer** en cada región, desde la pestaña «Infraestructuras» de cada ministerio o desde Política › Infraestructuras › Situación: reparar, construir edificios nuevos, ampliar los que hay y cerrar. Solo cabe una obra de cada tipo en cada región.
+
+- **Construir** es lo más caro y lo más lento, y deja lo nuevo en perfecto estado. **Ampliar** cuesta menos y tarda menos, pero cierra un 5 % mientras dura.
+- **Cerrar** ahorra personal y conservación cada año. Los demás edificios se llenan más y se pierde popularidad. Lo cerrado hay que volver a construirlo.
+- **Sin concurso:** la obra se pide y empieza ese mismo mes. No se elige contrato. Se decide todo obra a obra; el ministro no hace ninguna por su cuenta.
+- **Ritmo.** Normal o acelerado: acaba antes, pero cuesta un 20 % más, falla más a menudo y el resultado envejece antes.
+
+**La cola.** Cada ministerio hace hasta cinco obras a la vez y guarda catorce. Las demás esperan su turno, en el orden que se decida. Una obra se puede parar, reanudar, acelerar o cancelar; al cancelarla se pierde lo gastado y algo de popularidad.
+
+**El dinero.** Se paga mes a mes, según avanza. Si el ministerio invierte menos que en 2010, las obras van más despacio, y en una quiebra casi se paran. Al terminar, lo nuevo cuesta dinero cada año.
+
+**Lo que puede salir mal.** Antes de empezar se ve el riesgo de cada cosa. Depende del ministro, del ritmo y de la calidad de la justicia:
+
+- **Retraso:** más meses, con su coste.
+- **Sobrecoste:** más dinero.
+- **Corrupción:** la obra se para. Se decide si continúa la misma empresa (se pierde popularidad) o se contrata otra (se recupera dinero, pero se tardan seis meses más). Sin decisión, a los cuatro meses continúa la misma.
+
+**Qué se gana.** La inauguración da popularidad, más cuanta más falta hacía y menos si llega tarde. Las obras dan empleo mientras duran y suben la renta de su región, y una región con mejores servicios que en 2010 atrae a más gente.
+
+**Dónde se ven.** En Política › Infraestructuras, con una maqueta de cada obra que crece por plantas, y en el mapa del mundo, con una grúa en cada región. La capa «Estado de las infraestructuras» compara los países.
+
+**Los demás países** construyen donde no caben, si sus cuentas lo permiten.
+
+Los parámetros están en `src/sim/config/obras-publicas.json`.
 
 ### 6.6 Energía y electricidad
 
@@ -3439,6 +3466,14 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Efectos de la educación (Fase 41): con tiempos reales. El gasto en educación deja de mejorar el crecimiento de un año para otro y pasa a hacerlo durante décadas, según se renuevan los trabajadores. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Infraestructuras (Fase 42): se decide cuánto se conserva cada tipo y qué se repara en cada región, desde la pestaña «Infraestructuras» de su ministerio y sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Falta de conservación (Fase 42): envejecen durante años, en mal estado se cierra una parte y, si se dejan caer, hay cierres de urgencia que quitan popularidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Encargo de las obras (Fase 43): no se elige contrato ni hay concurso; la obra se pide y empieza ese mismo mes. | Decisión del jugador. |
+| 25/12/2026 | Corrupción en una obra (Fase 43): la obra se para y se decide si continúa la misma empresa o se contrata otra. | Decisión del jugador. |
+| 25/12/2026 | Quién lleva las obras (Fase 43): el jugador, una a una; el ministro no las hace por su cuenta. | Decisión del jugador. |
+| 25/12/2026 | Transporte (Fase 44): se construyen conexiones entre dos regiones, que se ven en el mapa, y puertos, aeropuertos y metro en cada región. | Decisión del jugador. |
+| 25/12/2026 | Pago del transporte (Fase 44): lo paga el Estado o lo hace una empresa a cambio de cobrar peajes durante años. | Decisión del jugador. |
+| 25/12/2026 | Centrales eléctricas (Fase 45): el Estado construye las suyas y da permisos, ayudas o prohibiciones a las empresas. | Decisión del jugador. |
+| 25/12/2026 | Maquetas de las obras (Fase 43): en perspectiva isométrica y en dos dimensiones, dibujadas con código, en lugar de 3D. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Sección nueva Política › Infraestructuras (Fase 43): junta las obras y los edificios de todos los ministerios. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

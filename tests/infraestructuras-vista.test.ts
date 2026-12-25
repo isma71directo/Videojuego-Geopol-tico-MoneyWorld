@@ -102,8 +102,8 @@ describe('ministerio › Infraestructuras', () => {
     boton('infra-ESP-galicia')!.click();
     const detalle = (): string => texto(elemento.querySelector('.infra__detalle'));
     expect(detalle()).toMatch(/Coste.*M\$.*Duración.*meses.*→ 93/);
-    boton('reparar-empezar')!.click();
-    expect(detalle()).toContain('Tiempo restante');
+    boton('obra-empezar')!.click();
+    expect(detalle()).toMatch(/En obras.*Fin previsto/);
     expect(elemento.querySelector('[data-region="ESP-galicia"] .infra__obra')).not.toBeNull();
     const hecho = partida.paises.ESP!.historial!.at(-1)!;
     expect(titularDe(hecho)).toMatch(/empieza a reparar las comisarías de Galicia/);

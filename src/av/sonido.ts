@@ -90,6 +90,7 @@ export type Efecto =
   | 'bonosALaVenta'
   | 'presionAcreedor'
   | 'obraInaugurada'
+  | 'obraEmpieza'
   | 'deudaPerdida'
   | 'accionOperacion'
   | 'accionPrograma'
@@ -510,6 +511,13 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.32, duracion: 0.14, frecuencia: 138.6, volumen: 0.17 },
     { forma: 'sine', inicio: 0.48, duracion: 0.4, frecuencia: 311.1, volumen: 0.07 },
     { forma: 'sine', inicio: 0.48, duracion: 0.4, frecuencia: 440, volumen: 0.05 },
+  ],
+  // Una obra que empieza: el motor de la excavadora y dos golpes en el metal (tarea f43-t3).
+  obraEmpieza: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 210, volumen: 0.16 },
+    { forma: 'sawtooth', inicio: 0, duracion: 0.12, frecuencia: 110, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.13, duracion: 0.06, frecuencia: 1244.5, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.21, duracion: 0.08, frecuencia: 1108.7, volumen: 0.1 },
   ],
   // Una obra que se inaugura: la tijera en la cinta y una fanfarria corta.
   obraInaugurada: [

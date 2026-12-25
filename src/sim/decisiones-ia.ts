@@ -188,6 +188,15 @@ export const DECISIONES_HACIENDA = {
   reparacion: 'transportes',
   reparacionAcaba: 'transportes',
   cierreEdificios: 'transportes',
+  // Las obras (src/sim/obras-publicas.ts).
+  obraNueva: 'transportes',
+  inauguracion: 'transportes',
+  obraRetrasada: 'transportes',
+  obraEncarecida: 'transportes',
+  obraCorrupta: 'transportes',
+  obraCaso: 'transportes',
+  obraCancelada: 'transportes',
+  cierreDecidido: 'transportes',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',

@@ -15,6 +15,13 @@ const FECHA_LARGA = new Intl.DateTimeFormat('es-ES', {
 });
 
 /** Convierte «2010-01-01» en «1 de enero de 2010». Devuelve el texto tal cual si no es una fecha. */
+/** «mar 2014»: para plazos de años. */
+export function formatearMes(fecha: string): string {
+  return new Date(`${fecha.slice(0, 7)}-15T12:00:00Z`)
+    .toLocaleDateString('es-ES', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .replace('.', '');
+}
+
 export function formatearFechaLarga(fecha: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return fecha;
   const momento = new Date(`${fecha}T00:00:00Z`);

@@ -87,6 +87,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'cambioPoblacion',
       'contagios',
       'nivelAlumnos',
+      // Las infraestructuras (Fase 43).
+      'infraestructuras',
       'crecimiento',
       'paro',
       'deuda',

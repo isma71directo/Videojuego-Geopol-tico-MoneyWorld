@@ -15,10 +15,12 @@ import { ponerMovimientos } from './movimientos-mapa';
 
 export const QUE_SE_MIRA = ['cambio', 'renta', 'paro'] as const;
 export type QueSeMira = (typeof QUE_SE_MIRA)[number];
+/** Y, en las infraestructuras, su estado y su ocupación (tarea f43-t2). */
+export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
-  que: QueSeMira;
+  que: EnElMapaRegional;
   /** Lo que vale cada región: el cambio en %, la renta (1 = la media) o el paro en %. */
   valores: Readonly<Record<string, number>>;
   texto: (valor: number) => string;
@@ -33,8 +35,18 @@ export interface MapaDeRegiones {
   poner(valores: Readonly<Record<string, number>>): void;
 }
 
-const capaDe = (que: QueSeMira): CapaDatos | null =>
-  que === 'renta' ? null : capaPorId(que === 'cambio' ? 'cambioPoblacion' : 'paro');
+/** La ocupación, en % (por encima de 100 no caben). */
+const TRAMOS_USO = [70, 80, 90, 100, 110, 125];
+const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
+  cambio: 'cambioPoblacion',
+  paro: 'paro',
+  edificios: 'infraestructuras',
+  uso: 'paro',
+};
+function capaDe(que: EnElMapaRegional): CapaDatos | null {
+  const capa = que === 'renta' ? null : capaPorId(CAPA[que]);
+  return capa && que === 'uso' ? { ...capa, tramos: TRAMOS_USO } : capa;
+}
 
 export function mapaDeRegiones({
   lugares,

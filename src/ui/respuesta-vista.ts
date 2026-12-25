@@ -8,6 +8,7 @@ import { escenaHuelga } from '../av/escena-huelga';
 import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, enteros, textoTipo } from '../compartido/formato';
+import { maquetaObra } from '../av/maqueta-obra';
 import { t } from '../i18n';
 import type { Acontecimiento, PaisConDatos } from '../sim/acontecimientos';
 import {
@@ -599,6 +600,18 @@ function accionesAnte(hecho: Acontecimiento): HTMLElement | null {
   );
 }
 
+/** La maqueta de la obra de la que se habla. */
+function maquetaDelHecho({ tipo, infraestructuras: i }: Acontecimiento): HTMLElement[] {
+  if (!i?.que || (tipo !== 'inauguracion' && tipo !== 'obraCorrupta')) return [];
+  return [
+    el(
+      'div',
+      { class: 'respuesta__maqueta' },
+      maquetaObra(i.que, 0.6, tipo === 'inauguracion' ? 'terminada' : 'parada'),
+    ),
+  ];
+}
+
 /** El contenido de la ventana de un hecho. */
 export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   const estado = fuente!.partida.paises[hecho.pais] as PaisConDatos;
@@ -615,6 +628,8 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
           apoyo: hecho.huelga?.apoyo ?? 0.17 * hecho.intensidad,
         })
       : null,
+    // (Una obra que se inaugura, o con un caso de corrupción, con su maqueta: tarea f43-t3.)
+    ...maquetaDelHecho(hecho),
     el(
       'div',
       { class: 'respuesta__cabecera' },

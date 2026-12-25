@@ -8,6 +8,7 @@
 import { bancoDelPais } from './banco-central';
 import { habitantes } from './demografia';
 import { pibNominal, type EconomiaPais } from './economia';
+import { conInfraestructuras, estadoDeTodas } from './infraestructuras';
 import type { Partida } from './partida';
 import { saldo } from './presupuesto';
 
@@ -114,6 +115,7 @@ export const CAMPOS_VIVOS = [
   'cambioPoblacion',
   'contagios',
   'nivelAlumnos',
+  'estadoEdificios',
 ] as const;
 export type CampoVivo = (typeof CAMPOS_VIVOS)[number];
 export const esCampoVivo = (campo: string): campo is CampoVivo =>
@@ -160,6 +162,8 @@ export function datoVivo(
       return estado.demografia && de2010.poblacion
         ? (habitantes(estado.demografia) / de2010.poblacion - 1) * 100
         : null;
+    case 'estadoEdificios':
+      return conInfraestructuras(estado) ? estadoDeTodas(estado) : null;
     case 'nivelAlumnos':
       return estado.educacion?.nota ?? null;
     case 'contagios':
