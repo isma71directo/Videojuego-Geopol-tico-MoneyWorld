@@ -13,6 +13,7 @@ import {
   enlacesDe,
   INFRA,
   mismoEnlace,
+  paisDe,
   ponerLoNuevo,
   porRegiones,
   zonasDe,
@@ -77,7 +78,7 @@ export function conexiones(estado: InfraCompleta): number[] {
       puntos[j]! += vale * va[tipo][j]! * (minima + mas * Math.sqrt(parte[i]!));
     }
   }
-  for (const { region, hay } of pasosDe(zonas[0]!.slice(0, 3), zonas)) {
+  for (const { region, hay } of pasosDe(paisDe(estado, zonas), zonas)) {
     const k = donde.get(region);
     if (k === undefined) continue;
     for (const tipo of hay) puntos[k]! += C[tipo] * C.frontera * va[tipo][k]!;

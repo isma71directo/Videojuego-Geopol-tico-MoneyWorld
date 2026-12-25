@@ -1079,6 +1079,37 @@ Los parámetros están en `src/sim/config/infraestructuras.json`.
 
 Los parámetros están en `src/sim/config/obras-publicas.json`.
 
+### 6.5 quater Cómo funciona el transporte (Fase 44)
+
+**Qué hay en cada región.** Carreteras, autopistas, vías de tren, alta velocidad y metro (en kilómetros), puertos (en toneladas) y aeropuertos (en viajeros). Se conservan, envejecen, se reparan, se amplían y se cierran como las demás infraestructuras (6.5 bis y 6.5 ter), desde el Ministerio de Transportes.
+
+**Los enlaces.** Las autopistas, los trenes y la alta velocidad unen dos regiones vecinas. Se construyen entre las dos: cuestan según los kilómetros y tardan más cuanto más largos son. Las líneas que en 2010 ya estaban en obras continúan y no son un gasto nuevo.
+
+- **Quién los usa.** Antes de empezar se ve el uso previsto: depende de la gente y de la producción que une, de la distancia y de lo que ya llega a cada lado. El uso real se conoce al inaugurar y puede quedar por debajo. Una línea casi vacía cuesta lo mismo y une poco.
+- **Cerrar** uno ahorra su conservación, pero aísla y se pierde popularidad.
+
+**Quién paga.** El Estado, o una empresa que cobra peajes durante 25 años:
+
+- La empresa construye y conserva; al Estado no le cuesta nada. A cambio lo usa menos gente, conecta menos y gusta la mitad.
+- Solo lo hace si cuenta con usuarios suficientes.
+- El Estado puede rescatarlo cuando quiera: paga lo que a la empresa le falta por cobrar, quita los peajes y se queda con la conservación.
+- Si pasa muy poca gente, la empresa puede dejar de cubrir gastos. Se decide si se rescata (más barato) o se permite que cierre; sin decisión, cierra a los cuatro meses.
+- Al terminar el plazo pasa al Estado sin coste y sin peajes.
+
+**La conexión de cada región,** de 0 a 100. Suman sus enlaces (más si la vecina produce mucho), sus carreteras, su metro, sus puertos, sus aeropuertos y sus pasos de frontera, según el estado y la ocupación de cada uno. De ella dependen:
+
+- **La producción del país,** que se nota en unos dos años y medio, y las ventas al exterior.
+- **La renta de la región** frente a las demás.
+- **La gente que atrae** la región.
+
+Si las redes se dejan caer, todo eso baja.
+
+**Dónde se ve.** En Política › Infraestructuras › Transporte, con la red de cada país dibujada y el tráfico en movimiento, y en el mapa del mundo con la capa «Red de transporte».
+
+**Los demás países** hacen el enlace que más falta les hace, si sus cuentas lo permiten, y más a menudo cuanto más crecen.
+
+Los parámetros están en `src/sim/config/transporte.json` y las redes de 2010, en `src/sim/config/red-2010.json`.
+
 ### 6.6 Energía y electricidad
 
 **Generación por tipo:** carbón, gas, fuel, nuclear, hidráulica, eólica terrestre y marina, solar fotovoltaica y térmica, biomasa, geotérmica y, en el futuro, fusión y otras (según tecnología).
@@ -3472,6 +3503,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Transporte (Fase 44): se construyen conexiones entre dos regiones, que se ven en el mapa, y puertos, aeropuertos y metro en cada región. | Decisión del jugador. |
 | 25/12/2026 | Pago del transporte (Fase 44): lo paga el Estado o lo hace una empresa a cambio de cobrar peajes durante años. | Decisión del jugador. |
 | 25/12/2026 | Centrales eléctricas (Fase 45): el Estado construye las suyas y da permisos, ayudas o prohibiciones a las empresas. | Decisión del jugador. |
+| 25/12/2026 | Conexión de cada región (Fase 44): un índice de 0 a 100 con sus enlaces, carreteras, metro, puertos, aeropuertos y pasos de frontera. Cambia la producción, las ventas al exterior, la renta y la gente que atrae. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Uso de los enlaces (Fase 44): se ve el previsto antes de empezar, y el real se conoce al inaugurar. Un enlace que usa poca gente une poco y cuesta lo mismo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Peajes (Fase 44): 25 años; el Estado puede rescatarlos en cualquier momento, y la empresa puede quebrar si pasa poca gente. También valen para el metro, los puertos y los aeropuertos. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Obras heredadas (Fase 44): las líneas de alta velocidad que estaban en obras en 2010 continúan y no son un gasto nuevo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Maquetas de las obras (Fase 43): en perspectiva isométrica y en dos dimensiones, dibujadas con código, en lugar de 3D. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Sección nueva Política › Infraestructuras (Fase 43): junta las obras y los edificios de todos los ministerios. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 

@@ -105,6 +105,12 @@ describe('las redes de 2010 (tarea f44-t1)', () => {
       }
     }
     expect(enlaces).toBeGreaterThan(4000);
+    // Un país sin regiones también tiene sus carreteras, su puerto y su frontera.
+    const mco = de(partida, 'MCO');
+    expect(zonasDe(mco)).toEqual(['']);
+    expect(resumenDe(mco, 'carreteras').cap).toBeGreaterThan(10);
+    expect(resumenDe(mco, 'puertos').cap).toBeGreaterThan(0);
+    expect(conexiones(mco)[0]).toBeGreaterThan(10);
   });
 
   it('España tiene la alta velocidad de 2010 y dos líneas en obras', () => {

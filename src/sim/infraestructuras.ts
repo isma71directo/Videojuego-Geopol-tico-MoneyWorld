@@ -161,6 +161,8 @@ export interface Conexion {
 }
 
 export interface Infraestructuras {
+  /** En los países sin regiones, el suyo. */
+  pais?: string;
   redes: Record<TipoInfra, RedInfra>;
   /** Lo que se conserva cada tipo (1, como en 2010). */
   conserva: Record<TipoInfra, number>;
@@ -245,8 +247,13 @@ const REPARTOS = new Map<string, Reparto>();
 const semilla = (texto: string): number =>
   [...texto].reduce((n, letra) => (n * 31 + letra.charCodeAt(0)) % 2147483647, 7);
 
-function repartoDe2010(zonas: readonly string[], tipo: TipoInfra): Reparto {
-  const pais = zonas[0]!.slice(0, 3);
+/** El país de unas infraestructuras: el de sus regiones o, si no tiene, el que se anotó. */
+export const paisDe = (
+  { infraestructuras: i }: Pick<InfraCompleta, 'infraestructuras'>,
+  zonas: readonly string[],
+): string => i.pais ?? zonas[0]!.slice(0, 3);
+
+function repartoDe2010(pais: string, zonas: readonly string[], tipo: TipoInfra): Reparto {
   const clave = `${pais}-${tipo}`;
   const hecho = REPARTOS.get(clave);
   if (hecho && hecho.cap.length === zonas.length) return hecho;
@@ -374,7 +381,7 @@ export function ponerInfraestructuras(partida: Pick<Partida, 'paises' | 'fecha'>
     const base = antes?.base ?? ({} as Infraestructuras['base']);
     for (const tipo of faltan) {
       const D = INFRA[tipo];
-      const r = repartoDe2010(zonas, tipo);
+      const r = repartoDe2010(pais, zonas, tipo);
       const media = entre(
         E.base + E.servicio * (presupuesto.servicios?.base[D.ministerio] ?? 50) + D.estado,
         12,
@@ -409,6 +416,7 @@ export function ponerInfraestructuras(partida: Pick<Partida, 'paises' | 'fecha'>
       Object.fromEntries(TIPOS_INFRA.map((tipo) => [tipo, de(tipo)])) as Record<TipoInfra, T>;
     estado.infraestructuras = {
       ...antes,
+      ...(estado.territorio ? {} : { pais }),
       redes,
       conserva: todos((tipo) => antes?.conserva[tipo] ?? 1),
       obras: antes?.obras ?? [],
@@ -493,7 +501,7 @@ export interface InfraRegional {
 export function porRegiones(estado: InfraCompleta, tipo: TipoInfra): InfraRegional[] {
   const { infraestructuras: i } = estado;
   const zonas = zonasDe(estado);
-  const r = repartoDe2010(zonas, tipo);
+  const r = repartoDe2010(paisDe(estado, zonas), zonas, tipo);
   const viven = partes(estado);
   const { cap, estado: estados } = i.redes[tipo];
   const base = i.base[tipo];
@@ -758,9 +766,10 @@ export function impedimentoObra(
   tipo: TipoInfra,
   region: string,
 ): ImpedimentoObra | null {
-  if (tipo === 'puertos' && region) {
-    const puertos = redDe2010(region.slice(0, 3), 'p') ?? [];
-    if (!((puertos[zonasDe({ territorio }).indexOf(region)] ?? 0) > 0)) return 'sinMar';
+  if (tipo === 'puertos') {
+    const zonas = zonasDe({ territorio });
+    const puertos = redDe2010(paisDe({ infraestructuras: i }, zonas), 'p') ?? [];
+    if (!((puertos[zonas.indexOf(region)] ?? 0) > 0)) return 'sinMar';
   }
   if (i.obras.some((o) => o.tipo === tipo && !o.hasta && o.region === region)) return 'enObras';
   return colaDe(i, INFRA[tipo].ministerio).length >= obras.cola.maximo ? 'demasiadas' : null;
@@ -798,7 +807,7 @@ export function mesDeInfraestructuras(estado: EstadoConInfra): ObraInfra[] {
   for (const tipo of TIPOS_INFRA) {
     const red = i.redes[tipo];
     const base = i.base[tipo];
-    const r = repartoDe2010(zonas, tipo);
+    const r = repartoDe2010(paisDe(estado, zonas), zonas, tipo);
     const antes = i.usan[tipo];
     // (Si crecen los que las usan, con el mismo dinero por persona se hacen plazas para ellos.)
     const mas = antes > 0 ? Math.max(1, ahora[tipo] / antes) : 1;
@@ -912,7 +921,7 @@ export function enlacesDe(
 ): EnlaceDeHoy[] {
   const zonas = zonasDe(estado);
   const cambiados = estado.infraestructuras.enlaces ?? [];
-  return vecindadesDe(zonas[0]!.slice(0, 3), zonas).map((v) => {
+  return vecindadesDe(paisDe(estado, zonas), zonas).map((v) => {
     const suyos = cambiados.filter(
       (e) => (e.a === v.a && e.b === v.b) || (e.a === v.b && e.b === v.a),
     );
@@ -967,7 +976,7 @@ function loQueAtraen(estado: InfraCompleta): number[] {
   const zonas = zonasDe(estado);
   const total = zonas.map(() => 0);
   for (const tipo of EDIFICIOS) {
-    const r = repartoDe2010(zonas, tipo);
+    const r = repartoDe2010(paisDe(estado, zonas), zonas, tipo);
     const filas = porRegiones(estado, tipo);
     // (La media del país, como en resumenDe.)
     const cap = suma(filas.map((f) => f.cap)) || 1;

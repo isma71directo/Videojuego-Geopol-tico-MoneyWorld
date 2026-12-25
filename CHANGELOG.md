@@ -7,6 +7,21 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.45.0 - 2026-12-25
+
+Fase 44: transporte.
+
+### Añadido
+
+- **Redes de transporte** de cada región: carreteras, autopistas, trenes, alta velocidad, metro, puertos y aeropuertos.
+  Se conservan, se reparan, se amplían y se cierran como los demás edificios.
+- **Enlaces entre regiones vecinas,** con el uso previsto antes de empezar. El real se conoce al inaugurar.
+- **Peajes:** una empresa construye y conserva a cambio de cobrar durante 25 años. Se puede rescatar; si pasa poca
+  gente, puede quebrar.
+- **Conexión de cada región,** de 0 a 100, con efecto en la producción, las ventas al exterior, la renta y la población.
+- **Pestaña «Transporte»** en Política › Infraestructuras y capa «Red de transporte» en el mapa, con tráfico animado.
+- Las líneas de alta velocidad que estaban en obras en 2010 continúan.
+
 ## 0.44.0 - 2026-12-25
 
 Fase 43: construcción y gestión de obras.

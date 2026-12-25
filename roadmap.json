@@ -1,15 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.44.0",
-  "actualizado": "2026-12-25T21:29:51Z",
-  "faseActiva": "fase-44",
+  "versionActual": "0.45.0",
+  "actualizado": "2026-12-25T21:34:45Z",
+  "faseActiva": "fase-45",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fase 44 (transporte) en curso: redes de cada región, enlaces entre regiones que paga el Estado o una empresa con peajes, conexión de 0 a 100 con efecto en la producción, la renta y las ventas al exterior, y pestaña Transporte.",
-    "siguientePaso": "Terminar f44-t3 (fotos, partidas largas) y cerrar la v0.45.0.",
+    "resumen": "Cerrada la Fase 44 (v0.45.0): redes de transporte por región, enlaces entre regiones que paga el Estado o una empresa con peajes, conexión de 0 a 100 con efecto en la economía, pestaña Transporte y capa en el mapa.",
+    "siguientePaso": "Fase 45 (energía): f45-t1, centrales por tipo y región con los datos de 2010.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.44.0 (fases 36 a 43). Mientras tanto se sigue con la Fase 44 en la misma rama.",
-      "Respondido el 25/12/2026: obras sin elegir contrato (1B); la corrupción para la obra y se decide (2A); el jugador lleva las obras una a una (3A); transporte por conexiones entre regiones (4A); lo paga el Estado o una empresa con peajes (5A); el Estado construye sus centrales y regula las de las empresas (6A).",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.45.0 (fases 36 a 44). Mientras tanto se sigue con la Fase 45 en la misma rama.",
+      "Respondido el 25/12/2026: el Estado construye sus centrales y da permisos, ayudas o prohibiciones a las empresas (6A).",
+      "Preguntas de energía, escritas en el chat (sin respuesta se hace la opción A): 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2303,7 +2304,7 @@
       "dependeDe": ["fase-43"],
       "hechoCuando": "El transporte influye en la economía regional",
       "pruebaJugador": "Ver la red de alta velocidad de España en 2010 en la capa de transporte",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f44-t1",
@@ -2322,9 +2323,9 @@
         {
           "id": "f44-t3",
           "titulo": "Audiovisual: trazado de las redes en el mapa con tráfico animado, iconos de cada medio y capa de transporte",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5754,6 +5755,18 @@
         "Las obras dan empleo y renta a su región; una región con mejores servicios atrae a más gente",
         "Sección nueva Política › Infraestructuras, con las obras y la situación de todos los ministerios",
         "Maquetas que crecen por plantas, grúas en el mapa del mundo y una capa con el estado de las infraestructuras"
+      ]
+    },
+    {
+      "version": "0.45.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Carreteras, autopistas, trenes, alta velocidad, metro, puertos y aeropuertos en cada región de cada país",
+        "Enlaces nuevos entre dos regiones vecinas, con coste, fecha de fin, uso previsto y lo que mejora la conexión de cada una",
+        "Los paga el Estado o los hace una empresa a cambio de peajes, que se puede rescatar y también puede quebrar",
+        "Conexión de cada región de 0 a 100: cambia la producción, las ventas al exterior, la renta y la gente que atrae",
+        "Pestaña Transporte en Política › Infraestructuras, con la red dibujada y el tráfico en movimiento",
+        "Capa «Red de transporte» en el mapa del mundo, siete maquetas nuevas de obras y seis iconos"
       ]
     }
   ]
