@@ -112,8 +112,6 @@
     "precio": 0.1,
     "meses": 6
   },
-  "$comentarioFuera": "Lo que se puede comprar o vender de más a los vecinos, frente a la demanda de 2010 («frontera»: si los hay; «compraba»: por lo que ya se compraba).",
-  "fuera": { "frontera": 0.1, "compraba": 0.5, "vende": 0.12, "vendia": 0.4 },
   "$comentarioEmpresas": "Las empresas construyen para que se pueda producir entre «sobra» veces lo que se gasta, mirando «mira» años adelante y como mucho «alMes» de la demanda. Un tipo les interesa por lo que se paga la electricidad (más, si escasea) y las ayudas frente a lo que cuesta: entre «desde» y «desde» + «hasta». «conAyuda»: lo que hacen de más al mes con cada nivel de ayuda, frente a la demanda.",
   "empresas": {
     "sobra": [1.12, 1.35],

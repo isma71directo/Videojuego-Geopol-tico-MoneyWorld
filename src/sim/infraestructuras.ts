@@ -31,6 +31,7 @@ import {
 } from './energia-2010';
 import type { EstadoPais, Partida } from './partida';
 import type { Ministerio, PresupuestoPais } from './presupuesto';
+import { lineasDe2010 } from './red-electrica-2010';
 import {
   enObrasEn2010,
   redDe2010,
@@ -66,7 +67,7 @@ export interface DefinicionInfra {
   varia: [number, number];
   ciudad: number;
   /** Las de transporte: su letra en red-2010.json, si solo cambian con obras y si unen dos regiones. */
-  red?: LetraRed | 'e';
+  red?: LetraRed | 'e' | 'l';
   fija?: boolean;
   enlace?: boolean;
   /** Las centrales eléctricas (Fase 45): se miden en megavatios y uno cuesta lo mismo en casi todas partes. */
@@ -110,7 +111,7 @@ export interface ObraInfra {
   id: string;
   tipo: TipoInfra;
   region: string;
-  /** En un enlace, la otra región. */
+  /** En un enlace, la otra región; en una línea eléctrica con otro país, su código. */
   hasta?: string;
   /** La hace una empresa a cambio de cobrar peajes (tarea f44-t2). */
   paga?: 'empresa';
@@ -129,6 +130,8 @@ export interface ObraInfra {
   /** Las plazas y los edificios que añade (construir y ampliar). */
   plazas?: number;
   edificios?: number;
+  /** En una línea eléctrica (Fase 46), los megavatios que caben de más. */
+  mw?: number;
   /** En un enlace: los que lo usarán de verdad, frente a los que caben, y los que se esperaban. */
   usan?: number;
   previstos?: number;
@@ -265,7 +268,7 @@ interface Reparto {
   estado: number[];
 }
 const REPARTOS = new Map<string, Partial<Record<TipoInfra, Reparto>>>();
-const semilla = (texto: string): number =>
+export const semilla = (texto: string): number =>
   [...texto].reduce((n, letra) => (n * 31 + letra.charCodeAt(0)) % 2147483647, 7);
 
 /** El país de unas infraestructuras: el de sus regiones o, si no tiene, el que se anotó. */
@@ -281,11 +284,14 @@ function repartoDe2010(pais: string, zonas: readonly string[], tipo: TipoInfra):
   if (hecho && hecho.cap.length === zonas.length) return hecho;
   const { varia, ciudad, red } = INFRA[tipo];
   const de2010 = regionesIniciales(pais);
-  const suyas = esCentral(tipo)
-    ? centralesDe2010(pais, tipo)
-    : red && red !== 'e'
-      ? redDe2010(pais, red)
-      : null;
+  const suyas =
+    red === 'l'
+      ? lineasDe2010(pais)
+      : esCentral(tipo)
+        ? centralesDe2010(pais, tipo)
+        : red && red !== 'e'
+          ? redDe2010(pais, red)
+          : null;
   const filas = zonas.map((id, k) => {
     const { hab = 1, renta = 1, urb = 0.5 } = de2010[id] ?? {};
     const azar = crearAzar(semilla(`${id}${tipo}`));
@@ -358,16 +364,17 @@ const cargaDe2010 = (pais: string, tipo: TipoCentral): number =>
   energiaDe2010(pais)?.carga[tipo] || energia.tipos[tipo].carga;
 
 /** Los que usan cada tipo: enfermos, alumnos, universitarios, presos y habitantes. */
-function losQueUsan({
-  demografia: d,
-  educacion: e,
-  economia,
-}: InfraCompleta): Record<Exclude<TipoInfra, TipoCentral>, number> {
+function losQueUsan(
+  { demografia: d, educacion: e, economia, energia: luz }: InfraCompleta,
+  pais: string,
+): Record<Exclude<TipoInfra, TipoCentral>, number> {
   const edad = (grupo: number): number => (d.h[grupo] ?? 0) + (d.m[grupo] ?? 0);
   const gente = habitantes(d);
   return {
     hospitales: usuarios(d, 'sanidad'),
     ...losQueViajan(gente, economia),
+    // (Por las líneas eléctricas, lo que gasta el país: GWh al año.)
+    lineas: 1000 * (luz?.demanda ?? energiaDe2010(pais)?.demanda ?? 1),
     colegios:
       0.4 * edad(0) * (e?.infantil ?? 0.5) +
       edad(1) * (e?.primaria ?? 0.9) +
@@ -410,7 +417,7 @@ export function ponerInfraestructuras(partida: Pick<Partida, 'paises' | 'fecha'>
     const faltan = TIPOS_INFRA.filter((tipo) => !antes?.redes[tipo]);
     if (!economia || !presupuesto || !demografia || faltan.length === 0) continue;
     const completo = estado as unknown as InfraCompleta;
-    const usan = { ...losQueUsan(completo), ...loQueDan(pais) };
+    const usan = { ...losQueUsan(completo, pais), ...loQueDan(pais) };
     const zonas = zonasDe(estado);
     const gente = habitantes(demografia);
     const [presos, llenas, policias] = PROPIOS[pais] ?? ENTEROS[economia.nivelRenta];
@@ -594,6 +601,15 @@ const abiertasDe2010 = (i: Infraestructuras, tipo: TipoInfra, r: Reparto): numbe
 };
 const estadoDe2010 = (media: number, r: Reparto, k: number): number =>
   entre(media + r.estado[k]!, 8, 94);
+/** El estado que tenían en 2010 las de cada región. */
+export function estadosDe2010(
+  estado: Pick<InfraCompleta, 'infraestructuras' | 'territorio'>,
+  tipo: TipoInfra,
+): number[] {
+  const zonas = zonasDe(estado);
+  const r = repartoDe2010(paisDe(estado, zonas), zonas, tipo);
+  return zonas.map((_, k) => estadoDe2010(estado.infraestructuras.base[tipo].estado, r, k));
+}
 
 /** Lo que se pasa de lo que cabe, de media (tanto por uno). */
 function excesoDe(estado: InfraCompleta, tipo: TipoInfra): number {
@@ -693,6 +709,12 @@ export function loQueSeCuidan(estado: InfraCompleta, tipo: TipoInfra): number {
     max,
   );
 }
+/** Lo que se invierte en las de un tipo por cada uno que las usa, frente a 2010 y a lo que piden. */
+export const inversionEn = (estado: InfraCompleta, tipo: TipoInfra): number =>
+  frente(
+    porUso(estado, tipo, 'inversion', estado.infraestructuras.usan[tipo]),
+    estado.infraestructuras.base[tipo].invierte,
+  ) / exigencia(estado, tipo);
 /** El estado al que se va, cuidándolas así, desde el de 2010. */
 export const estadoAlQueVa = (de2010: number, cuida: number): number =>
   conEseCuidado(de2010, cuidado(cuida));
@@ -827,7 +849,8 @@ export type ImpedimentoObra =
   | 'sinEmpresa'
   | 'sinRio'
   | 'prohibida'
-  | 'sinTecnica';
+  | 'sinTecnica'
+  | 'sinAcuerdo';
 export function impedimentoReparar(
   estado: InfraCompleta,
   tipo: TipoInfra,
@@ -882,7 +905,7 @@ export function mesDeInfraestructuras(estado: EstadoConInfra, conCalidad = true)
   const pais = paisDe(estado, zonas);
   const viven = partes(estado);
   // (Lo que dan las centrales lo pone src/sim/energia.ts.)
-  const ahora = { ...i.usan, ...losQueUsan(estado) };
+  const ahora = { ...i.usan, ...losQueUsan(estado, pais) };
   const [min, max] = C.limites as [number, number];
   for (const tipo of TIPOS_INFRA) {
     const red = i.redes[tipo];
@@ -953,6 +976,7 @@ export function ponerLoNuevo(
     for (const una of [region, hasta]) {
       ponerLoNuevo(estado, { ...obra, region: una, hasta: undefined, plazas: plazas / 2 });
     }
+    if (tipo === 'lineas') return;
     i.enlaces = [
       ...(i.enlaces ?? []).filter((e) => !mismoEnlace(e, region, hasta, tipo)),
       { a: region, b: hasta, tipo: tipo as TipoEnlace, ...(paga ? { peaje: true as const } : {}) },

@@ -7819,6 +7819,11 @@
           "nombre": "Centrales",
           "menos": "Ninguna",
           "mas": "Más potencia"
+        },
+        "luz": {
+          "nombre": "Electricidad",
+          "menos": "Recibe de otras",
+          "mas": "Le sobra"
         }
       },
       "region": {
@@ -8629,6 +8634,14 @@
           "los": "las centrales de biomasa",
           "uno": "central de biomasa",
           "varios": "centrales de biomasa"
+        },
+        "lineas": {
+          "nombre": "Líneas eléctricas",
+          "unidad": "km",
+          "los": "las líneas eléctricas",
+          "uno": "línea eléctrica",
+          "varios": "líneas eléctricas",
+          "enlace": "Línea eléctrica"
         }
       },
       "cifras": {
@@ -8655,7 +8668,8 @@
         "hidraulica": "Potencia instalada",
         "eolica": "Potencia instalada",
         "solar": "Potencia instalada",
-        "biomasa": "Potencia instalada"
+        "biomasa": "Potencia instalada",
+        "lineas": "Red de alta tensión"
       },
       "niveles": {
         "ruina": "En ruinas: buena parte está cerrada",
@@ -8760,7 +8774,8 @@
         "sinEmpresa": "Ninguna empresa lo haría: los usuarios previstos son pocos para cobrar peajes.",
         "sinRio": "No quedan ríos con agua suficiente en la región.",
         "prohibida": "Las centrales nuevas de este tipo están prohibidas o tienen fecha de cierre. Antes hay que permitirlas.",
-        "sinTecnica": "El país no tiene la técnica necesaria. Hace falta más renta por habitante, o un programa de ayudas para esta energía."
+        "sinTecnica": "El país no tiene la técnica necesaria. Hace falta más renta por habitante, o un programa de ayudas para esta energía.",
+        "sinAcuerdo": "El otro país está en quiebra y no puede pagar su mitad de la línea."
       },
       "situaciones": {
         "caso": "Parada: caso de corrupción",
@@ -9092,7 +9107,69 @@
         "deja": "deja de pagar las ayudas prometidas a {los}",
         "y": " y "
       },
-      "cadaUna": "Cada una tiene unos {n}."
+      "cadaUna": "Cada una tiene unos {n}.",
+      "partes": {
+        "titulo": "Partes de la electricidad",
+        "produccion": "Producción y consumo",
+        "centrales": "Centrales",
+        "red": "Red eléctrica"
+      },
+      "red": {
+        "titulo": "Red eléctrica",
+        "largo": "Longitud de la red",
+        "llenas": "Líneas saturadas",
+        "de": "{n} de {total}",
+        "atasco": "Producida con centrales más caras por falta de líneas",
+        "pierde": "Producción que se pierde por falta de líneas",
+        "sinLlegar": "No llega a su destino",
+        "dato": "produce el {n} % de lo que consume",
+        "cargas": {
+          "holgada": "Con capacidad libre",
+          "cargada": "Muy cargada (70 % o más)",
+          "llena": "Saturada (95 % o más)"
+        },
+        "masLlenas": "Las líneas más cargadas",
+        "columnas": {
+          "linea": "Línea",
+          "con": "Con",
+          "pais": "País",
+          "cabe": "Capacidad",
+          "pasa": "Hora de más consumo",
+          "intercambio": "Intercambio al año",
+          "carga": "Carga",
+          "obra": "Obra"
+        },
+        "ampliar": "Ampliar",
+        "construir": "Construir",
+        "enObras": "En obras",
+        "elige": "Una región del mapa o de la lista muestra todas sus líneas.",
+        "produce": "Producción",
+        "gasta": "Consumo",
+        "recibe": "Recibe de fuera",
+        "envia": "Envía fuera",
+        "estadoLineas": "Estado de sus líneas",
+        "km": "{n} km",
+        "porMar": "{n} km, cable submarino",
+        "desde": "Desde {region}, {n} km",
+        "entran": "Entran {n}",
+        "salen": "Salen {n}",
+        "compras": "Compra: {n}",
+        "ventas": "Venta: {n}",
+        "aislada": "La región no está unida a otras: solo cuenta con sus propias centrales.",
+        "sinRegiones": "El país no tiene regiones: toda la electricidad está en la misma red.",
+        "vecinos": "Intercambios con otros países",
+        "saldo": {
+          "compra": "Compra al año, en total",
+          "vende": "Venta al año, en total"
+        },
+        "capacidad": "Capacidad con todos ellos",
+        "notaVecinos": "Se compra donde es más barata y se vende a quien la paga más cara, hasta donde permiten las líneas. Si a un vecino le falta electricidad, vende menos.",
+        "circuitos": "Circuitos",
+        "mas": "Capacidad nueva",
+        "carga": "Carga de la línea",
+        "mitad": "Cada país paga la mitad. El coste es la parte propia; {pais} paga la otra.",
+        "comoFunciona": "La electricidad va de las regiones donde sobra a las que la necesitan. Si una línea se satura, hay que encender centrales más caras cerca del consumo, se pierde parte de lo producido y, en el peor caso, a una región no le llega. Con inversión del ministerio, las líneas saturadas crecen poco a poco; una obra las amplía de una vez."
+      }
     }
   },
   "hojaDeRuta": {
@@ -9354,6 +9431,7 @@
       "central-nuclear": "Central nuclear",
       "central-hidraulica": "Central hidráulica",
       "central-eolica": "Parque eólico",
+      "linea-electrica": "Línea eléctrica",
       "central-solar": "Planta solar",
       "central-biomasa": "Central de biomasa"
     },

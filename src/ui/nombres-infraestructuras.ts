@@ -7,6 +7,7 @@ import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoEnergia } from '../sim/decidir-energia';
 import { INFRA, type TipoInfra } from '../sim/infraestructuras';
 import { nombreRegion } from '../sim/regiones';
+import { nombrePais } from './hechos-vista';
 
 export const ICONO_INFRA: Readonly<Record<TipoInfra, NombreIcono>> = {
   hospitales: 'hospital',
@@ -29,6 +30,7 @@ export const ICONO_INFRA: Readonly<Record<TipoInfra, NombreIcono>> = {
   eolica: 'central-eolica',
   solar: 'central-solar',
   biomasa: 'central-biomasa',
+  lineas: 'linea-electrica',
 };
 /** Lo que se cuenta: edificios o, en el transporte, kilómetros, toneladas o viajeros. */
 export const cantidadInfra = (
@@ -61,9 +63,12 @@ const conDecimal = (n: number): string =>
 export const nombreEnlace = (tipo: TipoInfra, a: string, b: string): string =>
   t('juego.transporte.enlace', {
     tipo: t(`juego.infraestructuras.tipos.${tipo}.enlace`),
-    a: nombreRegion(a),
-    b: nombreRegion(b),
+    a: nombreSitio(a),
+    b: nombreSitio(b),
   });
+/** El de una región o, si es un código de país, el del país. */
+export const nombreSitio = (id: string): string =>
+  id.length === 3 ? nombrePais(id) : nombreRegion(id);
 
 /** «Hospitales», y lo que cabe en ellos: «camas». */
 export const nombreInfra = (tipo: TipoInfra): string =>

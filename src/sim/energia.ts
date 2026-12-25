@@ -20,6 +20,7 @@ import {
   CENTRALES,
   centralesDe2010,
   energiaDe2010,
+  recursoDe,
   USOS_ENERGIA,
   type Energia2010,
   type TipoCentral,
@@ -28,6 +29,7 @@ import {
 import {
   conInfraestructuras,
   INFRA,
+  inversionEn,
   paisDe,
   parteAbierta,
   zonasDe,
@@ -36,12 +38,22 @@ import {
   type TipoInfra,
 } from './infraestructuras';
 import type { Partida } from './partida';
-import { pasosDe } from './red';
+import {
+  llevar,
+  mesDeIntercambios,
+  mirarLoQuePuede,
+  porLasFronteras,
+  redDe2010,
+  reforzar,
+  restoDe,
+  TWH,
+  type RedElectrica,
+  type RepartoRed,
+} from './red-electrica';
 
 const T = config.tipos;
 const C = config.cuesta;
 const D = config.demanda;
-const F = config.fuera;
 const X = config.empresas;
 const R = config.retiro;
 const E = config.efectos;
@@ -99,6 +111,8 @@ export interface Energia {
   pagado?: PorTipo<number>;
   /** Lo que ha cambiado la producción del país por lo que cuesta y por lo que falta. */
   puesto: [coste: number, falta: number];
+  /** Las líneas y lo que se compra a cada vecino (Fase 46). */
+  red: RedElectrica;
   /** La última vez que se avisó de que falta. */
   aviso?: string;
   /** Lo que ha producido cada tipo al empezar cada año (en el país del jugador, para el gráfico). */
@@ -122,23 +136,6 @@ const porTipo = <V>(de: (tipo: TipoCentral) => V): Record<TipoCentral, V> =>
 
 // ── Lo que da de sí cada región ──
 
-/** Lo que dan el viento y el sol de cada región, frente a la media de donde había centrales en 2010. */
-const RECURSOS = new Map<string, Partial<Record<TipoCentral, readonly number[]>>>();
-export function recursoDe(pais: string, tipo: TipoCentral): readonly number[] | null {
-  if (tipo !== 'eolica' && tipo !== 'solar') return null;
-  let suyos = RECURSOS.get(pais);
-  if (!suyos) RECURSOS.set(pais, (suyos = {}));
-  const hecho = suyos[tipo];
-  if (hecho) return hecho;
-  const de2010 = energiaDe2010(pais);
-  if (!de2010) return null;
-  const dan = tipo === 'eolica' ? de2010.viento : de2010.sol;
-  const hay = centralesDe2010(pais, tipo) ?? [];
-  const total = suma(hay);
-  const media =
-    total > 0 ? suma(dan.map((n, k) => (n * (hay[k] ?? 0)) / total)) : suma(dan) / dan.length;
-  return (suyos[tipo] = dan.map((n) => n / Math.max(0.01, media)));
-}
 /** Los megavatios de ríos que quedan por usar en cada región. */
 export function riosLibres(estado: InfraCompleta): number[] {
   const zonas = zonasDe(estado);
@@ -150,18 +147,18 @@ export function riosLibres(estado: InfraCompleta): number[] {
 }
 
 /** Los megavatios que se pueden usar de cada tipo, con el estado que tienen y el viento y el sol que hace. */
-export function utiles(estado: InfraCompleta): Record<TipoCentral, number> {
+export function utilesPorRegion(estado: InfraCompleta): Record<TipoCentral, number[]> {
   const pais = paisDe(estado, zonasDe(estado));
   const { redes } = estado.infraestructuras;
   return porTipo((tipo) => {
     const { cap, estado: estados } = redes[tipo];
     const recurso = recursoDe(pais, tipo);
-    let total = 0;
-    for (let k = 0; k < cap.length; k++) {
-      if (cap[k]! > 0) total += cap[k]! * parteAbierta(estados[k]!) * (recurso?.[k] ?? 1);
-    }
-    return total;
+    return cap.map((n, k) => (n > 0 ? n * parteAbierta(estados[k]!) * (recurso?.[k] ?? 1) : 0));
   });
+}
+export function utiles(estado: InfraCompleta): Record<TipoCentral, number> {
+  const suyos = utilesPorRegion(estado);
+  return porTipo((tipo) => suma(suyos[tipo]));
 }
 const potenciaDe = (estado: InfraCompleta, tipo: TipoCentral): number =>
   suma(estado.infraestructuras.redes[tipo].cap);
@@ -174,20 +171,29 @@ export interface Produccion {
   falta: number;
   coste: number;
   margen: number;
+  /** Cómo la llevan las líneas de unas regiones a otras, y lo que no cabe por ellas (Fase 46). */
+  red?: {
+    /** Lo que se produce en otro sitio, más caro, y lo que se podría producir y no cabe (TWh al año). */
+    atasco: number;
+    pierde: number;
+    /** Lo que no llega a cada región (TWh al año), si a alguna le falta. */
+    falta?: number[];
+    reparto: RepartoRed;
+    /** Lo que produce cada región (MW de media). */
+    da: number[];
+  };
 }
 const maximoDe = (tipo: TipoCentral, carga: number): number => Math.max(T[tipo].maximo, carga);
-/** Un megavatio que trabaja todo el año da 0,00876 TWh. */
-const TWH = 8.76 / 1000;
-
 /** Con lo que se produce una demanda (TWh), lo que se compra, lo que falta y lo que cuesta. */
 export function producir(
-  { base, pagado }: Pick<Energia, 'base' | 'pagado'>,
+  luz: Pick<Energia, 'base' | 'pagado' | 'red'>,
   de2010: Energia2010,
-  conFrontera: boolean,
+  resto2010: number,
   potencia: Readonly<Record<TipoCentral, number>>,
   util: Readonly<Record<TipoCentral, number>>,
   demanda: number,
 ): Produccion {
+  const { base, red } = luz;
   const genera = porTipo((tipo) => util[tipo] * base.carga[tipo] * TWH);
   let fijas = 0;
   let normal = 0;
@@ -198,14 +204,13 @@ export function producir(
       mucho += util[tipo] * maximoDe(tipo, base.carga[tipo]) * TWH;
     } else fijas += genera[tipo];
   }
-  let compra = de2010.compra;
+  let compra = suma(red.flujos) + resto2010;
+  const [comprarian, venderian] = red.puede;
   let falta = 0;
   const resto = demanda - compra - fijas;
   if (resto < 0) {
     // Sobra: se vende lo que quieran los vecinos, y lo demás no se produce.
-    const venden =
-      (conFrontera ? F.vende * de2010.demanda : 0) + F.vendia * Math.max(0, -de2010.compra);
-    const vende = Math.min(-resto, venden);
+    const vende = Math.min(-resto, venderian);
     compra -= vende;
     const queda = fijas > 0 ? entre((fijas + resto + vende) / fijas, 0, 1) : 1;
     for (const tipo of CENTRALES) genera[tipo] *= esTermica(tipo) ? 0 : queda;
@@ -218,30 +223,99 @@ export function producir(
         mas * util[tipo] * (maximoDe(tipo, base.carga[tipo]) - base.carga[tipo]) * TWH;
     }
     const queda = Math.max(0, resto - Math.max(normal, mucho));
-    const venden =
-      (conFrontera ? F.frontera * de2010.demanda : 0) +
-      F.compraba * Math.max(0, de2010.compra) +
-      Math.max(0, -de2010.compra);
-    compra += Math.min(queda, venden);
-    falta = Math.max(0, queda - venden);
+    compra += Math.min(queda, comprarian);
+    falta = Math.max(0, queda - comprarian);
   }
+  return {
+    genera,
+    compra,
+    falta,
+    coste: loQueCuesta(luz, potencia, genera, compra, demanda - falta),
+    margen: (fijas + mucho + Math.max(0, de2010.compra)) / Math.max(1e-6, demanda),
+  };
+}
+/** Lo que cuesta de media cada MWh que llega. */
+function loQueCuesta(
+  { base, pagado }: Pick<Energia, 'base' | 'pagado'>,
+  potencia: Readonly<Record<TipoCentral, number>>,
+  genera: Readonly<Record<TipoCentral, number>>,
+  compra: number,
+  servida: number,
+): number {
   let paga = compra * (compra > 0 ? C.compra : C.vende);
   for (const tipo of CENTRALES) {
     const anual = INFRA[tipo].dolares! * base.local * C.anual * C.pagadas * (pagado?.[tipo] ?? 1);
     paga += genera[tipo] * T[tipo].variable + (potencia[tipo] * anual) / 1e6;
   }
-  const servida = Math.max(1e-6, demanda - falta);
+  // (Quien vende mucho fuera la tiene casi regalada.)
+  return Math.max(C.minimo, paga / Math.max(1e-6, servida));
+}
+
+/** La electricidad se lleva por las líneas: lo que no cabe se produce en otro sitio o no llega. */
+function porLasLineas(
+  estado: EstadoConEnergia,
+  hoy: Produccion,
+  util: Readonly<Record<TipoCentral, readonly number[]>>,
+  potencia: Readonly<Record<TipoCentral, number>>,
+  demanda: number,
+): Produccion {
+  const entra = porLasFronteras(estado, hoy.compra);
+  if (entra.length < 2) return hoy;
+  const da = [...entra];
+  const { base } = estado.energia;
+  const total = porTipo((tipo) => suma(util[tipo]));
+  /** Lo que da cada región con cada tipo (MW de media). */
+  const suyo = porTipo((tipo) =>
+    util[tipo].map((n) => (total[tipo] > 0 ? (hoy.genera[tipo] * n) / total[tipo] / TWH : 0)),
+  );
+  for (const tipo of CENTRALES) suyo[tipo].forEach((n, k) => (da[k]! += n));
+  const reparto = llevar(estado, da);
+  if (!reparto) return hoy;
+  const genera = { ...hoy.genera };
+  const falta = da.map(() => 0);
+  const tiene = da.map((n, k) => n - entra[k]!);
+  let atasco = 0;
+  let pierde = 0;
+  reparto.sube.forEach((mueve, k) => {
+    if (Math.abs(mueve) < 1e-6) return;
+    // Al subir, primero lo que estaba parado y no quema nada; al bajar, primero lo que quema algo.
+    let queda = Math.abs(mueve);
+    for (const queman of mueve > 0 ? [false, true] : [true, false]) {
+      const suyas = CENTRALES.filter((tipo) => esTermica(tipo) === queman);
+      const puede = suyas.map((tipo) => {
+        const carga = queman ? maximoDe(tipo, base.carga[tipo]) : base.carga[tipo];
+        return mueve > 0 ? Math.max(0, util[tipo][k]! * carga - suyo[tipo][k]!) : suyo[tipo][k]!;
+      });
+      const cabe = suma(puede);
+      const mueven = Math.min(cabe, queda);
+      if (!(mueven > 0)) continue;
+      suyas.forEach(
+        (tipo, i) => (genera[tipo] += (Math.sign(mueve) * TWH * puede[i]! * mueven) / cabe),
+      );
+      queda -= mueven;
+      if (mueve > 0 && queman) atasco += mueven * TWH;
+      if (mueve < 0 && !queman) pierde += mueven * TWH;
+    }
+    if (mueve > 0) falta[k] = queda * TWH;
+    tiene[k]! += Math.sign(mueve) * (Math.abs(mueve) - queda);
+  });
+  const noLlega = suma(falta);
+  for (const tipo of CENTRALES) genera[tipo] = Math.max(0, genera[tipo]);
+  const sinLuz = Math.min(0.95 * demanda, hoy.falta + noLlega);
   return {
+    ...hoy,
     genera,
-    compra,
-    falta,
-    // (Quien vende mucho fuera la tiene casi regalada.)
-    coste: Math.max(C.minimo, paga / servida),
-    margen: (fijas + mucho + Math.max(0, de2010.compra)) / Math.max(1e-6, demanda),
+    falta: sinLuz,
+    coste: loQueCuesta(estado.energia, potencia, genera, hoy.compra, demanda - sinLuz),
+    red: {
+      atasco,
+      pierde,
+      ...(noLlega > 1e-4 * demanda ? { falta } : {}),
+      reparto,
+      da: tiene,
+    },
   };
 }
-const conFrontera = (pais: string, zonas: readonly string[]): boolean =>
-  pasosDe(pais, zonas).length > 0;
 /** Lo que se produce hoy, o lo que se produciría con otra potencia o con otra demanda. */
 export function producirCon(
   estado: EstadoConEnergia,
@@ -250,21 +324,26 @@ export function producirCon(
   const { energia } = estado;
   const zonas = zonasDe(estado);
   const pais = paisDe(estado, zonas);
-  const util = utiles(estado);
+  const util = utilesPorRegion(estado);
   const potencia = porTipo((tipo) => potenciaDe(estado, tipo));
   for (const [tipo, mw] of Object.entries(mas ?? {}) as [TipoCentral, number][]) {
     const era = potencia[tipo];
     potencia[tipo] = Math.max(0, era + mw);
-    util[tipo] = mw < 0 && era > 0 ? (util[tipo] * potencia[tipo]) / era : util[tipo] + mw;
+    // (Donde ya hay; si no hay ninguna, en todas las regiones por igual.)
+    util[tipo] = util[tipo].map((n) =>
+      era > 0 ? (n * potencia[tipo]) / era : n + mw / zonas.length,
+    );
   }
-  return producir(
+  const pide = demanda ?? energia.demanda;
+  const hoy = producir(
     energia,
     energiaDe2010(pais)!,
-    conFrontera(pais, zonas),
+    restoDe(pais),
     potencia,
-    util,
-    demanda ?? energia.demanda,
+    porTipo((tipo) => suma(util[tipo])),
+    pide,
   );
+  return porLasLineas(estado, hoy, util, potencia, pide);
 }
 /** Lo que pesa el riesgo de un accidente nuclear: según las centrales que hay y cómo están. */
 export function riesgoNuclear(estado: EstadoConInfra, riesgo: number): number {
@@ -329,6 +408,8 @@ export function demandaDeHoy(estado: EstadoConEnergia): Record<UsoEnergia, numbe
 /** Pone la electricidad de 2010 a los países que no la tienen (al empezar o al cargar una partida anterior). */
 export function ponerEnergia({ paises }: Pick<Partida, 'paises'>): void {
   for (const [pais, estado] of Object.entries(paises)) {
+    // (Guardada antes de la v0.47.0: sin la red.)
+    if (estado.energia && !estado.energia.red) estado.energia.red = redDe2010(pais);
     if (!conInfraestructuras(estado) || estado.energia) continue;
     const de2010 = energiaDe2010(pais);
     if (!de2010) continue;
@@ -373,11 +454,13 @@ export function ponerEnergia({ paises }: Pick<Partida, 'paises'>): void {
       estatales: {},
       primas: {},
       puesto: [0, 0],
+      red: redDe2010(pais),
     };
     estado.energia = energia;
-    const { coste, margen } = producirCon(estado as EstadoConEnergia);
-    energia.coste = energia.base.coste = cifras(coste);
-    energia.margen = energia.base.margen = cifras(margen);
+    const hoy = producirCon(estado as EstadoConEnergia);
+    energia.coste = energia.base.coste = cifras(hoy.coste);
+    energia.margen = energia.base.margen = cifras(hoy.margen);
+    apuntarRed(energia, hoy);
     // (Lo que ya estaban construyendo las empresas.)
     for (const tipo of CENTRALES) {
       const nivel = politica[tipo]?.ayuda ?? 0;
@@ -385,7 +468,22 @@ export function ponerEnergia({ paises }: Pick<Partida, 'paises'>): void {
       if (nivel > 0 && mw > 0.01) energia.hacen[tipo] = cifras(mw);
     }
   }
+  const luces = lucesDe(paises);
+  for (const [pais, una] of Object.entries(luces)) mirarLoQuePuede(luces, pais, una);
 }
+/** Lo que se apunta de cómo va la red. */
+function apuntarRed(energia: Energia, { red }: Produccion): void {
+  energia.red.atasco = cifras(red?.atasco ?? 0);
+  energia.red.pierde = cifras(red?.pierde ?? 0);
+  if (red?.falta) energia.red.falta = red.falta.map(cifras);
+  else delete energia.red.falta;
+}
+const lucesDe = (paises: Partida['paises']): Record<string, Energia> =>
+  Object.fromEntries(
+    Object.entries(paises).flatMap(([pais, { energia }]) => (energia ? [[pais, energia]] : [])),
+  );
+/** Cada mes, antes que los países: lo que se compran y se venden unos a otros. */
+export const intercambiar = (paises: Partida['paises']): void => mesDeIntercambios(lucesDe(paises));
 
 // ── Las empresas ──
 
@@ -456,6 +554,19 @@ function dondeConstruyen(
   }));
 }
 
+/** Y si a unas regiones no les llega, la mitad van a ellas (salvo las que necesitan un río). */
+function dondeHaceFalta(
+  estado: EstadoConEnergia,
+  pais: string,
+  tipo: TipoCentral,
+): readonly number[] {
+  const van = dondeConstruyen(estado, pais, tipo);
+  const { falta } = estado.energia.red;
+  if (!falta || tipo === 'hidraulica' || tipo === 'nuclear') return van;
+  const [total, sin] = [suma(van) || 1, suma(falta) || 1];
+  return van.map((n, k) => n / total + falta[k]! / sin);
+}
+
 /** Pone o quita megavatios de un tipo, repartidos por regiones. */
 function ponerMegavatios(
   estado: InfraCompleta,
@@ -514,7 +625,7 @@ function mesDeEmpresas(
     hacen[tipo] = cifras(mw - acaban);
     if (!(hacen[tipo]! > 0)) delete hacen[tipo];
     const hay = potenciaDe(estado, tipo);
-    ponerMegavatios(estado, tipo, acaban, dondeConstruyen(estado, pais, tipo));
+    ponerMegavatios(estado, tipo, acaban, dondeHaceFalta(estado, pais, tipo));
     const tecnica = energia.tecnica?.[tipo];
     if (tecnica !== undefined) {
       const pagado = (energia.pagado ??= {});
@@ -560,7 +671,9 @@ function mesDeEmpresas(
     }
   }
   const pide = energia.demanda * (1 + X.mira * entre(crece, -0.02, 0.1)) * objetivo;
-  const falta = pide - energia.margen * energia.demanda - vienen;
+  // (Y donde no llega por las líneas, aunque en el país sobre.)
+  const noLlega = energia.red.falta ? 1.3 * suma(energia.red.falta) : 0;
+  const falta = Math.max(noLlega, pide - energia.margen * energia.demanda) - vienen;
   const alMes = Math.min(Math.max(0, falta) / X.reparte, X.alMes * energia.demanda);
   const total = Math.max(1e-6, suma(CENTRALES.map((tipo) => de2010.genera[tipo])));
   const pesos = porTipo((tipo) => {
@@ -628,7 +741,7 @@ export const costeDeLasAyudas = ({ energia, economia }: EstadoConEnergia): numbe
   suma(Object.values(energia.primas)) * economia.nivelPrecios;
 
 /** Pone lo que se produce hoy en el país, y lo que cuesta. */
-export function mirarEnergia(estado: EstadoConEnergia): void {
+export function mirarEnergia(estado: EstadoConEnergia, unMes = false): void {
   const { energia, infraestructuras: i, presupuesto } = estado;
   const hoy = producirCon(estado);
   for (const tipo of CENTRALES) {
@@ -639,6 +752,8 @@ export function mirarEnergia(estado: EstadoConEnergia): void {
   energia.falta = cifras(hoy.falta);
   energia.coste = cifras(hoy.coste);
   energia.margen = cifras(hoy.margen);
+  apuntarRed(energia, hoy);
+  if (hoy.red && unMes) reforzar(estado, hoy.red.reparto, inversionEn(estado, 'lineas'));
   const gasto = Math.round(costeDeLasAyudas(estado) - loQueGanaElEstado(estado));
   if (gasto) presupuesto.transversales.energia = gasto;
   else delete presupuesto.transversales.energia;
@@ -664,7 +779,7 @@ export function mesDeEnergia(estado: EstadoConEnergia, fecha: string, crece: num
     else delete energia.primas[tipo];
   }
   mesDeEmpresas(estado, pais, de2010, fecha, crece);
-  mirarEnergia(estado);
+  mirarEnergia(estado, true);
   // Lo que nota la economía.
   const [min, max] = E.limites as [number, number];
   const metas = [

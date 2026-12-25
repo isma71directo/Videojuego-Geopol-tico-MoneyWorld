@@ -583,6 +583,43 @@ function deLaCentral(tipo: TipoCentral, hecho: number, acabada: boolean): SVGEle
     .flatMap((p) => pieza({ ...p, alto: p.alto * parte }, tipo, acabada));
 }
 
+/** Una línea de alta tensión: tres torres, que se levantan una a una, y los cables, al acabar. */
+function tendido(hecho: number, acabada: boolean): SVGElement[] {
+  const sitios = [0.9, 3.9, 6.9];
+  const alto = 74;
+  const linea = (p: Punto, q: Punto): string => `M${n1(p[0])} ${n1(p[1])}L${n1(q[0])} ${n1(q[1])}`;
+  const brazo = (x: number, lado: number, z: number): Punto => iso(x, 3.6 + lado * 1.5, z);
+  const torres = sitios.flatMap((x, i) => {
+    const h = alto * Math.max(0, Math.min(1, acabada ? 1 : hecho * 3.4 - i));
+    if (h < 3) return [];
+    const pata = (lado: number, z: number): Punto =>
+      iso(x, 3.6 + lado * 0.85 * (1 - (0.82 * z) / alto), z);
+    const trazos = [linea(pata(-1, 0), pata(-1, h)), linea(pata(1, 0), pata(1, h))];
+    for (let z = 0; z + 9 <= h; z += 9) {
+      trazos.push(linea(pata(-1, z), pata(1, z + 9)), linea(pata(1, z), pata(-1, z + 9)));
+    }
+    for (const z of [50, 64]) if (h > z) trazos.push(linea(brazo(x, -1, z), brazo(x, 1, z)));
+    return [svg('path', { class: 'maqueta__torre', d: trazos.join('') })];
+  });
+  if (!acabada && hecho < 0.94) return torres;
+  // (Los cables cuelgan un poco entre una torre y la siguiente.)
+  const cables = [50, 64].flatMap((z) =>
+    [-1, 1].map((lado) => {
+      const [p, q, r] = sitios.map((x) => brazo(x, lado, z - 3)) as [Punto, Punto, Punto];
+      const curva = (a: Punto, b: Punto): string =>
+        `Q${n1((a[0] + b[0]) / 2)} ${n1((a[1] + b[1]) / 2 + 9)} ${n1(b[0])} ${n1(b[1])}`;
+      return `M${n1(p[0])} ${n1(p[1])}${curva(p, q)}${curva(q, r)}`;
+    }),
+  );
+  return [
+    ...torres,
+    svg('path', { class: 'maqueta__cable', d: cables.join('') }),
+    ...(acabada
+      ? [svg('path', { class: 'maqueta__chispa', d: cables.join(''), pathLength: 1 })]
+      : []),
+  ];
+}
+
 export type MomentoObra = 'solar' | 'obras' | 'parada' | 'terminada';
 
 /**
@@ -617,6 +654,7 @@ export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra
   const acabada = momento === 'terminada';
   const via = VIAS[tipo];
   if (via) piezas.push(...trazado(via, acabada ? 1 : hecho, acabada));
+  if (tipo === 'lineas') piezas.push(...tendido(Math.max(0, Math.min(1, hecho)), acabada));
   piezas.unshift(...delante(tipo, acabada));
   if (INFRA[tipo].central) {
     const suyas = deLaCentral(tipo as TipoCentral, hecho, acabada);

@@ -14,3 +14,5 @@ src/map/config/colores-banderas.json
 src/sim/config/regiones-iniciales.json
 # Generado por scripts/datos/39-energia.ts (una línea por país).
 src/sim/config/energia-2010.json
+# Generado por scripts/datos/40-red-electrica.ts (una línea por país).
+src/sim/config/red-electrica-2010.json

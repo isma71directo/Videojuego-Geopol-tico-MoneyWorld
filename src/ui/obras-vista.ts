@@ -31,7 +31,7 @@ import {
   type TipoInfra,
 } from '../sim/infraestructuras';
 import { sumarMeses } from '../sim/efectos';
-import { riosLibres } from '../sim/energia';
+import { conEnergia, riosLibres } from '../sim/energia';
 import type { TipoCentral } from '../sim/energia-2010';
 import {
   condicionesDeCierre,
@@ -75,6 +75,8 @@ import {
   unidadInfra,
 } from './nombres-infraestructuras';
 import { conUnaVecina, puedeEmpresa, quienPaga } from './enlaces-vista';
+import { conOtroSitio } from './linea-vista';
+import { esLinea } from '../sim/obras-red';
 import { esEnlace, loHariaUnaEmpresa } from '../sim/transporte';
 import { nombreMinisterio } from './nombres-gobierno';
 import { deAa, eleccion, meses, nombreZona, redondo, type OpcionesObras } from './obras-piezas';
@@ -120,7 +122,7 @@ export function pedirObra(
 ): HTMLElement[] {
   const { region } = suya;
   // (Un enlace se hace con una región vecina: en su sitio, se elige con cuál.)
-  if (esEnlace(tipo) && pedido.hacer !== 'reparar') pedido.hacer = 'construir';
+  if ((esEnlace(tipo) || esLinea(tipo)) && pedido.hacer !== 'reparar') pedido.hacer = 'construir';
   const { hacer } = pedido;
   const cuerpo = el('div', { class: 'obras__pedido' });
   const mandar = (accion: AccionObra | { tipo: 'reparar'; que: TipoInfra; region: string }) => {
@@ -264,7 +266,7 @@ export function pedirObra(
     repintar();
   };
   const partes = botonesDePartes(
-    (esEnlace(tipo)
+    (esEnlace(tipo) || esLinea(tipo)
       ? { reparar: QUE_HACER.reparar, construir: QUE_HACER.construir }
       : QUE_HACER) as typeof QUE_HACER,
     hacer,
@@ -274,6 +276,9 @@ export function pedirObra(
   if (hacer === 'reparar') {
     pintar();
     return [partes, cuerpo];
+  }
+  if (esLinea(tipo) && conEnergia(estado)) {
+    return [partes, ...conOtroSitio({ partida, decidir }, estado, region, repintar)];
   }
   if (esEnlace(tipo))
     return [partes, ...conUnaVecina({ partida, decidir }, estado, tipo, region, repintar)];

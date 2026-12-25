@@ -43,12 +43,11 @@ import {
   mediaDe,
   mirarEnergia,
   producirCon,
-  recursoDe,
   riosLibres,
   type EstadoConEnergia,
   type Produccion,
 } from './energia';
-import { energiaDe2010, esCentral, type TipoCentral } from './energia-2010';
+import { energiaDe2010, esCentral, recursoDe, type TipoCentral } from './energia-2010';
 import { habitantes } from './demografia';
 import { competenciaDe } from './ministros';
 import transporte from './config/transporte.json';
@@ -70,6 +69,14 @@ import {
   usoDe,
   type PedidoEnlace,
 } from './transporte';
+import {
+  apuntarLinea,
+  condicionesDeLinea,
+  esLinea,
+  impedimentoLinea,
+  obraDeLinea,
+  type CondicionesLinea,
+} from './obras-red';
 import type { EstadoPais, Partida } from './partida';
 
 const P = config.problemas;
@@ -142,7 +149,8 @@ export function maximoDeObra(
 ): number {
   const suya = deRegion(estado, tipo, region);
   // (Un enlace se hace con otra región: src/sim/transporte.ts.)
-  if (!suya || esEnlace(tipo) || (clase === 'ampliar' && !(suya.cap > 0))) return 0;
+  if (!suya || esEnlace(tipo) || esLinea(tipo) || (clase === 'ampliar' && !(suya.cap > 0)))
+    return 0;
   if (esCentral(tipo)) return maximoDeCentral(estado, clase, tipo, suya);
   if (!(suya.cap > 0)) return tipo === 'metro' ? 3 : 1;
   const caben = (config.clases[clase].maximo * suya.cap) / plazasDeUno(estado, tipo);
@@ -169,7 +177,7 @@ function maximoDeCentral(
 /** Cuántos edificios se pueden cerrar en una región. */
 export function maximoDeCierre(estado: InfraCompleta, tipo: TipoInfra, region: string): number {
   const suya = deRegion(estado, tipo, region);
-  return suya && !suya.obra && !esEnlace(tipo)
+  return suya && !suya.obra && !esEnlace(tipo) && !esLinea(tipo)
     ? Math.floor(config.cerrar.maximo * suya.edificios)
     : 0;
 }
@@ -316,7 +324,7 @@ export function trasLaObra(
     region: deRegion(copia, tipo, region)!,
     llenas: resumenDe(copia, tipo).llenas,
     servicio: decimas(puntosDeEdificios(copia, ministerio) - puntosDeEdificios(estado, ministerio)),
-    ...(INFRA[tipo].red && !INFRA[tipo].central
+    ...(INFRA[tipo].red && !INFRA[tipo].central && !esLinea(tipo)
       ? { conexion: dosConexiones(estado, copia, region) }
       : {}),
   };
@@ -406,6 +414,7 @@ const datosDe = (obra: ObraInfra): HechoInfra => ({
   clase: obra.clase,
   obra: obra.id,
   ...(obra.edificios ? { edificios: obra.edificios } : {}),
+  ...(obra.mw ? { mw: obra.mw } : {}),
 });
 
 /** Decide sobre las obras de un país; null si no se puede. */
@@ -425,6 +434,7 @@ export function decidirObra(
   }
   const { infraestructuras: i } = estado;
   if (esEnlace(que)) return decidirEnlace(partida, pais, estado, accion, fecha);
+  if (esLinea(que)) return decidirLinea(partida, pais, estado, accion, fecha);
   if (accion.tipo === 'cerrar') {
     const c = condicionesDeCierre(estado, que, region, edificios);
     if (c.edificios < 1) return null;
@@ -486,6 +496,56 @@ export function decidirObra(
     },
   });
 }
+
+/** Hacer una línea eléctrica entre dos regiones, o con un país vecino. */
+function decidirLinea(
+  partida: Partida,
+  pais: string,
+  estado: EstadoInfra,
+  accion: Exclude<AccionObra, { tipo: 'obra' | 'peajes' }>,
+  fecha: string,
+): Acontecimiento | null {
+  const { region, hasta, edificios } = accion;
+  if (accion.tipo !== 'construir' || !hasta || accion.paga || !conEnergia(estado)) return null;
+  const { ritmo } = accion;
+  if (ritmo !== 'normal' && ritmo !== 'rapida') return null;
+  const pedido = { region, hasta, circuitos: edificios };
+  if (impedimentoLinea(estado, pedido, partida.paises[hasta])) return null;
+  const c = condicionesDeLinea(estado, pedido, ritmo);
+  if (!c) return null;
+  const { infraestructuras: i } = estado;
+  i.contador = (i.contador ?? 0) + 1;
+  const obra: ObraInfra = {
+    id: `o${i.contador}`,
+    ...obraDeLinea(pedido, c, estado),
+    desde: fecha,
+    meses: c.meses,
+    quedan: c.meses,
+    coste: c.coste,
+    gastado: 0,
+    ritmo,
+  };
+  empezar(estado, obra, fecha);
+  return anotarDecision(partida, pais, 'obraNueva', {
+    fecha,
+    coste: c.coste,
+    popularidad: c.popularidad[0],
+    infraestructuras: {
+      ...datosDe(obra),
+      plazas: c.km,
+      meses: Math.ceil(c.meses / config.ritmos[ritmo].avanza),
+    },
+  });
+}
+/** Lo que gustará una línea al inaugurarla. */
+const gustoDeLaLinea = (
+  estado: EstadoInfra,
+  { region, hasta = '', edificios = 1 }: ObraInfra,
+): number =>
+  (conEnergia(estado)
+    ? condicionesDeLinea(estado, { region, hasta, circuitos: edificios }, 'normal')
+    : (null as CondicionesLinea | null)
+  )?.popularidad[1] ?? 0;
 
 /** Pone una obra en la cola y calcula cuándo acabará. */
 function empezar(estado: EstadoInfra, obra: ObraInfra, fecha: string): void {
@@ -862,9 +922,11 @@ export function inaugurar(partida: Partida, pais: string, obra: ObraInfra, fecha
   const estado = partida.paises[pais] as EstadoInfra;
   const { plazas = 0, tipo, region, hasta, prevista, paga } = obra;
   const { infraestructuras: i } = estado;
-  const [, alAcabar] = hasta
-    ? gustoDelEnlace(estado, region, hasta, obra.usan ?? 0.6, paga)
-    : gustoDeLaObra(estado, tipo, region, plazas);
+  const [, alAcabar] = esLinea(tipo)
+    ? [0, gustoDeLaLinea(estado, obra)]
+    : hasta
+      ? gustoDelEnlace(estado, region, hasta, obra.usan ?? 0.6, paga)
+      : gustoDeLaObra(estado, tipo, region, plazas);
   if (paga) {
     (i.concesiones ??= []).push({
       id: obra.id,
@@ -880,7 +942,9 @@ export function inaugurar(partida: Partida, pais: string, obra: ObraInfra, fecha
     });
   }
   if (INFRA[tipo].central) apuntarCentral(estado, tipo, plazas);
-  else if (INFRA[tipo].red) mirarConexion(estado);
+  else if (esLinea(tipo)) {
+    if (conEnergia(estado)) apuntarLinea(partida, estado, obra);
+  } else if (INFRA[tipo].red) mirarConexion(estado);
   // (Con mucho retraso se celebra menos.)
   const tarde = prevista ? mesesDeRetraso(prevista, fecha) : 0;
   const hecho = anotarDecision(partida, pais, 'inauguracion', {
@@ -910,7 +974,7 @@ export function loQueConstruiria(
   tipos: readonly TipoInfra[],
 ): AccionObra | null {
   const peor = tipos
-    .filter((que) => !esEnlace(que))
+    .filter((que) => !esEnlace(que) && !esLinea(que))
     .flatMap((que) => porRegiones(estado, que).map((r) => ({ ...r, que })))
     .filter((r) => r.llenas > config.ia.llenas && !impedimentoNueva(estado, r.que, r.region))
     .sort((a, b) => b.gente * (b.llenas - 1) - a.gente * (a.llenas - 1))[0];

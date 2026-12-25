@@ -24,13 +24,18 @@ import {
   costeDeNueva,
   loQueGanaElEstado,
   parteLimpia,
-  recursoDe,
   riosLibres,
   type Energia,
   type EstadoConEnergia,
   type NivelAyuda,
 } from '../sim/energia';
-import { CENTRALES, energiaDe2010, USOS_ENERGIA, type TipoCentral } from '../sim/energia-2010';
+import {
+  CENTRALES,
+  energiaDe2010,
+  recursoDe,
+  USOS_ENERGIA,
+  type TipoCentral,
+} from '../sim/energia-2010';
 import {
   paisDe,
   porRegiones,
@@ -68,6 +73,7 @@ import { nombreMinisterio } from './nombres-gobierno';
 import { eleccion, nombreZona } from './obras-piezas';
 import { pedirObra, tarjetaDeObra } from './obras-vista';
 import type { OpcionesPanorama } from './panorama-infra';
+import { laRed } from './red-vista';
 import { tablaDeAnios, type FilaDeAnios } from './prevision-anios';
 import { elementoDeMinisterio } from './secciones';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
@@ -78,19 +84,38 @@ const megatoneladas = (n: number): string => t(`${v}.toneladas`, { n: conPocos(n
 const ANIOS = [5, 10, 20] as const;
 type EstadoE = EstadoPais & EstadoConEnergia;
 
+/** Las partes de la pestaña. */
+const PARTES = {
+  produccion: 'bombilla',
+  centrales: 'central-eolica',
+  red: 'linea-electrica',
+} as const satisfies Record<string, NombreIcono>;
+type Parte = keyof typeof PARTES;
+
 /** El tipo de central que se mira, la región y lo que se está probando para él. */
 interface Mirada {
   partida: string;
+  parte: Parte;
   tipo: TipoCentral;
   region?: string;
   prueba: CambioEnergia;
 }
-const nueva = (partida: string): Mirada => ({ partida, tipo: 'solar', prueba: {} });
+const nueva = (partida: string): Mirada => ({
+  partida,
+  parte: 'produccion',
+  tipo: 'solar',
+  prueba: {},
+});
 let mirada = nueva('');
 
 /** Al llegar desde otra pantalla: qué central se enseña, y de qué región. */
 export function mirarCentral(partida: Partida, tipo: TipoCentral, region?: string): void {
-  mirada = { ...nueva(partida.id), tipo, ...(region === undefined ? {} : { region }) };
+  mirada = {
+    ...nueva(partida.id),
+    parte: 'centrales',
+    tipo,
+    ...(region === undefined ? {} : { region }),
+  };
 }
 
 /** Lo previsto sin cambiar nada: se guarda mientras no cambie el mes ni lo decidido. */
@@ -122,16 +147,17 @@ export function vistaEnergia(opciones: OpcionesEnergia): VistaRefrescable {
     elemento.replaceChildren(
       lasCifras(estado),
       ...siFalta(estado.energia),
-      el(
-        'section',
-        { class: 'banco__panel', 'aria-label': t(`${v}.mix`) },
-        titulo(t(`${v}.produccion`)),
-        barraDelMix(estado.energia.genera, estado.energia.compra),
-        columnasDelMix(losAnios(estado, partida)),
+      botonesDePartes(
+        PARTES,
+        mirada.parte,
+        { etiqueta: t(`${v}.partes.titulo`), de: (x) => t(`${v}.partes.${x}`) },
+        (parte) => {
+          sonar('pestana');
+          mirada = { ...mirada, parte };
+          repintar();
+        },
       ),
-      laDemanda(estado),
-      lasCentrales(opciones, estado, repintar),
-      nota(t(`${v}.comoFunciona`)),
+      ...enCadaParte[mirada.parte](opciones, estado, repintar),
       ...(opciones.enElMinisterio
         ? []
         : [
@@ -155,6 +181,24 @@ export function vistaEnergia(opciones: OpcionesEnergia): VistaRefrescable {
   });
   return vista;
 }
+
+const enCadaParte: Readonly<
+  Record<Parte, (o: OpcionesEnergia, estado: EstadoE, repintar: () => void) => HTMLElement[]>
+> = {
+  produccion: ({ partida }, estado) => [
+    el(
+      'section',
+      { class: 'banco__panel', 'aria-label': t(`${v}.mix`) },
+      titulo(t(`${v}.produccion`)),
+      barraDelMix(estado.energia.genera, estado.energia.compra),
+      columnasDelMix(losAnios(estado, partida)),
+    ),
+    laDemanda(estado),
+    nota(t(`${v}.comoFunciona`)),
+  ],
+  centrales: (opciones, estado, repintar) => [lasCentrales(opciones, estado, repintar)],
+  red: laRed,
+};
 
 /** Lo principal: lo que se gasta, lo que cuesta, lo que contamina y lo que se paga. */
 function lasCifras(estado: EstadoE): HTMLElement {
@@ -305,7 +349,7 @@ function lasCentrales(
       { etiqueta: t(`${v}.cuales`), de: nombreInfra },
       (x) => {
         sonar('pestana');
-        mirada = { partida: mirada.partida, tipo: x, prueba: {} };
+        mirada = { partida: mirada.partida, parte: mirada.parte, tipo: x, prueba: {} };
         repintar();
       },
     ),

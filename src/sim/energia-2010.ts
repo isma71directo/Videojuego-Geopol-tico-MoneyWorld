@@ -91,3 +91,22 @@ export function energiaDe2010(pais: string): Energia2010 | null {
   HECHOS.set(pais, suya);
   return suya;
 }
+
+const suma = (l: readonly number[]): number => l.reduce((t, n) => t + n, 0);
+/** Lo que dan el viento y el sol de cada región, frente a la media de donde había centrales en 2010. */
+const RECURSOS = new Map<string, Partial<Record<TipoCentral, readonly number[]>>>();
+export function recursoDe(pais: string, tipo: TipoCentral): readonly number[] | null {
+  if (tipo !== 'eolica' && tipo !== 'solar') return null;
+  let suyos = RECURSOS.get(pais);
+  if (!suyos) RECURSOS.set(pais, (suyos = {}));
+  const hecho = suyos[tipo];
+  if (hecho) return hecho;
+  const de2010 = energiaDe2010(pais);
+  if (!de2010) return null;
+  const dan = tipo === 'eolica' ? de2010.viento : de2010.sol;
+  const hay = centralesDe2010(pais, tipo) ?? [];
+  const total = suma(hay);
+  const media =
+    total > 0 ? suma(dan.map((n, k) => (n * (hay[k] ?? 0)) / total)) : suma(dan) / dan.length;
+  return (suyos[tipo] = dan.map((n) => n / Math.max(0.01, media)));
+}

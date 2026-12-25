@@ -186,3 +186,9 @@
 .regiones .gob__cuantos {
   margin-inline-start: 6px;
 }
+
+/* Las regiones a las que no llega bastante electricidad (Fase 46). */
+.lugar__region[data-sin-luz] {
+  stroke: var(--peligro);
+  stroke-width: 1.6;
+}

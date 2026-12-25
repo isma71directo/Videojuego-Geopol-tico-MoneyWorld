@@ -120,6 +120,19 @@
       "fija": true,
       "enlace": true
     },
+    "lineas": {
+      "ministerio": "energia",
+      "tamano": 100,
+      "coste": 26,
+      "mantiene": 0.012,
+      "meses": 28,
+      "peso": 0.5,
+      "llenas": { "alto": 0.6, "medio-alto": 0.64, "medio-bajo": 0.7, "bajo": 0.74 },
+      "estado": 0,
+      "varia": [0, 0.04],
+      "ciudad": 0,
+      "red": "l"
+    },
     "metro": {
       "ministerio": "transportes",
       "tamano": 10,

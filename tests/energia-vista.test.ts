@@ -77,6 +77,7 @@ describe('Política › Infraestructuras › Energía', () => {
   it('cada tipo tiene su color, sus cifras y sus normas, y no falta ningún texto', () => {
     const partida = nueva();
     const { elemento, pulsar } = montar(partida);
+    pulsar('Centrales');
     expect(new Set(Object.values(COLOR_CENTRAL)).size).toBe(CENTRALES.length);
     expect([...ORDEN_MIX].sort()).toEqual([...CENTRALES].sort());
     for (const tipo of CENTRALES) {
@@ -91,6 +92,7 @@ describe('Política › Infraestructuras › Energía', () => {
   it('probar una norma enseña lo que cuesta y lo que cambia; al aplicarla, se decide', () => {
     const partida = nueva();
     const { elemento, decidir, pulsar, foco } = montar(partida);
+    pulsar('Centrales');
     pulsar('Carbón');
     expect(foco('energia-aplicar')).toBeNull();
     pulsar('En 5 años');
@@ -116,7 +118,8 @@ describe('Política › Infraestructuras › Energía', () => {
   it('el Estado construye en una región, sabiendo el viento que hace', () => {
     const partida = nueva();
     const { elemento, pulsar, foco } = montar(partida);
-    mirarCentral(partida, 'eolica', 'ESP-galicia');
+    mirarCentral(partida, 'solar', 'ESP-galicia');
+    pulsar('Centrales');
     pulsar('Eólica');
     foco('obras-ESP-galicia')!.click();
     const detalle = (): string => texto(elemento.querySelector('.infra__detalle'));
@@ -145,8 +148,13 @@ describe('Política › Infraestructuras › Energía', () => {
   });
 
   it('un país de una sola región también tiene su pantalla', () => {
-    const { elemento } = montar(nueva('MCO'));
+    const { elemento, pulsar } = montar(nueva('MCO'));
     expect(texto(elemento)).not.toContain('juego.');
+    pulsar('Red eléctrica');
+    expect(texto(elemento)).toContain('toda la electricidad está en la misma red');
+    expect(texto(elemento)).toMatch(/FRA206 km100 MW/);
+    expect(texto(elemento)).not.toContain('juego.');
+    pulsar('Centrales');
     expect(texto(elemento)).toContain('Centrales del Estado');
   });
 });

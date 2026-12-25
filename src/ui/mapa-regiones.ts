@@ -10,6 +10,7 @@ import { svg } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import type { LugaresPais } from './lugares-accion';
+import { ponerLuz, type LineaDibujada } from './luz-mapa';
 import { tramoDeRenta } from './mapa-lugar';
 import { ponerMovimientos } from './movimientos-mapa';
 import { ponerRedes, type Trazo } from './redes-mapa';
@@ -17,7 +18,7 @@ import { ponerRedes, type Trazo } from './redes-mapa';
 export const QUE_SE_MIRA = ['cambio', 'renta', 'paro'] as const;
 export type QueSeMira = (typeof QUE_SE_MIRA)[number];
 /** Y, en las infraestructuras, su estado y su ocupación (tarea f43-t2). */
-export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso' | 'conexion' | 'central';
+export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso' | 'conexion' | 'central' | 'luz';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -31,6 +32,9 @@ export interface OpcionesMapaRegiones {
   caminos?: Parameters<typeof ponerMovimientos>[2];
   /** Las autopistas y las vías que las unen (tarea f44-t3). */
   red?: readonly Trazo[];
+  /** Las líneas eléctricas (Fase 46), y las regiones a las que no llega bastante electricidad. */
+  luz?: readonly LineaDibujada[];
+  sinLuz?: readonly string[];
 }
 /** El mapa, y cómo cambiar lo que enseña sin volver a dibujarlo. */
 export interface MapaDeRegiones {
@@ -40,6 +44,8 @@ export interface MapaDeRegiones {
 
 /** La ocupación, en % (por encima de 100 no caben). */
 const TRAMOS_USO = [70, 80, 90, 100, 110, 125];
+/** Lo que produce una región frente a lo que gasta, en %. */
+const TRAMOS_LUZ = [15, 40, 65, 90, 130, 200];
 const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   cambio: 'cambioPoblacion',
   paro: 'paro',
@@ -47,10 +53,12 @@ const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   uso: 'paro',
   conexion: 'transporte',
   central: 'transporte',
+  luz: 'transporte',
 };
 function capaDe(que: EnElMapaRegional): CapaDatos | null {
   const capa = que === 'renta' ? null : capaPorId(CAPA[que]);
-  return capa && que === 'uso' ? { ...capa, tramos: TRAMOS_USO } : capa;
+  if (!capa || (que !== 'uso' && que !== 'luz')) return capa;
+  return { ...capa, tramos: que === 'uso' ? TRAMOS_USO : TRAMOS_LUZ };
 }
 
 export function mapaDeRegiones({
@@ -62,6 +70,8 @@ export function mapaDeRegiones({
   alElegir,
   caminos: movimientos,
   red,
+  luz,
+  sinLuz = [],
 }: OpcionesMapaRegiones): MapaDeRegiones | null {
   const { regiones, vista } = lugares;
   if (!vista || regiones.length === 0) return null;
@@ -70,7 +80,7 @@ export function mapaDeRegiones({
     viewBox: `${x} ${y} ${ancho} ${alto}`,
     class: 'lugar__mapa regiones__dibujo',
     'aria-hidden': 'true',
-    ...(red ? { 'data-red': '' } : {}),
+    ...(red || luz ? { 'data-red': '' } : {}),
   });
   const pie = el('p', { class: 'lugar__pie regiones__pie' });
   let ahora = valores;
@@ -90,6 +100,7 @@ export function mapaDeRegiones({
     colorear(camino, valores[r.id]);
     camino.dataset.lugar = r.id;
     if (r.id === elegida) camino.dataset.elegido = '';
+    if (sinLuz.includes(r.id)) camino.dataset.sinLuz = '';
     camino.addEventListener('pointerenter', () => contar(r.id));
     camino.addEventListener('pointerleave', () => contar(elegida));
     camino.addEventListener('click', () => {
@@ -102,9 +113,12 @@ export function mapaDeRegiones({
   caminos.sort((a, b) => Number('elegido' in a.dataset) - Number('elegido' in b.dataset));
   dibujo.append(...caminos);
   if (movimientos) ponerMovimientos(dibujo, lugares, movimientos);
-  if (red) {
-    const punto = new Map(regiones.map((r) => [r.id, r.punto]));
-    ponerRedes(dibujo, red, (id) => punto.get(id), Math.max(ancho, alto) / 100);
+  if (red || luz) {
+    const puntos = new Map(regiones.map((r) => [r.id, r.punto]));
+    const punto = (id: string) => puntos.get(id);
+    const unidad = Math.max(ancho, alto) / 100;
+    if (red) ponerRedes(dibujo, red, punto, unidad);
+    if (luz) ponerLuz(dibujo, luz, punto, unidad);
   }
   contar(elegida);
   const colores = capa

@@ -44,6 +44,7 @@
     "datos:educacion": "node scripts/datos/37-educacion.ts",
     "datos:transporte": "node scripts/datos/38-transporte.ts",
     "datos:energia": "node scripts/datos/39-energia.ts",
+    "datos:red-electrica": "node scripts/datos/40-red-electrica.ts",
     "datos:bancos": "node scripts/datos/32-bancos.ts && node scripts/datos/10-construir.ts",
     "datos": "npm run datos:descargar && npm run datos:construir",
     "comprobar": "npm run lint && npm run formato:comprobar && npm run test && npm run compilar"

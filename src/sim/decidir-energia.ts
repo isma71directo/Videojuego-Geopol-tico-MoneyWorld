@@ -7,6 +7,7 @@
 import { avisar, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import config from './config/energia.json';
+import configRed from './config/red-electrica.json';
 import { anotarDecision, tutelado } from './decisiones-ia';
 import { habitantes } from './demografia';
 import { crecimientoPotencial, pibNominal } from './economia';
@@ -16,16 +17,16 @@ import {
   conEnergia,
   costeDeLasAyudas,
   costeDeNueva,
+  intercambiar,
   loQueInteresa,
   mesDeEnergia,
   mirarEnergia,
-  recursoDe,
   type Energia,
   type EstadoConEnergia,
   type NivelAyuda,
   type PoliticaCentral,
 } from './energia';
-import { CENTRALES, energiaDe2010, esCentral, type TipoCentral } from './energia-2010';
+import { CENTRALES, energiaDe2010, esCentral, recursoDe, type TipoCentral } from './energia-2010';
 import {
   costeDeConstruir,
   mesDeInfraestructuras,
@@ -37,6 +38,7 @@ import {
 } from './infraestructuras';
 import type { Sistema } from './motor';
 import { decidirObra, maximoDeObra } from './obras-publicas';
+import { elVecinoQueFalta, laLineaQueFalta } from './obras-red';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos, totalIngresos } from './presupuesto';
 
@@ -310,6 +312,7 @@ export const sistemaEnergia: Sistema = (pasos, partida, azar) => {
     if (ritmo !== 'mensual') continue;
     const mes = Number(fecha.slice(5, 7));
     if (mes % 3 === 1) avanzarLaTecnica(partida.paises);
+    intercambiar(partida.paises);
     for (const [id, estado] of Object.entries(partida.paises)) {
       if (!completo(estado)) continue;
       const { energia } = estado;
@@ -347,6 +350,12 @@ function comoIa(partida: Partida, pais: string, estado: EstadoE, fecha: string, 
   const pib = Math.max(1, pibNominal(economia));
   const saldo = (totalIngresos(presupuesto) - totalGastos(presupuesto)) / pib;
   if (mercado?.quiebra) return;
+  if (
+    saldo > configRed.ia.saldo &&
+    !tutelado(mercado) &&
+    hacerUnaLinea(partida, pais, estado, fecha, azar)
+  )
+    return;
   // Falta potencia: el Estado construye.
   if (energia.margen < I.justo && azar.probabilidad(I.alAnio)) {
     if (saldo > I.saldo && !tutelado(mercado)) {
@@ -391,6 +400,30 @@ function comoIa(partida: Partida, pais: string, estado: EstadoE, fecha: string, 
     const ayuda = Math.min(3, (energia.politica[que]?.ayuda ?? 0) + 1) as NivelAyuda;
     decidirEnergia(partida, pais, { que, cambio: { ayuda } }, fecha);
   }
+}
+/** Una línea nueva, si por las que hay no cabe más o si conviene unirse más a un vecino. */
+function hacerUnaLinea(
+  partida: Partida,
+  pais: string,
+  estado: EstadoE,
+  fecha: string,
+  azar: Azar,
+): boolean {
+  const { alAnio, fuera } = configRed.ia;
+  const pedido =
+    (azar.probabilidad(alAnio) ? laLineaQueFalta(estado) : null) ??
+    (azar.probabilidad(fuera) ? elVecinoQueFalta(estado, partida.paises) : null);
+  if (!pedido) return false;
+  const { region, hasta, circuitos: edificios } = pedido;
+  const accion = {
+    tipo: 'construir',
+    que: 'lineas',
+    region,
+    hasta,
+    edificios,
+    ritmo: 'normal',
+  } as const;
+  return !!decidirObra(partida, pais, accion, fecha);
 }
 /** La región con más gente donde cabe otra central. */
 function dondeCabe(estado: EstadoConEnergia, que: TipoCentral): string | null {

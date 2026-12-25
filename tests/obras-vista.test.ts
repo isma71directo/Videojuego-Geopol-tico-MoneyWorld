@@ -125,7 +125,7 @@ describe('Política › Infraestructuras › Situación', () => {
   it('junta todos los tipos y pide obras en cualquier región, sin elegir contrato', () => {
     const partida = nueva();
     const { elemento, boton, parte } = montar(partida, 'situacion');
-    expect(elemento.querySelectorAll('tbody tr[data-tipo]')).toHaveLength(12);
+    expect(elemento.querySelectorAll('tbody tr[data-tipo]')).toHaveLength(13);
     expect(texto(elemento)).not.toContain('juego.');
     boton('panorama-colegios')!.click();
     const lista = elemento.querySelector<HTMLSelectElement>('select')!;

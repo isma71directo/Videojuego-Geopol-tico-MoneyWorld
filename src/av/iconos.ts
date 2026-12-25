@@ -217,6 +217,7 @@ import centralPetroleo from './iconos/central-petroleo.svg?raw';
 import centralNuclear from './iconos/central-nuclear.svg?raw';
 import centralHidraulica from './iconos/central-hidraulica.svg?raw';
 import centralEolica from './iconos/central-eolica.svg?raw';
+import lineaElectrica from './iconos/linea-electrica.svg?raw';
 import centralSolar from './iconos/central-solar.svg?raw';
 import centralBiomasa from './iconos/central-biomasa.svg?raw';
 import hospital from './iconos/hospital.svg?raw';
@@ -477,6 +478,7 @@ const ICONOS = {
   'central-nuclear': centralNuclear,
   'central-hidraulica': centralHidraulica,
   'central-eolica': centralEolica,
+  'linea-electrica': lineaElectrica,
   'central-solar': centralSolar,
   'central-biomasa': centralBiomasa,
   hospital,
