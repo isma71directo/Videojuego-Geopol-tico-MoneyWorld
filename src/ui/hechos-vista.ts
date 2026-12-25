@@ -11,7 +11,12 @@ import type { TipoAccion } from '../sim/acciones-datos';
 import { ICONO_ACCION } from './iconos-acciones';
 import { datosDeLaEpidemia } from './nombres-epidemias';
 import { INFRA } from '../sim/infraestructuras';
-import { cantidadInfra, datosDeLasInfraestructuras, nombreInfra } from './nombres-infraestructuras';
+import {
+  cantidadInfra,
+  datosDeLasInfraestructuras,
+  nombreInfra,
+  porMwh,
+} from './nombres-infraestructuras';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
@@ -181,6 +186,15 @@ const datosDeLaRegulacion = ({ regulacion }: Acontecimiento): Record<string, str
 
 /** El nombre de un país y el de su capital, como los da la pantalla. */
 export const nombrePais = (pais: string): string => contexto.nombreDe(pais);
+/** «Galicia, Asturias y 3 más»; si son de un país sin regiones, el país. */
+function nombresDeRegiones(regiones: readonly string[], pais: string): string {
+  if (regiones.length === 1 && !regiones[0]) return nombrePais(pais);
+  const nombres = regiones.slice(0, 2).map(nombreRegion);
+  const mas = regiones.length - nombres.length;
+  return mas > 0
+    ? t('juego.energia.precio.yMas', { nombres: nombres.join(', '), n: String(mas) })
+    : nombres.join(', ');
+}
 export const capitalDe = (pais: string): string =>
   contexto.capitalDe?.(pais) ?? contexto.nombreDe(pais);
 
@@ -327,6 +341,34 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
       'mal',
     );
   }
+  const { precio, apagon } = hecho.energia ?? {};
+  for (const cual of ['hogares', 'industria'] as const) {
+    const suyo = precio?.[cual];
+    if (!suyo) continue;
+    const [de, a] = suyo;
+    poner(
+      cual === 'hogares' ? 'luzHogares' : 'luzEmpresas',
+      `${Math.round(de)} → ${porMwh(a)}`,
+      a > de ? 'mal' : 'bien',
+    );
+  }
+  if (precio?.estado) {
+    poner(
+      'luzEstado',
+      `${precio.estado > 0 ? '+' : ''}${dolares(precio.estado)}`,
+      precio.estado > 0 ? 'mal' : 'bien',
+    );
+  }
+  if (apagon) {
+    poner('sinLuzRegiones', nombresDeRegiones(apagon.regiones, hecho.pais), 'mal');
+    poner(
+      'sinLuzDias',
+      t(apagon.dias === 1 ? 'juego.energia.precio.unDia' : 'juego.energia.precio.dias', {
+        n: String(apagon.dias),
+      }),
+      'mal',
+    );
+  }
   if (hecho.empleos) poner('empleos', enteros(hecho.empleos), hecho.empleos > 0 ? 'bien' : 'mal');
   if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
     const { de, tipo } = hecho.banco;
@@ -449,6 +491,9 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   peajesFin: 'peaje',
   politicaEnergia: 'energia',
   faltaLuz: 'bombilla',
+  precioLuz: 'bombilla',
+  subeLuz: 'bombilla',
+  bajaLuz: 'bombilla',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
   planRetirado: 'plan-regional',

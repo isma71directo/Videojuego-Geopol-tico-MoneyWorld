@@ -9,6 +9,15 @@ import type { Azar } from './azar';
 import config from './config/energia.json';
 import configRed from './config/red-electrica.json';
 import { anotarDecision, tutelado } from './decisiones-ia';
+import {
+  decidirPrecio,
+  notarElCorte,
+  notarElPrecio,
+  precioDeLaIa,
+  precioTras,
+  type CambioPrecio,
+  type HechoPrecio,
+} from './decidir-precio';
 import { habitantes } from './demografia';
 import { crecimientoPotencial, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
@@ -40,6 +49,7 @@ import type { Sistema } from './motor';
 import { decidirObra, maximoDeObra } from './obras-publicas';
 import { elVecinoQueFalta, laLineaQueFalta } from './obras-red';
 import type { EstadoPais, Partida } from './partida';
+import { corteDe, pagaDeMas, type Apagon } from './precio-luz';
 import { totalGastos, totalIngresos } from './presupuesto';
 
 const A = config.ayudas;
@@ -59,7 +69,9 @@ export interface CambioEnergia {
   /** Dejar de pagar las ayudas prometidas a las que ya están hechas. */
   sinPrimas?: true;
 }
-export type AccionEnergia = { que: TipoCentral; cambio: CambioEnergia };
+export type AccionCentral = { que: TipoCentral; cambio: CambioEnergia };
+/** De un tipo de central, o del precio y de a quién se corta (Fase 46). */
+export type AccionEnergia = AccionCentral | { precio: CambioPrecio };
 
 /** Lo que se cuenta de una decisión sobre la electricidad, o de lo que pasa con ella. */
 export interface HechoEnergia {
@@ -72,6 +84,9 @@ export interface HechoEnergia {
   primas?: number;
   /** La parte de la electricidad que falta (tanto por uno). */
   falta?: number;
+  /** Lo que cambia el precio (Fase 46), y las regiones a oscuras en un apagón. */
+  precio?: HechoPrecio;
+  apagon?: Apagon;
 }
 
 type EstadoE = EstadoPais & EstadoConEnergia;
@@ -84,7 +99,7 @@ const suma = (l: readonly number[]): number => l.reduce((t, n) => t + n, 0);
 /** Lo que de verdad cambia, o null si nada. */
 export function cambioDeEnergia(
   { energia }: Pick<EstadoConEnergia, 'energia'>,
-  { que, cambio }: AccionEnergia,
+  { que, cambio }: AccionCentral,
 ): CambioEnergia | null {
   if (!esCentral(que)) return null;
   const hoy = energia.politica[que] ?? {};
@@ -119,7 +134,7 @@ export interface CondicionesEnergia {
 /** Lo que cuesta y lo que gusta un cambio. */
 export function condicionesDeEnergia(
   estado: EstadoConEnergia,
-  { que, cambio }: AccionEnergia,
+  { que, cambio }: AccionCentral,
 ): CondicionesEnergia {
   const { energia, infraestructuras: i, economia } = estado;
   const gusta = config.tipos[que].opinion;
@@ -158,7 +173,7 @@ export function condicionesDeEnergia(
 }
 
 /** Pone un cambio (sin anotarlo ni pagarlo). */
-function ponerCambio(energia: Energia, { que, cambio }: AccionEnergia, fecha: string): void {
+function ponerCambio(energia: Energia, { que, cambio }: AccionCentral, fecha: string): void {
   const nueva: PoliticaCentral = { ...energia.politica[que] };
   if (cambio.permiso === true) delete nueva.sinPermiso;
   if (cambio.permiso === false) nueva.sinPermiso = true;
@@ -183,6 +198,7 @@ export function decidirEnergia(
 ): Acontecimiento | null {
   const estado = partida.paises[pais];
   if (!completo(estado)) return null;
+  if ('precio' in accion) return decidirPrecio(partida, pais, accion.precio, fecha);
   const cambio = cambioDeEnergia(estado, accion);
   if (!cambio) return null;
   const { que } = accion;
@@ -230,6 +246,10 @@ export interface PrevisionEnergia {
   margen: number;
   /** Lo que cuestan las ayudas al año (dólares de hoy). */
   ayudas: number;
+  /** Lo que pagan los hogares y las empresas, y lo que pone el Estado de más que en 2010 por el precio. */
+  hogares: number;
+  industria: number;
+  paga: number;
 }
 const fotoDe = (estado: EstadoConEnergia): PrevisionEnergia => {
   const { energia, infraestructuras: i } = estado;
@@ -245,6 +265,9 @@ const fotoDe = (estado: EstadoConEnergia): PrevisionEnergia => {
     coste: energia.coste,
     margen: energia.margen,
     ayudas: costeDeLasAyudas(estado),
+    hogares: energia.precio?.hogares ?? energia.coste,
+    industria: energia.precio?.industria ?? energia.coste,
+    paga: Math.round(pagaDeMas(energia) * estado.economia.nivelPrecios),
   };
 };
 /** Cómo estará dentro de unos años si se cambia algo y todo lo demás sigue igual (con las cuentas de la partida). */
@@ -263,8 +286,12 @@ export function preverEnergia(
     energia: estado.energia,
     mercado: estado.mercado,
   }) as unknown as EstadoConEnergia;
-  const cambio = accion && cambioDeEnergia(copia, accion);
-  if (accion && cambio) ponerCambio(copia.energia, { que: accion.que, cambio }, fecha);
+  if (accion && 'precio' in accion) {
+    copia.energia.precio = precioTras(copia.energia, accion.precio) ?? copia.energia.precio!;
+  } else if (accion) {
+    const cambio = cambioDeEnergia(copia, accion);
+    if (cambio) ponerCambio(copia.energia, { que: accion.que, cambio }, fecha);
+  }
   const crece = loQueCreceraLaDemanda(estado);
   const { base } = copia.energia;
   const salida: PrevisionEnergia[] = [];
@@ -299,10 +326,13 @@ function avisarDeLaFalta(partida: Partida, pais: string, estado: EstadoE, fecha:
   energia.aviso = fecha;
   const hecho = anotarDecision(partida, pais, 'faltaLuz', {
     fecha,
-    popularidad: -decimas(Math.min(V.maximo, 0.5 + V.popularidad * falta)),
+    popularidad: -decimas(
+      Math.min(V.maximo, 0.5 + V.popularidad * falta) * corteDe(energia).popularidad,
+    ),
     intensidad: falta > 0.08 ? 3 : 2,
     energia: { falta: Math.round(1000 * falta) / 1000 },
   });
+  notarElCorte(estado);
   if (esDelJugador) avisar(partida, hecho, false);
 }
 
@@ -322,9 +352,15 @@ export const sistemaEnergia: Sistema = (pasos, partida, azar) => {
           CENTRALES.map((t) => Math.round(100 * energia.genera[t]) / 100),
         );
       }
+      if (energia.apagon && fecha > energia.apagon.hasta) delete energia.apagon;
+      const { hogares = 1, industria = 1 } = energia.precio ?? {};
       mesDeEnergia(estado, fecha, loQueCreceraLaDemanda(estado));
+      notarElPrecio(partida, id, estado, { hogares, industria }, fecha);
       avisarDeLaFalta(partida, id, estado, fecha);
-      if (!esDelJugador && mes === 1) comoIa(partida, id, estado, fecha, azar);
+      if (!esDelJugador && mes === 1) {
+        comoIa(partida, id, estado, fecha, azar);
+        precioDeLaIa(partida, id, estado, fecha, azar);
+      }
     }
   }
 };

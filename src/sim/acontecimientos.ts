@@ -29,7 +29,8 @@ import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
 import type { HechoInfra } from './decidir-infraestructuras';
 import type { HechoEnergia } from './decidir-energia';
-import { riesgoNuclear } from './energia';
+import { conEnergia, riesgoNuclear } from './energia';
+import { dondeSeVa, riesgoDeApagon } from './precio-luz';
 import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
 import type { CambioLaboral, PoliticaLaboral } from './laboral';
@@ -293,7 +294,10 @@ export function probabilidadAlMes(
   const riesgo =
     tipo === 'accidenteNuclear' && estado.energia
       ? riesgoNuclear(estado, riesgoDe(tipo, id))
-      : riesgoDe(tipo, id);
+      : tipo === 'apagon' && conEnergia(estado)
+        ? // (Y un apagón, según cómo está la red eléctrica: tarea f46-t2.)
+          riesgoDeApagon(estado, riesgoDe(tipo, id))
+        : riesgoDe(tipo, id);
   if (riesgo <= 0) return 0;
   const servicio = servicioDe(estado, definicion.ministerio);
   const alAnio =
@@ -448,6 +452,16 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
     pib: economia.pib / pibAntes - 1,
     popularidad: impacto.popularidad,
   };
+  if (tipo === 'apagon' && conEnergia(estado)) {
+    const apagon = dondeSeVa(estado, intensidad, lugar);
+    hecho.energia = { apagon };
+    if (pais === partida.jugador.paisId) {
+      estado.energia.apagon = {
+        regiones: apagon.regiones,
+        hasta: sumarDias(fecha, apagon.dias),
+      };
+    }
+  }
   // Lo que se va recuperando: la producción, parte de lo destruido y el enfado (o la alegría).
   const meses = d.meses ?? 6;
   const servicio = servicioDe(estado, d.ministerio) / 100;

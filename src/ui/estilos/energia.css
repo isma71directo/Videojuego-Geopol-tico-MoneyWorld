@@ -148,3 +148,13 @@
     animation: none;
   }
 }
+
+/* El precio y los cortes (Fase 46). */
+.precio-luz__efecto {
+  display: grid;
+  gap: 10px;
+}
+
+.energia .obras__eleccion {
+  flex-wrap: wrap;
+}

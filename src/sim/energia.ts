@@ -14,6 +14,7 @@
  * parámetros, en config/energia.json.
  */
 import config from './config/energia.json';
+import precios from './config/precio-luz.json';
 import { habitantes } from './demografia';
 import { golpear, produccion, type EconomiaPais, type Sector } from './economia';
 import {
@@ -38,6 +39,15 @@ import {
   type TipoInfra,
 } from './infraestructuras';
 import type { Partida } from './partida';
+import {
+  corteDe,
+  encarecida,
+  loQueCobran,
+  mirarPrecio,
+  pagaDeMas,
+  ponerPrecio,
+  type PrecioLuz,
+} from './precio-luz';
 import {
   llevar,
   mesDeIntercambios,
@@ -113,6 +123,10 @@ export interface Energia {
   puesto: [coste: number, falta: number];
   /** Las líneas y lo que se compra a cada vecino (Fase 46). */
   red: RedElectrica;
+  /** Lo que se paga y quién lo decide (Fase 46). */
+  precio?: PrecioLuz;
+  /** Un apagón en marcha: dónde y hasta cuándo. */
+  apagon?: { regiones: string[]; hasta: string };
   /** La última vez que se avisó de que falta. */
   aviso?: string;
   /** Lo que ha producido cada tipo al empezar cada año (en el país del jugador, para el gráfico). */
@@ -389,7 +403,10 @@ export function demandaDeHoy(estado: EstadoConEnergia): Record<UsoEnergia, numbe
   const { base } = energia;
   const hoy = lasQueMueven(economia, habitantes(demografia));
   const { usos } = energiaDe2010(paisDe(estado, zonasDe(estado)))!;
-  const caro = entre(energia.coste / base.coste, 0.3, 4) ** -D.precio;
+  const [casas, resto] = encarecida(energia).map((n) => entre(n, 0.2, 5) ** -D.precio) as [
+    number,
+    number,
+  ];
   const renta = hoy.pib / hoy.gente / (base.pib / base.gente);
   const veces: Record<UsoEnergia, number> = {
     industria: (hoy.industria / base.industria) ** D.industria,
@@ -399,7 +416,7 @@ export function demandaDeHoy(estado: EstadoConEnergia): Record<UsoEnergia, numbe
     campo: (hoy.campo / base.campo) ** D.campo,
   };
   return Object.fromEntries(
-    USOS_ENERGIA.map((uso) => [uso, usos[uso] * veces[uso] * caro]),
+    USOS_ENERGIA.map((uso) => [uso, usos[uso] * veces[uso] * (uso === 'hogares' ? casas : resto)]),
   ) as Record<UsoEnergia, number>;
 }
 
@@ -409,7 +426,10 @@ export function demandaDeHoy(estado: EstadoConEnergia): Record<UsoEnergia, numbe
 export function ponerEnergia({ paises }: Pick<Partida, 'paises'>): void {
   for (const [pais, estado] of Object.entries(paises)) {
     // (Guardada antes de la v0.47.0: sin la red.)
-    if (estado.energia && !estado.energia.red) estado.energia.red = redDe2010(pais);
+    if (estado.energia) {
+      estado.energia.red ??= redDe2010(pais);
+      ponerPrecio(estado.energia, pais);
+    }
     if (!conInfraestructuras(estado) || estado.energia) continue;
     const de2010 = energiaDe2010(pais);
     if (!de2010) continue;
@@ -461,6 +481,7 @@ export function ponerEnergia({ paises }: Pick<Partida, 'paises'>): void {
     energia.coste = energia.base.coste = cifras(hoy.coste);
     energia.margen = energia.base.margen = cifras(hoy.margen);
     apuntarRed(energia, hoy);
+    ponerPrecio(energia, pais);
     // (Lo que ya estaban construyendo las empresas.)
     for (const tipo of CENTRALES) {
       const nivel = politica[tipo]?.ayuda ?? 0;
@@ -508,7 +529,10 @@ export function loQueInteresa(
   const { coste, margen } = estado.energia;
   const [desde, mucho] = X.escasez as [number, number];
   const escasea = 1 + (mucho - 1) * entre((desde - margen) / 0.25, 0, 1);
-  const cobra = coste * escasea + config.ayudas.niveles[ayuda]!;
+  // (Con un precio máximo, no cobran más.)
+  const { precio } = estado.energia;
+  const tope = precio?.regimen === 'maximo' ? (precio.tope ?? Infinity) : Infinity;
+  const cobra = Math.min(coste * escasea, tope) + config.ayudas.niveles[ayuda]!;
   return entre((cobra / costeDeNueva(estado, tipo) - X.desde) / X.hasta, 0, 1);
 }
 
@@ -640,7 +664,9 @@ function mesDeEmpresas(
       );
     }
   }
-  // Cierran las viejas, y las que tienen fecha.
+  // Cierran las viejas, y las que tienen fecha. (Si no cubren lo que cuestan, antes.)
+  const pierden = Math.max(0, 1 - loQueCobran(energia) / Math.max(1, energia.coste));
+  const prisa = 1 + precios.efectos.cierran * pierden;
   for (const tipo of CENTRALES) {
     const { cap } = i.redes[tipo];
     if (!cap.some((n) => n > 0)) continue;
@@ -648,7 +674,8 @@ function mesDeEmpresas(
     const quedan = cierre ? Math.max(0, aniosEntre(fecha, cierre)) : Infinity;
     const cierra = Math.min(
       1,
-      lasQueCierran(estado, tipo, fecha) / 12 + (cierre ? 1 / Math.max(1, 12 * quedan) : 0),
+      (lasQueCierran(estado, tipo, fecha) * prisa) / 12 +
+        (cierre ? 1 / Math.max(1, 12 * quedan) : 0),
     );
     if (!(cierra > 0)) continue;
     for (let k = 0; k < cap.length; k++) {
@@ -718,7 +745,7 @@ export function loQueGanaElEstado({
     const hay = suma(i.redes[tipo].cap);
     if (!(hay > 0)) continue;
     const da = (energia.genera[tipo] * Math.min(mw, hay)) / hay;
-    gana += 1e6 * da * (C.venta * energia.coste - T[tipo].variable);
+    gana += 1e6 * da * (C.venta * loQueCobran(energia) - T[tipo].variable);
   }
   return gana * economia.nivelPrecios;
 }
@@ -731,7 +758,7 @@ export const loQueGanaria = (
   mw *
   energia.base.carga[tipo] *
   8760 *
-  (C.venta * energia.coste - T[tipo].variable) *
+  (C.venta * loQueCobran(energia) - T[tipo].variable) *
   economia.nivelPrecios;
 /** Los megavatios que hacen falta de media para lo que se gasta. */
 export const mediaDe = ({ energia }: Pick<EstadoConEnergia, 'energia'>): number =>
@@ -753,8 +780,13 @@ export function mirarEnergia(estado: EstadoConEnergia, unMes = false): void {
   energia.coste = cifras(hoy.coste);
   energia.margen = cifras(hoy.margen);
   apuntarRed(energia, hoy);
+  mirarPrecio(energia);
   if (hoy.red && unMes) reforzar(estado, hoy.red.reparto, inversionEn(estado, 'lineas'));
-  const gasto = Math.round(costeDeLasAyudas(estado) - loQueGanaElEstado(estado));
+  const gasto = Math.round(
+    costeDeLasAyudas(estado) -
+      loQueGanaElEstado(estado) +
+      pagaDeMas(energia) * estado.economia.nivelPrecios,
+  );
   if (gasto) presupuesto.transversales.energia = gasto;
   else delete presupuesto.transversales.energia;
 }
@@ -783,8 +815,8 @@ export function mesDeEnergia(estado: EstadoConEnergia, fecha: string, crece: num
   // Lo que nota la economía.
   const [min, max] = E.limites as [number, number];
   const metas = [
-    -E.coste * Math.log2(entre(energia.coste / energia.base.coste, 0.4, 6)),
-    -E.falta * (energia.falta / Math.max(1e-6, energia.demanda)),
+    -E.coste * Math.log2(entre(encarecida(energia)[1], 0.3, 6)),
+    (-E.falta * corteDe(energia).produccion * energia.falta) / Math.max(1e-6, energia.demanda),
   ] as const;
   const antes = energia.puesto;
   const ahora = antes.map((n, k) => {

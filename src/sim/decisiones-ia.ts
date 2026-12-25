@@ -204,6 +204,9 @@ export const DECISIONES_HACIENDA = {
   // La electricidad (src/sim/decidir-energia.ts).
   politicaEnergia: 'energia',
   faltaLuz: 'energia',
+  precioLuz: 'energia',
+  subeLuz: 'energia',
+  bajaLuz: 'energia',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',

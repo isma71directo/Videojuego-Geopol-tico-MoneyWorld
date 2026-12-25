@@ -74,6 +74,7 @@ import { eleccion, nombreZona } from './obras-piezas';
 import { pedirObra, tarjetaDeObra } from './obras-vista';
 import type { OpcionesPanorama } from './panorama-infra';
 import { laRed } from './red-vista';
+import { elPrecio } from './precio-luz-vista';
 import { tablaDeAnios, type FilaDeAnios } from './prevision-anios';
 import { elementoDeMinisterio } from './secciones';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
@@ -89,6 +90,7 @@ const PARTES = {
   produccion: 'bombilla',
   centrales: 'central-eolica',
   red: 'linea-electrica',
+  precio: 'billete',
 } as const satisfies Record<string, NombreIcono>;
 type Parte = keyof typeof PARTES;
 
@@ -198,6 +200,7 @@ const enCadaParte: Readonly<
   ],
   centrales: (opciones, estado, repintar) => [lasCentrales(opciones, estado, repintar)],
   red: laRed,
+  precio: elPrecio,
 };
 
 /** Lo principal: lo que se gasta, lo que cuesta, lo que contamina y lo que se paga. */
@@ -481,6 +484,9 @@ function laPolitica(
       ...energia,
       mw: { [tipo]: resumenDe(estado, tipo).cap } as Record<TipoCentral, number>,
       ayudas: costeDeLasAyudas(estado),
+      hogares: 0,
+      industria: 0,
+      paga: 0,
     },
     tipo,
   );

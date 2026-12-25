@@ -5,6 +5,7 @@ import { enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoEnergia } from '../sim/decidir-energia';
+import type { HechoPrecio } from '../sim/decidir-precio';
 import { INFRA, type TipoInfra } from '../sim/infraestructuras';
 import { nombreRegion } from '../sim/regiones';
 import { nombrePais } from './hechos-vista';
@@ -105,11 +106,29 @@ function loQueSeDecide({ que, permiso, cierre, ayuda, primas }: HechoEnergia): s
     )
     .join(t(`${v}.y`));
 }
+/** «fija una tarifa para la electricidad»; y cuánto ha subido o bajado para los hogares. */
+function loDelPrecio({ regimen, cortes, hogares, industria }: HechoPrecio): Record<string, string> {
+  const v = 'juego.energia.precio.noticia';
+  const cambia = ([de, a]: [number, number]): number => Math.round(100 * (a / de - 1));
+  const suyo = hogares ? cambia(hogares) : industria ? cambia(industria) : 0;
+  const n = String(Math.abs(suyo));
+  return {
+    decisionLuz: regimen
+      ? t(`${v}.${regimen}`)
+      : suyo
+        ? t(`${v}.${suyo > 0 ? 'sube' : 'baja'}`, { n })
+        : cortes
+          ? t(`${v}.cortes.${cortes}`)
+          : t(`${v}.ajusta`),
+    cambiaLuz: n,
+  };
+}
 /** Lo que hace falta para contar una decisión sobre ellas, o lo que les pasa. */
 export function datosDeLasInfraestructuras({
   infraestructuras: i,
   energia,
 }: Pick<Acontecimiento, 'infraestructuras' | 'energia'>): Record<string, string> {
+  if (energia?.precio) return loDelPrecio(energia.precio);
   if (energia) return { decisionEnergia: loQueSeDecide(energia) };
   if (!i) return {};
   const { que, region, hasta, conserva = [], clase, edificios, meses, decision } = i;

@@ -3730,6 +3730,21 @@
           "nombre": "Falta electricidad",
           "titular": "Falta electricidad en {pais}",
           "texto": "Las centrales no cubren el consumo y no se puede comprar más fuera. Fábricas y comercios paran a ciertas horas. Se decide en Política › Infraestructuras › Energía."
+        },
+        "precioLuz": {
+          "nombre": "Precio de la electricidad",
+          "titular": "{pais} {decisionLuz}",
+          "texto": "El cambio se nota desde este mes en los recibos de los hogares y en los costes de las empresas."
+        },
+        "subeLuz": {
+          "nombre": "Sube la electricidad",
+          "titular": "La electricidad se encarece un {cambiaLuz} % en {pais}",
+          "texto": "Producirla cuesta más o la capacidad es muy justa. Los hogares y las empresas pagan recibos más altos."
+        },
+        "bajaLuz": {
+          "nombre": "Baja la electricidad",
+          "titular": "La electricidad se abarata un {cambiaLuz} % en {pais}",
+          "texto": "Producirla cuesta menos, y se nota en los recibos de los hogares y de las empresas."
         }
       },
       "clases": {
@@ -3785,7 +3800,12 @@
         "reparto": "Reparto (−100 a +100)",
         "plazasObra": "Plazas",
         "distancia": "Tamaño",
-        "faltaElectricidad": "Consumo sin cubrir"
+        "faltaElectricidad": "Consumo sin cubrir",
+        "luzHogares": "Pagan los hogares",
+        "luzEmpresas": "Pagan las empresas",
+        "luzEstado": "Coste para el Estado, al año",
+        "sinLuzRegiones": "Sin electricidad",
+        "sinLuzDias": "Duración"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -9112,7 +9132,8 @@
         "titulo": "Partes de la electricidad",
         "produccion": "Producción y consumo",
         "centrales": "Centrales",
-        "red": "Red eléctrica"
+        "red": "Red eléctrica",
+        "precio": "Precio y cortes"
       },
       "red": {
         "titulo": "Red eléctrica",
@@ -9169,6 +9190,81 @@
         "carga": "Carga de la línea",
         "mitad": "Cada país paga la mitad. El coste es la parte propia; {pais} paga la otra.",
         "comoFunciona": "La electricidad va de las regiones donde sobra a las que la necesitan. Si una línea se satura, hay que encender centrales más caras cerca del consumo, se pierde parte de lo producido y, en el peor caso, a una región no le llega. Con inversión del ministerio, las líneas saturadas crecen poco a poco; una obra las amplía de una vez."
+      },
+      "precio": {
+        "titulo": "Precio de la electricidad",
+        "mayor": "Precio de mercado",
+        "hogares": "Pagan los hogares",
+        "industria": "Pagan las empresas",
+        "desde2010": "{precio} ({cambio} desde 2010)",
+        "tarifas": {
+          "hogares": "Tarifa de los hogares",
+          "industria": "Tarifa de las empresas"
+        },
+        "paga": "El Estado paga la diferencia",
+        "gana": "El Estado ingresa la diferencia",
+        "quien": "Quién fija el precio",
+        "regimenes": {
+          "mercado": "El mercado",
+          "regulada": "Tarifa del Gobierno",
+          "maximo": "Precio máximo"
+        },
+        "notas": {
+          "mercado": "El precio sigue a lo que cuesta producirla y sube si la capacidad es justa. El Estado no paga nada, y las empresas construyen cuando les compensa.",
+          "regulada": "El Gobierno fija lo que se paga. Si no cubre lo que cuesta, el Estado paga la diferencia; si lo supera, la ingresa.",
+          "maximo": "Las centrales no pueden cobrar más de lo fijado. El Estado no paga nada, pero si el máximo queda por debajo de lo que cuesta, las empresas construyen menos y cierran antes las centrales viejas."
+        },
+        "tarifa": "{precio}, el {n} % de lo que cuesta",
+        "tope": "Precio máximo de las centrales",
+        "topeEs": "{precio}, el {n} % del de mercado",
+        "cortes": {
+          "titulo": "Si falta electricidad",
+          "turnos": "Cortes por turnos",
+          "industria": "Primero, la industria",
+          "hogares": "Primero, los hogares"
+        },
+        "notasCortes": {
+          "turnos": "Los cortes se reparten entre todos.",
+          "industria": "La producción baja más, pero los hogares apenas lo notan.",
+          "hogares": "La producción apenas baja, pero el descontento es casi el doble."
+        },
+        "aplicar": "Aplicar",
+        "cambioEstado": "Coste para el Estado, al año",
+        "precios": "Efecto en los precios",
+        "prevision": {
+          "hoy": "Hoy",
+          "en": "En {n} años",
+          "hogares": "Pagan los hogares, por MWh",
+          "industria": "Pagan las empresas, por MWh",
+          "margen": "Capacidad frente al consumo",
+          "falta": "Electricidad que falta",
+          "paga": "Coste para el Estado, frente a 2010"
+        },
+        "apagon": {
+          "titulo": "Riesgo de apagón",
+          "alAnio": "Probabilidad de un apagón en un año",
+          "estado": "Estado de las líneas",
+          "llenas": "Electricidad que no cabe por las líneas",
+          "margen": "Capacidad frente al consumo",
+          "nota": "Baja con las líneas en buen estado, sin saturar y con capacidad de sobra. Un apagón paraliza una parte del país durante días.",
+          "enMarcha": "Apagón en {regiones} hasta el {fecha}."
+        },
+        "unDia": "1 día",
+        "dias": "{n} días",
+        "yMas": "{nombres} y {n} más",
+        "noticia": {
+          "mercado": "deja que el mercado fije el precio de la electricidad",
+          "regulada": "fija una tarifa para la electricidad",
+          "maximo": "pone un precio máximo a la electricidad",
+          "sube": "sube la tarifa de la electricidad un {n} %",
+          "baja": "baja la tarifa de la electricidad un {n} %",
+          "ajusta": "cambia las normas del precio de la electricidad",
+          "cortes": {
+            "turnos": "repartirá los cortes de electricidad por turnos",
+            "industria": "cortará primero la electricidad a la industria",
+            "hogares": "cortará primero la electricidad a los hogares"
+          }
+        }
       }
     }
   },
