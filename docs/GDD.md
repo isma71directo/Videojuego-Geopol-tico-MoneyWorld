@@ -1091,6 +1091,20 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Leyes relacionadas:** modelo sanitario, copago, aborto, eutanasia, drogas, tabaco.
 - **Efectos:** productividad, población, satisfacción de jubilados y familias, gasto público.
 
+### 6.11 bis Cómo funciona la sanidad (Fase 39)
+
+Está en **Política › Sanidad**, en tres pestañas; también se llega desde el resumen del Ministerio de Sanidad.
+
+- **Situación:** la espera para una operación, la esperanza de vida, la mortalidad infantil, el personal, las camas, los puestos sin cubrir y lo que gastan las familias. Se ve qué alarga o acorta la espera frente a 2010 (calidad, vacantes, camas, cobertura, centros concertados, copago, plan de choque) y una previsión a 1, 5 y 10 años con más o menos dinero, sin tocar el presupuesto.
+- **Retrasos:** las listas de espera cambian en meses; el personal y las camas, en años; la esperanza de vida, en muchos años. Con el mismo dinero, la espera crece poco a poco porque la población envejece.
+- **Modelo sanitario (ley, con votación a los sesenta días):** qué parte de la población tiene sanidad pública y qué parte de esa atención dan centros concertados. Tres sistemas de partida: público, mixto y privado.
+  - Ampliar la cobertura cuesta dinero todos los años, ahorra gastos a las familias, baja la mortalidad y exige más médicos. Quitarla ahorra, empeora la salud y gusta mucho menos de lo que gustó darla.
+  - Los centros concertados acortan la espera. Hasta un 30 % ahorran algo; por encima, cuestan más y baja la calidad. Gustan a los empresarios y no a los sindicatos, que pueden convocar una huelga de la sanidad antes de la votación.
+  - El copago sigue siendo una tasa del ministerio: frena las visitas y empeora algo la salud.
+- **Personal (sin votación, cada tres meses como mucho):** plazas para estudiar, que tardan seis años en dar médicos; incentivo salarial, que evita que el personal se marche; y contratación en otros países, que se nota en meses. Si los sueldos bajan frente a los precios, el personal emigra y quedan puestos sin cubrir. Subir el gasto de golpe también deja puestos vacíos: no hay médicos suficientes.
+- **Avisos:** el asesor de sociedad avisa cuando la espera crece un 35 % (antes si es bueno) y propone el plan de choque.
+- **Los demás países** amplían la cobertura si les sobra dinero, recurren a los centros concertados o recortan cobertura si les falta, y toman medidas si tienen muchas vacantes.
+
 ### 6.12 Educación
 
 - **Indicadores:** alfabetización, tasa de escolarización por nivel, abandono escolar, nivel educativo medio, calidad (tipo PISA), universitarios, investigadores.
@@ -3359,6 +3373,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Pensiones (Fase 38): una reforma con cinco medidas, votada y que se puede pactar, con la proyección a veinte años y la satisfacción de los mayores. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Huelgas (Fase 38): se convocan con fecha y, antes, se puede negociar o ceder, fijar los servicios mínimos, prohibirlas o hacer una campaña de opinión. | Respuestas del jugador al plan de la fase. |
 | 25/12/2026 | En las fases siguientes, las preguntas de diseño se escriben al terminar cada fase, pero el trabajo sigue con la opción recomendada; si el jugador responde otra cosa, se cambia. | Petición del jugador: «Lanzar estas preguntas pero sin parar». |
+| 25/12/2026 | Sanidad (Fase 39): el modelo sanitario se cambia con una ley de dos palancas (cobertura y centros concertados), con tres sistemas de partida; el copago sigue entre las tasas del ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Personal sanitario (Fase 39): plazas para estudiar, incentivo salarial y contratación en otros países, sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Listas de espera (Fase 39): dependen de la calidad, el personal, las camas y el modelo, y se acortan con el plan de choque que ya existía entre las acciones del ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

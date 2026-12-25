@@ -209,6 +209,8 @@ describe('lo que ven', () => {
       }
       if (id === 'BRA') for (const m of Object.values(estado.gabinete.ministros)) m.lealtad = 25;
       if (id === 'SAU') for (const b of estado.banca!.bancos) b.capital *= 0.3;
+      // (Listas de espera el doble de largas: tarea f39-t1.)
+      if (id === 'BRA') estado.sanidad!.base.espera /= 2;
       if (id === 'IND') {
         estado.presupuesto.efectos!.gini += 4;
         estado.gabinete.ministros.economia.competencia = 15;

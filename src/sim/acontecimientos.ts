@@ -30,6 +30,7 @@ import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
 import type { CambioLaboral, PoliticaLaboral } from './laboral';
 import type { CambioPensiones, PoliticaPensiones } from './pensiones';
+import type { CambioPersonal, CambioSanidad, ModeloSanitario } from './sanidad';
 import { convocarPorElPais, type HechoHuelga } from './huelgas';
 import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
 import type { CambioDeMinistro } from './ministros';
@@ -152,6 +153,9 @@ export interface Acontecimiento {
   laboral?: { cambio: CambioLaboral; antes: PoliticaLaboral; coste: number };
   /** Y en una reforma de las pensiones (Fase 38). */
   pensiones?: { cambio: CambioPensiones; antes: PoliticaPensiones; coste: number };
+  /** En una ley del modelo sanitario, y en las medidas para el personal (Fase 39). */
+  sanidad?: { cambio: CambioSanidad; antes: ModeloSanitario; coste: number };
+  personalSanitario?: { cambio: CambioPersonal; coste: number };
   /** En una huelga del país del jugador (src/sim/huelgas.ts): quién para, por qué y cuánto. */
   huelga?: HechoHuelga;
   /** En una decisión sobre las regiones: cuál, y qué cambia (src/sim/decidir-regiones.ts). */

@@ -75,7 +75,8 @@
       "recortes": 0.06,
       "paro": 0,
       "opinion": 0,
-      "medida": 0.05
+      "medida": 0.05,
+      "sanidad": 0.14
     },
     "azar": 0.1,
     "limites": [0.08, 0.95]
@@ -117,7 +118,8 @@
       "recortes": -0.12,
       "paro": -0.08,
       "opinion": -0.05,
-      "medida": 0
+      "medida": 0,
+      "sanidad": -0.12
     },
     "limites": [0.12, 0.85],
     "bien": [0.1, 0.2],

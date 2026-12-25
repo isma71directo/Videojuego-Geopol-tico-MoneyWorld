@@ -386,6 +386,9 @@ export function problemasDe(partida: Partida, pais: string): Visto[] {
   mirar('protestas', malestar(estado), riesgoDeProtestas(pais, estado));
   const { efectos } = presupuesto;
   if (efectos) mirar('desigualdad', efectos.gini - efectos.base.gini, efectos.gini);
+  // (Las listas de espera, frente a las de 2010: tarea f39-t1.)
+  const { sanidad } = estado;
+  if (sanidad) mirar('listas', sanidad.espera / sanidad.base.espera, sanidad.espera);
   for (const m of MINISTERIOS) {
     const calidad = servicioDe(estado, m);
     mirar('servicio', -calidad, calidad, { ministerio: m });

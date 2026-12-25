@@ -36,6 +36,7 @@ import type { Migracion } from './migracion';
 import { ponerPensiones, type Pensiones } from './pensiones';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
+import { ponerSanidad, type Sanidad } from './sanidad';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
@@ -181,6 +182,8 @@ export interface EstadoPais extends ValoresIniciales {
   huelgas?: Huelgas;
   /** Su sistema de pensiones y el fondo de reserva (Fase 38). */
   pensiones?: Pensiones;
+  /** El personal, las listas de espera y el modelo de su sanidad (Fase 39). */
+  sanidad?: Sanidad;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
@@ -322,6 +325,7 @@ export function crearPartida(
   ponerRegiones(partida);
   ponerLaboral(partida);
   ponerPensiones(partida);
+  ponerSanidad(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

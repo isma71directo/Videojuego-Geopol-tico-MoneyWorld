@@ -645,6 +645,23 @@
           }
         }
       },
+      "sanidad": {
+        "titulo": "Sanidad",
+        "pestanas": {
+          "estado": {
+            "titulo": "Situación",
+            "texto": "Listas de espera, personal, camas y esperanza de vida, y lo que cambiaría con más o menos dinero."
+          },
+          "modelo": {
+            "titulo": "Modelo sanitario",
+            "texto": "Quién tiene sanidad pública y quién la presta: la ley del modelo sanitario."
+          },
+          "personal": {
+            "titulo": "Personal",
+            "texto": "Médicos y enfermeros: formación, sueldos y contratación en otros países."
+          }
+        }
+      },
       "economia": {
         "titulo": "Economía",
         "pestanas": {
@@ -3457,6 +3474,26 @@
           "titular": "El Parlamento de {pais} rechaza la reforma de las pensiones",
           "texto": "El Gobierno pierde la votación y el sistema de pensiones no cambia."
         },
+        "sanidadAmplia": {
+          "nombre": "Más sanidad pública",
+          "titular": "{pais} amplía la sanidad pública",
+          "texto": "Más habitantes tendrán la atención pagada por el Estado. El gasto sube y harán falta más médicos."
+        },
+        "sanidadReforma": {
+          "nombre": "Reforma de la sanidad",
+          "titular": "{pais} cambia su modelo sanitario",
+          "texto": "Cambia quién tiene sanidad pública o quién la presta. Se notará en los próximos años."
+        },
+        "sanidadRechazada": {
+          "nombre": "Ley sanitaria rechazada",
+          "titular": "El Parlamento de {pais} rechaza la ley sanitaria",
+          "texto": "El Gobierno pierde la votación y el modelo sanitario no cambia."
+        },
+        "personalSanitario": {
+          "nombre": "Medidas para el personal sanitario",
+          "titular": "{pais} aprueba medidas para sus médicos y enfermeros",
+          "texto": "Cambian la formación, los sueldos o la contratación en otros países."
+        },
         "huelgaConvocada": {
           "nombre": "Huelga convocada",
           "titular": "Huelga convocada en {pais}",
@@ -4043,7 +4080,8 @@
           "migracion": "Ley de migración",
           "familias": "Ley de familias",
           "laboral": "Ley laboral",
-          "pensiones": "Reforma de las pensiones"
+          "pensiones": "Reforma de las pensiones",
+          "sanidad": "Ley del modelo sanitario"
         }
       },
       "fijar": {
@@ -5061,7 +5099,8 @@
         "migracion": "Se vota el {fecha}.",
         "familias": "Se vota el {fecha}.",
         "laboral": "Se vota el {fecha}.",
-        "pensiones": "Se vota el {fecha}."
+        "pensiones": "Se vota el {fecha}.",
+        "sanidad": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -5264,6 +5303,10 @@
         "desigualdad": {
           "titulo": "La desigualdad ha aumentado",
           "texto": "El índice de Gini es de {valor}. Con más desigualdad aumentan el malestar y las protestas."
+        },
+        "listas": {
+          "titulo": "Las listas de espera han crecido",
+          "texto": "Una operación tarda ya {valor} días de media. Quienes esperan pierden la confianza en el Gobierno. Las causas están en Política › Sanidad."
         },
         "vivienda": {
           "titulo": "La vivienda está un {valor} por encima de su precio normal",
@@ -6516,7 +6559,8 @@
         "lealtad": "Su lealtad",
         "cohesion": "La diferencia entre las regiones",
         "laboral": "La ley laboral, frente a la de 2010",
-        "pensiones": "El sistema de pensiones, frente al de 2010"
+        "pensiones": "El sistema de pensiones, frente al de 2010",
+        "sanidad": "El modelo sanitario, frente al de 2010"
       },
       "recuerdos": {
         "conversacion": "La última conversación",
@@ -7791,6 +7835,137 @@
         "nota": "El dinero, al año y a precios de hoy. Lo que falta para pagar las pensiones lo pone el Estado con el resto de sus ingresos."
       }
     },
+    "sanidad": {
+      "sinDatos": "No hay datos de la sanidad de este país.",
+      "abrir": "Listas de espera y personal",
+      "dias": "{n} días",
+      "anios": "{n} años",
+      "presupuesto": "Presupuesto de Sanidad",
+      "acciones": "Acciones de Sanidad",
+      "grafico": "Días de espera desde el comienzo de la partida",
+      "cifras": {
+        "espera": "Espera para una operación",
+        "vida": "Esperanza de vida",
+        "infantil": "Mortalidad infantil (de cada 1.000)",
+        "medicos": "Médicos por cada 1.000 hab.",
+        "enfermeros": "Enfermeros por cada 1.000 hab.",
+        "camas": "Camas por cada 1.000 hab.",
+        "vacantes": "Puestos sin cubrir",
+        "familias": "Gasto privado por habitante"
+      },
+      "causas": {
+        "titulo": "Causas de la espera",
+        "nada": "Las listas de espera están como en 2010.",
+        "nota": "Diferencia con 2010. Las listas cambian en unos meses; la esperanza de vida, en años.",
+        "calidad": "Calidad de los hospitales",
+        "vacantes": "Puestos sin cubrir",
+        "holgura": "Personal de sobra",
+        "camas": "Camas",
+        "cobertura": "Habitantes con sanidad pública",
+        "concertada": "Centros concertados",
+        "copago": "Copago",
+        "plan": "Plan de choque en marcha"
+      },
+      "futuro": {
+        "titulo": "Los próximos años",
+        "gasto": "Dinero para la sanidad",
+        "gastoAyuda": "Es solo una previsión: el presupuesto no cambia hasta que se apruebe en el ministerio. Ahora son {dinero} al año.",
+        "igual": "Como ahora",
+        "colores": "En rojo, peor que con el gasto actual; en verde, mejor.",
+        "hoy": "Hoy",
+        "en": "En {n} a.",
+        "espera": "Espera",
+        "calidad": "Calidad de la sanidad",
+        "vacantes": "Puestos sin cubrir",
+        "vida": "Esperanza de vida",
+        "infantil": "Mortalidad infantil"
+      },
+      "modelos": {
+        "titulo": "Sistema actual",
+        "publico": {
+          "nombre": "Público",
+          "texto": "Toda la población tiene sanidad pública y la dan sobre todo hospitales del Estado."
+        },
+        "mixto": {
+          "nombre": "Mixto",
+          "texto": "Casi toda la población tiene sanidad pública, y buena parte la dan centros privados."
+        },
+        "privado": {
+          "nombre": "Privado",
+          "texto": "La sanidad pública cubre a quienes tienen menos; el resto paga un seguro."
+        }
+      },
+      "ley": {
+        "titulo": "Ley del modelo sanitario"
+      },
+      "medidas": {
+        "cobertura": {
+          "nombre": "Habitantes con sanidad pública",
+          "ayuda": "Más cobertura cuesta dinero cada año, ahorra gastos a las familias y mejora la salud. Al ampliarla hacen falta más médicos. Cambia {puntos} puntos al año."
+        },
+        "concertada": {
+          "nombre": "Atención en centros concertados",
+          "ayuda": "Parte de la sanidad pública que dan centros privados. Acorta las listas de espera; hasta un 30 % ahorra algo y, por encima, cuesta más y baja la calidad. Cambia {puntos} puntos al año."
+        }
+      },
+      "nota": "La previsión compara dentro de {n} años el sistema de ahora y el de la ley, con el mismo presupuesto en el ministerio.",
+      "copago": {
+        "nombre": "Copago",
+        "nota": "El copago frena las visitas al médico y empeora algo la salud. Es una tasa del ministerio.",
+        "cambiar": "Cambiar el copago"
+      },
+      "huelga": "Probabilidad de huelga en la sanidad antes de la votación: {parte}.",
+      "prevision": {
+        "titulo": "La sanidad en {anio}",
+        "opinion": "Al aprobarla",
+        "coste": "Coste al año",
+        "familias": "Gasto privado por habitante",
+        "espera": "Espera para una operación",
+        "calidad": "Calidad de la sanidad",
+        "vida": "Esperanza de vida",
+        "infantil": "Mortalidad infantil",
+        "popularidad": "Popularidad",
+        "sindicatos": "Opinión de los sindicatos",
+        "empresarios": "Opinión de los empresarios",
+        "personal": "Médicos y enfermeros",
+        "vacantes": "Puestos sin cubrir"
+      },
+      "personal": {
+        "titulo": "Medidas para el personal",
+        "nota": "Se aplican sin votación, cada tres meses como mucho. Los puestos de trabajo se deciden en el presupuesto del ministerio.",
+        "nada": "Nada",
+        "aplicar": "Aplicar las medidas",
+        "sinCambios": "Con las palancas se ve lo que cambiaría.",
+        "espera": "Las medidas se pueden cambiar de nuevo desde el {fecha}.",
+        "cifras": {
+          "personal": "Médicos y enfermeros",
+          "estudian": "En formación",
+          "sueldo": "Sueldo real frente a 2010"
+        },
+        "movimiento": {
+          "titulo": "Cambios en un año",
+          "terminan": "Terminan los estudios",
+          "vuelven": "Vuelven del extranjero",
+          "llegan": "Llegan de otros países",
+          "jubilan": "Se jubilan",
+          "seVan": "Se marchan"
+        },
+        "medidas": {
+          "plazas": {
+            "nombre": "Plazas para estudiar",
+            "ayuda": "Frente a las de 2010. Quien empieza tarda {anios} años en terminar. Cada 10 % cambia el gasto en {coste} al año."
+          },
+          "incentivo": {
+            "nombre": "Incentivo salarial",
+            "ayuda": "Un sueldo mayor evita que el personal se marche y hace volver a una parte. Cada 10 % cuesta {coste} al año."
+          },
+          "fuera": {
+            "nombre": "Contratar en otros países",
+            "ayuda": "Es lo más rápido: llegan en unos meses. Cada 10 % cuesta {coste} al año."
+          }
+        }
+      }
+    },
     "huelgas": {
       "ver": "Ver la huelga",
       "convocadas": "Huelgas convocadas",
@@ -7813,6 +7988,7 @@
       "motivos": {
         "laboral": "Contra la ley laboral del Gobierno.",
         "pensiones": "Contra la reforma de las pensiones.",
+        "sanidad": "Contra la ley del modelo sanitario.",
         "medida": "Contra una medida del Gobierno.",
         "salarios": "Los trabajadores piden sueldos más altos.",
         "recortes": "Los trabajadores piden que se retiren los recortes en su servicio.",
@@ -8044,6 +8220,9 @@
       "mantenimiento": "Mantenimiento",
       "programas": "Programas y transferencias",
       "pensiones": "Pensiones",
+      "hospital": "Hospital",
+      "tarjeta-sanitaria": "Tarjeta sanitaria",
+      "enfermera": "Personal sanitario",
       "rating": "Rating de la deuda",
       "prima": "Prima de riesgo",
       "tesoreria": "Tesorería",

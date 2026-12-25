@@ -1,17 +1,20 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.39.0",
-  "actualizado": "2026-12-25T12:24:27Z",
-  "faseActiva": "fase-39",
+  "versionActual": "0.40.0",
+  "actualizado": "2026-12-25T12:45:55Z",
+  "faseActiva": "fase-40",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Cerrada la Fase 38 (v0.39.0): reforma de las pensiones con proyección a veinte años y huelgas convocadas con fecha, con lo que se puede hacer antes.",
-    "siguientePaso": "Fase 39 (sanidad): f39-t1, indicadores (esperanza de vida, mortalidad infantil, personal, camas y listas de espera) según el gasto y con retrasos.",
+    "resumen": "Cerrada la Fase 39 (v0.40.0): sanidad con listas de espera, modelo sanitario votado y medidas para el personal, con retrasos de meses y de años.",
+    "siguientePaso": "Fase 40 (epidemias): f40-t1, epidemias con contagio entre países según el comercio y los viajes.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 (Fase 36), 0.38.0 (Fase 37) y 0.39.0 (Fase 38). Mientras tanto se sigue con la Fase 39 en la misma rama.",
-      "Fase 39, ¿cómo se cambia el modelo sanitario? Se sigue con: una ley con el modelo (público, mixto o privado) y el copago, que tarda años en notarse.",
-      "Fase 39, ¿qué se decide del personal sanitario? Se sigue con: plazas de formación (tardan seis años), sueldos para que no emigre y contratación de profesionales de otros países.",
-      "Fase 39, ¿qué se hace con las listas de espera? Se sigue con: horas extra o clínicas privadas durante unos meses, que cuestan dinero cada mes."
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.40.0 (fases 36 a 39). Mientras tanto se sigue con la Fase 40 en la misma rama.",
+      "Fase 39, ¿cómo se cambia el modelo sanitario? Hecho con: una ley con dos palancas (cobertura y centros concertados) y tres sistemas de partida; el copago sigue entre las tasas del ministerio.",
+      "Fase 39, ¿qué se decide del personal sanitario? Hecho con: plazas para estudiar (tardan seis años), incentivo salarial y contratación en otros países, sin votación.",
+      "Fase 39, ¿qué se hace con las listas de espera? Hecho con: el plan de choque de las acciones del ministerio, que las acorta mientras dura.",
+      "Fase 40, ¿cómo se combate una epidemia? Se sigue con: tres niveles de restricciones, control de fronteras y rastreo, que se cambian cuando se quiera y cansan a la población con el tiempo.",
+      "Fase 40, ¿cómo se consiguen las vacunas? Se sigue con: se puede pagar la investigación para que lleguen antes, comprar dosis (o fabricarlas) y elegir a quién se vacuna primero.",
+      "Fase 40, ¿con qué frecuencia? Se sigue con: varios brotes al año en el mundo, casi todos pequeños, y una pandemia cada bastantes años."
     ]
   },
   "etapas": [
@@ -2113,35 +2116,35 @@
       "dependeDe": ["fase-38"],
       "hechoCuando": "La sanidad responde al gasto con retrasos realistas",
       "pruebaJugador": "Recortar la sanidad un 20 % y observar los avisos del asesor",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f39-t1",
           "titulo": "Indicadores: esperanza de vida, mortalidad infantil, personal, camas y listas de espera",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f39-t2",
           "titulo": "Modelos público universal, mixto y privado; copago",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f39-t3",
           "titulo": "Personal sanitario: formación (se enlaza con la educación en la Fase 41) y emigración",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f39-t4",
           "titulo": "Audiovisual: iconos sanitarios",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5685,6 +5688,20 @@
         "Una huelga con mucho seguimiento quita votos a la ley que la ha provocado",
         "Los demás países también reforman sus pensiones",
         "Ilustración animada de cada huelga y dos sonidos nuevos"
+      ]
+    },
+    {
+      "version": "0.40.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Política › Sanidad: listas de espera, esperanza de vida, mortalidad infantil, médicos, enfermeros y camas",
+        "Lo que alarga o acorta la espera, y una previsión a 1, 5 y 10 años con más o menos dinero",
+        "Ley del modelo sanitario: público, mixto o privado, con la cobertura y los centros concertados que se quieran",
+        "Medidas para el personal: plazas para estudiar, incentivo salarial y contratación en otros países",
+        "El personal emigra si pierde sueldo, y los puestos sin cubrir alargan la espera",
+        "El asesor de sociedad avisa cuando crecen las listas de espera",
+        "Los demás países amplían, reforman o recortan su sanidad según sus cuentas",
+        "Ilustración animada de la sala de espera y tres iconos nuevos"
       ]
     }
   ]

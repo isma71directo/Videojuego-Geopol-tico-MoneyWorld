@@ -305,6 +305,10 @@ export function efectoEnServicio(i: ImpuestosPais, ministerio: Ministerio): numb
 const serviciosDeAhora = (i: ImpuestosPais): Partial<Record<Ministerio, number>> =>
   Object.fromEntries([...conServicio.keys()].map((m) => [m, sumaServicio(i, m)]));
 
+/** Lo que paga cada enfermo de lo que cuesta su atención (%); 0 si no hay copago sanitario. */
+export const tipoDelCopago = (i: ImpuestosPais): number =>
+  i.activos.copagoSanitario ? (i.simples.copagoSanitario ?? 0) : 0;
+
 /** El tipo efectivo de cada categoría de ingresos, con los impuestos de ahora. */
 export function tiposDeLosImpuestos(i: ImpuestosPais): Record<Ingreso, number> {
   return Object.fromEntries(

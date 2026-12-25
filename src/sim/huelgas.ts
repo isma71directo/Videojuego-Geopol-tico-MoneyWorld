@@ -99,8 +99,8 @@ const fuerza = (estado: EstadoPais): number => (estado.laboral?.sindical ?? 30) 
 export const huelgasDe = (estado: EstadoPais | undefined): Huelga[] =>
   estado?.huelgas?.convocadas ?? [];
 /** ¿Es por una ley que aún no se ha votado? */
-export const esPorLey = (motivo: MotivoHuelga): motivo is LeyPactable =>
-  motivo === 'laboral' || motivo === 'pensiones';
+export const esPorLey = (motivo: MotivoHuelga): motivo is LeyPactable | 'sanidad' =>
+  motivo === 'laboral' || motivo === 'pensiones' || motivo === 'sanidad';
 export const leyPendiente = (estado: EstadoPais, motivo: MotivoHuelga): string | null =>
   (esPorLey(motivo) && estado.gabinete?.mesa?.tramites.find((x) => x.via === motivo)?.id) || null;
 

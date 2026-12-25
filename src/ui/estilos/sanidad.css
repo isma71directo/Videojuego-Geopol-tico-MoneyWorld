@@ -1,0 +1,108 @@
+/* Política › Sanidad (Fase 39). */
+.sanidad__causas {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sanidad__causas li {
+  display: grid;
+  grid-template-columns: 18px minmax(120px, 1.2fr) minmax(60px, 1fr) 62px;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.sanidad__causas svg,
+.sanidad__huelga svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--texto-suave);
+}
+
+.sanidad__causas strong {
+  text-align: right;
+}
+
+.sanidad__barra {
+  block-size: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--tono-barra) var(--parte),
+    color-mix(in srgb, var(--borde) 60%, transparent) var(--parte)
+  );
+}
+
+.sanidad__causas [data-tono='mal'] {
+  --tono-barra: var(--peligro);
+}
+
+.sanidad__causas [data-tono='bien'] {
+  --tono-barra: var(--hecha);
+}
+
+.sanidad__causas [data-tono='mal'] strong,
+.sanidad__tabla td[data-tono='mal'],
+.sanidad__huelga[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.sanidad__causas [data-tono='bien'] strong,
+.sanidad__tabla td[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.sanidad__huelga {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sanidad__huelga svg {
+  flex: none;
+}
+
+.sanidad__modelos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sanidad__modelo {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sanidad__modelo svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.sanidad__modelo span {
+  grid-column: 1 / -1;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+.sanidad__modelo[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+}
+
+.sanidad__modelo:disabled {
+  cursor: default;
+  opacity: 0.6;
+}

@@ -9,6 +9,7 @@ import {
   decidirConsejo,
   registrarFamilias,
   registrarPactable,
+  registrarSanidad,
   registrarMigracion,
   retirarTramite,
   type AccionConsejo,
@@ -16,7 +17,9 @@ import {
 import type { CambioFamilias } from './familias';
 import { decidirHuelga, type DecisionHuelga } from './huelgas';
 import { cambioLaboral, type CambioLaboral } from './laboral';
+import { decidirPersonal } from './ley-sanidad';
 import { cambioDePensiones, type CambioPensiones } from './pensiones';
+import type { CambioPersonal, CambioSanidad } from './sanidad';
 import { decidirRegiones, type AccionRegional } from './decidir-regiones';
 import type { CambioMigracion } from './migracion';
 import { nombrar, type Nombramiento } from './ministros';
@@ -48,6 +51,9 @@ export type AccionGobierno =
   | { tipo: 'laboral'; cambio: CambioLaboral; borrador?: true }
   /** Lo mismo, con la reforma de las pensiones (Fase 38). */
   | { tipo: 'pensiones'; cambio: CambioPensiones; borrador?: true }
+  /** Presentar una ley del modelo sanitario, y cambiar las medidas para el personal (Fase 39). */
+  | { tipo: 'sanidad'; cambio: CambioSanidad }
+  | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Ante una huelga convocada: ceder, servicios mínimos, campaña o prohibirla (Fase 38). */
   | { tipo: 'huelga'; id: string; decision: DecisionHuelga }
   | AccionAsesores
@@ -101,6 +107,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
     case 'laboral':
     case 'pensiones':
       return decidirPactable(partida, accion, azar);
+    case 'sanidad':
+      return registrarSanidad(partida, accion.cambio, azar) !== null;
+    case 'personalSanitario':
+      return decidirPersonal(partida, pais, accion.cambio);
     case 'huelga':
       return decidirHuelga(partida, accion.id, accion.decision, azar, (ley) =>
         retirarTramite(partida, partida.jugador.paisId, ley),

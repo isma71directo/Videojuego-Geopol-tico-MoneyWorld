@@ -60,6 +60,7 @@ import {
   riesgoPorPensiones,
   votarPensiones,
 } from './ley-pensiones';
+import { preverVotoSanidad, riesgoPorSanidad, sanidadDesde, votarSanidad } from './ley-sanidad';
 import { PACTO_ROTO, pactosPara } from './pactos';
 import { cambioDePensiones, type CambioPensiones } from './pensiones';
 import { cambioValido, type CambioMigracion } from './migracion';
@@ -85,6 +86,7 @@ import {
   type Ministerio,
   type CambioPresupuesto,
 } from './presupuesto';
+import { cambioDeSanidad, type CambioSanidad } from './sanidad';
 import { calidadObjetivo } from './servicios';
 import type { Impuesto } from './impuestos';
 import type { Via } from './sistema-politico';
@@ -162,9 +164,14 @@ export interface TramitePensiones extends EnTramite {
   cambio: CambioPensiones;
   pactos?: Agente[];
 }
+/** Una ley del modelo sanitario registrada (Fase 39). */
+export interface TramiteSanidad extends EnTramite {
+  via: 'sanidad';
+  cambio: CambioSanidad;
+}
 /** Las leyes con palancas: se presentan con lo que cambian. */
 export type TramiteDePalancas =
-  TramiteMigracion | TramiteFamilias | TramiteLaboral | TramitePensiones;
+  TramiteMigracion | TramiteFamilias | TramiteLaboral | TramitePensiones | TramiteSanidad;
 export type Tramite = TramiteLey | TramiteImpuestos | TramiteDePalancas;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
@@ -260,6 +267,7 @@ export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVo
   }
   if (tramite.via === 'laboral') return preverVotoLaboral(estado, tramite.cambio, tramite);
   if (tramite.via === 'pensiones') return preverVotoPensiones(estado, tramite.cambio, tramite);
+  if (tramite.via === 'sanidad') return preverVotoSanidad(estado, tramite.cambio, tramite);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -603,7 +611,8 @@ export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
   via === 'migracion' ||
   via === 'familias' ||
   via === 'laboral' ||
-  via === 'pensiones';
+  via === 'pensiones' ||
+  via === 'sanidad';
 
 /** La ley de migración o de familias que está en trámite. */
 export const migracionEnTramite = (
@@ -624,6 +633,10 @@ export const pensionesEnTramite = (
 ): TramitePensiones | null =>
   (gabinete?.mesa?.tramites ?? []).find((x): x is TramitePensiones => x.via === 'pensiones') ??
   null;
+export const sanidadEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteSanidad | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteSanidad => x.via === 'sanidad') ?? null;
 
 /**
  * El jugador presenta una ley con palancas (migración, familias o laboral): se vota unas semanas después o, donde no
@@ -742,6 +755,34 @@ export function registrarPactable(
   return registrada;
 }
 
+/** El modelo sanitario: si hace perder la sanidad pública a alguien o la pasa a centros privados, puede haber huelga. */
+export function registrarSanidad(
+  partida: Partida,
+  pide: CambioSanidad,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteSanidad } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  const cambio = cambioDeSanidad(estado, pide);
+  const riesgo = cambio ? riesgoPorSanidad(estado, cambio) : 0;
+  const registrada = registrarDePalancas<TramiteSanidad>(
+    partida,
+    'sanidad',
+    cambio,
+    sanidadDesde(estado, partida.fecha),
+    (suyo) => votarSanidad(partida, pais, suyo, azar),
+  );
+  if (registrada && azar.probabilidad(riesgo)) {
+    const antesDe = registrada.tramite?.vota;
+    convocar(
+      partida,
+      { motivo: 'sanidad', alcance: 'sanidad', ...(antesDe ? { antesDe } : {}) },
+      azar,
+    );
+  }
+  return registrada;
+}
+
 /** Retira una ley antes de que se vote: cuesta algo de popularidad, menos que perder la votación. */
 export function retirarTramite(partida: Partida, pais: string, id: string): boolean {
   const estado = conGobierno(partida, pais);
@@ -784,6 +825,11 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'pensiones') {
     const { cambio, vota: fecha, huelga: votosDeHuelga, ...resto } = tramite;
     votarPensiones(partida, pais, cambio, azar, { ...resto, fecha, votosDeHuelga });
+    return;
+  }
+  if (tramite.via === 'sanidad') {
+    const { cambio, vota: fecha, huelga: votosDeHuelga, campana } = tramite;
+    votarSanidad(partida, pais, cambio, azar, { fecha, campana, votosDeHuelga });
     return;
   }
   const estado = conGobierno(partida, pais)!;

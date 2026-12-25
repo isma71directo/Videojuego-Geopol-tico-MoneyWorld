@@ -37,7 +37,15 @@
       "id": "politica",
       "tecla": "p",
       "icono": "urna",
-      "elementos": ["parlamento", "leyes", "partidos", "sociedad", "poblacion", "regiones"]
+      "elementos": [
+        "parlamento",
+        "leyes",
+        "partidos",
+        "sociedad",
+        "poblacion",
+        "regiones",
+        "sanidad"
+      ]
     },
     {
       "id": "economia",
@@ -155,6 +163,14 @@
         "territorio": 36,
         "regiones": 79,
         "independentismo": 80
+      }
+    },
+    "sanidad": {
+      "icono": "sanidad",
+      "pestanas": {
+        "estado": 39,
+        "modelo": 39,
+        "personal": 39
       }
     },
     "economia": {
@@ -407,6 +423,7 @@
     "36": "Población por región",
     "37": "Mercado laboral",
     "38": "Pensiones y huelgas",
+    "39": "Sanidad",
     "42": "Infraestructuras",
     "53": "Política industrial",
     "54": "Empresas",

@@ -195,6 +195,9 @@ import personal from './iconos/personal.svg?raw';
 import mantenimiento from './iconos/mantenimiento.svg?raw';
 import programas from './iconos/programas.svg?raw';
 import pensiones from './iconos/pensiones.svg?raw';
+import hospital from './iconos/hospital.svg?raw';
+import tarjetaSanitaria from './iconos/tarjeta-sanitaria.svg?raw';
+import enfermera from './iconos/enfermera.svg?raw';
 import prima from './iconos/prima.svg?raw';
 import rating from './iconos/rating.svg?raw';
 import tesoreria from './iconos/tesoreria.svg?raw';
@@ -428,6 +431,9 @@ const ICONOS = {
   mantenimiento,
   programas,
   pensiones,
+  hospital,
+  'tarjeta-sanitaria': tarjetaSanitaria,
+  enfermera,
   rating,
   prima,
   // Tesoro (tarea f20-t1).

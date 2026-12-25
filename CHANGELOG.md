@@ -7,6 +7,28 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.40.0 - 2026-12-25
+
+Fase 39: sanidad.
+
+### Añadido
+
+- **Política › Sanidad,** con tres pestañas. «Situación» enseña la espera para una operación, la esperanza de vida, la
+  mortalidad infantil, el personal, las camas y lo que gastan las familias, con las causas de la espera y una previsión
+  a 1, 5 y 10 años según el dinero.
+- **Ley del modelo sanitario:** qué parte de la población tiene sanidad pública y cuánta atención dan los centros
+  concertados. Hay tres sistemas de partida (público, mixto y privado).
+- **Medidas para el personal,** sin votación: plazas para estudiar (tardan seis años), incentivo salarial y
+  contratación en otros países.
+- El asesor de sociedad avisa cuando la espera crece un tercio.
+- Los demás países cambian su sanidad según sus cuentas.
+- Una ilustración animada de la sala de espera y tres iconos nuevos.
+
+### Cambiado
+
+- La calidad de la sanidad depende también del personal, del modelo y del copago, no solo del dinero.
+- El plan de choque contra las listas de espera las acorta mientras dura.
+
 ## 0.39.0 - 2026-12-25
 
 Fase 38: pensiones y huelgas.

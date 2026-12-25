@@ -293,6 +293,14 @@ export function resumenMinisterio(
               t('juego.laboral.ley.titulo'),
             )
           : null,
+        // (Las listas de espera, el modelo y el personal, en Política › Sanidad: tarea f39-t1.)
+        ministerio === 'sanidad'
+          ? el(
+              'button',
+              { class: 'boton', type: 'button', 'data-ir': 'sanidad/estado' },
+              t('juego.sanidad.abrir'),
+            )
+          : null,
       ),
       ...(pendientes ? [pendientes] : []),
     );

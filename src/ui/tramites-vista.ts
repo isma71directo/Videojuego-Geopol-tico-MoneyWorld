@@ -20,6 +20,7 @@ import { conSigno, nombreDeLaLey } from './hechos-vista';
 import { describirFamilias } from './nombres-familias';
 import { describirLaboral } from './nombres-laborales';
 import { describirPensiones } from './nombres-pensiones';
+import { describirSanidad } from './nombres-sanidad';
 import { describirMigracion } from './nombres-migracion';
 import { previsionVoto } from './parlamento-vista';
 
@@ -44,6 +45,10 @@ function cambiosDe(tramite: Tramite, estado: EstadoPais): string[] {
   if (tramite.via === 'pensiones') {
     const antes = estado.pensiones?.politica;
     return antes ? describirPensiones({ cambio: tramite.cambio, antes }) : [];
+  }
+  if (tramite.via === 'sanidad') {
+    const antes = estado.sanidad?.modelo;
+    return antes ? describirSanidad({ cambio: tramite.cambio, antes }) : [];
   }
   if (tramite.via !== 'migracion' || !estado.migracion) return [];
   const { politica, irregulares } = estado.migracion;

@@ -21,6 +21,7 @@ import { sistemaRegiones } from './decidir-regiones';
 import { sistemaHuelgas } from './huelgas';
 import { sistemaLaboral } from './ley-laboral';
 import { sistemaPensiones } from './ley-pensiones';
+import { sistemaSanidad } from './ley-sanidad';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
@@ -57,6 +58,7 @@ const sistemas = [
   sistemaRegiones,
   sistemaLaboral,
   sistemaPensiones,
+  sistemaSanidad,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

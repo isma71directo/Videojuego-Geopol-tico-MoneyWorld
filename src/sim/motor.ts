@@ -213,6 +213,7 @@ export interface GobiernoMotor {
     | 'laboral'
     | 'pensiones'
     | 'huelgas'
+    | 'sanidad'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
@@ -351,7 +352,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
       propio;
     const { deudaAjena, pedido, acciones, prevencion, reuniones, enCurso } = propio;
-    const { demografia, migracion, familias, territorio, laboral, pensiones, huelgas } = propio;
+    const { demografia, migracion, familias, territorio, laboral, pensiones, huelgas, sanidad } =
+      propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
@@ -378,6 +380,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           laboral,
           pensiones,
           huelgas,
+          sanidad,
         },
         ...(suyo
           ? {

@@ -105,6 +105,7 @@ import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { vistaFamilias } from './familias-vista';
 import { vistaLaboral } from './laboral-vista';
 import { vistaPensiones } from './pensiones-vista';
+import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
 import { vistaRegiones } from './regiones-vista';
@@ -1516,6 +1517,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('trabajo', 'mercado', () => vistaLaboral(gobierno).elemento);
     ponerContenidoPestana('trabajo', 'pensiones', () => vistaPensiones(gobierno).elemento);
     ponerContenidoPestana('trabajo', 'huelgas', () => vistaHuelgas(gobierno).elemento);
+    // Política › Sanidad (Fase 39).
+    ponerContenidoPestana('sanidad', 'estado', () => vistaSanidad(gobierno).elemento);
+    ponerContenidoPestana('sanidad', 'modelo', () => vistaModeloSanitario(gobierno).elemento);
+    ponerContenidoPestana('sanidad', 'personal', () => vistaPersonalSanitario(gobierno).elemento);
     // Las regiones (Fase 36), con el mismo mapa pequeño que las acciones de los ministerios.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),
@@ -2313,6 +2318,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('trabajo', 'mercado', null);
     ponerContenidoPestana('trabajo', 'pensiones', null);
     ponerContenidoPestana('trabajo', 'huelgas', null);
+    ponerContenidoPestana('sanidad', 'estado', null);
+    ponerContenidoPestana('sanidad', 'modelo', null);
+    ponerContenidoPestana('sanidad', 'personal', null);
     ponerContenidoPestana('regiones', 'territorio', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {

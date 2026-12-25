@@ -85,6 +85,7 @@ export type LeyVotada =
   | 'familias'
   | 'laboral'
   | 'pensiones'
+  | 'sanidad'
   | TipoLey;
 
 export type FactorVoto =

@@ -174,6 +174,11 @@ export const DECISIONES_HACIENDA = {
   pensionesMejora: 'trabajo',
   pensionesReforma: 'trabajo',
   pensionesRechazada: 'trabajo',
+  // El modelo sanitario y su personal (src/sim/ley-sanidad.ts).
+  sanidadAmplia: 'sanidad',
+  sanidadReforma: 'sanidad',
+  sanidadRechazada: 'sanidad',
+  personalSanitario: 'sanidad',
   // Las huelgas del país del jugador (src/sim/huelgas.ts).
   huelgaConvocada: 'trabajo',
   huelgaDesconvocada: 'trabajo',
@@ -299,6 +304,8 @@ export function anotarDecision(
     familias?: Acontecimiento['familias'];
     laboral?: Acontecimiento['laboral'];
     pensiones?: Acontecimiento['pensiones'];
+    sanidad?: Acontecimiento['sanidad'];
+    personalSanitario?: Acontecimiento['personalSanitario'];
     huelga?: Acontecimiento['huelga'];
     territorio?: Acontecimiento['territorio'];
     tema?: Acontecimiento['tema'];
@@ -333,6 +340,8 @@ export function anotarDecision(
     ...(datos.familias ? { familias: datos.familias } : {}),
     ...(datos.laboral ? { laboral: datos.laboral } : {}),
     ...(datos.pensiones ? { pensiones: datos.pensiones } : {}),
+    ...(datos.sanidad ? { sanidad: datos.sanidad } : {}),
+    ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.huelga ? { huelga: datos.huelga } : {}),
     ...(datos.territorio ? { territorio: datos.territorio } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),

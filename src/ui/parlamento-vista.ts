@@ -28,6 +28,7 @@ import { botonReunirse } from './citar-vista';
 import { describirFamilias } from './nombres-familias';
 import { describirLaboral } from './nombres-laborales';
 import { describirPensiones } from './nombres-pensiones';
+import { describirSanidad } from './nombres-sanidad';
 import { describirMigracion } from './nombres-migracion';
 import './estilos/parlamento.css';
 
@@ -254,6 +255,7 @@ export function contenidoVotacion(
             ...(hecho.familias ? describirFamilias(hecho.familias) : []),
             ...(hecho.laboral ? describirLaboral(hecho.laboral) : []),
             ...(hecho.pensiones ? describirPensiones(hecho.pensiones) : []),
+            ...(hecho.sanidad ? describirSanidad(hecho.sanidad) : []),
           ].map((linea) => el('li', {}, el('span', {}, linea))),
         )
       : null,
@@ -393,9 +395,11 @@ export function mostrarVotacion(
         ? 'poblacion'
         : (hecho.laboral ?? hecho.pensiones)
           ? 'trabajo'
-          : hecho.votacion?.decreto
-            ? 'impuestos'
-            : 'parlamento',
+          : hecho.sanidad
+            ? 'sanidad'
+            : hecho.votacion?.decreto
+              ? 'impuestos'
+              : 'parlamento',
     ancho: ANCHO_VOTACION,
     posicion: {
       x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),

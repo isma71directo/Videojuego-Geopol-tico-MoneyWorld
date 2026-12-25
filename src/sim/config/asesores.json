@@ -163,6 +163,13 @@
       "medidas": ["rentaMinima", "guarderias", "leyIgualdad", "becas"],
       "otras": []
     },
+    "listas": {
+      "area": "sociedad",
+      "desde": 1.35,
+      "por": 0.65,
+      "medidas": ["listasEspera"],
+      "otras": []
+    },
     "vivienda": {
       "area": "sociedad",
       "desde": 0,
