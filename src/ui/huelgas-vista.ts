@@ -2,6 +2,7 @@
  * Economía › Trabajo › Huelgas (tarea f38-t2): las convocadas, con lo que pararían y lo que se puede hacer antes (ceder,
  * reunirse con los sindicatos, servicios mínimos, campaña de opinión o prohibirla), y las últimas que ha habido.
  */
+import { escenaHuelga } from '../av/escena-huelga';
 import { icono, type NombreIcono } from '../av/iconos';
 import { diasEntre, formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
@@ -30,6 +31,7 @@ import type { Partida } from '../sim/partida';
 import { opinionDe, personajeDe } from '../sim/personajes';
 import { botonReunirse } from './citar-vista';
 import { crearDeslizador } from './componentes/deslizador';
+import { sonar } from './componentes/sonidos';
 import type { DecisionPendiente } from './cuadro-mando';
 import { el, type Hijo } from './dom';
 import { boton, cifra, nota, porCiento, puntos, titulo } from './gobierno-piezas';
@@ -41,6 +43,8 @@ import './estilos/huelgas.css';
 import './estilos/poblacion.css';
 
 const h = 'juego.huelgas';
+/** Cómo suena cada decisión. */
+const SONIDOS = { ceder: 'accionHecha', campana: 'campana', prohibir: 'desacuerdo' } as const;
 /** Cuántas de las últimas se enseñan. */
 const ULTIMAS = 6;
 
@@ -103,7 +107,10 @@ function lasOpciones(
   const hacer = (haz: 'ceder' | 'campana' | 'prohibir'): HTMLElement =>
     boton(
       t(`${h}.opciones.${haz}.boton`),
-      () => decidir({ tipo: 'huelga', id, decision: { haz } }),
+      () => {
+        sonar(SONIDOS[haz]);
+        decidir({ tipo: 'huelga', id, decision: { haz } });
+      },
       { 'data-foco': `${haz}-${id}` },
     );
   const cede = preverCeder(estado, huelga);
@@ -179,6 +186,7 @@ function unaHuelga(
   const { partida, decidir } = opciones;
   const { id, fecha, dias, alcance, motivo, prohibida } = huelga;
   const quedan = diasEntre(partida.fecha, fecha);
+  const acaba = sumarDias(fecha, dias - 1);
   const efecto = el('div', { class: 'huelga__efecto' }, ...loQuePasaria(estado, huelga));
   const aviso = el('p', { class: 'gob__nota', 'data-tono': 'mal' });
   const avisar = (nivel: number): void => {
@@ -224,8 +232,9 @@ function unaHuelga(
           {},
           dias > 1
             ? t(`${h}.del`, {
-                desde: formatearFechaLarga(fecha),
-                hasta: formatearFechaLarga(sumarDias(fecha, dias - 1)),
+                // (El año, solo una vez si es el mismo.)
+                desde: formatearFechaLarga(fecha).replace(` de ${acaba.slice(0, 4)}`, ''),
+                hasta: formatearFechaLarga(acaba),
               })
             : formatearFechaLarga(fecha),
         ),
@@ -236,6 +245,13 @@ function unaHuelga(
         t(`${h}.quedan.${quedan <= 0 ? 'hoy' : quedan === 1 ? 'uno' : 'n'}`, { n: quedan }),
       ),
     ),
+    escenaHuelga({
+      pais: partida.jugador.paisId,
+      alcance,
+      apoyo: huelga.apoyo,
+      convocada: true,
+      ...(prohibida ? { prohibida } : {}),
+    }),
     el('p', { class: 'huelga__motivo' }, t(`${h}.motivos.${motivo}`)),
     efecto,
     servicios.elemento,

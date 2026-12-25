@@ -107,6 +107,8 @@ export type Efecto =
   | 'firmaRechazada'
   | 'alertaRefugiados'
   | 'huidaEnElMapa'
+  | 'alertaHuelga'
+  | 'alertaConvocatoria'
   | 'planRegional'
   | 'pasaAnio'
   | 'movimientosEnElMapa'
@@ -849,6 +851,26 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0.02, duracion: 0.12, frecuencia: 261.6, volumen: 0.13 },
     { forma: 'ruido', inicio: 0.12, duracion: 0.04, frecuencia: 220, volumen: 0.07 },
     { forma: 'sine', inicio: 0.14, duracion: 0.15, frecuencia: 220, volumen: 0.1 },
+  ],
+  // Empieza una huelga (tarea f38-t3): los tambores de la marcha y un silbato.
+  alertaHuelga: [
+    { forma: 'ruido', inicio: 0, duracion: 0.07, frecuencia: 170, volumen: 0.2 },
+    { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 130, volumen: 0.2 },
+    { forma: 'ruido', inicio: 0.2, duracion: 0.07, frecuencia: 170, volumen: 0.18 },
+    { forma: 'sine', inicio: 0.2, duracion: 0.12, frecuencia: 130, volumen: 0.18 },
+    { forma: 'ruido', inicio: 0.4, duracion: 0.05, frecuencia: 320, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.5, duracion: 0.05, frecuencia: 320, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.6, duracion: 0.08, frecuencia: 170, volumen: 0.2 },
+    { forma: 'sine', inicio: 0.6, duracion: 0.16, frecuencia: 130, volumen: 0.2 },
+    { forma: 'triangle', inicio: 0.42, duracion: 0.1, frecuencia: 1480, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.55, duracion: 0.22, frecuencia: 1480, volumen: 0.05 },
+  ],
+  // Se convoca: dos golpes de tambor, más suaves, y la llamada de un megáfono.
+  alertaConvocatoria: [
+    { forma: 'ruido', inicio: 0, duracion: 0.06, frecuencia: 170, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.16, duracion: 0.06, frecuencia: 170, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.16, frecuencia: 392, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.28, frecuencia: 523.3, volumen: 0.12 },
   ],
   // Se aprueba un plan para una región (tarea f36-t3): dos golpes de obra y una nota que sube.
   planRegional: [

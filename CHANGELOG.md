@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.39.0 - 2026-12-25
+
+Fase 38: pensiones y huelgas.
+
+### Añadido
+
+- **Reforma de las pensiones,** en «Economía › Trabajo › Pensiones», con cinco medidas: edad de jubilación, pensión al
+  jubilarse, mayores con pensión, cuentas de los trabajadores (capitalización) y fondo de reserva. Cada país empieza con
+  su sistema.
+- **Proyección a veinte años** de pensionistas, gasto, cotizaciones y fondo, con la reforma y sin ella.
+- **Satisfacción de los mayores:** depende de lo que se compra con la pensión, de la edad de jubilación, de cuántos la
+  cobran y de la sanidad, y mueve la popularidad.
+- **Huelgas convocadas con fecha,** generales o de un sector, en «Economía › Trabajo › Huelgas» y en la agenda. Antes de
+  ese día se puede ceder, reunirse con los sindicatos, fijar los servicios mínimos, hacer una campaña de opinión o
+  prohibirla.
+- **Pacto de las pensiones** con los sindicatos o los empresarios, como el de la ley laboral.
+- Una ilustración animada para cada huelga y dos sonidos nuevos.
+
+### Cambiado
+
+- En el país del jugador las huelgas ya no ocurren sin aviso: se convocan entre dos semanas y un mes antes.
+- Una ley que molesta a los sindicatos provoca la huelga antes de la votación, y una huelga muy seguida le quita votos.
+- Con las cuentas mal, los demás países congelan las pensiones un año, no muchos seguidos.
+
 ## 0.38.0 - 2026-12-25
 
 Fase 37: mercado laboral.

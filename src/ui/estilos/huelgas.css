@@ -1,4 +1,8 @@
 /* Economía › Trabajo › Huelgas (Fase 38). */
+.huelgas .gob__cuantos {
+  margin-left: 8px;
+}
+
 .huelgas .gob__acciones {
   margin-top: 10px;
 }

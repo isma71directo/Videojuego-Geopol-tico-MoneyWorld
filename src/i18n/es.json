@@ -8232,6 +8232,8 @@
       "firmaAcuerdo": "Agenda: se firma un acuerdo",
       "firmaRechazada": "Agenda: no se firma",
       "alertaRefugiados": "Población: llegan refugiados",
+      "alertaHuelga": "Trabajo: empieza una huelga",
+      "alertaConvocatoria": "Trabajo: se convoca una huelga",
       "huidaEnElMapa": "Población: huida en el mapa",
       "fronteraAbre": "Población: se abre la frontera",
       "fronteraCierra": "Población: se cierra la frontera",

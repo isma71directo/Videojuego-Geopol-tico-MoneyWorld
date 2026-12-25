@@ -4,6 +4,7 @@
  * pide ayuda a otros países o se decide qué hacer con una protesta; en las de otros países se
  * mandan dinero y efectivos. Antes de decidir se ve qué se consigue: lo calcula el motor.
  */
+import { escenaHuelga } from '../av/escena-huelga';
 import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, enteros, textoTipo } from '../compartido/formato';
@@ -606,6 +607,14 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   return el(
     'div',
     { class: 'respuesta', 'data-hecho': hecho.id },
+    // (Una huelga, con la calle ese día: tarea f38-t3.)
+    hecho.tipo === 'huelga'
+      ? escenaHuelga({
+          pais: hecho.pais,
+          alcance: hecho.huelga?.alcance ?? 'general',
+          apoyo: hecho.huelga?.apoyo ?? 0.17 * hecho.intensidad,
+        })
+      : null,
     el(
       'div',
       { class: 'respuesta__cabecera' },

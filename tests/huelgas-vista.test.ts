@@ -2,15 +2,16 @@
 /** Economía › Trabajo › Huelgas: lo que pararía, lo que se puede hacer y las últimas (tarea f38-t2). */
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { escenaHuelga, type DatosEscenaHuelga } from '../src/av/escena-huelga';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import type { PaisConDatos } from '../src/sim/acontecimientos';
 import { crearAzar, type Azar } from '../src/sim/azar';
 import { decidirGobierno, type AccionGobierno } from '../src/sim/gobierno';
-import { convocar, empezarHuelga, huelgasDe, type Huelga } from '../src/sim/huelgas';
+import { ALCANCES, convocar, empezarHuelga, huelgasDe, type Huelga } from '../src/sim/huelgas';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { olvidarCitar, prepararReuniones } from '../src/ui/citar-vista';
 import { entradasDe } from '../src/ui/entradas-agenda';
-import { lineasDe, titularDe } from '../src/ui/hechos-vista';
+import { lineasDe, SONIDO_TIPO, titularDe } from '../src/ui/hechos-vista';
 import { vistaHuelgas } from '../src/ui/huelgas-vista';
 
 const { paises } = JSON.parse(
@@ -71,7 +72,7 @@ describe('Economía › Trabajo › Huelgas', () => {
     const { elemento, opcion } = montar(partida);
     const tarjeta = texto(elemento.querySelector('.huelga'));
     expect(tarjeta).toContain('Huelga de transportes');
-    expect(tarjeta).toMatch(/Del \d+ de enero de 2010 al \d+ de enero de 2010/);
+    expect(tarjeta).toMatch(/Del \d+ de enero al \d+ de enero de 2010/);
     expect(tarjeta).toMatch(/Faltan \d+ días/);
     expect(tarjeta).toMatch(/Coste para el país\s*\d+ M\$/);
     expect(texto(opcion('ceder'))).toMatch(/Se suben los sueldos del sector: \d+ M\$ más cada año/);
@@ -135,5 +136,34 @@ describe('Economía › Trabajo › Huelgas', () => {
     expect(lineasDe(hecho).join(' ')).toMatch(/La ha seguido el \d+ % de los trabajadores/);
     vista.actualizar();
     expect(texto(elemento.querySelector('.huelga__ultimas'))).toMatch(/Seguimiento: \d+ %/);
+  });
+});
+
+describe('La calle el día de la huelga (tarea f38-t3)', () => {
+  it('cambia con cada alcance y hay más gente cuanto más se sigue', () => {
+    const dibujos = ALCANCES.map((alcance) =>
+      escenaHuelga({ pais: 'ESP', alcance, apoyo: 0.5 })
+        .querySelector('.escena-huelga__lugar')!
+        .getAttribute('d'),
+    );
+    expect(new Set(dibujos).size).toBe(ALCANCES.length);
+    const gente = (datos: Partial<DatosEscenaHuelga>): number =>
+      escenaHuelga({ pais: 'ESP', alcance: 'general', apoyo: 0.5, ...datos }).querySelectorAll(
+        '.escena-huelga__persona',
+      ).length;
+    expect(gente({ apoyo: 0.9 })).toBeGreaterThan(gente({ apoyo: 0.3 }));
+    expect(gente({ convocada: true })).toBeLessThan(gente({}));
+    expect(gente({ apoyo: 0 })).toBe(3);
+  });
+
+  it('sale en la convocatoria, y las huelgas tienen su sonido', () => {
+    const partida = nueva();
+    deTransportes(partida);
+    const { elemento } = montar(partida);
+    expect(elemento.querySelector('.escena-huelga')!.getAttribute('data-momento')).toBe(
+      'convocada',
+    );
+    expect(SONIDO_TIPO.huelga).toBe('alertaHuelga');
+    expect(SONIDO_TIPO.huelgaConvocada).toBe('alertaConvocatoria');
   });
 });

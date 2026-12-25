@@ -506,6 +506,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   firmaComercial: 'firmaAcuerdo',
   firmaMigratoria: 'firmaAcuerdo',
   llegadaRefugiados: 'alertaRefugiados',
+  huelga: 'alertaHuelga',
+  huelgaConvocada: 'alertaConvocatoria',
   firmaRechazada: 'firmaRechazada',
   pagoPublicado: 'escandalo',
 };

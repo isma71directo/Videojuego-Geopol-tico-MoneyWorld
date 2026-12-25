@@ -1,14 +1,17 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.38.0",
-  "actualizado": "2026-12-25T12:17:50Z",
-  "faseActiva": "fase-38",
+  "versionActual": "0.39.0",
+  "actualizado": "2026-12-25T12:24:27Z",
+  "faseActiva": "fase-39",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fases 36 y 37 cerradas (PR #59). De la 38 están la reforma de las pensiones, con su proyección a veinte años, y las huelgas: se convocan con fecha y, antes, se puede ceder, reunirse, fijar los servicios mínimos, hacer una campaña o prohibirlas.",
-    "siguientePaso": "Fase 38 (pensiones y huelgas): f38-t3, animación y sonido de las huelgas; después, cerrar la fase con la versión 0.39.0.",
+    "resumen": "Cerrada la Fase 38 (v0.39.0): reforma de las pensiones con proyección a veinte años y huelgas convocadas con fecha, con lo que se puede hacer antes.",
+    "siguientePaso": "Fase 39 (sanidad): f39-t1, indicadores (esperanza de vida, mortalidad infantil, personal, camas y listas de espera) según el gasto y con retrasos.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 (Fase 36) y 0.38.0 (Fase 37). Mientras tanto se sigue con la Fase 38 en la misma rama."
+      "Probar y fusionar la PR con las versiones 0.37.0 (Fase 36), 0.38.0 (Fase 37) y 0.39.0 (Fase 38). Mientras tanto se sigue con la Fase 39 en la misma rama.",
+      "Fase 39, ¿cómo se cambia el modelo sanitario? Se sigue con: una ley con el modelo (público, mixto o privado) y el copago, que tarda años en notarse.",
+      "Fase 39, ¿qué se decide del personal sanitario? Se sigue con: plazas de formación (tardan seis años), sueldos para que no emigre y contratación de profesionales de otros países.",
+      "Fase 39, ¿qué se hace con las listas de espera? Se sigue con: horas extra o clínicas privadas durante unos meses, que cuestan dinero cada mes."
     ]
   },
   "etapas": [
@@ -2076,7 +2079,7 @@
       "dependeDe": ["fase-37"],
       "hechoCuando": "El sistema de pensiones responde a la demografía y a las reformas",
       "pruebaJugador": "Reformar las pensiones y ver la proyección a 20 años",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f38-t1",
@@ -2095,9 +2098,9 @@
         {
           "id": "f38-t3",
           "titulo": "Audiovisual: gráfico de la proyección de las pensiones y animación y sonido de las huelgas",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5667,6 +5670,21 @@
         "La fuerza de los sindicatos cambia con los convenios, los contratos temporales y el despido",
         "Los demás países también reforman su mercado laboral según su situación",
         "Iconos de las medidas laborales y escala de los salarios"
+      ]
+    },
+    {
+      "version": "0.39.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Reforma de las pensiones con cinco medidas: edad de jubilación, pensión al jubilarse, mayores con pensión, cuentas de los trabajadores y fondo de reserva",
+        "Proyección a veinte años de lo que se paga y lo que entra, con la reforma y sin ella",
+        "Satisfacción de los mayores, que da o quita popularidad según lo que pesan en la población",
+        "La reforma se puede pactar antes con los sindicatos o los empresarios",
+        "Las huelgas se convocan con fecha y salen en la agenda: generales o de un sector",
+        "Antes de una huelga se puede ceder, reunirse, fijar los servicios mínimos, hacer una campaña de opinión o prohibirla",
+        "Una huelga con mucho seguimiento quita votos a la ley que la ha provocado",
+        "Los demás países también reforman sus pensiones",
+        "Ilustración animada de cada huelga y dos sonidos nuevos"
       ]
     }
   ]

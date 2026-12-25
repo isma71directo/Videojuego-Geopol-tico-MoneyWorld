@@ -3356,6 +3356,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 24/12/2026 | Los refugiados van sobre todo a los países vecinos, y lo que un país no acepta va a los demás. Se añade el acuerdo de enviar trabajadores, que solo sirve si hay empleos sin cubrir, y la promesa de dar más visados (Fase 35). | Que ninguna opción sea gratis y que también haya algo que ganar. |
 | 25/12/2026 | Regiones (Fase 36): planes para una región que pierde habitantes y palanca para repartir o concentrar la inversión, con un índice de cohesión territorial. | Respuestas del jugador al plan de la fase. |
 | 25/12/2026 | Mercado laboral (Fase 37): una ley con nueve medidas y sus consecuencias, que se puede pactar antes con los sindicatos o los empresarios para tener más votos y evitar huelgas. | Respuestas del jugador al plan de la fase. |
+| 25/12/2026 | Pensiones (Fase 38): una reforma con cinco medidas, votada y que se puede pactar, con la proyección a veinte años y la satisfacción de los mayores. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Huelgas (Fase 38): se convocan con fecha y, antes, se puede negociar o ceder, fijar los servicios mínimos, prohibirlas o hacer una campaña de opinión. | Respuestas del jugador al plan de la fase. |
 | 25/12/2026 | En las fases siguientes, las preguntas de diseño se escriben al terminar cada fase, pero el trabajo sigue con la opción recomendada; si el jugador responde otra cosa, se cambia. | Petición del jugador: «Lanzar estas preguntas pero sin parar». |
 
 ---
