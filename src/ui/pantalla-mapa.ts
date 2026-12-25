@@ -10,6 +10,8 @@ import {
   type CapaDatos,
   type DatosVivos,
 } from '../map/capas';
+import { crearAzar } from '../sim/azar';
+import { empezarEpidemia } from '../sim/epidemias';
 import { datoVivo, esCampoVivo } from '../sim/historial';
 import { compararCon, refrescarIndicadores, vistaIndicadores } from './indicadores-vista';
 import type { MapaMundo, Objetivo, RegionSenalada } from '../map/mapa';
@@ -105,6 +107,8 @@ import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { vistaFamilias } from './familias-vista';
 import { vistaLaboral } from './laboral-vista';
 import { vistaPensiones } from './pensiones-vista';
+import { refrescarEpidemias, vistaEpidemias } from './epidemias-vista';
+import { crearPropagacion } from './epidemia-mapa';
 import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
@@ -238,6 +242,10 @@ function programarPrueba(motor: ConexionMotor, partida: Partida): void {
  */
 function sucesosDePrueba(partida: Partida): void {
   const { paisId } = partida.jugador;
+  if (new URLSearchParams(location.search).get('prueba') === 'epidemia') {
+    epidemiaDePrueba(partida);
+    return;
+  }
   const lejos = paisId === 'CHL' ? 'JPN' : 'CHL';
   partida.previstos = [
     { tipo: 'terremoto', pais: paisId, fecha: '2010-01-05', lugar: 0.4, intensidad: 4 },
@@ -245,6 +253,18 @@ function sucesosDePrueba(partida: Partida): void {
     { tipo: 'traslado', pais: paisId, fecha: '2010-01-10', lugar: 0.3, intensidad: 3 },
     { tipo: 'terremoto', pais: lejos, fecha: '2010-01-12', lugar: 0.2, intensidad: 5 },
   ];
+}
+
+/**
+ * «?prueba=epidemia» (Fase 40): una neumonía que ya ha empezado al otro lado del mundo, con la vacuna
+ * casi lista, para seguirla en el mapa, tomar medidas y vacunar sin esperar años.
+ */
+function epidemiaDePrueba(partida: Partida): void {
+  const origen = partida.jugador.paisId === 'CHN' ? 'IND' : 'CHN';
+  const epidemia = empezarEpidemia(partida, 'neumonia', origen, partida.fecha, crearAzar(40));
+  if (!epidemia) return;
+  epidemia.paises[origen]!.contagiados = 0.0002;
+  epidemia.vacuna.avance = 0.7;
 }
 
 /**
@@ -805,6 +825,16 @@ export function abrirPantallaMapa(
         abrirReunion(reuniones);
         return;
       }
+      if (mensaje.tipo === 'epidemias') {
+        // Una semana más de epidemia (Fase 40): el mapa y su pestaña.
+        partida.epidemias = mensaje.epidemias;
+        partida.epidemiasPasadas = mensaje.pasadas;
+        Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        if (capa?.campo === 'contagios') pintarCapa();
+        propagacion?.refrescar();
+        refrescarEpidemias();
+        return;
+      }
       if (mensaje.tipo === 'fin') {
         // Ha caído el Gobierno: se acaba la partida (tareas f31-t2 y f31-t3).
         partida.fin = mensaje.fin;
@@ -1141,6 +1171,11 @@ export function abrirPantallaMapa(
     ir: 'trabajo/huelgas',
     alPulsar: () => void abrirElemento('trabajo', 'huelgas'),
   };
+  const verEpidemias = {
+    texto: t('juego.sanidad.epidemias.ver'),
+    ir: 'sanidad/epidemias',
+    alPulsar: () => void abrirElemento('sanidad', 'epidemias'),
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1202,6 +1237,7 @@ export function abrirPantallaMapa(
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.tipo === 'huelgaConvocada') return verHuelgas;
+    if (hecho?.epidemia) return verEpidemias;
     if (hecho?.moneda) return verMoneda;
     if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
@@ -1521,6 +1557,22 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('sanidad', 'estado', () => vistaSanidad(gobierno).elemento);
     ponerContenidoPestana('sanidad', 'modelo', () => vistaModeloSanitario(gobierno).elemento);
     ponerContenidoPestana('sanidad', 'personal', () => vistaPersonalSanitario(gobierno).elemento);
+    // Y las epidemias (Fase 40), con su mapa.
+    ponerContenidoPestana(
+      'sanidad',
+      'epidemias',
+      () =>
+        vistaEpidemias({
+          ...gobierno,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('contagios');
+            ponerCapa('contagios');
+            reproducir('contagiosEnElMapa');
+          },
+        }).elemento,
+    );
     // Las regiones (Fase 36), con el mismo mapa pequeño que las acciones de los ministerios.
     const lugares = crearLugares(partida.jugador.paisId, {
       regiones: () => mapa.pedirRegiones(),
@@ -1802,6 +1854,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       })
     : null;
   if (movimientos) lienzo.after(movimientos.elemento);
+  // Los contagios de una epidemia (tarea f40-t3), con su capa.
+  const propagacion = partida
+    ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
+    : null;
+  if (propagacion) lienzo.after(propagacion.elemento);
   function refrescarMarcas(): void {
     marcas?.refrescar();
     const nuevos = contagio?.refrescar() ?? [];
@@ -1848,6 +1905,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     contagio?.colocar();
     movimientos?.refrescar();
     movimientos?.colocar();
+    propagacion?.colocar();
     if (!medidor.hidden) medidor.textContent = `${fps} fps · ${msUltimo.toFixed(1)} ms · ${nivel}`;
   };
   const alternarMedidor = (evento: KeyboardEvent): void => {
@@ -1887,6 +1945,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ? datoVivo(partida, pais.id, campo, pais.datos)
       : undefined;
   const pintarCapa = (): void => {
+    propagacion?.refrescar();
     if (!capa || !conjunto) {
       mapa.capa = null;
       leyenda.hidden = true;
@@ -2321,6 +2380,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('sanidad', 'estado', null);
     ponerContenidoPestana('sanidad', 'modelo', null);
     ponerContenidoPestana('sanidad', 'personal', null);
+    ponerContenidoPestana('sanidad', 'epidemias', null);
     ponerContenidoPestana('regiones', 'territorio', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {

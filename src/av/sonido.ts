@@ -112,6 +112,10 @@ export type Efecto =
   | 'planRegional'
   | 'pasaAnio'
   | 'movimientosEnElMapa'
+  | 'avisoEpidemia'
+  | 'alertaEpidemia'
+  | 'vacunaLista'
+  | 'contagiosEnElMapa'
   | 'fronteraAbre'
   | 'fronteraCierra'
   | 'accionHecha'
@@ -893,6 +897,33 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0.01, duracion: 0.1, frecuencia: 392, volumen: 0.11 },
     { forma: 'ruido', inicio: 0.1, duracion: 0.03, frecuencia: 380, volumen: 0.07 },
     { forma: 'sine', inicio: 0.12, duracion: 0.14, frecuencia: 523.3, volumen: 0.11 },
+  ],
+  // Una epidemia nueva en otro país: dos notas bajas que se acercan (tarea f40-t3).
+  avisoEpidemia: [
+    { forma: 'sine', inicio: 0, duracion: 0.22, frecuencia: 233.1, volumen: 0.13 },
+    { forma: 'sine', inicio: 0.24, duracion: 0.34, frecuencia: 220, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.24, duracion: 0.2, frecuencia: 440, volumen: 0.04 },
+  ],
+  // Llega al país: el pitido de un monitor de hospital, que se acelera, sobre una nota grave.
+  alertaEpidemia: [
+    { forma: 'sine', inicio: 0, duracion: 0.8, frecuencia: 116.5, volumen: 0.12 },
+    { forma: 'sine', inicio: 0, duracion: 0.09, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.26, duracion: 0.09, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.46, duracion: 0.09, frecuencia: 932.3, volumen: 0.15 },
+    { forma: 'sine', inicio: 0.62, duracion: 0.18, frecuencia: 932.3, volumen: 0.16 },
+  ],
+  // La vacuna está lista: tres notas claras y un pequeño brillo al final.
+  vacunaLista: [
+    { forma: 'triangle', inicio: 0, duracion: 0.14, frecuencia: 523.3, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.13, duracion: 0.14, frecuencia: 659.3, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.26, duracion: 0.32, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.36, duracion: 0.3, frecuencia: 1760, volumen: 0.05 },
+  ],
+  // El mapa con los contagios: tres gotas que se abren.
+  contagiosEnElMapa: [
+    { forma: 'sine', inicio: 0, duracion: 0.07, frecuencia: 330, volumen: 0.11 },
+    { forma: 'sine', inicio: 0.08, duracion: 0.07, frecuencia: 392, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.16, duracion: 0.12, frecuencia: 466.2, volumen: 0.1 },
   ],
   // La barrera de la frontera: sube con un chirrido corto, o baja y golpea.
   fronteraAbre: [

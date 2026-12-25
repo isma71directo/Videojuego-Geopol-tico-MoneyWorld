@@ -190,7 +190,9 @@ describe('La pestaña «Acciones»', () => {
     const filas = [...vista.elemento.querySelectorAll<HTMLElement>('.acciones__fila')];
     expect(filas.every((f) => f.dataset.clase === 'emergencia')).toBe(true);
     expect(ordenar().disabled).toBe(true);
-    expect(uno('.acciones__impide').textContent).toMatch(/en los 45 días siguientes a: .*epidemia/);
+    expect(uno('.acciones__impide').textContent).toMatch(
+      /en los 45 días siguientes a: .*brote infeccioso/,
+    );
     epidemia(partida);
     vista.actualizar();
     expect(ordenar().disabled).toBe(false);

@@ -23,9 +23,13 @@ function sufijo(capa: CapaDatos): string {
   return '';
 }
 
+/** El valor 0, si tiene su propio color: «Sin reservas» o «Sin contagios». */
+const textoCero = ({ formato }: CapaDatos): string =>
+  t(`juego.mapa.capas.${formato === 'cadaCienMil' ? 'sinContagios' : 'sinReservas'}`);
+
 /** «Menos de 1.000 $», «1.000 a 2.500 $», «40.000 $ o más» o «Sin reservas». */
 export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {
-  if (entrada.tipo === 'cero') return t('juego.mapa.capas.sinReservas');
+  if (entrada.tipo === 'cero') return textoCero(capa);
   const fin = sufijo(capa);
   if (entrada.desde === null) {
     return t('juego.mapa.capas.menosDe', { valor: numero.format(entrada.hasta!) + fin });
@@ -59,9 +63,15 @@ export function textoValorCapa(capa: CapaDatos, valor: number): string {
       return t('juego.mapa.capas.densidad.valor', {
         valor: valor < 10 ? numero.format(Math.round(valor * 10) / 10) : enteros(valor),
       });
+    case 'cadaCienMil':
+      return valor <= 0
+        ? textoCero(capa)
+        : t(`juego.mapa.capas.${capa.id}.valor`, {
+            valor: numero.format(valor < 10 ? Math.round(valor * 10) / 10 : Math.round(valor)),
+          });
     case 'reservas':
       return valor <= 0
-        ? t('juego.mapa.capas.sinReservas')
+        ? textoCero(capa)
         : t(`juego.mapa.capas.${capa.id}.valor`, { valor: enteros(valor) });
   }
 }

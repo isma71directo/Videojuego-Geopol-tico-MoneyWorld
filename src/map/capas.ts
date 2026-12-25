@@ -10,7 +10,13 @@ import configuracion from './config/capas.json';
 import { hexDeOklch, rampaDivergente, rampaSecuencial, type Brazo, type Oklch } from './rampas';
 
 export type FormatoCapa =
-  'dolaresPorPersona' | 'personas' | 'porcentaje' | 'cambio' | 'reservas' | 'densidad';
+  | 'dolaresPorPersona'
+  | 'personas'
+  | 'porcentaje'
+  | 'cambio'
+  | 'reservas'
+  | 'densidad'
+  | 'cadaCienMil';
 
 type RampaConfig =
   | { tipo: 'secuencial'; desde: Oklch; hasta: Oklch }

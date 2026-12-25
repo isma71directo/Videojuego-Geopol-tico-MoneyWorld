@@ -145,6 +145,9 @@ describe('motor de sonido', () => {
     'reunionAcuerdo',
     'reunionPlante',
     'reunionPeticion',
+    // (Una epidemia nueva y su vacuna, unas pocas veces en años: tarea f40-t3.)
+    'avisoEpidemia',
+    'vacunaLista',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

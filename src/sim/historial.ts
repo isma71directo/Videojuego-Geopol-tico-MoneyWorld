@@ -112,6 +112,7 @@ export const CAMPOS_VIVOS = [
   'poblacion',
   'densidad',
   'cambioPoblacion',
+  'contagios',
 ] as const;
 export type CampoVivo = (typeof CAMPOS_VIVOS)[number];
 export const esCampoVivo = (campo: string): campo is CampoVivo =>
@@ -158,5 +159,11 @@ export function datoVivo(
       return estado.demografia && de2010.poblacion
         ? (habitantes(estado.demografia) / de2010.poblacion - 1) * 100
         : null;
+    case 'contagios':
+      // (Por cada 100.000 habitantes, de todas las epidemias que se conocen.)
+      return (partida.epidemias ?? []).reduce(
+        (total, e) => total + (e.conocida ? 1e5 * (e.paises[pais]?.contagiados ?? 0) : 0),
+        0,
+      );
   }
 }

@@ -90,13 +90,19 @@ export const dineroDisponible = ({
 
 /** El suceso ante el que se puede tomar una acción de emergencia: el último de los suyos. */
 export function motivoDe(
-  estado: Pick<PaisConDatos, 'historial'>,
+  estado: Pick<PaisConDatos, 'historial' | 'alerta'>,
   tipo: TipoAccion,
   fecha: string,
 ): Acontecimiento | null {
   const { cuando } = ACCION[tipo];
   if (!cuando) return null;
   const desde = sumarDias(fecha, -config.emergencia.plazo);
+  // (Una epidemia sirve de motivo mientras dure: Fase 40.)
+  const llegada =
+    estado.alerta && (cuando as string[]).includes('epidemia')
+      ? estado.historial?.findLast((h) => h.tipo === 'epidemiaLlega')
+      : undefined;
+  if (llegada) return llegada;
   const suyos = (estado.historial ?? []).filter(
     (h) =>
       h.fecha >= desde &&

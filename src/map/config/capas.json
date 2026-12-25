@@ -47,6 +47,15 @@
       }
     },
     {
+      "id": "contagios",
+      "campo": "contagios",
+      "formato": "cadaCienMil",
+      "soloPartida": true,
+      "cero": true,
+      "tramos": [5, 25, 100, 400, 1000, 2500],
+      "rampa": { "tipo": "secuencial", "desde": [0.48, 0.13, 320], "hasta": [0.92, 0.08, 450] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

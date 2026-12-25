@@ -214,9 +214,18 @@ export interface GobiernoMotor {
     | 'pensiones'
     | 'huelgas'
     | 'sanidad'
+    | 'alerta'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
+}
+
+/** Una semana de epidemias (Fase 40): cómo van en el mundo y cómo está el país del jugador. */
+export interface EpidemiasMotor {
+  tipo: 'epidemias';
+  epidemias: Partida['epidemias'];
+  pasadas: Partida['epidemiasPasadas'];
+  propio: Pick<EstadoPais, 'alerta' | 'popularidad'>;
 }
 
 /** La partida ha acabado (tarea f31-t2): el tiempo ya no avanza. */
@@ -234,6 +243,7 @@ export type MensajeMotor =
   | BancoMotor
   | BancaMotor
   | GobiernoMotor
+  | EpidemiasMotor
   | FinMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
@@ -329,6 +339,24 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     ]);
   };
 
+  /** Las epidemias, si ha pasado una semana desde la última vez que se contaron. */
+  let semanaContada = '';
+  const epidemias = (): EpidemiasMotor[] => {
+    if (!partida) return [];
+    const semana = (partida.epidemias ?? []).map((e) => `${e.id}:${e.semanas}`).join();
+    if (semana === semanaContada) return [];
+    semanaContada = semana;
+    const { alerta, popularidad } = partida.paises[partida.jugador.paisId]!;
+    return structuredClone([
+      {
+        tipo: 'epidemias' as const,
+        epidemias: partida.epidemias,
+        pasadas: partida.epidemiasPasadas,
+        propio: { alerta, popularidad },
+      },
+    ]);
+  };
+
   /** Los bancos del país del jugador, para la pantalla. */
   const banca = (otro?: string): BancaMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
@@ -354,6 +382,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     const { deudaAjena, pedido, acciones, prevencion, reuniones, enCurso } = propio;
     const { demografia, migracion, familias, territorio, laboral, pensiones, huelgas, sanidad } =
       propio;
+    const { alerta } = propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
@@ -381,6 +410,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           pensiones,
           huelgas,
           sanidad,
+          alerta,
         },
         ...(suyo
           ? {
@@ -645,6 +675,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         );
         mensajes.push(
           ...(cambiaLaMoneda ? banco() : []),
+          ...epidemias(),
           ...(cambiaElGobierno ? gobierno() : []),
           ...nuevas,
         );

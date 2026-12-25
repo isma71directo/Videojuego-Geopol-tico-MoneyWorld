@@ -14,6 +14,7 @@ import { el } from './dom';
 export const POLITICA = 'politica';
 
 const ICONO_CAPA: Record<string, NombreIcono> = {
+  contagios: 'virus',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',

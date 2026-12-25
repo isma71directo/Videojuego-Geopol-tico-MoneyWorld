@@ -37,6 +37,8 @@ import { ponerPensiones, type Pensiones } from './pensiones';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
 import { ponerSanidad, type Sanidad } from './sanidad';
+import type { AlertaSanitaria } from './alerta-sanitaria';
+import type { Epidemia, EpidemiaPasada } from './epidemias';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
@@ -150,6 +152,10 @@ export interface Partida {
   informeVisto?: string;
   /** Lo que aún se puede atender, con su plazo. */
   emergencias?: { pais: string; hecho: string; limite: string }[];
+  /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
+  epidemias?: Epidemia[];
+  epidemiasPasadas?: EpidemiaPasada[];
+  contadorEpidemias?: number;
   /** Para dar a cada acontecimiento su identificador. */
   contadorHechos?: number;
   /** Lo que ha decidido el jugador y aún no ha usado ningún sistema (tarea f18-t3). */
@@ -184,6 +190,8 @@ export interface EstadoPais extends ValoresIniciales {
   pensiones?: Pensiones;
   /** El personal, las listas de espera y el modelo de su sanidad (Fase 39). */
   sanidad?: Sanidad;
+  /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
+  alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */

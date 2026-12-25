@@ -22,6 +22,7 @@ import { sistemaHuelgas } from './huelgas';
 import { sistemaLaboral } from './ley-laboral';
 import { sistemaPensiones } from './ley-pensiones';
 import { sistemaSanidad } from './ley-sanidad';
+import { sistemaEpidemias } from './alerta-sanitaria';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
@@ -59,6 +60,7 @@ const sistemas = [
   sistemaLaboral,
   sistemaPensiones,
   sistemaSanidad,
+  sistemaEpidemias,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

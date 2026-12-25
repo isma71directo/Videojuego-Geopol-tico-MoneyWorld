@@ -369,6 +369,12 @@
           "unidadViva": "Habitantes frente a 2010",
           "opcion": "Cambio de población desde 2010"
         },
+        "contagios": {
+          "nombre": "Contagios",
+          "unidad": "Enfermos por cada 100.000 habitantes",
+          "unidadViva": "Enfermos por cada 100.000 habitantes",
+          "valor": "{valor} por 100.000 hab."
+        },
         "crecimiento": {
           "nombre": "Crecimiento",
           "unidad": "Crecimiento del PIB real en 2010",
@@ -408,6 +414,7 @@
         "entre": "{desde} a {hasta}",
         "oMas": "{valor} o más",
         "sinReservas": "Sin reservas",
+        "sinContagios": "Sin contagios",
         "sinDatos": "Sin datos",
         "datos2010": "A 1 de enero de 2010",
         "leyenda": "Leyenda de la capa del mapa",
@@ -659,6 +666,10 @@
           "personal": {
             "titulo": "Personal",
             "texto": "Médicos y enfermeros: formación, sueldos y contratación en otros países."
+          },
+          "epidemias": {
+            "titulo": "Epidemias",
+            "texto": "Las epidemias que hay en el mundo, las medidas para frenarlas y las vacunas."
           }
         }
       },
@@ -2375,9 +2386,9 @@
           "texto": "La nieve corta las carreteras y aumenta el gasto en calefacción."
         },
         "epidemia": {
-          "nombre": "Epidemia",
-          "titular": "Epidemia en {pais}",
-          "texto": "Los contagios aumentan con rapidez y los hospitales se saturan."
+          "nombre": "Brote infeccioso",
+          "titular": "Brote infeccioso en {pais}",
+          "texto": "Los contagios aumentan con rapidez en varias ciudades y los hospitales se saturan."
         },
         "plaga": {
           "nombre": "Plaga",
@@ -3493,6 +3504,31 @@
           "nombre": "Medidas para el personal sanitario",
           "titular": "{pais} aprueba medidas para sus médicos y enfermeros",
           "texto": "Cambian la formación, los sueldos o la contratación en otros países."
+        },
+        "epidemiaNueva": {
+          "nombre": "Epidemia nueva",
+          "titular": "{enfermedad}: primeros casos en {pais}",
+          "texto": "{queEs} Los países vecinos y los que más viajan y comercian con {pais} son los primeros expuestos."
+        },
+        "epidemiaLlega": {
+          "nombre": "Llegada de una epidemia",
+          "titular": "{enfermedad}: los contagios se extienden por {pais}",
+          "texto": "{queEs}"
+        },
+        "epidemiaAcaba": {
+          "nombre": "Fin de una epidemia",
+          "titular": "{enfermedad}: termina la epidemia en {pais}",
+          "texto": "Han muerto {muertes} personas: {porMillon} por cada millón de habitantes, frente a {demas} de media en los demás países afectados."
+        },
+        "vacunaLista": {
+          "nombre": "Vacuna nueva",
+          "titular": "{pais} anuncia la vacuna contra {contra}",
+          "texto": "Al principio se producen pocas dosis: llegan antes a los países que han pagado la investigación y a los que pagan más por ellas."
+        },
+        "confinamiento": {
+          "nombre": "Confinamiento",
+          "titular": "{pais} confina a la población",
+          "texto": "Solo se permite salir para lo imprescindible. Bajan los contagios y también la producción."
         },
         "huelgaConvocada": {
           "nombre": "Huelga convocada",
@@ -7864,6 +7900,7 @@
         "cobertura": "Habitantes con sanidad pública",
         "concertada": "Centros concertados",
         "copago": "Copago",
+        "epidemia": "Enfermos de la epidemia",
         "plan": "Plan de choque en marcha"
       },
       "futuro": {
@@ -7963,6 +8000,157 @@
             "nombre": "Contratar en otros países",
             "ayuda": "Es lo más rápido: llegan en unos meses. Cada 10 % cuesta {coste} al año."
           }
+        }
+      },
+      "epidemias": {
+        "ver": "Ver las epidemias",
+        "nombre": "{tipo} de {anio}",
+        "tipos": {
+          "gripe": {
+            "nombre": "Gripe nueva",
+            "contra": "la gripe nueva",
+            "texto": "Se contagia con facilidad y afecta sobre todo a personas jóvenes; la mayoría la supera sin ir al hospital."
+          },
+          "neumonia": {
+            "nombre": "Neumonía vírica",
+            "contra": "la neumonía vírica",
+            "texto": "Se contagia por el aire, también antes de tener síntomas, y es grave para las personas mayores."
+          },
+          "colera": {
+            "nombre": "Cólera",
+            "contra": "el cólera",
+            "texto": "Se contagia por el agua: se extiende donde faltan agua limpia y atención médica."
+          },
+          "fiebre": {
+            "nombre": "Fiebre hemorrágica",
+            "contra": "la fiebre hemorrágica",
+            "texto": "Mata a gran parte de los enfermos, pero solo se contagia por contacto directo."
+          },
+          "sarampion": {
+            "nombre": "Sarampión",
+            "contra": "el sarampión",
+            "texto": "Es la enfermedad más contagiosa. La vacuna existe: se extiende donde hay mucha gente sin vacunar."
+          }
+        },
+        "origen": "Empezó en {pais} el {fecha}. {texto}",
+        "aqui": "Empezó en el propio país el {fecha}. {texto}",
+        "noHaLlegado": "No ha llegado",
+        "peores": "Países con más enfermos",
+        "verMapa": "Ver los contagios en el mapa",
+        "historia": "Enfermos en el país, semana a semana",
+        "ninguna": "Ahora no hay ninguna epidemia conocida.",
+        "prevenir": "Los programas de vacunación, de salud pública y el comité de expertos preparan al país para la próxima: se activan en las acciones del ministerio.",
+        "cifras": {
+          "mundo": "Enfermos en el mundo",
+          "paises": "Países afectados",
+          "muertesMundo": "Muertes en el mundo",
+          "letalidad": "Mueren de cada 100 enfermos",
+          "aqui": "Enfermos en el país",
+          "muertes": "Muertes en el país",
+          "contagio": "Cada enfermo contagia a",
+          "protegidos": "Población protegida",
+          "ocupacion": "Camas ocupadas por la epidemia",
+          "golpe": "Producción perdida",
+          "coste": "Coste para el Estado",
+          "cansancio": "Cansancio con las medidas"
+        },
+        "vacuna": {
+          "existe": "La vacuna existe desde hace años.",
+          "lista": "Vacuna lista desde el {fecha}.",
+          "falta": "Investigación de la vacuna: {parte}."
+        },
+        "grupos": {
+          "frenar": "Frenar los contagios",
+          "cuidar": "Hospitales y economía",
+          "vacunar": "Vacunas"
+        },
+        "medidas": {
+          "titulo": "Medidas",
+          "nota": "Se aplican en el momento, sin votación, y se pueden cambiar cuando convenga. Con los meses la población se cansa y las cumple menos.",
+          "nada": "Nada",
+          "restricciones": {
+            "nombre": "Restricciones",
+            "ayuda": "Frenan los contagios y también la producción; las más duras hacen perder popularidad.",
+            "niveles": {
+              "0": "Ninguna",
+              "1": "Recomendaciones",
+              "2": "Aforos y cierres",
+              "3": "Confinamiento"
+            }
+          },
+          "fronteras": {
+            "nombre": "Fronteras",
+            "ayuda": "Retrasan la llegada. Cuando la epidemia ya está dentro, apenas sirven.",
+            "niveles": {
+              "0": "Abiertas",
+              "1": "Con controles",
+              "2": "Cerradas"
+            }
+          },
+          "rastreo": {
+            "nombre": "Pruebas y rastreo",
+            "ayuda": "Aísla a los enfermos antes de que contagien. Funciona mientras son pocos."
+          },
+          "campana": {
+            "nombre": "Campaña de información",
+            "ayuda": "Se cumplen mejor las medidas y se vacuna más gente."
+          },
+          "refuerzo": {
+            "nombre": "Refuerzo de los hospitales",
+            "ayuda": "Más camas y personal: con los hospitales llenos muere mucha más gente."
+          },
+          "ayudas": {
+            "nombre": "Ayudas a empresas y trabajadores",
+            "ayuda": "Pagan parte de lo que se pierde: caen menos la producción y la popularidad, y se cumplen mejor las medidas."
+          },
+          "investigar": {
+            "nombre": "Pagar la investigación",
+            "ayuda": "La vacuna llega antes y las primeras dosis se reservan a quienes la pagan."
+          },
+          "vacunas": {
+            "nombre": "Población que se quiere vacunar",
+            "ayuda": "Se compran dosis para esa parte de la población, a medida que se producen."
+          },
+          "prisa": {
+            "nombre": "Forma de compra",
+            "ayuda": "Pagar más por cada dosis hace que lleguen antes que a otros países.",
+            "niveles": {
+              "0": "Al precio normal",
+              "1": "Pagar más para recibirlas antes"
+            }
+          }
+        },
+        "primero": {
+          "titulo": "Se vacuna primero a",
+          "mayores": "Mayores",
+          "mayoresAyuda": "Es lo que más muertes evita.",
+          "sanitarios": "Personal sanitario",
+          "sanitariosAyuda": "Los hospitales aguantan mejor.",
+          "trabajadores": "Trabajadores",
+          "trabajadoresAyuda": "Es lo que más frena los contagios."
+        },
+        "prevision": {
+          "titulo": "Lo que se prevé para un año",
+          "grafico": "Enfermos en el país",
+          "sin": "Con lo actual",
+          "con": "Con el cambio",
+          "semana": "Mes",
+          "pico": "Enfermos en el peor momento",
+          "muertes": "Muertes",
+          "ocupacion": "Ocupación máxima de los hospitales",
+          "perdida": "Producción perdida",
+          "coste": "Coste para el Estado",
+          "popularidad": "Popularidad",
+          "vacunados": "Población vacunada",
+          "nota": "Puede cambiar con lo que decidan los demás países."
+        },
+        "aplicar": "Aplicar las medidas",
+        "deshacer": "Descartar los cambios",
+        "sinCambios": "Al mover una palanca se ve aquí lo que cambiaría.",
+        "pasadas": {
+          "titulo": "Epidemias anteriores",
+          "mundo": "{muertes} muertes en {paises} países.",
+          "propias": "En el país, {muertes}: {propio} por cada millón de habitantes, frente a {demas} de media en los demás."
         }
       }
     },
@@ -8418,7 +8606,11 @@
       "fronteraCierra": "Población: se cierra la frontera",
       "planRegional": "Regiones: se aprueba un plan",
       "pasaAnio": "Regiones: pasa un año en el mapa",
-      "movimientosEnElMapa": "Regiones: movimientos en el mapa"
+      "movimientosEnElMapa": "Regiones: movimientos en el mapa",
+      "avisoEpidemia": "Sanidad: epidemia nueva en otro país",
+      "alertaEpidemia": "Sanidad: una epidemia llega al país",
+      "vacunaLista": "Sanidad: vacuna lista",
+      "contagiosEnElMapa": "Sanidad: contagios en el mapa"
     },
     "economia": {
       "titulo": "Economía de un país",

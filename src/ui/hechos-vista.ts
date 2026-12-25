@@ -9,6 +9,7 @@ import type { Efecto } from '../av/sonido';
 import type { NombreIcono } from '../av/iconos';
 import type { TipoAccion } from '../sim/acciones-datos';
 import { ICONO_ACCION } from './iconos-acciones';
+import { datosDeLaEpidemia } from './nombres-epidemias';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
@@ -89,6 +90,7 @@ export function titularDe(hecho: Acontecimiento): string {
   return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
     ...datosDeLaReunion(hecho, contexto.nombreDe),
     ...datosDeLosRefugiados(hecho),
+    ...datosDeLaEpidemia(hecho),
     accion: accionDe(hecho),
     region: hecho.territorio?.region ? nombreRegion(hecho.territorio.region) : '',
     ...datosDelBanco(hecho),
@@ -381,6 +383,11 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   sanidadRechazada: 'parlamento',
   personalSanitario: 'enfermera',
   huelgaConvocada: 'megafono',
+  epidemiaNueva: 'virus',
+  epidemiaLlega: 'virus',
+  epidemiaAcaba: 'virus',
+  vacunaLista: 'jeringa',
+  confinamiento: 'candado',
   huelgaDesconvocada: 'apreton',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
@@ -512,6 +519,10 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   llegadaRefugiados: 'alertaRefugiados',
   huelga: 'alertaHuelga',
   huelgaConvocada: 'alertaConvocatoria',
+  epidemiaNueva: 'avisoEpidemia',
+  epidemiaLlega: 'alertaEpidemia',
+  epidemiaAcaba: 'alertaBuenaNoticia',
+  vacunaLista: 'vacunaLista',
   firmaRechazada: 'firmaRechazada',
   pagoPublicado: 'escandalo',
 };
@@ -529,6 +540,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
           t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),
+            ...datosDeLaEpidemia(hecho),
             ...datosDelBanco(hecho),
             ...datosDeLaMoneda(hecho),
             ...datosDeLaRegulacion(hecho),

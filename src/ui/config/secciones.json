@@ -170,7 +170,8 @@
       "pestanas": {
         "estado": 39,
         "modelo": 39,
-        "personal": 39
+        "personal": 39,
+        "epidemias": 40
       }
     },
     "economia": {
@@ -424,6 +425,7 @@
     "37": "Mercado laboral",
     "38": "Pensiones y huelgas",
     "39": "Sanidad",
+    "40": "Epidemias",
     "42": "Infraestructuras",
     "53": "Política industrial",
     "54": "Empresas",

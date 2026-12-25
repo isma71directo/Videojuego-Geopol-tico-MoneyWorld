@@ -17,6 +17,7 @@ import {
 import type { CambioFamilias } from './familias';
 import { decidirHuelga, type DecisionHuelga } from './huelgas';
 import { cambioLaboral, type CambioLaboral } from './laboral';
+import { decidirMedidas, type CambioMedidas } from './alerta-sanitaria';
 import { decidirPersonal } from './ley-sanidad';
 import { cambioDePensiones, type CambioPensiones } from './pensiones';
 import type { CambioPersonal, CambioSanidad } from './sanidad';
@@ -54,6 +55,8 @@ export type AccionGobierno =
   /** Presentar una ley del modelo sanitario, y cambiar las medidas para el personal (Fase 39). */
   | { tipo: 'sanidad'; cambio: CambioSanidad }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
+  /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
+  | { tipo: 'epidemia'; cambio: CambioMedidas }
   /** Ante una huelga convocada: ceder, servicios mínimos, campaña o prohibirla (Fase 38). */
   | { tipo: 'huelga'; id: string; decision: DecisionHuelga }
   | AccionAsesores
@@ -111,6 +114,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return registrarSanidad(partida, accion.cambio, azar) !== null;
     case 'personalSanitario':
       return decidirPersonal(partida, pais, accion.cambio);
+    case 'epidemia':
+      return decidirMedidas(partida, pais, accion.cambio);
     case 'huelga':
       return decidirHuelga(partida, accion.id, accion.decision, azar, (ley) =>
         retirarTramite(partida, partida.jugador.paisId, ley),

@@ -1,0 +1,202 @@
+/* Política › Sanidad › Epidemias, y los contagios en el mapa (Fase 40). */
+.epidemia {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--peligro);
+  border-radius: var(--radio-pequeno);
+}
+
+.epidemia__nombre {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.epidemia svg,
+.epidemia__calma svg {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+  color: var(--texto-suave);
+}
+
+.epidemia__nombre svg {
+  color: var(--peligro);
+}
+
+.epidemia__vacuna {
+  display: grid;
+  grid-template-columns: 20px auto minmax(60px, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.epidemia__avance {
+  block-size: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--hecha) var(--parte),
+    color-mix(in srgb, var(--borde) 60%, transparent) var(--parte)
+  );
+}
+
+.epidemia__paises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84rem;
+}
+
+.epidemia__paises li {
+  display: flex;
+  gap: 6px;
+}
+
+.epidemia__paises span {
+  color: var(--texto-suave);
+}
+
+.epidemia__paises [data-propio] span {
+  color: var(--texto);
+}
+
+.epidemia__calma {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.epidemia__grupo {
+  margin: 6px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.epidemia__primero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.epidemia__primero > span {
+  flex-basis: 100%;
+  font-size: 0.86rem;
+}
+
+.epidemia__opcion {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.epidemia__opcion[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, transparent);
+}
+
+.epidemia__pasadas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+}
+
+.epidemia__pasadas li {
+  display: grid;
+  gap: 2px;
+}
+
+.epidemia__pasadas span {
+  color: var(--texto-suave);
+}
+
+.epidemia__pasadas [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.epidemia__pasadas [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+/* La propagación en el mapa. */
+.propagacion {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.propagacion [hidden] {
+  display: none;
+}
+
+.propagacion__camino {
+  fill: none;
+  stroke: #ff7a5c;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.85;
+  animation: propagacion-camino 1.1s ease-out var(--turno, 0ms) forwards;
+}
+
+.propagacion__foco {
+  fill: #ff7a5c;
+  stroke: #0b1322;
+  stroke-width: 1.2;
+}
+
+.propagacion__onda {
+  fill: none;
+  stroke: #ff7a5c;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: propagacion-onda 2.6s ease-out var(--turno, 0ms) infinite;
+}
+
+@keyframes propagacion-camino {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes propagacion-onda {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .propagacion__camino {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .propagacion__onda {
+    opacity: 0;
+    animation: none;
+  }
+}

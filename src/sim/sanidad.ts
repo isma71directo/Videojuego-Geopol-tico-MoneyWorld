@@ -14,6 +14,7 @@
  * src/sim/config/sanidad.json.
  */
 import { enMarcha } from './acciones-datos';
+import epidemias from './config/epidemias.json';
 import config from './config/sanidad.json';
 import iniciales from './config/sanidad-inicial.json';
 import { habitantes, type Demografia } from './demografia';
@@ -101,6 +102,7 @@ export interface Sanidad {
 export type EstadoConSanidad = Pick<EstadoPais, 'economia' | 'presupuesto' | 'demografia'> & {
   sanidad?: Sanidad;
   acciones?: EstadoPais['acciones'];
+  alerta?: EstadoPais['alerta'];
 };
 interface Completo {
   sanidad: Sanidad;
@@ -308,6 +310,7 @@ export const CAUSAS_ESPERA = [
   'cobertura',
   'concertada',
   'copago',
+  'epidemia',
   'plan',
 ] as const;
 export type CausaEspera = (typeof CAUSAS_ESPERA)[number];
@@ -327,6 +330,8 @@ export function causasDeLaEspera(estado: EstadoConSanidad): Partial<Record<Causa
     cobertura: 1 + W.cobertura * (hoy.cobertura - base.cobertura),
     concertada: 1 - W.concertada * (hoy.concertada - base.concertada),
     copago: 1 - (W.copago * (tipoDelCopago(presupuesto.impuestos) - base.copago)) / 100,
+    // (Una epidemia llena las camas y retrasa lo demás: Fase 40.)
+    epidemia: 1 + epidemias.hospital.espera * Math.min(2, estado.alerta?.ocupacion ?? 0),
     plan: conPlan(estado) ? 1 - W.plan : 1,
   };
 }

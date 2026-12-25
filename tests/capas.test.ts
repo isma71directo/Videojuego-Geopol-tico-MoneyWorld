@@ -85,6 +85,7 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'poblacion',
       'densidad',
       'cambioPoblacion',
+      'contagios',
       'crecimiento',
       'paro',
       'deuda',
@@ -179,6 +180,14 @@ describe('leyenda de las capas (tarea f6-t1)', () => {
     expect(entradas).toHaveLength(gas.colores.length + 1);
     expect(entradas.at(-1)).toMatchObject({ tipo: 'cero', color: COLOR_SIN_RESERVAS });
     expect(textoEntrada(gas, entradas.at(-1)!)).toBe('Sin reservas');
+  });
+
+  it('la de los contagios, «sin contagios» (tarea f40-t3)', () => {
+    const contagios = capa('contagios');
+    expect(textoEntrada(contagios, entradasLeyenda(contagios).at(-1)!)).toBe('Sin contagios');
+    expect(textoValorCapa(contagios, 0)).toBe('Sin contagios');
+    expect(textoValorCapa(contagios, 3.14)).toBe('3,1 por 100.000 hab.');
+    expect(textoValorCapa(contagios, 1234.5)).toBe('1.235 por 100.000 hab.');
   });
 
   it('escribe el dato de cada capa para la ficha del país', () => {

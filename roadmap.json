@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.40.0",
-  "actualizado": "2026-12-25T12:45:55Z",
+  "actualizado": "2026-12-25T13:03:32Z",
   "faseActiva": "fase-40",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Cerrada la Fase 39 (v0.40.0): sanidad con listas de espera, modelo sanitario votado y medidas para el personal, con retrasos de meses y de años.",
-    "siguientePaso": "Fase 40 (epidemias): f40-t1, epidemias con contagio entre países según el comercio y los viajes.",
+    "resumen": "Fase 40 (epidemias), en marcha. Hecho el motor: cinco enfermedades que se contagian entre países según la vecindad, los viajes y el comercio; hospitales que se llenan, medidas que frenan los contagios y cansan, vacunas que se investigan y se reparten, y los demás países reaccionan según su rigor. La pestaña «Epidemias» y el mapa de contagios están conectados y en revisión.",
+    "siguientePaso": "Fase 40 (epidemias): f40-t2, revisar la pestaña «Epidemias» en el navegador y cerrar sus medidas y vacunas.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.40.0 (fases 36 a 39). Mientras tanto se sigue con la Fase 40 en la misma rama.",
       "Fase 39, ¿cómo se cambia el modelo sanitario? Hecho con: una ley con dos palancas (cobertura y centros concertados) y tres sistemas de partida; el copago sigue entre las tasas del ministerio.",
@@ -2157,20 +2157,20 @@
       "dependeDe": ["fase-39"],
       "hechoCuando": "Las epidemias se propagan y se pueden contener",
       "pruebaJugador": "En una partida de prueba con una epidemia, seguirla en el mapa y vacunar",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f40-t1",
           "titulo": "Epidemias básicas con contagio entre países según el comercio y los viajes",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f40-t2",
           "titulo": "Acciones: contratar personal, vacunación, cuarentenas y campañas de prevención",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-25",
           "enlace": ""
         },
         {

@@ -17,6 +17,7 @@ import type { Azar } from './azar';
 import type { MedidaQuiebra } from './quiebra';
 import type { TipoAccion } from './acciones-datos';
 import type { ResultadoLey, TipoDecision, TipoLey } from './decisiones-ia';
+import type { TipoEpidemia } from './epidemias';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
 import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector } from './economia';
@@ -156,6 +157,14 @@ export interface Acontecimiento {
   /** En una ley del modelo sanitario, y en las medidas para el personal (Fase 39). */
   sanidad?: { cambio: CambioSanidad; antes: ModeloSanitario; coste: number };
   personalSanitario?: { cambio: CambioPersonal; coste: number };
+  /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
+  epidemia?: {
+    id: string;
+    tipo: TipoEpidemia;
+    muertes?: number;
+    porMillon?: number;
+    demas?: number;
+  };
   /** En una huelga del país del jugador (src/sim/huelgas.ts): quién para, por qué y cuánto. */
   huelga?: HechoHuelga;
   /** En una decisión sobre las regiones: cuál, y qué cambia (src/sim/decidir-regiones.ts). */

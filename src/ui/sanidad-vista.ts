@@ -157,6 +157,7 @@ const ICONO_CAUSA: Record<(typeof CAUSAS_ESPERA)[number], NombreIcono> = {
   cobertura: 'tarjeta-sanitaria',
   concertada: 'hospital',
   copago: 'billete',
+  epidemia: 'virus',
   plan: 'jornada',
 };
 /** Lo que alarga o acorta las listas de espera, frente a 2010. */
