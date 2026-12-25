@@ -23,6 +23,13 @@ import familia from './iconos/familia.svg?raw';
 import refugiados from './iconos/refugiados.svg?raw';
 import reparto from './iconos/reparto.svg?raw';
 import planRegional from './iconos/plan-regional.svg?raw';
+import salarioMinimo from './iconos/salario-minimo.svg?raw';
+import jornada from './iconos/jornada.svg?raw';
+import despido from './iconos/despido.svg?raw';
+import contratoTemporal from './iconos/contrato-temporal.svg?raw';
+import convenio from './iconos/convenio.svg?raw';
+import prestacion from './iconos/prestacion.svg?raw';
+import rentaMinima from './iconos/renta-minima.svg?raw';
 import movimiento from './iconos/movimiento.svg?raw';
 import luna from './iconos/luna.svg?raw';
 import wifi from './iconos/wifi.svg?raw';
@@ -359,6 +366,14 @@ const ICONOS = {
   refugiados,
   reparto,
   'plan-regional': planRegional,
+  // El mercado laboral (tarea f37-t3).
+  'salario-minimo': salarioMinimo,
+  jornada,
+  despido,
+  'contrato-temporal': contratoTemporal,
+  convenio,
+  prestacion,
+  'renta-minima': rentaMinima,
   movimiento,
   luna,
   wifi,

@@ -7,6 +7,22 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.38.0 - 2026-12-25
+
+Fase 37: mercado laboral.
+
+### Añadido
+
+- **Ley laboral** con nueve medidas: salario mínimo, jornada, indemnización por despido, contratos temporales, convenios,
+  cuantía y duración de la prestación por desempleo, renta mínima y atención a la dependencia. Cada país empieza con la suya.
+- **Pantalla «Economía › Trabajo»,** también desde el Ministerio de Trabajo: salarios, parados, fuerza de los sindicatos,
+  efecto previsto en dos años y votación.
+- **Pacto previo:** la ley preparada se lleva a una reunión con los sindicatos o los empresarios. Pactada, tiene más votos
+  y más apoyo; con los sindicatos, además, no hay huelga. Si después se presenta otra peor para ellos, el pacto se rompe.
+- **Huelga general** si se aprueba sin pactar una reforma que molesta a los sindicatos.
+- **Los demás países** cambian su ley según su situación, y a veces se equivocan.
+- Siete iconos nuevos y una escala con el salario mínimo, los salarios bajos y el medio.
+
 ## 0.37.0 - 2026-12-25
 
 Fase 36: población por región.

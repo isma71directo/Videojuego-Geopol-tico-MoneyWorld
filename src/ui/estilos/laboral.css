@@ -49,3 +49,91 @@
 .migracion__palancas .gob__titulo:not(:first-child) {
   margin-top: 8px;
 }
+
+/* La escala de los salarios: el mínimo, debajo de la línea; los bajos y el medio, encima. */
+.laboral__escala {
+  margin: 0;
+}
+
+.laboral__linea {
+  position: relative;
+  height: 6px;
+  margin: 38px 0 40px;
+  border-radius: 3px;
+  background: var(--borde);
+}
+
+.laboral__zona {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--peligro));
+}
+
+.laboral__marca {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  animation: laboral-marca 700ms ease-out;
+}
+
+.laboral__marca::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--fondo);
+  border-radius: 50%;
+  background: var(--texto);
+  transform: translate(-50%, -50%);
+}
+
+.laboral__marca[data-marca='minimo']::before {
+  background: var(--en-curso);
+}
+
+.laboral__marca :is(b, span) {
+  position: absolute;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.laboral__marca b {
+  bottom: 23px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.laboral__marca span {
+  bottom: 9px;
+  font-weight: 700;
+}
+
+.laboral__marca[data-marca='minimo'] b {
+  top: 9px;
+  bottom: auto;
+}
+
+.laboral__marca[data-marca='minimo'] span {
+  top: 23px;
+  bottom: auto;
+}
+
+.laboral__escala figcaption {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+@keyframes laboral-marca {
+  from {
+    left: var(--de);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laboral__marca {
+    animation: none;
+  }
+}

@@ -5,6 +5,7 @@
  */
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
+import type { NombreIcono } from '../av/iconos';
 import { t } from '../i18n';
 import type { AccionGobierno } from '../sim/gobierno';
 import { diaDeVotacion, type TramiteDePalancas } from '../sim/medidas';
@@ -102,6 +103,7 @@ export interface PalancaDeLey<K extends string> {
   /** El título de su grupo, si es la primera de uno. */
   grupo?: string;
   nombre: string;
+  icono?: NombreIcono;
   /** Se vuelve a pedir cuando se pinta: puede depender de lo que se está probando. */
   ayuda: string;
   limites: [number, number];
@@ -204,6 +206,7 @@ export function leyDePoblacion<C extends object, K extends string & keyof C>(
     const tope = Math.max(max, palanca.ahora);
     const mando = crearDeslizador({
       etiqueta: palanca.nombre,
+      icono: palanca.icono,
       ayuda: palanca.ayuda,
       min,
       max: tope,

@@ -4,6 +4,7 @@
  */
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros, porcentaje, puntos } from '../compartido/formato';
+import type { NombreIcono } from '../av/iconos';
 import { t } from '../i18n';
 import config from '../sim/config/laboral.json';
 import configLeyes from '../sim/config/medidas.json';
@@ -110,6 +111,45 @@ const DOS_ANIOS: readonly FilaPrevista<PrevisionLaboral>[] = [
   ['popularidad', (p) => p.popularidad, conSigno, enDecimas, 1],
 ];
 
+// ── La escala de los salarios (tarea f37-t3) ──
+
+/**
+ * El salario mínimo, los bajos y el medio en una línea, y la zona en la que subir el mínimo destruye empleo.
+ * Con una ley preparada, cada marca va de donde estaría sin ella a donde llegaría.
+ */
+function escalaDeSalarios(sin: PrevisionLaboral, con: PrevisionLaboral | null): HTMLElement {
+  const e = `${l}.escala`;
+  const ahora = con ?? sin;
+  const tope = 1.06 * Math.max(sin.medio, ahora.medio);
+  const sitio = (n: number): string => `${((100 * n) / tope).toFixed(2)}%`;
+  const marcas = (['minimo', 'bajo', 'medio'] as const).filter((k) => ahora[k] > 0);
+  return el(
+    'figure',
+    { class: 'laboral__escala' },
+    el(
+      'div',
+      { class: 'laboral__linea' },
+      el('span', {
+        class: 'laboral__zona',
+        style: `left: ${sitio(config.paro.umbral * ahora.medio)}; right: ${sitio(tope - LIMITES_LABORALES.minimo[1] * ahora.medio)}`,
+      }),
+      ...marcas.map((k) =>
+        el(
+          'span',
+          {
+            class: 'laboral__marca',
+            'data-marca': k,
+            style: `--de: ${sitio(sin[k])}; left: ${sitio(ahora[k])}`,
+          },
+          el('b', {}, t(`${e}.${k}`)),
+          el('span', {}, salario(ahora[k])),
+        ),
+      ),
+    ),
+    el('figcaption', {}, t(`${e}.nota`)),
+  );
+}
+
 // ── Pactar la ley ──
 
 /** La partida, como si ya se hubiera preparado esta ley. */
@@ -195,6 +235,17 @@ function elPacto(
 
 // ── La ley ──
 
+const ICONO: Record<MedidaLaboral, NombreIcono> = {
+  minimo: 'salario-minimo',
+  jornada: 'jornada',
+  despido: 'despido',
+  temporales: 'contrato-temporal',
+  convenios: 'convenio',
+  cuantia: 'prestacion',
+  duracion: 'calendario',
+  renta: 'renta-minima',
+  dependencia: 'silla-ruedas',
+};
 /** La primera palanca de cada grupo. */
 const GRUPO: Partial<Record<MedidaLaboral, string>> = {
   minimo: 'contratos',
@@ -248,6 +299,7 @@ function laLey(
         id,
         ...(GRUPO[id] ? { grupo: t(`${l}.grupos.${GRUPO[id]}`) } : {}),
         nombre: t(`${l}.medidas.${id}.nombre`),
+        icono: ICONO[id],
         ayuda: t(`${l}.medidas.${id}.ayuda`, ayudas[id]),
         limites: LIMITES_LABORALES[id],
         paso: paso(id),
@@ -271,6 +323,7 @@ function laLey(
       const pactos = cambio
         ? (enTramite?.pactos ?? pactosPara(laboral, cambio, partida.fecha).valen)
         : [];
+      const con = cambio && preverLaboral(partida, pais, cambio, { pactos });
       return [
         ...(enTramite?.pactos?.length
           ? [
@@ -284,12 +337,8 @@ function laLey(
             ]
           : []),
         titulo(t('juego.leyPoblacion.dosAnios')),
-        tablaPrevision(
-          `${l}.prevision`,
-          DOS_ANIOS,
-          sin,
-          cambio && preverLaboral(partida, pais, cambio, { pactos }),
-        ),
+        escalaDeSalarios(sin, con),
+        tablaPrevision(`${l}.prevision`, DOS_ANIOS, sin, con),
         nota(t(`${l}.prevision.nota`)),
       ];
     },

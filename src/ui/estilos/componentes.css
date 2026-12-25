@@ -315,6 +315,23 @@
   font-weight: 600;
 }
 
+/* (Con icono: a la izquierda del nombre y de la ayuda.) */
+.deslizador--icono {
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 10px;
+}
+
+.deslizador--icono > .icono {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--en-curso);
+}
+
+.deslizador--icono > .deslizador__fila {
+  grid-column: 2;
+}
+
 .deslizador__etiqueta small {
   color: var(--texto-suave);
   font-size: 12px;

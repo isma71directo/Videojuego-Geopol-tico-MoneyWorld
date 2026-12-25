@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.37.0",
-  "actualizado": "2026-12-25T11:48:59Z",
-  "faseActiva": "fase-37",
+  "versionActual": "0.38.0",
+  "actualizado": "2026-12-25T11:52:27Z",
+  "faseActiva": "fase-38",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fase 37 en curso. Hechas f37-t1 (motor de la ley laboral, pacto e IA) y f37-t2 (prestaciones y pantalla «Economía › Trabajo»).",
-    "siguientePaso": "f37-t3: iconos de las medidas laborales y escala de los salarios; después, cerrar la v0.38.0.",
+    "resumen": "Cerrada la Fase 37 (v0.38.0): ley laboral con nueve medidas, pacto con sindicatos y empresarios y pantalla «Economía › Trabajo».",
+    "siguientePaso": "Fase 38 (pensiones y huelgas): f38-t1, motor de las pensiones (edad de jubilación, reparto o capitalización, fondo de reserva) con proyección a 20 años.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR de la v0.37.0 (Fase 36). Mientras tanto se sigue con la Fase 37 en la misma rama."
+      "Probar y fusionar la PR con las versiones 0.37.0 (Fase 36) y 0.38.0 (Fase 37). Mientras tanto se sigue con la Fase 38 en la misma rama."
     ]
   },
   "etapas": [
@@ -2042,7 +2042,7 @@
       "dependeDe": ["fase-36"],
       "hechoCuando": "El mercado laboral responde a las leyes y al salario mínimo",
       "pruebaJugador": "Subir el salario mínimo y ver el paro al cabo de un año",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f37-t1",
@@ -2061,9 +2061,9 @@
         {
           "id": "f37-t3",
           "titulo": "Audiovisual: iconos del mercado laboral y de las prestaciones",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5653,6 +5653,20 @@
         "Capa del mapa con el cambio de población desde 2010, con los movimientos entre regiones animados",
         "«Ver diez años»: el mapa de las regiones cambia año a año",
         "Corregido el reparto de la población en unas 570 regiones de países con datos poco fiables"
+      ]
+    },
+    {
+      "version": "0.38.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Ley laboral con nueve medidas: salario mínimo, jornada, despido, contratos temporales, convenios, prestación por desempleo, renta mínima y dependencia",
+        "Cada medida tiene ventajas y costes: el salario mínimo sube los salarios bajos y, por encima de cierto nivel, también el paro",
+        "Pantalla Economía › Trabajo, con los salarios, el efecto previsto en dos años y la votación",
+        "La ley se puede pactar antes con los sindicatos o los empresarios: más votos, más apoyo y sin huelga",
+        "Una reforma que molesta a los sindicatos puede acabar en huelga general, y romper un pacto se recuerda",
+        "La fuerza de los sindicatos cambia con los convenios, los contratos temporales y el despido",
+        "Los demás países también reforman su mercado laboral según su situación",
+        "Iconos de las medidas laborales y escala de los salarios"
       ]
     }
   ]

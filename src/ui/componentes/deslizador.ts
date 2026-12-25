@@ -4,6 +4,7 @@
  * teclado funcionan las flechas, Re Pág / Av Pág e Inicio y Fin; la parte recorrida se
  * colorea para ver de un vistazo dónde está.
  */
+import { icono, type NombreIcono } from '../../av/iconos';
 import { el } from '../dom';
 import { ajustarAlPaso } from './escalas';
 import '../estilos/componentes.css';
@@ -16,6 +17,8 @@ export interface OpcionesDeslizador {
   valor: number;
   /** Texto del valor (por defecto, el número tal cual). */
   formato?: (valor: number) => string;
+  /** Un icono delante del nombre. */
+  icono?: NombreIcono;
   /** Explicación breve debajo del nombre. */
   ayuda?: string;
   /** Mientras se mueve. */
@@ -50,7 +53,8 @@ export function crearDeslizador(opciones: OpcionesDeslizador): Deslizador {
   const salida = el('output', { class: 'deslizador__valor', for: id });
   const elemento = el(
     'div',
-    { class: 'deslizador' },
+    { class: opciones.icono ? 'deslizador deslizador--icono' : 'deslizador' },
+    opciones.icono ? icono(opciones.icono) : null,
     el(
       'label',
       { class: 'deslizador__etiqueta', for: id },

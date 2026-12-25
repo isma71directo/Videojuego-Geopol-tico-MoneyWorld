@@ -1123,6 +1123,7 @@ Motor en `src/sim/laboral.ts` y `ley-laboral.ts`; parámetros en `config/laboral
 - **Sindicatos y empresarios:** su opinión del Gobierno cambia mientras dura la ley, y casi nunca en el mismo sentido. Una reforma que molesta a los sindicatos puede acabar en huelga general.
 - **Pactarla (decisión del jugador):** la ley preparada se puede llevar a una reunión con los sindicatos o con los empresarios. Pactada, tiene más votos y más apoyo; con los sindicatos, además, no hay huelga por ella. El pacto vale seis meses; si se presenta otra ley que les gusta menos, se rompe, y cuesta su opinión y la palabra del Gobierno.
 - **Pantalla «Economía › Trabajo › Ley laboral»** (con acceso desde el Ministerio de Trabajo): salarios, parados y fuerza de los sindicatos; las nueve medidas; el efecto previsto en dos años, y, con una ley preparada, la opinión de los sindicatos y los empresarios, la probabilidad de pactarla y el riesgo de huelga.
+- **Audiovisual:** siete iconos de las medidas laborales y una escala con el salario mínimo, los bajos y el medio, con la zona en la que subir el mínimo destruye empleo; con una ley preparada, las marcas se mueven a donde llegarían.
 - **La IA** reforma según su situación (paro alto, cuentas malas, poca popularidad o cuentas sanas), rara vez presenta leyes sin votos y, con una mala Presidencia, a veces se equivoca.
 
 ### 6.14 Sociedad, grupos sociales y opinión pública

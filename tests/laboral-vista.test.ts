@@ -84,6 +84,11 @@ describe('Economía › Trabajo › Ley laboral', () => {
     mover('minimo', 0.6);
     expect(fila('bajo')).toMatch(/\+\d+(,\d)? %$/);
     expect(fila('paro')).toMatch(/\+\d(,\d)?$/);
+    // En la escala de los salarios, la marca del mínimo va de donde estaría a donde llegaría.
+    const marca = elemento.querySelector<HTMLElement>('[data-marca="minimo"]')!;
+    expect(parseFloat(marca.style.left)).toBeGreaterThan(
+      1.7 * parseFloat(marca.style.getPropertyValue('--de')),
+    );
     expect(elemento.querySelector('[data-medida="paro"] [data-tono="mal"]')).not.toBeNull();
     boton('presentar-laboral')!.click();
     expect(decidir).toHaveBeenCalledWith({ tipo: 'laboral', cambio: { minimo: 0.6 } });

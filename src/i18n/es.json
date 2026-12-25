@@ -7626,7 +7626,7 @@
         }
       },
       "sinDatos": "No hay datos del mercado laboral de este país.",
-      "conDinero": "{parte} ({dinero} al mes)",
+      "conDinero": "{parte} · {dinero}",
       "sobreCien": "{n} de 100",
       "y": "y",
       "informal": "Una parte del empleo es informal: la ley llega al {parte} de los trabajadores.",
@@ -7674,6 +7674,12 @@
           "sindicatos": "los sindicatos",
           "empresarios": "los empresarios"
         }
+      },
+      "escala": {
+        "minimo": "Mínimo",
+        "bajo": "Bajos",
+        "medio": "Medio",
+        "nota": "Salarios al mes. En la zona marcada, cada subida del salario mínimo destruye más empleo."
       }
     }
   },
