@@ -68,7 +68,7 @@ export interface DefinicionInfra {
   varia: [number, number];
   ciudad: number;
   /** Las de transporte: su letra en red-2010.json, si solo cambian con obras y si unen dos regiones. */
-  red?: LetraRed | 'e' | 'l' | 'g' | 'r';
+  red?: LetraRed | 'e' | 'l' | 'g' | 'r' | 'n' | 'o';
   fija?: boolean;
   enlace?: boolean;
   /** Las centrales eléctricas (Fase 45): se miden en megavatios y uno cuesta lo mismo en casi todas partes. */
@@ -285,18 +285,16 @@ function repartoDe2010(pais: string, zonas: readonly string[], tipo: TipoInfra):
   if (hecho && hecho.cap.length === zonas.length) return hecho;
   const { varia, ciudad, red } = INFRA[tipo];
   const de2010 = regionesIniciales(pais);
-  const suyas =
-    red === 'l'
+  const suyas = esCentral(tipo)
+    ? centralesDe2010(pais, tipo)
+    : red === 'l'
       ? lineasDe2010(pais)
-      : red === 'g' || red === 'r'
-        ? red === 'r'
-          ? plantasDe2010(pais)
-          : null
-        : esCentral(tipo)
-          ? centralesDe2010(pais, tipo)
-          : red && red !== 'e'
-            ? redDe2010(pais, red)
-            : null;
+      : red === 'r'
+        ? plantasDe2010(pais)
+        : // (Gasoductos y almacenes de residuos: ninguno, o contados aparte.)
+          red && red !== 'e' && red !== 'g' && red !== 'n' && red !== 'o'
+          ? redDe2010(pais, red)
+          : null;
   const filas = zonas.map((id, k) => {
     const { hab = 1, renta = 1, urb = 0.5 } = de2010[id] ?? {};
     const azar = crearAzar(semilla(`${id}${tipo}`));
@@ -383,6 +381,9 @@ function losQueUsan(
     // (Estas no se llenan de gente: se cuentan en src/sim/combustibles.ts.)
     gasoductos: 1,
     regasificadoras: 1,
+    // (Ni estos: en src/sim/residuos.ts.)
+    almacenNuclear: 1,
+    almacenProfundo: 1,
     colegios:
       0.4 * edad(0) * (e?.infantil ?? 0.5) +
       edad(1) * (e?.primaria ?? 0.9) +
@@ -860,7 +861,8 @@ export type ImpedimentoObra =
   | 'sinTecnica'
   | 'sinAcuerdo'
   | 'sinCompras'
-  | 'sinGas';
+  | 'sinGas'
+  | 'sinNucleares';
 export function impedimentoReparar(
   estado: InfraCompleta,
   tipo: TipoInfra,

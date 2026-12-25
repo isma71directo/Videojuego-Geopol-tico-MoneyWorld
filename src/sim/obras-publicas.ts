@@ -79,6 +79,13 @@ import {
 } from './obras-red';
 import { conCombustibles } from './combustibles';
 import {
+  ALMACENES_DE_UNA_VEZ,
+  conResiduos,
+  esAlmacen,
+  gustoDelAlmacen,
+  toneladasDeUno,
+} from './residuos';
+import {
   apuntarGasoducto,
   cabeEnUno,
   compraGas,
@@ -150,6 +157,7 @@ export function plazasDeUno(estado: InfraCompleta, tipo: TipoInfra): number {
     return suya >= 10 ? 10 * Math.round(suya / 10) : Math.max(0.1, decimas(suya));
   }
   if (esDeCombustible(tipo)) return cabeEnUno(estado);
+  if (esAlmacen(tipo)) return toneladasDeUno(estado);
   const total = i.redes[tipo].cap.reduce((t, n) => t + n, 0);
   if (red) return total > 0 ? Math.max(0.1, decimas(Math.min(tamano, 0.6 * total))) : tamano;
   return Math.max(1, Math.round(Math.min(tamano, 0.6 * total)));
@@ -168,6 +176,7 @@ export function maximoDeObra(
   // (Un enlace se hace con otra región: src/sim/transporte.ts.)
   if (!suya || conOtroSitio(tipo) || (clase === 'ampliar' && !(suya.cap > 0))) return 0;
   if (esCentral(tipo)) return maximoDeCentral(estado, clase, tipo, suya);
+  if (esAlmacen(tipo)) return ALMACENES_DE_UNA_VEZ;
   if (!(suya.cap > 0)) return tipo === 'metro' ? 3 : 1;
   const caben = (config.clases[clase].maximo * suya.cap) / plazasDeUno(estado, tipo);
   return Math.max(1, Math.round(caben));
@@ -193,7 +202,7 @@ function maximoDeCentral(
 /** Cuántos edificios se pueden cerrar en una región. */
 export function maximoDeCierre(estado: InfraCompleta, tipo: TipoInfra, region: string): number {
   const suya = deRegion(estado, tipo, region);
-  return suya && !suya.obra && !conOtroSitio(tipo)
+  return suya && !suya.obra && !conOtroSitio(tipo) && !esAlmacen(tipo)
     ? Math.floor(config.cerrar.maximo * suya.edificios)
     : 0;
 }
@@ -256,6 +265,7 @@ export function gustoDeLaObra(
   if (!suya) return [0, 0];
   if (esCentral(tipo)) return conEnergia(estado) ? gustoDeLaCentral(estado, tipo, plazas) : [0, 0];
   if (esDeCombustible(tipo)) return gustoDeLaPlanta();
+  if (esAlmacen(tipo)) return gustoDelAlmacen(tipo, suya.gente, plazasDeUno(estado, tipo), plazas);
   const [min, max] = G.limites as [number, number];
   const [poca, mucha] = G.falta as [number, number];
   const tamano = entre(plazas / Math.max(0.01, suya.cap) / G.plazas, min, max);
@@ -289,7 +299,9 @@ export const impedimentoNueva = (
         ? impedimentoCentral(estado, tipo, region)
         : tipo === 'regasificadoras' && !compraGas(estado)
           ? 'sinCompras'
-          : null) ?? impedimentoObra(estado, tipo, region))
+          : esAlmacen(tipo) && !(conEnergia(estado) && conResiduos(estado))
+            ? 'sinNucleares'
+            : null) ?? impedimentoObra(estado, tipo, region))
     : 'bien';
 /** Y una central: la ley no deja, no hay ríos o el país no sabe hacerla. */
 function impedimentoCentral(
@@ -1037,7 +1049,7 @@ export function loQueConstruiria(
   tipos: readonly TipoInfra[],
 ): AccionObra | null {
   const peor = tipos
-    .filter((que) => !conOtroSitio(que) && !esDeCombustible(que))
+    .filter((que) => !conOtroSitio(que) && !esDeCombustible(que) && !esAlmacen(que))
     .flatMap((que) => porRegiones(estado, que).map((r) => ({ ...r, que })))
     .filter((r) => r.llenas > config.ia.llenas && !impedimentoNueva(estado, r.que, r.region))
     .sort((a, b) => b.gente * (b.llenas - 1) - a.gente * (a.llenas - 1))[0];

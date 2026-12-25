@@ -11,6 +11,7 @@ import {
   type CambioEnergia,
 } from '../src/sim/decidir-energia';
 import { ponerCombustibles } from '../src/sim/combustibles';
+import { ponerResiduos } from '../src/sim/residuos';
 import { sistemaInfraestructuras } from '../src/sim/decidir-infraestructuras';
 import {
   co2De,
@@ -141,6 +142,7 @@ describe('la electricidad de 2010 (tareas f45-t1 y f45-t2)', () => {
     delete partida.paises.ESP!.energia;
     ponerEnergia(partida);
     ponerCombustibles(partida);
+    ponerResiduos(partida.paises);
     expect(de(partida).energia).toEqual(antes);
   });
 });

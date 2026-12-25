@@ -2486,7 +2486,7 @@
         },
         "accidenteNuclear": {
           "nombre": "Accidente nuclear",
-          "titular": "Accidente en una central nuclear cerca de {lugar}",
+          "titular": "Accidente en una central nuclear de {lugar}",
           "texto": "Se produce una fuga radiactiva y se evacúa a la población de la zona."
         },
         "vertido": {
@@ -3180,9 +3180,9 @@
           "texto": "Recupera los montes quemados y crea empleo en las zonas rurales."
         },
         "residuos": {
-          "nombre": "Ley de residuos",
-          "titular": "{pais} obliga a separar y reciclar los residuos",
-          "texto": "Fija objetivos de reciclaje y cobra más por lo que acaba en un vertedero."
+          "nombre": "Residuos nucleares",
+          "titular": "{pais} {decisionResiduos}",
+          "texto": "Los residuos de las centrales siguen siendo peligrosos durante miles de años. Tienen que guardarse en algún sitio."
         },
         "rehabilitarEdificios": {
           "nombre": "Rehabilitación de edificios",
@@ -3798,6 +3798,16 @@
           "nombre": "Fin de una búsqueda",
           "titular": "{pais} {decisionCombustible}",
           "texto": "Buscar yacimientos es caro y no siempre da resultado. Lo encontrado se puede extraer durante años."
+        },
+        "residuosCasi": {
+          "nombre": "Poco sitio para los residuos",
+          "titular": "Queda poco sitio para los residuos nucleares en {pais}",
+          "texto": "Si no se decide dónde guardarlos, las centrales nucleares tendrán que ir parando."
+        },
+        "residuosLlenos": {
+          "nombre": "Sin sitio para los residuos",
+          "titular": "Las centrales nucleares de {pais} empiezan a parar: no cabe más residuo",
+          "texto": "Cada mes se detiene una parte de las centrales, hasta que haya sitio donde guardar lo que gastan."
         }
       },
       "clases": {
@@ -3867,7 +3877,14 @@
         "dejaDeSacar": "Producción parada",
         "dependia": "Parte del consumo que llegaba de ese país",
         "duraParo": "Duración prevista",
-        "encontrado": "Encontrado"
+        "encontrado": "Encontrado",
+        "residuosAmplia": "Sitio nuevo",
+        "residuosMeses": "Listo en",
+        "residuosLleno": "Sitio ocupado",
+        "residuosAnios": "Años hasta llenarse",
+        "residuosFuera": "Los trata",
+        "cierranReactores": "Centrales cerradas para siempre",
+        "paranReactores": "Centrales paradas para revisarlas"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -8739,6 +8756,20 @@
           "los": "las plantas de gas licuado",
           "uno": "planta de gas licuado",
           "varios": "plantas de gas licuado"
+        },
+        "almacenNuclear": {
+          "nombre": "Almacenes de residuos nucleares",
+          "unidad": "toneladas",
+          "los": "los almacenes de residuos nucleares",
+          "uno": "almacén de residuos nucleares",
+          "varios": "almacenes de residuos nucleares"
+        },
+        "almacenProfundo": {
+          "nombre": "Almacenes profundos de residuos",
+          "unidad": "toneladas",
+          "los": "los almacenes profundos de residuos",
+          "uno": "almacén profundo de residuos",
+          "varios": "almacenes profundos de residuos"
         }
       },
       "cifras": {
@@ -8768,7 +8799,9 @@
         "biomasa": "Potencia instalada",
         "lineas": "Red de alta tensión",
         "gasoductos": "Capacidad de los nuevos",
-        "regasificadoras": "Gas que pueden descargar"
+        "regasificadoras": "Gas que pueden descargar",
+        "almacenNuclear": "Residuos que caben",
+        "almacenProfundo": "Residuos que caben para siempre"
       },
       "niveles": {
         "ruina": "En ruinas: buena parte está cerrada",
@@ -8876,7 +8909,8 @@
         "sinTecnica": "El país no tiene la técnica necesaria. Hace falta más renta por habitante, o un programa de ayudas para esta energía.",
         "sinAcuerdo": "El otro país está en quiebra y no puede pagar su mitad de la línea.",
         "sinCompras": "El país no compra gas a otros: no hace falta.",
-        "sinGas": "Ese país no tiene gas de sobra para vender o ha cortado el suministro."
+        "sinGas": "Ese país no tiene gas de sobra para vender o ha cortado el suministro.",
+        "sinNucleares": "El país no tiene centrales nucleares ni residuos que guardar."
       },
       "situaciones": {
         "caso": "Parada: caso de corrupción",
@@ -9515,6 +9549,74 @@
           "nota": "Cortar el suministro hace daño al país que depende de él, pero se deja de ingresar lo que pagaba. El otro país buscará más vendedores."
         },
         "enElMapa": "Ver los recorridos en el mapa"
+      },
+      "residuos": {
+        "titulo": "Residuos nucleares",
+        "noticia": {
+          "amplia": "amplía el sitio para los residuos nucleares en sus centrales",
+          "fuera": "envía sus residuos nucleares a {otroPais}",
+          "casa": "vuelve a tratar sus residuos nucleares",
+          "deja": "deja de enviar sus residuos nucleares a {otroPais}",
+          "dejaCasa": "deja de tratar sus residuos nucleares"
+        },
+        "toneladas": "{n} t",
+        "alAnio": "{n} t al año",
+        "meses": "{n} meses",
+        "hay": "Guardados",
+        "crece": "Se producen",
+        "caben": "Caben",
+        "lleno": "Sitio ocupado",
+        "anios": "Se llena en",
+        "unAnio": "menos de un año",
+        "variosAnios": "{n} años",
+        "nunca": "No se llena",
+        "riesgo": "Riesgo de accidente frente a 2010",
+        "enterrados": "Enterrados para siempre",
+        "para": "Centrales nucleares paradas",
+        "revisa": "Paradas para revisarlas, hasta {fecha}",
+        "llenas": "No cabe más residuo: las centrales nucleares van parando. Volverán a funcionar cuando haya sitio.",
+        "sitios": {
+          "centrales": "En las centrales",
+          "contenedores": "En contenedores",
+          "almacen": "En almacenes de regiones",
+          "libre": "Sitio libre"
+        },
+        "opciones": {
+          "titulo": "Dónde guardarlos",
+          "amplia": {
+            "nombre": "Más sitio en las centrales",
+            "texto": "Contenedores de hormigón junto a las centrales. Es rápido y barato, pero lo peligroso sigue ahí: sube algo el riesgo de accidente.",
+            "anios": "Para {n} años",
+            "sinSitio": "No caben más contenedores en las centrales."
+          },
+          "almacenNuclear": {
+            "nombre": "Almacén en una región",
+            "texto": "Reúne los residuos en un solo sitio durante décadas. Las centrales quedan más libres y el riesgo baja. La región que lo recibe protesta: menos, si vive poca gente en ella."
+          },
+          "almacenProfundo": {
+            "nombre": "Almacén profundo",
+            "texto": "Se entierran a cientos de metros y dejan de ser un problema. Es muy caro, tarda muchos años y levanta más protestas al empezar."
+          },
+          "fuera": {
+            "nombre": "Enviarlos a tratar a otro país",
+            "casa": "Tratarlos en el propio país",
+            "texto": "Otro país se lleva casi todo lo que se gasta cada año y lo aprovecha en parte. No hace falta construir nada, pero se paga todos los años. Dejarlo antes de tiempo tiene multa.",
+            "textoCasa": "El país sabe tratarlos y aprovechar una parte. Se paga todos los años.",
+            "hoy": "Hoy los trata {pais}.",
+            "hoyCasa": "Hoy se tratan en el país.",
+            "deja": "Dejar de hacerlo"
+          }
+        },
+        "coste": "Coste",
+        "multa": "Multa",
+        "sitio": "Sitio nuevo",
+        "listo": "Listo en",
+        "gasto": "Gasto al año",
+        "popularidad": "Popularidad",
+        "haciendo": "Se está haciendo sitio para {n} toneladas más. Estará listo en {fecha}.",
+        "preparar": "Preparar",
+        "aplicar": "Aplicar",
+        "nota": "Cada central guarda lo que gasta en sus piscinas. Si se llenan y no hay otro sitio, tiene que parar."
       }
     }
   },
@@ -9783,7 +9885,9 @@
       "apagon": "Apagón",
       "gasoducto": "Gasoducto",
       "regasificadora": "Planta de gas licuado",
-      "barril": "Barril de petróleo"
+      "barril": "Barril de petróleo",
+      "almacen-nuclear": "Almacén de residuos nucleares",
+      "almacen-profundo": "Almacén profundo de residuos"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.47.0",
-  "actualizado": "2026-12-25T23:21:37Z",
+  "actualizado": "2026-12-25T23:32:31Z",
   "faseActiva": "fase-47",
   "ultimaSesion": {
     "fecha": "2026-12-25",
     "resumen": "Fase 47 en marcha: motor del petróleo y el gas (consumo, producción, contratos con otros países, mercado mundial, reserva de emergencia, cortes y paros), con gasoductos y plantas de gas licuado como obras.",
-    "siguientePaso": "f47-t4: residuos nucleares (se acumulan y hay que decidir dónde se guardan); después cerrar la fase 47 (v0.48.0)",
+    "siguientePaso": "Cerrar la fase 47 (v0.48.0): GDD, versión y PR; después, Fase 48 (telecomunicaciones)",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.47.0 (fases 36 a 46). Mientras tanto se sigue con la Fase 47 en la misma rama.",
       "Preguntas de energía, escritas en el chat (sin respuesta se hace la opción A): 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo.",
@@ -2424,9 +2424,9 @@
         {
           "id": "f47-t4",
           "titulo": "Residuos nucleares: se acumulan, hay que decidir dónde se guardan y cuentan en el riesgo de accidente",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f47-t3",

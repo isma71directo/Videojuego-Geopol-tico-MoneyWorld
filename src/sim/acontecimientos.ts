@@ -30,6 +30,7 @@ import type { TemaChoque } from './medidas';
 import type { HechoInfra } from './decidir-infraestructuras';
 import type { HechoEnergia } from './decidir-energia';
 import { conEnergia, riesgoNuclear } from './energia';
+import { trasElAccidente } from './residuos';
 import { dondeSeVa, riesgoDeApagon } from './precio-luz';
 import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
@@ -461,6 +462,10 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
         hasta: sumarDias(fecha, apagon.dias),
       };
     }
+  }
+  if (tipo === 'accidenteNuclear' && conEnergia(estado)) {
+    const accidente = trasElAccidente(estado, intensidad, lugar, fecha);
+    if (accidente) hecho.energia = { accidente };
   }
   // Lo que se va recuperando: la producción, parte de lo destruido y el enfado (o la alegría).
   const meses = d.meses ?? 6;

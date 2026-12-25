@@ -57,6 +57,14 @@ import type { Sistema } from './motor';
 import { decidirObra, maximoDeObra } from './obras-publicas';
 import { elVecinoQueFalta, laLineaQueFalta } from './obras-red';
 import type { EstadoPais, Partida } from './partida';
+import {
+  decidirResiduos,
+  mesDeResiduosDe,
+  residuosDeLaIa,
+  type AccionResiduos,
+  type HechoResiduos,
+} from './decidir-residuos';
+import { mesDeResiduos, type AccidenteNuclear } from './residuos';
 import { corteDe, pagaDeMas, type Apagon } from './precio-luz';
 import { totalGastos, totalIngresos } from './presupuesto';
 
@@ -79,7 +87,8 @@ export interface CambioEnergia {
 }
 export type AccionCentral = { que: TipoCentral; cambio: CambioEnergia };
 /** De un tipo de central, del precio y de a quién se corta (Fase 46), o del petróleo y el gas (Fase 47). */
-export type AccionEnergia = AccionCentral | { precio: CambioPrecio } | AccionCombustible;
+export type AccionEnergia =
+  AccionCentral | { precio: CambioPrecio } | AccionCombustible | AccionResiduos;
 
 /** Lo que se cuenta de una decisión sobre la electricidad, o de lo que pasa con ella. */
 export interface HechoEnergia {
@@ -97,6 +106,9 @@ export interface HechoEnergia {
   apagon?: Apagon;
   /** El petróleo o el gas (Fase 47). */
   combustible?: HechoCombustible;
+  /** Los residuos nucleares, y dónde ha sido un accidente (Fase 47). */
+  residuos?: HechoResiduos;
+  accidente?: AccidenteNuclear;
 }
 
 type EstadoE = EstadoPais & EstadoConEnergia;
@@ -210,6 +222,7 @@ export function decidirEnergia(
   if (!completo(estado)) return null;
   if ('precio' in accion) return decidirPrecio(partida, pais, accion.precio, fecha);
   if ('combustible' in accion) return decidirCombustible(partida, pais, accion, fecha);
+  if ('residuos' in accion) return decidirResiduos(partida, pais, accion, fecha);
   const cambio = cambioDeEnergia(estado, accion);
   if (!cambio) return null;
   const { que } = accion;
@@ -284,7 +297,7 @@ const fotoDe = (estado: EstadoConEnergia): PrevisionEnergia => {
 /** Cómo estará dentro de unos años si se cambia algo y todo lo demás sigue igual (con las cuentas de la partida). */
 export function preverEnergia(
   estado: EstadoConEnergia,
-  accion: Exclude<AccionEnergia, AccionCombustible> | null,
+  accion: AccionCentral | { precio: CambioPrecio } | null,
   anios: readonly number[],
   fecha: string,
 ): PrevisionEnergia[] {
@@ -315,6 +328,8 @@ export function preverEnergia(
         base[k] /= 1 + crece / 12;
       }
       mesDeInfraestructuras(copia, false);
+      // (Si no caben más residuos, las nucleares paran.)
+      mesDeResiduos(copia, hoy);
       mesDeEnergia(copia, hoy, crece);
     }
     if (anios.includes(anio)) salida.push(fotoDe(copia));
@@ -367,12 +382,14 @@ export const sistemaEnergia: Sistema = (pasos, partida, azar) => {
       if (energia.apagon && fecha > energia.apagon.hasta) delete energia.apagon;
       const { hogares = 1, industria = 1 } = energia.precio ?? {};
       mesDeCombustiblesDe(partida, id, fecha);
+      mesDeResiduosDe(partida, id, fecha);
       mesDeEnergia(estado, fecha, loQueCreceraLaDemanda(estado));
       notarElPrecio(partida, id, estado, { hogares, industria }, fecha);
       avisarDeLaFalta(partida, id, estado, fecha);
       if (!esDelJugador && mes === 1) {
         comoIa(partida, id, estado, fecha, azar);
         precioDeLaIa(partida, id, estado, fecha, azar);
+        residuosDeLaIa(partida, id, fecha, azar);
       }
     }
   }

@@ -222,6 +222,8 @@ import lineaElectrica from './iconos/linea-electrica.svg?raw';
 import gasoducto from './iconos/gasoducto.svg?raw';
 import regasificadora from './iconos/regasificadora.svg?raw';
 import barril from './iconos/barril.svg?raw';
+import almacenNuclear from './iconos/almacen-nuclear.svg?raw';
+import almacenProfundo from './iconos/almacen-profundo.svg?raw';
 import centralSolar from './iconos/central-solar.svg?raw';
 import centralBiomasa from './iconos/central-biomasa.svg?raw';
 import hospital from './iconos/hospital.svg?raw';
@@ -486,6 +488,8 @@ const ICONOS = {
   gasoducto,
   regasificadora,
   barril,
+  'almacen-nuclear': almacenNuclear,
+  'almacen-profundo': almacenProfundo,
   apagon,
   'central-solar': centralSolar,
   'central-biomasa': centralBiomasa,

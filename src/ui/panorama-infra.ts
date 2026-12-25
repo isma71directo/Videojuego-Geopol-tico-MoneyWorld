@@ -35,6 +35,9 @@ export interface OpcionesPanorama extends OpcionesObras {
   /** Enseñar de dónde viene el petróleo y el gas, en el mapa del mundo (Fase 47). */
   verCombustibles?: () => void;
 }
+/** De lo que trae el gas o guarda residuos, solo lo que hay. */
+const seVe = (tipo: TipoInfra, cap: number): boolean =>
+  tipo === 'lineas' || INFRA[tipo].ministerio !== 'energia' || cap > 0;
 const MIRAR = { edificios: 'mantenimiento', uso: 'poblacion' } as const;
 
 let mirada: { partida: string; tipo: TipoInfra; que: keyof typeof MIRAR; region?: string } = {
@@ -96,7 +99,7 @@ export function vistaPanorama(opciones: OpcionesPanorama): VistaRefrescable {
         el(
           'tbody',
           {},
-          ...SIN_CENTRALES.map((id) => {
+          ...SIN_CENTRALES.filter((id) => seVe(id, resumenDe(estado, id).cap)).map((id) => {
             const r = resumenDe(estado, id);
             const cambio = Math.round(r.estado - base[id].estado);
             return el(

@@ -462,3 +462,26 @@
     stroke-dashoffset: -14;
   }
 }
+
+/* Un almacén profundo de residuos (Fase 47): el pozo por escalones y la cabina que baja. */
+.maqueta__pozo {
+  fill: color-mix(in srgb, #7a6248, #1a1420 calc(28% * var(--hondo, 0)));
+  stroke: rgb(20 16 24 / 55%);
+  stroke-width: 0.8;
+}
+
+.maqueta__cabina {
+  fill: #ffc34d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maqueta__cabina {
+    animation: maqueta-cabina 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes maqueta-cabina {
+  to {
+    transform: translateY(26px);
+  }
+}

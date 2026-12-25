@@ -163,6 +163,36 @@
       "red": "r",
       "fija": true
     },
+    "almacenNuclear": {
+      "ministerio": "energia",
+      "tamano": 1000,
+      "coste": 0,
+      "dolares": 190000,
+      "mantiene": 0.02,
+      "meses": 34,
+      "peso": 0,
+      "llenas": { "alto": 0.4, "medio-alto": 0.4, "medio-bajo": 0.4, "bajo": 0.4 },
+      "estado": 15,
+      "varia": [0, 0],
+      "ciudad": 0,
+      "red": "n",
+      "fija": true
+    },
+    "almacenProfundo": {
+      "ministerio": "energia",
+      "tamano": 1000,
+      "coste": 0,
+      "dolares": 620000,
+      "mantiene": 0.008,
+      "meses": 96,
+      "peso": 0,
+      "llenas": { "alto": 0.4, "medio-alto": 0.4, "medio-bajo": 0.4, "bajo": 0.4 },
+      "estado": 15,
+      "varia": [0, 0],
+      "ciudad": 0,
+      "red": "o",
+      "fija": true
+    },
     "metro": {
       "ministerio": "transportes",
       "tamano": 10,

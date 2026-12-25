@@ -53,6 +53,10 @@ const EDIFICIOS: Readonly<Partial<Record<TipoInfra, readonly Cuerpo[]>>> = {
     { x: 4.2, y: 0.6, ancho: 1, fondo: 2.2, plantas: 3, tono: 'acento', ciego: true },
     { x: 5.4, y: 0.6, ancho: 1, fondo: 2.2, plantas: 1, tono: 'claro', ciego: true },
   ],
+  almacenNuclear: [
+    { x: 0.6, y: 0.6, ancho: 6.6, fondo: 1.7, plantas: 2, tono: 'claro', ciego: true },
+  ],
+  almacenProfundo: [{ x: 0.7, y: 0.6, ancho: 3.8, fondo: 1.6, plantas: 2, tono: 'pared' }],
   aeropuertos: [
     { x: 0.6, y: 0.5, ancho: 5.4, fondo: 1.6, plantas: 2, tono: 'claro' },
     { x: 6.4, y: 0.6, ancho: 0.8, fondo: 0.8, plantas: 6, tono: 'pared' },
@@ -588,6 +592,60 @@ const DEPOSITOS: readonly Pieza[] = [
   { que: 'cupula', x: 1.9, y: 1.7, radio: 1.25, alto: 34 },
   { que: 'cupula', x: 4.9, y: 1.7, radio: 1.25, alto: 34 },
 ];
+/** Un almacén de residuos: contenedores de hormigón en fila, que llegan de uno en uno. */
+const CONTENEDORES: readonly Pieza[] = [1.1, 2.7, 4.3, 5.9].flatMap((x) =>
+  [3.4, 5].map((y) => ({ que: 'tanque', x: x + 0.3, y, radio: 0.62, alto: 25 }) as const),
+);
+/** Un almacén profundo: el pozo, que baja por escalones, y los contenedores en el fondo. */
+function galeria(hecho: number, acabada: boolean): SVGElement[] {
+  const escalones = 4;
+  const hechos = acabada ? escalones : Math.max(0, Math.min(1, hecho)) * escalones;
+  const piezas: SVGElement[] = [];
+  for (let i = 0; i < Math.ceil(hechos); i++) {
+    const m = 0.45 * i;
+    const [x0, y0, x1, y1] = [0.6 + m, 2.9 + m * 0.5, 7.2 - m, 6.5 - m * 0.55];
+    const z = -4.5 * i;
+    piezas.push(
+      svg('path', {
+        class: 'maqueta__pozo',
+        style: `--hondo: ${i}`,
+        d: camino([iso(x0, y0, z), iso(x1, y0, z), iso(x1, y1, z), iso(x0, y1, z)]),
+      }),
+    );
+  }
+  if (acabada) {
+    for (const x of [3, 3.9, 4.8]) {
+      piezas.push(
+        ...pieza({ que: 'tanque', x, y: 4.9, radio: 0.34, alto: 9 }, 'petroleo', true).map((e) => {
+          e.setAttribute('transform', 'translate(0 13)');
+          return e;
+        }),
+      );
+    }
+  }
+  // La torre del pozo, con su cabina que sube y baja.
+  const [bx, by] = iso(6.2, 2);
+  const alto = 40 * Math.min(1, acabada ? 1 : 0.3 + hecho);
+  piezas.push(
+    svg('path', {
+      class: 'maqueta__torre',
+      d: `M${n1(bx - 9)} ${n1(by)}L${n1(bx - 2)} ${n1(by - alto)}h4L${n1(bx + 9)} ${n1(by)}M${n1(bx - 6)} ${n1(by - alto * 0.42)}h12M${n1(bx - 4)} ${n1(by - alto * 0.72)}h8`,
+    }),
+    ...(acabada
+      ? [
+          svg('rect', {
+            class: 'maqueta__cabina',
+            x: n1(bx - 2.5),
+            y: n1(by - 30),
+            width: 5,
+            height: 7,
+            rx: 1,
+          }),
+        ]
+      : []),
+  );
+  return piezas;
+}
 /** Un gasoducto: se abre la zanja y se tiende el tubo de un lado a otro, con su estación de bombeo. */
 function tubo(hecho: number, acabada: boolean): SVGElement[] {
   const [w] = SOLAR;
@@ -697,6 +755,11 @@ export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra
     const parte = Math.max(0.04, Math.min(1, acabada ? 1 : hecho));
     piezas.push(...DEPOSITOS.flatMap((p) => pieza({ ...p, alto: p.alto * parte }, 'gas', acabada)));
   }
+  if (tipo === 'almacenNuclear') {
+    const cuantos = Math.round(CONTENEDORES.length * Math.max(0, Math.min(1, acabada ? 1 : hecho)));
+    piezas.push(...CONTENEDORES.slice(0, cuantos).flatMap((p) => pieza(p, 'gas', acabada)));
+  }
+  if (tipo === 'almacenProfundo') piezas.push(...galeria(hecho, acabada));
   if (tipo === 'lineas') piezas.push(...tendido(Math.max(0, Math.min(1, hecho)), acabada));
   piezas.unshift(...delante(tipo, acabada));
   if (INFRA[tipo].central) {

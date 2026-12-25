@@ -38,6 +38,7 @@ import { estrenarMigracion, estrenarPoblacion } from './poblacion';
 import { ponerRegiones, type Territorio } from './regiones';
 import { ponerEducacion, type Educacion } from './educacion';
 import { ponerConexion } from './transporte';
+import { ponerResiduos } from './residuos';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
 import { ponerEnergia, type Energia } from './energia';
 import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
@@ -352,6 +353,7 @@ export function crearPartida(
   ponerConexion(partida);
   ponerEnergia(partida);
   ponerCombustibles(partida);
+  ponerResiduos(partida.paises);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

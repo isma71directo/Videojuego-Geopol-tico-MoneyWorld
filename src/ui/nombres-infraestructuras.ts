@@ -8,6 +8,7 @@ import { enSuMedida } from '../sim/combustibles';
 import type { TipoCombustible } from '../sim/combustibles-2010';
 import type { HechoCombustible } from '../sim/decidir-combustibles';
 import type { HechoEnergia } from '../sim/decidir-energia';
+import type { HechoResiduos } from '../sim/decidir-residuos';
 import type { HechoPrecio } from '../sim/decidir-precio';
 import { INFRA, type TipoInfra } from '../sim/infraestructuras';
 import { nombreRegion } from '../sim/regiones';
@@ -37,6 +38,8 @@ export const ICONO_INFRA: Readonly<Record<TipoInfra, NombreIcono>> = {
   lineas: 'linea-electrica',
   gasoductos: 'gasoducto',
   regasificadoras: 'regasificadora',
+  almacenNuclear: 'almacen-nuclear',
+  almacenProfundo: 'almacen-profundo',
 };
 /** Lo que se cuenta: edificios o, en el transporte, kilómetros, toneladas o viajeros. */
 export const cantidadInfra = (
@@ -233,13 +236,48 @@ export function cifrasDelCombustible(
       : []),
   ].map(([id, valor, tono]) => [id, valor, tono]);
 }
+/** «amplía el sitio para los residuos…», «envía sus residuos a Francia». */
+function loDeLosResiduos({ amplia, fuera, deja }: HechoResiduos, pais: string): string {
+  const v = 'juego.energia.residuos.noticia';
+  if (fuera) {
+    const cual = fuera === pais ? (deja ? 'dejaCasa' : 'casa') : deja ? 'deja' : 'fuera';
+    return t(`${v}.${cual}`, { otroPais: nombrePais(fuera) });
+  }
+  return amplia ? t(`${v}.amplia`) : '';
+}
+/** Las cifras de un hecho sobre los residuos o de un accidente nuclear. */
+export function cifrasDeLaNuclear({
+  residuos: r,
+  accidente: a,
+}: Pick<HechoEnergia, 'residuos' | 'accidente'>): [
+  id: string,
+  valor: string,
+  tono: 'bien' | 'mal' | 'neutro',
+][] {
+  const v = 'juego.energia.residuos';
+  const meses = (n: number): string => t(`${v}.meses`, { n: String(n) });
+  const salida: [string, string, 'bien' | 'mal' | 'neutro'][] = [];
+  if (r?.amplia)
+    salida.push(['residuosAmplia', t(`${v}.toneladas`, { n: enteros(r.amplia) }), 'bien']);
+  if (r?.meses) salida.push(['residuosMeses', meses(r.meses), 'neutro']);
+  if (r?.lleno) salida.push(['residuosLleno', porCien(r.lleno), 'mal']);
+  if (r?.anios !== undefined) {
+    const n = String(r.anios).replace('.', ',');
+    salida.push(['residuosAnios', r.anios < 1 ? t(`${v}.unAnio`) : n, 'mal']);
+  }
+  if (a && a.mw > 0) salida.push(['cierranReactores', potencia(a.mw), 'mal']);
+  if (a) salida.push(['paranReactores', `${porCien(a.parte)} · ${meses(a.meses)}`, 'mal']);
+  return salida;
+}
 /** Lo que hace falta para contar una decisión sobre ellas, o lo que les pasa. */
 export function datosDeLasInfraestructuras({
   infraestructuras: i,
   energia,
-}: Pick<Acontecimiento, 'infraestructuras' | 'energia'>): Record<string, string> {
+  pais,
+}: Pick<Acontecimiento, 'infraestructuras' | 'energia' | 'pais'>): Record<string, string> {
   if (energia?.precio) return loDelPrecio(energia.precio);
   if (energia?.combustible) return loDelCombustible(energia.combustible);
+  if (energia?.residuos) return { decisionResiduos: loDeLosResiduos(energia.residuos, pais) };
   if (energia) return { decisionEnergia: loQueSeDecide(energia) };
   if (!i) return {};
   const { que, region, hasta, conserva = [], clase, edificios, meses, decision } = i;

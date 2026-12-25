@@ -16,6 +16,12 @@
 import config from './config/energia.json';
 import precios from './config/precio-luz.json';
 import { habitantes } from './demografia';
+import {
+  gastoEnResiduos,
+  nuclearesQueTrabajan,
+  riesgoPorResiduos,
+  type Residuos,
+} from './residuos';
 import { combustibleQueLlega, encareceLaCentral, hayPara, type Combustibles } from './combustibles';
 import { golpear, produccion, type EconomiaPais, type Sector } from './economia';
 import {
@@ -132,6 +138,8 @@ export interface Energia {
   combustibles?: Combustibles;
   puestoCombustibles?: number;
   gastoCombustibles?: number;
+  /** Los residuos nucleares (Fase 47). */
+  residuos?: Residuos;
   /** La última vez que se avisó de que falta. */
   aviso?: string;
   /** Lo que ha producido cada tipo al empezar cada año (en el país del jugador, para el gráfico). */
@@ -353,6 +361,9 @@ export function producirCon(
     const llega = combustibleQueLlega(energia, tipo);
     if (llega < 1) util[tipo] = util[tipo].map((n) => n * llega);
   }
+  // (Y las nucleares, si no les caben más residuos o si se revisan tras un accidente.)
+  const trabajan = nuclearesQueTrabajan(energia);
+  if (trabajan < 1) util.nuclear = util.nuclear.map((n) => n * trabajan);
   const potencia = porTipo((tipo) => potenciaDe(estado, tipo));
   for (const [tipo, mw] of Object.entries(mas ?? {}) as [TipoCentral, number][]) {
     const era = potencia[tipo];
@@ -382,7 +393,8 @@ export function riesgoNuclear(estado: EstadoConInfra, riesgo: number): number {
   const era = suma(centralesDe2010(paisDe(estado, zonasDe(estado)), 'nuclear') ?? []);
   const media = suma(cap.map((n, k) => n * estados[k]!)) / hoy;
   const como = entre(1 + (estado.infraestructuras.base.nuclear.estado - media) / 25, 0.4, 3);
-  return Math.max(1, riesgo) * entre(hoy / (era > 0 ? era : 4000), 0.1, 4) ** 0.7 * como;
+  const residuos = conEnergia(estado) ? riesgoPorResiduos(estado) : 1;
+  return Math.max(1, riesgo) * entre(hoy / (era > 0 ? era : 4000), 0.1, 4) ** 0.7 * como * residuos;
 }
 /** Las toneladas de CO2 al año (millones). */
 export const co2De = (genera: Readonly<Record<TipoCentral, number>>): number =>
@@ -802,7 +814,8 @@ export function mirarEnergia(estado: EstadoConEnergia, unMes = false): void {
     costeDeLasAyudas(estado) -
       loQueGanaElEstado(estado) +
       pagaDeMas(energia) * estado.economia.nivelPrecios +
-      (energia.gastoCombustibles ?? 0),
+      (energia.gastoCombustibles ?? 0) +
+      gastoEnResiduos(energia),
   );
   if (gasto) presupuesto.transversales.energia = gasto;
   else delete presupuesto.transversales.energia;

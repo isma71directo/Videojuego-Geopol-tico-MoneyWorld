@@ -126,6 +126,9 @@ export function pedirObra(
   const { region } = suya;
   // (Un enlace se hace con una región vecina: en su sitio, se elige con cuál.)
   if (uneDosSitios(tipo) && pedido.hacer !== 'reparar') pedido.hacer = 'construir';
+  // (Donde no hay nada, solo se puede construir.)
+  const nada = !(suya.cap > 0);
+  if (nada) pedido.hacer = 'construir';
   const { hacer } = pedido;
   const cuerpo = el('div', { class: 'obras__pedido' });
   const mandar = (accion: AccionObra | { tipo: 'reparar'; que: TipoInfra; region: string }) => {
@@ -269,9 +272,11 @@ export function pedirObra(
     repintar();
   };
   const partes = botonesDePartes(
-    (uneDosSitios(tipo)
-      ? { reparar: QUE_HACER.reparar, construir: QUE_HACER.construir }
-      : QUE_HACER) as typeof QUE_HACER,
+    (nada
+      ? { construir: QUE_HACER.construir }
+      : uneDosSitios(tipo)
+        ? { reparar: QUE_HACER.reparar, construir: QUE_HACER.construir }
+        : QUE_HACER) as typeof QUE_HACER,
     hacer,
     { etiqueta: t(`${v}.queHacer`), de: (x) => t(`${v}.hacer.${x}`) },
     alElegir,

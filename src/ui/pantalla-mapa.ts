@@ -116,7 +116,7 @@ import { vistaPanorama } from './panorama-infra';
 import { crearApagonMapa } from './apagon-mapa';
 import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-mapa';
 import { crearRedDeLuz } from './red-mapa';
-import { crearRedes } from './redes-mapa';
+import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
 import { vistaEnergia } from './energia-vista';
 import { vistaTransporte } from './transporte-vista';
 import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
@@ -682,9 +682,17 @@ export function abrirPantallaMapa(
     if (velocidadMotor > 0) animacion = requestAnimationFrame(animar);
   };
   // Los sucesos de cada país se cuentan con su nombre y sus ciudades (Fase 23).
+  // (Dónde están las regiones, para lo que pasa en una.)
+  let sitios: Nudos | null = null;
+  if (partida)
+    void cargarNudos().then(
+      (n) => (sitios = n),
+      () => undefined,
+    );
   ponerContexto({
     nombreDe,
     ciudades: () => mapa.listaCiudades,
+    sitioDeRegion: (region) => sitios?.[region],
     capitalDe: (id) => conjunto?.paises[id]?.capital ?? undefined,
   });
   ponerPaises((id) => ({

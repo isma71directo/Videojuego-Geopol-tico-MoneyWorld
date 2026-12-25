@@ -14,6 +14,7 @@ import { INFRA } from '../sim/infraestructuras';
 import {
   cantidadInfra,
   cifrasDelCombustible,
+  cifrasDeLaNuclear,
   datosDeLasInfraestructuras,
   nombreInfra,
   porMwh,
@@ -43,6 +44,8 @@ export interface Lugar {
 interface Contexto {
   nombreDe: (pais: string) => string;
   ciudades: () => readonly Lugar[];
+  /** La ciudad principal de una región: [longitud, latitud]. */
+  sitioDeRegion?: (region: string) => readonly [number, number] | undefined;
   capitalDe?: (pais: string) => string | undefined;
 }
 
@@ -56,7 +59,14 @@ export function ponerContexto(nuevo: Contexto): void {
 }
 
 /** La ciudad de un suceso: siempre la misma; las grandes salen más. */
-export function lugarDe(hecho: Pick<Acontecimiento, 'pais' | 'lugar'>): Lugar | null {
+export function lugarDe(hecho: Pick<Acontecimiento, 'pais' | 'lugar' | 'energia'>): Lugar | null {
+  // (Un accidente nuclear, en la región de la central.)
+  const donde = hecho.energia?.accidente?.region;
+  if (donde) {
+    const sitio = contexto.sitioDeRegion?.(donde);
+    if (sitio)
+      return { nombre: nombreRegion(donde), pais: hecho.pais, lon: sitio[0], lat: sitio[1] };
+  }
   if (!porPais?.size) {
     porPais = new Map();
     for (const ciudad of contexto.ciudades()) {
@@ -344,6 +354,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   }
   const { precio, apagon, combustible } = hecho.energia ?? {};
   for (const c of cifrasDelCombustible(combustible, hecho.tipo)) poner(...c);
+  for (const c of cifrasDeLaNuclear(hecho.energia ?? {})) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -501,6 +512,9 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   vuelveCombustible: 'gasoducto',
   paroPozos: 'petroleo',
   busquedaAcaba: 'petroleo',
+  residuos: 'almacen-nuclear',
+  residuosCasi: 'uranio',
+  residuosLlenos: 'uranio',
   faltaCombustible: 'barril',
   subeCombustible: 'carburantes',
   bajaCombustible: 'carburantes',
@@ -640,6 +654,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   faltaCombustible: 'corteSuministro',
   vuelveCombustible: 'vuelveSuministro',
   paroPozos: 'alertaConvocatoria',
+  residuosCasi: 'alertaConvocatoria',
+  residuosLlenos: 'corteLuz',
   epidemiaNueva: 'avisoEpidemia',
   epidemiaLlega: 'alertaEpidemia',
   epidemiaAcaba: 'alertaBuenaNoticia',

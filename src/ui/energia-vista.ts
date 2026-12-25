@@ -45,6 +45,7 @@ import {
 } from '../sim/infraestructuras';
 import type { EstadoPais, Partida } from '../sim/partida';
 import { losCombustibles } from './combustibles-vista';
+import { losResiduos } from './residuos-vista';
 import { barraDePartes } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
@@ -368,6 +369,7 @@ function lasCentrales(
       'div',
       { class: 'energia__central', 'data-central': tipo },
       ...deUnTipo(estado, tipo),
+      ...(tipo === 'nuclear' ? losResiduos(opciones, estado, repintar) : []),
       laPolitica(opciones, estado, tipo, repintar),
       ...porLasRegiones(opciones, estado, tipo, repintar),
     ),
