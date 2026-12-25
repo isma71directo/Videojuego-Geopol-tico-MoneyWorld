@@ -148,6 +148,9 @@ describe('motor de sonido', () => {
     // (Una epidemia nueva y su vacuna, unas pocas veces en años: tarea f40-t3.)
     'avisoEpidemia',
     'vacunaLista',
+    // Los apagones y los cortes de luz (tarea f46-t3).
+    'apagon',
+    'corteLuz',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

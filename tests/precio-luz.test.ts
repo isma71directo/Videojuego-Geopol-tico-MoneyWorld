@@ -11,12 +11,14 @@ import {
   loQueInteresa,
   mirarEnergia,
   ponerEnergia,
+  producirCon,
   type EstadoConEnergia,
 } from '../src/sim/energia';
 import { decidirGobierno } from '../src/sim/gobierno';
 import { zonasDe } from '../src/sim/infraestructuras';
 import { crearPartida, type EstadoPais, type Partida } from '../src/sim/partida';
-import { pagaDeMas, REGIMENES, type PrecioLuz } from '../src/sim/precio-luz';
+import { dondeSeVa, pagaDeMas, REGIMENES, type PrecioLuz } from '../src/sim/precio-luz';
+import { lineasDeHoy } from '../src/sim/red-electrica';
 
 const leer = <T>(archivo: string): T =>
   JSON.parse(readFileSync(new URL(`../public/data/${archivo}`, import.meta.url), 'utf8')) as T;
@@ -216,6 +218,24 @@ describe('los apagones', () => {
     expect(riesgo()).toBeGreaterThan(4 * bien);
   });
 
+  it('cerrar centrales sin reponerlas encarece la electricidad y trae apagones', () => {
+    const partida = nueva();
+    decidir(partida, { regimen: 'mercado' });
+    const estado = de(partida);
+    const antes = {
+      hogares: precio(partida).hogares,
+      riesgo: probabilidadAlMes('apagon', 'ESP', estado as never),
+    };
+    for (const tipo of ['nuclear', 'carbon', 'gas'] as const) {
+      const { cap } = estado.infraestructuras.redes[tipo];
+      cap.forEach((n, k) => (cap[k] = 0.2 * n));
+    }
+    mirarEnergia(estado);
+    expect(estado.energia.margen).toBeLessThan(1);
+    expect(precio(partida).hogares).toBeGreaterThan(antes.hogares + 10);
+    expect(probabilidadAlMes('apagon', 'ESP', estado as never)).toBeGreaterThan(2 * antes.riesgo);
+  });
+
   it('empieza donde peor están las líneas y dura unos días', () => {
     const partida = nueva();
     const estado = de(partida);
@@ -231,5 +251,28 @@ describe('los apagones', () => {
     expect(todo.popularidad).toBeLessThan(uno.popularidad);
     pasar(partida, 1);
     expect(estado.energia.apagon).toBeUndefined();
+  });
+
+  it('va por las líneas, de cada región a las que están unidas, y a las islas no llega', () => {
+    const partida = nueva();
+    const estado = de(partida);
+    const zonas = zonasDe(estado);
+    const { lineas } = estado.infraestructuras.redes;
+    lineas.estado[zonas.indexOf('ESP-galicia')] = 5;
+    lineas.estado[zonas.indexOf('ESP-canarias')] = 6;
+    const { regiones } = dondeSeVa(estado, 4, 0);
+    expect(regiones[0]).toBe('ESP-galicia');
+    expect(regiones.length).toBeGreaterThan(6);
+    expect(regiones).not.toContain('ESP-canarias');
+    const unidas = lineasDeHoy(estado, producirCon(estado).red!.reparto).filter((l) => l.mw > 0);
+    regiones.slice(1).forEach((id, i) => {
+      const antes = regiones.slice(0, i + 1);
+      expect(
+        unidas.some(
+          ({ a, b }) => (a === id && antes.includes(b)) || (b === id && antes.includes(a)),
+        ),
+        id,
+      ).toBe(true);
+    });
   });
 });

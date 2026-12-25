@@ -7,6 +7,7 @@
 import config from './config/precio-luz.json';
 import type { Energia, EstadoConEnergia } from './energia';
 import { zonasDe, type InfraCompleta } from './infraestructuras';
+import { seExtiende } from './red-electrica';
 
 const Q = config.escasez;
 const G = config.apagon;
@@ -173,13 +174,12 @@ export function dondeSeVa(
   const { estado: como } = estado.infraestructuras.redes.lineas;
   const falta = estado.energia?.red.falta;
   const n = Math.max(1, Math.round(G.parte[intensidad - 1]! * zonas.length));
-  // (El lugar, al azar entre las que están peor.)
-  const peores = zonas
-    .map((id, k) => ({ id, va: como[k]! - 200 * (falta?.[k] ? 1 : 0) }))
-    .sort((a, b) => a.va - b.va);
-  const desde = n >= zonas.length ? 0 : Math.floor(lugar * Math.min(peores.length - n, 4));
+  const va = zonas.map((_, k) => como[k]! - 200 * (falta?.[k] ? 1 : 0));
+  // (Empieza en una de las que están peor, al azar.)
+  const peores = zonas.map((_, k) => k).sort((a, b) => va[a]! - va[b]!);
+  const desde = peores[Math.floor(lugar * Math.min(peores.length, 4))]!;
   return {
-    regiones: peores.slice(desde, desde + n).map((x) => x.id),
+    regiones: seExtiende(estado, desde, n, va).map((k) => zonas[k]!),
     dias: G.dias[intensidad - 1]!,
   };
 }

@@ -91,6 +91,8 @@ export type Efecto =
   | 'presionAcreedor'
   | 'obraInaugurada'
   | 'obraEmpieza'
+  | 'apagon'
+  | 'corteLuz'
   | 'deudaPerdida'
   | 'accionOperacion'
   | 'accionPrograma'
@@ -526,6 +528,57 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.23, duracion: 0.1, frecuencia: 659.3, volumen: 0.1 },
     { forma: 'triangle', inicio: 0.34, duracion: 0.34, frecuencia: 784, volumen: 0.11 },
     { forma: 'sine', inicio: 0.34, duracion: 0.34, frecuencia: 1046.5, volumen: 0.06 },
+  ],
+  // Un apagón: el chasquido del interruptor, el zumbido de la red que se apaga y silencio (tarea f46-t3).
+  apagon: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 3200, volumen: 0.2 },
+    {
+      forma: 'sawtooth',
+      inicio: 0.03,
+      duracion: 0.8,
+      frecuencia: 200,
+      frecuenciaFinal: 32,
+      volumen: 0.09,
+    },
+    {
+      forma: 'triangle',
+      inicio: 0.03,
+      duracion: 0.85,
+      frecuencia: 110,
+      frecuenciaFinal: 26,
+      volumen: 0.17,
+    },
+    {
+      forma: 'sine',
+      inicio: 0.03,
+      duracion: 0.6,
+      frecuencia: 1800,
+      frecuenciaFinal: 120,
+      volumen: 0.05,
+    },
+  ],
+  // Falta electricidad: la luz que titila tres veces y no acaba de encenderse.
+  corteLuz: [
+    { forma: 'square', inicio: 0, duracion: 0.07, frecuencia: 110, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0, duracion: 0.03, frecuencia: 4200, volumen: 0.1 },
+    { forma: 'square', inicio: 0.13, duracion: 0.05, frecuencia: 110, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.13, duracion: 0.03, frecuencia: 4200, volumen: 0.08 },
+    {
+      forma: 'square',
+      inicio: 0.27,
+      duracion: 0.3,
+      frecuencia: 110,
+      frecuenciaFinal: 48,
+      volumen: 0.06,
+    },
+    {
+      forma: 'triangle',
+      inicio: 0.27,
+      duracion: 0.35,
+      frecuencia: 220,
+      frecuenciaFinal: 110,
+      volumen: 0.1,
+    },
   ],
   // Otro país no paga: tres notas que bajan y un papel que se rompe.
   deudaPerdida: [

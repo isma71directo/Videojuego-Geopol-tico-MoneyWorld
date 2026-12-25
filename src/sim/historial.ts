@@ -118,6 +118,7 @@ export const CAMPOS_VIVOS = [
   'nivelAlumnos',
   'estadoEdificios',
   'conexionRegiones',
+  'margenElectrico',
 ] as const;
 export type CampoVivo = (typeof CAMPOS_VIVOS)[number];
 export const esCampoVivo = (campo: string): campo is CampoVivo =>
@@ -170,6 +171,13 @@ export function datoVivo(
       return conInfraestructuras(estado) && estado.infraestructuras.conexion
         ? mediaDelPais(estado, estado.infraestructuras.conexion.ahora)
         : null;
+    case 'margenElectrico': {
+      // (Lo que se puede producir frente a lo que se gasta; si falta, lo que llega.)
+      const { energia } = estado;
+      if (!energia) return null;
+      const falta = energia.falta / Math.max(1e-6, energia.demanda);
+      return 100 * (falta > 0.005 ? Math.min(energia.margen, 1 - falta) : energia.margen);
+    }
     case 'nivelAlumnos':
       return estado.educacion?.nota ?? null;
     case 'contagios':

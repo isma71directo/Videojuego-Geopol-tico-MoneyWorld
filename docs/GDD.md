@@ -1161,6 +1161,30 @@ La pantalla enseña lo que se prevé a 5, 10 y 20 años con cada cambio, junto a
 
 Los parámetros están en `src/sim/config/energia.json` y las centrales de 2010, en `src/sim/config/energia-2010.json`.
 
+### 6.6 ter Cómo funcionan la red, el precio y los apagones (Fase 46)
+
+**La red eléctrica.** Las líneas de alta tensión unen las regiones de cada país y a unos países con otros. La electricidad va por ellas desde donde sobra hasta donde falta, y cada línea tiene un máximo.
+
+- **Si una línea va llena,** hay que producir en otro sitio con centrales más caras, o se pierde lo que no cabe. Por eso no basta con construir donde hay más sol o más viento: también hace falta línea.
+- **Con otros países** se compra y se vende lo que cabe por las líneas que cruzan la frontera, según el precio de cada uno. Un vecino sin margen no puede vender.
+- **Se construyen y se amplían** como las demás obras, entre dos regiones vecinas o con un país vecino. Las empresas refuerzan poco a poco las líneas que van llenas.
+
+**Quién fija el precio.** Los hogares y las empresas pagan producirla, llevarla y los impuestos que ya tiene. Cada país empieza con su precio de 2010.
+
+- **El mercado:** se paga lo que cuesta. Si se encarece, suben los precios y baja la popularidad; el Estado no paga nada.
+- **Una tarifa del Gobierno,** aparte para hogares y empresas. Si no cubre lo que cuesta, el Estado paga la diferencia todos los años, y con una tarifa baja se gasta más. Si lo supera, el Estado lo ingresa. Bajarla gusta menos de lo que disgusta volver a subirla.
+- **Un precio máximo para las centrales.** Al Estado no le cuesta nada, pero si queda por debajo de lo que cuesta producirla las empresas construyen menos y cierran antes las centrales viejas: en unos años falta margen.
+
+**Si falta electricidad** se elige a quién se corta antes: por turnos, a la industria (se produce menos) o a los hogares (se pierde más popularidad).
+
+**Los apagones.** El riesgo es mayor con las líneas mal conservadas o llenas, con poco margen y si falta electricidad; se ve en pantalla con sus motivos. Un apagón empieza en una de las regiones con las líneas peor conservadas y se extiende por las líneas a las vecinas: a una región sin línea con las demás no le llega. Los más graves dejan a oscuras el país varios días.
+
+**Los demás países** empiezan con su forma de fijar el precio. Suben la tarifa si les cuesta demasiado y tienen poco dinero, y ponen un precio máximo si se encarece mucho y el Gobierno tiene poco apoyo.
+
+**Dónde se ve.** En «Red eléctrica» y «Precio y cortes», dentro de la pestaña «Energía», y en el mapa del mundo con la capa «Electricidad»: las líneas, con puntos que van hacia donde se gasta y color según lo llenas que van. En un apagón, el mapa parpadea y las regiones sin electricidad quedan a oscuras hasta que vuelve.
+
+Los parámetros están en `src/sim/config/red-electrica.json` y `src/sim/config/precio-luz.json`.
+
 ### 6.7 Red y telecomunicaciones
 
 - **Cobertura y velocidad:** banda ancha fija (cobre → fibra) y móvil (3G → 4G → 5G → futuras, según tecnología).
@@ -2493,7 +2517,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 3. **Audiovisual:** animación del flujo eléctrico en la red y efecto visual y sonoro de los apagones.
 
 **Tests:** cerrar centrales sin reponer capacidad provoca subida de precios y apagones.
-**Prueba en el PC:** cerrar todas las nucleares y observar el resultado en un año.
+**Prueba en el PC:** cerrar todas las nucleares y observar la previsión y el resultado con los años.
 **Hecho cuando:** la energía limita y encarece la economía de forma realista.
 
 #### Fase 47 — v0.48.0 · Combustibles y pantalla de Energía
@@ -3549,6 +3573,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Cierre de un tipo de central (Fase 45): en 5, 10 o 20 años, con una compensación mayor cuanto menor es el plazo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Pantalla de la electricidad (Fase 45): pestaña «Energía» en Política › Infraestructuras, la misma que en el Ministerio de Energía. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Accidentes nucleares (Fase 45): solo donde hay centrales nucleares, con más riesgo si son muchas o están en mal estado. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Precio de la electricidad (Fase 46): el Gobierno elige entre el mercado, una tarifa o un precio máximo. Con una tarifa por debajo de lo que cuesta, el Estado paga la diferencia. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Cortes de electricidad (Fase 46): si falta, se elige si se corta por turnos, primero a la industria o primero a los hogares. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Red eléctrica (Fase 46): las líneas entre regiones y con otros países tienen un máximo; se construyen y se amplían como las demás obras. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Apagones (Fase 46): dejan de ser solo mala suerte. Dependen del estado de las líneas, de lo llenas que van y del margen, y se extienden por las regiones unidas. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

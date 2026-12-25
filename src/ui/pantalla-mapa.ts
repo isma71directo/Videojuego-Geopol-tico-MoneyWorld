@@ -113,6 +113,8 @@ import { vistaInfraestructuras } from './infraestructuras-vista';
 import { crearObrasMapa } from './obras-mapa';
 import { vistaObras } from './obras-vista';
 import { vistaPanorama } from './panorama-infra';
+import { crearApagonMapa } from './apagon-mapa';
+import { crearRedDeLuz } from './red-mapa';
 import { crearRedes } from './redes-mapa';
 import { vistaEnergia } from './energia-vista';
 import { vistaTransporte } from './transporte-vista';
@@ -1216,6 +1218,18 @@ export function abrirPantallaMapa(
       620,
     );
   }
+  /** En un apagón propio, el mapa se queda a oscuras un instante (tarea f46-t3). */
+  function parpadear({ hecho }: Suceso): void {
+    if (hecho?.tipo !== 'apagon') return;
+    const queda = hecho.intensidad >= 3 ? 0.12 : 0.4;
+    void animarElemento(
+      lienzo,
+      [1, queda, 0.85, queda, queda, queda + 0.3, queda, 1].map((n) => ({
+        filter: `brightness(${n})`,
+      })),
+      1500,
+    );
+  }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
   function accionDe({ hecho, asesor, alerta, solicitud }: Suceso): AccionAviso | undefined {
     if (alerta) {
@@ -1268,6 +1282,7 @@ export function abrirPantallaMapa(
     // Las alertas económicas (tarea f16-t4) llevan su título, su texto y su sonido.
     const suceso = traducirSuceso(sucesoMotor);
     temblar(suceso);
+    parpadear(suceso);
     if (pausado && suceso.decision) {
       alPararse();
       // La campanada del aviso (tarea f13-t4), o el sonido de la alerta, en lugar del de la pausa.
@@ -1695,7 +1710,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana(
       'infraestructuras',
       'energia',
-      () => vistaEnergia({ ...gobierno, lugares }).elemento,
+      () =>
+        vistaEnergia({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('electricidad');
+            ponerCapa('electricidad');
+            const vista = lugares.lugares?.vista;
+            if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
+          },
+        }).elemento,
     );
     // Las infraestructuras que lleva cada uno (Fase 42).
     for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
@@ -1932,6 +1959,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ? crearRedes(mapa, partida, () => (capa?.id === 'transporte' ? paisQueSeMira() : null))
     : null;
   if (redes) lienzo.after(redes.elemento);
+  // La red eléctrica, con su capa, y las regiones a oscuras en un apagón (tarea f46-t3).
+  const redDeLuz = partida
+    ? crearRedDeLuz(mapa, partida, () => (capa?.id === 'electricidad' ? paisQueSeMira() : null))
+    : null;
+  if (redDeLuz) lienzo.after(redDeLuz.elemento);
+  const apagones = partida
+    ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
+    : null;
+  if (apagones) lienzo.after(apagones.elemento);
   // Los contagios de una epidemia (tarea f40-t3), con su capa.
   const propagacion = partida
     ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
@@ -1983,8 +2019,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     contagio?.colocar();
     movimientos?.refrescar();
     redes?.refrescar();
+    redDeLuz?.refrescar();
+    apagones?.refrescar();
     movimientos?.colocar();
     redes?.colocar();
+    redDeLuz?.colocar();
+    apagones?.colocar();
     obras?.refrescar();
     obras?.colocar();
     propagacion?.colocar();

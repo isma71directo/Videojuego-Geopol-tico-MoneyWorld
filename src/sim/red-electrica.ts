@@ -388,6 +388,32 @@ export function lineasDeHoy(estado: ConRed, reparto: RepartoRed | null): LineaDe
   });
 }
 
+/**
+ * Las regiones a las que llega un fallo de la red que empieza en `desde`: va por las líneas, primero a las que
+ * están peor (`como`, de menos a más). Hasta `cuantas`; si no quedan unidas, a las peores de las demás.
+ */
+export function seExtiende(
+  estado: ConRed,
+  desde: number,
+  cuantas: number,
+  como: readonly number[],
+): number[] {
+  const zonas = zonasDe(estado);
+  const pais = paisDe(estado, zonas);
+  const fija = zonas.length > 1 ? redFija(pais, zonas) : null;
+  const { facil } = fija ? mallaDeHoy(pais, fija, estado.energia?.red) : { facil: [] };
+  const lineas = (fija?.lineas ?? []).filter((_, i) => (facil[i] ?? 0) > 0);
+  const van = new Set([desde]);
+  while (van.size < Math.min(cuantas, zonas.length)) {
+    const cerca = lineas.flatMap(({ a, b }) =>
+      van.has(a) === van.has(b) ? [] : [van.has(a) ? b : a],
+    );
+    const posibles = cerca.length > 0 ? cerca : zonas.map((_, k) => k).filter((k) => !van.has(k));
+    van.add(posibles.reduce((x, y) => (como[y]! < como[x]! ? y : x)));
+  }
+  return [...van];
+}
+
 // ── Entre países ──
 
 /** Una frontera de hoy: lo que cabe (MW) y lo que se compra (TWh al año; negativo, se vende). */

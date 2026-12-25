@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.46.0",
-  "actualizado": "2026-12-25T22:40:12Z",
-  "faseActiva": "fase-46",
+  "versionActual": "0.47.0",
+  "actualizado": "2026-12-25T22:47:42Z",
+  "faseActiva": "fase-47",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Fase 46 en marcha. Red eléctrica con líneas que se saturan e intercambios con otros países; precio de la luz fijado por el mercado, por una tarifa o por un precio máximo; cortes y apagones según el estado de la red.",
-    "siguientePaso": "Seguir con la tarea f46-t3: apagones que se ven y se oyen, y red eléctrica en el mapa del mundo.",
+    "resumen": "Cerrada la Fase 46 (v0.47.0): red eléctrica entre regiones y países, precio por mercado, tarifa o precio máximo, cortes, apagones que dependen de la red, capa Electricidad y efectos de los apagones.",
+    "siguientePaso": "Fase 47 (combustibles y pantalla de Energía): f47-t1, petróleo y gas producidos o importados, gasoductos y reservas.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.46.0 (fases 36 a 45). Mientras tanto se sigue con la Fase 46 en la misma rama.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.47.0 (fases 36 a 46). Mientras tanto se sigue con la Fase 47 en la misma rama.",
       "Preguntas de energía, escritas en el chat (sin respuesta se hace la opción A): 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
@@ -2371,7 +2371,7 @@
       "dependeDe": ["fase-45"],
       "hechoCuando": "La energía limita y encarece la economía de forma realista",
       "pruebaJugador": "Cerrar todas las nucleares y observar el resultado en un año",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f46-t1",
@@ -2390,9 +2390,9 @@
         {
           "id": "f46-t3",
           "titulo": "Audiovisual: animación del flujo eléctrico en la red y efecto visual y sonoro de los apagones",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-25",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5779,6 +5779,19 @@
         "Si falta electricidad baja la producción; si se encarece, también",
         "Pestaña Energía en Política › Infraestructuras y en el Ministerio de Energía, con el mix eléctrico y su evolución",
         "Ocho maquetas animadas de centrales y ocho iconos"
+      ]
+    },
+    {
+      "version": "0.47.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Red eléctrica entre las regiones y con los países vecinos: la electricidad va de donde sobra a donde falta y cada línea tiene un máximo",
+        "Líneas de alta tensión que se construyen y se amplían entre regiones o con un país vecino",
+        "Precio de la electricidad fijado por el mercado, por una tarifa del Gobierno o por un precio máximo, con previsión a 2, 5 y 10 años",
+        "Si falta electricidad, se elige a quién se corta antes: por turnos, a la industria o a los hogares",
+        "Apagones que dependen del estado de las líneas, de lo llenas que van y del margen, y que se extienden por la red",
+        "Capa Electricidad en el mapa del mundo, con las líneas y la electricidad que pasa por ellas",
+        "Regiones a oscuras en el mapa durante un apagón, con su sonido y su icono"
       ]
     }
   ]

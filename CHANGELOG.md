@@ -7,6 +7,27 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.47.0 - 2026-12-25
+
+Fase 46: red eléctrica, precios y apagones.
+
+### Añadido
+
+- **Red eléctrica** entre regiones y con los países vecinos. Si una línea va llena, hay que producir en otro sitio más
+  caro o se pierde lo que no cabe.
+- **Líneas de alta tensión** que se construyen y se amplían entre dos regiones o con otro país.
+- **Precio de la electricidad:** el mercado, una tarifa del Gobierno (el Estado paga lo que falta) o un precio máximo
+  (las empresas construyen menos). Antes de aplicarlo se ve el coste y la previsión a 2, 5 y 10 años.
+- **Cortes** si falta electricidad: por turnos, primero a la industria o primero a los hogares.
+- **Riesgo de apagón,** con sus motivos a la vista.
+- **Capa «Electricidad»** en el mapa del mundo, con las líneas en movimiento.
+- **Apagones** que oscurecen el mapa, con su sonido.
+
+### Cambiado
+
+- Los apagones ya no son solo mala suerte: dependen de las líneas y del margen, y se extienden por las regiones unidas.
+- Las compras y ventas de electricidad con otros países dependen de las líneas que cruzan la frontera.
+
 ## 0.46.0 - 2026-12-25
 
 Fase 45: energía, centrales y demanda.

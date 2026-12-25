@@ -98,6 +98,15 @@ export function laRed(
     ),
     ...(fronteras.length > 0 ? [losVecinos(opciones, estado, fronteras, repintar)] : []),
     nota(t(`${v}.comoFunciona`)),
+    ...(opciones.verEnElMapa
+      ? [
+          el(
+            'div',
+            { class: 'gob__acciones' },
+            boton(t('juego.obras.panorama.enElMapa'), opciones.verEnElMapa),
+          ),
+        ]
+      : []),
   ];
 }
 
@@ -152,9 +161,13 @@ function elMapa(
   const { lugares } = suministro;
   if (!lugares) void suministro.pedir().then(repintar, () => undefined);
   const suyo = balance(estado, hoy);
+  const { apagon, demanda } = estado.energia;
+  const pesos = pesosDeRegiones(estado);
+  // (Las que no reciben lo que gastan y, si hay un apagón, las que están a oscuras.)
   const sinLuz = zonasDe(estado).filter(
-    (_, k) =>
-      (hoy.red?.falta?.[k] ?? 0) > 0.02 * pesosDeRegiones(estado)[k]! * estado.energia.demanda,
+    (region, k) =>
+      (hoy.red?.falta?.[k] ?? 0) > 0.02 * pesos[k]! * demanda ||
+      !!apagon?.regiones.includes(region),
   );
   const mapa =
     lugares &&

@@ -91,6 +91,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'infraestructuras',
       // El transporte (Fase 44).
       'transporte',
+      // La electricidad (Fase 46).
+      'electricidad',
       'crecimiento',
       'paro',
       'deuda',

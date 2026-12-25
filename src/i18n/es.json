@@ -448,6 +448,12 @@
           "unidad": "Conexión de las regiones, de 0 a 100",
           "unidadViva": "Conexión de las regiones, de 0 a 100",
           "valor": "{valor} sobre 100"
+        },
+        "electricidad": {
+          "nombre": "Electricidad",
+          "unidad": "Capacidad eléctrica frente al consumo (%)",
+          "unidadViva": "Capacidad eléctrica frente al consumo (%)",
+          "valor": "{valor} del consumo"
         }
       },
       "menu": {
@@ -9247,7 +9253,8 @@
           "llenas": "Electricidad que no cabe por las líneas",
           "margen": "Capacidad frente al consumo",
           "nota": "Baja con las líneas en buen estado, sin saturar y con capacidad de sobra. Un apagón paraliza una parte del país durante días.",
-          "enMarcha": "Apagón en {regiones} hasta el {fecha}."
+          "enMarcha": "Apagón en {regiones} hasta el {fecha}.",
+          "enLaRegion": "{region}: sin electricidad"
         },
         "unDia": "1 día",
         "dias": "{n} días",
@@ -9529,7 +9536,8 @@
       "central-eolica": "Parque eólico",
       "linea-electrica": "Línea eléctrica",
       "central-solar": "Planta solar",
-      "central-biomasa": "Central de biomasa"
+      "central-biomasa": "Central de biomasa",
+      "apagon": "Apagón"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -9663,7 +9671,9 @@
       "avisoEpidemia": "Sanidad: epidemia nueva en otro país",
       "alertaEpidemia": "Sanidad: una epidemia llega al país",
       "vacunaLista": "Sanidad: vacuna lista",
-      "contagiosEnElMapa": "Sanidad: contagios en el mapa"
+      "contagiosEnElMapa": "Sanidad: contagios en el mapa",
+      "apagon": "Electricidad: apagón",
+      "corteLuz": "Electricidad: falta y hay cortes"
     },
     "economia": {
       "titulo": "Economía de un país",

@@ -80,6 +80,14 @@
       "rampa": { "tipo": "secuencial", "desde": [0.42, 0.12, 300], "hasta": [0.9, 0.12, 205] }
     },
     {
+      "id": "electricidad",
+      "campo": "margenElectrico",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [85, 100, 110, 125, 150, 200],
+      "rampa": { "tipo": "secuencial", "desde": [0.45, 0.13, 25], "hasta": [0.93, 0.15, 105] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",
