@@ -109,6 +109,8 @@ import { vistaLaboral } from './laboral-vista';
 import { vistaPensiones } from './pensiones-vista';
 import { refrescarEpidemias, vistaEpidemias } from './epidemias-vista';
 import { crearPropagacion } from './epidemia-mapa';
+import { vistaInfraestructuras } from './infraestructuras-vista';
+import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
 import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
@@ -1646,6 +1648,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
               () => vistaPresidencia(gobierno).elemento,
             )
           : accionesDelMinisterio(ministerio),
+      );
+    }
+    // Las infraestructuras que lleva cada uno (Fase 42).
+    for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
+      ponerContenidoPestana(
+        elementoDeMinisterio(ministerio),
+        'infraestructuras',
+        () => vistaInfraestructuras(gobierno, ministerio).elemento,
       );
     }
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.

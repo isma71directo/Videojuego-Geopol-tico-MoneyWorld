@@ -213,6 +213,8 @@ describe('lo que ven', () => {
       if (id === 'BRA') estado.sanidad!.base.espera /= 2;
       // (Y el abandono de los estudios, el doble: tarea f41-t1.)
       if (id === 'CHE') estado.educacion!.base.abandono /= 2;
+      // (Y los edificios, en ruinas: tarea f42-t3.)
+      if (id === 'IRL') estado.infraestructuras!.redes.prisiones.estado.fill(15);
       if (id === 'IND') {
         estado.presupuesto.efectos!.gini += 4;
         estado.gabinete.ministros.economia.competencia = 15;

@@ -20,6 +20,7 @@ import iniciales from './config/sanidad-inicial.json';
 import { habitantes, type Demografia } from './demografia';
 import type { EconomiaPais } from './economia';
 import { tipoDelCopago } from './impuestos';
+import { camasPorMil, conInfraestructuras } from './infraestructuras';
 import type { EstadoPais, Partida } from './partida';
 import { gastoMinisterio, sueldoMedio, type PresupuestoPais } from './presupuesto';
 import { calidadObjetivo } from './servicios';
@@ -103,6 +104,8 @@ export type EstadoConSanidad = Pick<EstadoPais, 'economia' | 'presupuesto' | 'de
   sanidad?: Sanidad;
   acciones?: EstadoPais['acciones'];
   alerta?: EstadoPais['alerta'];
+  infraestructuras?: EstadoPais['infraestructuras'];
+  territorio?: EstadoPais['territorio'];
 };
 interface Completo {
   sanidad: Sanidad;
@@ -405,13 +408,16 @@ export function mesDeSanidad(estado: EstadoConSanidad): void {
     entre(1 - s.personal / Math.max(1, personalNecesario(s, presupuesto)), 0, 0.7),
     4,
   );
-  // Las camas, con lo que se invierte y se mantiene.
+  // Las camas: las de los hospitales de cada región (Fase 42) o, sin ellas, con lo que se invierte y se mantiene.
   const medios = mediosDe({ economia, presupuesto, demografia });
   const meta =
     base.medios > 0
       ? base.camas * entre(medios / base.medios, 0.05, 4) ** config.camas
       : base.camas;
-  s.camas = redondo(s.camas + ((meta - s.camas) * R.camas) / 12, 4);
+  s.camas = redondo(
+    conInfraestructuras(estado) ? camasPorMil(estado) : s.camas + ((meta - s.camas) * R.camas) / 12,
+    4,
+  );
   if (presupuesto.servicios) {
     const puntos = puntosDeCalidad(s, presupuesto);
     const { sistema = {} } = presupuesto.servicios;

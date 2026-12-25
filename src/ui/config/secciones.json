@@ -303,12 +303,12 @@
     "presidencia": {
       "icono": "estrella",
       "faseAcciones": 29,
-      "infraestructuras": false
+      "infraestructuras": null
     },
     "economia": {
       "icono": "hacienda",
       "faseAcciones": 18,
-      "infraestructuras": false,
+      "infraestructuras": null,
       "pestanasExtra": {
         "deuda": 20
       }
@@ -316,92 +316,92 @@
     "exteriores": {
       "icono": "diplomacia",
       "faseAcciones": 33,
-      "infraestructuras": false
+      "infraestructuras": null
     },
     "defensa": {
       "icono": "ejercito",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 89
     },
     "interior": {
       "icono": "interior",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 42
     },
     "justicia": {
       "icono": "justicia",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 42
     },
     "sanidad": {
       "icono": "sanidad",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 42
     },
     "educacion": {
       "icono": "educacion",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 42
     },
     "ciencia": {
       "icono": "ciencia",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 84
     },
     "trabajo": {
       "icono": "trabajo",
       "faseAcciones": 33,
-      "infraestructuras": false
+      "infraestructuras": null
     },
     "industria": {
       "icono": "industria",
       "faseAcciones": 33,
-      "infraestructuras": false
+      "infraestructuras": null
     },
     "energia": {
       "icono": "energia",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 45
     },
     "transportes": {
       "icono": "transportes",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 44
     },
     "telecomunicaciones": {
       "icono": "telecomunicaciones",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 48
     },
     "agricultura": {
       "icono": "agricultura",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 49
     },
     "medioambiente": {
       "icono": "medioambiente",
       "faseAcciones": 33,
-      "infraestructuras": false
+      "infraestructuras": null
     },
     "vivienda": {
       "icono": "vivienda",
       "faseAcciones": 33,
-      "infraestructuras": true
+      "infraestructuras": 49
     },
     "cultura": {
       "icono": "cultura",
       "faseAcciones": 33,
-      "infraestructuras": false
+      "infraestructuras": null
     },
     "igualdad": {
       "icono": "igualdad",
       "faseAcciones": 33,
-      "infraestructuras": false
+      "infraestructuras": null
     },
     "territorial": {
       "icono": "regiones",
       "faseAcciones": 33,
-      "infraestructuras": false
+      "infraestructuras": null
     }
   },
   "pestanasMinisterio": {
@@ -437,6 +437,10 @@
     "40": "Epidemias",
     "41": "Educación",
     "42": "Infraestructuras",
+    "44": "Transporte",
+    "45": "Energía: centrales y demanda",
+    "48": "Telecomunicaciones",
+    "49": "Vivienda y agua",
     "53": "Política industrial",
     "54": "Empresas",
     "57": "Comercio: política comercial",
@@ -454,6 +458,7 @@
     "75": "Leyes: aprobación",
     "79": "Gobiernos y elecciones regionales",
     "80": "Independentismo",
+    "84": "Investigación",
     "85": "Árbol de investigación",
     "86": "Fuerzas armadas",
     "87": "Equipamiento militar",

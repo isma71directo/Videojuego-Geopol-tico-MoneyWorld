@@ -27,6 +27,7 @@ import type { Sistema } from './motor';
 import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
+import type { HechoInfra } from './decidir-infraestructuras';
 import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
 import type { CambioLaboral, PoliticaLaboral } from './laboral';
@@ -159,6 +160,8 @@ export interface Acontecimiento {
   sanidad?: { cambio: CambioSanidad; antes: ModeloSanitario; coste: number };
   personalSanitario?: { cambio: CambioPersonal; coste: number };
   /** En una ley de educación, y en las medidas que no se votan (Fase 41). */
+  /** En una decisión sobre las infraestructuras, o en lo que pasa con ellas (Fase 42). */
+  infraestructuras?: HechoInfra;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */

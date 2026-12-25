@@ -7,6 +7,27 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.43.0 - 2026-12-25
+
+Fase 42: infraestructuras.
+
+### Añadido
+
+- **Hospitales, colegios, universidades, prisiones y comisarías** en cada región de cada país, con lo que cabe en ellos, su
+  ocupación y su estado de conservación.
+- **Pestaña «Infraestructuras»** en los ministerios de Sanidad, Educación, Justicia e Interior.
+- **Conservación:** de nada al doble de la de 2010 para cada tipo, con lo que se prevé a 5, 10 y 20 años.
+- **Reparaciones por región,** con su coste, su duración, los empleos y la popularidad. Un botón repara las que están peor.
+- **Envejecen:** por debajo de 45 se cierran plantas y aulas y, si se dejan caer, hay cierres de urgencia. El asesor de
+  sociedad avisa antes.
+- Las infraestructuras de cada región se ven también en Política › Regiones.
+- Iconos de colegio, prisión, comisaría, grúa y edificio en mal estado.
+
+### Cambiado
+
+- Las camas de la sanidad son las de los hospitales de cada región. Cerrarlas alarga las listas de espera.
+- El estado de los edificios y la ocupación por encima del 100 % cambian la calidad de cada ministerio.
+
 ## 0.42.0 - 2026-12-25
 
 Fase 41: educación.

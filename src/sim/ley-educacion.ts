@@ -23,6 +23,7 @@ import {
 } from './educacion';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
+import { mesDeInfraestructuras } from './infraestructuras';
 import type { Agente } from './laboral';
 import type { Sistema } from './motor';
 import { contarVotos, preverLey, recordar, type PrevisionVoto } from './parlamento';
@@ -261,6 +262,8 @@ export function preverEducacion(
     educacion: estado.educacion,
     familias: estado.familias,
     acciones: estado.acciones,
+    infraestructuras: estado.infraestructuras,
+    territorio: estado.territorio,
   }) as unknown as EstadoEducacion;
   const { educacion, presupuesto, economia } = copia;
   Object.assign(educacion.modelo, modelo);
@@ -274,6 +277,7 @@ export function preverEducacion(
   const salida: PrevisionEducacion[] = [];
   for (let anio = 1; anio <= Math.max(...anios); anio++) {
     for (let mes = 0; mes < 12; mes++) {
+      mesDeInfraestructuras(copia);
       mesDeEducacion(copia);
       if (presupuesto.servicios) avanzarServicios(presupuesto.servicios, presupuesto, economia);
     }

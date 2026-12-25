@@ -58,6 +58,11 @@ import lapiz from './iconos/lapiz.svg?raw';
 import libro from './iconos/libro.svg?raw';
 import taller from './iconos/taller.svg?raw';
 import universidad from './iconos/universidad.svg?raw';
+import colegio from './iconos/colegio.svg?raw';
+import prision from './iconos/prision.svg?raw';
+import comisaria from './iconos/comisaria.svg?raw';
+import grua from './iconos/grua.svg?raw';
+import grieta from './iconos/grieta.svg?raw';
 import edificio from './iconos/edificio.svg?raw';
 import sello from './iconos/sello.svg?raw';
 import casco from './iconos/casco.svg?raw';
@@ -410,6 +415,11 @@ const ICONOS = {
   libro,
   taller,
   universidad,
+  colegio,
+  prision,
+  comisaria,
+  grua,
+  grieta,
   edificio,
   sello,
   casco,

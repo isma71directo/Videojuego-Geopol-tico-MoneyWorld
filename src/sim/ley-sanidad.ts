@@ -12,6 +12,7 @@ import { anotarDecision } from './decisiones-ia';
 import { proyectar, usuarios, type Demografia } from './demografia';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
+import { mesDeInfraestructuras } from './infraestructuras';
 import type { Agente } from './laboral';
 import type { Sistema } from './motor';
 import { contarVotos, preverLey, recordar, type PrevisionVoto } from './parlamento';
@@ -254,6 +255,8 @@ export function preverSanidad(
     presupuesto: estado.presupuesto,
     demografia: estado.demografia,
     sanidad: estado.sanidad,
+    infraestructuras: estado.infraestructuras,
+    territorio: estado.territorio,
   }) as unknown as EstadoSanidad;
   const { sanidad, presupuesto, economia } = copia;
   Object.assign(sanidad.modelo, modelo);
@@ -265,6 +268,7 @@ export function preverSanidad(
     presupuesto.empleados.sanidad *= gasto;
   }
   for (let mes = 0; mes < anios * 12; mes++) {
+    mesDeInfraestructuras(copia);
     mesDeSanidad(copia);
     if (presupuesto.servicios) avanzarServicios(presupuesto.servicios, presupuesto, economia);
     if (mes % 12 === 11) {

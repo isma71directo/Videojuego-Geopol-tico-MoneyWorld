@@ -87,6 +87,15 @@ const NOMBRES = new Map(
 );
 export const nombreRegion = (id: string): string => NOMBRES.get(id) ?? id;
 
+/** Las regiones de un país en 2010, por su identificador (vacío: el país no tiene regiones). */
+export const regionesIniciales = (pais: string): Record<string, Region> =>
+  Object.fromEntries(
+    (INICIALES[pais] ?? []).map(([id, , hab, renta, urb]) => [
+      `${pais}-${id}`,
+      { hab, renta, urb },
+    ]),
+  );
+
 /** Los habitantes de cada región de un país en 2010 (vacío: el país no tiene regiones). */
 export const regionesEn2010 = (pais: string): Record<string, number> =>
   Object.fromEntries((INICIALES[pais] ?? []).map(([id, , hab]) => [`${pais}-${id}`, hab]));

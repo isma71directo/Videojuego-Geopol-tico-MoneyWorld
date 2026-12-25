@@ -37,6 +37,8 @@ export interface ServiciosPais {
   acuerdos?: Partial<Record<Ministerio, number>>;
   /** Y lo propio de cada sistema: en la sanidad, el modelo y el personal que falta (src/sim/sanidad.ts). */
   sistema?: Partial<Record<Ministerio, number>>;
+  /** Y sus edificios: su estado y si caben los que los usan (src/sim/infraestructuras.ts). */
+  edificios?: Partial<Record<Ministerio, number>>;
   /** La popularidad que han quitado (o dado) hasta ahora, en puntos (src/sim/peso-servicios.ts). */
   notada?: number;
 }
@@ -134,7 +136,8 @@ export function calidadObjetivo(
     (presupuesto.impuestos ? efectoEnServicio(presupuesto.impuestos, ministerio) : 0) +
     (servicios.acciones?.[ministerio] ?? 0) +
     (servicios.acuerdos?.[ministerio] ?? 0) +
-    (servicios.sistema?.[ministerio] ?? 0);
+    (servicios.sistema?.[ministerio] ?? 0) +
+    (servicios.edificios?.[ministerio] ?? 0);
   if (antes <= 0) return acotar(servicios.base[ministerio] + tasas);
   const exigencia = Math.pow(
     Math.max(1, rentaDe(presupuesto, economia) / servicios.renta),

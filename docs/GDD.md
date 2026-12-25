@@ -1027,6 +1027,31 @@ Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o 
 
 **Cola de construcción** por ministerio, con prioridades. Las obras pueden retrasarse por falta de presupuesto, corrupción o conflicto. Dentro de cada región se aplican **rendimientos decrecientes**: el décimo hospital aporta menos que el primero.
 
+### 6.5 bis Cómo funcionan las infraestructuras (Fase 42)
+
+**Qué hay.** Cinco tipos en cada región: hospitales (camas), colegios e institutos (plazas), universidades (plazas), prisiones (plazas) y comisarías (agentes). Cada uno lo lleva su ministerio. De cada región se guarda lo que cabe y el estado de conservación, de 0 a 100; de ahí salen los edificios (lo que cabe entre el tamaño de uno normal) y la ocupación.
+
+**En 2010.** Las camas son las de la sanidad del país; las plazas, las que hacen falta para sus alumnos, presos y habitantes. El estado depende de la calidad del ministerio, y unas regiones están mejor que otras.
+
+**Cada mes:**
+
+- **Envejecen.** El estado va, un 7 % al año, hacia el que da lo que se cuidan: lo que se decide para ese tipo × el mantenimiento y la inversión del ministerio por persona que las usa, sin los precios. Con lo mismo que en 2010 bajan unos pocos puntos en veinte años; a la mitad, en diez años quedan por debajo de 45.
+- **En mal estado, cierran.** Por debajo de 45 se cierran plantas y aulas: a 0, queda un tercio de la capacidad.
+- **Se llenan o se vacían.** Los usuarios siguen a la población de cada región. Con la inversión se hacen plazas donde faltan; las que sobran se dejan poco a poco.
+
+**Qué cambian.** El estado y la ocupación por encima del 100 %, frente a 2010, suman o quitan puntos a la calidad del ministerio (de −14 a +7). Las camas abiertas son las de la sanidad y mueven las listas de espera.
+
+**Qué se decide** (pestaña «Infraestructuras» del ministerio, sin votación):
+
+- **La conservación de cada tipo,** de nada al doble de la de 2010, con lo que se prevé a 5, 10 y 20 años.
+- **Reparar las de una región.** Cuesta dinero, tarda entre medio año y dos años y, mientras, se cierra un 10 %. Quedan en 93 y gana popularidad, más cuanto peor estaban. Como mucho, cinco obras a la vez en cada ministerio.
+
+**Si se dejan caer** (peor que 40 y diez puntos por debajo de 2010), hay cierres de urgencia: se pierden plazas y popularidad. El asesor de sociedad avisa antes.
+
+**Los demás países** conservan menos cuando les faltan ingresos y, si les sobran, reparan lo que está peor.
+
+Los parámetros están en `src/sim/config/infraestructuras.json`. La construcción, la ampliación y el cierre llegan en la Fase 43.
+
 ### 6.6 Energía y electricidad
 
 **Generación por tipo:** carbón, gas, fuel, nuclear, hidráulica, eólica terrestre y marina, solar fotovoltaica y térmica, biomasa, geotérmica y, en el futuro, fusión y otras (según tecnología).
@@ -3412,6 +3437,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Frecuencia de las epidemias (Fase 40): brotes pequeños casi todos los años y una pandemia cada bastantes años. El suceso «Epidemia» de la Fase 23 pasa a llamarse «Brote infeccioso»: es una emergencia local. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Educación (Fase 41): la edad obligatoria y los centros concertados se cambian con una ley que se vota; los profesores, sus sueldos y las plazas, sin votación. Las tasas y las becas siguen en el Ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Efectos de la educación (Fase 41): con tiempos reales. El gasto en educación deja de mejorar el crecimiento de un año para otro y pasa a hacerlo durante décadas, según se renuevan los trabajadores. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Infraestructuras (Fase 42): se decide cuánto se conserva cada tipo y qué se repara en cada región, desde la pestaña «Infraestructuras» de su ministerio y sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Falta de conservación (Fase 42): envejecen durante años, en mal estado se cierra una parte y, si se dejan caer, hay cierres de urgencia que quitan popularidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

@@ -170,6 +170,13 @@
       "medidas": ["listasEspera"],
       "otras": []
     },
+    "edificios": {
+      "area": "sociedad",
+      "desde": 8,
+      "por": 9,
+      "medidas": [],
+      "otras": ["gasto"]
+    },
     "abandono": {
       "area": "sociedad",
       "desde": 1.2,

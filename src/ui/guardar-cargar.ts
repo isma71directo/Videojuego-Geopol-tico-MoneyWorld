@@ -27,6 +27,7 @@ import { ponerLaboral } from '../sim/laboral';
 import { ponerPensiones } from '../sim/pensiones';
 import { faltanRegiones, ponerRegiones } from '../sim/regiones';
 import { ponerEducacion } from '../sim/educacion';
+import { ponerInfraestructuras } from '../sim/infraestructuras';
 import { ponerSanidad } from '../sim/sanidad';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
@@ -431,6 +432,8 @@ export async function cambiarDePartida(
   ponerSanidad(partida);
   // (Y su educación, tarea f41-t1.)
   ponerEducacion(partida);
+  // (Y sus infraestructuras, tarea f42-t2.)
+  ponerInfraestructuras(partida);
   // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
   ponerTenedores(partida);
   if (faltaBanca(partida)) {

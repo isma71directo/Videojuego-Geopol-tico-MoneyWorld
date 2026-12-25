@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.42.0",
-  "actualizado": "2026-12-25T13:39:38Z",
-  "faseActiva": "fase-42",
+  "versionActual": "0.43.0",
+  "actualizado": "2026-12-25T13:57:56Z",
+  "faseActiva": "fase-43",
   "ultimaSesion": {
     "fecha": "2026-12-25",
-    "resumen": "Cerrada la Fase 41 (v0.42.0): educación por niveles, ley con votación, medidas para profesores y plazas, y efectos en la economía que tardan décadas. Corregido un fallo de las pensiones.",
-    "siguientePaso": "Fase 42 (infraestructuras): f42-t1, modelo genérico de infraestructura.",
+    "resumen": "Cerrada la Fase 42 (v0.43.0): infraestructuras por región que envejecen, con conservación, reparaciones, cierres de urgencia y una pestaña en cuatro ministerios.",
+    "siguientePaso": "Fase 43 (obras): f43-t1, cola de obras por ministerio, prioridades y retrasos.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.42.0 (fases 36 a 41). Mientras tanto se sigue con la Fase 42 en la misma rama.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.43.0 (fases 36 a 42). Mientras tanto se sigue con la Fase 43 en la misma rama.",
       "Fase 39, ¿cómo se cambia el modelo sanitario? Hecho con: una ley con dos palancas (cobertura y centros concertados) y tres sistemas de partida; el copago sigue entre las tasas del ministerio.",
       "Fase 39, ¿qué se decide del personal sanitario? Hecho con: plazas para estudiar (tardan seis años), incentivo salarial y contratación en otros países, sin votación.",
       "Fase 39, ¿qué se hace con las listas de espera? Hecho con: el plan de choque de las acciones del ministerio, que las acorta mientras dura.",
@@ -18,9 +18,12 @@
       "Fase 41, ¿cómo se cambia el sistema educativo? Hecho con: una ley con votación (edad obligatoria y centros concertados); las tasas universitarias siguen entre las tasas del ministerio.",
       "Fase 41, ¿qué se decide sin votar? Hecho con: profesores, sus sueldos, y plazas de formación profesional y de universidad; las becas siguen entre las acciones del ministerio.",
       "Fase 41, ¿cuánto tarda en notarse? Hecho con: tiempos reales; el abandono cambia en pocos años y la producción, en décadas, con una previsión a 5, 10 y 20 años.",
-      "Fase 42, ¿qué se decide de las infraestructuras? Se sigue con: cuánto se mantiene cada tipo (hospitales, colegios, universidades, prisiones y comisarías) y las reparaciones urgentes en una región.",
-      "Fase 42, ¿qué pasa si no se mantienen? Se sigue con: envejecen durante años, pierden capacidad y calidad y, en mal estado, algunas cierran.",
-      "Fase 42, ¿dónde se ven? Se sigue con: una pantalla con todas las regiones y, en cada una, sus edificios y su estado."
+      "Fase 42, ¿qué se decide de las infraestructuras? Hecho con: cuánto se conserva cada tipo y qué se repara en cada región, sin votación.",
+      "Fase 42, ¿qué pasa si no se mantienen? Hecho con: envejecen durante años, por debajo de 45 se cierra una parte y puede haber cierres de urgencia.",
+      "Fase 42, ¿dónde se ven? Hecho con: una pestaña en cada ministerio, con todas las regiones, y la ficha de cada región en Política › Regiones.",
+      "Fase 43, ¿qué se puede hacer? Se sigue con: construir, ampliar, reparar y cerrar, en cualquier región.",
+      "Fase 43, ¿cómo se ordenan las obras? Se sigue con: una cola por ministerio con prioridades y un ritmo de obra (normal o acelerado).",
+      "Fase 43, ¿por qué se retrasan? Se sigue con: falta de fondos, mala gestión del ministerio y corrupción, con sobrecostes que se conocen poco a poco."
     ]
   },
   "etapas": [
@@ -2238,35 +2241,35 @@
       "dependeDe": ["fase-41"],
       "hechoCuando": "Cada región tiene sus infraestructuras de 2010",
       "pruebaJugador": "Ver los hospitales y colegios de varias regiones de España",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f42-t1",
           "titulo": "Modelo genérico de infraestructura: tipo, capacidad, estado, coste, plazo, mantenimiento y empleo",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f42-t2",
           "titulo": "Infraestructuras iniciales de 2010 estimadas por región (hospitales, colegios, universidades, prisiones y comisarías)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f42-t3",
           "titulo": "Degradación sin mantenimiento",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f42-t4",
           "titulo": "Audiovisual: iconos de cada tipo de infraestructura",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5737,6 +5740,20 @@
         "Los demás países reforman su educación según sus cuentas",
         "Capa «Nivel de los alumnos» en el mapa e iconos de cada nivel educativo",
         "Corregido: si una reforma dejaba sin pensión a todos los mayores, las cuentas del Estado se rompían"
+      ]
+    },
+    {
+      "version": "0.43.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Hospitales, colegios, universidades, prisiones y comisarías en cada región de cada país",
+        "Pestaña «Infraestructuras» en Sanidad, Educación, Justicia e Interior: edificios, ocupación y estado por regiones",
+        "Conservación de cada tipo, de nada al doble de la de 2010, con previsión a 5, 10 y 20 años",
+        "Reparaciones por región: coste, duración, empleos y popularidad antes de empezar",
+        "Sin conservación envejecen: se cierran plantas y aulas y puede haber cierres de urgencia",
+        "Las camas abiertas cambian las listas de espera, y el estado de los edificios, la calidad de cada ministerio",
+        "Los demás países conservan y reparan según sus cuentas",
+        "Las infraestructuras de cada región, también en Política › Regiones; cinco iconos nuevos"
       ]
     }
   ]

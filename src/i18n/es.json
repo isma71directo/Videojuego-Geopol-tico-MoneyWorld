@@ -1323,7 +1323,7 @@
         "educacion": "Educación",
         "defensa": "Defensa",
         "resto": "Otros ministerios",
-        "poblacion": "Migración, familias y trabajo"
+        "poblacion": "Población, trabajo y obras"
       },
       "partidas": {
         "personal": "Personal",
@@ -3598,6 +3598,26 @@
           "titular": "Termina el plan para {region}",
           "texto": "Han pasado los cuatro años del plan. Los empleos que pagaba el Estado se acaban, pero queda lo que la región ha crecido."
         },
+        "conservacion": {
+          "nombre": "Conservación de infraestructuras",
+          "titular": "{pais} cambia el gasto en conservar sus infraestructuras",
+          "texto": "Cambia lo que se gasta en conservar {cuales}. Con menos, envejecen antes; con más, duran más."
+        },
+        "reparacion": {
+          "nombre": "Reparación de infraestructuras",
+          "titular": "{pais} empieza a reparar {los}{donde}",
+          "texto": "Mientras duran las obras, una parte permanece cerrada."
+        },
+        "reparacionAcaba": {
+          "nombre": "Fin de una reparación",
+          "titular": "Terminan las obras en {los}{donde}",
+          "texto": "Han quedado en buen estado y vuelven a abrir por completo. Volverán a envejecer si no se conservan."
+        },
+        "cierreEdificios": {
+          "nombre": "Cierre de urgencia",
+          "titular": "Cierre de urgencia en {los}{donde}",
+          "texto": "El mal estado obliga a cerrar una parte y se pierden plazas. Pueden cerrar más si no se reparan."
+        },
         "llegadaRefugiados": {
           "nombre": "Llegada de refugiados",
           "titular": "Llegan a {pais} {personas} refugiados de {origen}",
@@ -3660,6 +3680,9 @@
         "sinPermiso": "Entran sin permiso",
         "enOtros": "Van a otros países",
         "rentaRegion": "Renta de la región",
+        "estadoEdificios": "Estado de conservación",
+        "edificios": "Edificios",
+        "mesesObras": "Duración de las obras",
         "habitantesRegion": "Habitantes de la región",
         "reparto": "Reparto (−100 a +100)"
       },
@@ -5387,6 +5410,10 @@
         "abandono": {
           "titulo": "Más jóvenes dejan los estudios",
           "texto": "De cada 100 jóvenes, {valor} no terminan la secundaria. Dentro de unos años habrá más paro y menos producción. Las causas están en Política › Educación."
+        },
+        "edificios": {
+          "titulo": "{ministerio}: los edificios están en mal estado",
+          "texto": "Su estado de conservación ha bajado hasta {valor} sobre 100. Por debajo de 45 se cierran plantas y aulas. La conservación y las reparaciones se deciden en la pestaña Infraestructuras del ministerio."
         },
         "vivienda": {
           "titulo": "La vivienda está un {valor} por encima de su precio normal",
@@ -8332,6 +8359,103 @@
         "nota": "Mientras duran, reducen el abandono o llevan a más jóvenes a la universidad."
       }
     },
+    "infraestructuras": {
+      "sinDatos": "No hay datos de las infraestructuras de este país.",
+      "cuales": "Tipo de infraestructura",
+      "enRegion": " de {region}",
+      "meses": "{n} meses",
+      "mesesCorto": "{n} meses",
+      "tipos": {
+        "hospitales": {
+          "nombre": "Hospitales",
+          "unidad": "camas",
+          "los": "los hospitales"
+        },
+        "colegios": {
+          "nombre": "Colegios e institutos",
+          "unidad": "plazas",
+          "los": "los colegios e institutos"
+        },
+        "universidades": {
+          "nombre": "Universidades",
+          "unidad": "plazas",
+          "los": "las universidades"
+        },
+        "prisiones": {
+          "nombre": "Prisiones",
+          "unidad": "plazas",
+          "los": "las prisiones"
+        },
+        "comisarias": {
+          "nombre": "Comisarías",
+          "unidad": "agentes",
+          "los": "las comisarías"
+        }
+      },
+      "cifras": {
+        "hospitales": "Camas disponibles",
+        "colegios": "Plazas disponibles",
+        "universidades": "Plazas disponibles",
+        "prisiones": "Plazas disponibles",
+        "comisarias": "Agentes que caben",
+        "uso": "Ocupación",
+        "estado": "Estado de conservación",
+        "obras": "Regiones en obras",
+        "servicio": "Puntos en la calidad de {ministerio}"
+      },
+      "niveles": {
+        "ruina": "En ruinas: buena parte está cerrada",
+        "malo": "En mal estado: una parte está cerrada",
+        "regular": "En un estado regular",
+        "bueno": "En buen estado"
+      },
+      "conservar": {
+        "titulo": "Conservación",
+        "palanca": "Conservar {tipo}",
+        "ayuda": "Frente a lo que se gastaba en 2010. Cada 10 % cuesta {dinero} al año.",
+        "como2010": "Como en 2010",
+        "aplicar": "Aplicar la conservación",
+        "nota": "También cuentan el mantenimiento y la inversión del presupuesto del ministerio."
+      },
+      "prevision": {
+        "hoy": "Hoy",
+        "en": "En {n} años",
+        "estado": "Estado de conservación",
+        "abiertas": "Capacidad disponible",
+        "llenas": "Ocupación",
+        "servicio": "Puntos en la calidad del servicio",
+        "coste": "Conservación al año"
+      },
+      "regiones": {
+        "titulo": "Por regiones",
+        "nombre": "Región",
+        "uso": "Ocupación",
+        "estado": "Estado",
+        "obras": "Reparar",
+        "tiene": "{n} · {cap} {unidad}",
+        "peores": "Reparar las {n} en peor estado: {dinero}",
+        "bien": "En buen estado",
+        "reparar": "Coste de la reparación: ver los detalles"
+      },
+      "reparar": {
+        "coste": "Coste",
+        "dura": "Duración",
+        "estado": "Estado al terminar",
+        "empleos": "Empleos en las obras",
+        "popularidad": "Popularidad",
+        "quedan": "Tiempo restante",
+        "gastado": "Gastado",
+        "nota": "Mientras duran las obras se cierra un {parte} de la capacidad.",
+        "empezar": "Empezar las obras",
+        "impide": {
+          "bien": "Están en buen estado: no necesitan una reparación.",
+          "enObras": "Ya están en obras.",
+          "demasiadas": "El ministerio ya tiene {n} obras en marcha."
+        }
+      },
+      "comoFunciona": "Las infraestructuras envejecen: sin conservación, en unos diez años quedan por debajo de {n} y se cierran plantas y aulas. Si la ocupación pasa del 100 %, baja la calidad del servicio.",
+      "deLaRegion": "Infraestructuras"
+    },
     "huelgas": {
       "ver": "Ver la huelga",
       "convocadas": "Huelgas convocadas",
@@ -8635,6 +8759,11 @@
       "libro": "Secundaria",
       "taller": "Formación profesional",
       "universidad": "Universidad",
+      "colegio": "Colegio",
+      "prision": "Prisión",
+      "comisaria": "Comisaría",
+      "grua": "Grúa de obra",
+      "grieta": "Edificio en mal estado",
       "pizarra": "Pizarra",
       "entrada": "Entrada",
       "disco": "Disco",

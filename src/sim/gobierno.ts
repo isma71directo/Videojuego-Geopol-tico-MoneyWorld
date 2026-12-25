@@ -22,6 +22,7 @@ import { cambioLaboral, type CambioLaboral } from './laboral';
 import { decidirMedidas, type CambioMedidas } from './alerta-sanitaria';
 import { decidirPersonal } from './ley-sanidad';
 import { cambioDePensiones, type CambioPensiones } from './pensiones';
+import { decidirInfraestructuras, type AccionInfra } from './decidir-infraestructuras';
 import type { CambioEducacion, CambioPoliticaEducativa } from './educacion';
 import type { CambioPersonal, CambioSanidad } from './sanidad';
 import { decidirRegiones, type AccionRegional } from './decidir-regiones';
@@ -58,6 +59,7 @@ export type AccionGobierno =
   /** Presentar una ley del modelo sanitario, y cambiar las medidas para el personal (Fase 39). */
   | { tipo: 'sanidad'; cambio: CambioSanidad }
   | { tipo: 'educacion'; cambio: CambioEducacion }
+  | { tipo: 'infraestructuras'; accion: AccionInfra }
   | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
@@ -110,6 +112,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return registrarMigracion(partida, accion.cambio, azar) !== null;
     case 'familias':
       return registrarFamilias(partida, accion.cambio, azar) !== null;
+    case 'infraestructuras':
+      return decidirInfraestructuras(partida, pais, accion.accion) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
     case 'laboral':

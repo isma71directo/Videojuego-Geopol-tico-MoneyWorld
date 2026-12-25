@@ -10,6 +10,7 @@ import type { NombreIcono } from '../av/iconos';
 import type { TipoAccion } from '../sim/acciones-datos';
 import { ICONO_ACCION } from './iconos-acciones';
 import { datosDeLaEpidemia } from './nombres-epidemias';
+import { datosDeLasInfraestructuras, nombreInfra } from './nombres-infraestructuras';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
 import { DECISIONES_HACIENDA, LEY, type TipoLey } from '../sim/decisiones-ia';
@@ -91,6 +92,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeLaReunion(hecho, contexto.nombreDe),
     ...datosDeLosRefugiados(hecho),
     ...datosDeLaEpidemia(hecho),
+    ...datosDeLasInfraestructuras(hecho),
     accion: accionDe(hecho),
     region: hecho.territorio?.region ? nombreRegion(hecho.territorio.region) : '',
     ...datosDelBanco(hecho),
@@ -287,6 +289,24 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
       'neutro',
     );
   }
+  const { infraestructuras: i } = hecho;
+  if (i) {
+    if (i.edificios) poner('edificios', enteros(i.edificios), 'neutro');
+    if (i.meses) {
+      poner('mesesObras', t('juego.infraestructuras.meses', { n: String(i.meses) }), 'neutro');
+    }
+    if (i.antes !== undefined && i.ahora !== undefined) {
+      poner('estadoEdificios', `${i.antes} → ${i.ahora}`, i.ahora > i.antes ? 'bien' : 'mal');
+    } else if (i.ahora !== undefined) poner('estadoEdificios', String(i.ahora), 'mal');
+    for (const c of i.conserva ?? []) {
+      cifras.push({
+        id: `conserva-${c.que}`,
+        nombre: nombreInfra(c.que),
+        valor: `${Math.round(100 * c.antes)} % → ${Math.round(100 * c.ahora)} %`,
+        tono: c.ahora > c.antes ? 'bien' : 'mal',
+      });
+    }
+  }
   if (hecho.empleos) poner('empleos', enteros(hecho.empleos), hecho.empleos > 0 ? 'bien' : 'mal');
   if (hecho.banco?.tipo !== undefined && hecho.banco.de !== undefined) {
     const { de, tipo } = hecho.banco;
@@ -392,6 +412,10 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   vacunaLista: 'jeringa',
   confinamiento: 'candado',
   huelgaDesconvocada: 'apreton',
+  conservacion: 'mantenimiento',
+  reparacion: 'grua',
+  reparacionAcaba: 'grua',
+  cierreEdificios: 'grieta',
   repartoInversion: 'reparto',
   planRegional: 'plan-regional',
   planRetirado: 'plan-regional',
@@ -526,6 +550,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   epidemiaLlega: 'alertaEpidemia',
   epidemiaAcaba: 'alertaBuenaNoticia',
   vacunaLista: 'vacunaLista',
+  reparacionAcaba: 'accionHecha',
+  cierreEdificios: 'alertaAccidente',
   firmaRechazada: 'firmaRechazada',
   pagoPublicado: 'escandalo',
 };
@@ -544,6 +570,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),
             ...datosDeLaEpidemia(hecho),
+            ...datosDeLasInfraestructuras(hecho),
             ...datosDelBanco(hecho),
             ...datosDeLaMoneda(hecho),
             ...datosDeLaRegulacion(hecho),

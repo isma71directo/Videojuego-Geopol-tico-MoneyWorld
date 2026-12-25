@@ -33,6 +33,7 @@ import {
   type PlanRegional,
   type TamanoPlan,
 } from '../sim/regiones';
+import { conInfraestructuras, INFRA, porRegiones, TIPOS_INFRA } from '../sim/infraestructuras';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
@@ -50,7 +51,10 @@ import {
 import type { crearLugares } from './lugares-accion';
 import { mapaDeRegiones, QUE_SE_MIRA, type MapaDeRegiones, type QueSeMira } from './mapa-regiones';
 import { CAMINOS } from './movimientos-mapa';
+import { barraDeEstado, mirarInfra } from './infraestructuras-vista';
+import { ICONO_INFRA, nombreInfra } from './nombres-infraestructuras';
 import { corto } from './poblacion-vista';
+import { elementoDeMinisterio } from './secciones';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/banco-central.css';
 import './estilos/gobierno.css';
@@ -273,6 +277,42 @@ function lasDeLaRegion(estado: EstadoConTerritorio, pais: string, id: string): H
     cifra(t(`${r}.region.ciudades`), porCiento(region.urb)),
     cifra(t(`${r}.region.pib`), dolares(pibDeRegion(estado, id))),
   );
+}
+
+/** Sus hospitales, colegios, prisiones… (Fase 42), cada uno con el camino a su ministerio. */
+function susEdificios(partida: Partida, estado: EstadoConTerritorio, id: string): HTMLElement[] {
+  if (!conInfraestructuras(estado)) return [];
+  return [
+    el('h4', { class: 'regiones__plan' }, t('juego.infraestructuras.deLaRegion')),
+    el(
+      'ul',
+      { class: 'infra__region' },
+      ...TIPOS_INFRA.map((tipo) => {
+        const suya = porRegiones(estado, tipo).find((x) => x.region === id)!;
+        const b = el(
+          'button',
+          {
+            type: 'button',
+            'data-ir': `${elementoDeMinisterio(INFRA[tipo].ministerio)}/infraestructuras`,
+            'data-tipo': tipo,
+          },
+          icono(ICONO_INFRA[tipo]),
+          el('span', {}, `${nombreInfra(tipo)}: ${enteros(suya.edificios)}`),
+          el(
+            'span',
+            {
+              'data-tono': suya.llenas > 1.005 ? 'mal' : undefined,
+              title: t('juego.infraestructuras.cifras.uso'),
+            },
+            porCiento(suya.llenas),
+          ),
+          barraDeEstado(suya.estado),
+        );
+        b.addEventListener('click', () => mirarInfra(partida, tipo, id));
+        return el('li', {}, b);
+      }),
+    ),
+  ];
 }
 
 function planEnMarcha(
@@ -536,6 +576,7 @@ export function vistaRegiones(opciones: OpcionesRegiones): VistaRefrescable {
             { class: 'regiones__region' },
             titulo(nombreRegion(region)),
             lasDeLaRegion(estado, pais, region),
+            ...susEdificios(partida, estado, region),
             el('h4', { class: 'regiones__plan' }, t(`${r}.plan.titulo`)),
             ...(plan
               ? planEnMarcha(opciones, estado, plan, repintar)
