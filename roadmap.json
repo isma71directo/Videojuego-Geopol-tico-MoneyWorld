@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.58.3",
-  "actualizado": "2026-12-26T21:22:12Z",
+  "actualizado": "2026-12-26T21:33:45Z",
   "faseActiva": "fase-58",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 58: la imagen internacional de cada país (de 0 a 100, con sus motivos), que atrae o aleja empresas, ventas y turistas y cambia las relaciones; países prioritarios, declaraciones sobre lo que pasa fuera y campañas de imagen. Las partidas guardadas antes de la 0.58.1 reciben al cargarse el mercado mundial y las rutas.",
-    "siguientePaso": "f58-t3: pantalla Mundo › Diplomacia (relaciones e imagen) y capa del mapa con las relaciones",
+    "resumen": "Fase 58: pantalla Mundo › Diplomacia, con las relaciones (de dónde sale cada punto, países prioritarios y lo que pasa en el mundo) y la imagen internacional (motivos, para qué sirve y campañas), y capa del mapa con la relación de cada país con el que se escoja.",
+    "siguientePaso": "f58-t4: animación en el mapa cuando cambia una relación, con sus sonidos e iconos; después se cierra la 0.59.0",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.3 (fases 36 a 57 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64) y de la mejora del comercio (65 a 70), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2914,15 +2914,15 @@
         {
           "id": "f58-t3",
           "titulo": "Pantalla «Diplomacia» y capa de relaciones en el mapa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f58-t4",
           "titulo": "Audiovisual: animación de los cambios de relación en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         }
       ]

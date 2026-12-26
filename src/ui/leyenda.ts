@@ -7,6 +7,7 @@ import { dolaresPorPersona, enteros, personas, porcentaje } from '../compartido/
 import { formatearFechaLarga } from '../compartido/fechas';
 import { entradasLeyenda, type CapaDatos, type EntradaLeyenda } from '../map/capas';
 import { t } from '../i18n';
+import { nivelDeRelacion } from '../sim/relaciones';
 import { el, type Hijo } from './dom';
 import { recursoDelMapa } from './recursos-mapa';
 
@@ -33,6 +34,14 @@ const textoCero = ({ id, formato }: CapaDatos): string =>
 /** «Menos de 1.000 $», «1.000 a 2.500 $», «40.000 $ o más» o «Sin reservas». */
 export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {
   if (entrada.tipo === 'cero') return textoCero(capa);
+  const texto = tramo(capa, entrada);
+  if (capa.formato !== 'puntos') return texto;
+  // (Cómo se llama ese tramo de la relación: «Aliado: 60 o más».)
+  const { desde, hasta } = entrada;
+  const nivel = nivelDeRelacion(desde ?? hasta! - 1);
+  return t('juego.diplomacia.mapa.tramo', { nivel: t(`juego.diplomacia.niveles.${nivel}`), texto });
+}
+function tramo(capa: CapaDatos, entrada: EntradaLeyenda): string {
   const fin = sufijo(capa);
   if (entrada.desde === null) {
     return t('juego.mapa.capas.menosDe', { valor: numero.format(entrada.hasta!) + fin });
@@ -73,6 +82,10 @@ export function textoValorCapa(capa: CapaDatos, valor: number): string {
         : t(`juego.mapa.capas.${capa.id}.valor`, {
             valor: numero.format(valor < 10 ? Math.round(valor * 10) / 10 : Math.round(valor)),
           });
+    case 'puntos':
+      return t(`juego.mapa.capas.${capa.id}.valor`, {
+        valor: `${valor > 0.5 ? '+' : ''}${numero.format(Math.round(valor))}`,
+      });
     case 'nota':
       return t(`juego.mapa.capas.${capa.id}.valor`, { valor: enteros(valor) });
     case 'reservas':

@@ -142,6 +142,8 @@ import {
 } from './producto-mapa';
 import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
+import { mirarRelacion, vistaImagen, vistaRelaciones } from './diplomacia-vista';
+import { relacionEntre } from '../sim/relaciones';
 import type { Paso } from '../sim/rutas';
 import { mirarProducto, vistaMercadoMundial } from './mercado-mundial-vista';
 import { crearRedDeLuz } from './red-mapa';
@@ -393,7 +395,14 @@ function datosCuadro(partida: Partida): DatosCuadro {
 }
 
 /** Las capas que dependen de la partida y no son un dato de cada país por sí solo. */
-const DE_LA_PARTIDA: ReadonlySet<string> = new Set(['recursos', 'comercio', 'producto']);
+/** Las capas que enseñan lo que un país tiene con los demás: el elegido o, si no, el del jugador. */
+const DEL_MIRADO: ReadonlySet<string> = new Set(['comercio', 'relaciones']);
+const DE_LA_PARTIDA: ReadonlySet<string> = new Set([
+  'recursos',
+  'comercio',
+  'producto',
+  'relaciones',
+]);
 /** Las noticias de la inversión de fuera y de las fusiones (Fase 55), con su propia pantalla. */
 const DE_INVERSION: ReadonlySet<string> = new Set([
   'proyectoLlega',
@@ -1332,6 +1341,18 @@ export function abrirPantallaMapa(
       void abrirElemento('comercio', 'rutas');
     },
   });
+  /** Las relaciones con otro país, o la imagen del propio (Fase 58). */
+  const verDiplomacia = ({ tipo, imagen }: Acontecimiento) => {
+    const suya = /^(imagen|campanaImagen)/.test(tipo);
+    return {
+      texto: t(`juego.diplomacia.${suya ? 'verImagen' : 'ver'}`),
+      ir: `diplomacia/${suya ? 'imagen' : 'relaciones'}`,
+      alPulsar: () => {
+        if (imagen?.con) mirarRelacion(partida!, imagen.con);
+        void abrirElemento('diplomacia', suya ? 'imagen' : 'relaciones');
+      },
+    };
+  };
   const verAranceles = {
     texto: t('juego.aranceles.ver'),
     ir: 'politicaComercial/politica',
@@ -1425,6 +1446,7 @@ export function abrirPantallaMapa(
         return verInversion('verOperacion');
       return verInversion('ver');
     }
+    if (hecho?.imagen && partida) return verDiplomacia(hecho);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
     if (hecho?.tipo.startsWith('limite')) return verLimites;
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
@@ -2132,6 +2154,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'mercados',
       () => vistaMercados(deComercio).elemento,
     );
+    // Cómo se lleva con los demás países, y su imagen en el mundo (Fase 58).
+    const deDiplomacia = {
+      ...gobierno,
+      verEnElMapa: (pais: string) => {
+        cerrarDespacho(true);
+        mapa.seleccionar(pais === partida.jugador.paisId ? null : pais);
+        selector.marcar('relaciones');
+        ponerCapa('relaciones');
+        mapa.verMundo();
+      },
+    };
+    ponerContenidoPestana('diplomacia', 'relaciones', () => vistaRelaciones(deDiplomacia).elemento);
+    ponerContenidoPestana('diplomacia', 'imagen', () => vistaImagen(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
     ponerContenidoPestana(
@@ -2593,6 +2628,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   const vivos: DatosVivos = (campo, pais) => {
     if (partida && campo === 'parteDelRecurso') return parteDelRecurso(partida, pais.id);
     if (partida && campo === 'parteDelProducto') return parteDelProducto(partida, pais.id);
+    if (partida && campo === 'relacion')
+      return partida.paises[pais.id]?.economia
+        ? relacionEntre(partida, paisQueSeMira()!, pais.id)
+        : null;
     if (partida && campo === 'parteDelComercio')
       return parteDelComercio(partida, paisQueSeMira()!, pais.id);
     return partida?.paises[pais.id]?.economia && esCampoVivo(campo)
@@ -2613,7 +2652,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     if (capa.porRegion) cargarDatosRegiones();
     const coloreado = colorearCapa(capa, conjunto.paises, vivos);
     const deRecursos = partida && capa.id === 'recursos';
-    const mirado = capa.id === 'comercio' ? paisQueSeMira() : null;
+    const mirado = DEL_MIRADO.has(capa.id) ? paisQueSeMira() : null;
     if (mirado) coloreado.colores.set(mirado, COLOR_DEL_MIRADO);
     if (deRecursos) coloreado.region = colorDeRegion(partida, capa);
     else if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
@@ -2641,7 +2680,16 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       unidad?.before(elegirProducto(pintarCapa));
       if (unidad) unidad.textContent = unidadDelProducto();
     }
-    if (mirado) leyenda.append(leyendaDeComercio(nombrePais(mirado)));
+    if (mirado)
+      leyenda.append(
+        capa.id === 'relaciones'
+          ? el(
+              'p',
+              { class: 'leyenda__pie' },
+              t('juego.diplomacia.mapa.mirado', { pais: nombrePais(mirado) }),
+            )
+          : leyendaDeComercio(nombrePais(mirado)),
+      );
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.
     recuadroDe = null;
@@ -2855,7 +2903,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   mapa.alSeleccionar = (objetivo) => {
     seleccion = objetivo;
     // (Los socios son los del país que se mira.)
-    if (capa?.id === 'comercio') pintarCapa();
+    if (capa && DEL_MIRADO.has(capa.id)) pintarCapa();
     if (objetivo === null || !pintarPanel(objetivo)) {
       if (!panel.hidden) reproducir('deseleccionar');
       panel.hidden = true;

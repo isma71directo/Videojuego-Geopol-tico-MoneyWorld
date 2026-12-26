@@ -495,6 +495,13 @@
           "nombre": "Mercado de un producto",
           "unidad": "Parte del mundo (%)",
           "unidadViva": "Parte del mundo (%)"
+        },
+        "relaciones": {
+          "nombre": "Relaciones",
+          "unidad": "De −100 (enemigos) a 100 (aliados)",
+          "unidadViva": "De −100 (enemigos) a 100 (aliados)",
+          "valor": "{valor} puntos",
+          "opcion": "Relaciones con cada país"
         }
       },
       "menu": {
@@ -906,7 +913,11 @@
         "pestanas": {
           "relaciones": {
             "titulo": "Relaciones",
-            "texto": "Relaciones con cada país, alianzas e imagen internacional."
+            "texto": "Con quién se lleva bien o mal el país y por qué, los países prioritarios y lo que pasa en el mundo."
+          },
+          "imagen": {
+            "titulo": "Imagen",
+            "texto": "Cómo se ve al país en el mundo, por qué cambia, para qué sirve y las campañas de imagen."
           },
           "acciones": {
             "titulo": "Acciones",
@@ -14270,7 +14281,6 @@
         "nota": "De −100 (enemigos) a 100 (aliados). De la relación dependen los contratos, los tratados, los préstamos, la inversión y los votos.",
         "amigos": "Aliados y amigos",
         "malas": "Rivales y enemigos",
-        "media": "Relación media",
         "prioritarios": "Prioritarios",
         "mejores": "Los más cercanos",
         "peores": "Los más alejados",
@@ -14278,13 +14288,11 @@
         "mapa": "Ver en el mapa",
         "con": "{a} y {b}",
         "porque": "De dónde sale",
-        "alianzas": "En común: {lista}",
-        "territorio": "Se lleva con los demás como {pais}, el país del que depende.",
         "recuerdos": "Lo que se recuerda",
         "hasta": "hasta {fecha}",
-        "suyos": "Sus aliados",
-        "rivales": "Sus rivales",
-        "ninguno": "Ninguno"
+        "suyos": "Se lleva bien con",
+        "rivales": "Se lleva mal con",
+        "ninguno": "Ningún país"
       },
       "prioritarios": {
         "titulo": "Países prioritarios",
@@ -14396,7 +14404,8 @@
         "cambia": "{antes} → {nota}"
       },
       "mapa": {
-        "relacion": "Relación con {pais}"
+        "mirado": "Relación con {pais}. Al pulsar otro país se ven las suyas.",
+        "tramo": "{nivel}: {texto}"
       },
       "grupos": {
         "OTAN": "OTAN",
@@ -14421,7 +14430,8 @@
         "commonwealth": "Commonwealth",
         "francofonia": "Francofonía",
         "surDeAsia": "Asociación de Asia del Sur"
-      }
+      },
+      "cancelar": "Cancelar"
     }
   },
   "hojaDeRuta": {

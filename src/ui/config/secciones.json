@@ -256,6 +256,7 @@
       "icono": "diplomacia",
       "pestanas": {
         "relaciones": 58,
+        "imagen": 58,
         "acciones": 59
       }
     },
