@@ -59,7 +59,7 @@
       "id": "mundo",
       "tecla": "u",
       "icono": "mundo",
-      "elementos": ["diplomacia", "organizaciones"]
+      "elementos": ["diplomacia", "pactos", "organizaciones"]
     },
     {
       "id": "ejercito",
@@ -258,8 +258,15 @@
         "relaciones": 58,
         "imagen": 58,
         "acciones": 59,
-        "cumbres": 59,
-        "pactos": 59
+        "cumbres": 59
+      }
+    },
+    "pactos": {
+      "icono": "pacto",
+      "pestanas": {
+        "pactos": 59,
+        "presion": 59,
+        "conflictos": 59
       }
     },
     "organizaciones": {

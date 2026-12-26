@@ -1,5 +1,6 @@
 /** Cómo se cuentan las relaciones con otros países y la imagen del país (Fase 58): sus nombres, sus noticias y sus cifras. */
 import { formatearFechaLarga } from '../compartido/fechas';
+import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { NivelEmbajada } from '../sim/embajadas';
@@ -82,8 +83,73 @@ export function datosDeDiplomacia({
       fecha: h.hasta ? formatearFechaLarga(h.hasta) : '',
     });
   }
+  Object.assign(datos, datosDeTension(tipo, h, de));
   if (h.hasta) datos.hastaCuando = formatearFechaLarga(h.hasta);
   return datos;
+}
+/** Lo que se cuenta de la ayuda, la presión, los Estados reconocidos y las mediaciones. */
+function datosDeTension(
+  tipo: Acontecimiento['tipo'],
+  h: NonNullable<Acontecimiento['diplomacia']>,
+  de: { pais: string; paisCon: string },
+): Record<string, string> {
+  const n = `${v}.noticia`;
+  const como = h.como ?? 'bien';
+  const conY = { ...de, paisY: h.y ? nombrePais(h.y) : '' };
+  const dinero = h.dinero ? dolares(h.dinero) : '';
+  switch (tipo) {
+    case 'ayudaPais':
+      return {
+        ayudaTitular: t(`${n}.ayudaPais.${h.ayuda ?? 'dinero'}`, de),
+        ayudaTexto: t(`${n}.ayudaPais.${como}`),
+      };
+    case 'ayudaPedida':
+      return {
+        ayudaTitular: t(`${n}.ayudaPedida.${como}.titular`, de),
+        ayudaTexto: t(`${n}.ayudaPedida.${como}.texto`, { dinero }),
+      };
+    case 'deudaPerdonada':
+      return { dineroDado: dinero };
+    case 'tension': {
+      const [paso, antes] = [h.paso ?? 0, h.pasoAntes ?? 0];
+      const que = paso > antes ? String(paso) : paso ? 'menos' : 'baja';
+      return {
+        tensionTitular: t(`${n}.tension.${que}.titular`, de),
+        tensionTexto: [
+          t(`${n}.tension.${que}.texto`),
+          h.responde ? t(`${n}.tension.responde`, de) : '',
+        ]
+          .filter(Boolean)
+          .join(' '),
+      };
+    }
+    case 'tensionCede':
+      return { cedeTexto: t(`${n}.cede.${h.porque ?? 'represion'}`) };
+    case 'relacionesVuelven':
+      return {
+        vuelvenTitular: t(`${n}.vuelven.${como}.titular`, de),
+        vuelvenTexto: t(`${n}.vuelven.${como}.texto`),
+      };
+    case 'reconoceEstado': {
+      const que = h.si ? 'si' : h.ajena ? 'ajenaNo' : 'no';
+      return {
+        reconoceTitular: t(`${n}.reconoce.${que}.titular`, de),
+        reconoceTexto: [
+          t(`${n}.reconoce.${que}.texto`, conY),
+          h.paso ? t(`${n}.reconoce.responde.${h.paso}`, conY) : '',
+        ]
+          .filter(Boolean)
+          .join(' '),
+      };
+    }
+    case 'mediacion':
+      return {
+        mediaTitular: t(`${n}.media.${como}.titular`, conY),
+        mediaTexto: t(`${n}.media.${como}.texto`),
+      };
+    default:
+      return {};
+  }
 }
 /** Los datos de una noticia sobre la imagen del país o lo que se dice de otros. */
 export function datosDeImagen({

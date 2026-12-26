@@ -105,6 +105,10 @@ import visitaOficial from './iconos/visita-oficial.svg?raw';
 import cumbre from './iconos/cumbre.svg?raw';
 import embajada from './iconos/embajada.svg?raw';
 import pacto from './iconos/pacto.svg?raw';
+import ayudaExterior from './iconos/ayuda-exterior.svg?raw';
+import tension from './iconos/tension.svg?raw';
+import reconocer from './iconos/reconocer.svg?raw';
+import mediacion from './iconos/mediacion.svg?raw';
 import imagenMundo from './iconos/imagen-mundo.svg?raw';
 import vaina from './iconos/vaina.svg?raw';
 import leche from './iconos/leche.svg?raw';
@@ -622,6 +626,10 @@ const ICONOS = {
   cumbre,
   embajada,
   pacto,
+  'ayuda-exterior': ayudaExterior,
+  tension,
+  reconocer,
+  mediacion,
   'imagen-mundo': imagenMundo,
   limite,
   'linea-electrica': lineaElectrica,

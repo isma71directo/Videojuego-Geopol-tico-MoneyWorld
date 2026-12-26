@@ -926,10 +926,23 @@
           "cumbres": {
             "titulo": "Cumbres",
             "texto": "Organizar una cumbre: el tema, los invitados, quién iría y la probabilidad de que acabe en acuerdo."
-          },
+          }
+        }
+      },
+      "pactos": {
+        "titulo": "Pactos y conflictos",
+        "pestanas": {
           "pactos": {
             "titulo": "Pactos",
             "texto": "No agresión, defensa, tecnología, energía y extradición: lo que da cada pacto, a lo que obliga y si el otro país acepta."
+          },
+          "presion": {
+            "titulo": "Ayuda y presión",
+            "texto": "Enviar dinero o alimentos, perdonar una deuda, llamar al embajador, expulsar diplomáticos o romper relaciones."
+          },
+          "conflictos": {
+            "titulo": "Conflictos",
+            "texto": "Estados que no todos reconocen, países enfrentados entre los que mediar y la tensión en el mundo."
           }
         }
       },
@@ -3214,9 +3227,9 @@
           "texto": "Permite presentar escritos y seguir un proceso por Internet."
         },
         "mediacion": {
-          "nombre": "Ley de mediación",
-          "titular": "{pais} fomenta los acuerdos antes de ir a juicio",
-          "texto": "Obliga a intentar un acuerdo en los pleitos civiles de menor cuantía."
+          "nombre": "Mediación",
+          "titular": "{mediaTitular}",
+          "texto": "{mediaTexto}"
         },
         "listasEspera": {
           "nombre": "Plan contra las listas de espera",
@@ -4742,6 +4755,41 @@
           "nombre": "Petición de extradición",
           "titular": "{pactoTitular}",
           "texto": "{pactoTexto}"
+        },
+        "ayudaPais": {
+          "nombre": "Ayuda a otro país",
+          "titular": "{ayudaTitular}",
+          "texto": "{ayudaTexto}"
+        },
+        "ayudaPedida": {
+          "nombre": "Petición de ayuda",
+          "titular": "{ayudaTitular}",
+          "texto": "{ayudaTexto}"
+        },
+        "deudaPerdonada": {
+          "nombre": "Deuda perdonada",
+          "titular": "{pais} perdona la deuda de {paisCon}",
+          "texto": "Renuncia a cobrar {dineroDado}."
+        },
+        "tension": {
+          "nombre": "Presión diplomática",
+          "titular": "{tensionTitular}",
+          "texto": "{tensionTexto}"
+        },
+        "tensionCede": {
+          "nombre": "Un país cede",
+          "titular": "{paisCon} cede ante {pais}",
+          "texto": "{cedeTexto}"
+        },
+        "relacionesVuelven": {
+          "nombre": "Relaciones diplomáticas",
+          "titular": "{vuelvenTitular}",
+          "texto": "{vuelvenTexto}"
+        },
+        "reconoceEstado": {
+          "nombre": "Reconocimiento de un Estado",
+          "titular": "{reconoceTitular}",
+          "texto": "{reconoceTexto}"
         }
       },
       "clases": {
@@ -7956,7 +8004,14 @@
         "pactoRoto": "Un pacto roto",
         "pactoRival": "Un pacto de defensa con un rival",
         "pactoCumple": "Una petición aceptada",
-        "pactoFalla": "Una petición rechazada"
+        "pactoFalla": "Una petición rechazada",
+        "ayudaPais": "Una ayuda",
+        "ayudaPedida": "Una ayuda que se pidió",
+        "deudaPerdonada": "Una deuda perdonada",
+        "tension": "Una crisis diplomática",
+        "relacionesVuelven": "Se volvió a tener relaciones",
+        "dejaDeReconocer": "Se dejó de reconocer al país",
+        "mediacion": "Una mediación"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8588,7 +8643,8 @@
           "invitacion": "Fin del plazo para contestar a {pais}",
           "pacto_contesta": "{pais} contesta sobre {pacto}",
           "pacto_vota": "Se vota {pacto} con {pais}",
-          "pacto_firma": "Se firma {pacto} con {pais}"
+          "pacto_firma": "Se firma {pacto} con {pais}",
+          "mediacion": "Acaba la mediación entre {a} y {b}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8619,7 +8675,8 @@
           "visita": "Visita",
           "cumbre": "Cumbre",
           "invitacion": "Invitación",
-          "pacto": "Pacto"
+          "pacto": "Pacto",
+          "mediacion": "Mediación"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -14303,7 +14360,9 @@
         "suRival": "Prioridad dada a un rival suyo",
         "recuerdos": "Lo que se recuerda",
         "embajadas": "Embajadas",
-        "pactos": "Pactos"
+        "pactos": "Pactos",
+        "tension": "Presión de uno sobre otro",
+        "estados": "Estados reconocidos desde 2010"
       },
       "porque": {
         "defensa": "acuerdo de defensa",
@@ -14587,6 +14646,92 @@
           "mal": {
             "titular": "{pais} no entrega a {paisCon} a una persona",
             "texto": "La relación empeora."
+          }
+        },
+        "tension": {
+          "1": {
+            "titular": "{pais} llama a su embajador en {paisCon}",
+            "texto": "Es una forma de mostrar el desacuerdo."
+          },
+          "2": {
+            "titular": "{pais} expulsa a diplomáticos de {paisCon}",
+            "texto": "La relación empeora y se vende menos."
+          },
+          "3": {
+            "titular": "{pais} rompe las relaciones con {paisCon}",
+            "texto": "Se cierran las dos embajadas."
+          },
+          "baja": {
+            "titular": "{pais} deja de presionar a {paisCon}",
+            "texto": "La relación mejora algo."
+          },
+          "menos": {
+            "titular": "{pais} rebaja la presión sobre {paisCon}",
+            "texto": "La relación mejora algo."
+          },
+          "responde": "{paisCon} hace lo mismo."
+        },
+        "ayudaPais": {
+          "dinero": "{pais} envía dinero a {paisCon}",
+          "alimentos": "{pais} envía alimentos a {paisCon}",
+          "bien": "La ayuda llega y la relación mejora.",
+          "mal": "La mitad de la ayuda no llega a su destino."
+        },
+        "ayudaPedida": {
+          "bien": {
+            "titular": "{paisCon} ayuda a {pais}",
+            "texto": "Envía {dinero}."
+          },
+          "mal": {
+            "titular": "{paisCon} no ayuda a {pais}",
+            "texto": "Se puede pedir a otro país dentro de unos meses."
+          }
+        },
+        "vuelven": {
+          "bien": {
+            "titular": "{pais} y {paisCon} vuelven a tener relaciones",
+            "texto": "Cada país abre una embajada en el otro."
+          },
+          "mal": {
+            "titular": "{paisCon} no quiere volver a tener relaciones con {pais}",
+            "texto": "Se puede volver a intentar dentro de unos meses."
+          }
+        },
+        "reconoce": {
+          "si": {
+            "titular": "{pais} reconoce a {paisCon}",
+            "texto": "{paisY} lo considera suyo."
+          },
+          "no": {
+            "titular": "{pais} deja de reconocer a {paisCon}",
+            "texto": "La relación con {paisY} mejora algo."
+          },
+          "ajenaNo": {
+            "titular": "{pais} no reconoce a {paisCon}",
+            "texto": "Se puede volver a pedir dentro de un año."
+          },
+          "responde": {
+            "1": "{paisY} llama a su embajador.",
+            "2": "{paisY} expulsa a diplomáticos.",
+            "3": "{paisY} rompe las relaciones."
+          }
+        },
+        "cede": {
+          "aranceles": "Quita los aranceles que había puesto.",
+          "represion": "Promete no reprimir a su población."
+        },
+        "media": {
+          "bien": {
+            "titular": "Acuerdo entre {paisCon} y {paisY} con la mediación de {pais}",
+            "texto": "La relación entre los dos mejora durante años."
+          },
+          "regular": {
+            "titular": "{paisCon} y {paisY} se calman, sin llegar a un acuerdo",
+            "texto": "La mediación ha servido de algo."
+          },
+          "mal": {
+            "titular": "Fracasa la mediación entre {paisCon} y {paisY}",
+            "texto": "Los dos países siguen enfrentados."
           }
         }
       },
@@ -14948,6 +15093,190 @@
           "texto": "Se pierde lo que da. {pais} lo recordará durante años ({n} puntos menos), y empeorarán la imagen y la popularidad.",
           "aceptar": "Romper el pacto"
         }
+      },
+      "verPresion": "Ver la ayuda y la presión",
+      "verConflictos": "Ver los conflictos",
+      "presion": {
+        "relacion": "Relación",
+        "imagen": "Imagen",
+        "popularidad": "Popularidad",
+        "acepta": "Acepta",
+        "no": {
+          "suya": "{pais} forma parte del país.",
+          "territorio": "{pais} es un territorio de otro país.",
+          "noReconocido": "No hay relaciones diplomáticas: uno de los dos no reconoce al otro. Se cambia en «Conflictos».",
+          "sinRelaciones": "No hay relaciones diplomáticas con {pais}.",
+          "rico": "{pais} tiene más dinero por habitante: no necesita ayuda.",
+          "pronto": "Se puede volver a hacer a partir del {fecha}.",
+          "dinero": "No hay dinero suficiente en la tesorería.",
+          "igual": ""
+        },
+        "ayuda": {
+          "titulo": "Enviar ayuda",
+          "nota": "La relación mejora más cuanto más pobre es el país. A parte de la población no le gusta que el dinero salga fuera.",
+          "que": "Qué se envía",
+          "clases": {
+            "dinero": "Dinero",
+            "alimentos": "Alimentos"
+          },
+          "cuanto": "Cuánto",
+          "dinero": "El dinero entra en la tesorería del otro país.",
+          "alimentos": "Se compran a agricultores del país: cuesta algo más y se critica menos. También mejora la popularidad del Gobierno que los recibe.",
+          "pierde": "Se pierde la mitad",
+          "pierdeTexto": "En {pais} hay pocas libertades y poco control: parte del dinero puede no llegar. Con alimentos no pasa.",
+          "mandar": "Enviar la ayuda"
+        },
+        "pide": {
+          "titulo": "Pedir ayuda",
+          "nota": "Los países con más dinero pueden ayudar a los que tienen poco. Pedir baja un poco la imagen y la relación, tanto si aceptan como si no.",
+          "da": "Daría",
+          "pedir": "Pedir ayuda"
+        },
+        "deuda": {
+          "titulo": "Perdonar su deuda",
+          "nota": "El Estado tiene deuda de {pais} que vale {dinero}. Si se perdona, no se vuelve a cobrar.",
+          "perdonar": "Perdonar la deuda",
+          "confirmar": {
+            "titulo": "¿Perdonar la deuda de {pais}?",
+            "texto": "Se renuncia a {dinero}. No se puede deshacer."
+          }
+        },
+        "tension": {
+          "titulo": "Presionar",
+          "sinMotivo": "No hay un motivo claro para presionar a {pais}: la imagen empeoraría.",
+          "motivo": {
+            "aranceles": "Motivo: {pais} pone aranceles a lo que vende el país. Puede que ceda y los quite.",
+            "represion": "Motivo: {pais} reprime a su población. Puede que ceda y deje de hacerlo."
+          },
+          "paso": "Paso",
+          "responde": "Hace lo mismo",
+          "relacion": "Relación",
+          "ventas": "Ventas",
+          "imagen": "Imagen",
+          "hoy": "Hoy",
+          "pasos": {
+            "0": "Sin presión",
+            "1": "Llamar al embajador",
+            "2": "Expulsar diplomáticos",
+            "3": "Romper relaciones"
+          },
+          "suya": {
+            "1": "{pais} ha llamado a su embajador (desde el {fecha}).",
+            "2": "{pais} ha expulsado a diplomáticos del país (desde el {fecha}).",
+            "3": "{pais} ha roto las relaciones con el país (desde el {fecha})."
+          },
+          "cede": "Con el segundo paso, la probabilidad de que ceda en un año es del {n}.",
+          "espera": "Se puede dar marcha atrás a partir del {fecha}.",
+          "confirmar": {
+            "0": {
+              "titulo": "¿Dejar de presionar a {pais}?",
+              "texto": "La relación y las ventas se recuperan en parte.",
+              "aceptar": "Dejar de presionar"
+            },
+            "1": {
+              "titulo": "¿Llamar al embajador en {pais}?",
+              "texto": "El embajador vuelve al país para mostrar el desacuerdo. La probabilidad de que {pais} haga lo mismo es del {n}.",
+              "aceptar": "Llamar al embajador"
+            },
+            "2": {
+              "titulo": "¿Expulsar a diplomáticos de {pais}?",
+              "texto": "Tendrán que irse en unos días. La probabilidad de que {pais} haga lo mismo es del {n}.",
+              "aceptar": "Expulsar"
+            },
+            "3": {
+              "titulo": "¿Romper relaciones con {pais}?",
+              "texto": "Se cierran las dos embajadas, se vende menos y no habrá visitas ni pactos.",
+              "aceptar": "Romper relaciones"
+            }
+          }
+        },
+        "vuelve": {
+          "titulo": "Volver a tener relaciones",
+          "nota": "No hay relaciones diplomáticas con {pais}. Si acepta, cada país abre una embajada pequeña en el otro.",
+          "taiwan": "China y Taiwán no aceptan que se reconozca a los dos: para tener relaciones con {pais} hay que dejar de reconocer al otro.",
+          "proponer": "Proponer un acuerdo"
+        }
+      },
+      "conflictos": {
+        "acepta": "Acepta",
+        "relacion": "Relación",
+        "imagen": "Imagen",
+        "popularidad": "Popularidad",
+        "pronto": "Se puede volver a hacer a partir del {fecha}.",
+        "entre": "{a} y {b}",
+        "contra": "{de} contra {a}",
+        "estados": {
+          "titulo": "Estados que no todos reconocen",
+          "nota": "Reconocer a un Estado mejora la relación con él y con quienes lo apoyan, y molesta al país que lo considera suyo.",
+          "si": "Reconocido",
+          "no": "Sin reconocer",
+          "suyo": "Se considera parte del país",
+          "cuantos": "{dueno} considera que {estado} es suyo. Lo reconocen {n} países ({parte}).",
+          "responde": {
+            "1": "{dueno} llamará a su embajador.",
+            "2": "{dueno} expulsará a diplomáticos del país.",
+            "3": "{dueno} romperá las relaciones con el país."
+          },
+          "reconocer": {
+            "boton": "Reconocer a {estado}",
+            "titulo": "¿Reconocer a {estado}?",
+            "texto": "{dueno} contestará. No se podrá cambiar en un año.",
+            "aceptar": "Reconocer"
+          },
+          "dejar": {
+            "boton": "Dejar de reconocer a {estado}",
+            "titulo": "¿Dejar de reconocer a {estado}?",
+            "texto": "Mejora algo la relación con {dueno}, y {estado} lo recordará durante años.",
+            "aceptar": "Dejar de reconocer"
+          }
+        },
+        "pide": {
+          "titulo": "Pedir que se reconozca al país",
+          "nota": "Hoy lo reconocen {n} países ({parte}). Cuantos más lo hacen, más fácil es que se sumen otros.",
+          "a": "A quién",
+          "pedir": "Pedirlo",
+          "mes": "Solo se puede pedir a {n} países al mes."
+        },
+        "media": {
+          "titulo": "Mediar entre dos países",
+          "nota": "El país reúne a los dos durante meses. Puede haber un acuerdo, que al menos se calmen, o no conseguir nada.",
+          "ninguno": "No hay países enfrentados entre los que mediar.",
+          "porque": "Motivo: {motivo}. Relación entre los dos: {n}.",
+          "modo": "Cómo",
+          "modos": {
+            "hablar": "Solo hablar ({dinero})",
+            "dinero": "Ofrecer dinero ({dinero})"
+          },
+          "acuerdo": "Acuerdo",
+          "acuerdoCorto": "Acuerdo: {n}",
+          "calma": "Se calman",
+          "nada": "Nada",
+          "meses": "Dura",
+          "deMeses": "{n} meses",
+          "gana": "Con un acuerdo, la relación entre los dos mejora {puntos} puntos; para el país, {imagen} de imagen y {popularidad} de popularidad. Si no se consigue nada, {menos} de imagen.",
+          "empezar": "Empezar a mediar",
+          "enMarcha": "La mediación acaba el {fecha}",
+          "no": {
+            "nadie": "",
+            "sinRelaciones": "No hay relaciones diplomáticas con {pais}.",
+            "sinRelacionesCorto": "Sin relaciones",
+            "noQuiere": "{pais} no acepta que medie el país: hace falta una relación de {n} o más con los dos.",
+            "noQuiereCorto": "No aceptan",
+            "yaHay": "Ya hay una mediación en marcha.",
+            "pronto": "Se puede volver a intentar a partir del {fecha}.",
+            "dinero": "No hay dinero suficiente en la tesorería."
+          }
+        },
+        "tension": {
+          "titulo": "Tensión en el mundo",
+          "nada": "Ningún país presiona hoy a otro.",
+          "desde": "desde el {fecha}",
+          "pasos": {
+            "1": "Ha llamado a su embajador",
+            "2": "Ha expulsado a diplomáticos",
+            "3": "Ha roto las relaciones"
+          }
+        }
       }
     }
   },
@@ -15301,7 +15630,11 @@
       "visita-oficial": "Visita oficial",
       "cumbre": "Cumbre",
       "embajada": "Embajada",
-      "pacto": "Pacto entre países"
+      "pacto": "Pacto entre países",
+      "ayuda-exterior": "Ayuda a otro país",
+      "tension": "Tensión entre países",
+      "reconocer": "Reconocer a un Estado",
+      "mediacion": "Mediación entre países"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

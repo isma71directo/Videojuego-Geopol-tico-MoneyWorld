@@ -109,14 +109,10 @@ describe('proponer un pacto', () => {
     const { contesta, coste } = suya(partida).tratos![0]!;
     const agenda = () => fechasSenaladas(partida).find((x) => x.clase === 'pacto')!;
     expect(agenda()).toMatchObject({ dia: contesta, que: 'contesta' });
-    expect(entradasDe(partida).find((x) => x.ir === 'diplomacia/pactos')!.texto).not.toMatch(
-      SUELTO,
-    );
+    expect(entradasDe(partida).find((x) => x.ir === 'pactos/pactos')!.texto).not.toMatch(SUELTO);
     dia(partida, contesta, fijo(0));
     expect(agenda().que).toBe('vota');
-    expect(entradasDe(partida).find((x) => x.ir === 'diplomacia/pactos')!.texto).not.toMatch(
-      SUELTO,
-    );
+    expect(entradasDe(partida).find((x) => x.ir === 'pactos/pactos')!.texto).not.toMatch(SUELTO);
     expect(pactoEntre(partida, 'ESP', 'MAR', 'extradicion')).toBeUndefined();
     const caja = pais(partida).tesoreria!;
     dia(partida, agenda().dia, fijo(0));

@@ -16,7 +16,7 @@ import relaciones from './config/relaciones.json';
 import type { HechoDiplomacia } from './decidir-diplomacia';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import { sumarMeses } from './efectos';
-import { embajadaDe, escalaDe, reconocia, sinRelaciones2010 } from './embajadas';
+import { embajadaDe, escalaDe } from './embajadas';
 import { conImagen, pesoEnElMundo, recordarDe, type MotivoImagen } from './imagen';
 import type { Partida } from './partida';
 import {
@@ -26,6 +26,7 @@ import {
   recuerdosEntre,
   relacionEntre,
 } from './relaciones';
+import { seReconocen, sinRelaciones } from './tension';
 import { deQuienDepende } from './tratados';
 import type { Discurso, MotivoVisita, SentidoVisita, Visita } from './viajes';
 
@@ -80,9 +81,6 @@ export function viajesDelAno(partida: Partida, pais: string): number {
     (suya?.visitas ?? []).filter((x) => x.sentido === 'va').length
   );
 }
-/** ¿Hay relaciones diplomáticas entre los dos? */
-export const seReconocen = (a: string, b: string): boolean => reconocia(a, b) && reconocia(b, a);
-
 /** La relación que hace falta para que un país acepte una visita: más, si pesa mucho más que el que la pide. */
 export function loQuePide(
   partida: Partida,
@@ -120,9 +118,9 @@ export function preverVisita(
       ? 'suya'
       : deQuienDepende(con) !== con
         ? 'territorio'
-        : !seReconocen(pais, con)
+        : !seReconocen(partida, pais, con)
           ? 'noReconocido'
-          : sinRelaciones2010(pais, con) && motivo !== 'acercar'
+          : sinRelaciones(partida, pais, con) && motivo !== 'acercar'
             ? 'sinRelaciones'
             : suya?.visitas?.some((x) => x.con === con)
               ? 'yaHay'
@@ -275,7 +273,7 @@ export function seVisitan(partida: Partida, azar: Azar): void {
   for (const de of lista) {
     if (!azar.probabilidad(mes)) continue;
     const a = azar.elegir(lista.slice(0, 25).filter((x) => x !== de))!;
-    if (!seReconocen(de, a) || sinRelaciones2010(de, a)) continue;
+    if (sinRelaciones(partida, de, a)) continue;
     const hay = relacionEntre(partida, de, a);
     if (hay < V.quiere.va) continue;
     const como: ComoSale = azar.probabilidad(entre(0.6 + 0.004 * hay, 0.2, 0.95))
@@ -298,7 +296,7 @@ export function quienPideVisita(
   const suya = partida.paises[pais]?.diplomacia;
   const lista = losImportantes(partida, 90).filter(
     (x) =>
-      seReconocen(pais, x) &&
+      seReconocen(partida, pais, x) &&
       !suya?.visitas?.some(({ con }) => con === x) &&
       sumarMeses(suya?.ultimas?.[x] ?? '2000-01-01', 2 * V.descanso) < partida.fecha &&
       relacionEntre(partida, pais, x) >= V.pide.relacion,

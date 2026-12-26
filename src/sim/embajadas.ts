@@ -13,6 +13,7 @@ import config from './config/diplomacia.json';
 import { sumarMeses } from './efectos';
 import type { EstadoPais, Partida } from './partida';
 import { relacionDeAntes } from './relaciones';
+import { seReconocen, sinRelaciones } from './tension';
 import { deQuienDepende } from './tratados';
 
 const E = config.embajadas;
@@ -29,15 +30,17 @@ export const EN_DISPUTA: readonly string[] = [...RECONOCEN.keys()];
 /** ¿Reconocía un país a otro en 2010? */
 export const reconocia = (quien: string, a: string): boolean =>
   RECONOCEN.get(a)?.has(quien) ?? true;
+/** Las que estaban rotas en 2010 (sin contar a los Estados que uno de los dos no reconoce). */
+export const rotasEn2010 = (a: string, b: string): boolean =>
+  ROTAS.has(parDe(a, b)) || relacionDeAntes(a, b) <= E.rotaDesde;
 /** ¿Tenían relaciones diplomáticas en 2010? */
 export const sinRelaciones2010 = (a: string, b: string): boolean =>
-  ROTAS.has(parDe(a, b)) ||
+  rotasEn2010(a, b) ||
   !reconocia(a, b) ||
   !reconocia(b, a) ||
   // (Quien reconoce a Taiwán no tiene embajada en China, y al revés.)
   (a === 'CHN' && reconocia(b, 'TWN')) ||
-  (b === 'CHN' && reconocia(a, 'TWN')) ||
-  relacionDeAntes(a, b) <= E.rotaDesde;
+  (b === 'CHN' && reconocia(a, 'TWN'));
 
 const vistas = new Map<string, NivelEmbajada>();
 /** La que tenía un país en otro en 2010. */
@@ -222,9 +225,9 @@ export function preverEmbajada(
       ? 'suya'
       : deQuienDepende(en) !== en
         ? 'territorio'
-        : !reconocia(pais, en) || !reconocia(en, pais)
+        : !seReconocen(partida, pais, en)
           ? 'noReconocido'
-          : sinRelaciones2010(pais, en)
+          : sinRelaciones(partida, pais, en)
             ? 'sinRelaciones'
             : nivel === hoy
               ? 'igual'

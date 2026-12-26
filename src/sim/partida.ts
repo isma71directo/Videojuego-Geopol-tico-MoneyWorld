@@ -52,6 +52,7 @@ import { ponerRutas, type Rutas } from './rutas';
 import { ponerDiplomacia } from './decidir-diplomacia';
 import type { Embajadas } from './embajadas';
 import type { Pacto } from './pactos-paises';
+import type { Tension } from './tension';
 import { ponerImagen, type ImagenPais } from './imagen';
 import type { DiplomaciaPais } from './viajes';
 import { libertadesDe } from './relaciones';
@@ -215,6 +216,10 @@ export interface Partida {
   embajadas?: Embajadas;
   /** Los pactos entre países que hay en vigor: src/sim/pactos-paises.ts (Fase 59). */
   pactos?: Pacto[];
+  /** Quién presiona a quién («FRA>IRN»), qué Estados en disputa reconoce cada uno desde 2010 («ESP>XKX») y qué relaciones rotas en 2010 se han recuperado («CUB USA»): src/sim/tension.ts. */
+  tension?: Record<string, Tension>;
+  reconocen?: Record<string, boolean>;
+  restablecidas?: string[];
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];

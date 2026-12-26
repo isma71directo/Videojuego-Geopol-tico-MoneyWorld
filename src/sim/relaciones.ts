@@ -19,6 +19,7 @@ import { sumarMeses } from './efectos';
 import { relacionPorEmbajadas } from './embajadas';
 import { relacionPorImagen } from './imagen';
 import { relacionPorPactos } from './pactos-paises';
+import { relacionPorEstados, relacionPorTension } from './tension';
 import { hayTratado, sancionesEntre } from './libre-comercio';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
@@ -49,6 +50,8 @@ export type MotivoRelacion =
   | 'suRival'
   | 'embajadas'
   | 'pactos'
+  | 'tension'
+  | 'estados'
   | 'recuerdos';
 export interface ParteRelacion {
   motivo: MotivoRelacion;
@@ -67,6 +70,9 @@ type ConRelaciones = Pick<
   | 'sanciones'
   | 'embajadas'
   | 'pactos'
+  | 'tension'
+  | 'reconocen'
+  | 'restablecidas'
 >;
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -79,6 +85,15 @@ export const claveDelPar = (a: string, b: string): string => (a < b ? `${a} ${b}
 const VOTOS = datos.votos as Readonly<Record<string, number>>;
 const LIBERTADES = datos.libertades as Readonly<Record<string, number>>;
 const PARES = datos.pares as unknown as Readonly<Record<string, readonly [string, number][]>>;
+/** Los países que estaban enfrentados en 2010, con los puntos de su conflicto y el motivo. */
+export const CONFLICTOS = Object.entries(PARES).flatMap(
+  ([par, lista]): { entre: [string, string]; puntos: number; motivo: string }[] => {
+    const malos = lista.filter(([, n]) => n < 0);
+    const peor = malos.reduce((m, x) => (x[1] < m[1] ? x : m), ['', 0] as [string, number]);
+    const puntos = malos.reduce((n, x) => n + x[1], 0);
+    return puntos ? [{ entre: par.split(' ') as [string, string], puntos, motivo: peor[0] }] : [];
+  },
+);
 const GRUPOS = Object.entries(datos.grupos).map(([id, [puntos, ids]]) => ({
   id: id as Grupo,
   puntos: puntos as number,
@@ -220,6 +235,8 @@ export function partesDeLaRelacion(
     'pactos',
     relacionPorPactos(partida, a, b, partes.find((x) => x.motivo === 'conflicto')?.puntos),
   );
+  sumar('tension', relacionPorTension(partida, a, b));
+  sumar('estados', relacionPorEstados(partida, a, b));
   const { veces, maximo } = P.recuerdos;
   const recuerdan = suma(
     recuerdosEntre(partida, a, b).map((r) => puntosDelRecuerdo(r, partida.fecha)),

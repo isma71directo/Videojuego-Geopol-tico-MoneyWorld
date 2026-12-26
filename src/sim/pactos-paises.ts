@@ -9,7 +9,8 @@ import { COMBUSTIBLES } from './combustibles-2010';
 import config from './config/pactos-paises.json';
 import datos from './config/relaciones-2010.json';
 import { sumarMeses } from './efectos';
-import { escalaDe, reconocia, sinRelaciones2010 } from './embajadas';
+import { escalaDe } from './embajadas';
+import { seReconocen, sinRelaciones } from './tension';
 import { sancionesEntre } from './libre-comercio';
 import type { Partida } from './partida';
 import { habitantesDe } from './presupuesto';
@@ -158,8 +159,8 @@ export function impidePacto(
 ): Exclude<NoPacto, 'sobra' | 'negociando' | 'pronto' | 'muchos' | 'dinero'> {
   if (a === b || deQuienDepende(a) === deQuienDepende(b)) return 'suya';
   if (deQuienDepende(b) !== b || !conDatos(partida.paises[b])) return 'territorio';
-  if (!reconocia(a, b) || !reconocia(b, a)) return 'noReconocido';
-  if (sinRelaciones2010(a, b) && tipo !== 'noAgresion') return 'sinRelaciones';
+  if (!seReconocen(partida, a, b)) return 'noReconocido';
+  if (sinRelaciones(partida, a, b) && tipo !== 'noAgresion') return 'sinRelaciones';
   if (pactoEntre(partida, a, b, tipo)) return 'ya';
   if ((tipo === 'defensa' || tipo === 'noAgresion') && seDefienden(partida, a, b)) return 'aliados';
   if (tipo === 'defensa' && (NEUTRALES.has(a) || NEUTRALES.has(b))) return 'neutral';

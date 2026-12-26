@@ -1,0 +1,146 @@
+{
+  "$comentario": "Ayudar o presionar a otro país, reconocer Estados y mediar entre dos países (Fase 59).",
+  "$comentarioAyuda": "Ayuda a un país que produce mucho menos por habitante (menos de la parte «rico» del que ayuda): en dinero o en alimentos, en tres tamaños («parte» de los ingresos de quien ayuda). «puntos»: lo que mejora la relación por la raíz de lo que pesa en el que la recibe, y como mucho cuántos y durante cuánto; «descanso»: meses hasta otra al mismo país. «alimentos»: cuesta más, pero sube la popularidad en los dos. «paro»: con más paro que ese, sienta peor. «pierde»: con pocas libertades («pocas»), la probabilidad de que la mitad se pierda por el camino. «imagen»: puntos y meses.",
+  "ayuda": {
+    "parte": [0.0001, 0.0004, 0.0012],
+    "puntos": 90,
+    "rico": 0.5,
+    "maximo": [5, 9, 14],
+    "meses": 40,
+    "descanso": 8,
+    "alimentos": { "cuesta": 1.25, "popularidad": 0.35, "suya": 1.2 },
+    "popularidad": [-0.1, -0.3, -0.7],
+    "paro": 0.12,
+    "pocas": 40,
+    "pierde": 0.4,
+    "imagen": [0.5, 1, 1.8, 24],
+    "ia": 0.12
+  },
+  "$comentarioPide": "Pedir ayuda a un país con más dinero: la probabilidad (por la relación), hasta qué producción por habitante se puede pedir («hasta») y cuántas veces más tiene que producir el otro («veces»), lo que da (parte de lo que produce quien la pide en un año, y como mucho de lo que ingresa quien la da), lo que baja la imagen lo que baja la relación («recuerda») y los meses hasta poder pedir otra vez: a ese país, y a cualquiera («otra»).",
+  "pide": {
+    "relacion": [22, 11],
+    "parte": 0.004,
+    "tope": 0.0005,
+    "hasta": 14000,
+    "veces": 2,
+    "imagen": [-0.8, 12],
+    "recuerda": [-2, 24],
+    "descanso": 14,
+    "otra": 4
+  },
+  "$comentarioPerdona": "Perdonar la deuda de otro país que tiene el Estado: los puntos por la raíz de lo que pesa en sus ingresos, como mucho cuántos y durante cuánto; la popularidad por la raíz de lo que pesa en los propios; y la imagen.",
+  "perdona": {
+    "puntos": 45,
+    "maximo": 16,
+    "meses": 60,
+    "popularidad": -18,
+    "peor": -4,
+    "imagen": [1.5, 24]
+  },
+  "$comentarioTension": "Los tres pasos de la presión: 1, llamar al embajador; 2, expulsar diplomáticos; 3, romper relaciones. «puntos»: lo que empeora la relación mientras dura; «vende»: lo que se vende de menos el uno al otro (logaritmo); «responde»: la probabilidad de que el otro haga lo mismo; «cede»: la probabilidad al mes de que ceda en lo que se le pide, si hay motivo; «imagen»: con motivo y sin él; «recuerda»: lo que queda (puntos y meses). «calma»: meses hasta poder dar marcha atrás.",
+  "tension": {
+    "puntos": [0, -5, -12, -26],
+    "vende": [0, -0.006, -0.025, -0.1],
+    "responde": [0, 0.45, 0.8, 1],
+    "cede": [0, 0.02, 0.035, 0.03],
+    "gusta": [0, 0.5, 0.9, 1],
+    "imagen": { "con": [0, 0.4, 0.6, -0.6], "sin": [0, -0.7, -1.4, -2.8], "meses": 18 },
+    "recuerda": [0, -1.5, -3, -7],
+    "meses": 30,
+    "calma": 2
+  },
+  "$comentarioIa": "Los demás: la probabilidad al mes de que un país suba la presión contra otro con el que se lleva mal (desde qué relación), hasta qué paso, y de que la baje («baja»), con menos meses. «jugador»: lo mismo contra el país del jugador.",
+  "ia": { "mes": 0.08, "desde": -45, "baja": 0.07, "jugador": 0.05, "contra": -38 },
+  "$comentarioVuelve": "Volver a tener relaciones con un país con el que no hay: la relación con la que acepta una de cada dos veces y por cada cuántos puntos cambia; lo que se recuerda; y los meses hasta volver a intentarlo.",
+  "restablece": {
+    "acepta": [-34, 8],
+    "recuerda": [8, 60],
+    "imagen": [1.2, 24],
+    "descanso": 9
+  },
+  "$comentarioEstados": "Los Estados en disputa: «de», el país que lo considera suyo; «puntos», lo que cambia la relación con ese país mientras dure el reconocimiento; «responde», el paso de presión con el que contesta; «gusta», la popularidad; «otros», lo que cambia con los demás. «suyo»: lo que mejora con el Estado reconocido. «quita»: lo que recuerda el Estado al que se le deja de reconocer.",
+  "suyo": 22,
+  "quita": [-14, 60],
+  "estados": {
+    "PSE": {
+      "de": "ISR",
+      "puntos": -20,
+      "responde": 1,
+      "gusta": 0.8,
+      "otros": "USA -5,EGY 4,JOR 4,DZA 4,TUN 3,MAR 3,LBN 3,SYR 3,SAU 4,QAT 4,ARE 3,KWT 3,IRN 3,TUR 3,SWE 1"
+    },
+    "XKX": {
+      "de": "SRB",
+      "puntos": -24,
+      "responde": 1,
+      "gusta": -0.4,
+      "otros": "RUS -6,CHN -2,USA 3,ALB 6,GBR 2,FRA 2,DEU 2,TUR 2"
+    },
+    "TWN": {
+      "de": "CHN",
+      "puntos": -30,
+      "responde": 3,
+      "gusta": 0.2,
+      "otros": "USA 2,JPN 1,PRK -3"
+    },
+    "ESH": {
+      "de": "MAR",
+      "puntos": -26,
+      "responde": 2,
+      "gusta": 0.6,
+      "otros": "DZA 9,FRA -3,SAU -2,ZAF 2,CUB 2,SEN -2"
+    },
+    "ABK": {
+      "de": "GEO",
+      "puntos": -24,
+      "responde": 3,
+      "gusta": -0.6,
+      "otros": "RUS 9,USA -7,GBR -5,POL -6,LTU -6,LVA -6,EST -6,UKR -5,DEU -4,FRA -4"
+    },
+    "CYN": {
+      "de": "CYP",
+      "puntos": -26,
+      "responde": 3,
+      "gusta": -0.5,
+      "otros": "TUR 10,GRC -14,FRA -4,DEU -3,GBR -3,USA -2,AZE 3"
+    },
+    "SOL": {
+      "de": "SOM",
+      "puntos": -18,
+      "responde": 1,
+      "gusta": 0.1,
+      "otros": "ETH 3,DJI -1,EGY -2,KEN 1"
+    }
+  },
+  "$comentarioReconoce": "La imagen, según qué parte del mundo lo reconoce ya: con más de «muchos», sube; con menos de «pocos», baja (puntos y meses). «descanso»: meses hasta poder cambiar de opinión. «ia»: la probabilidad al mes de que otro país reconozca a uno de los que más apoyos tienen («cuales»). «pide»: cuando el Estado en disputa es el del jugador, la relación con la que otro lo reconoce una de cada dos veces y por cada cuántos puntos cambia; los meses hasta volver a pedírselo, y a cuántos al mes.",
+  "reconoce": {
+    "muchos": [0.5, 0.8, 24],
+    "pocos": [0.15, -1.6, 24],
+    "descanso": 12,
+    "ia": 0.09,
+    "cuales": "PSE XKX",
+    "pide": { "relacion": [34, 9], "descanso": 12, "mes": 2 }
+  },
+  "$comentarioMedia": "Mediar entre dos países enfrentados (los puntos de su conflicto y de su relación, como mucho). «acepta»: la relación que hace falta con los dos. «meses»: lo que dura. «modo»: hablar o poner dinero, con lo que cuesta (con una producción de un billón) y lo que suma. «suerte»: la probabilidad de un acuerdo; si no lo hay, «tregua» es la parte en la que al menos se calman. «bien», «tregua» y «mal»: los puntos y meses entre ellos, los puntos con quien media, la imagen (24 meses) y la popularidad. «descanso»: meses hasta volver a intentarlo.",
+  "media": {
+    "conflicto": -15,
+    "relacion": -20,
+    "acepta": -8,
+    "meses": 6,
+    "cuesta": { "hablar": 2500000, "dinero": 130000000 },
+    "suma": { "hablar": 0, "dinero": 0.14 },
+    "suerte": {
+      "base": 0.3,
+      "relacion": 0.0035,
+      "imagen": 0.004,
+      "conflicto": 0.0045,
+      "peso": 0.05,
+      "limites": [0.03, 0.8]
+    },
+    "tregua": 0.45,
+    "bien": [14, 84, 4, 3, 1.4],
+    "calma": [5, 30, 1.5, 0.8, 0.3],
+    "mal": [-2, 18, -1, -0.8, -0.4],
+    "descanso": 24
+  }
+}

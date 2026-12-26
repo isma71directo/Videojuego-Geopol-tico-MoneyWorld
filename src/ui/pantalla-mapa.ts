@@ -147,6 +147,8 @@ import { mirarPaso, vistaRutas } from './rutas-vista';
 import { vistaAccionesDiplomaticas } from './acciones-diplomacia-vista';
 import { vistaCumbres } from './cumbres-vista';
 import { vistaPactos } from './pactos-paises-vista';
+import { vistaPresion } from './ayuda-presion-vista';
+import { mirarEstado, vistaConflictos } from './conflictos-vista';
 import { mirarRelacion, vistaImagen, vistaRelaciones } from './diplomacia-vista';
 import { relacionEntre } from '../sim/relaciones';
 import type { Paso } from '../sim/rutas';
@@ -1360,15 +1362,28 @@ export function abrirPantallaMapa(
     };
   };
   /** Lo que se puede hacer con otro país, o las cumbres (Fase 59). */
-  const verConOtros = ({ con, tema, pacto, pide }: NonNullable<Acontecimiento['diplomacia']>) => {
-    const pestana = tema ? 'cumbres' : pacto || pide ? 'pactos' : 'acciones';
-    const ver = { cumbres: 'verCumbres', pactos: 'verPactos', acciones: 'verAcciones' } as const;
+  const PESTANA_DE: Partial<Record<Acontecimiento['tipo'], 'presion' | 'conflictos'>> = {
+    ...{ ayudaPais: 'presion', ayudaPedida: 'presion', deudaPerdonada: 'presion' },
+    ...{ tension: 'presion', tensionCede: 'presion', relacionesVuelven: 'presion' },
+    ...{ reconoceEstado: 'conflictos', mediacion: 'conflictos' },
+  };
+  const verConOtros = (
+    { con, tema, pacto, pide }: NonNullable<Acontecimiento['diplomacia']>,
+    tipo: Acontecimiento['tipo'],
+  ) => {
+    const pestana = PESTANA_DE[tipo] ?? (tema ? 'cumbres' : pacto || pide ? 'pactos' : 'acciones');
+    const seccion = pestana === 'acciones' || pestana === 'cumbres' ? 'diplomacia' : 'pactos';
+    const ver = {
+      ...{ cumbres: 'verCumbres', pactos: 'verPactos', acciones: 'verAcciones' },
+      ...{ presion: 'verPresion', conflictos: 'verConflictos' },
+    } as const;
     return {
       texto: t(`juego.diplomacia.${ver[pestana]}`),
-      ir: `diplomacia/${pestana}`,
+      ir: `${seccion}/${pestana}`,
       alPulsar: () => {
         if (con && !tema) mirarRelacion(partida!, con);
-        void abrirElemento('diplomacia', pestana);
+        if (con && tipo === 'reconoceEstado') mirarEstado(partida!, con);
+        void abrirElemento(seccion, pestana);
       },
     };
   };
@@ -1467,7 +1482,7 @@ export function abrirPantallaMapa(
     }
     if (hecho?.imagen && partida) return verDiplomacia(hecho);
     if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
-      return verConOtros(hecho.diplomacia);
+      return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
     if (hecho?.tipo.startsWith('limite')) return verLimites;
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
@@ -2195,7 +2210,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => vistaAccionesDiplomaticas(deDiplomacia).elemento,
     );
     ponerContenidoPestana('diplomacia', 'cumbres', () => vistaCumbres(deDiplomacia).elemento);
-    ponerContenidoPestana('diplomacia', 'pactos', () => vistaPactos(deDiplomacia).elemento);
+    ponerContenidoPestana('pactos', 'pactos', () => vistaPactos(deDiplomacia).elemento);
+    ponerContenidoPestana('pactos', 'presion', () => vistaPresion(deDiplomacia).elemento);
+    ponerContenidoPestana('pactos', 'conflictos', () => vistaConflictos(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
     ponerContenidoPestana(

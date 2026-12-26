@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.59.0",
-  "actualizado": "2026-12-26T22:16:23Z",
+  "actualizado": "2026-12-26T22:38:43Z",
   "faseActiva": "fase-59",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 59 en marcha. Hechas las embajadas, las visitas oficiales, las cumbres y los pactos entre países (no agresión, defensa mutua, tecnología, energía y extradición), con lo que da y lo que obliga cada uno, en las pestañas «Acciones», «Cumbres» y «Pactos» de Diplomacia.",
-    "siguientePaso": "f59-t3: ayuda, deuda perdonada, presión y ruptura de relaciones, reconocimiento de Estados y mediación",
+    "resumen": "Fase 59 en marcha. Hechas las embajadas, las visitas, las cumbres, los pactos entre países, y la ayuda, la presión (hasta romper relaciones), el reconocimiento de Estados y la mediación. Nuevo apartado Mundo › Pactos y conflictos.",
+    "siguientePaso": "f59-t4: escenas ilustradas de visitas y cumbres y sonidos de la firma de tratados; después, cerrar la 0.60.0",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.59.0 (fases 36 a 58 y la mejora del comercio). Mientras tanto se sigue con la Fase 59 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70) y de la Fase 59 (71 a 76), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2955,15 +2955,15 @@
         {
           "id": "f59-t3",
           "titulo": "Ayuda, deuda perdonada, presión y ruptura de relaciones, reconocimiento de Estados y mediación",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f59-t4",
           "titulo": "Audiovisual: iconos de las acciones, escenas ilustradas de visitas y cumbres y sonidos de firma de tratados",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         }
       ]

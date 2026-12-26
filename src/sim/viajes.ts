@@ -48,6 +48,16 @@ export type Invitacion = { id: string; de: string; desde: string; hasta: string 
   | { clase: 'apoyo'; hecho: TipoHecho }
   | { clase: 'extradita' }
 );
+/** El país del jugador media entre otros dos, hasta un día. */
+export interface Mediacion {
+  id: string;
+  entre: [string, string];
+  modo: ModoMediar;
+  hasta: string;
+  coste: number;
+}
+export const MODOS_MEDIAR = ['hablar', 'dinero'] as const;
+export type ModoMediar = (typeof MODOS_MEDIAR)[number];
 export interface DiplomaciaPais {
   /** Todos sus diplomáticos, y las plazas que llegan más adelante. */
   diplomaticos: number;
@@ -65,6 +75,9 @@ export interface DiplomaciaPais {
   /** Los pactos que se están negociando, y hasta cuándo no se puede volver a proponer uno («FRA energia»). */
   tratos?: TratoPacto[];
   sinPacto?: Record<string, string>;
+  /** Las mediaciones en marcha, y hasta cuándo no se puede repetir algo («ayuda MAR»). */
+  mediaciones?: Mediacion[];
+  descansos?: Record<string, string>;
   /** Cuándo pidió algo otro país por última vez. */
   pidieron?: string;
 }

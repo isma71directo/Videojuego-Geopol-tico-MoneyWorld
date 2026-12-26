@@ -16,6 +16,7 @@ import { escalaDe } from './embajadas';
 import { pesoEnElMundo } from './imagen';
 import type { Partida } from './partida';
 import { apuntarEntre, gruposDe, libertadesDe, relacionEntre } from './relaciones';
+import { seReconocen } from './tension';
 import { deQuienDepende } from './tratados';
 import type { Cumbre, TemaCumbre } from './viajes';
 import { TEMAS_CUMBRE } from './viajes';
@@ -24,7 +25,6 @@ import {
   enLaImagen,
   facilitar,
   losImportantes,
-  seReconocen,
   venderMas,
   type ComoSale,
 } from './visitas';
@@ -70,7 +70,8 @@ export function preverInvitados(
   const { relacion, peso, interesa, rival } = C.viene;
   const pesa = peso * Math.log10(1 + 100 * pesoEnElMundo(partida, sede));
   return quienes.map((pais) => {
-    if (!seReconocen(sede, pais)) return { pais, viene: false, no: 'noReconocido', nota: -100 };
+    if (!seReconocen(partida, sede, pais))
+      return { pais, viene: false, no: 'noReconocido', nota: -100 };
     const enfrente =
       tema === 'paz'
         ? undefined
@@ -231,7 +232,7 @@ export function quienInvita(
   const region = partida.paises[pais]?.mercado?.region;
   const sedes = importantes.filter(
     (x) =>
-      seReconocen(pais, x) &&
+      seReconocen(partida, pais, x) &&
       relacionEntre(partida, pais, x) >= 0 &&
       (partida.paises[x]?.mercado?.region === region || pesoEnElMundo(partida, x) > 0.015),
   );
@@ -245,7 +246,7 @@ export function quienInvita(
       (x) =>
         x !== de && (partida.paises[x]?.mercado?.region === suRegion || importantes.includes(x)),
     )
-    .filter((x) => seReconocen(de, x) && relacionEntre(partida, de, x) >= 0);
+    .filter((x) => seReconocen(partida, de, x) && relacionEntre(partida, de, x) >= 0);
   const quienes = azar.barajar(lista).slice(0, azar.entero(min, max));
   return quienes.length < C.minimo ? null : { de, tema, quienes };
 }

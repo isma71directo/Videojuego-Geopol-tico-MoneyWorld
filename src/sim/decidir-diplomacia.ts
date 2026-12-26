@@ -36,7 +36,21 @@ import {
   type AccionPactos,
 } from './decidir-pactos';
 import { elOtro, pactosDe, ventasPorPacto, type TipoPacto } from './pactos-paises';
+import {
+  decidirTension,
+  esDeTension,
+  tensionCadaDia,
+  tensionCadaMes,
+  type AccionTension,
+  type ClaseAyuda,
+} from './decidir-tension';
 import type { Partida } from './partida';
+import {
+  conQuienHayTension,
+  ventasPorTension,
+  type MotivoTension,
+  type NivelTension,
+} from './tension';
 import { apuntarEntre, relacionEntre } from './relaciones';
 import {
   DISCURSOS,
@@ -66,6 +80,7 @@ const { embajadas: E, visitas: V, cumbres: C } = config;
 
 export type AccionDiplomacia =
   | AccionPactos
+  | AccionTension
   | { embajada: { en: string; nivel: NivelEmbajada } }
   | { plazas: true }
   | { visita: PideVisita & { desde: string } }
@@ -94,6 +109,17 @@ export interface HechoDiplomacia {
   pacto?: TipoPacto;
   pide?: 'pacto' | 'apoyo' | 'extradita';
   hecho?: TipoHecho;
+  /** El otro país de un conflicto, o el que considera suyo un Estado; y si se reconoce o se deja de reconocer. */
+  y?: string;
+  si?: boolean;
+  /** La presión: el paso de ahora y el de antes, si el otro hace lo mismo y por qué era. */
+  paso?: NivelTension;
+  pasoAntes?: NivelTension;
+  responde?: true;
+  porque?: MotivoTension;
+  /** Lo que se manda, y el dinero que se da o se perdona. */
+  ayuda?: ClaseAyuda;
+  dinero?: number;
   /** Hasta cuándo se puede contestar, y el día que propone. */
   hasta?: string;
   desde?: string;
@@ -183,6 +209,7 @@ export function decidirDiplomacia(
   if ('cancela' in accion) return cancelar(partida, suya, accion.cancela);
   if ('pacto' in accion || 'dejaTrato' in accion || 'rompePacto' in accion)
     return decidirPactos(partida, accion, azar);
+  if (esDeTension(accion)) return decidirTension(partida, accion, azar);
   const { id, si } = accion.responde;
   return (
     typeof si === 'boolean' && suya.invitacion?.id === id && responder(partida, suya, si, azar)
@@ -283,9 +310,12 @@ export function ponerLoQueVenden(partida: Partida, pais: string): void {
   const estado = partida.paises[pais];
   if (!conComercio(estado)) return;
   const suma = (...x: [Partida, string, string]): number =>
-    Math.round(1e5 * (ventasPorEmbajada(...x) + ventasPorPacto(...x))) / 1e5;
+    Math.round(1e5 * (ventasPorEmbajada(...x) + ventasPorPacto(...x) + ventasPorTension(...x))) /
+    1e5;
   const con = pactosDe(partida, pais).map((p) => elOtro(p, pais));
-  const cerca = [...new Set([...dondeHaCambiado(partida, pais), ...con])]
+  const cerca = [
+    ...new Set([...dondeHaCambiado(partida, pais), ...con, ...conQuienHayTension(partida, pais)]),
+  ]
     .map((en) => [en, suma(partida, pais, en)] as const)
     .filter(([, n]) => n);
   if (cerca.length) estado.comercio.cerca = Object.fromEntries(cerca);
@@ -375,6 +405,7 @@ function cadaDia(partida: Partida, fecha: string, azar: Azar): void {
   // (No contestar es decir que no.)
   if (suya.invitacion && suya.invitacion.hasta < fecha) responder(partida, suya, false, azar);
   pactosCadaDia(partida, fecha, azar);
+  tensionCadaDia(partida, fecha, azar);
 }
 function cadaMes(partida: Partida, azar: Azar): void {
   const pais = partida.jugador.paisId;
@@ -393,11 +424,13 @@ function cadaMes(partida: Partida, azar: Azar): void {
     invitan(partida, azar);
   }
   pactosCadaMes(partida, azar);
+  tensionCadaMes(partida, azar);
   seVisitan(partida, azar);
   olvidarEmbajadas(partida);
   const cambian = new Set([
     ...Object.keys(partida.embajadas ?? {}).map((x) => x.split('>')[0]!),
     ...(partida.pactos ?? []).filter((p) => p.tipo === 'energia').flatMap((p) => p.entre),
+    ...Object.keys(partida.tension ?? {}).flatMap((x) => x.split('>')),
   ]);
   for (const [id, x] of Object.entries(partida.paises))
     if (cambian.has(id) || x.comercio?.cerca) ponerLoQueVenden(partida, id);

@@ -89,6 +89,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   cumbre: 'cumbre',
   invitacion: 'reloj-arena',
   pacto: 'pacto',
+  mediacion: 'mediacion',
   contrato: 'contrato',
   finContrato: 'contrato',
   concurso: 'concurso',
@@ -118,11 +119,11 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
 /** Lo que cambia de una clase a otra: cómo se dice y a dónde lleva. */
 /** Dónde se contesta a cada cosa que piden. */
 const PESTANA_INVITA = {
-  visita: 'acciones',
-  cumbre: 'cumbres',
-  pacto: 'pactos',
-  apoyo: 'pactos',
-  extradita: 'pactos',
+  visita: 'diplomacia/acciones',
+  cumbre: 'diplomacia/cumbres',
+  pacto: 'pactos/pactos',
+  apoyo: 'pactos/pactos',
+  extradita: 'pactos/pactos',
 } as const;
 function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
   const texto = (datos: Record<string, string | number> = {}, clase: string = x.clase): string =>
@@ -165,14 +166,21 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
     case 'invitacion':
       return {
         texto: texto({ pais: nombrePais(x.invitacion.de) }),
-        ir: `diplomacia/${PESTANA_INVITA[x.invitacion.clase]}`,
+        ir: PESTANA_INVITA[x.invitacion.clase],
       };
+    case 'mediacion': {
+      const [uno, otro] = x.mediacion.entre;
+      return {
+        texto: texto({ a: nombrePais(uno), b: nombrePais(otro) }),
+        ...{ tono: 'cita' as const, ir: 'pactos/conflictos' },
+      };
+    }
     case 'pacto': {
       const { con, tipo } = x.trato;
       return {
         texto: texto({ pais: nombrePais(con), pacto: nombrePacto(tipo) }, `pacto_${x.que}`),
         ...(x.que === 'contesta' ? {} : { tono: 'cita' as const }),
-        ir: 'diplomacia/pactos',
+        ir: 'pactos/pactos',
       };
     }
     case 'contrato':

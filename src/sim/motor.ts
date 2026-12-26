@@ -272,6 +272,9 @@ const LLEGA_CADA_MES = {
   relaciones: true,
   embajadas: true,
   pactos: true,
+  tension: true,
+  reconocen: true,
+  restablecidas: true,
   sanciones: true,
   // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
   fecha: true,
@@ -329,6 +332,9 @@ export interface GobiernoMotor {
     | 'sanciones'
     | 'embajadas'
     | 'pactos'
+    | 'tension'
+    | 'reconocen'
+    | 'restablecidas'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
@@ -512,6 +518,9 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           relaciones: partida!.relaciones,
           embajadas: partida!.embajadas,
           pactos: partida!.pactos,
+          tension: partida!.tension,
+          reconocen: partida!.reconocen,
+          restablecidas: partida!.restablecidas,
           sanciones: partida!.sanciones,
         },
         ...(suyo

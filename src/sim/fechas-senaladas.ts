@@ -26,7 +26,7 @@ import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
 import type { TratoPacto } from './pactos-paises';
-import type { Cumbre, Invitacion, Visita } from './viajes';
+import type { Cumbre, Invitacion, Mediacion, Visita } from './viajes';
 import type { Huelga } from './huelgas';
 import { tratadoEnTramite, type Tramite } from './medidas';
 import type { Partida } from './partida';
@@ -68,6 +68,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'visita'; visita: Visita }
   | { clase: 'cumbre'; cumbre: Cumbre }
   | { clase: 'invitacion'; invitacion: Invitacion }
+  /** Acaba la mediación entre dos países. */
+  | { clase: 'mediacion'; mediacion: Mediacion }
   /** Contesta el otro país sobre un pacto, o se vota o se firma. */
   | { clase: 'pacto'; trato: TratoPacto; que: 'contesta' | 'vota' | 'firma' }
   /** Se firma un acuerdo comercial o migratorio. */
@@ -101,6 +103,7 @@ const ORDEN: readonly ClaseFecha[] = [
   'promesa',
   'peticion',
   'invitacion',
+  'mediacion',
   'pacto',
   'cumbre',
   'visita',
@@ -167,7 +170,15 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     if (![queja.de, queja.contra].some((a) => a === mia || a === jugador.paisId)) continue;
     fechas.push({ id: `omc-${queja.id}`, dia: queja.hasta ?? queja.fecha, clase: 'omc', queja });
   }
-  const { visitas = [], cumbres = [], tratos = [], invitacion } = estado.diplomacia ?? {};
+  const {
+    visitas = [],
+    cumbres = [],
+    tratos = [],
+    mediaciones = [],
+    invitacion,
+  } = estado.diplomacia ?? {};
+  for (const mediacion of mediaciones)
+    fechas.push({ id: mediacion.id, dia: mediacion.hasta, clase: 'mediacion', mediacion });
   for (const trato of tratos)
     fechas.push({
       ...{ id: trato.id, dia: trato.firma ?? trato.contesta, clase: 'pacto', trato },

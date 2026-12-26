@@ -209,6 +209,23 @@ export function venderDeudaAjena(
   return true;
 }
 
+/** Lo que vale hoy toda la deuda de otro país que tiene el Estado (dólares). */
+export function valorDeLaDeuda(partida: Partida, pais: string, en: string): number {
+  const otro = partida.paises[en];
+  return conDatos(otro) ? tieneDe(partida, pais, en) * valeEn(partida, pais, en, otro) : 0;
+}
+/** Se perdona toda la deuda que se tiene de otro país: ya no la tiene que devolver. */
+export function perdonarDeuda(partida: Partida, pais: string, en: string): void {
+  const tiene = tieneDe(partida, pais, en);
+  const otro = partida.paises[en];
+  if (!(tiene > 0) || !conDatos(otro)) return;
+  const t = otro.presupuesto.tenedores!;
+  t.tesoros = { ...t.tesoros };
+  delete t.tesoros[pais];
+  otro.presupuesto.deuda = Math.max(0, otro.presupuesto.deuda - tiene);
+  apuntarMenos(partida.paises[pais] as PaisConDatos, en, 1);
+}
+
 /** Ya no se tiene una parte (0 a 1) de lo que se pagó; si no queda nada, se borra. */
 function apuntarMenos(estado: PaisConDatos, en: string, parte: number): void {
   const suya = estado.deudaAjena?.[en];
