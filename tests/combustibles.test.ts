@@ -341,6 +341,16 @@ describe('lo que hacen los demás (Fase 47)', () => {
     expect(suyo(partida, que, otro).cortan).toBeUndefined();
   });
 
+  it('al terminar un paro, las centrales de gas de quien lo saca vuelven a funcionar', () => {
+    const partida = nueva('RUS');
+    const gas = suyo(partida, 'gas', 'RUS');
+    gas.paro = { parte: 0.7, hasta: '2010-09-01' };
+    pasar(partida, 6, EUROPA);
+    expect(suyo(partida, 'gas', 'RUS').paradas).toBeGreaterThan(0.3);
+    pasar(partida, 30, EUROPA);
+    expect(suyo(partida, 'gas', 'RUS').falta).toBe(0);
+    expect(suyo(partida, 'gas', 'RUS').paradas ?? 0).toBeLessThan(0.05);
+  });
   it('un paro en los pozos quita petróleo del mercado y sube el precio', () => {
     const partida = nueva();
     const quieto = nueva();

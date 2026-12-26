@@ -554,10 +554,12 @@ const reservaDe2010 = (pais: string, que: TipoCombustible): number => {
 function pararCentrales(c: Combustible): void {
   const falta = c.falta / Math.max(1e-6, c.gasta);
   const antes = c.paradas ?? 0;
+  // (Lo que queda para encenderlas: lo que cabe de más por los gasoductos y lo que saca el país de más.)
+  const sobra = (c.sitio ?? Infinity) + Math.max(0, c.saca - c.gasta);
   const ahora =
     falta > 0.004
       ? Math.min(0.95, antes + Math.min(0.4, E.luz * falta))
-      : antes > 0 && (c.sitio ?? Infinity) > 0.02 * c.gasta
+      : antes > 0 && sobra > 0.02 * c.gasta
         ? antes - E.vuelven
         : antes;
   if (ahora > 0) c.paradas = Math.round(1000 * ahora) / 1000;
