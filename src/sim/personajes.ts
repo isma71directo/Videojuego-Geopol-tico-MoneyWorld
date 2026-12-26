@@ -31,9 +31,12 @@ import { vacante } from './ministros';
 import type { EstadoPais, Partida } from './partida';
 import { numeroDe, personaDe } from './personas';
 import { dependeDe } from './presidencia';
-import { gastoMinisterio, MINISTERIOS, saldo, totalIngresos, type Ministerio } from './presupuesto';
-import { loQueTiene } from './tenedores';
+import { gastoMinisterio, MINISTERIOS, saldo, type Ministerio } from './presupuesto';
+import { puntosDelRecuerdo, type Recuerdo } from './recuerdos';
+import { partesDeLaRelacion, type MotivoRelacion } from './relaciones';
 import { bancoDelPais } from './uniones';
+
+export { puntosDelRecuerdo, type Recuerdo };
 
 export type Caracter = keyof typeof config.caracteres;
 export const CARACTERES = Object.keys(config.caracteres) as Caracter[];
@@ -74,14 +77,6 @@ export interface Personaje {
   intereses: Ministerio[];
 }
 
-/** Lo que alguien recuerda del Gobierno: los puntos se van olvidando hasta `hasta`. */
-export interface Recuerdo {
-  tipo: string;
-  fecha: string;
-  puntos: number;
-  hasta: string;
-}
-
 /** Cómo estaba el país al empezar, para comparar. */
 export interface Referencia2010 {
   paro: number;
@@ -109,11 +104,8 @@ export type MotivoOpinion =
   | 'pensiones'
   | 'sanidad'
   | 'educacion'
-  | 'cercania'
-  | 'ayuda'
-  | 'presion'
-  | 'acreedor'
   | 'lealtad'
+  | MotivoRelacion
   | 'recuerdos';
 
 const { opinion: o, clases, influye } = config;
@@ -253,16 +245,9 @@ export const referenciaDe = (estado: PaisConDatos): Referencia2010 => ({
   regiones: parteDeLasRegiones(estado),
 });
 
-/** Lo que queda de un recuerdo: se va borrando poco a poco. */
-export function puntosDelRecuerdo({ fecha, hasta, puntos }: Recuerdo, hoy: string): number {
-  const total = Date.parse(hasta) - Date.parse(fecha);
-  const queda = Date.parse(hasta) - Date.parse(hoy);
-  return total > 0 ? puntos * entre(queda / total, 0, 1) : 0;
-}
-
 /** Por qué piensa lo que piensa: los puntos de cada cosa (suman su opinión). */
 export function motivosDeOpinion(
-  partida: Pick<Partida, 'paises' | 'jugador' | 'fecha' | 'monedasPropias'>,
+  partida: Parameters<typeof partesDeLaRelacion>[0],
   personaje: Personaje,
 ): { motivo: MotivoOpinion; puntos: number }[] {
   const propio = partida.jugador.paisId;
@@ -282,6 +267,14 @@ export function motivosDeOpinion(
   );
   if (clase === 'ministro') {
     sumar('lealtad', estado.gabinete!.ministros[personaje.ministerio!].lealtad, 100);
+    return motivos;
+  }
+  if (clase === 'lider') {
+    // La relación entre los dos países (−100 a 100) y cómo es quien gobierna.
+    const { base, varia } = clases.lider;
+    sumar('base', base + varia * (2 * crearAzar(semilla + 1).siguiente() - 1), 100);
+    for (const { motivo, puntos } of partesDeLaRelacion(partida, propio, personaje.pais))
+      sumar(motivo, puntos / 2, 100);
     return motivos;
   }
   const { base, varia } = clases[clase];
@@ -343,21 +336,6 @@ export function motivosDeOpinion(
         sumar('cohesion', territorio.cohesion.opinion * (estado.territorio.cohesion - 50));
       }
       break;
-    case 'lider': {
-      const otro = partida.paises[personaje.pais] as PaisConDatos;
-      const cerca =
-        (otro.mercado?.region === estado.mercado?.region ? o.region : 0) +
-        (bancoDelPais(personaje.pais, partida) === bancoDelPais(propio, partida) ? o.moneda : 0);
-      sumar('cercania', cerca);
-      sumar('ayuda', o.ayuda * (otro.ayudadoPor?.[propio] ?? 0), o.ayudaMaxima);
-      // (A nadie le gusta que le pidan algo a cambio de no vender su deuda.)
-      if ((estado.pedido?.[personaje.pais]?.hasta ?? '') > partida.fecha)
-        sumar('presion', o.presion);
-      if (loQueTiene(otro.presupuesto.tenedores, propio) > 0.01 * totalIngresos(otro.presupuesto)) {
-        sumar('acreedor', o.acreedor);
-      }
-      break;
-    }
   }
   sumar('recuerdos', recuerdos, 60);
   return motivos;

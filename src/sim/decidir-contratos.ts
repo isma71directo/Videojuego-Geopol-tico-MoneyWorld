@@ -41,7 +41,8 @@ import { sumarDias, sumarMeses } from './efectos';
 import { mapaDe } from './libre-comercio';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
-import { idDelLider, opinionDe, personajeDe, recordarle } from './personajes';
+import { idDelLider, opinionDe, personajeDe } from './personajes';
+import { apuntarEntre, opinionEntre } from './relaciones';
 import { numeroDe } from './personas';
 
 const { limites: L, interes: I, romper: R, ofertas: O, ia: A } = config;
@@ -116,9 +117,9 @@ function loQueCabeDe(partida: Partida, bien: Bien, vende: string, compra: string
   const twh = (tubos[vende] ?? 0) + Math.min(barcos, Math.max(0, enBarcos(vende)));
   return twh / enSuMercado('gas', 1);
 }
-/** Lo que un país piensa del Gobierno del jugador (0 a 100); entre los demás, ni bien ni mal. */
-function opinionEntre(partida: Partida, pais: string, otro: string): number {
-  if (pais !== partida.jugador.paisId) return 50;
+/** Lo que un país piensa de otro (0 a 100); del Gobierno del jugador, lo que piensa su líder. */
+function opinionDeOtro(partida: Partida, pais: string, otro: string): number {
+  if (pais !== partida.jugador.paisId) return opinionEntre(partida, pais, otro);
   const lider = personajeDe(partida, idDelLider(otro));
   return lider ? opinionDe(partida, lider) : 50;
 }
@@ -204,7 +205,7 @@ export function preverContrato(
     -12,
     8,
   );
-  por.opinion = I.opinion * (opinionEntre(partida, pais, con) - 50);
+  por.opinion = I.opinion * (opinionDeOtro(partida, pais, con) - 50);
   por.fama = -I.fama * (1 - famaDe(estado));
   por.anios = -I.anios * Math.max(0, anios - 3);
   // (Si el precio está subiendo, quien vende prefiere esperar, y quien compra se da prisa.)
@@ -323,14 +324,8 @@ const recordar = (
   tipo: 'contrato' | 'contratoRoto',
   parte = 1,
 ): void => {
-  if (pais !== partida.jugador.paisId) return;
   const { puntos, meses } = config.recuerdos[tipo];
-  recordarle(
-    partida.paises[pais]!,
-    idDelLider(con),
-    { tipo, puntos: puntos * parte, meses },
-    partida.fecha,
-  );
+  apuntarEntre(partida, pais, con, { tipo, puntos: puntos * parte, meses });
 };
 /** El precio con el que el otro aceptaría, si lo hay. */
 export function precioQueAcepta(
@@ -437,7 +432,9 @@ function romper(partida: Partida, pais: string, estado: ConComercio, c: Contrato
   const otro = partida.paises[con];
   if (otro) otro.tesoreria += paga;
   cambiarFama(estado, -(firmado ? R.fama : R.fama / 3));
-  recordar(partida, pais, con, 'contratoRoto', firmado ? 1 : 0.4);
+  // (Si lo rompe el otro, el país del jugador no tiene la culpa: su relación baja menos.)
+  const culpa = con === partida.jugador.paisId ? 0.3 : 1;
+  recordar(partida, pais, con, 'contratoRoto', (firmado ? 1 : 0.4) * culpa);
   const hecho = anotar(
     partida,
     pais,
@@ -447,7 +444,6 @@ function romper(partida: Partida, pais: string, estado: ConComercio, c: Contrato
   );
   // (Si lo rompe el otro, el jugador se entera.)
   if (con === partida.jugador.paisId) {
-    recordar(partida, con, pais, 'contratoRoto', 0.3);
     anotar(
       partida,
       con,
@@ -609,9 +605,9 @@ function diaDeContratos(partida: Partida, fecha: string): void {
   const yo = partida.jugador.paisId;
   const estado = conDatos(partida, yo);
   for (const c of partida.contratos ?? []) {
-    if (c.firma === fecha && (c.vende === yo || c.compra === yo)) {
-      const con = c.vende === yo ? c.compra : c.vende;
-      recordar(partida, yo, con, 'contrato');
+    if (c.firma !== fecha) continue;
+    recordar(partida, c.vende, c.compra, 'contrato');
+    if (c.vende === yo || c.compra === yo) {
       anotar(partida, yo, 'contratoFirmado', datosDelContrato(c, yo), { aviso: true });
     }
   }

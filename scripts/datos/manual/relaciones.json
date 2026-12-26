@@ -1,0 +1,200 @@
+{
+  "$comentario": "Cómo se llevaban los países en 2010 (tarea f58-t1): las alianzas y los grupos a los que pertenecían, y las amistades y los conflictos entre dos países, con el motivo y los puntos (de −100 a 100). «libertades»: de 0 a 100. Lo usa scripts/datos/52-relaciones.ts.",
+  "libertades": {
+    "97": "NOR SWE FIN DNK ISL NLD CHE NZL LUX FRO GRL",
+    "93": "AUS CAN IRL AUT DEU BEL MLT PRT LIE AND SMR IMN CHI",
+    "90": "ESP GBR FRA USA JPN CZE EST SVN CYP URY CHL CRI BRB ABW ANT BMU CYM GIB PRI GUM VIR MAF PYF NCL MCO",
+    "86": "ITA POL SVK HUN LTU LVA GRC BHS DMA KNA LCA VCT GRD TUV PLW MHL FSM KIR NRU CPV KOR TWN HRV MUS",
+    "80": "BRA ARG BGR ROU GHA ZAF BEN BWA ISR PAN SUR TTO BLZ WSM STP SRB TON VUT ASM MNP TCA VGB",
+    "74": "IND MEX PER DOM JAM SLV SEN MLI NAM IDN MNE MNG GUY UKR ATG LSO SYC",
+    "66": "PRY COL ALB MKD BIH TUR PHL PNG ECU TZA MOZ ZMB LBR SLE BOL MDA HKG MWI SLB CYN TLS",
+    "57": "GEO XKX BGD LBN KEN UGA NPL MDV GTM HND NIC BFA COM GNB SGP MYS FJI MAC BTN NER",
+    "46": "MAR KWT NGA VEN HTI LKA ARM KGZ PSE MDG CAF BDI GMB SOL TGO PAK MRT",
+    "35": "RUS KAZ JOR DZA EGY QAT ARE OMN BHR TUN CIV COG GAB AGO KHM THA IRQ RWA ETH DJI AZE GIN CMR SWZ BRN ZWE YEM AFG",
+    "24": "VNM COD TCD TJK BLR SOM IRN ABK SOS PMR",
+    "15": "CHN CUB SAU LAO SYR SDN GNQ LBY",
+    "6": "PRK TKM UZB ERI MMR"
+  },
+  "grupos": {
+    "OTAN": [
+      30,
+      "USA CAN GBR FRA DEU ITA ESP PRT NLD BEL LUX DNK NOR ISL GRC TUR POL CZE HUN SVK SVN ROU BGR LTU LVA EST HRV ALB"
+    ],
+    "UE": [
+      30,
+      "AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE"
+    ],
+    "OTSC": [30, "RUS BLR ARM KAZ KGZ TJK UZB"],
+    "CCG": [30, "SAU KWT ARE QAT BHR OMN"],
+    "ALBA": [26, "VEN CUB BOL NIC ECU DMA ATG VCT"],
+    "cincoOjos": [28, "USA GBR CAN AUS NZL"],
+    "ASEAN": [18, "BRN KHM IDN LAO MYS MMR PHL SGP THA VNM"],
+    "OCS": [16, "CHN RUS KAZ KGZ TJK UZB"],
+    "CARICOM": [18, "ATG BHS BRB BLZ DMA GRD GUY HTI JAM KNA LCA VCT SUR TTO"],
+    "CEDEAO": [16, "BEN BFA CPV CIV GMB GHA GIN GNB LBR MLI NER NGA SEN SLE TGO"],
+    "UNASUR": [14, "ARG BOL BRA CHL COL ECU GUY PRY PER SUR URY VEN"],
+    "SADC": [14, "AGO BWA COD LSO MDG MWI MUS MOZ NAM SYC ZAF SWZ TZA ZMB ZWE"],
+    "nordicos": [16, "SWE NOR DNK FIN ISL"],
+    "ligaArabe": [
+      14,
+      "DZA BHR COM DJI EGY IRQ JOR KWT LBN LBY MRT MAR OMN PSE QAT SAU SOM SDN SYR TUN ARE YEM"
+    ],
+    "CEI": [12, "RUS BLR ARM KAZ KGZ TJK UZB AZE MDA UKR TKM"],
+    "pacifico": [16, "AUS NZL FJI FSM KIR MHL NRU PLW PNG SLB TON TUV VUT WSM"],
+    "iberoamericana": [
+      12,
+      "ESP PRT AND ARG BOL BRA CHL COL CRI CUB DOM ECU GTM HND MEX NIC PAN PER PRY SLV URY VEN"
+    ],
+    "SICA": [12, "BLZ CRI SLV GTM HND NIC PAN DOM"],
+    "unionAfricana": [
+      8,
+      "AGO BDI BEN BFA BWA CAF CIV CMR COD COG COM CPV DJI DZA EGY ERI ETH GAB GHA GIN GMB GNB GNQ KEN LBR LBY LSO MDG MLI MOZ MRT MUS MWI NAM NER NGA RWA SDN SEN SLE SOM STP SWZ SYC TCD TGO TUN TZA UGA ZAF ZMB ZWE"
+    ],
+    "commonwealth": [
+      6,
+      "GBR CAN AUS NZL IND PAK BGD LKA MDV MYS SGP BRN ZAF NGA GHA KEN UGA TZA ZMB MWI BWA NAM LSO SWZ MOZ RWA SLE GMB CMR MUS SYC CYP MLT JAM TTO BRB BHS GUY BLZ GRD LCA VCT DMA ATG KNA PNG SLB VUT TON WSM TUV KIR NRU"
+    ],
+    "francofonia": [
+      6,
+      "FRA BEL CHE LUX MCO CAN SEN CIV MLI BFA NER BEN TGO GIN GAB COG COD CMR CAF TCD MDG COM DJI RWA BDI MUS SYC HTI MAR TUN MRT LBN VNM LAO KHM VUT"
+    ],
+    "surDeAsia": [6, "AFG BGD BTN IND LKA MDV NPL PAK"]
+  },
+  "amistades": {
+    "defensa": {
+      "USA": "JPN 36 KOR 38 ISR 42 PHL 24 AUS 14 TWN 34 SAU 34 KWT 32 QAT 26 BHR 30 ARE 28 OMN 20 JOR 32 EGY 34 MAR 28 COL 36 THA 26 SGP 26 IRQ 30 AFG 28 LBR 30 FSM 45 MHL 45 PLW 45 GEO 28 XKX 40 PAK 18 YEM 18 DJI 18 HND 14 PAN 18 DOM 16 SLV 14 ETH 14 UGA 14 KEN 16 PER 12 MEX 16 IDN 10 IND 16 POL 8 TUN 12",
+      "CHN": "PRK 48 PAK 45 MMR 26",
+      "RUS": "SYR 34 ABK 60 SOS 60 PMR 45 IND 32 BLR 14 VEN 22 VNM 18 ARM 14",
+      "TUR": "CYN 70 AZE 40",
+      "FRA": "GAB 26 DJI 26 SEN 24 TCD 24 CMR 16 CAF 14 ARE 16 QAT 14",
+      "IRN": "SYR 42 LBN 10",
+      "SAU": "PAK 28 LBN 14 BHR 8 YEM 10",
+      "AUS": "PNG 14 TLS 24 NZL 6",
+      "GBR": "OMN 20 BRN 18 KWT 14 JOR 14 SLE 14 BHR 12 ARE 12"
+    },
+    "historia": {
+      "GBR": "USA 20",
+      "FRA": "DEU 10 MAR 28 TUN 24 LBN 20 CIV 10 MLI 14 BFA 14 NER 12 MDG 8 COG 14 DZA 6 USA 4",
+      "ESP": "MAR 14 GNQ 8 ARG 6 MEX 8 COL 8 PER 6 CHL 6",
+      "PRT": "BRA 10 AGO 18 MOZ 20 CPV 24 TLS 20 GNB 12 STP 20",
+      "DEU": "ISR 26 POL 4 TUR 6",
+      "CAN": "USA 14",
+      "ITA": "LBY 22 ALB 8",
+      "RUS": "SRB 26 BGR 6 MNG 18 CUB 16 DZA 20 NIC 16 UKR 14 KAZ 12",
+      "GRC": "CYP 24 SRB 12 ARM 10",
+      "ALB": "XKX 40",
+      "IND": "BTN 34 NPL 14 AFG 18 MDV 16 MUS 18 BGD 10",
+      "ZAF": "LSO 12 BWA 8 NAM 10 MOZ 10 ZWE 8",
+      "BRA": "ARG 12 AGO 12 MOZ 10 HTI 12",
+      "VNM": "LAO 26 KHM 10",
+      "ROU": "MDA 20",
+      "FIN": "EST 14",
+      "AUT": "HUN 6",
+      "SYR": "LBN 14",
+      "EGY": "SDN 14 SAU 10 LBY 8",
+      "NZL": "WSM 14 TON 10"
+    },
+    "ideas": {
+      "VEN": "CUB 24 IRN 28 BLR 24 SYR 18 BOL 8 NIC 6 ARG 14 ZWE 10",
+      "CUB": "VNM 18 CHN 16 PRK 12 AGO 18 LAO 10",
+      "IRN": "BOL 18 ECU 12 NIC 14 ZWE 14 SDN 20 CUB 12",
+      "PRK": "SYR 20 IRN 20 LAO 10 VNM 6"
+    },
+    "negocios": {
+      "CHN": "ZWE 22 SDN 28 AGO 20 KHM 26 LAO 22 VEN 18 IRN 20 KAZ 12 BRA 14 ETH 18 ZMB 14 COD 12 NGA 10 TKM 14 UZB 8 LKA 18 RUS 12 ZAF 10 DEU 6 PER 8 CUB 6 TJK 8 GNQ 14 COG 12",
+      "RUS": "DEU 24 ITA 24 FRA 14 IRN 14 TUR 16 KOR 6",
+      "TUR": "SYR 18 GEO 14 IRQ 10 QAT 12",
+      "KOR": "VNM 12 UZB 10 KAZ 8",
+      "JPN": "THA 14 IDN 16 VNM 16 IND 14 AUS 14 PHL 12",
+      "LBY": "TCD 8 NER 8 MLT 10"
+    }
+  },
+  "conflictos": {
+    "guerra": {
+      "PRK": "KOR -100",
+      "RUS": "GEO -100",
+      "GEO": "ABK -95 SOS -95",
+      "ARM": "AZE -115",
+      "ETH": "ERI -105 SOM -20",
+      "ERI": "DJI -50 YEM -8",
+      "IRQ": "KWT -34 IRN -10",
+      "COD": "RWA -30 UGA -20",
+      "SRB": "XKX -90 ALB -26 HRV -16 BIH -16",
+      "SDN": "TCD -58"
+    },
+    "territorio": {
+      "IND": "PAK -95 CHN -28",
+      "CHN": "TWN -78 VNM -28 PHL -14",
+      "DZA": "MAR -74",
+      "TUR": "CYP -96 GRC -52",
+      "CYP": "CYN -85",
+      "MDA": "PMR -55",
+      "GRC": "CYN -60",
+      "GBR": "ARG -34",
+      "ESP": "MAR -10 GIB -8",
+      "RUS": "JPN -30",
+      "KOR": "JPN -14",
+      "CHL": "BOL -48 PER -26",
+      "COL": "NIC -26",
+      "CRI": "NIC -48",
+      "VEN": "GUY -14",
+      "THA": "KHM -62",
+      "IRN": "ARE -28 BHR -26",
+      "SOM": "SOL -60",
+      "PAK": "AFG -26",
+      "BGD": "MMR -16",
+      "JPN": "CHN -26",
+      "TJK": "UZB -40",
+      "TKM": "AZE -18",
+      "GTM": "BLZ -20"
+    },
+    "ocupacion": {
+      "ISR": "PSE -75 SYR -60 LBN -55 SAU -30 IRQ -36 YEM -30 LBY -42 DZA -32 SDN -40 TUN -20 KWT -28 ARE -16 QAT -12 OMN -10 BHR -14 MAR -10 JOR -6 EGY -8 PAK -30 MYS -28 IDN -22 BGD -26 AFG -20 TUR -24 MRT -20 SOM -20 COM -10"
+    },
+    "nuclear": {
+      "IRN": "USA -62 ISR -70 GBR -40 FRA -34 DEU -20 CAN -30 SAU -48 JPN -10 AUS -18 NLD -16 KOR -8 ITA -10 ESP -12 KWT -14",
+      "PRK": "USA -62 JPN -62 GBR -20 FRA -20 CAN -18 AUS -22"
+    },
+    "ideas": {
+      "USA": "CUB -62 VEN -40 SYR -38 SDN -36 ZWE -34 MMR -40 BLR -30 BOL -22 ECU -14 NIC -18 ERI -22 RUS -14 CHN -10 LBY -18 UZB -4",
+      "GBR": "ZWE -40 RUS -20 MMR -24 SYR -10 BLR -16 SDN -12",
+      "FRA": "MMR -14 GIN -16 BLR -10",
+      "COL": "VEN -72 ECU -36 CUB -10 BOL -10",
+      "HND": "VEN -48 NIC -30 CUB -12 BRA -18 ARG -16 ECU -16",
+      "ISR": "VEN -40 CUB -22 BOL -24 ZWE -8",
+      "PER": "VEN -20 BOL -14",
+      "DEU": "BLR -14 MMR -12 ZWE -14",
+      "POL": "BLR -34 CUB -10",
+      "LTU": "BLR -6",
+      "SWE": "BLR -12 ERI -22",
+      "CZE": "CUB -26",
+      "EGY": "IRN -44 QAT -14 SYR -14",
+      "AUS": "FJI -36 MMR -16 ZWE -18",
+      "NZL": "FJI -36",
+      "BWA": "ZWE -22",
+      "UZB": "KGZ -28",
+      "JPN": "MMR -4"
+    },
+    "historia": {
+      "ARM": "TUR -56",
+      "RUS": "POL -28 EST -42 LVA -38 LTU -28 MDA -16 ROU -16 CZE -10",
+      "GRC": "MKD -32",
+      "RWA": "FRA -18",
+      "HUN": "SVK -18 ROU -6",
+      "SVN": "HRV -8",
+      "LBY": "SAU -20 LBN -22"
+    },
+    "incidente": {
+      "CHE": "LBY -40",
+      "ISL": "GBR -18 NLD -18",
+      "MRT": "SEN -4",
+      "MDG": "FRA -8 USA -14"
+    },
+    "reconocimiento": {
+      "XKX": "RUS -45 CHN -24 ESP -20 GRC -16 ROU -16 SVK -16 CYP -20 BIH -24 IND -14 UKR -14 BLR -20",
+      "TWN": "PRK -14",
+      "MAR": "ZAF -18 AGO -12 NGA -8",
+      "CHN": "VAT -20"
+    }
+  }
+}

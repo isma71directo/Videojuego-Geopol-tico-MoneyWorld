@@ -60,7 +60,7 @@ import {
 } from './negociar-tratados';
 import { contarVotos, recordar as recordarVoto } from './parlamento';
 import type { Partida } from './partida';
-import { idDelLider, recordarle } from './personajes';
+import { apuntarEntreAduanas } from './relaciones';
 import {
   aduanaDe,
   decidePorSuCuenta,
@@ -110,16 +110,12 @@ const hecho = (partida: Partida, con: string, mas: HechoComercio = {}): HechoCom
 });
 const recordarA = (
   partida: Partida,
+  de: string,
   con: string,
   tipo: 'tratado' | 'tratadoNo' | 'tratadoRoto',
 ): void => {
   const { puntos, meses } = config.recuerdos[tipo];
-  recordarle(
-    partida.paises[yoSoy(partida)]!,
-    idDelLider(cabezaDe(partida, con)),
-    { tipo, puntos, meses },
-    partida.fecha,
-  );
+  apuntarEntreAduanas(partida, de, con, { tipo, puntos, meses });
 };
 
 // ── La mesa ──
@@ -269,7 +265,7 @@ function votarPropuesta(partida: Partida, p: Propuesta, azar: Azar): void {
   if (!cuenta.gana) return;
   if (que.hace === 'romper') {
     romperTratado(partida, union, que.con);
-    if (mia) recordarA(partida, que.con, 'tratadoRoto');
+    recordarA(partida, union, que.con, 'tratadoRoto');
   } else sancionar(partida, union, que.con, que.nivel, azar, que.motivo ?? null);
 }
 /** Entra en vigor y se cuenta, en el país del jugador o en el que lo firma. */
@@ -277,7 +273,7 @@ function enVigor(partida: Partida, a: string, b: string, abre: Capitulos): void 
   ponerTratado(partida, a, b, abre);
   const mio = esMia(partida, a) || esMia(partida, b);
   const yo = yoSoy(partida);
-  if (mio) recordarA(partida, esMia(partida, a) ? b : a, 'tratado');
+  recordarA(partida, a, b, 'tratado');
   anotar(
     partida,
     mio ? yo : cabezaDe(partida, a),
@@ -347,7 +343,7 @@ export function decidirTratados(
     }
     const { gusto } = preverTratado(partida, pais, con, null);
     romperTratado(partida, mia, con);
-    recordarA(partida, con, 'tratadoRoto');
+    recordarA(partida, mia, con, 'tratadoRoto');
     return anotar(partida, pais, 'tratadoRoto', hecho(partida, con), {
       intensidad: 3,
       popularidad: gusto,
@@ -406,7 +402,7 @@ export function decidirTratados(
     if (!accion.si) {
       cerrarMesa(partida, n);
       dejarPasar(partida, mia, con, A.meses);
-      recordarA(partida, con, 'tratadoNo');
+      recordarA(partida, mia, con, 'tratadoNo');
       return anotar(partida, pais, 'tratadoDejado', hecho(partida, con));
     }
     delete n.espera;
@@ -417,7 +413,7 @@ export function decidirTratados(
   if ('deja' in accion) {
     cerrarMesa(partida, n);
     dejarPasar(partida, mia, con, A.meses);
-    recordarA(partida, con, 'tratadoNo');
+    recordarA(partida, mia, con, 'tratadoNo');
     return anotar(partida, pais, 'tratadoDejado', hecho(partida, con));
   }
   if (n.hasta) return null;
@@ -531,7 +527,7 @@ export function votarTratado(
     if (n) cerrarMesa(partida, n);
     if (elOtro) {
       ponerTratado(partida, mia, pide.con, pide.abre);
-      recordarA(partida, pide.con, 'tratado');
+      recordarA(partida, mia, pide.con, 'tratado');
     } else dejarPasar(partida, mia, pide.con, A.meses);
   }
   const contado = anotar(partida, pais, tipo, hecho(partida, pide.con), {

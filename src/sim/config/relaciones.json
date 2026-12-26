@@ -1,0 +1,31 @@
+{
+  "$comentario": "Cómo se llevan los países (Fase 58): de −100 (enemigos) a 100 (aliados), por partes, para que en pantalla se vea de dónde sale cada punto. Cómo estaban en 2010: relaciones-2010.json, de scripts/datos/52-relaciones.ts.",
+  "$comentarioPartes": "«votos»: lo que une votar igual en las Naciones Unidas («igual») y lo que separa cada punto de distancia («distancia»); «libertades»: lo que une tener gobiernos parecidos y lo que separa cada punto de diferencia; «alianzas»: la más fuerte cuenta entera y las demás, esa parte («otras»), con un máximo; «comercio»: los puntos de quien más vende al otro, que se alcanzan con esa parte de sus ventas («lleno», %); «cercania»: por ser vecinos o de la misma región; «tratado»: por tener libre comercio; «sanciones»: por nivel; «ayuda»: por cada emergencia en la que se ha ayudado, con un máximo; «presion»: por pedir algo a cambio de no vender deuda; «acreedor»: por haberle prestado; «recuerdos»: cuántas veces lo que opina su líder, con un máximo.",
+  "partes": {
+    "votos": { "igual": 10, "distancia": -7 },
+    "libertades": { "igual": 9, "distancia": -0.26 },
+    "alianzas": { "otras": 0.3, "maximo": 44 },
+    "comercio": { "puntos": 14, "lleno": 16 },
+    "cercania": { "region": 5 },
+    "tratado": 5,
+    "sanciones": [0, -8, -16, -26],
+    "ayuda": { "vez": 8, "maximo": 26 },
+    "presion": -24,
+    "acreedor": 6,
+    "recuerdos": { "veces": 2, "maximo": 120 }
+  },
+  "$comentarioNiveles": "Desde cuántos puntos se llama a la relación de cada manera.",
+  "niveles": {
+    "aliado": 60,
+    "amigo": 32,
+    "cordial": 12,
+    "neutral": -12,
+    "tensa": -32,
+    "rival": -60,
+    "enemigo": -101
+  },
+  "$comentarioEco": "Lo que se le hace a un país también lo notan sus aliados y sus rivales («eco»): esa parte de los puntos, por lo que se llevan con él; solo desde esa relación («desde», en valor absoluto) y desde esos puntos («minimo»). «cuantos»: a cuántos países, como mucho.",
+  "eco": { "parte": 0.3, "desde": 45, "minimo": 1.5, "cuantos": 14 },
+  "$comentarioGuarda": "«guarda»: cuántos recuerdos se guardan entre dos países.",
+  "guarda": 6
+}

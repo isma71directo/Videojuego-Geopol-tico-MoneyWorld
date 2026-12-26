@@ -42,7 +42,8 @@ import { conImpuesto } from './impuestos';
 import { hayTratado } from './libre-comercio';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
-import { idDelLider, opinionDe, personajeDe, recordarle } from './personajes';
+import { idDelLider, opinionDe, personajeDe } from './personajes';
+import { apuntarEntreAduanas, opinionEntre } from './relaciones';
 import { habitantesDe } from './presupuesto';
 import { conRamas, FICHAS, RAMAS, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
 import {
@@ -152,14 +153,15 @@ export function anotar(
   if (aviso && pais === yoSoy(partida)) avisar(partida, hecho, importante);
   return hecho;
 }
-const recordar = (partida: Partida, aduana: string, tipo: keyof typeof config.recuerdos): void => {
+const recordar = (
+  partida: Partida,
+  de: string,
+  a: string,
+  tipo: keyof typeof config.recuerdos,
+  parte = 1,
+): void => {
   const { puntos, meses } = config.recuerdos[tipo];
-  recordarle(
-    partida.paises[yoSoy(partida)]!,
-    idDelLider(cabezaDe(partida, aduana)),
-    { tipo, puntos, meses },
-    partida.fecha,
-  );
+  apuntarEntreAduanas(partida, de, a, { tipo, puntos: puntos * parte, meses });
 };
 
 /** Lo que hay puesto ahora de lo que toca un cambio (el arancel, los puntos de más o la parte que entra). */
@@ -288,10 +290,11 @@ function politicaCon(p: Politica, c: CambioArancel, cambia: number): Politica {
   const contra = { ...p.contra, [c.contra]: { ...p.contra[c.contra], [c.grupo]: c.valor } };
   return { ...p, contra };
 }
-/** Lo que un país (o una unión) piensa del Gobierno del jugador; entre los demás, ni bien ni mal. */
+/** Lo que un país (o una unión) piensa de otro, de 0 a 100; del Gobierno del jugador, lo que piensa su líder. */
 export function opinionDeLa(partida: Partida, aduana: string, de: string): number {
-  if (!esMia(partida, de)) return 50;
-  const lider = personajeDe(partida, idDelLider(cabezaDe(partida, aduana)));
+  const quien = cabezaDe(partida, aduana);
+  if (!esMia(partida, de)) return opinionEntre(partida, quien, cabezaDe(partida, de));
+  const lider = personajeDe(partida, idDelLider(quien));
   return lider ? opinionDe(partida, lider) : 50;
 }
 /** La probabilidad de que un país responda a una barrera que le hace perder esa parte de lo que vende fuera. */
@@ -693,9 +696,9 @@ export function decidirAranceles(
     poner(partida, aduana, c);
     if (masBarrera) {
       paraMirar(partida, aduana, medidaDe(c));
-      if ('contra' in c && pais === yoSoy(partida)) recordar(partida, c.contra, 'arancel');
-    } else if ('contra' in c && c.valor === 0 && pais === yoSoy(partida)) {
-      recordar(partida, c.contra, 'arancelFuera');
+      if ('contra' in c) recordar(partida, aduana, c.contra, 'arancel');
+    } else if ('contra' in c && c.valor === 0) {
+      recordar(partida, aduana, c.contra, 'arancelFuera');
     }
     return anotar(partida, pais, 'arancelCambia', datos, { intensidad: 3 });
   }
@@ -753,9 +756,9 @@ function cumplir(partida: Partida, q: Queja, cumple: boolean): Acontecimiento | 
   const [mia, suya] = [esMia(partida, q.contra), esMia(partida, q.de)];
   if (cumple) {
     quitar(partida, q.contra, q.medida);
-    if (mia) recordar(partida, q.de, 'arancelFuera');
+    recordar(partida, q.contra, q.de, 'arancelFuera');
   } else {
-    if (mia) recordar(partida, q.de, 'omcIncumple');
+    recordar(partida, q.contra, q.de, 'omcIncumple');
     if (suya) {
       // (El jugador puede poner su arancel sin que le respondan.)
       const a = aduanaDeLa(partida, q.de);
@@ -825,6 +828,8 @@ export function castigar(
   const grupo = medida.clase === 'prima' ? medida.grupo : dondeDuele(partida, quien, a);
   const valor = fijo ?? entre(Math.round((veces * barrera) / 5) * 5, min, max);
   poner(partida, quien, { contra: a, grupo, valor }, true);
+  // (A quien responde se le entiende mejor que a quien empieza.)
+  recordar(partida, quien, a, 'arancel', 0.4);
   const puesto = partida.aduanas?.[quien]?.contra?.[a]?.[grupo];
   if (puesto) {
     puesto.por = medida;
@@ -988,6 +993,7 @@ function iniciativas(partida: Partida, azar: Azar): void {
     const vuelta = { ...c, valor: valorDeAhora(partida, aduana, c) } as CambioArancel;
     const datos = datosDelCambio(partida, aduana, c);
     poner(partida, aduana, c);
+    if ('contra' in c) recordar(partida, aduana, c.contra, 'arancel');
     aduanaDeLa(partida, aduana).sube = { desde: partida.fecha, cambio: vuelta };
     paraMirar(partida, aduana, medidaDe(c));
     contarlo(partida, aduana, c, datos);
@@ -1019,7 +1025,10 @@ function loQueSubiria(
     const n = vendiaEn2010(de) * parteDe(de, cabeza) * vende(de)[grupo];
     venden.set(aduanaDe(de), (venden.get(aduanaDe(de)) ?? 0) + n);
   }
-  const quienes = [...venden].sort((x, y) => y[1] - x[1]).slice(0, 3);
+  // (Antes a un rival que a un aliado.)
+  const nota = ([con, n]: [string, number]): number =>
+    n * (1.15 - opinionDeLa(partida, con, aduana) / 100);
+  const quienes = [...venden].sort((x, y) => nota(y) - nota(x)).slice(0, 3);
   if (!quienes.length) return null;
   return { contra: azar.elegir(quienes)[0], grupo, valor: puntos + 5 };
 }

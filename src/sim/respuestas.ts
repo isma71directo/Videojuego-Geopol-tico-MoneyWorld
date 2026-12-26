@@ -37,6 +37,7 @@ import { anotarDecision } from './decisiones-ia';
 import { comprarParaElEstado } from './inversion';
 import { cambiarConfianza, golpear, pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
+import { relacionEntre } from './relaciones';
 import type { Partida } from './partida';
 import { perderHabitantes } from './demografia';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
@@ -438,7 +439,16 @@ export function pedirAyudaExterior(
     if (otro.mercado?.programa || otro.economia.nivelRenta === 'bajo') return [];
     const cerca = otro.mercado?.region === estado.mercado?.region ? a.region : 1;
     const gratitud = otro.ayudadoPor?.[pais] ? a.gratitud : 1;
-    return [{ id, otro, peso: Math.sqrt(pibNominal(otro.economia)) * cerca * gratitud, gratitud }];
+    const relacion = relacionEntre(partida, id, pais);
+    if (relacion < a.relacionMinima) return [];
+    return [
+      {
+        id,
+        otro,
+        peso: Math.sqrt(pibNominal(otro.economia)) * cerca * gratitud * (1 + relacion / 100),
+        gratitud,
+      },
+    ];
   });
   let queda = a.tope * emergencia.necesidad;
   for (let i = 0; i < a.donantes + hecho.intensidad && candidatos.length > 0; i++) {

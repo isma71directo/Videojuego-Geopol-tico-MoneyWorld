@@ -352,11 +352,14 @@ export function conQuienTratar(partida: Partida, pais: string, cuantos = 6): str
     if (no && no !== 'muchas') continue;
     const cabeza = partida.paises[cabezaDe(partida, con)]!;
     const paga = 0.02 + arancelMedio(cabeza) / 100;
+    const opina = opinionDeLa(partida, con, mia);
+    if (opina < A.opinionMinima) continue;
     notas.push({
       con,
       nota:
-        venta(vende, mia, con, TODOS) * paga +
-        0.6 * venta(vende, con, mia, TODOS) * (0.02 + arancelMedio(partida.paises[pais]!) / 100),
+        (0.4 + (1.2 * opina) / 100) *
+        (venta(vende, mia, con, TODOS) * paga +
+          0.6 * venta(vende, con, mia, TODOS) * (0.02 + arancelMedio(partida.paises[pais]!) / 100)),
     });
   }
   return notas

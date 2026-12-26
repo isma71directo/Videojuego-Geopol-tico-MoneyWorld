@@ -7660,16 +7660,24 @@
         "deficit": "El déficit",
         "escandalo": "Los escándalos del último año",
         "dinero": "El dinero que recibe, frente a 2010",
-        "cercania": "Cercanía entre los dos países",
-        "ayuda": "La ayuda recibida en sus catástrofes",
+        "cercania": "Son países cercanos",
+        "ayuda": "La ayuda en las catástrofes",
         "presion": "La presión sobre su deuda",
-        "acreedor": "La deuda suya que se ha comprado",
+        "acreedor": "La deuda que uno ha comprado al otro",
         "lealtad": "Su lealtad",
         "cohesion": "La diferencia entre las regiones",
         "laboral": "La ley laboral, frente a la de 2010",
         "pensiones": "El sistema de pensiones, frente al de 2010",
         "sanidad": "El modelo sanitario, frente al de 2010",
-        "educacion": "El sistema educativo, frente al de 2010"
+        "educacion": "El sistema educativo, frente al de 2010",
+        "votos": "Lo que votan en las Naciones Unidas",
+        "libertades": "Lo que se parecen sus gobiernos",
+        "alianzas": "Las alianzas que comparten",
+        "amistad": "Una amistad de años",
+        "conflicto": "Un conflicto entre los dos países",
+        "comercio": "Lo que comercian",
+        "tratado": "El tratado de libre comercio",
+        "sanciones": "Las sanciones"
       },
       "recuerdos": {
         "conversacion": "La última conversación",
@@ -7700,7 +7708,8 @@
         "tratadoNo": "Una negociación rechazada",
         "tratadoRoto": "Un tratado roto",
         "sancion": "Las sanciones a su país",
-        "sancionFuera": "El fin de unas sanciones"
+        "sancionFuera": "El fin de unas sanciones",
+        "eco": "Lo que se hizo a un aliado o a un rival suyo"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",

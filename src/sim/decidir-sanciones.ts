@@ -29,7 +29,7 @@ import {
 } from './libre-comercio';
 import { preverConLosDemas, type PrevisionTratado } from './negociar-tratados';
 import type { Partida } from './partida';
-import { idDelLider, recordarle } from './personajes';
+import { apuntarEntreAduanas, relacionEntre } from './relaciones';
 import { aduanaDe, decidePorSuCuenta, esUnionAduanera, paisesDeLaAduana } from './tratados';
 
 const S = config.sanciones;
@@ -153,14 +153,9 @@ const guardar = (partida: Partida, sanciones: Sancion[]): void => {
   if (sanciones.length) partida.sanciones = sanciones;
   else delete partida.sanciones;
 };
-function recordarSancion(partida: Partida, con: string, puntos: number): void {
-  if (!puntos) return;
-  recordarle(
-    partida.paises[yoSoy(partida)]!,
-    idDelLider(cabezaDe(partida, con)),
-    { tipo: puntos < 0 ? 'sancion' : 'sancionFuera', puntos, meses: S.recuerda },
-    partida.fecha,
-  );
+function recordarSancion(partida: Partida, de: string, con: string, puntos: number): void {
+  const tipo = puntos < 0 ? 'sancion' : 'sancionFuera';
+  if (puntos) apuntarEntreAduanas(partida, de, con, { tipo, puntos, meses: S.recuerda });
 }
 /** Con un embargo se rompen los contratos y no se vende petróleo ni gas; al quitarlo, se puede volver a vender. */
 function embargar(partida: Partida, de: string, a: string, si: boolean): void {
@@ -233,12 +228,12 @@ export function sancionar(
       },
     ]);
     if (nivel === 3 && ya?.nivel !== 3) embargar(partida, de, a, true);
-    if (sube && esMia(partida, de)) {
-      recordarSancion(partida, a, S.opinion[nivel]! - S.opinion[ya?.nivel ?? 0]!);
+    if (sube) {
+      recordarSancion(partida, de, a, S.opinion[nivel]! - S.opinion[ya?.nivel ?? 0]!);
     }
   } else {
     guardar(partida, quedan);
-    if (ya && esMia(partida, de)) recordarSancion(partida, a, S.quitar);
+    if (ya) recordarSancion(partida, de, a, S.quitar);
   }
 }
 /** Lo que cuenta la noticia de una sanción. */
@@ -375,7 +370,11 @@ export function aQuienSancionarian(
     for (const de of ['USA', 'UE']) {
       // (El jugador decide las suyas; en su unión, se votan.)
       if (de === aduanaDe(a) || de === yoSoy(partida)) continue;
-      if (sancionDe(partida, de, a) || !azar.probabilidad(S.ia.mes)) continue;
+      if (sancionDe(partida, de, a)) continue;
+      // (A un aliado casi nunca; a un rival, antes.)
+      const relacion = relacionEntre(partida, cabezaDe(partida, de), a);
+      const veces = entre(1 - relacion / S.ia.relacion, S.ia.aliado, 2);
+      if (!azar.probabilidad(entre(S.ia.mes * veces, 0, 0.95))) continue;
       salen.push({ de, a, nivel: azar.probabilidad(0.35) ? 2 : 1 });
     }
   }

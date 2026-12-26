@@ -50,6 +50,7 @@ import type { Contrato } from './contratos';
 import type { Queja, Respuesta, Votacion } from './decidir-aranceles';
 import type { Sancion, Tratado, TratadoRoto } from './libre-comercio';
 import type { Propuesta } from './decidir-tratados';
+import type { Recuerdo } from './recuerdos';
 import type { Negociacion } from './negociar-tratados';
 import { ponerInversores, type Inversores } from './inversores';
 import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
@@ -196,6 +197,8 @@ export interface Partida {
   /** Con quién no se puede volver a negociar un tratado, y hasta cuándo. */
   sinTrato?: Record<string, string>;
   sanciones?: Sancion[];
+  /** Lo que recuerdan entre sí los demás países, por pares («FRA ITA»); lo del jugador, en sus reuniones (Fase 58). */
+  relaciones?: Record<string, Recuerdo[]>;
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];

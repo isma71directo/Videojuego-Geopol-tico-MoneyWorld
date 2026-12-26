@@ -50,6 +50,7 @@ for (const [de, lista] of Object.entries(datos.con)) {
 }
 /** Los territorios que dependen de otro país, y de cuál. */
 const DEPENDE = datos.dependen as Readonly<Record<string, string>>;
+export const deQuienDepende = (pais: string): string => DEPENDE[pais] ?? pais;
 /** ¿Decide su política comercial? (Los territorios que dependen de otro país, no: ni la cambian ni responden.) */
 export const decidePorSuCuenta = (aduana: string): boolean => !(aduana in DEPENDE);
 const mismoPais = (a: string, b: string): boolean => DEPENDE[a] === b || DEPENDE[b] === a;
