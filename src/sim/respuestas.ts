@@ -17,6 +17,7 @@ import {
   type TipoAcontecimiento,
 } from './acontecimientos';
 import type { Azar } from './azar';
+import pactos from './config/pactos-paises.json';
 import config from './config/respuestas.json';
 import configHechos from './config/acontecimientos.json';
 import {
@@ -38,6 +39,7 @@ import { comprarParaElEstado } from './inversion';
 import { cambiarConfianza, golpear, pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
 import { relacionEntre } from './relaciones';
+import { pactoEntre } from './pactos-paises';
 import type { Partida } from './partida';
 import { perderHabitantes } from './demografia';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
@@ -445,7 +447,12 @@ export function pedirAyudaExterior(
       {
         id,
         otro,
-        peso: Math.sqrt(pibNominal(otro.economia)) * cerca * gratitud * (1 + relacion / 100),
+        peso:
+          Math.sqrt(pibNominal(otro.economia)) *
+          cerca *
+          gratitud *
+          (1 + relacion / 100) *
+          (pactoEntre(partida, id, pais, 'defensa') ? pactos.defensa.ayuda : 1),
         gratitud,
       },
     ];

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import type { Acontecimiento } from '../src/sim/acontecimientos';
+import { crearAzar } from '../src/sim/azar';
 import {
   decidirDiplomacia,
   type AccionDiplomacia,
@@ -39,7 +40,7 @@ const SUELTO = /juego\.|\{\w+\}|undefined|NaN|\bPIB\b/;
 type Vista = typeof vistaCumbres;
 function abrir(vista: Vista, partida: Partida) {
   const decidir = vi.fn(({ accion }: { accion: AccionDiplomacia }) => {
-    decidirDiplomacia(partida, 'ESP', accion);
+    decidirDiplomacia(partida, 'ESP', accion, crearAzar(1));
     return Promise.resolve(true);
   });
   const { elemento } = vista({ partida, decidir } as unknown as Parameters<Vista>[0]);

@@ -1,0 +1,80 @@
+{
+  "$comentario": "Los pactos entre países (Fase 59): lo que piden, lo que dan y lo que obligan.",
+  "$comentarioTipos": "«pide»: la relación con la que el otro acepta una de cada dos veces; «puntos»: lo que mejora la relación mientras dura; «mes»: lo que cuesta (dólares al mes, con una producción de un billón); «vota»: lo vota el Parlamento, si lo hay; «gusta»: lo que se nota en la popularidad si cae bien ese país.",
+  "tipos": {
+    "noAgresion": { "pide": -20, "puntos": 4, "mes": 0, "vota": true, "gusta": 0.4 },
+    "defensa": { "pide": 46, "puntos": 9, "mes": 9000000, "vota": true, "gusta": 0.8 },
+    "tecnologia": { "pide": 16, "puntos": 4, "mes": 6500000, "vota": false, "gusta": 0.3 },
+    "energia": { "pide": 8, "puntos": 4, "mes": 0, "vota": false, "gusta": 0.3 },
+    "extradicion": { "pide": 6, "puntos": 3, "mes": 0, "vota": true, "gusta": 0.5 }
+  },
+  "$comentarioAcepta": "La probabilidad de que acepte: por cada «ancho» puntos de más o de menos. «ofrece»: los puntos que suma darle dinero en dos niveles, y lo que cuesta (parte de lo que produce el otro en un año, entre «cuesta.limites» dólares). «contesta» y «firma»: días hasta la respuesta y hasta la votación o la firma. «aLaVez»: cuántos se pueden negociar. «espera»: meses hasta poder volver a proponer lo mismo.",
+  "acepta": { "ancho": 9, "limites": [0.02, 0.97] },
+  "ofrece": [0, 9, 17],
+  "cuesta": { "parte": [0, 0.0002, 0.0005], "limites": [2000000, 1500000000] },
+  "contesta": [28, 50],
+  "firma": [30, 55],
+  "aLaVez": 3,
+  "espera": 8,
+  "$comentarioVoto": "En el Parlamento: el apoyo de partida y lo que suma que el país caiga bien (por cada punto de popularidad que daría).",
+  "voto": { "base": 0.14, "porPopularidad": 0.07 },
+  "$comentarioConflicto": "No agresión: además, cuánto se quita de los puntos malos que vienen de un conflicto, y como mucho cuántos. «sobra»: con esa relación o más no hace falta.",
+  "conflicto": { "parte": 0.35, "maximo": 14, "sobra": 25 },
+  "$comentarioDefensa": "Defensa: los puntos y los meses que pierden los países que se llevan mal con el aliado (desde esa relación), lo que cambia la probabilidad de que el aliado mande ayuda en una emergencia, los grupos que ya son una alianza militar y los países neutrales.",
+  "defensa": {
+    "rival": [-3, 30, -38],
+    "ayuda": 5,
+    "grupos": ["OTAN", "OTSC", "CCG", "cincoOjos"],
+    "neutrales": "CHE AUT IRL SWE FIN MLT CRI TKM LIE VAT"
+  },
+  "$comentarioTecnologia": "Tecnología: lo que crece al año la producción de un país por lo que aprende del otro (tanto por uno). Más si el otro es más rico por habitante (hasta «ventaja» veces) y grande («tamano»: con esa producción, todo). «tope»: lo máximo entre todos sus pactos.",
+  "tecnologia": {
+    "ano": 0.00022,
+    "minimo": 0.35,
+    "ventaja": 2.2,
+    "tamano": 900000000000,
+    "tope": 0.0011
+  },
+  "$comentarioEnergia": "Energía: quien compra petróleo o gas al otro ahorra (parte de lo que produce, por la parte que le compra) y no le cortan el suministro; quien vende, vende más (logaritmo). «tarda»: los meses hasta que se nota del todo. «desde»: la parte mínima de lo que se compra para que tenga sentido.",
+  "energia": { "ahorra": 0.0016, "vende": 0.03, "tarda": 12, "desde": 0.01 },
+  "$comentarioExtradicion": "Extradición: lo que se recupera al año de quienes huyen con dinero (parte de lo que produce el país), más con los países donde se esconde («esconden» y «veces»); con uno de pocas libertades («pocas»), la imagen empeora.",
+  "extradicion": {
+    "ano": 0.000018,
+    "veces": 7,
+    "tope": 0.0006,
+    "esconden": "CHE LUX LIE MCO AND PAN BHS SGP CYP MLT ARE VUT WSM MHL KNA BRB BLZ CRI URY LBN",
+    "pocas": 35,
+    "imagen": [-1.2, 24]
+  },
+  "$comentarioRomper": "Romper un pacto: lo que recuerda el otro (puntos y meses), la imagen (puntos y meses) y la popularidad. Un país también lo rompe si la relación baja «lejos» puntos por debajo de lo que pide (probabilidad al mes), o si se le sanciona.",
+  "romper": {
+    "recuerda": [-7, 40],
+    "imagen": [-1.5, 24],
+    "popularidad": -0.5,
+    "lejos": 34,
+    "mes": 0.1
+  },
+  "$comentarioPiden": "Lo que piden otros países, con días para contestar: uno propone un pacto (probabilidad al mes y cuántos puntos por encima de lo que pide); un aliado pide dinero en una emergencia grave (lo que cuesta, con una producción de un billón, y desde qué intensidad); y un país con extradición reclama a alguien (probabilidad al mes de cada uno). «si» y «no»: lo que recuerda (puntos y meses); «rompe»: la probabilidad de que rompa el pacto si se le dice que no.",
+  "piden": {
+    "dias": 25,
+    "pacto": { "mes": 0.05, "margen": 8, "no": [-1, 10] },
+    "apoyo": {
+      "intensidad": 4,
+      "coste": 45000000,
+      "si": [4, 36],
+      "no": [-6, 36],
+      "imagen": [-1, 18],
+      "popularidad": -0.3,
+      "rompe": 0.35
+    },
+    "extradita": {
+      "mes": 0.012,
+      "si": [2.5, 24],
+      "no": [-4, 24],
+      "popularidad": -0.7,
+      "rompe": 0.2
+    }
+  },
+  "$comentarioDemas": "Los pactos que firman los demás países entre sí: probabilidad al mes, y entre cuántos de los más importantes.",
+  "demas": { "mes": 0.22, "cuantos": 60, "margen": 6, "rompe": 0.02 }
+}

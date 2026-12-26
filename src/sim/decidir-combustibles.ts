@@ -35,6 +35,7 @@ import { conInfraestructuras, zonasDe } from './infraestructuras';
 import { grupoDe } from './ministros';
 import { esDeCombustible, impedimentoGasoducto, sitiosDeGasoducto } from './obras-gas';
 import { decidirObra, impedimentoNueva } from './obras-publicas';
+import { pactoEntre } from './pactos-paises';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos, totalIngresos } from './presupuesto';
 
@@ -455,7 +456,10 @@ function puedeCortar(partida: Partida, fecha: string, azar: Azar): void {
       if (c.vende < X.vende || c.corta) continue;
       const cerrado = estado.gabinete && grupoDe(estado.gabinete) ? X.cerrado : 1;
       if (!azar.probabilidad(X.alMes * cerrado)) continue;
-      const dependen = clientesDe(paises, vendedor, que).filter((x) => x.parte >= X.desde);
+      // (Con un pacto de energía no se corta.)
+      const dependen = clientesDe(paises, vendedor, que).filter(
+        (x) => x.parte >= X.desde && !pactoEntre(partida, vendedor, x.pais, 'energia'),
+      );
       if (dependen.length === 0) continue;
       const a = dependen[Math.floor(azar.siguiente() * dependen.length)]!;
       const [min, max] = X.meses as [number, number];

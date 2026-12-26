@@ -27,7 +27,7 @@ import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
 import { bienEnFrase } from './nombres-bienes';
-import { temaDeCumbre } from './nombres-diplomacia';
+import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
@@ -88,6 +88,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   visita: 'visita-oficial',
   cumbre: 'cumbre',
   invitacion: 'reloj-arena',
+  pacto: 'pacto',
   contrato: 'contrato',
   finContrato: 'contrato',
   concurso: 'concurso',
@@ -115,6 +116,14 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
 ]);
 
 /** Lo que cambia de una clase a otra: cómo se dice y a dónde lleva. */
+/** Dónde se contesta a cada cosa que piden. */
+const PESTANA_INVITA = {
+  visita: 'acciones',
+  cumbre: 'cumbres',
+  pacto: 'pactos',
+  apoyo: 'pactos',
+  extradita: 'pactos',
+} as const;
 function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
   const texto = (datos: Record<string, string | number> = {}, clase: string = x.clase): string =>
     t(`${a}.fechas.${clase}`, datos);
@@ -154,7 +163,18 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         ir: 'diplomacia/cumbres',
       };
     case 'invitacion':
-      return { texto: texto({ pais: nombrePais(x.invitacion.de) }), ir: 'diplomacia/acciones' };
+      return {
+        texto: texto({ pais: nombrePais(x.invitacion.de) }),
+        ir: `diplomacia/${PESTANA_INVITA[x.invitacion.clase]}`,
+      };
+    case 'pacto': {
+      const { con, tipo } = x.trato;
+      return {
+        texto: texto({ pais: nombrePais(con), pacto: nombrePacto(tipo) }, `pacto_${x.que}`),
+        ...(x.que === 'contesta' ? {} : { tono: 'cita' as const }),
+        ir: 'diplomacia/pactos',
+      };
+    }
     case 'contrato':
     case 'finContrato': {
       const { vende, compra, bien } = x.contrato;

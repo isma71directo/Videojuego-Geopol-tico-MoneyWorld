@@ -18,6 +18,7 @@ import datos from './config/relaciones-2010.json';
 import { sumarMeses } from './efectos';
 import { relacionPorEmbajadas } from './embajadas';
 import { relacionPorImagen } from './imagen';
+import { relacionPorPactos } from './pactos-paises';
 import { hayTratado, sancionesEntre } from './libre-comercio';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
@@ -47,6 +48,7 @@ export type MotivoRelacion =
   | 'prioritario'
   | 'suRival'
   | 'embajadas'
+  | 'pactos'
   | 'recuerdos';
 export interface ParteRelacion {
   motivo: MotivoRelacion;
@@ -56,7 +58,15 @@ export interface ParteRelacion {
 }
 type ConRelaciones = Pick<
   Partida,
-  'paises' | 'jugador' | 'fecha' | 'relaciones' | 'tratados' | 'rotos' | 'sanciones' | 'embajadas'
+  | 'paises'
+  | 'jugador'
+  | 'fecha'
+  | 'relaciones'
+  | 'tratados'
+  | 'rotos'
+  | 'sanciones'
+  | 'embajadas'
+  | 'pactos'
 >;
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -206,6 +216,10 @@ export function partesDeLaRelacion(
     }
   }
   sumar('embajadas', relacionPorEmbajadas(partida, a, b));
+  sumar(
+    'pactos',
+    relacionPorPactos(partida, a, b, partes.find((x) => x.motivo === 'conflicto')?.puntos),
+  );
   const { veces, maximo } = P.recuerdos;
   const recuerdan = suma(
     recuerdosEntre(partida, a, b).map((r) => puntosDelRecuerdo(r, partida.fecha)),

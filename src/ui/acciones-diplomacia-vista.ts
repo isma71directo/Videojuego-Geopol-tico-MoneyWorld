@@ -26,6 +26,7 @@ import {
   primerDiaLibre,
   type Cumbre,
   type Discurso,
+  type Invitacion,
   type MotivoVisita,
   type SentidoVisita,
   type Visita,
@@ -58,7 +59,13 @@ import {
   tonoDe,
 } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
-import { listaDePaises, nombreEmbajada, temaDeCumbre } from './nombres-diplomacia';
+import {
+  conPocasLibertades,
+  listaDePaises,
+  nombreEmbajada,
+  nombrePacto,
+  temaDeCumbre,
+} from './nombres-diplomacia';
 import type { VistaRefrescable } from './vista-refrescable';
 import './estilos/acciones-diplomacia.css';
 
@@ -152,7 +159,7 @@ export function filaDeOpciones<T extends string>(
 
 // ── El país ──
 
-function elPais(contexto: Contexto, con: string): HTMLElement {
+export function elPais(contexto: Contexto, con: string): HTMLElement {
   const { partida, pais, repintar } = contexto;
   const puntos = relacionEntre(partida, pais, con);
   const paises = Object.keys(partida.paises)
@@ -499,10 +506,45 @@ function laAgenda(contexto: Contexto): HTMLElement {
       : nota(t(`${g}.nada`)),
   );
 }
+/** Lo que se dice de cada cosa que piden. */
+function textoDeLaInvitacion(x: Invitacion): { titulo: string; texto: string } {
+  const i = `${a}.invitacion.${x.clase}`;
+  const pais = nombrePais(x.de);
+  switch (x.clase) {
+    case 'visita':
+      return {
+        titulo: t(`${i}.titulo`, { pais }),
+        texto: t(`${i}.texto`, {
+          motivo: t(`${a}.visita.motivos.${x.motivo}`).toLocaleLowerCase('es'),
+        }),
+      };
+    case 'cumbre':
+      return {
+        titulo: t(`${i}.titulo`, { pais, tema: temaDeCumbre(x.tema) }),
+        texto: t(`${i}.texto`, { lista: listaDePaises(x.quienes) }),
+      };
+    case 'pacto':
+      return {
+        titulo: t(`${i}.titulo`, { pais, pacto: nombrePacto(x.pacto) }),
+        texto: t(`${v}.pactos.obliga.${x.pacto}`, { pais }),
+      };
+    case 'apoyo':
+      return {
+        titulo: t(`${i}.titulo`, { pais }),
+        texto: t(`${i}.texto`, { hecho: t(`juego.hechos.tipos.${x.hecho}.nombre`) }),
+      };
+    case 'extradita':
+      return {
+        titulo: t(`${i}.titulo`, { pais }),
+        texto: t(`${i}.${conPocasLibertades(x.de) ? 'textoPocas' : 'texto'}`),
+      };
+  }
+}
 export function laInvitacion({ partida, pais, hacer }: Contexto): HTMLElement[] {
   const x = partida.paises[pais]!.diplomacia?.invitacion;
   if (!x) return [];
   const i = `${a}.invitacion`;
+  const viaje = x.clase === 'visita' || x.clase === 'cumbre';
   const dia = diaDeLaInvitacion(partida, x);
   const dias = x.clase === 'visita' ? config.visitas.dias.viene : config.cumbres.dias;
   const coste = costeDeLaInvitacion(partida, x);
@@ -511,44 +553,41 @@ export function laInvitacion({ partida, pais, hacer }: Contexto): HTMLElement[] 
     sonar(si ? 'agendaPuesta' : 'boton');
     hacer({ responde: { id: x.id, si } });
   };
+  const textos = textoDeLaInvitacion(x);
   return [
     el(
       'section',
-      { class: 'banco__panel acciones-dip__invita', 'data-parte': 'invitacion' },
+      {
+        class: 'banco__panel acciones-dip__invita',
+        'data-parte': 'invitacion',
+        'data-clase': x.clase,
+      },
       el(
         'div',
         { class: 'diplomacia__cabeza' },
-        icono(x.clase === 'visita' ? 'visita-oficial' : 'cumbre'),
+        icono(ICONO_INVITACION[x.clase]),
         bandera(x.de),
         el(
           'div',
           {},
-          el(
-            'strong',
-            {},
-            t(`${i}.${x.clase}.titulo`, {
-              pais: nombrePais(x.de),
-              tema: x.clase === 'cumbre' ? temaDeCumbre(x.tema) : '',
-            }),
-          ),
+          el('strong', {}, textos.titulo),
           el('small', {}, t(`${i}.hasta`, { fecha: formatearFechaLarga(x.hasta) })),
         ),
       ),
-      nota(
-        x.clase === 'visita'
-          ? t(`${i}.visita.texto`, {
-              motivo: t(`${a}.visita.motivos.${x.motivo}`).toLocaleLowerCase('es'),
-            })
-          : t(`${i}.cumbre.texto`, { lista: listaDePaises(x.quienes) }),
-      ),
-      cifras(
-        cifra(
-          t(`${i}.dia`),
-          dia ? textoTramo(dia, dias) : t(`${i}.ocupado`),
-          dia ? undefined : 'mal',
-        ),
-        cifra(t(`${a}.visita.coste`), dolares(coste)),
-      ),
+      nota(textos.texto),
+      viaje || coste
+        ? cifras(
+            viaje
+              ? cifra(
+                  t(`${i}.dia`),
+                  dia ? textoTramo(dia, dias) : t(`${i}.ocupado`),
+                  dia ? undefined : 'mal',
+                )
+              : null,
+            cifra(t(`${a}.visita.coste`), dolares(coste)),
+          )
+        : null,
+      viaje ? null : nota(t(`${i}.siNo.${x.clase}`, { pais: nombrePais(x.de) })),
       el(
         'div',
         { class: 'gob__acciones' },
@@ -562,3 +601,10 @@ export function laInvitacion({ partida, pais, hacer }: Contexto): HTMLElement[] 
     ),
   ];
 }
+const ICONO_INVITACION = {
+  visita: 'visita-oficial',
+  cumbre: 'cumbre',
+  pacto: 'pacto',
+  apoyo: 'mano-corazon',
+  extradita: 'esposas',
+} as const;

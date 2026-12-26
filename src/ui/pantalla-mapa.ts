@@ -146,6 +146,7 @@ import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
 import { vistaAccionesDiplomaticas } from './acciones-diplomacia-vista';
 import { vistaCumbres } from './cumbres-vista';
+import { vistaPactos } from './pactos-paises-vista';
 import { mirarRelacion, vistaImagen, vistaRelaciones } from './diplomacia-vista';
 import { relacionEntre } from '../sim/relaciones';
 import type { Paso } from '../sim/rutas';
@@ -1359,10 +1360,11 @@ export function abrirPantallaMapa(
     };
   };
   /** Lo que se puede hacer con otro país, o las cumbres (Fase 59). */
-  const verConOtros = ({ con, tema }: NonNullable<Acontecimiento['diplomacia']>) => {
-    const pestana = tema ? 'cumbres' : 'acciones';
+  const verConOtros = ({ con, tema, pacto, pide }: NonNullable<Acontecimiento['diplomacia']>) => {
+    const pestana = tema ? 'cumbres' : pacto || pide ? 'pactos' : 'acciones';
+    const ver = { cumbres: 'verCumbres', pactos: 'verPactos', acciones: 'verAcciones' } as const;
     return {
-      texto: t(`juego.diplomacia.${tema ? 'verCumbres' : 'verAcciones'}`),
+      texto: t(`juego.diplomacia.${ver[pestana]}`),
       ir: `diplomacia/${pestana}`,
       alPulsar: () => {
         if (con && !tema) mirarRelacion(partida!, con);
@@ -2193,6 +2195,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => vistaAccionesDiplomaticas(deDiplomacia).elemento,
     );
     ponerContenidoPestana('diplomacia', 'cumbres', () => vistaCumbres(deDiplomacia).elemento);
+    ponerContenidoPestana('diplomacia', 'pactos', () => vistaPactos(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
     ponerContenidoPestana(

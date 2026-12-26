@@ -192,7 +192,7 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
     case 'limites':
       return decidirLimites(partida, pais, accion.accion, azar) !== null;
     case 'diplomacia':
-      return decidirDiplomacia(partida, pais, accion.accion) !== false;
+      return decidirDiplomacia(partida, pais, accion.accion, azar) !== false;
     case 'imagen':
       return decidirImagen(partida, pais, accion.accion) !== null;
     case 'rutas':

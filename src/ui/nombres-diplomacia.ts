@@ -4,7 +4,10 @@ import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { NivelEmbajada } from '../sim/embajadas';
 import type { MotivoImagen } from '../sim/imagen';
+import type { TipoPacto } from '../sim/pactos-paises';
+import { libertadesDe } from '../sim/relaciones';
 import type { TemaCumbre } from '../sim/viajes';
+import config from '../sim/config/pactos-paises.json';
 import { nombrePais } from './hechos-vista';
 
 const v = 'juego.diplomacia';
@@ -17,14 +20,20 @@ export const listaDePaises = (ids: readonly string[]): string =>
 export const notaDeImagen = (n: number): string => Math.round(n).toLocaleString('es-ES');
 
 export const nombreEmbajada = (nivel: NivelEmbajada): string => t(`${v}.embajadas.${nivel}`);
+/** «un pacto de energía». */
+export const nombrePacto = (tipo: TipoPacto): string => t(`${v}.pactos.un.${tipo}`);
+/** ¿Es un país con pocas libertades? (Entregarle a alguien empeora la imagen.) */
+export const conPocasLibertades = (pais: string): boolean =>
+  libertadesDe(pais) < config.extradicion.pocas;
 /** «economía y empleo». */
 export const temaDeCumbre = (tema: TemaCumbre): string => t(`${v}.temasCumbre.${tema}`);
 
 /** Los datos de una noticia sobre embajadas, visitas y cumbres (Fase 59). */
 export function datosDeDiplomacia({
   pais,
+  tipo,
   diplomacia: h,
-}: Pick<Acontecimiento, 'pais' | 'diplomacia'>): Record<string, string> {
+}: Pick<Acontecimiento, 'pais' | 'tipo' | 'diplomacia'>): Record<string, string> {
   if (!h) return {};
   const n = `${v}.noticia`;
   const [suyo, otro] = [nombrePais(pais), h.con ? nombrePais(h.con) : ''];
@@ -56,6 +65,22 @@ export function datosDeDiplomacia({
         ...{ lista, paisSede: nombrePais(h.sede) },
       });
     }
+  }
+  if (h.pacto) datos.unPacto = nombrePacto(h.pacto);
+  if (h.pide) {
+    datos.pideTitular = t(`${n}.pide.${h.pide}.titular`, { ...de, unPacto: datos.unPacto ?? '' });
+    datos.pideTexto = t(`${n}.pide.${h.pide}.texto`, {
+      hecho: h.hecho ? t(`juego.hechos.tipos.${h.hecho}.nombre`) : '',
+    });
+  }
+  if (h.pacto && h.como) {
+    // (Lo que contesta el otro, o si se cumple lo que pide.)
+    const que =
+      tipo === 'pactoRespuesta' ? 'respuesta' : h.pacto === 'defensa' ? 'apoyo' : 'extradita';
+    datos.pactoTitular = t(`${n}.${que}.${h.como}.titular`, { ...de, unPacto: datos.unPacto! });
+    datos.pactoTexto = t(`${n}.${que}.${h.como}.texto`, {
+      fecha: h.hasta ? formatearFechaLarga(h.hasta) : '',
+    });
   }
   if (h.hasta) datos.hastaCuando = formatearFechaLarga(h.hasta);
   return datos;

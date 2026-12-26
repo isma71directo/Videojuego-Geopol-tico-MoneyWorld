@@ -91,6 +91,7 @@ export type LeyVotada =
   | 'industria'
   | 'empresas'
   | 'tratado'
+  | 'pacto'
   | TipoLey;
 
 export type FactorVoto =

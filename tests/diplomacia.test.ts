@@ -54,7 +54,7 @@ const SIN = Object.keys(base.paises).filter(
 const pais = (partida: Partida, id = 'ESP'): EstadoPais => partida.paises[id]!;
 const suya = (partida: Partida) => pais(partida).diplomacia!;
 const hacer = (partida: Partida, accion: AccionDiplomacia) =>
-  decidirDiplomacia(partida, 'ESP', accion);
+  decidirDiplomacia(partida, 'ESP', accion, crearAzar(1));
 /** Pasan los meses hasta que alguien pide algo. */
 function hastaQuePidan(partida: Partida, clase: 'visita' | 'cumbre') {
   for (let i = 0; i < 400; i++) {

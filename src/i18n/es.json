@@ -926,6 +926,10 @@
           "cumbres": {
             "titulo": "Cumbres",
             "texto": "Organizar una cumbre: el tema, los invitados, quién iría y la probabilidad de que acabe en acuerdo."
+          },
+          "pactos": {
+            "titulo": "Pactos",
+            "texto": "No agresión, defensa, tecnología, energía y extradición: lo que da cada pacto, a lo que obliga y si el otro país acepta."
           }
         }
       },
@@ -4703,6 +4707,41 @@
           "nombre": "Invitación a una cumbre",
           "titular": "{paisCon} invita a {pais} a una cumbre sobre {temaCumbre}",
           "texto": "Se puede contestar hasta el {hastaCuando}."
+        },
+        "pactoRespuesta": {
+          "nombre": "Respuesta a un pacto",
+          "titular": "{pactoTitular}",
+          "texto": "{pactoTexto}"
+        },
+        "pactoFirmado": {
+          "nombre": "Pacto firmado",
+          "titular": "{pais} y {paisCon} firman {unPacto}",
+          "texto": "Entra en vigor hoy."
+        },
+        "pactoRechazado": {
+          "nombre": "Pacto rechazado",
+          "titular": "El Parlamento rechaza {unPacto} con {paisCon}",
+          "texto": "Se puede volver a proponer dentro de unos meses."
+        },
+        "pactoRoto": {
+          "nombre": "Pacto roto",
+          "titular": "{pais} rompe {unPacto} con {paisCon}",
+          "texto": "Se pierde lo que daba y la relación empeora."
+        },
+        "pactoPide": {
+          "nombre": "Petición por un pacto",
+          "titular": "{pideTitular}",
+          "texto": "{pideTexto} Se puede contestar hasta el {hastaCuando}."
+        },
+        "pactoApoyo": {
+          "nombre": "Ayuda a un aliado",
+          "titular": "{pactoTitular}",
+          "texto": "{pactoTexto}"
+        },
+        "pactoExtradita": {
+          "nombre": "Petición de extradición",
+          "titular": "{pactoTitular}",
+          "texto": "{pactoTexto}"
         }
       },
       "clases": {
@@ -7912,7 +7951,12 @@
         "visitaCancelada": "Una visita o una cumbre cancelada",
         "noAcepta": "Una invitación rechazada",
         "aceptaInvitacion": "Una invitación aceptada",
-        "embajadaMenos": "El recorte de una embajada"
+        "embajadaMenos": "El recorte de una embajada",
+        "pactoNo": "Un pacto que se rechazó",
+        "pactoRoto": "Un pacto roto",
+        "pactoRival": "Un pacto de defensa con un rival",
+        "pactoCumple": "Una petición aceptada",
+        "pactoFalla": "Una petición rechazada"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8541,7 +8585,10 @@
           "visita_va": "Viaje oficial a {pais}",
           "visita_viene": "Visita oficial del líder de {pais}",
           "cumbre": "Cumbre en {pais} sobre {tema}",
-          "invitacion": "Fin del plazo para contestar a la invitación de {pais}"
+          "invitacion": "Fin del plazo para contestar a {pais}",
+          "pacto_contesta": "{pais} contesta sobre {pacto}",
+          "pacto_vota": "Se vota {pacto} con {pais}",
+          "pacto_firma": "Se firma {pacto} con {pais}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8571,7 +8618,8 @@
           "mision": "Misión",
           "visita": "Visita",
           "cumbre": "Cumbre",
-          "invitacion": "Invitación"
+          "invitacion": "Invitación",
+          "pacto": "Pacto"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -14254,7 +14302,8 @@
         "prioritario": "País prioritario",
         "suRival": "Prioridad dada a un rival suyo",
         "recuerdos": "Lo que se recuerda",
-        "embajadas": "Embajadas"
+        "embajadas": "Embajadas",
+        "pactos": "Pactos"
       },
       "porque": {
         "defensa": "acuerdo de defensa",
@@ -14495,6 +14544,50 @@
           },
           "texto": "Se celebra en {paisSede}, con {lista}.",
           "solo": "Se celebra en {paisSede}."
+        },
+        "pide": {
+          "pacto": {
+            "titular": "{paisCon} propone {unPacto} a {pais}",
+            "texto": "Se puede aceptar o decir que no."
+          },
+          "apoyo": {
+            "titular": "{paisCon} pide ayuda a {pais}, su aliado",
+            "texto": "Motivo: {hecho}."
+          },
+          "extradita": {
+            "titular": "{paisCon} pide que {pais} le entregue a una persona",
+            "texto": "El tratado de extradición obliga a contestar."
+          }
+        },
+        "respuesta": {
+          "bien": {
+            "titular": "{paisCon} acepta {unPacto} con {pais}",
+            "texto": "Se vota o se firma el {fecha}."
+          },
+          "mal": {
+            "titular": "{paisCon} no quiere {unPacto} con {pais}",
+            "texto": "Se puede volver a proponer dentro de unos meses."
+          }
+        },
+        "apoyo": {
+          "bien": {
+            "titular": "{pais} ayuda a {paisCon}, su aliado",
+            "texto": "La relación mejora."
+          },
+          "mal": {
+            "titular": "{pais} no ayuda a {paisCon}, su aliado",
+            "texto": "La relación y la imagen empeoran."
+          }
+        },
+        "extradita": {
+          "bien": {
+            "titular": "{pais} entrega a {paisCon} a una persona",
+            "texto": "La relación mejora, pero parte de la población protesta."
+          },
+          "mal": {
+            "titular": "{pais} no entrega a {paisCon} a una persona",
+            "texto": "La relación empeora."
+          }
         }
       },
       "mapa": {
@@ -14680,7 +14773,24 @@
           "dia": "Días",
           "ocupado": "Coincide con otra cita",
           "si": "Aceptar",
-          "no": "Decir que no"
+          "no": "Decir que no",
+          "pacto": {
+            "titulo": "{pais} propone {pacto}"
+          },
+          "apoyo": {
+            "titulo": "{pais} pide ayuda como aliado",
+            "texto": "Motivo: {hecho}."
+          },
+          "extradita": {
+            "titulo": "{pais} pide que se le entregue a una persona",
+            "texto": "Vive en el país y la buscan por llevarse dinero.",
+            "textoPocas": "Vive en el país y la buscan por criticar a su Gobierno. Entregarla empeora la imagen."
+          },
+          "siNo": {
+            "pacto": "Si se acepta, se vota o se firma en unas semanas.",
+            "apoyo": "Si no se ayuda, {pais} puede romper el pacto de defensa.",
+            "extradita": "Si no se entrega, {pais} puede romper el tratado de extradición."
+          }
         }
       },
       "cumbres": {
@@ -14740,7 +14850,105 @@
         "programada": "Cumbre sobre {tema}",
         "van": "Van {lista}."
       },
-      "verCumbres": "Ver las cumbres"
+      "verCumbres": "Ver las cumbres",
+      "verPactos": "Ver los pactos",
+      "pactos": {
+        "titulo": "Proponer un pacto",
+        "nota": "Cada pacto da algo y obliga a algo. El otro país contesta en unas semanas; después se vota, si hace falta, y se firma.",
+        "tipos": {
+          "noAgresion": "No agresión",
+          "defensa": "Defensa mutua",
+          "tecnologia": "Tecnología",
+          "energia": "Energía",
+          "extradicion": "Extradición"
+        },
+        "un": {
+          "noAgresion": "un pacto de no agresión",
+          "defensa": "un pacto de defensa mutua",
+          "tecnologia": "un pacto de tecnología",
+          "energia": "un pacto de energía",
+          "extradicion": "un tratado de extradición"
+        },
+        "acepta": "Acepta: {n}",
+        "enVigor": "En vigor",
+        "queDa": "Lo que da",
+        "queObliga": "A lo que obliga",
+        "da": {
+          "noAgresion": "Baja la tensión: se quita parte de los puntos malos que vienen de un conflicto.",
+          "defensa": "Si hay una catástrofe o una crisis grave, es mucho más fácil que {pais} mande ayuda.",
+          "tecnologia": "Se aprende de {pais}: el país produce {dinero} más cada año que pasa.",
+          "tecnologiaCorto": "produce {dinero} más cada año",
+          "tope": "Ya hay bastantes pactos de tecnología: otro más no enseña nada nuevo.",
+          "ahorra": "Se compra más barato el petróleo y el gas de {pais}: {dinero} al año, y no se corta el suministro.",
+          "ahorraCorto": "ahorra {dinero} al año",
+          "vende": "Se vende más a {pais} ({n}).",
+          "extradicion": "Se recupera dinero de quienes huyen: {dinero} al año.",
+          "extradicionCorto": "recupera {dinero} al año"
+        },
+        "obliga": {
+          "noAgresion": "Si se sanciona a {pais}, el pacto se rompe y empeora la imagen.",
+          "defensa": "Hay que ayudar a {pais} cuando lo pida. Decir que no puede romper el pacto.",
+          "tecnologia": "Hay que pagar todos los meses los proyectos comunes.",
+          "energia": "Si se rompe, se pierde lo ganado.",
+          "extradicion": "De vez en cuando, {pais} pide que se le entregue a alguien.",
+          "molesta": "Les sienta mal a sus rivales: {lista}.",
+          "imagen": "En {pais} hay pocas libertades: empeora la imagen."
+        },
+        "ofrecer": "Ofrecer dinero",
+        "sinDinero": "Nada",
+        "dinero": "{dinero}",
+        "aceptaria": "Acepta",
+        "pide": "Con {pais} hace falta una relación de {pide} para que acepte una de cada dos veces. Hoy es de {hay}.",
+        "votos": "En el Parlamento",
+        "deVotos": "{si} sí, {no} no, {dudan} dudan",
+        "relacion": "Relación",
+        "popularidad": "Popularidad",
+        "alMes": "Cuesta al mes",
+        "facilita": "Haber hablado de seguridad en una visita o una cumbre suma {n} puntos.",
+        "proponer": "Proponer el pacto",
+        "no": {
+          "suya": "{pais} forma parte del país.",
+          "suyaCorto": "No se puede",
+          "territorio": "{pais} es un territorio de otro país.",
+          "territorioCorto": "No se puede",
+          "noReconocido": "No hay relaciones diplomáticas: uno de los dos no reconoce al otro.",
+          "noReconocidoCorto": "Sin relaciones",
+          "sinRelaciones": "No hay relaciones diplomáticas con {pais}. Solo se puede firmar un pacto de no agresión.",
+          "sinRelacionesCorto": "Sin relaciones",
+          "ya": "Ya hay un pacto como este con {pais}.",
+          "yaCorto": "En vigor",
+          "aliados": "{pais} ya es un aliado militar: no hace falta.",
+          "aliadosCorto": "Ya hay alianza",
+          "neutral": "Uno de los dos países es neutral y no firma pactos de defensa.",
+          "neutralCorto": "País neutral",
+          "union": "Los dos países están en la Unión Europea, que ya lo incluye.",
+          "unionCorto": "Ya en la Unión",
+          "sinEnergia": "Ninguno de los dos países le compra petróleo ni gas al otro.",
+          "sinEnergiaCorto": "Sin comercio",
+          "sancion": "Hay sanciones entre los dos países: antes hay que quitarlas.",
+          "sancionCorto": "Hay sanciones",
+          "sobra": "La relación con {pais} ya es buena: no hace falta.",
+          "sobraCorto": "No hace falta",
+          "negociando": "Ya se está negociando.",
+          "pronto": "Se puede volver a proponer a partir del {fecha}.",
+          "muchos": "Se pueden negociar {n} a la vez.",
+          "dinero": "No hay dinero suficiente en la tesorería."
+        },
+        "negociando": "Se están negociando",
+        "contesta": "Contesta antes del {fecha}",
+        "seVota": "Acepta. Se vota el {fecha}",
+        "seFirma": "Acepta. Se firma el {fecha}",
+        "dejar": "Dejarlo",
+        "enVigorTitulo": "En vigor",
+        "desde": "Desde el {fecha}",
+        "ninguno": "No hay ningún pacto en vigor.",
+        "romper": {
+          "boton": "Romper",
+          "titulo": "¿Romper el pacto con {pais}?",
+          "texto": "Se pierde lo que da. {pais} lo recordará durante años ({n} puntos menos), y empeorarán la imagen y la popularidad.",
+          "aceptar": "Romper el pacto"
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -15092,7 +15300,8 @@
       "imagen-mundo": "Imagen en el mundo",
       "visita-oficial": "Visita oficial",
       "cumbre": "Cumbre",
-      "embajada": "Embajada"
+      "embajada": "Embajada",
+      "pacto": "Pacto entre países"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

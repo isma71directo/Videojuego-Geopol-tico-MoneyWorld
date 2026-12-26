@@ -51,6 +51,7 @@ import { ponerMercado, type MercadoMundial } from './mercado-mundial';
 import { ponerRutas, type Rutas } from './rutas';
 import { ponerDiplomacia } from './decidir-diplomacia';
 import type { Embajadas } from './embajadas';
+import type { Pacto } from './pactos-paises';
 import { ponerImagen, type ImagenPais } from './imagen';
 import type { DiplomaciaPais } from './viajes';
 import { libertadesDe } from './relaciones';
@@ -212,6 +213,8 @@ export interface Partida {
   relaciones?: Record<string, Recuerdo[]>;
   /** Las embajadas que han cambiado desde 2010 («ESP>FRA»): src/sim/embajadas.ts (Fase 59). */
   embajadas?: Embajadas;
+  /** Los pactos entre países que hay en vigor: src/sim/pactos-paises.ts (Fase 59). */
+  pactos?: Pacto[];
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];

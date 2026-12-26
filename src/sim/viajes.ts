@@ -2,8 +2,10 @@
  * Lo que se guarda de la diplomacia del país del jugador (Fase 59) y los días que ocupa en la agenda: las visitas oficiales y las
  * cumbres no pueden coincidir entre sí ni con una reunión. Motor puro, sin interfaz.
  */
+import type { TipoHecho } from './acontecimientos';
 import config from './config/diplomacia.json';
 import { sumarDias } from './efectos';
+import type { TipoPacto, TratoPacto } from './pactos-paises';
 import type { Partida } from './partida';
 
 export const MOTIVOS_VISITA = ['comercio', 'seguridad', 'cultura', 'acercar'] as const;
@@ -41,6 +43,10 @@ export interface Cumbre {
 export type Invitacion = { id: string; de: string; desde: string; hasta: string } & (
   | { clase: 'visita'; motivo: MotivoVisita }
   | { clase: 'cumbre'; tema: TemaCumbre; quienes: string[] }
+  /** Propone un pacto, pide ayuda como aliado (y qué le ha pasado) o reclama a alguien. */
+  | { clase: 'pacto'; pacto: TipoPacto }
+  | { clase: 'apoyo'; hecho: TipoHecho }
+  | { clase: 'extradita' }
 );
 export interface DiplomaciaPais {
   /** Todos sus diplomáticos, y las plazas que llegan más adelante. */
@@ -56,6 +62,9 @@ export interface DiplomaciaPais {
   /** Lo que cuenta para firmar un pacto con un país, y hasta cuándo. */
   facilita?: Record<string, { puntos: number; hasta: string }>;
   invitacion?: Invitacion;
+  /** Los pactos que se están negociando, y hasta cuándo no se puede volver a proponer uno («FRA energia»). */
+  tratos?: TratoPacto[];
+  sinPacto?: Record<string, string>;
   /** Cuándo pidió algo otro país por última vez. */
   pidieron?: string;
 }

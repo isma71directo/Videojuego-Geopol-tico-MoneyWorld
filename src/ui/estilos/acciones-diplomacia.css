@@ -114,3 +114,26 @@
   background: var(--superficie-2);
   color: var(--texto);
 }
+
+.diplomacia .acciones-dip__pactos .contratos__tipo {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.acciones-dip__pacto {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.acciones-dip__pacto dt {
+  margin-block-start: 0.3rem;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.acciones-dip__pacto dd {
+  margin: 0;
+}

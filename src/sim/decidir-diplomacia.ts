@@ -5,7 +5,7 @@
  * Nada es gratis: las embajadas y los diplomáticos cuestan dinero todos los meses, cerrar una molesta, y una visita o una cumbre
  * pueden salir mal. Motor puro, sin interfaz; parámetros en src/sim/config/diplomacia.json.
  */
-import { avisar, conDatos, type Acontecimiento } from './acontecimientos';
+import { avisar, conDatos, type Acontecimiento, type TipoHecho } from './acontecimientos';
 import type { Azar } from './azar';
 import { conComercio } from './comercio';
 import config from './config/diplomacia.json';
@@ -26,6 +26,16 @@ import {
   type NivelEmbajada,
 } from './embajadas';
 import type { Sistema } from './motor';
+import {
+  costeDeLoQuePiden,
+  decidirPactos,
+  pactosCadaDia,
+  pactosCadaMes,
+  quienPidePacto,
+  responderPacto,
+  type AccionPactos,
+} from './decidir-pactos';
+import { elOtro, pactosDe, ventasPorPacto, type TipoPacto } from './pactos-paises';
 import type { Partida } from './partida';
 import { apuntarEntre, relacionEntre } from './relaciones';
 import {
@@ -35,6 +45,7 @@ import {
   primerDiaLibre,
   TEMAS_CUMBRE,
   type DiplomaciaPais,
+  type Invitacion,
   type Discurso,
   type MotivoVisita,
   type SentidoVisita,
@@ -54,6 +65,7 @@ import {
 const { embajadas: E, visitas: V, cumbres: C } = config;
 
 export type AccionDiplomacia =
+  | AccionPactos
   | { embajada: { en: string; nivel: NivelEmbajada } }
   | { plazas: true }
   | { visita: PideVisita & { desde: string } }
@@ -78,6 +90,10 @@ export interface HechoDiplomacia {
   sede?: string;
   quienes?: string[];
   cuantas?: number;
+  /** Un pacto; o lo que piden: uno nuevo, ayuda (y por qué) o a alguien que huyó. */
+  pacto?: TipoPacto;
+  pide?: 'pacto' | 'apoyo' | 'extradita';
+  hecho?: TipoHecho;
   /** Hasta cuándo se puede contestar, y el día que propone. */
   hasta?: string;
   desde?: string;
@@ -102,6 +118,7 @@ export function decidirDiplomacia(
   partida: Partida,
   pais: string,
   accion: AccionDiplomacia,
+  azar: Azar,
 ): Acontecimiento | boolean {
   const estado = partida.paises[pais];
   const suya = estado?.diplomacia;
@@ -164,8 +181,12 @@ export function decidirDiplomacia(
     return true;
   }
   if ('cancela' in accion) return cancelar(partida, suya, accion.cancela);
+  if ('pacto' in accion || 'dejaTrato' in accion || 'rompePacto' in accion)
+    return decidirPactos(partida, accion, azar);
   const { id, si } = accion.responde;
-  return typeof si === 'boolean' && suya.invitacion?.id === id && responder(partida, suya, si);
+  return (
+    typeof si === 'boolean' && suya.invitacion?.id === id && responder(partida, suya, si, azar)
+  );
 }
 /** Cancelar una visita o una cumbre: se pierde parte del dinero y les sienta mal. */
 export const LO_QUE_VUELVE = 0.5;
@@ -191,8 +212,9 @@ function cancelar(partida: Partida, suya: DiplomaciaPais, id: string): boolean {
 /** El día en el que sería lo que propone la invitación: el suyo o el primero libre después. */
 export function diaDeLaInvitacion(
   partida: Partida,
-  { clase, desde }: { clase: 'visita' | 'cumbre'; desde: string },
+  { clase, desde }: Pick<Invitacion, 'clase' | 'desde'>,
 ): string | null {
+  if (clase !== 'visita' && clase !== 'cumbre') return partida.fecha;
   const dias = clase === 'visita' ? V.dias.viene : C.dias;
   // (La fecha de una cumbre no la pone quien va.)
   if (clase === 'cumbre') {
@@ -206,14 +228,18 @@ export function costeDeLaInvitacion(
   partida: Partida,
   invitacion: NonNullable<DiplomaciaPais['invitacion']>,
 ): number {
+  if (invitacion.clase !== 'visita' && invitacion.clase !== 'cumbre')
+    return costeDeLoQuePiden(partida, invitacion);
   return invitacion.clase === 'visita'
     ? costeDeLaVisita(partida, 'viene', invitacion.motivo)
     : C.invitan.coste * Math.max(0.25, escalaDe(partida.paises[partida.jugador.paisId]!));
 }
-function responder(partida: Partida, suya: DiplomaciaPais, si: boolean): boolean {
+function responder(partida: Partida, suya: DiplomaciaPais, si: boolean, azar: Azar): boolean {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais]!;
   const x = suya.invitacion!;
+  if (x.clase !== 'visita' && x.clase !== 'cumbre')
+    return responderPacto(partida, suya, x, si, azar);
   if (!si) {
     const [puntos, meses] = (x.clase === 'visita' ? V.pide.rechaza : C.invitan.noVa) as [
       number,
@@ -256,8 +282,11 @@ function responder(partida: Partida, suya: DiplomaciaPais, si: boolean): boolean
 export function ponerLoQueVenden(partida: Partida, pais: string): void {
   const estado = partida.paises[pais];
   if (!conComercio(estado)) return;
-  const cerca = dondeHaCambiado(partida, pais)
-    .map((en) => [en, Math.round(1e5 * ventasPorEmbajada(partida, pais, en)) / 1e5] as const)
+  const suma = (...x: [Partida, string, string]): number =>
+    Math.round(1e5 * (ventasPorEmbajada(...x) + ventasPorPacto(...x))) / 1e5;
+  const con = pactosDe(partida, pais).map((p) => elOtro(p, pais));
+  const cerca = [...new Set([...dondeHaCambiado(partida, pais), ...con])]
+    .map((en) => [en, suma(partida, pais, en)] as const)
     .filter(([, n]) => n);
   if (cerca.length) estado.comercio.cerca = Object.fromEntries(cerca);
   else delete estado.comercio.cerca;
@@ -288,6 +317,25 @@ function invitan(partida: Partida, azar: Azar): void {
   const { fecha } = partida;
   if (suya.invitacion || (suya.pidieron && sumarMeses(suya.pidieron, V.pide.descanso) > fecha))
     return;
+  const pide = quienPidePacto(partida, azar);
+  if (pide) {
+    suya.invitacion = pide;
+    suya.pidieron = fecha;
+    const { de, hasta } = pide;
+    const hecho = anotarDiplomacia(
+      partida,
+      pais,
+      'pactoPide',
+      {
+        ...{ con: de, hasta, pide: pide.clase },
+        ...(pide.clase === 'pacto' ? { pacto: pide.pacto } : {}),
+        ...(pide.clase === 'apoyo' ? { hecho: pide.hecho } : {}),
+      },
+      { intensidad: pide.clase === 'apoyo' ? 3 : 1 },
+    );
+    avisar(partida, hecho, pide.clase === 'apoyo');
+    return;
+  }
   const visita = quienPideVisita(partida, azar);
   const cumbre = visita ? null : quienInvita(partida, azar);
   const { de } = visita ?? cumbre ?? {};
@@ -325,7 +373,8 @@ function cadaDia(partida: Partida, fecha: string, azar: Azar): void {
     avisar(partida, celebrarCumbre(partida, cumbre, azar), cumbre.sede === partida.jugador.paisId);
   }
   // (No contestar es decir que no.)
-  if (suya.invitacion && suya.invitacion.hasta < fecha) responder(partida, suya, false);
+  if (suya.invitacion && suya.invitacion.hasta < fecha) responder(partida, suya, false, azar);
+  pactosCadaDia(partida, fecha, azar);
 }
 function cadaMes(partida: Partida, azar: Azar): void {
   const pais = partida.jugador.paisId;
@@ -343,9 +392,13 @@ function cadaMes(partida: Partida, azar: Azar): void {
     responden(partida, azar);
     invitan(partida, azar);
   }
+  pactosCadaMes(partida, azar);
   seVisitan(partida, azar);
   olvidarEmbajadas(partida);
-  const cambian = new Set(Object.keys(partida.embajadas ?? {}).map((x) => x.split('>')[0]!));
+  const cambian = new Set([
+    ...Object.keys(partida.embajadas ?? {}).map((x) => x.split('>')[0]!),
+    ...(partida.pactos ?? []).filter((p) => p.tipo === 'energia').flatMap((p) => p.entre),
+  ]);
   for (const [id, x] of Object.entries(partida.paises))
     if (cambian.has(id) || x.comercio?.cerca) ponerLoQueVenden(partida, id);
 }
