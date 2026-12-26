@@ -259,7 +259,12 @@ function convocar(partida: Partida, fecha: string): Hijo[] {
 }
 
 /** En la ficha de otro país: lo que piensa quien lo gobierna y el botón para reunirse. */
-export function reunirseConSuLider(partida: Partida, pais: string): HTMLElement | null {
+export function reunirseConSuLider(
+  partida: Partida,
+  pais: string,
+  /** Ver la relación con su país (Fase 58). */
+  verRelacion?: () => void,
+): HTMLElement | null {
   const personaje = personajeDe(partida, idDelLider(pais));
   if (!personaje) return null;
   return crearVista('gob reuniones__lider', (elemento) => {
@@ -271,6 +276,14 @@ export function reunirseConSuLider(partida: Partida, pais: string): HTMLElement 
         el('span', {}, t(`${a}.opinion`)),
         medidorDeOpinion(opinionDe(partida, personaje)),
       ),
+      ...(verRelacion
+        ? [
+            boton(t('juego.diplomacia.verCorto'), verRelacion, {
+              class: 'boton boton--pequeno',
+              'data-foco': 'ver-relacion',
+            }),
+          ]
+        : []),
       ...(suyo ? [suyo] : []),
     );
   }).elemento;

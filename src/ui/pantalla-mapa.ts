@@ -140,6 +140,7 @@ import {
   parteDelProducto,
   unidadDelProducto,
 } from './producto-mapa';
+import { crearCambiosDeRelacion } from './relaciones-mapa';
 import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
 import { mirarRelacion, vistaImagen, vistaRelaciones } from './diplomacia-vista';
@@ -2473,6 +2474,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       )
     : null;
   if (pasos) lienzo.after(pasos.elemento);
+  // Lo que cambia la relación con otros países, unos segundos (tarea f58-t4).
+  const relaciones = partida ? crearCambiosDeRelacion(mapa, partida) : null;
+  if (relaciones) lienzo.after(relaciones.elemento);
   const apagones = partida
     ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
     : null;
@@ -2512,8 +2516,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     : null;
   if (propagacion) lienzo.after(propagacion.elemento);
   const miPais = partida?.jugador.paisId;
+  /** Lo que ha cambiado la relación con otros países: se ve y suena. */
+  function mirarRelaciones(): void {
+    const [cambio] = relaciones?.refrescar() ?? [];
+    if (cambio) {
+      reproducir(cambio.puntos > 0 ? 'relacionMejora' : 'relacionEmpeora');
+      if (capa?.id === 'relaciones') pintarCapa();
+    }
+  }
   function refrescarMarcas(): void {
     marcas?.refrescar();
+    mirarRelaciones();
     yacimientos?.refrescar();
     const nuevos = contagio?.refrescar() ?? [];
     if (nuevos.length > 0) {
@@ -2569,6 +2582,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     flujos?.refrescar();
     comercio?.refrescar();
     pasos?.refrescar();
+    mirarRelaciones();
     apagones?.refrescar();
     if (cobertura?.refrescar().length) reproducir('coberturaEnElMapa');
     sequias?.refrescar();
@@ -2579,6 +2593,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     flujos?.colocar();
     comercio?.colocar();
     pasos?.colocar();
+    relaciones?.colocar();
     apagones?.colocar();
     cobertura?.colocar();
     sequias?.colocar();
@@ -2884,7 +2899,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     ...(pais!.id !== partida.jugador.paisId
                       ? {
                           // (Hablar con quien lo gobierna: Fase 34.)
-                          reunirse: () => reunirseConSuLider(partida, pais!.id),
+                          reunirse: () =>
+                            reunirseConSuLider(partida, pais!.id, () => {
+                              mirarRelacion(partida, pais!.id);
+                              abrirElemento('diplomacia', 'relaciones');
+                            }),
                           comparar: {
                             con: conjunto!.paises[partida.jugador.paisId]!.nombre,
                             alPulsar: () => {

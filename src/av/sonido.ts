@@ -128,6 +128,9 @@ export type Efecto =
   | 'abreEmpresa'
   | 'empresaApurada'
   | 'compraEmpresa'
+  | 'relacionMejora'
+  | 'relacionEmpeora'
+  | 'sintoniaCampana'
   | 'llegaInversion'
   | 'sirenaBarco'
   | 'seVaEmpresa'
@@ -679,6 +682,32 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0, frecuencia: 220, duracion: 0.28, volumen: 0.05 },
     { forma: 'triangle', inicio: 0.34, frecuencia: 146, duracion: 0.54, volumen: 0.13 },
     { forma: 'triangle', inicio: 0.34, frecuencia: 220, duracion: 0.54, volumen: 0.055 },
+  ],
+  // La relación con otro país mejora: dos notas que se juntan en un acorde.
+  relacionMejora: [
+    { forma: 'sine', inicio: 0, duracion: 0.3, frecuencia: 392, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.16, duracion: 0.42, frecuencia: 493.9, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.32, duracion: 0.5, frecuencia: 587.3, volumen: 0.08 },
+  ],
+  // Y si empeora, las notas se separan y la última queda sin resolver.
+  relacionEmpeora: [
+    { forma: 'triangle', inicio: 0, duracion: 0.26, frecuencia: 370, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.18, duracion: 0.3, frecuencia: 311.1, volumen: 0.1 },
+    {
+      forma: 'triangle',
+      inicio: 0.38,
+      duracion: 0.46,
+      frecuencia: 261.6,
+      frecuenciaFinal: 220,
+      volumen: 0.09,
+    },
+  ],
+  // Un anuncio de una campaña de imagen.
+  sintoniaCampana: [
+    { forma: 'triangle', inicio: 0, duracion: 0.16, frecuencia: 523.3, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.14, duracion: 0.16, frecuencia: 659.3, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.28, duracion: 0.16, frecuencia: 784, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.44, duracion: 0.42, frecuencia: 1046.5, volumen: 0.09 },
   ],
   llegaInversion: [
     {

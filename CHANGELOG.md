@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.59.0 - 2026-12-26
+
+Fase 58: relaciones internacionales.
+
+### Añadido
+
+- **Mundo › Diplomacia, pestaña «Relaciones»:** los países más cercanos y los más alejados, y de dónde sale cada punto de la relación con cualquiera. Se ve también con quién se lleva bien y mal cada uno.
+- **Países prioritarios:** hasta tres. La relación mejora poco a poco, cuesta dinero todos los meses y molesta a sus rivales.
+- **Lo que pasa en el mundo:** cuando ocurre algo grave en otro país, se puede apoyar o criticar a su Gobierno, viendo antes lo que cambia.
+- **Pestaña «Imagen»:** cómo se ve al país en el mundo, de 0 a 100, por qué cambia y para qué sirve. Atrae o aleja empresas de fuera, ventas y turistas, y cambia la relación con todos.
+- **Campañas de imagen** de un año, que convencen menos si lo que se hace las desmiente.
+- **Capa del mapa «Relaciones»:** cómo se lleva cada país con el que se escoja.
+- **Audiovisual:** una línea une a los dos países en el mapa cuando su relación cambia de golpe, con los puntos y su sonido; iconos nuevos y sintonía de las campañas.
+- En la ficha de cada país, un botón lleva a su relación con el propio.
+
+### Cambiado
+
+- Lo que se le hace a un país lo notan también sus aliados y sus rivales.
+- Si el Gobierno reprime una protesta, los países con más libertades lo critican.
+
+### Corregido
+
+- Las partidas guardadas antes de la 0.58.1 reciben al cargarse los precios del mercado mundial y las rutas por mar.
+
 ## 0.58.3 - 2026-12-26
 
 Mejora del comercio, tercera y última parte.

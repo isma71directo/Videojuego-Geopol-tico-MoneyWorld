@@ -1845,11 +1845,42 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 
 ### 6.19 Diplomacia y organizaciones internacionales
 
-- **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas.
+- **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas (hechas: v0.59.0).
 - **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos.
 - **Organizaciones (estado de 2010):** ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, Unión Africana, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial, OMC.
   - Votaciones (resoluciones de la ONU, sanciones, adhesiones), requisitos de entrada y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…).
 - **Imagen internacional:** derechos humanos, democracia, fiabilidad. Afecta a la inversión, el turismo y los apoyos.
+
+**Relaciones e imagen (v0.59.0), en Mundo › Diplomacia.** La relación entre dos países es una suma, y cada punto tiene su motivo:
+
+- **Lo de 2010:** lo que votan en las Naciones Unidas, las libertades de cada uno, sus alianzas, las amistades y los conflictos
+  conocidos, lo que comercian y si son de la misma región.
+- **Lo que pasa en la partida:** tratados, sanciones, ayuda en las emergencias, préstamos, la imagen de los dos y lo que cada uno
+  recuerda. Lo que se le hace a un país también lo notan sus aliados y sus rivales.
+- **Para qué sirve:** contratos, tratados, préstamos, inversión, ayuda en las emergencias y votos en la Unión.
+
+**Imagen internacional**, de 0 a 100. Empieza en la de 2010 (Canadá, 85; España, 77; Rusia, 47; Corea del Norte, 8) y se mueve
+despacio hacia lo que sale de sumar los motivos:
+
+- **La bajan** los impagos, la represión, los disturbios, la corrupción, quitar empresas sin pagar, romper contratos y tratados,
+  cerrar la frontera a quien huye y las sanciones de otros, sobre todo si pesan mucho en el mundo.
+- **La suben** ayudar a otros países, acoger refugiados, las leyes contra la corrupción, cumplir lo que se firma y los logros. Lo
+  que se repite mucho cuenta hasta un límite. Todo se va olvidando, y si no pasa nada no mejora sola.
+- **Para qué sirve:** frente a la de 2010, atrae o aleja a las empresas de fuera (hasta 7 puntos), cambia lo que se vende y los
+  turistas que llegan, y mejora o empeora la relación con todos, más con los países con más libertades.
+
+**Decisiones**
+
+- **Países prioritarios,** hasta tres: hasta 16 puntos más en dos años y medio. Cuestan dinero cada mes y bajan la relación con sus
+  rivales. Si se dejan, se pierde lo ganado y lo recuerdan.
+- **Pronunciarse** cuando pasa algo grave en otro país, una vez por asunto y en 50 días: 7 puntos más o menos con él, y algo con
+  sus aliados y sus rivales. Apoyar a quien reprime cuesta imagen; criticarlo da un poco. Se ve antes de decidir.
+- **Campañas de imagen** de un año, de tres tamaños. Con una mala situación, dan mucho menos.
+- Si el Gobierno del jugador reprime una protesta, los países con más peso y más libertades lo critican.
+
+Se avisa de la imagen solo si cambia 5 puntos en medio año. Los demás países se mueven por las mismas reglas y a veces pagan una
+campaña. La capa «Relaciones» del mapa enseña cómo se lleva cada país con el que se escoja. Los parámetros están en
+`src/sim/config/relaciones.json` e `imagen.json`.
 
 ### 6.20 Ejército y guerras
 
@@ -3956,6 +3987,12 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Las zonas peligrosas se protegen con barcos de guerra, que cuestan dinero cada mes; si nadie protege, el peligro crece. También se puede ayudar a abrir un paso cortado | Que las rutas tengan decisiones y no solo malas noticias. | 6.10 quater |
 | 26/12/2026 | Egipto y Panamá deciden el peaje y las obras de su canal: un peaje más alto cobra más por barco, pero pierde barcos y relaciones | Que también haya algo que ganar con las rutas. | 6.10 quater |
 | 26/12/2026 | Capa del mapa «Mercado de un producto» y barcos por las rutas en la capa del comercio, con los canales y estrechos marcados | Parte audiovisual de la mejora del comercio. | 6.10 quater, 7.1 |
+| 26/12/2026 | La relación entre dos países es una nota de −100 a 100 que se suma por partes, cada una con su motivo; lo que se le hace a un país también lo notan sus aliados y sus rivales, y sirve para contratos, tratados, préstamos, inversión y votos | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 9 |
+| 26/12/2026 | Imagen internacional de cada país, de 0 a 100: cambia con lo que se hace dentro y fuera, se va olvidando y atrae o aleja empresas, ventas y turistas. No sube sola | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Hasta tres países prioritarios: la relación mejora poco a poco, cuesta dinero cada mes y molesta a sus rivales; dejarlos se recuerda | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | El Gobierno puede apoyar o criticar al de otro país cuando pasa algo grave en él; apoyar a quien reprime cuesta imagen, y los países con más libertades critican al del jugador si reprime | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Campañas de imagen de un año, de tres tamaños, que convencen menos si lo que se hace las desmiente | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Pantalla Mundo › Diplomacia («Relaciones» e «Imagen»), capa del mapa con las relaciones del país que se escoja y una línea con los puntos cuando una relación cambia de golpe | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 7.1, 8 |
 
 ---
 

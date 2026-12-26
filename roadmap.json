@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.58.3",
-  "actualizado": "2026-12-26T21:33:45Z",
-  "faseActiva": "fase-58",
+  "versionActual": "0.59.0",
+  "actualizado": "2026-12-26T21:37:17Z",
+  "faseActiva": "fase-59",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 58: pantalla Mundo › Diplomacia, con las relaciones (de dónde sale cada punto, países prioritarios y lo que pasa en el mundo) y la imagen internacional (motivos, para qué sirve y campañas), y capa del mapa con la relación de cada país con el que se escoja.",
-    "siguientePaso": "f58-t4: animación en el mapa cuando cambia una relación, con sus sonidos e iconos; después se cierra la 0.59.0",
+    "resumen": "Cerrada la Fase 58 (v0.59.0): relaciones entre países con sus motivos, imagen internacional, países prioritarios, declaraciones, campañas, pantalla Diplomacia y capa del mapa con las relaciones.",
+    "siguientePaso": "Fase 59 (acciones diplomáticas): f59-t1, embajadas, visitas oficiales y cumbres.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.3 (fases 36 a 57 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64) y de la mejora del comercio (65 a 70), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.59.0 (fases 36 a 58 y la mejora del comercio). Mientras tanto se sigue con la Fase 59 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70) y de la Fase 59 (71 a 76), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2895,7 +2895,7 @@
       "dependeDe": ["fase-57"],
       "hechoCuando": "Las relaciones de 2010 son reconocibles",
       "pruebaJugador": "Ver en la capa de relaciones los aliados de EE. UU. y los de Rusia",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f58-t1",
@@ -2921,9 +2921,9 @@
         {
           "id": "f58-t4",
           "titulo": "Audiovisual: animación de los cambios de relación en el mapa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -6087,6 +6087,18 @@
         "Egipto y Panamá deciden el peaje y las obras de su canal",
         "En el mapa, los barcos van por sus rutas y dan el rodeo si hace falta; los pasos cortados se ven siempre",
         "Capa nueva del mapa: qué países venden o compran más de cada producto"
+      ]
+    },
+    {
+      "version": "0.59.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Relaciones entre todos los países, de −100 a 100, con el motivo de cada punto: alianzas, conflictos, comercio, tratados, sanciones y lo que se recuerda",
+        "Lo que se le hace a un país también lo notan sus aliados y sus rivales",
+        "Imagen internacional de cada país, que atrae o aleja empresas, ventas y turistas",
+        "Hasta tres países prioritarios, declaraciones a favor o en contra de otros Gobiernos y campañas de imagen",
+        "Pantalla Mundo › Diplomacia, con las pestañas «Relaciones» e «Imagen»",
+        "Capa del mapa con las relaciones del país que se escoja, y una línea con los puntos cuando una relación cambia"
       ]
     }
   ]

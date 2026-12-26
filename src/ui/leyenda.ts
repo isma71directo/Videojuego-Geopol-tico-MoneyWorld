@@ -39,7 +39,10 @@ export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {
   // (Cómo se llama ese tramo de la relación: «Aliado: 60 o más».)
   const { desde, hasta } = entrada;
   const nivel = nivelDeRelacion(desde ?? hasta! - 1);
-  return t('juego.diplomacia.mapa.tramo', { nivel: t(`juego.diplomacia.niveles.${nivel}`), texto });
+  return t('juego.diplomacia.mapa.tramo', {
+    nivel: t(`juego.diplomacia.niveles.${nivel}`),
+    texto: `${texto.charAt(0).toLocaleLowerCase('es')}${texto.slice(1)}`,
+  });
 }
 function tramo(capa: CapaDatos, entrada: EntradaLeyenda): string {
   const fin = sufijo(capa);

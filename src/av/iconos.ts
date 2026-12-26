@@ -100,6 +100,8 @@ import lata from './iconos/lata.svg?raw';
 import cafe from './iconos/cafe.svg?raw';
 import canal from './iconos/canal.svg?raw';
 import rutaMar from './iconos/ruta-mar.svg?raw';
+import prioridad from './iconos/prioridad.svg?raw';
+import imagenMundo from './iconos/imagen-mundo.svg?raw';
 import vaina from './iconos/vaina.svg?raw';
 import leche from './iconos/leche.svg?raw';
 import papel from './iconos/papel.svg?raw';
@@ -611,6 +613,8 @@ const ICONOS = {
   'central-eolica': centralEolica,
   canal,
   'ruta-mar': rutaMar,
+  prioridad,
+  'imagen-mundo': imagenMundo,
   limite,
   'linea-electrica': lineaElectrica,
   gasoducto,

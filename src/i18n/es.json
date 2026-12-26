@@ -14180,7 +14180,6 @@
     "diplomacia": {
       "ver": "Ver las relaciones",
       "verImagen": "Ver la imagen del país",
-      "verFuera": "Ver lo que pasa en el mundo",
       "sinDatos": "No hay datos de este país.",
       "niveles": {
         "aliado": "Aliado",
@@ -14431,7 +14430,8 @@
         "francofonia": "Francofonía",
         "surDeAsia": "Asociación de Asia del Sur"
       },
-      "cancelar": "Cancelar"
+      "cancelar": "Cancelar",
+      "verCorto": "Relación"
     }
   },
   "hojaDeRuta": {
@@ -14778,7 +14778,9 @@
       "concurso": "Concurso",
       "limite": "Límite a la exportación",
       "canal": "Canales y estrechos",
-      "ruta-mar": "Ruta por mar"
+      "ruta-mar": "Ruta por mar",
+      "prioridad": "País prioritario",
+      "imagen-mundo": "Imagen en el mundo"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -14943,7 +14945,10 @@
       "llegaInversion": "Llega una inversión",
       "seVaEmpresa": "Una empresa se va",
       "sirenaBarco": "Sirena de un barco mercante",
-      "selloDeAduana": "Sello de aduana"
+      "selloDeAduana": "Sello de aduana",
+      "relacionMejora": "Mejora una relación",
+      "relacionEmpeora": "Empeora una relación",
+      "sintoniaCampana": "Sintonía de una campaña"
     },
     "economia": {
       "titulo": "Economía de un país",
