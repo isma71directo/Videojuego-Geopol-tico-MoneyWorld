@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.48.0",
-  "actualizado": "2026-12-26T00:02:48Z",
-  "faseActiva": "fase-48",
+  "versionActual": "0.49.0",
+  "actualizado": "2026-12-26T08:09:22Z",
+  "faseActiva": "fase-49",
   "ultimaSesion": {
-    "fecha": "2026-12-25",
-    "resumen": "Fase 48 (Telecomunicaciones) en marcha: motor de internet terminado (f48-t1 y f48-t2). Red por regiones, dueño, ayudas y obligaciones, frecuencias 4G/5G/6G, redes del Estado, control de internet, ciberataques con rescate y centros de datos.",
-    "siguientePaso": "Cerrar la 0.49.0: GDD, registro de cambios y PR; después, Fase 49 (vivienda y agua)",
+    "fecha": "2026-12-26",
+    "resumen": "Cerrada la Fase 48 (v0.49.0): internet por regiones, propiedad de la red, frecuencias 4G/5G/6G, control de internet, ciberataques con rescate, centros de datos, pestaña «Internet» y capa del mapa.",
+    "siguientePaso": "Fase 49 (vivienda y agua): f49-t1, vivienda por regiones (precio, alquiler, vivienda pública, límite al alquiler, ayudas y personas sin hogar).",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.48.0 (fases 36 a 47). Mientras tanto se sigue con la Fase 48 en la misma rama.",
-      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.49.0 (fases 36 a 48). Mientras tanto se sigue con la Fase 49 en la misma rama.",
+      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, obras de agua; 22, ríos compartidos.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2446,7 +2446,7 @@
       "dependeDe": ["fase-47"],
       "hechoCuando": "Las telecomunicaciones influyen en la economía",
       "pruebaJugador": "Desplegar fibra en una región y comprobar el efecto",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f48-t1",
@@ -5819,6 +5819,20 @@
         "Capa «Energía que compra fuera» en el mapa, con los recorridos del petróleo y el gas en movimiento",
         "Residuos nucleares que se acumulan: más sitio en las centrales, almacén en una región, almacén profundo o enviarlos a otro país",
         "Accidentes nucleares que cierran parte de las centrales de una región y paran las demás para revisarlas"
+      ]
+    },
+    {
+      "version": "0.49.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Internet por regiones: hogares con fibra y población con la red móvil más nueva, con lo que ponen las empresas y lo que pone el Estado",
+        "Despliegues del Estado en una región, con su coste, su duración y lo que mejora la conexión",
+        "Propiedad de la red: varias empresas, una sola o una empresa pública; con ayudas o cobertura obligatoria",
+        "Redes 4G, 5G y 6G: el Estado reparte las frecuencias de tres maneras; no repartirlas deja atrás al país",
+        "Control de internet en cuatro niveles, con lo que frena y lo que cuesta",
+        "Ciberseguridad y ciberataques con rescate: pagar o recuperar los datos",
+        "Centros de datos que buscan electricidad barata, buena conexión e internet libre",
+        "Pestaña «Internet» en Infraestructuras y en el Ministerio de Telecomunicaciones, y capa «Conexión a internet» en el mapa"
       ]
     }
   ]

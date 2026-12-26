@@ -7,6 +7,27 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.49.0 - 2026-12-26
+
+Fase 48: telecomunicaciones.
+
+### Añadido
+
+- **Internet por regiones:** hogares con fibra y población con la red móvil más nueva. Las empresas llegan antes a las ciudades.
+- **Despliegues del Estado:** fibra o antenas en una región, hasta el 80, el 95 o el 100 %.
+- **Propiedad de la red:** varias empresas, una sola o una empresa pública, con ayudas o cobertura obligatoria.
+- **Redes 4G, 5G y 6G:** se instalan cuando el Estado reparte las frecuencias. Hay tres maneras de hacerlo.
+- **Control de internet:** libre, vigilado, censurado o cortado.
+- **Ciberseguridad y rescates:** un ciberataque fuerte bloquea un servicio, y se paga o se recuperan los datos.
+- **Centros de datos,** con las ayudas y lo que los atrae.
+- **Pestaña «Internet»** y capa **«Conexión a internet»** en el mapa, con antenas en las regiones a las que llega la red.
+
+### Cambiado
+
+- La producción y la educación notan la conexión del país frente a otros de renta parecida.
+- Los ciberataques aumentan cada año y dependen de la ciberseguridad.
+- La electricidad que se gasta incluye los centros de datos.
+
 ## 0.48.0 - 2026-12-25
 
 Fase 47: combustibles y pantalla de Energía.

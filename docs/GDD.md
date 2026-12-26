@@ -1220,6 +1220,41 @@ Los parámetros están en `src/sim/config/combustibles.json` y `src/sim/config/r
 - **Ciberseguridad:** nivel de protección frente a ciberataques de otros países (relacionado con espionaje y guerra).
 - **Control de internet:** de libre a censurado (ley); afecta a libertades, estabilidad y opinión pública.
 
+### 6.7 bis Cómo funciona internet (Fase 48)
+
+**La red de cada región.** Cada región tiene hogares con fibra y población con la red móvil más nueva. Las empresas llegan primero a las ciudades y a las regiones con más renta; en el campo se quedan cortas. El Estado puede llevar la fibra o las antenas a una región hasta el 80, el 95 o el 100 %: se paga mientras dura el despliegue y después las empresas pagan un alquiler. Caben tres despliegues a la vez.
+
+**La conexión del país** va de 0 a 100 y reúne el internet fijo, el móvil y la parte de la población que lo usa. Lo que cuenta es la distancia con los países de renta parecida: quien se queda atrás pierde producción y calidad de la educación, y quien se adelanta las gana. En los servicios se nota más que en el campo.
+
+**De quién es la red:**
+
+| Propiedad           | A favor                                | En contra                                            |
+| ------------------- | -------------------------------------- | ---------------------------------------------------- |
+| Varias empresas     | Buen precio y ritmo rápido             | Al campo llegan tarde                                |
+| Una sola empresa    | El Estado ingresa dinero al concederla | Más cara y más lenta: menos personas usan internet   |
+| Empresa pública     | Llega a más sitios y cobra menos       | Comprarla es caro, va más despacio y se paga al año  |
+
+Entre un cambio y otro tienen que pasar dos años. Con empresas se pueden dar **ayudas** (el Estado paga del 20 al 60 % de la red) o exigir una **cobertura obligatoria** (no cuesta dinero, pero sube el precio).
+
+**Las redes móviles nuevas** (4G desde julio de 2011, 5G desde julio de 2019, 6G desde julio de 2030) no se instalan hasta que el Estado reparte las frecuencias: a la mejor oferta (más ingresos, más lento y más caro), a precio moderado o con cobertura obligatoria (pocos ingresos y llega al campo). No repartirlas deja atrás al país.
+
+**El control de internet** tiene cuatro niveles: libre, vigilado, censurado y cortado. Cuanto más control, menos protestas y menos efecto de las malas noticias, y también menos producción, popularidad, confianza y centros de datos. Donde hay elecciones, la justicia puede anular la censura o el corte.
+
+**La ciberseguridad.** Los ciberataques aumentan cada año: con el mismo gasto, el riesgo sube. Un ataque fuerte bloquea un servicio (hospitales, impuestos, transporte, energía, universidades o policía) y hay doce días para decidir:
+
+- **Pagar el rescate:** se resuelve antes, pero una de cada cinco veces no devuelven los datos y durante dos años hay más ataques.
+- **Recuperar los datos:** el servicio funciona peor de uno a cinco meses. Es lo que ocurre si no se decide nada.
+
+Atacar a otros países llega con los servicios secretos (Fase 60).
+
+**Los centros de datos** se instalan donde la electricidad es barata, la conexión es buena e internet es libre, o donde hay ayudas. Dan producción y empleo, y gastan mucha electricidad.
+
+**Los demás países** reparten las frecuencias a distinto ritmo, ayudan u obligan a las empresas si se quedan atrás, refuerzan la ciberseguridad después de un ataque y, si tienen poco apoyo, controlan más internet.
+
+**Dónde se ve.** En Política › Infraestructuras › Internet y en el Ministerio de Telecomunicaciones: cobertura, red y empresas, control y seguridad, y centros de datos. En el mapa del mundo, la capa «Conexión a internet» y una antena con ondas en cada región a la que el Estado está llevando la red.
+
+Los parámetros están en `src/sim/config/telecom.json` y lo de 2010, en `src/sim/config/telecom-2010.json`.
+
 ### 6.8 Recursos naturales
 
 **Recursos:** petróleo, gas natural, carbón, uranio, hierro, cobre, aluminio (bauxita), níquel, litio, cobalto, tierras raras, oro, plata, fosfatos, madera, agua dulce, tierra cultivable, pesca.
@@ -3610,6 +3645,12 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 25/12/2026 | Búsqueda de yacimientos (Fase 47): cuesta dinero, tarda dos años y puede no encontrarse nada. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Residuos nucleares (Fase 47): se acumulan. Si no caben, las centrales paran. Se guardan en las centrales, en un almacén, bajo tierra o se envían a tratar. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 25/12/2026 | Accidentes nucleares (Fase 47): raros. Cierran parte de las centrales de una región y paran las demás unos meses. Los residuos amontonados suben el riesgo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Internet por regiones (Fase 48): las empresas llegan a las ciudades y el Estado puede llevar la fibra o las antenas a una región. Cuenta la distancia con los países de renta parecida. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Propiedad de la red (Fase 48): varias empresas, una sola o una empresa pública, con dos años entre un cambio y otro. Ayudas o cobertura obligatoria para las empresas. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Redes 4G, 5G y 6G (Fase 48): no se instalan hasta que el Estado reparte las frecuencias, de tres maneras. No repartirlas deja atrás al país. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Control de internet (Fase 48): cuatro niveles. Menos protestas a cambio de producción, popularidad y confianza. La justicia puede anularlo donde hay elecciones. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Ciberataques (Fase 48): aumentan cada año. Un ataque fuerte bloquea un servicio, y se paga el rescate o se recuperan los datos. Atacar a otros llega en la Fase 60. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Centros de datos (Fase 48): van donde hay electricidad barata, buena conexión, internet libre o ayudas. Dan producción y gastan electricidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 
