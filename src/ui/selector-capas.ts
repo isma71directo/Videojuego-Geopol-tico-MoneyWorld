@@ -20,6 +20,7 @@ const ICONO_CAPA: Record<string, NombreIcono> = {
   transporte: 'autopista',
   electricidad: 'linea-electrica',
   dependencia: 'barril',
+  internet: 'wifi',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',

@@ -6,6 +6,7 @@
 import { t } from '../i18n';
 import { capaPorId, colorDe, type CapaDatos } from '../map/capas';
 import { nombreRegion } from '../sim/regiones';
+import { ponerOndas } from './cobertura-mapa';
 import { svg } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
@@ -18,7 +19,8 @@ import { ponerRedes, type Trazo } from './redes-mapa';
 export const QUE_SE_MIRA = ['cambio', 'renta', 'paro'] as const;
 export type QueSeMira = (typeof QUE_SE_MIRA)[number];
 /** Y, en las infraestructuras, su estado y su ocupación (tarea f43-t2). */
-export type EnElMapaRegional = QueSeMira | 'edificios' | 'uso' | 'conexion' | 'central' | 'luz';
+export type EnElMapaRegional =
+  QueSeMira | 'edificios' | 'uso' | 'conexion' | 'central' | 'luz' | 'internet';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -35,6 +37,8 @@ export interface OpcionesMapaRegiones {
   /** Las líneas eléctricas (Fase 46), y las regiones a las que no llega bastante electricidad. */
   luz?: readonly LineaDibujada[];
   sinLuz?: readonly string[];
+  /** Las regiones a las que se está llevando internet (tarea f48-t3). */
+  antenas?: readonly string[];
 }
 /** El mapa, y cómo cambiar lo que enseña sin volver a dibujarlo. */
 export interface MapaDeRegiones {
@@ -54,6 +58,7 @@ const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   conexion: 'transporte',
   central: 'transporte',
   luz: 'transporte',
+  internet: 'internet',
 };
 function capaDe(que: EnElMapaRegional): CapaDatos | null {
   const capa = que === 'renta' ? null : capaPorId(CAPA[que]);
@@ -72,6 +77,7 @@ export function mapaDeRegiones({
   red,
   luz,
   sinLuz = [],
+  antenas,
 }: OpcionesMapaRegiones): MapaDeRegiones | null {
   const { regiones, vista } = lugares;
   if (!vista || regiones.length === 0) return null;
@@ -113,12 +119,13 @@ export function mapaDeRegiones({
   caminos.sort((a, b) => Number('elegido' in a.dataset) - Number('elegido' in b.dataset));
   dibujo.append(...caminos);
   if (movimientos) ponerMovimientos(dibujo, lugares, movimientos);
-  if (red || luz) {
+  if (red || luz || antenas?.length) {
     const puntos = new Map(regiones.map((r) => [r.id, r.punto]));
     const punto = (id: string) => puntos.get(id);
     const unidad = Math.max(ancho, alto) / 100;
     if (red) ponerRedes(dibujo, red, punto, unidad);
     if (luz) ponerLuz(dibujo, luz, punto, unidad);
+    if (antenas) ponerOndas(dibujo, antenas.map(punto), unidad);
   }
   contar(elegida);
   const colores = capa

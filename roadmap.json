@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.48.0",
-  "actualizado": "2026-12-25T23:53:20Z",
+  "actualizado": "2026-12-26T00:02:48Z",
   "faseActiva": "fase-48",
   "ultimaSesion": {
     "fecha": "2026-12-25",
     "resumen": "Fase 48 (Telecomunicaciones) en marcha: motor de internet terminado (f48-t1 y f48-t2). Red por regiones, dueño, ayudas y obligaciones, frecuencias 4G/5G/6G, redes del Estado, control de internet, ciberataques con rescate y centros de datos.",
-    "siguientePaso": "f48-t4: pantalla «Internet» en Política › Infraestructuras y en el Ministerio de Telecomunicaciones; después, f48-t3 (mapa) y cerrar la 0.49.0",
+    "siguientePaso": "Cerrar la 0.49.0: GDD, registro de cambios y PR; después, Fase 49 (vivienda y agua)",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.48.0 (fases 36 a 47). Mientras tanto se sigue con la Fase 48 en la misma rama.",
       "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos.",
@@ -2465,16 +2465,16 @@
         {
           "id": "f48-t3",
           "titulo": "Audiovisual: iconos de telecomunicaciones y animación del despliegue de cobertura en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f48-t4",
           "titulo": "Pantalla «Internet»: cobertura por regiones, red y empresas, control y seguridad, y centros de datos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },

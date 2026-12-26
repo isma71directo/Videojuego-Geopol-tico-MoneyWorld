@@ -461,6 +461,12 @@
           "unidad": "Petróleo y gas que se compran a otros países (% del consumo)",
           "unidadViva": "Petróleo y gas que se compran a otros países (% del consumo)",
           "valor": "{valor} del consumo"
+        },
+        "internet": {
+          "nombre": "Conexión a internet",
+          "unidad": "Conexión a internet, de 0 a 100",
+          "unidadViva": "Conexión a internet, de 0 a 100",
+          "valor": "{valor} sobre 100"
         }
       },
       "menu": {
@@ -9695,7 +9701,8 @@
         "ver": {
           "nota": "Conexión",
           "fibra": "Fibra",
-          "movil": "Móvil"
+          "movil": "Móvil",
+          "titulo": "Dato del mapa"
         },
         "region": "Región",
         "fibra": "Hogares con fibra",
@@ -9706,7 +9713,8 @@
         "cerrar": "Cerrar",
         "enObras": "En marcha",
         "media": "Media del país",
-        "enElMapa": "Ver en el mapa del mundo"
+        "enElMapa": "Ver en el mapa del mundo",
+        "despliegue": "Red pública"
       },
       "despliega": {
         "titulo": "Red pública en {region}",
@@ -9714,7 +9722,7 @@
         "que": "Red",
         "hasta": "Cobertura",
         "hoy": "Cobertura actual",
-        "solas": "Llegarían las empresas",
+        "solas": "Cobertura final sin el Estado",
         "llega": {
           "fibra": "Hogares nuevos",
           "movil": "Población nueva"
@@ -9728,7 +9736,9 @@
           "yaEsta": "La región ya tiene esa cobertura.",
           "enMarcha": "Ya hay un despliegue de esta red en la región.",
           "muchas": "Como máximo puede haber {n} despliegues a la vez."
-        }
+        },
+        "conexion": "Conexión de la región",
+        "alMes": "{n} al mes"
       },
       "enMarcha": {
         "titulo": "Despliegues en marcha",
@@ -9753,7 +9763,8 @@
         "precio": "Precio al mes",
         "minimo": "Cobertura mínima en cada región",
         "sinMinimo": "Ninguna",
-        "normal": "Normal"
+        "normal": "Normal",
+        "minimoDe": "{n} de la población"
       },
       "subasta": {
         "titulo": "Reparto de las frecuencias",
@@ -9863,7 +9874,8 @@
         "siRecuperar1": "Los servicios funcionan mal durante un mes. No anima a otros atacantes.",
         "coste": "Coste",
         "calidad": "Calidad del servicio",
-        "popularidad": "Popularidad"
+        "popularidad": "Popularidad",
+        "quedan": "Ciberataque sin resolver: hay que decidir antes del {fecha}."
       },
       "centros": {
         "titulo": "Centros de datos",
@@ -9884,7 +9896,13 @@
           "1": "Moderadas",
           "2": "Grandes"
         },
-        "nota": "Se instalan donde la electricidad es barata, la conexión es buena e internet es libre. Dan trabajo e inversión, y gastan mucha electricidad."
+        "nota": "Se instalan donde la electricidad es barata, la conexión es buena e internet es libre. Dan trabajo e inversión, y gastan mucha electricidad.",
+        "atractivo": "Capacidad de atraerlos",
+        "unidad": "{n} MW",
+        "delConsumo": "{n} al año ({parte} del consumo)",
+        "personas": "{n} puestos de trabajo",
+        "frente": "Comparado con un país medio",
+        "iguales": "Igual"
       },
       "prevision": {
         "hoy": "Hoy",
@@ -9895,7 +9913,8 @@
         "usan": "Usan internet",
         "precio": "Precio al mes, frente a hoy",
         "invierten": "Inversión de las empresas, al año",
-        "gasto": "Coste para el Estado, al año"
+        "gasto": "Coste para el Estado, al año",
+        "movilNueva": "Población con la red nueva"
       },
       "cuestaAhora": "Coste inmediato",
       "ingresaAhora": "Ingreso inmediato",
@@ -9939,7 +9958,11 @@
         "pagar": "paga el rescate de sus datos",
         "falla": "paga el rescate, pero no recupera los datos",
         "recuperar": "recupera sus datos sin pagar el rescate"
-      }
+      },
+      "puesto": "Puesto en el mundo",
+      "puestoDe": "{n}.º de {total}",
+      "efecto": "Producción en {n} años",
+      "nivel": "Nivel"
     }
   },
   "hojaDeRuta": {

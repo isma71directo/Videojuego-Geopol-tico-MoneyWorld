@@ -1,0 +1,323 @@
+/* Internet (Fase 48): la cobertura por regiones, lo que espera una decisión y los centros de datos. */
+.internet__urgente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid var(--en-curso);
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--en-curso) 9%, transparent);
+}
+
+.internet__urgente[data-tono='mal'] {
+  border-inline-start-color: var(--peligro);
+  background: color-mix(in srgb, var(--peligro) 11%, transparent);
+}
+
+.internet__urgente > span {
+  flex: 1 1 18rem;
+}
+
+.internet__urgente svg {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--en-curso);
+}
+
+.internet__urgente[data-tono='mal'] svg {
+  color: var(--peligro);
+}
+
+/* En un panel estrecho no caben las barras: solo la cifra. */
+.internet .regiones__tabla {
+  container-type: inline-size;
+}
+
+@container (max-width: 540px) {
+  .internet__barra::before,
+  .internet__barra i {
+    display: none;
+  }
+
+  .internet .internet__barra {
+    min-inline-size: 0;
+  }
+}
+
+.internet .banco__panel > h4 {
+  margin: 0.6rem 0 0;
+}
+
+.internet .gob__titulo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* La parte de una región a la que llega cada red. */
+.internet__barra {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 110px;
+}
+
+.internet__barra::before {
+  content: '';
+  flex: 1;
+  block-size: 6px;
+  border-radius: 3px;
+  background: var(--superficie-2);
+}
+
+.internet__barra i {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: calc((100% - 3.1rem) * var(--parte, 0));
+  block-size: 6px;
+  border-radius: 3px;
+  background: var(--acento);
+}
+
+.internet__barra b {
+  inline-size: 2.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Lo que está poniendo el Estado. */
+.internet__marcha {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internet__marcha li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.internet__marcha svg {
+  inline-size: 26px;
+  block-size: 26px;
+  color: var(--en-curso);
+}
+
+.internet__marcha li > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.internet__marcha li > div > span:last-child {
+  color: var(--texto-suave);
+  font-size: 0.86rem;
+}
+
+.internet__nueva,
+.internet__ataque {
+  padding-inline: 0.9rem;
+}
+
+.internet__nueva {
+  border-inline-start: 3px solid var(--en-curso);
+}
+
+.internet__ataque {
+  border-inline-start: 3px solid var(--peligro);
+}
+
+.internet__salidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internet__salidas > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.internet__salidas > li > .boton {
+  align-self: start;
+  margin-block-start: auto;
+}
+
+/* Lo que atrae a los centros de datos, frente a un país medio (la raya). */
+.internet__factores {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internet__factores li {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) 5rem;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.internet__factores strong {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.internet__factor {
+  position: relative;
+  block-size: 10px;
+  border-radius: 4px;
+  background: var(--superficie-2);
+}
+
+.internet__factor i {
+  display: block;
+  inline-size: calc(100% * var(--parte, 0));
+  block-size: 100%;
+  border-radius: 4px;
+  background: var(--acento);
+}
+
+.internet__factor::after {
+  content: '';
+  position: absolute;
+  inset-block: -4px;
+  inset-inline-start: calc(100% * var(--medio, 0.5));
+  inline-size: 2px;
+  background: var(--texto);
+}
+
+.internet__factores [data-tono='mal'] i {
+  background: var(--peligro);
+}
+
+.internet__factores [data-tono='bien'] i {
+  background: var(--hecha);
+}
+
+/* Las ondas del mapa pequeño. */
+g.ondas {
+  pointer-events: none;
+}
+
+.ondas__onda {
+  fill: none;
+  stroke: #fff;
+  opacity: 0.35;
+}
+
+.ondas__antena {
+  fill: #fff;
+}
+
+/* Las regiones a las que se lleva la red, en el mapa del mundo. */
+.cobertura-mapa__marca {
+  position: absolute;
+  inset-block-start: -17px;
+  inset-inline-start: -17px;
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #0d1626 78%, transparent 80%),
+    conic-gradient(#7fe3ff calc(360deg * var(--parte, 0)), rgb(127 227 255 / 25%) 0);
+  color: #d9f6ff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.cobertura-mapa__marca svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.cobertura-mapa__marca:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.cobertura-mapa__marca i {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #7fe3ff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cobertura-mapa__marca[data-lista] {
+  color: #0d1626;
+  background: #7fe3ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cobertura-mapa__marca i {
+    animation: onda-de-red 2.8s ease-out infinite;
+  }
+
+  .cobertura-mapa__marca i + i {
+    animation-delay: 1.4s;
+  }
+
+  .cobertura-mapa__marca[data-lista] i {
+    --hasta: 4.5;
+
+    animation-duration: 1.5s;
+  }
+
+  .cobertura-mapa__marca[data-lista] i + i {
+    animation-delay: 0.5s;
+  }
+
+  .ondas__onda {
+    animation: onda-pequena 2.4s ease-out var(--turno, 0s) infinite both;
+  }
+}
+
+@keyframes onda-de-red {
+  from {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+
+  to {
+    transform: scale(var(--hasta, 2.6));
+    opacity: 0;
+  }
+}
+
+@keyframes onda-pequena {
+  from {
+    transform: scale(0.1);
+    opacity: 0.95;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}

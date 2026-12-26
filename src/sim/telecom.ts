@@ -287,6 +287,9 @@ const movilEn = ({ gen, movil, antes }: Telecom, k: number): number =>
     1,
     valeLa(gen) * movil[k]! + valeLa(gen - 1) * Math.max(0, (antes?.[k] ?? 0) - movil[k]!),
   );
+/** La conexión de una región (0 a 100). */
+export const notaDeRegion = (t: Telecom, k: number): number =>
+  100 * (N.fijo * fijoEn(t, k) + N.movil * movilEn(t, k) + N.usan * t.usan);
 /** Cómo está cada región, en el orden de las del país. */
 export function conexionPorRegiones(estado: ConTelecom): ConexionRegion[] {
   const { telecom: t } = estado;
@@ -298,7 +301,7 @@ export function conexionPorRegiones(estado: ConTelecom): ConexionRegion[] {
     parte: partes[k]!,
     fibra: t.fibra[k]!,
     movil: t.movil[k]!,
-    nota: 100 * (N.fijo * fijoEn(t, k) + N.movil * movilEn(t, k) + N.usan * t.usan),
+    nota: notaDeRegion(t, k),
     fibraHasta: Math.max(t.fibra[k]!, fibraHasta[k]!),
     movilHasta: Math.max(t.movil[k]!, movilHasta[k]!),
   }));
@@ -341,19 +344,27 @@ export const centrosQueNecesita = (
   { economia, telecom: t }: Pick<ConTelecom, 'economia' | 'telecom'>,
   fecha: string,
 ): number => X.porMil * (economia.pib / 1e9) * (t.nota / 50) * (1 + X.crece) ** aniosDesde(fecha);
-/** Lo que atrae un país a los que pueden ir a cualquiera. */
-export function atraeCentros({ telecom: t, energia }: ConTelecom): number {
+/** Lo que atrae un país a los que pueden ir a cualquiera, por partes (1, lo de un país medio). */
+export function porQueVienenCentros({
+  telecom: t,
+  energia,
+}: Pick<ConTelecom, 'telecom' | 'energia'>): Record<
+  'luz' | 'conexion' | 'control' | 'ayudas',
+  number
+> {
   const [precio, cuanto] = X.luz as [number, number];
   const luz = energia ? (energia.precio?.industria ?? energia.coste) : precio;
   const falta = energia ? energia.falta / Math.max(1e-6, energia.demanda) : 0;
-  return (
-    (Math.max(15, luz) / precio) ** -cuanto *
-    (Math.max(2, t.nota) / 50) ** X.conexion *
-    X.ayudas[t.ayudaCentros ?? 0]! *
-    config.control.niveles[t.control].centros *
-    (falta > 0.005 ? X.sinLuz : 1)
-  );
+  return {
+    // (Donde falta electricidad, casi nadie se arriesga.)
+    luz: (Math.max(15, luz) / precio) ** -cuanto * (falta > 0.005 ? X.sinLuz : 1),
+    conexion: (Math.max(2, t.nota) / 50) ** X.conexion,
+    control: config.control.niveles[t.control].centros,
+    ayudas: X.ayudas[t.ayudaCentros ?? 0]!,
+  };
 }
+export const atraeCentros = (estado: Pick<ConTelecom, 'telecom' | 'energia'>): number =>
+  Object.values(porQueVienenCentros(estado)).reduce((n, x) => n * x, 1);
 /** La electricidad que gastan (TWh al año), por encima de la que ya gastaban en 2010 al mismo ritmo que lo demás. */
 export const luzDeLosCentros = (mw: number): number => (mw * X.trabajan * 8760) / 1e6;
 /** Lo que se reparten los países: lo que piden todos y lo que atraen entre todos. */

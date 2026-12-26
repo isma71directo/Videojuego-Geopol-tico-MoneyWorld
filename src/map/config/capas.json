@@ -101,6 +101,14 @@
       "cero": true
     },
     {
+      "id": "internet",
+      "campo": "conexionInternet",
+      "formato": "nota",
+      "soloPartida": true,
+      "tramos": [15, 30, 45, 60, 75, 88],
+      "rampa": { "tipo": "secuencial", "desde": [0.5, 0.17, -28], "hasta": [0.93, 0.12, 85] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

@@ -114,10 +114,12 @@ import { crearObrasMapa } from './obras-mapa';
 import { vistaObras } from './obras-vista';
 import { vistaPanorama } from './panorama-infra';
 import { crearApagonMapa } from './apagon-mapa';
+import { crearCoberturaMapa } from './cobertura-mapa';
 import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-mapa';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
 import { vistaEnergia } from './energia-vista';
+import { loQueEsperaInternet, mirarInternet, vistaInternet } from './internet-vista';
 import { vistaTransporte } from './transporte-vista';
 import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
@@ -1273,6 +1275,17 @@ export function abrirPantallaMapa(
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.tipo === 'huelgaConvocada') return verHuelgas;
     if (hecho?.epidemia) return verEpidemias;
+    // (Un ciberataque sin resolver, o una red móvil que espera sus frecuencias: Fase 48.)
+    const espera = partida && hecho ? loQueEsperaInternet(partida, hecho) : null;
+    if (partida && espera) {
+      return {
+        texto: t('juego.internet.espera.decidir'),
+        alPulsar: () => {
+          mirarInternet(partida, espera);
+          abrirElemento('infraestructuras', 'internet');
+        },
+      };
+    }
     if (hecho?.moneda) return verMoneda;
     if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
@@ -1747,6 +1760,27 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           verCombustibles,
         }).elemento,
     );
+    // Internet (Fase 48); lo mismo, en el Ministerio de Telecomunicaciones.
+    ponerContenidoPestana(
+      'infraestructuras',
+      'internet',
+      () =>
+        vistaInternet({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('internet');
+            ponerCapa('internet');
+          },
+        }).elemento,
+    );
+    ponerContenidoPestana(
+      elementoDeMinisterio('telecomunicaciones'),
+      'infraestructuras',
+      () => vistaInternet({ ...gobierno, lugares, enElMinisterio: true }).elemento,
+    );
     // Las infraestructuras que lleva cada uno (Fase 42).
     for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'infraestructuras', () =>
@@ -1998,6 +2032,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
     : null;
   if (apagones) lienzo.after(apagones.elemento);
+  // Las regiones a las que se lleva internet (tarea f48-t3).
+  const cobertura = partida
+    ? crearCoberturaMapa(mapa, partida, (region) => {
+        mirarInternet(partida, 'cobertura', region);
+        abrirElemento('infraestructuras', 'internet');
+      })
+    : null;
+  if (cobertura) lienzo.after(cobertura.elemento);
   // Los contagios de una epidemia (tarea f40-t3), con su capa.
   const propagacion = partida
     ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
@@ -2052,11 +2094,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     redDeLuz?.refrescar();
     flujos?.refrescar();
     apagones?.refrescar();
+    if (cobertura?.refrescar().length) reproducir('coberturaEnElMapa');
     movimientos?.colocar();
     redes?.colocar();
     redDeLuz?.colocar();
     flujos?.colocar();
     apagones?.colocar();
+    cobertura?.colocar();
     obras?.refrescar();
     obras?.colocar();
     propagacion?.colocar();

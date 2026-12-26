@@ -28,6 +28,7 @@ import {
   MODOS_SUBASTA,
   mundoTelecom,
   NIVELES_CONTROL,
+  notaDeRegion,
   partesDe,
   redQueEspera,
   type Ciberataque,
@@ -310,6 +311,8 @@ export interface CondicionesDespliegue {
   llega: number;
   /** Los que tendrían las empresas sin hacer nada (tanto por uno). */
   solas: number;
+  /** La conexión de la región hoy y con la red puesta (0 a 100). */
+  conexion: [hoy: number, tras: number];
   popularidad: number;
 }
 /** Por qué no se puede poner una red en una región. */
@@ -344,11 +347,13 @@ export function condicionesDeDespliegue(
   const [gusta, porGente] = D.popularidad as [number, number];
   // (Los últimos hogares son los más caros.)
   const ultimos = 1 + (D.ultimos - 1) * meta ** 6;
+  const con = { ...t, [que]: t[que].map((n, i) => (i === k ? Math.max(n, meta) : n)) };
   return {
     coste: Math.round(llega * costeDeUno(estado, que, k, fecha) * ultimos * economia.nivelPrecios),
     meses: Math.round(base + mas * faltan),
     llega: Math.round(llega),
     solas: Math.max(hoy, hastaDonde(estado, que)[k]!),
+    conexion: [notaDeRegion(t, k), notaDeRegion(con, k)],
     popularidad: decimas(gusta + porGente * parte * faltan),
   };
 }
