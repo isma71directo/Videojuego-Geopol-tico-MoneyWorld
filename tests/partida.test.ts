@@ -54,6 +54,9 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
           paises: partida.paises,
           bancos: partida.bancos,
           monedas: partida.monedas,
+          combustibles: partida.combustibles,
+          minerales: partida.minerales,
+          ramas: partida.ramas,
           efectos: [],
           agenda: [],
         });

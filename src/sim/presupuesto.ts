@@ -158,7 +158,23 @@ export interface CambioProgramado {
 export const TRANSVERSALES = ['pensiones', 'desempleo', 'intereses'] as const;
 export type Transversal = (typeof TRANSVERSALES)[number];
 /** Lo que se paga aparte solo si se decide (Fase 35): la política migratoria y las medidas de población. */
-export const TRANSVERSALES_NUEVOS = ['migracion', 'familias'] as const;
+export const TRANSVERSALES_NUEVOS = [
+  'migracion',
+  'familias',
+  'regiones',
+  'laboral',
+  'ahorro',
+  'sanidad',
+  'epidemia',
+  'educacion',
+  'infraestructuras',
+  'energia',
+  'telecomunicaciones',
+  'vivienda',
+  'agua',
+  'recursos',
+  'sectores',
+] as const;
 export type TransversalNuevo = (typeof TRANSVERSALES_NUEVOS)[number];
 
 export interface PresupuestoPais {

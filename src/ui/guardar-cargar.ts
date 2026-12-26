@@ -23,6 +23,22 @@ import { completarCamaras, faltanCamaras } from '../sim/parlamento';
 import { completarPresupuesto, faltaPresupuesto } from '../sim/presupuesto';
 import { completarEfectos, faltanEfectos } from '../sim/efectos-impuestos';
 import { faltaPoblacion, ponerPoblacion } from '../sim/poblacion';
+import { ponerLaboral } from '../sim/laboral';
+import { ponerPensiones } from '../sim/pensiones';
+import { faltanRegiones, ponerRegiones } from '../sim/regiones';
+import { ponerEducacion } from '../sim/educacion';
+import { ponerInfraestructuras } from '../sim/infraestructuras';
+import { ponerConexion } from '../sim/transporte';
+import { ponerCombustibles } from '../sim/combustibles';
+import { ponerResiduos } from '../sim/residuos';
+import { ponerTelecom } from '../sim/telecom';
+import { ponerAgua } from '../sim/agua';
+import { ponerMinerales } from '../sim/mercado-recursos';
+import { ponerRamas } from '../sim/ramas';
+import { ponerRecursos } from '../sim/recursos';
+import { ponerVivienda } from '../sim/vivienda';
+import { ponerEnergia } from '../sim/energia';
+import { ponerSanidad } from '../sim/sanidad';
 import { completarServicios } from '../sim/servicios';
 import { completarMercado, faltaMercado } from '../sim/deuda';
 import {
@@ -416,6 +432,28 @@ export async function cambiarDePartida(
     );
     ponerPoblacion(partida, paises);
   }
+  // Guardada antes de la v0.37.0: sus regiones (tarea f36-t1).
+  if (faltanRegiones(partida)) ponerRegiones(partida);
+  // Guardada antes de la v0.38.0: su ley laboral (tarea f37-t1).
+  ponerLaboral(partida);
+  // (Y su sistema de pensiones, tarea f38-t1.)
+  ponerPensiones(partida);
+  // (Y su sanidad, tarea f39-t1.)
+  ponerSanidad(partida);
+  // (Y su educación, tarea f41-t1.)
+  ponerEducacion(partida);
+  // (Y sus infraestructuras, tarea f42-t2.)
+  ponerInfraestructuras(partida);
+  // (Y lo que unen sus redes de transporte, tarea f44-t2.)
+  ponerConexion(partida);
+  // (Y su electricidad, tarea f45-t1.)
+  ponerEnergia(partida);
+  ponerCombustibles(partida);
+  ponerResiduos(partida.paises);
+  ponerTelecom(partida);
+  ponerAgua(partida);
+  ponerRecursos(partida);
+  ponerMinerales(partida);
   // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
   ponerTenedores(partida);
   if (faltaBanca(partida)) {
@@ -426,6 +464,8 @@ export async function cambiarDePartida(
     );
     ponerBanca(partida, paises);
   }
+  // (Y su vivienda, tarea f49-t1: con el precio de compra que hay en sus bancos.)
+  ponerVivienda(partida);
   if (faltanBolsas(partida)) {
     // … y sus bolsas (tarea f28-t3).
     const paises = await cargarDatosPaises().then(
@@ -434,6 +474,8 @@ export async function cambiarDePartida(
     );
     ponerBolsas(partida, paises);
   }
+  // (Y sus veintiocho sectores, tarea f52-t1.)
+  ponerRamas(partida);
   opciones.alCargar(partida, ranura);
   return true;
 }

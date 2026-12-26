@@ -84,11 +84,29 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'riqueza',
       'poblacion',
       'densidad',
+      'cambioPoblacion',
+      'contagios',
+      'nivelAlumnos',
+      // Las infraestructuras (Fase 43).
+      'infraestructuras',
+      // El transporte (Fase 44).
+      'transporte',
+      // La electricidad (Fase 46).
+      'electricidad',
+      // El petróleo y el gas (Fase 47).
+      'dependencia',
+      // Internet (Fase 48).
+      'internet',
+      // La vivienda y el agua (Fase 49).
+      'alquiler',
+      'agua',
       'crecimiento',
       'paro',
       'deuda',
       'inflacion',
       'tipos',
+      // Los recursos naturales (Fase 50).
+      'recursos',
       'petroleo',
       'gas',
       'carbon',
@@ -180,6 +198,14 @@ describe('leyenda de las capas (tarea f6-t1)', () => {
     expect(textoEntrada(gas, entradas.at(-1)!)).toBe('Sin reservas');
   });
 
+  it('la de los contagios, «sin contagios» (tarea f40-t3)', () => {
+    const contagios = capa('contagios');
+    expect(textoEntrada(contagios, entradasLeyenda(contagios).at(-1)!)).toBe('Sin contagios');
+    expect(textoValorCapa(contagios, 0)).toBe('Sin contagios');
+    expect(textoValorCapa(contagios, 3.14)).toBe('3,1 por 100.000 hab.');
+    expect(textoValorCapa(contagios, 1234.5)).toBe('1.235 por 100.000 hab.');
+  });
+
   it('escribe el dato de cada capa para la ficha del país', () => {
     expect(textoValorCapa(capa('riqueza'), 30658.7)).toBe('30.659 $');
     expect(textoValorCapa(capa('paro'), 19.86)).toBe('19,9 %');
@@ -218,7 +244,9 @@ describe('rampas accesibles (tarea f6-t1)', () => {
   });
 
   it('en las capas secuenciales, más claro es siempre más', () => {
-    for (const c of CAPAS.filter((capa) => !['crecimiento', 'inflacion'].includes(capa.id))) {
+    for (const c of CAPAS.filter(
+      (capa) => !['crecimiento', 'inflacion', 'cambioPoblacion'].includes(capa.id),
+    )) {
       const luz = c.colores.map((color) => oklabDeHex(color)[0]);
       for (let i = 1; i < luz.length; i++) expect(luz[i], c.id).toBeGreaterThan(luz[i - 1]!);
     }
@@ -239,11 +267,13 @@ describe('densidad y capas por región (tarea f6-t2)', () => {
     expect(colorearCapa(densidad, conjunto.paises).colores.has('VAT')).toBe(false);
   });
 
-  it('solo riqueza, población y densidad se ven por regiones', () => {
+  it('solo riqueza, las de población y los recursos se ven por regiones', () => {
     expect(CAPAS.filter((c) => c.porRegion).map((c) => c.id)).toEqual([
       'riqueza',
       'poblacion',
       'densidad',
+      'cambioPoblacion',
+      'recursos',
     ]);
     expect(colorearRegiones(capa('paro'), {})).toBeUndefined();
   });
@@ -257,6 +287,9 @@ describe('densidad y capas por región (tarea f6-t2)', () => {
     expect(valorRegion(capa('densidad'), datos, SUPERFICIE_MINIMA_KM2 / 2)).toBeNull();
     expect(valorRegion(capa('paro'), datos)).toBeNull();
     expect(valorRegion(capa('riqueza'), { ...datos, pib: null })).toBeNull();
+    // Lo que ha cambiado la población solo se sabe en una partida (tarea f36-t2).
+    expect(valorRegion(capa('cambioPoblacion'), datos)).toBeNull();
+    expect(valorRegion(capa('cambioPoblacion'), { ...datos, cambio: -3 })).toBe(-3);
   });
 
   it('colorea las regiones con los datos de 2010', () => {
@@ -301,10 +334,18 @@ describe('desplegable de capas (tarea f6-t2)', () => {
   it('ofrece la capa política y todas las de datos, con rayas entre grupos', () => {
     const opciones = opcionesCapas();
     expect(opciones[0]!.id).toBe(POLITICA);
-    expect(opciones.map((o) => o.id).slice(1)).toEqual(CAPAS.map((c) => c.id));
+    expect(opciones.map((o) => o.id).slice(1)).toEqual(
+      CAPAS.filter((c) => !c.soloFuera).map((c) => c.id),
+    );
+    // El petróleo, el gas y el carbón, con los demás recursos; fuera de una partida, cada uno por su lado.
+    expect(opciones.some((o) => o.id === 'petroleo')).toBe(false);
+    expect(opcionesCapas(false).map((o) => o.id)).toEqual([
+      POLITICA,
+      ...CAPAS.filter((c) => !c.soloPartida).map((c) => c.id),
+    ]);
     expect(opciones.filter((o) => o.separadorAntes).map((o) => o.id)).toEqual([
       'riqueza',
-      'petroleo',
+      'recursos',
     ]);
   });
 

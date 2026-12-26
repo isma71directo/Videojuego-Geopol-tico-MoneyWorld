@@ -1,0 +1,397 @@
+{
+  "$comentario": "Los veintiocho sectores de la economía (Fase 52). El motor, en src/sim/ramas.ts; lo que se decide, en src/sim/decidir-ramas.ts. Lo que pesa cada uno en 2010 sale de sectores-2010.json.",
+  "$comentarioRamas": "«rinde»: lo que produce cada trabajador frente a los demás sectores de su grupo. «vende»: lo que se vende a otros países (0 a 1). «usa»: la parte de sus costes que es cada cosa. «necesita»: lo que hace falta para que crezca (suma 1). «gente», «invierten» y «estado»: lo que sube o baja con el ánimo de la población, con la inversión y con el gasto público. «crece»: lo que gana o pierde al año frente a los de su grupo en todo el mundo. «seVa»: lo fácil que es que se vaya a otro país (0 a 1).",
+  "ramas": {
+    "agricultura": {
+      "grupo": "agricultura",
+      "rinde": 1,
+      "vende": 0.5,
+      "usa": {
+        "petroleo": 0.06,
+        "quimica": 0.09,
+        "fosfatos": 0.03,
+        "maquinaria": 0.05,
+        "luz": 0.02
+      },
+      "necesita": { "agua": 0.45, "transporte": 0.3, "sueldos": 0.25 },
+      "gente": 0,
+      "seVa": 0.1
+    },
+    "ganaderia": {
+      "grupo": "agricultura",
+      "rinde": 1.1,
+      "vende": 0.35,
+      "usa": { "agricultura": 0.32, "petroleo": 0.03, "luz": 0.03, "farmaceutica": 0.015 },
+      "necesita": { "agua": 0.35, "transporte": 0.35, "sueldos": 0.3 },
+      "gente": 0.1,
+      "seVa": 0.1
+    },
+    "pesca": {
+      "grupo": "agricultura",
+      "rinde": 1,
+      "vende": 0.5,
+      "usa": { "petroleo": 0.18, "maquinaria": 0.05 },
+      "necesita": { "transporte": 0.5, "sueldos": 0.5 },
+      "seVa": 0.1
+    },
+    "silvicultura": {
+      "grupo": "agricultura",
+      "rinde": 1.4,
+      "vende": 0.4,
+      "usa": { "petroleo": 0.08, "maquinaria": 0.06 },
+      "necesita": { "transporte": 0.6, "sueldos": 0.4 },
+      "seVa": 0.1
+    },
+    "mineria": {
+      "grupo": "mineriaEnergia",
+      "rinde": 0.8,
+      "vende": 0.7,
+      "usa": { "petroleo": 0.09, "luz": 0.09, "maquinaria": 0.12, "transporte": 0.06 },
+      "necesita": { "transporte": 0.45, "confianza": 0.35, "luz": 0.2 },
+      "invierten": 0.2,
+      "seVa": 0.1
+    },
+    "petroleoGas": {
+      "grupo": "mineriaEnergia",
+      "rinde": 3.5,
+      "vende": 0.8,
+      "usa": { "maquinaria": 0.08, "metalurgia": 0.05, "luz": 0.02 },
+      "necesita": { "confianza": 0.6, "estudios": 0.2, "transporte": 0.2 },
+      "seVa": 0.1
+    },
+    "electricidad": {
+      "grupo": "mineriaEnergia",
+      "rinde": 2.2,
+      "vende": 0.1,
+      "usa": {
+        "gas": 0.18,
+        "carbon": 0.12,
+        "petroleo": 0.03,
+        "uranio": 0.01,
+        "maquinaria": 0.06,
+        "cobre": 0.01
+      },
+      "necesita": { "oficio": 0.65, "confianza": 0.35 },
+      "seVa": 0
+    },
+    "agua": {
+      "grupo": "mineriaEnergia",
+      "rinde": 0.7,
+      "vende": 0,
+      "usa": { "luz": 0.17, "quimica": 0.05, "maquinaria": 0.05 },
+      "necesita": { "oficio": 0.8, "confianza": 0.2 },
+      "estado": 0.3,
+      "seVa": 0
+    },
+    "alimentacion": {
+      "grupo": "manufactura",
+      "rinde": 1,
+      "vende": 0.45,
+      "usa": { "agricultura": 0.3, "ganaderia": 0.17, "luz": 0.03, "transporte": 0.05 },
+      "necesita": { "materias": 0.4, "transporte": 0.3, "sueldos": 0.3 },
+      "gente": 0.1,
+      "seVa": 0.35
+    },
+    "textil": {
+      "grupo": "manufactura",
+      "rinde": 0.5,
+      "vende": 0.9,
+      "usa": { "agricultura": 0.1, "quimica": 0.13, "luz": 0.04 },
+      "necesita": { "sueldos": 0.7, "transporte": 0.2, "luz": 0.1 },
+      "gente": 0.5,
+      "crece": -0.004,
+      "seVa": 0.9
+    },
+    "quimica": {
+      "grupo": "manufactura",
+      "rinde": 1.6,
+      "vende": 0.8,
+      "usa": { "petroleo": 0.24, "gas": 0.13, "luz": 0.07, "fosfatos": 0.01 },
+      "necesita": { "materias": 0.4, "luz": 0.3, "estudios": 0.3 },
+      "invierten": 0.2,
+      "seVa": 0.5
+    },
+    "farmaceutica": {
+      "grupo": "manufactura",
+      "rinde": 2.4,
+      "vende": 0.85,
+      "usa": { "quimica": 0.17, "luz": 0.02, "informatica": 0.04 },
+      "necesita": { "estudios": 0.6, "confianza": 0.25, "red": 0.15 },
+      "estado": 0.35,
+      "crece": 0.012,
+      "seVa": 0.6
+    },
+    "metalurgia": {
+      "grupo": "manufactura",
+      "rinde": 1,
+      "vende": 0.65,
+      "usa": {
+        "hierro": 0.08,
+        "carbon": 0.06,
+        "bauxita": 0.01,
+        "cobre": 0.05,
+        "niquel": 0.02,
+        "luz": 0.1,
+        "gas": 0.05
+      },
+      "necesita": { "materias": 0.35, "luz": 0.4, "oficio": 0.25 },
+      "invierten": 0.6,
+      "seVa": 0.4
+    },
+    "automocion": {
+      "grupo": "manufactura",
+      "rinde": 1.3,
+      "vende": 0.9,
+      "usa": { "metalurgia": 0.2, "electronica": 0.11, "quimica": 0.07, "luz": 0.02 },
+      "necesita": { "oficio": 0.35, "transporte": 0.25, "sueldos": 0.2, "mercado": 0.2 },
+      "gente": 0.9,
+      "invierten": 0.3,
+      "seVa": 0.6
+    },
+    "aeroespacial": {
+      "grupo": "manufactura",
+      "rinde": 1.7,
+      "vende": 0.85,
+      "usa": { "metalurgia": 0.12, "electronica": 0.14, "bauxita": 0.01, "informatica": 0.05 },
+      "necesita": { "estudios": 0.5, "mercado": 0.3, "confianza": 0.2 },
+      "estado": 0.25,
+      "invierten": 0.3,
+      "crece": 0.008,
+      "seVa": 0.3
+    },
+    "defensa": {
+      "grupo": "manufactura",
+      "rinde": 1.4,
+      "vende": 0.4,
+      "usa": { "metalurgia": 0.13, "electronica": 0.13, "quimica": 0.05 },
+      "necesita": { "estudios": 0.4, "oficio": 0.3, "mercado": 0.3 },
+      "estado": 0.9,
+      "seVa": 0.1
+    },
+    "electronica": {
+      "grupo": "manufactura",
+      "rinde": 1.5,
+      "vende": 1,
+      "usa": {
+        "cobre": 0.03,
+        "tierrasRaras": 0.015,
+        "oro": 0.01,
+        "litio": 0.01,
+        "cobalto": 0.01,
+        "quimica": 0.08,
+        "luz": 0.04
+      },
+      "necesita": { "estudios": 0.35, "luz": 0.2, "transporte": 0.25, "oficio": 0.2 },
+      "gente": 0.5,
+      "invierten": 0.3,
+      "crece": 0.014,
+      "seVa": 0.8
+    },
+    "maquinaria": {
+      "grupo": "manufactura",
+      "rinde": 1.2,
+      "vende": 0.85,
+      "usa": { "metalurgia": 0.21, "electronica": 0.09, "luz": 0.02 },
+      "necesita": { "oficio": 0.5, "estudios": 0.25, "transporte": 0.25 },
+      "invierten": 1,
+      "seVa": 0.4
+    },
+    "construccion": {
+      "grupo": "construccion",
+      "rinde": 1,
+      "vende": 0,
+      "usa": { "metalurgia": 0.19, "petroleo": 0.04, "maquinaria": 0.05, "transporte": 0.05 },
+      "necesita": { "confianza": 0.45, "oficio": 0.55 },
+      "seVa": 0
+    },
+    "comercio": {
+      "grupo": "comercio",
+      "rinde": 1,
+      "vende": 0,
+      "usa": { "transporte": 0.09, "luz": 0.03, "inmobiliario": 0.08 },
+      "necesita": { "transporte": 0.4, "red": 0.3, "mercado": 0.3 },
+      "gente": 0.1,
+      "seVa": 0.1
+    },
+    "turismo": {
+      "grupo": "comercio",
+      "rinde": 0.8,
+      "vende": 0.7,
+      "usa": { "alimentacion": 0.2, "luz": 0.04, "transporte": 0.07, "petroleo": 0.03 },
+      "necesita": { "orden": 0.45, "transporte": 0.3, "sueldos": 0.25 },
+      "gente": 0.5,
+      "crece": 0.006,
+      "seVa": 0.1
+    },
+    "transporte": {
+      "grupo": "transporte",
+      "rinde": 1,
+      "vende": 0.3,
+      "usa": { "petroleo": 0.23, "automocion": 0.06, "luz": 0.02 },
+      "necesita": { "transporte": 0.6, "oficio": 0.2, "mercado": 0.2 },
+      "seVa": 0.2
+    },
+    "telecomunicaciones": {
+      "grupo": "transporte",
+      "rinde": 2.4,
+      "vende": 0.05,
+      "usa": { "electronica": 0.12, "luz": 0.04, "informatica": 0.06 },
+      "necesita": { "red": 0.7, "estudios": 0.3 },
+      "gente": 0.1,
+      "seVa": 0
+    },
+    "informatica": {
+      "grupo": "transporte",
+      "rinde": 1.8,
+      "vende": 0.7,
+      "usa": { "electronica": 0.07, "telecomunicaciones": 0.05, "luz": 0.02 },
+      "necesita": { "estudios": 0.5, "red": 0.4, "confianza": 0.1 },
+      "invierten": 0.2,
+      "crece": 0.03,
+      "seVa": 0.9
+    },
+    "finanzas": {
+      "grupo": "otrosServicios",
+      "rinde": 1.6,
+      "vende": 0.4,
+      "usa": { "informatica": 0.06, "telecomunicaciones": 0.02, "inmobiliario": 0.05 },
+      "necesita": { "confianza": 0.4, "estudios": 0.35, "red": 0.25 },
+      "invierten": 0.2,
+      "seVa": 0.8
+    },
+    "inmobiliario": {
+      "grupo": "otrosServicios",
+      "rinde": 6,
+      "vende": 0,
+      "usa": { "construccion": 0.07, "finanzas": 0.08 },
+      "necesita": { "mercado": 0.6, "confianza": 0.4 },
+      "gente": 0.2,
+      "seVa": 0
+    },
+    "publicos": {
+      "grupo": "otrosServicios",
+      "rinde": 0.75,
+      "vende": 0,
+      "usa": { "luz": 0.02, "farmaceutica": 0.008, "construccion": 0.02 },
+      "necesita": { "estudios": 0.6, "red": 0.4 },
+      "estado": 0.5,
+      "seVa": 0
+    },
+    "ocio": {
+      "grupo": "otrosServicios",
+      "rinde": 0.8,
+      "vende": 0.2,
+      "usa": { "informatica": 0.05, "luz": 0.03, "telecomunicaciones": 0.04 },
+      "necesita": { "red": 0.45, "estudios": 0.3, "orden": 0.25 },
+      "gente": 0.7,
+      "crece": 0.01,
+      "seVa": 0.4
+    }
+  },
+  "$comentarioMaterias": "De qué sectores salen las materias primas que necesita cada uno.",
+  "materias": {
+    "alimentacion": ["agricultura", "ganaderia"],
+    "quimica": ["petroleoGas"],
+    "metalurgia": ["mineria"]
+  },
+  "$comentarioNotas": "Cómo se pone nota (de 0 a 1) a cada cosa que necesitan los sectores: con qué valor se llega a la mitad, o entre qué valores va.",
+  "notas": {
+    "superiores": 0.22,
+    "investigadores": 1800,
+    "luz": 95,
+    "sinLuz": 0.02,
+    "red": 45,
+    "renta": 9000,
+    "prima": 4,
+    "mercado": [9, 13.3],
+    "interior": [20, 80],
+    "materias": 0.05
+  },
+  "$comentarioMarcha": "Lo que manda en lo que pesa cada sector: lo que se nota que mejore o empeore lo que necesita; los costes frente a los de los demás países (más, cuanto más se vende fuera) y los de todos; la moneda; el gasto público, el ánimo y la inversión; el precio de lo que se saca de la tierra; los meses que tarda en notarse y los límites (logaritmo). «reparte»: cuánto de eso pasa de unos grupos a otros. «sueldo»: lo que se llevan los trabajadores de lo que producen.",
+  "marcha": {
+    "necesita": 1.1,
+    "coste": 0.8,
+    "costeFuera": 1.6,
+    "todos": 0.5,
+    "moneda": 0.6,
+    "precio": 0.35,
+    "tarda": 18,
+    "limites": [-1.8, 1.4],
+    "reparte": 0.55,
+    "crecenLosDemas": 0.6,
+    "sueldo": 0.52,
+    "sueldoRinde": 0.45
+  },
+  "$comentarioMundo": "Lo que cuesta en el mundo lo que hace cada sector: lo que pasa de los costes al precio y lo que sube por cada punto que falta; los meses con los que se mira lo que es normal y los que tarda en notarse; lo que puede faltar sin que se note (parado, o caído de golpe) en lo que se vende fuera; lo que deja de producir quien se queda sin piezas (por cada punto que falta y por cada 10 % de sus costes) y los límites del precio. «propio»: lo que cubre un país de lo que gasta si produce tanto como la media del mundo. «cubre» y «pagan»: lo que se consigue comprando las piezas a cualquier precio, y lo que cuesta (parte de lo que se deja de perder).",
+  "mundo": {
+    "pasa": 0.8,
+    "falta": 2.5,
+    "normal": 20,
+    "tarda": 4,
+    "margen": 0.004,
+    "cae": 0.03,
+    "seVende": 0.3,
+    "para": 1.8,
+    "propio": 0.7,
+    "cubre": 0.65,
+    "pagan": 0.6,
+    "limites": [0.5, 2.5]
+  },
+  "$comentarioParones": "Un gran productor se para (un incendio en una fábrica, un terremoto…): cada cuántos meses pasa, en qué sectores, la parte del mundo que tiene que hacer el país, lo que se para cuántos meses y lo que cuesta que vuelva en la mitad de tiempo (parte de lo que se pierde).",
+  "parones": {
+    "cada": 34,
+    "ramas": [
+      "electronica",
+      "quimica",
+      "farmaceutica",
+      "metalurgia",
+      "automocion",
+      "maquinaria",
+      "textil",
+      "alimentacion"
+    ],
+    "pesa": 0.05,
+    "parte": [0.25, 0.55],
+    "meses": [4, 10],
+    "desastres": ["terremoto", "tsunami", "huracan", "inundacion", "accidenteNuclear"],
+    "desastre": 4,
+    "acelera": 0.3
+  },
+  "$comentarioAyuda": "Las ayudas (1 a 3) y los impuestos especiales (−1 y −2) a un sector: lo que cuestan o dan al año (parte de lo que produce, o de «minimo» × el PIB si es más pequeño), lo que llega a crecer si el país tiene lo que necesita, y la parte que es riqueza nueva (lo demás se quita a los sectores de su grupo). «arraiga»: lo que se queda al quitar la ayuda si le va bien, y los meses que hacen falta. «encaja»: desde qué nota y hasta dónde se aprovecha, y cuánto (de «saca[0]» a «saca[1]»).",
+  "ayuda": {
+    "niveles": [-2, -1, 0, 1, 2, 3],
+    "coste": [-0.07, -0.035, 0, 0.03, 0.07, 0.14],
+    "llega": [-0.13, -0.06, 0, 0.09, 0.17, 0.27],
+    "minimo": 0.003,
+    "nueva": 0.62,
+    "empleo": 0.8,
+    "tarda": 24,
+    "arraiga": 0.45,
+    "arraigaEn": 60,
+    "encaja": [0.3, 0.72],
+    "saca": [0.12, 1.35],
+    "maximo": 6,
+    "espera": 6,
+    "popularidad": 14,
+    "popularidadMaxima": 2.5,
+    "gustaCobrar": {
+      "finanzas": 1.2,
+      "electricidad": 0.8,
+      "petroleoGas": 0.8,
+      "inmobiliario": 0.6
+    },
+    "confianza": 1.2,
+    "tope": 2.5
+  },
+  "$comentarioAvisos": "Cuándo se avisa de que un sector se hunde o crece mucho: lo que tiene que pesar en el PIB, lo que tiene que cambiar en un año, más que la economía del país, y los meses entre dos avisos.",
+  "avisos": { "pesa": 0.008, "baja": -0.08, "sube": 0.12, "cada": 24, "falta": 0.006 },
+  "$comentarioIa": "Los demás países, cada enero: la probabilidad de cada decisión, el saldo con el que dejan de ayudar y cada cuánto se equivocan de sector.",
+  "ia": {
+    "ayuda": 0.16,
+    "quita": 0.12,
+    "impuesto": 0.06,
+    "yerra": 0.35,
+    "saldo": -0.04,
+    "corta": -0.07
+  }
+}

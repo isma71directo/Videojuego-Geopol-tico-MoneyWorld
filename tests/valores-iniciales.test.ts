@@ -236,6 +236,25 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       demografia: partida.paises.ESP!.demografia,
       migracion: partida.paises.ESP!.migracion,
       familias: partida.paises.ESP!.familias,
+      // Y su electricidad (Fase 45).
+      energia: partida.paises.ESP!.energia,
+      telecom: partida.paises.ESP!.telecom,
+      vivienda: partida.paises.ESP!.vivienda,
+      agua: partida.paises.ESP!.agua,
+      recursos: partida.paises.ESP!.recursos,
+      ramas: partida.paises.ESP!.ramas,
+      // Y sus regiones (Fase 36).
+      territorio: partida.paises.ESP!.territorio,
+      // Y su ley laboral (Fase 37).
+      laboral: partida.paises.ESP!.laboral,
+      // Y su sistema de pensiones (Fase 38).
+      pensiones: partida.paises.ESP!.pensiones,
+      // Y su sanidad (Fase 39).
+      sanidad: partida.paises.ESP!.sanidad,
+      // Y su educación (Fase 41).
+      educacion: partida.paises.ESP!.educacion,
+      // Y sus infraestructuras (Fase 42).
+      infraestructuras: partida.paises.ESP!.infraestructuras,
       // Y sus bancos (Fase 28).
       banca: partida.paises.ESP!.banca,
       bolsa: partida.paises.ESP!.bolsa,

@@ -26,6 +26,10 @@ import { el, type Hijo } from './dom';
 import { conSigno, nombreDeLaLey, nombrePais, titularDe } from './hechos-vista';
 import { botonReunirse } from './citar-vista';
 import { describirFamilias } from './nombres-familias';
+import { describirLaboral } from './nombres-laborales';
+import { describirPensiones } from './nombres-pensiones';
+import { describirEducacion } from './nombres-educacion';
+import { describirSanidad } from './nombres-sanidad';
 import { describirMigracion } from './nombres-migracion';
 import './estilos/parlamento.css';
 
@@ -250,6 +254,10 @@ export function contenidoVotacion(
             nombreDeLaLey(v.ley),
             ...(hecho.migracion ? describirMigracion(hecho.migracion) : []),
             ...(hecho.familias ? describirFamilias(hecho.familias) : []),
+            ...(hecho.laboral ? describirLaboral(hecho.laboral) : []),
+            ...(hecho.pensiones ? describirPensiones(hecho.pensiones) : []),
+            ...(hecho.sanidad ? describirSanidad(hecho.sanidad) : []),
+            ...(hecho.educacion ? describirEducacion(hecho.educacion) : []),
           ].map((linea) => el('li', {}, el('span', {}, linea))),
         )
       : null,
@@ -387,9 +395,17 @@ export function mostrarVotacion(
       ? 'banco'
       : (hecho.migracion ?? hecho.familias)
         ? 'poblacion'
-        : hecho.votacion?.decreto
-          ? 'impuestos'
-          : 'parlamento',
+        : (hecho.laboral ?? hecho.pensiones)
+          ? 'trabajo'
+          : hecho.sanidad
+            ? 'sanidad'
+            : hecho.educacion
+              ? 'educacion'
+              : hecho.industria
+                ? 'industria'
+                : hecho.votacion?.decreto
+                  ? 'impuestos'
+                  : 'parlamento',
     ancho: ANCHO_VOTACION,
     posicion: {
       x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),

@@ -56,7 +56,7 @@ export interface Familias {
 
 type EstadoConFamilias = Pick<
   EstadoPais,
-  'economia' | 'presupuesto' | 'demografia' | 'familias' | 'migracion'
+  'economia' | 'presupuesto' | 'demografia' | 'familias' | 'migracion' | 'vivienda'
 >;
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -134,6 +134,8 @@ export function medidasDe(estado: EstadoConFamilias, alFinal = false): number {
   const cuenta = entre((demografia.tendencia - desde) / (plena - desde), 0, 1);
   return (
     (animan({ ...politica, guarderias: hoy.guarderias }, renta) / animan(base, renta)) *
+    // (Con el alquiler más caro se tienen menos hijos: src/sim/vivienda.ts.)
+    (estado.vivienda?.hijos ?? 1) *
     Math.max(0.3, 1 - maxima * cuenta * (hoy.planificacion - base.planificacion))
   );
 }

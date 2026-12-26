@@ -14,6 +14,7 @@ import {
   type FechaSenalada,
 } from '../sim/fechas-senaladas';
 import type { Firma } from '../sim/firmas';
+import { nombreDeHuelga } from './nombres-huelgas';
 import type { Partida } from '../sim/partida';
 import type { IdPersonaje } from '../sim/personajes';
 import type { Ministerio } from '../sim/presupuesto';
@@ -69,6 +70,7 @@ const deLaCita = (cita: Cita): Entrada => ({
 const ICONOS: Record<ClaseFecha, NombreIcono> = {
   votacion: 'urna',
   tribunales: 'ley',
+  huelga: 'megafono',
   firma: 'contrato',
   tipos: 'banco',
   gobernador: 'banco',
@@ -92,6 +94,11 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       return { texto: texto({ ley: nombreDelTramite(x.tramite) }), ir: 'parlamento/hemiciclo' };
     case 'tribunales':
       return { texto: texto({ ley: nombreDelTramite(x.tramite) }), ir: 'consejo/orden' };
+    case 'huelga':
+      return {
+        texto: texto({ huelga: nombreDeHuelga(x.huelga.alcance) }),
+        ir: 'trabajo/huelgas',
+      };
     case 'firma':
       return {
         texto: texto({

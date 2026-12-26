@@ -90,6 +90,9 @@ export type Efecto =
   | 'bonosALaVenta'
   | 'presionAcreedor'
   | 'obraInaugurada'
+  | 'obraEmpieza'
+  | 'apagon'
+  | 'corteLuz'
   | 'deudaPerdida'
   | 'accionOperacion'
   | 'accionPrograma'
@@ -107,6 +110,36 @@ export type Efecto =
   | 'firmaRechazada'
   | 'alertaRefugiados'
   | 'huidaEnElMapa'
+  | 'flujosEnElMapa'
+  | 'corteSuministro'
+  | 'vuelveSuministro'
+  | 'buscaYacimiento'
+  | 'yacimientoEncontrado'
+  | 'minaAbierta'
+  | 'minaSeApaga'
+  | 'sondeoVacio'
+  | 'corteDeVentas'
+  | 'reservaLlena'
+  | 'empresaPublica'
+  | 'cambioDePrecio'
+  | 'sectorEnMarcha'
+  | 'fabricaNueva'
+  | 'marVacio'
+  | 'redNueva'
+  | 'cortesDeAgua'
+  | 'vuelveElAgua'
+  | 'llegaElTrasvase'
+  | 'ciberataque'
+  | 'coberturaEnElMapa'
+  | 'alertaHuelga'
+  | 'alertaConvocatoria'
+  | 'planRegional'
+  | 'pasaAnio'
+  | 'movimientosEnElMapa'
+  | 'avisoEpidemia'
+  | 'alertaEpidemia'
+  | 'vacunaLista'
+  | 'contagiosEnElMapa'
   | 'fronteraAbre'
   | 'fronteraCierra'
   | 'accionHecha'
@@ -502,6 +535,185 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0.48, duracion: 0.4, frecuencia: 311.1, volumen: 0.07 },
     { forma: 'sine', inicio: 0.48, duracion: 0.4, frecuencia: 440, volumen: 0.05 },
   ],
+  // Una obra que empieza: el motor de la excavadora y dos golpes en el metal (tarea f43-t3).
+  obraEmpieza: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 210, volumen: 0.16 },
+    { forma: 'sawtooth', inicio: 0, duracion: 0.12, frecuencia: 110, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.13, duracion: 0.06, frecuencia: 1244.5, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.21, duracion: 0.08, frecuencia: 1108.7, volumen: 0.1 },
+  ],
+  // Los recorridos del petróleo y el gas aparecen en el mapa: tres gotas (Fase 47).
+  flujosEnElMapa: [
+    { forma: 'sine', inicio: 0, duracion: 0.07, frecuencia: 392, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.09, duracion: 0.07, frecuencia: 494, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.18, duracion: 0.1, frecuencia: 622, volumen: 0.09 },
+  ],
+  // Un país corta el suministro: la llave que gira, chirría y deja de pasar nada.
+  corteSuministro: [
+    { forma: 'ruido', inicio: 0, duracion: 0.3, frecuencia: 2400, volumen: 0.07 },
+    { forma: 'sawtooth', inicio: 0.06, duracion: 0.1, frecuencia: 740, volumen: 0.05 },
+    { forma: 'sawtooth', inicio: 0.22, duracion: 0.12, frecuencia: 660, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.3, duracion: 0.16, frecuencia: 1200, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.46, duracion: 0.3, frecuencia: 130.8, volumen: 0.18 },
+    { forma: 'ruido', inicio: 0.46, duracion: 0.08, frecuencia: 240, volumen: 0.16 },
+  ],
+  // Vuelve a llegar: la llave se abre y el tubo se llena.
+  vuelveSuministro: [
+    { forma: 'triangle', inicio: 0, duracion: 0.08, frecuencia: 196, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.06, duracion: 0.4, frecuencia: 900, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.14, duracion: 0.1, frecuencia: 330, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.26, duracion: 0.1, frecuencia: 415, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.38, duracion: 0.2, frecuencia: 523.3, volumen: 0.11 },
+  ],
+  // Se empieza a buscar un yacimiento: la perforadora.
+  buscaYacimiento: [
+    { forma: 'sawtooth', inicio: 0, duracion: 0.26, frecuencia: 116.5, volumen: 0.06 },
+    { forma: 'ruido', inicio: 0, duracion: 0.08, frecuencia: 420, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.1, duracion: 0.08, frecuencia: 380, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.2, duracion: 0.08, frecuencia: 340, volumen: 0.11 },
+  ],
+  // Se ha encontrado: brota y suenan tres notas que suben.
+  yacimientoEncontrado: [
+    { forma: 'ruido', inicio: 0, duracion: 0.4, frecuencia: 700, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.16, duracion: 0.12, frecuencia: 440, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.12, frecuencia: 554.4, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.34, frecuencia: 659.3, volumen: 0.13 },
+  ],
+  // Una mina que abre: la voladura, dos golpes de pico y dos notas que suben.
+  minaAbierta: [
+    { forma: 'ruido', inicio: 0, duracion: 0.3, frecuencia: 260, volumen: 0.17 },
+    { forma: 'square', inicio: 0.26, duracion: 0.03, frecuencia: 2093, volumen: 0.05 },
+    { forma: 'square', inicio: 0.4, duracion: 0.03, frecuencia: 2349.3, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.12, frecuencia: 392, volumen: 0.11 },
+    { forma: 'triangle', inicio: 0.56, duracion: 0.3, frecuencia: 587.3, volumen: 0.12 },
+  ],
+  // Se deja de vender un mineral fuera: la sirena grave de un barco y una barrera que baja.
+  corteDeVentas: [
+    { forma: 'sawtooth', inicio: 0, duracion: 0.45, frecuencia: 146.8, volumen: 0.1 },
+    { forma: 'sawtooth', inicio: 0, duracion: 0.45, frecuencia: 185, volumen: 0.06 },
+    { forma: 'square', inicio: 0.52, duracion: 0.05, frecuencia: 311.1, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.58, duracion: 0.14, frecuencia: 420, volumen: 0.13 },
+  ],
+  // Una reserva que se llena: tres cajas que se apilan.
+  reservaLlena: [
+    { forma: 'ruido', inicio: 0, duracion: 0.09, frecuencia: 300, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.02, duracion: 0.1, frecuencia: 220, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.17, duracion: 0.09, frecuencia: 360, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.19, duracion: 0.1, frecuencia: 277.2, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.34, duracion: 0.09, frecuencia: 420, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.2, frecuencia: 329.6, volumen: 0.11 },
+  ],
+  // Una empresa pasa al Estado: un sello y un acorde solemne.
+  empresaPublica: [
+    { forma: 'ruido', inicio: 0, duracion: 0.08, frecuencia: 240, volumen: 0.18 },
+    { forma: 'triangle', inicio: 0.12, duracion: 0.6, frecuencia: 196, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.2, duracion: 0.55, frecuencia: 246.9, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.28, duracion: 0.5, frecuencia: 293.7, volumen: 0.09 },
+  ],
+  // Cambia mucho un precio del mundo: la campana del mercado, dos veces.
+  cambioDePrecio: [
+    { forma: 'sine', inicio: 0, duracion: 0.3, frecuencia: 1244.5, volumen: 0.1 },
+    { forma: 'sine', inicio: 0, duracion: 0.2, frecuencia: 2489, volumen: 0.04 },
+    { forma: 'sine', inicio: 0.22, duracion: 0.4, frecuencia: 1244.5, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.22, duracion: 0.25, frecuencia: 2489, volumen: 0.04 },
+  ],
+  // Un plan industrial: dos golpes de martillo y la sirena de la fábrica nueva.
+  fabricaNueva: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 1500, volumen: 0.14 },
+    { forma: 'square', inicio: 0, duracion: 0.06, frecuencia: 820, volumen: 0.03 },
+    { forma: 'ruido', inicio: 0.16, duracion: 0.05, frecuencia: 1500, volumen: 0.14 },
+    { forma: 'square', inicio: 0.16, duracion: 0.06, frecuencia: 820, volumen: 0.03 },
+    { forma: 'triangle', inicio: 0.34, duracion: 0.5, frecuencia: 311, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.48, frecuencia: 392, volumen: 0.1 },
+  ],
+  // Una ayuda a un sector: la fábrica arranca y coge ritmo.
+  sectorEnMarcha: [
+    { forma: 'ruido', inicio: 0, duracion: 0.1, frecuencia: 420, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.22, duracion: 0.09, frecuencia: 520, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.4, duracion: 0.08, frecuencia: 640, volumen: 0.12 },
+    {
+      forma: 'triangle',
+      inicio: 0.1,
+      duracion: 0.7,
+      frecuencia: 147,
+      frecuenciaFinal: 294,
+      volumen: 0.1,
+    },
+  ],
+  // Una mina que se agota o se cierra: la máquina pierde fuerza hasta pararse.
+  minaSeApaga: [
+    {
+      forma: 'sawtooth',
+      inicio: 0,
+      duracion: 0.6,
+      frecuencia: 196,
+      frecuenciaFinal: 102,
+      volumen: 0.07,
+    },
+    { forma: 'ruido', inicio: 0.05, duracion: 0.35, frecuencia: 320, volumen: 0.07 },
+    { forma: 'triangle', inicio: 0.58, duracion: 0.28, frecuencia: 146.8, volumen: 0.12 },
+  ],
+  // Se ha buscado y no hay nada: la perforadora gira y suena a hueco.
+  sondeoVacio: [
+    { forma: 'ruido', inicio: 0, duracion: 0.1, frecuencia: 900, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.13, duracion: 0.1, frecuencia: 780, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.26, duracion: 0.1, frecuencia: 660, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.42, duracion: 0.3, frecuencia: 174.6, volumen: 0.13 },
+  ],
+  // Los peces se agotan: una ola que se retira y dos notas que bajan.
+  marVacio: [
+    { forma: 'ruido', inicio: 0, duracion: 0.6, frecuencia: 1200, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.2, duracion: 0.18, frecuencia: 493.9, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.42, duracion: 0.4, frecuencia: 329.6, volumen: 0.1 },
+  ],
+  // Empiezan los cortes de agua: el grifo se queda sin fuerza y caen tres gotas, cada vez más separadas.
+  cortesDeAgua: [
+    { forma: 'ruido', inicio: 0, duracion: 0.26, frecuencia: 1500, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.28, duracion: 0.07, frecuencia: 1318.5, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.44, duracion: 0.07, frecuencia: 1046.5, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.68, duracion: 0.1, frecuencia: 784, volumen: 0.08 },
+  ],
+  // Vuelve el agua: la lluvia y dos notas que suben.
+  vuelveElAgua: [
+    { forma: 'ruido', inicio: 0, duracion: 0.6, frecuencia: 3200, volumen: 0.05 },
+    { forma: 'sine', inicio: 0.18, duracion: 0.14, frecuencia: 587.3, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.34, duracion: 0.3, frecuencia: 880, volumen: 0.11 },
+  ],
+  // Se abre un trasvase: la compuerta sube y el agua corre.
+  llegaElTrasvase: [
+    { forma: 'triangle', inicio: 0, duracion: 0.12, frecuencia: 146.8, volumen: 0.16 },
+    { forma: 'ruido', inicio: 0.08, duracion: 0.7, frecuencia: 1000, volumen: 0.08 },
+    { forma: 'triangle', inicio: 0.2, duracion: 0.16, frecuencia: 392, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.34, frecuencia: 587.3, volumen: 0.11 },
+  ],
+  // Una red nueva que empieza a funcionar: la señal busca y engancha.
+  redNueva: [
+    { forma: 'sine', inicio: 0, duracion: 0.07, frecuencia: 880, volumen: 0.08 },
+    { forma: 'sine', inicio: 0.11, duracion: 0.07, frecuencia: 880, volumen: 0.08 },
+    { forma: 'triangle', inicio: 0.24, duracion: 0.12, frecuencia: 1174.7, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.35, duracion: 0.3, frecuencia: 1568, volumen: 0.11 },
+  ],
+  // Un ciberataque: datos que se atropellan y un tono que cae.
+  ciberataque: [
+    { forma: 'square', inicio: 0, duracion: 0.04, frecuencia: 1500, volumen: 0.05 },
+    { forma: 'square', inicio: 0.06, duracion: 0.04, frecuencia: 1100, volumen: 0.05 },
+    { forma: 'square', inicio: 0.12, duracion: 0.04, frecuencia: 1800, volumen: 0.05 },
+    { forma: 'square', inicio: 0.18, duracion: 0.04, frecuencia: 700, volumen: 0.05 },
+    {
+      forma: 'sawtooth',
+      inicio: 0.26,
+      duracion: 0.44,
+      frecuencia: 260,
+      frecuenciaFinal: 110,
+      volumen: 0.1,
+    },
+  ],
+  // La cobertura que se extiende por el mapa: tres ondas cada vez más lejos.
+  coberturaEnElMapa: [
+    { forma: 'sine', inicio: 0, duracion: 0.1, frecuencia: 659.3, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.09, duracion: 0.1, frecuencia: 784, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.18, duracion: 0.12, frecuencia: 987.8, volumen: 0.05 },
+  ],
   // Una obra que se inaugura: la tijera en la cinta y una fanfarria corta.
   obraInaugurada: [
     { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 6000, volumen: 0.08 },
@@ -509,6 +721,57 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.23, duracion: 0.1, frecuencia: 659.3, volumen: 0.1 },
     { forma: 'triangle', inicio: 0.34, duracion: 0.34, frecuencia: 784, volumen: 0.11 },
     { forma: 'sine', inicio: 0.34, duracion: 0.34, frecuencia: 1046.5, volumen: 0.06 },
+  ],
+  // Un apagón: el chasquido del interruptor, el zumbido de la red que se apaga y silencio (tarea f46-t3).
+  apagon: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 3200, volumen: 0.2 },
+    {
+      forma: 'sawtooth',
+      inicio: 0.03,
+      duracion: 0.8,
+      frecuencia: 200,
+      frecuenciaFinal: 32,
+      volumen: 0.09,
+    },
+    {
+      forma: 'triangle',
+      inicio: 0.03,
+      duracion: 0.85,
+      frecuencia: 110,
+      frecuenciaFinal: 26,
+      volumen: 0.17,
+    },
+    {
+      forma: 'sine',
+      inicio: 0.03,
+      duracion: 0.6,
+      frecuencia: 1800,
+      frecuenciaFinal: 120,
+      volumen: 0.05,
+    },
+  ],
+  // Falta electricidad: la luz que titila tres veces y no acaba de encenderse.
+  corteLuz: [
+    { forma: 'square', inicio: 0, duracion: 0.07, frecuencia: 110, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0, duracion: 0.03, frecuencia: 4200, volumen: 0.1 },
+    { forma: 'square', inicio: 0.13, duracion: 0.05, frecuencia: 110, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.13, duracion: 0.03, frecuencia: 4200, volumen: 0.08 },
+    {
+      forma: 'square',
+      inicio: 0.27,
+      duracion: 0.3,
+      frecuencia: 110,
+      frecuenciaFinal: 48,
+      volumen: 0.06,
+    },
+    {
+      forma: 'triangle',
+      inicio: 0.27,
+      duracion: 0.35,
+      frecuencia: 220,
+      frecuenciaFinal: 110,
+      volumen: 0.1,
+    },
   ],
   // Otro país no paga: tres notas que bajan y un papel que se rompe.
   deudaPerdida: [
@@ -846,6 +1109,75 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0.02, duracion: 0.12, frecuencia: 261.6, volumen: 0.13 },
     { forma: 'ruido', inicio: 0.12, duracion: 0.04, frecuencia: 220, volumen: 0.07 },
     { forma: 'sine', inicio: 0.14, duracion: 0.15, frecuencia: 220, volumen: 0.1 },
+  ],
+  // Empieza una huelga (tarea f38-t3): los tambores de la marcha y un silbato.
+  alertaHuelga: [
+    { forma: 'ruido', inicio: 0, duracion: 0.07, frecuencia: 170, volumen: 0.2 },
+    { forma: 'sine', inicio: 0, duracion: 0.12, frecuencia: 130, volumen: 0.2 },
+    { forma: 'ruido', inicio: 0.2, duracion: 0.07, frecuencia: 170, volumen: 0.18 },
+    { forma: 'sine', inicio: 0.2, duracion: 0.12, frecuencia: 130, volumen: 0.18 },
+    { forma: 'ruido', inicio: 0.4, duracion: 0.05, frecuencia: 320, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.5, duracion: 0.05, frecuencia: 320, volumen: 0.13 },
+    { forma: 'ruido', inicio: 0.6, duracion: 0.08, frecuencia: 170, volumen: 0.2 },
+    { forma: 'sine', inicio: 0.6, duracion: 0.16, frecuencia: 130, volumen: 0.2 },
+    { forma: 'triangle', inicio: 0.42, duracion: 0.1, frecuencia: 1480, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.55, duracion: 0.22, frecuencia: 1480, volumen: 0.05 },
+  ],
+  // Se convoca: dos golpes de tambor, más suaves, y la llamada de un megáfono.
+  alertaConvocatoria: [
+    { forma: 'ruido', inicio: 0, duracion: 0.06, frecuencia: 170, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.16, duracion: 0.06, frecuencia: 170, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.16, frecuencia: 392, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.28, frecuencia: 523.3, volumen: 0.12 },
+  ],
+  // Se aprueba un plan para una región (tarea f36-t3): dos golpes de obra y una nota que sube.
+  planRegional: [
+    { forma: 'ruido', inicio: 0, duracion: 0.04, frecuencia: 900, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.09, duracion: 0.04, frecuencia: 900, volumen: 0.1 },
+    {
+      forma: 'triangle',
+      inicio: 0.13,
+      duracion: 0.16,
+      frecuencia: 330,
+      frecuenciaFinal: 494,
+      volumen: 0.14,
+    },
+  ],
+  // Pasa un año en el mapa de las regiones.
+  pasaAnio: [{ forma: 'triangle', inicio: 0, duracion: 0.05, frecuencia: 659.3, volumen: 0.06 }],
+  // Los caminos entre regiones aparecen en el mapa: unos pasos ligeros.
+  movimientosEnElMapa: [
+    { forma: 'ruido', inicio: 0, duracion: 0.03, frecuencia: 420, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.01, duracion: 0.1, frecuencia: 392, volumen: 0.11 },
+    { forma: 'ruido', inicio: 0.1, duracion: 0.03, frecuencia: 380, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.12, duracion: 0.14, frecuencia: 523.3, volumen: 0.11 },
+  ],
+  // Una epidemia nueva en otro país: dos notas bajas que se acercan (tarea f40-t3).
+  avisoEpidemia: [
+    { forma: 'sine', inicio: 0, duracion: 0.22, frecuencia: 233.1, volumen: 0.13 },
+    { forma: 'sine', inicio: 0.24, duracion: 0.34, frecuencia: 220, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.24, duracion: 0.2, frecuencia: 440, volumen: 0.04 },
+  ],
+  // Llega al país: el pitido de un monitor de hospital, que se acelera, sobre una nota grave.
+  alertaEpidemia: [
+    { forma: 'sine', inicio: 0, duracion: 0.8, frecuencia: 116.5, volumen: 0.12 },
+    { forma: 'sine', inicio: 0, duracion: 0.09, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.26, duracion: 0.09, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.46, duracion: 0.09, frecuencia: 932.3, volumen: 0.15 },
+    { forma: 'sine', inicio: 0.62, duracion: 0.18, frecuencia: 932.3, volumen: 0.16 },
+  ],
+  // La vacuna está lista: tres notas claras y un pequeño brillo al final.
+  vacunaLista: [
+    { forma: 'triangle', inicio: 0, duracion: 0.14, frecuencia: 523.3, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.13, duracion: 0.14, frecuencia: 659.3, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.26, duracion: 0.32, frecuencia: 880, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.36, duracion: 0.3, frecuencia: 1760, volumen: 0.05 },
+  ],
+  // El mapa con los contagios: tres gotas que se abren.
+  contagiosEnElMapa: [
+    { forma: 'sine', inicio: 0, duracion: 0.07, frecuencia: 330, volumen: 0.11 },
+    { forma: 'sine', inicio: 0.08, duracion: 0.07, frecuencia: 392, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.16, duracion: 0.12, frecuencia: 466.2, volumen: 0.1 },
   ],
   // La barrera de la frontera: sube con un chirrido corto, o baja y golpea.
   fronteraAbre: [

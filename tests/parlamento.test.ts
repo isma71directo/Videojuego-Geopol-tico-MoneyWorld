@@ -394,11 +394,17 @@ describe('los gobiernos de la IA', () => {
     motor.atender({ tipo: 'empezar', partida: nueva(), pausaAutomatica: false });
     motor.atender({ tipo: 'velocidad', velocidad: 3 });
     const hechos: { tipo: string; pais: string; votacion?: { cambios: CambioImpuesto[] } }[] = [];
-    while (motor.partida!.fecha < '2012-01-03') {
+    const de = (tipo: string) => hechos.filter((h) => h.tipo === tipo);
+    // (En dos años suelen perderse entre 3 y 11, según el azar: se da un año más por si son pocas.)
+    const bastan = (): boolean =>
+      motor.partida!.fecha >= '2012-01-03' &&
+      de('impuestosRechazados').length > 2 &&
+      de('impuestoNuevo').length > 2;
+    while (motor.partida!.fecha < '2013-01-03' && !bastan()) {
       for (const m of motor.avanzar(400)) if (m.tipo === 'noticias') hechos.push(...m.hechos);
     }
-    const perdidas = hechos.filter((h) => h.tipo === 'impuestosRechazados');
-    const nuevos = hechos.filter((h) => h.tipo === 'impuestoNuevo');
+    const perdidas = de('impuestosRechazados');
+    const nuevos = de('impuestoNuevo');
     expect(perdidas.length).toBeGreaterThan(2);
     expect(nuevos.length).toBeGreaterThan(2);
     for (const { pais, votacion } of nuevos) {

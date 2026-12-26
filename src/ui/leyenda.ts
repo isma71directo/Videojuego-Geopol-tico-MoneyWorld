@@ -8,6 +8,7 @@ import { formatearFechaLarga } from '../compartido/fechas';
 import { entradasLeyenda, type CapaDatos, type EntradaLeyenda } from '../map/capas';
 import { t } from '../i18n';
 import { el, type Hijo } from './dom';
+import { recursoDelMapa } from './recursos-mapa';
 
 const formatoNumero = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 1,
@@ -19,13 +20,19 @@ const numero = { format: (valor: number): string => formatoNumero.format(valor).
 /** Lo que sigue a cada cifra de la leyenda: « $», « %» o nada (la unidad va en el título). */
 function sufijo(capa: CapaDatos): string {
   if (capa.formato === 'dolaresPorPersona') return ' $';
-  if (capa.formato === 'porcentaje') return ' %';
+  if (capa.formato === 'porcentaje' || capa.formato === 'cambio') return ' %';
   return '';
 }
 
+/** El valor 0, si tiene su propio color: «Sin reservas», «Sin contagios» o «No compra nada». */
+const textoCero = ({ id, formato }: CapaDatos): string =>
+  t(
+    `juego.mapa.capas.${id === 'recursos' ? 'sinNada' : ({ cadaCienMil: 'sinContagios', porcentaje: 'sinCompras' }[formato as string] ?? 'sinReservas')}`,
+  );
+
 /** «Menos de 1.000 $», «1.000 a 2.500 $», «40.000 $ o más» o «Sin reservas». */
 export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {
-  if (entrada.tipo === 'cero') return t('juego.mapa.capas.sinReservas');
+  if (entrada.tipo === 'cero') return textoCero(capa);
   const fin = sufijo(capa);
   if (entrada.desde === null) {
     return t('juego.mapa.capas.menosDe', { valor: numero.format(entrada.hasta!) + fin });
@@ -41,7 +48,8 @@ export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {
 
 /** Nombre de la capa: «Riqueza (PIB por habitante)», «Paro»… */
 export function nombreCapa(capa: CapaDatos): string {
-  return t(`juego.mapa.capas.${capa.id}.nombre`);
+  // (De los recursos naturales, el que se ha elegido: «Cobre: 24 %».)
+  return capa.id === 'recursos' ? recursoDelMapa() : t(`juego.mapa.capas.${capa.id}.nombre`);
 }
 
 /** Dato de un país en la capa, ya escrito: «30.659 $», «19,9 %», «Sin reservas»… */
@@ -52,14 +60,24 @@ export function textoValorCapa(capa: CapaDatos, valor: number): string {
     case 'personas':
       return personas(valor);
     case 'porcentaje':
-      return porcentaje(valor);
+      return capa.cero && valor <= 0 ? textoCero(capa) : porcentaje(valor);
+    case 'cambio':
+      return `${valor > 0.05 ? '+' : ''}${porcentaje(valor)}`;
     case 'densidad':
       return t('juego.mapa.capas.densidad.valor', {
         valor: valor < 10 ? numero.format(Math.round(valor * 10) / 10) : enteros(valor),
       });
+    case 'cadaCienMil':
+      return valor <= 0
+        ? textoCero(capa)
+        : t(`juego.mapa.capas.${capa.id}.valor`, {
+            valor: numero.format(valor < 10 ? Math.round(valor * 10) / 10 : Math.round(valor)),
+          });
+    case 'nota':
+      return t(`juego.mapa.capas.${capa.id}.valor`, { valor: enteros(valor) });
     case 'reservas':
       return valor <= 0
-        ? t('juego.mapa.capas.sinReservas')
+        ? textoCero(capa)
         : t(`juego.mapa.capas.${capa.id}.valor`, { valor: enteros(valor) });
   }
 }
@@ -92,7 +110,11 @@ export function contenidoLeyenda(
       : null,
   ].filter((linea) => linea !== null);
   return [
-    el('h2', { class: 'leyenda__titulo', id: 'leyenda-titulo' }, nombreCapa(capa)),
+    el(
+      'h2',
+      { class: 'leyenda__titulo', id: 'leyenda-titulo' },
+      t(`juego.mapa.capas.${capa.id}.nombre`),
+    ),
     el(
       'p',
       { class: 'leyenda__unidad' },

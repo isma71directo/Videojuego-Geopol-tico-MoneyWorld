@@ -1,0 +1,206 @@
+/* Las obras: el formulario, la cola de cada ministerio y las grúas del mapa (Fase 43). */
+.obras .gob__titulo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.obras .gob__titulo svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+/* Con una región abierta, la tabla enseña entero lo que se puede hacer. */
+.regiones__tabla:has(.infra__detalle) {
+  max-block-size: none;
+}
+
+.obras__pedido {
+  display: grid;
+  gap: 10px;
+}
+
+.infra__detalle .deuda-tesoro__partes,
+.infra__detalle .deslizador {
+  margin-block-end: 10px;
+}
+
+.obras__eleccion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.obras__eleccion > span {
+  margin-inline-end: 4px;
+  color: var(--texto-suave);
+}
+
+.obras__eleccion .boton {
+  min-block-size: 30px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+
+.obras__eleccion .boton[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, transparent);
+}
+
+.obras__riesgos {
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--borde);
+}
+
+.obras__obra {
+  display: grid;
+  grid-template-columns: minmax(110px, 170px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding-block: 10px;
+}
+
+.obras__obra + .obras__obra {
+  border-block-start: 1px solid var(--borde);
+}
+
+.obras__datos {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.obras__datos h4,
+.infra__elegida {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+}
+
+.obras__datos h4 svg,
+.infra__elegida svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+.obras__situacion {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 13px;
+}
+
+.obras__obra[data-situacion='obras'] .obras__situacion strong {
+  color: var(--en-curso);
+}
+
+.obras__obra[data-situacion='caso'] .obras__situacion strong {
+  color: var(--peligro);
+}
+
+.obras__problemas {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  list-style: none;
+}
+
+.obras__problemas li::before {
+  color: var(--en-curso);
+  content: '▲ ';
+}
+
+.obras__problemas [data-problema='corrupcion']::before {
+  color: var(--peligro);
+}
+
+.obras__caso {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--peligro);
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--peligro) 10%, transparent);
+}
+
+.obras__orden {
+  min-block-size: 30px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+}
+
+.infra__resumen [data-elegida] {
+  background: color-mix(in srgb, var(--acento) 12%, transparent);
+}
+
+.respuesta__maqueta {
+  display: grid;
+  justify-items: center;
+}
+
+/* ── En el mapa del mundo ── */
+.obras-mapa__marca {
+  position: absolute;
+  inset-block-start: -15px;
+  inset-inline-start: -15px;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.obras-mapa__marca > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, var(--panel-1) 80%, transparent 81%),
+    conic-gradient(var(--en-curso) var(--parte), var(--borde) 0);
+  color: var(--en-curso);
+}
+
+.obras-mapa__marca svg {
+  inline-size: 17px;
+  block-size: 17px;
+}
+
+.obras-mapa__marca b {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  min-inline-size: 15px;
+  border-radius: 8px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-size: 10.5px;
+  line-height: 15px;
+  text-align: center;
+}
+
+.obras-mapa__marca[data-caso] > span {
+  background:
+    radial-gradient(circle closest-side, var(--panel-1) 80%, transparent 81%),
+    linear-gradient(var(--peligro), var(--peligro));
+  color: var(--peligro);
+}
+
+.obras-mapa__marca:hover > span,
+.obras-mapa__marca:focus-visible > span {
+  color: var(--texto);
+}

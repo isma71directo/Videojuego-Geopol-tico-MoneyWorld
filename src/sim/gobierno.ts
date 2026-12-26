@@ -8,11 +8,32 @@ import type { Azar } from './azar';
 import {
   decidirConsejo,
   registrarFamilias,
+  registrarPactable,
+  registrarEducacion,
+  registrarIndustria,
+  registrarPoliticaEducativa,
+  registrarSanidad,
   registrarMigracion,
   retirarTramite,
   type AccionConsejo,
 } from './medidas';
 import type { CambioFamilias } from './familias';
+import { decidirHuelga, type DecisionHuelga } from './huelgas';
+import { cambioLaboral, type CambioLaboral } from './laboral';
+import { decidirMedidas, type CambioMedidas } from './alerta-sanitaria';
+import { decidirPersonal } from './ley-sanidad';
+import { cambioDePensiones, type CambioPensiones } from './pensiones';
+import { decidirEnergia, type AccionEnergia } from './decidir-energia';
+import { decidirTelecom, type AccionTelecom } from './decidir-telecom';
+import { decidirVivienda, type AccionVivienda } from './decidir-vivienda';
+import { decidirAgua, type AccionAgua } from './decidir-agua';
+import { decidirIndustria, type AccionIndustria } from './decidir-industria';
+import { decidirRamas, type AccionRamas } from './decidir-ramas';
+import { decidirRecursos, type AccionRecursos } from './decidir-recursos';
+import { decidirInfraestructuras, type AccionInfra } from './decidir-infraestructuras';
+import type { CambioEducacion, CambioPoliticaEducativa } from './educacion';
+import type { CambioPersonal, CambioSanidad } from './sanidad';
+import { decidirRegiones, type AccionRegional } from './decidir-regiones';
 import type { CambioMigracion } from './migracion';
 import { nombrar, type Nombramiento } from './ministros';
 import type { Partida } from './partida';
@@ -37,8 +58,53 @@ export type AccionGobierno =
   /** Presentar una ley de migración (tarea f35-t2). */
   | { tipo: 'migracion'; cambio: CambioMigracion }
   | { tipo: 'familias'; cambio: CambioFamilias }
+  /** Repartir la inversión, ayudar a una región o retirar su plan (tarea f36-t1). */
+  | { tipo: 'regiones'; accion: AccionRegional }
+  /** Presentar una ley laboral, o guardarla como borrador para negociarla en una reunión (Fase 37). */
+  | { tipo: 'laboral'; cambio: CambioLaboral; borrador?: true }
+  /** Lo mismo, con la reforma de las pensiones (Fase 38). */
+  | { tipo: 'pensiones'; cambio: CambioPensiones; borrador?: true }
+  /** Presentar una ley del modelo sanitario, y cambiar las medidas para el personal (Fase 39). */
+  | { tipo: 'sanidad'; cambio: CambioSanidad }
+  | { tipo: 'educacion'; cambio: CambioEducacion }
+  | { tipo: 'infraestructuras'; accion: AccionInfra }
+  /** Permisos, ayudas y cierres de las centrales (Fase 45). */
+  | { tipo: 'energia'; accion: AccionEnergia }
+  | { tipo: 'telecom'; accion: AccionTelecom }
+  | { tipo: 'vivienda'; accion: AccionVivienda }
+  | { tipo: 'agua'; accion: AccionAgua }
+  | { tipo: 'recursos'; accion: AccionRecursos }
+  | { tipo: 'sectores'; accion: AccionRamas }
+  /** Los planes industriales (Fase 53): los grandes se votan. */
+  | { tipo: 'industria'; accion: AccionIndustria }
+  | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
+  | { tipo: 'personalSanitario'; cambio: CambioPersonal }
+  /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
+  | { tipo: 'epidemia'; cambio: CambioMedidas }
+  /** Ante una huelga convocada: ceder, servicios mínimos, campaña o prohibirla (Fase 38). */
+  | { tipo: 'huelga'; id: string; decision: DecisionHuelga }
   | AccionAsesores
   | AccionConsejo;
+
+/** Presenta una ley que se puede pactar, o la guarda para llevarla a una reunión. */
+function decidirPactable(
+  partida: Partida,
+  accion: Extract<AccionGobierno, { tipo: 'laboral' | 'pensiones' }>,
+  azar: Azar,
+): boolean {
+  if (!accion.borrador) return registrarPactable(partida, accion, azar) !== null;
+  const { laboral, pensiones } = partida.paises[partida.jugador.paisId]!;
+  if (accion.tipo === 'laboral') {
+    const valido = cambioLaboral({ laboral }, accion.cambio);
+    if (!laboral || !valido) return false;
+    laboral.borrador = valido;
+    return true;
+  }
+  const valido = cambioDePensiones({ pensiones }, accion.cambio);
+  if (!pensiones || !valido) return false;
+  pensiones.borrador = valido;
+  return true;
+}
 
 /** Aplica lo que decide el jugador; dice si se ha podido. */
 export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: Azar): boolean {
@@ -63,6 +129,43 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return registrarMigracion(partida, accion.cambio, azar) !== null;
     case 'familias':
       return registrarFamilias(partida, accion.cambio, azar) !== null;
+    case 'infraestructuras':
+      return decidirInfraestructuras(partida, pais, accion.accion) !== null;
+    case 'energia':
+      return decidirEnergia(partida, pais, accion.accion) !== null;
+    case 'telecom':
+      return decidirTelecom(partida, pais, accion.accion) !== null;
+    case 'vivienda':
+      return decidirVivienda(partida, pais, accion.accion) !== null;
+    case 'agua':
+      return decidirAgua(partida, pais, accion.accion) !== null;
+    case 'recursos':
+      return decidirRecursos(partida, pais, accion.accion) !== null;
+    case 'sectores':
+      return decidirRamas(partida, pais, accion.accion) !== null;
+    case 'industria':
+      return 'plan' in accion.accion && accion.accion.plan.tamano === 'grande'
+        ? registrarIndustria(partida, accion.accion.plan, azar) !== null
+        : decidirIndustria(partida, pais, accion.accion, azar) !== null;
+    case 'regiones':
+      return decidirRegiones(partida, pais, accion.accion) !== null;
+    case 'laboral':
+    case 'pensiones':
+      return decidirPactable(partida, accion, azar);
+    case 'sanidad':
+      return registrarSanidad(partida, accion.cambio, azar) !== null;
+    case 'educacion':
+      return registrarEducacion(partida, accion.cambio, azar) !== null;
+    case 'politicaEducativa':
+      return registrarPoliticaEducativa(partida, accion.cambio, azar);
+    case 'personalSanitario':
+      return decidirPersonal(partida, pais, accion.cambio);
+    case 'epidemia':
+      return decidirMedidas(partida, pais, accion.cambio);
+    case 'huelga':
+      return decidirHuelga(partida, accion.id, accion.decision, azar, (ley) =>
+        retirarTramite(partida, partida.jugador.paisId, ley),
+      );
     case 'contratar':
     case 'aplicarAviso':
     case 'descartarAviso':

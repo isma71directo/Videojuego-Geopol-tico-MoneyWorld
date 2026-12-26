@@ -163,6 +163,27 @@
       "medidas": ["rentaMinima", "guarderias", "leyIgualdad", "becas"],
       "otras": []
     },
+    "listas": {
+      "area": "sociedad",
+      "desde": 1.35,
+      "por": 0.65,
+      "medidas": ["listasEspera"],
+      "otras": []
+    },
+    "edificios": {
+      "area": "sociedad",
+      "desde": 8,
+      "por": 9,
+      "medidas": [],
+      "otras": ["gasto"]
+    },
+    "abandono": {
+      "area": "sociedad",
+      "desde": 1.2,
+      "por": 0.5,
+      "medidas": ["becas"],
+      "otras": []
+    },
     "vivienda": {
       "area": "sociedad",
       "desde": 0,

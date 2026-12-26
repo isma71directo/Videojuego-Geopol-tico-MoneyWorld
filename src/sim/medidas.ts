@@ -26,7 +26,7 @@ import {
   type Acontecimiento,
   type PaisConDatos,
 } from './acontecimientos';
-import type { Azar } from './azar';
+import { acumulada, type Azar } from './azar';
 import decisiones from './config/decisiones-ia.json';
 import config from './config/medidas.json';
 import {
@@ -49,7 +49,30 @@ import {
   type Gabinete,
 } from './ministros';
 import { cambioDeFamilias, type CambioFamilias } from './familias';
+import { impideIndustria, type PidePlan } from './industria';
+import { preverVotoIndustria, votarIndustria } from './decidir-industria';
+import { recordarle } from './personajes';
+import { cambioLaboral, type Agente, type CambioLaboral } from './laboral';
 import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
+import { cambioDeEducacion, type CambioEducacion, type CambioPoliticaEducativa } from './educacion';
+import { convocar, desconvocarPorLey } from './huelgas';
+import {
+  decidirPoliticaEducativa,
+  educacionDesde,
+  preverVotoEducacion,
+  riesgoPorEducacion,
+  votarEducacion,
+} from './ley-educacion';
+import { laboralDesde, preverVotoLaboral, riesgoDeHuelga, votarLaboral } from './ley-laboral';
+import {
+  pensionesDesde,
+  preverVotoPensiones,
+  riesgoPorPensiones,
+  votarPensiones,
+} from './ley-pensiones';
+import { preverVotoSanidad, riesgoPorSanidad, sanidadDesde, votarSanidad } from './ley-sanidad';
+import { PACTO_ROTO, pactosPara } from './pactos';
+import { cambioDePensiones, type CambioPensiones } from './pensiones';
 import { cambioValido, type CambioMigracion } from './migracion';
 import { migracionDesde, preverVotoMigracion, votarMigracion } from './ley-migracion';
 import type { Sistema } from './motor';
@@ -73,6 +96,8 @@ import {
   type Ministerio,
   type CambioPresupuesto,
 } from './presupuesto';
+import { conRamas } from './ramas';
+import { cambioDeSanidad, type CambioSanidad } from './sanidad';
 import { calidadObjetivo } from './servicios';
 import type { Impuesto } from './impuestos';
 import type { Via } from './sistema-politico';
@@ -108,6 +133,9 @@ interface EnTramite {
   vota: string;
   /** Lo que suma en la votación la campaña que se ha hecho (src/sim/presidencia.ts). */
   campana?: number;
+  /** Los votos que le ha quitado una huelga, y si ya se ha visto si la provoca (tarea f38-t2). */
+  huelga?: number;
+  sinHuelga?: true;
 }
 /** Una ley de impuestos registrada, que se votará en su fecha (tarea f34-a2). */
 export interface TramiteImpuestos extends EnTramite {
@@ -135,7 +163,43 @@ export interface TramiteFamilias extends EnTramite {
   via: 'familias';
   cambio: CambioFamilias;
 }
-export type Tramite = TramiteLey | TramiteImpuestos | TramiteMigracion | TramiteFamilias;
+/** Una ley laboral registrada, con quienes la han pactado (Fase 37). */
+export interface TramiteLaboral extends EnTramite {
+  via: 'laboral';
+  cambio: CambioLaboral;
+  pactos?: Agente[];
+}
+/** Una reforma de las pensiones registrada (Fase 38). */
+export interface TramitePensiones extends EnTramite {
+  via: 'pensiones';
+  cambio: CambioPensiones;
+  pactos?: Agente[];
+}
+/** Una ley del modelo sanitario registrada (Fase 39). */
+export interface TramiteSanidad extends EnTramite {
+  via: 'sanidad';
+  cambio: CambioSanidad;
+}
+/** Una ley de educación (Fase 41): se vota en su día. */
+export interface TramiteEducacion extends EnTramite {
+  via: 'educacion';
+  cambio: CambioEducacion;
+}
+/** Un plan industrial grande (Fase 53): se vota en su día. */
+export interface TramiteIndustria extends EnTramite {
+  via: 'industria';
+  cambio: PidePlan;
+}
+/** Las leyes con palancas: se presentan con lo que cambian. */
+export type TramiteDePalancas =
+  | TramiteMigracion
+  | TramiteFamilias
+  | TramiteLaboral
+  | TramitePensiones
+  | TramiteSanidad
+  | TramiteEducacion
+  | TramiteIndustria;
+export type Tramite = TramiteLey | TramiteImpuestos | TramiteDePalancas;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
 export interface Mesa {
@@ -228,6 +292,11 @@ export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVo
   if (tramite.via === 'familias') {
     return preverVotoFamilias(estado, tramite.cambio, tramite.campana);
   }
+  if (tramite.via === 'laboral') return preverVotoLaboral(estado, tramite.cambio, tramite);
+  if (tramite.via === 'pensiones') return preverVotoPensiones(estado, tramite.cambio, tramite);
+  if (tramite.via === 'sanidad') return preverVotoSanidad(estado, tramite.cambio, tramite);
+  if (tramite.via === 'educacion') return preverVotoEducacion(estado, tramite.cambio, tramite);
+  if (tramite.via === 'industria') return preverVotoIndustria(estado, tramite.cambio, tramite);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -247,17 +316,6 @@ export interface PrevisionMedida {
   vota: string | null;
   /** La probabilidad de que la suspendan los tribunales (solo en una orden). */
   suspende: number;
-}
-
-/** La función de distribución de la campana de Gauss. */
-export function acumulada(x: number): number {
-  const z = 1 / (1 + 0.2316419 * Math.abs(x));
-  const cola =
-    0.3989423 *
-    Math.exp((-x * x) / 2) *
-    z *
-    (0.3193815 + z * (-0.3565638 + z * (1.781478 + z * (-1.821256 + z * 1.330274))));
-  return x > 0 ? 1 - cola : cola;
 }
 
 const suspenden = (gabinete: Gabinete): number =>
@@ -566,7 +624,15 @@ export function registrarImpuestos(
 
 /** ¿Se puede retirar? Solo lo que aún no vale. */
 export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
-  via === 'proyecto' || via === 'impuestos' || via === 'migracion' || via === 'familias';
+  via === 'proyecto' ||
+  via === 'impuestos' ||
+  via === 'migracion' ||
+  via === 'familias' ||
+  via === 'laboral' ||
+  via === 'pensiones' ||
+  via === 'sanidad' ||
+  via === 'educacion' ||
+  via === 'industria';
 
 /** La ley de migración o de familias que está en trámite. */
 export const migracionEnTramite = (
@@ -578,12 +644,35 @@ export const familiasEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteFamilias | null =>
   (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteFamilias => x.via === 'familias') ?? null;
+export const laboralEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteLaboral | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteLaboral => x.via === 'laboral') ?? null;
+export const pensionesEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramitePensiones | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramitePensiones => x.via === 'pensiones') ??
+  null;
+export const sanidadEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteSanidad | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteSanidad => x.via === 'sanidad') ?? null;
+export const industriaEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteIndustria | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteIndustria => x.via === 'industria') ??
+  null;
+export const educacionEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteEducacion | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteEducacion => x.via === 'educacion') ??
+  null;
 
 /**
- * El jugador presenta una ley de población (tareas f35-t2 y f35-t3): se vota unas semanas después o, donde no
+ * El jugador presenta una ley con palancas (migración, familias o laboral): se vota unas semanas después o, donde no
  * se vota, vale desde hoy. Solo puede haber una de cada en trámite, y entre una y otra pasan unos meses.
  */
-function registrarDePoblacion<T extends TramiteMigracion | TramiteFamilias>(
+function registrarDePalancas<T extends TramiteDePalancas>(
   partida: Partida,
   via: T['via'],
   cambio: T['cambio'] | null,
@@ -604,6 +693,23 @@ function registrarDePoblacion<T extends TramiteMigracion | TramiteFamilias>(
   mesa.tramites = [...mesa.tramites, tramite];
   return { tramite };
 }
+/** Un plan industrial grande: se presenta y se vota en su día (o se aprueba por decreto, donde no se vota). */
+export function registrarIndustria(
+  partida: Partida,
+  pide: PidePlan,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteIndustria } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais];
+  const vale = conRamas(estado) && !impideIndustria(estado, pais, pide, partida.fecha);
+  return registrarDePalancas<TramiteIndustria>(
+    partida,
+    'industria',
+    vale ? { ...pide } : null,
+    null,
+    (cambio) => votarIndustria(partida, pais, cambio, azar),
+  );
+}
 export function registrarMigracion(
   partida: Partida,
   pide: CambioMigracion,
@@ -611,7 +717,7 @@ export function registrarMigracion(
 ): { hecho?: Acontecimiento; tramite?: TramiteMigracion } | null {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais]!;
-  return registrarDePoblacion<TramiteMigracion>(
+  return registrarDePalancas<TramiteMigracion>(
     partida,
     'migracion',
     cambioValido(estado, pide),
@@ -626,13 +732,144 @@ export function registrarFamilias(
 ): { hecho?: Acontecimiento; tramite?: TramiteFamilias } | null {
   const pais = partida.jugador.paisId;
   const estado = partida.paises[pais]!;
-  return registrarDePoblacion<TramiteFamilias>(
+  return registrarDePalancas<TramiteFamilias>(
     partida,
     'familias',
     cambioDeFamilias(estado, pide),
     familiasDesde(estado, partida.fecha),
     (cambio) => votarFamilias(partida, pais, cambio, azar),
   );
+}
+
+/**
+ * Una ley que se puede pactar (la laboral y la de pensiones): si se pactó, cuenta con quienes la pactaron; si
+ * se presenta otra que les gusta menos, el pacto se rompe.
+ */
+export function registrarPactable(
+  partida: Partida,
+  pide: { tipo: 'laboral'; cambio: CambioLaboral } | { tipo: 'pensiones'; cambio: CambioPensiones },
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteLaboral | TramitePensiones } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  const { fecha } = partida;
+  const suyo =
+    pide.tipo === 'laboral'
+      ? cambioLaboral(estado, pide.cambio)
+      : cambioDePensiones(estado, pide.cambio);
+  const { valen, rotos } = suyo
+    ? pactosPara(estado, pide.tipo, suyo, fecha)
+    : { valen: [], rotos: [] };
+  const registrada =
+    pide.tipo === 'laboral'
+      ? registrarDePalancas<TramiteLaboral>(
+          partida,
+          'laboral',
+          suyo as CambioLaboral | null,
+          laboralDesde(estado, fecha),
+          (cambio) => votarLaboral(partida, pais, cambio, azar, { pactos: valen }),
+        )
+      : registrarDePalancas<TramitePensiones>(
+          partida,
+          'pensiones',
+          suyo as CambioPensiones | null,
+          pensionesDesde(estado, fecha),
+          (cambio) => votarPensiones(partida, pais, cambio, azar, { pactos: valen }),
+        );
+  if (!registrada) return null;
+  const { tramite } = registrada;
+  if (tramite) {
+    if (valen.length > 0) tramite.pactos = valen;
+    // (Los sindicatos no esperan a la votación: la huelga se convoca para antes.)
+    const riesgo =
+      tramite.via === 'laboral'
+        ? riesgoDeHuelga(estado.laboral!, tramite.cambio, valen)
+        : riesgoPorPensiones(estado, tramite.cambio, valen);
+    if (azar.probabilidad(riesgo)) {
+      convocar(partida, { motivo: tramite.via, alcance: 'general', antesDe: tramite.vota }, azar);
+    }
+    tramite.sinHuelga = true;
+  }
+  const { opinion, palabra } = PACTO_ROTO;
+  for (const quien of rotos) {
+    recordarle(estado, quien, { tipo: 'pactoRoto', puntos: opinion, meses: 18 }, fecha);
+    if (estado.reuniones) {
+      estado.reuniones.palabra = Math.max(0, estado.reuniones.palabra + palabra);
+    }
+  }
+  delete estado[pide.tipo]?.pactos;
+  delete estado[pide.tipo]?.borrador;
+  return registrada;
+}
+
+/** El modelo sanitario: si hace perder la sanidad pública a alguien o la pasa a centros privados, puede haber huelga. */
+export function registrarSanidad(
+  partida: Partida,
+  pide: CambioSanidad,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteSanidad } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  const cambio = cambioDeSanidad(estado, pide);
+  const riesgo = cambio ? riesgoPorSanidad(estado, cambio) : 0;
+  const registrada = registrarDePalancas<TramiteSanidad>(
+    partida,
+    'sanidad',
+    cambio,
+    sanidadDesde(estado, partida.fecha),
+    (suyo) => votarSanidad(partida, pais, suyo, azar),
+  );
+  if (registrada && azar.probabilidad(riesgo)) {
+    const antesDe = registrada.tramite?.vota;
+    convocar(
+      partida,
+      { motivo: 'sanidad', alcance: 'sanidad', ...(antesDe ? { antesDe } : {}) },
+      azar,
+    );
+  }
+  return registrada;
+}
+
+/** La ley de educación: si pasa alumnos a centros concertados o quita años de clase, puede haber huelga. */
+export function registrarEducacion(
+  partida: Partida,
+  pide: CambioEducacion,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteEducacion } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais]!;
+  const cambio = cambioDeEducacion(estado, pide);
+  const riesgo = cambio ? riesgoPorEducacion(estado, cambio) : 0;
+  const registrada = registrarDePalancas<TramiteEducacion>(
+    partida,
+    'educacion',
+    cambio,
+    educacionDesde(estado, partida.fecha),
+    (suyo) => votarEducacion(partida, pais, suyo, azar),
+  );
+  if (registrada && azar.probabilidad(riesgo)) {
+    const antesDe = registrada.tramite?.vota;
+    convocar(
+      partida,
+      { motivo: 'educacion', alcance: 'educacion', ...(antesDe ? { antesDe } : {}) },
+      azar,
+    );
+  }
+  return registrada;
+}
+/** Las medidas de educación que no se votan: menos profesores o peor pagados también traen huelgas. */
+export function registrarPoliticaEducativa(
+  partida: Partida,
+  pide: CambioPoliticaEducativa,
+  azar: Azar,
+): boolean {
+  const pais = partida.jugador.paisId;
+  const riesgo = riesgoPorEducacion(partida.paises[pais]!, pide);
+  if (!decidirPoliticaEducativa(partida, pais, pide)) return false;
+  if (azar.probabilidad(riesgo)) {
+    convocar(partida, { motivo: 'profesores', alcance: 'educacion' }, azar);
+  }
+  return true;
 }
 
 /** Retira una ley antes de que se vote: cuesta algo de popularidad, menos que perder la votación. */
@@ -642,6 +879,7 @@ export function retirarTramite(partida: Partida, pais: string, id: string): bool
   if (!estado || !tramite || !sePuedeRetirar(tramite)) return false;
   const mesa = mesaDe(estado.gabinete);
   mesa.tramites = mesa.tramites.filter((x) => x !== tramite);
+  if (pais === partida.jugador.paisId) desconvocarPorLey(partida, tramite.via);
   anotarDecision(partida, pais, 'leyRetirada', {
     fecha: partida.fecha,
     intensidad: 1,
@@ -666,6 +904,31 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'familias') {
     const { cambio, vota, campana = 0 } = tramite;
     votarFamilias(partida, pais, cambio, azar, { fecha: vota, campana });
+    return;
+  }
+  if (tramite.via === 'laboral') {
+    const { cambio, vota: fecha, huelga: votosDeHuelga, ...resto } = tramite;
+    votarLaboral(partida, pais, cambio, azar, { ...resto, fecha, votosDeHuelga });
+    return;
+  }
+  if (tramite.via === 'pensiones') {
+    const { cambio, vota: fecha, huelga: votosDeHuelga, ...resto } = tramite;
+    votarPensiones(partida, pais, cambio, azar, { ...resto, fecha, votosDeHuelga });
+    return;
+  }
+  if (tramite.via === 'sanidad') {
+    const { cambio, vota: fecha, huelga: votosDeHuelga, campana } = tramite;
+    votarSanidad(partida, pais, cambio, azar, { fecha, campana, votosDeHuelga });
+    return;
+  }
+  if (tramite.via === 'educacion') {
+    const { cambio, vota: fecha, huelga: votosDeHuelga, campana } = tramite;
+    votarEducacion(partida, pais, cambio, azar, { fecha, campana, votosDeHuelga });
+    return;
+  }
+  if (tramite.via === 'industria') {
+    const { cambio, vota: fecha, campana } = tramite;
+    votarIndustria(partida, pais, cambio, azar, { fecha, campana });
     return;
   }
   const estado = conGobierno(partida, pais)!;

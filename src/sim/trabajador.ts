@@ -17,6 +17,20 @@ import { sistemaMoneda } from './sistema-moneda';
 import { sistemaBanca } from './sistema-banca';
 import { sistemaEconomia } from './economia';
 import { sistemaPoblacion } from './poblacion';
+import { sistemaRegiones } from './decidir-regiones';
+import { sistemaHuelgas } from './huelgas';
+import { sistemaLaboral } from './ley-laboral';
+import { sistemaPensiones } from './ley-pensiones';
+import { sistemaEducacion } from './ley-educacion';
+import { sistemaInfraestructuras } from './decidir-infraestructuras';
+import { sistemaEnergia } from './decidir-energia';
+import { sistemaTelecom } from './decidir-telecom';
+import { sistemaVivienda } from './decidir-vivienda';
+import { sistemaAgua } from './decidir-agua';
+import { sistemaRamas } from './decidir-ramas';
+import { sistemaRecursos } from './decidir-recursos';
+import { sistemaSanidad } from './ley-sanidad';
+import { sistemaEpidemias } from './alerta-sanitaria';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
@@ -41,6 +55,7 @@ const ambito = self as unknown as {
 const sistemas = [
   sistemaDecisiones,
   sistemaAcontecimientos,
+  sistemaHuelgas,
   sistemaMinistros,
   sistemaMedidas,
   sistemaAcciones,
@@ -49,6 +64,19 @@ const sistemas = [
   sistemaMoneda,
   sistemaBanca,
   sistemaPoblacion,
+  sistemaRegiones,
+  sistemaLaboral,
+  sistemaPensiones,
+  sistemaInfraestructuras,
+  sistemaAgua,
+  sistemaRecursos,
+  sistemaEnergia,
+  sistemaTelecom,
+  sistemaVivienda,
+  sistemaSanidad,
+  sistemaEducacion,
+  sistemaEpidemias,
+  sistemaRamas,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

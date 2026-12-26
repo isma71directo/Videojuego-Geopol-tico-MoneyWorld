@@ -31,6 +31,100 @@
       "rampa": { "tipo": "secuencial", "desde": [0.45, 0.13, 330], "hasta": [0.92, 0.08, 420] }
     },
     {
+      "id": "cambioPoblacion",
+      "grupo": "poblacion",
+      "campo": "cambioPoblacion",
+      "formato": "cambio",
+      "porRegion": true,
+      "soloPartida": true,
+      "tramos": [-10, -5, -2, 0, 2, 5, 10, 20],
+      "centro": 0,
+      "rampa": {
+        "tipo": "divergente",
+        "centro": [0.46, 0.01, 260],
+        "bajo": { "extremo": [0.84, 0.15, 55] },
+        "alto": { "extremo": [0.85, 0.15, 305] }
+      }
+    },
+    {
+      "id": "contagios",
+      "campo": "contagios",
+      "formato": "cadaCienMil",
+      "soloPartida": true,
+      "cero": true,
+      "tramos": [5, 25, 100, 400, 1000, 2500],
+      "rampa": { "tipo": "secuencial", "desde": [0.48, 0.13, 320], "hasta": [0.92, 0.08, 450] }
+    },
+    {
+      "id": "nivelAlumnos",
+      "campo": "nivelAlumnos",
+      "formato": "nota",
+      "soloPartida": true,
+      "tramos": [325, 375, 425, 475, 500, 525],
+      "rampa": { "tipo": "secuencial", "desde": [0.45, 0.11, 285], "hasta": [0.92, 0.17, 110] }
+    },
+    {
+      "id": "infraestructuras",
+      "campo": "estadoEdificios",
+      "formato": "nota",
+      "soloPartida": true,
+      "tramos": [30, 40, 50, 60, 70, 80],
+      "rampa": { "tipo": "secuencial", "desde": [0.42, 0.11, 25], "hasta": [0.92, 0.16, 165] }
+    },
+    {
+      "id": "transporte",
+      "campo": "conexionRegiones",
+      "formato": "nota",
+      "soloPartida": true,
+      "tramos": [15, 25, 35, 50, 65, 78],
+      "rampa": { "tipo": "secuencial", "desde": [0.42, 0.12, 300], "hasta": [0.9, 0.12, 205] }
+    },
+    {
+      "id": "electricidad",
+      "campo": "margenElectrico",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [85, 100, 110, 125, 150, 200],
+      "rampa": { "tipo": "secuencial", "desde": [0.45, 0.13, 25], "hasta": [0.93, 0.15, 105] }
+    },
+    {
+      "id": "dependencia",
+      "campo": "energiaComprada",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [10, 25, 45, 65, 85],
+      "rampa": {
+        "tipo": "secuencial",
+        "desde": [0.4, 0.1, 250],
+        "hasta": [0.9, 0.15, 75]
+      },
+      "cero": true
+    },
+    {
+      "id": "internet",
+      "campo": "conexionInternet",
+      "formato": "nota",
+      "soloPartida": true,
+      "tramos": [15, 30, 45, 60, 75, 88],
+      "rampa": { "tipo": "secuencial", "desde": [0.5, 0.17, -28], "hasta": [0.93, 0.12, 85] }
+    },
+    {
+      "id": "alquiler",
+      "campo": "pesoDelAlquiler",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [20, 24, 26, 28, 31, 36],
+      "rampa": { "tipo": "secuencial", "desde": [0.42, 0.12, 300], "hasta": [0.92, 0.13, 440] }
+    },
+    {
+      "id": "agua",
+      "campo": "esfuerzoDelAgua",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [5, 10, 20, 40, 70, 100],
+      "rampa": { "tipo": "secuencial", "desde": [0.4, 0.12, 245], "hasta": [0.9, 0.15, 425] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",
@@ -79,8 +173,20 @@
       "rampa": { "tipo": "secuencial", "desde": [0.45, 0.1, 310], "hasta": [0.92, 0.15, 455] }
     },
     {
+      "id": "recursos",
+      "grupo": "recursos",
+      "campo": "parteDelRecurso",
+      "formato": "porcentaje",
+      "cero": true,
+      "soloPartida": true,
+      "porRegion": true,
+      "tramos": [0.1, 0.5, 2, 5, 15],
+      "rampa": { "tipo": "secuencial", "desde": [0.42, 0.08, 45], "hasta": [0.93, 0.16, 95] }
+    },
+    {
       "id": "petroleo",
       "grupo": "recursos",
+      "soloFuera": true,
       "campo": "reservasPetroleo",
       "formato": "reservas",
       "cero": true,
@@ -90,6 +196,7 @@
     {
       "id": "gas",
       "grupo": "recursos",
+      "soloFuera": true,
       "campo": "reservasGas",
       "formato": "reservas",
       "cero": true,
@@ -99,6 +206,7 @@
     {
       "id": "carbon",
       "grupo": "recursos",
+      "soloFuera": true,
       "campo": "reservasCarbon",
       "formato": "reservas",
       "cero": true,

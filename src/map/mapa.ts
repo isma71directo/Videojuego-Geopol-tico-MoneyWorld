@@ -48,6 +48,7 @@ import {
   colocarNombresRegiones,
   prepararRegiones,
   opacidadRegiones,
+  TAMANO_REGIONES_COMPLETAS_PX,
   regionEnPunto,
   VELOS_TONO,
   regionesVisibles,
@@ -520,9 +521,51 @@ export class MapaMundo {
     return enlacesVisibles(this.camara, a, b);
   }
 
-  /** Encuadra un punto y varios países a la vez, sin seleccionar ninguno (tarea f28-t4). */
-  encuadrarEnlaces(desde: { lat: number; lon: number }, paises: readonly string[]): void {
-    const a = this.proyeccion([desde.lon, desde.lat]);
+  /** Lo mismo, entre dos países (tarea f47-t3). */
+  enlacesDePaises(de: string, a: string): [[number, number], [number, number]][] {
+    const [desde, hasta] = [this.centroDe(de), this.centroDe(a)];
+    return desde && hasta ? enlacesVisibles(this.camara, desde, hasta) : [];
+  }
+
+  /**
+   * Dónde se ven en la pantalla las etiquetas de dos regiones de un país (tarea f36-t3); nada si el país
+   * se ve de lejos, sin sus regiones.
+   */
+  enlacesDeRegiones(de: string, a: string): [[number, number], [number, number]][] {
+    const [desde, hasta] = [this.regiones?.porId.get(de), this.regiones?.porId.get(a)];
+    if (!desde || !hasta || (this.paisesConRegiones.get(desde.pais) ?? 0) < 0.4) return [];
+    return enlacesVisibles(this.camara, desde.etiqueta, hasta.etiqueta);
+  }
+  /** Lo mismo, entre dos ciudades de un país: [longitud, latitud] (tarea f44-t3). */
+  enlacesDeNudos(
+    pais: string,
+    de: readonly [number, number],
+    a: readonly [number, number],
+  ): [[number, number], [number, number]][] {
+    if ((this.paisesConRegiones.get(pais) ?? 0) < 0.4) return [];
+    const [desde, hasta] = [this.proyeccion([...de]), this.proyeccion([...a])];
+    return desde && hasta ? enlacesVisibles(this.camara, desde, hasta) : [];
+  }
+  /**
+   * Lleva el mapa a la parte principal de un país (sin sus islas lejanas), tan cerca como para que se
+   * vean sus regiones. `caja`: x, y, ancho y alto, en coordenadas de mundo.
+   */
+  encuadrarRegiones(
+    pais: string,
+    [x, y, ancho, alto]: readonly [number, number, number, number],
+  ): void {
+    const figura = this.mundo?.figuras.paises.find((f) => f.id === pais);
+    if (!figura) return;
+    const vista = this.encuadrarALaVista([x, y, x + ancho, y + alto], 0.05);
+    const cerca = TAMANO_REGIONES_COMPLETAS_PX / Math.sqrt(figura.area);
+    if (vista.k >= cerca) return this.volarA(vista);
+    const camara = this.camara;
+    this.volarA(this.aLaVista({ ...camara, cx: x + ancho / 2, cy: y + alto / 2, k: cerca }));
+  }
+  /** Encuadra un punto (o un país) y varios países a la vez, sin seleccionar ninguno (tarea f28-t4). */
+  encuadrarEnlaces(desde: { lat: number; lon: number } | string, paises: readonly string[]): void {
+    const a =
+      typeof desde === 'string' ? this.centroDe(desde) : this.proyeccion([desde.lon, desde.lat]);
     if (!a) return;
     const puntos = paises.flatMap((pais) => {
       const b = this.centroDe(pais);

@@ -10,6 +10,7 @@ import type { Acuerdo } from './acuerdos';
 import { solicitudDe } from './agenda-reuniones';
 import { sumarMeses } from './efectos';
 import type { Firma } from './firmas';
+import type { Huelga } from './huelgas';
 import type { Tramite } from './medidas';
 import type { Partida } from './partida';
 import type { IdPersonaje } from './personajes';
@@ -26,6 +27,8 @@ export type FechaSenalada = { id: string; dia: string } & (
       clase: 'votacion' | 'tribunales';
       tramite: Tramite;
     }
+  /** Empieza una huelga convocada (Fase 38). */
+  | { clase: 'huelga'; huelga: Huelga }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -47,6 +50,7 @@ export type ClaseFecha = FechaSenalada['clase'];
 /** Si varias caen el mismo día, en este orden: antes lo que se puede decidir o perder. */
 const ORDEN: readonly ClaseFecha[] = [
   'respuesta',
+  'huelga',
   'votacion',
   'firma',
   'promesa',
@@ -70,6 +74,10 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   for (const tramite of estado.gabinete?.mesa?.tramites ?? []) {
     const clase = tramite.via === 'orden' ? 'tribunales' : 'votacion';
     fechas.push({ id: tramite.id, dia: tramite.vota, clase, tramite });
+  }
+
+  for (const huelga of estado.huelgas?.convocadas ?? []) {
+    fechas.push({ id: huelga.id, dia: huelga.fecha, clase: 'huelga', huelga });
   }
 
   const { firmas = [], promesas = [], acuerdos = [] } = estado.reuniones ?? {};

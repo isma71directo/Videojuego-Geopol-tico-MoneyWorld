@@ -1,0 +1,111 @@
+/* La sala de espera de un hospital (tarea f39-t4). */
+.escena-hospital {
+  display: block;
+  inline-size: 100%;
+  block-size: 118px;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-hospital__pared {
+  fill: #22324a;
+}
+
+.escena-hospital__zocalo {
+  fill: #1c4a57;
+}
+
+.escena-hospital__suelo {
+  fill: #111a29;
+}
+
+.escena-hospital__cruz {
+  fill: #4fb3a5;
+}
+
+.escena-hospital__bata {
+  fill: #dfe7f1;
+}
+
+.escena-hospital__mostrador {
+  fill: #3b4d6c;
+}
+
+.escena-hospital__puerta {
+  fill: #33435f;
+}
+
+.escena-hospital__cristal {
+  fill: #0f1826;
+}
+
+.escena-hospital__piloto {
+  fill: #5a3a3a;
+}
+
+.escena-hospital__consulta[data-abierta='true'] .escena-hospital__cristal {
+  fill: #ffe0a3;
+}
+
+.escena-hospital__consulta[data-abierta='true'] .escena-hospital__piloto {
+  fill: #5bd08a;
+}
+
+.escena-hospital__panel {
+  fill: #0b121f;
+}
+
+.escena-hospital__turno {
+  fill: #ff9f5a;
+  animation: hospital-turno 3.2s steps(1) infinite;
+}
+
+.escena-hospital__reloj {
+  fill: #e6ecf5;
+  stroke: #0b121f;
+  stroke-width: 2;
+}
+
+.escena-hospital__hora,
+.escena-hospital__aguja {
+  fill: none;
+  stroke: #1a2436;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.escena-hospital__aguja {
+  transform-origin: 400px 38px;
+  animation: hospital-reloj 9s linear infinite;
+}
+
+.escena-hospital__sillas {
+  fill: #0d1523;
+}
+
+.escena-hospital__persona {
+  animation: hospital-espera 5s ease-in-out infinite;
+}
+
+@keyframes hospital-turno {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes hospital-reloj {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hospital-espera {
+  50% {
+    transform: translateY(0.9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena-hospital * {
+    animation: none;
+  }
+}

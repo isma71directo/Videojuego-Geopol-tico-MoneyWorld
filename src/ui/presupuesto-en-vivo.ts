@@ -24,6 +24,7 @@ import {
   saldo,
   totalGastos,
   totalIngresos,
+  TRANSVERSALES_NUEVOS,
   type Ingreso,
   type Ministerio,
   type Partida,
@@ -277,9 +278,8 @@ function contenido(vista: Vista, opciones: OpcionesPresupuesto, primera: boolean
     educacion: gastoMinisterio(presupuesto, 'educacion'),
     defensa: gastoMinisterio(presupuesto, 'defensa'),
     resto: restoMinisterios,
-    // (Lo que se paga de más por la migración y las medidas de población: Fase 35.)
-    poblacion:
-      (presupuesto.transversales.migracion ?? 0) + (presupuesto.transversales.familias ?? 0),
+    // (Lo que se paga de más por la migración, las medidas de población y los planes regionales.)
+    poblacion: TRANSVERSALES_NUEVOS.reduce((t, id) => t + (presupuesto.transversales[id] ?? 0), 0),
   };
   const gastos = barraDePartes({
     titulo: t('juego.presupuesto.gastosTitulo'),

@@ -10,13 +10,17 @@ import {
   type CapaDatos,
   type DatosVivos,
 } from '../map/capas';
+import { crearAzar } from '../sim/azar';
+import { empezarEpidemia } from '../sim/epidemias';
 import { datoVivo, esCampoVivo } from '../sim/historial';
+import { ponerElMes } from '../sim/motor';
 import { compararCon, refrescarIndicadores, vistaIndicadores } from './indicadores-vista';
 import type { MapaMundo, Objetivo, RegionSenalada } from '../map/mapa';
 import { bancoDelPais } from '../sim/banco-central';
 import { cambioPara } from '../sim/moneda';
 import { durezaDe } from '../sim/economia';
 import { FECHA_INICIO, HORA_INICIO, type Partida } from '../sim/partida';
+import { esMineral, type Recurso } from '../sim/recursos-2010';
 import { conectarGestos } from '../map/gestos';
 import { alCambiarAjuste, guardarAjuste, leerAjuste, medidorFpsActivo } from './ajustes';
 import { el, reemplazar } from './dom';
@@ -46,7 +50,7 @@ import {
   lugarDe,
   ponerContexto,
   SONIDO_CLASE,
-  SONIDO_TIPO,
+  sonidoDelHecho,
   nombreDeLaAccion,
 } from './hechos-vista';
 import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
@@ -63,6 +67,7 @@ import { vistaCompromisos } from './compromisos-vista';
 import { listaDeTramites, pendientesDelConsejo } from './tramites-vista';
 import { olvidarConsejo, ordenDelDia, panelDelConsejo, propio } from './consejo-vista';
 import type { AccionGobierno } from '../sim/gobierno';
+import type { Rama } from '../sim/ramas';
 import { olvidarNombramientos, vistaMinistros } from './ministros-vista';
 import { olvidarPresidencia, vistaPresidencia } from './presidencia-vista';
 import {
@@ -103,6 +108,47 @@ import { pendientesDeLaMoneda, refrescarMoneda, vistaMoneda } from './moneda-vis
 import { monedaEnUnaLinea } from './nombres-moneda';
 import { refrescarEconomiaEnVivo } from './economia-en-vivo';
 import { vistaFamilias } from './familias-vista';
+import { vistaLaboral } from './laboral-vista';
+import { vistaPensiones } from './pensiones-vista';
+import { refrescarEpidemias, vistaEpidemias } from './epidemias-vista';
+import { crearPropagacion } from './epidemia-mapa';
+import { vistaInfraestructuras } from './infraestructuras-vista';
+import { crearObrasMapa } from './obras-mapa';
+import { vistaObras } from './obras-vista';
+import { vistaPanorama } from './panorama-infra';
+import { crearApagonMapa } from './apagon-mapa';
+import { crearAguaMapa } from './agua-mapa';
+import { crearCoberturaMapa } from './cobertura-mapa';
+import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-mapa';
+import { crearRedDeLuz } from './red-mapa';
+import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
+import { mirarParte, vistaEnergia } from './energia-vista';
+import { loQueEsperaAgua, mirarAgua, vistaAgua } from './agua-vista';
+import { loQueEsperaInternet, mirarInternet, vistaInternet } from './internet-vista';
+import { vistaVivienda } from './vivienda-vista';
+import { vistaTransporte } from './transporte-vista';
+import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
+import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
+import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
+import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
+import { regionesEnVivo } from './regiones-en-vivo';
+import { vistaRegiones } from './regiones-vista';
+import { mirarCampo, vistaCampo } from './campo-vista';
+import {
+  colorDeRegion,
+  crearRecursosMapa,
+  elegirRecurso,
+  mirarEnElMapa,
+  parteDeLaRegion,
+  parteDelRecurso,
+  unidadDelMapa,
+} from './recursos-mapa';
+import { mirarMinas, vistaMinas } from './minas-vista';
+import { vistaEmpresas } from './empresas-recursos-vista';
+import { vistaPrecios } from './precios-vista';
+import { pensarPlan, vistaIndustria } from './industria-vista';
+import { vistaRed } from './red-sectores';
+import { mirarSectores, sectoresDeLaFicha, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -165,6 +211,7 @@ import {
   type TipoAviso,
   tipoDelHecho,
 } from '../sim/avisos';
+import { crearMovimientos } from './movimientos-mapa';
 import { crearContagio, flujosDe } from './contagio-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
@@ -189,6 +236,9 @@ import { atenuarMusica, reproducir, silenciar, sonido } from './sonido';
 import type { Efecto } from '../av/sonido';
 import { animar as animarElemento } from './componentes/animacion';
 import './estilos/mapa.css';
+
+/** «?prueba=epidemia» (Fase 40): solo la epidemia de prueba. */
+const deEpidemia = (): boolean => new URLSearchParams(location.search).get('prueba') === 'epidemia';
 
 /** Modo de prueba (tarea f13-t3): «?prueba» en la dirección. */
 function modoPrueba(): boolean {
@@ -231,6 +281,10 @@ function programarPrueba(motor: ConexionMotor, partida: Partida): void {
  */
 function sucesosDePrueba(partida: Partida): void {
   const { paisId } = partida.jugador;
+  if (deEpidemia()) {
+    epidemiaDePrueba(partida);
+    return;
+  }
   const lejos = paisId === 'CHL' ? 'JPN' : 'CHL';
   partida.previstos = [
     { tipo: 'terremoto', pais: paisId, fecha: '2010-01-05', lugar: 0.4, intensidad: 4 },
@@ -238,6 +292,18 @@ function sucesosDePrueba(partida: Partida): void {
     { tipo: 'traslado', pais: paisId, fecha: '2010-01-10', lugar: 0.3, intensidad: 3 },
     { tipo: 'terremoto', pais: lejos, fecha: '2010-01-12', lugar: 0.2, intensidad: 5 },
   ];
+}
+
+/**
+ * «?prueba=epidemia» (Fase 40): una neumonía que ya ha empezado al otro lado del mundo, con la vacuna
+ * casi lista, para seguirla en el mapa, tomar medidas y vacunar sin esperar años.
+ */
+function epidemiaDePrueba(partida: Partida): void {
+  const origen = partida.jugador.paisId === 'CHN' ? 'IND' : 'CHN';
+  const epidemia = empezarEpidemia(partida, 'neumonia', origen, partida.fecha, crearAzar(40));
+  if (!epidemia) return;
+  epidemia.paises[origen]!.contagiados = 0.00003;
+  epidemia.vacuna.avance = 0.7;
 }
 
 /**
@@ -341,18 +407,21 @@ export function abrirPantallaMapa(
   pintarBotonSonido();
   botonSonido.addEventListener('click', alternarSonido);
   // Desplegable de capas (tarea f6-t2): un clic o la tecla C lo abren; al elegir, cambia el mapa.
+  const ponerCapa = (id: string): void => {
+    capa = capaPorId(id);
+    guardarAjuste('capaMapa', capa?.id ?? POLITICA);
+    pintarCapa();
+    // La leyenda nueva entra con una animación corta.
+    leyenda.classList.remove('leyenda--cambio');
+    void leyenda.offsetWidth;
+    leyenda.classList.add('leyenda--cambio');
+    lienzo.focus({ preventScroll: true });
+  };
   const selector = crearSelectorCapas(
     POLITICA,
     (id) => {
-      capa = capaPorId(id);
-      guardarAjuste('capaMapa', capa?.id ?? POLITICA);
       reproducir('capa');
-      pintarCapa();
-      // La leyenda nueva entra con una animación corta.
-      leyenda.classList.remove('leyenda--cambio');
-      void leyenda.offsetWidth;
-      leyenda.classList.add('leyenda--cambio');
-      lienzo.focus({ preventScroll: true });
+      ponerCapa(id);
     },
     () => reproducir('boton'),
     partida !== null,
@@ -637,9 +706,17 @@ export function abrirPantallaMapa(
     if (velocidadMotor > 0) animacion = requestAnimationFrame(animar);
   };
   // Los sucesos de cada país se cuentan con su nombre y sus ciudades (Fase 23).
+  // (Dónde están las regiones, para lo que pasa en una.)
+  let sitios: Nudos | null = null;
+  if (partida)
+    void cargarNudos().then(
+      (n) => (sitios = n),
+      () => undefined,
+    );
   ponerContexto({
     nombreDe,
     ciudades: () => mapa.listaCiudades,
+    sitioDeRegion: (region) => sitios?.[region],
     capitalDe: (id) => conjunto?.paises[id]?.capital ?? undefined,
   });
   ponerPaises((id) => ({
@@ -714,14 +791,7 @@ export function abrirPantallaMapa(
         // Al empezar cada mes, el guardado automático y la economía nueva de cada país (tarea
         // f15-t3); o la partida pedida para guardarla.
         if (mensaje.motivo === 'mes') {
-          partida.paises = mensaje.partida.paises;
-          partida.bancos = mensaje.partida.bancos;
-          partida.monedas = mensaje.partida.monedas;
-          partida.monedasPropias = mensaje.partida.monedasPropias;
-          partida.salidas = mensaje.partida.salidas;
-          partida.politicaMonetaria = mensaje.partida.politicaMonetaria;
-          // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
-          partida.fecha = mensaje.partida.fecha;
+          ponerElMes(partida, mensaje.partida);
           refrescarEconomiaEnVivo();
           refrescarPresupuestoEnVivo();
           refrescarEditoresPresupuesto();
@@ -734,7 +804,7 @@ export function abrirPantallaMapa(
           refrescarBancos();
           refrescarBolsa();
           refrescarIndicadores();
-          if (capa && esCampoVivo(capa.campo)) pintarCapa();
+          if (capa && (capa.id === 'recursos' || esCampoVivo(capa.campo))) pintarCapa();
           refrescarResumenes();
           refrescarLateral();
           contarInforme();
@@ -793,6 +863,16 @@ export function abrirPantallaMapa(
         refrescarLateral();
         // (Si acaba de empezar una reunión, su ventana: tarea f34-t2.)
         abrirReunion(reuniones);
+        return;
+      }
+      if (mensaje.tipo === 'epidemias') {
+        // Una semana más de epidemia (Fase 40): el mapa y su pestaña.
+        partida.epidemias = mensaje.epidemias;
+        partida.epidemiasPasadas = mensaje.pasadas;
+        Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        if (capa?.campo === 'contagios') pintarCapa();
+        propagacion?.refrescar();
+        refrescarEpidemias();
         return;
       }
       if (mensaje.tipo === 'fin') {
@@ -873,7 +953,7 @@ export function abrirPantallaMapa(
       // Y qué se hace con cada tipo de aviso (tarea f30-t2).
       avisos: preferenciasAvisos(),
     });
-    if (enPrueba) programarPrueba(motor, partida);
+    if (enPrueba && !deEpidemia()) programarPrueba(motor, partida);
   }
   /** El resultado de una votación propia: queda pendiente lo aprobado y se enseña (tarea f24-t3). */
   async function contarVotacion(hecho: Acontecimiento): Promise<void> {
@@ -1126,6 +1206,30 @@ export function abrirPantallaMapa(
     ir: 'economia/moneda',
     alPulsar: () => void abrirElemento('economia', 'moneda'),
   };
+  const verHuelgas = {
+    texto: t('juego.huelgas.ver'),
+    ir: 'trabajo/huelgas',
+    alPulsar: () => void abrirElemento('trabajo', 'huelgas'),
+  };
+  const verEpidemias = {
+    texto: t('juego.sanidad.epidemias.ver'),
+    ir: 'sanidad/epidemias',
+    alPulsar: () => void abrirElemento('sanidad', 'epidemias'),
+  };
+  /** El sector que se ha parado o al que le faltan piezas (Fase 52). */
+  const verSector = (rama: Rama) => ({
+    texto: t('juego.ramas.pantalla.ver'),
+    ir: 'sectores/sectores',
+    alPulsar: () => {
+      mirarSectores(partida!, partida!.jugador.paisId, rama);
+      void abrirElemento('sectores', 'sectores');
+    },
+  });
+  const verPlanes = {
+    texto: t('juego.industria.ver'),
+    ir: 'sectores/planes',
+    alPulsar: () => void abrirElemento('sectores', 'planes'),
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1137,7 +1241,7 @@ export function abrirPantallaMapa(
     if (alerta) return SONIDO_ALERTA[alerta.tipo];
     if (asesor) return asesor.grave ? 'avisoAsesorGrave' : 'avisoAsesor';
     if (hecho?.accion && hecho.resultado === 'mal') return 'accionFallida';
-    const propio = hecho && SONIDO_TIPO[hecho.tipo];
+    const propio = hecho && sonidoDelHecho(hecho);
     if (propio) return propio;
     const clase = hecho && claseDe(hecho.tipo);
     return clase && clase !== 'decision' ? SONIDO_CLASE[clase] : 'aviso';
@@ -1152,6 +1256,18 @@ export function abrirPantallaMapa(
         translate: `${x * fuerza}px ${(i % 2 ? -0.6 : 0.6) * Math.abs(x) * fuerza}px`,
       })),
       620,
+    );
+  }
+  /** En un apagón propio, el mapa se queda a oscuras un instante (tarea f46-t3). */
+  function parpadear({ hecho }: Suceso): void {
+    if (hecho?.tipo !== 'apagon') return;
+    const queda = hecho.intensidad >= 3 ? 0.12 : 0.4;
+    void animarElemento(
+      lienzo,
+      [1, queda, 0.85, queda, queda, queda + 0.3, queda, 1].map((n) => ({
+        filter: `brightness(${n})`,
+      })),
+      1500,
     );
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
@@ -1186,6 +1302,32 @@ export function abrirPantallaMapa(
     if (solicitud || hecho?.reunion) return verAgenda;
     if (hecho?.tipo === 'propuesta' || hecho?.tipo === 'choque') return verConsejo;
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
+    if (hecho?.tipo === 'huelgaConvocada') return verHuelgas;
+    if (hecho?.epidemia) return verEpidemias;
+    if (hecho?.ramas && partida) return verSector(hecho.ramas.rama);
+    if (hecho?.industria && !hecho.votacion) return verPlanes;
+    // (Un ciberataque sin resolver, o una red móvil que espera sus frecuencias: Fase 48.)
+    const espera = partida && hecho ? loQueEsperaInternet(partida, hecho) : null;
+    if (partida && espera) {
+      return {
+        texto: t('juego.internet.espera.decidir'),
+        alPulsar: () => {
+          mirarInternet(partida, espera);
+          abrirElemento('infraestructuras', 'internet');
+        },
+      };
+    }
+    // (Una región sin agua: Fase 49.)
+    const seca = partida && hecho ? loQueEsperaAgua(partida, hecho) : null;
+    if (partida && seca) {
+      return {
+        texto: t('juego.agua.decidir'),
+        alPulsar: () => {
+          mirarAgua(partida, 'regiones', seca.region);
+          abrirElemento('infraestructuras', 'agua');
+        },
+      };
+    }
     if (hecho?.moneda) return verMoneda;
     if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
@@ -1204,6 +1346,7 @@ export function abrirPantallaMapa(
     // Las alertas económicas (tarea f16-t4) llevan su título, su texto y su sonido.
     const suceso = traducirSuceso(sucesoMotor);
     temblar(suceso);
+    parpadear(suceso);
     if (pausado && suceso.decision) {
       alPararse();
       // La campanada del aviso (tarea f13-t4), o el sonido de la alerta, en lugar del de la pausa.
@@ -1497,6 +1640,63 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     ponerContenidoPestana('poblacion', 'familias', () => vistaFamilias(gobierno).elemento);
+    // Economía › Trabajo (Fase 37).
+    ponerContenidoPestana('trabajo', 'mercado', () => vistaLaboral(gobierno).elemento);
+    ponerContenidoPestana('trabajo', 'pensiones', () => vistaPensiones(gobierno).elemento);
+    ponerContenidoPestana('trabajo', 'huelgas', () => vistaHuelgas(gobierno).elemento);
+    // Política › Sanidad (Fase 39).
+    ponerContenidoPestana('sanidad', 'estado', () => vistaSanidad(gobierno).elemento);
+    ponerContenidoPestana('sanidad', 'modelo', () => vistaModeloSanitario(gobierno).elemento);
+    ponerContenidoPestana('sanidad', 'personal', () => vistaPersonalSanitario(gobierno).elemento);
+    // Y las epidemias (Fase 40), con su mapa.
+    ponerContenidoPestana(
+      'sanidad',
+      'epidemias',
+      () =>
+        vistaEpidemias({
+          ...gobierno,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('contagios');
+            ponerCapa('contagios');
+            mapa.verMundo();
+            reproducir('contagiosEnElMapa');
+          },
+        }).elemento,
+    );
+    // Política › Educación (Fase 41).
+    ponerContenidoPestana('educacion', 'estado', () => vistaEducacion(gobierno).elemento);
+    ponerContenidoPestana('educacion', 'sistema', () => vistaSistemaEducativo(gobierno).elemento);
+    ponerContenidoPestana('educacion', 'profesores', () => vistaProfesores(gobierno).elemento);
+    // Las regiones (Fase 36), con el mismo mapa pequeño que las acciones de los ministerios.
+    const lugares = crearLugares(partida.jugador.paisId, {
+      regiones: () => mapa.pedirRegiones(),
+      datos: async () => {
+        const respuesta = await fetch('./data/regiones-2010-datos.json');
+        if (!respuesta.ok) throw new Error(String(respuesta.status));
+        return ((await respuesta.json()) as ConjuntoRegiones).regiones;
+      },
+      ciudades: () => mapa.listaCiudades,
+    });
+    ponerContenidoPestana(
+      'regiones',
+      'territorio',
+      () =>
+        vistaRegiones({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('cambioPoblacion');
+            ponerCapa('cambioPoblacion');
+            const vista = lugares.lugares?.vista;
+            if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
+            reproducir('movimientosEnElMapa');
+          },
+        }).elemento,
+    );
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
     ponerContenidoPestana(
@@ -1518,15 +1718,6 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
-    const lugares = crearLugares(partida.jugador.paisId, {
-      regiones: () => mapa.pedirRegiones(),
-      datos: async () => {
-        const respuesta = await fetch('./data/regiones-2010-datos.json');
-        if (!respuesta.ok) throw new Error(String(respuesta.status));
-        return ((await respuesta.json()) as ConjuntoRegiones).regiones;
-      },
-      ciudades: () => mapa.listaCiudades,
-    });
     const accionesDelMinisterio = (ministerio: (typeof MINISTERIOS)[number]) =>
       vistaAcciones({
         partida,
@@ -1542,6 +1733,196 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
               () => vistaPresidencia(gobierno).elemento,
             )
           : accionesDelMinisterio(ministerio),
+      );
+    }
+    // Todas las infraestructuras y la cola de obras (Fase 43).
+    ponerContenidoPestana('infraestructuras', 'obras', () => vistaObras(gobierno).elemento);
+    ponerContenidoPestana(
+      'infraestructuras',
+      'situacion',
+      () =>
+        vistaPanorama({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('infraestructuras');
+            ponerCapa('infraestructuras');
+          },
+        }).elemento,
+    );
+    // Las redes y los enlaces entre regiones (Fase 44).
+    ponerContenidoPestana(
+      'infraestructuras',
+      'transporte',
+      () =>
+        vistaTransporte({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('transporte');
+            ponerCapa('transporte');
+            const vista = lugares.lugares?.vista;
+            if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
+          },
+        }).elemento,
+    );
+    /** De dónde viene y a dónde va el petróleo y el gas, en el mapa del mundo (tarea f47-t3). */
+    const verCombustibles = (): void => {
+      const { paisId } = partida.jugador;
+      cerrarDespacho(true);
+      mapa.seleccionar(null);
+      selector.marcar('dependencia');
+      ponerCapa('dependencia');
+      const otros = trazosDeCombustible(partida, paisId).map(({ de, a }) =>
+        de === paisId ? a : de,
+      );
+      if (otros.length > 0) mapa.encuadrarEnlaces(paisId, otros);
+      reproducir('flujosEnElMapa');
+    };
+    // La electricidad, con sus centrales (Fase 45); lo mismo, en su ministerio.
+    ponerContenidoPestana(
+      'infraestructuras',
+      'energia',
+      () =>
+        vistaEnergia({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('electricidad');
+            ponerCapa('electricidad');
+            const vista = lugares.lugares?.vista;
+            if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
+          },
+          verCombustibles,
+        }).elemento,
+    );
+    // Internet (Fase 48); lo mismo, en el Ministerio de Telecomunicaciones.
+    ponerContenidoPestana(
+      'infraestructuras',
+      'internet',
+      () =>
+        vistaInternet({
+          ...gobierno,
+          lugares,
+          verEnElMapa: () => {
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('internet');
+            ponerCapa('internet');
+          },
+        }).elemento,
+    );
+    // La vivienda y el agua (Fase 49); lo mismo, en sus ministerios.
+    const verCapa = (id: 'alquiler' | 'agua' | 'recursos') => (): void => {
+      cerrarDespacho(true);
+      mapa.seleccionar(null);
+      selector.marcar(id);
+      ponerCapa(id);
+    };
+    ponerContenidoPestana(
+      'infraestructuras',
+      'vivienda',
+      () => vistaVivienda({ ...gobierno, lugares, verEnElMapa: verCapa('alquiler') }).elemento,
+    );
+    ponerContenidoPestana(
+      'infraestructuras',
+      'agua',
+      () => vistaAgua({ ...gobierno, lugares, verEnElMapa: verCapa('agua') }).elemento,
+    );
+    // Los recursos naturales (Fase 50); las minas, también en el Ministerio de Industria.
+    const verRecurso = (que: Recurso): void => {
+      mirarEnElMapa(que);
+      verCapa('recursos')();
+    };
+    const irARecurso = (que: Recurso): void => {
+      if (que === 'agua') abrirElemento('infraestructuras', 'agua');
+      else if (que === 'petroleo' || que === 'gas') {
+        mirarParte(partida, 'combustibles');
+        abrirElemento('infraestructuras', 'energia');
+      } else {
+        mirarCampo(partida, que === 'pesca' ? 'mar' : que === 'cultivo' ? 'cultivos' : 'bosques');
+        abrirElemento('recursos', 'campo');
+      }
+    };
+    ponerContenidoPestana(
+      'recursos',
+      'minas',
+      () => vistaMinas({ ...gobierno, lugares, irARecurso, verRecurso }).elemento,
+    );
+    ponerContenidoPestana(
+      'recursos',
+      'campo',
+      () => vistaCampo({ ...gobierno, lugares, verRecurso }).elemento,
+    );
+    // Los veintiocho sectores (Fase 52).
+    const hacerPlan = (rama: Rama): void => {
+      pensarPlan(partida, rama);
+      abrirElemento('sectores', 'planes');
+    };
+    ponerContenidoPestana(
+      'sectores',
+      'sectores',
+      () => vistaSectores({ ...gobierno, hacerPlan }).elemento,
+    );
+    // Los planes industriales y las relaciones entre los sectores (Fase 53).
+    ponerContenidoPestana(
+      'sectores',
+      'planes',
+      () => vistaIndustria({ ...gobierno, lugares }).elemento,
+    );
+    ponerContenidoPestana(
+      'sectores',
+      'red',
+      () =>
+        vistaRed({
+          partida,
+          hacerPlan,
+          verSector: (rama) => {
+            mirarSectores(partida, partida.jugador.paisId, rama);
+            abrirElemento('sectores', 'sectores');
+          },
+        }).elemento,
+    );
+    // De quién son las empresas y los precios del mundo (Fase 51).
+    ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
+    ponerContenidoPestana(
+      'recursos',
+      'precios',
+      () => vistaPrecios({ ...gobierno, irACombustibles: () => irARecurso('petroleo') }).elemento,
+    );
+    ponerContenidoPestana(
+      elementoDeMinisterio('industria'),
+      'infraestructuras',
+      () => vistaMinas({ ...gobierno, lugares, irARecurso, verRecurso }).elemento,
+    );
+    ponerContenidoPestana(
+      elementoDeMinisterio('telecomunicaciones'),
+      'infraestructuras',
+      () => vistaInternet({ ...gobierno, lugares, enElMinisterio: true }).elemento,
+    );
+    // Las infraestructuras que lleva cada uno (Fase 42).
+    for (const ministerio of new Set(TIPOS_INFRA.map((tipo) => INFRA[tipo].ministerio))) {
+      ponerContenidoPestana(elementoDeMinisterio(ministerio), 'infraestructuras', () =>
+        ministerio === 'energia'
+          ? vistaEnergia({ ...gobierno, lugares, enElMinisterio: true, verCombustibles }).elemento
+          : ministerio === 'vivienda' || ministerio === 'medioambiente'
+            ? el(
+                'div',
+                { class: 'obras' },
+                (ministerio === 'vivienda' ? vistaVivienda : vistaAgua)({
+                  ...gobierno,
+                  lugares,
+                  enElMinisterio: true,
+                }).elemento,
+                vistaInfraestructuras(gobierno, ministerio).elemento,
+              )
+            : vistaInfraestructuras(gobierno, ministerio).elemento,
       );
     }
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.
@@ -1680,6 +2061,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           ...pendientesDelBanco(partida),
           ...pendientesDeLaMoneda(partida),
           ...pendientesDelConsejo(partida),
+          ...huelgasPendientes(partida),
         ]),
         panelAccesos(elementoAbierto),
       ];
@@ -1744,8 +2126,85 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // El contagio de una crisis (tarea f28-t4), entre el mapa y las marcas.
   const contagio = partida ? crearContagio(mapa, partida) : null;
   if (contagio) lienzo.after(contagio.elemento);
+  /** El país elegido en el mapa o, si no hay, el propio. */
+  const paisQueSeMira = (): string | null =>
+    (seleccion?.tipo === 'pais'
+      ? seleccion.id
+      : seleccion?.tipo === 'region'
+        ? seleccion.region.pais
+        : null) ??
+    partida?.jugador.paisId ??
+    null;
+  // Los movimientos entre regiones (tarea f36-t3): del país elegido o, si no, del propio.
+  const movimientos = partida
+    ? crearMovimientos(mapa, partida, () => {
+        return capa?.id === 'cambioPoblacion' ? paisQueSeMira() : null;
+      })
+    : null;
+  if (movimientos) lienzo.after(movimientos.elemento);
+  // Las obras en marcha, con una grúa en su región (tarea f43-t3).
+  const obras = partida
+    ? crearObrasMapa(mapa, partida, () => abrirElemento('infraestructuras'))
+    : null;
+  if (obras) lienzo.after(obras.elemento);
+  // Las redes de transporte (tarea f44-t3), con su capa: del país elegido o, si no, del propio.
+  const redes = partida
+    ? crearRedes(mapa, partida, () => (capa?.id === 'transporte' ? paisQueSeMira() : null))
+    : null;
+  if (redes) lienzo.after(redes.elemento);
+  // La red eléctrica, con su capa, y las regiones a oscuras en un apagón (tarea f46-t3).
+  const redDeLuz = partida
+    ? crearRedDeLuz(mapa, partida, () => (capa?.id === 'electricidad' ? paisQueSeMira() : null))
+    : null;
+  if (redDeLuz) lienzo.after(redDeLuz.elemento);
+  // De dónde viene el petróleo y el gas, con su capa (tarea f47-t3).
+  const flujos = partida
+    ? crearFlujosDeCombustible(mapa, partida, () =>
+        capa?.id === 'dependencia' ? paisQueSeMira() : null,
+      )
+    : null;
+  if (flujos) lienzo.after(flujos.elemento);
+  const apagones = partida
+    ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
+    : null;
+  if (apagones) lienzo.after(apagones.elemento);
+  // Las regiones a las que se lleva internet (tarea f48-t3).
+  const cobertura = partida
+    ? crearCoberturaMapa(mapa, partida, (region) => {
+        mirarInternet(partida, 'cobertura', region);
+        abrirElemento('infraestructuras', 'internet');
+      })
+    : null;
+  if (cobertura) lienzo.after(cobertura.elemento);
+  // Las regiones a las que les falta agua y los trasvases (tarea f49-t3).
+  const sequias = partida
+    ? crearAguaMapa(mapa, partida, (region) => {
+        mirarAgua(partida, 'regiones', region);
+        abrirElemento('infraestructuras', 'agua');
+      })
+    : null;
+  if (sequias) lienzo.after(sequias.elemento);
+  // Los yacimientos, con la capa de los recursos, y las minas y búsquedas en marcha (tarea f50-t3).
+  const yacimientos = partida
+    ? crearRecursosMapa(
+        mapa,
+        partida,
+        () => capa?.id === 'recursos',
+        (region, que) => {
+          if (esMineral(que)) mirarMinas(partida, que, region);
+          abrirElemento('recursos', 'minas');
+        },
+      )
+    : null;
+  if (yacimientos) lienzo.after(yacimientos.elemento);
+  // Los contagios de una epidemia (tarea f40-t3), con su capa.
+  const propagacion = partida
+    ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
+    : null;
+  if (propagacion) lienzo.after(propagacion.elemento);
   function refrescarMarcas(): void {
     marcas?.refrescar();
+    yacimientos?.refrescar();
     const nuevos = contagio?.refrescar() ?? [];
     if (nuevos.length > 0) {
       reproducir(nuevos.some((h) => h.contagia) ? 'contagio' : 'huidaEnElMapa');
@@ -1788,6 +2247,25 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   mapa.alDibujar = ({ fps, msUltimo, nivel }) => {
     marcas?.colocar();
     contagio?.colocar();
+    movimientos?.refrescar();
+    redes?.refrescar();
+    redDeLuz?.refrescar();
+    flujos?.refrescar();
+    apagones?.refrescar();
+    if (cobertura?.refrescar().length) reproducir('coberturaEnElMapa');
+    sequias?.refrescar();
+    yacimientos?.refrescar();
+    movimientos?.colocar();
+    redes?.colocar();
+    redDeLuz?.colocar();
+    flujos?.colocar();
+    apagones?.colocar();
+    cobertura?.colocar();
+    sequias?.colocar();
+    yacimientos?.colocar();
+    obras?.refrescar();
+    obras?.colocar();
+    propagacion?.colocar();
     if (!medidor.hidden) medidor.textContent = `${fps} fps · ${msUltimo.toFixed(1)} ms · ${nivel}`;
   };
   const alternarMedidor = (evento: KeyboardEvent): void => {
@@ -1820,13 +2298,21 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   let capa: CapaDatos | null = capaPorId(
     new URLSearchParams(location.search).get('capa') ?? leerAjuste('capaMapa'),
   );
+  // (En una partida, el petróleo, el gas y el carbón están con los demás recursos; fuera, no hay datos vivos.)
+  if (capa && partida && capa.soloFuera) {
+    mirarEnElMapa(capa.id as Recurso);
+    capa = capaPorId('recursos');
+  } else if (capa && !partida && capa.soloPartida) capa = null;
   selector.marcar(capa?.id ?? POLITICA);
   /** Los datos de la partida que ya no son los de 2010 (tarea f26-t3). */
-  const vivos: DatosVivos = (campo, pais) =>
-    partida?.paises[pais.id]?.economia && esCampoVivo(campo)
-      ? datoVivo(partida, pais.id, campo, pais.datos.crecimientoPib ?? 0)
+  const vivos: DatosVivos = (campo, pais) => {
+    if (partida && campo === 'parteDelRecurso') return parteDelRecurso(partida, pais.id);
+    return partida?.paises[pais.id]?.economia && esCampoVivo(campo)
+      ? datoVivo(partida, pais.id, campo, pais.datos)
       : undefined;
+  };
   const pintarCapa = (): void => {
+    propagacion?.refrescar();
     if (!capa || !conjunto) {
       mapa.capa = null;
       leyenda.hidden = true;
@@ -1838,7 +2324,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Las capas por región necesitan los datos de las regiones; al llegar, se vuelve a pintar.
     if (capa.porRegion) cargarDatosRegiones();
     const coloreado = colorearCapa(capa, conjunto.paises, vivos);
-    if (datosRegiones) coloreado.region = colorearRegiones(capa, datosRegiones.regiones);
+    const deRecursos = partida && capa.id === 'recursos';
+    if (deRecursos) coloreado.region = colorDeRegion(partida, capa);
+    else if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
+    yacimientos?.refrescar();
     mapa.capa = coloreado;
     reemplazar(
       leyenda,
@@ -1846,9 +2335,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         capa,
         mapa.hayPaisesSinDatos(coloreado),
         coloreado.sinDatos,
-        partida && esCampoVivo(capa.campo) ? partida.fecha : undefined,
+        partida && (deRecursos || esCampoVivo(capa.campo)) ? partida.fecha : undefined,
       ),
     );
+    if (deRecursos) {
+      // Qué recurso se mira, bajo el nombre de la capa.
+      const unidad = leyenda.querySelector('.leyenda__unidad');
+      unidad?.before(elegirRecurso(pintarCapa));
+      if (unidad) unidad.textContent = unidadDelMapa();
+    }
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.
     recuadroDe = null;
@@ -1860,8 +2355,23 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   let cargandoDatosRegiones = false;
   let senalado: { objetivo: Objetivo; x: number; y: number } | null = null;
   let seleccion: Objetivo | null = null;
-  const datosDe = (region: RegionSenalada): DatosRegion | null =>
-    datosRegiones?.regiones[region.id] ?? null;
+  const datosDe = (region: RegionSenalada): DatosRegion | null => {
+    const suyos = datosRegiones ? (lasRegiones()[region.id] ?? null) : null;
+    return suyos && partida && capa?.id === 'recursos'
+      ? { ...suyos, recurso: parteDeLaRegion(partida, region.id) }
+      : suyos;
+  };
+  /** Las regiones como están ahora en la partida (Fase 36); se rehacen cada mes. */
+  let regionesDeAhora: { fecha: string; regiones: ConjuntoRegiones['regiones'] } | null = null;
+  const lasRegiones = (): ConjuntoRegiones['regiones'] => {
+    const de2010 = datosRegiones?.regiones ?? {};
+    if (!partida) return de2010;
+    const fecha = partida.fecha.slice(0, 7);
+    if (regionesDeAhora?.fecha !== fecha) {
+      regionesDeAhora = { fecha, regiones: regionesEnVivo(partida, de2010) };
+    }
+    return regionesDeAhora.regiones;
+  };
   const cargarDatosRegiones = (): void => {
     if (datosRegiones || cargandoDatosRegiones) return;
     cargandoDatosRegiones = true;
@@ -1869,6 +2379,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       .then((r) => (r.ok ? (r.json() as Promise<ConjuntoRegiones>) : Promise.reject(new Error())))
       .then((datos) => {
         datosRegiones = datos;
+        regionesDeAhora = null;
         if (capa?.porRegion) pintarCapa();
         // Se repintan la ficha y el panel que esperaban los datos.
         recuadroDe = null;
@@ -1958,6 +2469,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ...datosDePoblacion(partida?.paises[pais.id], pais.datos.superficie),
     },
   });
+  const pibDeAhora = (de: Partida, id: string): Record<string, number> => {
+    const pib = de.paises[id]?.economia?.pib;
+    const porHabitante = datoVivo(de, id, 'pibPerCapita');
+    return { ...(pib ? { pib } : {}), ...(porHabitante ? { pibPerCapita: porHabitante } : {}) };
+  };
   const pintarPanel = (objetivo: Objetivo): boolean => {
     const pais = objetivo.tipo === 'pais' && conjunto ? conjunto.paises[objetivo.id] : undefined;
     if (objetivo.tipo === 'pais' && (!pais || !conjunto)) return false;
@@ -2006,6 +2522,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                       moneda: monedaEnUnaLinea(partida, pais!.id),
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
+                    deAhora: pibDeAhora(partida, pais!.id),
+                    sectores: () =>
+                      sectoresDeLaFicha(partida, pais!.id, () => {
+                        mirarSectores(partida, pais!.id);
+                        abrirElemento('sectores', 'sectores');
+                      }),
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {
@@ -2243,6 +2765,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('poblacion', 'poblacion', null);
     ponerContenidoPestana('poblacion', 'migracion', null);
     ponerContenidoPestana('poblacion', 'familias', null);
+    ponerContenidoPestana('trabajo', 'mercado', null);
+    ponerContenidoPestana('trabajo', 'pensiones', null);
+    ponerContenidoPestana('trabajo', 'huelgas', null);
+    ponerContenidoPestana('sanidad', 'estado', null);
+    ponerContenidoPestana('sanidad', 'modelo', null);
+    ponerContenidoPestana('sanidad', 'personal', null);
+    ponerContenidoPestana('educacion', 'estado', null);
+    ponerContenidoPestana('educacion', 'sistema', null);
+    ponerContenidoPestana('educacion', 'profesores', null);
+    ponerContenidoPestana('sanidad', 'epidemias', null);
+    ponerContenidoPestana('regiones', 'territorio', null);
     ponerContenido('presupuesto', null);
     for (const ministerio of MINISTERIOS) {
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'presupuesto', null);

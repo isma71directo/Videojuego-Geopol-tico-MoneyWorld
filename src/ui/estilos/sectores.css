@@ -1,0 +1,321 @@
+/* Los sectores de la economía (Fase 52). */
+.sectores__pais {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 0.86rem;
+}
+
+.sectores .gob__titulo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sectores__pais select {
+  flex: 1;
+  margin: 0;
+}
+
+/* El mosaico: cada cuadro, según lo que produce. */
+.sectores__mosaico {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-block-size: 430px;
+  inline-size: 100%;
+}
+
+.sectores__tesela {
+  --color: var(--texto-suave);
+
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  display: grid;
+  gap: 0.1rem;
+  place-content: center;
+  place-items: center;
+  overflow: hidden;
+  inline-size: calc(var(--ancho) - 2px);
+  block-size: calc(var(--alto) - 2px);
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color) 40%, var(--borde));
+  background: color-mix(in srgb, var(--color) var(--tinte), var(--panel-1));
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  container-type: size;
+  transition:
+    inset-block-start 0.6s ease,
+    inset-inline-start 0.6s ease,
+    inline-size 0.6s ease,
+    block-size 0.6s ease,
+    background 0.6s ease;
+}
+
+.sectores__tesela[data-va='sube'] {
+  --color: var(--hecha);
+}
+
+.sectores__tesela[data-va='baja'] {
+  --color: var(--peligro);
+}
+
+.sectores__tesela:hover {
+  box-shadow: inset 0 0 0 1px var(--texto);
+}
+
+.sectores__tesela[aria-pressed='true'] {
+  z-index: 1;
+  outline: 2px solid var(--acento);
+  outline-offset: -1px;
+}
+
+.sectores__tesela svg {
+  inline-size: min(26px, 70cqi, 62cqb);
+  block-size: min(26px, 70cqi, 62cqb);
+}
+
+.sectores__tesela b {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* (El nombre, solo si cabe; si no, al pasar el ratón.) */
+@container (max-width: 74px) or (max-height: 62px) {
+  .sectores__tesela > span {
+    display: none;
+  }
+}
+
+@container (max-width: 34px) or (max-height: 40px) {
+  .sectores__tesela > b {
+    display: none;
+  }
+}
+
+/* Con ayuda o con un impuesto especial, una marca en la esquina. */
+.sectores__tesela[data-nivel]::after {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-end: 3px;
+  inline-size: 0;
+  block-size: 0;
+  border-inline: 4px solid transparent;
+  border-block-end: 7px solid var(--acento);
+  content: '';
+}
+
+.sectores__tesela[data-nivel='impuesto']::after {
+  border-block: 7px solid var(--en-curso) 0;
+}
+
+.sectores__tesela[data-parado] {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 7px,
+      color-mix(in srgb, var(--peligro) 45%, transparent) 7px 10px
+    ),
+    var(--panel-1);
+}
+
+.sectores__bloque {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.sectores__bloque h5 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.sectores__bloque .gob__nota {
+  margin: 0;
+}
+
+.sectores__niveles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.sectores__nivel {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.4rem 0.3rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sectores__nivel b {
+  font-size: 0.82rem;
+}
+
+.sectores__nivel small {
+  color: var(--texto-suave);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectores__nivel[data-hoy] {
+  border-color: var(--texto-suave);
+}
+
+.sectores__nivel[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, var(--superficie-2));
+}
+
+.sectores__barras li {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 2rem;
+}
+
+.sectores .recursos__parte[data-tono='bueno'] i {
+  background: var(--hecha);
+}
+
+.sectores .recursos__parte[data-tono='medio'] i {
+  background: var(--en-curso);
+}
+
+.sectores .recursos__parte[data-tono='malo'] i {
+  background: var(--peligro);
+}
+
+.sectores__motivos,
+.sectores__gasta {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sectores__motivos li {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: space-between;
+}
+
+.sectores__motivos strong,
+.sectores__gasta strong,
+.sectores__gasta em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectores__motivos [data-tono='bien'] strong,
+.sectores__gasta em[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.sectores__motivos [data-tono='mal'] strong,
+.sectores__gasta em[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.sectores__gasta li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 3.4rem 4rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sectores__gasta li > :nth-child(n + 3) {
+  text-align: end;
+}
+
+.sectores__gasta em {
+  color: var(--texto-suave);
+}
+
+.sectores__gasta svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--acento);
+}
+
+.sectores__lista td {
+  font-variant-numeric: tabular-nums;
+}
+
+.sectores__crisis {
+  border-color: color-mix(in srgb, var(--peligro) 60%, var(--borde));
+}
+
+.sectores__crisis .recursos__titulo > svg {
+  color: var(--peligro);
+}
+
+/* En la ficha de un país: los más grandes. */
+.sectores-ficha {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sectores-ficha li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1.5fr) minmax(0, 1fr) 3.2rem;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.sectores-ficha svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--acento);
+}
+
+.sectores-ficha strong {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sectores__tesela[data-parado] svg {
+    animation: sector-parado 1.6s ease-in-out infinite alternate;
+  }
+
+  .sectores__tesela[data-nivel='ayuda']::after {
+    animation: sector-ayudado 1.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sectores__tesela {
+    transition: none;
+  }
+}
+
+@keyframes sector-parado {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes sector-ayudado {
+  50% {
+    translate: 0 -2px;
+  }
+}

@@ -14,10 +14,21 @@ import { el } from './dom';
 export const POLITICA = 'politica';
 
 const ICONO_CAPA: Record<string, NombreIcono> = {
+  contagios: 'virus',
+  nivelAlumnos: 'educacion',
+  infraestructuras: 'infraestructuras',
+  transporte: 'autopista',
+  electricidad: 'linea-electrica',
+  dependencia: 'barril',
+  internet: 'wifi',
+  alquiler: 'vivienda',
+  agua: 'grifo',
+  recursos: 'mina',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',
   densidad: 'densidad',
+  cambioPoblacion: 'movimiento',
   crecimiento: 'crecimiento',
   paro: 'paro',
   deuda: 'deuda',
@@ -40,7 +51,7 @@ export interface OpcionCapa {
  * solo en una partida).
  */
 export function opcionesCapas(enPartida = true): OpcionCapa[] {
-  const capas = CAPAS.filter((capa) => enPartida || !capa.soloPartida);
+  const capas = CAPAS.filter((capa) => (enPartida ? !capa.soloFuera : !capa.soloPartida));
   return [
     { id: POLITICA, icono: 'politica', separadorAntes: false },
     ...capas.map((capa, i) => ({

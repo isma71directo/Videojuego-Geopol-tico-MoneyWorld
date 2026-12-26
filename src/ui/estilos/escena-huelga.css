@@ -1,0 +1,65 @@
+/* La calle el día de una huelga (tarea f38-t3). */
+.escena-huelga {
+  display: block;
+  inline-size: 100%;
+  block-size: 104px;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-huelga__ciudad {
+  fill: #24324b;
+}
+
+.escena-huelga__ventanas {
+  fill: #ffd38a;
+  opacity: 0.35;
+}
+
+.escena-huelga__lugar {
+  fill: #48597a;
+}
+
+.escena-huelga__calle {
+  fill: #141b29;
+}
+
+.escena-huelga__persona {
+  animation: huelga-marcha 1.3s ease-in-out infinite;
+}
+
+/* (Los de atrás, más claros.) */
+.escena-huelga__cuerpo {
+  fill: color-mix(in srgb, #060a13 calc(var(--tono) * 100%), #2b3a57);
+}
+
+.escena-huelga__palo {
+  fill: #8b7a63;
+}
+
+.escena-huelga__pancarta {
+  fill: #eef1f6;
+}
+
+.escena-huelga__letras {
+  fill: #5d6a84;
+}
+
+.escena-huelga__bandera {
+  fill: #d0453a;
+}
+
+.escena-huelga[data-momento='convocada'] .escena-huelga__persona {
+  animation-duration: 2.8s;
+}
+
+@keyframes huelga-marcha {
+  50% {
+    transform: translateY(-2.4px) rotate(0.25deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena-huelga * {
+    animation: none;
+  }
+}

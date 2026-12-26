@@ -26,6 +26,7 @@ import { UMBRAL_CIERRE } from './deuda';
 import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
 import { sumarMeses } from './efectos';
 import type { ValorImpuesto } from './impuestos';
+import { conInfraestructuras, INFRA, resumenDe, SIN_CENTRALES } from './infraestructuras';
 import {
   aprietoDe,
   aprobarMedida,
@@ -386,6 +387,27 @@ export function problemasDe(partida: Partida, pais: string): Visto[] {
   mirar('protestas', malestar(estado), riesgoDeProtestas(pais, estado));
   const { efectos } = presupuesto;
   if (efectos) mirar('desigualdad', efectos.gini - efectos.base.gini, efectos.gini);
+  // (Las listas de espera, frente a las de 2010: tarea f39-t1.)
+  const { sanidad } = estado;
+  if (sanidad) mirar('listas', sanidad.espera / sanidad.base.espera, sanidad.espera);
+  // (Los edificios que más han envejecido, por ministerio: tarea f42-t3.)
+  if (conInfraestructuras(estado)) {
+    for (const tipo of SIN_CENTRALES) {
+      const { estado: como } = resumenDe(estado, tipo);
+      mirar('edificios', estado.infraestructuras.base[tipo].estado - como, como, {
+        ministerio: INFRA[tipo].ministerio,
+      });
+    }
+  }
+  // (El abandono de los estudios, frente al de 2010: tarea f41-t1.)
+  const { educacion } = estado;
+  if (educacion) {
+    mirar(
+      'abandono',
+      educacion.abandono / Math.max(0.05, educacion.base.abandono),
+      100 * educacion.abandono,
+    );
+  }
   for (const m of MINISTERIOS) {
     const calidad = servicioDe(estado, m);
     mirar('servicio', -calidad, calidad, { ministerio: m });

@@ -1,0 +1,260 @@
+/* La red eléctrica (Fase 46): las líneas en el mapa pequeño, y sus tablas. */
+g.luz {
+  pointer-events: none;
+}
+
+.luz [data-carga],
+.luz-leyenda [data-carga],
+.red__carga[data-carga] {
+  --suyo: #58c7b0;
+}
+
+.luz [data-carga='cargada'],
+.luz-leyenda [data-carga='cargada'],
+.red__carga[data-carga='cargada'] {
+  --suyo: #ffc34d;
+}
+
+.luz [data-carga='llena'],
+.luz-leyenda [data-carga='llena'],
+.red__carga[data-carga='llena'] {
+  --suyo: #ff6961;
+}
+
+.luz__linea,
+.luz__pasa {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.luz__linea {
+  stroke: var(--suyo);
+  opacity: 0.6;
+}
+
+.luz [data-obras] .luz__linea {
+  stroke-dasharray: 1.2 1.6;
+  opacity: 0.95;
+}
+
+.luz__pasa {
+  stroke: color-mix(in srgb, var(--suyo) 20%, white);
+}
+
+.luz__nudo {
+  fill: #0b1322;
+  stroke: #f2f6fd;
+  stroke-width: 0.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* (Un paso de la animación es lo que hay de un punto al siguiente.) */
+  .luz__pasa {
+    animation: luz-pasa 2s linear infinite;
+  }
+}
+
+@keyframes luz-pasa {
+  from {
+    stroke-dashoffset: var(--cada, 0.2);
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.luz-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+  list-style: none;
+}
+
+.luz-leyenda li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.luz-leyenda i {
+  inline-size: 22px;
+  border-block-start: 4px solid var(--suyo, var(--texto-suave));
+  border-radius: 2px;
+}
+
+.red__carga {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.red__carga i {
+  position: relative;
+  inline-size: 44px;
+  block-size: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--texto-suave) 25%, transparent);
+  overflow: hidden;
+}
+
+.red__carga i::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: calc(100% * var(--parte, 0));
+  border-radius: 3px;
+  background: var(--suyo);
+}
+
+.red__tabla td .boton {
+  min-block-size: 28px;
+  padding: 2px 10px;
+  font-size: 12.5px;
+}
+
+.red__tabla td .boton[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, transparent);
+}
+
+.red__tabla td .boton[data-obras] {
+  border-color: color-mix(in srgb, var(--en-curso) 55%, var(--borde));
+  color: var(--en-curso);
+}
+
+.energia .regiones__dibujo {
+  block-size: auto;
+  max-block-size: 300px;
+}
+
+@media (min-width: 1600px) {
+  .energia .regiones__dibujo {
+    max-block-size: 400px;
+  }
+}
+
+/* En el mapa del mundo (tarea f46-t3). */
+.luz--mundo .luz__linea {
+  opacity: 0.75;
+}
+
+.luz--mundo [data-fuera] .luz__linea {
+  opacity: 0.45;
+}
+
+.luz--mundo [data-obras] .luz__linea {
+  stroke-dasharray: 6px 7px;
+}
+
+/* Las regiones a oscuras en un apagón. */
+.apagon-mapa__marca {
+  position: absolute;
+  inset-block-start: -46px;
+  inset-inline-start: -46px;
+  display: grid;
+  place-items: center;
+  inline-size: 92px;
+  block-size: 92px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(3 6 14 / 82%) 35%,
+    rgb(3 6 14 / 55%) 68%,
+    transparent
+  );
+  color: #ffd166;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.apagon-mapa__marca svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .apagon-mapa__marca {
+    animation: apagon-cae 0.7s steps(1) var(--turno, 0s) both;
+  }
+
+  .apagon-mapa__marca svg {
+    animation: apagon-titila 2.6s steps(1) infinite;
+  }
+
+  .lugar__region[data-sin-luz] {
+    animation: apagon-region 2.8s steps(1) infinite;
+  }
+}
+
+@keyframes apagon-cae {
+  0% {
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  34% {
+    opacity: 0.15;
+  }
+
+  52% {
+    opacity: 1;
+  }
+
+  64% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes apagon-titila {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.35;
+  }
+
+  76% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes apagon-region {
+  0%,
+  100% {
+    fill-opacity: 0.12;
+  }
+
+  78% {
+    fill-opacity: 0.45;
+  }
+
+  82% {
+    fill-opacity: 0.12;
+  }
+
+  88% {
+    fill-opacity: 0.45;
+  }
+}

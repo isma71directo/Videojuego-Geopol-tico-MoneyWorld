@@ -1,0 +1,144 @@
+/* Economía › Trabajo › Huelgas (Fase 38). */
+.huelgas .gob__cuantos {
+  margin-left: 8px;
+}
+
+.huelgas .gob__acciones {
+  margin-top: 10px;
+}
+
+.huelga {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--en-curso);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 3%);
+}
+
+.huelga + .huelga {
+  margin-top: 12px;
+}
+
+.huelga[data-prohibida] {
+  border-left-color: var(--peligro);
+}
+
+.huelga header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.huelga header .icono {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--en-curso);
+}
+
+.huelga header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.huelga :is(h4, header p, .huelga__motivo) {
+  margin: 0;
+}
+
+.huelga h4 {
+  font-size: 15px;
+}
+
+.huelga :is(header p, .huelga__motivo) {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.huelga__quedan {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+  font-size: 12px;
+}
+
+.huelga__efecto {
+  display: grid;
+  gap: 8px;
+}
+
+/* Quienes la siguen (claro) y, de ellos, lo que para con los servicios mínimos (oscuro). */
+.huelga__barra {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--borde);
+}
+
+.huelga__barra :is(i, b) {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 5px;
+  transition: width 200ms ease-out;
+}
+
+.huelga__barra i {
+  width: var(--apoyo);
+  background: color-mix(in srgb, var(--en-curso) 40%, transparent);
+}
+
+.huelga__barra b {
+  width: var(--para);
+  background: var(--en-curso);
+}
+
+.huelga__opciones,
+.huelga__ultimas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.huelga__opciones li,
+.huelga__ultimas li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.huelga__opciones li {
+  padding-top: 8px;
+  border-top: 1px solid var(--borde);
+}
+
+.huelga__opciones li > div,
+.huelga__ultimas li > div {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.huelga__opciones span,
+.huelga__ultimas span {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.huelga__opciones .icono,
+.huelga__ultimas .icono {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--texto-suave);
+}
+
+.huelga__opciones .boton {
+  flex: none;
+}

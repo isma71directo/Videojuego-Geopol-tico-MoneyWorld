@@ -208,6 +208,8 @@ export interface EconomiaPais {
   credito?: SectorCredito;
   /** Lo cara que es su moneda y lo que eso le hace (Fase 27, src/sim/moneda.ts). */
   exterior?: SectorExterior;
+  /** Lo que venden más (o menos) fuera por estar mejor unidas sus regiones (Fase 44, src/sim/transporte.ts). */
+  conexion?: number;
   /**
    * Alertas en que está ahora (tarea f16-t4; solo las del país del jugador). Sin ellas, aún no
    * se ha mirado: la primera vez se anotan sin avisar.
@@ -660,7 +662,10 @@ function comercioCon(
   const notado = recortar(economia.exterior?.notado ?? 0, [-com.limite, com.limite]);
   const propio = 1 / (1 + importaciones);
   // (Los antiguos socios de una unión compran menos a quien se fue de un día para otro.)
-  const vende = Math.exp(-com.exportaciones * notado) * (1 - (economia.exterior?.roces ?? 0));
+  const vende =
+    Math.exp(-com.exportaciones * notado) *
+    (1 - (economia.exterior?.roces ?? 0)) *
+    (1 + (economia.conexion ?? 0));
   return {
     exportaciones: exportaciones * (1 + propio * (vende - 1)),
     importaciones: importaciones * (1 + propio * (Math.exp(com.importaciones * notado) - 1)),
@@ -865,6 +870,25 @@ export function golpear(
   economia.pibPotencial *= factor;
   for (const s of SECTORES) sectores[s].valor *= factor;
   return destruido;
+}
+
+/** Cambia lo que produce cada sector (por uno: 1, igual); el PIB, con ellos. */
+export function moverSectores(economia: EconomiaPais, veces: (sector: Sector) => number): void {
+  const { sectores } = economia;
+  let antes = 0;
+  let ahora = 0;
+  for (const s of SECTORES) {
+    const sector = sectores[s];
+    const era = produccion(sector);
+    const por = veces(s);
+    sector.productividad *= por;
+    sector.valor *= por;
+    antes += era;
+    ahora += era * por;
+  }
+  const factor = antes > 0 ? ahora / antes : 1;
+  economia.pib *= factor;
+  economia.pibPotencial *= factor;
 }
 
 /**

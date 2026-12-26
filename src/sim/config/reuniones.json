@@ -413,6 +413,20 @@
       "paro": -0.004,
       "popularidad": -1.2
     },
+    "pactoSindical": {
+      "clase": "sindicatos",
+      "base": 0.26,
+      "meses": 6,
+      "exige": "borrador",
+      "ley": "laboral"
+    },
+    "pensionesSindical": {
+      "clase": "sindicatos",
+      "base": 0.26,
+      "meses": 6,
+      "exige": "borrador",
+      "ley": "pensiones"
+    },
     "mantenerEmpleo": {
       "clase": "empresarios",
       "base": 0.24,
@@ -422,6 +436,20 @@
         "traslado": 0.5
       },
       "paro": -0.003
+    },
+    "pactoPatronal": {
+      "clase": "empresarios",
+      "base": 0.26,
+      "meses": 6,
+      "exige": "borrador",
+      "ley": "laboral"
+    },
+    "pensionesPatronal": {
+      "clase": "empresarios",
+      "base": 0.26,
+      "meses": 6,
+      "exige": "borrador",
+      "ley": "pensiones"
     },
     "invertir": {
       "clase": "empresarios",

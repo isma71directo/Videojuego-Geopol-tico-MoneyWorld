@@ -1,0 +1,136 @@
+/* La pestaña «Infraestructuras» de los ministerios (Fase 42). */
+.infra__cabecera {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.infra__cabecera > svg {
+  inline-size: 40px;
+  block-size: 40px;
+  color: var(--acento);
+}
+
+.infra__cabecera .gob__cifras {
+  margin: 0;
+}
+
+.infra__estado {
+  display: grid;
+  grid-template-columns: minmax(28px, 1fr) 24px;
+  gap: 6px;
+  align-items: center;
+  color: var(--en-curso);
+}
+
+.infra__estado i {
+  position: relative;
+  block-size: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--borde) 60%, transparent);
+}
+
+.infra__estado i::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--parte);
+  border-radius: 4px;
+  background: currentcolor;
+  content: '';
+}
+
+.infra__estado b {
+  color: var(--texto);
+  text-align: right;
+}
+
+.infra__estado[data-nivel='bueno'] {
+  color: var(--hecha);
+}
+
+.infra__estado[data-nivel='malo'],
+.infra__estado[data-nivel='ruina'] {
+  color: var(--peligro);
+}
+
+.infra__tabla th small {
+  display: block;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.infra__tabla td:nth-child(3) {
+  min-inline-size: 84px;
+}
+
+.infra__reparar {
+  min-block-size: 28px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.infra__obra {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--en-curso);
+  white-space: nowrap;
+}
+
+.infra__obra svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.infra__detalle td {
+  padding: 10px 8px 14px;
+  text-align: start;
+}
+
+.infra__detalle .gob__cifras {
+  margin: 0;
+}
+
+/* En la ficha de una región (Política › Regiones). */
+.infra__region {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.infra__region button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 46px 100px;
+  gap: 8px;
+  align-items: center;
+  inline-size: 100%;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pequeno);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.infra__region button:hover,
+.infra__region button:focus-visible {
+  border-color: var(--acento);
+}
+
+.infra__region svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+.infra__region [data-tono='mal'] {
+  color: var(--peligro);
+}

@@ -1,0 +1,194 @@
+/* Política › Regiones (tarea f36-t2): el mapa, la región elegida, el reparto y la tabla. */
+.regiones__que {
+  display: flex;
+  gap: 4px;
+}
+
+.regiones__opcion,
+.regiones__tamano {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.regiones__opcion:hover,
+.regiones__tamano:hover {
+  color: var(--texto);
+}
+
+.regiones__opcion[aria-pressed='true'],
+.regiones__tamano[aria-pressed='true'] {
+  border-color: var(--acento);
+  color: var(--texto);
+}
+
+.regiones__mapa {
+  align-content: start;
+}
+
+.regiones .regiones__dibujo {
+  block-size: auto;
+  max-block-size: 260px;
+}
+
+.regiones__ver {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+}
+
+.regiones__ver .gob__nota {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.regiones__pie {
+  min-block-size: 1.35em;
+}
+
+.regiones__marco .lugar__leyenda {
+  margin-block-start: 6px;
+}
+
+.regiones__region {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.regiones__region > .panel-pais__apartado {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.regiones .regiones__cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  gap: 8px 10px;
+}
+
+.regiones__plan {
+  margin: 0;
+  font-size: 13px;
+}
+
+.regiones__tamanos {
+  display: flex;
+  gap: 6px;
+}
+
+.regiones__tamano {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.regiones__tamano strong {
+  color: var(--texto);
+}
+
+.regiones__enMarcha {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.regiones__avance {
+  display: block;
+  block-size: 6px;
+  border-radius: 3px;
+  background: var(--superficie-2);
+}
+
+.regiones__avance i {
+  display: block;
+  inline-size: calc(100% * var(--parte, 0));
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--acento);
+}
+
+.regiones__extremos {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: -6px;
+  color: var(--texto-suave);
+  font-size: 11.5px;
+}
+
+.regiones__pros {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 16px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.regiones__tabla {
+  max-block-size: 360px;
+  overflow: auto;
+}
+
+.regiones__tabla thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--superficie);
+}
+
+.regiones__orden,
+.regiones__nombre {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.regiones__orden:hover,
+.regiones__nombre:hover {
+  color: var(--texto);
+  text-decoration: underline;
+}
+
+.regiones__tabla th[aria-sort='descending'] {
+  color: var(--texto);
+}
+
+.regiones__tabla tr[data-elegida] {
+  background: rgb(255 255 255 / 6%);
+}
+
+.regiones__tabla th small {
+  margin-inline-start: 6px;
+  color: var(--acento);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+@media (min-width: 1600px) {
+  .regiones .regiones__dibujo {
+    max-block-size: 380px;
+  }
+}
+
+.regiones .gob__cuantos {
+  margin-inline-start: 6px;
+}
+
+/* Las regiones a las que no llega bastante electricidad (Fase 46). */
+.lugar__region[data-sin-luz] {
+  stroke: var(--peligro);
+  stroke-width: 1.6;
+}

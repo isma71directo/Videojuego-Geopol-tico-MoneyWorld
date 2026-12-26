@@ -86,10 +86,10 @@ export function contagiosALaVista(partida: Partida, pedido: string | null): Acon
     .slice(0, A_LA_VEZ);
 }
 
-/** Una curva que se levanta hacia el norte. */
-export function curva([x1, y1]: PuntoPantalla, [x2, y2]: PuntoPantalla): string {
+/** Una curva que se levanta hacia el norte. `decimales`: en un mapa con unidades pequeñas, más. */
+export function curva([x1, y1]: PuntoPantalla, [x2, y2]: PuntoPantalla, decimales = 1): string {
   const alto = Math.min(160, 0.22 * Math.hypot(x2 - x1, y2 - y1));
-  const n = (v: number): string => String(Math.round(v * 10) / 10);
+  const n = (v: number): string => String(Number(v.toFixed(decimales)));
   return `M${n(x1)} ${n(y1)}Q${n((x1 + x2) / 2)} ${n((y1 + y2) / 2 - alto)} ${n(x2)} ${n(y2)}`;
 }
 

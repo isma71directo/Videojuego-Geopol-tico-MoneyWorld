@@ -9,7 +9,15 @@ import type { PaisDatos } from '../datos/paises';
 import configuracion from './config/capas.json';
 import { hexDeOklch, rampaDivergente, rampaSecuencial, type Brazo, type Oklch } from './rampas';
 
-export type FormatoCapa = 'dolaresPorPersona' | 'personas' | 'porcentaje' | 'reservas' | 'densidad';
+export type FormatoCapa =
+  | 'dolaresPorPersona'
+  | 'personas'
+  | 'porcentaje'
+  | 'cambio'
+  | 'reservas'
+  | 'densidad'
+  | 'cadaCienMil'
+  | 'nota';
 
 type RampaConfig =
   | { tipo: 'secuencial'; desde: Oklch; hasta: Oklch }
@@ -31,6 +39,8 @@ interface CapaConfig {
   porRegion?: boolean;
   /** Si solo existe en una partida (los tipos de interés: tarea f26-t3). */
   soloPartida?: boolean;
+  /** Si no hace falta en una partida (el petróleo, el gas y el carbón: allí están con los demás recursos). */
+  soloFuera?: boolean;
   rampa: RampaConfig;
 }
 
@@ -45,6 +55,7 @@ export interface CapaDatos {
   escalaLeyenda: number;
   porRegion: boolean;
   soloPartida: boolean;
+  soloFuera: boolean;
   /** Un color por clase, de la más baja a la más alta (sin la clase del cero). */
   colores: readonly string[];
 }
@@ -82,6 +93,7 @@ function crearCapa(config: CapaConfig): CapaDatos {
     escalaLeyenda: config.escalaLeyenda ?? 1,
     porRegion: config.porRegion ?? false,
     soloPartida: config.soloPartida ?? false,
+    soloFuera: config.soloFuera ?? false,
     colores,
   };
 }
@@ -141,6 +153,10 @@ export function valorPais(capa: CapaDatos, pais: PaisDatos, vivos?: DatosVivos):
 export interface DatosRegionCapa {
   poblacion: number | null;
   pib: number | null;
+  /** Lo que ha cambiado su población en la partida (%). */
+  cambio?: number;
+  /** La parte del mundo que tiene del recurso que se mira (%). */
+  recurso?: number;
 }
 
 /**
@@ -158,6 +174,10 @@ export function valorRegion(
       return datos.pib ? datos.pib / datos.poblacion : null;
     case 'poblacion':
       return datos.poblacion;
+    case 'cambioPoblacion':
+      return datos.cambio ?? null;
+    case 'parteDelRecurso':
+      return datos.recurso ?? null;
     case 'densidad':
       return superficie !== undefined && superficie >= SUPERFICIE_MINIMA_KM2
         ? datos.poblacion / superficie

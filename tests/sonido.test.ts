@@ -145,6 +145,34 @@ describe('motor de sonido', () => {
     'reunionAcuerdo',
     'reunionPlante',
     'reunionPeticion',
+    // (Una epidemia nueva y su vacuna, unas pocas veces en años: tarea f40-t3.)
+    'avisoEpidemia',
+    'vacunaLista',
+    // Los apagones y los cortes de luz (tarea f46-t3).
+    'apagon',
+    'corteLuz',
+    // El suministro de petróleo y gas (Fase 47).
+    'corteSuministro',
+    'vuelveSuministro',
+    'yacimientoEncontrado',
+    'redNueva',
+    'ciberataque',
+    // El agua (Fase 49).
+    'cortesDeAgua',
+    'vuelveElAgua',
+    'llegaElTrasvase',
+    // Los recursos naturales (Fase 50).
+    'minaAbierta',
+    'minaSeApaga',
+    'sondeoVacio',
+    'marVacio',
+    // El mercado de los minerales y sus empresas (Fase 51).
+    'corteDeVentas',
+    'reservaLlena',
+    'empresaPublica',
+    'sectorEnMarcha',
+    'fabricaNueva',
+    'cambioDePrecio',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {
