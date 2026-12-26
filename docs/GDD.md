@@ -1487,6 +1487,34 @@ mercados, Aranceles y Tratados).
   (ofertas sin contestar, contratos que acaban o no se cumplen, lo que otro país compraría, lo que llega casi todo de un solo
   país y lo que sube de precio), cada una con su botón. No manda avisos: solo se ve al abrirlo.
 
+**Contratos más completos (0.58.2).** Además del producto, la cantidad, el precio y los años, se acuerda:
+
+- **El tipo de precio:** fijo; el del mundo, con lo que se pacte por encima o por debajo; o con un mínimo y un máximo (10 %).
+  Antes de proponer se ve lo que se ganaría con cada uno si el precio del mundo baja o sube un 20 %. Un precio fijo es una
+  apuesta: si se equivoca, pierde.
+- **La cantidad** puede crecer cada año un 5, un 10 o un 20 %. Se cuenta lo que habrá que entregar el último año.
+- **La exclusividad:** mientras dura, ninguno de los dos puede contratar ese producto con otros. Se vende más, pero se depende de
+  uno solo.
+- **Renovar y cambiar:** desde los seis meses se pueden proponer otras condiciones; si el otro país dice que no, el contrato
+  sigue igual. Pesa cómo se ha cumplido hasta entonces. El otro país también ofrece renovar cuando se acerca el final, o pide
+  revisar el precio si pierde mucho; si se le dice que no, lo recuerda y puede romper el contrato.
+
+**Concursos (0.58.2).** Se publica lo que se quiere vender o comprar a varios países a la vez. Cuesta dinero y tarda un mes.
+Cuantos más se presentan, mejor es el precio; cada país puede ofrecer solo por una parte. Se comparan las ofertas y se escoge una,
+o ninguna. Los demás países también convocan los suyos: se ofrece un precio, se ve la probabilidad de ganar, y ganar obliga a
+cumplir. Las fechas salen en la agenda.
+
+**Límites a la exportación (0.58.2), en Política comercial › Exportaciones.** Cada producto, menos los servicios y lo que se saca del
+subsuelo, se puede vender fuera sin límite, a la mitad o nada.
+
+- A favor: lo que no sale se queda y baja de precio (sobre todo la comida), y gusta si la comida ha subido mucho.
+- En contra: se vende menos, el sector produce menos, los productores protestan y los países que más compran lo recuerdan dos
+  años; alguno puede responder con otro límite.
+- Si el país vende mucho de ese producto, sube en todo el mundo hasta que los demás producen lo que falta (cerca de dos años).
+- Los contratos firmados se respetan, y dentro de una unión aduanera se sigue vendiendo.
+- Los demás países lo hacen con la comida básica tras una mala cosecha o si sube mucho. En agosto de 2010, Rusia prohíbe vender
+  cereales.
+
 ### 6.11 Sanidad
 
 - **Indicadores:** esperanza de vida, mortalidad infantil, médicos y enfermeros por cada 1.000 habitantes, camas por cada 1.000 habitantes, listas de espera, gasto sanitario (% PIB), cobertura (pública universal / mixta / privada).
@@ -3897,6 +3925,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Cada producto tiene su precio en el mundo, que cambia con las cosechas, con lo que cuesta hacerlo y con lo que falta; a cada país le conviene o le perjudica según lo que venda y compre | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
 | 26/12/2026 | Pantalla «Mercado mundial» con el precio de cada producto, quién lo vende, quién lo compra y el puesto del país, y resumen del comercio con lo que conviene mirar | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
 | 26/12/2026 | El menú de Economía separa «Comercio» (resumen, mercado mundial, contratos y socios) de «Política comercial» (abrir mercados, aranceles y tratados) | Con todo junto no cabían las pestañas. | 6.10 bis, 6.10 ter, 6.10 quater, 7 |
+| 26/12/2026 | Contratos más completos: precio fijo, según el del mundo o con mínimo y máximo; cantidad que crece cada año; exclusividad; se pueden renovar y cambiar, y el otro país también lo pide | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 ter, 6.10 quater, 9 |
+| 26/12/2026 | Concursos: se publica lo que se quiere vender o comprar, llegan ofertas de varios países y se comparan; los demás países también los convocan y hay que competir en precio | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Se puede limitar o prohibir la exportación de un producto: baja el precio en el país, pero se vende menos, los productores pierden y los clientes lo recuerdan; los demás países también lo hacen | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Los límites de los demás países solo afectan a la comida básica y los ponen los países en los que comer pesa mucho en lo que gana cada familia | Así pasó con los cereales en 2010; un país rico no prohíbe vender vino por una mala cosecha. | 6.10 quater |
 
 ---
 

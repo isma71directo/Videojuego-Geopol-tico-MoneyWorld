@@ -25,6 +25,7 @@ import config from './config/mercado-mundial.json';
 import { golpear } from './economia';
 import { sumarMeses } from './efectos';
 import type { Sistema } from './motor';
+import { faltaPorLimites } from './limites';
 import type { Partida } from './partida';
 import type { Rama } from './ramas';
 import { serieDe } from './resumen-mercado';
@@ -226,6 +227,9 @@ export function mesDeMercado(partida: Partida, fecha: string, azar: Azar): void 
   const falta: Partial<PorBien> = {};
   for (const { bien, parte, pesa } of mercado.golpes)
     falta[bien] = (falta[bien] ?? 0) - parte * pesa;
+  // (Y lo que otros países no dejan salir.)
+  for (const [bien, n] of Object.entries(faltaPorLimites(partida)) as [BienDeSector, number][])
+    falta[bien] = (falta[bien] ?? 0) + n;
   const [min, max] = P.limites as [number, number];
   for (const bien of BIENES_DE_SECTOR) {
     const baila = P.vuelve * mercado.baila[bien] + azar.normal(0, loQueBaila(bien));

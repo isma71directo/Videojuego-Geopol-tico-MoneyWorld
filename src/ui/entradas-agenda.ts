@@ -86,6 +86,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   mision: 'maletin',
   contrato: 'contrato',
   finContrato: 'contrato',
+  concurso: 'concurso',
   oferta: 'reloj-arena',
   firma: 'contrato',
   tipos: 'banco',
@@ -140,9 +141,24 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       return { texto: texto({ pais, bien: bienEnFrase(bien) }), ir: 'comercio/contratos' };
     }
     case 'oferta': {
-      const { con: quien, bien } = x.oferta;
+      const { con: quien, bien, concurso } = x.oferta;
       return {
-        texto: texto({ pais: nombrePais(quien), bien: bienEnFrase(bien) }),
+        texto: texto(
+          { pais: nombrePais(quien), bien: bienEnFrase(bien) },
+          concurso ? 'ofertaConcurso' : undefined,
+        ),
+        ir: 'comercio/contratos',
+      };
+    }
+    case 'concurso': {
+      const { concurso } = x;
+      const { bien } = concurso;
+      const ajeno = 'con' in concurso;
+      return {
+        texto: texto(
+          { bien: bienEnFrase(bien), ...(ajeno ? { pais: nombrePais(concurso.con) } : {}) },
+          ajeno ? 'concursoAjeno' : 'concurso',
+        ),
         ir: 'comercio/contratos',
       };
     }

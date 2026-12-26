@@ -882,6 +882,10 @@
             "titulo": "Aranceles",
             "texto": "Lo que pagan los productos de fuera: aranceles, cuotas y ayudas a la exportación."
           },
+          "exportaciones": {
+            "titulo": "Exportaciones",
+            "texto": "Limitar o prohibir que un producto se venda fuera, y quién más lo hace."
+          },
           "tratados": {
             "titulo": "Tratados",
             "texto": "Tratados de libre comercio que se negocian por capítulos, sanciones y embargos."
@@ -4338,8 +4342,8 @@
         },
         "contratoOferta": {
           "nombre": "Oferta de un contrato",
-          "titular": "{paisCon} quiere {quiereContrato}: {bienContrato}",
-          "texto": "Ofrece un contrato de {cantidadContrato} a {precioContrato}, hasta {anioContrato}. Se puede aceptar, rechazar o proponer otras condiciones."
+          "titular": "{ofertaTitular}",
+          "texto": "{ofertaTexto} Son {cantidadContrato} a {precioContrato}, hasta {anioContrato}."
         },
         "contratoAcordado": {
           "nombre": "Contrato acordado",
@@ -4530,6 +4534,56 @@
           "nombre": "Las sanciones funcionan",
           "titular": "{sancionCede}",
           "texto": "Las sanciones ya se pueden retirar en Economía › Comercio › Tratados."
+        },
+        "contratoCambia": {
+          "nombre": "Contrato renovado o cambiado",
+          "titular": "{pais} y {paisCon} acuerdan nuevas condiciones para un contrato",
+          "texto": "Producto: {bienContrato}, {cantidadContrato} a {precioContrato}, hasta {anioContrato}."
+        },
+        "concursoLlegan": {
+          "nombre": "Ofertas de un concurso",
+          "titular": "Llegan {nOfertas} ofertas al concurso de {pais}: {bienContrato}",
+          "texto": "La mejor en precio es la de {paisCon}: {cantidadContrato} a {precioContrato}. Se comparan y se eligen en Economía › Comercio › Contratos."
+        },
+        "concursoNadie": {
+          "nombre": "Concurso sin ofertas",
+          "titular": "Nadie se presenta al concurso de {pais}: {bienContrato}",
+          "texto": "A ningún país le interesan la cantidad o las condiciones."
+        },
+        "concursoAjeno": {
+          "nombre": "Concurso de otro país",
+          "titular": "{concursoTitular}",
+          "texto": "Pide {cantidadContrato} y hay otros {nOfertas} países que pueden presentarse. Se puede enviar una oferta en Economía › Comercio › Contratos."
+        },
+        "concursoGana": {
+          "nombre": "Concurso ganado",
+          "titular": "{pais} gana un concurso de {paisCon}",
+          "texto": "Producto: {bienContrato}, {cantidadContrato} a {precioContrato}. Se firmará en unas semanas."
+        },
+        "concursoPierde": {
+          "nombre": "Concurso perdido",
+          "titular": "{pais} no gana el concurso de {paisCon}",
+          "texto": "Producto: {bienContrato}. El contrato es para {quienGana}."
+        },
+        "limiteExportar": {
+          "nombre": "Límite a la exportación",
+          "titular": "{pais} {limiteHace} la exportación: {bienContrato}",
+          "texto": "Vende el {parteMundo} de todo el mundo. Los contratos firmados se respetan."
+        },
+        "limiteFuera": {
+          "nombre": "Fin de un límite a la exportación",
+          "titular": "{pais} permite de nuevo la exportación: {bienContrato}",
+          "texto": "El producto vuelve a venderse fuera sin límite."
+        },
+        "limiteResponde": {
+          "nombre": "Respuesta a un límite",
+          "titular": "{paisCon} responde y limita la exportación: {bienContrato}",
+          "texto": "Es uno de los productos que más se le compran. Durará un año."
+        },
+        "limiteAjeno": {
+          "nombre": "Otro país limita sus ventas",
+          "titular": "{paisCon} {limiteHace} la exportación: {bienContrato}",
+          "texto": "Vende el {parteMundo} de todo el mundo, así que el precio subirá. Los contratos firmados se respetan."
         }
       },
       "clases": {
@@ -7722,7 +7776,10 @@
         "tratadoRoto": "Un tratado roto",
         "sancion": "Las sanciones a su país",
         "sancionFuera": "El fin de unas sanciones",
-        "eco": "Lo que se hizo a un aliado o a un rival suyo"
+        "eco": "Lo que se hizo a un aliado o a un rival suyo",
+        "limite": "Un límite a lo que se le vende",
+        "limiteFuera": "El fin de un límite a lo que se le vende",
+        "revisionNo": "No quiso revisar un contrato"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8338,13 +8395,16 @@
           "contrato": "Firma de un contrato con {pais}: {bien}",
           "finContrato": "Fin del contrato con {pais}: {bien}",
           "oferta": "Último día para contestar a la oferta de {pais}: {bien}",
+          "ofertaConcurso": "Último día para escoger una oferta del concurso: {bien}",
           "union": "Votación en {union}: {cambio}",
           "omc": "Fallo de la OMC: {de} contra {contra}",
           "omcPlazo": "Fin del plazo para cumplir el fallo de la OMC sobre la denuncia de {de}",
           "propuesta": "Votación en {union}: {cambio}",
           "tratado": "Ronda del tratado con {con}",
           "tratadoResponder": "Fin del plazo para responder a {con} sobre un tratado",
-          "tratadoFirmar": "Fin del plazo para firmar el tratado con {con}"
+          "tratadoFirmar": "Fin del plazo para firmar el tratado con {con}",
+          "concurso": "Llegan las ofertas del concurso: {bien}",
+          "concursoAjeno": "Se decide el concurso de {pais}: {bien}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8369,7 +8429,8 @@
           "union": "Votación",
           "omc": "OMC",
           "propuesta": "Votación",
-          "tratado": "Tratado"
+          "tratado": "Tratado",
+          "concurso": "Concurso"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -12970,7 +13031,7 @@
       "deHoy": "El de hoy",
       "frenteAHoy": "{n} %",
       "cuanto": "{cantidad} al año durante {n} años",
-      "precio": "Precio fijo",
+      "precio": "Precio",
       "frente": "Frente al precio de hoy",
       "vale": "Valor al año",
       "alAnio": "Cantidad al año",
@@ -12983,7 +13044,11 @@
         "hasta": "Se puede contestar hasta el",
         "aceptar": "Aceptar",
         "rechazar": "Rechazar",
-        "cambiar": "Proponer otras condiciones"
+        "cambiar": "Proponer otras condiciones",
+        "renueva": "{pais} ofrece renovar el contrato: {bien}",
+        "revisa": "{pais} pide revisar el precio: {bien}",
+        "revisaAyuda": "Pierde mucho con el precio acordado. Si se rechaza, lo recordará y puede llegar a romper el contrato pagando la compensación.",
+        "antes": "Se paga ahora"
       },
       "marcha": {
         "titulo": "Contratos en marcha",
@@ -13015,11 +13080,13 @@
         "uno": {
           "vende": "Venta a {pais}: {bien}",
           "compra": "Compra a {pais}: {bien}"
-        }
+        },
+        "renovar": "Renovar",
+        "cambiar": "Cambiar las condiciones"
       },
       "nuevo": {
         "titulo": "Nuevo contrato",
-        "nota": "Se acuerda una cantidad al año, a un precio fijo y durante unos años. Se puede vender lo que se produce, lo que hay almacenado y lo que se prevé producir. Si después el precio del mundo sube, quien vende deja de ganar y quien compra ahorra; si baja, al revés.",
+        "nota": "Se acuerda una cantidad al año, un precio y unos años. Se puede vender lo que se produce, lo que hay almacenado y lo que se prevé producir.",
         "papel": "Vender o comprar",
         "vende": "Vender",
         "compra": "Comprar",
@@ -13062,7 +13129,10 @@
         },
         "proponer": "Proponer el contrato",
         "acordado": "El contrato está acordado: se firmará en unas semanas.",
-        "contraoferta": "Ha pedido otro precio: la respuesta está arriba, en las ofertas."
+        "contraoferta": "Ha pedido otro precio: la respuesta está arriba, en las ofertas.",
+        "como": "Con quién",
+        "conUno": "Con un país",
+        "conVarios": "Concurso para varios"
       },
       "razones": {
         "precio": "El precio",
@@ -13072,7 +13142,11 @@
         "opinion": "Lo que piensa del Gobierno",
         "fama": "Los contratos anteriores",
         "anios": "Los años",
-        "tendencia": "Cómo va el precio"
+        "tendencia": "Cómo va el precio",
+        "tipo": "El tipo de precio",
+        "exclusivo": "La exclusividad",
+        "ahora": "Lo que ya tiene acordado",
+        "historia": "Cómo se ha cumplido hasta ahora"
       },
       "no": {
         "imposible": "No se puede acordar esa cantidad.",
@@ -13082,7 +13156,11 @@
         "sinPaso": "No hay por dónde llevar el gas: hace falta un gasoducto o una planta para los barcos.",
         "noTiene": "Quien vende no produce este producto.",
         "pequeno": "La cantidad es demasiado pequeña.",
-        "embargo": "Hay un embargo entre los dos países."
+        "embargo": "Hay un embargo entre los dos países.",
+        "exclusivo": "Uno de los dos países tiene ya un contrato exclusivo de este producto con otro.",
+        "otros": "Para acordar la exclusividad, ninguno de los dos puede tener contratos de este producto con otros países.",
+        "pronto": "El contrato es muy reciente: se puede cambiar a partir de los seis meses de la firma.",
+        "limite": "Quien vende ha prohibido la exportación de este producto."
       },
       "noticia": {
         "alAnio": "{cantidad} al año",
@@ -13110,10 +13188,124 @@
         "fallaTexto": {
           "vende": "No hay bastante para cumplir el contrato. Se puede comprar fuera lo que falta o pagar la multa.",
           "compra": "Paga una multa por lo que falta."
+        },
+        "oferta": {
+          "vende": {
+            "titular": "{paisCon} quiere comprar: {bien}",
+            "texto": "Ofrece un contrato que se puede aceptar, rechazar o cambiar."
+          },
+          "compra": {
+            "titular": "{paisCon} quiere vender: {bien}",
+            "texto": "Ofrece un contrato que se puede aceptar, rechazar o cambiar."
+          },
+          "renueva": {
+            "titular": "{paisCon} ofrece renovar un contrato: {bien}",
+            "texto": "El contrato acaba dentro de pocos meses."
+          },
+          "revisa": {
+            "titular": "{paisCon} pide revisar el precio de un contrato: {bien}",
+            "texto": "Pierde mucho con el precio acordado. Si se rechaza, lo recordará y puede llegar a romper el contrato."
+          }
+        },
+        "concurso": {
+          "vende": "{paisCon} convoca un concurso para comprar: {bien}",
+          "compra": "{paisCon} convoca un concurso para vender: {bien}"
+        },
+        "otroPais": "otro país",
+        "limite": {
+          "limita": "limita",
+          "prohibe": "prohíbe"
         }
       },
       "ver": "Ver los contratos",
-      "proponerA": "Proponer un contrato"
+      "proponerA": "Proponer un contrato",
+      "tipos": {
+        "titulo": "Tipo de precio",
+        "baja": "Si baja un {n}",
+        "sube": "Si sube un {n}",
+        "fijo": {
+          "nombre": "Fijo",
+          "ayuda": "Siempre el acordado, aunque cambie el del mundo."
+        },
+        "mercado": {
+          "nombre": "El del mundo",
+          "con": "El del mundo, {n} %",
+          "ayuda": "Cambia con el precio del mundo: ni se gana ni se pierde."
+        },
+        "tope": {
+          "nombre": "Con mínimo y máximo",
+          "entre": "Entre {menos} y {mas}",
+          "ayuda": "Cambia con el precio del mundo, pero solo hasta un {n} por encima o por debajo del acordado."
+        }
+      },
+      "crece": {
+        "titulo": "La cantidad crece",
+        "nada": "No",
+        "cada": "{n} cada año",
+        "final": "El último año"
+      },
+      "exclusivo": {
+        "titulo": "Exclusividad",
+        "si": "Sí",
+        "no": "No",
+        "ayuda": "Mientras dure, ninguno de los dos puede contratar este producto con otros países. Quien vende coloca más, y al otro le interesa si es casi todo lo que compra o vende."
+      },
+      "pactado": {
+        "crece": "crece un {n} cada año",
+        "exclusivo": "en exclusiva"
+      },
+      "cambio": {
+        "titulo": "Nuevas condiciones",
+        "ahora": "{cantidad} al año a {precio}, hasta el {fecha}",
+        "nota": "Los años cuentan desde hoy. Si el otro país lo rechaza, el contrato sigue como está. No quiere perder frente a lo que ya tiene, salvo que el precio del mundo haya cambiado mucho.",
+        "proponer": "Proponer el cambio",
+        "dejar": "Dejarlo como está"
+      },
+      "concurso": {
+        "titulo": "Concursos",
+        "nota": "Se publica lo que se quiere, llegan ofertas de varios países y se escoge la mejor, o ninguna. Cuantos más se presentan, mejor es el precio.",
+        "sinNada": "No hay cantidad libre de este producto para un concurso.",
+        "cuesta": "Coste del concurso",
+        "dias": "Plazo",
+        "diasN": "{n} días",
+        "vendrian": "Quién se presentaría y a qué precio",
+        "convocar": "Convocar el concurso",
+        "no": {
+          "imposible": "No se puede pedir esa cantidad.",
+          "muchos": "Ya hay {max} concursos en marcha.",
+          "ya": "Ya hay un concurso en marcha para este producto.",
+          "nada": "A ningún país le interesan esa cantidad y esas condiciones.",
+          "dinero": "No hay dinero suficiente en la tesorería."
+        },
+        "propio": {
+          "vende": "Concurso para vender: {bien}",
+          "compra": "Concurso para comprar: {bien}"
+        },
+        "espera": "Las ofertas llegan el {fecha}.",
+        "retirar": "Retirarlo",
+        "ajeno": {
+          "vende": "{pais} busca quién le venda: {bien}",
+          "compra": "{pais} busca quién le compre: {bien}"
+        },
+        "decide": "Se decide el {fecha}. Se presentan también: {paises}.",
+        "precio": "Precio que se ofrece",
+        "gana": "Probabilidad de ganar",
+        "presentar": "Presentar la oferta",
+        "cambiar": "Cambiar la oferta",
+        "quitar": "Retirar la oferta",
+        "enviada": "Oferta enviada: {precio}. Si gana, el contrato obliga a cumplir.",
+        "obliga": "Si gana, el contrato obliga a cumplir.",
+        "llegan": "Ofertas del concurso: {bien}",
+        "elegir": "Elegir",
+        "ninguna": "No elegir ninguna",
+        "hasta": "Se puede elegir hasta el {fecha}.",
+        "columnas": {
+          "pais": "País",
+          "cantidad": "Al año",
+          "precio": "Frente a hoy",
+          "vale": "Valor al año"
+        }
+      }
     },
     "aranceles": {
       "ver": "Ver los aranceles",
@@ -13615,7 +13807,8 @@
         "puestoCompra": "{n}.º del mundo que más compra",
         "vende": "Vender con un contrato",
         "compra": "Comprar con un contrato",
-        "mapa": "Ver en el mapa"
+        "mapa": "Ver en el mapa",
+        "limitar": "Limitar su exportación"
       },
       "motivos": {
         "titulo": "Por qué cambia el precio",
@@ -13623,7 +13816,8 @@
         "buena": "{suceso} en {pais}: tiene un {n} más hasta el {fecha}. Vende el {vende} de todo el mundo.",
         "falta": "No hay bastante para todos: falta el {n}.",
         "cuestaMas": "Producir cuesta un {n} más en este sector ({sector}).",
-        "cuestaMenos": "Producir cuesta un {n} menos en este sector ({sector})."
+        "cuestaMenos": "Producir cuesta un {n} menos en este sector ({sector}).",
+        "limite": "{pais} {hace} la exportación. Vende el {n} de todo el mundo."
       },
       "mesDe": "{mes}/{anio}"
     },
@@ -13666,12 +13860,17 @@
         "acaba": {
           "titulo": "Un contrato acaba pronto: {bien}",
           "texto": "El contrato con {pais} termina el {fecha}.",
-          "boton": "Ver los contratos"
+          "boton": "Renovar"
         },
         "falla": {
           "titulo": "Un contrato no se cumple entero: {bien}",
           "texto": "Solo llega el {n} de lo acordado con {pais}.",
           "boton": "Ver los contratos"
+        },
+        "concurso": {
+          "titulo": "{pais} convoca un concurso: {bien}",
+          "texto": "Se decide el {fecha} y aún no se ha enviado ninguna oferta.",
+          "boton": "Ver el concurso"
         }
       },
       "paises": {
@@ -13680,6 +13879,63 @@
         "compra": "Mayores proveedores",
         "ver": "Ver todos los socios"
       }
+    },
+    "limites": {
+      "titulo": "Limitar lo que se vende fuera",
+      "nota": "Lo que no sale se queda en el país y baja de precio. A cambio se vende menos, los productores pierden y los clientes buscan a otro. Los contratos firmados se respetan.",
+      "union": "No afecta a lo que se vende a los demás países de {union}.",
+      "productos": "Producto",
+      "otro": "Otro producto",
+      "nivel": "Cuánto se deja vender",
+      "niveles": {
+        "0": "Todo",
+        "1": "La mitad",
+        "2": "Nada"
+      },
+      "estado": {
+        "0": "Sin límite",
+        "1": "Limitado",
+        "2": "Prohibido"
+      },
+      "sinProductos": "El país no vende fuera productos que se puedan limitar.",
+      "cifras": {
+        "pierde": "Deja de venderse al año",
+        "recupera": "Vuelve a venderse al año",
+        "parte": "De todo lo que se vende fuera",
+        "sector": "Producción del sector: {sector}",
+        "precios": "Precios en el país",
+        "mundo": "Precio en el mundo",
+        "popularidad": "Popularidad"
+      },
+      "clientes": "Los clientes que más lo notan",
+      "clientesNada": "Ningún país depende mucho de este producto.",
+      "consejo": {
+        "poco": "El país vende poco de este producto: el precio del mundo casi no cambia.",
+        "mucho": "El país vende el {n} de todo el mundo: lo que se siga vendiendo se pagará más caro hasta que otros produzcan lo que falta."
+      },
+      "aplicar": {
+        "0": "Quitar el límite",
+        "1": "Limitarlo a la mitad",
+        "2": "Prohibir su exportación"
+      },
+      "confirmar": {
+        "titulo": "Prohibir la exportación",
+        "texto": "No se venderá fuera: {bien}. Los clientes lo recordarán durante dos años y alguno puede responder.",
+        "si": "Prohibirla",
+        "no": "Volver"
+      },
+      "igual": "Ya está así.",
+      "nadaQueLimitar": "El país casi no vende este producto fuera.",
+      "propios": "Límites en vigor",
+      "desde": "Desde el {fecha}",
+      "ajenos": {
+        "titulo": "Límites de otros países",
+        "ninguno": "Ningún país limita ahora sus ventas.",
+        "uno": "{pais}: {bien}",
+        "hasta": "Hasta el {fecha}",
+        "vende": "Vende el {n} de todo el mundo"
+      },
+      "verProducto": "Ver en el mercado mundial"
     }
   },
   "hojaDeRuta": {
@@ -14022,7 +14278,9 @@
       "satelite": "Satélite",
       "lavadora": "Electrodomésticos",
       "turbina": "Turbinas y motores",
-      "contenedor": "Contenedores y fletes"
+      "contenedor": "Contenedores y fletes",
+      "concurso": "Concurso",
+      "limite": "Límite a la exportación"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

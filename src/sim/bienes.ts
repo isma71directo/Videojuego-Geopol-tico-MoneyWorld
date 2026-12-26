@@ -280,7 +280,9 @@ export function loQueHayDe(
         Math.abs(hace - haria),
         SE_NOTA_FUERA * normal * Math.abs(cosecha - 1),
       );
-      const sobra = Math.max(0, normal + Math.sign(cosecha - 1) * cambia);
+      // (Y lo que no se deja vender fuera se queda en casa: src/sim/limites.ts.)
+      const corta = estado.comercio.limites?.[bien]?.corta ?? 0;
+      const sobra = Math.max(0, normal + Math.sign(cosecha - 1) * cambia) * (1 - corta);
       hay.set(bien, { hace, gasta: hace - sobra + compra, sobra, compra, guarda: 0 });
     }
   }

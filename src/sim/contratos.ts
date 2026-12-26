@@ -1,6 +1,7 @@
 /**
- * Los contratos entre dos países para vender un producto (Fase 57): tanto al año, a un precio fijo y durante unos años. Cada mes
- * se entrega lo acordado y se nota:
+ * Los contratos entre dos países para vender un producto (Fase 57): tanto al año, a un precio y durante unos años. El precio puede
+ * ser fijo, seguir al del mundo o moverse entre un mínimo y un máximo; la cantidad puede crecer cada año, y los dos pueden acordar
+ * no contratar ese producto con nadie más. Cada mes se entrega lo acordado y se nota:
  *
  * - **Quien vende** coloca fuera más de lo que habría vendido y sabe a qué precio. Si el precio del mundo sube, pierde lo que
  *   podría haber cobrado; si vende más de lo que le sobra, sube lo que cuesta en casa.
@@ -11,7 +12,6 @@
  * config/contratos.json.
  */
 import {
-  cambioDelPrecio,
   enSuMercado,
   esCombustible,
   esMineral,
@@ -33,10 +33,23 @@ import { conRecursos } from './recursos';
 
 const E = config.efectos;
 const F = config.falla;
+const D = config.condiciones;
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const redondo = (n: number, c = 5): number => Number(n.toFixed(c));
 
-export interface Contrato {
+/** Cómo se fija el precio: siempre el mismo, el del mundo, o el del mundo con un mínimo y un máximo. */
+export const TIPOS_DE_PRECIO = ['fijo', 'mercado', 'tope'] as const;
+export type TipoDePrecio = (typeof TIPOS_DE_PRECIO)[number];
+/** Lo que se pacta además de la cantidad, el precio y los años. */
+export interface Condiciones {
+  /** Sin decirlo, el precio es fijo. */
+  tipo?: Exclude<TipoDePrecio, 'fijo'> | undefined;
+  /** Lo que crece la cantidad cada año (tanto por uno). */
+  crece?: number | undefined;
+  /** Mientras dure, ninguno de los dos contrata ese producto con otros. */
+  exclusivo?: true | undefined;
+}
+export interface Contrato extends Condiciones {
   id: string;
   bien: Bien;
   vende: string;
@@ -44,6 +57,8 @@ export interface Contrato {
   /** Lo que se entrega al año (en su unidad) y lo que se paga por cada una (dólares de 2010). */
   cantidad: number;
   precio: number;
+  /** Si el precio sigue al del mundo, lo que se paga de más o de menos que él (tanto por uno). */
+  prima?: number;
   /** El día de la firma (hasta entonces no se entrega nada) y el último. */
   firma: string;
   hasta: string;
@@ -52,9 +67,12 @@ export interface Contrato {
   /** La parte que ha llegado este mes, si no ha llegado todo, y los meses seguidos que lleva así. */
   llega?: number;
   malos?: number;
+  /** El precio del mundo cuando se acordó, y la última vez que el otro pidió revisarlo o renovarlo. */
+  mundo?: number;
+  pidio?: string;
 }
 /** Lo que se ofrece desde fuera, o la respuesta a lo que se ha propuesto. */
-export interface OfertaDeContrato {
+export interface OfertaDeContrato extends Condiciones {
   id: string;
   con: string;
   bien: Bien;
@@ -65,6 +83,9 @@ export interface OfertaDeContrato {
   anios: number;
   /** Hasta cuándo se puede contestar. */
   hasta: string;
+  /** El contrato que cambiaría (para renovarlo o revisarlo), y el concurso al que responde. */
+  cambia?: string;
+  concurso?: string;
 }
 export type Papel = 'vende' | 'compra';
 /** Lo que guarda cada país de sus contratos (en `comercio`). */
@@ -83,8 +104,27 @@ export interface TratosPais {
   /** Lo que cuestan al Estado las faltas, las multas y las compras, menos lo que cobra (dólares de 2010 al año). */
   cuesta?: number;
   ofertas?: OfertaDeContrato[];
+  /** Los concursos que ha convocado, y los de otros países a los que se puede presentar. */
+  concursos?: Concurso[];
+  ajenos?: ConcursoAjeno[];
   /** Lo que otros no quieren, y hasta cuándo no se puede volver a proponer. */
   rechazos?: Record<string, string>;
+}
+
+/** Un concurso para vender o comprar un producto: las ofertas llegan el último día. */
+export interface Concurso extends Condiciones {
+  id: string;
+  bien: Bien;
+  papel: Papel;
+  cantidad: number;
+  anios: number;
+  hasta: string;
+}
+/** El de otro país: lo que ha ofrecido el del jugador (dólares de 2010 por unidad), y quién más se presenta. */
+export interface ConcursoAjeno extends Concurso {
+  con: string;
+  rivales: string[];
+  precio?: number;
 }
 
 type ConContratos = Pick<Partida, 'contratos' | 'fecha'>;
@@ -99,6 +139,35 @@ export const comprometido = (
   papel: Papel,
 ): number =>
   contratos.reduce((n, c) => n + (c.bien === bien && c[papel] === pais ? c.cantidad : 0), 0);
+/** Lo que se entrega el último año, y de media, si crece. */
+export const alFinal = (cantidad: number, anios: number, crece = 0): number =>
+  cantidad * (1 + crece) ** (Math.max(1, anios) - 1);
+export const deMedia = (cantidad: number, anios: number, crece = 0): number =>
+  crece ? (cantidad * ((1 + crece) ** anios - 1)) / (crece * anios) : cantidad;
+/** Lo que se paga hoy por cada unidad: depende de cómo se acordó el precio. */
+export function loQuePaga(
+  partida: Partida,
+  c: Pick<Contrato, 'bien' | 'precio' | 'tipo' | 'prima'>,
+  cambia = 0,
+): number {
+  // (Sin la prima es una propuesta: se paga lo que dice, y si el precio cambia, según el tipo.)
+  const hoy = precioDeHoy(partida, c.bien);
+  if (!c.tipo) return c.precio;
+  const sigue = (1 + cambia) * hoy * (1 + (c.prima ?? c.precio / hoy - 1));
+  return c.tipo === 'mercado'
+    ? sigue
+    : entre(sigue, c.precio * (1 - D.tope), c.precio * (1 + D.tope));
+}
+/** Lo que se gana al año frente a venderlo (o comprarlo) al precio del mundo, si este cambia (dólares de 2010). */
+export const siCambiaElPrecio = (
+  partida: Partida,
+  c: Pick<Contrato, 'bien' | 'precio' | 'tipo' | 'prima' | 'cantidad'>,
+  papel: Papel,
+  cambia: number,
+): number =>
+  (papel === 'vende' ? 1 : -1) *
+  c.cantidad *
+  (loQuePaga(partida, c, cambia) - (1 + cambia) * precioDeHoy(partida, c.bien));
 export const famaDe = ({ comercio }: Pick<ConComercio, 'comercio'>): number => comercio.fama ?? 1;
 export function cambiarFama({ comercio }: Pick<ConComercio, 'comercio'>, cambio: number): void {
   const fama = redondo(entre((comercio.fama ?? 1) + cambio, 0, 1), 4);
@@ -109,7 +178,13 @@ export function cambiarFama({ comercio }: Pick<ConComercio, 'comercio'>, cambio:
 /** Lo que se vende de más gracias a un contrato (dólares de 2010 al año): menos, a quien ya lo compraba. */
 export function ventasNuevas(
   partida: Partida,
-  { bien, vende, compra, cantidad }: Pick<Contrato, 'bien' | 'vende' | 'compra' | 'cantidad'>,
+  {
+    bien,
+    vende,
+    compra,
+    cantidad,
+    exclusivo,
+  }: Pick<Contrato, 'bien' | 'vende' | 'compra' | 'cantidad' | 'exclusivo'>,
 ): number {
   const estado = partida.paises[vende];
   if (!conComercio(estado)) return 0;
@@ -123,14 +198,18 @@ export function ventasNuevas(
     loQueExporta(partida, vende, estado)[sitioDeRama(ramaDe(bien))]! *
     suyo.hace;
   const [antes, nuevo] = E.nuevo as [number, number];
-  return (propio ? E.propio : 1) * (antes * Math.min(vale, ya) + nuevo * Math.max(0, vale - ya));
+  // (Con exclusividad deja de comprárselo a otros.)
+  const solo = exclusivo ? D.exclusivo : 1;
+  return (
+    solo * (propio ? E.propio : 1) * (antes * Math.min(vale, ya) + nuevo * Math.max(0, vale - ya))
+  );
 }
 
 /** Lo que se paga al año de más (o de menos) que al precio de hoy (dólares de 2010). */
 export const frenteAHoy = (
   partida: Partida,
-  { bien, cantidad, precio }: Pick<Contrato, 'bien' | 'cantidad' | 'precio'>,
-): number => cantidad * (precio - precioDeHoy(partida, bien));
+  c: Pick<Contrato, 'bien' | 'cantidad' | 'precio' | 'tipo' | 'prima'>,
+): number => c.cantidad * (loQuePaga(partida, c) - precioDeHoy(partida, c.bien));
 
 /** Saca de la reserva lo que no llega a hacerse. */
 function sacarDeLaReserva(partida: Partida, pais: string, bien: Bien, unidades: number): void {
@@ -208,7 +287,8 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
   for (const c of vivos) {
     const [de, a] = [cuentaDe(c.vende), cuentaDe(c.compra)];
     const llega = puede.get(`${c.vende}-${c.bien}`)!;
-    const vale = c.cantidad * c.precio;
+    const paga = loQuePaga(partida, c);
+    const vale = c.cantidad * paga;
     let entrega = llega;
     if (llega < 0.995) {
       if (!c.malos) fallan.push(c);
@@ -217,7 +297,7 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
       if (c.siFalta === 'comprar') {
         // (Se compra deprisa, y más caro.)
         entrega = 1;
-        const caro = (1 + F.recargo) * precioDeHoy(partida, c.bien) - c.precio;
+        const caro = (1 + F.recargo) * precioDeHoy(partida, c.bien) - paga;
         de.estado -=
           c.cantidad * (1 - llega) * Math.max(F.recargo * precioDeHoy(partida, c.bien), caro);
       } else {
@@ -296,6 +376,8 @@ function notar(pais: string, estado: ConComercio, cuenta: Cuenta | undefined): v
   else delete x.cuesta;
   if (x.fama !== undefined || cuenta?.fama) cambiarFama(estado, (cuenta?.fama ?? 0) + F.vuelve);
 }
-/** Lo que ha cambiado el precio del mundo desde que se firmó un contrato (tanto por uno). */
-export const caroOBarato = (partida: Partida, c: Pick<Contrato, 'bien' | 'precio'>): number =>
-  c.precio / Math.max(1e-9, precioDe2010(c.bien) * cambioDelPrecio(partida, c.bien)) - 1;
+/** Lo que ha cambiado el precio del mundo desde que se acordó un contrato (tanto por uno). */
+export const desdeQueSeAcordo = (
+  partida: Partida,
+  { bien, precio, mundo = precio }: Pick<Contrato, 'bien' | 'precio' | 'mundo'>,
+): number => precioDeHoy(partida, bien) / Math.max(1e-9, mundo) - 1;

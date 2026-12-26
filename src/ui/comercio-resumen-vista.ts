@@ -95,6 +95,7 @@ const ICONO: Readonly<Record<ConsejoDeComercio['que'], NombreIcono>> = {
   ofertas: 'contrato',
   falla: 'advertencia',
   acaba: 'calendario',
+  concurso: 'concurso',
   vender: 'exportar',
   depende: 'advertencia',
   sube: 'precio-mundial',
@@ -132,6 +133,8 @@ function losConsejos(contexto: Contexto): HTMLElement {
           cantidad: Number(x.cantidad.toPrecision(2)),
           precio: 0,
         });
+      } else if (x.que === 'acaba') {
+        mirarContrato(partida, { abierto: x.id });
       } else if (x.que === 'depende' || x.que === 'sube') {
         mirarContrato(partida, { papel: 'compra', bien: x.bien, con: undefined, precio: 0 });
       }

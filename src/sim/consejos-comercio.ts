@@ -1,6 +1,6 @@
 /**
- * Qué conviene mirar en el comercio de un país (mejora del comercio): ofertas sin contestar, contratos que acaban o que fallan, lo
- * que sobra y alguien quiere comprar, lo que llega casi todo de un solo país y lo que sube de precio. Motor puro, sin interfaz.
+ * Qué conviene mirar en el comercio de un país (mejora del comercio): ofertas sin contestar, contratos que acaban o que fallan,
+ * concursos de otros países, lo que sobra y alguien quiere comprar, lo que llega casi todo de un solo país y lo que sube de precio. Motor puro, sin interfaz.
  */
 import { grupoDe } from './aranceles';
 import { grupoDe as grupoDeBien, precioDeHoy, ramaDe, type Bien } from './bienes';
@@ -16,7 +16,8 @@ import type { Partida } from './partida';
 export type ConsejoDeComercio =
   | { que: 'ofertas'; cuantas: number; hasta: string }
   | { que: 'falla'; bien: Bien; con: string; llega: number }
-  | { que: 'acaba'; bien: Bien; con: string; hasta: string }
+  | { que: 'acaba'; id: string; bien: Bien; con: string; hasta: string }
+  | { que: 'concurso'; bien: Bien; con: string; hasta: string }
   | { que: 'vender'; bien: Bien; con: string; cantidad: number; interes: number }
   | { que: 'depende'; cosa: string; bien?: Bien; con: string; parte: number }
   | { que: 'sube'; bien: Bien; cambia: number };
@@ -43,8 +44,14 @@ export function consejosDeComercio(partida: Partida, pais: string, n = 4): Conse
     if (c.llega !== undefined && c.llega < 0.98) {
       lista.push({ que: 'falla', bien: c.bien, con, llega: c.llega });
     } else if (c.firma <= fecha && c.hasta > fecha && c.hasta <= pronto) {
-      lista.push({ que: 'acaba', bien: c.bien, con, hasta: c.hasta });
+      lista.push({ que: 'acaba', id: c.id, bien: c.bien, con, hasta: c.hasta });
     }
+  }
+  // El concurso de otro país al que aún no se ha enviado un precio.
+  const abierto = estado.comercio.ajenos?.find((x) => x.precio === undefined && x.hasta > fecha);
+  if (abierto) {
+    const { bien, con, hasta } = abierto;
+    lista.push({ que: 'concurso', bien, con, hasta });
   }
   if (lista.length >= n) return lista.slice(0, n);
   // Lo que sobra y alguien quiere: el primero que diría que sí.

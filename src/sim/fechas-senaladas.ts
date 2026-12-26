@@ -11,7 +11,13 @@ import { solicitudDe } from './agenda-reuniones';
 import { sumarMeses } from './efectos';
 import type { Empresa } from './empresas';
 import type { Mision } from './comercio';
-import { contratosDelPais, type Contrato, type OfertaDeContrato } from './contratos';
+import {
+  contratosDelPais,
+  type Concurso,
+  type ConcursoAjeno,
+  type Contrato,
+  type OfertaDeContrato,
+} from './contratos';
 import type { Queja, Votacion } from './decidir-aranceles';
 import type { Propuesta } from './decidir-tratados';
 import type { Negociacion } from './negociar-tratados';
@@ -47,6 +53,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Se firma un contrato con otro país, acaba, o acaba el plazo para contestar a una oferta (Fase 57). */
   | { clase: 'contrato' | 'finContrato'; contrato: Contrato; pais: string }
   | { clase: 'oferta'; oferta: OfertaDeContrato }
+  /** Llegan las ofertas de un concurso propio, o se resuelve uno de otro país. */
+  | { clase: 'concurso'; concurso: Concurso | ConcursoAjeno }
   /** Se vota un arancel en la unión aduanera, o falla la OMC (o acaba el plazo para cumplir). */
   | { clase: 'union'; votacion: Votacion }
   | { clase: 'omc'; queja: Queja }
@@ -146,8 +154,14 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     if (![queja.de, queja.contra].some((a) => a === mia || a === jugador.paisId)) continue;
     fechas.push({ id: `omc-${queja.id}`, dia: queja.hasta ?? queja.fecha, clase: 'omc', queja });
   }
-  for (const oferta of estado.comercio?.ofertas ?? []) {
+  const { ofertas = [], concursos = [], ajenos = [] } = estado.comercio ?? {};
+  for (const oferta of ofertas) {
+    // (De las que llegan a un concurso, solo la primera: el plazo es el mismo.)
+    if (oferta.concurso && ofertas.find((o) => o.concurso === oferta.concurso) !== oferta) continue;
     fechas.push({ id: `oferta-${oferta.id}`, dia: oferta.hasta, clase: 'oferta', oferta });
+  }
+  for (const concurso of [...concursos, ...ajenos]) {
+    fechas.push({ id: concurso.id, dia: concurso.hasta, clase: 'concurso', concurso });
   }
   const { proyecto, operacion } = estado.inversores ?? {};
   if (proyecto) {

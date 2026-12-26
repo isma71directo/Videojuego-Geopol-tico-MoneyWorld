@@ -17,6 +17,7 @@ const c = 'juego.contratos.noticia';
 function datosDelContrato(pais: string, h: HechoComercio): Record<string, string> {
   const bien = h.contrato?.bien ?? h.bien;
   if (!bien) return {};
+  const nivel = h.ahora === 2 ? 'prohibe' : 'limita';
   const { papel = 'vende', cantidad = 0, precio = 0, hasta = '' } = h.contrato ?? {};
   const de = {
     pais: nombrePais(pais),
@@ -33,6 +34,13 @@ function datosDelContrato(pais: string, h: HechoComercio): Record<string, string
     vendeContrato: papel === 'vende' ? de.pais : de.paisCon,
     fallaContrato: t(`${c}.falla.${papel}`, de),
     fallaTexto: t(`${c}.fallaTexto.${papel}`),
+    ofertaTitular: t(`${c}.oferta.${h.cambia ?? papel}.titular`, de),
+    ofertaTexto: t(`${c}.oferta.${h.cambia ?? papel}.texto`),
+    concursoTitular: t(`${c}.concurso.${papel}`, de),
+    nOfertas: String(h.ofertas ?? 0),
+    quienGana: h.quien ? nombrePais(h.quien) : t(`${c}.otroPais`),
+    limiteHace: t(`${c}.limite.${nivel}`),
+    parteMundo: porCiento(h.parte ?? 0),
     rompeContrato: t(`${c}.rompe.${quien}`, de),
     rompeTexto: t(`${c}.rompeTexto.${h.parte === undefined ? quien : 'cansado'}`, de),
   };

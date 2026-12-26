@@ -60,6 +60,12 @@ export interface HechoComercio {
   contrato?: Pick<Contrato, 'id' | 'bien' | 'cantidad' | 'precio' | 'hasta'> & { papel: Papel };
   bien?: Bien;
   rompe?: string;
+  /** Lo que pide el otro sobre un contrato en marcha. */
+  cambia?: 'renueva' | 'revisa';
+  /** Las ofertas que llegan a un concurso (o cuántos se presentan). */
+  ofertas?: number;
+  /** Quién gana un concurso. */
+  quien?: string;
   /** Un arancel, una cuota o una ayuda a la exportación (Fase 57): de qué productos, cómo estaba y cómo queda. */
   grupo?: Grupo;
   medida?: ClaseMedida;

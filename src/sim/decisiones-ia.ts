@@ -317,6 +317,18 @@ export const DECISIONES_HACIENDA = {
   contratoFalla: 'exteriores',
   contratoRoto: 'exteriores',
   contratoAcaba: 'exteriores',
+  contratoCambia: 'exteriores',
+  // Los concursos (src/sim/concursos.ts).
+  concursoLlegan: 'exteriores',
+  concursoNadie: 'exteriores',
+  concursoAjeno: 'exteriores',
+  concursoGana: 'exteriores',
+  concursoPierde: 'exteriores',
+  // Los límites a lo que se vende fuera (src/sim/limites.ts).
+  limiteExportar: 'exteriores',
+  limiteFuera: 'exteriores',
+  limiteResponde: 'exteriores',
+  limiteAjeno: 'exteriores',
   // Los aranceles, las uniones aduaneras y la OMC (src/sim/decidir-aranceles.ts).
   arancelCambia: 'industria',
   arancelRecibe: 'exteriores',

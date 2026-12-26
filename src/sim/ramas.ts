@@ -630,7 +630,9 @@ export function empujes(
         // (Lo que compran los clientes de fuera: Fase 56.)
         D.clientes * f.vende * (economia.clientes ?? 0) +
         // (Y lo que le piden los contratos con otros países: Fase 57.)
-        C.sector * Math.log(1 + Math.max(-0.5, estado.comercio?.pedidos?.[RAMAS[i]!] ?? 0)),
+        C.sector * Math.log(1 + Math.max(-0.5, estado.comercio?.pedidos?.[RAMAS[i]!] ?? 0)) +
+        // (Lo que no se deja vender fuera se produce menos.)
+        Math.log(1 + Math.max(-0.5, estado.comercio?.quedan?.sectores[RAMAS[i]!] ?? 0)),
       D.precio * precio,
       // (Las barreras al comercio, propias y ajenas: Fase 57.)
       estado.comercio ? empujeDeBarreras(RAMAS[i]!, f, estado.comercio) : 0,

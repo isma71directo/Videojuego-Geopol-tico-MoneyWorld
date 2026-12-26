@@ -7,6 +7,23 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.58.2 - 2026-12-26
+
+Mejora del comercio, segunda parte.
+
+### Añadido
+
+- **Condiciones de los contratos:** tipo de precio (fijo, el del mundo, o con mínimo y máximo), cantidad que crece cada año y exclusividad. Antes de proponer se ve lo que se ganaría con cada tipo de precio si el del mundo baja o sube un 20 %.
+- **Renovar y cambiar contratos:** se proponen otras condiciones con el contrato en marcha. El otro país también ofrece renovar, o pide revisar el precio si pierde mucho.
+- **Concursos:** se pide oferta a varios países a la vez, se comparan y se escoge una. También se puede competir en los concursos de otros países, con la probabilidad de ganar a la vista.
+- **Economía › Política comercial, pestaña «Exportaciones»:** vender fuera un producto sin límite, a la mitad o nada, con lo que se gana y se pierde antes de decidir. Los demás países también limitan la comida básica tras una mala cosecha.
+- Las fechas de los concursos en la agenda, y dos iconos nuevos.
+
+### Cambiado
+
+- Egipto, Argelia, Arabia Saudí y otros países compran fuera los cereales que gastan, y Rusia y Ucrania venden más.
+- En «Mercado mundial» se puede limitar la exportación de un producto desde su ficha, y se ve qué países la limitan.
+
 ## 0.58.1 - 2026-12-26
 
 Mejora del comercio, primera parte.

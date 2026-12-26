@@ -133,6 +133,7 @@ import { vistaAranceles } from './aranceles-vista';
 import { vistaTratados } from './tratados-vista';
 import { vistaResumenComercio } from './comercio-resumen-vista';
 import { vistaContratos } from './contratos-vista';
+import { mirarLimite, vistaLimites } from './limites-vista';
 import { mirarProducto, vistaMercadoMundial } from './mercado-mundial-vista';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
@@ -2067,7 +2068,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana(
       'comercio',
       'mundial',
-      () => vistaMercadoMundial({ ...deComercio, verEnElMapa: undefined }).elemento,
+      () =>
+        vistaMercadoMundial({
+          ...deComercio,
+          irALimites: (bien) => {
+            mirarLimite(partida, bien);
+            abrirElemento('politicaComercial', 'exportaciones');
+          },
+          verEnElMapa: undefined,
+        }).elemento,
     );
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
     ponerContenidoPestana(
@@ -2077,6 +2086,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     );
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
+    ponerContenidoPestana(
+      'politicaComercial',
+      'exportaciones',
+      () => vistaLimites({ ...gobierno, irAProducto: mirarElProducto }).elemento,
+    );
     ponerContenidoPestana('politicaComercial', 'tratados', () => vistaTratados(gobierno).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);

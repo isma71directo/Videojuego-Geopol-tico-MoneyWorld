@@ -20,10 +20,12 @@ import {
   precioDeHoy,
   ramaDe,
   type Bien,
+  type BienDeSector,
   type GrupoDeBienes,
 } from '../sim/bienes';
 import { conComercio } from '../sim/comercio';
 import { comprometido, type Papel } from '../sim/contratos';
+import { BIENES_QUE_SE_LIMITAN, limiteDe } from '../sim/limites';
 import {
   cambiaEn,
   lineasDelPais,
@@ -66,6 +68,8 @@ type Grupo = (typeof GRUPOS)[number];
 export interface OpcionesMercado extends OpcionesGobierno {
   /** Abrir la pestaña de los contratos. */
   irAContratos: () => void;
+  /** Limitar lo que se vende fuera de un producto. */
+  irALimites?: ((bien: BienDeSector) => void) | undefined;
   /** Enseñar en el mapa quién vende y quién compra un producto. */
   verEnElMapa?: ((bien: Bien) => void) | undefined;
 }
@@ -300,6 +304,12 @@ function elDetalle(contexto: Contexto, bien: Bien): HTMLElement {
       { class: 'gob__acciones' },
       hay.hace > 0 ? contratar('vende') : null,
       contratar('compra'),
+      opciones.irALimites && hay.sobra > 0 && BIENES_QUE_SE_LIMITAN.includes(bien as BienDeSector)
+        ? boton(t(`${d}.limitar`), () => opciones.irALimites!(bien as BienDeSector), {
+            class: 'boton boton--pequeno',
+            'data-foco': `limitar-${bien}`,
+          })
+        : null,
       opciones.verEnElMapa
         ? boton(t(`${d}.mapa`), () => opciones.verEnElMapa!(bien), {
             class: 'boton boton--pequeno',
@@ -357,6 +367,20 @@ function losMotivos(partida: Partida, bien: Bien): HTMLElement[] {
         fecha: formatearFechaLarga(g.hasta),
       }),
       g.parte < 0 ? 'mal' : 'bien',
+    );
+  }
+  for (const [quien, estado] of Object.entries(partida.paises)) {
+    const l = conComercio(estado) ? limiteDe(estado, bien) : undefined;
+    if (!l || l.pesa * l.corta < 0.002) continue;
+    pon(
+      'limite',
+      l.pesa * l.corta,
+      t(`${m}.limite`, {
+        pais: nombrePais(quien),
+        hace: t(`juego.contratos.noticia.limite.${l.nivel === 2 ? 'prohibe' : 'limita'}`),
+        n: porCiento(l.pesa),
+      }),
+      'mal',
     );
   }
   const falta = faltaEnElMundo(partida, bien);

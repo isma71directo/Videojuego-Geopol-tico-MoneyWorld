@@ -8,7 +8,9 @@
 import type { ArancelesPais } from './aranceles';
 import datos from './config/comercio-2010.json';
 import config from './config/comercio.json';
+import type { BienDeSector } from './bienes';
 import type { TratosPais } from './contratos';
+import type { Limite } from './limites';
 import { pibNominal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
 import { conRamas, RAMAS, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
@@ -60,6 +62,9 @@ export interface ComercioPais extends TratosPais, ArancelesPais {
   /** Lo que gana o pierde por los precios del mundo, y lo que le encarecen la cesta (parte de la producción). */
   mundo?: number;
   cesta?: number;
+  /** Los productos que no deja vender fuera del todo, y lo que nota por ello (src/sim/limites.ts). */
+  limites?: Partial<Record<BienDeSector, Limite>>;
+  quedan?: { cesta: number; vende: number; sectores: Partial<Record<Rama, number>> };
   /** Lo que se vende y se compra fuera cada trimestre (millones de dólares; solo el jugador). */
   serie?: [vende: number, compra: number][];
   serieDesde?: string;
@@ -236,7 +241,7 @@ export function mesDeComercio(pais: string, estado: ConComercio, mundo: MundoCom
     else x.lazos![a] = queda;
   }
   if (x.lazos && !Object.keys(x.lazos).length) delete x.lazos;
-  const nota = entre(loQueLlega(x) + gana, -D.limite, D.limite);
+  const nota = entre(loQueLlega(x) + gana + (x.quedan?.vende ?? 0), -D.limite, D.limite);
   if (Math.abs(nota) > 1e-4) economia.clientes = cinco(nota);
   else delete economia.clientes;
 }

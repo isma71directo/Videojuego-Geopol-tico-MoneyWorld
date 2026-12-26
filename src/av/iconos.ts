@@ -239,6 +239,7 @@ import hecho from './iconos/hecho.svg?raw';
 import consumo from './iconos/consumo.svg?raw';
 import inversion from './iconos/inversion.svg?raw';
 import ahorro from './iconos/ahorro.svg?raw';
+import concurso from './iconos/concurso.svg?raw';
 import confianza from './iconos/confianza.svg?raw';
 import empresas from './iconos/empresas.svg?raw';
 import construccion from './iconos/construccion.svg?raw';
@@ -265,6 +266,7 @@ import centralNuclear from './iconos/central-nuclear.svg?raw';
 import centralHidraulica from './iconos/central-hidraulica.svg?raw';
 import centralEolica from './iconos/central-eolica.svg?raw';
 import apagon from './iconos/apagon.svg?raw';
+import limite from './iconos/limite.svg?raw';
 import lineaElectrica from './iconos/linea-electrica.svg?raw';
 import gasoducto from './iconos/gasoducto.svg?raw';
 import regasificadora from './iconos/regasificadora.svg?raw';
@@ -577,6 +579,7 @@ const ICONOS = {
   consumo,
   inversion,
   ahorro,
+  concurso,
   confianza,
   empresas,
   construccion,
@@ -604,6 +607,7 @@ const ICONOS = {
   'central-nuclear': centralNuclear,
   'central-hidraulica': centralHidraulica,
   'central-eolica': centralEolica,
+  limite,
   'linea-electrica': lineaElectrica,
   gasoducto,
   regasificadora,
