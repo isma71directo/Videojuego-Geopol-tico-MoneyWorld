@@ -94,6 +94,15 @@ import matricula from './iconos/matricula.svg?raw';
 import ancla from './iconos/ancla.svg?raw';
 import pez from './iconos/pez.svg?raw';
 import gota from './iconos/gota.svg?raw';
+import saco from './iconos/saco.svg?raw';
+import filete from './iconos/filete.svg?raw';
+import bidon from './iconos/bidon.svg?raw';
+import televisor from './iconos/televisor.svg?raw';
+import excavadora from './iconos/excavadora.svg?raw';
+import bobina from './iconos/bobina.svg?raw';
+import tratado from './iconos/tratado.svg?raw';
+import sancion from './iconos/sancion.svg?raw';
+import embargo from './iconos/embargo.svg?raw';
 import vaca from './iconos/vaca.svg?raw';
 import terremoto from './iconos/terremoto.svg?raw';
 import ola from './iconos/ola.svg?raw';
@@ -445,6 +454,15 @@ const ICONOS = {
   ancla,
   pez,
   gota,
+  saco,
+  filete,
+  bidon,
+  televisor,
+  excavadora,
+  bobina,
+  tratado,
+  sancion,
+  embargo,
   vaca,
   exportar,
   microfono,

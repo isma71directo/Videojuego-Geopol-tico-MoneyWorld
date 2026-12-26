@@ -76,7 +76,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   union: 'urna',
   omc: 'ley',
   propuesta: 'urna',
-  tratado: 'apreton',
+  tratado: 'tratado',
   votacion: 'urna',
   tribunales: 'ley',
   huelga: 'megafono',

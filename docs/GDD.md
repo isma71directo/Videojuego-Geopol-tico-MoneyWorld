@@ -1430,6 +1430,42 @@ Está en **Economía › Comercio**, en dos pestañas; también se llega desde l
 - **Los demás países** envían misiones, ponen seguros y quitan clientes con las mismas reglas.
 - **En el mapa,** la capa «Comercio» une al país seleccionado con sus mayores clientes (azul) y proveedores (ámbar). La línea es más gruesa cuanto más dinero pasa por ella, y las marcas avanzan hacia quien compra. Los demás países se colorean por lo que pesan en su comercio.
 
+### 6.10 ter Contratos, aranceles, tratados y sanciones (Fase 57)
+
+Está en **Economía › Comercio**, en las pestañas «Contratos», «Aranceles» y «Tratados». En todas se ve, antes de decidir, lo que cambiará en las ventas, las compras, la recaudación, los precios, la economía, la popularidad y los sectores que ganan o pierden.
+
+**Contratos de exportación e importación**
+
+- Se elige **un producto, una cantidad al año, un precio fijo y los años que dura.** El otro país acepta, rechaza o hace una contraoferta; también propone los suyos.
+- **Solo se vende** lo que hay almacenado, lo que se produce o lo que se prevé producir con las obras y los planes en marcha.
+- **El precio queda fijo.** Si el del mundo sube, quien vende deja de ganar y quien compra ahorra; si baja, al revés.
+- **Si no hay bastante para cumplir,** se compra fuera lo que falta, más caro, o se paga una multa y baja la confianza de los demás países. Con poca confianza se consiguen menos contratos. Vender lo que hace falta en casa sube los precios.
+
+**Aranceles, cuotas y ayudas a la exportación**
+
+- Se deciden para **seis grupos de productos:** para todos los países, contra uno solo, con una cuota que limita lo que entra o con una ayuda a lo que se vende fuera.
+- **Nada es gratis:** un arancel protege a quien produce en casa y da ingresos, pero sube los precios, encarece lo que usan otros sectores y frena la economía con los años. Una cuota protege más y no recauda. Una ayuda cuesta dinero.
+- **Los demás responden** con sus propios aranceles, según lo que pierden y la opinión que tienen del país. También se puede denunciar una medida ante la **OMC**: el fallo tarda entre 9 y 15 meses, y quien pierde la retira o acepta un arancel sin poder responder.
+- **En una unión aduanera** (la Unión Europea, el Mercosur…) cobran todos lo mismo a los de fuera. Para cambiarlo hay que pedirlo, y se vota a los tres meses: hacen falta el 55 % de los países y el 65 % de la población. Los demás países también proponen.
+
+**Tratados de libre comercio**
+
+- La partida empieza con los que había en 2010. Para uno nuevo se propone **negociar** y se ve la probabilidad de que el otro acepte; también llegan propuestas de otros países, y se puede abrir desde una reunión con su líder.
+- **Cinco capítulos:** alimentos, industria, servicios, inversión y normas. Cada uno se abre del todo, en parte o nada, y cada país pide abrir lo que vende bien y cerrar lo que protege.
+- **Por rondas,** cada dos meses. Se cierra un capítulo cuando los dos piden lo mismo; si no, el otro puede ceder o no. Si pasan rondas sin avanzar baja su interés y puede levantarse. Aceptar lo que pide lo cierra todo antes, con menos ventajas.
+- **Lo vota el Parlamento** a los 45 días, en los países donde se vota; el del otro país también puede rechazarlo. En una unión, el país pide que se negocie y después vota si se firma.
+- **Un tratado también tiene perdedores:** los sectores que compiten con el otro país pierden ventas y se deja de recaudar. Romperlo se puede, pero cuesta comercio y opinión durante años.
+
+**Sanciones**
+
+- **Tres niveles:** limitadas (se comercia un 13 % menos), amplias (un 55 % menos) y embargo (casi nada). El embargo corta también el petróleo, el gas y los contratos.
+- **Cuestan a los dos.** Se pueden poner por un motivo (sus aranceles, la represión de las protestas) o sin él; sin motivo no se pide nada concreto y no son populares.
+- **El sancionado puede ceder,** con más probabilidad cuanto más pierde, o responder con aranceles o sin vender energía. Los demás países y las uniones también sancionan, y pueden sancionar al jugador.
+
+**De quién se depende.** En «Socios» se ve, para cada grupo de productos y para el petróleo y el gas, el país al que más se le compra y qué parte es.
+
+**Lo audiovisual:** iconos de los productos, de los tratados, de las sanciones y del embargo; el sello de la aduana; y la firma del tratado, con las banderas, lo que abre y los votos.
+
 ### 6.11 Sanidad
 
 - **Indicadores:** esperanza de vida, mortalidad infantil, médicos y enfermeros por cada 1.000 habitantes, camas por cada 1.000 habitantes, listas de espera, gasto sanitario (% PIB), cobertura (pública universal / mixta / privada).
@@ -2567,10 +2603,9 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 **Firmas (f34-a3; `src/sim/firmas.ts`):**
 
-- **Con fecha:** un acuerdo comercial se acuerda en la reunión y se firma a los 30 días, en día laborable. Hasta entonces no cambia nada y no se puede pedir otro al mismo país. Los demás acuerdos valen desde la reunión.
+- **Con fecha:** un acuerdo migratorio se acuerda en la reunión y se firma a los 30 días, en día laborable. Hablar de comercio abre, desde la Fase 57, la negociación de un tratado (6.10 ter). Hasta entonces no cambia nada y no se puede pedir otro al mismo país. Los demás acuerdos valen desde la reunión.
 - **Puede no firmarse:** si la opinión de la otra parte baja más de 8 puntos antes de ese día (una amenaza, una promesa rota…), no firma y se pierden 0,8 puntos de popularidad. En «Compromisos» se ve la opinión de hoy y la mínima.
 - **Anularla** baja su opinión 6 puntos durante un año y la palabra del Gobierno, 4.
-- **Tiene un límite:** cada acuerdo comercial en vigor deja en el 80 % lo que aporta el siguiente, para que firmar con todos los países no sea crecer sin fin.
 - **El día de la firma** no para la partida: llega una tarjeta con «Ver la firma», que enseña el documento con las dos banderas, las dos firmas (cada persona tiene la suya) y lo que cambia en cada país. Dos sonidos propios: se firma y no se firma.
 
 **Fechas importantes (f34-a3; `src/sim/fechas-senaladas.ts`):** la agenda enseña también, cada una con su icono y un botón que lleva a donde se decide: votaciones, decisiones de los tribunales, firmas, reuniones del banco central sobre los tipos de interés (solo las que influyen en el país), fin del mandato de su gobernador, entrada en vigor de cambios del presupuesto y de los impuestos, vencimientos de deuda, fin de las medidas de los ministerios, plazos de las promesas, de las peticiones y de las respuestas a una emergencia, y fin de los acuerdos. Las votaciones y las firmas pasadas se quedan seis meses en el calendario. Al pasar el ratón por la fecha de la barra salen las tres próximas. Las reuniones de los demás organismos llegan con ellos (Fase 61).
@@ -2846,7 +2881,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Objetivo:** aranceles, tratados y sanciones.
 **Tareas**
 1. Contratos de exportación e importación, como en Power & Revolution (decisión del jugador, 24/12/2026): se negocia un producto, una cantidad, un precio y una duración, y solo se puede vender lo que se tiene almacenado, lo que se produce o lo que se prevé producir. Si después no se produce lo vendido, hay que comprarlo fuera o incumplir. Sustituyen al acuerdo comercial general de la Fase 34.
-2. Aranceles por categoría, cuotas y subvenciones a la exportación.
+2. Aranceles por categoría, cuotas y subvenciones a la exportación; respuestas de los demás y denuncias ante la OMC; en las uniones aduaneras, con votación.
 3. Tratados de libre comercio y uniones aduaneras, embargos y sanciones, y pantalla «Comercio» con los socios principales y las dependencias.
 4. **Audiovisual:** iconos de los bienes comerciados.
 
@@ -3831,6 +3866,12 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Ya en esta fase se abren mercados: misiones comerciales a un país para un sector y un seguro para los exportadores. Los contratos, los aranceles y los tratados llegan en la Fase 57 | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
 | 26/12/2026 | Vender casi todo a un solo país es un riesgo: si ese país compra menos, bajan las ventas, la producción y el empleo, y los asesores avisan | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
 | 26/12/2026 | Los clientes se ganan y se pierden: lo que un país gana en un mercado lo pierden los demás que venden allí, y otros países también lo intentan | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Los contratos de comercio se negocian: producto, cantidad, precio y años; el otro país acepta, rechaza o hace una contraoferta, y también propone. Solo se vende lo almacenado, lo que se produce o lo que se prevé producir | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Si no hay bastante para cumplir un contrato, se compra fuera lo que falta o se paga una multa y se pierde confianza | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Los aranceles se ponen por grupos de productos, para todos o para un país, con cuotas y ayudas a la exportación. Los demás pueden responder o denunciar ante la OMC | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | En una unión aduanera los aranceles, los tratados y las sanciones los decide la unión: cada país propone y vota; fuera de ella, decide cada país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Los tratados de libre comercio se negocian por capítulos y rondas y los vota el Parlamento. Las sanciones tienen tres niveles, hasta el embargo, y cuestan a los dos | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Hablar de comercio con el líder de otro país (Fase 34) abre la negociación de un tratado; ya no da una mejora fija de la producción | Lo sustituyen los contratos y los tratados. | 6.24, 6.10 ter |
 
 ---
 

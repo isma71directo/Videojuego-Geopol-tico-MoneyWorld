@@ -7,6 +7,26 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.58.0 - 2026-12-26
+
+Fase 57: política comercial.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Contratos»:** se vende o se compra un producto, una cantidad, a un precio y durante unos años. El otro país acepta, rechaza o hace una contraoferta, y también propone los suyos. Solo se vende lo que hay almacenado, lo que se produce o lo que se prevé producir; si después falta, se compra fuera o se paga una multa y se pierde confianza.
+- **Pestaña «Aranceles»:** por grupos de productos, para todos los países o contra uno, con cuotas y ayudas a la exportación. Antes de decidir se ve el efecto en los precios, la recaudación, los sectores y la economía. Los demás países pueden responder, y se puede denunciar ante la OMC.
+- **Pestaña «Tratados»:** se negocia el libre comercio por capítulos (alimentos, industria, servicios, inversión y normas), por rondas, y lo vota el Parlamento. También se pueden romper los que hay.
+- **Sanciones** de tres niveles, hasta el embargo. Cuestan a los dos países; el sancionado puede ceder o responder, también sin vender petróleo o gas.
+- **Uniones aduaneras:** en la Unión Europea, los aranceles, los tratados y las sanciones se piden y se votan entre todos.
+- **Pestaña «Socios»:** de qué país se depende para cada grupo de productos, el petróleo y el gas.
+- **Agenda:** las rondas, las votaciones, los plazos y el fin de los contratos.
+- **Audiovisual:** iconos de los productos, los tratados y las sanciones, el sello de la aduana y la firma de los tratados.
+
+### Cambiado
+
+- Hablar de comercio con el líder de otro país abre la negociación de un tratado. Antes daba una mejora fija de la producción; los acuerdos ya firmados en partidas guardadas se mantienen hasta que terminan.
+- Los demás países también firman contratos, suben aranceles, negocian tratados y ponen sanciones.
+
 ## 0.57.0 - 2026-12-26
 
 Fase 56: flujos de comercio entre países.

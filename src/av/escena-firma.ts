@@ -5,7 +5,7 @@
  */
 import { numeroDe } from '../sim/personas';
 import { svg } from '../ui/componentes/graficos';
-import { urlBandera } from './banderas';
+import { urlBandera, urlBanderaUE } from './banderas';
 import '../ui/estilos/escena-firma.css';
 
 export const ANCHO_FIRMA = 240;
@@ -46,7 +46,7 @@ export function escenaFirma({
 }: OpcionesEscenaFirma): SVGSVGElement {
   const bandera = (pais: string, x: number): SVGElement =>
     svg('image', {
-      href: urlBandera(pais, raiz),
+      href: pais === 'UE' ? urlBanderaUE(raiz) : urlBandera(pais, raiz),
       x,
       y: 20,
       width: 34,

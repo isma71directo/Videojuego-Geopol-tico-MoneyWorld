@@ -126,6 +126,7 @@ describe('motor de sonido', () => {
   const OCASIONALES = [
     'firmaAcuerdo',
     'firmaRechazada',
+    'selloDeAduana',
     'presupuestoAprobado',
     'propuesta',
     'desacuerdo',

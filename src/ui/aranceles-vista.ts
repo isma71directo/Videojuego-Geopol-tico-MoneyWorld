@@ -660,7 +660,7 @@ function loPrevisto(
       boton(
         t(`${c}.${enUnion ? 'pedir' : 'aplicar'}`, { cambio: describirArancel(cambio) }),
         () => {
-          sonar(enUnion ? 'votacionEmpieza' : 'fronteraCierra');
+          sonar(enUnion ? 'votacionEmpieza' : 'selloDeAduana');
           mirada.valor = undefined;
           mandar({ cambia: cambio });
         },

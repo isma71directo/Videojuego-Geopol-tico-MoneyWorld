@@ -13,6 +13,7 @@ import { CAPITULOS, todosA } from '../src/sim/libre-comercio';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { vistaSocios } from '../src/ui/comercio-vista';
 import { entradasDe } from '../src/ui/entradas-agenda';
+import { esDeFirma, mostrarFirma } from '../src/ui/firma-vista';
 import { cifrasDe, detalleDe, lineasDe, titularDe } from '../src/ui/hechos-vista';
 import { describirCapitulos, ICONO_CAPITULO, nombreCapitulo } from '../src/ui/nombres-tratados';
 import { listaDeTramites } from '../src/ui/tramites-vista';
@@ -205,6 +206,31 @@ describe('lo que se cuenta', () => {
     expect(titularDe(todos.find((h) => h.tipo === 'sancionPuesta')!)).toBe(
       'La Unión Europea impone sanciones amplias a IRN',
     );
+  });
+  it('al entrar en vigor se ve la firma, con los capítulos y los votos', () => {
+    const partida = nueva();
+    partida.tratados = [{ entre: ['USA', 'KOR'], abre: todosA(2), desde: '2010-05-01' }];
+    const votado = {
+      ...hecho('tratadoFirmado', { con: 'KOR', tratado: true }),
+      pais: 'USA',
+      votacion: {
+        escanos: 435,
+        aFavor: 250,
+        enContra: 170,
+        abstenciones: 15,
+        aprobada: true,
+        cambios: [],
+      },
+    } as unknown as Acontecimiento;
+    expect(esDeFirma(votado)).toBe(true);
+    mostrarFirma(partida, votado);
+    const ventana = () => document.querySelector('.firma')!;
+    expect(ventana().querySelectorAll('.escena-firma__trazo')).toHaveLength(2);
+    expect(texto(ventana())).toMatch(/Alimentos ?Del todo.*Votos a favor ?250 de 435/);
+    // De una unión, su bandera.
+    mostrarFirma(partida, hecho('tratadoFirmado', { con: 'KOR', tratado: true, union: 'UE' }));
+    expect(ventana().querySelector('image')!.getAttribute('href')).toContain('uniones/UE.svg');
+    expect(texto(ventana())).not.toMatch(SIN_PONER);
   });
   it('las rondas, los plazos y las votaciones están en la agenda', () => {
     const partida = nueva();

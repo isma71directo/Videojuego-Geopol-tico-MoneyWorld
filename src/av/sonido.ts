@@ -119,6 +119,7 @@ export type Efecto =
   | 'minaSeApaga'
   | 'sondeoVacio'
   | 'corteDeVentas'
+  | 'selloDeAduana'
   | 'reservaLlena'
   | 'empresaPublica'
   | 'cambioDePrecio'
@@ -600,6 +601,28 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sawtooth', inicio: 0, duracion: 0.45, frecuencia: 185, volumen: 0.06 },
     { forma: 'square', inicio: 0.52, duracion: 0.05, frecuencia: 311.1, volumen: 0.07 },
     { forma: 'ruido', inicio: 0.58, duracion: 0.14, frecuencia: 420, volumen: 0.13 },
+  ],
+  // La aduana: dos golpes de sello y el papel que se aparta.
+  selloDeAduana: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 520, volumen: 0.16 },
+    {
+      forma: 'triangle',
+      inicio: 0,
+      duracion: 0.12,
+      frecuencia: 175,
+      frecuenciaFinal: 110,
+      volumen: 0.2,
+    },
+    { forma: 'ruido', inicio: 0.3, duracion: 0.05, frecuencia: 460, volumen: 0.18 },
+    {
+      forma: 'triangle',
+      inicio: 0.3,
+      duracion: 0.15,
+      frecuencia: 160,
+      frecuenciaFinal: 104,
+      volumen: 0.22,
+    },
+    { forma: 'ruido', inicio: 0.52, duracion: 0.16, frecuencia: 2600, volumen: 0.05 },
   ],
   // Una reserva que se llena: tres cajas que se apilan.
   reservaLlena: [

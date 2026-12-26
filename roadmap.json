@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.57.0",
-  "actualizado": "2026-12-26T17:40:09Z",
-  "faseActiva": "fase-57",
+  "versionActual": "0.58.0",
+  "actualizado": "2026-12-26T17:49:15Z",
+  "faseActiva": "fase-58",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 57: hechos los contratos, los aranceles y los tratados. Se negocian tratados de libre comercio por capítulos (alimentos, industria, servicios, inversión y normas) que vota el Parlamento; en la Unión Europea se piden y se votan entre todos. También hay sanciones de tres niveles, hasta el embargo, y en «Socios» se ve de quién se depende para cada producto.",
-    "siguientePaso": "f57-t4: iconos de los productos, sello de aduana y firma de los tratados; después cerrar la 0.58.0.",
+    "resumen": "Cerrada la Fase 57 (v0.58.0): contratos de exportación e importación, aranceles, cuotas y ayudas con la respuesta de los demás, tratados de libre comercio por capítulos, sanciones y embargos, votaciones en las uniones aduaneras y de quién se depende.",
+    "siguientePaso": "Fase 58 (relaciones internacionales): f58-t1, las relaciones de 2010 entre los países.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.57.0 (fases 36 a 56). Mientras tanto se sigue con la Fase 57 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53) y 57 (54 en adelante), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.0 (fases 36 a 57). Mientras tanto se sigue con la Fase 58 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58) y 58 (59 a 63), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2780,7 +2780,7 @@
       "dependeDe": ["fase-56"],
       "hechoCuando": "La política comercial tiene efectos visibles",
       "pruebaJugador": "Poner aranceles a China y ver los precios, las exportaciones y su reacción",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f57-t1",
@@ -2806,9 +2806,9 @@
         {
           "id": "f57-t4",
           "titulo": "Audiovisual: iconos de los bienes comerciados",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5967,6 +5967,19 @@
         "Los demás países también buscan clientes y pueden quitarlos",
         "Capa «Comercio» en el mapa: líneas en movimiento hacia los mayores clientes y proveedores del país seleccionado",
         "En la ficha de cada país, lo que se comercia con él"
+      ]
+    },
+    {
+      "version": "0.58.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Contratos de exportación e importación: producto, cantidad, precio y años, con ofertas y contraofertas de otros países",
+        "Solo se vende lo almacenado, lo que se produce o lo que se prevé producir; si no se cumple, se compra fuera o se paga una multa",
+        "Aranceles por grupos de productos, para todos o para un país, cuotas y ayudas a la exportación, con la respuesta de los demás y denuncias ante la OMC",
+        "En la Unión Europea y otras uniones aduaneras, los cambios se piden y se votan entre todos",
+        "Tratados de libre comercio negociados por capítulos y por rondas, que vota el Parlamento",
+        "Sanciones de tres niveles, hasta el embargo, que cuestan a los dos países",
+        "En «Socios» se ve de qué país se depende para cada producto y para la energía"
       ]
     }
   ]

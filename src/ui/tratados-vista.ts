@@ -61,6 +61,7 @@ import {
   ICONO_CAPITULO,
   nombreApertura,
   nombreCapitulo,
+  iconoSancion,
   nombreSancion,
 } from './nombres-tratados';
 import { previsionVoto } from './parlamento-vista';
@@ -743,6 +744,7 @@ function lasSanciones(contexto: Contexto): HTMLElement {
         'div',
         { class: 'contratos__que' },
         bandera(otro),
+        icono(iconoSancion(s.nivel)),
         el(
           'p',
           {},
@@ -859,6 +861,7 @@ function laSancion(contexto: Contexto): HTMLElement[] {
             'aria-pressed': String(n === nivel),
             'data-foco': `nivel-${n}`,
           });
+          if (n) b.append(icono(iconoSancion(n)));
           b.append(el('span', {}, t(`${c}.niveles.${n}.nombre`)));
           return b;
         }),

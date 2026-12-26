@@ -23,6 +23,9 @@ export const ICONO_CAPITULO: Readonly<Record<Capitulo, NombreIcono>> = {
   normas: 'libro',
 };
 export const nombreCapitulo = (c: Capitulo): string => t(`${v}.capitulos.${c}.nombre`);
+/** Un embargo tiene su icono; lo demás, el de sanción. */
+export const iconoSancion = (nivel: NivelSancion): NombreIcono =>
+  nivel === 3 ? 'embargo' : 'sancion';
 export const nombreApertura = (n: Apertura): string => t(`${v}.aperturas.${n}`);
 /** «sanciones limitadas», «un embargo». */
 export const nombreSancion = (nivel: NivelSancion): string =>

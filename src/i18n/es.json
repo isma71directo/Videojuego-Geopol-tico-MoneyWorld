@@ -8362,7 +8362,10 @@
         "firmado": "Firmado el {fecha}. Desde ese día está en vigor.",
         "noFirma": "Prevista para el {fecha}. La otra parte ha perdido confianza en el Gobierno y no firma.",
         "dura": "En vigor hasta el {fecha}.",
-        "cambio": "Compromiso del Gobierno: {promesa}."
+        "cambio": "Compromiso del Gobierno: {promesa}.",
+        "votos": "Votos a favor",
+        "votosDe": "{n} de {total}",
+        "tratado": "El tratado está en vigor desde el {fecha}."
       }
     },
     "calendario": {
@@ -12745,7 +12748,7 @@
         "suParte": "Es el {vende} de lo que se vende fuera y el {compra} de lo que se compra.",
         "contrato": "Proponer un contrato",
         "aranceles": "Cambiar los aranceles",
-        "tratados": "Tratados y sanciones"
+        "tratados": "Tratados"
       },
       "evolucion": {
         "titulo": "Lo que se vende y se compra fuera",
@@ -13799,7 +13802,16 @@
       "fabrica-fuera": "Una empresa llega de fuera",
       "empresa-se-va": "Una empresa se va",
       "fusion": "Unión de empresas",
-      "maletin": "Misión comercial"
+      "maletin": "Misión comercial",
+      "saco": "Cereales",
+      "filete": "Carne",
+      "bidon": "Productos químicos",
+      "televisor": "Electrónica",
+      "excavadora": "Máquinas",
+      "bobina": "Acero",
+      "tratado": "Tratado",
+      "sancion": "Sanción",
+      "embargo": "Embargo"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -13963,7 +13975,8 @@
       "compraEmpresa": "Compra o venta de una empresa",
       "llegaInversion": "Llega una inversión",
       "seVaEmpresa": "Una empresa se va",
-      "sirenaBarco": "Sirena de un barco mercante"
+      "sirenaBarco": "Sirena de un barco mercante",
+      "selloDeAduana": "Sello de aduana"
     },
     "economia": {
       "titulo": "Economía de un país",

@@ -2280,8 +2280,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   const mapa = crearMapaDelJuego(lienzo);
   /** La ventana de una noticia. */
   function abrirNoticia(hecho: Acontecimiento): void {
-    if (hecho.votacion) abrirVotacion(hecho);
-    else if (partida && esDeFirma(hecho)) mostrarFirma(partida, hecho);
+    if (partida && esDeFirma(hecho)) mostrarFirma(partida, hecho);
+    else if (hecho.votacion) abrirVotacion(hecho);
     else abrirRespuesta(hecho.pais, hecho.id);
   }
   // Las noticias (tarea f23-t4): la franja de abajo y las marcas en el mapa.

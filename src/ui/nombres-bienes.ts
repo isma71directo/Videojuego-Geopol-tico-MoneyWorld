@@ -8,20 +8,20 @@ import { enToneladas, ICONO_RECURSO, nombreRecurso } from './nombres-recursos';
 const b = 'juego.contratos';
 
 const ICONO_BIEN: Readonly<Record<BienDeSector, NombreIcono>> = {
-  cereales: 'agricultura',
-  carne: 'vaca',
+  cereales: 'saco',
+  carne: 'filete',
   pescado: 'pez',
   madera: 'madera',
   alimentos: 'alimentos',
   ropa: 'camiseta',
-  quimicos: 'matraz',
+  quimicos: 'bidon',
   medicinas: 'pastilla',
-  acero: 'viga',
+  acero: 'bobina',
   coches: 'coche',
   aviones: 'avion',
   armas: 'tanque',
-  electronica: 'chip',
-  maquinas: 'engranajes',
+  electronica: 'televisor',
+  maquinas: 'excavadora',
 };
 export const iconoBien = (bien: Bien): NombreIcono =>
   esCombustible(bien) || esMineral(bien) ? ICONO_RECURSO[bien] : ICONO_BIEN[bien];
