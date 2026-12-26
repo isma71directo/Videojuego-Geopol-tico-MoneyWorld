@@ -1138,6 +1138,20 @@
             "texto": "Factores que modifican los datos del país (leyes, tecnologías, eventos…), con su fecha de inicio y de fin."
           }
         }
+      },
+      "recursos": {
+        "nombre": "Recursos",
+        "titulo": "Recursos naturales",
+        "pestanas": {
+          "minas": {
+            "titulo": "Minas",
+            "texto": "Los recursos del país, dónde están y cuánto queda, con las minas nuevas y la búsqueda de yacimientos."
+          },
+          "campo": {
+            "titulo": "Bosques y pesca",
+            "texto": "Los bosques, los peces y la tierra de cultivo, y las normas para que no se acaben."
+          }
+        }
       }
     },
     "buscador": {
@@ -8141,6 +8155,26 @@
           "nombre": "Agua guardada",
           "menos": "Llenos",
           "mas": "Vacíos"
+        },
+        "yacimientos": {
+          "nombre": "Reservas",
+          "menos": "Poco",
+          "mas": "Mucho"
+        },
+        "bosques": {
+          "nombre": "Bosques",
+          "menos": "Pocos",
+          "mas": "Muchos"
+        },
+        "mar": {
+          "nombre": "Pesca",
+          "menos": "Poca",
+          "mas": "Mucha"
+        },
+        "cultivos": {
+          "nombre": "Tierra de cultivo",
+          "menos": "Poca",
+          "mas": "Mucha"
         }
       },
       "region": {
@@ -10603,7 +10637,6 @@
         "cultivo": "Tierra de cultivo",
         "agua": "Agua dulce"
       },
-      "milesDeMillones": "{n} millones de t",
       "millones": "{n} millones de t",
       "toneladas": "{n} t",
       "hallazgo": {
@@ -10635,6 +10668,256 @@
           "0": "retira la ayuda a los criaderos de pescado",
           "1": "ayuda a los criaderos de pescado",
           "2": "ayuda mucho a los criaderos de pescado"
+        }
+      },
+      "sinDatos": "No hay datos de los recursos de este país.",
+      "sinMinerales": "Este país no tiene minerales conocidos. Los demás recursos están en la lista.",
+      "minasAlAnio": "Valor de los minerales, al año",
+      "deLaEconomia": "Parte de la economía",
+      "mineros": "Personas que viven de las minas",
+      "ambiente": "Efecto en el medio ambiente",
+      "cuestan": "Coste para el Estado",
+      "ingresan": "Ingresos de más para el Estado",
+      "masDe": "Más de {n} años",
+      "anios": "{n} años",
+      "unidad": {
+        "madera": "{n} millones de m³",
+        "cultivo": "{n} millones de ha",
+        "agua": "{n} hm³",
+        "km2": "{n} km²"
+      },
+      "marcha": {
+        "titulo": "En marcha",
+        "mina": "Mina de {que} en {region}",
+        "busca": "Búsqueda de {que} en {region}",
+        "abre": "Abre en {meses} y dará {n} al año",
+        "protestas": "retrasada por las protestas",
+        "acaba": "Termina en {meses}",
+        "cancelar": "Cancelar la mina",
+        "dejar": "Dejar de buscar"
+      },
+      "lista": {
+        "titulo": "Recursos del país",
+        "recurso": "Recurso",
+        "saca": "Producción al año",
+        "vale": "Valor al año",
+        "mundo": "Del mundo",
+        "dura": "Durará",
+        "ver": "Ver",
+        "ir": "Abrir",
+        "sinSacar": "Sin explotar",
+        "nota": "Lo que durará cada recurso depende de la producción de ahora. Se alarga si se encuentran yacimientos nuevos."
+      },
+      "para": {
+        "carbon": "Se quema en las centrales y en las fábricas de acero. Es el que más ensucia.",
+        "uranio": "Es el combustible de las centrales nucleares.",
+        "hierro": "Con él se hace el acero de los edificios, los coches y las máquinas.",
+        "cobre": "Está en los cables y en los motores: sin cobre no hay electricidad.",
+        "bauxita": "De ella sale el aluminio de los aviones, las ventanas y las latas.",
+        "niquel": "Hace que el acero no se oxide, y se usa en baterías.",
+        "litio": "Sirve para las baterías. En 2010 se vende poco, pero la demanda crece.",
+        "cobalto": "Se usa en baterías y en motores de avión.",
+        "tierrasRaras": "Hacen falta para imanes, pantallas y armas modernas. China domina el mercado.",
+        "oro": "Se usa en joyas y como reserva de valor. Quedan pocos años en casi todas partes.",
+        "plata": "Se usa en joyas, en la industria y en paneles solares.",
+        "fosfatos": "Son la base de los fertilizantes: sin ellos bajan las cosechas."
+      },
+      "quien": {
+        "queda": "Dónde queda más",
+        "saca": "Quién produce más"
+      },
+      "ritmo": {
+        "titulo": "Producción",
+        "sinMinas": "Todavía no hay ninguna mina abierta de este mineral. Se puede abrir en una región con reservas.",
+        "0": {
+          "nombre": "Parar",
+          "corto": "Minas paradas",
+          "texto": "Las minas cierran poco a poco. Se guarda lo que queda, pero se pierden los empleos y los ingresos."
+        },
+        "1": {
+          "nombre": "Reducir",
+          "corto": "Producción reducida",
+          "texto": "Se produce una quinta parte menos. Durará más años y ensucia menos, con menos empleo."
+        },
+        "2": {
+          "nombre": "Normal",
+          "corto": "Producción normal",
+          "texto": "Las empresas producen lo que pueden con las minas que hay."
+        },
+        "3": {
+          "nombre": "Forzar",
+          "corto": "Producción forzada",
+          "texto": "Se produce una quinta parte más: más empleo e ingresos ahora, pero se agota antes y hay más accidentes."
+        }
+      },
+      "prevision": {
+        "hoy": "Hoy",
+        "en": "En {n} años",
+        "saca": "Producción al año",
+        "dura": "Durará",
+        "empleo": "Empleo frente a 2010",
+        "ambiente": "Medio ambiente"
+      },
+      "regiones": {
+        "titulo": "Por regiones",
+        "region": "Región",
+        "saca": "Producción al año",
+        "reservas": "Reservas",
+        "dura": "Durará",
+        "elegir": "Decidir",
+        "cerrar": "Cerrar",
+        "sinNada": "Sin reservas conocidas",
+        "queda": "{n} de reservas",
+        "nota": "En el mapa se puede elegir cualquier región, también para buscar donde no hay nada conocido."
+      },
+      "hacer": {
+        "titulo": "Decisión en la región",
+        "abrir": "Abrir una mina",
+        "buscar": "Buscar yacimientos",
+        "cerrar": "Cerrar las minas"
+      },
+      "mina": {
+        "tamano": "Tamaño",
+        "0": "Pequeña",
+        "1": "Mediana",
+        "2": "Grande",
+        "saca": "Producción nueva al año",
+        "vale": "Valor al año",
+        "dura": "Las reservas durarán",
+        "empleo": "Empleo en la región",
+        "coste": "Coste para el Estado",
+        "empresas": "Inversión de las empresas",
+        "obras": "Obras",
+        "abrir": "Abrir la mina",
+        "nota": "Las empresas pagan la mina; el Estado, las carreteras, la electricidad y los permisos. En los países ricos son frecuentes las protestas.",
+        "impide": {
+          "sinReservas": "En esta región no hay reservas conocidas. Antes hay que encontrar un yacimiento.",
+          "parada": "La producción de este mineral está parada. Para abrir una mina hay que permitirla antes.",
+          "yaHay": "Ya se está abriendo una mina de este mineral en la región.",
+          "demasiadas": "Ya hay cinco minas en obras. Hay que esperar a que se termine una.",
+          "poca": "Con las reservas que quedan no merece la pena una mina de ese tamaño. Conviene buscar más antes."
+        }
+      },
+      "busca": {
+        "gasto": "Dinero para buscar",
+        "0": "Poco",
+        "1": "Bastante",
+        "2": "Mucho",
+        "posible": "Posibilidad de encontrar algo",
+        "normal": "Tamaño habitual",
+        "coste": "Coste",
+        "meses": "Duración",
+        "empezar": "Empezar la búsqueda",
+        "nota": "La posibilidad es la que calculan los geólogos: puede salir bien, regular o no encontrarse nada. Cada búsqueda en el mismo sitio tiene menos posibilidades.",
+        "impide": {
+          "yaSeBusca": "Ya se está buscando este mineral en la región.",
+          "demasiadas": "Ya hay tres búsquedas en marcha. Hay que esperar a que termine una.",
+          "sinRegion": "Hay que elegir una región."
+        }
+      },
+      "cierra": {
+        "saca": "Producción que se pierde",
+        "empleo": "Empleo en la región",
+        "coste": "Limpieza y cierre",
+        "cerrar": "Cerrar las minas",
+        "nota": "Lo que queda bajo tierra no se pierde: más adelante se puede abrir otra mina."
+      },
+      "campo": {
+        "donde": "Dónde están",
+        "ver": {
+          "titulo": "Dato del mapa",
+          "bosques": "Bosques",
+          "mar": "Pesca",
+          "cultivos": "Tierra de cultivo"
+        },
+        "nada": "Casi nada",
+        "parte": "{n} % del país",
+        "explica": {
+          "bosques": "Las regiones con más bosques son las que más lo notan si cambia la tala.",
+          "mar": "Las regiones con más pesca pierden empleos si se agotan los peces o si se prohíbe pescar.",
+          "cultivos": "La tierra nueva sale sobre todo de los bosques que se talan. Nunca pasa de la mitad más de la que había en 2010."
+        },
+        "bosque": "Bosques",
+        "madera": "Madera al año",
+        "peces": "Peces en el mar",
+        "pecesDe": "{n} de los que caben",
+        "pescado": "Pescado al año",
+        "tierra": "Tierra de cultivo",
+        "vale": "Valor de la madera y del pescado, al año",
+        "normas": {
+          "titulo": "Normas",
+          "nota": "Los cambios en el bosque y en el mar tardan años en notarse del todo.",
+          "bosque": {
+            "titulo": "Bosques",
+            "0": {
+              "nombre": "Proteger",
+              "texto": "Casi no se tala. El bosque crece y mejora el medio ambiente, pero falta madera y se pierden empleos."
+            },
+            "1": {
+              "nombre": "Replantar",
+              "texto": "Se tala algo menos y el Estado paga la plantación de árboles nuevos. Es lo que más hace crecer el bosque."
+            },
+            "2": {
+              "nombre": "Como en 2010",
+              "texto": "Se mantienen las normas de tala de 2010."
+            },
+            "3": {
+              "nombre": "Talar más",
+              "texto": "Hay más madera y más empleo ahora. El bosque se reduce y, con los años, también la madera."
+            },
+            "4": {
+              "nombre": "Talar para cultivar",
+              "texto": "Se gana tierra de cultivo y madera deprisa, y el bosque se reduce mucho. Empeora el medio ambiente."
+            }
+          },
+          "pesca": {
+            "titulo": "Pesca",
+            "0": {
+              "nombre": "Proteger",
+              "texto": "Se pesca menos de la mitad hasta que se recuperen los peces. Los puertos pierden empleos mientras dura."
+            },
+            "1": {
+              "nombre": "Reducir",
+              "texto": "Se pesca algo menos. En unos años hay más peces y se pesca casi lo mismo con menos barcos."
+            },
+            "2": {
+              "nombre": "Como en 2010",
+              "texto": "Se mantienen los límites de 2010: se pesca algo más de lo que se recupera."
+            },
+            "3": {
+              "nombre": "Sin límites",
+              "texto": "Se pesca mucho más al principio. Los peces se agotan en unos años y los barcos se quedan sin trabajo."
+            }
+          },
+          "criaderos": {
+            "titulo": "Criaderos de pescado",
+            "0": {
+              "nombre": "Sin ayuda",
+              "texto": "Los criaderos crecen muy poco."
+            },
+            "1": {
+              "nombre": "Con ayuda",
+              "texto": "El Estado paga una pequeña parte y los criaderos pueden casi duplicarse."
+            },
+            "2": {
+              "nombre": "Mucha ayuda",
+              "texto": "Crecen el doble de deprisa y pueden triplicarse, con un gasto mayor cada año."
+            }
+          }
+        },
+        "prevision": {
+          "titulo": "Previsión si todo sigue igual",
+          "conCambio": "Previsión con los cambios",
+          "hoy": "Hoy",
+          "en": "En {n} años",
+          "bosque": "Bosques, frente a 2010",
+          "madera": "Madera, frente a 2010",
+          "tierra": "Tierra de cultivo, frente a 2010",
+          "peces": "Peces, frente a 2010",
+          "captura": "Pesca, frente a 2010",
+          "cria": "Criaderos, frente a 2010",
+          "ambiente": "Medio ambiente",
+          "gasto": "Coste para el Estado, al año"
         }
       }
     }
@@ -10920,7 +11203,18 @@
       "grifo": "Agua del grifo",
       "trasvase": "Trasvase",
       "mina": "Mina",
-      "sondeo": "Sondeo"
+      "sondeo": "Sondeo",
+      "hierro": "Hierro",
+      "cobre": "Cobre",
+      "bauxita": "Bauxita",
+      "niquel": "Níquel",
+      "litio": "Litio",
+      "cobalto": "Cobalto",
+      "tierras-raras": "Tierras raras",
+      "oro": "Oro",
+      "plata": "Plata",
+      "fosfatos": "Fosfatos",
+      "madera": "Madera"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

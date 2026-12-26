@@ -57,6 +57,12 @@ interface Fila {
 const DATOS = datos.paises as unknown as Record<string, Fila | undefined>;
 const NADA: Fila = { m: {}, b: [0, 0, 0, [1000]], p: [0, 0, 45, [1000]], t: [0, [1000]] };
 
+/** De 0,5 (casi agotada) a 1,7 (acaba de empezar), siempre lo mismo para la misma región. */
+function vieja(clave: string): number {
+  let n = 7;
+  for (const letra of clave) n = (n * 31 + letra.charCodeAt(0)) % 9973;
+  return 0.5 + 1.2 * ((n * 7919) % 1000) * 0.001;
+}
 const HECHOS = new Map<string, RecursosDe2010>();
 /** Los de un país, con las regiones en el orden de «zonas» ([''] si el país no tiene regiones). */
 export function recursosDe2010(pais: string, zonas: readonly string[]): RecursosDe2010 {
@@ -81,7 +87,15 @@ export function recursosDe2010(pais: string, zonas: readonly string[]): Recursos
   for (const que of MINERALES) {
     const suyo = m[que];
     if (!suyo) continue;
-    minas[que] = juntar(suyo[2]).map(([k, parte]) => [k, suyo[0] * parte, suyo[1] * parte]);
+    // (Lo que queda no se reparte igual que lo que se saca: unas minas son viejas y otras, nuevas.)
+    const quedan = suyo[2].map(([k, n]) => [k, n * vieja(`${pais}${que}${ids[k] ?? ''}`)] as const);
+    const total = quedan.reduce((n, [, x]) => n + x, 0) / 1000;
+    const reservas = new Map(juntar(quedan));
+    minas[que] = juntar(suyo[2]).map(([k, parte]) => [
+      k,
+      suyo[0] * parte,
+      (suyo[1] * reservas.get(k)!) / total,
+    ]);
   }
   const listo: RecursosDe2010 = {
     minas,

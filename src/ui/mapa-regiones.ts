@@ -5,6 +5,7 @@
  */
 import { t } from '../i18n';
 import { capaPorId, colorDe, type CapaDatos } from '../map/capas';
+import { rampaSecuencial, type Oklch } from '../map/rampas';
 import { nombreRegion } from '../sim/regiones';
 import type { Trasvase } from '../sim/agua';
 import { ponerTrasvases } from './agua-mapa';
@@ -33,7 +34,11 @@ export type EnElMapaRegional =
   | 'sube'
   | 'faltan'
   | 'agua'
-  | 'vacios';
+  | 'vacios'
+  | 'yacimientos'
+  | 'bosques'
+  | 'mar'
+  | 'cultivos';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -69,6 +74,8 @@ const TRAMOS_USO = [70, 80, 90, 100, 110, 125];
 const TRAMOS_LUZ = [15, 40, 65, 90, 130, 200];
 /** Lo que les falta a los embalses para llenarse, en %. */
 const TRAMOS_VACIOS = [15, 30, 45, 60, 75, 90];
+/** Lo que queda en una región frente a la que más tiene, en %. */
+const TRAMOS_YACIMIENTOS = [5, 15, 35, 60, 85];
 const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   cambio: 'cambioPoblacion',
   paro: 'paro',
@@ -83,11 +90,35 @@ const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   faltan: 'alquiler',
   agua: 'agua',
   vacios: 'agua',
+  yacimientos: 'petroleo',
+  bosques: 'infraestructuras',
+  mar: 'transporte',
+  cultivos: 'petroleo',
 };
+/** Los colores de los bosques y de los cultivos, que no tienen capa en el mapa del mundo. */
+const DE_VERDE: [Oklch, Oklch] = [
+  [0.34, 0.06, 160],
+  [0.9, 0.17, 130],
+];
+const DE_TRIGO: [Oklch, Oklch] = [
+  [0.38, 0.06, 60],
+  [0.92, 0.14, 100],
+];
 function capaDe(que: EnElMapaRegional): CapaDatos | null {
   const capa = que === 'renta' ? null : capaPorId(CAPA[que]);
-  const tramos = { uso: TRAMOS_USO, luz: TRAMOS_LUZ, vacios: TRAMOS_VACIOS }[que as 'uso'];
-  return capa && tramos ? { ...capa, tramos } : capa;
+  const tramos = {
+    uso: TRAMOS_USO,
+    luz: TRAMOS_LUZ,
+    vacios: TRAMOS_VACIOS,
+    yacimientos: TRAMOS_YACIMIENTOS,
+  }[que as 'uso'];
+  const colores = que === 'bosques' ? DE_VERDE : que === 'cultivos' ? DE_TRIGO : null;
+  if (!capa) return null;
+  return {
+    ...capa,
+    ...(tramos ? { tramos } : {}),
+    ...(colores ? { colores: rampaSecuencial(capa.colores.length, ...colores) } : {}),
+  };
 }
 /** Los mismos colores, repartidos entre la región que menos tiene y la que más: se ve lo que las distingue. */
 export function repartida(capa: CapaDatos, valores: readonly number[], minimo: number): CapaDatos {

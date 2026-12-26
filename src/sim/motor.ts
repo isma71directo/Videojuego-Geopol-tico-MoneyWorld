@@ -187,37 +187,59 @@ export interface BancaMotor {
   otro?: { pais: string } & Pick<EstadoPais, 'banca' | 'bolsa'>;
 }
 
+/**
+ * Lo que cambia (o no) al decidir algo sobre el Gobierno. Están todos los campos del país: si se añade un sistema y no
+ * se dice aquí, el programa no compila (en pausa, lo decidido no se vería hasta el mes siguiente).
+ */
+const CAMBIA_AL_DECIDIR = {
+  popularidad: true,
+  tesoreria: true,
+  economia: true,
+  presupuesto: true,
+  mercado: true,
+  demografia: true,
+  migracion: true,
+  familias: true,
+  territorio: true,
+  laboral: true,
+  huelgas: true,
+  pensiones: true,
+  sanidad: true,
+  educacion: true,
+  infraestructuras: true,
+  energia: true,
+  telecom: true,
+  vivienda: true,
+  agua: true,
+  recursos: true,
+  alerta: true,
+  deudaAjena: true,
+  pedido: true,
+  leyes: true,
+  acciones: true,
+  prevencion: true,
+  camara: true,
+  gabinete: true,
+  reuniones: true,
+  enCurso: true,
+  // (Los bancos tienen su propio mensaje, y lo demás no se decide.)
+  banca: false,
+  ayudadoPor: false,
+  prestamos: false,
+  bolsa: false,
+  cartera: false,
+  postura: false,
+  cierres: false,
+  historial: false,
+} as const satisfies Record<keyof EstadoPais, boolean>;
+export const CAMPOS_AL_DECIDIR = (
+  Object.keys(CAMBIA_AL_DECIDIR) as (keyof typeof CAMBIA_AL_DECIDIR)[]
+).filter((campo) => CAMBIA_AL_DECIDIR[campo]);
+
 /** Cómo queda el Gobierno del jugador después de decidir algo sobre él (Fase 29). */
 export interface GobiernoMotor {
   tipo: 'gobierno';
-  propio: Pick<
-    EstadoPais,
-    | 'tesoreria'
-    | 'popularidad'
-    | 'economia'
-    | 'presupuesto'
-    | 'mercado'
-    | 'camara'
-    | 'leyes'
-    | 'gabinete'
-    | 'deudaAjena'
-    | 'pedido'
-    | 'acciones'
-    | 'prevencion'
-    | 'reuniones'
-    | 'enCurso'
-    | 'demografia'
-    | 'migracion'
-    | 'familias'
-    | 'territorio'
-    | 'laboral'
-    | 'pensiones'
-    | 'huelgas'
-    | 'sanidad'
-    | 'educacion'
-    | 'infraestructuras'
-    | 'alerta'
-  >;
+  propio: Partial<EstadoPais>;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
 }
@@ -379,43 +401,13 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   const gobierno = (otro?: string): GobiernoMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
     if (!propio?.gabinete) return [];
-    const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
-      propio;
-    const { deudaAjena, pedido, acciones, prevencion, reuniones, enCurso } = propio;
-    const { demografia, migracion, familias, territorio, laboral, pensiones, huelgas, sanidad } =
-      propio;
-    const { educacion, infraestructuras, alerta } = propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
         tipo: 'gobierno' as const,
-        propio: {
-          tesoreria,
-          popularidad,
-          economia,
-          presupuesto,
-          mercado,
-          camara,
-          leyes,
-          gabinete,
-          deudaAjena,
-          pedido,
-          acciones,
-          prevencion,
-          reuniones,
-          enCurso,
-          demografia,
-          migracion,
-          familias,
-          territorio,
-          laboral,
-          pensiones,
-          huelgas,
-          sanidad,
-          educacion,
-          infraestructuras,
-          alerta,
-        },
+        propio: Object.fromEntries(
+          CAMPOS_AL_DECIDIR.map((campo) => [campo, propio[campo]]),
+        ) as Partial<EstadoPais>,
         ...(suyo
           ? {
               otro: {

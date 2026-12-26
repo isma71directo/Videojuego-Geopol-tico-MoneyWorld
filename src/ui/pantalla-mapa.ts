@@ -19,6 +19,7 @@ import { bancoDelPais } from '../sim/banco-central';
 import { cambioPara } from '../sim/moneda';
 import { durezaDe } from '../sim/economia';
 import { FECHA_INICIO, HORA_INICIO, type Partida } from '../sim/partida';
+import type { Recurso } from '../sim/recursos-2010';
 import { conectarGestos } from '../map/gestos';
 import { alCambiarAjuste, guardarAjuste, leerAjuste, medidorFpsActivo } from './ajustes';
 import { el, reemplazar } from './dom';
@@ -119,7 +120,7 @@ import { crearCoberturaMapa } from './cobertura-mapa';
 import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-mapa';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
-import { vistaEnergia } from './energia-vista';
+import { mirarParte, vistaEnergia } from './energia-vista';
 import { loQueEsperaAgua, mirarAgua, vistaAgua } from './agua-vista';
 import { loQueEsperaInternet, mirarInternet, vistaInternet } from './internet-vista';
 import { vistaVivienda } from './vivienda-vista';
@@ -130,6 +131,8 @@ import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sa
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
 import { vistaRegiones } from './regiones-vista';
+import { mirarCampo, vistaCampo } from './campo-vista';
+import { vistaMinas } from './minas-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -1806,6 +1809,28 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'infraestructuras',
       'agua',
       () => vistaAgua({ ...gobierno, lugares, verEnElMapa: verCapa('agua') }).elemento,
+    );
+    // Los recursos naturales (Fase 50); las minas, también en el Ministerio de Industria.
+    const irARecurso = (que: Recurso): void => {
+      if (que === 'agua') abrirElemento('infraestructuras', 'agua');
+      else if (que === 'petroleo' || que === 'gas') {
+        mirarParte(partida, 'combustibles');
+        abrirElemento('infraestructuras', 'energia');
+      } else {
+        mirarCampo(partida, que === 'pesca' ? 'mar' : que === 'cultivo' ? 'cultivos' : 'bosques');
+        abrirElemento('recursos', 'campo');
+      }
+    };
+    ponerContenidoPestana(
+      'recursos',
+      'minas',
+      () => vistaMinas({ ...gobierno, lugares, irARecurso }).elemento,
+    );
+    ponerContenidoPestana('recursos', 'campo', () => vistaCampo({ ...gobierno, lugares }).elemento);
+    ponerContenidoPestana(
+      elementoDeMinisterio('industria'),
+      'infraestructuras',
+      () => vistaMinas({ ...gobierno, lugares, irARecurso, enElMinisterio: true }).elemento,
     );
     ponerContenidoPestana(
       elementoDeMinisterio('telecomunicaciones'),

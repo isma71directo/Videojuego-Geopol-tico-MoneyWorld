@@ -53,7 +53,7 @@
       "id": "economia",
       "tecla": "e",
       "icono": "pib",
-      "elementos": ["economia", "trabajo", "sectores", "comercio"]
+      "elementos": ["economia", "trabajo", "recursos", "sectores", "comercio"]
     },
     {
       "id": "mundo",
@@ -214,6 +214,13 @@
         "huelgas": 38
       }
     },
+    "recursos": {
+      "icono": "mina",
+      "pestanas": {
+        "minas": 50,
+        "campo": 50
+      }
+    },
     "sectores": {
       "icono": "industria",
       "pestanas": {
@@ -369,7 +376,7 @@
     "industria": {
       "icono": "industria",
       "faseAcciones": 33,
-      "infraestructuras": null
+      "infraestructuras": 50
     },
     "energia": {
       "icono": "energia",
@@ -455,6 +462,7 @@
     "45": "Energía: centrales y demanda",
     "48": "Telecomunicaciones",
     "49": "Vivienda y agua",
+    "50": "Recursos naturales",
     "53": "Política industrial",
     "54": "Empresas",
     "57": "Comercio: política comercial",

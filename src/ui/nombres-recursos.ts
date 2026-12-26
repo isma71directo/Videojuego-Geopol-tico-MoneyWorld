@@ -6,9 +6,30 @@ import config from '../sim/config/recursos.json';
 import type { HechoRecursos } from '../sim/decidir-recursos';
 import type { Mineral, Recurso } from '../sim/recursos-2010';
 import { nombreRegion } from '../sim/regiones';
+import type { NombreIcono } from '../av/iconos';
 
 const g = 'juego.recursos';
 
+export const ICONO_RECURSO = {
+  petroleo: 'barril',
+  gas: 'gas',
+  carbon: 'carbon',
+  uranio: 'uranio',
+  hierro: 'hierro',
+  cobre: 'cobre',
+  bauxita: 'bauxita',
+  niquel: 'niquel',
+  litio: 'litio',
+  cobalto: 'cobalto',
+  tierrasRaras: 'tierras-raras',
+  oro: 'oro',
+  plata: 'plata',
+  fosfatos: 'fosfatos',
+  madera: 'madera',
+  pesca: 'pez',
+  cultivo: 'agricultura',
+  agua: 'gota',
+} as const satisfies Record<Recurso, NombreIcono>;
 export const nombreRecurso = (que: Recurso): string => t(`${g}.nombres.${que}`);
 /** En medio de una frase: «el cobre» no, «cobre». */
 const enFrase = (que: Mineral): string => nombreRecurso(que).toLocaleLowerCase('es');
@@ -17,9 +38,9 @@ const TONELADAS: Record<string, number> = { t: 1, kt: 1e3, Mt: 1e6 };
 const conComa = (n: number): string =>
   n.toLocaleString('es-ES', { maximumFractionDigits: n < 10 ? 1 : 0 });
 /** Una cantidad de un mineral, en toneladas: «5,4 millones de t», «12.500 t». */
-export function cantidadDe(que: Mineral, n: number): string {
-  const toneladas = n * TONELADAS[config.minerales[que].unidad]!;
-  if (toneladas >= 1e9) return t(`${g}.milesDeMillones`, { n: enteros(toneladas / 1e6) });
+export const cantidadDe = (que: Mineral, n: number): string =>
+  enToneladas(n * TONELADAS[config.minerales[que].unidad]!);
+export function enToneladas(toneladas: number): string {
   if (toneladas >= 1e6) return t(`${g}.millones`, { n: conComa(toneladas / 1e6) });
   const redondo = toneladas >= 100 ? Number(toneladas.toPrecision(3)) : toneladas;
   return t(`${g}.toneladas`, { n: redondo >= 100 ? enteros(redondo) : conComa(redondo) });

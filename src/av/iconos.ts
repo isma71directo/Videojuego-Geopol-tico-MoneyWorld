@@ -231,6 +231,17 @@ import sinTecho from './iconos/sin-techo.svg?raw';
 import embalse from './iconos/embalse.svg?raw';
 import mina from './iconos/mina.svg?raw';
 import sondeo from './iconos/sondeo.svg?raw';
+import hierro from './iconos/hierro.svg?raw';
+import cobre from './iconos/cobre.svg?raw';
+import bauxita from './iconos/bauxita.svg?raw';
+import niquel from './iconos/niquel.svg?raw';
+import litio from './iconos/litio.svg?raw';
+import cobalto from './iconos/cobalto.svg?raw';
+import tierrasRaras from './iconos/tierras-raras.svg?raw';
+import oro from './iconos/oro.svg?raw';
+import plata from './iconos/plata.svg?raw';
+import fosfatos from './iconos/fosfatos.svg?raw';
+import madera from './iconos/madera.svg?raw';
 import desaladora from './iconos/desaladora.svg?raw';
 import depuradora from './iconos/depuradora.svg?raw';
 import grifo from './iconos/grifo.svg?raw';
@@ -511,6 +522,17 @@ const ICONOS = {
   embalse,
   mina,
   sondeo,
+  hierro,
+  cobre,
+  bauxita,
+  niquel,
+  litio,
+  cobalto,
+  'tierras-raras': tierrasRaras,
+  oro,
+  plata,
+  fosfatos,
+  madera,
   desaladora,
   depuradora,
   grifo,
