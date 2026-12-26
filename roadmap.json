@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.53.0",
-  "actualizado": "2026-12-26T11:20:15Z",
-  "faseActiva": "fase-53",
+  "versionActual": "0.54.0",
+  "actualizado": "2026-12-26T11:48:08Z",
+  "faseActiva": "fase-54",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 52 (v0.53.0): los 28 sectores de cada país, lo que se compran unos a otros, lo que necesitan para crecer, las ayudas e impuestos especiales y las industrias que se paran, con la pestaña «Sectores».",
-    "siguientePaso": "Fase 53 (política industrial): f53-t1, los planes por sector.",
+    "resumen": "Cerrada la Fase 53 (v0.54.0): los planes industriales de varios años por sector y región, que pueden salir bien, a medias o mal; el cierre de fábricas cuando un sector se hunde, y el diagrama animado de las relaciones entre sectores.",
+    "siguientePaso": "Fase 54 (empresas): f54-t1, las empresas de cada sector y país.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.53.0 (fases 36 a 52). Mientras tanto se sigue con la Fase 53 en la misma rama.",
-      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas. De sectores: 30, cuántos sectores; 31, si unos necesitan a otros; 32, qué se decide ya; 33, sectores en crisis.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.54.0 (fases 36 a 53). Mientras tanto se sigue con la Fase 54 en la misma rama.",
+      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas. De sectores: 30, cuántos sectores; 31, si unos necesitan a otros; 32, qué se decide ya; 33, sectores en crisis. De política industrial: 34, planes de varios años; 35, elegir la región; 36, un sector que se hunde; 37, si pueden salir mal; 38, quién los aprueba.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2644,28 +2644,28 @@
       "dependeDe": ["fase-52"],
       "hechoCuando": "El jugador puede impulsar cualquier sector",
       "pruebaJugador": "Lanzar un plan para el sector automoción y seguir su empleo",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f53-t1",
           "titulo": "Subvenciones y planes industriales por sector",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f53-t2",
           "titulo": "Pantalla de sectores dentro de «Economía»",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f53-t3",
           "titulo": "Audiovisual: diagrama animado de los insumos entre sectores",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5914,6 +5914,20 @@
         "Los demás países también ayudan a sus sectores o les cobran impuestos especiales",
         "La ficha de cada país enseña sus seis sectores más grandes",
         "Once iconos nuevos y el sonido de un sector que se pone en marcha"
+      ]
+    },
+    {
+      "version": "0.54.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Planes industriales: modernizar un sector, crearlo casi desde cero o reconvertirlo, durante 4, 6 u 8 años",
+        "Se elige la región: allí aparecen los empleos, y sale mejor si está bien comunicada",
+        "Pueden salir bien, a medias o mal: antes de aprobarlos se ve la probabilidad, el coste y lo que producirían",
+        "Al cabo de un año se sabe cómo va un plan, y se puede reforzar, seguir igual o cancelarlo",
+        "Los planes grandes se votan en el Parlamento, con fecha",
+        "Si un sector se hunde sin ayuda ni plan, cierran fábricas y sube el paro en las regiones donde más hay",
+        "Pestaña «Relaciones»: un diagrama animado con lo que cada sector usa de los demás y dónde hay problemas",
+        "Los demás países también lanzan planes, y no siempre aciertan"
       ]
     }
   ]

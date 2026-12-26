@@ -146,6 +146,8 @@ import {
 import { mirarMinas, vistaMinas } from './minas-vista';
 import { vistaEmpresas } from './empresas-recursos-vista';
 import { vistaPrecios } from './precios-vista';
+import { pensarPlan, vistaIndustria } from './industria-vista';
+import { vistaRed } from './red-sectores';
 import { mirarSectores, sectoresDeLaFicha, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
@@ -1223,6 +1225,11 @@ export function abrirPantallaMapa(
       void abrirElemento('sectores', 'sectores');
     },
   });
+  const verPlanes = {
+    texto: t('juego.industria.ver'),
+    ir: 'sectores/planes',
+    alPulsar: () => void abrirElemento('sectores', 'planes'),
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1298,6 +1305,7 @@ export function abrirPantallaMapa(
     if (hecho?.tipo === 'huelgaConvocada') return verHuelgas;
     if (hecho?.epidemia) return verEpidemias;
     if (hecho?.ramas && partida) return verSector(hecho.ramas.rama);
+    if (hecho?.industria && !hecho.votacion) return verPlanes;
     // (Un ciberataque sin resolver, o una red móvil que espera sus frecuencias: Fase 48.)
     const espera = partida && hecho ? loQueEsperaInternet(partida, hecho) : null;
     if (partida && espera) {
@@ -1853,7 +1861,34 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => vistaCampo({ ...gobierno, lugares, verRecurso }).elemento,
     );
     // Los veintiocho sectores (Fase 52).
-    ponerContenidoPestana('sectores', 'sectores', () => vistaSectores(gobierno).elemento);
+    const hacerPlan = (rama: Rama): void => {
+      pensarPlan(partida, rama);
+      abrirElemento('sectores', 'planes');
+    };
+    ponerContenidoPestana(
+      'sectores',
+      'sectores',
+      () => vistaSectores({ ...gobierno, hacerPlan }).elemento,
+    );
+    // Los planes industriales y las relaciones entre los sectores (Fase 53).
+    ponerContenidoPestana(
+      'sectores',
+      'planes',
+      () => vistaIndustria({ ...gobierno, lugares }).elemento,
+    );
+    ponerContenidoPestana(
+      'sectores',
+      'red',
+      () =>
+        vistaRed({
+          partida,
+          hacerPlan,
+          verSector: (rama) => {
+            mirarSectores(partida, partida.jugador.paisId, rama);
+            abrirElemento('sectores', 'sectores');
+          },
+        }).elemento,
+    );
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(

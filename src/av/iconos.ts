@@ -168,6 +168,8 @@ import educacion from './iconos/educacion.svg?raw';
 import ciencia from './iconos/ciencia.svg?raw';
 import trabajo from './iconos/trabajo.svg?raw';
 import industria from './iconos/industria.svg?raw';
+import planIndustrial from './iconos/plan-industrial.svg?raw';
+import reconvertir from './iconos/reconvertir.svg?raw';
 import transportes from './iconos/transportes.svg?raw';
 import telecomunicaciones from './iconos/telecomunicaciones.svg?raw';
 import agricultura from './iconos/agricultura.svg?raw';
@@ -370,6 +372,8 @@ const ICONOS = {
   ciencia,
   trabajo,
   industria,
+  'plan-industrial': planIndustrial,
+  reconvertir,
   transportes,
   telecomunicaciones,
   agricultura,

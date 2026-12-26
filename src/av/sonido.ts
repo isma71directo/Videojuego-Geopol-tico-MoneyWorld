@@ -123,6 +123,7 @@ export type Efecto =
   | 'empresaPublica'
   | 'cambioDePrecio'
   | 'sectorEnMarcha'
+  | 'fabricaNueva'
   | 'marVacio'
   | 'redNueva'
   | 'cortesDeAgua'
@@ -615,6 +616,15 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0, duracion: 0.2, frecuencia: 2489, volumen: 0.04 },
     { forma: 'sine', inicio: 0.22, duracion: 0.4, frecuencia: 1244.5, volumen: 0.1 },
     { forma: 'sine', inicio: 0.22, duracion: 0.25, frecuencia: 2489, volumen: 0.04 },
+  ],
+  // Un plan industrial: dos golpes de martillo y la sirena de la fábrica nueva.
+  fabricaNueva: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 1500, volumen: 0.14 },
+    { forma: 'square', inicio: 0, duracion: 0.06, frecuencia: 820, volumen: 0.03 },
+    { forma: 'ruido', inicio: 0.16, duracion: 0.05, frecuencia: 1500, volumen: 0.14 },
+    { forma: 'square', inicio: 0.16, duracion: 0.06, frecuencia: 820, volumen: 0.03 },
+    { forma: 'triangle', inicio: 0.34, duracion: 0.5, frecuencia: 311, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.48, frecuencia: 392, volumen: 0.1 },
   ],
   // Una ayuda a un sector: la fábrica arranca y coge ritmo.
   sectorEnMarcha: [

@@ -10,6 +10,7 @@ import {
   registrarFamilias,
   registrarPactable,
   registrarEducacion,
+  registrarIndustria,
   registrarPoliticaEducativa,
   registrarSanidad,
   registrarMigracion,
@@ -26,6 +27,7 @@ import { decidirEnergia, type AccionEnergia } from './decidir-energia';
 import { decidirTelecom, type AccionTelecom } from './decidir-telecom';
 import { decidirVivienda, type AccionVivienda } from './decidir-vivienda';
 import { decidirAgua, type AccionAgua } from './decidir-agua';
+import { decidirIndustria, type AccionIndustria } from './decidir-industria';
 import { decidirRamas, type AccionRamas } from './decidir-ramas';
 import { decidirRecursos, type AccionRecursos } from './decidir-recursos';
 import { decidirInfraestructuras, type AccionInfra } from './decidir-infraestructuras';
@@ -73,6 +75,8 @@ export type AccionGobierno =
   | { tipo: 'agua'; accion: AccionAgua }
   | { tipo: 'recursos'; accion: AccionRecursos }
   | { tipo: 'sectores'; accion: AccionRamas }
+  /** Los planes industriales (Fase 53): los grandes se votan. */
+  | { tipo: 'industria'; accion: AccionIndustria }
   | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
@@ -139,6 +143,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirRecursos(partida, pais, accion.accion) !== null;
     case 'sectores':
       return decidirRamas(partida, pais, accion.accion) !== null;
+    case 'industria':
+      return 'plan' in accion.accion && accion.accion.plan.tamano === 'grande'
+        ? registrarIndustria(partida, accion.accion.plan, azar) !== null
+        : decidirIndustria(partida, pais, accion.accion, azar) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
     case 'laboral':

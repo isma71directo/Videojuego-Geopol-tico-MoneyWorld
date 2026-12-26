@@ -1372,6 +1372,18 @@ Están en **Economía › Sectores y empresas › Sectores**, para cualquier pa�
 - **Fábricas paradas:** un accidente o una catástrofe puede parar durante meses una industria de un país. Si es un gran productor, falta en todo el mundo lo que hacía y lo notan los sectores que lo usan. Se puede pagar para que vuelva antes (en el país propio) o comprar a cualquier precio lo que falta.
 - **Los demás países** ayudan a sus sectores o les cobran una vez al año, con más o menos acierto; sin dinero, quitan antes las ayudas.
 
+**Los planes industriales (Fase 53)** están en la pestaña **Planes industriales**. Son dinero durante varios años para un sector, en la región que se elija; cuatro a la vez como mucho y uno por sector.
+
+- **Tres clases:** _modernizar_ un sector que ya existe, _crear_ casi desde cero uno que apenas hay (es lo que más veces fracasa) o _reconvertir_ uno sin futuro: cerrar poco a poco, con formación y jubilaciones anticipadas, para que sus trabajadores pasen a otros sectores.
+- **Tres tamaños:** pequeño (4 años), mediano (6) y grande (8). Los grandes necesitan el voto del Parlamento, con fecha y con lo que se prevé que voten; los demás los aprueba el Gobierno.
+- **Pueden salir bien, a medias o mal.** Depende de lo que el país tiene para ese sector, de la región (sus comunicaciones, su nivel y, si el sector ya existe, cuánto hay allí), del Ministerio de Industria y de quien lo dirige. Antes de aprobarlo se ve la probabilidad de cada resultado, lo que produciría el sector, los empleos y lo que ayuda o perjudica.
+- **Se sabe cómo va al cabo de un año.** Entonces se puede reforzar una vez (cuesta un 35 % más al año), seguir igual o cancelarlo: se pierde popularidad y más de la mitad de lo conseguido.
+- **Los empleos nuevos** aparecen en la región del plan: baja su paro y llega población. Lo que ha crecido el sector se mantiene si el país tiene lo que necesita; si no, se va perdiendo.
+- **Si un sector se hunde y no se hace nada,** cierran fábricas donde más hay: sube el paro de esas regiones y baja la popularidad. Con un plan o una ayuda en marcha, no.
+- **Reconvertir tampoco sale gratis:** si va mal, el país pierde lo que producían esas fábricas; y cerrar un sector con futuro no compensa.
+- **Los demás países** también lanzan planes, a veces equivocados, y los cancelan cuando les falta dinero o van mal.
+- **Pestaña «Relaciones»:** los veintiocho sectores en un círculo, unidos por líneas que dicen quién usa lo que hace otro y cuánto pesa en sus costes. Por las líneas van puntos; si algo no llega, la línea se corta, y si cuesta más, se ve en ámbar.
+
 ### 6.10 Comercio
 
 - **Bienes comerciables:** recursos (6.8) y productos de cada sector (6.9).
@@ -3763,6 +3775,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Los sectores (v0.53.0): 28 agrupados en los siete de la economía; cada uno gasta lo que hacen los demás, materias primas y energía, y crece si el país tiene lo que necesita | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Ayudar a un sector o cobrarle un impuesto especial se adelanta de la Fase 53 a la 52, para que la fase tenga su decisión (regla 21). La 53 añade los planes de varios años y la reconversión | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Si se para un gran productor, falta en todo el mundo lo que hacía: se avisa, y se puede comprar a cualquier precio o esperar | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Los planes industriales (v0.54.0): modernizar, crear o reconvertir un sector durante 4, 6 u 8 años, en la región que se elija. Pueden salir bien, a medias o mal; al cabo de un año se sabe y se pueden reforzar o cancelar | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Los planes grandes se votan en el Parlamento, con fecha; los pequeños y medianos los aprueba el Gobierno | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Si un sector se hunde y no tiene ayuda ni plan, cierran fábricas donde más hay: más paro en esas regiones y menos popularidad | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las relaciones entre sectores se ven en su propia pestaña, con un diagrama animado | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 
 ---
 

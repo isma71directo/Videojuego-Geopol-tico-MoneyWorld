@@ -5,7 +5,7 @@
  */
 import { icono } from '../av/iconos';
 import type { Efecto } from '../av/sonido';
-import { formatearFechaLarga } from '../compartido/fechas';
+import { formatearFechaLarga, formatearMes } from '../compartido/fechas';
 import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import config from '../sim/config/ramas.json';
@@ -17,12 +17,14 @@ import {
   type AccionRamas,
   type PiezasQueFaltan,
 } from '../sim/decidir-ramas';
+import { planDe, puedeTenerPlan } from '../sim/industria';
 import type { Partida } from '../sim/partida';
 import {
   conRamas,
   encajeDe,
   FICHAS,
   NIVELES_AYUDA,
+  porPlanes,
   porQueCuesta,
   type ConRamas,
   type NivelAyuda,
@@ -45,6 +47,7 @@ import {
 } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
 import { repartirMosaico } from './mosaico';
+import { nombreClase } from './nombres-industria';
 import {
   elSector,
   entradaDe,
@@ -84,10 +87,11 @@ interface Contexto {
   repintar: () => void;
   elegir: (rama: Rama) => void;
   mandar: (accion: AccionRamas, sonido?: Efecto) => void;
+  hacerPlan: ((rama: Rama) => void) | undefined;
 }
 
 export function vistaSectores(
-  opciones: Pick<OpcionesPanorama, 'partida' | 'decidir'>,
+  opciones: Pick<OpcionesPanorama, 'partida' | 'decidir'> & { hacerPlan?: (rama: Rama) => void },
 ): VistaRefrescable {
   const { partida } = opciones;
   if (mirada.partida !== partida.id) mirarSectores(partida);
@@ -106,6 +110,7 @@ export function vistaSectores(
       propio,
       estado,
       repintar,
+      hacerPlan: opciones.hacerPlan,
       elegir: (rama) => {
         sonar('boton');
         mirada = { partida: partida.id, pais, rama };
@@ -297,6 +302,9 @@ function elMosaico(
     nota(t(`${v}.mosaicoNota.${porAnio ? 'anio' : 'desde2010'}`)),
   );
 }
+/** «+12 %»; si se ha multiplicado por mucho, «×14». */
+const loQueCambia = (n: number): string =>
+  n >= 9.95 ? `×${enteros(Math.round(1 + n))}` : cambioPorCiento(n);
 /** «24 %»; si es poco, con un decimal. */
 const enPartes = (n: number): string =>
   n >= 0.0995 ? porCiento(n) : `${(100 * n).toFixed(1).replace('.', ',')} %`;
@@ -320,13 +328,13 @@ function elSectorElegido(contexto: Contexto, fila: FilaRama): HTMLElement {
         : [
             cifra(
               t(`${v}.cifras.anio`),
-              cambioPorCiento(fila.cambio),
+              loQueCambia(fila.cambio),
               tonoDe(Math.round(1000 * fila.cambio)),
             ),
           ]),
       cifra(
         t(`${v}.cifras.desde2010`),
-        cambioPorCiento(fila.desde2010),
+        loQueCambia(fila.desde2010),
         tonoDe(Math.round(1000 * fila.desde2010)),
       ),
       cifra(t(`${v}.cifras.empleos`), enteros(fila.empleos)),
@@ -390,13 +398,14 @@ const notaEnPalabras = (n: number): 'bueno' | 'medio' | 'malo' =>
   n >= 0.58 ? 'bueno' : n >= 0.4 ? 'medio' : 'malo';
 
 function queHacer(
-  { partida, pais, estado, repintar, mandar }: Contexto,
+  { partida, pais, estado, repintar, mandar, hacerPlan }: Contexto,
   { rama, nivel: hoy }: FilaRama,
 ): HTMLElement {
   if (rama === 'publicos') {
     return bloque('hacer', t(`${v}.hacer`), nota(t(`${v}.impide.estado`)));
   }
   const nivel = mirada.nivel ?? hoy;
+  const plan = planDe(estado, rama);
   const prever = (n: NivelAyuda) => preverAyuda(partida, pais, rama, n)!;
   const p = prever(nivel);
   const cambia = nivel !== hoy;
@@ -491,6 +500,31 @@ function queHacer(
           },
         )
       : null,
+    // Lo que tarda más y llega más lejos: un plan (Fase 53).
+    ...(hacerPlan && !cambia && puedeTenerPlan(rama)
+      ? [
+          plan
+            ? nota(
+                t(`${v}.conPlan`, {
+                  plan: nombreClase(plan.clase).toLocaleLowerCase('es'),
+                  fecha: formatearMes(plan.hasta),
+                }),
+              )
+            : null,
+          el(
+            'div',
+            { class: 'gob__acciones' },
+            boton(
+              t(`juego.industria.${plan ? 'ver' : 'verPlan'}`),
+              () => {
+                sonar('boton');
+                hacerPlan(rama);
+              },
+              { 'data-foco': 'sector-plan' },
+            ),
+          ),
+        ]
+      : []),
   );
 }
 function loQueHaceSuGobierno({ nivel }: FilaRama): HTMLElement | null {
@@ -539,6 +573,7 @@ function porQueHaCambiado(
     ...porQueCambia(partida, pais, estado, rama).map(([m, n]) => [m, Math.exp(n) - 1] as const),
     ['ayuda', ayuda] as const,
     ['paron', -parado] as const,
+    ['plan', porPlanes(estado.ramas.mejoras?.[rama]) - 1] as const,
   ];
   // Lo que queda por explicar es lo que ha cambiado toda la economía del país.
   const resto = (1 + desde2010) / suyos.reduce((n, [, x]) => n * (1 + x), 1) - 1;
@@ -558,7 +593,7 @@ function porQueHaCambiado(
               'li',
               { 'data-tono': n > 0 ? 'bien' : 'mal' },
               el('span', {}, motivoDe(m, n > 0)),
-              el('strong', {}, cambioPorCiento(n)),
+              el('strong', {}, loQueCambia(n)),
             ),
           ),
         )
@@ -698,7 +733,7 @@ function laLista({ elegir }: Contexto, filas: readonly FilaRama[], elegida: Rama
             ),
             celda(enPartes(f.parte)),
             celda(enteros(f.empleos)),
-            celda(cambioPorCiento(n), tonoDe(Math.round(1000 * n))),
+            celda(loQueCambia(n), tonoDe(Math.round(1000 * n))),
           );
         }),
       ),

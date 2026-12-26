@@ -32,6 +32,7 @@ import type { HechoEnergia } from './decidir-energia';
 import { trasElCiberataque, type HechoTelecom } from './decidir-telecom';
 import type { HechoVivienda } from './decidir-vivienda';
 import type { HechoAgua } from './decidir-agua';
+import type { HechoIndustria } from './decidir-industria';
 import type { HechoRamas } from './decidir-ramas';
 import type { HechoRecursos } from './decidir-recursos';
 import { conEnergia, riesgoNuclear } from './energia';
@@ -185,6 +186,8 @@ export interface Acontecimiento {
   recursos?: HechoRecursos;
   /** Una decisión sobre un sector, o lo que pasa con él (Fase 52). */
   ramas?: HechoRamas;
+  /** Un plan industrial (src/sim/decidir-industria.ts). */
+  industria?: HechoIndustria;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */

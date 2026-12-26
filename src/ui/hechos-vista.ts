@@ -21,6 +21,7 @@ import {
 } from './nombres-infraestructuras';
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
+import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
 import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
 import { cifrasDeRecursos, datosDeRecursos } from './nombres-recursos';
 import { cifrasDeVivienda, datosDeVivienda } from './nombres-vivienda';
@@ -65,10 +66,11 @@ export function ponerContexto(nuevo: Contexto): void {
 
 /** La ciudad de un suceso: siempre la misma; las grandes salen más. */
 export function lugarDe(
-  hecho: Pick<Acontecimiento, 'pais' | 'lugar' | 'energia' | 'recursos'>,
+  hecho: Pick<Acontecimiento, 'pais' | 'lugar' | 'energia' | 'recursos' | 'industria'>,
 ): Lugar | null {
-  // (Un accidente nuclear, en la región de la central; un yacimiento o una mina, en la suya.)
-  const donde = hecho.energia?.accidente?.region ?? hecho.recursos?.region;
+  // (Un accidente nuclear, en la región de la central; un yacimiento, una mina o un plan industrial, en la suya.)
+  const donde =
+    hecho.energia?.accidente?.region ?? hecho.recursos?.region ?? hecho.industria?.region;
   if (donde) {
     const sitio = contexto.sitioDeRegion?.(donde);
     if (sitio)
@@ -124,6 +126,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeAgua(hecho, pais),
     ...datosDeRecursos(hecho, pais),
     ...datosDeRamas(hecho),
+    ...datosDeIndustria(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -372,6 +375,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   for (const c of cifrasDeAgua(hecho.agua)) poner(...c);
   for (const c of cifrasDeRecursos(hecho.recursos, hecho.tipo)) poner(...c);
   for (const c of cifrasDeRamas(hecho.ramas)) poner(...c);
+  for (const c of cifrasDeIndustria(hecho.industria, hecho.tipo)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -571,6 +575,12 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   faltanPiezas: 'chip',
   sectorCae: 'tipoBaja',
   sectorCrece: 'tipoSube',
+  planIndustrial: 'plan-industrial',
+  planIndustrialRechazado: 'plan-industrial',
+  planIndustrialAcaba: 'plan-industrial',
+  planIndustrialMal: 'advertencia',
+  planReforzado: 'maquina',
+  planCancelado: 'candado',
   bosques: 'arbol',
   pesca: 'pez',
   pescaAgotada: 'pez',
@@ -730,6 +740,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   veto: 'corteDeVentas',
   faltaMineral: 'corteDeVentas',
   paronSector: 'alertaAccidente',
+  planIndustrialAcaba: 'fabricaNueva',
+  planIndustrialMal: 'cambioDePrecio',
   faltanPiezas: 'corteDeVentas',
   precioMineral: 'cambioDePrecio',
   pescaAgotada: 'marVacio',

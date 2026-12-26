@@ -28,13 +28,12 @@ import {
   type LugarAccion,
   type TipoAccion,
 } from './acciones-datos';
-import type { Azar } from './azar';
+import { acumulada, type Azar } from './azar';
 import config from './config/acciones.json';
 import decisiones from './config/decisiones-ia.json';
 import { anotarDecision, tutelado, type ResultadoLey } from './decisiones-ia';
 import { cambiarConfianza, cambiarEmpleo, golpear, pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
-import { acumulada } from './medidas';
 import { notaDelMinistro } from './ministros';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';

@@ -1,6 +1,6 @@
 /** Los nombres, los iconos y las cifras de los veintiocho sectores (Fase 52), para las noticias y sus pantallas. */
 import type { NombreIcono } from '../av/iconos';
-import { dolares } from '../compartido/formato';
+import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoRamas } from '../sim/decidir-ramas';
@@ -8,6 +8,7 @@ import { FICHAS, type Entrada, type NivelAyuda, type Rama } from '../sim/ramas';
 import { esMineral } from '../sim/recursos-2010';
 import { porCiento } from './gobierno-piezas';
 import { ICONO_RECURSO, nombreRecurso } from './nombres-recursos';
+import { nombreRegion } from '../sim/regiones';
 import { meses } from './obras-piezas';
 
 const g = 'juego.ramas';
@@ -115,6 +116,10 @@ export function cifrasDeRamas(
         ? ['ramaCoste', dolares(h.coste), 'mal']
         : ['ramaIngreso', dolares(-h.coste), 'bien'],
     );
+  }
+  if (h.cierra) {
+    cifras.push(['ramaCierra', enteros(h.cierra.personas), 'mal']);
+    if (h.cierra.region) cifras.push(['ramaDonde', nombreRegion(h.cierra.region), 'neutro']);
   }
   if (h.por) cifras.push(['ramaPor', motivoDe(h.por, (h.cambio ?? 0) > 0), 'neutro']);
   if (h.mundo) cifras.push(['ramaMundo', porCiento(h.mundo), 'neutro']);

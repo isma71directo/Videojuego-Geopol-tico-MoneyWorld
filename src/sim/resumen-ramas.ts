@@ -6,11 +6,13 @@ import {
   costesDeRamas,
   DEL_GRUPO,
   FICHAS,
+  porQueCuesta,
   RAMAS,
   sitioDeRama,
   trabajoDeRamas,
   valoresDe2010,
   valoresDeRamas,
+  type Entrada,
   type NivelAyuda,
   type Rama,
 } from './ramas';
@@ -91,3 +93,44 @@ export const quienLoUsa = (rama: Rama): [rama: Rama, parte: number][] =>
 /** Los sectores del mismo grupo que uno. */
 export const delMismoGrupo = (rama: Rama): Rama[] =>
   (DEL_GRUPO.find((lista) => lista.includes(sitioDeRama(rama))) ?? []).map((i) => RAMAS[i]!);
+
+/** Un lazo entre dos sectores: cuánto pesa lo que hace uno en los costes del otro, y si hoy le cuesta más o le falta. */
+export interface Lazo {
+  de: Rama;
+  a: Rama;
+  parte: number;
+  /** Lo que le encarece producir (tanto por uno). */
+  sube: number;
+  /** No llega: falta en el mundo o está parado en el país. */
+  falta: boolean;
+}
+/** Quién hace lo que no es un sector (la luz, el petróleo, los minerales). */
+const quienHace = (que: Entrada): Rama =>
+  que in FICHAS
+    ? (que as Rama)
+    : que === 'luz'
+      ? 'electricidad'
+      : que === 'petroleo' || que === 'gas'
+        ? 'petroleoGas'
+        : 'mineria';
+/** Todos los lazos entre los sectores de un país, de más a menos. */
+export function lazosDeRamas(partida: Partida, pais: string): Lazo[] {
+  const estado = partida.paises[pais];
+  if (!conRamas(estado)) return [];
+  const { parado, compran } = estado.ramas;
+  const noLlega = (rama: Rama): boolean =>
+    (parado?.[rama] ?? 0) > 0 ||
+    (!compran?.[rama] && (partida.ramas?.falta[sitioDeRama(rama)] ?? 0) > 0);
+  return RAMAS.flatMap((a) => {
+    const suyos = new Map<Rama, Lazo>();
+    for (const [que, parte, sube] of porQueCuesta(partida, estado, a)) {
+      const de = quienHace(que);
+      if (de === a) continue;
+      const lazo = suyos.get(de) ?? { de, a, parte: 0, sube: 0, falta: noLlega(de) };
+      lazo.parte += parte;
+      lazo.sube += parte * sube;
+      suyos.set(de, lazo);
+    }
+    return [...suyos.values()];
+  }).sort((x, y) => y.parte - x.parte);
+}

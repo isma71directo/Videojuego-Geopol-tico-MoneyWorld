@@ -7,6 +7,21 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.54.0 - 2026-12-26
+
+Fase 53: política industrial.
+
+### Añadido
+
+- **Planes industriales** en Economía › Sectores y empresas: modernizar un sector, crearlo casi desde cero o reconvertirlo, durante 4, 6 u 8 años y en la región que se elija.
+- **Lo que se prevé antes de aprobarlo:** el coste, la probabilidad de que salga bien, a medias o mal, lo que produciría el sector, los empleos y lo que ayuda o perjudica.
+- **Seguimiento:** al cabo de un año se sabe cómo va, y se puede reforzar una vez, seguir igual o cancelarlo.
+- **Los planes grandes** se votan en el Parlamento, con fecha.
+- **Cierre de fábricas:** si un sector se hunde sin ayuda ni plan, sube el paro donde más hay.
+- **Pestaña «Relaciones»:** los 28 sectores en un diagrama animado, con lo que usa cada uno de los demás y dónde hay problemas.
+- **Los demás países** también lanzan planes, y no siempre aciertan.
+- **Dos iconos nuevos** y el sonido de una fábrica que abre.
+
 ## 0.53.0 - 2026-12-26
 
 Fase 52: sectores productivos.

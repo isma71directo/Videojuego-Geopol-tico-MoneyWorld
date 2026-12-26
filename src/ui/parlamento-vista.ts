@@ -401,9 +401,11 @@ export function mostrarVotacion(
             ? 'sanidad'
             : hecho.educacion
               ? 'educacion'
-              : hecho.votacion?.decreto
-                ? 'impuestos'
-                : 'parlamento',
+              : hecho.industria
+                ? 'industria'
+                : hecho.votacion?.decreto
+                  ? 'impuestos'
+                  : 'parlamento',
     ancho: ANCHO_VOTACION,
     posicion: {
       x: Math.max(12, (pantalla.ancho - ANCHO_VOTACION) / 2),

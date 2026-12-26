@@ -6,6 +6,8 @@
 import { avisar, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import config from './config/ramas.json';
+import { seReconvierte } from './industria';
+import { cerrarFabricas, pasarPlanes, POPULARIDAD_DE_CERRAR } from './decidir-industria';
 import { anotarDecision } from './decisiones-ia';
 import { cambiarConfianza, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
@@ -33,6 +35,7 @@ import {
   RAMAS,
   sitioDeRama,
   trabajoDeRamas,
+  porPlanes,
   valoresDeRamas,
   type ConRamas,
   type DeHoy,
@@ -63,7 +66,7 @@ export interface HechoRamas {
   coste?: number;
   /** Lo que ha cambiado en un año (tanto por uno) y por qué. */
   cambio?: number;
-  por?: Motivo | 'pais' | 'ayuda' | 'paron';
+  por?: Motivo | 'pais' | 'ayuda' | 'paron' | 'plan';
   /** Lo que se ha parado, los meses, lo que pesa el país en el mundo y el desastre que lo ha causado. */
   parte?: number;
   meses?: number;
@@ -74,6 +77,8 @@ export interface HechoRamas {
   afecta?: Rama[];
   quita?: number;
   compra?: boolean;
+  /** Las fábricas que cierran: en qué región y cuántas personas pierden el empleo. */
+  cierra?: { region: string; personas: number };
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -412,6 +417,8 @@ function avisarDeLosSectores(partida: Partida, estado: ConRamas, fecha: string):
     // (Si cae menos de lo que sube el resto, o al revés, no es noticia.)
     if (Math.sign(cambio) !== Math.sign(cambio - deTodos)) return [];
     if (visto && fecha < sumarMeses(visto, V.cada)) return [];
+    // (Si lo está cerrando el Estado con un plan, ya se sabe.)
+    if (cambio < 0 && seReconvierte(estado, rama, fecha)) return [];
     return [{ rama, cambio, pesa: Math.abs(cambio - deTodos) * valores[i]! }];
   }).sort((a, b) => b.pesa - a.pesa);
   if (!toca) return;
@@ -428,11 +435,26 @@ function avisarDeLosSectores(partida: Partida, estado: ConRamas, fecha: string):
       ? 'pais'
       : signo * ayuda > 0.04
         ? 'ayuda'
-        : motivo;
+        : cambio > 0 && porPlanes(estado.ramas.mejoras?.[rama]) > 1.04
+          ? 'plan'
+          : motivo;
+  // (Si nadie ayuda al sector ni lo reconvierte, cierran fábricas.)
+  const cierra =
+    cambio < 0 && !estado.ramas.parado?.[rama]
+      ? cerrarFabricas(estado, paisId, rama, cambio - deTodos, fecha)
+      : null;
   const hecho = anotarDecision(partida, paisId, cambio < 0 ? 'sectorCae' : 'sectorCrece', {
     fecha,
-    popularidad: decimas(entre((8 * cambio * valores[sitioDeRama(rama)]!) / pib, -1, 0.6)),
-    ramas: { rama, cambio: Math.round(1e3 * cambio) / 1e3, por },
+    popularidad: decimas(
+      entre((8 * cambio * valores[sitioDeRama(rama)]!) / pib, -1, 0.6) -
+        (cierra ? POPULARIDAD_DE_CERRAR : 0),
+    ),
+    ramas: {
+      rama,
+      cambio: Math.round(1e3 * cambio) / 1e3,
+      por,
+      ...(cierra ? { cierra } : {}),
+    },
   });
   avisar(partida, hecho, cambio < 0);
 }
@@ -449,6 +471,7 @@ export const sistemaRamas: Sistema = (pasos, partida, azar) => {
     if (paron) contarParon(partida, paron, fecha);
     for (const [id, estado] of Object.entries(partida.paises)) {
       if (!conRamas(estado)) continue;
+      pasarPlanes(partida, id, estado, fecha, azar);
       mirados.set(id, mesDeRamas(partida, id, estado, anios));
       if (id !== paisId && fecha.slice(5, 7) === '01') comoIa(partida, id, estado, fecha, azar);
     }

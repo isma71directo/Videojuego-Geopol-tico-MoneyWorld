@@ -26,7 +26,7 @@ import {
   type Acontecimiento,
   type PaisConDatos,
 } from './acontecimientos';
-import type { Azar } from './azar';
+import { acumulada, type Azar } from './azar';
 import decisiones from './config/decisiones-ia.json';
 import config from './config/medidas.json';
 import {
@@ -49,6 +49,8 @@ import {
   type Gabinete,
 } from './ministros';
 import { cambioDeFamilias, type CambioFamilias } from './familias';
+import { impideIndustria, type PidePlan } from './industria';
+import { preverVotoIndustria, votarIndustria } from './decidir-industria';
 import { recordarle } from './personajes';
 import { cambioLaboral, type Agente, type CambioLaboral } from './laboral';
 import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
@@ -94,6 +96,7 @@ import {
   type Ministerio,
   type CambioPresupuesto,
 } from './presupuesto';
+import { conRamas } from './ramas';
 import { cambioDeSanidad, type CambioSanidad } from './sanidad';
 import { calidadObjetivo } from './servicios';
 import type { Impuesto } from './impuestos';
@@ -182,6 +185,11 @@ export interface TramiteEducacion extends EnTramite {
   via: 'educacion';
   cambio: CambioEducacion;
 }
+/** Un plan industrial grande (Fase 53): se vota en su día. */
+export interface TramiteIndustria extends EnTramite {
+  via: 'industria';
+  cambio: PidePlan;
+}
 /** Las leyes con palancas: se presentan con lo que cambian. */
 export type TramiteDePalancas =
   | TramiteMigracion
@@ -189,7 +197,8 @@ export type TramiteDePalancas =
   | TramiteLaboral
   | TramitePensiones
   | TramiteSanidad
-  | TramiteEducacion;
+  | TramiteEducacion
+  | TramiteIndustria;
 export type Tramite = TramiteLey | TramiteImpuestos | TramiteDePalancas;
 
 /** Lo que tiene sobre la mesa el Gobierno del jugador. */
@@ -287,6 +296,7 @@ export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVo
   if (tramite.via === 'pensiones') return preverVotoPensiones(estado, tramite.cambio, tramite);
   if (tramite.via === 'sanidad') return preverVotoSanidad(estado, tramite.cambio, tramite);
   if (tramite.via === 'educacion') return preverVotoEducacion(estado, tramite.cambio, tramite);
+  if (tramite.via === 'industria') return preverVotoIndustria(estado, tramite.cambio, tramite);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
 }
 
@@ -306,17 +316,6 @@ export interface PrevisionMedida {
   vota: string | null;
   /** La probabilidad de que la suspendan los tribunales (solo en una orden). */
   suspende: number;
-}
-
-/** La función de distribución de la campana de Gauss. */
-export function acumulada(x: number): number {
-  const z = 1 / (1 + 0.2316419 * Math.abs(x));
-  const cola =
-    0.3989423 *
-    Math.exp((-x * x) / 2) *
-    z *
-    (0.3193815 + z * (-0.3565638 + z * (1.781478 + z * (-1.821256 + z * 1.330274))));
-  return x > 0 ? 1 - cola : cola;
 }
 
 const suspenden = (gabinete: Gabinete): number =>
@@ -632,7 +631,8 @@ export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
   via === 'laboral' ||
   via === 'pensiones' ||
   via === 'sanidad' ||
-  via === 'educacion';
+  via === 'educacion' ||
+  via === 'industria';
 
 /** La ley de migración o de familias que está en trámite. */
 export const migracionEnTramite = (
@@ -657,6 +657,11 @@ export const sanidadEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteSanidad | null =>
   (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteSanidad => x.via === 'sanidad') ?? null;
+export const industriaEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteIndustria | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteIndustria => x.via === 'industria') ??
+  null;
 export const educacionEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteEducacion | null =>
@@ -687,6 +692,23 @@ function registrarDePalancas<T extends TramiteDePalancas>(
   const tramite = { id: nuevoId(partida), via, cambio, fecha, vota } as T;
   mesa.tramites = [...mesa.tramites, tramite];
   return { tramite };
+}
+/** Un plan industrial grande: se presenta y se vota en su día (o se aprueba por decreto, donde no se vota). */
+export function registrarIndustria(
+  partida: Partida,
+  pide: PidePlan,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteIndustria } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais];
+  const vale = conRamas(estado) && !impideIndustria(estado, pais, pide, partida.fecha);
+  return registrarDePalancas<TramiteIndustria>(
+    partida,
+    'industria',
+    vale ? { ...pide } : null,
+    null,
+    (cambio) => votarIndustria(partida, pais, cambio, azar),
+  );
 }
 export function registrarMigracion(
   partida: Partida,
@@ -902,6 +924,11 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'educacion') {
     const { cambio, vota: fecha, huelga: votosDeHuelga, campana } = tramite;
     votarEducacion(partida, pais, cambio, azar, { fecha, campana, votosDeHuelga });
+    return;
+  }
+  if (tramite.via === 'industria') {
+    const { cambio, vota: fecha, campana } = tramite;
+    votarIndustria(partida, pais, cambio, azar, { fecha, campana });
     return;
   }
   const estado = conGobierno(partida, pais)!;

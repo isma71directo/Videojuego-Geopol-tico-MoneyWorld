@@ -827,6 +827,14 @@
             "titulo": "Sectores",
             "texto": "Lo que produce el país, sector a sector: qué necesita cada uno, quién lo usa y cómo ayudarlo."
           },
+          "planes": {
+            "titulo": "Planes industriales",
+            "texto": "Dinero durante varios años para modernizar un sector, crearlo o reconvertirlo, en la región que se elija."
+          },
+          "red": {
+            "titulo": "Relaciones",
+            "texto": "Qué sectores usan lo que hacen otros, y dónde se atasca."
+          },
           "empresas": {
             "titulo": "Empresas",
             "texto": "Empresas públicas y privadas por sector: nacionalizar, privatizar, rescatar y crear empresas públicas."
@@ -4081,6 +4089,36 @@
           "nombre": "Un sector que crece",
           "titular": "{ElSector} crece un {cambioSector} en un año",
           "texto": "Da más empleo y más ingresos por impuestos."
+        },
+        "planIndustrial": {
+          "nombre": "Plan industrial",
+          "titular": "{pais} aprueba un plan para {verboPlan}",
+          "texto": "Dura varios años y cuesta dinero cada año. Al cabo de un año se sabe si va bien."
+        },
+        "planIndustrialRechazado": {
+          "nombre": "Plan industrial rechazado",
+          "titular": "El Parlamento de {pais} rechaza el plan para {verboPlan}",
+          "texto": "El Gobierno pierde la votación y el plan no empieza. Se puede presentar otro más pequeño, que no se vota."
+        },
+        "planIndustrialAcaba": {
+          "nombre": "Fin de un plan industrial",
+          "titular": "Termina en {pais} el plan para {verboPlan}: {comoAcaba}",
+          "texto": "Se acaba el dinero del plan. Lo que ha crecido el sector se mantiene mejor si el país tiene lo que necesita."
+        },
+        "planIndustrialMal": {
+          "nombre": "Un plan industrial va mal",
+          "titular": "Va mal el plan para {verboPlan}",
+          "texto": "Con lo que se sabe después del primer año, casi todo el dinero se perdería. Se puede reforzar una vez, seguir igual o cancelarlo."
+        },
+        "planReforzado": {
+          "nombre": "Más dinero para un plan industrial",
+          "titular": "{pais} pone más dinero en el plan para {verboPlan}",
+          "texto": "El plan cuesta más cada año y es más probable que salga bien."
+        },
+        "planCancelado": {
+          "nombre": "Plan industrial cancelado",
+          "titular": "{pais} cancela el plan para {verboPlan}",
+          "texto": "El Estado deja de pagarlo. Se pierde más de la mitad de lo que había crecido el sector."
         }
       },
       "clases": {
@@ -4199,7 +4237,16 @@
         "ramaMundo": "Parte del mundo que hace",
         "ramaDesastre": "Origen",
         "ramaAfecta": "Sectores del país que lo usan",
-        "ramaQuita": "Efecto en la producción del país"
+        "ramaQuita": "Efecto en la producción del país",
+        "planCoste": "Coste al año",
+        "planGastado": "Dinero gastado",
+        "planAnios": "Duración",
+        "planTamano": "Tamaño",
+        "planEmpleos": "Empleos nuevos",
+        "planCambian": "Personas que han dejado el sector",
+        "planResultado": "Resultado",
+        "ramaCierra": "Empleos perdidos por los cierres",
+        "ramaDonde": "Donde más cierran"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -4694,7 +4741,8 @@
           "laboral": "Ley laboral",
           "pensiones": "Reforma de las pensiones",
           "sanidad": "Ley del modelo sanitario",
-          "educacion": "Ley de educación"
+          "educacion": "Ley de educación",
+          "industria": "Plan industrial"
         }
       },
       "fijar": {
@@ -5714,7 +5762,8 @@
         "laboral": "Se vota el {fecha}.",
         "pensiones": "Se vota el {fecha}.",
         "sanidad": "Se vota el {fecha}.",
-        "educacion": "Se vota el {fecha}."
+        "educacion": "Se vota el {fecha}.",
+        "industria": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -8288,6 +8337,11 @@
           "nombre": "Tierra de cultivo",
           "menos": "Poca",
           "mas": "Mucha"
+        },
+        "industria": {
+          "nombre": "Para la industria",
+          "menos": "Peor situada",
+          "mas": "Mejor situada"
         }
       },
       "region": {
@@ -11333,6 +11387,10 @@
         "paron": {
           "mal": "Hay fábricas paradas",
           "bien": "Vuelven las fábricas paradas"
+        },
+        "plan": {
+          "mal": "Se han cerrado fábricas de forma ordenada",
+          "bien": "Los planes industriales"
         }
       },
       "pantalla": {
@@ -11340,7 +11398,7 @@
         "pais": "País",
         "deJugador": "{pais} (país propio)",
         "conAyuda": "Sectores con ayuda o impuesto especial",
-        "cuesta": "Coste de las ayudas al año",
+        "cuesta": "Coste de las ayudas y los planes al año",
         "ingresa": "Ingreso de los impuestos especiales al año",
         "mayor": "El sector más grande",
         "mosaico": "De qué vive {pais}",
@@ -11460,8 +11518,158 @@
           "titulo": "Sectores más grandes",
           "ver": "Ver todos sus sectores"
         },
-        "ver": "Ver el sector"
+        "ver": "Ver el sector",
+        "conPlan": "Tiene un plan industrial ({plan}) hasta {fecha}."
       }
+    },
+    "industria": {
+      "verbo": {
+        "moderniza": "modernizar {elSector}",
+        "crea": "crear casi desde cero {elSector}",
+        "reconvierte": "reconvertir {elSector}"
+      },
+      "acaba": {
+        "bien": "ha salido bien",
+        "regular": "ha salido a medias",
+        "mal": "ha fracasado"
+      },
+      "tamanos": {
+        "pequeno": "Pequeño",
+        "mediano": "Mediano",
+        "grande": "Grande"
+      },
+      "anios": "{n} años",
+      "clases": {
+        "moderniza": "Modernizar",
+        "crea": "Crear",
+        "reconvierte": "Reconvertir"
+      },
+      "explica": {
+        "moderniza": "Máquinas, investigación y formación para un sector que ya existe. Produce más y da más empleo.",
+        "crea": "Fábricas y centros nuevos en un sector que casi no existe. Puede cambiar el país, pero es lo que más veces fracasa.",
+        "reconvierte": "Cerrar poco a poco las fábricas sin futuro, con formación y jubilaciones anticipadas. Quienes trabajaban allí pasan a otros sectores."
+      },
+      "sinSectores": "No hay datos de los sectores de este país.",
+      "cifras": {
+        "marcha": "Planes en marcha",
+        "coste": "Coste de los planes al año",
+        "empleos": "Empleos de los planes",
+        "gastado": "Gastado hasta ahora"
+      },
+      "marcha": "Planes en marcha",
+      "ninguno": "No hay ningún plan en marcha.",
+      "acabados": "Planes terminados",
+      "titulo": "{clase}: {sector}",
+      "lugar": "{region} · {tamano} · hasta {fecha}",
+      "lugarSin": "{tamano} · hasta {fecha}",
+      "avance": "{n} del tiempo",
+      "gastado": "Gastado",
+      "aporta": "Produce de más",
+      "deja": "Ha dejado de producir",
+      "empleos": "Empleos nuevos",
+      "cambian": "Personas que han dejado el sector",
+      "porAnio": "Coste al año",
+      "va": {
+        "pronto": "Todavía no se sabe cómo va: hace falta un año.",
+        "bien": "Va bien.",
+        "regular": "Va a medias: se conseguirá una parte de lo previsto.",
+        "mal": "Va mal: casi todo el dinero se perderá."
+      },
+      "reforzar": "Reforzar ({n} más al año)",
+      "cancelar": "Cancelar el plan",
+      "seguro": "Se pierde más de la mitad de lo conseguido. ¿Cancelar?",
+      "siCancelar": "Sí, cancelar",
+      "noCancelar": "No, seguir",
+      "reforzado": "Ya se ha reforzado.",
+      "acabo": "{resultado} en {fecha}, con {dinero} gastados.",
+      "resultado": {
+        "bien": "Salió bien",
+        "regular": "Salió a medias",
+        "mal": "Fracasó"
+      },
+      "nuevo": "Nuevo plan",
+      "clase": "Qué se quiere hacer",
+      "sector": "Sector",
+      "region": "Región",
+      "todoElPais": "Todo el país",
+      "tamano": "Tamaño",
+      "recomendados": "Los que mejor saldrían",
+      "recomendadosReconvierte": "Los que peor están",
+      "anualDe": "{n} al año",
+      "opcion": "{sector} ({n})",
+      "factores": {
+        "encaje": "Lo que el país tiene para este sector",
+        "region": "La región elegida",
+        "ministerio": "El Ministerio de Industria",
+        "refuerzo": "El dinero de refuerzo"
+      },
+      "porQue": "Qué ayuda y qué perjudica",
+      "comoSale": "Cómo puede salir",
+      "previsto": {
+        "total": "Coste total",
+        "anual": "Coste al año",
+        "anios": "Duración",
+        "produce": "El sector producirá al año",
+        "pib": "Producción de todo el país",
+        "empleos": "Empleos",
+        "siBien": "Si sale bien",
+        "siRegular": "Si sale a medias",
+        "siMal": "Si sale mal",
+        "hoy": "Hoy: {n}"
+      },
+      "aprobar": "Aprobar el plan",
+      "presentar": "Presentar al Parlamento: se vota el {fecha}",
+      "decretar": "Aprobar por decreto",
+      "seVota": "Los planes grandes necesitan el voto del Parlamento.",
+      "enTramite": "Hay un plan pendiente de votación. Hasta el {fecha} no se puede presentar otro grande.",
+      "impide": {
+        "sector": "Este sector no puede tener un plan.",
+        "region": "Falta la región.",
+        "yaHay": "Este sector ya tiene un plan en marcha.",
+        "espera": "Hace poco que terminó otro plan en este sector. Hay que esperar dos años.",
+        "maximo": "Ya hay cuatro planes en marcha. Antes hay que terminar o cancelar uno.",
+        "pequeno": "El sector es demasiado pequeño para esto. Se puede intentar crearlo.",
+        "grande": "El sector ya existe. Se puede modernizar."
+      },
+      "cierres": "Fábricas y empresas que han cerrado hace poco",
+      "cierre": "{sector}, en {region}: {n} empleos perdidos en {fecha}.",
+      "cierreSin": "{sector}: {n} empleos perdidos en {fecha}.",
+      "verPlan": "Hacer un plan para este sector",
+      "donde": "Dónde está",
+      "otras": "Otras regiones",
+      "notaRegion": "{n} de 100 para la industria",
+      "mapaNota": "Cuanto más claro, mejor comunicada y con más empresas. {donde}",
+      "masHay": "Donde más hay de este sector: {regiones}.",
+      "gusta": "Popularidad",
+      "ver": "Ver los planes industriales"
+    },
+    "redSectores": {
+      "titulo": "Quién necesita a quién en {pais}",
+      "nota": "Cada línea une a quien hace algo con quien lo usa: cuanto más gruesa, más pesa en sus costes. Los puntos van de uno a otro. Al pulsar un sector se ven solo sus líneas.",
+      "todos": "Ver todas las líneas",
+      "grupos": {
+        "tierra": "Campo, minas y energía",
+        "servicios": "Servicios",
+        "fabricas": "Industria y construcción"
+      },
+      "usa": "Lo que usa",
+      "usan": "Quién usa lo que hace",
+      "usaNada": "Nada de otros sectores.",
+      "usanNadie": "Ningún otro sector.",
+      "nodo": "{sector}: usa {usa} y lo usan {usan}",
+      "sector": "{sector}: {n} de sus costes",
+      "leyenda": {
+        "usa": "Lo que usa",
+        "usan": "Quién lo usa",
+        "caro": "Le cuesta más que antes",
+        "falta": "No llega"
+      },
+      "problemas": "Dónde hay problemas",
+      "sinProblemas": "A ningún sector le falta nada ni le cuesta mucho más que antes.",
+      "falta": "{a} no recibe todo lo que necesita: {de}",
+      "caro": "{a} paga más por lo que usa ({de}): producir le cuesta un {n} más",
+      "ver": "Ver el sector",
+      "plan": "Hacer un plan"
     }
   },
   "hojaDeRuta": {
@@ -11769,7 +11977,9 @@
       "camion": "Camión de mercancías",
       "caja-fuerte": "Caja fuerte",
       "tienda": "Tienda",
-      "sombrilla": "Playa"
+      "sombrilla": "Playa",
+      "plan-industrial": "Plan industrial",
+      "reconvertir": "Reconversión"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -11925,7 +12135,8 @@
       "reservaLlena": "Reserva de un mineral",
       "empresaPublica": "Empresa que pasa al Estado",
       "sectorEnMarcha": "Un sector se pone en marcha",
-      "cambioDePrecio": "Cambio de un precio mundial"
+      "cambioDePrecio": "Cambio de un precio mundial",
+      "fabricaNueva": "Una fábrica abre"
     },
     "economia": {
       "titulo": "Economía de un país",

@@ -171,6 +171,7 @@ describe('motor de sonido', () => {
     'reservaLlena',
     'empresaPublica',
     'sectorEnMarcha',
+    'fabricaNueva',
     'cambioDePrecio',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {

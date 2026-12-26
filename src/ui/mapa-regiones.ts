@@ -38,7 +38,8 @@ export type EnElMapaRegional =
   | 'yacimientos'
   | 'bosques'
   | 'mar'
-  | 'cultivos';
+  | 'cultivos'
+  | 'industria';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -94,6 +95,7 @@ const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   bosques: 'infraestructuras',
   mar: 'transporte',
   cultivos: 'petroleo',
+  industria: 'transporte',
 };
 /** Los colores de los bosques y de los cultivos, que no tienen capa en el mapa del mundo. */
 const DE_VERDE: [Oklch, Oklch] = [

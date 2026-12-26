@@ -227,6 +227,8 @@
       "icono": "industria",
       "pestanas": {
         "sectores": 52,
+        "planes": 53,
+        "red": 53,
         "empresas": 54
       }
     },

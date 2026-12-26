@@ -1,0 +1,203 @@
+/* Quién necesita a quién (Fase 53): los sectores en un círculo y las líneas que los unen. */
+.red__dibujo {
+  position: relative;
+  aspect-ratio: 1;
+  inline-size: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.red__dibujo > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.red__linea,
+.red__arco {
+  fill: none;
+}
+
+.red__linea {
+  --color: var(--texto-suave);
+
+  stroke: var(--color);
+  stroke-linecap: round;
+  opacity: 0.32;
+}
+
+.red__arco {
+  stroke: none;
+}
+
+.red__grupo {
+  fill: var(--texto-suave);
+  font-size: 6.4px;
+  letter-spacing: 0.02em;
+  text-anchor: middle;
+}
+
+.red__punto {
+  --color: var(--texto);
+
+  fill: var(--color);
+}
+
+/* (Con un sector elegido, el color dice en qué sentido va y los puntos, si cuesta más.) */
+[data-lazo='usa']:is(.red__linea, .red__punto) {
+  --color: var(--acento);
+}
+
+[data-lazo='usan']:is(.red__linea, .red__punto) {
+  --color: var(--hecha);
+}
+
+.red__linea:not([data-lazo='todos']) {
+  opacity: 0.6;
+}
+
+.red__linea[data-lazo='todos'][data-como='caro'],
+.red__punto[data-como='caro'] {
+  --color: var(--en-curso);
+}
+
+.red__linea[data-como='falta'] {
+  --color: var(--peligro);
+
+  opacity: 0.8;
+  stroke-dasharray: 3 4;
+}
+
+.red__nodo {
+  --borde-nodo: var(--borde);
+
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  display: grid;
+  place-items: center;
+  inline-size: 7.6%;
+  min-inline-size: 28px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid var(--borde-nodo);
+  border-radius: 50%;
+  background: var(--panel-1);
+  color: var(--texto);
+  cursor: pointer;
+  translate: -50% -50%;
+  transition:
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.red__nodo svg {
+  inline-size: 62%;
+  block-size: 62%;
+}
+
+.red__nodo[data-como='caro'] {
+  --borde-nodo: var(--en-curso);
+}
+
+.red__nodo[data-como='falta'] {
+  --borde-nodo: var(--peligro);
+}
+
+.red__nodo:hover {
+  --borde-nodo: var(--texto);
+}
+
+.red__nodo[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.red__nodo[data-lejos] {
+  opacity: 0.35;
+}
+
+.red__centro {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  max-inline-size: 42%;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel-1) 88%, transparent);
+  text-align: center;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+.red__leyenda,
+.red__problemas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  list-style: none;
+}
+
+.red__leyenda li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.red__leyenda i {
+  inline-size: 18px;
+  border-block-start: 3px solid var(--acento);
+}
+
+.red__leyenda [data-clave='usan'] i {
+  border-color: var(--hecha);
+}
+
+.red__leyenda [data-clave='caro'] i {
+  border-color: var(--en-curso);
+}
+
+.red__leyenda [data-clave='caroPunto'] i {
+  inline-size: 8px;
+  block-size: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--en-curso);
+}
+
+.red__leyenda [data-clave='falta'] i {
+  border-block-start-style: dashed;
+  border-color: var(--peligro);
+}
+
+.red__problemas {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--texto);
+  font-size: 0.88rem;
+}
+
+.red__problemas li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.red__problemas .regiones__nombre {
+  text-align: start;
+}
+
+.red__problemas svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--en-curso);
+}
+
+.red__problemas [data-como='falta'] svg {
+  color: var(--peligro);
+}

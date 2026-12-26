@@ -1,0 +1,221 @@
+/* Los planes industriales (Fase 53). */
+.industria__planes,
+.industria__lista {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.industria__plan {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.industria__plan .gob__nota,
+.industria__va {
+  margin: 0;
+}
+
+.industria__plan[data-va='bien'] {
+  border-inline-start-color: var(--hecha);
+}
+
+.industria__plan[data-va='regular'] {
+  border-inline-start-color: var(--en-curso);
+}
+
+.industria__plan[data-va='mal'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.industria__va[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.industria__va[data-tono='medio'] {
+  color: var(--en-curso);
+}
+
+.industria__va[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+/* (Las tablas y los mapas no agrandan el panel.) */
+.industria .banco__panel,
+.industria__plan,
+.industria__previsto {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* La barra del tiempo, con una raya por año. */
+.industria__progreso {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  overflow: hidden;
+  block-size: 0.7rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+}
+
+.industria__progreso i {
+  position: absolute;
+  inset: 0;
+  inline-size: calc(100% * var(--avance));
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--acento) 55%, transparent),
+    var(--acento)
+  );
+  transition: inline-size 0.6s ease;
+}
+
+.industria__progreso b {
+  z-index: 1;
+  border-inline-end: 2px solid var(--panel-1);
+}
+
+.industria__clases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.industria__clase {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  padding: 0.55rem 0.3rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.industria__clase svg {
+  inline-size: 26px;
+  block-size: 26px;
+  color: var(--acento);
+}
+
+.industria__clase:hover,
+.industria__candidato:hover {
+  border-color: var(--texto-suave);
+}
+
+.industria__clase[aria-pressed='true'],
+.industria__candidato[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, var(--superficie-2));
+}
+
+.industria__candidatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.industria__candidatos > span {
+  flex-basis: 100%;
+  color: var(--texto-suave);
+}
+
+.industria__candidato {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.industria__candidato svg,
+.industria__lista svg {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--acento);
+}
+
+.industria .sectores__pais > span {
+  flex: 0 0 4.2rem;
+}
+
+.industria__previsto {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.industria__previsto h5 {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+}
+
+.industria__tabla td,
+.industria__tabla thead th {
+  padding-inline: 0.25rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.industria__tabla td {
+  white-space: nowrap;
+}
+
+.industria__tabla th small {
+  display: block;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.industria__lista li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.industria__lista li[data-tono='bien'] svg {
+  color: var(--hecha);
+}
+
+.industria__lista li[data-tono='medio'] svg {
+  color: var(--en-curso);
+}
+
+.industria__lista li[data-tono='mal'] svg {
+  color: var(--peligro);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .industria__plan .recursos__titulo > svg {
+    animation: plan-en-marcha 2.4s ease-in-out infinite;
+  }
+
+  @keyframes plan-en-marcha {
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+}
