@@ -16,6 +16,7 @@
 import type { Azar } from './azar';
 import contratos from './config/contratos.json';
 import { empujeDeBarreras } from './barreras';
+import productos from './config/productos.json';
 import config from './config/ramas.json';
 import reparto from './config/sectores-2010.json';
 import { conCombustibles } from './combustibles';
@@ -472,12 +473,14 @@ export function porQueCuesta(
 const dependeDe = (valor: number, pib: number, enElMundo: number): number =>
   1 - entre((W.propio * valor) / Math.max(1, pib * enElMundo), 0, 1);
 /** De lo que un país gasta de un sector, la parte que tiene asegurada por contrato (0 a 1). */
-const DE_CONTRATO = Object.entries(contratos.bienes).map(([bien, f]) => [bien, f.rama] as const);
+const DE_CONTRATO = Object.entries(productos.bienes).map(
+  ([bien, f]) => [bien, f.rama, f.parte] as const,
+);
 function llegaPorContrato({ comercio }: Pick<EstadoPais, 'comercio'>, rama: Rama): number {
   if (!comercio?.cubre) return 0;
   const cubre = comercio.cubre as Partial<Record<string, number>>;
   return DE_CONTRATO.reduce(
-    (n, [bien, de]) => (de === rama ? n + C.cubre * (cubre[bien] ?? 0) : n),
+    (n, [bien, de, parte]) => (de === rama ? n + C.cubre * parte * (cubre[bien] ?? 0) : n),
     0,
   );
 }

@@ -57,6 +57,9 @@ export interface ComercioPais extends TratosPais, ArancelesPais {
   /** Lo que compraba cada cliente hace un año, y cuándo se avisó de él por última vez (solo el jugador). */
   hace?: Record<string, number>;
   avisos?: Record<string, string>;
+  /** Lo que gana o pierde por los precios del mundo, y lo que le encarecen la cesta (parte de la producción). */
+  mundo?: number;
+  cesta?: number;
   /** Lo que se vende y se compra fuera cada trimestre (millones de dólares; solo el jugador). */
   serie?: [vende: number, compra: number][];
   serieDesde?: string;
@@ -313,6 +316,11 @@ export function sociosDe(
 type Tres = [exponente: number, minimo: number, maximo: number];
 type ConMundo = Pick<Partida, 'ramas'>;
 const SALE = config.sale as Readonly<Record<Rama, number>>;
+/** Lo que vende fuera cada país de lo que da la tierra y el mar, frente a los demás. */
+const DEL_CAMPO = new Set<Rama>(['agricultura', 'ganaderia', 'pesca', 'silvicultura']);
+const CAMPO = new Map(
+  [...config.campo.matchAll(/([A-Z]{3})([\d.]+)/g)].map(([, id, n]) => [id!, Number(n)]),
+);
 /** Del petróleo y el gas que saca un país, la parte que vende fuera: lo que le sobra, y algo ya refinado. */
 function petroleoQueSale({ energia }: EstadoPais): number {
   const [siempre, sobra] = config.petroleo as [number, number];
@@ -332,7 +340,7 @@ export function loQueExporta(partida: ConMundo, pais: string, estado: EstadoPais
     const normal = (base?.[i] ?? 0) * Math.max(1, estado.economia.pib);
     const delCampo = rama === 'agricultura' || rama === 'ganaderia';
     const propio = normal > 0 && !delCampo ? entre((v / normal) ** exponente, min, max) : 1;
-    return v * SALE[rama] * propio;
+    return v * SALE[rama] * propio * (DEL_CAMPO.has(rama) ? (CAMPO.get(pais) ?? 1) : 1);
   });
   const total = Math.max(1, suma(suyos));
   return suyos.map((n) => n / total);

@@ -253,6 +253,7 @@ const LLEGA_CADA_MES = {
   politicaMonetaria: true,
   combustibles: true,
   minerales: true,
+  mercado: true,
   ramas: true,
   contratos: true,
   aduanas: true,

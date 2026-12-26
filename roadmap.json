@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.58.0",
-  "actualizado": "2026-12-26T19:43:23Z",
+  "actualizado": "2026-12-26T19:55:15Z",
   "faseActiva": "fase-58",
   "ultimaSesion": {
     "fecha": "2026-12-26",
     "resumen": "Fase 57 cerrada (v0.58.0). Empezada la Fase 58: relaciones entre países con lo de 2010 (alianzas, amistades y conflictos), que cambian con aranceles, contratos, tratados y sanciones. El jugador pide mejorar el comercio a fondo: va en los ajustes de la Fase 57.",
-    "siguientePaso": "Mejorar el comercio (petición del jugador): ajustes f57-a1 a f57-a8, en las versiones 0.58.1 a 0.58.3; después, f58-t2 (imagen internacional).",
+    "siguientePaso": "f57-a2: pantalla «Mercado mundial»; después, el resumen del comercio (f57-a3) y la versión 0.58.1.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.0 (fases 36 a 57). Mientras tanto se sigue con la Fase 58 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58) y 58 (59 a 63), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2817,17 +2817,17 @@
           "titulo": "Más productos (de 28 a unos 45, también servicios), y cada país con los suyos: vino, café, chips, barcos…",
           "version": "0.58.1",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-a2",
           "titulo": "Pantalla «Mercado mundial»: el precio de cada producto y su historia, quién lo vende, quién lo compra y el puesto del país",
           "version": "0.58.1",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         },
         {

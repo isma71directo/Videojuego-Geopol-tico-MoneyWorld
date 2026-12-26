@@ -47,6 +47,7 @@ import { ponerEmpresas, type Empresas } from './empresas';
 import { ponerComercio, type ComercioPais } from './comercio';
 import type { Aduana } from './aranceles';
 import type { Contrato } from './contratos';
+import { ponerMercado, type MercadoMundial } from './mercado-mundial';
 import type { Queja, Respuesta, Votacion } from './decidir-aranceles';
 import type { Sancion, Tratado, TratadoRoto } from './libre-comercio';
 import type { Propuesta } from './decidir-tratados';
@@ -180,6 +181,8 @@ export interface Partida {
   minerales?: MercadoDeMinerales;
   /** Lo que hacen todos los países en cada sector, lo que falta y lo que cuesta (Fase 52). */
   ramas?: MundoRamas;
+  /** El precio en el mundo de cada producto que hace un sector, y las cosechas que lo cambian. */
+  mercado?: MercadoMundial;
   /** Los contratos para vender un producto entre dos países (Fase 57). */
   contratos?: Contrato[];
   /** La política comercial de cada país o unión aduanera que ha cambiado algo (Fase 57). */
@@ -427,6 +430,7 @@ export function crearPartida(
   ponerEmpresas(partida);
   ponerInversores(partida);
   ponerComercio(partida);
+  ponerMercado(partida);
   return partida;
 }
 

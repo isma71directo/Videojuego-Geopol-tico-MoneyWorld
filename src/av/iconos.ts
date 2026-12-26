@@ -96,6 +96,23 @@ import pez from './iconos/pez.svg?raw';
 import gota from './iconos/gota.svg?raw';
 import saco from './iconos/saco.svg?raw';
 import filete from './iconos/filete.svg?raw';
+import lata from './iconos/lata.svg?raw';
+import cafe from './iconos/cafe.svg?raw';
+import vaina from './iconos/vaina.svg?raw';
+import leche from './iconos/leche.svg?raw';
+import papel from './iconos/papel.svg?raw';
+import copa from './iconos/copa.svg?raw';
+import azucar from './iconos/azucar.svg?raw';
+import aceite from './iconos/aceite.svg?raw';
+import tela from './iconos/tela.svg?raw';
+import zapato from './iconos/zapato.svg?raw';
+import plastico from './iconos/plastico.svg?raw';
+import abono from './iconos/abono.svg?raw';
+import ladrillos from './iconos/ladrillos.svg?raw';
+import satelite from './iconos/satelite.svg?raw';
+import lavadora from './iconos/lavadora.svg?raw';
+import turbina from './iconos/turbina.svg?raw';
+import contenedor from './iconos/contenedor.svg?raw';
 import bidon from './iconos/bidon.svg?raw';
 import televisor from './iconos/televisor.svg?raw';
 import excavadora from './iconos/excavadora.svg?raw';
@@ -456,6 +473,23 @@ const ICONOS = {
   gota,
   saco,
   filete,
+  lata,
+  cafe,
+  vaina,
+  leche,
+  papel,
+  copa,
+  azucar,
+  aceite,
+  tela,
+  zapato,
+  plastico,
+  abono,
+  ladrillos,
+  satelite,
+  lavadora,
+  turbina,
+  contenedor,
   bidon,
   televisor,
   excavadora,

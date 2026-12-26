@@ -32,6 +32,8 @@
     "publicos": 0,
     "ocio": 0.03
   },
+  "$comentarioCampo": "«campo»: cuánto de lo que da la tierra y el mar vende fuera cada país (1, como los demás; menos, se come en casa).",
+  "campo": "USA1.8 BRA2.2 ARG2.6 AUS2.4 NZL3 CAN1.8 NLD2.6 FRA1.5 ESP1.5 THA1.6 VNM1.1 UKR1.8 RUS0.8 CHL2 ECU1.8 CRI2 CIV2 GHA1.5 COL1.4 URY2.5 PRY2.5 DNK2 BEL2 IRL2 MYS1.2 KEN1.6 SWE1.5 FIN1.5 HND1.6 GTM1.5 PER1.2 KAZ1.2 HUN1.5 BGR1.5 NOR1.4 ISL2 MAR1.1 IND0.3 CHN0.35 IDN0.6 NGA0.2 PAK0.4 BGD0.15 ETH0.45 COD0.12 TZA0.5 UGA0.7 NPL0.15 MMR0.4 SDN0.3 AFG0.3 PHL0.5 TUR0.75 IRN0.35 EGY0.5 JPN0.25 KOR0.3 DZA0.1 VEN0.2 IRQ0.1 SAU0.4 YEM0.3",
   "propio": [0.7, 0.4, 3],
   "materias": [1.6, 0.05, 3],
   "petroleo": [0.1, 1.9],

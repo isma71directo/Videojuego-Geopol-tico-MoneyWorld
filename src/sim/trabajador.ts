@@ -32,6 +32,7 @@ import { sistemaComercio } from './decidir-comercio';
 import { sistemaAranceles } from './decidir-aranceles';
 import { sistemaTratados } from './decidir-tratados';
 import { sistemaRelaciones } from './relaciones';
+import { sistemaMercadoMundial } from './mercado-mundial';
 import { sistemaContratos } from './decidir-contratos';
 import { sistemaInversores } from './decidir-inversores';
 import { sistemaRamas } from './decidir-ramas';
@@ -89,6 +90,7 @@ const sistemas = [
   sistemaRelaciones,
   sistemaTratados,
   sistemaAranceles,
+  sistemaMercadoMundial,
   sistemaContratos,
   sistemaComercio,
   sistemaEconomia,

@@ -19,6 +19,7 @@ import {
   precioDe2010,
   precioDeHoy,
   ramaDe,
+  repartoDe,
   type Bien,
   type LoQueHay,
 } from './bienes';
@@ -113,14 +114,16 @@ export function ventasNuevas(
   const estado = partida.paises[vende];
   if (!conComercio(estado)) return 0;
   const vale = cantidad * precioDeHoy(partida, bien);
+  const propio = esCombustible(bien) || esMineral(bien);
+  const suyo = propio ? { hace: 1 } : repartoDe(vende)[bien];
   const ya =
     estado.economia.pib *
     estado.economia.demanda.exportaciones *
     (parteDe(vende, compra) / 100) *
-    loQueExporta(partida, vende, estado)[sitioDeRama(ramaDe(bien))]!;
+    loQueExporta(partida, vende, estado)[sitioDeRama(ramaDe(bien))]! *
+    suyo.hace;
   const [antes, nuevo] = E.nuevo as [number, number];
-  const suyo = esCombustible(bien) || esMineral(bien) ? E.propio : 1;
-  return suyo * (antes * Math.min(vale, ya) + nuevo * Math.max(0, vale - ya));
+  return (propio ? E.propio : 1) * (antes * Math.min(vale, ya) + nuevo * Math.max(0, vale - ya));
 }
 
 /** Lo que se paga al año de más (o de menos) que al precio de hoy (dólares de 2010). */
@@ -240,7 +243,9 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
     if (hay && !esCombustible(c.bien) && !esMineral(c.bien)) {
       const rama = ramaDe(c.bien);
       const hace = Math.max(1, hay.hace * precioDeHoy(partida, c.bien));
-      de.pedidos[rama] = (de.pedidos[rama] ?? 0) + nuevas / hace;
+      // (De todo lo que hace el sector, la parte que es de este producto.)
+      de.pedidos[rama] =
+        (de.pedidos[rama] ?? 0) + (nuevas / hace) * repartoDe(c.vende)[c.bien].hace;
     }
     const gasta = hayEn(c.compra, c.bien)?.gasta ?? 0;
     if (gasta > 0) {
