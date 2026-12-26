@@ -231,7 +231,7 @@ g.ondas {
 }
 
 /* Las regiones a las que se lleva la red, en el mapa del mundo. */
-.cobertura-mapa__marca {
+.cobertura-mapa__marca:not([hidden]) {
   position: absolute;
   inset-block-start: -17px;
   inset-inline-start: -17px;

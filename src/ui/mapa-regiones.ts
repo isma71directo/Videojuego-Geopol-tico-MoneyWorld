@@ -6,6 +6,8 @@
 import { t } from '../i18n';
 import { capaPorId, colorDe, type CapaDatos } from '../map/capas';
 import { nombreRegion } from '../sim/regiones';
+import type { Trasvase } from '../sim/agua';
+import { ponerTrasvases } from './agua-mapa';
 import { ponerOndas } from './cobertura-mapa';
 import { svg } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
@@ -52,6 +54,8 @@ export interface OpcionesMapaRegiones {
   sinLuz?: readonly string[];
   /** Las regiones a las que se está llevando internet (tarea f48-t3). */
   antenas?: readonly string[];
+  /** El agua que se lleva de unas regiones a otras (tarea f49-t3). */
+  trasvases?: readonly Trasvase[];
 }
 /** El mapa, y cómo cambiar lo que enseña sin volver a dibujarlo. */
 export interface MapaDeRegiones {
@@ -108,6 +112,7 @@ export function mapaDeRegiones({
   luz,
   sinLuz = [],
   antenas,
+  trasvases,
   reparte,
 }: OpcionesMapaRegiones): MapaDeRegiones | null {
   const { regiones, vista } = lugares;
@@ -151,12 +156,13 @@ export function mapaDeRegiones({
   caminos.sort((a, b) => Number('elegido' in a.dataset) - Number('elegido' in b.dataset));
   dibujo.append(...caminos);
   if (movimientos) ponerMovimientos(dibujo, lugares, movimientos);
-  if (red || luz || antenas?.length) {
+  if (red || luz || antenas?.length || trasvases?.length) {
     const puntos = new Map(regiones.map((r) => [r.id, r.punto]));
     const punto = (id: string) => puntos.get(id);
     const unidad = Math.max(ancho, alto) / 100;
     if (red) ponerRedes(dibujo, red, punto, unidad);
     if (luz) ponerLuz(dibujo, luz, punto, unidad);
+    if (trasvases) ponerTrasvases(dibujo, trasvases, punto, unidad);
     if (antenas) ponerOndas(dibujo, antenas.map(punto), unidad);
   }
   contar(elegida);

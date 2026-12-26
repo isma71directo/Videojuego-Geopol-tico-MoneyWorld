@@ -14,6 +14,8 @@ para el proyecto. Los retratos se dibujan con código: son interpretaciones, nun
 | [OCDE, Financial market (tipos de interés a largo plazo)](https://data-explorer.oecd.org) | Tipo de interés del bono público a 10 años de 2008–2010 (40 países) | CC BY 4.0 |
 | [OCDE, Corporate income tax rates](https://data-explorer.oecd.org) | Tipo del impuesto de sociedades de 2010 (146 países) | CC BY 4.0 |
 | [Eurostat, cuentas de las administraciones públicas (gov_10a_main)](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table) | Gasto público extraordinario de 2010: rescates bancarios y otras operaciones de una sola vez (24 países) | CC BY 4.0 |
+| [Banco Mundial, World Development Indicators: agua (FAO, AQUASTAT)](https://data.worldbank.org/indicator/ER.H2O.INTR.K3) | Agua de los ríos y agua que gastan el campo, la industria y los hogares de cada país | CC BY 4.0 |
+| [NASA POWER](https://power.larc.nasa.gov) | Lluvia y temperatura normales de cada región | Dominio público |
 | [Banco Mundial, Human Capital Index](https://www.worldbank.org/en/publication/human-capital) | Nota media de los alumnos en los exámenes internacionales | CC BY 4.0 |
 | [Banco Mundial, Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | Estabilidad política y ausencia de violencia de 2008–2010 | CC BY 4.0 |
 | [FMI, Perspectivas de la economía mundial (WEO) y Monitor Fiscal](https://www.imf.org/external/datamapper) | Deuda, saldo fiscal, cuenta corriente, ingresos y gasto públicos y datos de respaldo | Reutilización con atribución, según las condiciones del FMI |

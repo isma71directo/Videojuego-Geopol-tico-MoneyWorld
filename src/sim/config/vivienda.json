@@ -1,5 +1,5 @@
 {
-  "$comentario": "La vivienda (Fase 49, GDD 6.5 bis): los hogares y las viviendas de cada región, lo que cuesta el alquiler y lo que decide el Gobierno. Motor en src/sim/vivienda.ts; lo de 2010, en vivienda-2010.json.",
+  "$comentario": "La vivienda (Fase 49, GDD 6.7 ter): los hogares y las viviendas de cada región, lo que cuesta el alquiler y lo que decide el Gobierno. Motor en src/sim/vivienda.ts; lo de 2010, en vivienda-2010.json.",
   "$comentarioRegiones": "Lo que cambia una región frente a la media del país, por cada unidad de más de ciudad y de renta (en logaritmo): los hogares por vivienda disponible, el alquiler y las viviendas públicas y los pisos turísticos.",
   "regiones": {
     "faltan": [0.1, 0.05],

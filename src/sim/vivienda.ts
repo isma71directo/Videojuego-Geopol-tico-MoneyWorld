@@ -1,5 +1,5 @@
 /**
- * La vivienda (Fase 49, GDD 6.5 bis): cuántas viviendas hay en cada región, cuántos hogares las buscan, lo que cuesta
+ * La vivienda (Fase 49, GDD 6.7 ter): cuántas viviendas hay en cada región, cuántos hogares las buscan, lo que cuesta
  * el alquiler y las personas sin hogar. Cada mes:
  *
  * - **Los hogares crecen** con los habitantes y porque cada vez vive menos gente en cada uno.

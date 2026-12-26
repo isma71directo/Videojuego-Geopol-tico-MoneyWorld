@@ -157,6 +157,10 @@ describe('motor de sonido', () => {
     'yacimientoEncontrado',
     'redNueva',
     'ciberataque',
+    // El agua (Fase 49).
+    'cortesDeAgua',
+    'vuelveElAgua',
+    'llegaElTrasvase',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

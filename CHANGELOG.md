@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.50.0 - 2026-12-26
+
+Fase 49: vivienda y agua.
+
+### Añadido
+
+- **El alquiler de cada región,** según los hogares que llegan, los ingresos y lo que se construye. Si pesa más, baja la popularidad, nacen menos hijos y más personas se quedan sin hogar.
+- **Vivienda pública por regiones:** se construye, se repara y se vende.
+- **Medidas sobre el alquiler:** límite al precio, ayudas, pisos turísticos y permisos para construir, con su previsión a 2, 5, 10 y 20 años.
+- **Personas sin hogar:** sin programa propio, albergues o una vivienda para cada persona.
+- **El agua de cada región:** lluvia, embalses, pozos y gasto. Hay años secos y años lluviosos.
+- **Obras de agua:** embalses, desaladoras y depuradoras, y trasvases entre regiones vecinas.
+- **Cortes de agua,** que empiezan por el campo, la industria, los hogares o todos por igual.
+- **Regadío y pozos:** modernizarlo, cambiar la tierra que se riega y limitar los pozos.
+- **Pestañas «Vivienda» y «Agua»** y capas **«Alquiler»** y **«Agua que se gasta»** en el mapa, con los embalses de las regiones secas y los trasvases.
+
+### Cambiado
+
+- Las sequías salen de la lluvia de cada región, y las presas producen menos electricidad cuando se vacían.
+
+### Corregido
+
+- Después de una huelga en los pozos, las centrales de gas de los países productores se quedaban paradas para siempre.
+
 ## 0.49.0 - 2026-12-26
 
 Fase 48: telecomunicaciones.

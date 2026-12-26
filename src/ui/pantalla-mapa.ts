@@ -114,6 +114,7 @@ import { crearObrasMapa } from './obras-mapa';
 import { vistaObras } from './obras-vista';
 import { vistaPanorama } from './panorama-infra';
 import { crearApagonMapa } from './apagon-mapa';
+import { crearAguaMapa } from './agua-mapa';
 import { crearCoberturaMapa } from './cobertura-mapa';
 import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-mapa';
 import { crearRedDeLuz } from './red-mapa';
@@ -2081,6 +2082,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       })
     : null;
   if (cobertura) lienzo.after(cobertura.elemento);
+  // Las regiones a las que les falta agua y los trasvases (tarea f49-t3).
+  const sequias = partida
+    ? crearAguaMapa(mapa, partida, (region) => {
+        mirarAgua(partida, 'regiones', region);
+        abrirElemento('infraestructuras', 'agua');
+      })
+    : null;
+  if (sequias) lienzo.after(sequias.elemento);
   // Los contagios de una epidemia (tarea f40-t3), con su capa.
   const propagacion = partida
     ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
@@ -2136,12 +2145,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     flujos?.refrescar();
     apagones?.refrescar();
     if (cobertura?.refrescar().length) reproducir('coberturaEnElMapa');
+    sequias?.refrescar();
     movimientos?.colocar();
     redes?.colocar();
     redDeLuz?.colocar();
     flujos?.colocar();
     apagones?.colocar();
     cobertura?.colocar();
+    sequias?.colocar();
     obras?.refrescar();
     obras?.colocar();
     propagacion?.colocar();

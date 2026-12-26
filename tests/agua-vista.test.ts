@@ -4,11 +4,14 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import type { ConAgua } from '../src/sim/agua';
+import { decidirAgua } from '../src/sim/decidir-agua';
+import { SONIDO_TIPO } from '../src/ui/hechos-vista';
 import { crearAzar } from '../src/sim/azar';
 import { decidirGobierno, type AccionGobierno } from '../src/sim/gobierno';
 import { datoVivo } from '../src/sim/historial';
 import type { InfraCompleta } from '../src/sim/infraestructuras';
 import { crearPartida, type Partida } from '../src/sim/partida';
+import { crearAguaMapa } from '../src/ui/agua-mapa';
 import { loQueEsperaAgua, mirarAgua, vistaAgua, type ParteAgua } from '../src/ui/agua-vista';
 
 const { paises } = JSON.parse(
@@ -166,5 +169,63 @@ describe('la pantalla «Agua» (tarea f49-t4)', () => {
     ).toBeNull();
     const [egipto, noruega] = ['EGY', 'NOR'].map((id) => datoVivo(partida, id, 'esfuerzoDelAgua')!);
     expect(egipto!).toBeGreaterThan(noruega! * 5);
+  });
+});
+
+describe('el agua en el mapa (tarea f49-t3)', () => {
+  const mapa = {
+    enlacesDeRegiones: (a: string, b: string) => [[[100, 80], a === b ? [100, 80] : [200, 80]]],
+  };
+
+  it('marca las regiones secas, con lo que les queda, y deja de hacerlo cuando se recuperan', () => {
+    const partida = nueva();
+    const abrir = vi.fn();
+    const capa = crearAguaMapa(mapa as never, partida, abrir);
+    const marcas = () => capa.elemento.querySelectorAll<HTMLElement>('.agua-mapa__marca');
+    capa.refrescar();
+    expect(marcas()).toHaveLength(0);
+    const { agua, infraestructuras } = de(partida);
+    const k = Math.max(
+      ...agua.guarda.map((_, i) => (infraestructuras.redes.embalses.cap[i]! > 0 ? i : -1)),
+    );
+    const habia = agua.guarda[k]!;
+    agua.guarda[k] = 0;
+    agua.falta.campo[k] = 0.3;
+    capa.refrescar();
+    expect(marcas()).toHaveLength(1);
+    expect(marcas()[0]!.title).toMatch(/: falta el 30\s%/);
+    expect(marcas()[0]!.hasAttribute('data-cortes')).toBe(true);
+    expect(marcas()[0]!.style.transform).toBe('translate(100px, 50px)');
+    marcas()[0]!.click();
+    expect(abrir).toHaveBeenCalledWith(marcas()[0]!.dataset.region);
+    agua.guarda[k] = habia;
+    agua.falta.campo[k] = 0;
+    capa.refrescar();
+    expect(marcas()).toHaveLength(0);
+  });
+
+  it('dibuja los trasvases: en obras, sin agua; al abrirse, con el agua que corre', () => {
+    const partida = nueva();
+    const capa = crearAguaMapa(mapa as never, partida, vi.fn());
+    decidirAgua(partida, 'ESP', {
+      trasvase: { de: 'ESP-castilla-la-mancha', a: MURCIA, parte: 0.5 },
+    });
+    capa.refrescar();
+    const grupo = () => capa.elemento.querySelector<SVGElement>('[data-trasvase]')!;
+    expect(grupo().dataset.como).toBe('obras');
+    expect(grupo().querySelector('.trasvases__agua')).toBeNull();
+    de(partida).agua.trasvases![0]!.quedan = 0;
+    capa.refrescar();
+    expect(grupo().dataset.como).toBe('abierto');
+    expect(grupo().querySelector('.trasvases__agua')!.getAttribute('d')).toMatch(/^M100/);
+    decidirAgua(partida, 'ESP', { cierra: de(partida).agua.trasvases![0]!.id });
+    capa.refrescar();
+    expect(grupo()).toBeNull();
+  });
+
+  it('los cortes, el agua que vuelve y los trasvases tienen su sonido', () => {
+    expect(SONIDO_TIPO.faltaAgua).toBe('cortesDeAgua');
+    expect(SONIDO_TIPO.vuelveAgua).toBe('vuelveElAgua');
+    expect(SONIDO_TIPO.trasvaseListo).toBe('llegaElTrasvase');
   });
 });

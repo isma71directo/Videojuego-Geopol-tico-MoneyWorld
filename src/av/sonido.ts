@@ -116,6 +116,9 @@ export type Efecto =
   | 'buscaYacimiento'
   | 'yacimientoEncontrado'
   | 'redNueva'
+  | 'cortesDeAgua'
+  | 'vuelveElAgua'
+  | 'llegaElTrasvase'
   | 'ciberataque'
   | 'coberturaEnElMapa'
   | 'alertaHuelga'
@@ -565,6 +568,26 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.16, duracion: 0.12, frecuencia: 440, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.3, duracion: 0.12, frecuencia: 554.4, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.44, duracion: 0.34, frecuencia: 659.3, volumen: 0.13 },
+  ],
+  // Empiezan los cortes de agua: el grifo se queda sin fuerza y caen tres gotas, cada vez más separadas.
+  cortesDeAgua: [
+    { forma: 'ruido', inicio: 0, duracion: 0.26, frecuencia: 1500, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.28, duracion: 0.07, frecuencia: 1318.5, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.44, duracion: 0.07, frecuencia: 1046.5, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.68, duracion: 0.1, frecuencia: 784, volumen: 0.08 },
+  ],
+  // Vuelve el agua: la lluvia y dos notas que suben.
+  vuelveElAgua: [
+    { forma: 'ruido', inicio: 0, duracion: 0.6, frecuencia: 3200, volumen: 0.05 },
+    { forma: 'sine', inicio: 0.18, duracion: 0.14, frecuencia: 587.3, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.34, duracion: 0.3, frecuencia: 880, volumen: 0.11 },
+  ],
+  // Se abre un trasvase: la compuerta sube y el agua corre.
+  llegaElTrasvase: [
+    { forma: 'triangle', inicio: 0, duracion: 0.12, frecuencia: 146.8, volumen: 0.16 },
+    { forma: 'ruido', inicio: 0.08, duracion: 0.7, frecuencia: 1000, volumen: 0.08 },
+    { forma: 'triangle', inicio: 0.2, duracion: 0.16, frecuencia: 392, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.34, frecuencia: 587.3, volumen: 0.11 },
   ],
   // Una red nueva que empieza a funcionar: la señal busca y engancha.
   redNueva: [

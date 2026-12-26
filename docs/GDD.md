@@ -1255,6 +1255,42 @@ Atacar a otros países llega con los servicios secretos (Fase 60).
 
 Los parámetros están en `src/sim/config/telecom.json` y lo de 2010, en `src/sim/config/telecom-2010.json`.
 
+### 6.7 ter Cómo funcionan la vivienda y el agua (Fase 49)
+
+**El alquiler de cada región** se mide como la parte de los ingresos que se va en él. Sube cuando llegan más hogares que viviendas nuevas, cuando sube el precio de compra y cuando aumenta el paro, que recorta los ingresos. Las empresas construyen más donde faltan viviendas y hay crédito. Si el alquiler pesa más que en 2010, baja la popularidad, nacen menos hijos, se compra menos y más personas se quedan sin hogar; si pesa menos, ocurre lo contrario.
+
+**Lo que se puede hacer:**
+
+| Medida                        | A favor                                        | En contra                                                              |
+| ----------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| Construir vivienda pública    | Baja el alquiler de la región y da techo       | Cuesta dinero y años, y las empresas construyen algo menos             |
+| Vender vivienda pública       | El dinero llega de una vez                     | Se vende barata y queda menos para el futuro                           |
+| Limitar el precio             | Baja enseguida y gusta                         | Con los años se retiran viviendas, se construye menos y baja la confianza |
+| Ayudar a los inquilinos       | Alivia a quien menos gana                      | Se paga cada año y los dueños suben el precio                          |
+| Limitar los pisos turísticos  | Vuelven viviendas al alquiler                  | El comercio y la hostelería venden menos                               |
+| Dar permisos más rápidos      | Se construye más                               | Empeora el medio ambiente                                              |
+
+**Las personas sin hogar** aumentan con el alquiler y el paro. Hay tres maneras de atenderlas: sin programa propio, con albergues (baratos, se nota pronto y pocos salen de esa situación) o con una vivienda para cada persona (más caro, y cada año una parte deja de estar sin hogar).
+
+**El agua de cada región.** La lluvia cambia cada mes y tiene rachas: hay años secos y años lluviosos, y donde es seco llueve algo menos cada año. Lo que sobra se guarda en los embalses; cuando no llega, se saca de ellos y, después, de los pozos. Si se saca más de lo que se recupera, el agua subterránea se agota. Si aun así falta, hay cortes.
+
+**A quién se corta primero:** al campo (menos cosechas y alimentos más caros), a la industria (menos producción), a los hogares (la popularidad se hunde y empeora la sanidad) o a todos por igual.
+
+**Lo que se puede hacer:**
+
+- **Embalses:** guardan el agua de los años lluviosos. No dan más agua.
+- **Desaladoras:** dan agua llueva o no, y cuestan mucho cada año.
+- **Depuradoras:** mejoran el medio ambiente y la sanidad, y una parte del agua se vuelve a usar.
+- **Trasvases** entre regiones vecinas: la que recibe el agua lo celebra y la que la da protesta. Se cierran solos si a la que da no le sobra.
+- **El campo:** modernizar el regadío (ahorra agua y se paga cada año) o cambiar la tierra que se riega (más cosechas y más gasto, o al revés).
+- **Los pozos:** sin límite, con control o limitados. Limitarlos recupera el agua subterránea y deja menos para los años secos.
+
+**Los demás países** limitan el alquiler, dan ayudas o abren albergues si la situación empeora, y hacen obras de agua, modernizan el regadío o limitan los pozos cuando les falta. No siempre aciertan.
+
+**Dónde se ve.** En Política › Infraestructuras › Vivienda y › Agua, y en los ministerios de Vivienda y de Medio Ambiente. En el mapa del mundo, las capas «Alquiler» y «Agua que se gasta», un depósito con lo que queda en las regiones a las que les falta agua y los trasvases.
+
+Los parámetros están en `src/sim/config/vivienda.json` y `src/sim/config/agua.json`, y lo de 2010, en `vivienda-2010.json` y `agua-2010.json`.
+
 ### 6.8 Recursos naturales
 
 **Recursos:** petróleo, gas natural, carbón, uranio, hierro, cobre, aluminio (bauxita), níquel, litio, cobalto, tierras raras, oro, plata, fosfatos, madera, agua dulce, tierra cultivable, pesca.
@@ -3651,6 +3687,12 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Control de internet (Fase 48): cuatro niveles. Menos protestas a cambio de producción, popularidad y confianza. La justicia puede anularlo donde hay elecciones. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | Ciberataques (Fase 48): aumentan cada año. Un ataque fuerte bloquea un servicio, y se paga el rescate o se recuperan los datos. Atacar a otros llega en la Fase 60. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | Centros de datos (Fase 48): van donde hay electricidad barata, buena conexión, internet libre o ayudas. Dan producción y gastan electricidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Precio de la vivienda (Fase 49): cada región tiene su alquiler y su precio de compra, según los hogares que llegan, los ingresos y lo que se construye. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Contra el alquiler caro (Fase 49): vivienda pública por regiones, límite al precio, ayudas a los inquilinos, límite a los pisos turísticos y permisos para construir, cada uno con ventajas e inconvenientes. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Personas sin hogar (Fase 49): tres maneras de atenderlas, sin programa, con albergues o con una vivienda para cada persona. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | El agua (Fase 49): cada región tiene sus ríos, sus embalses, sus pozos y su gasto. Las sequías los vacían. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Si falta agua (Fase 49): se decide a quién se corta primero, y se construyen embalses, desaladoras y depuradoras. También se decide sobre el regadío y los pozos. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Trasvases (Fase 49): entre regiones vecinas del mismo país. La región que da el agua protesta. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

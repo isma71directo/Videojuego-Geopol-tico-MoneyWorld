@@ -1,5 +1,5 @@
 /**
- * El agua (Fase 49, GDD 6.5 bis): la que llega a cada región, la que se guarda en los embalses y la que gastan el
+ * El agua (Fase 49, GDD 6.7 ter): la que llega a cada región, la que se guarda en los embalses y la que gastan el
  * campo, la industria y los hogares. Cada mes:
  *
  * - **Llueve más o menos de lo normal,** y un mes se parece al anterior: hay sequías de años, sobre todo donde es seco.

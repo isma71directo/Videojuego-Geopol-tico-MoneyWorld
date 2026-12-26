@@ -320,6 +320,7 @@ function lasRegiones(contexto: Contexto): HTMLElement[] {
               texto,
               elegida: mirada.region,
               alElegir: elegir,
+              ...(estado.agua.trasvases ? { trasvases: estado.agua.trasvases } : {}),
             }),
             ...(opciones.verEnElMapa
               ? [

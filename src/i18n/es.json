@@ -10500,6 +10500,10 @@
         "faltaHogares": "Falta en los hogares",
         "cosechas": "Cosechas",
         "gasto": "Coste para el Estado, al año"
+      },
+      "enElMapa": {
+        "cortes": "{region}: falta el {n} del agua",
+        "poca": "{region}: embalses al {n}"
       }
     }
   },
@@ -10926,7 +10930,10 @@
       "yacimientoEncontrado": "Petróleo y gas: yacimiento encontrado",
       "redNueva": "Internet: red nueva en marcha",
       "ciberataque": "Internet: ciberataque",
-      "coberturaEnElMapa": "Internet: cobertura en el mapa"
+      "coberturaEnElMapa": "Internet: cobertura en el mapa",
+      "cortesDeAgua": "Empiezan los cortes de agua",
+      "vuelveElAgua": "Vuelve el agua",
+      "llegaElTrasvase": "Se abre un trasvase"
     },
     "economia": {
       "titulo": "Economía de un país",

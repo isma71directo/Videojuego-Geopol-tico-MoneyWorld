@@ -1,5 +1,5 @@
 {
-  "$comentario": "El agua (Fase 49, GDD 6.5 bis): la que llega por los ríos a cada región, la que se guarda, la que se gasta y lo que pasa cuando falta. Motor en src/sim/agua.ts; lo de 2010, en agua-2010.json.",
+  "$comentario": "El agua (Fase 49, GDD 6.7 ter): la que llega por los ríos a cada región, la que se guarda, la que se gasta y lo que pasa cuando falta. Motor en src/sim/agua.ts; lo de 2010, en agua-2010.json.",
   "$comentarioLluvia": "Lo que llueve frente a lo normal: cada mes se parece al anterior («sigue»), con «pais» de parte común a todo el país. «varia»: lo que cambia, más donde menos llueve ([fijo, de más, con cuántos mm se reduce a un tercio]). «limites», frente a lo normal. «menos»: lo que llueve de menos cada año donde es seco.",
   "lluvia": {
     "sigue": 0.93,

@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.49.0",
-  "actualizado": "2026-12-26T09:10:26Z",
-  "faseActiva": "fase-49",
+  "versionActual": "0.50.0",
+  "actualizado": "2026-12-26T09:15:42Z",
+  "faseActiva": "fase-50",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 49 casi terminada: el alquiler, la vivienda pública y las personas sin hogar; el agua por regiones, con embalses, desaladoras, depuradoras, trasvases y cortes; y las pantallas «Vivienda» y «Agua», con sus capas del mapa. Corregido un fallo de la Fase 47: las centrales de gas de los países productores se quedaban paradas.",
-    "siguientePaso": "Terminar el audiovisual de la Fase 49 (sequías en el mapa y sonidos) y cerrar la versión 0.50.0.",
+    "resumen": "Cerrada la Fase 49 (v0.50.0): alquiler por regiones, vivienda pública, medidas sobre el alquiler, personas sin hogar, agua por regiones con sequías, embalses, desaladoras, depuradoras, trasvases y cortes, y las pantallas «Vivienda» y «Agua». Con ella termina la etapa Alfa 2. Corregido también un fallo de la Fase 47 (centrales de gas paradas).",
+    "siguientePaso": "Fase 50 (recursos naturales): f50-t1, reservas y producción por país y región.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.49.0 (fases 36 a 48). Mientras tanto se sigue con la Fase 49 en la misma rama.",
-      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, obras de agua; 22, trasvases entre regiones.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.50.0 (fases 36 a 49). Mientras tanto se sigue con la Fase 50 en la misma rama.",
+      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2487,7 +2487,7 @@
       "dependeDe": ["fase-48"],
       "hechoCuando": "Todos los ministerios de servicios tienen contenido real",
       "pruebaJugador": "Construir vivienda pública y ver el precio del alquiler",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f49-t1",
@@ -2513,9 +2513,9 @@
         {
           "id": "f49-t3",
           "titulo": "Audiovisual: iconos de vivienda y agua",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5840,6 +5840,21 @@
         "Ciberseguridad y ciberataques con rescate: pagar o recuperar los datos",
         "Centros de datos que buscan electricidad barata, buena conexión e internet libre",
         "Pestaña «Internet» en Infraestructuras y en el Ministerio de Telecomunicaciones, y capa «Conexión a internet» en el mapa"
+      ]
+    },
+    {
+      "version": "0.50.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Alquiler y precio de compra en cada región, según los hogares que llegan, los ingresos y lo que se construye",
+        "Vivienda pública por regiones: se construye, se repara y se vende",
+        "Límite al alquiler, ayudas a los inquilinos, límite a los pisos turísticos y permisos para construir, cada uno con ventajas e inconvenientes",
+        "Personas sin hogar: sin programa propio, con albergues o con una vivienda para cada persona",
+        "Agua por regiones: lluvia, embalses, pozos y lo que gastan el campo, la industria y los hogares; las sequías vacían los embalses",
+        "Embalses, desaladoras y depuradoras, y trasvases entre regiones vecinas",
+        "Cortes de agua: se decide a quién se corta primero; modernizar el regadío, cambiar la tierra que se riega y limitar los pozos",
+        "Pestañas «Vivienda» y «Agua» en Infraestructuras y en sus ministerios, y capas «Alquiler» y «Agua que se gasta» en el mapa",
+        "Corregido: las centrales de gas de los países productores ya no se quedan paradas para siempre después de una huelga en los pozos"
       ]
     }
   ]
