@@ -22,6 +22,7 @@ import {
   DEFINICIONES,
   economiaSumergida,
   GRUPOS,
+  DECIDIDOS_APARTE,
   IMPUESTOS,
   picoDe,
   propuestaDe,
@@ -179,6 +180,8 @@ export interface OpcionesImpuestos {
   borrador?: BorradorImpuestos;
   /** Lleva lo que se prepara al simulador (tarea f25-t2). */
   simular?: (borrador: BorradorImpuestos) => void;
+  /** Abre la política comercial, donde se deciden los aranceles (Fase 57). */
+  verAranceles?: () => void;
 }
 export interface VistaImpuestos {
   readonly elemento: HTMLElement;
@@ -622,6 +625,23 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           );
           return;
         }
+        // (Los aranceles se deciden con el comercio: Fase 57.)
+        if (DECIDIDOS_APARTE.has(k)) {
+          const ir = opciones.verAranceles;
+          const boton = el(
+            'button',
+            { type: 'button', class: 'boton boton--pequeno', 'data-ir': 'comercio/politica' },
+            t('juego.aranceles.ver'),
+          );
+          boton.addEventListener('click', () => ir?.());
+          cuerpo.replaceChildren(
+            el('p', { class: 'presupuesto-ministerio__nota' }, t(`juego.impuestos.ayudas.${k}`)),
+            fichaDe(k, !ministerio),
+            el('p', {}, t('juego.aranceles.enImpuestos')),
+            ...(ir ? [el('div', { class: 'impuestos__acciones' }, boton)] : []),
+          );
+          return;
+        }
         cuerpo.replaceChildren(
           el('p', { class: 'presupuesto-ministerio__nota' }, t(`juego.impuestos.ayudas.${k}`)),
           fichaDe(k, !ministerio),
@@ -702,6 +722,7 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         !tiene(k) &&
         !enCamino.has(k) &&
         !enTramite.has(k) &&
+        !DECIDIDOS_APARTE.has(k) &&
         sePuedeCrear(impuestos, k),
     );
     const crear = el(

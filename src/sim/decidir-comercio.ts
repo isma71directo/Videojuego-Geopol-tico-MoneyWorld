@@ -4,10 +4,12 @@
  * quitan clientes. A quién vende cada uno está en comercio.ts. Parámetros en config/comercio.json. Motor puro, sin interfaz.
  */
 import { avisar, type Acontecimiento } from './acontecimientos';
+import type { ClaseMedida, Grupo } from './aranceles';
 import type { Azar } from './azar';
 import type { Bien } from './bienes';
 import { bancoDelPais } from './uniones';
 import {
+  aparteDeLoQueCompra,
   conComercio,
   kilometros,
   loQueLeFalta,
@@ -57,6 +59,19 @@ export interface HechoComercio {
   contrato?: Pick<Contrato, 'id' | 'bien' | 'cantidad' | 'precio' | 'hasta'> & { papel: Papel };
   bien?: Bien;
   rompe?: string;
+  /** Un arancel, una cuota o una ayuda a la exportación (Fase 57): de qué productos, cómo estaba y cómo queda. */
+  grupo?: Grupo;
+  medida?: ClaseMedida;
+  antes?: number;
+  ahora?: number;
+  /** La unión aduanera que lo decide, quién lo pide, los votos a favor (y de cuántos) y si sale. */
+  union?: string;
+  pide?: string;
+  votos?: [favor: number, todos: number];
+  gana?: boolean;
+  /** Quién ha denunciado a quién ante la OMC, y el día que cuenta. */
+  denuncia?: string;
+  fecha?: string;
 }
 /** Los sectores que se pueden vender fuera con una misión (el petróleo, el gas y las minas ya tienen su mercado). */
 export const RAMAS_QUE_SALEN: readonly Rama[] = RAMAS.filter(
@@ -123,9 +138,9 @@ export function preverMision(
   // Lo que suma y lo que resta.
   const encaje = conRamas(estado) ? encajeDe(pais, estado, rama).nota : 0.5;
   const falta = loQueLeFalta(partida, con, otro)[sitioDeRama(rama)]!;
-  const { compra, lazos, contratos, rivales } = porQueCambia(estado, con, mundo);
+  const va = porQueCambia(estado, con, mundo);
   const parte =
-    (parteDe(pais, con) / 100) * Math.exp(compra + lazos + contratos + rivales - x.piden);
+    (parteDe(pais, con) / 100) * Math.exp(va.compra + aparteDeLoQueCompra(va) - x.piden);
   por.base = T.base;
   por.encaje = T.encaje * (encaje - 0.5);
   por.falta = T.falta * Math.log(falta);
@@ -137,8 +152,8 @@ export function preverMision(
   por.acuerdo = hayAcuerdo(partida, pais, con) ? T.acuerdo : 0;
   por.moneda = entre(-T.barata * (economia.exterior?.notado ?? 0), -0.15, 0.15);
   por.saturado = -T.saturado * Math.max(0, parte - 0.1);
-  por.seguida = -T.seguida * Math.min(3, lazos / 0.25);
-  por.crisis = entre(T.crisis * (compra - mundo.media), -0.2, 0.08);
+  por.seguida = -T.seguida * Math.min(3, va.lazos / 0.25);
+  por.crisis = entre(T.crisis * (va.compra - mundo.media), -0.2, 0.08);
   const [poco, mucho] = T.limites as [number, number];
   const bien = entre(
     Object.values(por).reduce((n, p) => n + p, 0),
@@ -185,15 +200,15 @@ function ganarClientes(
   mundo: MundoComercio,
 ): void {
   const { comercio: x } = estado;
-  const { compra, lazos, contratos, rivales } = porQueCambia(estado, con, mundo);
+  const por = porQueCambia(estado, con, mundo);
   const tenia =
     ventasFuera(estado) *
     (parteDe(pais, con) / 100) *
-    Math.exp(compra + lazos + contratos + rivales - x.piden - x.gana);
+    Math.exp(por.compra + aparteDeLoQueCompra(por) - x.piden - x.gana);
   const sube = Math.log(1 + ventas / Math.max(1, tenia));
   // (A quien se vendía muy poco se le puede vender muchas veces más.)
   const tope = Math.max(Z.maximo, parteDe(pais, con) < 0.5 ? 3 * Z.maximo : 0);
-  (x.lazos ??= {})[con] = Math.round(1e5 * Math.min(tope, lazos + sube)) / 1e5;
+  (x.lazos ??= {})[con] = Math.round(1e5 * Math.min(tope, por.lazos + sube)) / 1e5;
 }
 /** Los países a los que más conviene enviar una misión para un sector: por lo que se espera vender. */
 export function mejoresDestinos(
@@ -259,9 +274,12 @@ function apuntarGasto(estado: ConComercio): void {
   const { comercio: x, economia, presupuesto } = estado;
   const nivel = x.seguro ?? 0;
   const cae = Math.max(0, -D.pasa * (x.piden - x.normal));
-  // (Y lo que cuestan, o dan, los contratos: Fase 57.)
+  // (Y lo que cuestan, o dan, los contratos, las ayudas a la exportación y los aranceles especiales: Fase 57.)
   const gasto =
-    ventasFuera(estado) * (S.prima[nivel]! + S.cubre[nivel]! * S.paga * cae) + (x.cuesta ?? 0);
+    ventasFuera(estado) * (S.prima[nivel]! + S.cubre[nivel]! * S.paga * cae) +
+    (x.cuesta ?? 0) +
+    (x.ayuda ?? 0) -
+    (x.recauda ?? 0);
   if (gasto) {
     x.gasto = Math.round(gasto);
     presupuesto!.transversales.comercio = gasto * economia.nivelPrecios;

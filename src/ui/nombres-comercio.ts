@@ -5,6 +5,7 @@ import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoComercio } from '../sim/decidir-comercio';
 import { porCiento } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
+import { cifrasDeAranceles, datosDeAranceles, nombreAduana } from './nombres-aranceles';
 import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
 import { nombreRama } from './nombres-ramas';
 
@@ -41,7 +42,7 @@ export function datosDeComercio({
 }: Pick<Acontecimiento, 'comercio' | 'pais'>): Record<string, string> {
   if (!h) return {};
   return {
-    paisCon: h.con ? nombrePais(h.con) : '',
+    paisCon: h.con ? nombreAduana(h.con) : '',
     sectorComercio: h.rama ? nombreRama(h.rama).toLocaleLowerCase('es') : '',
     parteComercio: porCiento(h.parte ?? 0),
     cambioComercio: porCiento(Math.abs(h.cambio ?? 0)),
@@ -49,6 +50,7 @@ export function datosDeComercio({
     seguroTitular: t(`${v}.seguro.${h.seguro ?? 0}.titular`),
     seguroTexto: t(`${v}.seguro.${h.seguro ?? 0}.texto`),
     ...datosDelContrato(pais, h),
+    ...datosDeAranceles(pais, h),
   };
 }
 export function cifrasDeComercio(
@@ -63,6 +65,7 @@ export function cifrasDeComercio(
     if (h.ventas) cifras.push(['contratoCobra', dolares(h.ventas), 'bien']);
     return cifras;
   }
+  if (h.grupo) return cifrasDeAranceles(h);
   if (h.ventas)
     cifras.push([
       h.ventas > 0 ? 'comercioNuevas' : 'comercioPerdidas',

@@ -212,6 +212,8 @@ export interface EconomiaPais {
   conexion?: number;
   /** Lo que venden más o menos fuera por lo que compran sus clientes y los que gana o pierde (logaritmo; Fase 56, src/sim/comercio.ts). */
   clientes?: number;
+  /** Lo que compran de más o de menos fuera por los aranceles y las cuotas del país (logaritmo; Fase 57, src/sim/aranceles.ts). */
+  compras?: number;
   /**
    * Alertas en que está ahora (tarea f16-t4; solo las del país del jugador). Sin ellas, aún no
    * se ha mirado: la primera vez se anotan sin avisar.
@@ -671,7 +673,9 @@ function comercioCon(
     Math.exp(economia.clientes ?? 0);
   return {
     exportaciones: exportaciones * (1 + propio * (vende - 1)),
-    importaciones: importaciones * (1 + propio * (Math.exp(com.importaciones * notado) - 1)),
+    importaciones:
+      importaciones *
+      (1 + propio * (Math.exp(com.importaciones * notado + (economia.compras ?? 0)) - 1)),
   };
 }
 

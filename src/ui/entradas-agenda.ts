@@ -18,10 +18,12 @@ import { nombreDeHuelga } from './nombres-huelgas';
 import type { Partida } from '../sim/partida';
 import type { IdPersonaje } from '../sim/personajes';
 import type { Ministerio } from '../sim/presupuesto';
+import { aduanaDe } from '../sim/tratados';
 import { describirCambio, ES_DE_IMPUESTOS } from './cambios-presupuesto';
 import type { MarcaDia } from './componentes/calendario';
 import { propio } from './consejo-vista';
 import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
+import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { elBancoInicial } from './nombres-banco';
 import { bienEnFrase } from './nombres-bienes';
 import { nombreEmpresa } from './nombres-empresas';
@@ -70,6 +72,8 @@ const deLaCita = (cita: Cita): Entrada => ({
 });
 
 const ICONOS: Record<ClaseFecha, NombreIcono> = {
+  union: 'urna',
+  omc: 'ley',
   votacion: 'urna',
   tribunales: 'ley',
   huelga: 'megafono',
@@ -137,6 +141,25 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       return {
         texto: texto({ pais: nombrePais(quien), bien: bienEnFrase(bien) }),
         ir: 'comercio/contratos',
+      };
+    }
+    case 'union':
+      return {
+        texto: texto({
+          union: nombreAduana(x.votacion.union),
+          cambio: describirArancel(x.votacion.cambio),
+        }),
+        ir: 'comercio/politica',
+      };
+    case 'omc': {
+      const { queja } = x;
+      const suya = aduanaDe(queja.contra) === queja.contra ? queja.contra : aduanaDe(queja.contra);
+      return {
+        texto: texto(
+          { contra: nombreAduana(suya), de: nombreAduana(queja.de) },
+          queja.hasta ? 'omcPlazo' : 'omc',
+        ),
+        ir: 'comercio/politica',
       };
     }
     case 'firma':

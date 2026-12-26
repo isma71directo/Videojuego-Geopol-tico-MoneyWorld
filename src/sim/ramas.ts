@@ -15,6 +15,7 @@
  */
 import type { Azar } from './azar';
 import contratos from './config/contratos.json';
+import { empujeDeBarreras } from './barreras';
 import config from './config/ramas.json';
 import reparto from './config/sectores-2010.json';
 import { conCombustibles } from './combustibles';
@@ -576,7 +577,15 @@ export const mirarHoy = (partida: Partida, pais: string, estado: ConRamas): DeHo
   notas: notasDe(estado),
 });
 /** Por qué cambia lo que pesa un sector. */
-export const MOTIVOS = ['necesita', 'costes', 'moneda', 'demanda', 'precio', 'mundo'] as const;
+export const MOTIVOS = [
+  'necesita',
+  'costes',
+  'moneda',
+  'demanda',
+  'precio',
+  'aranceles',
+  'mundo',
+] as const;
 export type Motivo = (typeof MOTIVOS)[number];
 /** Lo que empuja a cada sector desde 2010 (logaritmo), por partes y en el orden de MOTIVOS. */
 export function empujes(
@@ -620,6 +629,8 @@ export function empujes(
         // (Y lo que le piden los contratos con otros países: Fase 57.)
         C.sector * Math.log(1 + Math.max(-0.5, estado.comercio?.pedidos?.[RAMAS[i]!] ?? 0)),
       D.precio * precio,
+      // (Las barreras al comercio, propias y ajenas: Fase 57.)
+      estado.comercio ? empujeDeBarreras(RAMAS[i]!, f, estado.comercio) : 0,
       (f.crece ?? 0) * anios,
     ];
   });

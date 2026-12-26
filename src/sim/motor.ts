@@ -255,6 +255,11 @@ const LLEGA_CADA_MES = {
   minerales: true,
   ramas: true,
   contratos: true,
+  aduanas: true,
+  quejas: true,
+  votaciones: true,
+  // (Lo que van a responder los demás no se sabe hasta que lo hacen.)
+  responden: false,
   // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
   fecha: true,
   // Llegan en cuanto cambian, con su propio mensaje.
@@ -294,8 +299,8 @@ export function ponerElMes(partida: Partida, copia: Partida): void {
 export interface GobiernoMotor {
   tipo: 'gobierno';
   propio: Partial<EstadoPais>;
-  /** Los contratos entre países (Fase 57). */
-  contratos?: Partida['contratos'];
+  /** Los contratos entre países, los aranceles, las denuncias y lo que se vota en las uniones aduaneras (Fase 57). */
+  exterior?: Pick<Partida, 'contratos' | 'aduanas' | 'quejas' | 'votaciones'>;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
 }
@@ -464,7 +469,12 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         propio: Object.fromEntries(
           CAMPOS_AL_DECIDIR.map((campo) => [campo, propio[campo]]),
         ) as Partial<EstadoPais>,
-        contratos: partida!.contratos,
+        exterior: {
+          contratos: partida!.contratos,
+          aduanas: partida!.aduanas,
+          quejas: partida!.quejas,
+          votaciones: partida!.votaciones,
+        },
         ...(suyo
           ? {
               otro: {

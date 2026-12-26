@@ -35,6 +35,7 @@ import { ponerTelecom } from '../sim/telecom';
 import { ponerAgua } from '../sim/agua';
 import { ponerMinerales } from '../sim/mercado-recursos';
 import { ponerEmpresas } from '../sim/empresas';
+import { igualarAranceles } from '../sim/aranceles';
 import { ponerComercio } from '../sim/comercio';
 import { ponerInversores } from '../sim/inversores';
 import { ponerRamas } from '../sim/ramas';
@@ -485,6 +486,7 @@ export async function cambiarDePartida(
   ponerInversores(partida);
   // (Y su comercio con los demás países, tarea f56-t1.)
   ponerComercio(partida);
+  igualarAranceles(partida);
   opciones.alCargar(partida, ranura);
   return true;
 }

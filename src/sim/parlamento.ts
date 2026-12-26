@@ -24,6 +24,7 @@ import {
   conImpuesto,
   DEFINICIONES,
   GRUPOS,
+  DECIDIDOS_APARTE,
   IMPUESTOS,
   picoDe,
   propuestaDe,
@@ -191,7 +192,7 @@ export function cambiosValidos(
   return cambios.filter((cambio): cambio is CambioImpuesto => {
     if (!('impuesto' in cambio)) return false;
     const k = cambio.impuesto;
-    if (!IMPUESTOS.includes(k) || vistos.has(k)) return false;
+    if (!IMPUESTOS.includes(k) || DECIDIDOS_APARTE.has(k) || vistos.has(k)) return false;
     const vale =
       cambio.tipo === 'crearImpuesto'
         ? !impuestos.activos[k] && sePuedeCrear(impuestos, k)
@@ -527,6 +528,7 @@ export function impuestoNuevoDeLaIa(
   const posibles = IMPUESTOS.filter(
     (k) =>
       !impuestos.activos[k] &&
+      !DECIDIDOS_APARTE.has(k) &&
       sePuedeCrear(impuestos, k) &&
       typeof valorDelImpuesto(impuestos, k) === 'number' &&
       votoDe(k) <= votoMaximo,

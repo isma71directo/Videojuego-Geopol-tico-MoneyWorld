@@ -257,7 +257,7 @@ export function consecuenciasDe(
 }
 
 /** Lo que cambian los precios (tanto por uno) si los impuestos ponen en ellos `puntos` del PIB más. */
-function loQueSubenLosPrecios(puntos: number, economia: EconomiaPais): number {
+export function loQueSubenLosPrecios(puntos: number, economia: EconomiaPais): number {
   const p = config.precios;
   const consumo = Math.max(p.consumoMinimo, economia.demandaBase.consumo);
   return (puntos / 100 / consumo) * (puntos < 0 ? p.bajada : 1);

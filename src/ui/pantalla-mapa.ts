@@ -128,6 +128,7 @@ import {
   trazosDeComercio,
 } from './comercio-mapa';
 import { comercioDeLaFicha, mirarComercio, vistaMercados, vistaSocios } from './comercio-vista';
+import { vistaAranceles } from './aranceles-vista';
 import { vistaContratos } from './contratos-vista';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
@@ -886,7 +887,7 @@ export function abrirPantallaMapa(
           impuestosEnTramite(partida.paises[partida.jugador.paisId]?.gabinete);
         const antes = new Set(enTramite().map(({ id }) => id));
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
-        partida.contratos = mensaje.contratos;
+        Object.assign(partida, mensaje.exterior);
         // (Una ley de impuestos que se acaba de registrar: tarea f34-a2.)
         for (const { id, cambios, vota } of enTramite()) {
           if (!antes.has(id)) impuestosPresentados({ cambios, vota });
@@ -1303,6 +1304,11 @@ export function abrirPantallaMapa(
     ir: 'comercio/contratos',
     alPulsar: () => void abrirElemento('comercio', 'contratos'),
   };
+  const verAranceles = {
+    texto: t('juego.aranceles.ver'),
+    ir: 'comercio/politica',
+    alPulsar: () => void abrirElemento('comercio', 'politica'),
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1387,6 +1393,7 @@ export function abrirPantallaMapa(
       return verInversion('ver');
     }
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
+    if (hecho?.comercio?.grupo) return verAranceles;
     if (hecho?.comercio && partida) return verComercio(hecho);
     if (hecho?.empresa && !hecho.votacion)
       return verEmpresa(hecho.empresa, hecho.tipo === 'empresaEnCrisis');
@@ -2029,10 +2036,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       verEnElMapa: verComercioEnElMapa,
       irAMercados: () => void abrirElemento('comercio', 'mercados'),
       irAContratos: () => void abrirElemento('comercio', 'contratos'),
+      irAPolitica: () => void abrirElemento('comercio', 'politica'),
     };
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
     ponerContenidoPestana('comercio', 'mercados', () => vistaMercados(deComercio).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
+    ponerContenidoPestana('comercio', 'politica', () => vistaAranceles(gobierno).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(
@@ -2103,6 +2112,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             ministerio,
             fuente: propia,
             ordenar: votarCambios,
+            verAranceles: () => void abrirElemento('comercio', 'politica'),
             // (Se suman a lo que ya se esté probando.)
             simular: (suyos) => {
               for (const [impuesto, valor] of suyos) borradorImpuestos.set(impuesto, valor);
@@ -2121,6 +2131,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           vistaImpuestos({
             fuente: propia,
             ordenar: votarCambios,
+            verAranceles: () => void abrirElemento('comercio', 'politica'),
             borrador: borradorImpuestos,
             simular: () => abrirElemento('impuestos', 'simulador'),
           }).elemento,

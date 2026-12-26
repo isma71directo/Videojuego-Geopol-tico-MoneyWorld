@@ -29,6 +29,7 @@ import { sistemaVivienda } from './decidir-vivienda';
 import { sistemaAgua } from './decidir-agua';
 import { sistemaEmpresas } from './decidir-empresas';
 import { sistemaComercio } from './decidir-comercio';
+import { sistemaAranceles } from './decidir-aranceles';
 import { sistemaContratos } from './decidir-contratos';
 import { sistemaInversores } from './decidir-inversores';
 import { sistemaRamas } from './decidir-ramas';
@@ -83,6 +84,7 @@ const sistemas = [
   sistemaRamas,
   sistemaEmpresas,
   sistemaInversores,
+  sistemaAranceles,
   sistemaContratos,
   sistemaComercio,
   sistemaEconomia,

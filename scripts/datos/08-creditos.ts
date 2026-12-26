@@ -62,7 +62,7 @@ para el proyecto. Los retratos se dibujan con código: son interpretaciones, nun
 | [Banco Mundial, World Development Indicators: agua (FAO, AQUASTAT)](https://data.worldbank.org/indicator/ER.H2O.INTR.K3) | Agua de los ríos y agua que gastan el campo, la industria y los hogares de cada país | CC BY 4.0 |
 | [Banco Mundial, World Development Indicators: bosques, pesca y tierra de cultivo (FAO)](https://data.worldbank.org/indicator/AG.LND.FRST.K2) | Superficie de bosque, pesca, criaderos y tierra de cultivo de cada país | CC BY 4.0 |
 | [Banco Mundial, World Development Indicators: industria (ONUDI) y servicios (OMT y FMI)](https://data.worldbank.org/indicator/NV.MNF.FBTO.ZS.UN) | Qué parte de la industria de cada país es alimentación, textil, química y maquinaria; ingresos por turismo y ventas de servicios informáticos | CC BY 4.0 |
-| [CEPII, Gravity (V202211)](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=8), de Conte, Cotterlaz y Mayer | Lo que vendía cada país a cada uno de los demás en 2010 y la distancia entre ellos | Licencia Abierta Etalab 2.0 |
+| [CEPII, Gravity (V202211)](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=8), de Conte, Cotterlaz y Mayer | Lo que vendía cada país a cada uno de los demás en 2010, la distancia entre ellos y qué países tenían un tratado de libre comercio | Licencia Abierta Etalab 2.0 |
 | [FAOSTAT, producción forestal](https://www.fao.org/faostat/es/#data/FO) | Madera que se corta al año en los principales países | CC BY 4.0 |
 | [NASA POWER](https://power.larc.nasa.gov) | Lluvia y temperatura normales de cada región | Dominio público |
 | [Banco Mundial, Human Capital Index](https://www.worldbank.org/en/publication/human-capital) | Nota media de los alumnos en los exámenes internacionales | CC BY 4.0 |
@@ -98,6 +98,7 @@ Descargadas el ${fecha(banderas.descargado)} con \`scripts/datos/07-banderas.ts\
 
 - **${banderas.flagIcons.banderas} banderas** de [${banderas.flagIcons.proyecto}](${banderas.flagIcons.url}) ${banderas.flagIcons.version}, de ${banderas.flagIcons.autor}. Licencia ${banderas.flagIcons.licencia}.
 - **${filasCommons.length} banderas** de Wikimedia Commons: las que han cambiado desde 2010 y las de los territorios sin código ISO.
+- La de la **Unión Europea** está dibujada con código.
 
 | País o territorio | Archivo | Licencia | Autor según Commons | Motivo |
 | --- | --- | --- | --- | --- |

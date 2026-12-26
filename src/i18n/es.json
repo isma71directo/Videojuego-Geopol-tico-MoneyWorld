@@ -4353,6 +4353,61 @@
           "nombre": "Fin de un contrato",
           "titular": "Termina el contrato entre {pais} y {paisCon}",
           "texto": "Producto: {bienContrato}. Se puede proponer otro en Economía › Comercio."
+        },
+        "arancelCambia": {
+          "nombre": "Cambio de aranceles",
+          "titular": "{arancelCambio}",
+          "texto": "{arancelCambioTexto}"
+        },
+        "arancelRecibe": {
+          "nombre": "Arancel de otro país",
+          "titular": "{arancelRecibe}",
+          "texto": "Las empresas del país venderán menos allí. En Política comercial se puede responder, denunciarlo ante la OMC o dejarlo pasar."
+        },
+        "arancelFuera": {
+          "nombre": "Fin de un arancel",
+          "titular": "{arancelFuera}",
+          "texto": "Las empresas del país vuelven a vender allí en las mismas condiciones que las demás."
+        },
+        "primaExportar": {
+          "nombre": "Ayuda a la exportación",
+          "titular": "{primaTitular}",
+          "texto": "Los países que venden lo mismo pueden denunciarla ante la OMC o responder con un arancel."
+        },
+        "unionPide": {
+          "nombre": "Petición a la unión aduanera",
+          "titular": "{unionPide}",
+          "texto": "Los países de la unión lo votarán el {unionFecha}."
+        },
+        "unionPropone": {
+          "nombre": "Propuesta en la unión aduanera",
+          "titular": "{unionPide}",
+          "texto": "Se vota el {unionFecha}. En Política comercial se decide el voto del país."
+        },
+        "unionVoto": {
+          "nombre": "Voto en la unión aduanera",
+          "titular": "{unionVoto}",
+          "texto": "La votación es el {unionFecha}."
+        },
+        "unionVota": {
+          "nombre": "Votación en la unión aduanera",
+          "titular": "{unionVota}",
+          "texto": "{unionVotos}"
+        },
+        "omcDenuncia": {
+          "nombre": "Denuncia ante la OMC",
+          "titular": "{omcDenuncia}",
+          "texto": "{omcMotivo}"
+        },
+        "omcFallo": {
+          "nombre": "Fallo de la OMC",
+          "titular": "{omcFallo}",
+          "texto": "{omcFalloTexto}"
+        },
+        "omcCumple": {
+          "nombre": "Después del fallo de la OMC",
+          "titular": "{omcCumple}",
+          "texto": "{omcCumpleTexto}"
         }
       },
       "clases": {
@@ -4498,7 +4553,12 @@
         "comercioParte": "Parte de lo que se vende fuera",
         "contratoVale": "Valor al año",
         "contratoLlega": "Se entrega",
-        "contratoCobra": "Compensación cobrada"
+        "contratoCobra": "Compensación cobrada",
+        "arancelCambia": "Arancel",
+        "cuotaCambia": "Entra",
+        "votosUnion": "Países a favor",
+        "genteUnion": "Población a favor",
+        "primaCuesta": "Coste al año"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7519,7 +7579,10 @@
         "refugiadosAcogidos": "El Gobierno acogió a refugiados",
         "refugiadosDesviados": "El Gobierno no acogió a refugiados",
         "contrato": "Un contrato firmado",
-        "contratoRoto": "Un contrato roto"
+        "contratoRoto": "Un contrato roto",
+        "arancel": "Un arancel especial contra su país",
+        "arancelFuera": "La retirada de una barrera al comercio",
+        "omcIncumple": "Un fallo de la OMC sin cumplir"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8129,7 +8192,10 @@
           "mision": "Fin de la misión comercial a {pais}",
           "contrato": "Firma de un contrato con {pais}: {bien}",
           "finContrato": "Fin del contrato con {pais}: {bien}",
-          "oferta": "Último día para contestar a la oferta de {pais}: {bien}"
+          "oferta": "Último día para contestar a la oferta de {pais}: {bien}",
+          "union": "Votación en {union}: {cambio}",
+          "omc": "Fallo de la OMC: {de} contra {contra}",
+          "omcPlazo": "Fin del plazo para cumplir el fallo de la OMC sobre la denuncia de {de}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8150,7 +8216,9 @@
           "operacion": "Empresa",
           "contrato": "Contrato",
           "finContrato": "Contrato",
-          "oferta": "Oferta"
+          "oferta": "Oferta",
+          "union": "Votación",
+          "omc": "OMC"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -11674,6 +11742,10 @@
         "empresas": {
           "mal": "Lo que han perdido sus grandes empresas",
           "bien": "Lo que han crecido sus grandes empresas"
+        },
+        "aranceles": {
+          "mal": "Barreras al comercio",
+          "bien": "Protección frente a lo de fuera"
         }
       },
       "pantalla": {
@@ -12528,19 +12600,22 @@
           "compra": "Lo que compra fuera",
           "lazos": "Misiones comerciales",
           "rivales": "Lo que ganan allí otros países",
-          "contratos": "Contratos firmados"
+          "contratos": "Contratos firmados",
+          "aranceles": "Aranceles y cuotas"
         },
         "motivosAyuda": {
           "compra": "Si le va bien, compra más a todos; si entra en crisis, compra menos.",
           "lazos": "Lo ganado con las misiones se pierde poco a poco si no se cuida.",
           "rivales": "Lo que otros países venden de más allí se lo quitan a los demás.",
-          "contratos": "Lo que se le vende de más por los contratos en marcha."
+          "contratos": "Lo que se le vende de más por los contratos en marcha.",
+          "aranceles": "Lo que se le vende de menos por lo que cobra por entrar."
         },
         "igual": "Se le vende lo mismo que en 2010.",
         "mapa": "Ver en el mapa",
         "mision": "Enviar una misión comercial",
         "suParte": "Es el {vende} de lo que se vende fuera y el {compra} de lo que se compra.",
-        "contrato": "Proponer un contrato"
+        "contrato": "Proponer un contrato",
+        "aranceles": "Cambiar los aranceles"
       },
       "evolucion": {
         "titulo": "Lo que se vende y se compra fuera",
@@ -12807,6 +12882,252 @@
       },
       "ver": "Ver los contratos",
       "proponerA": "Proponer un contrato"
+    },
+    "aranceles": {
+      "ver": "Ver la política comercial",
+      "enImpuestos": "Los aranceles se deciden en Economía › Comercio › Política comercial, por grupos de productos y por países.",
+      "titulo": "Política comercial",
+      "suya": "Cada producto que entra en el país puede pagar un arancel. Protege a quien lo hace en casa y da ingresos, pero sube los precios, y los demás países pueden responder. {pais} decide los suyos.",
+      "enUnion": "Los países de {union} no se cobran aranceles entre ellos y cobran lo mismo a los demás. Para cambiar algo hay que pedirlo y se vota entre todos.",
+      "puntos": "{n} %",
+      "grupos": {
+        "alimentos": {
+          "nombre": "Alimentos",
+          "frase": "los alimentos"
+        },
+        "textil": {
+          "nombre": "Ropa y tejidos",
+          "frase": "la ropa y los tejidos"
+        },
+        "materias": {
+          "nombre": "Metales y madera",
+          "frase": "los metales y la madera"
+        },
+        "quimica": {
+          "nombre": "Química y medicinas",
+          "frase": "los productos químicos y las medicinas"
+        },
+        "vehiculos": {
+          "nombre": "Vehículos",
+          "frase": "los vehículos"
+        },
+        "maquinas": {
+          "nombre": "Máquinas y electrónica",
+          "frase": "las máquinas y la electrónica"
+        }
+      },
+      "uniones": {
+        "UE": "la Unión Europea",
+        "MERCOSUR": "el Mercosur",
+        "EURASIA": "la Unión Aduanera Euroasiática",
+        "GOLFO": "el Consejo del Golfo",
+        "SACU": "la Unión Aduanera de África Austral",
+        "UEMOA": "la Unión de África Occidental",
+        "CEMAC": "la Comunidad de África Central",
+        "EAC": "la Comunidad de África Oriental"
+      },
+      "cambio": {
+        "general": "un arancel del {ahora} a {grupo}",
+        "contra": "un arancel especial del {ahora} a {grupo} de {con}",
+        "contraFuera": "retirar el arancel especial a {grupo} de {con}",
+        "cupo": "una cuota para {grupo}: entra el {ahora} de lo que entraba",
+        "cupoFuera": "retirar la cuota para {grupo}"
+      },
+      "cifras": {
+        "medio": "Arancel medio",
+        "medioAyuda": "De media, sobre todo lo que se compra fuera. Es el mismo impuesto que aparece en Impuestos.",
+        "recauda": "Se recauda al año",
+        "recaudaAyuda": "Los aranceles generales y los especiales.",
+        "decide": "Quién decide",
+        "gobierno": "El Gobierno",
+        "propias": "Aranceles especiales propios",
+        "ajenas": "Aranceles contra el país"
+      },
+      "tabla": {
+        "titulo": "Lo que pagan los productos de fuera",
+        "nota": "La energía y los servicios no pagan. La marca señala lo que se cobraba en 2010. Los países con un tratado de libre comercio no pagan los aranceles generales.",
+        "igual": "Como en 2010",
+        "cambia": "{n} puntos frente a 2010",
+        "cupo": "Cuota: entra el {n}",
+        "prima": "Ayuda a vender fuera: {n}"
+      },
+      "votacion": {
+        "titulo": "Votación en {union}",
+        "pide": "{pais} pide {cambio}.",
+        "fecha": "Se vota el {fecha}. Hacen falta el 55 % de los países y el 65 % de la población.",
+        "propia": "El voto del país ya cuenta a favor.",
+        "voto": "Voto de {pais}:",
+        "favor": "A favor",
+        "contra": "En contra",
+        "sinVoto": "Sin decidirlo, no cuenta a favor.",
+        "ahora": "Ahora: {ahora}."
+      },
+      "omc": {
+        "titulo": "Denuncias ante la Organización Mundial del Comercio",
+        "propia": "Denuncia contra {otro}",
+        "ajena": "{otro} ha denunciado una barrera del país",
+        "perdida": "{otro} ha ganado: hay que retirar la barrera",
+        "fallo": "El fallo se conocerá el {fecha}.",
+        "plazo": "El plazo para cumplir acaba el {fecha}.",
+        "perdidaAyuda": "Si se mantiene, el otro país puede poner un arancel mayor y empeora la relación. Sin respuesta, se entiende que se mantiene.",
+        "cumplir": "Cumplir y retirarla",
+        "mantener": "Mantenerla"
+      },
+      "cambiar": {
+        "titulo": "Cambiar algo",
+        "medio": "Qué se cambia",
+        "medios": {
+          "general": "Arancel a todos",
+          "contra": "Arancel a un país",
+          "cupo": "Cuota de entrada",
+          "prima": "Ayuda a vender fuera"
+        },
+        "ayuda": {
+          "general": "Lo pagan todos los países, salvo los que tienen un tratado de libre comercio. Una subida grande se puede denunciar.",
+          "contra": "Se suma al arancel general y solo lo paga un país. Es lo que más respuestas provoca.",
+          "cupo": "Limita lo que entra. Protege más que un arancel, pero no da ingresos y sube más los precios.",
+          "prima": "El Estado paga una parte de lo que se vende fuera. Los sectores venden más, pero cuesta dinero y los países que venden lo mismo pueden responder."
+        },
+        "general": "Arancel a todos los países",
+        "contra": "Puntos de más",
+        "pais": "País",
+        "aQuien": "Los que más venden:",
+        "otroPais": "Otro país",
+        "nivel": "Ayuda",
+        "sinPrima": "Sin ayuda",
+        "cuanto": "Cuota",
+        "entra": "Entra:",
+        "sinCupo": "Todo"
+      },
+      "previsto": {
+        "titulo": "Lo que se espera",
+        "casiNada": "Casi nada",
+        "igual": "No cambia nada: hay que elegir otro valor.",
+        "recauda": "Recaudación al año",
+        "precios": "Precios",
+        "preciosAyuda": "Lo que suben o bajan en unos meses.",
+        "compras": "Compras fuera",
+        "produccion": "Economía, a la larga",
+        "produccionAyuda": "Comprar más caro frena la economía con los años, sin contar lo que respondan los demás.",
+        "ganan": "Sectores que ganan",
+        "pierden": "Sectores que pierden",
+        "danados": "Quién vendería menos",
+        "menos": "{dinero} menos al año",
+        "responde": {
+          "mucho": "Es muy probable que responda ({n})",
+          "puede": "Puede responder ({n})",
+          "poco": "Es raro que responda ({n})",
+          "no": "No se espera respuesta"
+        },
+        "tratado": "Hay un tratado de libre comercio con {con}: un arancel especial lo incumple.",
+        "voto": "En {union} estarían a favor unos {favor} de {paises} países, con el {gente} de la población.",
+        "votoAyuda": "Probabilidad de que se apruebe: {probable}. Se votaría el {fecha}.",
+        "no": {
+          "vota": "Ya hay una votación en marcha: hay que esperar al resultado.",
+          "descanso": "Se acaba de votar. Se podrá pedir otro cambio desde el {fecha}.",
+          "igual": "",
+          "sinDatos": ""
+        },
+        "pedir": "Pedir {cambio}",
+        "aplicar": "Aprobar {cambio}",
+        "cuesta": "Coste al año",
+        "primaAviso": "Los países que venden lo mismo pueden denunciarla o responder con un arancel.",
+        "ayudar": "Pagar el {n} de lo que se venda fuera de {grupo}",
+        "quitarAyuda": "Retirar la ayuda a {grupo}"
+      },
+      "barreras": {
+        "titulo": "Aranceles especiales entre países",
+        "ninguna": "No hay aranceles especiales contra el país ni del país contra otros.",
+        "propia": "Arancel especial del {n} a {grupo} de {otro}",
+        "ajena": "{otro} cobra un {n} de más a {grupo} del país",
+        "desde": "Desde el {fecha}.",
+        "responde": "Es la respuesta a otra barrera.",
+        "retirar": "Retirarlo",
+        "pedirRetirar": "Pedir que se retire",
+        "igual": "Responder igual",
+        "denunciar": "Denunciar ante la OMC"
+      },
+      "noticia": {
+        "medida": {
+          "general": "la subida del arancel a {grupo}",
+          "contra": "el arancel especial a {grupo}",
+          "cupo": "la cuota para {grupo}",
+          "prima": "la ayuda a la exportación de {grupo}"
+        },
+        "general": {
+          "sube": "Sube el arancel a {grupo}: del {antes} al {ahora}",
+          "baja": "Baja el arancel a {grupo}: del {antes} al {ahora}"
+        },
+        "contra": {
+          "pone": "Arancel especial del {ahora} a {grupo} de {otro}",
+          "quita": "Se retira el arancel especial a {grupo} de {otro}"
+        },
+        "cupo": {
+          "pone": "Cuota para {grupo}: entra el {ahora} de lo que entraba",
+          "quita": "Se retira la cuota para {grupo}"
+        },
+        "cambioTexto": {
+          "sube": "Los productos de fuera se encarecen. Los países que venden menos por ello pueden responder en los próximos meses.",
+          "baja": "Los productos de fuera se abaratan y los sectores del país tienen más competencia."
+        },
+        "recibe": {
+          "general": "{paisCon} sube el arancel a {grupo}: del {antes} al {ahora}",
+          "contra": "{paisCon} pone un arancel del {ahora} a {grupo} de {mia}"
+        },
+        "fuera": "{paisCon} retira el arancel especial a {grupo}",
+        "prima": {
+          "pone": "El Estado pagará el {ahora} de lo que se venda fuera de {grupo}",
+          "quita": "Se retira la ayuda a la exportación de {grupo}"
+        },
+        "pide": "{pais} pide a {union} {cambio}",
+        "voto": {
+          "favor": "{pais} votará a favor de {cambio}",
+          "contra": "{pais} votará en contra de {cambio}"
+        },
+        "vota": {
+          "si": "{mia} aprueba {cambio}",
+          "no": "{mia} rechaza {cambio}"
+        },
+        "votos": "Han votado a favor {favor} de {todos} países, con el {gente} de la población. Hacen falta el 55 % de los países y el 65 % de la población.",
+        "denuncia": {
+          "propia": "{pais} denuncia a {otro} ante la OMC",
+          "recibida": "{paisCon} denuncia a {pais} ante la OMC"
+        },
+        "motivo": "El motivo es {medida}. El fallo se conocerá el {fecha}.",
+        "fallo": "La OMC da la razón a {razon}",
+        "falloTexto": {
+          "propia": {
+            "gana": "El fallo es sobre {medida}. {paisCon} tiene que retirarla; si no lo hace, se le podrá poner un arancel sin que responda.",
+            "plazo": "El fallo es sobre {medida}. {paisCon} tiene que retirarla.",
+            "pierde": "El fallo es sobre {medida}: se puede mantener."
+          },
+          "recibida": {
+            "gana": "El fallo es sobre {medida}, que va contra las normas del comercio.",
+            "plazo": "El fallo es sobre {medida}. Hay que decidir antes del {fecha} si se retira o se mantiene.",
+            "pierde": "El fallo es sobre {medida}: se puede mantener."
+          }
+        },
+        "cumple": {
+          "propia": {
+            "si": "{paisCon} cumple el fallo y retira la barrera",
+            "no": "{paisCon} no cumple el fallo de la OMC"
+          },
+          "recibida": {
+            "si": "{pais} cumple el fallo y retira la barrera",
+            "no": "{pais} no cumple el fallo de la OMC"
+          }
+        },
+        "cumpleTexto": {
+          "propia": {
+            "si": "Se retira {medida}.",
+            "no": "Sigue {medida}. Durante dos años se le puede poner un arancel especial sin que responda."
+          },
+          "recibida": {
+            "si": "Se retira {medida}.",
+            "no": "Sigue {medida}, y {otro} puede responder."
+          }
+        }
+      }
     }
   },
   "hojaDeRuta": {

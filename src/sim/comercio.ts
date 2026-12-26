@@ -5,6 +5,7 @@
  * entra en crisis, se vende menos fuera, y eso se nota en la producción y en el empleo. Lo que se decide está en
  * decidir-comercio.ts. Parámetros en config/comercio.json. Motor puro, sin interfaz.
  */
+import type { ArancelesPais } from './aranceles';
 import datos from './config/comercio-2010.json';
 import config from './config/comercio.json';
 import type { TratosPais } from './contratos';
@@ -35,7 +36,7 @@ export interface Mision {
   coste: number;
 }
 /** El comercio de un país con los demás. */
-export interface ComercioPais extends TratosPais {
+export interface ComercioPais extends TratosPais, ArancelesPais {
   /** Lo que compraba fuera al empezar (dólares de 2010). */
   compraba: number;
   /** Lo que compran sus clientes frente a 2010, y lo que ya es normal (logaritmos). */
@@ -67,13 +68,17 @@ export const conComercio = (estado: EstadoPais | undefined): estado is ConComerc
 const loQueCompra = (e: Pick<EconomiaPais, 'pib' | 'demanda'>): number =>
   Math.max(1, e.pib * e.demanda.importaciones);
 
-/** Los países con los que ha cambiado algo: sus lazos y sus contratos. */
+/** Los países con los que ha cambiado algo: sus lazos, sus contratos y lo que hacen pagar por entrar. */
 const conCambios = (x: ComercioPais): string[] => [
-  ...new Set([...Object.keys(x.lazos ?? {}), ...Object.keys(x.tratos ?? {})]),
+  ...new Set([
+    ...Object.keys(x.lazos ?? {}),
+    ...Object.keys(x.tratos ?? {}),
+    ...Object.keys(x.frenos ?? {}),
+  ]),
 ];
-/** Lo que vende de más a un país por todo lo que ha hecho (logaritmo). */
+/** Lo que vende de más (o de menos) a un país por todo eso (logaritmo). */
 const masQueVende = (x: ComercioPais, a: string): number =>
-  (x.lazos?.[a] ?? 0) + (x.tratos?.[a] ?? 0);
+  (x.lazos?.[a] ?? 0) + (x.tratos?.[a] ?? 0) + (x.frenos?.[a] ?? 0);
 
 /** Pone el comercio a los países que no lo tienen (partidas nuevas y de versiones anteriores). */
 export function ponerComercio(partida: Pick<Partida, 'paises'>): void {
@@ -147,13 +152,24 @@ export function parteDe(de: string, a: string): number {
   });
   return entre((x.parte * (comprabaDe2010[a] ?? 0)) / Math.max(1, x.compran), 0.001, 0.25);
 }
-/** Lo que ha cambiado la venta de un país a otro (logaritmos): lo que compra el otro, sus lazos, sus contratos y los rivales. */
+/** Los países que vendían a uno en 2010, y lo que vendía fuera cada uno (dólares). */
+const proveen: Record<string, string[]> = {};
+for (const [de, suyos] of Object.entries(VENDE)) {
+  for (const a of Object.keys(suyos)) (proveen[a] ??= []).push(de);
+}
+export const provee = (pais: string): readonly string[] => proveen[pais] ?? [];
+export const vendiaEn2010 = (pais: string): number => VENDIA[pais] ?? 0;
+/** Lo que ha cambiado la venta de un país a otro (logaritmos): lo que compra el otro, sus lazos, sus contratos, los aranceles y los rivales. */
 export interface PorQueCambia {
   compra: number;
   lazos: number;
   contratos: number;
+  aranceles: number;
   rivales: number;
 }
+/** Todo lo que no es lo que compra el otro. */
+export const aparteDeLoQueCompra = (p: PorQueCambia): number =>
+  p.lazos + p.contratos + p.aranceles + p.rivales;
 export function porQueCambia(
   { comercio }: Pick<ConComercio, 'comercio'>,
   a: string,
@@ -163,6 +179,7 @@ export function porQueCambia(
     compra: mundo.compra[a] ?? mundo.media,
     lazos: comercio.lazos?.[a] ?? 0,
     contratos: comercio.tratos?.[a] ?? 0,
+    aranceles: comercio.frenos?.[a] ?? 0,
     rivales: -(mundo.llenan[a] ?? 0),
   };
 }
@@ -177,11 +194,11 @@ export function mirarClientes(
   let sinLazos = 0;
   let conLazos = 0;
   for (const [a, parte] of Object.entries(suyos)) {
-    const { compra, lazos, contratos, rivales } = porQueCambia(estado, a, mundo);
-    const pide = parte * Math.exp(compra);
+    const por = porQueCambia(estado, a, mundo);
+    const pide = parte * Math.exp(por.compra);
     todo += parte;
     sinLazos += pide;
-    conLazos += pide * Math.exp(lazos + contratos + rivales);
+    conLazos += pide * Math.exp(aparteDeLoQueCompra(por));
   }
   const resto = Math.max(0, 100 - todo);
   sinLazos += resto * Math.exp(mundo.media);
@@ -253,8 +270,8 @@ export function sociosDe(
   let pesan = 0;
   let suyo = 0;
   for (const a of new Set([...Object.keys(VENDE[pais] ?? {}), ...conCambios(estado.comercio)])) {
-    const { compra: c, lazos, contratos, rivales } = porQueCambia(estado, a, mundo);
-    ventas[a] = parteDe(pais, a) * Math.exp(c + lazos + contratos + rivales);
+    const por = porQueCambia(estado, a, mundo);
+    ventas[a] = parteDe(pais, a) * Math.exp(por.compra + aparteDeLoQueCompra(por));
     pesan += ventas[a];
     suyo += parteDe(pais, a);
   }

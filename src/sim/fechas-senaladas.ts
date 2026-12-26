@@ -12,6 +12,8 @@ import { sumarMeses } from './efectos';
 import type { Empresa } from './empresas';
 import type { Mision } from './comercio';
 import { contratosDelPais, type Contrato, type OfertaDeContrato } from './contratos';
+import type { Queja, Votacion } from './decidir-aranceles';
+import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
 import type { Huelga } from './huelgas';
@@ -43,6 +45,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Se firma un contrato con otro país, acaba, o acaba el plazo para contestar a una oferta (Fase 57). */
   | { clase: 'contrato' | 'finContrato'; contrato: Contrato; pais: string }
   | { clase: 'oferta'; oferta: OfertaDeContrato }
+  /** Se vota un arancel en la unión aduanera, o falla la OMC (o acaba el plazo para cumplir). */
+  | { clase: 'union'; votacion: Votacion }
+  | { clase: 'omc'; queja: Queja }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -66,6 +71,8 @@ const ORDEN: readonly ClaseFecha[] = [
   'respuesta',
   'huelga',
   'votacion',
+  'union',
+  'omc',
   'firma',
   'promesa',
   'peticion',
@@ -108,6 +115,16 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     const [clase, dia] =
       firma >= hoy ? ['contrato' as const, firma] : ['finContrato' as const, hasta];
     fechas.push({ id: `contrato-${id}`, dia, clase, contrato, pais: jugador.paisId });
+  }
+  const mia = aduanaDe(jugador.paisId);
+  for (const votacion of partida.votaciones ?? []) {
+    if (votacion.union !== mia) continue;
+    fechas.push({ id: `union-${votacion.id}`, dia: votacion.fecha, clase: 'union', votacion });
+  }
+  for (const queja of partida.quejas ?? []) {
+    // (El fallo; o, si ya se ha perdido, hasta cuándo se puede cumplir.)
+    if (![queja.de, queja.contra].some((a) => a === mia || a === jugador.paisId)) continue;
+    fechas.push({ id: `omc-${queja.id}`, dia: queja.hasta ?? queja.fecha, clase: 'omc', queja });
   }
   for (const oferta of estado.comercio?.ofertas ?? []) {
     fechas.push({ id: `oferta-${oferta.id}`, dia: oferta.hasta, clase: 'oferta', oferta });

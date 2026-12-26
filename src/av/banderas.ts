@@ -10,3 +10,5 @@
 export function urlBandera(paisId: string, raiz = './'): string {
   return `${raiz}av/banderas/${paisId}.svg`;
 }
+/** La de la Unión Europea (dibujada con código). */
+export const urlBanderaUE = (raiz = './'): string => `${raiz}av/uniones/UE.svg`;

@@ -2,6 +2,8 @@
  * Economía › Comercio (Fase 56). «Socios»: con quién se comercia, qué se vende y se compra a cada país y por qué cambia.
  * «Abrir mercados»: las misiones comerciales para vender más en un país y el seguro de las empresas que exportan.
  */
+import { aduanaDe } from '../sim/tratados';
+import { mirarAranceles } from './aranceles-vista';
 import { urlBandera } from '../av/banderas';
 import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
@@ -71,6 +73,8 @@ export interface OpcionesComercio extends OpcionesGobierno {
   irAMercados?: () => void;
   /** Abrir la de los contratos (Fase 57). */
   irAContratos?: () => void;
+  /** Y la de los aranceles. */
+  irAPolitica?: () => void;
 }
 interface Mirada {
   partida: string;
@@ -339,7 +343,7 @@ function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
   const d = `${v}.detalle`;
   const con = suyo.pais;
   const porque = porQueCambia(estado, con, mundo);
-  const motivos = (['compra', 'lazos', 'contratos', 'rivales'] as const)
+  const motivos = (['compra', 'lazos', 'contratos', 'aranceles', 'rivales'] as const)
     .map((m) => [m, cambioDe(porque[m])] as const)
     .filter(([, n]) => Math.abs(n) >= 0.0005);
   const sectores = (de: string, a: string, dinero: number, que: 'vende' | 'compra') => {
@@ -426,6 +430,18 @@ function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
                   opciones.irAContratos!();
                 },
                 { 'data-foco': 'detalle-contrato' },
+              ),
+            ]
+          : []),
+        ...(opciones.irAPolitica && aduanaDe(con) !== aduanaDe(pais)
+          ? [
+              boton(
+                t(`${d}.aranceles`),
+                () => {
+                  mirarAranceles(contexto.partida, { con, medio: 'contra' });
+                  opciones.irAPolitica!();
+                },
+                { 'data-foco': 'detalle-aranceles' },
               ),
             ]
           : []),
@@ -664,9 +680,9 @@ function razones({ por }: PrevisionMision): HTMLElement {
 function elSeguro(contexto: Contexto): HTMLElement {
   const { partida, estado } = contexto;
   const s = `${v}.seguro`;
-  // (Los contratos se cuentan en su pestaña.)
-  const { seguro = 0, cuesta = 0 } = estado.comercio;
-  const gasto = (estado.comercio.gasto ?? 0) - cuesta;
+  // (Los contratos, las ayudas y los aranceles se cuentan en sus pestañas.)
+  const { seguro = 0, cuesta = 0, ayuda = 0, recauda = 0 } = estado.comercio;
+  const gasto = (estado.comercio.gasto ?? 0) - cuesta - ayuda + recauda;
   const espera = esperaDelSeguro(estado, partida.fecha);
   return el(
     'section',

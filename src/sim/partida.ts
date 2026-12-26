@@ -45,7 +45,9 @@ import { ponerAgua, type Agua } from './agua';
 import { ponerMinerales, type MercadoDeMinerales } from './mercado-recursos';
 import { ponerEmpresas, type Empresas } from './empresas';
 import { ponerComercio, type ComercioPais } from './comercio';
+import type { Aduana } from './aranceles';
 import type { Contrato } from './contratos';
+import type { Queja, Respuesta, Votacion } from './decidir-aranceles';
 import { ponerInversores, type Inversores } from './inversores';
 import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
 import { ponerRecursos, type Recursos } from './recursos';
@@ -176,6 +178,12 @@ export interface Partida {
   ramas?: MundoRamas;
   /** Los contratos para vender un producto entre dos países (Fase 57). */
   contratos?: Contrato[];
+  /** La política comercial de cada país o unión aduanera que ha cambiado algo (Fase 57). */
+  aduanas?: Record<string, Aduana>;
+  /** Las denuncias ante la Organización Mundial del Comercio, lo que se vota en cada unión y lo que van a responder los demás. */
+  quejas?: Queja[];
+  votaciones?: Votacion[];
+  responden?: Respuesta[];
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];
