@@ -248,6 +248,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       comercio: partida.paises.ESP!.comercio,
       // (Y su imagen en el mundo, Fase 58.)
       imagen: { nota: 77, base: 77 },
+      // (Y los diplomáticos que tiene, Fase 59.)
+      diplomacia: { diplomaticos: expect.any(Number) },
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
       // Y su ley laboral (Fase 37).

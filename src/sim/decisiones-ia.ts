@@ -340,6 +340,11 @@ export const DECISIONES_HACIENDA = {
   paisPrioritario: 'exteriores',
   pronunciamiento: 'exteriores',
   campanaImagen: 'exteriores',
+  embajada: 'exteriores',
+  visitaOficial: 'exteriores',
+  visitaPedida: 'exteriores',
+  cumbre: 'exteriores',
+  cumbreInvitacion: 'exteriores',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',
   imagenSube: 'exteriores',
@@ -526,6 +531,7 @@ export function anotarDecision(
     empresa?: Acontecimiento['empresa'];
     comercio?: Acontecimiento['comercio'];
     imagen?: Acontecimiento['imagen'];
+    diplomacia?: Acontecimiento['diplomacia'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -576,6 +582,7 @@ export function anotarDecision(
     ...(datos.empresa ? { empresa: datos.empresa } : {}),
     ...(datos.comercio ? { comercio: datos.comercio } : {}),
     ...(datos.imagen ? { imagen: datos.imagen } : {}),
+    ...(datos.diplomacia ? { diplomacia: datos.diplomacia } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

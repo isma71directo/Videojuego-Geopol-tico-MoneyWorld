@@ -30,6 +30,7 @@ export const MOTIVOS_IMAGEN = [
   'ayuda',
   'refugiados',
   'declaraciones',
+  'diplomacia',
   'logros',
   'campana',
 ] as const;

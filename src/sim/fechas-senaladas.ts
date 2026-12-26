@@ -24,6 +24,7 @@ import type { Negociacion } from './negociar-tratados';
 import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
+import type { Cumbre, Invitacion, Visita } from './viajes';
 import type { Huelga } from './huelgas';
 import { tratadoEnTramite, type Tramite } from './medidas';
 import type { Partida } from './partida';
@@ -61,6 +62,10 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Se vota en la unión un tratado o una sanción, o hay una ronda (o un plazo) de una negociación. */
   | { clase: 'propuesta'; propuesta: Propuesta }
   | { clase: 'tratado'; negociacion: Negociacion }
+  /** Una visita oficial, una cumbre, o el fin del plazo para contestar a una invitación (Fase 59). */
+  | { clase: 'visita'; visita: Visita }
+  | { clase: 'cumbre'; cumbre: Cumbre }
+  | { clase: 'invitacion'; invitacion: Invitacion }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -91,6 +96,9 @@ const ORDEN: readonly ClaseFecha[] = [
   'firma',
   'promesa',
   'peticion',
+  'invitacion',
+  'cumbre',
+  'visita',
   'tribunales',
   'cambios',
   'tipos',
@@ -154,6 +162,13 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     if (![queja.de, queja.contra].some((a) => a === mia || a === jugador.paisId)) continue;
     fechas.push({ id: `omc-${queja.id}`, dia: queja.hasta ?? queja.fecha, clase: 'omc', queja });
   }
+  const { visitas = [], cumbres = [], invitacion } = estado.diplomacia ?? {};
+  for (const visita of visitas)
+    fechas.push({ id: visita.id, dia: visita.desde, clase: 'visita', visita });
+  for (const cumbre of cumbres)
+    fechas.push({ id: cumbre.id, dia: cumbre.desde, clase: 'cumbre', cumbre });
+  if (invitacion)
+    fechas.push({ id: invitacion.id, dia: invitacion.hasta, clase: 'invitacion', invitacion });
   const { ofertas = [], concursos = [], ajenos = [] } = estado.comercio ?? {};
   for (const oferta of ofertas) {
     // (De las que llegan a un concurso, solo la primera: el plazo es el mismo.)

@@ -49,7 +49,10 @@ import type { Aduana } from './aranceles';
 import type { Contrato } from './contratos';
 import { ponerMercado, type MercadoMundial } from './mercado-mundial';
 import { ponerRutas, type Rutas } from './rutas';
+import { ponerDiplomacia } from './decidir-diplomacia';
+import type { Embajadas } from './embajadas';
 import { ponerImagen, type ImagenPais } from './imagen';
+import type { DiplomaciaPais } from './viajes';
 import { libertadesDe } from './relaciones';
 import type { Queja, Respuesta, Votacion } from './decidir-aranceles';
 import type { Sancion, Tratado, TratadoRoto } from './libre-comercio';
@@ -207,6 +210,8 @@ export interface Partida {
   sanciones?: Sancion[];
   /** Lo que recuerdan entre sí los demás países, por pares («FRA ITA»); lo del jugador, en sus reuniones (Fase 58). */
   relaciones?: Record<string, Recuerdo[]>;
+  /** Las embajadas que han cambiado desde 2010 («ESP>FRA»): src/sim/embajadas.ts (Fase 59). */
+  embajadas?: Embajadas;
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];
@@ -269,6 +274,8 @@ export interface EstadoPais extends ValoresIniciales {
   comercio?: ComercioPais;
   /** Cómo se le ve en el mundo, y lo que se decide sobre ello (Fase 58). */
   imagen?: ImagenPais;
+  /** Sus diplomáticos, sus visitas y sus cumbres (Fase 59); solo el país del jugador. */
+  diplomacia?: DiplomaciaPais;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -448,6 +455,7 @@ export function ponerElMundo(partida: Partida): void {
   ponerMercado(partida);
   ponerRutas(partida);
   ponerImagen(partida, libertadesDe);
+  ponerDiplomacia(partida);
 }
 
 /**

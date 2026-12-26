@@ -27,6 +27,7 @@ import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
 import { bienEnFrase } from './nombres-bienes';
+import { temaDeCumbre } from './nombres-diplomacia';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
@@ -84,6 +85,9 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   proyecto: 'fabrica-fuera',
   operacion: 'fusion',
   mision: 'maletin',
+  visita: 'visita-oficial',
+  cumbre: 'cumbre',
+  invitacion: 'reloj-arena',
   contrato: 'contrato',
   finContrato: 'contrato',
   concurso: 'concurso',
@@ -106,6 +110,7 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'oferta',
   'promesa',
   'peticion',
+  'invitacion',
   'respuesta',
 ]);
 
@@ -134,6 +139,22 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         texto: texto({ pais: nombrePais(x.mision.con) }),
         ir: 'politicaComercial/mercados',
       };
+    case 'visita':
+      return {
+        texto: texto({ pais: nombrePais(x.visita.con) }, `visita_${x.visita.sentido}`),
+        dias: x.visita.dias,
+        tono: 'cita',
+        ir: 'diplomacia/acciones',
+      };
+    case 'cumbre':
+      return {
+        texto: texto({ pais: nombrePais(x.cumbre.sede), tema: temaDeCumbre(x.cumbre.tema) }),
+        dias: x.cumbre.dias,
+        tono: 'cita',
+        ir: 'diplomacia/cumbres',
+      };
+    case 'invitacion':
+      return { texto: texto({ pais: nombrePais(x.invitacion.de) }), ir: 'diplomacia/acciones' };
     case 'contrato':
     case 'finContrato': {
       const { vende, compra, bien } = x.contrato;

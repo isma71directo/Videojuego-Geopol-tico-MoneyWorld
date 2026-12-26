@@ -23,6 +23,7 @@ import {
 } from './personajes';
 import type { Reuniones } from './reuniones';
 import { programar } from './sucesos';
+import { viajesDe } from './viajes';
 
 const A = config.agenda;
 
@@ -96,7 +97,10 @@ export function impedimentoFecha(
     return 'yaVisto';
   }
   const fin = sumarDias(fecha, diasDe(partida, personaje));
-  return otras.some((cita) => cita.desde < fin && fecha < finDe(cita)) ? 'ocupado' : null;
+  // (Las visitas oficiales y las cumbres también ocupan sus días.)
+  return [...otras, ...viajesDe(partida)].some((x) => x.desde < fin && fecha < finDe(x))
+    ? 'ocupado'
+    : null;
 }
 
 /** El primer día en el que se puede. */

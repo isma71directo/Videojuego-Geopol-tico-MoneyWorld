@@ -414,7 +414,7 @@ function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
   const d = `${v}.detalle`;
   const con = suyo.pais;
   const porque = porQueCambia(estado, con, mundo);
-  const motivos = (['compra', 'lazos', 'contratos', 'aranceles', 'rivales'] as const)
+  const motivos = (['compra', 'lazos', 'embajada', 'contratos', 'aranceles', 'rivales'] as const)
     .map((m) => [m, cambioDe(porque[m])] as const)
     .filter(([, n]) => Math.abs(n) >= 0.0005);
   const sectores = (de: string, a: string, dinero: number, que: 'vende' | 'compra') => {

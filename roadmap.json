@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.59.0",
-  "actualizado": "2026-12-26T21:37:17Z",
+  "actualizado": "2026-12-26T22:00:25Z",
   "faseActiva": "fase-59",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 58 (v0.59.0): relaciones entre países con sus motivos, imagen internacional, países prioritarios, declaraciones, campañas, pantalla Diplomacia y capa del mapa con las relaciones.",
-    "siguientePaso": "Fase 59 (acciones diplomáticas): f59-t1, embajadas, visitas oficiales y cumbres.",
+    "resumen": "Fase 59 en marcha. Hechas las embajadas (una por una, con diplomáticos y gasto al mes), las visitas oficiales (con su día en la agenda, su motivo y lo que se dice en público) y las cumbres (tema, invitados y quién iría), en las pestañas «Acciones» y «Cumbres» de Diplomacia.",
+    "siguientePaso": "f59-t2: pactos, ayuda, presión, reconocimiento de Estados y mediación",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.59.0 (fases 36 a 58 y la mejora del comercio). Mientras tanto se sigue con la Fase 59 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70) y de la Fase 59 (71 a 76), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2936,20 +2936,20 @@
       "dependeDe": ["fase-58"],
       "hechoCuando": "La diplomacia tiene consecuencias económicas y políticas",
       "pruebaJugador": "Mejorar las relaciones con un país mediante visitas y un tratado",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f59-t1",
           "titulo": "Embajadas, visitas oficiales y cumbres",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f59-t2",
           "titulo": "Tratados, ayuda, préstamos, sanciones, expulsión de diplomáticos y reconocimiento de Estados",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         },
         {

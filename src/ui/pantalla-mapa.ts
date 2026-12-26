@@ -63,6 +63,7 @@ import { proximasDe } from './entradas-agenda';
 import { esDeFirma, mostrarFirma } from './firma-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
+import { olvidarEscogerDia } from './escoger-dia';
 import { mirarDia, olvidarAgenda, reunirseConSuLider, vistaAgenda } from './agenda-reuniones-vista';
 import { vistaCompromisos } from './compromisos-vista';
 import { listaDeTramites, pendientesDelConsejo } from './tramites-vista';
@@ -143,6 +144,8 @@ import {
 import { crearCambiosDeRelacion } from './relaciones-mapa';
 import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
+import { vistaAccionesDiplomaticas } from './acciones-diplomacia-vista';
+import { vistaCumbres } from './cumbres-vista';
 import { mirarRelacion, vistaImagen, vistaRelaciones } from './diplomacia-vista';
 import { relacionEntre } from '../sim/relaciones';
 import type { Paso } from '../sim/rutas';
@@ -779,6 +782,7 @@ export function abrirPantallaMapa(
   olvidarPersonajes();
   olvidarReunion();
   olvidarCitar();
+  olvidarEscogerDia();
   olvidarAgenda();
   /** Las reuniones del jugador (Fase 34): las aplica el motor. */
   const reuniones = {
@@ -1354,6 +1358,18 @@ export function abrirPantallaMapa(
       },
     };
   };
+  /** Lo que se puede hacer con otro país, o las cumbres (Fase 59). */
+  const verConOtros = ({ con, tema }: NonNullable<Acontecimiento['diplomacia']>) => {
+    const pestana = tema ? 'cumbres' : 'acciones';
+    return {
+      texto: t(`juego.diplomacia.${tema ? 'verCumbres' : 'verAcciones'}`),
+      ir: `diplomacia/${pestana}`,
+      alPulsar: () => {
+        if (con && !tema) mirarRelacion(partida!, con);
+        void abrirElemento('diplomacia', pestana);
+      },
+    };
+  };
   const verAranceles = {
     texto: t('juego.aranceles.ver'),
     ir: 'politicaComercial/politica',
@@ -1448,6 +1464,8 @@ export function abrirPantallaMapa(
       return verInversion('ver');
     }
     if (hecho?.imagen && partida) return verDiplomacia(hecho);
+    if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
+      return verConOtros(hecho.diplomacia);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
     if (hecho?.tipo.startsWith('limite')) return verLimites;
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
@@ -2158,6 +2176,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Cómo se lleva con los demás países, y su imagen en el mundo (Fase 58).
     const deDiplomacia = {
       ...gobierno,
+      verAcciones: () => void abrirElemento('diplomacia', 'acciones'),
       verEnElMapa: (pais: string) => {
         cerrarDespacho(true);
         mapa.seleccionar(pais === partida.jugador.paisId ? null : pais);
@@ -2168,6 +2187,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     };
     ponerContenidoPestana('diplomacia', 'relaciones', () => vistaRelaciones(deDiplomacia).elemento);
     ponerContenidoPestana('diplomacia', 'imagen', () => vistaImagen(deDiplomacia).elemento);
+    ponerContenidoPestana(
+      'diplomacia',
+      'acciones',
+      () => vistaAccionesDiplomaticas(deDiplomacia).elemento,
+    );
+    ponerContenidoPestana('diplomacia', 'cumbres', () => vistaCumbres(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
     ponerContenidoPestana(

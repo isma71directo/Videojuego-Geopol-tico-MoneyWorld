@@ -217,6 +217,7 @@ const CAMBIA_AL_DECIDIR = {
   inversores: true,
   comercio: true,
   imagen: true,
+  diplomacia: true,
   alerta: true,
   deudaAjena: true,
   pedido: true,
@@ -269,6 +270,7 @@ const LLEGA_CADA_MES = {
   propuestas: true,
   sinTrato: true,
   relaciones: true,
+  embajadas: true,
   sanciones: true,
   // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
   fecha: true,
@@ -324,6 +326,7 @@ export interface GobiernoMotor {
     | 'sinTrato'
     | 'relaciones'
     | 'sanciones'
+    | 'embajadas'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
@@ -505,6 +508,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           propuestas: partida!.propuestas,
           sinTrato: partida!.sinTrato,
           relaciones: partida!.relaciones,
+          embajadas: partida!.embajadas,
           sanciones: partida!.sanciones,
         },
         ...(suyo

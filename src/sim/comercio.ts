@@ -50,6 +50,8 @@ export interface ComercioPais extends TratosPais, ArancelesPais {
   gana: number;
   /** Lo que ha hecho en cada país: cuánto más se le vende (logaritmo). */
   lazos?: Record<string, number>;
+  /** Lo que vende de más (o de menos) en cada país por la embajada que tiene allí (logaritmo): src/sim/embajadas.ts. */
+  cerca?: Record<string, number>;
   misiones?: Mision[];
   /** Cuándo acabó la última misión a cada país. */
   pasadas?: Record<string, string>;
@@ -84,13 +86,14 @@ const loQueCompra = (e: Pick<EconomiaPais, 'pib' | 'demanda'>): number =>
 const conCambios = (x: ComercioPais): string[] => [
   ...new Set([
     ...Object.keys(x.lazos ?? {}),
+    ...Object.keys(x.cerca ?? {}),
     ...Object.keys(x.tratos ?? {}),
     ...Object.keys(x.frenos ?? {}),
   ]),
 ];
 /** Lo que vende de más (o de menos) a un país por todo eso (logaritmo). */
 const masQueVende = (x: ComercioPais, a: string): number =>
-  (x.lazos?.[a] ?? 0) + (x.tratos?.[a] ?? 0) + (x.frenos?.[a] ?? 0);
+  (x.lazos?.[a] ?? 0) + (x.cerca?.[a] ?? 0) + (x.tratos?.[a] ?? 0) + (x.frenos?.[a] ?? 0);
 
 /** Pone el comercio a los países que no lo tienen (partidas nuevas y de versiones anteriores). */
 export function ponerComercio(partida: Pick<Partida, 'paises'>): void {
@@ -171,17 +174,18 @@ for (const [de, suyos] of Object.entries(VENDE)) {
 }
 export const provee = (pais: string): readonly string[] => proveen[pais] ?? [];
 export const vendiaEn2010 = (pais: string): number => VENDIA[pais] ?? 0;
-/** Lo que ha cambiado la venta de un país a otro (logaritmos): lo que compra el otro, sus lazos, sus contratos, los aranceles y los rivales. */
+/** Lo que ha cambiado la venta de un país a otro (logaritmos): lo que compra el otro, sus lazos, su embajada, sus contratos, los aranceles y los rivales. */
 export interface PorQueCambia {
   compra: number;
   lazos: number;
+  embajada: number;
   contratos: number;
   aranceles: number;
   rivales: number;
 }
 /** Todo lo que no es lo que compra el otro. */
 export const aparteDeLoQueCompra = (p: PorQueCambia): number =>
-  p.lazos + p.contratos + p.aranceles + p.rivales;
+  p.lazos + p.embajada + p.contratos + p.aranceles + p.rivales;
 export function porQueCambia(
   { comercio }: Pick<ConComercio, 'comercio'>,
   a: string,
@@ -190,6 +194,7 @@ export function porQueCambia(
   return {
     compra: mundo.compra[a] ?? mundo.media,
     lazos: comercio.lazos?.[a] ?? 0,
+    embajada: comercio.cerca?.[a] ?? 0,
     contratos: comercio.tratos?.[a] ?? 0,
     aranceles: comercio.frenos?.[a] ?? 0,
     rivales: -(mundo.llenan[a] ?? 0),

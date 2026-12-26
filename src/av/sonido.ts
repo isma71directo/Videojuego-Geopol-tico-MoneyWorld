@@ -131,6 +131,9 @@ export type Efecto =
   | 'relacionMejora'
   | 'relacionEmpeora'
   | 'sintoniaCampana'
+  | 'agendaPuesta'
+  | 'banderaSube'
+  | 'fanfarria'
   | 'llegaInversion'
   | 'sirenaBarco'
   | 'seVaEmpresa'
@@ -708,6 +711,32 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.14, duracion: 0.16, frecuencia: 659.3, volumen: 0.09 },
     { forma: 'triangle', inicio: 0.28, duracion: 0.16, frecuencia: 784, volumen: 0.09 },
     { forma: 'sine', inicio: 0.44, duracion: 0.42, frecuencia: 1046.5, volumen: 0.09 },
+  ],
+  // Algo queda apuntado en la agenda: la pluma y una nota.
+  agendaPuesta: [
+    { forma: 'triangle', inicio: 0, duracion: 0.05, frecuencia: 1400, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.07, duracion: 0.05, frecuencia: 1700, volumen: 0.05 },
+    { forma: 'sine', inicio: 0.15, duracion: 0.15, frecuencia: 784, volumen: 0.1 },
+  ],
+  // La bandera de una embajada nueva sube por el mástil.
+  banderaSube: [
+    {
+      forma: 'triangle',
+      inicio: 0,
+      duracion: 0.45,
+      frecuencia: 330,
+      frecuenciaFinal: 660,
+      volumen: 0.08,
+    },
+    { forma: 'sine', inicio: 0.42, duracion: 0.4, frecuencia: 880, volumen: 0.1 },
+  ],
+  // El recibimiento de una visita oficial.
+  fanfarria: [
+    { forma: 'square', inicio: 0, duracion: 0.13, frecuencia: 392, volumen: 0.05 },
+    { forma: 'square', inicio: 0.15, duracion: 0.07, frecuencia: 392, volumen: 0.05 },
+    { forma: 'square', inicio: 0.24, duracion: 0.16, frecuencia: 523.3, volumen: 0.05 },
+    { forma: 'square', inicio: 0.42, duracion: 0.42, frecuencia: 659.3, volumen: 0.055 },
+    { forma: 'triangle', inicio: 0.42, duracion: 0.45, frecuencia: 523.3, volumen: 0.08 },
   ],
   llegaInversion: [
     {

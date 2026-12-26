@@ -25,6 +25,7 @@ import {
   vendePorImagen,
   type ConImagen,
 } from '../sim/imagen';
+import type { AccionDiplomacia } from '../sim/decidir-diplomacia';
 import type { Partida } from '../sim/partida';
 import {
   nivelDeRelacion,
@@ -66,6 +67,8 @@ const v = 'juego.diplomacia';
 const CUANTOS = 8;
 
 export interface OpcionesDiplomacia extends OpcionesGobierno {
+  /** Ir a lo que se puede hacer con un país (Fase 59). */
+  verAcciones?: (() => void) | undefined;
   /** Enseñar en el mapa cómo se lleva un país con los demás. */
   verEnElMapa?: ((pais: string) => void) | undefined;
 }
@@ -75,15 +78,17 @@ export function mirarRelacion(partida: Partida, pais: string): void {
   mirada = { partida: partida.id, pais: deQuienDepende(pais) };
 }
 
-interface Contexto {
+export interface Contexto {
   opciones: OpcionesDiplomacia;
   partida: Partida;
   pais: string;
   estado: ConImagen;
   repintar: () => void;
   mandar: (accion: AccionImagen) => void;
+  /** Las embajadas, las visitas y las cumbres (Fase 59). */
+  hacer: (accion: AccionDiplomacia) => void;
 }
-function crear(
+export function crearDiplomacia(
   opciones: OpcionesDiplomacia,
   clase: string,
   partes: (contexto: Contexto) => HTMLElement[],
@@ -107,6 +112,10 @@ function crear(
             opciones.decidir({ tipo: 'imagen', accion });
             repintar();
           },
+          hacer: (accion) => {
+            opciones.decidir({ tipo: 'diplomacia', accion });
+            repintar();
+          },
         }),
       );
     },
@@ -114,7 +123,7 @@ function crear(
   return vista;
 }
 export const vistaRelaciones = (opciones: OpcionesDiplomacia): VistaRefrescable =>
-  crear(opciones, 'diplomacia--relaciones', (contexto) => {
+  crearDiplomacia(opciones, 'diplomacia--relaciones', (contexto) => {
     const lista = relacionesDe(contexto.partida, contexto.pais);
     return [
       conQuien(contexto, lista),
@@ -124,7 +133,7 @@ export const vistaRelaciones = (opciones: OpcionesDiplomacia): VistaRefrescable 
     ];
   });
 export const vistaImagen = (opciones: OpcionesDiplomacia): VistaRefrescable =>
-  crear(opciones, 'diplomacia--imagen', (contexto) => [
+  crearDiplomacia(opciones, 'diplomacia--imagen', (contexto) => [
     laNota(contexto),
     porQue(contexto),
     paraQue(contexto),
@@ -133,9 +142,9 @@ export const vistaImagen = (opciones: OpcionesDiplomacia): VistaRefrescable =>
 
 // ── Piezas ──
 
-const bandera = (id: string): HTMLElement =>
+export const bandera = (id: string): HTMLElement =>
   el('img', { class: 'inversores__bandera', src: urlBandera(id), alt: '', loading: 'lazy' });
-const entero = (n: number): string => conSigno(Math.round(n));
+export const entero = (n: number): string => conSigno(Math.round(n));
 /** Una barra que sale del centro: a la derecha lo bueno y a la izquierda lo malo. */
 function barra(n: number, maximo: number): HTMLElement {
   const b = el(
@@ -146,7 +155,7 @@ function barra(n: number, maximo: number): HTMLElement {
   b.style.setProperty('--n', String(Math.min(1, Math.abs(n) / maximo)));
   return b;
 }
-const nombreNivel = (n: number): string => t(`${v}.niveles.${nivelDeRelacion(n)}`);
+export const nombreNivel = (n: number): string => t(`${v}.niveles.${nivelDeRelacion(n)}`);
 function filaDePais(
   { repintar }: Contexto,
   { pais, puntos }: Relacion,
@@ -177,7 +186,7 @@ function filaDePais(
 
 // ── Relaciones ──
 
-const elMirado = ({ partida, pais }: Contexto, lista: readonly Relacion[]): string => {
+export const elMirado = ({ partida, pais }: Contexto, lista: readonly Relacion[]): string => {
   const { pais: x } = mirada;
   if (x && x !== deQuienDepende(pais) && partida.paises[x]) return x;
   return prioritariosDe(partida, pais)[0] ?? lista[0]!.pais;
@@ -364,6 +373,14 @@ function elPais(contexto: Contexto, lista: readonly Relacion[]): HTMLElement {
               ...(es.no ? { disabled: '' } : {}),
             },
           ),
+      ...(opciones.verAcciones
+        ? [
+            boton(t(`${v}.verAcciones`), opciones.verAcciones, {
+              class: 'boton boton--pequeno boton--principal',
+              'data-foco': 'pais-acciones',
+            }),
+          ]
+        : []),
       ...(opciones.verEnElMapa
         ? [
             boton(t(`${r}.mapa`), () => opciones.verEnElMapa!(otro), {

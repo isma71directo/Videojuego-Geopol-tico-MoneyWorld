@@ -921,7 +921,11 @@
           },
           "acciones": {
             "titulo": "Acciones",
-            "texto": "Embajadas, visitas oficiales, cumbres, tratados, ayudas, préstamos y sanciones."
+            "texto": "Qué se puede hacer con cada país: la embajada, las visitas oficiales y lo que hay en la agenda."
+          },
+          "cumbres": {
+            "titulo": "Cumbres",
+            "texto": "Organizar una cumbre: el tema, los invitados, quién iría y la probabilidad de que acabe en acuerdo."
           }
         }
       },
@@ -4674,6 +4678,31 @@
           "nombre": "Mejor imagen en el mundo",
           "titular": "Mejora la imagen de {pais} en el mundo",
           "texto": "{motivoImagen}Llegan más empresas y más turistas, y los demás países se fían más."
+        },
+        "embajada": {
+          "nombre": "Embajada",
+          "titular": "{embajadaTitular}",
+          "texto": "{embajadaTexto}"
+        },
+        "visitaOficial": {
+          "nombre": "Visita oficial",
+          "titular": "{visitaTitular}",
+          "texto": "{visitaTexto}"
+        },
+        "visitaPedida": {
+          "nombre": "Petición de visita",
+          "titular": "{paisCon} pide una visita oficial",
+          "texto": "Su líder quiere viajar a {pais}. Se puede contestar hasta el {hastaCuando}."
+        },
+        "cumbre": {
+          "nombre": "Cumbre",
+          "titular": "{cumbreTitular}",
+          "texto": "{cumbreTexto}"
+        },
+        "cumbreInvitacion": {
+          "nombre": "Invitación a una cumbre",
+          "titular": "{paisCon} invita a {pais} a una cumbre sobre {temaCumbre}",
+          "texto": "Se puede contestar hasta el {hastaCuando}."
         }
       },
       "clases": {
@@ -7261,12 +7290,12 @@
           "que": "Llevar a las empresas del país a buscar clientes en el extranjero."
         },
         "cumbreInternacional": {
-          "nombre": "Acoger una cumbre internacional",
-          "que": "Reunir en una ciudad del país a jefes de Estado y de Gobierno de todo el mundo."
+          "nombre": "Acoger un congreso internacional",
+          "que": "Reunir en una ciudad del país a empresas y expertos de todo el mundo."
         },
         "redEmbajadas": {
-          "nombre": "Ampliar la red de embajadas",
-          "que": "Abrir embajadas y consulados donde el país aún no está presente."
+          "nombre": "Reforzar los consulados",
+          "que": "Más personal y mejores oficinas para quienes viven o viajan fuera del país."
         },
         "cooperacionDesarrollo": {
           "nombre": "Cooperación al desarrollo",
@@ -7877,7 +7906,13 @@
         "peaje": "El peaje de su canal",
         "apoyo": "Una declaración de apoyo",
         "critica": "Una crítica en público",
-        "dejaPrioridad": "Dejó de ser un país prioritario"
+        "dejaPrioridad": "Dejó de ser un país prioritario",
+        "visita": "Una visita oficial",
+        "cumbre": "Una cumbre",
+        "visitaCancelada": "Una visita o una cumbre cancelada",
+        "noAcepta": "Una invitación rechazada",
+        "aceptaInvitacion": "Una invitación aceptada",
+        "embajadaMenos": "El recorte de una embajada"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8502,7 +8537,11 @@
           "tratadoResponder": "Fin del plazo para responder a {con} sobre un tratado",
           "tratadoFirmar": "Fin del plazo para firmar el tratado con {con}",
           "concurso": "Llegan las ofertas del concurso: {bien}",
-          "concursoAjeno": "Se decide el concurso de {pais}: {bien}"
+          "concursoAjeno": "Se decide el concurso de {pais}: {bien}",
+          "visita_va": "Viaje oficial a {pais}",
+          "visita_viene": "Visita oficial del líder de {pais}",
+          "cumbre": "Cumbre en {pais} sobre {tema}",
+          "invitacion": "Fin del plazo para contestar a la invitación de {pais}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8528,14 +8567,20 @@
           "omc": "OMC",
           "propuesta": "Votación",
           "tratado": "Tratado",
-          "concurso": "Concurso"
+          "concurso": "Concurso",
+          "mision": "Misión",
+          "visita": "Visita",
+          "cumbre": "Cumbre",
+          "invitacion": "Invitación"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
         "porFirmar": "Pendientes de firma",
         "seFirma": "Con {con}. Firma: {fecha}.",
         "firmaria": "Opinión: {opinion}. Firmará si no baja de {minimo}.",
-        "noFirmaria": "Opinión: {opinion}. No firmará con menos de {minimo}."
+        "noFirmaria": "Opinión: {opinion}. No firmará con menos de {minimo}.",
+        "escoger": "Escoger este día",
+        "sinElegir": "Falta escoger el día."
       },
       "firma": {
         "ventana": "Firma de un acuerdo",
@@ -12914,17 +12959,19 @@
         "porque": "Por qué cambia lo que se le vende",
         "motivos": {
           "compra": "Lo que compra fuera",
-          "lazos": "Misiones comerciales",
+          "lazos": "Misiones, visitas y cumbres",
           "rivales": "Lo que ganan allí otros países",
           "contratos": "Contratos firmados",
-          "aranceles": "Aranceles y cuotas"
+          "aranceles": "Aranceles y cuotas",
+          "embajada": "La embajada"
         },
         "motivosAyuda": {
           "compra": "Si le va bien, compra más a todos; si entra en crisis, compra menos.",
-          "lazos": "Lo ganado con las misiones se pierde poco a poco si no se cuida.",
+          "lazos": "Lo ganado con las misiones, las visitas y las cumbres se pierde poco a poco si no se cuida.",
           "rivales": "Lo que otros países venden de más allí se lo quitan a los demás.",
           "contratos": "Lo que se le vende de más por los contratos en marcha.",
-          "aranceles": "Lo que se le vende de menos por lo que cobra por entrar."
+          "aranceles": "Lo que se le vende de menos por lo que cobra por entrar.",
+          "embajada": "Lo que se le vende de más, o de menos, al cambiar la embajada que hay allí."
         },
         "igual": "Se le vende lo mismo que en 2010.",
         "mapa": "Ver en el mapa",
@@ -14206,7 +14253,8 @@
         "imagen": "Imagen internacional de los dos",
         "prioritario": "País prioritario",
         "suRival": "Prioridad dada a un rival suyo",
-        "recuerdos": "Lo que se recuerda"
+        "recuerdos": "Lo que se recuerda",
+        "embajadas": "Embajadas"
       },
       "porque": {
         "defensa": "acuerdo de defensa",
@@ -14244,7 +14292,8 @@
           "refugiados": "Trato a los refugiados",
           "declaraciones": "Declaraciones del Gobierno",
           "logros": "Logros y acontecimientos",
-          "campana": "Campaña de imagen"
+          "campana": "Campaña de imagen",
+          "diplomacia": "Visitas y cumbres"
         },
         "sirve": {
           "titulo": "Para qué sirve",
@@ -14400,7 +14449,53 @@
           "varios": "{lista} critican"
         },
         "motivo": "Lo que más cuenta: {motivo}. ",
-        "cambia": "{antes} → {nota}"
+        "cambia": "{antes} → {nota}",
+        "embajada": {
+          "abre": {
+            "titular": "{pais} abre una embajada en {paisCon}",
+            "texto": "Ayudará a vender más y a llevarse mejor."
+          },
+          "amplia": {
+            "titular": "{pais} amplía su embajada en {paisCon}",
+            "texto": "Habrá más diplomáticos y más ayuda a las empresas."
+          },
+          "reduce": {
+            "titular": "{pais} reduce su embajada en {paisCon}",
+            "texto": "Ahorra dinero, pero la relación empeora."
+          },
+          "cierra": {
+            "titular": "{pais} cierra su embajada en {paisCon}",
+            "texto": "Ahorra dinero, pero la relación empeora."
+          }
+        },
+        "visita": {
+          "va": "{pais} visita {paisCon}",
+          "viene": "{pais} recibe al líder de {paisCon}",
+          "como": {
+            "bien": "La visita sale bien.",
+            "regular": "La visita acaba con buenas palabras y poco más.",
+            "mal": "La visita sale mal y acaba antes de tiempo."
+          },
+          "motivos": {
+            "comercio": "Se hablaba de negocios.",
+            "seguridad": "Se hablaba de seguridad.",
+            "cultura": "Se hablaba de cultura y turismo.",
+            "acercar": "Se quería resolver lo que separa a los dos países."
+          },
+          "dice": {
+            "elogiar": "El Gobierno ha elogiado en público al de {paisCon}.",
+            "libertades": "El Gobierno ha pedido en público más libertades en {paisCon}."
+          }
+        },
+        "cumbre": {
+          "como": {
+            "bien": "La cumbre sobre {tema} acaba en acuerdo",
+            "regular": "La cumbre sobre {tema} acaba sin acuerdo",
+            "mal": "Fracasa la cumbre sobre {tema}: van muy pocos países"
+          },
+          "texto": "Se celebra en {paisSede}, con {lista}.",
+          "solo": "Se celebra en {paisSede}."
+        }
       },
       "mapa": {
         "mirado": "Relación con {pais}. Al pulsar otro país se ven las suyas.",
@@ -14431,7 +14526,221 @@
         "surDeAsia": "Asociación de Asia del Sur"
       },
       "cancelar": "Cancelar",
-      "verCorto": "Relación"
+      "verCorto": "Relación",
+      "verAcciones": "Qué se puede hacer",
+      "embajadas": {
+        "0": "Sin embajada",
+        "1": "Embajada pequeña",
+        "2": "Embajada mediana",
+        "3": "Gran embajada"
+      },
+      "temasCumbre": {
+        "economia": "economía y empleo",
+        "seguridad": "seguridad",
+        "clima": "clima",
+        "paz": "paz"
+      },
+      "acciones": {
+        "con": "País",
+        "embajada": {
+          "titulo": "Embajada",
+          "nota": "Una embajada mejora la relación y ayuda a vender en ese país. Se nota poco a poco, durante un año. Los diplomáticos que hay se reparten entre todas.",
+          "tamano": "Tamaño",
+          "coste": "Coste",
+          "mes": "Al mes",
+          "diplomaticos": "Diplomáticos",
+          "relacion": "Relación",
+          "ventas": "Ventas",
+          "hoy": "hoy",
+          "suya": "En el país, {pais} tiene: {que}.",
+          "todos": "Diplomáticos en total",
+          "libres": "Sin destino",
+          "masAlMes": "Gasto al mes frente a 2010",
+          "abrir": {
+            "titulo": "¿Abrir una embajada en {pais}?",
+            "aceptar": "Abrir la embajada"
+          },
+          "ampliar": {
+            "titulo": "¿Ampliar la embajada en {pais}?",
+            "aceptar": "Ampliar la embajada"
+          },
+          "reducir": {
+            "titulo": "¿Reducir la embajada en {pais}?",
+            "aceptar": "Reducir la embajada"
+          },
+          "cerrar": {
+            "titulo": "¿Cerrar la embajada en {pais}?",
+            "aceptar": "Cerrar la embajada"
+          },
+          "subeTexto": "Cuesta {dinero} ahora y {mes} más al mes, y necesita {n} diplomáticos más.",
+          "bajaTexto": "Se ahorran {mes} al mes y quedan libres {n} diplomáticos. La relación con {pais} empeora y se venderá menos allí.",
+          "no": {
+            "suya": "{pais} forma parte del país.",
+            "territorio": "{pais} es un territorio de otro país.",
+            "noReconocido": "No hay relaciones diplomáticas: uno de los dos no reconoce al otro.",
+            "sinRelaciones": "No hay relaciones diplomáticas con {pais}.",
+            "igual": "Es la que hay hoy.",
+            "diplomaticos": "No hay bastantes diplomáticos sin destino.",
+            "muchas": "Ya se han abierto o ampliado seis embajadas en un año.",
+            "dinero": "No hay dinero suficiente en la tesorería."
+          },
+          "plazas": {
+            "boton": "Convocar {n} plazas",
+            "prevision": "Cuesta {dinero} y {mes} más al mes. Llegan en {meses} meses.",
+            "llegan": "{n} diplomáticos nuevos llegan el {fecha}."
+          },
+          "tamanos": {
+            "0": "Ninguna",
+            "1": "Pequeña",
+            "2": "Mediana",
+            "3": "Grande"
+          },
+          "como": "Igual"
+        },
+        "visita": {
+          "titulo": "Visita oficial",
+          "nota": "Una visita ocupa unos días en la agenda. Ese día puede salir bien, regular o mal.",
+          "sentido": "Quién viaja",
+          "sentidos": {
+            "va": "Viaje oficial a {pais}",
+            "viene": "Recibir al líder de {pais}"
+          },
+          "motivo": "Motivo",
+          "motivos": {
+            "comercio": "Hacer negocios",
+            "seguridad": "Seguridad",
+            "cultura": "Cultura y turismo",
+            "acercar": "Resolver diferencias"
+          },
+          "dice": "En público",
+          "discursos": {
+            "cordial": "Ser cordial",
+            "elogiar": "Elogiar a su Gobierno",
+            "libertades": "Pedir más libertades"
+          },
+          "acepta": "¿Acepta?",
+          "si": "Sí",
+          "noQuiere": "No",
+          "pide": "Pide una relación de {n} y hay {hay}.",
+          "bien": "Sale bien",
+          "mal": "Sale mal",
+          "coste": "Coste",
+          "relacion": "Relación",
+          "popularidad": "Popularidad",
+          "imagen": "Imagen",
+          "siBien": "Las cifras son las de una visita que sale bien.",
+          "da": {
+            "vende": "Las ventas a {pais} subirían ({n}), aunque se pierden poco a poco si no se cuidan.",
+            "pacto": "Durante un año es más fácil firmar un pacto con {pais}.",
+            "olvida": "Se olvidaría parte de lo malo: hasta {n} puntos."
+          },
+          "cansa": "Ya hay {n} viajes en un año: cada uno más quita popularidad.",
+          "programar": "Programar la visita",
+          "sinDias": "No hay días libres",
+          "dia": "{tramo}",
+          "no": {
+            "suya": "{pais} forma parte del país.",
+            "territorio": "{pais} es un territorio de otro país: decide su Gobierno.",
+            "noReconocido": "No hay relaciones diplomáticas: uno de los dos no reconoce al otro.",
+            "sinRelaciones": "No hay relaciones diplomáticas con {pais}. Solo aceptaría una visita para resolver diferencias.",
+            "yaHay": "Ya hay una visita con {pais} en la agenda.",
+            "pronto": "La última es reciente. Se puede volver a partir del {fecha}.",
+            "muchas": "Ya hay cuatro visitas en la agenda.",
+            "dinero": "No hay dinero suficiente en la tesorería.",
+            "noQuiere": "{pais} no acepta: pide una relación de {n} y hay {hay}."
+          },
+          "quienes": {
+            "va": "Viajar a {pais}",
+            "viene": "Recibir a su líder"
+          }
+        },
+        "agenda": {
+          "titulo": "En la agenda",
+          "nada": "No hay visitas ni cumbres programadas.",
+          "cumbre": "Cumbre sobre {tema}",
+          "paises": "{n} países"
+        },
+        "cancelar": {
+          "boton": "Cancelar",
+          "titulo": "¿Cancelar lo programado?",
+          "texto": "Se recuperan {dinero}. A los demás países les sentará mal.",
+          "aceptar": "Cancelar lo programado",
+          "volver": "Volver"
+        },
+        "invitacion": {
+          "visita": {
+            "titulo": "{pais} pide una visita oficial",
+            "texto": "Su líder vendría al país. Motivo: {motivo}."
+          },
+          "cumbre": {
+            "titulo": "{pais} invita a una cumbre sobre {tema}",
+            "texto": "También van {lista}."
+          },
+          "hasta": "Se puede contestar hasta el {fecha}.",
+          "dia": "Días",
+          "ocupado": "Coincide con otra cita",
+          "si": "Aceptar",
+          "no": "Decir que no"
+        }
+      },
+      "cumbres": {
+        "titulo": "Organizar una cumbre",
+        "nota": "Se invita a otros países a hablar de un tema. Si acaba en acuerdo, todos salen ganando; si no, se ha gastado el dinero y empeora la imagen. Una al año.",
+        "tema": "Tema",
+        "temas": {
+          "economia": {
+            "nombre": "Economía y empleo",
+            "da": "Con acuerdo, se vende más a todos los que van y las empresas tienen más confianza. Interesa a los países con más paro."
+          },
+          "seguridad": {
+            "nombre": "Seguridad",
+            "da": "Con acuerdo, durante un año es más fácil firmar pactos con los que van. Interesa a los países que tienen alianzas."
+          },
+          "clima": {
+            "nombre": "Clima",
+            "da": "Con acuerdo, mejora la imagen del país. Interesa a los países con más libertades."
+          },
+          "paz": {
+            "nombre": "Paz",
+            "da": "Con acuerdo, se acercan los países enfrentados que vayan, y mejora la imagen. Es el más difícil."
+          }
+        },
+        "irian": "Irían",
+        "de": "{n} de {total}",
+        "acuerdo": "Acaba en acuerdo",
+        "coste": "Coste",
+        "relacion": "Relación con cada uno",
+        "imagen": "Imagen",
+        "vende": "Ventas a cada uno",
+        "convocar": "Convocar la cumbre",
+        "no": {
+          "pocos": "Tienen que ir al menos {n} países.",
+          "muchos": "Se puede invitar a {n} países como mucho.",
+          "pronto": "La última es reciente. Se puede organizar otra a partir del {fecha}.",
+          "yaHay": "Ya hay una cumbre programada.",
+          "dinero": "No hay dinero suficiente en la tesorería."
+        },
+        "invitados": "Invitados",
+        "anadir": "Añadir un país",
+        "escoge": "Escoger un país…",
+        "vaciar": "Vaciar la lista",
+        "nadie": "Aún no hay ningún invitado.",
+        "quitar": "Quitar a {pais}",
+        "va": "Iría",
+        "noVa": {
+          "relacion": "No va: faltan {n} puntos",
+          "rival": "No va si va {rival}",
+          "noReconocido": "No hay relaciones"
+        },
+        "grupos": {
+          "region": "La región",
+          "amigos": "Los más cercanos",
+          "grandes": "Las mayores economías"
+        },
+        "programada": "Cumbre sobre {tema}",
+        "van": "Van {lista}."
+      },
+      "verCumbres": "Ver las cumbres"
     }
   },
   "hojaDeRuta": {
@@ -14780,7 +15089,10 @@
       "canal": "Canales y estrechos",
       "ruta-mar": "Ruta por mar",
       "prioridad": "País prioritario",
-      "imagen-mundo": "Imagen en el mundo"
+      "imagen-mundo": "Imagen en el mundo",
+      "visita-oficial": "Visita oficial",
+      "cumbre": "Cumbre",
+      "embajada": "Embajada"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -14948,7 +15260,10 @@
       "selloDeAduana": "Sello de aduana",
       "relacionMejora": "Mejora una relación",
       "relacionEmpeora": "Empeora una relación",
-      "sintoniaCampana": "Sintonía de una campaña"
+      "sintoniaCampana": "Sintonía de una campaña",
+      "agendaPuesta": "Apuntado en la agenda",
+      "banderaSube": "La bandera de una embajada",
+      "fanfarria": "Recibimiento oficial"
     },
     "economia": {
       "titulo": "Economía de un país",

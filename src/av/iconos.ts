@@ -101,6 +101,9 @@ import cafe from './iconos/cafe.svg?raw';
 import canal from './iconos/canal.svg?raw';
 import rutaMar from './iconos/ruta-mar.svg?raw';
 import prioridad from './iconos/prioridad.svg?raw';
+import visitaOficial from './iconos/visita-oficial.svg?raw';
+import cumbre from './iconos/cumbre.svg?raw';
+import embajada from './iconos/embajada.svg?raw';
 import imagenMundo from './iconos/imagen-mundo.svg?raw';
 import vaina from './iconos/vaina.svg?raw';
 import leche from './iconos/leche.svg?raw';
@@ -614,6 +617,9 @@ const ICONOS = {
   canal,
   'ruta-mar': rutaMar,
   prioridad,
+  'visita-oficial': visitaOficial,
+  cumbre,
+  embajada,
   'imagen-mundo': imagenMundo,
   limite,
   'linea-electrica': lineaElectrica,

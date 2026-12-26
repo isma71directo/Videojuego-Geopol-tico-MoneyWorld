@@ -22,7 +22,7 @@ import {
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
 import { cifrasDeComercio, datosDeComercio } from './nombres-comercio';
-import { cifrasDeImagen, datosDeImagen } from './nombres-diplomacia';
+import { cifrasDeImagen, datosDeDiplomacia, datosDeImagen } from './nombres-diplomacia';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
 import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
@@ -140,6 +140,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeEmpresas(hecho),
     ...datosDeComercio(hecho),
     ...datosDeImagen(hecho),
+    ...datosDeDiplomacia(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -656,6 +657,11 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   paisPrioritario: 'prioridad',
   pronunciamiento: 'microfono',
   campanaImagen: 'megafono',
+  embajada: 'embajada',
+  visitaOficial: 'visita-oficial',
+  visitaPedida: 'visita-oficial',
+  cumbre: 'cumbre',
+  cumbreInvitacion: 'cumbre',
   criticaFuera: 'microfono',
   imagenBaja: 'imagen-mundo',
   imagenSube: 'imagen-mundo',
@@ -886,6 +892,11 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   tratadoListo: 'reunionAcuerdo',
   tratadoFirmado: 'firmaAcuerdo',
   campanaImagen: 'sintoniaCampana',
+  embajada: 'banderaSube',
+  visitaOficial: 'fanfarria',
+  visitaPedida: 'reunionPeticion',
+  cumbre: 'fanfarria',
+  cumbreInvitacion: 'reunionPeticion',
   criticaFuera: 'relacionEmpeora',
   imagenBaja: 'relacionEmpeora',
   imagenSube: 'relacionMejora',
@@ -938,6 +949,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
             ...datosDeEmpresas(hecho),
             ...datosDeComercio(hecho),
             ...datosDeImagen(hecho),
+            ...datosDeDiplomacia(hecho),
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),
             ...datosDeLaEpidemia(hecho),

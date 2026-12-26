@@ -11,7 +11,14 @@
   "de2010": "CAN85 CHE84 SWE84 DEU83 NOR83 AUS83 JPN81 NLD81 DNK81 NZL81 FIN80 GBR80 FRA80 IRL78 AUT78 ITA77 ESP77 USA75 BEL76 PRT72 GRC68 SGP70 KOR66 BRA68 ARG61 CHL65 MEX58 IND58 ZAF60 TUR54 POL63 CZE63 HUN61 RUS47 CHN51 EGY53 MAR53 TUN54 SAU42 ARE58 QAT56 KWT49 ISR46 IRN22 IRQ24 AFG16 PAK27 PRK8 SYR33 CUB43 VEN39 SDN17 SOM13 ZWE22 MMR19 NGA36 COD18 LBY31 UKR48 BLR34 SRB44 COL44 THA61 VNM51 IDN51 PHL51 MYS59 CRI67 URY65 JAM60 VAT72",
   "$comentarioMueve": "«tarda»: los meses en llegar a donde toca; «limite»: lo más que puede sumar o restar todo junto; «guarda»: cuántas cosas se recuerdan de cada país.",
   "$comentarioTopes": "Lo más que puede sumar o restar cada motivo que se repite mucho.",
-  "topes": { "ayuda": 7, "logros": 6, "orden": 14, "corrupcion": 9, "libertades": 5 },
+  "topes": {
+    "ayuda": 7,
+    "logros": 6,
+    "orden": 14,
+    "corrupcion": 9,
+    "libertades": 5,
+    "diplomacia": 7
+  },
   "mueve": { "tarda": 4, "limite": 45, "guarda": 18 },
   "$comentarioHechos": "Lo que deja huella: a qué motivo cuenta, los puntos y los meses que se recuerda. «fuerza»: si cuenta más cuanto más grave (de 1 a 5; 3, lo normal).",
   "hechos": {
