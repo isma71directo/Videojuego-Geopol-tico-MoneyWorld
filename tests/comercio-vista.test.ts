@@ -22,6 +22,7 @@ import {
   vistaMercados,
   vistaSocios,
 } from '../src/ui/comercio-vista';
+import { vistaResumenComercio } from '../src/ui/comercio-resumen-vista';
 import { entradasDe } from '../src/ui/entradas-agenda';
 import { cifrasDe, titularDe } from '../src/ui/hechos-vista';
 
@@ -113,7 +114,7 @@ describe('La pestaña Socios', () => {
     pulsar('socio-FRA');
     const detalle = parte('detalle')!;
     expect(detalle.dataset.pais).toBe('FRA');
-    expect(detalle.querySelectorAll('[data-que="vende"] [data-rama]')).toHaveLength(6);
+    expect(detalle.querySelectorAll('ul[data-que="vende"] > li')).toHaveLength(7);
     expect(texto(detalle.querySelector('[data-motivo="lazos"]'))).toMatch(/\+10,5\s%/);
     pulsar('mapa-FRA');
     expect(verEnElMapa).toHaveBeenCalledWith('FRA');
@@ -133,9 +134,13 @@ describe('La pestaña Socios', () => {
   });
   it('enseña lo que se vende y se compra con los años', () => {
     const partida = nueva();
-    expect(abrir(partida).parte('evolucion')).toBeNull();
+    const evolucion = () =>
+      vistaResumenComercio({ partida, decidir: vi.fn() } as never).elemento.querySelector(
+        '[data-parte="evolucion"]',
+      );
+    expect(evolucion()).toBeNull();
     pasar(partida, 12);
-    expect(abrir(partida).parte('evolucion')!.querySelector('svg')).not.toBeNull();
+    expect(evolucion()!.querySelector('svg')).not.toBeNull();
   });
   it('no usa la palabra «PIB» ni deja textos sin escribir, en países muy distintos', () => {
     for (const id of ['ESP', 'USA', 'TCD', 'LUX', 'PRK']) {
@@ -171,7 +176,7 @@ describe('La pestaña Abrir mercados', () => {
     expect(texto(parte('mision'))).toContain('Ya hay una misión en ese país');
     // En la agenda sale el día en que acaba.
     const { hasta } = de(partida).comercio.misiones![0]!;
-    const entrada = entradasDe(partida).find((e) => e.ir === 'comercio/mercados')!;
+    const entrada = entradasDe(partida).find((e) => e.ir === 'politicaComercial/mercados')!;
     expect(entrada.desde).toBe(hasta);
     expect(entrada.texto).toContain('POL');
   });

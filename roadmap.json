@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.58.0",
-  "actualizado": "2026-12-26T19:55:15Z",
+  "versionActual": "0.58.1",
+  "actualizado": "2026-12-26T20:06:41Z",
   "faseActiva": "fase-58",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 57 cerrada (v0.58.0). Empezada la Fase 58: relaciones entre países con lo de 2010 (alianzas, amistades y conflictos), que cambian con aranceles, contratos, tratados y sanciones. El jugador pide mejorar el comercio a fondo: va en los ajustes de la Fase 57.",
-    "siguientePaso": "f57-a2: pantalla «Mercado mundial»; después, el resumen del comercio (f57-a3) y la versión 0.58.1.",
+    "resumen": "Mejora del comercio, primera parte (v0.58.1): 59 productos, precios que cambian con las cosechas, pantalla «Mercado mundial», resumen del comercio y dos secciones en el menú. La Fase 58 sigue abierta (relaciones entre países, hechas).",
+    "siguientePaso": "f57-a4: contratos más completos (tipo de precio, entregas crecientes, exclusividad, renovar y renegociar); después, concursos y límites a la exportación (0.58.2).",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.0 (fases 36 a 57). Mientras tanto se sigue con la Fase 58 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58) y 58 (59 a 63), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.1 (fases 36 a 57 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64) y de la mejora del comercio (65 a 70), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2826,26 +2826,26 @@
           "titulo": "Pantalla «Mercado mundial»: el precio de cada producto y su historia, quién lo vende, quién lo compra y el puesto del país",
           "version": "0.58.1",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-a3",
           "titulo": "Resumen del comercio, y dos secciones: «Comercio» y «Política comercial»",
           "version": "0.58.1",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-a4",
           "titulo": "Contratos más completos: precio fijo, según el mercado o con mínimo y máximo, entregas crecientes, exclusividad, renovar y renegociar",
           "version": "0.58.2",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         },
         {
@@ -6054,6 +6054,17 @@
         "Tratados de libre comercio negociados por capítulos y por rondas, que vota el Parlamento",
         "Sanciones de tres niveles, hasta el embargo, que cuestan a los dos países",
         "En «Socios» se ve de qué país se depende para cada producto y para la energía"
+      ]
+    },
+    {
+      "version": "0.58.1",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "El comercio se cuenta por productos: 59 en lugar de 28, y cada país vende los suyos",
+        "Pantalla «Mercado mundial»: el precio de cada producto y su historia, por qué cambia, quién lo vende, quién lo compra y el puesto del país",
+        "Los precios cambian con las cosechas: una sequía en un gran productor encarece los cereales en todo el mundo, y beneficia a los demás productores",
+        "Resumen del comercio con los productos y países que más pesan y hasta cuatro cosas que conviene mirar, cada una con su botón",
+        "El menú de Economía separa «Comercio» de «Política comercial»"
       ]
     }
   ]

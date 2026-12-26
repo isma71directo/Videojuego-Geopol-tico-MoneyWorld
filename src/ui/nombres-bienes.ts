@@ -2,7 +2,16 @@
 import type { NombreIcono } from '../av/iconos';
 import { enteros } from '../compartido/formato';
 import { t } from '../i18n';
-import { esCombustible, esMineral, unidadDe, type Bien, type BienDeSector } from '../sim/bienes';
+import {
+  BIENES,
+  esCombustible,
+  esMineral,
+  unidadDe,
+  type Bien,
+  type BienDeSector,
+} from '../sim/bienes';
+import type { Rama } from '../sim/ramas';
+import { ICONO_RAMA, nombreRama } from './nombres-ramas';
 import { enToneladas, ICONO_RECURSO, nombreRecurso } from './nombres-recursos';
 
 const b = 'juego.contratos';
@@ -58,6 +67,13 @@ export const iconoBien = (bien: Bien): NombreIcono =>
   esCombustible(bien) || esMineral(bien) ? ICONO_RECURSO[bien] : ICONO_BIEN[bien];
 export const nombreBien = (bien: Bien): string =>
   esCombustible(bien) || esMineral(bien) ? nombreRecurso(bien) : t(`${b}.bienes.${bien}`);
+/** Un producto o, si no se cuenta en productos, su sector entero. */
+export const esBien = (que: Bien | Rama): que is Bien =>
+  (BIENES as readonly string[]).includes(que);
+export const iconoDeLoVendido = (que: Bien | Rama): NombreIcono =>
+  esBien(que) ? iconoBien(que) : ICONO_RAMA[que];
+export const nombreDeLoVendido = (que: Bien | Rama): string =>
+  esBien(que) ? nombreBien(que) : nombreRama(que);
 /** En medio de una frase. */
 export const bienEnFrase = (bien: Bien): string => nombreBien(bien).toLocaleLowerCase('es');
 

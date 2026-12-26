@@ -53,7 +53,7 @@
       "id": "economia",
       "tecla": "e",
       "icono": "pib",
-      "elementos": ["economia", "trabajo", "recursos", "sectores", "comercio"]
+      "elementos": ["economia", "trabajo", "recursos", "sectores", "comercio", "politicaComercial"]
     },
     {
       "id": "mundo",
@@ -236,9 +236,16 @@
     "comercio": {
       "icono": "comercio",
       "pestanas": {
-        "socios": 56,
-        "mercados": 56,
+        "resumen": 57,
+        "mundial": 57,
         "contratos": 57,
+        "socios": 56
+      }
+    },
+    "politicaComercial": {
+      "icono": "aduana",
+      "pestanas": {
+        "mercados": 56,
         "politica": 57,
         "tratados": 57
       }

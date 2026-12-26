@@ -1,0 +1,121 @@
+/* El resumen del comercio: qué conviene mirar, qué se vende y con quién. */
+.resumen-comercio > .gob__cifras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+}
+
+.resumen-comercio > .gob__cifras strong {
+  white-space: nowrap;
+}
+
+.resumen-comercio__consejos,
+.resumen-comercio__productos,
+.resumen-comercio__paises {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumen-comercio__consejos > li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid var(--acento);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.resumen-comercio__consejos > li[data-consejo='falla'],
+.resumen-comercio__consejos > li[data-consejo='depende'] {
+  border-inline-start-color: var(--en-curso);
+}
+
+.resumen-comercio__consejos > li > svg {
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--acento);
+}
+
+.resumen-comercio__consejos p {
+  margin: 0;
+}
+
+.resumen-comercio__consejos strong,
+.resumen-comercio__consejos small {
+  display: block;
+}
+
+.resumen-comercio__consejos strong {
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.resumen-comercio__consejos small {
+  margin-block-start: 0.15rem;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.resumen-comercio__producto,
+.resumen-comercio__pais {
+  display: grid;
+  inline-size: 100%;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.86rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.resumen-comercio__producto {
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 0.15rem 0.5rem;
+  align-items: center;
+}
+
+.resumen-comercio__producto > svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--texto-suave);
+}
+
+.resumen-comercio__producto > span:not(.comercio__barra) {
+  line-height: 1.15;
+}
+
+.resumen-comercio__producto > .comercio__barra {
+  grid-column: 2;
+  background: color-mix(in srgb, var(--texto) 12%, transparent);
+}
+
+.resumen-comercio__producto > small {
+  color: var(--texto-suave);
+  text-align: end;
+}
+
+.resumen-comercio__pais {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.resumen-comercio__producto:hover > span,
+.resumen-comercio__pais:hover > span {
+  color: var(--acento);
+}
+
+.resumen-comercio h5 {
+  margin: 0 0 0.5rem;
+  font-size: 0.86rem;
+}

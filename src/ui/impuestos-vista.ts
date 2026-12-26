@@ -630,7 +630,11 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
           const ir = opciones.verAranceles;
           const boton = el(
             'button',
-            { type: 'button', class: 'boton boton--pequeno', 'data-ir': 'comercio/politica' },
+            {
+              type: 'button',
+              class: 'boton boton--pequeno',
+              'data-ir': 'politicaComercial/politica',
+            },
             t('juego.aranceles.ver'),
           );
           boton.addEventListener('click', () => ir?.());

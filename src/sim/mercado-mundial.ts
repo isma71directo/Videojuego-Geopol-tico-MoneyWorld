@@ -15,15 +15,18 @@ import {
   loQueHayDe,
   precioDe2010,
   precioDeHoy,
+  ramaDe,
+  repartoDe,
   type Bien,
   type BienDeSector,
 } from './bienes';
-import { conComercio, type ConComercio } from './comercio';
+import { conComercio, queSeVende, type ConComercio } from './comercio';
 import config from './config/mercado-mundial.json';
 import { golpear } from './economia';
 import { sumarMeses } from './efectos';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
+import type { Rama } from './ramas';
 import { serieDe } from './resumen-mercado';
 
 const P = config.precio;
@@ -135,6 +138,28 @@ export function lineasDelPais(partida: Partida, pais: string): LineaDelPais[] {
     const precio = precioDeHoy(partida, bien);
     return { bien, vende: sobra * precio, compra: compra * precio };
   });
+}
+
+/** Lo que un país vende a otro, por productos (y por sectores, lo que no se cuenta en productos), de más a menos (0 a 1). */
+export function loQueSeVendeA(
+  partida: Partida,
+  de: string,
+  a: string,
+): { que: Bien | Rama; parte: number }[] {
+  const [suyo, otro] = [repartoDe(de), repartoDe(a)];
+  const lineas = loQueHayDe(partida, de);
+  const partes = queSeVende(partida, de, a).flatMap(({ rama, parte }) => {
+    const suyos = BIENES.filter((b) => ramaDe(b) === rama).map((que): [Bien, number] => [
+      que,
+      esCombustible(que) || esMineral(que)
+        ? (lineas.get(que)?.sobra ?? 0) * precioDeHoy(partida, que)
+        : suyo[que].hace * otro[que].compra,
+    ]);
+    const total = suyos.reduce((n, [, x]) => n + x, 0);
+    if (!(total > 0)) return [{ que: rama as Bien | Rama, parte }];
+    return suyos.map(([que, x]) => ({ que: que as Bien | Rama, parte: (parte * x) / total }));
+  });
+  return partes.filter(({ parte }) => parte > 0.002).sort((x, y) => y.parte - x.parte);
 }
 
 // ── Cada mes ──

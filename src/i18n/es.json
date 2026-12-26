@@ -853,10 +853,27 @@
       "comercio": {
         "titulo": "Comercio",
         "pestanas": {
+          "resumen": {
+            "titulo": "Resumen",
+            "texto": "Lo que se vende y se compra fuera, qué ha cambiado y qué conviene mirar."
+          },
+          "mundial": {
+            "titulo": "Mercado mundial",
+            "texto": "El precio de cada producto, quién lo vende, quién lo compra y qué puesto tiene el país."
+          },
+          "contratos": {
+            "titulo": "Contratos",
+            "texto": "Contratos para vender o comprar un producto a otro país durante unos años."
+          },
           "socios": {
             "titulo": "Socios",
             "texto": "Con qué países se comercia, qué se les vende y qué se les compra."
-          },
+          }
+        }
+      },
+      "politicaComercial": {
+        "titulo": "Política comercial",
+        "pestanas": {
           "mercados": {
             "titulo": "Abrir mercados",
             "texto": "Misiones comerciales para vender más fuera y seguro para las empresas que exportan."
@@ -864,10 +881,6 @@
           "politica": {
             "titulo": "Aranceles",
             "texto": "Lo que pagan los productos de fuera: aranceles, cuotas y ayudas a la exportación."
-          },
-          "contratos": {
-            "titulo": "Contratos",
-            "texto": "Contratos para vender o comprar un producto a otro país durante unos años."
           },
           "tratados": {
             "titulo": "Tratados",
@@ -13553,6 +13566,119 @@
             "represion": "{Otro} cede y permite las protestas"
           }
         }
+      }
+    },
+    "mercadoMundial": {
+      "titulo": "Productos",
+      "nota": "El precio de cada producto en el mundo y cuánto ha cambiado en un año. Al abrir uno se ve quién lo vende, quién lo compra y lo que tiene el país.",
+      "grupo": "Grupo de productos",
+      "grupos": {
+        "suyos": "Los del país",
+        "energia": "Energía",
+        "minerales": "Minerales",
+        "campo": "Alimentos y campo",
+        "materiales": "Materiales",
+        "industria": "Industria",
+        "tecnologia": "Tecnología",
+        "transporte": "Transporte",
+        "servicios": "Servicios"
+      },
+      "evolucion": "Precio desde 2010",
+      "enUnAnio": "Cambio del precio en un año",
+      "igual": "Igual",
+      "vendeMas": "Vende de más",
+      "compraMas": "Compra de más",
+      "menosDeUno": "< 1 %",
+      "detalle": {
+        "hoy": "Precio de hoy",
+        "desde2010": "Desde 2010",
+        "mundo": "Se vende en el mundo",
+        "mundoAyuda": "Todo lo que unos países venden a otros en un año.",
+        "gana": "El país gana al año",
+        "pierde": "El país paga de más al año",
+        "ganaAyuda": "Lo que supone que el precio no sea el de 2010, con lo que el país vende y compra fuera.",
+        "venden": "Quién lo vende",
+        "compran": "Quién lo compra",
+        "nadie": "Ningún país.",
+        "enElPais": "En {pais}, al año",
+        "hace": "Se produce",
+        "gasta": "Se gasta",
+        "sobra": "Se vende fuera",
+        "compraFuera": "Se compra fuera",
+        "guarda": "Guardado",
+        "contrato": {
+          "vende": "Vendido por contrato",
+          "compra": "Comprado por contrato"
+        },
+        "nada": "Nada",
+        "puestoVende": "{n}.º del mundo que más vende",
+        "puestoCompra": "{n}.º del mundo que más compra",
+        "vende": "Vender con un contrato",
+        "compra": "Comprar con un contrato",
+        "mapa": "Ver en el mapa"
+      },
+      "motivos": {
+        "titulo": "Por qué cambia el precio",
+        "mala": "{suceso} en {pais}: pierde el {n} de su cosecha hasta el {fecha}. Vende el {vende} de todo el mundo.",
+        "buena": "{suceso} en {pais}: tiene un {n} más hasta el {fecha}. Vende el {vende} de todo el mundo.",
+        "falta": "No hay bastante para todos: falta el {n}.",
+        "cuestaMas": "Producir cuesta un {n} más en este sector ({sector}).",
+        "cuestaMenos": "Producir cuesta un {n} menos en este sector ({sector})."
+      },
+      "mesDe": "{mes}/{anio}"
+    },
+    "resumenComercio": {
+      "cifras": {
+        "vende": "Se vende fuera al año",
+        "compra": "Se compra fuera al año",
+        "saldo": "Diferencia",
+        "frente": "Ventas en un año"
+      },
+      "productos": {
+        "vende": "Lo que más se vende",
+        "compra": "Lo que más se compra",
+        "nota": "Al pulsar un producto se abre en el mercado mundial.",
+        "otros": "Todo lo demás"
+      },
+      "consejos": {
+        "titulo": "Qué conviene mirar",
+        "nada": "No hay nada urgente en el comercio del país.",
+        "ofertas": {
+          "titulo": "Ofertas de contratos sin contestar: {n}",
+          "texto": "La primera acaba el {fecha}.",
+          "boton": "Ver las ofertas"
+        },
+        "vender": {
+          "titulo": "{pais} compraría {bien}",
+          "texto": "Sobran {cantidad} al año sin contrato, y ese país tiene un interés de {n} sobre 100.",
+          "boton": "Preparar el contrato"
+        },
+        "depende": {
+          "titulo": "Casi todo llega de un solo país: {bien}",
+          "texto": "{pais} vende el {n} de lo que se compra fuera. Un contrato con otro país reduce el riesgo.",
+          "boton": "Buscar otro vendedor"
+        },
+        "sube": {
+          "titulo": "Sube el precio de algo que se compra: {bien}",
+          "texto": "Un {n} más en un año. Un contrato con precio fijo protege de nuevas subidas.",
+          "boton": "Preparar el contrato"
+        },
+        "acaba": {
+          "titulo": "Un contrato acaba pronto: {bien}",
+          "texto": "El contrato con {pais} termina el {fecha}.",
+          "boton": "Ver los contratos"
+        },
+        "falla": {
+          "titulo": "Un contrato no se cumple entero: {bien}",
+          "texto": "Solo llega el {n} de lo acordado con {pais}.",
+          "boton": "Ver los contratos"
+        }
+      },
+      "paises": {
+        "titulo": "Con quién",
+        "vende": "Mejores clientes",
+        "compra": "Mayores proveedores",
+        "ver": "Ver todos los socios"
       }
     }
   },

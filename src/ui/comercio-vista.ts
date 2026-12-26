@@ -18,7 +18,6 @@ import {
   loQueLlega,
   mirarElMundo,
   porQueCambia,
-  queSeVende,
   sociosDe,
   type ConComercio,
   type MundoComercio,
@@ -39,6 +38,7 @@ import {
   type PrevisionMision,
   type PrevisionSeguro,
 } from '../sim/decidir-comercio';
+import { loQueSeVendeA } from '../sim/mercado-mundial';
 import type { Partida } from '../sim/partida';
 import type { Rama } from '../sim/ramas';
 import { graficoLineas } from './componentes/graficos';
@@ -61,6 +61,7 @@ import { conSigno, nombrePais } from './hechos-vista';
 import { ICONO_RAMA, nombreRama } from './nombres-ramas';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/sectores.css';
+import { iconoDeLoVendido, nombreDeLoVendido } from './nombres-bienes';
 import './estilos/industria.css';
 import './estilos/empresas.css';
 import './estilos/inversores.css';
@@ -155,7 +156,6 @@ export const vistaSocios = (opciones: OpcionesComercio): VistaRefrescable =>
       losSocios(contexto, socios),
       deQuienSeDepende(contexto, socios),
       ...elDetalle(contexto, socios),
-      ...laEvolucion(contexto),
     ];
   });
 export const vistaMercados = (opciones: OpcionesComercio): VistaRefrescable =>
@@ -418,19 +418,19 @@ function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
     .map((m) => [m, cambioDe(porque[m])] as const)
     .filter(([, n]) => Math.abs(n) >= 0.0005);
   const sectores = (de: string, a: string, dinero: number, que: 'vende' | 'compra') => {
-    const lista = queSeVende(partida, de, a).slice(0, 6);
+    const lista = loQueSeVendeA(partida, de, a).slice(0, 7);
     const mayor = lista[0]?.parte ?? 1;
     return el(
       'ul',
       { class: 'comercio__sectores', 'data-que': que },
-      ...lista.map(({ rama, parte }) => {
+      ...lista.map(({ que: cosa, parte }) => {
         const b = el('span', { class: 'comercio__barra', 'data-que': que }, el('i', {}));
         b.style.setProperty('--n', String(parte / mayor));
         return el(
           'li',
-          { 'data-rama': rama },
-          icono(ICONO_RAMA[rama]),
-          el('span', {}, nombreRama(rama)),
+          { 'data-que': cosa },
+          icono(iconoDeLoVendido(cosa)),
+          el('span', {}, nombreDeLoVendido(cosa)),
           el('strong', {}, dolares(parte * dinero)),
           b,
         );
@@ -539,7 +539,10 @@ const conDecimal = (n: number): string =>
 
 // ── Lo que se vende y se compra con los años ──
 
-function laEvolucion({ estado, partida }: Contexto): HTMLElement[] {
+export function laEvolucion({
+  estado,
+  partida,
+}: Pick<Contexto, 'estado' | 'partida'>): HTMLElement[] {
   const { serie = [] } = estado.comercio;
   if (serie.length < 3) return [];
   const e = `${v}.evolucion`;

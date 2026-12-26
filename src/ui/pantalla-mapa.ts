@@ -11,6 +11,7 @@ import {
   type DatosVivos,
 } from '../map/capas';
 import { crearAzar } from '../sim/azar';
+import type { Bien } from '../sim/bienes';
 import { empezarEpidemia } from '../sim/epidemias';
 import { datoVivo, esCampoVivo } from '../sim/historial';
 import { ponerElMes } from '../sim/motor';
@@ -130,7 +131,9 @@ import {
 import { comercioDeLaFicha, mirarComercio, vistaMercados, vistaSocios } from './comercio-vista';
 import { vistaAranceles } from './aranceles-vista';
 import { vistaTratados } from './tratados-vista';
+import { vistaResumenComercio } from './comercio-resumen-vista';
 import { vistaContratos } from './contratos-vista';
+import { mirarProducto, vistaMercadoMundial } from './mercado-mundial-vista';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
 import { mirarParte, vistaEnergia } from './energia-vista';
@@ -1292,10 +1295,11 @@ export function abrirPantallaMapa(
     const mercados = tipo === 'misionComercial' || tipo === 'seguroExportacion';
     return {
       texto: t(`juego.comercio.${mercados ? 'verMercados' : 'verSocio'}`),
-      ir: `comercio/${mercados ? 'mercados' : 'socios'}`,
+      ir: mercados ? 'politicaComercial/mercados' : 'comercio/socios',
       alPulsar: () => {
         mirarComercio(partida!, { socio: comercio?.con });
-        void abrirElemento('comercio', mercados ? 'mercados' : 'socios');
+        if (mercados) void abrirElemento('politicaComercial', 'mercados');
+        else void abrirElemento('comercio', 'socios');
       },
     };
   };
@@ -1307,13 +1311,13 @@ export function abrirPantallaMapa(
   };
   const verAranceles = {
     texto: t('juego.aranceles.ver'),
-    ir: 'comercio/politica',
-    alPulsar: () => void abrirElemento('comercio', 'politica'),
+    ir: 'politicaComercial/politica',
+    alPulsar: () => void abrirElemento('politicaComercial', 'politica'),
   };
   const verTratados = {
     texto: t('juego.tratados.ver'),
-    ir: 'comercio/tratados',
-    alPulsar: () => void abrirElemento('comercio', 'tratados'),
+    ir: 'politicaComercial/tratados',
+    alPulsar: () => void abrirElemento('politicaComercial', 'tratados'),
   };
   const verBanco = {
     texto: t('juego.banco.ver'),
@@ -2041,16 +2045,39 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     const deComercio = {
       ...gobierno,
       verEnElMapa: verComercioEnElMapa,
-      irAMercados: () => void abrirElemento('comercio', 'mercados'),
+      irAMercados: () => void abrirElemento('politicaComercial', 'mercados'),
       irAContratos: () => void abrirElemento('comercio', 'contratos'),
-      irAPolitica: () => void abrirElemento('comercio', 'politica'),
-      irATratados: () => void abrirElemento('comercio', 'tratados'),
+      irAPolitica: () => void abrirElemento('politicaComercial', 'politica'),
+      irATratados: () => void abrirElemento('politicaComercial', 'tratados'),
     };
+    const mirarElProducto = (bien: Bien): void => {
+      mirarProducto(partida, bien);
+      abrirElemento('comercio', 'mundial');
+    };
+    ponerContenidoPestana(
+      'comercio',
+      'resumen',
+      () =>
+        vistaResumenComercio({
+          ...deComercio,
+          irAProducto: mirarElProducto,
+          irASocios: () => void abrirElemento('comercio', 'socios'),
+        }).elemento,
+    );
+    ponerContenidoPestana(
+      'comercio',
+      'mundial',
+      () => vistaMercadoMundial({ ...deComercio, verEnElMapa: undefined }).elemento,
+    );
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
-    ponerContenidoPestana('comercio', 'mercados', () => vistaMercados(deComercio).elemento);
+    ponerContenidoPestana(
+      'politicaComercial',
+      'mercados',
+      () => vistaMercados(deComercio).elemento,
+    );
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
-    ponerContenidoPestana('comercio', 'politica', () => vistaAranceles(gobierno).elemento);
-    ponerContenidoPestana('comercio', 'tratados', () => vistaTratados(gobierno).elemento);
+    ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
+    ponerContenidoPestana('politicaComercial', 'tratados', () => vistaTratados(gobierno).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(
@@ -2121,7 +2148,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             ministerio,
             fuente: propia,
             ordenar: votarCambios,
-            verAranceles: () => void abrirElemento('comercio', 'politica'),
+            verAranceles: () => void abrirElemento('politicaComercial', 'politica'),
             // (Se suman a lo que ya se esté probando.)
             simular: (suyos) => {
               for (const [impuesto, valor] of suyos) borradorImpuestos.set(impuesto, valor);
@@ -2140,7 +2167,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           vistaImpuestos({
             fuente: propia,
             ordenar: votarCambios,
-            verAranceles: () => void abrirElemento('comercio', 'politica'),
+            verAranceles: () => void abrirElemento('politicaComercial', 'politica'),
             borrador: borradorImpuestos,
             simular: () => abrirElemento('impuestos', 'simulador'),
           }).elemento,

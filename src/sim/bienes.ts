@@ -240,6 +240,8 @@ function sectoresDe(partida: ConMundo, pais: string, estado: EstadoPais): DeSect
     compra: pide.map((n) => (n / total) * dentro),
   };
 }
+/** Cuánto más que la cosecha cambia lo que se vende fuera: primero se guarda para el país. */
+const SE_NOTA_FUERA = 1.5;
 /** Lo que tiene un país de cada producto. Mirar varios a la vez cuesta casi lo mismo que mirar uno. */
 export function loQueHayDe(
   partida: ConMundo,
@@ -268,13 +270,17 @@ export function loQueHayDe(
       const { rama, bruto, precio } = FICHA[bien];
       const parte = reparto[bien];
       const i = sitioDeRama(rama);
-      // (Una mala cosecha deja menos, y primero deja de venderse fuera.)
+      // (Una mala cosecha deja menos: se vende menos fuera, y también se gasta menos dentro.)
       const cosecha = 1 + (partida.mercado ? loQueCambiaLaCosecha(partida.mercado, pais, bien) : 0);
       const normal = (suyos.vende[i]! * parte.hace) / precio;
       const compra = (suyos.compra[i]! * parte.compra) / precio;
       const haria = Math.max((suyos.valores[i]! * bruto * parte.hace) / precio, 1.15 * normal);
       const hace = haria * cosecha;
-      const sobra = Math.max(0, normal + (hace - haria));
+      const cambia = Math.min(
+        Math.abs(hace - haria),
+        SE_NOTA_FUERA * normal * Math.abs(cosecha - 1),
+      );
+      const sobra = Math.max(0, normal + Math.sign(cosecha - 1) * cambia);
       hay.set(bien, { hace, gasta: hace - sobra + compra, sobra, compra, guarda: 0 });
     }
   }

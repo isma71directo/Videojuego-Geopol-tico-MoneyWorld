@@ -7,6 +7,23 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.58.1 - 2026-12-26
+
+Mejora del comercio, primera parte.
+
+### Añadido
+
+- **59 productos** en lugar de 28, en ocho grupos, y cada país vende los suyos: vino, café, chips, barcos, viajes de turistas…
+- **Economía › Comercio, pestaña «Mercado mundial»:** el precio de cada producto y su historia, por qué cambia, quién lo vende, quién lo compra, el puesto del país y lo que produce, gasta y guarda. Desde ahí se prepara un contrato.
+- **Precios que cambian con las cosechas:** una sequía, una plaga o unas inundaciones en un gran productor encarecen el producto en todo el mundo. Los demás productores salen ganando.
+- **Pestaña «Resumen»:** lo que se vende y se compra, los productos y países que más pesan y hasta cuatro cosas que conviene mirar, cada una con su botón.
+- Iconos de los productos nuevos.
+
+### Cambiado
+
+- El menú de Economía separa «Comercio» (Resumen, Mercado mundial, Contratos y Socios) de «Política comercial» (Abrir mercados, Aranceles y Tratados).
+- En «Socios», lo que se vende y se compra a cada país se ve por productos.
+
 ## 0.58.0 - 2026-12-26
 
 Fase 57: política comercial.

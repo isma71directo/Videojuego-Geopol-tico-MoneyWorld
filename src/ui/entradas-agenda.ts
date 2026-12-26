@@ -131,7 +131,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
     case 'mision':
       return {
         texto: texto({ pais: nombrePais(x.mision.con) }),
-        ir: 'comercio/mercados',
+        ir: 'politicaComercial/mercados',
       };
     case 'contrato':
     case 'finContrato': {
@@ -152,7 +152,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
           union: nombreAduana(x.votacion.union),
           cambio: describirArancel(x.votacion.cambio),
         }),
-        ir: 'comercio/politica',
+        ir: 'politicaComercial/politica',
       };
     case 'propuesta':
       return {
@@ -160,14 +160,14 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
           { union: nombreAduana(x.propuesta.union), cambio: describirPropuesta(x.propuesta.que) },
           'union',
         ),
-        ir: 'comercio/tratados',
+        ir: 'politicaComercial/tratados',
       };
     case 'tratado': {
       const { entre, espera, hasta } = x.negociacion;
       const clase = espera ? 'tratadoResponder' : hasta ? 'tratadoFirmar' : 'tratado';
       return {
         texto: texto({ con: nombreAduana(entre[1]) }, clase),
-        ir: 'comercio/tratados',
+        ir: 'politicaComercial/tratados',
         ...(espera || hasta ? { tono: 'plazo' as const } : {}),
       };
     }
@@ -179,7 +179,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
           { contra: nombreAduana(suya), de: nombreAduana(queja.de) },
           queja.hasta ? 'omcPlazo' : 'omc',
         ),
-        ir: 'comercio/politica',
+        ir: 'politicaComercial/politica',
       };
     }
     case 'firma':

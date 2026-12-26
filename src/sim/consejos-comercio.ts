@@ -1,0 +1,95 @@
+/**
+ * Qué conviene mirar en el comercio de un país (mejora del comercio): ofertas sin contestar, contratos que acaban o que fallan, lo
+ * que sobra y alguien quiere comprar, lo que llega casi todo de un solo país y lo que sube de precio. Motor puro, sin interfaz.
+ */
+import { grupoDe } from './aranceles';
+import { grupoDe as grupoDeBien, precioDeHoy, ramaDe, type Bien } from './bienes';
+import { COMBUSTIBLES } from './combustibles-2010';
+import { conComercio } from './comercio';
+import { comprometido, contratosDelPais } from './contratos';
+import { conQuienContratar, queContratar } from './decidir-contratos';
+import { dependenciasDe, riesgoDeDepender } from './dependencias';
+import { sumarMeses } from './efectos';
+import { cambiaEn, lineasDelPais } from './mercado-mundial';
+import type { Partida } from './partida';
+
+export type ConsejoDeComercio =
+  | { que: 'ofertas'; cuantas: number; hasta: string }
+  | { que: 'falla'; bien: Bien; con: string; llega: number }
+  | { que: 'acaba'; bien: Bien; con: string; hasta: string }
+  | { que: 'vender'; bien: Bien; con: string; cantidad: number; interes: number }
+  | { que: 'depende'; cosa: string; bien?: Bien; con: string; parte: number }
+  | { que: 'sube'; bien: Bien; cambia: number };
+
+/** Desde qué parte de lo que se compra fuera importa que un producto suba, y cuánto tiene que subir. */
+const PESA = 0.012;
+const SUBE = 0.08;
+const AVISA_ANTES = 6;
+
+/** Lo que conviene mirar, de más a menos urgente: como mucho, `n` cosas. */
+export function consejosDeComercio(partida: Partida, pais: string, n = 4): ConsejoDeComercio[] {
+  const estado = partida.paises[pais];
+  if (!conComercio(estado)) return [];
+  const { fecha } = partida;
+  const lista: ConsejoDeComercio[] = [];
+  const ofertas = (estado.comercio.ofertas ?? []).filter((o) => o.hasta > fecha);
+  if (ofertas.length) {
+    const hasta = ofertas.map((o) => o.hasta).sort()[0]!;
+    lista.push({ que: 'ofertas', cuantas: ofertas.length, hasta });
+  }
+  const pronto = sumarMeses(fecha, AVISA_ANTES);
+  for (const c of contratosDelPais(partida, pais)) {
+    const con = c.vende === pais ? c.compra : c.vende;
+    if (c.llega !== undefined && c.llega < 0.98) {
+      lista.push({ que: 'falla', bien: c.bien, con, llega: c.llega });
+    } else if (c.firma <= fecha && c.hasta > fecha && c.hasta <= pronto) {
+      lista.push({ que: 'acaba', bien: c.bien, con, hasta: c.hasta });
+    }
+  }
+  if (lista.length >= n) return lista.slice(0, n);
+  // Lo que sobra y alguien quiere: el primero que diría que sí.
+  for (const { bien } of queContratar(partida, pais, 'vende', 6)) {
+    if (grupoDeBien(bien) === 'servicios') continue;
+    const quien = conQuienContratar(partida, pais, { bien, papel: 'vende' }, 3).find(
+      ({ p }) => p.responde === 'si',
+    );
+    if (!quien) continue;
+    const { con, cantidad, p } = quien;
+    lista.push({ que: 'vender', bien, con, cantidad, interes: p.interes });
+    break;
+  }
+  const lineas = lineasDelPais(partida, pais).sort((a, b) => b.compra - a.compra);
+  const compra = Math.max(1, estado.economia.pib * estado.economia.demanda.importaciones);
+  const riesgo = dependenciasDe(partida, pais)
+    .filter((d) => d.de && riesgoDeDepender(d.parte) === 'alto')
+    .sort((a, b) => b.parte - a.parte)[0];
+  if (riesgo) {
+    const suyo = (COMBUSTIBLES as readonly string[]).includes(riesgo.que)
+      ? (riesgo.que as Bien)
+      : lineas.find((l) => grupoDe(ramaDe(l.bien)) === riesgo.que)?.bien;
+    lista.push({
+      que: 'depende',
+      cosa: riesgo.que,
+      ...(suyo ? { bien: suyo } : {}),
+      con: riesgo.de!,
+      parte: riesgo.parte,
+    });
+  }
+  const sube = lineas
+    .filter((l) => l.compra > 1.2 * l.vende && l.compra / compra >= PESA)
+    .map(({ bien, compra: vale }) => ({
+      bien,
+      cambia: cambiaEn(partida, bien),
+      // (Lo que ya está en un contrato con precio fijo no sube.)
+      queda:
+        1 -
+        Math.min(
+          1,
+          (comprometido(partida, pais, bien, 'compra') * precioDeHoy(partida, bien)) / vale,
+        ),
+    }))
+    .filter((x) => x.cambia >= SUBE && x.queda > 0.5)
+    .sort((a, b) => b.cambia - a.cambia)[0];
+  if (sube) lista.push({ que: 'sube', bien: sube.bien, cambia: sube.cambia });
+  return lista.slice(0, n);
+}

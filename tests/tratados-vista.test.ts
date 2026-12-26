@@ -237,7 +237,8 @@ describe('lo que se cuenta', () => {
     const { pulsar } = abrir(partida);
     pulsar(foco('abre-JPN'));
     pulsar(foco('abrir'));
-    const deTratados = () => entradasDe(partida).filter((x) => x.ir === 'comercio/tratados');
+    const deTratados = () =>
+      entradasDe(partida).filter((x) => x.ir === 'politicaComercial/tratados');
     expect(deTratados().map((x) => x.texto)).toEqual(['Ronda del tratado con JPN']);
     partida.negociaciones![0]!.espera = '2010-03-01';
     expect(deTratados()[0]).toMatchObject({ tono: 'plazo' });

@@ -1466,6 +1466,27 @@ Está en **Economía › Comercio**, en las pestañas «Contratos», «Aranceles
 
 **Lo audiovisual:** iconos de los productos, de los tratados, de las sanciones y del embargo; el sello de la aduana; y la firma del tratado, con las banderas, lo que abre y los votos.
 
+### 6.10 quater El mercado mundial (mejora del comercio, 0.58.1 a 0.58.3)
+
+Está en **Economía › Comercio** (Resumen, Mercado mundial, Contratos y Socios) y **Economía › Política comercial** (Abrir
+mercados, Aranceles y Tratados).
+
+- **Productos:** 59, en ocho grupos (energía, minerales, alimentos y campo, materiales, industria, tecnología, transporte y
+  servicios). Cada sector reparte sus ventas entre sus productos, y cada país es fuerte en los suyos: Brasil en café y soja,
+  Francia en vino y aviones, Corea del Sur en barcos y chips.
+- **Precio de cada producto:** es el mismo en todo el mundo. Cambia con lo que cuesta producir en su sector, con lo que falta o
+  sobra y, un poco, por azar; siempre tiende a volver a lo normal. Se guardan diez años de precios para ver su historia.
+- **Cosechas:** una sequía, una ola de calor o de frío, una plaga, unas inundaciones, un huracán o una erupción quitan durante
+  meses una parte de la cosecha de un país. Si vende mucho, sube el precio en todo el mundo. En agosto de 2010, la sequía de
+  Rusia encarece los cereales.
+- **A quién beneficia:** si sube lo que un país vende, gana dinero; si sube lo que compra, paga más y los precios suben dentro. La
+  misma mala cosecha es buena para los demás productores.
+- **Mercado mundial:** cada producto con su precio, el cambio en un año, su historia, por qué cambia, quién lo vende, quién lo
+  compra, el puesto del país, lo que produce, gasta y guarda, y los contratos que tiene. Desde ahí se prepara un contrato.
+- **Resumen:** lo que se vende y se compra, los productos y países que más pesan y, como mucho, cuatro cosas que conviene mirar
+  (ofertas sin contestar, contratos que acaban o no se cumplen, lo que otro país compraría, lo que llega casi todo de un solo
+  país y lo que sube de precio), cada una con su botón. No manda avisos: solo se ve al abrirlo.
+
 ### 6.11 Sanidad
 
 - **Indicadores:** esperanza de vida, mortalidad infantil, médicos y enfermeros por cada 1.000 habitantes, camas por cada 1.000 habitantes, listas de espera, gasto sanitario (% PIB), cobertura (pública universal / mixta / privada).
@@ -3872,6 +3893,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | En una unión aduanera los aranceles, los tratados y las sanciones los decide la unión: cada país propone y vota; fuera de ella, decide cada país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
 | 26/12/2026 | Los tratados de libre comercio se negocian por capítulos y rondas y los vota el Parlamento. Las sanciones tienen tres niveles, hasta el embargo, y cuestan a los dos | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
 | 26/12/2026 | Hablar de comercio con el líder de otro país (Fase 34) abre la negociación de un tratado; ya no da una mejora fija de la producción | Lo sustituyen los contratos y los tratados. | 6.24, 6.10 ter |
+| 26/12/2026 | El comercio se cuenta por productos: de 28 a 59, y cada país vende los suyos (vino, café, chips, barcos, viajes de turistas…) | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Cada producto tiene su precio en el mundo, que cambia con las cosechas, con lo que cuesta hacerlo y con lo que falta; a cada país le conviene o le perjudica según lo que venda y compre | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Pantalla «Mercado mundial» con el precio de cada producto, quién lo vende, quién lo compra y el puesto del país, y resumen del comercio con lo que conviene mirar | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | El menú de Economía separa «Comercio» (resumen, mercado mundial, contratos y socios) de «Política comercial» (abrir mercados, aranceles y tratados) | Con todo junto no cabían las pestañas. | 6.10 bis, 6.10 ter, 6.10 quater, 7 |
 
 ---
 
