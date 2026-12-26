@@ -260,12 +260,13 @@ describe('lo que llega a la pantalla', () => {
     const partida = nueva('ESP');
     const accion = { id: 'h1', tipo: 'yacimientoNuevo', pais: 'ESP', fecha: '2010-05-01' };
     const recursos = { que: 'cobre', region: 'ESP-andalucia', hallado: 400, grande: 1 };
-    partida.noticias = [{ ...accion, recursos } as never];
-    const mapa = { enlacesDeRegiones: () => [[[10, 20]]] } as never;
+    const historial = (de(partida).historial = [{ ...accion, recursos } as never]);
+    // (Desde lejos no se distinguen las regiones: sale donde la noticia.)
+    const mapa = { enlacesDeRegiones: () => [], puntosEnPantalla: () => [[10, 20]] } as never;
     const m = crearRecursosMapa(mapa, partida, () => false, vi.fn());
     m.refrescar();
     expect(m.elemento.querySelectorAll('.hallazgos__uno')).toHaveLength(0);
-    partida.noticias.push({ ...accion, id: 'h2', recursos } as never);
+    historial.push({ ...accion, id: 'h2', recursos } as never);
     m.refrescar();
     m.refrescar();
     expect(m.elemento.querySelectorAll('.hallazgos__uno')).toHaveLength(1);

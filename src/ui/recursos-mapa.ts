@@ -6,12 +6,15 @@
 import { icono } from '../av/iconos';
 import { t } from '../i18n';
 import { colorDe, type CapaDatos } from '../map/capas';
+import type { Acontecimiento } from '../sim/acontecimientos';
 import type { Partida } from '../sim/partida';
 import { conRecursos } from '../sim/recursos';
 import { esMineral, RECURSOS, type Recurso } from '../sim/recursos-2010';
 import { partesPorPais, repartoPorRegion, type MirarRecurso } from '../sim/resumen-recursos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
+import type { MapaMundo } from '../map/mapa';
+import { lugarDe } from './hechos-vista';
 import type { MapaConRegiones } from './movimientos-mapa';
 import { cantidadDe, ICONO_RECURSO, nombreRecurso } from './nombres-recursos';
 import { nombreZona } from './obras-piezas';
@@ -125,7 +128,7 @@ const DURA_EL_HALLAZGO = 6000;
 const CUANTOS = 160;
 /** `seMira`: ¿está puesta la capa? `abrir`: al pulsar una mina o una búsqueda del jugador. */
 export function crearRecursosMapa(
-  mapa: MapaConRegiones,
+  mapa: MapaConRegiones & Pick<MapaMundo, 'puntosEnPantalla'>,
   partida: Partida,
   seMira: () => boolean,
   abrir: (region: string, que: Recurso) => void,
@@ -138,9 +141,11 @@ export function crearRecursosMapa(
   let suyas: { region: string; marca: HTMLElement }[] = [];
   let firma = '';
   let vistos = '';
-  let salen: typeof hay = [];
+  let salen: { hecho: Acontecimiento; region: string; marca: HTMLElement }[] = [];
   // (Lo que ya se había encontrado al abrir el mapa no se anima.)
-  const contados = new Set((partida.noticias ?? []).map((h) => h.id));
+  const hechos = (): Acontecimiento[] =>
+    Object.values(partida.paises).flatMap((estado) => estado.historial ?? []);
+  const contados = new Set(hechos().map((h) => h.id));
   const poner = (lista: typeof hay, dx: number, dy: number): void => {
     for (const { region, marca } of lista) {
       const punto = mapa.enlacesDeRegiones(region, region)[0]?.[0];
@@ -154,11 +159,22 @@ export function crearRecursosMapa(
     poner(hay, 0, 0);
     // (Al lado del centro de la región, donde van las obras.)
     poner(suyas, 30, 0);
-    poner(salen, 0, 0);
+    // (Se ve también desde lejos, cuando aún no se distinguen las regiones.)
+    for (const { hecho, region, marca } of salen) {
+      const lugar = lugarDe(hecho);
+      const punto =
+        mapa.enlacesDeRegiones(region, region)[0]?.[0] ??
+        (lugar ? mapa.puntosEnPantalla(lugar.lat, lugar.lon)[0] : undefined);
+      marca.hidden = !punto;
+      if (punto) {
+        marca.style.transform = `translate(${Math.round(punto[0])}px, ${Math.round(punto[1])}px)`;
+      }
+    }
   };
   /** Un yacimiento recién encontrado: unas ondas, el mineral que sale de la tierra y lo que hay. */
   const ponerHallazgos = (): void => {
-    for (const { id, tipo, recursos: r } of partida.noticias ?? []) {
+    for (const hecho of hechos()) {
+      const { id, tipo, recursos: r } = hecho;
       if (contados.has(id)) continue;
       contados.add(id);
       if (tipo !== 'yacimientoNuevo' || !r?.que || !r.region || !esMineral(r.que)) continue;
@@ -170,7 +186,7 @@ export function crearRecursosMapa(
         icono(ICONO_RECURSO[r.que]),
         el('b', {}, `+${cantidadDe(r.que, r.hallado ?? 0)}`),
       );
-      const uno = { region: r.region, marca };
+      const uno = { hecho, region: r.region, marca };
       salen.push(uno);
       hallazgos.append(marca);
       setTimeout(() => {

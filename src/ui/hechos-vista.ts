@@ -63,9 +63,11 @@ export function ponerContexto(nuevo: Contexto): void {
 }
 
 /** La ciudad de un suceso: siempre la misma; las grandes salen más. */
-export function lugarDe(hecho: Pick<Acontecimiento, 'pais' | 'lugar' | 'energia'>): Lugar | null {
-  // (Un accidente nuclear, en la región de la central.)
-  const donde = hecho.energia?.accidente?.region;
+export function lugarDe(
+  hecho: Pick<Acontecimiento, 'pais' | 'lugar' | 'energia' | 'recursos'>,
+): Lugar | null {
+  // (Un accidente nuclear, en la región de la central; un yacimiento o una mina, en la suya.)
+  const donde = hecho.energia?.accidente?.region ?? hecho.recursos?.region;
   if (donde) {
     const sitio = contexto.sitioDeRegion?.(donde);
     if (sitio)

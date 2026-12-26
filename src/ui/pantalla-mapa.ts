@@ -2155,6 +2155,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   if (propagacion) lienzo.after(propagacion.elemento);
   function refrescarMarcas(): void {
     marcas?.refrescar();
+    yacimientos?.refrescar();
     const nuevos = contagio?.refrescar() ?? [];
     if (nuevos.length > 0) {
       reproducir(nuevos.some((h) => h.contagia) ? 'contagio' : 'huidaEnElMapa');

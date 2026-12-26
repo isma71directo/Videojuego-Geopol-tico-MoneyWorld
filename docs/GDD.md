@@ -1322,7 +1322,26 @@ Los parámetros están en `src/sim/config/vivienda.json` y `src/sim/config/agua.
 
 **Los demás países** abren minas, buscan, talan o protegen según su situación, y a veces se equivocan.
 
-**En el mapa,** la capa «Recursos naturales» enseña la parte del mundo que tiene cada país (reservas o producción) del recurso que se elija y, de cerca, la de cada región con sus yacimientos. En una partida sustituye a las capas de petróleo, gas y carbón. Las minas en obras y las búsquedas del jugador se ven siempre. El precio mundial, las licencias y la venta a otros países llegan en la Fase 51.
+**En el mapa,** la capa «Recursos naturales» enseña la parte del mundo que tiene cada país (reservas o producción) del recurso que se elija y, de cerca, la de cada región con sus yacimientos. En una partida sustituye a las capas de petróleo, gas y carbón. Las minas en obras y las búsquedas del jugador se ven siempre. El precio mundial, las empresas y la venta a otros países, en 6.8 ter.
+
+### 6.8 ter Cómo funcionan los precios mundiales y las empresas (Fase 51)
+
+**El precio** de los doce minerales es uno para todo el mundo. Sube si se gasta más de lo que se saca y baja si sobra; además se mueve algo al azar, y más en los mercados pequeños (litio, cobalto, tierras raras). Las empresas tardan unos años en abrir o cerrar minas, así que un precio alto suele acabar en uno bajo. El petróleo y el gas ya tenían el suyo (6.6 quater).
+
+**Lo que gasta cada país** depende de su industria, sus centrales, sus obras y su campo. Con el precio alto ganan los países que venden y pierden los que compran; con el precio bajo, al contrario. Se nota en la producción, los ingresos del Estado y la inflación. El carbón y el uranio cambian también lo que cuesta la electricidad.
+
+| Decisión | Qué pasa |
+| --- | --- |
+| Que las empresas sean del país, de otros países o del Estado | Las de otros países sacan más cada año, pero se llevan parte de las ganancias. Las del Estado dan más ingresos, invierten menos y le pasan el riesgo del precio. |
+| Pasarlas al Estado pagando o sin pagar | Pagando, cuesta varios años de presupuesto. Sin pagar, sube la prima de riesgo, durante cuatro años cuesta vender lo que se saca y los países de los que eran las empresas compran menos de lo demás. |
+| Venderlas | Se cobra de una vez y se pierden los ingresos de cada año. No suele gustar a la población. |
+| La parte que cobra el Estado, de 5 en 5 puntos | Cobrar más da ingresos hoy y menos producción cada año. Cobrar menos atrae inversión. |
+| Prohibir la venta fuera de un mineral | Se pierden las ventas y empleos en las minas, y el precio sube en el mundo. Con los años se instalan fábricas en el país que lo usan. Los países que compraban se enfadan y buscan otros vendedores. |
+| Guardar una reserva de 3, 6, 12 o 24 meses | Cuesta llenarla y mantenerla. Si el mineral falta o se encarece de golpe, cubre parte del consumo. Al reducirla, se vende. |
+
+**Si falta un mineral** en el mundo, la industria de los países que lo compran produce menos. **Los demás países** también cambian de manos sus empresas, prohíben ventas y guardan reservas, y a veces se equivocan.
+
+**Dónde se ve:** Economía › Recursos naturales, pestañas «Empresas» y «Precios», con los precios en movimiento, el gráfico desde 2010 y los países que más venden y compran. Un yacimiento recién encontrado se señala en el mapa. Los contratos entre países llegan en la Fase 57.
 
 ### 6.9 Industria, sectores y empresas
 
@@ -3721,6 +3740,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Buscar yacimientos (Fase 50): se elige la región y cuánto gastar; puede salir bien, regular o nada. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | Bosques y pesca (Fase 50): se recuperan si no se abusa; si se abusa, se agotan y hay paro en esas regiones. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | Mapa (Fase 50): una capa para todos los recursos, con un selector; en una partida sustituye a las tres de petróleo, gas y carbón. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Quién explota los recursos (Fase 51): empresas del país, de otros países o del Estado, con la parte que cobra el Estado. Pasarlas al Estado se paga a plazos o, sin pagar, trae conflicto. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | El precio de cada recurso (Fase 51): uno mundial, que cambia con lo que sacan y gastan todos los países, y con algo de azar. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Prohibir la venta fuera y guardar reservas (Fase 51): sí; los países que compraban se enfadan y compran menos de lo demás. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | La ficha de un país enseña el PIB y el PIB por habitante de ahora, no los de 2010. | Fallo encontrado al revisar las pantallas. |
 
 ---
 

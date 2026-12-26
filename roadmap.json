@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.51.0",
-  "actualizado": "2026-12-26T10:15:20Z",
-  "faseActiva": "fase-51",
+  "versionActual": "0.52.0",
+  "actualizado": "2026-12-26T10:35:43Z",
+  "faseActiva": "fase-52",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 51 en curso: motor del precio mundial de doce minerales, de quién son las empresas, la parte que cobra el Estado, la prohibición de vender fuera y las reservas. Corregido: el precio mundial del petróleo y del gas ya se pone al día cada mes en la pantalla.",
-    "siguientePaso": "f51-t2: pantallas «Empresas» y «Precios» de los recursos.",
+    "resumen": "Cerrada la Fase 51 (v0.52.0): precio mundial de doce minerales por oferta y demanda, de quién son las empresas, la parte que cobra el Estado, prohibir la venta fuera y reservas, con las pestañas «Empresas» y «Precios». Corregidos el precio del petróleo en pantalla y el PIB de la ficha de cada país.",
+    "siguientePaso": "Fase 52 (sectores productivos): f52-t1, los sectores con su producción, empleo, salarios, productividad e inversión.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.51.0 (fases 36 a 50). Mientras tanto se sigue con la Fase 51 en la misma rama.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.52.0 (fases 36 a 51). Mientras tanto se sigue con la Fase 52 en la misma rama.",
       "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
@@ -2569,7 +2569,7 @@
       "dependeDe": ["fase-50"],
       "hechoCuando": "Los recursos generan ingresos y dependencias reales",
       "pruebaJugador": "Como Arabia Saudí, reducir la producción de petróleo y ver el precio",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f51-t1",
@@ -2581,16 +2581,16 @@
         {
           "id": "f51-t2",
           "titulo": "Acciones: licencias, regalías, nacionalización, prohibición de exportar y reservas estratégicas",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f51-t3",
           "titulo": "Audiovisual: gráfico de precios mundiales en movimiento y animación de los descubrimientos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -5877,6 +5877,21 @@
         "Iconos de los recursos y sonidos de las minas, las búsquedas y el mar",
         "Corregido: con el juego en pausa, lo que se decide en energía, internet, vivienda y agua se ve al momento",
         "Corregido: las cantidades de dinero negativas se escriben también en millones"
+      ]
+    },
+    {
+      "version": "0.52.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "El precio de doce minerales es mundial y cambia con lo que sacan y gastan todos los países; ganan los que venden y pierden los que compran, o al revés",
+        "Pestaña «Empresas» en Recursos naturales: son del país, de otros países o del Estado, y se decide la parte que cobra el Estado",
+        "Pasar las empresas al Estado, pagando a plazos o sin pagar, y venderlas",
+        "Pestaña «Precios»: los precios en movimiento, el gráfico desde 2010 y los países que más venden y compran",
+        "Prohibir la venta de un mineral a otros países y guardar una reserva para cuando falte",
+        "Los demás países también cambian de manos sus empresas, prohíben ventas y guardan reservas",
+        "Un yacimiento recién encontrado se señala en el mapa, y hay sonidos nuevos del mercado",
+        "Corregido: el precio mundial del petróleo y del gas se pone al día en la pantalla cada mes",
+        "Corregido: la ficha de un país enseña el PIB y el PIB por habitante de ahora, no los de 2010"
       ]
     }
   ]

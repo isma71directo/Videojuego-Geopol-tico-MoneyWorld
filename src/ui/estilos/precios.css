@@ -103,6 +103,7 @@
 .hallazgos__uno:not([hidden]) {
   position: absolute;
   display: grid;
+  grid-template: 0 / 0;
   place-items: center;
   inline-size: 0;
   block-size: 0;

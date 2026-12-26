@@ -7,6 +7,25 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.52.0 - 2026-12-26
+
+Fase 51: precios mundiales de los recursos.
+
+### Añadido
+
+- **Un precio mundial para cada uno de los doce minerales,** que cambia con lo que sacan y gastan todos los países. Ganan los que venden y pierden los que compran, o al revés.
+- **Pestaña «Empresas»** en Recursos naturales: de quién son las empresas de cada recurso y la parte que cobra el Estado, con lo que se ingresa y lo que se deja de sacar.
+- **Pasar empresas al Estado,** pagando a plazos o sin pagar, y venderlas a empresas del país o de otros países.
+- **Pestaña «Precios»:** los precios en movimiento, el gráfico desde 2010 y los países que más venden y compran.
+- **Prohibir la venta a otros países** de un mineral y **guardar una reserva** para cuando falte o se encarezca.
+- **Los demás países** también toman estas decisiones, y se nota en el precio.
+- **Yacimientos nuevos** señalados en el mapa, y sonidos del mercado.
+
+### Corregido
+
+- El precio mundial del petróleo y del gas no se ponía al día en la pantalla.
+- La ficha de un país enseñaba el PIB y el PIB por habitante de 2010 aunque pasaran los años.
+
 ## 0.51.0 - 2026-12-26
 
 Fase 50: recursos naturales.
