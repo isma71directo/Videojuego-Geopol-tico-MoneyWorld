@@ -1,0 +1,687 @@
+/**
+ * Lo que se decide sobre los contratos con otros países (Fase 57): proponerlos, aceptar o rechazar lo que ofrecen, qué hacer si
+ * no se puede entregar y romperlos. El otro país mira si le conviene: el precio, lo que necesita o lo que le sobra, la
+ * distancia, su opinión del Gobierno y si se cumplieron los contratos anteriores. Si duda, pide otro precio.
+ *
+ * Lo que pasa cada mes está en contratos.ts. Motor puro, sin interfaz; los parámetros, en config/contratos.json.
+ */
+import { avisar, type Acontecimiento } from './acontecimientos';
+import type { Azar } from './azar';
+import {
+  BIENES,
+  enSuMercado,
+  faltaEnElMundo,
+  loQueHay,
+  loQueHayDe,
+  loQueSePreve,
+  pesaDe,
+  precioDeHoy,
+  tendenciaDe,
+  type Bien,
+  type LoQueHay,
+} from './bienes';
+import { conCombustibles, loQueCabe } from './combustibles';
+import { enBarcos } from './combustibles-2010';
+import { conComercio, kilometros, type ConComercio } from './comercio';
+import config from './config/contratos.json';
+import {
+  cambiarFama,
+  comprometido,
+  famaDe,
+  frenteAHoy,
+  mesDeContratos,
+  ventasNuevas,
+  type Contrato,
+  type OfertaDeContrato,
+  type Papel,
+} from './contratos';
+import type { HechoComercio } from './decidir-comercio';
+import { anotarDecision, type TipoDecision } from './decisiones-ia';
+import { sumarDias, sumarMeses } from './efectos';
+import type { Sistema } from './motor';
+import type { Partida } from './partida';
+import { idDelLider, opinionDe, personajeDe, recordarle } from './personajes';
+import { numeroDe } from './personas';
+
+const { limites: L, interes: I, romper: R, ofertas: O, ia: A } = config;
+const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
+
+export const ANIOS_DE_CONTRATO: readonly number[] = L.anios;
+export const CAMBIO_DE_PRECIO = L.precio as [min: number, max: number];
+export interface PideContrato {
+  con: string;
+  bien: Bien;
+  /** Lo que haría el país que lo propone. */
+  papel: Papel;
+  cantidad: number;
+  precio: number;
+  anios: number;
+}
+export type AccionContratos =
+  | { propone: PideContrato }
+  /** Acepta o rechaza una oferta (o la respuesta a una propia). */
+  | { acepta: string }
+  | { rechaza: string }
+  /** Qué hacer si no se puede entregar todo. */
+  | { siFalta: { id: string; compra: boolean } }
+  | { rompe: string };
+
+// ── Lo que se prevé ──
+
+/** Lo que le importa al otro país. */
+export const INTERESES = [
+  'base',
+  'precio',
+  'necesita',
+  'cantidad',
+  'lejos',
+  'opinion',
+  'fama',
+  'anios',
+  'tendencia',
+] as const;
+export type Interes = (typeof INTERESES)[number];
+export interface PrevisionContrato {
+  no: 'imposible' | 'ya' | 'muchos' | 'espera' | 'sinPaso' | 'noTiene' | 'pequeno' | null;
+  /** Desde cuándo se puede volver a proponer. */
+  desde?: string;
+  /** Lo que tienen los dos, y lo que tiene ya vendido quien vende. */
+  vendedor: LoQueHay;
+  comprador: LoQueHay;
+  vendido: number;
+  /** Lo que se prevé que haga de más al año quien vende, lo que sobra sin comprometer y lo más que se puede acordar. */
+  preve: number;
+  libre: number;
+  maximo: number;
+  /** Lo que le interesa al otro (0 a 100), por qué y lo que se espera que conteste. */
+  interes: number;
+  por: Record<Interes, number>;
+  responde: 'si' | 'duda' | 'no';
+  /** Lo que vale al año, y lo que se paga de más o de menos que al precio de hoy (dólares de 2010). */
+  vale: number;
+  frente: number;
+  /** Lo que se vende de más gracias a él (dólares de 2010 al año) y la parte de lo que gasta quien compra. */
+  nuevas: number;
+  cubre: number;
+}
+const claveDe = (con: string, bien: Bien, papel: Papel): string => `${con}-${bien}-${papel}`;
+/** Lo que cabe del gas que se quiere traer (en su unidad); lo demás se puede llevar siempre. */
+function loQueCabeDe(partida: Partida, bien: Bien, vende: string, compra: string): number {
+  if (bien !== 'gas') return Infinity;
+  const estado = partida.paises[compra];
+  if (!conCombustibles(estado)) return 0;
+  const { tubos, barcos } = loQueCabe(estado, compra);
+  const twh = (tubos[vende] ?? 0) + Math.min(barcos, Math.max(0, enBarcos(vende)));
+  return twh / enSuMercado('gas', 1);
+}
+/** Lo que un país piensa del Gobierno del jugador (0 a 100); entre los demás, ni bien ni mal. */
+function opinionEntre(partida: Partida, pais: string, otro: string): number {
+  if (pais !== partida.jugador.paisId) return 50;
+  const lider = personajeDe(partida, idDelLider(otro));
+  return lider ? opinionDe(partida, lider) : 50;
+}
+export function preverContrato(
+  partida: Partida,
+  pais: string,
+  pide: PideContrato,
+): PrevisionContrato {
+  const { con, bien, papel, cantidad, precio, anios } = pide;
+  const [vende, compra] = papel === 'vende' ? [pais, con] : [con, pais];
+  const [estado, otro] = [partida.paises[pais], partida.paises[con]];
+  const vendedor = loQueHay(partida, vende, bien);
+  const comprador = loQueHay(partida, compra, bien);
+  const vendido = comprometido(partida, vende, bien, 'vende');
+  const comprado = comprometido(partida, compra, bien, 'compra');
+  const preve = loQueSePreve(partida, vende, bien, anios, vendedor);
+  const libre = Math.max(0, vendedor.sobra - vendido);
+  const cabe = loQueCabeDe(partida, bien, vende, compra);
+  const maximo = Math.max(
+    0,
+    Math.min(
+      vendedor.hace + preve + vendedor.guarda / Math.max(1, anios) - vendido,
+      comprador.gasta - comprado,
+      cabe - comprado,
+    ),
+  );
+  const por = Object.fromEntries(INTERESES.map((i) => [i, 0])) as Record<Interes, number>;
+  const hoy = precioDeHoy(partida, bien);
+  const nada = {
+    vendedor,
+    comprador,
+    vendido,
+    preve,
+    libre,
+    maximo,
+    interes: 0,
+    por,
+    responde: 'no' as const,
+    vale: cantidad * precio,
+    frente: 0,
+    nuevas: 0,
+    cubre: 0,
+  };
+  const [abajo, arriba] = CAMBIO_DE_PRECIO;
+  if (
+    !conComercio(estado) ||
+    !conComercio(otro) ||
+    con === pais ||
+    !ANIOS_DE_CONTRATO.includes(anios) ||
+    !(cantidad > 0 && precio > 0) ||
+    precio < hoy * (1 + abajo) - 1e-9 * hoy ||
+    precio > hoy * (1 + arriba) + 1e-9 * hoy
+  )
+    return { ...nada, no: 'imposible' };
+  // Lo que le interesa al otro.
+  por.base = I.base;
+  const aFavor = papel === 'vende' ? 1 - precio / hoy : precio / hoy - 1;
+  por.precio = 100 * I.precio * aFavor;
+  if (papel === 'vende') {
+    // Quien compra mira si lo necesita y cuánto es de lo que trae de fuera.
+    const [si, no] = I.necesita as [number, number];
+    const trae = comprador.compra;
+    por.necesita =
+      (trae > 0 ? si * Math.min(1, trae / Math.max(1e-9, comprador.gasta) / 0.5) : no) +
+      I.falta * faltaEnElMundo(partida, bien);
+    const [parte, resta] = I.mucho as [number, number];
+    por.cantidad = -resta * Math.max(0, (cantidad + comprado) / Math.max(1e-9, trae) - parte);
+  } else {
+    // Quien vende, si le sobra.
+    const [si, no] = I.sobra as [number, number];
+    por.necesita =
+      cantidad <= libre ? si : si + (no * (cantidad - libre)) / Math.max(1e-9, cantidad);
+    por.necesita -= 0.6 * I.falta * faltaEnElMundo(partida, bien);
+    // (Tampoco quiere atarse a un solo cliente.)
+    const [parte, resta] = I.mucho as [number, number];
+    const suyo = Math.max(1e-9, vendedor.sobra);
+    por.cantidad = -0.5 * resta * entre(cantidad / suyo - parte, 0, 1);
+  }
+  const [cuesta, km] = I.lejos as [number, number];
+  por.lejos = entre(
+    -cuesta * pesaDe(bien) * Math.log2(Math.max(500, kilometros(vende, compra)) / km),
+    -12,
+    8,
+  );
+  por.opinion = I.opinion * (opinionEntre(partida, pais, con) - 50);
+  por.fama = -I.fama * (1 - famaDe(estado));
+  por.anios = -I.anios * Math.max(0, anios - 3);
+  // (Si el precio está subiendo, quien vende prefiere esperar, y quien compra se da prisa.)
+  por.tendencia = entre(
+    I.tendencia * tendenciaDe(partida, bien) * (papel === 'vende' ? 1 : -1),
+    -10,
+    10,
+  );
+  for (const i of INTERESES) por[i] = entre(por[i], -80, 80);
+  const interes = entre(
+    INTERESES.reduce((n, i) => n + por[i], 0),
+    0,
+    100,
+  );
+  const rechazo = estado.comercio.rechazos?.[claveDe(con, bien, papel)];
+  const suyos = (partida.contratos ?? []).filter((c) => c.vende === pais || c.compra === pais);
+  const no =
+    papel === 'vende'
+      ? vendedor.hace + preve <= 0
+      : vendedor.hace <= 0
+        ? ('noTiene' as const)
+        : null;
+  return {
+    ...nada,
+    no: no
+      ? 'noTiene'
+      : cabe < cantidad * 0.999 && cabe - comprado <= 0
+        ? 'sinPaso'
+        : suyos.some(
+              (c) => c[papel] === pais && c.bien === bien && (c.vende === con || c.compra === con),
+            )
+          ? 'ya'
+          : suyos.length >= L.cuantos
+            ? 'muchos'
+            : rechazo && rechazo > partida.fecha
+              ? 'espera'
+              : cantidad > maximo * 1.0001
+                ? 'imposible'
+                : cantidad * precio < L.minimo
+                  ? 'pequeno'
+                  : null,
+    ...(rechazo && rechazo > partida.fecha ? { desde: rechazo } : {}),
+    interes,
+    por,
+    responde: interes >= I.firma ? 'si' : interes >= I.duda ? 'duda' : 'no',
+    frente: frenteAHoy(partida, pide),
+    nuevas: ventasNuevas(partida, { bien, vende, compra, cantidad }),
+    cubre: cantidad / Math.max(1e-9, comprador.gasta),
+  };
+}
+
+// ── Decidir ──
+
+/** Lo que cambia la respuesta según el día (puntos). */
+const humorDe = (partida: Partida, con: string, bien: Bien): number =>
+  I.humor *
+  ((numeroDe(`${partida.semilla}-${con}-${bien}-${partida.fecha.slice(0, 7)}`) % 201) / 100 - 1);
+const conDatos = (partida: Partida, pais: string): ConComercio | null => {
+  const estado = partida.paises[pais];
+  return conComercio(estado) && estado.presupuesto ? estado : null;
+};
+export const datosDelContrato = (
+  c: Pick<Contrato, 'id' | 'bien' | 'vende' | 'compra' | 'cantidad' | 'precio' | 'hasta'>,
+  pais: string,
+): HechoComercio => ({
+  con: c.vende === pais ? c.compra : c.vende,
+  contrato: {
+    id: c.id,
+    bien: c.bien,
+    papel: c.vende === pais ? 'vende' : 'compra',
+    cantidad: c.cantidad,
+    precio: c.precio,
+    hasta: c.hasta,
+  },
+});
+function anotar(
+  partida: Partida,
+  pais: string,
+  tipo: TipoDecision,
+  comercio: HechoComercio,
+  { coste = 0, intensidad = 2, aviso = false, importante = false } = {},
+): Acontecimiento {
+  const hecho = anotarDecision(partida, pais, tipo, {
+    fecha: partida.fecha,
+    coste,
+    intensidad,
+    comercio,
+  });
+  if (aviso && pais === partida.jugador.paisId) avisar(partida, hecho, importante);
+  return hecho;
+}
+/** El contrato queda acordado: se firma unas semanas después. */
+function acordar(partida: Partida, pais: string, pide: PideContrato, dias?: number): Contrato {
+  const { con, bien, papel, cantidad, precio, anios } = pide;
+  const [vende, compra] = papel === 'vende' ? [pais, con] : [con, pais];
+  const [min, max] = L.firma as [number, number];
+  const n = numeroDe(`${partida.semilla}-${vende}-${compra}-${bien}-${partida.fecha}`);
+  const firma = sumarDias(partida.fecha, dias ?? min + (n % (max - min)));
+  const c: Contrato = {
+    id: `t${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
+    bien,
+    vende,
+    compra,
+    cantidad: Number(cantidad.toPrecision(6)),
+    precio: Number(precio.toPrecision(6)),
+    firma,
+    hasta: sumarMeses(firma, 12 * anios),
+  };
+  partida.contratos = [...(partida.contratos ?? []), c];
+  return c;
+}
+const recordar = (
+  partida: Partida,
+  pais: string,
+  con: string,
+  tipo: 'contrato' | 'contratoRoto',
+  parte = 1,
+): void => {
+  if (pais !== partida.jugador.paisId) return;
+  const { puntos, meses } = config.recuerdos[tipo];
+  recordarle(
+    partida.paises[pais]!,
+    idDelLider(con),
+    { tipo, puntos: puntos * parte, meses },
+    partida.fecha,
+  );
+};
+/** El precio con el que el otro aceptaría, si lo hay. */
+export function precioQueAcepta(
+  partida: Partida,
+  pide: PideContrato,
+  interes: number,
+): number | null {
+  const hoy = precioDeHoy(partida, pide.bien);
+  const falta = (I.firma + 1.5 - interes) / (100 * I.precio);
+  const signo = pide.papel === 'vende' ? -1 : 1;
+  const precio = Math.round(200 * (pide.precio / hoy + signo * falta)) / 200;
+  const [min, max] = CAMBIO_DE_PRECIO;
+  return precio >= 1 + min && precio <= 1 + max ? precio * hoy : null;
+}
+
+export function decidirContratos(
+  partida: Partida,
+  pais: string,
+  accion: AccionContratos,
+): Acontecimiento | Contrato | OfertaDeContrato | true | null {
+  const estado = conDatos(partida, pais);
+  if (!estado) return null;
+  const { comercio: x } = estado;
+  if ('propone' in accion) return proponer(partida, pais, estado, accion.propone);
+  if ('acepta' in accion || 'rechaza' in accion) {
+    const id = 'acepta' in accion ? accion.acepta : accion.rechaza;
+    const oferta = x.ofertas?.find((o) => o.id === id);
+    if (!oferta || oferta.hasta <= partida.fecha) return null;
+    const acepta = 'acepta' in accion;
+    if (acepta) {
+      const p = preverContrato(partida, pais, oferta);
+      // (Lo que ofrecieron se respeta aunque ya no les convenga tanto o el precio haya cambiado.)
+      if (p.no && p.no !== 'espera' && p.no !== 'imposible') return null;
+      if (oferta.cantidad > Math.max(p.maximo, 0) * 1.2) return null;
+    }
+    quitarOferta(estado, id);
+    if (!acepta) return true;
+    const c = acordar(partida, pais, oferta);
+    anotar(partida, pais, 'contratoAcordado', datosDelContrato(c, pais));
+    return c;
+  }
+  const id = 'rompe' in accion ? accion.rompe : accion.siFalta.id;
+  const c = partida.contratos?.find((y) => y.id === id && (y.vende === pais || y.compra === pais));
+  if (!c) return null;
+  if ('siFalta' in accion) {
+    if (c.vende !== pais || (c.siFalta === 'comprar') === accion.siFalta.compra) return null;
+    if (accion.siFalta.compra) c.siFalta = 'comprar';
+    else delete c.siFalta;
+    return true;
+  }
+  return romper(partida, pais, estado, c);
+}
+const quitarOferta = ({ comercio: x }: ConComercio, id: string): void => {
+  x.ofertas = x.ofertas!.filter((o) => o.id !== id);
+  if (!x.ofertas.length) delete x.ofertas;
+};
+function proponer(
+  partida: Partida,
+  pais: string,
+  estado: ConComercio,
+  pide: PideContrato,
+): Contrato | OfertaDeContrato | true | null {
+  if (!BIENES.includes(pide.bien)) return null;
+  const p = preverContrato(partida, pais, pide);
+  if (p.no) return null;
+  const { comercio: x } = estado;
+  const interes = p.interes + humorDe(partida, pide.con, pide.bien);
+  if (interes >= I.firma) {
+    const c = acordar(partida, pais, pide);
+    anotar(partida, pais, 'contratoAcordado', datosDelContrato(c, pais));
+    return c;
+  }
+  (x.rechazos ??= {})[claveDe(pide.con, pide.bien, pide.papel)] = sumarMeses(
+    partida.fecha,
+    I.espera,
+  );
+  const precio = interes >= I.duda ? precioQueAcepta(partida, pide, interes) : null;
+  if (precio === null) {
+    anotar(partida, pais, 'contratoNo', { con: pide.con, bien: pide.bien });
+    return true;
+  }
+  const contra: OfertaDeContrato = {
+    ...pide,
+    id: `o${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
+    precio,
+    hasta: sumarDias(partida.fecha, O.dias),
+  };
+  x.ofertas = [...(x.ofertas ?? []), contra];
+  return contra;
+}
+/** Lo que se paga por romper un contrato (dólares de 2010). */
+export function loQueCuestaRomper(c: Contrato, fecha: string): number {
+  if (c.firma > fecha) return 0;
+  const quedan = (Date.parse(c.hasta) - Date.parse(fecha)) / (365.25 * 864e5);
+  return R.paga * c.cantidad * c.precio * Math.min(1, Math.max(0, quedan));
+}
+function romper(partida: Partida, pais: string, estado: ConComercio, c: Contrato): Acontecimiento {
+  const con = c.vende === pais ? c.compra : c.vende;
+  const paga = loQueCuestaRomper(c, partida.fecha) * estado.economia.nivelPrecios;
+  const firmado = c.firma <= partida.fecha;
+  partida.contratos = partida.contratos!.filter((y) => y !== c);
+  if (!partida.contratos.length) delete partida.contratos;
+  estado.tesoreria -= paga;
+  const otro = partida.paises[con];
+  if (otro) otro.tesoreria += paga;
+  cambiarFama(estado, -(firmado ? R.fama : R.fama / 3));
+  recordar(partida, pais, con, 'contratoRoto', firmado ? 1 : 0.4);
+  const hecho = anotar(
+    partida,
+    pais,
+    'contratoRoto',
+    { ...datosDelContrato(c, pais), rompe: pais },
+    { coste: paga, intensidad: 3 },
+  );
+  // (Si lo rompe el otro, el jugador se entera.)
+  if (con === partida.jugador.paisId) {
+    recordar(partida, con, pais, 'contratoRoto', 0.3);
+    anotar(
+      partida,
+      con,
+      'contratoRoto',
+      { ...datosDelContrato(c, con), rompe: pais, ventas: paga },
+      { intensidad: 3, aviso: true, importante: true },
+    );
+  }
+  return hecho;
+}
+
+// ── Lo que se propone primero ──
+
+export interface Sugerencia {
+  bien: Bien;
+  papel: Papel;
+  /** Lo que vale al año lo que sobra o lo que se trae de fuera, sin lo que ya está en un contrato (dólares de 2010). */
+  vale: number;
+}
+/** Lo que más le conviene vender o comprar a un país, por lo que vale. */
+export function queContratar(partida: Partida, pais: string, papel: Papel, n = 5): Sugerencia[] {
+  return [...loQueHayDe(partida, pais)]
+    .map(([bien, hay]) => ({
+      bien,
+      papel,
+      vale:
+        precioDeHoy(partida, bien) *
+        Math.max(
+          0,
+          (papel === 'vende' ? hay.sobra : hay.compra) - comprometido(partida, pais, bien, papel),
+        ),
+    }))
+    .filter(({ vale }) => vale > 10 * L.minimo)
+    .sort((a, b) => b.vale - a.vale)
+    .slice(0, n);
+}
+export interface Candidato {
+  con: string;
+  cantidad: number;
+  p: PrevisionContrato;
+}
+/** Los países con los que más conviene, y una cantidad razonable: al precio de hoy y por esos años. */
+export function conQuienContratar(
+  partida: Partida,
+  pais: string,
+  { bien, papel, anios = 3 }: { bien: Bien; papel: Papel; anios?: number },
+  n = 6,
+): Candidato[] {
+  const suyo = loQueHay(partida, pais, bien);
+  const ya = comprometido(partida, pais, bien, papel);
+  const quiere = Math.max(0, (papel === 'vende' ? suyo.sobra || suyo.hace : suyo.compra) - ya);
+  const precio = precioDeHoy(partida, bien);
+  if (!(quiere > 0)) return [];
+  // Los que más compran (o a los que más les sobra), y entre ellos los que más interés tienen.
+  return Object.keys(partida.paises)
+    .filter((con) => con !== pais)
+    .map((con) => {
+      const hay = loQueHay(partida, con, bien);
+      const suya = papel === 'vende' ? hay.compra : hay.sobra;
+      return { con, suya, cantidad: 0.98 * Math.min(0.3 * quiere, I.mucho[0]! * suya) };
+    })
+    .filter(({ cantidad }) => cantidad * precio >= L.minimo)
+    .sort((a, b) => b.suya - a.suya)
+    .slice(0, 24)
+    .map(({ con, suya, cantidad }) => {
+      const p = preverContrato(partida, pais, { con, bien, papel, cantidad, precio, anios });
+      return { con, suya, cantidad: Math.min(cantidad, 0.98 * p.maximo), p };
+    })
+    .filter(({ p, cantidad }) => p.no === null && cantidad * precio >= L.minimo)
+    .sort((a, b) => valor(b) - valor(a))
+    .slice(0, n)
+    .map(({ con, cantidad, p }) => ({ con, cantidad, p }));
+}
+/** Lo que conviene cada uno: el interés que tiene, lo que vale y lo grande que es allí ese mercado. */
+const valor = ({ p, suya }: Candidato & { suya: number }): number =>
+  p.interes ** 2 * Math.sqrt(p.vale) * suya ** 0.2;
+
+// ── Cada día y cada mes ──
+
+/** Lo que ofrece otro país al jugador: comprarle lo que le sobra o venderle lo que necesita. */
+function nuevaOferta(partida: Partida, pais: string, estado: ConComercio, azar: Azar): void {
+  const { comercio: x } = estado;
+  if ((x.ofertas?.length ?? 0) >= O.aLaVez) return;
+  const papel: Papel = azar.probabilidad(0.55) ? 'vende' : 'compra';
+  const posibles = queContratar(partida, pais, papel, 8);
+  const elegido = posibles[Math.floor(azar.siguiente() * posibles.length)];
+  if (!elegido) return;
+  const anios = azar.elegir([2, 3, 3, 5, 5, 8]);
+  const suyos = conQuienContratar(partida, pais, { bien: elegido.bien, papel, anios }, 8);
+  const con = suyos[Math.floor(azar.siguiente() * suyos.length)];
+  if (!con || x.ofertas?.some((o) => o.con === con.con && o.bien === elegido.bien)) return;
+  // Piden un poco para ellos; más, si no se llevan bien con el Gobierno.
+  const [min, max] = O.parte as [number, number];
+  const hay = loQueHay(partida, pais, elegido.bien);
+  const base = papel === 'vende' ? hay.sobra : hay.compra;
+  const cantidad = Math.min(con.cantidad, base * (min + (max - min) * azar.siguiente()));
+  const pide = O.precio * (2 * azar.siguiente() - 0.7) - con.p.por.opinion / 400;
+  const precio =
+    precioDeHoy(partida, elegido.bien) *
+    (1 + (papel === 'vende' ? -1 : 1) * entre(pide, -0.1, 0.15));
+  const redonda = Number(cantidad.toPrecision(2));
+  if (redonda * precio < 5 * L.minimo) return;
+  const oferta: OfertaDeContrato = {
+    id: `o${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
+    con: con.con,
+    bien: elegido.bien,
+    papel,
+    cantidad: redonda,
+    precio,
+    anios,
+    hasta: sumarDias(partida.fecha, O.dias),
+  };
+  x.ofertas = [...(x.ofertas ?? []), oferta];
+  anotar(
+    partida,
+    pais,
+    'contratoOferta',
+    {
+      con: oferta.con,
+      contrato: {
+        id: oferta.id,
+        bien: oferta.bien,
+        papel,
+        cantidad: redonda,
+        precio,
+        hasta: sumarMeses(oferta.hasta, 12 * anios),
+      },
+    },
+    { aviso: true },
+  );
+}
+/** Dos de los demás países firman uno. */
+function entreOtros(partida: Partida, pais: string, azar: Azar): void {
+  const yo = partida.jugador.paisId;
+  const posibles = queContratar(partida, pais, 'vende', 4);
+  const elegido = posibles[Math.floor(azar.siguiente() * posibles.length)];
+  if (!elegido) return;
+  const suyos = conQuienContratar(partida, pais, { bien: elegido.bien, papel: 'vende' }, 5).filter(
+    ({ con, p }) => con !== yo && p.responde !== 'no',
+  );
+  const otro = suyos[Math.floor(azar.siguiente() * suyos.length)];
+  if (!otro) return;
+  const precio = precioDeHoy(partida, elegido.bien) * (0.96 + 0.08 * azar.siguiente());
+  const cantidad = otro.cantidad * (0.3 + 0.5 * azar.siguiente());
+  if (cantidad * precio < A.minimo) return;
+  const anios = azar.elegir([2, 3, 5]);
+  const c = acordar(
+    partida,
+    pais,
+    { con: otro.con, bien: elegido.bien, papel: 'vende', cantidad, precio, anios },
+    0,
+  );
+  anotar(partida, pais, 'contratoFirmado', datosDelContrato(c, pais), {
+    intensidad: cantidad * precio > 2e9 ? 2 : 1,
+  });
+}
+/** El día de la firma y el día en que acaban los del jugador. */
+function diaDeContratos(partida: Partida, fecha: string): void {
+  const yo = partida.jugador.paisId;
+  const estado = conDatos(partida, yo);
+  for (const c of partida.contratos ?? []) {
+    if (c.firma === fecha && (c.vende === yo || c.compra === yo)) {
+      const con = c.vende === yo ? c.compra : c.vende;
+      recordar(partida, yo, con, 'contrato');
+      anotar(partida, yo, 'contratoFirmado', datosDelContrato(c, yo), { aviso: true });
+    }
+  }
+  const acaban = (partida.contratos ?? []).filter((c) => c.hasta <= fecha);
+  if (acaban.length) {
+    partida.contratos = partida.contratos!.filter((c) => c.hasta > fecha);
+    if (!partida.contratos.length) delete partida.contratos;
+    for (const c of acaban) {
+      if (c.vende !== yo && c.compra !== yo) continue;
+      anotar(partida, yo, 'contratoAcaba', datosDelContrato(c, yo), { aviso: true });
+    }
+  }
+  if (!estado) return;
+  const { comercio: x } = estado;
+  for (const o of x.ofertas ?? []) if (o.hasta <= fecha) quitarOferta(estado, o.id);
+}
+
+export const sistemaContratos: Sistema = (pasos, partida, azar) => {
+  const yo = partida.jugador.paisId;
+  for (const { ritmo, fecha } of pasos) {
+    if (ritmo === 'diario') {
+      diaDeContratos(partida, fecha);
+      continue;
+    }
+    if (ritmo !== 'mensual') continue;
+    const { fallan, rompen } = mesDeContratos(partida);
+    for (const c of fallan) {
+      const suyo = c.vende === yo ? yo : c.compra === yo ? yo : null;
+      // (Los demás países, si tienen dinero, lo compran fuera.)
+      if (c.vende !== yo && (partida.paises[c.vende]?.tesoreria ?? 0) > 6 * c.cantidad * c.precio) {
+        c.siFalta = 'comprar';
+        continue;
+      }
+      if (!suyo) continue;
+      anotar(
+        partida,
+        yo,
+        'contratoFalla',
+        { ...datosDelContrato(c, yo), parte: c.llega ?? 0 },
+        { intensidad: 3, aviso: true, importante: c.vende === yo },
+      );
+    }
+    for (const c of rompen) romperPorNoLlegar(partida, c);
+    const mes = Number(fecha.slice(5, 7));
+    const estado = conDatos(partida, yo);
+    if (estado) {
+      const { rechazos } = estado.comercio;
+      for (const [clave, hasta] of Object.entries(rechazos ?? {})) {
+        if (hasta <= fecha) delete rechazos![clave];
+      }
+      if (rechazos && !Object.keys(rechazos).length) delete estado.comercio.rechazos;
+      if (azar.probabilidad(O.mes)) nuevaOferta(partida, yo, estado, azar);
+    }
+    for (const pais of Object.keys(partida.paises)) {
+      if (pais === yo || numeroDe(`${pais}-contratos`) % 12 !== mes % 12) continue;
+      if (conDatos(partida, pais) && azar.probabilidad(A.anio)) entreOtros(partida, pais, azar);
+    }
+  }
+};
+/** Quien compra se cansa de esperar y busca a otro. */
+function romperPorNoLlegar(partida: Partida, c: Contrato): void {
+  partida.contratos = (partida.contratos ?? []).filter((y) => y !== c);
+  if (!partida.contratos.length) delete partida.contratos;
+  const vende = conDatos(partida, c.vende);
+  if (vende) cambiarFama(vende, -R.fama / 2);
+  recordar(partida, c.vende, c.compra, 'contratoRoto');
+  const yo = partida.jugador.paisId;
+  if (c.vende !== yo && c.compra !== yo) return;
+  anotar(
+    partida,
+    yo,
+    'contratoRoto',
+    { ...datosDelContrato(c, yo), rompe: c.compra, parte: c.llega ?? 0 },
+    { intensidad: 3, aviso: true, importante: true },
+  );
+}

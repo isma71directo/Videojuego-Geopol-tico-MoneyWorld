@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.57.0",
-  "actualizado": "2026-12-26T15:58:48Z",
+  "actualizado": "2026-12-26T16:23:07Z",
   "faseActiva": "fase-57",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 56 (v0.57.0): el comercio con cada país y por sectores, los clientes que entran en crisis, las misiones comerciales, el seguro para los exportadores, los países que quitan clientes y la capa «Comercio» del mapa.",
-    "siguientePaso": "Fase 57 (comercio: política comercial): f57-t1, los contratos de exportación e importación.",
+    "resumen": "v0.57.0 cerrada (comercio entre países). De la Fase 57 están hechos los contratos: vender o comprar un producto a otro país a un precio fijo durante unos años, con su pestaña, las ofertas de los demás, la agenda y las noticias.",
+    "siguientePaso": "Seguir con f57-t2: aranceles por grupos de productos y por país, cuotas y ayudas a la exportación, con la respuesta de los demás países.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.57.0 (fases 36 a 56). Mientras tanto se sigue con la Fase 57 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53) y 57 (54 en adelante), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2780,14 +2780,14 @@
       "dependeDe": ["fase-56"],
       "hechoCuando": "La política comercial tiene efectos visibles",
       "pruebaJugador": "Poner aranceles a China y ver los precios, las exportaciones y su reacción",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f57-t1",
           "titulo": "Contratos de exportación e importación, como en Power & Revolution: se vende lo que se tiene, lo que se produce o lo que se prevé producir",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-t2",

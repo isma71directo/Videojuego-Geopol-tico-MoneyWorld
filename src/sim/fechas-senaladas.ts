@@ -11,6 +11,7 @@ import { solicitudDe } from './agenda-reuniones';
 import { sumarMeses } from './efectos';
 import type { Empresa } from './empresas';
 import type { Mision } from './comercio';
+import { contratosDelPais, type Contrato, type OfertaDeContrato } from './contratos';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
 import type { Huelga } from './huelgas';
@@ -39,6 +40,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'operacion'; operacion: Operacion; empresa: Empresa }
   /** Acaba una misión comercial (Fase 56). */
   | { clase: 'mision'; mision: Mision }
+  /** Se firma un contrato con otro país, acaba, o acaba el plazo para contestar a una oferta (Fase 57). */
+  | { clase: 'contrato' | 'finContrato'; contrato: Contrato; pais: string }
+  | { clase: 'oferta'; oferta: OfertaDeContrato }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -97,6 +101,16 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   }
   for (const mision of estado.comercio?.misiones ?? []) {
     fechas.push({ id: `mision-${mision.id}`, dia: mision.hasta, clase: 'mision', mision });
+  }
+  for (const contrato of contratosDelPais(partida, jugador.paisId)) {
+    // (El final, solo cuando ya se ha firmado.)
+    const { id, firma, hasta } = contrato;
+    const [clase, dia] =
+      firma >= hoy ? ['contrato' as const, firma] : ['finContrato' as const, hasta];
+    fechas.push({ id: `contrato-${id}`, dia, clase, contrato, pais: jugador.paisId });
+  }
+  for (const oferta of estado.comercio?.ofertas ?? []) {
+    fechas.push({ id: `oferta-${oferta.id}`, dia: oferta.hasta, clase: 'oferta', oferta });
   }
   const { proyecto, operacion } = estado.inversores ?? {};
   if (proyecto) {

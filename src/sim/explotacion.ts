@@ -13,6 +13,7 @@
  */
 import { conCombustibles, loQueVale } from './combustibles';
 import { COMBUSTIBLES, type TipoCombustible } from './combustibles-2010';
+import contratos from './config/contratos.json';
 import config from './config/explotacion.json';
 import { rentaPorHabitante } from './infraestructuras';
 import type { MercadoDeMinerales } from './mercado-recursos';
@@ -250,7 +251,9 @@ export function loQueQuita(
   const falta = faltaDe(mundo, que);
   if (!(falta > 0) || !(gasta > 0)) return 0;
   const compra = entre(1 - (estado.recursos.minas[que]?.saca ?? 0) / gasta, 0, 1);
-  const cubre = cubreLaReserva(estado, que, gasta, mundo) / G.cubre;
+  // (Lo que tapa la reserva y lo que llega por contrato: Fase 57.)
+  const porContrato = contratos.efectos.cubre * (estado.comercio?.cubre?.[que] ?? 0);
+  const cubre = Math.min(1, cubreLaReserva(estado, que, gasta, mundo) / G.cubre + porContrato);
   return F.pesa[que] * falta * compra * industrial(estado) * (1 - cubre);
 }
 /** Lo que añaden las fábricas nuevas (dólares de 2010 al año). */

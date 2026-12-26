@@ -5,6 +5,7 @@
  */
 import { avisar, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
+import type { Bien } from './bienes';
 import { bancoDelPais } from './uniones';
 import {
   conComercio,
@@ -22,6 +23,7 @@ import {
   type NivelSeguro,
 } from './comercio';
 import config from './config/comercio.json';
+import type { Contrato, Papel } from './contratos';
 import vecinos from './config/vecinos.json';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import { pibNominal } from './economia';
@@ -51,6 +53,10 @@ export interface HechoComercio {
   /** Si una misión ha salido a medias. */
   medias?: true;
   seguro?: NivelSeguro;
+  /** Un contrato (Fase 57), visto desde el país del hecho, o el producto que no se ha querido, y quién lo rompe. */
+  contrato?: Pick<Contrato, 'id' | 'bien' | 'cantidad' | 'precio' | 'hasta'> & { papel: Papel };
+  bien?: Bien;
+  rompe?: string;
 }
 /** Los sectores que se pueden vender fuera con una misión (el petróleo, el gas y las minas ya tienen su mercado). */
 export const RAMAS_QUE_SALEN: readonly Rama[] = RAMAS.filter(
@@ -117,8 +123,9 @@ export function preverMision(
   // Lo que suma y lo que resta.
   const encaje = conRamas(estado) ? encajeDe(pais, estado, rama).nota : 0.5;
   const falta = loQueLeFalta(partida, con, otro)[sitioDeRama(rama)]!;
-  const { compra, lazos, rivales } = porQueCambia(estado, con, mundo);
-  const parte = (parteDe(pais, con) / 100) * Math.exp(compra + lazos + rivales - x.piden);
+  const { compra, lazos, contratos, rivales } = porQueCambia(estado, con, mundo);
+  const parte =
+    (parteDe(pais, con) / 100) * Math.exp(compra + lazos + contratos + rivales - x.piden);
   por.base = T.base;
   por.encaje = T.encaje * (encaje - 0.5);
   por.falta = T.falta * Math.log(falta);
@@ -178,11 +185,11 @@ function ganarClientes(
   mundo: MundoComercio,
 ): void {
   const { comercio: x } = estado;
-  const { compra, lazos, rivales } = porQueCambia(estado, con, mundo);
+  const { compra, lazos, contratos, rivales } = porQueCambia(estado, con, mundo);
   const tenia =
     ventasFuera(estado) *
     (parteDe(pais, con) / 100) *
-    Math.exp(compra + lazos + rivales - x.piden - x.gana);
+    Math.exp(compra + lazos + contratos + rivales - x.piden - x.gana);
   const sube = Math.log(1 + ventas / Math.max(1, tenia));
   // (A quien se vendía muy poco se le puede vender muchas veces más.)
   const tope = Math.max(Z.maximo, parteDe(pais, con) < 0.5 ? 3 * Z.maximo : 0);
@@ -252,8 +259,10 @@ function apuntarGasto(estado: ConComercio): void {
   const { comercio: x, economia, presupuesto } = estado;
   const nivel = x.seguro ?? 0;
   const cae = Math.max(0, -D.pasa * (x.piden - x.normal));
-  const gasto = ventasFuera(estado) * (S.prima[nivel]! + S.cubre[nivel]! * S.paga * cae);
-  if (gasto > 0) {
+  // (Y lo que cuestan, o dan, los contratos: Fase 57.)
+  const gasto =
+    ventasFuera(estado) * (S.prima[nivel]! + S.cubre[nivel]! * S.paga * cae) + (x.cuesta ?? 0);
+  if (gasto) {
     x.gasto = Math.round(gasto);
     presupuesto!.transversales.comercio = gasto * economia.nivelPrecios;
   } else {

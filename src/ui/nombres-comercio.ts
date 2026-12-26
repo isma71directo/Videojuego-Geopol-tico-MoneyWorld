@@ -2,15 +2,43 @@
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
+import type { HechoComercio } from '../sim/decidir-comercio';
 import { porCiento } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
+import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
 import { nombreRama } from './nombres-ramas';
 
 const v = 'juego.comercio.noticia';
 
+const c = 'juego.contratos.noticia';
+/** Los datos de una noticia sobre un contrato (Fase 57). */
+function datosDelContrato(pais: string, h: HechoComercio): Record<string, string> {
+  const bien = h.contrato?.bien ?? h.bien;
+  if (!bien) return {};
+  const { papel = 'vende', cantidad = 0, precio = 0, hasta = '' } = h.contrato ?? {};
+  const de = {
+    pais: nombrePais(pais),
+    paisCon: h.con ? nombrePais(h.con) : '',
+    bien: bienEnFrase(bien),
+  };
+  const quien = h.rompe === pais ? 'propio' : 'otro';
+  return {
+    bienContrato: de.bien,
+    cantidadContrato: t(`${c}.alAnio`, { cantidad: cantidadDeBien(bien, cantidad) }),
+    precioContrato: precioDeBien(bien, precio),
+    anioContrato: hasta.slice(0, 4),
+    quiereContrato: t(`${c}.quiere.${papel}`),
+    vendeContrato: papel === 'vende' ? de.pais : de.paisCon,
+    fallaContrato: t(`${c}.falla.${papel}`, de),
+    fallaTexto: t(`${c}.fallaTexto.${papel}`),
+    rompeContrato: t(`${c}.rompe.${quien}`, de),
+    rompeTexto: t(`${c}.rompeTexto.${h.parte === undefined ? quien : 'cansado'}`, de),
+  };
+}
 export function datosDeComercio({
+  pais,
   comercio: h,
-}: Pick<Acontecimiento, 'comercio'>): Record<string, string> {
+}: Pick<Acontecimiento, 'comercio' | 'pais'>): Record<string, string> {
   if (!h) return {};
   return {
     paisCon: h.con ? nombrePais(h.con) : '',
@@ -20,6 +48,7 @@ export function datosDeComercio({
     comoSale: h.medias ? t(`${v}.medias`) : t(`${v}.bien`),
     seguroTitular: t(`${v}.seguro.${h.seguro ?? 0}.titular`),
     seguroTexto: t(`${v}.seguro.${h.seguro ?? 0}.texto`),
+    ...datosDelContrato(pais, h),
   };
 }
 export function cifrasDeComercio(
@@ -27,6 +56,13 @@ export function cifrasDeComercio(
 ): [id: string, valor: string, tono: 'bien' | 'mal' | 'neutro'][] {
   if (!h) return [];
   const cifras: ReturnType<typeof cifrasDeComercio> = [];
+  if (h.contrato) {
+    const { cantidad, precio } = h.contrato;
+    cifras.push(['contratoVale', dolares(cantidad * precio), 'neutro']);
+    if (h.parte !== undefined) cifras.push(['contratoLlega', porCiento(h.parte), 'mal']);
+    if (h.ventas) cifras.push(['contratoCobra', dolares(h.ventas), 'bien']);
+    return cifras;
+  }
   if (h.ventas)
     cifras.push([
       h.ventas > 0 ? 'comercioNuevas' : 'comercioPerdidas',

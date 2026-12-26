@@ -45,6 +45,7 @@ import { ponerAgua, type Agua } from './agua';
 import { ponerMinerales, type MercadoDeMinerales } from './mercado-recursos';
 import { ponerEmpresas, type Empresas } from './empresas';
 import { ponerComercio, type ComercioPais } from './comercio';
+import type { Contrato } from './contratos';
 import { ponerInversores, type Inversores } from './inversores';
 import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
 import { ponerRecursos, type Recursos } from './recursos';
@@ -173,6 +174,8 @@ export interface Partida {
   minerales?: MercadoDeMinerales;
   /** Lo que hacen todos los países en cada sector, lo que falta y lo que cuesta (Fase 52). */
   ramas?: MundoRamas;
+  /** Los contratos para vender un producto entre dos países (Fase 57). */
+  contratos?: Contrato[];
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];

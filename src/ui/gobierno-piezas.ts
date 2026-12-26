@@ -28,7 +28,8 @@ import './estilos/prestamos.css';
 /** El Gobierno del jugador, con sus datos. */
 export type ConGabinete = PaisConDatos & { gabinete: Gabinete };
 
-export const nota = (texto: string): HTMLElement => el('p', { class: 'gob__nota' }, texto);
+export const nota = (texto: string, { clase = '' } = {}): HTMLElement =>
+  el('p', { class: clase ? `gob__nota ${clase}` : 'gob__nota' }, texto);
 export const titulo = (texto: string, cuantos?: number): HTMLElement =>
   el(
     'h3',
@@ -54,8 +55,13 @@ export const porCiento = (n: number): string => `${Math.round(100 * n)} %`;
 export const cambioPorCiento = (n: number): string => `${conSigno(Math.round(1000 * n) / 10)} %`;
 
 /** Una cifra con su nombre, en una fila de cifras. */
-export const cifra = (nombre: string, valor: string, tono?: 'bien' | 'mal'): HTMLElement =>
-  el('li', { 'data-tono': tono }, el('span', {}, nombre), el('strong', {}, valor));
+export const cifra = (
+  nombre: string,
+  valor: string,
+  tono?: 'bien' | 'mal',
+  ayuda?: string,
+): HTMLElement =>
+  el('li', { 'data-tono': tono, title: ayuda }, el('span', {}, nombre), el('strong', {}, valor));
 export const tonoDe = (n: number): 'bien' | 'mal' | undefined =>
   n > 0 ? 'bien' : n < 0 ? 'mal' : undefined;
 export const cifras = (...hijos: Hijo[]): HTMLElement =>

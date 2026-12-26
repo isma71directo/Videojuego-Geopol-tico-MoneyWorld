@@ -128,6 +128,7 @@ import {
   trazosDeComercio,
 } from './comercio-mapa';
 import { comercioDeLaFicha, mirarComercio, vistaMercados, vistaSocios } from './comercio-vista';
+import { vistaContratos } from './contratos-vista';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
 import { mirarParte, vistaEnergia } from './energia-vista';
@@ -885,6 +886,7 @@ export function abrirPantallaMapa(
           impuestosEnTramite(partida.paises[partida.jugador.paisId]?.gabinete);
         const antes = new Set(enTramite().map(({ id }) => id));
         Object.assign(partida.paises[partida.jugador.paisId]!, mensaje.propio);
+        partida.contratos = mensaje.contratos;
         // (Una ley de impuestos que se acaba de registrar: tarea f34-a2.)
         for (const { id, cambios, vota } of enTramite()) {
           if (!antes.has(id)) impuestosPresentados({ cambios, vota });
@@ -1295,6 +1297,12 @@ export function abrirPantallaMapa(
       },
     };
   };
+  /** Los contratos con otros países (Fase 57). */
+  const verContratos = {
+    texto: t('juego.contratos.ver'),
+    ir: 'comercio/contratos',
+    alPulsar: () => void abrirElemento('comercio', 'contratos'),
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1378,6 +1386,7 @@ export function abrirPantallaMapa(
         return verInversion('verOperacion');
       return verInversion('ver');
     }
+    if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
     if (hecho?.comercio && partida) return verComercio(hecho);
     if (hecho?.empresa && !hecho.votacion)
       return verEmpresa(hecho.empresa, hecho.tipo === 'empresaEnCrisis');
@@ -2019,9 +2028,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ...gobierno,
       verEnElMapa: verComercioEnElMapa,
       irAMercados: () => void abrirElemento('comercio', 'mercados'),
+      irAContratos: () => void abrirElemento('comercio', 'contratos'),
     };
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
     ponerContenidoPestana('comercio', 'mercados', () => vistaMercados(deComercio).elemento);
+    ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(

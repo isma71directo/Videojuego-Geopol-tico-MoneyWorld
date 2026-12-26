@@ -23,6 +23,7 @@ import type { MarcaDia } from './componentes/calendario';
 import { propio } from './consejo-vista';
 import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
 import { elBancoInicial } from './nombres-banco';
+import { bienEnFrase } from './nombres-bienes';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
@@ -76,6 +77,9 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   proyecto: 'fabrica-fuera',
   operacion: 'fusion',
   mision: 'maletin',
+  contrato: 'contrato',
+  finContrato: 'contrato',
+  oferta: 'reloj-arena',
   firma: 'contrato',
   tipos: 'banco',
   gobernador: 'banco',
@@ -91,6 +95,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
 const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'empresa',
   'operacion',
+  'oferta',
   'promesa',
   'peticion',
   'respuesta',
@@ -121,6 +126,19 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         texto: texto({ pais: nombrePais(x.mision.con) }),
         ir: 'comercio/mercados',
       };
+    case 'contrato':
+    case 'finContrato': {
+      const { vende, compra, bien } = x.contrato;
+      const pais = nombrePais(vende === x.pais ? compra : vende);
+      return { texto: texto({ pais, bien: bienEnFrase(bien) }), ir: 'comercio/contratos' };
+    }
+    case 'oferta': {
+      const { con: quien, bien } = x.oferta;
+      return {
+        texto: texto({ pais: nombrePais(quien), bien: bienEnFrase(bien) }),
+        ir: 'comercio/contratos',
+      };
+    }
     case 'firma':
       return {
         texto: texto({

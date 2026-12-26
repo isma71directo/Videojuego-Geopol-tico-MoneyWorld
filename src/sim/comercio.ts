@@ -7,6 +7,7 @@
  */
 import datos from './config/comercio-2010.json';
 import config from './config/comercio.json';
+import type { TratosPais } from './contratos';
 import { pibNominal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
 import { conRamas, RAMAS, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
@@ -34,7 +35,7 @@ export interface Mision {
   coste: number;
 }
 /** El comercio de un país con los demás. */
-export interface ComercioPais {
+export interface ComercioPais extends TratosPais {
   /** Lo que compraba fuera al empezar (dólares de 2010). */
   compraba: number;
   /** Lo que compran sus clientes frente a 2010, y lo que ya es normal (logaritmos). */
@@ -65,6 +66,14 @@ export const conComercio = (estado: EstadoPais | undefined): estado is ConComerc
 
 const loQueCompra = (e: Pick<EconomiaPais, 'pib' | 'demanda'>): number =>
   Math.max(1, e.pib * e.demanda.importaciones);
+
+/** Los países con los que ha cambiado algo: sus lazos y sus contratos. */
+const conCambios = (x: ComercioPais): string[] => [
+  ...new Set([...Object.keys(x.lazos ?? {}), ...Object.keys(x.tratos ?? {})]),
+];
+/** Lo que vende de más a un país por todo lo que ha hecho (logaritmo). */
+const masQueVende = (x: ComercioPais, a: string): number =>
+  (x.lazos?.[a] ?? 0) + (x.tratos?.[a] ?? 0);
 
 /** Pone el comercio a los países que no lo tienen (partidas nuevas y de versiones anteriores). */
 export function ponerComercio(partida: Pick<Partida, 'paises'>): void {
@@ -106,8 +115,9 @@ export function mirarElMundo(partida: Pick<Partida, 'paises'>): MundoComercio {
     compra[id] = Math.log(hoy / Math.max(1, estado.comercio.compraba));
     antes += estado.comercio.compraba;
     ahora += hoy;
-    for (const [a, lazo] of Object.entries(estado.comercio.lazos ?? {})) {
-      gana[a] = (gana[a] ?? 0) + ((VENDIA[id] ?? 0) * parteDe(id, a) * (Math.exp(lazo) - 1)) / 100;
+    for (const a of conCambios(estado.comercio)) {
+      const mas = Math.exp(masQueVende(estado.comercio, a)) - 1;
+      gana[a] = (gana[a] ?? 0) + ((VENDIA[id] ?? 0) * parteDe(id, a) * mas) / 100;
     }
   }
   return {
@@ -137,10 +147,11 @@ export function parteDe(de: string, a: string): number {
   });
   return entre((x.parte * (comprabaDe2010[a] ?? 0)) / Math.max(1, x.compran), 0.001, 0.25);
 }
-/** Lo que ha cambiado la venta de un país a otro (logaritmos): lo que compra el otro, sus lazos y los rivales. */
+/** Lo que ha cambiado la venta de un país a otro (logaritmos): lo que compra el otro, sus lazos, sus contratos y los rivales. */
 export interface PorQueCambia {
   compra: number;
   lazos: number;
+  contratos: number;
   rivales: number;
 }
 export function porQueCambia(
@@ -151,6 +162,7 @@ export function porQueCambia(
   return {
     compra: mundo.compra[a] ?? mundo.media,
     lazos: comercio.lazos?.[a] ?? 0,
+    contratos: comercio.tratos?.[a] ?? 0,
     rivales: -(mundo.llenan[a] ?? 0),
   };
 }
@@ -165,18 +177,20 @@ export function mirarClientes(
   let sinLazos = 0;
   let conLazos = 0;
   for (const [a, parte] of Object.entries(suyos)) {
-    const { compra, lazos, rivales } = porQueCambia(estado, a, mundo);
+    const { compra, lazos, contratos, rivales } = porQueCambia(estado, a, mundo);
     const pide = parte * Math.exp(compra);
     todo += parte;
     sinLazos += pide;
-    conLazos += pide * Math.exp(lazos + rivales);
+    conLazos += pide * Math.exp(lazos + contratos + rivales);
   }
   const resto = Math.max(0, 100 - todo);
   sinLazos += resto * Math.exp(mundo.media);
   conLazos += resto * Math.exp(mundo.media);
   // (Los que no salen en la tabla y a los que se ha empezado a vender.)
-  for (const [a, lazo] of Object.entries(estado.comercio.lazos ?? {})) {
-    if (suyos[a] === undefined) conLazos += parteDe(pais, a) * (Math.exp(lazo) - 1);
+  for (const a of conCambios(estado.comercio)) {
+    if (suyos[a] === undefined) {
+      conLazos += parteDe(pais, a) * (Math.exp(masQueVende(estado.comercio, a)) - 1);
+    }
   }
   return {
     piden: Math.log(sinLazos / Math.max(1e-6, todo + resto)),
@@ -238,10 +252,9 @@ export function sociosDe(
   const ventas: Record<string, number> = {};
   let pesan = 0;
   let suyo = 0;
-  const lazos = Object.keys(estado.comercio.lazos ?? {});
-  for (const a of new Set([...Object.keys(VENDE[pais] ?? {}), ...lazos])) {
-    const { compra: c, lazos: l, rivales } = porQueCambia(estado, a, mundo);
-    ventas[a] = parteDe(pais, a) * Math.exp(c + l + rivales);
+  for (const a of new Set([...Object.keys(VENDE[pais] ?? {}), ...conCambios(estado.comercio)])) {
+    const { compra: c, lazos, contratos, rivales } = porQueCambia(estado, a, mundo);
+    ventas[a] = parteDe(pais, a) * Math.exp(c + lazos + contratos + rivales);
     pesan += ventas[a];
     suyo += parteDe(pais, a);
   }
@@ -252,10 +265,10 @@ export function sociosDe(
   for (const [de, otro] of Object.entries(partida.paises)) {
     if (de === pais || !conComercio(otro)) continue;
     const parte = VENDE[de]?.[pais];
-    const lazo = otro.comercio.lazos?.[pais];
-    if (parte === undefined && lazo === undefined) continue;
+    const mas = masQueVende(otro.comercio, pais);
+    if (parte === undefined && !mas) continue;
     const suyas = otro.economia.pib * otro.economia.demanda.exportaciones;
-    compras[de] = suyas * parteDe(de, pais) * Math.exp((lazo ?? 0) - (mundo.llenan[pais] ?? 0));
+    compras[de] = suyas * parteDe(de, pais) * Math.exp(mas - (mundo.llenan[pais] ?? 0));
     vienen += compras[de];
   }
   const ajeno = (OTROS[pais] ?? 0) / 100;

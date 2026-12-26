@@ -20,6 +20,7 @@ import {
   type TipoCombustible,
 } from './combustibles-2010';
 import config from './config/combustibles.json';
+import contratos from './config/contratos.json';
 import { golpear } from './economia';
 import type { Energia, EstadoConEnergia } from './energia';
 import type { Partida } from './partida';
@@ -447,8 +448,11 @@ export function mesDelMundo(partida: Partida, fecha: string, azar: Azar): void {
         vendido.set(l.pais, (vendido.get(l.pais) ?? 0) + l.tubo + l.barco);
       }
       enMercado += mercado;
-      c.suelto = corto(mercado);
-      c.falta = corto(falta);
+      // (Lo contratado con otro país llega aunque falte: Fase 57.)
+      const suyo = contratos.efectos.cubre * (estado.comercio?.cubre?.[que] ?? 0) * c.gasta;
+      const tapa = Math.min(falta, suyo);
+      c.suelto = corto(Math.max(0, mercado - (suyo - tapa)));
+      c.falta = corto(falta - tapa);
       if (que === 'gas') c.sitio = corto(Math.max(0, sitio - mercado));
     }
     // Lo del mercado lo venden los que tienen de más.

@@ -864,6 +864,10 @@
           "politica": {
             "titulo": "Política comercial",
             "texto": "Aranceles, cuotas, tratados de libre comercio, uniones aduaneras, embargos y sanciones."
+          },
+          "contratos": {
+            "titulo": "Contratos",
+            "texto": "Contratos para vender o comprar un producto a otro país durante unos años."
           }
         }
       },
@@ -4314,6 +4318,41 @@
           "nombre": "Otro país gana clientes",
           "titular": "{pais} gana ventas en {paisCon}",
           "texto": "Una misión comercial ha abierto ese mercado a sus empresas. Sector: {sectorComercio}. Los demás países que venden allí pierden clientes."
+        },
+        "contratoOferta": {
+          "nombre": "Oferta de un contrato",
+          "titular": "{paisCon} quiere {quiereContrato}: {bienContrato}",
+          "texto": "Ofrece un contrato de {cantidadContrato} a {precioContrato}, hasta {anioContrato}. Se puede aceptar, rechazar o proponer otras condiciones."
+        },
+        "contratoAcordado": {
+          "nombre": "Contrato acordado",
+          "titular": "{pais} y {paisCon} acuerdan un contrato",
+          "texto": "Producto: {bienContrato}, {cantidadContrato} a {precioContrato}. Se firmará en unas semanas."
+        },
+        "contratoNo": {
+          "nombre": "Contrato rechazado",
+          "titular": "{paisCon} rechaza un contrato con {pais}",
+          "texto": "Producto: {bienContrato}. No le interesan las condiciones. Se podrá proponer otra vez dentro de tres meses."
+        },
+        "contratoFirmado": {
+          "nombre": "Firma de un contrato",
+          "titular": "{pais} y {paisCon} firman un contrato",
+          "texto": "{vendeContrato} venderá {cantidadContrato}, hasta {anioContrato}. Producto: {bienContrato}."
+        },
+        "contratoFalla": {
+          "nombre": "Contrato sin cumplir",
+          "titular": "{fallaContrato}",
+          "texto": "Producto: {bienContrato}. {fallaTexto}"
+        },
+        "contratoRoto": {
+          "nombre": "Contrato roto",
+          "titular": "{rompeContrato}",
+          "texto": "{rompeTexto}"
+        },
+        "contratoAcaba": {
+          "nombre": "Fin de un contrato",
+          "titular": "Termina el contrato entre {pais} y {paisCon}",
+          "texto": "Producto: {bienContrato}. Se puede proponer otro en Economía › Comercio."
         }
       },
       "clases": {
@@ -4456,7 +4495,10 @@
         "empresaFuturos": "Empleos previstos",
         "comercioNuevas": "Ventas nuevas al año",
         "comercioPerdidas": "Ventas perdidas al año",
-        "comercioParte": "Parte de lo que se vende fuera"
+        "comercioParte": "Parte de lo que se vende fuera",
+        "contratoVale": "Valor al año",
+        "contratoLlega": "Se entrega",
+        "contratoCobra": "Compensación cobrada"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7475,7 +7517,9 @@
         "aplazada": "Se cambió una reunión de día a última hora",
         "firmaAnulada": "El Gobierno anuló una firma acordada",
         "refugiadosAcogidos": "El Gobierno acogió a refugiados",
-        "refugiadosDesviados": "El Gobierno no acogió a refugiados"
+        "refugiadosDesviados": "El Gobierno no acogió a refugiados",
+        "contrato": "Un contrato firmado",
+        "contratoRoto": "Un contrato roto"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8082,7 +8126,10 @@
           "empresa": "Último día para decidir sobre {empresa}",
           "proyecto": "{empresa} decide dónde abrir",
           "operacion": "Último día para decidir sobre {empresa}",
-          "mision": "Fin de la misión comercial a {pais}"
+          "mision": "Fin de la misión comercial a {pais}",
+          "contrato": "Firma de un contrato con {pais}: {bien}",
+          "finContrato": "Fin del contrato con {pais}: {bien}",
+          "oferta": "Último día para contestar a la oferta de {pais}: {bien}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8100,7 +8147,10 @@
           "finAccion": "Medida",
           "empresa": "Empresa",
           "proyecto": "Inversión",
-          "operacion": "Empresa"
+          "operacion": "Empresa",
+          "contrato": "Contrato",
+          "finContrato": "Contrato",
+          "oferta": "Oferta"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -12477,17 +12527,20 @@
         "motivos": {
           "compra": "Lo que compra fuera",
           "lazos": "Misiones comerciales",
-          "rivales": "Lo que ganan allí otros países"
+          "rivales": "Lo que ganan allí otros países",
+          "contratos": "Contratos firmados"
         },
         "motivosAyuda": {
           "compra": "Si le va bien, compra más a todos; si entra en crisis, compra menos.",
           "lazos": "Lo ganado con las misiones se pierde poco a poco si no se cuida.",
-          "rivales": "Lo que otros países venden de más allí se lo quitan a los demás."
+          "rivales": "Lo que otros países venden de más allí se lo quitan a los demás.",
+          "contratos": "Lo que se le vende de más por los contratos en marcha."
         },
         "igual": "Se le vende lo mismo que en 2010.",
         "mapa": "Ver en el mapa",
         "mision": "Enviar una misión comercial",
-        "suParte": "Es el {vende} de lo que se vende fuera y el {compra} de lo que se compra."
+        "suParte": "Es el {vende} de lo que se vende fuera y el {compra} de lo que se compra.",
+        "contrato": "Proponer un contrato"
       },
       "evolucion": {
         "titulo": "Lo que se vende y se compra fuera",
@@ -12563,6 +12616,197 @@
         "vende": "Lo que vende {pais}",
         "compra": "Lo que compra {pais}"
       }
+    },
+    "contratos": {
+      "bienes": {
+        "cereales": "Cereales, frutas y verduras",
+        "carne": "Carne y leche",
+        "pescado": "Pescado",
+        "madera": "Madera",
+        "alimentos": "Alimentos elaborados",
+        "ropa": "Ropa y calzado",
+        "quimicos": "Productos químicos",
+        "medicinas": "Medicinas",
+        "acero": "Acero y metales",
+        "coches": "Coches",
+        "aviones": "Aviones",
+        "armas": "Vehículos militares",
+        "electronica": "Aparatos electrónicos",
+        "maquinas": "Máquinas"
+      },
+      "unidades": {
+        "barriles": "barriles",
+        "milesM3": "m³",
+        "metros": "m³",
+        "prendas": "prendas",
+        "envases": "envases",
+        "coches": "coches",
+        "aviones": "aviones",
+        "vehiculos": "vehículos",
+        "aparatos": "aparatos",
+        "maquinas": "máquinas"
+      },
+      "porUna": {
+        "barriles": "barril",
+        "milesM3": "1.000 m³",
+        "toneladas": "tonelada",
+        "metros": "m³",
+        "prendas": "prenda",
+        "envases": "envase",
+        "coches": "coche",
+        "aviones": "avión",
+        "vehiculos": "vehículo",
+        "aparatos": "aparato",
+        "maquinas": "máquina"
+      },
+      "millones": "{n} millones de {que}",
+      "precioPor": "{precio} $ por {una}",
+      "deHoy": "El de hoy",
+      "frenteAHoy": "{n} %",
+      "cuanto": "{cantidad} al año durante {n} años",
+      "precio": "Precio fijo",
+      "frente": "Frente al precio de hoy",
+      "vale": "Valor al año",
+      "alAnio": "Cantidad al año",
+      "gana": "Ganancia al año por el precio",
+      "pierde": "Pérdida al año por el precio",
+      "oferta": {
+        "titulo": "Ofertas de otros países",
+        "vende": "{pais} quiere comprar: {bien}",
+        "compra": "{pais} quiere vender: {bien}",
+        "hasta": "Se puede contestar hasta el",
+        "aceptar": "Aceptar",
+        "rechazar": "Rechazar",
+        "cambiar": "Proponer otras condiciones"
+      },
+      "marcha": {
+        "titulo": "Contratos en marcha",
+        "ninguno": "No hay ningún contrato en marcha.",
+        "vende": "Se vende al año",
+        "compra": "Se compra al año",
+        "fama": "Confianza en los contratos del país",
+        "famaAyuda": "Baja si no se entrega lo acordado o se rompe un contrato. Con poca confianza, los demás países aceptan menos contratos.",
+        "cuesta": "Cuesta al Estado cada año",
+        "cobra": "El Estado cobra cada año",
+        "cuestaAyuda": "Multas, compras para cumplir y la parte del Estado en las materias primas.",
+        "hasta": "Hasta el {fecha}",
+        "firma": "Se firma el {fecha}",
+        "llega": "Se entrega",
+        "entrega": "Llega el {n}",
+        "noLlega": "{pais} no entrega todo lo acordado y paga una multa.",
+        "faltan": "No hay bastante para entregarlo todo: se paga una multa y baja la confianza. {pais} romperá el contrato dentro de {n} meses si no se arregla.",
+        "compraFuera": "No hay bastante para entregarlo todo: el Estado compra fuera lo que falta, más caro.",
+        "siFalta": "Si no hay bastante:",
+        "multa": "Pagar la multa",
+        "multaAyuda": "Se paga una multa por lo que falta y baja la confianza de los demás países.",
+        "comprar": "Comprarlo fuera",
+        "comprarAyuda": "El Estado compra lo que falta al precio del momento, con un recargo, y el contrato se cumple.",
+        "romper": "Romper el contrato",
+        "romperTexto": "Se pagarán {dinero} a {pais}. Su Gobierno lo recordará durante años y los demás países confiarán menos en los contratos del país.",
+        "romperAntes": "Todavía no está firmado: no se paga nada, pero {pais} lo recordará y la confianza de los demás países bajará un poco.",
+        "romperSi": "Romperlo",
+        "romperNo": "Mantenerlo",
+        "uno": {
+          "vende": "Venta a {pais}: {bien}",
+          "compra": "Compra a {pais}: {bien}"
+        }
+      },
+      "nuevo": {
+        "titulo": "Nuevo contrato",
+        "nota": "Se acuerda una cantidad al año, a un precio fijo y durante unos años. Se puede vender lo que se produce, lo que hay almacenado y lo que se prevé producir. Si después el precio del mundo sube, quien vende deja de ganar y quien compra ahorra; si baja, al revés.",
+        "papel": "Vender o comprar",
+        "vende": "Vender",
+        "compra": "Comprar",
+        "producto": "Producto",
+        "sobra": "Lo que sobra",
+        "falta": "Lo que se compra fuera",
+        "otroProducto": "Otro producto",
+        "pais": "País",
+        "paises": {
+          "vende": "A quién vender",
+          "compra": "A quién comprar"
+        },
+        "nadie": "Ningún país tiene bastante interés en este producto.",
+        "otroPais": "Otro país",
+        "interes": "Interés {n}",
+        "cantidad": "Cantidad al año",
+        "precio": "Precio",
+        "anios": "Años",
+        "reparto": {
+          "libre": "Sobra",
+          "libreAyuda": "Lo que {pais} produce y no necesita.",
+          "casa": "Se gasta en el país",
+          "casaAyuda": "Lo que {pais} produce y consume. Si se vende fuera, suben los precios allí.",
+          "previsto": "Almacenado o previsto",
+          "previstoAyuda": "Lo que hay almacenado y lo que se espera producir con las obras y los planes en marcha de {pais}.",
+          "vendido": "Ya vendido"
+        },
+        "deCasa": "Se vende parte de lo que se consume en el país: subirán los precios.",
+        "deMas": "Se vende más de lo que se produce ahora: si la producción no sube, habrá que comprarlo fuera o pagar una multa.",
+        "famaBaja": "Los demás países se fían poco: no se han cumplido contratos anteriores.",
+        "nuevas": "Ventas nuevas al año",
+        "nuevasAyuda": "Lo que no se habría vendido sin el contrato.",
+        "cubre": "Parte del consumo asegurada",
+        "cubreAyuda": "Llega aunque falte en el resto del mundo.",
+        "responde": "Respuesta prevista",
+        "respuestas": {
+          "si": "Aceptará",
+          "duda": "Pedirá otro precio",
+          "no": "Dirá que no"
+        },
+        "proponer": "Proponer el contrato",
+        "acordado": "El contrato está acordado: se firmará en unas semanas.",
+        "contraoferta": "Ha pedido otro precio: la respuesta está arriba, en las ofertas."
+      },
+      "razones": {
+        "precio": "El precio",
+        "necesita": "Lo que necesita",
+        "cantidad": "La cantidad",
+        "lejos": "La distancia",
+        "opinion": "Lo que piensa del Gobierno",
+        "fama": "Los contratos anteriores",
+        "anios": "Los años",
+        "tendencia": "Cómo va el precio"
+      },
+      "no": {
+        "imposible": "No se puede acordar esa cantidad.",
+        "ya": "Ya hay un contrato con ese país para este producto.",
+        "muchos": "Ya hay {max} contratos en marcha.",
+        "espera": "No ha aceptado. Se podrá proponer otra vez el {fecha}.",
+        "sinPaso": "No hay por dónde llevar el gas: hace falta un gasoducto o una planta para los barcos.",
+        "noTiene": "Quien vende no produce este producto.",
+        "pequeno": "La cantidad es demasiado pequeña."
+      },
+      "noticia": {
+        "alAnio": "{cantidad} al año",
+        "quiere": {
+          "vende": "comprar",
+          "compra": "vender"
+        },
+        "acuerda": {
+          "vende": "vender",
+          "compra": "comprar"
+        },
+        "rompe": {
+          "propio": "{pais} rompe un contrato con {paisCon}",
+          "otro": "{paisCon} rompe un contrato con {pais}"
+        },
+        "rompeTexto": {
+          "propio": "Paga la mitad del valor de un año y pierde la confianza de los demás países.",
+          "otro": "Producto: {bien}. Paga una compensación.",
+          "cansado": "Producto: {bien}. Llevaba meses sin recibir todo lo acordado."
+        },
+        "falla": {
+          "vende": "{pais} no entrega todo lo acordado a {paisCon}",
+          "compra": "{paisCon} no entrega todo lo acordado a {pais}"
+        },
+        "fallaTexto": {
+          "vende": "No hay bastante para cumplir el contrato. Se puede comprar fuera lo que falta o pagar la multa.",
+          "compra": "Paga una multa por lo que falta."
+        }
+      },
+      "ver": "Ver los contratos",
+      "proponerA": "Proponer un contrato"
     }
   },
   "hojaDeRuta": {

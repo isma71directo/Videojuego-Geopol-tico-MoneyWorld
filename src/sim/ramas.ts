@@ -14,6 +14,7 @@
  * los parámetros, en config/ramas.json.
  */
 import type { Azar } from './azar';
+import contratos from './config/contratos.json';
 import config from './config/ramas.json';
 import reparto from './config/sectores-2010.json';
 import { conCombustibles } from './combustibles';
@@ -31,6 +32,7 @@ const W = config.mundo;
 const A = config.ayuda;
 const N = config.notas;
 const P = config.parones;
+const C = contratos.efectos;
 
 export type Rama = keyof typeof config.ramas;
 export const RAMAS = Object.keys(config.ramas) as Rama[];
@@ -468,12 +470,24 @@ export function porQueCuesta(
 /** La parte de las piezas de cada sector que hay que comprar fuera (de 0 a 1). */
 const dependeDe = (valor: number, pib: number, enElMundo: number): number =>
   1 - entre((W.propio * valor) / Math.max(1, pib * enElMundo), 0, 1);
+/** De lo que un país gasta de un sector, la parte que tiene asegurada por contrato (0 a 1). */
+const DE_CONTRATO = Object.entries(contratos.bienes).map(([bien, f]) => [bien, f.rama] as const);
+function llegaPorContrato({ comercio }: Pick<EstadoPais, 'comercio'>, rama: Rama): number {
+  if (!comercio?.cubre) return 0;
+  const cubre = comercio.cubre as Partial<Record<string, number>>;
+  return DE_CONTRATO.reduce(
+    (n, [bien, de]) => (de === rama ? n + C.cubre * (cubre[bien] ?? 0) : n),
+    0,
+  );
+}
 /** Lo que deja de producir cada sector porque le faltan piezas (tanto por uno). */
 export function loQueLesFalta(
   mundo: Pick<MundoRamas, 'falta' | 'base'>,
   valores: readonly number[],
   pib: number,
   compran?: Ramas['compran'],
+  /** La parte de lo que se gasta que llega por contrato (Fase 57). */
+  llega?: (que: Rama) => number,
 ): number[] {
   if (!mundo.falta.some((n) => n > 0)) return RAMAS.map(() => 0);
   return PIEZAS.map((lista) =>
@@ -482,7 +496,8 @@ export function loQueLesFalta(
         lista.map(([que, parte]) => {
           const falta = mundo.falta[que]!;
           if (!(falta > 0)) return 0;
-          const cubre = compran?.[RAMAS[que]!] ? 1 - W.cubre : 1;
+          const queda = 1 - (llega?.(RAMAS[que]!) ?? 0);
+          const cubre = (compran?.[RAMAS[que]!] ? 1 - W.cubre : 1) * queda;
           const depende = dependeDe(valores[que]!, pib, mundo.base[que]!);
           return W.para * falta * cubre * (parte / 0.1) * depende;
         }),
@@ -601,7 +616,9 @@ export function empujes(
         0.5 * (f.invierten ?? 0) * inversion +
         0.6 * (f.estado ?? 0) * entre(estatal, -1, 1) +
         // (Lo que compran los clientes de fuera: Fase 56.)
-        D.clientes * f.vende * (economia.clientes ?? 0),
+        D.clientes * f.vende * (economia.clientes ?? 0) +
+        // (Y lo que le piden los contratos con otros países: Fase 57.)
+        C.sector * Math.log(1 + Math.max(-0.5, estado.comercio?.pedidos?.[RAMAS[i]!] ?? 0)),
       D.precio * precio,
       (f.crece ?? 0) * anios,
     ];
@@ -670,7 +687,9 @@ export function mesDeRamas(partida: Partida, pais: string, estado: ConRamas, ani
     if (!(mundo.falta[donde(que)]! > 0)) delete r.compran![que];
   }
   if (r.compran && !Object.keys(r.compran).length) delete r.compran;
-  const faltan = loQueLesFalta(mundo, valores, economia.pib, r.compran);
+  const faltan = loQueLesFalta(mundo, valores, economia.pib, r.compran, (que) =>
+    llegaPorContrato(estado, que),
+  );
   const falta = DEL_GRUPO.map((lista) => {
     const parado = lista.map((i) => r.parado?.[RAMAS[i]!] ?? 0);
     // (Lo que produciría cada uno sin nada parado.)

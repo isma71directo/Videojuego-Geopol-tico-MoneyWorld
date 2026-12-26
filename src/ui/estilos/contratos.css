@@ -1,0 +1,251 @@
+/* Los contratos con otros países (Fase 57). */
+.contratos__lista {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contratos__lista > li {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.contratos__lista > li[data-falla] {
+  border-color: color-mix(in srgb, var(--peligro) 60%, var(--borde));
+}
+
+.contratos__lista > .contratos__oferta {
+  border-color: color-mix(in srgb, var(--acento) 55%, var(--borde));
+  animation: contratos-llega 0.45s ease both;
+}
+
+@keyframes contratos-llega {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.contratos__que {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.contratos__que > svg {
+  flex: none;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0.3rem;
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--acento) 16%, transparent);
+  color: var(--acento);
+}
+
+.contratos__que p {
+  margin: 0;
+}
+
+/* Los que hay en marcha: una línea, y todo lo demás al abrirla. */
+.contratos__fila {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.contratos__fila:hover strong {
+  color: var(--acento);
+}
+
+.contratos__fila em {
+  margin-inline-start: auto;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.contratos__fila em[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.contratos__fila em[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.contratos__que small {
+  display: block;
+  margin-block-start: 0.15rem;
+  color: var(--texto-suave);
+}
+
+.contratos__opciones {
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.contratos__opciones > span {
+  color: var(--texto-suave);
+}
+
+.contratos__opciones .boton[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, transparent);
+}
+
+.contratos__romper {
+  margin-inline-start: auto;
+}
+
+.contratos__romper:hover {
+  border-color: var(--peligro);
+  color: var(--peligro);
+}
+
+/* De dónde sale lo que se vende: lo que sobra, lo de casa y lo previsto. */
+.contratos__reparto {
+  display: grid;
+  gap: 0.35rem;
+  margin-block-start: -0.2rem;
+}
+
+.contratos__zonas {
+  position: relative;
+  display: flex;
+  block-size: 0.5rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+}
+
+.contratos__zonas i {
+  inline-size: calc(100% * var(--n));
+  background: var(--zona);
+}
+
+.contratos__zonas i:first-child {
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+}
+
+.contratos__zonas b {
+  position: absolute;
+  inset-block: -0.2rem;
+  inset-inline-start: calc(100% * var(--en) - 1.5px);
+  inline-size: 3px;
+  border-radius: 2px;
+  background: var(--texto);
+}
+
+.contratos [data-zona='libre'] {
+  --zona: var(--hecha);
+}
+
+.contratos [data-zona='casa'] {
+  --zona: var(--en-curso);
+}
+
+.contratos [data-zona='previsto'] {
+  --zona: var(--acento);
+}
+
+.contratos [data-zona='vendido'] {
+  --zona: var(--texto-suave);
+}
+
+.contratos__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  padding: 0;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  list-style: none;
+}
+
+.contratos__leyenda li::before {
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  margin-inline-end: 0.35rem;
+  border-radius: 2px;
+  background: var(--zona);
+  content: '';
+}
+
+.contratos__leyenda strong {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.contratos__aviso {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 3px solid var(--en-curso);
+}
+
+/* Lo que va a contestar. */
+.contratos__respuesta {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+
+.contratos__respuesta h5 {
+  margin: 0;
+}
+
+.contratos [data-responde='si'] {
+  --responde: var(--hecha);
+}
+
+.contratos [data-responde='duda'] {
+  --responde: var(--en-curso);
+}
+
+.contratos [data-responde='no'] {
+  --responde: var(--peligro);
+}
+
+.contratos__interes {
+  position: relative;
+  block-size: 0.6rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+}
+
+.contratos__interes i {
+  display: block;
+  inline-size: calc(100% * var(--n));
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--responde);
+  transition:
+    inline-size 0.25s ease,
+    background 0.25s ease;
+}
+
+/* La marca a partir de la que acepta. */
+.contratos__interes::after {
+  position: absolute;
+  inset-block: -0.2rem;
+  inset-inline-start: calc(100% * var(--firma));
+  inline-size: 2px;
+  background: var(--texto);
+  content: '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contratos__lista > .contratos__oferta {
+    animation: none;
+  }
+}

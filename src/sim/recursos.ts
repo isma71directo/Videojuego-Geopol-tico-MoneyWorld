@@ -15,6 +15,7 @@ import type { Azar } from './azar';
 import config from './config/recursos.json';
 import { cambiarEmpleo, moverSectores } from './economia';
 import { habitantes } from './demografia';
+import type { ComercioPais } from './comercio';
 import type { Energia } from './energia';
 import type { Explotacion } from './explotacion';
 import {
@@ -120,7 +121,11 @@ export interface Recursos {
   /** Lo que ha cambiado la producción del país por los precios del mundo (Fase 51). */
   renta?: number;
 }
-export type ConRecursos = InfraCompleta & { recursos: Recursos; energia?: Energia };
+export type ConRecursos = InfraCompleta & {
+  recursos: Recursos;
+  energia?: Energia;
+  comercio?: Pick<ComercioPais, 'cubre'>;
+};
 export const conRecursos = <X extends EstadoConInfra & { recursos?: Recursos }>(
   estado: X | undefined,
 ): estado is X & ConRecursos =>

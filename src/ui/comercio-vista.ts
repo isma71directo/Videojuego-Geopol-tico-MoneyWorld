@@ -38,6 +38,7 @@ import type { Rama } from '../sim/ramas';
 import { graficoLineas } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import type { OpcionesGobierno } from './consejo-vista';
+import { mirarContrato } from './contratos-vista';
 import { el } from './dom';
 import {
   barraDeResultados,
@@ -68,6 +69,8 @@ export interface OpcionesComercio extends OpcionesGobierno {
   verEnElMapa?: (socio?: string) => void;
   /** Abrir la pestaña de las misiones. */
   irAMercados?: () => void;
+  /** Abrir la de los contratos (Fase 57). */
+  irAContratos?: () => void;
 }
 interface Mirada {
   partida: string;
@@ -182,8 +185,8 @@ const valorDe = (s: Socio, orden: Orden): number =>
   orden === 'saldo' ? s.vende - s.compra : s[orden];
 /** Lo que ha cambiado desde 2010 lo que se vende a un país (tanto por uno). */
 function cambioDelSocio({ estado, mundo }: Contexto, socio: string): number {
-  const { compra, lazos, rivales } = porQueCambia(estado, socio, mundo);
-  return cambioDe(compra + lazos + rivales);
+  const por = porQueCambia(estado, socio, mundo);
+  return cambioDe(Object.values(por).reduce((n, x) => n + x, 0));
 }
 function losSocios(contexto: Contexto, socios: Socios): HTMLElement {
   const { repintar } = contexto;
@@ -336,7 +339,7 @@ function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
   const d = `${v}.detalle`;
   const con = suyo.pais;
   const porque = porQueCambia(estado, con, mundo);
-  const motivos = (['compra', 'lazos', 'rivales'] as const)
+  const motivos = (['compra', 'lazos', 'contratos', 'rivales'] as const)
     .map((m) => [m, cambioDe(porque[m])] as const)
     .filter(([, n]) => Math.abs(n) >= 0.0005);
   const sectores = (de: string, a: string, dinero: number, que: 'vende' | 'compra') => {
@@ -411,6 +414,18 @@ function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
                   opciones.irAMercados!();
                 },
                 { 'data-foco': 'detalle-mision' },
+              ),
+            ]
+          : []),
+        ...(opciones.irAContratos
+          ? [
+              boton(
+                t(`${d}.contrato`),
+                () => {
+                  mirarContrato(contexto.partida, { con, bien: undefined, precio: 0 });
+                  opciones.irAContratos!();
+                },
+                { 'data-foco': 'detalle-contrato' },
               ),
             ]
           : []),
@@ -649,14 +664,18 @@ function razones({ por }: PrevisionMision): HTMLElement {
 function elSeguro(contexto: Contexto): HTMLElement {
   const { partida, estado } = contexto;
   const s = `${v}.seguro`;
-  const { seguro = 0, gasto = 0 } = estado.comercio;
+  // (Los contratos se cuentan en su pestaña.)
+  const { seguro = 0, cuesta = 0 } = estado.comercio;
+  const gasto = (estado.comercio.gasto ?? 0) - cuesta;
   const espera = esperaDelSeguro(estado, partida.fecha);
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'seguro' },
     titulo(t(`${s}.titulo`)),
     nota(t(`${s}.nota`)),
-    ...(gasto ? [nota(t(`${s}.ahora`, { n: dolares(gasto * estado.economia.nivelPrecios) }))] : []),
+    ...(gasto > 1e5
+      ? [nota(t(`${s}.ahora`, { n: dolares(gasto * estado.economia.nivelPrecios) }))]
+      : []),
     el(
       'ul',
       { class: 'empresas__salidas comercio__seguros' },

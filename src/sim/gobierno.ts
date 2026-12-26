@@ -29,6 +29,7 @@ import { decidirTelecom, type AccionTelecom } from './decidir-telecom';
 import { decidirVivienda, type AccionVivienda } from './decidir-vivienda';
 import { decidirAgua, type AccionAgua } from './decidir-agua';
 import { decidirComercio, type AccionComercio } from './decidir-comercio';
+import { decidirContratos, type AccionContratos } from './decidir-contratos';
 import { decidirInversores, type AccionInversores } from './decidir-inversores';
 import { decidirEmpresas, hayQueVotar, type AccionEmpresas } from './decidir-empresas';
 import { decidirIndustria, type AccionIndustria } from './decidir-industria';
@@ -86,6 +87,7 @@ export type AccionGobierno =
   /** La inversión de otros países y las fusiones (Fase 55): sin votación. */
   | { tipo: 'inversores'; accion: AccionInversores }
   | { tipo: 'comercio'; accion: AccionComercio }
+  | { tipo: 'contratos'; accion: AccionContratos }
   | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
@@ -164,6 +166,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirInversores(partida, pais, accion.accion, azar) !== null;
     case 'comercio':
       return decidirComercio(partida, pais, accion.accion) !== null;
+    case 'contratos':
+      return decidirContratos(partida, pais, accion.accion) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
     case 'laboral':

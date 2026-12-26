@@ -1,0 +1,154 @@
+{
+  "$comentario": "Los contratos para vender o comprar un producto a otro país (Fase 57). «bienes»: los productos que hace cada sector, con la medida en que se cuentan, lo que vale una unidad (dólares de 2010), qué parte del sector es («parte»; sin decirlo, todo), lo que se produce por cada dólar que añade el sector («bruto») y lo que cuesta llevarlo lejos («pesa»). El petróleo, el gas y los minerales tienen su mercado y su medida aparte.",
+  "bienes": {
+    "cereales": {
+      "rama": "agricultura",
+      "unidad": "toneladas",
+      "precio": 260,
+      "parte": 0.2,
+      "bruto": 1.9,
+      "pesa": 1
+    },
+    "carne": {
+      "rama": "ganaderia",
+      "unidad": "toneladas",
+      "precio": 2700,
+      "bruto": 2,
+      "pesa": 0.6
+    },
+    "pescado": {
+      "rama": "pesca",
+      "unidad": "toneladas",
+      "precio": 2400,
+      "bruto": 1.7,
+      "pesa": 0.6
+    },
+    "madera": {
+      "rama": "silvicultura",
+      "unidad": "metros",
+      "precio": 95,
+      "bruto": 1.7,
+      "pesa": 1.2
+    },
+    "alimentos": {
+      "rama": "alimentacion",
+      "unidad": "toneladas",
+      "precio": 1700,
+      "bruto": 3.4,
+      "pesa": 0.6
+    },
+    "ropa": { "rama": "textil", "unidad": "prendas", "precio": 7, "bruto": 2.8, "pesa": 0.2 },
+    "quimicos": {
+      "rama": "quimica",
+      "unidad": "toneladas",
+      "precio": 1200,
+      "bruto": 3.2,
+      "pesa": 0.6
+    },
+    "medicinas": {
+      "rama": "farmaceutica",
+      "unidad": "envases",
+      "precio": 11,
+      "bruto": 2.4,
+      "pesa": 0.1
+    },
+    "acero": {
+      "rama": "metalurgia",
+      "unidad": "toneladas",
+      "precio": 780,
+      "parte": 0.2,
+      "bruto": 3.4,
+      "pesa": 0.9
+    },
+    "coches": {
+      "rama": "automocion",
+      "unidad": "coches",
+      "precio": 16500,
+      "bruto": 4,
+      "pesa": 0.5
+    },
+    "aviones": {
+      "rama": "aeroespacial",
+      "unidad": "aviones",
+      "precio": 46000000,
+      "parte": 0.4,
+      "bruto": 3,
+      "pesa": 0
+    },
+    "armas": {
+      "rama": "defensa",
+      "unidad": "vehiculos",
+      "precio": 2600000,
+      "bruto": 2.4,
+      "pesa": 0.1
+    },
+    "electronica": {
+      "rama": "electronica",
+      "unidad": "aparatos",
+      "precio": 210,
+      "bruto": 3.4,
+      "pesa": 0.1
+    },
+    "maquinas": {
+      "rama": "maquinaria",
+      "unidad": "maquinas",
+      "precio": 31000,
+      "bruto": 2.8,
+      "pesa": 0.4
+    }
+  },
+  "$comentarioPesan": "Lo que cuesta llevar lejos lo que tiene su propio mercado, y cuántas unidades hay en cada medida.",
+  "pesan": { "petroleo": 0.5, "gas": 1, "mineral": 0.8 },
+  "medida": { "Mt": 1000000, "kt": 1000, "t": 1 },
+  "$comentarioLimites": "«anios»: lo que puede durar un contrato; «precio»: lo que puede cambiar el precio frente al de hoy; «firma»: los días que pasan hasta la firma; «minimo»: lo que tiene que valer al año, como poco (dólares); «cuantos»: los que puede tener un país.",
+  "limites": {
+    "anios": [1, 2, 3, 5, 8, 10],
+    "precio": [-0.3, 0.3],
+    "firma": [18, 45],
+    "minimo": 1000000,
+    "cuantos": 16
+  },
+  "$comentarioInteres": "Lo que le interesa un contrato al otro país (0 a 100): desde «firma» lo acepta; desde «duda», propone otro precio; por debajo, no quiere, y no se le puede volver a ofrecer lo mismo en «espera» meses. «humor»: lo que cambia según el día. «precio»: puntos por cada 1 % a favor o en contra; «opinion»: por cada punto por encima o por debajo de 50; «fama»: lo que resta no haber cumplido otros; «lejos»: lo que resta la distancia.",
+  "interes": {
+    "base": 46,
+    "firma": 60,
+    "duda": 32,
+    "espera": 3,
+    "humor": 5,
+    "precio": 1.7,
+    "necesita": [16, -26],
+    "falta": 60,
+    "sobra": [12, -70],
+    "mucho": [0.15, 60],
+    "opinion": 0.35,
+    "fama": 45,
+    "lejos": [3.2, 2500],
+    "anios": 1.4,
+    "tendencia": 40,
+    "yaVende": 6
+  },
+  "$comentarioEfectos": "«nuevo»: la parte de lo vendido que no se habría vendido sin contrato, a quien ya lo compraba y a quien no; «propio»: lo mismo para lo que tiene su mercado mundial. «renta»: lo que se nota ganar o perder con el precio; «aprieta»: lo que sube los precios vender lo que hace falta en casa; «meses»: lo que tarda en notarse; «cubre»: la parte de lo que falta que tapa lo contratado. «estado»: la parte de la diferencia de precio de las materias primas que cobra el Estado.",
+  "efectos": {
+    "nuevo": [0.12, 0.35],
+    "propio": 0.25,
+    "renta": 0.8,
+    "aprieta": 0.35,
+    "meses": 6,
+    "limites": [-0.04, 0.04],
+    "cubre": 0.9,
+    "estado": 0.3,
+    "sector": 0.8
+  },
+  "$comentarioFalla": "Si no se entrega: «multa», parte de lo que valía; «recargo», lo que cuesta de más comprarlo fuera deprisa; «fama», lo que se pierde cada mes si no llega nada; «aguanta», los meses que espera el comprador antes de romperlo. «romper»: lo que se paga por romper un contrato (parte de un año) y la fama que se pierde. «vuelve»: la fama que se recupera cada mes.",
+  "falla": { "multa": 0.25, "recargo": 0.12, "fama": 0.03, "aguanta": 6, "vuelve": 0.006 },
+  "romper": { "paga": 0.5, "fama": 0.25 },
+  "$comentarioOfertas": "Lo que ofrecen los demás países: la probabilidad cada mes, cuántas a la vez, los días para contestar, a cuántos países se mira y lo que pesa lo que piden.",
+  "ofertas": { "mes": 0.13, "aLaVez": 2, "dias": 50, "parte": [0.08, 0.3], "precio": 0.06 },
+  "$comentarioIa": "Entre los demás países: la probabilidad de firmar uno cada año.",
+  "ia": { "anio": 0.16, "minimo": 100000000 },
+  "$comentarioRecuerdos": "Lo que recuerda del Gobierno quien dirige el otro país: los puntos y los meses que le dura.",
+  "recuerdos": {
+    "contrato": { "puntos": 3, "meses": 18 },
+    "contratoRoto": { "puntos": -16, "meses": 36 }
+  }
+}
