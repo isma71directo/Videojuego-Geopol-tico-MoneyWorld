@@ -26,6 +26,7 @@ import { decidirEnergia, type AccionEnergia } from './decidir-energia';
 import { decidirTelecom, type AccionTelecom } from './decidir-telecom';
 import { decidirVivienda, type AccionVivienda } from './decidir-vivienda';
 import { decidirAgua, type AccionAgua } from './decidir-agua';
+import { decidirRamas, type AccionRamas } from './decidir-ramas';
 import { decidirRecursos, type AccionRecursos } from './decidir-recursos';
 import { decidirInfraestructuras, type AccionInfra } from './decidir-infraestructuras';
 import type { CambioEducacion, CambioPoliticaEducativa } from './educacion';
@@ -71,6 +72,7 @@ export type AccionGobierno =
   | { tipo: 'vivienda'; accion: AccionVivienda }
   | { tipo: 'agua'; accion: AccionAgua }
   | { tipo: 'recursos'; accion: AccionRecursos }
+  | { tipo: 'sectores'; accion: AccionRamas }
   | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
@@ -135,6 +137,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirAgua(partida, pais, accion.accion) !== null;
     case 'recursos':
       return decidirRecursos(partida, pais, accion.accion) !== null;
+    case 'sectores':
+      return decidirRamas(partida, pais, accion.accion) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
     case 'laboral':

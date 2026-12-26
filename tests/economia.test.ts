@@ -9,6 +9,7 @@ import { ponerCombustibles } from '../src/sim/combustibles';
 import { ponerResiduos } from '../src/sim/residuos';
 import { ponerTelecom } from '../src/sim/telecom';
 import { ponerAgua } from '../src/sim/agua';
+import { ponerRamas } from '../src/sim/ramas';
 import { ponerRecursos } from '../src/sim/recursos';
 import { ponerVivienda } from '../src/sim/vivienda';
 import { ponerEnergia } from '../src/sim/energia';
@@ -399,6 +400,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerVivienda(cargada);
     ponerAgua(cargada);
     ponerRecursos(cargada);
+    // (Y sus sectores, Fase 52.)
+    ponerRamas(cargada);
     expect(cargada).toEqual(partida);
   });
 

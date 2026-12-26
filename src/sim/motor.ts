@@ -212,6 +212,7 @@ const CAMBIA_AL_DECIDIR = {
   vivienda: true,
   agua: true,
   recursos: true,
+  ramas: true,
   alerta: true,
   deudaAjena: true,
   pedido: true,
@@ -249,6 +250,7 @@ const LLEGA_CADA_MES = {
   politicaMonetaria: true,
   combustibles: true,
   minerales: true,
+  ramas: true,
   // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
   fecha: true,
   // Llegan en cuanto cambian, con su propio mensaje.

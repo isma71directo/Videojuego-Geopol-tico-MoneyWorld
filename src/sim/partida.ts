@@ -43,6 +43,7 @@ import { ponerTelecom, type Telecom } from './telecom';
 import { ponerVivienda, type Vivienda } from './vivienda';
 import { ponerAgua, type Agua } from './agua';
 import { ponerMinerales, type MercadoDeMinerales } from './mercado-recursos';
+import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
 import { ponerRecursos, type Recursos } from './recursos';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
 import { ponerEnergia, type Energia } from './energia';
@@ -167,6 +168,8 @@ export interface Partida {
   combustibles?: MercadoDelMundo;
   /** El precio de cada mineral en el mundo (Fase 51). */
   minerales?: MercadoDeMinerales;
+  /** Lo que hacen todos los países en cada sector, lo que falta y lo que cuesta (Fase 52). */
+  ramas?: MundoRamas;
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];
@@ -219,6 +222,8 @@ export interface EstadoPais extends ValoresIniciales {
   agua?: Agua;
   /** Las minas, los bosques, la pesca y la tierra de cultivo (Fase 50). */
   recursos?: Recursos;
+  /** Sus veintiocho sectores (Fase 52). */
+  ramas?: Ramas;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -383,6 +388,7 @@ export function crearPartida(
   ponerGabinetes(partida, gobiernos);
   ponerAsesores(partida);
   ponerReuniones(partida);
+  ponerRamas(partida);
   return partida;
 }
 

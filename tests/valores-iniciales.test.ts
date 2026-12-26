@@ -242,6 +242,7 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       vivienda: partida.paises.ESP!.vivienda,
       agua: partida.paises.ESP!.agua,
       recursos: partida.paises.ESP!.recursos,
+      ramas: partida.paises.ESP!.ramas,
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
       // Y su ley laboral (Fase 37).

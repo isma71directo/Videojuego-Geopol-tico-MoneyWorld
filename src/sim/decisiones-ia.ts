@@ -255,6 +255,14 @@ export const DECISIONES_HACIENDA = {
   reservaMineral: 'industria',
   precioMineral: 'industria',
   faltaMineral: 'industria',
+  // Los sectores de la economía (src/sim/decidir-ramas.ts).
+  ayudaSector: 'industria',
+  aceleraSector: 'industria',
+  piezasSector: 'industria',
+  paronSector: 'industria',
+  faltanPiezas: 'industria',
+  sectorCae: 'industria',
+  sectorCrece: 'industria',
   bosques: 'medioambiente',
   pesca: 'agricultura',
   pescaAgotada: 'agricultura',
@@ -398,6 +406,7 @@ export function anotarDecision(
     vivienda?: Acontecimiento['vivienda'];
     agua?: Acontecimiento['agua'];
     recursos?: Acontecimiento['recursos'];
+    ramas?: Acontecimiento['ramas'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -443,6 +452,7 @@ export function anotarDecision(
     ...(datos.vivienda ? { vivienda: datos.vivienda } : {}),
     ...(datos.agua ? { agua: datos.agua } : {}),
     ...(datos.recursos ? { recursos: datos.recursos } : {}),
+    ...(datos.ramas ? { ramas: datos.ramas } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

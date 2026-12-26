@@ -173,6 +173,7 @@ export const TRANSVERSALES_NUEVOS = [
   'vivienda',
   'agua',
   'recursos',
+  'sectores',
 ] as const;
 export type TransversalNuevo = (typeof TRANSVERSALES_NUEVOS)[number];
 

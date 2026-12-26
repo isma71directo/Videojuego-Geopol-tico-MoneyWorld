@@ -118,6 +118,17 @@ import lingote from './iconos/lingote.svg?raw';
 import banco from './iconos/banco.svg?raw';
 import almacen from './iconos/almacen.svg?raw';
 import precioMundial from './iconos/precio-mundial.svg?raw';
+import camiseta from './iconos/camiseta.svg?raw';
+import matraz from './iconos/matraz.svg?raw';
+import viga from './iconos/viga.svg?raw';
+import cohete from './iconos/cohete.svg?raw';
+import tanque from './iconos/tanque.svg?raw';
+import chip from './iconos/chip.svg?raw';
+import engranajes from './iconos/engranajes.svg?raw';
+import camion from './iconos/camion.svg?raw';
+import cajaFuerte from './iconos/caja-fuerte.svg?raw';
+import tienda from './iconos/tienda.svg?raw';
+import sombrilla from './iconos/sombrilla.svg?raw';
 import bolsa from './iconos/bolsa.svg?raw';
 import ampliar from './iconos/ampliar.svg?raw';
 import reducir from './iconos/reducir.svg?raw';
@@ -297,6 +308,17 @@ const ICONOS = {
   bolsa,
   almacen,
   'precio-mundial': precioMundial,
+  camiseta,
+  matraz,
+  viga,
+  cohete,
+  tanque,
+  chip,
+  engranajes,
+  camion,
+  'caja-fuerte': cajaFuerte,
+  tienda,
+  sombrilla,
   tipoSube,
   tipoBaja,
   ampliar,

@@ -4046,6 +4046,41 @@
           "nombre": "Falta un mineral",
           "titular": "Falta {mineral} en el mundo",
           "texto": "Las fábricas que lo usan producen menos. Una reserva cubre lo que falta durante unos meses."
+        },
+        "ayudaSector": {
+          "nombre": "Decisión sobre un sector",
+          "titular": "{pais} {decisionSector}",
+          "texto": "El cambio se nota poco a poco, durante unos dos años. Lo que crece un sector con ayuda depende de si el país tiene lo que necesita."
+        },
+        "aceleraSector": {
+          "nombre": "Fábricas que vuelven antes",
+          "titular": "{pais} paga para que se recupere antes {elSector}",
+          "texto": "Lo que estaba parado vuelve a producir en la mitad de tiempo."
+        },
+        "piezasSector": {
+          "nombre": "Compra de lo que falta",
+          "titular": "{pais} {decisionSector}",
+          "texto": "Mientras faltan, se paga más caro para que las fábricas no se paren. Termina cuando dejan de faltar."
+        },
+        "paronSector": {
+          "nombre": "Fábricas paradas",
+          "titular": "Se para una parte {delSector} en {pais}",
+          "texto": "Es uno de los países que más producen. Mientras dura, los países que lo compran se quedan sin una parte."
+        },
+        "faltanPiezas": {
+          "nombre": "Falta lo que hace otro país",
+          "titular": "Faltan {hace} en el mundo",
+          "texto": "Los sectores que los usan producen menos. En Economía › Sectores y empresas se pueden comprar a cualquier precio."
+        },
+        "sectorCae": {
+          "nombre": "Un sector en crisis",
+          "titular": "{ElSector} cae un {cambioSector} en un año",
+          "texto": "En Economía › Sectores y empresas se ve por qué cae y lo que se puede hacer."
+        },
+        "sectorCrece": {
+          "nombre": "Un sector que crece",
+          "titular": "{ElSector} crece un {cambioSector} en un año",
+          "texto": "Da más empleo y más ingresos por impuestos."
         }
       },
       "clases": {
@@ -4154,7 +4189,17 @@
         "mineralEfectoPierde": "Vende fuera: ingresa menos",
         "mineralEfectoCuesta": "Lo compra: cuesta más",
         "mineralEfectoAhorra": "Lo compra: cuesta menos",
-        "mineralQuita": "Efecto en la producción"
+        "mineralQuita": "Efecto en la producción",
+        "ramaNivel": "Decisión",
+        "ramaCoste": "Coste al año",
+        "ramaIngreso": "Ingreso al año",
+        "ramaPor": "Causa principal",
+        "ramaParte": "Producción parada",
+        "ramaMeses": "Duración",
+        "ramaMundo": "Parte del mundo que hace",
+        "ramaDesastre": "Origen",
+        "ramaAfecta": "Sectores del país que lo usan",
+        "ramaQuita": "Efecto en la producción del país"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -11135,6 +11180,161 @@
         "parte": "De lo que vale la producción",
         "cobraTexto": "En 2010, el {antes}. Con el {normal}, las empresas invierten lo normal; si se cobra más, cada año sacan menos."
       }
+    },
+    "ramas": {
+      "nombres": {
+        "agricultura": "Agricultura",
+        "ganaderia": "Ganadería",
+        "pesca": "Pesca",
+        "silvicultura": "Madera y bosques",
+        "mineria": "Minería",
+        "petroleoGas": "Petróleo y gas",
+        "electricidad": "Electricidad",
+        "agua": "Agua y residuos",
+        "alimentacion": "Alimentación y bebidas",
+        "textil": "Textil y calzado",
+        "quimica": "Química",
+        "farmaceutica": "Farmacéutica",
+        "metalurgia": "Metales y materiales",
+        "automocion": "Automoción",
+        "aeroespacial": "Aeroespacial",
+        "defensa": "Defensa",
+        "electronica": "Electrónica",
+        "maquinaria": "Maquinaria y bienes de equipo",
+        "construccion": "Construcción",
+        "comercio": "Comercio",
+        "turismo": "Turismo y hostelería",
+        "transporte": "Transporte y logística",
+        "telecomunicaciones": "Telecomunicaciones",
+        "informatica": "Informática",
+        "finanzas": "Finanzas y servicios a empresas",
+        "inmobiliario": "Inmobiliario",
+        "publicos": "Servicios públicos y sociales",
+        "ocio": "Ocio y cultura"
+      },
+      "elSector": {
+        "agricultura": "la agricultura",
+        "ganaderia": "la ganadería",
+        "pesca": "la pesca",
+        "silvicultura": "el sector de la madera",
+        "mineria": "la minería",
+        "petroleoGas": "el sector del petróleo y el gas",
+        "electricidad": "el sector eléctrico",
+        "agua": "el sector del agua",
+        "alimentacion": "la industria de la alimentación",
+        "textil": "la industria textil",
+        "quimica": "la industria química",
+        "farmaceutica": "la industria farmacéutica",
+        "metalurgia": "la industria de los metales",
+        "automocion": "la industria del automóvil",
+        "aeroespacial": "la industria aeroespacial",
+        "defensa": "la industria de defensa",
+        "electronica": "la industria electrónica",
+        "maquinaria": "la industria de la maquinaria",
+        "construccion": "la construcción",
+        "comercio": "el comercio",
+        "turismo": "el turismo",
+        "transporte": "el transporte",
+        "telecomunicaciones": "el sector de las telecomunicaciones",
+        "informatica": "el sector informático",
+        "finanzas": "el sector financiero",
+        "inmobiliario": "el sector inmobiliario",
+        "publicos": "los servicios públicos",
+        "ocio": "el sector del ocio"
+      },
+      "hace": {
+        "agricultura": "cosechas",
+        "ganaderia": "carne y leche",
+        "pesca": "pescado",
+        "silvicultura": "madera",
+        "mineria": "minerales",
+        "petroleoGas": "petróleo y gas",
+        "electricidad": "electricidad",
+        "agua": "agua",
+        "alimentacion": "alimentos elaborados",
+        "textil": "telas y ropa",
+        "quimica": "productos químicos",
+        "farmaceutica": "medicamentos",
+        "metalurgia": "metales y materiales",
+        "automocion": "vehículos y recambios",
+        "aeroespacial": "aviones y satélites",
+        "defensa": "material militar",
+        "electronica": "componentes electrónicos",
+        "maquinaria": "maquinaria",
+        "construccion": "obras",
+        "comercio": "productos en las tiendas",
+        "turismo": "viajes y alojamiento",
+        "transporte": "transporte de mercancías",
+        "telecomunicaciones": "telecomunicaciones",
+        "informatica": "programas y servicios informáticos",
+        "finanzas": "servicios financieros",
+        "inmobiliario": "locales y viviendas",
+        "publicos": "servicios públicos",
+        "ocio": "contenidos y espectáculos"
+      },
+      "entradas": {
+        "petroleo": "Petróleo",
+        "gas": "Gas",
+        "luz": "Electricidad"
+      },
+      "niveles": {
+        "-2": "Impuesto alto",
+        "-1": "Impuesto especial",
+        "0": "Sin ayuda",
+        "1": "Ayuda baja",
+        "2": "Ayuda media",
+        "3": "Ayuda alta"
+      },
+      "noticia": {
+        "ayuda": "ayuda {aElSector}",
+        "ayudaMas": "aumenta la ayuda {aElSector}",
+        "ayudaMenos": "reduce la ayuda {aElSector}",
+        "ayudaNo": "deja de ayudar {aElSector}",
+        "impuesto": "cobra un impuesto especial {aElSector}",
+        "impuestoMas": "sube el impuesto especial {aElSector}",
+        "impuestoMenos": "baja el impuesto especial {aElSector}",
+        "impuestoNo": "quita el impuesto especial {aElSector}",
+        "compra": "compra {hace} a cualquier precio",
+        "compraNo": "deja de comprar {hace} a cualquier precio"
+      },
+      "motivos": {
+        "necesita": {
+          "mal": "Falta lo que necesita el sector",
+          "bien": "El país tiene más de lo que necesita"
+        },
+        "costes": {
+          "mal": "Cuesta más producir",
+          "bien": "Cuesta menos producir"
+        },
+        "moneda": {
+          "mal": "La moneda está cara",
+          "bien": "La moneda está barata"
+        },
+        "demanda": {
+          "mal": "Se compra menos",
+          "bien": "Se compra más"
+        },
+        "precio": {
+          "mal": "Baja lo que se paga por lo que saca",
+          "bien": "Sube lo que se paga por lo que saca"
+        },
+        "mundo": {
+          "mal": "Pierde peso en todo el mundo",
+          "bien": "Crece en todo el mundo"
+        },
+        "pais": {
+          "mal": "Cae la economía del país",
+          "bien": "Crece la economía del país"
+        },
+        "ayuda": {
+          "mal": "El impuesto especial",
+          "bien": "La ayuda del Estado"
+        },
+        "paron": {
+          "mal": "Hay fábricas paradas",
+          "bien": "Vuelven las fábricas paradas"
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -11431,7 +11631,18 @@
       "fosfatos": "Fosfatos",
       "madera": "Madera",
       "almacen": "Almacén y reservas",
-      "precio-mundial": "Precio mundial"
+      "precio-mundial": "Precio mundial",
+      "camiseta": "Camiseta",
+      "matraz": "Matraz",
+      "viga": "Viga de acero",
+      "cohete": "Cohete",
+      "tanque": "Carro de combate",
+      "chip": "Componente electrónico",
+      "engranajes": "Engranajes",
+      "camion": "Camión de mercancías",
+      "caja-fuerte": "Caja fuerte",
+      "tienda": "Tienda",
+      "sombrilla": "Playa"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

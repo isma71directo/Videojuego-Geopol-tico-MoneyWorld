@@ -21,6 +21,7 @@ import {
 } from './nombres-infraestructuras';
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
+import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
 import { cifrasDeRecursos, datosDeRecursos } from './nombres-recursos';
 import { cifrasDeVivienda, datosDeVivienda } from './nombres-vivienda';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
@@ -122,6 +123,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeVivienda(hecho, pais),
     ...datosDeAgua(hecho, pais),
     ...datosDeRecursos(hecho, pais),
+    ...datosDeRamas(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -369,6 +371,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   for (const c of cifrasDeVivienda(hecho.vivienda)) poner(...c);
   for (const c of cifrasDeAgua(hecho.agua)) poner(...c);
   for (const c of cifrasDeRecursos(hecho.recursos, hecho.tipo)) poner(...c);
+  for (const c of cifrasDeRamas(hecho.ramas)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -561,6 +564,13 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   reservaMineral: 'almacen',
   precioMineral: 'precio-mundial',
   faltaMineral: 'almacen',
+  ayudaSector: 'industria',
+  aceleraSector: 'maquina',
+  piezasSector: 'almacen',
+  paronSector: 'advertencia',
+  faltanPiezas: 'chip',
+  sectorCae: 'tipoBaja',
+  sectorCrece: 'tipoSube',
   bosques: 'arbol',
   pesca: 'pez',
   pescaAgotada: 'pez',
@@ -719,6 +729,8 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   busquedaNada: 'sondeoVacio',
   veto: 'corteDeVentas',
   faltaMineral: 'corteDeVentas',
+  paronSector: 'alertaAccidente',
+  faltanPiezas: 'corteDeVentas',
   precioMineral: 'cambioDePrecio',
   pescaAgotada: 'marVacio',
   epidemiaNueva: 'avisoEpidemia',

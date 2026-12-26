@@ -34,6 +34,7 @@ import { ponerResiduos } from '../sim/residuos';
 import { ponerTelecom } from '../sim/telecom';
 import { ponerAgua } from '../sim/agua';
 import { ponerMinerales } from '../sim/mercado-recursos';
+import { ponerRamas } from '../sim/ramas';
 import { ponerRecursos } from '../sim/recursos';
 import { ponerVivienda } from '../sim/vivienda';
 import { ponerEnergia } from '../sim/energia';
@@ -473,6 +474,8 @@ export async function cambiarDePartida(
     );
     ponerBolsas(partida, paises);
   }
+  // (Y sus veintiocho sectores, tarea f52-t1.)
+  ponerRamas(partida);
   opciones.alCargar(partida, ranura);
   return true;
 }

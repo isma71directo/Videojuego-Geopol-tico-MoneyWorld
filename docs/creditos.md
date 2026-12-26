@@ -16,6 +16,7 @@ para el proyecto. Los retratos se dibujan con código: son interpretaciones, nun
 | [Eurostat, cuentas de las administraciones públicas (gov_10a_main)](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table) | Gasto público extraordinario de 2010: rescates bancarios y otras operaciones de una sola vez (24 países) | CC BY 4.0 |
 | [Banco Mundial, World Development Indicators: agua (FAO, AQUASTAT)](https://data.worldbank.org/indicator/ER.H2O.INTR.K3) | Agua de los ríos y agua que gastan el campo, la industria y los hogares de cada país | CC BY 4.0 |
 | [Banco Mundial, World Development Indicators: bosques, pesca y tierra de cultivo (FAO)](https://data.worldbank.org/indicator/AG.LND.FRST.K2) | Superficie de bosque, pesca, criaderos y tierra de cultivo de cada país | CC BY 4.0 |
+| [Banco Mundial, World Development Indicators: industria (ONUDI) y servicios (OMT y FMI)](https://data.worldbank.org/indicator/NV.MNF.FBTO.ZS.UN) | Qué parte de la industria de cada país es alimentación, textil, química y maquinaria; ingresos por turismo y ventas de servicios informáticos | CC BY 4.0 |
 | [FAOSTAT, producción forestal](https://www.fao.org/faostat/es/#data/FO) | Madera que se corta al año en los principales países | CC BY 4.0 |
 | [NASA POWER](https://power.larc.nasa.gov) | Lluvia y temperatura normales de cada región | Dominio público |
 | [Banco Mundial, Human Capital Index](https://www.worldbank.org/en/publication/human-capital) | Nota media de los alumnos en los exámenes internacionales | CC BY 4.0 |

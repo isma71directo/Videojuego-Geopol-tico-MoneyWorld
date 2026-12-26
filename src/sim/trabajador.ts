@@ -27,6 +27,7 @@ import { sistemaEnergia } from './decidir-energia';
 import { sistemaTelecom } from './decidir-telecom';
 import { sistemaVivienda } from './decidir-vivienda';
 import { sistemaAgua } from './decidir-agua';
+import { sistemaRamas } from './decidir-ramas';
 import { sistemaRecursos } from './decidir-recursos';
 import { sistemaSanidad } from './ley-sanidad';
 import { sistemaEpidemias } from './alerta-sanitaria';
@@ -75,6 +76,7 @@ const sistemas = [
   sistemaSanidad,
   sistemaEducacion,
   sistemaEpidemias,
+  sistemaRamas,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

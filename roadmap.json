@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.52.0",
-  "actualizado": "2026-12-26T10:35:43Z",
+  "actualizado": "2026-12-26T11:02:05Z",
   "faseActiva": "fase-52",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 51 (v0.52.0): precio mundial de doce minerales por oferta y demanda, de quién son las empresas, la parte que cobra el Estado, prohibir la venta fuera y reservas, con las pestañas «Empresas» y «Precios». Corregidos el precio del petróleo en pantalla y el PIB de la ficha de cada país.",
-    "siguientePaso": "Fase 52 (sectores productivos): f52-t1, los sectores con su producción, empleo, salarios, productividad e inversión.",
+    "resumen": "Fase 52 en curso: el motor de los 28 sectores (lo que producen, los empleos, los sueldos, lo que se compran unos a otros, los países que se quedan sin piezas) y las ayudas e impuestos especiales ya funcionan y están probados. Falta la pantalla y el dibujo de cada sector.",
+    "siguientePaso": "Pantalla «Sectores» en Economía › Sectores y empresas (f52-t4).",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.52.0 (fases 36 a 51). Mientras tanto se sigue con la Fase 52 en la misma rama.",
       "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas.",
@@ -2603,27 +2603,34 @@
       "dependeDe": ["fase-51"],
       "hechoCuando": "El PIB es la suma de sectores interconectados",
       "pruebaJugador": "Ver los sectores más grandes de Alemania y de Arabia Saudí",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f52-t1",
           "titulo": "Sectores con producción, empleo, salarios, productividad e inversión",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f52-t2",
           "titulo": "Insumos entre sectores (tabla simplificada), de recursos y de energía",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f52-t3",
           "titulo": "Audiovisual: iconos de los 28 sectores",
           "estado": "pendiente",
           "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f52-t4",
+          "titulo": "Pantalla «Sectores»: los 28 de cualquier país, y ayudar a uno o cobrarle un impuesto especial",
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         }
       ]
