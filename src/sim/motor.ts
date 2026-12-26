@@ -236,6 +236,54 @@ export const CAMPOS_AL_DECIDIR = (
   Object.keys(CAMBIA_AL_DECIDIR) as (keyof typeof CAMBIA_AL_DECIDIR)[]
 ).filter((campo) => CAMBIA_AL_DECIDIR[campo]);
 
+/**
+ * Lo que la pantalla copia del motor al empezar cada mes. También están todos los campos de la partida: si se añade uno
+ * y no se dice aquí, el programa no compila (el precio del petróleo se quedaba en el de la primera vez).
+ */
+const LLEGA_CADA_MES = {
+  paises: true,
+  bancos: true,
+  monedas: true,
+  monedasPropias: true,
+  salidas: true,
+  politicaMonetaria: true,
+  combustibles: true,
+  minerales: true,
+  // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
+  fecha: true,
+  // Llegan en cuanto cambian, con su propio mensaje.
+  hora: false,
+  efectos: false,
+  noticias: false,
+  emergencias: false,
+  epidemias: false,
+  epidemiasPasadas: false,
+  fin: false,
+  // Los lleva la pantalla.
+  avisos: false,
+  informeVisto: false,
+  // No cambian, o son cosas del motor que no se ven.
+  formato: false,
+  id: false,
+  semilla: false,
+  huso: false,
+  jugador: false,
+  opciones: false,
+  agenda: false,
+  previstos: false,
+  contadorEpidemias: false,
+  contadorHechos: false,
+  decisiones: false,
+  presupuestoDecidido: false,
+  cambiosPresupuesto: false,
+} as const satisfies Record<keyof Partida, boolean>;
+/** Pone al día la partida de la pantalla con la copia del mes nuevo. */
+export function ponerElMes(partida: Partida, copia: Partida): void {
+  for (const campo of Object.keys(LLEGA_CADA_MES) as (keyof typeof LLEGA_CADA_MES)[]) {
+    if (LLEGA_CADA_MES[campo]) Object.assign(partida, { [campo]: copia[campo] });
+  }
+}
+
 /** Cómo queda el Gobierno del jugador después de decidir algo sobre él (Fase 29). */
 export interface GobiernoMotor {
   tipo: 'gobierno';

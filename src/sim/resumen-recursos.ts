@@ -72,7 +72,9 @@ function loQueValeUnAnio(partida: Partida, estado: EstadoPais, que: Recurso, sac
   if (que === 'petroleo' || que === 'gas') {
     return loQueVale(que, saca, partida.combustibles?.precio[que] ?? 1) * precios;
   }
-  if (esMineral(que)) return valeEn2010(que, saca) * precios;
+  if (esMineral(que)) {
+    return valeEn2010(que, saca) * (partida.minerales?.precio[que] ?? 1) * precios;
+  }
   if ((que === 'madera' || que === 'pesca') && conRecursos(estado)) {
     return maderaYPesca(estado)[que][0] * precios;
   }

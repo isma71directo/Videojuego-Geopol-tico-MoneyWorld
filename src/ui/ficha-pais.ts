@@ -167,6 +167,8 @@ const FUENTES_ELECTRICAS: readonly [string[], string][] = [
 const twh = (valor: number): string => `${decimal1.format(valor)} TWh`;
 
 export interface OpcionesFicha {
+  /** En una partida, los datos del resumen que ya no son los de 2010 (el PIB y el PIB por habitante). */
+  deAhora?: Readonly<Record<string, number>>;
   /** Lo que piensa quien lo gobierna y el botón para reunirse (tarea f34-t3). */
   reunirse?: () => HTMLElement | null;
   gobiernos?: ConjuntoGobiernos | null;
@@ -409,7 +411,12 @@ export function contenidoPanel(
         id: 'resumen',
         titulo: t('juego.mapa.pais.pestanas.resumen'),
         contenido: () =>
-          pestanaResumen(pais, conjunto, opciones.gobiernos, opciones.colorPais ?? '#3a4a66'),
+          pestanaResumen(
+            { ...pais, datos: { ...pais.datos, ...opciones.deAhora } },
+            conjunto,
+            opciones.gobiernos,
+            opciones.colorPais ?? '#3a4a66',
+          ),
       },
       {
         id: 'economia',

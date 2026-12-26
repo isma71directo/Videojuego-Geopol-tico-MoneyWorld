@@ -118,6 +118,10 @@ export type Efecto =
   | 'minaAbierta'
   | 'minaSeApaga'
   | 'sondeoVacio'
+  | 'corteDeVentas'
+  | 'reservaLlena'
+  | 'empresaPublica'
+  | 'cambioDePrecio'
   | 'marVacio'
   | 'redNueva'
   | 'cortesDeAgua'
@@ -580,6 +584,36 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'square', inicio: 0.4, duracion: 0.03, frecuencia: 2349.3, volumen: 0.05 },
     { forma: 'triangle', inicio: 0.44, duracion: 0.12, frecuencia: 392, volumen: 0.11 },
     { forma: 'triangle', inicio: 0.56, duracion: 0.3, frecuencia: 587.3, volumen: 0.12 },
+  ],
+  // Se deja de vender un mineral fuera: la sirena grave de un barco y una barrera que baja.
+  corteDeVentas: [
+    { forma: 'sawtooth', inicio: 0, duracion: 0.45, frecuencia: 146.8, volumen: 0.1 },
+    { forma: 'sawtooth', inicio: 0, duracion: 0.45, frecuencia: 185, volumen: 0.06 },
+    { forma: 'square', inicio: 0.52, duracion: 0.05, frecuencia: 311.1, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.58, duracion: 0.14, frecuencia: 420, volumen: 0.13 },
+  ],
+  // Una reserva que se llena: tres cajas que se apilan.
+  reservaLlena: [
+    { forma: 'ruido', inicio: 0, duracion: 0.09, frecuencia: 300, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.02, duracion: 0.1, frecuencia: 220, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.17, duracion: 0.09, frecuencia: 360, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.19, duracion: 0.1, frecuencia: 277.2, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.34, duracion: 0.09, frecuencia: 420, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.2, frecuencia: 329.6, volumen: 0.11 },
+  ],
+  // Una empresa pasa al Estado: un sello y un acorde solemne.
+  empresaPublica: [
+    { forma: 'ruido', inicio: 0, duracion: 0.08, frecuencia: 240, volumen: 0.18 },
+    { forma: 'triangle', inicio: 0.12, duracion: 0.6, frecuencia: 196, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.2, duracion: 0.55, frecuencia: 246.9, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.28, duracion: 0.5, frecuencia: 293.7, volumen: 0.09 },
+  ],
+  // Cambia mucho un precio del mundo: la campana del mercado, dos veces.
+  cambioDePrecio: [
+    { forma: 'sine', inicio: 0, duracion: 0.3, frecuencia: 1244.5, volumen: 0.1 },
+    { forma: 'sine', inicio: 0, duracion: 0.2, frecuencia: 2489, volumen: 0.04 },
+    { forma: 'sine', inicio: 0.22, duracion: 0.4, frecuencia: 1244.5, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.22, duracion: 0.25, frecuencia: 2489, volumen: 0.04 },
   ],
   // Una mina que se agota o se cierra: la máquina pierde fuerza hasta pararse.
   minaSeApaga: [

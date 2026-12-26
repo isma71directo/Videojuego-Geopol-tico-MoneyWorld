@@ -1,0 +1,219 @@
+/* Los precios mundiales y las empresas de los recursos (Fase 51). */
+.precios__cinta {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.precios__cinta > div {
+  display: flex;
+  inline-size: max-content;
+}
+
+.precios__cinta ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.precios__cinta li {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-inline-end: 1px solid var(--borde);
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+
+.precios__cinta svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--acento);
+}
+
+.precios__cinta strong,
+.precios__cambia {
+  font-variant-numeric: tabular-nums;
+}
+
+.precios__cambia {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+/* (El color no dice si es bueno o malo: depende de si el país vende o compra.) */
+.precios__cambia[data-va='sube']::before,
+.precios__cambia[data-va='baja']::before {
+  inline-size: 0;
+  block-size: 0;
+  border-inline: 4.5px solid transparent;
+  border-block-end: 7px solid var(--acento);
+  content: '';
+}
+
+.precios__cambia[data-va='baja']::before {
+  border-block: 7px solid var(--en-curso) 0;
+}
+
+.precios__cambia[data-va='sube'],
+.precios__cambia[data-va='baja'] {
+  color: var(--texto);
+}
+
+.precios__lista td {
+  font-variant-numeric: tabular-nums;
+}
+
+.precios__lista td small {
+  color: var(--texto-suave);
+  font-size: 0.74rem;
+}
+
+.recursos__dos .casas__norma h5 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.recursos__dos .deuda-tesoro__partes {
+  margin: 0;
+}
+
+.precios__grafico {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.precios__hacer {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+/* Un yacimiento recién encontrado, en el mapa del mundo. */
+.hallazgos {
+  pointer-events: none;
+}
+
+.hallazgos__uno:not([hidden]) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 0;
+  block-size: 0;
+  color: #ffe2a0;
+}
+
+.hallazgos__uno > * {
+  grid-area: 1 / 1;
+}
+
+.hallazgos__uno i {
+  inline-size: 54px;
+  block-size: 54px;
+  border: 2px solid #f2c14e;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.hallazgos__uno[data-grande='2'] i {
+  inline-size: 92px;
+  block-size: 92px;
+}
+
+.hallazgos__uno svg {
+  inline-size: 26px;
+  block-size: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgb(20 16 8 / 88%);
+  box-shadow: 0 0 14px #f2c14e;
+  box-sizing: content-box;
+}
+
+.hallazgos__uno b {
+  padding: 0.1rem 0.5rem;
+  border-radius: 9px;
+  background: rgb(20 16 8 / 88%);
+  font-size: 0.8rem;
+  translate: 0 34px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .precios__cinta > div {
+    animation: cinta-precios 70s linear infinite;
+  }
+
+  .precios__cinta:hover > div,
+  .precios__cinta:focus-within > div {
+    animation-play-state: paused;
+  }
+
+  .hallazgos__uno {
+    animation: hallazgo-se-va 6s ease-in forwards;
+  }
+
+  .hallazgos__uno i {
+    animation: hallazgo-onda 2s ease-out infinite;
+  }
+
+  .hallazgos__uno i + i {
+    animation-delay: 1s;
+  }
+
+  .hallazgos__uno svg {
+    animation: hallazgo-sale 0.9s cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+
+  .hallazgos__uno b {
+    animation: hallazgo-dice 0.5s 0.6s ease-out backwards;
+  }
+}
+
+@keyframes cinta-precios {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hallazgo-onda {
+  from {
+    opacity: 0.9;
+    scale: 0.3;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@keyframes hallazgo-sale {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+    scale: 0.4;
+  }
+}
+
+@keyframes hallazgo-dice {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hallazgo-se-va {
+  85% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

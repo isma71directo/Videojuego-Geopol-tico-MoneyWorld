@@ -13,6 +13,7 @@ import {
 import { crearAzar } from '../sim/azar';
 import { empezarEpidemia } from '../sim/epidemias';
 import { datoVivo, esCampoVivo } from '../sim/historial';
+import { ponerElMes } from '../sim/motor';
 import { compararCon, refrescarIndicadores, vistaIndicadores } from './indicadores-vista';
 import type { MapaMundo, Objetivo, RegionSenalada } from '../map/mapa';
 import { bancoDelPais } from '../sim/banco-central';
@@ -142,6 +143,8 @@ import {
   unidadDelMapa,
 } from './recursos-mapa';
 import { mirarMinas, vistaMinas } from './minas-vista';
+import { vistaEmpresas } from './empresas-recursos-vista';
+import { vistaPrecios } from './precios-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -784,16 +787,7 @@ export function abrirPantallaMapa(
         // Al empezar cada mes, el guardado automático y la economía nueva de cada país (tarea
         // f15-t3); o la partida pedida para guardarla.
         if (mensaje.motivo === 'mes') {
-          partida.paises = mensaje.partida.paises;
-          partida.bancos = mensaje.partida.bancos;
-          partida.monedas = mensaje.partida.monedas;
-          partida.monedasPropias = mensaje.partida.monedasPropias;
-          partida.salidas = mensaje.partida.salidas;
-          partida.politicaMonetaria = mensaje.partida.politicaMonetaria;
-          partida.combustibles = mensaje.partida.combustibles;
-          partida.minerales = mensaje.partida.minerales;
-          // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
-          partida.fecha = mensaje.partida.fecha;
+          ponerElMes(partida, mensaje.partida);
           refrescarEconomiaEnVivo();
           refrescarPresupuestoEnVivo();
           refrescarEditoresPresupuesto();
@@ -1846,6 +1840,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'campo',
       () => vistaCampo({ ...gobierno, lugares, verRecurso }).elemento,
     );
+    // De quién son las empresas y los precios del mundo (Fase 51).
+    ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
+    ponerContenidoPestana(
+      'recursos',
+      'precios',
+      () => vistaPrecios({ ...gobierno, irACombustibles: () => irARecurso('petroleo') }).elemento,
+    );
     ponerContenidoPestana(
       elementoDeMinisterio('industria'),
       'infraestructuras',
@@ -2418,6 +2419,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ...datosDePoblacion(partida?.paises[pais.id], pais.datos.superficie),
     },
   });
+  const pibDeAhora = (de: Partida, id: string): Record<string, number> => {
+    const pib = de.paises[id]?.economia?.pib;
+    const porHabitante = datoVivo(de, id, 'pibPerCapita');
+    return { ...(pib ? { pib } : {}), ...(porHabitante ? { pibPerCapita: porHabitante } : {}) };
+  };
   const pintarPanel = (objetivo: Objetivo): boolean => {
     const pais = objetivo.tipo === 'pais' && conjunto ? conjunto.paises[objetivo.id] : undefined;
     if (objetivo.tipo === 'pais' && (!pais || !conjunto)) return false;
@@ -2466,6 +2472,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                       moneda: monedaEnUnaLinea(partida, pais!.id),
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
+                    deAhora: pibDeAhora(partida, pais!.id),
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {

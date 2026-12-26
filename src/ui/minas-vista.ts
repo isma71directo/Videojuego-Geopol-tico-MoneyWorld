@@ -23,6 +23,7 @@ import {
   type PrevisionRecursos,
 } from '../sim/decidir-recursos';
 import { zonasDe } from '../sim/infraestructuras';
+import { empujeDe } from '../sim/mercado-recursos';
 import type { EstadoPais, Partida } from '../sim/partida';
 import {
   ambienteDeRecursos,
@@ -134,7 +135,7 @@ export function vistaMinas(opciones: OpcionesMinas): VistaRefrescable {
 }
 
 function lasCifras(estado: EstadoR, { partida }: OpcionesMinas): HTMLElement {
-  const vale = valorDeMinas(estado) * estado.economia.nivelPrecios;
+  const vale = valorDeMinas(estado, partida.minerales?.precio) * estado.economia.nivelPrecios;
   const parte = vale / Math.max(1, pibNominal(estado.economia));
   const ambiente = ambienteDeRecursos(estado);
   const { gasto = 0 } = estado.recursos;
@@ -442,7 +443,10 @@ function quienMas(partida: Partida, que: Mineral): HTMLElement {
 
 // ── Cuánto se saca ──
 
-function cuantoSacar({ estado, repintar, mandar }: Contexto, que: Mineral): HTMLElement {
+function cuantoSacar(
+  { estado, repintar, mandar, opciones: { partida } }: Contexto,
+  que: Mineral,
+): HTMLElement {
   const m = estado.recursos.minas[que]!;
   const hoy = m.ritmo ?? 2;
   const nivel = mirada.ritmo ?? hoy;
@@ -469,7 +473,12 @@ function cuantoSacar({ estado, repintar, mandar }: Contexto, que: Mineral): HTML
     ],
     ['ambiente', (p) => p.ambiente, (n) => (n ? conSigno(n) : '—'), 1, 0.1],
   ];
-  const iguales = preverRecursos(estado, null, ANIOS);
+  // (Con los precios de hoy, y lo que hacen las empresas con ellos.)
+  const { minerales } = partida;
+  const empuje = empujeDe(estado, partida.jugador.paisId, minerales);
+  const prever = (que: typeof cambio): PrevisionRecursos[] =>
+    preverRecursos(estado, que, ANIOS, minerales?.precio, empuje);
+  const iguales = prever(null);
   return el(
     'div',
     { class: 'casas__norma', 'data-norma': 'ritmo' },
@@ -508,8 +517,8 @@ function cuantoSacar({ estado, repintar, mandar }: Contexto, que: Mineral): HTML
       v: `${v}.prevision`,
       anios: ANIOS,
       filas,
-      hoy: fotoDeRecursos(estado),
-      previstos: cambio ? preverRecursos(estado, cambio, ANIOS) : iguales,
+      hoy: fotoDeRecursos(estado, minerales?.precio),
+      previstos: cambio ? prever(cambio) : iguales,
       iguales: cambio ? iguales : null,
     }),
   );
@@ -551,7 +560,7 @@ const pedir = (nombre: string, foco: string, alPulsar: () => void): HTMLElement 
     boton(nombre, alPulsar, { class: 'boton boton--principal', 'data-foco': foco }),
   );
 function abrirMina(
-  { estado, repintar, mandar }: Contexto,
+  { estado, repintar, mandar, opciones: { partida } }: Contexto,
   que: Mineral,
   region: string,
 ): HTMLElement[] {
@@ -570,7 +579,7 @@ function abrirMina(
   if (impide) {
     return [...(impide === 'poca' ? [elige] : []), nota(t(`${v}.mina.impide.${impide}`))];
   }
-  const c = condicionesDeMina(estado, que, region, tamano);
+  const c = condicionesDeMina(estado, que, region, tamano, partida.minerales?.precio);
   return [
     elige,
     el(

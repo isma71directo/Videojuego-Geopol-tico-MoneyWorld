@@ -218,7 +218,9 @@
       "icono": "mina",
       "pestanas": {
         "minas": 50,
-        "campo": 50
+        "campo": 50,
+        "empresas": 51,
+        "precios": 51
       }
     },
     "sectores": {
@@ -463,6 +465,7 @@
     "48": "Telecomunicaciones",
     "49": "Vivienda y agua",
     "50": "Recursos naturales",
+    "51": "Precios mundiales de los recursos",
     "53": "Política industrial",
     "54": "Empresas",
     "57": "Comercio: política comercial",

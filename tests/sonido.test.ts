@@ -166,6 +166,11 @@ describe('motor de sonido', () => {
     'minaSeApaga',
     'sondeoVacio',
     'marVacio',
+    // El mercado de los minerales y sus empresas (Fase 51).
+    'corteDeVentas',
+    'reservaLlena',
+    'empresaPublica',
+    'cambioDePrecio',
   ];
   it('los efectos de interfaz son cortos y suaves', () => {
     for (const [nombre, notas] of Object.entries(EFECTOS)) {

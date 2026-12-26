@@ -1156,6 +1156,14 @@
           "campo": {
             "titulo": "Bosques y pesca",
             "texto": "Los bosques, los peces y la tierra de cultivo, y las normas para que no se acaben."
+          },
+          "empresas": {
+            "titulo": "Empresas",
+            "texto": "De quién son las empresas que explotan los recursos y la parte que cobra el Estado."
+          },
+          "precios": {
+            "titulo": "Precios",
+            "texto": "El precio mundial de cada recurso, lo que vende y compra el país, y las reservas."
           }
         }
       }
@@ -11004,6 +11012,128 @@
           "pesca": "Parte de la pesca del mundo",
           "cultivo": "Parte de la tierra de cultivo del mundo"
         }
+      },
+      "precios": {
+        "cinta": "Precios de hoy y lo que han cambiado en un año",
+        "porKilo": "{n} $ por kilo",
+        "porTonelada": "{n} $ por tonelada",
+        "vende": "Ventas a otros países, al año",
+        "compra": "Compras a otros países, al año",
+        "gana": "Ganancia por el cambio de precios desde 2010, al año",
+        "pierde": "Pérdida por el cambio de precios desde 2010, al año",
+        "renta": "Efecto en la producción del país",
+        "enfado": "Otros países compran menos",
+        "enfadoHasta": "Hasta {anio}",
+        "titulo": "Precios mundiales",
+        "columnas": {
+          "recurso": "Recurso",
+          "precio": "Precio",
+          "anio": "En un año",
+          "pais": "El país, al año"
+        },
+        "loVende": "Vende {n}",
+        "loCompra": "Compra {n}",
+        "vetado": "No se vende fuera",
+        "nota": "El precio sube si en el mundo se gasta más de lo que se saca, y baja si sobra. Las empresas tardan unos años en abrir o cerrar minas.",
+        "combustibles": "Los contratos con otros países, la reserva y el ritmo de los pozos se deciden en la pantalla de Energía.",
+        "irACombustibles": "Ir a petróleo y gas",
+        "hoy": "Precio",
+        "desde2010": "Desde 2010",
+        "gasta": "Consumo del país, al año",
+        "vendeUno": "Venta a otros países, al año",
+        "compraUno": "Compra a otros países, al año",
+        "ganaUno": "Ganancia por el precio, al año",
+        "pierdeUno": "Pérdida por el precio, al año",
+        "falta": "Falta en el mundo",
+        "grafico": "Precio mundial: {que}",
+        "mundo": "Precio mundial",
+        "de2010": "Precio de 2010",
+        "sinGrafico": "El gráfico aparece cuando pasan unos meses.",
+        "quien": {
+          "vende": "Países que más venden",
+          "compra": "Países que más compran"
+        },
+        "veto": {
+          "titulo": "Venta a otros países",
+          "si": "Permitida",
+          "no": "Prohibida",
+          "nada": "El país gasta todo lo que saca: no hay nada que vender fuera.",
+          "siTexto": "Las empresas venden fuera lo que el país no gasta.",
+          "noTexto": "Las minas producen solo lo que gasta el país y se pierden empleos en ellas. El precio sube en el mundo. Con los años, las fábricas que usan el mineral se instalan en el país.",
+          "pronto": "La prohibición es reciente: hay que esperar seis meses para retirarla.",
+          "fabrica": "Fábricas nuevas del país: consumo al año",
+          "vende": "Ventas que se pierden, al año",
+          "parte": "Parte de lo que se vende en el mundo",
+          "prima": "Prima de riesgo (puntos)",
+          "enfada": "Los que más lo compran son {paises}. Durante dos años y medio comprarán menos de todo lo demás."
+        },
+        "reserva": {
+          "titulo": "Reserva del Estado",
+          "nadaGuardado": "Sin reserva",
+          "meses": "{n} meses",
+          "nada": "El país no gasta este mineral.",
+          "texto": "Se llena poco a poco, al precio de cada mes. Si el mineral falta o se encarece de golpe, cubre parte del consumo hasta que se acaba. Al reducirla, se vende.",
+          "hay": "Guardado",
+          "cuantos": "{n} meses de consumo",
+          "coste": "Coste de llenarla, al precio de hoy",
+          "ingreso": "Ingreso por la venta, al precio de hoy",
+          "tener": "Coste de mantenerla"
+        }
+      },
+      "empresas": {
+        "sinNada": "Este país no explota petróleo, gas ni minerales.",
+        "cobra": "Ingresos del Estado por los recursos, al año",
+        "deMas": "Más que con las reglas de 2010, al año",
+        "deMenos": "Menos que con las reglas de 2010, al año",
+        "debe": "Pendiente de pago por las empresas",
+        "titulo": "Empresas que explotan los recursos",
+        "columnas": {
+          "recurso": "Recurso",
+          "quien": "Empresas",
+          "cobra": "Cobra el Estado",
+          "vale": "Producción al año"
+        },
+        "quien": {
+          "pais": "Del país",
+          "fuera": "De otros países",
+          "estado": "Del Estado"
+        },
+        "conflicto": "Conflicto hasta {anio}",
+        "nota": "El porcentaje es la parte de lo que vale la producción. Los demás impuestos se cobran aparte.",
+        "deQuien": "Propiedad de las empresas",
+        "explica": {
+          "pais": "Las empresas privadas del país. Las ganancias se quedan en él.",
+          "fuera": "Las empresas de otros países invierten más y sacan más cada año, pero se llevan parte de las ganancias.",
+          "estado": "Una empresa pública. El Estado puede cobrar mucho más, pero invierte menos y asume el riesgo: si baja el precio, ingresa menos."
+        },
+        "impide": {
+          "pronto": "Cambió de dueño hace poco: no se puede cambiar otra vez hasta {fecha}.",
+          "conflicto": "Mientras dure el conflicto, ninguna empresa de otro país querrá venir.",
+          "sinNada": "No se saca nada de este recurso.",
+          "igual": "Ya es así."
+        },
+        "pago": {
+          "titulo": "Pago a los dueños",
+          "si": "Pagar lo que valen",
+          "no": "No pagar",
+          "siTexto": "Se paga a plazos, dentro del presupuesto.",
+          "noTexto": "No cuesta dinero, pero suben los intereses de la deuda y durante cuatro años cuesta más vender lo que se saca."
+        },
+        "coste": "Coste",
+        "enAnios": "{n} en {anios} años",
+        "venta": "Ingreso por la venta",
+        "cobraria": "Cobraría el Estado",
+        "ingreso": "Ingresos del Estado",
+        "seSaca": "Producción",
+        "igual": "Sin cambios",
+        "cadaAnio": "{n} cada año",
+        "seQueda": "Ganancias que se quedan en el país",
+        "seVa": "Ganancias que salen del país",
+        "prima": "Prima de riesgo (puntos)",
+        "enfado": "Los países de los que son las empresas comprarán menos de todo lo demás durante cuatro años.",
+        "cuanto": "Parte que cobra el Estado",
+        "parte": "De lo que vale la producción",
+        "cobraTexto": "En 2010, el {antes}. Con el {normal}, las empresas invierten lo normal; si se cobra más, cada año sacan menos."
       }
     }
   },
@@ -11452,7 +11582,11 @@
       "minaAbierta": "Abre una mina",
       "minaSeApaga": "Una mina se agota",
       "sondeoVacio": "Búsqueda sin resultado",
-      "marVacio": "Se agotan los peces"
+      "marVacio": "Se agotan los peces",
+      "corteDeVentas": "Venta de un mineral prohibida",
+      "reservaLlena": "Reserva de un mineral",
+      "empresaPublica": "Empresa que pasa al Estado",
+      "cambioDePrecio": "Cambio de un precio mundial"
     },
     "economia": {
       "titulo": "Economía de un país",
