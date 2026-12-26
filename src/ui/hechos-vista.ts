@@ -105,6 +105,8 @@ export const nombreDeLaLey = (ley: LeyVotada): string =>
 export const textoDeLaLey = (ley: TipoLey): string => t(`juego.hechos.tipos.${ley}.texto`);
 
 /** «Inundaciones en Valencia». */
+const textoDeEmpresa = ({ tipo, empresa }: Acontecimiento): string =>
+  tipo === 'traslado' && empresa ? 'textoEmpresa' : 'texto';
 export function titularDe(hecho: Acontecimiento): string {
   const pais = contexto.nombreDe(hecho.pais);
   const deHuelga = titularDeHuelga(hecho, pais);
@@ -118,7 +120,9 @@ export function titularDe(hecho: Acontecimiento): string {
   if (hecho.accion && hecho.resultado) {
     return t(`juego.hechos.titularAccion.${hecho.resultado}`, { accion: accionDe(hecho), pais });
   }
-  return t(`juego.hechos.tipos.${hecho.tipo}.titular`, {
+  // (La gran empresa que amenaza con irse, por su nombre: Fase 55.)
+  const cual = hecho.tipo === 'traslado' && hecho.empresa ? 'titularEmpresa' : 'titular';
+  return t(`juego.hechos.tipos.${hecho.tipo}.${cual}`, {
     ...datosDeLaReunion(hecho, contexto.nombreDe),
     ...datosDeLosRefugiados(hecho),
     ...datosDeLaEpidemia(hecho),
@@ -598,6 +602,23 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   empresaConComprador: 'apreton',
   empresaSinComprador: 'empresas',
   empresaCierra: 'persiana',
+  proyectoLlega: 'fabrica-fuera',
+  proyectoOferta: 'contrato',
+  proyectoRechazado: 'fabrica-fuera',
+  proyectoGanado: 'grua',
+  proyectoPerdido: 'empresa-se-va',
+  inversionAbre: 'fabrica-fuera',
+  campanaInversion: 'campana',
+  sectorCerrado: 'candado',
+  sectorAbierto: 'entrada',
+  fusionPedida: 'fusion',
+  compraPedida: 'fusion',
+  fusionHecha: 'fusion',
+  compraDeFuera: 'apreton',
+  fusionBloqueada: 'barrera',
+  compraBloqueada: 'barrera',
+  operacionRota: 'fusion',
+  empresaSeVa: 'empresa-se-va',
   planReforzado: 'maquina',
   planCancelado: 'candado',
   bosques: 'arbol',
@@ -765,6 +786,13 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   empresaNace: 'abreEmpresa',
   empresaEnCrisis: 'empresaApurada',
   empresaCierra: 'cierraEmpresa',
+  proyectoLlega: 'propuesta',
+  proyectoGanado: 'llegaInversion',
+  proyectoPerdido: 'desacuerdo',
+  inversionAbre: 'abreEmpresa',
+  fusionPedida: 'propuesta',
+  compraPedida: 'propuesta',
+  empresaSeVa: 'seVaEmpresa',
   faltanPiezas: 'corteDeVentas',
   precioMineral: 'cambioDePrecio',
   pescaAgotada: 'marVacio',
@@ -797,7 +825,8 @@ export function lineasDe(hecho: Acontecimiento): string[] {
     ...(hecho.huelga
       ? lineasDeHuelga(hecho)
       : [
-          t(`juego.hechos.tipos.${hecho.tipo}.texto`, {
+          t(`juego.hechos.tipos.${hecho.tipo}.${textoDeEmpresa(hecho)}`, {
+            ...datosDeEmpresas(hecho),
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),
             ...datosDeLaEpidemia(hecho),

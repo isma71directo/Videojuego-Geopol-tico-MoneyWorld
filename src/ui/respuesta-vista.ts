@@ -65,6 +65,7 @@ import {
   titularDe,
 } from './hechos-vista';
 import { ICONO_ACCION } from './iconos-acciones';
+import { mudanzaDe } from './mudanzas-mapa';
 import { nombreMinisterio } from './nombres-gobierno';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
 import './estilos/ministerio.css';
@@ -286,7 +287,7 @@ function eleccionPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
                 ...(previsto.deriva && previsto.riesgo > 0
                   ? [
                       t(
-                        `juego.respuesta.protesta.${previsto.deriva === hecho.tipo ? 'repite' : 'riesgo'}`,
+                        `juego.respuesta.protesta.${previsto.deriva === hecho.tipo ? 'repite' : hecho.empresa ? 'seVa' : 'riesgo'}`,
                         {
                           parte: redondo(previsto.riesgo * 100),
                           tipo: t(`juego.hechos.tipos.${previsto.deriva}.nombre`).toLowerCase(),
@@ -545,7 +546,11 @@ function verEnElMapa(hecho: Acontecimiento): HTMLElement | null {
     icono('mundo'),
     t('juego.noticias.verMapa'),
   );
-  boton.addEventListener('click', () => ir(hecho));
+  boton.addEventListener('click', () => {
+    // (El viaje de una empresa cruza el mapa: la ventana lo taparía.)
+    if (mudanzaDe(hecho)?.de) abierta?.ventana.cerrar(true);
+    ir(hecho);
+  });
   return boton;
 }
 

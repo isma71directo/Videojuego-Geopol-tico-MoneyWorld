@@ -229,7 +229,8 @@
         "sectores": 52,
         "planes": 53,
         "red": 53,
-        "empresas": 54
+        "empresas": 54,
+        "inversion": 55
       }
     },
     "comercio": {
@@ -471,6 +472,7 @@
     "52": "Sectores productivos",
     "53": "Política industrial",
     "54": "Empresas",
+    "55": "Inversión extranjera y fusiones",
     "57": "Comercio: política comercial",
     "58": "Relaciones internacionales",
     "59": "Acciones diplomáticas",

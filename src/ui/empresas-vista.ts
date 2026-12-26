@@ -55,12 +55,13 @@ import {
   boton,
   cifra,
   cifras,
+  desplegable,
   nota,
   porCiento,
   titulo,
   tonoDe,
 } from './gobierno-piezas';
-import { conSigno } from './hechos-vista';
+import { conSigno, nombrePais } from './hechos-vista';
 import { emblemaDe, nombreEmpresa, nombreOrden } from './nombres-empresas';
 import { ICONO_RAMA, nombreRama } from './nombres-ramas';
 import { eleccion, nombreZona } from './obras-piezas';
@@ -227,9 +228,11 @@ function laLista(contexto: Contexto): HTMLElement {
     ),
   );
 }
-const deQuien = (e: Pick<Empresa, 'estado'>): string =>
+const deQuien = (e: Pick<Empresa, 'estado' | 'de'>): string =>
   !e.estado
-    ? t(`${v}.dueno.privada`)
+    ? e.de
+      ? t(`${v}.dueno.deFuera`, { pais: nombrePais(e.de) })
+      : t(`${v}.dueno.privada`)
     : e.estado >= 1
       ? t(`${v}.dueno.estado`)
       : t(`${v}.dueno.parte`, { n: porCiento(e.estado) });
@@ -314,7 +317,19 @@ function laFicha(contexto: Contexto, e: Empresa, c: CuentasEmpresa): HTMLElement
         : []),
       ...(e.debe ? [cifra(t(`${v}.ficha.debe`), dolares(hoy(e.debe.cuota)), 'bien' as const)] : []),
     ),
-    ...(e.nueva ? [nota(t(`${v}.nueva`, { fecha: formatearMes(e.nueva) }))] : []),
+    ...(e.nueva
+      ? [
+          nota(
+            t(`${v}.${e.de ? 'deFuera' : 'nueva'}`, {
+              fecha: formatearMes(e.nueva),
+              pais: e.de ? nombrePais(e.de) : '',
+            }),
+          ),
+        ]
+      : []),
+    ...(e.promete && e.promete > partida.fecha
+      ? [nota(t('juego.inversores.deFuera.promete', { fecha: formatearMes(e.promete) }))]
+      : []),
     ...(e.conflicto && e.conflicto > partida.fecha
       ? [nota(t(`${v}.conflicto`, { fecha: formatearMes(e.conflicto) }))]
       : []),
@@ -707,28 +722,6 @@ function elTramite({ opciones, estado }: Contexto): HTMLElement[] {
 
 // ── Crear una empresa pública ──
 
-/** Una lista para elegir, con su nombre. */
-function lista(
-  nombre: string,
-  foco: string,
-  opciones: readonly (readonly [valor: string, texto: string])[],
-  actual: string,
-  alElegir: (valor: string) => void,
-): HTMLElement {
-  const elegir = el(
-    'select',
-    { class: 'lugar__lista', 'aria-label': nombre, 'data-foco': foco },
-    ...opciones.map(([valor, texto]) =>
-      el('option', { value: valor, ...(valor === actual ? { selected: '' } : {}) }, texto),
-    ),
-  );
-  elegir.addEventListener('change', () => {
-    sonar('pestana');
-    elegir.blur();
-    alElegir(elegir.value);
-  });
-  return el('label', { class: 'sectores__pais' }, el('span', {}, nombre), elegir);
-}
 /** Los sectores donde mejor saldría, de los que tienen grandes empresas. */
 const losMejores = ({ estado, pais, partida }: Contexto, tamano: TamanoPlan): Rama[] =>
   [
@@ -795,7 +788,7 @@ function laNueva(contexto: Contexto, crea: NonNullable<Mirada['crea']>): HTMLEle
         return b;
       }),
     ),
-    lista(
+    desplegable(
       t(`${v}.crear.sector`),
       'crear-sector',
       RAMAS_CON_EMPRESA.map((r): [string, string] => [r, nombreRama(r)]).sort((a, b) =>
@@ -809,7 +802,7 @@ function laNueva(contexto: Contexto, crea: NonNullable<Mirada['crea']>): HTMLEle
     ),
     ...(zonas.length > 1
       ? [
-          lista(
+          desplegable(
             t(`${v}.crear.region`),
             'crear-region',
             zonas
@@ -908,7 +901,8 @@ function laNueva(contexto: Contexto, crea: NonNullable<Mirada['crea']>): HTMLEle
   );
 }
 function lasObras({ estado, partida }: Contexto): HTMLElement[] {
-  const obras = estado.empresas.obras ?? [];
+  // (Las que abren las empresas de fuera salen en «Inversión de fuera».)
+  const obras = (estado.empresas.obras ?? []).filter((o) => !o.deFuera);
   if (!obras.length) return [];
   return [
     el(

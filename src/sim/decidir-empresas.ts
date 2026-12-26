@@ -12,6 +12,7 @@ import { sumarMeses } from './efectos';
 import {
   apuntarGastoEmpresas,
   bautizar,
+  cerrar,
   conEmpresas,
   cuantasCaben,
   cuentasDe,
@@ -30,16 +31,20 @@ import {
   tieneEmpresas,
   trimestreDeEmpresas,
   type ConEmpresas,
+  type Creando,
   type Empresa,
   type OrdenEmpresa,
 } from './empresas';
 import { dondeEsta, factoresDelPlan, mejorRegion, saleDe, type FactorPlan } from './industria';
 import { zonasDe } from './infraestructuras';
+import type { FactorAtractivo } from './atractivo';
+import type { Oferta, RespuestaOperacion } from './inversores';
+import { nuevoId, parteDe } from './traslados';
 import { contarVotos, preverLey, recordar, type PrevisionVoto } from './parlamento';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos, totalIngresos } from './presupuesto';
-import { encajeDe, porFirmas, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
+import { encajeDe, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
 import { gustoDelPlan, TAMANOS_PLAN, type TamanoPlan } from './regiones';
 
 const { vale: V, crear: K, crisis: C, quitar: Q, ia: I, voto: W } = config;
@@ -79,17 +84,32 @@ export interface HechoEmpresa {
   venta?: number;
   tamano?: TamanoPlan;
   sale?: ResultadoLey;
+  // La inversión de fuera y las fusiones (Fase 55, src/sim/decidir-inversores.ts).
+  /** Cuál es, el país de sus dueños, al que se va o el que elige, y por qué. */
+  id?: string;
+  de?: string;
+  a?: string;
+  motivo?: FactorAtractivo;
+  /** Lo que se multiplica el riesgo de que se vaya, según lo que gana con irse. */
+  tienta?: number;
+  /** Lo que se le ofrece, lo que se decide y la otra empresa de una operación. */
+  oferta?: Oferta;
+  respuesta?: RespuestaOperacion;
+  otra?: { nombre: string; forma: number };
+  /** Lo que invierte (dólares). */
+  invierte?: number;
 }
-const deEmpresa = ({ rama, region, nombre, forma }: Empresa): HechoEmpresa => ({
+export const deEmpresa = ({ rama, region, nombre, forma, de }: Empresa): HechoEmpresa => ({
   rama,
   region,
   nombre,
   forma,
+  ...(de ? { de } : {}),
 });
 const suya = (estado: ConEmpresas, id: string): Empresa | undefined =>
   estado.empresas.lista.find((e) => e.id === id);
 /** El tamaño de una empresa en la economía: 1, si vende el 1 % de lo que produce el país. */
-const pesa = (estado: ConEmpresas, ventas: number): number =>
+export const pesa = (estado: ConEmpresas, ventas: number): number =>
   Math.sqrt((100 * ventas) / Math.max(1, estado.economia.pib));
 /** De 0 (país pobre) a 1 (rico). */
 const riqueza = (estado: ConEmpresas): number => entre(rentaDelPais(estado) / 35000, 0.05, 1);
@@ -194,6 +214,11 @@ function cambiarParte(
   const { empleos, gana } = cuentasDeEmpresa(estado, e, cuentasDe(estado, pais));
   if (pide.parte) e.estado = pide.parte;
   else delete e.estado;
+  // (Toda del Estado: deja de ser de fuera y se acaba su trato especial.)
+  if (pide.parte >= 1) {
+    delete e.de;
+    delete e.trato;
+  }
   e.cambio = fecha;
   if (p.manda[1]) delete e.meta;
   else {
@@ -324,7 +349,10 @@ export function impideCrear(
 ): ImpideCrear | null {
   if (!tieneEmpresas(rama)) return 'sector';
   if (!zonasDe(estado).includes(region)) return 'region';
-  return (estado.empresas.obras?.length ?? 0) >= K.maximo ? 'obras' : null;
+  // (Las que abren las empresas de fuera no cuentan.)
+  return (estado.empresas.obras ?? []).filter((o) => !o.deFuera).length >= K.maximo
+    ? 'obras'
+    : null;
 }
 export function preverCrear(
   partida: Pick<Partida, 'paises' | 'fecha'>,
@@ -382,13 +410,6 @@ export function preverCrear(
     ),
   };
 }
-/** Lo que sería, frente a su sector, una empresa que produce eso. */
-const parteDe = (estado: ConEmpresas, pais: string, rama: Rama, produce: number): number =>
-  produce /
-  Math.max(
-    1,
-    valoresDeRamas(pais, estado)[sitioDeRama(rama)]! / porFirmas(estado.ramas.mejoras?.[rama]),
-  );
 /** Lo que ganaría de lo que vende una empresa del Estado que sale así, pasados los primeros años. */
 const margenDe = (
   estado: ConEmpresas,
@@ -429,11 +450,40 @@ function empezarACrear(
     empresa: { rama, region, tamano },
   });
 }
-/** Un identificador que no haya tenido otra. */
-function nuevoId({ empresas: x }: ConEmpresas): string {
-  const usados = [...x.lista, ...(x.obras ?? [])].map((e) => Number(e.id.slice(1)));
-  x.numero = Math.max(x.numero ?? 0, 0, ...usados) + 1;
-  return `e${x.numero}`;
+/** Abre la fábrica de una empresa de fuera (Fase 55). */
+function abrirDeFuera(
+  partida: Partida,
+  pais: string,
+  estado: ConEmpresas,
+  { id, rama, region, nota }: Creando,
+  { de, nombre, forma, produce, trato }: NonNullable<Creando['deFuera']>,
+  fecha: string,
+): void {
+  const { empresas: x } = estado;
+  const e: Empresa = {
+    id,
+    rama,
+    region,
+    nombre,
+    forma,
+    parte: Math.round(1e6 * parteDe(estado, pais, rama, produce)) / 1e6,
+    tam: 1,
+    margen: Math.round(1e4 * (deSector(rama).margen + config.gana.encaje * (nota - 0.55))) / 1e4,
+    racha: 0,
+    solidez: 66,
+    nueva: fecha,
+    de,
+    ...(trato ? { trato } : {}),
+  };
+  x.lista.push(e);
+  x.visto[rama] ??= valoresDeRamas(pais, estado)[sitioDeRama(rama)]! / 1e6;
+  const { empleos } = cuentasDeEmpresa(estado, e, cuentasDe(estado, pais));
+  const hecho = anotarDecision(partida, pais, 'inversionAbre', {
+    fecha,
+    popularidad: Math.min(1.1, 0.25 + 0.7 * pesa(estado, ventasDe(estado, pais, e))),
+    empresa: { ...deEmpresa(e), empleos },
+  });
+  if (pais === partida.jugador.paisId) avisar(partida, hecho, false);
 }
 /** Abre una empresa que se estaba creando. */
 function abrir(
@@ -449,6 +499,10 @@ function abrir(
   x.obras = x.obras!.filter((o) => o.hasta > fecha);
   if (!x.obras.length) delete x.obras;
   for (const o of listas) {
+    if (o.deFuera) {
+      abrirDeFuera(partida, pais, estado, o, o.deFuera, fecha);
+      continue;
+    }
     const prob = saleDe(o.nota);
     const dado = azar.siguiente();
     const sale: ResultadoLey =
@@ -471,7 +525,12 @@ function abrir(
     e.parte =
       Math.round(
         1e6 *
-          parteDe(estado, pais, o.rama, K.tamanos[o.tamano].valor * economia.pib * K.rinde[sale]),
+          parteDe(
+            estado,
+            pais,
+            o.rama,
+            K.tamanos[o.tamano ?? 'mediano'].valor * economia.pib * K.rinde[sale],
+          ),
       ) / 1e6;
     e.margen =
       Math.round(1e4 * (margenDe(estado, pais, o.rama, sale, fecha) - config.gana.nueva)) / 1e4;
@@ -658,14 +717,6 @@ export function preverSalidas(
         : {}),
     };
   });
-}
-/** Una empresa cierra: lo que hacía falta en su sector hasta que lo hacen otras. */
-function cerrar(estado: ConEmpresas, e: Empresa): void {
-  const { empresas: x } = estado;
-  x.lista = x.lista.filter((y) => y !== e);
-  if (e.nueva) return;
-  const huecos = (x.huecos ??= {});
-  huecos[e.rama] = Math.round(1e4 * ((huecos[e.rama] ?? 0) + C.cae * e.parte * e.tam)) / 1e4;
 }
 function salir(
   partida: Partida,

@@ -1,0 +1,198 @@
+/* La inversión de otros países y las fusiones (Fase 55). */
+.inversores__bandera {
+  inline-size: 1.35em;
+  block-size: 0.95em;
+  border-radius: 2px;
+  object-fit: cover;
+  vertical-align: -0.1em;
+}
+
+.inversores__quien {
+  margin: 0.2rem 0 0;
+}
+
+.inversores__proyecto {
+  border-color: var(--acento);
+}
+
+.inversores__operacion {
+  border-color: var(--en-curso);
+}
+
+/* Lo que atrae: una barra por país, a cada lado del centro. */
+.inversores__tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.inversores__tabla th,
+.inversores__tabla td {
+  padding: 0.28rem 0.4rem;
+}
+
+.inversores__tabla thead th {
+  font-weight: 600;
+  text-align: start;
+}
+
+.inversores__tabla tbody th {
+  font-weight: 400;
+  text-align: start;
+}
+
+.inversores__tabla tbody tr + tr > * {
+  border-block-start: 1px solid color-mix(in srgb, var(--borde) 55%, transparent);
+}
+
+.inversores__tabla td:not(.inversores__barras) {
+  inline-size: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.inversores__tabla [data-tono='bien']:not(.empresas__barra) {
+  color: var(--hecha);
+}
+
+.inversores__tabla [data-tono='mal']:not(.empresas__barra) {
+  color: var(--peligro);
+}
+
+.inversores__barras {
+  inline-size: 24%;
+}
+
+.inversores__barras .empresas__barra {
+  display: block;
+}
+
+.inversores__barras [data-tono='mal'] i {
+  inset-inline: auto 50%;
+  border-radius: 3px 0 0 3px;
+  background: var(--peligro);
+}
+
+.inversores__ajena i {
+  opacity: 0.6;
+}
+
+/* La probabilidad de que elija cada país. */
+.inversores__reparto,
+.inversores__lista {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inversores__reparto li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(5rem, 9rem) minmax(0, 1fr) 3.2rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.inversores__reparto strong {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.inversores__parte {
+  overflow: hidden;
+  block-size: 0.65rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+}
+
+.inversores__parte i {
+  display: block;
+  inline-size: calc(100% * var(--n));
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--texto-suave);
+  transition: inline-size 0.5s ease;
+}
+
+.inversores__reparto [data-propio] .inversores__parte i {
+  background: var(--acento);
+}
+
+.inversores [data-elegida] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 10%, transparent);
+}
+
+.inversores__elegida,
+.inversores__marcha {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+}
+
+.inversores__elegida svg,
+.inversores__marcha svg {
+  flex: none;
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+
+/* Las dos empresas de una operación, que se acercan. */
+.inversores__dos {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.inversores__dos > svg {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  color: var(--texto-suave);
+  transform: rotate(-90deg);
+}
+
+.inversores__dos .emblema {
+  animation: inversores-se-acerca 0.7s ease-out both;
+}
+
+.inversores__dos .emblema:last-child {
+  --desde: 14px;
+}
+
+@keyframes inversores-se-acerca {
+  from {
+    opacity: 0;
+    transform: translateX(var(--desde, -14px));
+  }
+}
+
+.inversores__lista > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.inversores__lista > li > svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.inversores__lista small {
+  color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inversores__parte i {
+    transition: none;
+  }
+
+  .inversores__dos .emblema {
+    animation: none;
+  }
+}

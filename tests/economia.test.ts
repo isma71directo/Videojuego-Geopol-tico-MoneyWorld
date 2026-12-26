@@ -10,6 +10,7 @@ import { ponerResiduos } from '../src/sim/residuos';
 import { ponerTelecom } from '../src/sim/telecom';
 import { ponerAgua } from '../src/sim/agua';
 import { ponerEmpresas } from '../src/sim/empresas';
+import { ponerInversores } from '../src/sim/inversores';
 import { ponerRamas } from '../src/sim/ramas';
 import { ponerRecursos } from '../src/sim/recursos';
 import { ponerVivienda } from '../src/sim/vivienda';
@@ -405,6 +406,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerRamas(cargada);
     // (Y sus grandes empresas, Fase 54.)
     ponerEmpresas(cargada);
+    // (Y lo que atraen a las de fuera, Fase 55.)
+    ponerInversores(cargada);
     expect(cargada).toEqual(partida);
   });
 

@@ -90,6 +90,8 @@ export interface EfectosImpuestos {
   /** Los que pone o quita la ley laboral, y lo que pagan de más las empresas por ella (% del PIB; Fase 37). */
   laboral?: number;
   costeLaboral?: number;
+  /** Las que llegan o se van por lo demás que atrae o aleja: sueldos, energía, orden… (tanto por uno; Fase 55). */
+  entorno?: number;
   /** Los que pone o quita el sistema de pensiones (Fase 38). */
   pensiones?: number;
   /** Los que pone o quita la cobertura de la sanidad pública (Fase 39). */
@@ -205,7 +207,8 @@ export function empresasObjetivo(presupuesto: PresupuestoPais): number {
   const e = config.empresas;
   const deMas = presionEmpresas(presupuesto);
   return entre(
-    deMas > 0 ? 1 - e.salida * Math.max(0, deMas - e.tolerancia) : 1 - e.llegada * deMas,
+    (deMas > 0 ? 1 - e.salida * Math.max(0, deMas - e.tolerancia) : 1 - e.llegada * deMas) +
+      (presupuesto.efectos?.entorno ?? 0),
     e.minimo,
     e.maximo,
   );

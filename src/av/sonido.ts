@@ -127,6 +127,8 @@ export type Efecto =
   | 'abreEmpresa'
   | 'empresaApurada'
   | 'compraEmpresa'
+  | 'llegaInversion'
+  | 'seVaEmpresa'
   | 'fabricaNueva'
   | 'marVacio'
   | 'redNueva'
@@ -645,6 +647,32 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'ruido', inicio: 0.09, duracion: 0.08, frecuencia: 1700, volumen: 0.08 },
     { forma: 'sine', inicio: 0.24, duracion: 0.4, frecuencia: 1318.5, volumen: 0.09 },
     { forma: 'sine', inicio: 0.36, duracion: 0.48, frecuencia: 1760, volumen: 0.09 },
+  ],
+  // Una de fuera que llega: un avión que se acerca y dos notas que suben.
+  llegaInversion: [
+    {
+      forma: 'ruido',
+      inicio: 0,
+      duracion: 0.34,
+      frecuencia: 700,
+      frecuenciaFinal: 1500,
+      volumen: 0.07,
+    },
+    { forma: 'sine', inicio: 0.26, duracion: 0.26, frecuencia: 784, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.42, duracion: 0.44, frecuencia: 1174.7, volumen: 0.1 },
+  ],
+  // Una que se va a otro país: el mismo motor se aleja y las notas bajan.
+  seVaEmpresa: [
+    { forma: 'triangle', inicio: 0, duracion: 0.24, frecuencia: 392, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.18, duracion: 0.3, frecuencia: 293.7, volumen: 0.13 },
+    {
+      forma: 'ruido',
+      inicio: 0.36,
+      duracion: 0.5,
+      frecuencia: 1300,
+      frecuenciaFinal: 420,
+      volumen: 0.09,
+    },
   ],
   // Una que se queda sin dinero: tres golpes que bajan, como un motor que se ahoga.
   empresaApurada: [

@@ -62,10 +62,17 @@ export interface Empresa {
   plantilla?: number;
   meta?: number;
   rebaja?: number;
+  /** Lo que suben sus precios por tener menos rivales, tras una fusión (tanto por uno; Fase 55). */
+  suben?: number;
   /** Se quitó a sus dueños sin pagar: hasta cuándo dura el conflicto. */
   conflicto?: string;
-  /** La creó el Estado: cuándo abrió. */
+  /** La creó el Estado o la abrió una empresa de fuera: cuándo abrió. */
   nueva?: string;
+  /** El país de sus dueños, si son de fuera (Fase 55), y hasta cuándo tiene un trato especial y lo que cuesta al año. */
+  de?: string;
+  trato?: { hasta: string; anual: number };
+  /** Prometió no irse ni recortar plantilla hasta entonces. */
+  promete?: string;
   /** Lo que devuelve al año de un préstamo del Estado (dólares de 2010) y los meses que faltan. */
   debe?: { cuota: number; quedan: number };
   /** Lo que ha ganado al año en cada trimestre (millones de dólares; solo en el país del jugador). */
@@ -76,12 +83,14 @@ export interface Creando {
   id: string;
   rama: Rama;
   region: string;
-  tamano: TamanoPlan;
+  tamano?: TamanoPlan;
   desde: string;
   hasta: string;
   /** Lo que cuesta al año (dólares de 2010) y lo bien que debería ir (0 a 1). */
   anual: number;
   nota: number;
+  /** Si la abre una empresa de fuera (Fase 55): de qué país es, cómo se llama y lo que producirá (dólares de 2010). */
+  deFuera?: Pick<Empresa, 'nombre' | 'forma' | 'trato'> & { de: string; produce: number };
 }
 export interface CrisisEmpresa {
   id: string;
@@ -250,7 +259,8 @@ export function porQueGana(
   fecha: string,
 ): [factor: FactorEmpresa, puntos: number][] {
   const manda = mandaEnElla(e);
-  const nueva = e.nueva ? entre(1 - aniosEntre(e.nueva, fecha) / G.aniosNueva, 0, 1) : 0;
+  // (Las que abre una empresa de fuera ya saben hacerlo.)
+  const nueva = e.nueva && !e.de ? entre(1 - aniosEntre(e.nueva, fecha) / G.aniosNueva, 0, 1) : 0;
   const puntos: Record<FactorEmpresa, number> = {
     normal: deSector(e.rama).margen,
     encaje: G.encaje * (encajeDe(pais, estado, e.rama).nota - 0.55),
@@ -466,7 +476,7 @@ export function trimestreDeEmpresas(
       if (ahora) e.plantilla = cuatro(ahora);
       else delete e.plantilla;
     }
-    const baja = orden?.precios ?? 0;
+    const baja = (orden?.precios ?? 0) - (e.suben ?? 0);
     const bajaba = e.rebaja ?? 0;
     if (baja !== bajaba) {
       const ahora =
@@ -554,11 +564,12 @@ export function apuntarGastoEmpresas(
   const gasto = Math.round(
     suma((x.pagos ?? []).map((p) => (12 * p.coste) / p.meses)) +
       suma((x.obras ?? []).map((o) => o.anual)) -
-      suma(x.lista.map((e) => e.debe?.cuota ?? 0)) -
+      suma(x.lista.map((e) => (e.debe?.cuota ?? 0) - (e.trato?.anual ?? 0))) -
       (cobraElEstado(estado, cuentas) - yaEstaba),
   );
   // (Una diferencia pequeña, sin haber decidido nada, no cuenta.)
-  const quieto = !x.pagos && !x.obras && Math.abs(gasto) < 2e-5 * economia.pib;
+  const quieto =
+    !x.pagos && !x.obras?.some((o) => o.anual) && Math.abs(gasto) < 2e-5 * economia.pib;
   if (gasto && !quieto) {
     x.gasto = gasto;
     presupuesto.transversales.empresas = gasto * economia.nivelPrecios;
@@ -566,4 +577,13 @@ export function apuntarGastoEmpresas(
     delete x.gasto;
     delete presupuesto.transversales.empresas;
   }
+}
+/** Una empresa cierra: lo que hacía falta en su sector hasta que lo hacen otras. */
+export function cerrar(estado: ConEmpresas, e: Empresa): void {
+  const { empresas: x } = estado;
+  x.lista = x.lista.filter((y) => y !== e);
+  if (e.nueva) return;
+  const huecos = (x.huecos ??= {});
+  huecos[e.rama] =
+    Math.round(1e4 * ((huecos[e.rama] ?? 0) + config.crisis.cae * e.parte * e.tam)) / 1e4;
 }

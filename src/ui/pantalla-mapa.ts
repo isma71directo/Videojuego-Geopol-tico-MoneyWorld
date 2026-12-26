@@ -131,6 +131,7 @@ import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
 import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
 import { mirarEmpresa, vistaGrandesEmpresas } from './empresas-vista';
+import { vistaInversores } from './inversores-vista';
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
 import { vistaRegiones } from './regiones-vista';
@@ -214,6 +215,7 @@ import {
 } from '../sim/avisos';
 import { crearMovimientos } from './movimientos-mapa';
 import { crearContagio, flujosDe } from './contagio-mapa';
+import { crearMudanzas, mudanzaDe } from './mudanzas-mapa';
 import { crearMarcas } from './marcas-mapa';
 import type { Suceso } from '../sim/sucesos';
 import { confirmarSalidaDePartida, crearBarraPartida } from './barra-partida';
@@ -366,6 +368,19 @@ function datosCuadro(partida: Partida): DatosCuadro {
   };
 }
 
+/** Las noticias de la inversión de fuera y de las fusiones (Fase 55), con su propia pantalla. */
+const DE_INVERSION: ReadonlySet<string> = new Set([
+  'proyectoLlega',
+  'proyectoOferta',
+  'proyectoRechazado',
+  'proyectoGanado',
+  'proyectoPerdido',
+  'campanaInversion',
+  'sectorCerrado',
+  'sectorAbierto',
+  'fusionPedida',
+  'compraPedida',
+]);
 export function abrirPantallaMapa(
   alCerrar: () => void,
   opciones: OpcionesPantallaMapa = {},
@@ -757,6 +772,17 @@ export function abrirPantallaMapa(
         }
       },
       verEnElMapa: (hecho) => {
+        const mudanza = mudanzaDe(hecho);
+        if (mudanza?.de && mudanza.a) {
+          // (El viaje de la empresa, con los dos países a la vista.)
+          cerrarDespacho(true);
+          mapa.seleccionar(null);
+          mudanzas?.mostrar(hecho);
+          mapa.encuadrarEnlaces(mudanza.de, [mudanza.a]);
+          reproducir(mudanza.clase === 'llega' ? 'llegaInversion' : 'seVaEmpresa');
+          return;
+        }
+        if (mudanza) mudanzas?.mostrar(hecho);
         const lugar = claseDe(hecho.tipo) === 'decision' ? null : lugarDe(hecho);
         mapa.irA(
           lugar
@@ -1241,6 +1267,12 @@ export function abrirPantallaMapa(
       void abrirElemento('sectores', 'empresas');
     },
   });
+  /** La inversión de fuera y las fusiones (Fase 55). */
+  const verInversion = (que: 'ver' | 'verOferta' | 'verOperacion') => ({
+    texto: t(`juego.inversores.${que}`),
+    ir: 'sectores/inversion',
+    alPulsar: () => void abrirElemento('sectores', 'inversion'),
+  });
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1317,6 +1349,13 @@ export function abrirPantallaMapa(
     if (hecho?.epidemia) return verEpidemias;
     if (hecho?.ramas && partida) return verSector(hecho.ramas.rama);
     if (hecho?.industria && !hecho.votacion) return verPlanes;
+    if (hecho?.empresa && DE_INVERSION.has(hecho.tipo)) {
+      const { proyecto, operacion } = partida?.paises[partida.jugador.paisId]?.inversores ?? {};
+      if (hecho.tipo === 'proyectoLlega' && proyecto) return verInversion('verOferta');
+      if (/^(fusion|compra)Pedida$/.test(hecho.tipo) && operacion)
+        return verInversion('verOperacion');
+      return verInversion('ver');
+    }
     if (hecho?.empresa && !hecho.votacion)
       return verEmpresa(hecho.empresa, hecho.tipo === 'empresaEnCrisis');
     // (Un ciberataque sin resolver, o una red móvil que espera sus frecuencias: Fase 48.)
@@ -1928,6 +1967,20 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           },
         }).elemento,
     );
+    // La inversión de otros países y las fusiones (Fase 55).
+    ponerContenidoPestana(
+      'sectores',
+      'inversion',
+      () =>
+        vistaInversores({
+          ...gobierno,
+          lugares,
+          verEmpresa: (id) => {
+            mirarEmpresa(partida, id);
+            abrirElemento('sectores', 'empresas');
+          },
+        }).elemento,
+    );
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(
@@ -2165,6 +2218,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // El contagio de una crisis (tarea f28-t4), entre el mapa y las marcas.
   const contagio = partida ? crearContagio(mapa, partida) : null;
   if (contagio) lienzo.after(contagio.elemento);
+  // Las empresas que cambian de país o de dueños (tarea f55-t3).
+  const mudanzas = partida ? crearMudanzas(mapa, partida) : null;
+  if (mudanzas) lienzo.after(mudanzas.elemento);
   /** El país elegido en el mapa o, si no hay, el propio. */
   const paisQueSeMira = (): string | null =>
     (seleccion?.tipo === 'pais'
@@ -2241,6 +2297,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
     : null;
   if (propagacion) lienzo.after(propagacion.elemento);
+  const miPais = partida?.jugador.paisId;
   function refrescarMarcas(): void {
     marcas?.refrescar();
     yacimientos?.refrescar();
@@ -2248,6 +2305,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     if (nuevos.length > 0) {
       reproducir(nuevos.some((h) => h.contagia) ? 'contagio' : 'huidaEnElMapa');
     }
+    // (Las noticias del propio país ya suenan solas.)
+    const mudanza = mudanzas
+      ?.refrescar()
+      .find(({ hecho, de, a }) => hecho.pais !== miPais && (de === miPais || a === miPais));
+    if (mudanza) reproducir(mudanza.a === miPais ? 'llegaInversion' : 'seVaEmpresa');
   }
   let franja: FranjaNoticias | null = null;
   function ponerNoticias(): void {
@@ -2286,6 +2348,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   mapa.alDibujar = ({ fps, msUltimo, nivel }) => {
     marcas?.colocar();
     contagio?.colocar();
+    mudanzas?.colocar();
     movimientos?.refrescar();
     redes?.refrescar();
     redDeLuz?.refrescar();

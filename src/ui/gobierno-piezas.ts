@@ -18,6 +18,7 @@ import {
 import { dependeDe, dependientes } from '../sim/presidencia';
 import { personaDe } from '../sim/personas';
 import type { Ministerio } from '../sim/presupuesto';
+import { sonar } from './componentes/sonidos';
 import { el, type Hijo } from './dom';
 import { conSigno } from './hechos-vista';
 import { cargoDe, datosDelPais, nombreMinisterio } from './nombres-gobierno';
@@ -273,4 +274,26 @@ export function barraDeResultados(sale: Record<ResultadoLey, number>): HTMLEleme
       ...RESULTADOS.map((r, i) => el('li', { 'data-resultado': r }, texto[i]!)),
     ),
   );
+}
+/** Una lista para elegir, con su nombre. */
+export function desplegable(
+  nombre: string,
+  foco: string,
+  opciones: readonly (readonly [valor: string, texto: string])[],
+  actual: string,
+  alElegir: (valor: string) => void,
+): HTMLElement {
+  const elegir = el(
+    'select',
+    { class: 'lugar__lista', 'aria-label': nombre, 'data-foco': foco },
+    ...opciones.map(([valor, texto]) =>
+      el('option', { value: valor, ...(valor === actual ? { selected: '' } : {}) }, texto),
+    ),
+  );
+  elegir.addEventListener('change', () => {
+    sonar('pestana');
+    elegir.blur();
+    alElegir(elegir.value);
+  });
+  return el('label', { class: 'sectores__pais' }, el('span', {}, nombre), elegir);
 }

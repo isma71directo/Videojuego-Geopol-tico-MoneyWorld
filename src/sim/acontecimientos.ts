@@ -33,6 +33,7 @@ import { trasElCiberataque, type HechoTelecom } from './decidir-telecom';
 import type { HechoVivienda } from './decidir-vivienda';
 import type { HechoAgua } from './decidir-agua';
 import type { HechoEmpresa } from './decidir-empresas';
+import { ganasDeIrse, irse, quienSeIria } from './traslados';
 import type { HechoIndustria } from './decidir-industria';
 import type { HechoRamas } from './decidir-ramas';
 import type { HechoRecursos } from './decidir-recursos';
@@ -233,6 +234,8 @@ export interface Previsto {
   intensidad: number;
   /** Su fuerza exacta, de 1 a 5, si no es la de su intensidad (una huelga, según lo que para). */
   exacta?: number;
+  /** Si es una gran empresa que se va a otro país (Fase 55): cuál, a dónde y por qué. */
+  empresa?: HechoEmpresa;
 }
 
 /** Algo que sigue haciendo efecto durante unos meses. */
@@ -347,6 +350,8 @@ export function probabilidadAlMes(
     (definicion.clase === 'protesta' ? malestar(estado) * frenaElControl(estado, 'protestas') : 1) *
     // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
     tentacion(tipo, estado.presupuesto) *
+    // (Y según lo demás que atrae o aleja: sueldos, energía, orden, trato… Fase 55.)
+    (tipo === 'traslado' ? ganasDeIrse(estado) : 1) *
     // (Y lo que se hace para evitarlo: tarea f33-t1.)
     (estado.prevencion?.[tipo] ?? 1) *
     // (Y lo que hacen los sindicatos, las empresas o las regiones: tarea f34-t1.)
@@ -455,6 +460,8 @@ export function anotar(partida: Partida, hecho: Acontecimiento): void {
 export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | null {
   const estado = partida.paises[previsto.pais];
   if (!conDatos(estado)) return null;
+  // (Una gran empresa que ya había avisado se va: Fase 55.)
+  if (previsto.empresa && previsto.tipo !== 'traslado') return irse(partida, previsto);
   const { economia, presupuesto } = estado;
   const d = DEFINICION[previsto.tipo];
   const impacto = impactoDe(previsto, estado);
@@ -490,6 +497,10 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
     pib: economia.pib / pibAntes - 1,
     popularidad: impacto.popularidad,
   };
+  if (tipo === 'traslado') {
+    const empresa = quienSeIria(partida, pais, lugar, fecha);
+    if (empresa) hecho.empresa = empresa;
+  }
   if (tipo === 'apagon' && conEnergia(estado)) {
     const apagon = dondeSeVa(estado, intensidad, lugar);
     hecho.energia = { apagon };

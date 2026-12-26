@@ -838,6 +838,10 @@
           "empresas": {
             "titulo": "Empresas",
             "texto": "Las grandes empresas del país: comprar, vender, dar órdenes a las del Estado, rescatarlas y crear otras nuevas."
+          },
+          "inversion": {
+            "titulo": "Inversión",
+            "texto": "Lo que atrae a las empresas de otros países, las que buscan dónde abrir y las fusiones que necesitan permiso."
           }
         }
       },
@@ -2623,7 +2627,9 @@
         "traslado": {
           "nombre": "Una gran empresa amenaza con trasladarse",
           "titular": "Una gran empresa de {lugar} amenaza con abandonar {pais}",
-          "texto": "La dirección afirma que en otro país pagaría menos impuestos. Su marcha supondría la pérdida de los empleos."
+          "texto": "La dirección afirma que en otro país pagaría menos impuestos. Su marcha supondría la pérdida de los empleos.",
+          "titularEmpresa": "{empresa} amenaza con irse a {paisA}",
+          "textoEmpresa": "La dirección afirma que allí {motivoEmpresa}. Su marcha supondría la pérdida de los empleos."
         },
         "manifestaciones": {
           "nombre": "Manifestaciones",
@@ -4184,6 +4190,91 @@
           "nombre": "Cierre de una gran empresa",
           "titular": "Cierra {empresa}",
           "texto": "Se pierden sus empleos y su sector produce menos. Con los años, otras empresas ocupan su sitio."
+        },
+        "proyectoLlega": {
+          "nombre": "Una empresa de fuera busca sitio",
+          "titular": "{empresa}, de {paisDe}, busca dónde abrir",
+          "texto": "Compara varios países antes de decidir. Se le puede ofrecer suelo, dinero o una rebaja de impuestos, o dejar que decida sola."
+        },
+        "proyectoOferta": {
+          "nombre": "Oferta a una empresa de fuera",
+          "titular": "{pais} hace una oferta a {empresa}",
+          "texto": "Oferta: {ofertaEmpresa}. La empresa decidirá en un mes como máximo."
+        },
+        "proyectoRechazado": {
+          "nombre": "Inversión rechazada",
+          "titular": "{pais} rechaza la inversión de {empresa}",
+          "texto": "La empresa buscará otro país y las demás confían algo menos."
+        },
+        "proyectoGanado": {
+          "nombre": "Una empresa de fuera se instala en el país",
+          "titular": "{empresa} abrirá en {pais}",
+          "texto": "La empresa, de {paisDe}, empieza a construir. Tardará entre uno y dos años en abrir."
+        },
+        "proyectoPerdido": {
+          "nombre": "Una empresa de fuera se va a otro país",
+          "titular": "{empresa} abrirá en {paisA}",
+          "texto": "La empresa prefiere ese país porque {motivoEmpresa}."
+        },
+        "inversionAbre": {
+          "nombre": "Abre una empresa de fuera",
+          "titular": "{empresa}, de {paisDe}, abre en {pais}",
+          "texto": "Empieza a producir y a contratar."
+        },
+        "campanaInversion": {
+          "nombre": "Campaña para atraer empresas",
+          "titular": "{pais} busca empresas en otros países",
+          "texto": "Durante un año, el Gobierno ofrece el país a empresas de un sector: {sectorEmpresa}."
+        },
+        "sectorCerrado": {
+          "nombre": "Sector cerrado a los de fuera",
+          "titular": "{pais} cierra un sector a las empresas de otros países",
+          "texto": "Ninguna empresa de fuera podrá abrir ni comprar en este sector: {sectorEmpresa}."
+        },
+        "sectorAbierto": {
+          "nombre": "Sector abierto a los de fuera",
+          "titular": "{pais} vuelve a abrir un sector a las empresas de otros países",
+          "texto": "Las empresas de fuera ya pueden abrir y comprar en este sector: {sectorEmpresa}."
+        },
+        "fusionPedida": {
+          "nombre": "Dos empresas se quieren unir",
+          "titular": "{empresa} quiere comprar a su rival {otraEmpresa}",
+          "texto": "Juntas ganarían más, pero habría menos competencia. El Gobierno puede autorizarlo, poner condiciones o impedirlo."
+        },
+        "compraPedida": {
+          "nombre": "Compra desde otro país",
+          "titular": "{otraEmpresa}, de {paisDe}, quiere comprar {empresa}",
+          "texto": "El Gobierno puede autorizarlo, poner condiciones o impedirlo."
+        },
+        "fusionHecha": {
+          "nombre": "Unión de dos empresas",
+          "titular": "{empresa} compra a su rival {otraEmpresa}",
+          "texto": "{respuestaEmpresa}"
+        },
+        "compraDeFuera": {
+          "nombre": "Una empresa pasa a manos de otro país",
+          "titular": "{otraEmpresa}, de {paisDe}, compra {empresa}",
+          "texto": "{respuestaEmpresa}"
+        },
+        "fusionBloqueada": {
+          "nombre": "Unión impedida",
+          "titular": "{pais} impide que {empresa} compre a {otraEmpresa}",
+          "texto": "Todo sigue como estaba. Las empresas confían algo menos en el Gobierno."
+        },
+        "compraBloqueada": {
+          "nombre": "Compra impedida",
+          "titular": "{pais} impide la venta de {empresa} a {otraEmpresa}",
+          "texto": "La empresa sigue siendo del país, pero se queda sin ese dinero. Las empresas confían algo menos en el Gobierno."
+        },
+        "operacionRota": {
+          "nombre": "Renuncia por las condiciones",
+          "titular": "{empresa} y {otraEmpresa} renuncian a la operación",
+          "texto": "Las condiciones del Gobierno no les convienen. Todo sigue como estaba."
+        },
+        "empresaSeVa": {
+          "nombre": "Una gran empresa se va",
+          "titular": "{empresa} se va a {paisA}",
+          "texto": "Cierra en el país y abre allí porque {motivoEmpresa}. Su sector lo notará durante años."
         }
       },
       "clases": {
@@ -4319,7 +4410,11 @@
         "empresaGana": "Gana al año",
         "empresaPierde": "Pierde al año",
         "empresaVenta": "Dinero cobrado",
-        "empresaTamano": "Tamaño"
+        "empresaTamano": "Tamaño",
+        "empresaInvierte": "Inversión",
+        "empresaDe": "De",
+        "empresaOferta": "Oferta",
+        "empresaFuturos": "Empleos previstos"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -4418,7 +4513,8 @@
         "servicio": "{ministerio} {puntos}",
         "riesgo": "{parte} de probabilidad de {tipo}",
         "cobra": "Se recuperan {dinero}",
-        "repite": "{parte} de probabilidad de que se repita"
+        "repite": "{parte} de probabilidad de que se repita",
+        "seVa": "{parte} de probabilidad de perderla"
       },
       "opciones": {
         "negociar": "Negociar",
@@ -7931,7 +8027,9 @@
           "peticion": "Fin del plazo para recibir a {con}",
           "respuesta": "Fin del plazo para responder: {hecho}",
           "finAccion": "Fin de una medida: {accion}",
-          "empresa": "Último día para decidir sobre {empresa}"
+          "empresa": "Último día para decidir sobre {empresa}",
+          "proyecto": "{empresa} decide dónde abrir",
+          "operacion": "Último día para decidir sobre {empresa}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -7947,7 +8045,9 @@
           "peticion": "Petición",
           "respuesta": "Respuesta",
           "finAccion": "Medida",
-          "empresa": "Empresa"
+          "empresa": "Empresa",
+          "proyecto": "Inversión",
+          "operacion": "Empresa"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -11909,7 +12009,8 @@
       "dueno": {
         "privada": "Privada",
         "estado": "Del Estado",
-        "parte": "{n} del Estado"
+        "parte": "{n} del Estado",
+        "deFuera": "De {pais}"
       },
       "sitio": "{sector} · {region}",
       "ficha": {
@@ -12089,6 +12190,181 @@
         "empleo": "dar más empleo",
         "precios": "bajar sus precios",
         "invertir": "invertir más"
+      },
+      "deFuera": "La abrió una empresa de {pais} en {fecha}."
+    },
+    "inversores": {
+      "sinDatos": "No hay datos de la inversión en este país.",
+      "ver": "Ver la inversión de fuera",
+      "verOferta": "Decidir la oferta",
+      "verOperacion": "Decidir la operación",
+      "cifras": {
+        "atractivo": "Atractivo del país",
+        "de100": "{n} de 100",
+        "puesto": "Puesto en el mundo",
+        "puestoDe": "{n}.º de {total}",
+        "desde": "Desde 2010",
+        "llega": "Inversión de fuera al año",
+        "empleos": "Empleos en empresas de fuera"
+      },
+      "atrae": {
+        "titulo": "Lo que atrae a las empresas",
+        "nota": "50 es un país normal. Cada barra suma o resta puntos. Si el atractivo baja, llegan menos empresas y las del país se van antes.",
+        "comparar": "Comparar con",
+        "suyo": "{pais}: {n}",
+        "total": "Atractivo",
+        "mejor": "{pais} atrae más en: {cosas}.",
+        "igual": "{pais} no atrae más en nada.",
+        "serie": "Atractivo desde 2010",
+        "serieNombre": "Atractivo"
+      },
+      "factores": {
+        "impuestos": "Impuestos",
+        "sueldos": "Sueldos",
+        "energia": "Energía",
+        "formacion": "Formación",
+        "comunicaciones": "Comunicaciones",
+        "mercado": "Mercado",
+        "orden": "Orden y estabilidad",
+        "confianza": "Confianza",
+        "trato": "Trato a las empresas"
+      },
+      "factorAyuda": {
+        "impuestos": "Lo que pagan las empresas. Se cambia en Economía y Hacienda › Impuestos.",
+        "sueldos": "Dependen de lo rico que es el país, del salario mínimo y de lo que cuesta contratar.",
+        "energia": "Depende de las centrales, de la red y del precio de la luz.",
+        "formacion": "Depende de Educación: tarda años en cambiar.",
+        "comunicaciones": "Carreteras, trenes, puertos, aeropuertos e internet.",
+        "mercado": "Lo que compra el país. Crece con la economía.",
+        "orden": "Depende de la policía, de la popularidad del Gobierno y de las epidemias.",
+        "confianza": "Depende de la prima de riesgo y de lo que esperan las empresas.",
+        "trato": "Baja al pasar empresas al Estado sin pagar y al cerrar sectores a los de fuera."
+      },
+      "motivos": {
+        "impuestos": "paga menos impuestos",
+        "sueldos": "los sueldos son más bajos",
+        "energia": "la energía es más barata",
+        "formacion": "los trabajadores tienen más formación",
+        "comunicaciones": "las comunicaciones son mejores",
+        "mercado": "el mercado es más grande",
+        "orden": "hay más orden y estabilidad",
+        "confianza": "hay más confianza en la economía",
+        "trato": "el trato a las empresas es mejor"
+      },
+      "proyecto": {
+        "titulo": "Una empresa busca dónde abrir",
+        "quien": "{empresa}, de {pais}",
+        "que": "{sector} · {region}",
+        "buscada": "Llega por la campaña.",
+        "texto": "Compara varios países. Con una oferta, decide en un mes; sin ella, el {fecha}.",
+        "invierte": "Invertiría",
+        "empleos": "Empleos",
+        "decide": "Decide el",
+        "valora": "Lo que más valora",
+        "probabilidad": "Probabilidad de que elija cada país",
+        "conOferta": "Con la oferta actual",
+        "ofertas": {
+          "nada": "Sin ofrecer nada",
+          "suelo": "Suelo preparado",
+          "impuestos": "Rebaja de impuestos",
+          "dinero": "Ayuda en dinero"
+        },
+        "explica": {
+          "nada": "Que decida con lo que ya tiene el país.",
+          "suelo": "El terreno con luz, agua y accesos.",
+          "impuestos": "Paga menos impuestos durante {n} años.",
+          "dinero": "El Estado paga una parte de lo que invierte."
+        },
+        "prefiere": "Es lo que más valora",
+        "gana": "Probabilidad",
+        "cuesta": "Cuesta una vez",
+        "alAnio": "Deja de pagar al año",
+        "popularidad": "Popularidad",
+        "gratis": "Nada",
+        "ofrecer": "Ofrecer",
+        "ofrecido": "Es la oferta actual",
+        "soloSiViene": "Solo se paga si la empresa viene al país.",
+        "rechazar": "Rechazar la inversión",
+        "rechazarNota": "La empresa se va y las demás confían algo menos."
+      },
+      "campana": {
+        "titulo": "Buscar empresas en otros países",
+        "texto": "Durante un año, el Gobierno ofrece el país a empresas de un sector. Las que llegan lo miran con mejores ojos.",
+        "sector": "Sector",
+        "region": "Región",
+        "mejores": "Donde el país encaja mejor",
+        "cuesta": "Cuesta",
+        "dura": "Dura",
+        "meses": "{n} meses",
+        "llega": "Probabilidad de que venga alguna",
+        "encaje": "Lo que el país tiene para el sector",
+        "hacer": "Empezar la campaña",
+        "enMarcha": "En marcha: {sector}, hasta {fecha}.",
+        "hanVenido": "Empresas que han venido a mirar: {n}.",
+        "no": {
+          "ya": "Ya hay una campaña en marcha.",
+          "pronto": "Se puede hacer otra desde el {fecha}.",
+          "cerrado": "Ese sector está cerrado a las empresas de otros países."
+        },
+        "esperando": "Actualmente ninguna empresa de fuera busca sitio en el país."
+      },
+      "operacion": {
+        "fusion": "Dos empresas se quieren unir",
+        "deFuera": "Una empresa de fuera quiere comprar una del país",
+        "quienFusion": "{empresa} quiere comprar a su rival {otra}",
+        "quienFuera": "{otra}, de {pais}, quiere comprar {empresa}",
+        "textoFusion": "Juntas ganarían más y aguantarían mejor, pero habría menos competencia: suben los precios y sobran empleos.",
+        "textoFuera": "Llega dinero y la empresa aguanta mejor, pero la dirección pasa a otro país y podría cerrar aquí con más facilidad.",
+        "delicado": "Es un sector delicado: a la población le importa quién lo controla.",
+        "plazo": "Sin una decisión antes del {fecha}, queda autorizada.",
+        "respuestas": {
+          "autorizar": "Autorizar",
+          "condiciones": "Autorizar con condiciones",
+          "bloquear": "Impedir"
+        },
+        "explica": {
+          "autorizar": "Sin condiciones: deciden las empresas.",
+          "condiciones": "Durante cuatro años no pueden despedir, subir precios por la unión ni irse a otro país.",
+          "bloquear": "Todo sigue como está. Las empresas confían algo menos."
+        },
+        "empleos": "Empleos",
+        "precios": "Sus precios",
+        "gana": "Gana por cada 100 vendidos",
+        "popularidad": "Popularidad",
+        "confianza": "Confianza de las empresas",
+        "renuncia": "Probabilidad de que renuncien",
+        "igual": "Igual"
+      },
+      "cierre": {
+        "titulo": "Sectores cerrados a los de fuera",
+        "texto": "En un sector cerrado, ninguna empresa de otro país puede abrir ni comprar. Protege las del país, pero el atractivo baja.",
+        "ninguno": "Actualmente no hay ningún sector cerrado.",
+        "elegir": "Sector",
+        "cerrar": "Cerrar el sector",
+        "abrir": "Volver a abrir",
+        "desde": "Cerrado desde {fecha}",
+        "popularidad": "Popularidad",
+        "confianza": "Confianza de las empresas",
+        "atractivo": "Atractivo",
+        "puntos": "{n} puntos",
+        "pronto": "Se puede cambiar desde el {fecha}.",
+        "delicado": "Sector delicado: la población lo agradece más."
+      },
+      "deFuera": {
+        "titulo": "Empresas de otros países",
+        "ninguna": "Todavía no hay grandes empresas de otros países.",
+        "de": "De {pais}",
+        "empleos": "{n} empleos",
+        "trato": "Paga menos impuestos hasta {fecha}: {n} al año.",
+        "promete": "Prometió quedarse hasta {fecha}.",
+        "obra": "Abre en {fecha}",
+        "obras": "Están construyendo",
+        "verla": "Ver la empresa"
+      },
+      "noticia": {
+        "autorizar": "El Gobierno lo autoriza sin condiciones.",
+        "condiciones": "Durante cuatro años no podrá despedir, subir precios por la unión ni irse a otro país.",
+        "bloquear": "El Gobierno lo impide."
       }
     }
   },
@@ -12402,7 +12678,10 @@
       "reconvertir": "Reconversión",
       "empresa-publica": "Empresa pública",
       "persiana": "Empresa que cierra",
-      "salvavidas": "Rescate"
+      "salvavidas": "Rescate",
+      "fabrica-fuera": "Una empresa llega de fuera",
+      "empresa-se-va": "Una empresa se va",
+      "fusion": "Unión de empresas"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -12563,7 +12842,9 @@
       "cierraEmpresa": "Una empresa cierra",
       "abreEmpresa": "Una empresa abre",
       "empresaApurada": "Una empresa sin dinero",
-      "compraEmpresa": "Compra o venta de una empresa"
+      "compraEmpresa": "Compra o venta de una empresa",
+      "llegaInversion": "Llega una inversión",
+      "seVaEmpresa": "Una empresa se va"
     },
     "economia": {
       "titulo": "Economía de un país",

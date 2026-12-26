@@ -11,6 +11,7 @@ import { nombreRegion } from '../sim/regiones';
 import { el } from './dom';
 import { porCiento } from './gobierno-piezas';
 import { svg } from './componentes/graficos';
+import { nombrePais } from './hechos-vista';
 import { ICONO_RAMA, nombreRama } from './nombres-ramas';
 
 const v = 'juego.empresas';
@@ -122,10 +123,26 @@ export function datosDeEmpresas({
         })
       : t(`${v}.verbos.crea`, { sector: nombreRama(h.rama).toLocaleLowerCase('es') }),
     ...(h.region ? { region: nombreRegion(h.region) } : {}),
+    paisDe: h.de ? nombrePais(h.de) : '',
+    paisA: h.a ? nombrePais(h.a) : '',
+    motivoEmpresa: h.motivo ? t(`juego.inversores.motivos.${h.motivo}`) : '',
+    otraEmpresa: h.otra ? nombreEmpresa({ ...h, ...h.otra }) : '',
+    ofertaEmpresa: h.oferta
+      ? t(`juego.inversores.proyecto.ofertas.${h.oferta}`).toLocaleLowerCase('es')
+      : '',
+    respuestaEmpresa: h.respuesta ? t(`juego.inversores.noticia.${h.respuesta}`) : '',
   };
 }
 const conNombre = (h: HechoEmpresa): h is HechoEmpresa & ConNombre =>
   h.nombre !== undefined && h.forma !== undefined;
+/** Aquí los empleos son los que se pierden. */
+const PIERDEN: ReadonlySet<Acontecimiento['tipo']> = new Set([
+  'empresaCierra',
+  'empresaSeVa',
+  'traslado',
+  'fusionHecha',
+  'compraDeFuera',
+]);
 /** Las cifras de un hecho sobre una empresa. */
 export function cifrasDeEmpresas(
   h: HechoEmpresa | undefined,
@@ -141,11 +158,16 @@ export function cifrasDeEmpresas(
       'neutro',
     ]);
   if (h.venta) cifras.push(['empresaVenta', dolares(h.venta), 'bien']);
+  if (h.oferta && h.oferta !== 'nada')
+    cifras.push(['empresaOferta', t(`juego.inversores.proyecto.ofertas.${h.oferta}`), 'neutro']);
+  if (h.invierte) cifras.push(['empresaInvierte', dolares(h.invierte), 'neutro']);
   if (h.empleos) {
     const n = enteros(Math.abs(h.empleos));
-    if (tipo === 'empresaCierra') cifras.push(['empresaPerdidos', n, 'mal']);
+    if (PIERDEN.has(tipo)) cifras.push(['empresaPerdidos', n, 'mal']);
     else if (tipo === 'empresaRescatada' || tipo === 'empresaConComprador')
       cifras.push(['empresaSalvados', n, 'bien']);
+    else if (tipo === 'proyectoLlega' || tipo === 'proyectoGanado')
+      cifras.push(['empresaFuturos', n, 'bien']);
     else if (tipo === 'ordenEmpresa')
       cifras.push([
         'empresaEmpleos',

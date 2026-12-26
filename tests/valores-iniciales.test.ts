@@ -244,6 +244,7 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       recursos: partida.paises.ESP!.recursos,
       ramas: partida.paises.ESP!.ramas,
       empresas: partida.paises.ESP!.empresas,
+      inversores: partida.paises.ESP!.inversores,
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
       // Y su ley laboral (Fase 37).

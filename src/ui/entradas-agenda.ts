@@ -73,6 +73,8 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   tribunales: 'ley',
   huelga: 'megafono',
   empresa: 'persiana',
+  proyecto: 'fabrica-fuera',
+  operacion: 'fusion',
   firma: 'contrato',
   tipos: 'banco',
   gobernador: 'banco',
@@ -85,7 +87,13 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   finAccion: 'ministros',
 };
 /** Las que son un plazo que se acaba. */
-const PLAZOS: ReadonlySet<ClaseFecha> = new Set(['empresa', 'promesa', 'peticion', 'respuesta']);
+const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
+  'empresa',
+  'operacion',
+  'promesa',
+  'peticion',
+  'respuesta',
+]);
 
 /** Lo que cambia de una clase a otra: cómo se dice y a dónde lleva. */
 function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
@@ -103,6 +111,10 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       };
     case 'empresa':
       return { texto: texto({ empresa: nombreEmpresa(x.empresa) }), ir: 'sectores/empresas' };
+    case 'proyecto':
+      return { texto: texto({ empresa: nombreEmpresa(x.proyecto) }), ir: 'sectores/inversion' };
+    case 'operacion':
+      return { texto: texto({ empresa: nombreEmpresa(x.empresa) }), ir: 'sectores/inversion' };
     case 'firma':
       return {
         texto: texto({

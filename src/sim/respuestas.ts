@@ -36,7 +36,7 @@ import { frenarDesplome, medidaDeLaIa, type MedidaBolsa } from './bolsa';
 import { anotarDecision } from './decisiones-ia';
 import { comprarParaElEstado } from './inversion';
 import { cambiarConfianza, golpear, pibNominal } from './economia';
-import { sumarDias } from './efectos';
+import { sumarDias, sumarMeses } from './efectos';
 import type { Partida } from './partida';
 import { perderHabitantes } from './demografia';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
@@ -157,6 +157,18 @@ export function costeOpcion(
   return (efectoOpcion(hecho, opcion)?.coste ?? 0) * pibNominal(estado.economia) * pesoDe(hecho);
 }
 
+/** El riesgo de que acabe en algo peor (si es una gran empresa que se quiere ir, según lo que gana con irse). */
+const riesgoDe = (
+  { empresa }: Pick<Acontecimiento, 'empresa'>,
+  { riesgo = 0, deriva }: EfectoOpcion,
+): number =>
+  empresa && deriva !== 'traslado' ? entre(riesgo * (empresa.tienta ?? 1), 0, 0.97) : riesgo;
+/** Se queda: lo ha prometido, durante unos años (más, si ha cobrado por ello). */
+function prometer(estado: PaisConDatos, { empresa, fecha }: Acontecimiento, opcion: Opcion): void {
+  const suya = estado.empresas?.lista.find((e) => e.id === empresa?.id);
+  if (suya) suya.promete = sumarMeses(fecha, opcion === 'pagar' ? 60 : 36);
+}
+
 /** Lo que trae una respuesta (para enseñarlo antes de elegir). */
 export function preverOpcion(
   estado: Pick<PaisConDatos, 'economia'>,
@@ -174,7 +186,7 @@ export function preverOpcion(
   return {
     coste: costeOpcion(estado, hecho, opcion),
     popularidad: efecto.popularidad * Math.sqrt(pesoDe(hecho)),
-    riesgo: efecto.riesgo ?? 0,
+    riesgo: riesgoDe(hecho, efecto),
     deriva: efecto.deriva ?? null,
     servicio: efecto.servicio ?? {},
   };
@@ -374,12 +386,17 @@ function elegirOpcion(
   emergencia.opcion = opcion;
   emergencia.cerrada = true;
   // Puede acabar en algo peor unos días después.
-  if (efecto.deriva && azar.probabilidad(efecto.riesgo ?? 0)) {
+  const sale = !!efecto.deriva && azar.probabilidad(riesgoDe(hecho, efecto));
+  const { empresa } = hecho;
+  const seVa = sale && efecto.deriva !== 'traslado';
+  if (empresa && !seVa && opcion !== 'dejar') prometer(estado, hecho, opcion);
+  if (sale) {
     partida.previstos = [
       ...(partida.previstos ?? []),
       {
-        tipo: efecto.deriva,
+        tipo: efecto.deriva!,
         pais: hecho.pais,
+        ...(empresa && seVa ? { empresa } : {}),
         fecha: sumarDias(hecho.fecha, config.dias.elegir + azar.entero(2, 20)),
         lugar: hecho.lugar,
         intensidad: entre(hecho.intensidad + azar.entero(-1, 1), 1, 5),

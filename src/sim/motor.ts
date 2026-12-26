@@ -214,6 +214,7 @@ const CAMBIA_AL_DECIDIR = {
   recursos: true,
   ramas: true,
   empresas: true,
+  inversores: true,
   alerta: true,
   deudaAjena: true,
   pedido: true,

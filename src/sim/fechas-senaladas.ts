@@ -10,6 +10,7 @@ import type { Acuerdo } from './acuerdos';
 import { solicitudDe } from './agenda-reuniones';
 import { sumarMeses } from './efectos';
 import type { Empresa } from './empresas';
+import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
 import type { Huelga } from './huelgas';
 import type { Tramite } from './medidas';
@@ -32,6 +33,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'huelga'; huelga: Huelga }
   /** Cierra una gran empresa sin dinero si no se decide nada (Fase 54). */
   | { clase: 'empresa'; empresa: Empresa }
+  /** Una empresa de fuera elige dónde abrir, o se da por buena una fusión o una compra (Fase 55). */
+  | { clase: 'proyecto'; proyecto: Proyecto }
+  | { clase: 'operacion'; operacion: Operacion; empresa: Empresa }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -87,6 +91,18 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   const empresa = crisis && lista.find((e) => e.id === crisis.id);
   if (crisis && empresa) {
     fechas.push({ id: `empresa-${empresa.id}`, dia: crisis.hasta, clase: 'empresa', empresa });
+  }
+  const { proyecto, operacion } = estado.inversores ?? {};
+  if (proyecto) {
+    fechas.push({ id: 'proyecto', dia: proyecto.hasta, clase: 'proyecto', proyecto });
+  }
+  if (operacion) {
+    const { compra, vendida } = operacion;
+    const suya = lista.find((e) => e.id === (compra ?? vendida));
+    if (suya) {
+      const dia = operacion.hasta;
+      fechas.push({ id: 'operacion', dia, clase: 'operacion', operacion, empresa: suya });
+    }
   }
 
   const { firmas = [], promesas = [], acuerdos = [] } = estado.reuniones ?? {};

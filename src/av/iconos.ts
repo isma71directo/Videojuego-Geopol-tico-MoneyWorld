@@ -169,6 +169,9 @@ import ciencia from './iconos/ciencia.svg?raw';
 import trabajo from './iconos/trabajo.svg?raw';
 import industria from './iconos/industria.svg?raw';
 import empresaPublica from './iconos/empresa-publica.svg?raw';
+import empresaSeVa from './iconos/empresa-se-va.svg?raw';
+import fabricaFuera from './iconos/fabrica-fuera.svg?raw';
+import fusion from './iconos/fusion.svg?raw';
 import persiana from './iconos/persiana.svg?raw';
 import planIndustrial from './iconos/plan-industrial.svg?raw';
 import salvavidas from './iconos/salvavidas.svg?raw';
@@ -377,6 +380,9 @@ const ICONOS = {
   industria,
   'plan-industrial': planIndustrial,
   'empresa-publica': empresaPublica,
+  'empresa-se-va': empresaSeVa,
+  'fabrica-fuera': fabricaFuera,
+  fusion,
   persiana,
   salvavidas,
   reconvertir,

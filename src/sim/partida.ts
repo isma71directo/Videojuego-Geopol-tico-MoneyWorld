@@ -44,6 +44,7 @@ import { ponerVivienda, type Vivienda } from './vivienda';
 import { ponerAgua, type Agua } from './agua';
 import { ponerMinerales, type MercadoDeMinerales } from './mercado-recursos';
 import { ponerEmpresas, type Empresas } from './empresas';
+import { ponerInversores, type Inversores } from './inversores';
 import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
 import { ponerRecursos, type Recursos } from './recursos';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
@@ -227,6 +228,8 @@ export interface EstadoPais extends ValoresIniciales {
   ramas?: Ramas;
   /** Sus grandes empresas (Fase 54). */
   empresas?: Empresas;
+  /** Lo que atrae a las empresas de otros países y lo que se decide sobre ellas (Fase 55). */
+  inversores?: Inversores;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -393,6 +396,7 @@ export function crearPartida(
   ponerReuniones(partida);
   ponerRamas(partida);
   ponerEmpresas(partida);
+  ponerInversores(partida);
   return partida;
 }
 
