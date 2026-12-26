@@ -220,6 +220,14 @@ describe('las visitas oficiales', () => {
     expect(pais(mal).popularidad!).toBeLessThan(gusta);
   });
 
+  it('la popularidad cambia lo que dice la noticia, una sola vez', () => {
+    const partida = nueva();
+    const antes = pais(partida).popularidad!;
+    const hecho = celebrarVisita(partida, visitar('MEX'), fijo(0));
+    expect(hecho.popularidad).toBeGreaterThan(0);
+    expect(pais(partida).popularidad! - antes).toBeCloseTo(hecho.popularidad, 6);
+  });
+
   it('cada motivo sirve para una cosa', () => {
     const partida = nueva();
     const p = (motivo: Visita['motivo'], con = 'ARG') =>

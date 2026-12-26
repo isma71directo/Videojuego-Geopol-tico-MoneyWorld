@@ -8,7 +8,7 @@
  *
  * Motor puro, sin interfaz; parámetros en «visitas», en src/sim/config/diplomacia.json.
  */
-import { cambiarPopularidad, conDatos, type Acontecimiento } from './acontecimientos';
+import type { Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import { conComercio } from './comercio';
 import config from './config/diplomacia.json';
@@ -209,12 +209,9 @@ export function anotarDiplomacia(
   { coste = 0, intensidad = 2, popularidad = 0 } = {},
 ): Acontecimiento {
   const { fecha } = partida;
-  const hecho = anotarDecision(partida, pais, tipo, {
+  return anotarDecision(partida, pais, tipo, {
     ...{ fecha, coste, intensidad, popularidad, diplomacia },
   });
-  const estado = partida.paises[pais];
-  if (popularidad && conDatos(estado)) cambiarPopularidad(estado, hecho.id, popularidad);
-  return hecho;
 }
 
 /** Llega el día: la visita sale bien, regular o mal. */
