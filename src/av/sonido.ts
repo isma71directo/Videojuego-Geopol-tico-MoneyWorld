@@ -134,6 +134,9 @@ export type Efecto =
   | 'agendaPuesta'
   | 'banderaSube'
   | 'fanfarria'
+  | 'firmaTratado'
+  | 'llegaAvion'
+  | 'flashes'
   | 'llegaInversion'
   | 'sirenaBarco'
   | 'seVaEmpresa'
@@ -717,6 +720,34 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0, duracion: 0.05, frecuencia: 1400, volumen: 0.05 },
     { forma: 'triangle', inicio: 0.07, duracion: 0.05, frecuencia: 1700, volumen: 0.05 },
     { forma: 'sine', inicio: 0.15, duracion: 0.15, frecuencia: 784, volumen: 0.1 },
+  ],
+  // La firma de un tratado: la pluma sobre el papel, dos veces, el sello y un acorde (tarea f59-t4).
+  firmaTratado: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 4200, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.18, duracion: 0.14, frecuencia: 3600, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.4, duracion: 0.05, frecuencia: 500, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0.46, duracion: 0.4, frecuencia: 392, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.46, duracion: 0.4, frecuencia: 493.9, volumen: 0.08 },
+    { forma: 'sine', inicio: 0.5, duracion: 0.38, frecuencia: 587.3, volumen: 0.1 },
+  ],
+  // Llega el avión de una visita oficial: el motor que se apaga y dos notas de la guardia.
+  llegaAvion: [
+    {
+      forma: 'ruido',
+      inicio: 0,
+      duracion: 0.5,
+      frecuencia: 1800,
+      frecuenciaFinal: 260,
+      volumen: 0.09,
+    },
+    { forma: 'square', inicio: 0.46, duracion: 0.12, frecuencia: 392, volumen: 0.05 },
+    { forma: 'square', inicio: 0.6, duracion: 0.28, frecuencia: 523.3, volumen: 0.05 },
+  ],
+  // Los flashes de los fotógrafos en una cumbre.
+  flashes: [
+    { forma: 'ruido', inicio: 0, duracion: 0.04, frecuencia: 5200, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.09, duracion: 0.04, frecuencia: 4600, volumen: 0.06 },
+    { forma: 'ruido', inicio: 0.21, duracion: 0.04, frecuencia: 5600, volumen: 0.06 },
   ],
   // La bandera de una embajada nueva sube por el mástil.
   banderaSube: [

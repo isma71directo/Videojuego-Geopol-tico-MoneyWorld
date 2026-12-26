@@ -1,0 +1,213 @@
+/* El recibimiento de una visita oficial y la mesa de una cumbre (tarea f59-t4). */
+.escena-visita {
+  display: block;
+  inline-size: 100%;
+  block-size: 150px;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-visita__ciudad {
+  fill: #25324a;
+}
+
+.escena-visita__luces {
+  fill: #f0d48a;
+  opacity: 0.55;
+}
+
+.escena-visita__pista {
+  fill: #3a4354;
+}
+
+.escena-visita[data-como='mal'] .escena-visita__pista {
+  fill: #29303d;
+}
+
+.escena-visita__alfombra {
+  fill: #a3262c;
+}
+
+.escena-visita__avion {
+  fill: #e9edf4;
+}
+
+.escena-visita__franja {
+  fill: #3e6fb0;
+}
+
+.escena-visita__ventanas {
+  fill: #33415a;
+}
+
+.escena-visita__puerta {
+  fill: #1d2638;
+}
+
+.escena-visita__escalera {
+  fill: #8d98aa;
+  stroke: #b9c2d0;
+  stroke-width: 1.6;
+}
+
+.escena-visita__ruedas,
+.escena-visita__rueda {
+  fill: #1a2030;
+}
+
+.escena-visita__luz {
+  fill: #ff6a5a;
+}
+
+.escena-visita__mastil {
+  stroke: #b89a5e;
+  stroke-width: 2.4;
+}
+
+.escena-visita__pomo {
+  fill: #dcbf7c;
+}
+
+.escena-visita__guardia {
+  fill: #17233c;
+}
+
+.escena-visita__uno {
+  fill: #0f1524;
+}
+
+.escena-visita__otro {
+  fill: #4d6088;
+}
+
+.escena-visita__brazo {
+  fill: none;
+  stroke: #0f1524;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.escena-visita__brazo--otro {
+  stroke: #4d6088;
+}
+
+.escena-visita__lluvia {
+  fill: none;
+  stroke: rgb(190 210 235 / 0.5);
+  stroke-width: 1.4;
+}
+
+.escena-mesa__pared {
+  fill: #1c2536;
+}
+
+.escena-mesa__paneles {
+  fill: #222d42;
+  stroke: #2d3a54;
+}
+
+.escena-mesa__emblema {
+  fill: #17304f;
+  stroke: #dcbf7c;
+  stroke-width: 2;
+}
+
+.escena-mesa__simbolo {
+  fill: none;
+  stroke: #e9d6a6;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.escena-mesa__persona {
+  fill: #3a4c70;
+  stroke: #17203a;
+}
+
+.escena-mesa__silla {
+  fill: #4a3227;
+}
+
+.escena-mesa__canto {
+  fill: #4b3424;
+}
+
+.escena-mesa__tablero {
+  fill: #7a5840;
+}
+
+.escena-mesa__hueco {
+  fill: #223049;
+}
+
+.escena-mesa__documento {
+  fill: #f1ede2;
+}
+
+.escena-mesa__renglones {
+  fill: none;
+  stroke: #6b7485;
+  stroke-width: 1.3;
+}
+
+.escena-mesa__flash {
+  fill: #fff;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .escena-visita__luz {
+    animation: escena-visita-luz 1.4s steps(2, jump-none) infinite;
+  }
+
+  .escena-visita[data-como='bien'] .escena-visita__brazo {
+    animation: escena-visita-manos 1.1s ease-in-out 3;
+  }
+
+  .escena-visita__lluvia {
+    animation: escena-visita-lluvia 0.5s linear infinite;
+  }
+
+  .escena-mesa__flash {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: escena-mesa-flash 2.8s ease-out infinite;
+  }
+}
+
+@keyframes escena-visita-luz {
+  to {
+    opacity: 0.15;
+  }
+}
+
+@keyframes escena-visita-manos {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes escena-visita-lluvia {
+  to {
+    transform: translate(-5px, 14px);
+  }
+}
+
+@keyframes escena-mesa-flash {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  6% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+
+  18% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

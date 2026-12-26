@@ -15277,6 +15277,11 @@
             "3": "Ha roto las relaciones"
           }
         }
+      },
+      "momento": {
+        "titulo": "Diplomacia",
+        "relacion": "Relación con {pais}",
+        "fecha": "{fecha}"
       }
     }
   },
@@ -15805,7 +15810,10 @@
       "sintoniaCampana": "Sintonía de una campaña",
       "agendaPuesta": "Apuntado en la agenda",
       "banderaSube": "La bandera de una embajada",
-      "fanfarria": "Recibimiento oficial"
+      "fanfarria": "Recibimiento oficial",
+      "firmaTratado": "Firma de un tratado",
+      "llegaAvion": "Llegada de una visita oficial",
+      "flashes": "Fotógrafos en una cumbre"
     },
     "economia": {
       "titulo": "Economía de un país",

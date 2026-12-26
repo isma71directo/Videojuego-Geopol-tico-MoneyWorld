@@ -61,6 +61,7 @@ import type { AccionReunion } from '../sim/reuniones';
 import { formatearFecha } from '../compartido/fechas';
 import { proximasDe } from './entradas-agenda';
 import { esDeFirma, mostrarFirma } from './firma-vista';
+import { mostrarMomento } from './momento-diplomatico';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
 import { olvidarEscogerDia } from './escoger-dia';
@@ -2451,6 +2452,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** La ventana de una noticia. */
   function abrirNoticia(hecho: Acontecimiento): void {
     if (partida && esDeFirma(hecho)) mostrarFirma(partida, hecho);
+    else if (partida && mostrarMomento(partida, hecho)) return;
     else if (hecho.votacion) abrirVotacion(hecho);
     else abrirRespuesta(hecho.pais, hecho.id);
   }
