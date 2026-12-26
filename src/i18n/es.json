@@ -1399,7 +1399,7 @@
         "educacion": "Educación",
         "defensa": "Defensa",
         "resto": "Otros ministerios",
-        "poblacion": "Población, trabajo, obras, energía, internet, vivienda y agua"
+        "poblacion": "Población, trabajo, obras, energía, internet, vivienda, agua y recursos"
       },
       "partidas": {
         "personal": "Personal",
@@ -3908,6 +3908,76 @@
           "nombre": "Fin de los cortes de agua",
           "titular": "Terminan los cortes de agua en {region}",
           "texto": "Los embalses se recuperan y vuelve a haber agua para todos."
+        },
+        "recursos": {
+          "nombre": "Decisión sobre las minas",
+          "titular": "{pais} {decisionRecursos}",
+          "texto": "El cambio se nota poco a poco en el empleo, en los ingresos y en lo que queda bajo tierra."
+        },
+        "mina": {
+          "nombre": "Nueva mina aprobada",
+          "titular": "{pais} abrirá una mina de {mineral} en {region}",
+          "texto": "Las empresas pagan la mayor parte. El Estado paga las carreteras, la electricidad y los permisos."
+        },
+        "minaLista": {
+          "nombre": "Mina en marcha",
+          "titular": "Abre una mina de {mineral} en {region}",
+          "texto": "Da empleo a la región e ingresos al Estado, y gasta las reservas."
+        },
+        "minaCerrada": {
+          "nombre": "Mina cerrada",
+          "titular": "{pais} cierra las minas de {mineral} en {region}",
+          "texto": "La región pierde esos empleos. Lo que queda bajo tierra no se pierde: se puede volver a abrir."
+        },
+        "minaAgotada": {
+          "nombre": "Mina agotada",
+          "titular": "Se agotan las minas de {mineral} en {region}",
+          "texto": "Ya no queda bastante para seguir. La región pierde esos empleos hasta que se encuentre otro yacimiento."
+        },
+        "protestaMina": {
+          "nombre": "Protestas contra una mina",
+          "titular": "Protestas en {region} contra la mina de {mineral}",
+          "texto": "Los vecinos temen por el agua y por el paisaje. Las obras se retrasan."
+        },
+        "accidenteMina": {
+          "nombre": "Accidente en una mina",
+          "titular": "Accidente en una mina de {mineral} en {region}",
+          "texto": "Se trabajaba con prisa por la orden de producir más. Parte de la mina queda cerrada."
+        },
+        "busqueda": {
+          "nombre": "Búsqueda de yacimientos",
+          "titular": "{pais} busca {mineral} en {region}",
+          "texto": "Puede salir bien, regular o no encontrarse nada."
+        },
+        "yacimientoNuevo": {
+          "nombre": "Yacimiento encontrado",
+          "titular": "{pais} encuentra {hallazgo} de {mineral} en {region}",
+          "texto": "Ya se puede abrir una mina o alargar la vida de las que hay."
+        },
+        "busquedaNada": {
+          "nombre": "Búsqueda sin resultado",
+          "titular": "No aparece {mineral} en {region}",
+          "texto": "La búsqueda termina sin nada que merezca la pena. Volver a buscar en el mismo sitio es cada vez más difícil."
+        },
+        "bosques": {
+          "nombre": "Decisión sobre los bosques",
+          "titular": "{pais} {decisionRecursos}",
+          "texto": "Los bosques tardan años en crecer y en notarse."
+        },
+        "pesca": {
+          "nombre": "Decisión sobre la pesca",
+          "titular": "{pais} {decisionRecursos}",
+          "texto": "Con menos pesca, los peces se recuperan en unos años; sin límites, se acaban."
+        },
+        "pescaAgotada": {
+          "nombre": "Mar sin peces",
+          "titular": "Apenas quedan peces en {region}",
+          "texto": "Se ha pescado más de lo que se recuperaba. Los barcos vuelven casi vacíos y se pierden empleos."
+        },
+        "pescaVuelve": {
+          "nombre": "Vuelven los peces",
+          "titular": "Los peces vuelven a {region}",
+          "texto": "Con menos pesca se han recuperado, y los barcos vuelven a tener trabajo."
         }
       },
       "clases": {
@@ -3996,7 +4066,13 @@
         "aguaMeses": "Duración de las obras",
         "aguaHogares": "Agua que falta en los hogares",
         "aguaCampo": "Agua que falta en el campo",
-        "aguaIndustria": "Agua que falta en la industria"
+        "aguaIndustria": "Agua que falta en la industria",
+        "minaSaca": "Producción al año",
+        "minaSacaba": "Producción que se pierde",
+        "minaMeses": "Duración de las obras",
+        "minaRetraso": "Retraso",
+        "busquedaMeses": "Duración de la búsqueda",
+        "yacimientoHallado": "Reservas encontradas"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -10505,6 +10581,62 @@
         "cortes": "{region}: falta el {n} del agua",
         "poca": "{region}: embalses al {n}"
       }
+    },
+    "recursos": {
+      "nombres": {
+        "petroleo": "Petróleo",
+        "gas": "Gas natural",
+        "carbon": "Carbón",
+        "uranio": "Uranio",
+        "hierro": "Hierro",
+        "cobre": "Cobre",
+        "bauxita": "Bauxita",
+        "niquel": "Níquel",
+        "litio": "Litio",
+        "cobalto": "Cobalto",
+        "tierrasRaras": "Tierras raras",
+        "oro": "Oro",
+        "plata": "Plata",
+        "fosfatos": "Fosfatos",
+        "madera": "Madera",
+        "pesca": "Pesca",
+        "cultivo": "Tierra de cultivo",
+        "agua": "Agua dulce"
+      },
+      "milesDeMillones": "{n} millones de t",
+      "millones": "{n} millones de t",
+      "toneladas": "{n} t",
+      "hallazgo": {
+        "0": "un pequeño yacimiento",
+        "1": "un buen yacimiento",
+        "2": "un yacimiento enorme"
+      },
+      "noticia": {
+        "ritmo": {
+          "0": "ordena parar las minas de {que}",
+          "1": "reduce la producción de {que}",
+          "2": "vuelve al ritmo normal en las minas de {que}",
+          "3": "fuerza la producción de {que}"
+        },
+        "bosque": {
+          "0": "protege los bosques y limita la tala",
+          "1": "paga la replantación de bosques",
+          "2": "vuelve a las normas de tala anteriores",
+          "3": "permite talar más",
+          "4": "permite talar bosques para cultivar"
+        },
+        "pesca": {
+          "0": "prohíbe casi toda la pesca hasta que se recuperen los peces",
+          "1": "reduce la pesca permitida",
+          "2": "vuelve a los límites de pesca anteriores",
+          "3": "retira los límites de pesca"
+        },
+        "criaderos": {
+          "0": "retira la ayuda a los criaderos de pescado",
+          "1": "ayuda a los criaderos de pescado",
+          "2": "ayuda mucho a los criaderos de pescado"
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -10786,7 +10918,9 @@
       "desaladora": "Desaladora",
       "depuradora": "Depuradora",
       "grifo": "Agua del grifo",
-      "trasvase": "Trasvase"
+      "trasvase": "Trasvase",
+      "mina": "Mina",
+      "sondeo": "Sondeo"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

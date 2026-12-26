@@ -9,6 +9,7 @@ import { ponerCombustibles } from '../src/sim/combustibles';
 import { ponerResiduos } from '../src/sim/residuos';
 import { ponerTelecom } from '../src/sim/telecom';
 import { ponerAgua } from '../src/sim/agua';
+import { ponerRecursos } from '../src/sim/recursos';
 import { ponerVivienda } from '../src/sim/vivienda';
 import { ponerEnergia } from '../src/sim/energia';
 import { ponerInfraestructuras } from '../src/sim/infraestructuras';
@@ -397,6 +398,7 @@ describe('en la partida (tarea f15-t2)', () => {
     // (Y su vivienda, Fase 49.)
     ponerVivienda(cargada);
     ponerAgua(cargada);
+    ponerRecursos(cargada);
     expect(cargada).toEqual(partida);
   });
 

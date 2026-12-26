@@ -9,6 +9,7 @@
     "plan": 0.45,
     "servicios": 0.6,
     "inversion": 0.5,
+    "recursos": 1.6,
     "llena": 0.8,
     "maximo": 0.035,
     "extranjeros": 1.4

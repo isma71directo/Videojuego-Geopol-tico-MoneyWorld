@@ -235,6 +235,21 @@ export const DECISIONES_HACIENDA = {
   trasvaseCerrado: 'medioambiente',
   faltaAgua: 'medioambiente',
   vuelveAgua: 'medioambiente',
+  // Los recursos naturales (src/sim/decidir-recursos.ts).
+  recursos: 'industria',
+  mina: 'industria',
+  minaLista: 'industria',
+  minaCerrada: 'industria',
+  minaAgotada: 'industria',
+  protestaMina: 'industria',
+  accidenteMina: 'industria',
+  busqueda: 'industria',
+  yacimientoNuevo: 'industria',
+  busquedaNada: 'industria',
+  bosques: 'medioambiente',
+  pesca: 'agricultura',
+  pescaAgotada: 'agricultura',
+  pescaVuelve: 'agricultura',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',
@@ -373,6 +388,7 @@ export function anotarDecision(
     telecom?: Acontecimiento['telecom'];
     vivienda?: Acontecimiento['vivienda'];
     agua?: Acontecimiento['agua'];
+    recursos?: Acontecimiento['recursos'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -417,6 +433,7 @@ export function anotarDecision(
     ...(datos.telecom ? { telecom: datos.telecom } : {}),
     ...(datos.vivienda ? { vivienda: datos.vivienda } : {}),
     ...(datos.agua ? { agua: datos.agua } : {}),
+    ...(datos.recursos ? { recursos: datos.recursos } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

@@ -21,3 +21,5 @@ src/sim/config/red-electrica-2010.json
 src/sim/config/telecom-2010.json
 # Generado por scripts/datos/41-combustibles.ts (una línea por país).
 src/sim/config/combustibles-2010.json
+# Generado por scripts/datos/47-recursos.ts (una línea por país).
+src/sim/config/recursos-2010.json

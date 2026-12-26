@@ -65,6 +65,8 @@ export interface Territorio {
   /** Lo que atrae cada región por el alquiler, frente a las demás (src/sim/vivienda.ts). */
   casas?: Record<string, number>;
   obras?: Record<string, number>;
+  /** El empleo que dan (o quitan) las minas, los bosques y la pesca frente a 2010 (src/sim/recursos.ts). */
+  recursos?: Record<string, number>;
   /** Cómo estaba todo al empezar. */
   base: { brecha: number; pierden: number };
 }
@@ -187,7 +189,8 @@ export function movimientos(estado: EstadoConTerritorio): Record<string, number>
       (plan ? (M.plan * L.tamanos[plan.tamano].gasto) / L.tamanos.grande.gasto : 0) +
       // (Mejores hospitales y colegios que en 2010, frente a las demás: src/sim/infraestructuras.ts.)
       M.servicios * (territorio.servicios?.[id] ?? 0) +
-      (territorio.casas?.[id] ?? 0) -
+      (territorio.casas?.[id] ?? 0) +
+      M.recursos * (territorio.recursos?.[id] ?? 0) -
       M.llena * Math.log(Math.max(0.2, mas))
     );
   });
@@ -254,8 +257,9 @@ export function paroPorRegion({
   const bruto = suyas.map(([, r]) => entre(Math.pow(r.renta, -e), limites[0]!, limites[1]!));
   const total = suyas.reduce((t, [, { hab }]) => t + hab, 0);
   const media = suyas.reduce((t, [, { hab }], i) => t + hab * bruto[i]!, 0) / Math.max(1, total);
-  // (Donde hay obras, hay menos paro; el del país ya las cuenta.)
-  const dan = (id: string): number => territorio.obras?.[id] ?? 0;
+  // (Donde hay obras o abre una mina, hay menos paro; el del país ya lo cuenta.)
+  const dan = (id: string): number =>
+    (territorio.obras?.[id] ?? 0) + (territorio.recursos?.[id] ?? 0);
   const reparte = suyas.reduce((t, [id, { hab }]) => t + hab * dan(id), 0) / Math.max(1, total);
   return Object.fromEntries(
     suyas.map(([id], i) => [

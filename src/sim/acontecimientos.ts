@@ -32,6 +32,7 @@ import type { HechoEnergia } from './decidir-energia';
 import { trasElCiberataque, type HechoTelecom } from './decidir-telecom';
 import type { HechoVivienda } from './decidir-vivienda';
 import type { HechoAgua } from './decidir-agua';
+import type { HechoRecursos } from './decidir-recursos';
 import { conEnergia, riesgoNuclear } from './energia';
 import { conAgua, notarElTiempo, riesgoPorLluvia } from './agua';
 import { conTelecom, frenaElControl } from './telecom';
@@ -179,6 +180,8 @@ export interface Acontecimiento {
   vivienda?: HechoVivienda;
   /** Una decisión sobre el agua, o si falta (Fase 49). */
   agua?: HechoAgua;
+  /** Una decisión sobre las minas, los bosques o la pesca, o lo que pasa con ellos (Fase 50). */
+  recursos?: HechoRecursos;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */

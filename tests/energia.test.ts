@@ -14,6 +14,7 @@ import { ponerCombustibles } from '../src/sim/combustibles';
 import { ponerResiduos } from '../src/sim/residuos';
 import { ponerTelecom } from '../src/sim/telecom';
 import { ponerAgua } from '../src/sim/agua';
+import { ponerRecursos } from '../src/sim/recursos';
 import { ponerVivienda } from '../src/sim/vivienda';
 import { sistemaInfraestructuras } from '../src/sim/decidir-infraestructuras';
 import {
@@ -150,6 +151,7 @@ describe('la electricidad de 2010 (tareas f45-t1 y f45-t2)', () => {
     ponerTelecom(partida);
     ponerVivienda(partida);
     ponerAgua(partida);
+    ponerRecursos(partida);
     expect(de(partida).energia).toEqual(antes);
   });
 });

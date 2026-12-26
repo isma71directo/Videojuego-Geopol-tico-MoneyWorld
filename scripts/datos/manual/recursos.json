@@ -1,0 +1,253 @@
+{
+  "nota": "Lo que falta en fuentes/datos/recursos.json para el motor (tarea f50-t1): la producción de hierro (Mt), níquel (kt) y tierras raras (kt) de 2010 y las reservas de uranio (t), según los resúmenes anuales del USGS (Mineral Commodity Summaries 2011 y 2012) y el Libro Rojo de la AIEA y la AEN (2011); la madera que se corta (Mm³, FAO); los años de reservas de cada mineral donde no hay dato, y las regiones de los yacimientos que no están en public/data/regiones-2010-economia.json.",
+  "produccion": {
+    "hierro": {
+      "AUS": 433,
+      "BRA": 372,
+      "CHN": 320,
+      "IND": 230,
+      "RUS": 101,
+      "UKR": 78,
+      "ZAF": 59,
+      "USA": 50,
+      "CAN": 37,
+      "IRN": 28,
+      "SWE": 25,
+      "KAZ": 24,
+      "VEN": 14,
+      "MEX": 14,
+      "MRT": 11,
+      "CHL": 9.1,
+      "PER": 6,
+      "TUR": 4.5,
+      "MNG": 3.2,
+      "NOR": 3.4,
+      "NZL": 2.4,
+      "AUT": 2.1,
+      "BIH": 1.4,
+      "DZA": 1.5,
+      "GRC": 1,
+      "PRK": 5.3,
+      "MYS": 3.5,
+      "VNM": 2,
+      "EGY": 2.6
+    },
+    "niquel": {
+      "RUS": 269,
+      "IDN": 232,
+      "PHL": 173,
+      "AUS": 170,
+      "CAN": 158,
+      "NCL": 130,
+      "CHN": 79,
+      "COL": 72,
+      "CUB": 70,
+      "BRA": 59,
+      "ZAF": 40,
+      "BWA": 28,
+      "GRC": 16,
+      "MDG": 15,
+      "FIN": 12,
+      "VEN": 12,
+      "MKD": 9,
+      "XKX": 7,
+      "ESP": 6.3,
+      "ZWE": 6.2,
+      "MAR": 2.2,
+      "ALB": 3
+    },
+    "tierrasRaras": {
+      "CHN": 130,
+      "IND": 2.8,
+      "RUS": 2.5,
+      "BRA": 0.55,
+      "MYS": 0.03
+    }
+  },
+  "reservas": {
+    "uranio": {
+      "AUS": 1661600,
+      "KAZ": 629100,
+      "RUS": 487200,
+      "CAN": 468700,
+      "NER": 421000,
+      "ZAF": 279100,
+      "BRA": 276700,
+      "NAM": 261000,
+      "USA": 207400,
+      "CHN": 166100,
+      "UKR": 119600,
+      "IND": 104900,
+      "UZB": 96200,
+      "MNG": 55700,
+      "JOR": 33800,
+      "TZA": 28500,
+      "BWA": 23100,
+      "MWI": 13600,
+      "ARG": 18900,
+      "ESP": 14000,
+      "CAF": 32000,
+      "GRL": 85600,
+      "SWE": 10000,
+      "CZE": 4000,
+      "DEU": 7000,
+      "FRA": 3000,
+      "PRT": 7000,
+      "ITA": 6100,
+      "TUR": 7300,
+      "SVN": 9200,
+      "HUN": 8600,
+      "MEX": 2800
+    }
+  },
+  "anios": {
+    "carbon": 70,
+    "uranio": 35,
+    "hierro": 45,
+    "cobre": 30,
+    "bauxita": 60,
+    "niquel": 35,
+    "litio": 90,
+    "cobalto": 40,
+    "tierrasRaras": 90,
+    "oro": 16,
+    "plata": 18,
+    "fosfatos": 60
+  },
+  "madera": {
+    "USA": 377,
+    "IND": 332,
+    "CHN": 291,
+    "BRA": 272,
+    "RUS": 175,
+    "CAN": 142,
+    "IDN": 113,
+    "ETH": 104,
+    "COD": 79,
+    "NGA": 73,
+    "SWE": 72,
+    "FRA": 56,
+    "DEU": 54,
+    "FIN": 51,
+    "CHL": 47,
+    "MEX": 45,
+    "UGA": 43,
+    "MMR": 42,
+    "GHA": 37,
+    "POL": 35,
+    "THA": 35,
+    "PAK": 32,
+    "ZAF": 29,
+    "AUS": 28,
+    "VNM": 27,
+    "KEN": 27,
+    "BGD": 27,
+    "TZA": 25,
+    "NZL": 23,
+    "MYS": 22,
+    "TUR": 21,
+    "SDN": 20,
+    "AUT": 18,
+    "MOZ": 18,
+    "JPN": 17,
+    "ARG": 17,
+    "CZE": 17,
+    "ESP": 16,
+    "UKR": 16,
+    "PHL": 16,
+    "ROU": 13,
+    "LVA": 12.5,
+    "CMR": 12,
+    "COL": 11,
+    "PRT": 10,
+    "BLR": 10,
+    "GBR": 10,
+    "NOR": 10,
+    "CIV": 10,
+    "PNG": 9,
+    "PER": 8,
+    "EST": 7,
+    "LTU": 7,
+    "GAB": 3.5
+  },
+  "regiones": {
+    "uranio": {
+      "KAZ": {
+        "kazajistan-meridional": 4,
+        "kyzylorda": 3,
+        "akmola": 1
+      },
+      "CAN": {
+        "saskatchewan": 5
+      },
+      "RUS": {
+        "siberia-oriental": 4,
+        "urales": 1
+      },
+      "USA": {
+        "wyoming": 3,
+        "utah": 1,
+        "nuevo-mexico": 2,
+        "nebraska": 1,
+        "texas": 1
+      },
+      "UZB": {
+        "navoi": 4,
+        "bujara": 1
+      },
+      "BRA": {
+        "bahia": 2,
+        "ceara": 2
+      },
+      "UKR": {
+        "kirovogrado": 3,
+        "dnipropetrovsk": 1
+      }
+    },
+    "hierro": {
+      "CHL": {
+        "atacama": 2,
+        "coquimbo": 1,
+        "antofagasta": 1
+      }
+    },
+    "tierras-raras": {
+      "IND": {
+        "kerala": 2,
+        "orissa": 1,
+        "tamil-nadu": 1
+      }
+    },
+    "bauxita": {
+      "VNM": {
+        "altiplano-central": 4
+      }
+    },
+    "carbon": {
+      "BRA": {
+        "rio-grande-del-sur": 3,
+        "santa-catarina": 2
+      },
+      "VEN": {
+        "zulia": 3
+      }
+    },
+    "oro": {
+      "VEN": {
+        "bolivar": 4
+      },
+      "NER": {
+        "tillaberi": 2
+      }
+    },
+    "fosfatos": {
+      "CAN": {
+        "ontario": 2
+      },
+      "VEN": {
+        "tachira": 1,
+        "falcon": 1
+      }
+    }
+  }
+}

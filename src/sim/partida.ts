@@ -42,6 +42,7 @@ import { ponerResiduos } from './residuos';
 import { ponerTelecom, type Telecom } from './telecom';
 import { ponerVivienda, type Vivienda } from './vivienda';
 import { ponerAgua, type Agua } from './agua';
+import { ponerRecursos, type Recursos } from './recursos';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
 import { ponerEnergia, type Energia } from './energia';
 import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
@@ -213,6 +214,8 @@ export interface EstadoPais extends ValoresIniciales {
   vivienda?: Vivienda;
   /** La lluvia, los embalses, los acuíferos y el agua que falta (Fase 49). */
   agua?: Agua;
+  /** Las minas, los bosques, la pesca y la tierra de cultivo (Fase 50). */
+  recursos?: Recursos;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -365,6 +368,7 @@ export function crearPartida(
   ponerResiduos(partida.paises);
   ponerTelecom(partida);
   ponerAgua(partida);
+  ponerRecursos(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

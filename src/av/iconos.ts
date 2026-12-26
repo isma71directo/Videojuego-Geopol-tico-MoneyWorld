@@ -229,6 +229,8 @@ import fibra from './iconos/fibra.svg?raw';
 import redCortada from './iconos/red-cortada.svg?raw';
 import sinTecho from './iconos/sin-techo.svg?raw';
 import embalse from './iconos/embalse.svg?raw';
+import mina from './iconos/mina.svg?raw';
+import sondeo from './iconos/sondeo.svg?raw';
 import desaladora from './iconos/desaladora.svg?raw';
 import depuradora from './iconos/depuradora.svg?raw';
 import grifo from './iconos/grifo.svg?raw';
@@ -507,6 +509,8 @@ const ICONOS = {
   'red-cortada': redCortada,
   'sin-techo': sinTecho,
   embalse,
+  mina,
+  sondeo,
   desaladora,
   depuradora,
   grifo,

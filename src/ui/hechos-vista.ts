@@ -21,6 +21,7 @@ import {
 } from './nombres-infraestructuras';
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
+import { cifrasDeRecursos, datosDeRecursos } from './nombres-recursos';
 import { cifrasDeVivienda, datosDeVivienda } from './nombres-vivienda';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
@@ -118,6 +119,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeInternet(hecho, pais),
     ...datosDeVivienda(hecho, pais),
     ...datosDeAgua(hecho, pais),
+    ...datosDeRecursos(hecho, pais),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -364,6 +366,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   for (const c of cifrasDeInternet(hecho.telecom)) poner(...c);
   for (const c of cifrasDeVivienda(hecho.vivienda)) poner(...c);
   for (const c of cifrasDeAgua(hecho.agua)) poner(...c);
+  for (const c of cifrasDeRecursos(hecho.recursos, hecho.tipo)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -538,6 +541,20 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   trasvaseCerrado: 'trasvase',
   faltaAgua: 'grifo',
   vuelveAgua: 'embalse',
+  recursos: 'mina',
+  mina: 'mina',
+  minaLista: 'mina',
+  minaCerrada: 'mina',
+  minaAgotada: 'mina',
+  protestaMina: 'megafono',
+  accidenteMina: 'casco',
+  busqueda: 'sondeo',
+  busquedaNada: 'sondeo',
+  yacimientoNuevo: 'gema',
+  bosques: 'arbol',
+  pesca: 'pez',
+  pescaAgotada: 'pez',
+  pescaVuelve: 'pez',
   faltaCombustible: 'barril',
   subeCombustible: 'carburantes',
   bajaCombustible: 'carburantes',

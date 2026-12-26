@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.50.0",
-  "actualizado": "2026-12-26T09:15:42Z",
+  "actualizado": "2026-12-26T09:35:46Z",
   "faseActiva": "fase-50",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 49 (v0.50.0): alquiler por regiones, vivienda pública, medidas sobre el alquiler, personas sin hogar, agua por regiones con sequías, embalses, desaladoras, depuradoras, trasvases y cortes, y las pantallas «Vivienda» y «Agua». Con ella termina la etapa Alfa 2. Corregido también un fallo de la Fase 47 (centrales de gas paradas).",
-    "siguientePaso": "Fase 50 (recursos naturales): f50-t1, reservas y producción por país y región.",
+    "resumen": "Fase 50 en marcha: el motor de los recursos naturales (doce minerales por regiones que se agotan, minas nuevas, búsqueda de yacimientos, bosques, pesca y tierra de cultivo) ya funciona, también en los demás países.",
+    "siguientePaso": "f50-t4: la pantalla «Recursos» y sus decisiones; después, f50-t3 (iconos de los 18 recursos y capa del mapa).",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.50.0 (fases 36 a 49). Mientras tanto se sigue con la Fase 50 en la misma rama.",
-      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones.",
+      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2528,20 +2528,27 @@
       "dependeDe": ["fase-49"],
       "hechoCuando": "Cada país tiene sus recursos de 2010",
       "pruebaJugador": "Ver en la capa de recursos dónde están el petróleo y el litio",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f50-t1",
           "titulo": "Reservas y producción por país y región (datos de 2010), completando la producción de hierro, níquel y tierras raras que faltó en la Fase 1",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f50-t2",
           "titulo": "Agotamiento, exploración y descubrimientos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f50-t4",
+          "titulo": "Pantalla «Recursos»: minas, búsquedas, bosques y pesca",
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         },
         {
