@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.55.0",
-  "actualizado": "2026-12-26T15:16:21Z",
-  "faseActiva": "fase-55",
+  "versionActual": "0.56.0",
+  "actualizado": "2026-12-26T15:23:54Z",
+  "faseActiva": "fase-56",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 54 (v0.55.0): las grandes empresas de cada país, con lo que ganan y por qué; comprarlas, venderlas, pasarlas al Estado sin pagar, darles órdenes, rescatarlas o dejarlas caer, y crear empresas públicas. Las preguntas 7 a 38 quedan confirmadas con la opción A.",
-    "siguientePaso": "Cerrar la Fase 55 (v0.56.0): GDD, prueba larga y versión; después, la Fase 56",
+    "resumen": "Cerrada la Fase 55 (v0.56.0): el atractivo del país, las empresas de fuera que buscan sitio, las campañas para traerlas, las que se van con nombre y destino, las fusiones y compras, los sectores cerrados y el viaje de las empresas en el mapa.",
+    "siguientePaso": "Fase 56 (comercio: flujos): f56-t1, el comercio entre cada par de países en 2010.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.55.0 (fases 36 a 54). Mientras tanto se sigue con la Fase 55 en la misma rama.",
-      "Preguntas de la Fase 54, escritas en el chat (sin respuesta se ha hecho la opción A): 39, qué empresas hay; 40, cómo se compran y se venden; 41, qué se gana con una empresa del Estado; 42, qué pasa si una va a quebrar; 43, crear empresas públicas; 44, quién lo aprueba.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.56.0 (fases 36 a 55). Mientras tanto se sigue con la Fase 56 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49) y 56 (50 a 53), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2712,7 +2712,7 @@
       "dependeDe": ["fase-54"],
       "hechoCuando": "Las empresas responden al entorno y al gobierno",
       "pruebaJugador": "Bajar el impuesto de sociedades y ver llegar inversión extranjera",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f55-t1",
@@ -5941,6 +5941,19 @@
         "Crear empresas públicas, eligiendo el sector, la región y el tamaño: tardan años en abrir y pueden salir mal",
         "Las operaciones grandes se votan en el Parlamento, con fecha, y el plazo de una crisis sale en la agenda",
         "Los demás países también compran, venden, rescatan y dejan caer empresas"
+      ]
+    },
+    {
+      "version": "0.56.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "El atractivo del país para las empresas, de 0 a 100, con lo que suma y lo que resta, y comparado con cualquier otro país",
+        "Empresas de otros países buscan dónde abrir: se ve la probabilidad de cada país y se les puede ofrecer suelo, dinero o una rebaja de impuestos",
+        "Campañas de un año para traer empresas de un sector a una región",
+        "Las grandes empresas que amenazan con irse tienen nombre, motivo y destino; si se van, cierran aquí y abren en el otro país",
+        "Fusiones y compras desde fuera: autorizar, poner condiciones o impedir",
+        "Se pueden cerrar sectores a las empresas de fuera, con un coste en confianza y atractivo",
+        "En el mapa, el emblema de la empresa viaja de un país a otro cuando llega o se va"
       ]
     }
   ]

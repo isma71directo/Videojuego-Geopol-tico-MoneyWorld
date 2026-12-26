@@ -450,7 +450,7 @@ function empezarACrear(
     empresa: { rama, region, tamano },
   });
 }
-/** Abre la fábrica de una empresa de fuera (Fase 55). */
+/** Abre la fábrica de una empresa de fuera (Fase 55); si ya tenía otra en el país, crece la que había. */
 function abrirDeFuera(
   partida: Partida,
   pais: string,
@@ -475,13 +475,21 @@ function abrirDeFuera(
     de,
     ...(trato ? { trato } : {}),
   };
-  x.lista.push(e);
   x.visto[rama] ??= valoresDeRamas(pais, estado)[sitioDeRama(rama)]! / 1e6;
   const { empleos } = cuentasDeEmpresa(estado, e, cuentasDe(estado, pais));
+  const ya = x.lista.find(
+    (y) => y.de === de && y.nombre === nombre && y.forma === forma && y.rama === rama,
+  );
+  if (ya) {
+    const total = ya.parte + e.parte;
+    ya.margen = Math.round((1e4 * (ya.margen * ya.parte + e.margen * e.parte)) / total) / 1e4;
+    ya.parte = Math.round(1e6 * total) / 1e6;
+    if (trato) ya.trato = trato;
+  } else x.lista.push(e);
   const hecho = anotarDecision(partida, pais, 'inversionAbre', {
     fecha,
     popularidad: Math.min(1.1, 0.25 + 0.7 * pesa(estado, ventasDe(estado, pais, e))),
-    empresa: { ...deEmpresa(e), empleos },
+    empresa: { ...deEmpresa(ya ?? e), empleos },
   });
   if (pais === partida.jugador.paisId) avisar(partida, hecho, false);
 }

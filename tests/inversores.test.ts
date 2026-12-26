@@ -345,6 +345,22 @@ describe('Una empresa de fuera busca dónde abrir', () => {
     expect(x.lista.find((e) => e.de)!.trato).toBeUndefined();
     expect(con - (x.gasto ?? 0)).toBeGreaterThan(2e8);
   });
+  it('si ya tenía una fábrica en el país, crece la que había', () => {
+    const partida = nueva();
+    const estado = de(partida);
+    const datos = { nombre: 'Weber', forma: 0, rama: 'automocion' as const, de: 'DEU' };
+    for (let i = 0; i < 2; i++) {
+      empezarFuera('ESP', estado, { ...datos, produce: 1e9 }, partida.fecha, quieto());
+    }
+    const [una] = estado.empresas.obras!;
+    una!.hasta = sumarMeses(partida.fecha, 1);
+    pasar(partida, 1);
+    const suya = estado.empresas.lista.find((e) => e.de === 'DEU')!;
+    const { parte } = suya;
+    pasar(partida, 26);
+    expect(estado.empresas.lista.filter((e) => e.de === 'DEU')).toHaveLength(1);
+    expect(suya.parte).toBeGreaterThan(1.6 * parte);
+  });
   it('rechazarla baja la confianza de las empresas', () => {
     const partida = nueva();
     proyecto(partida);

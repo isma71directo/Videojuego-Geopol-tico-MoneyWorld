@@ -1354,7 +1354,7 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Fase 1:** empresas agregadas por sector y país (públicas y privadas).
 - **Fase 2:** grandes empresas reales con nombre (2010) con sede, sector, facturación, beneficios, empleados y presencia internacional.
 - **Acciones:** nacionalizar o privatizar, subvencionar, rescatar, atraer inversión extranjera (incentivos fiscales), crear empresas públicas, autorizar o bloquear fusiones, sancionar a empresas extranjeras.
-- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); lo demás, con la Fase 55.
+- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); por lo demás, desde la 55 (6.9 bis).
 
 ### 6.9 bis Cómo funcionan los sectores (Fase 52)
 
@@ -1395,6 +1395,18 @@ Están en **Economía › Sectores y empresas › Sectores**, para cualquier pa�
 - **Crear una empresa pública:** se eligen el sector, la región y el tamaño. Tarda de dos a cuatro años en abrir, pierde dinero los tres primeros y puede salir bien, a medias o mal, como un plan industrial. Dos a la vez como mucho.
 - **El Parlamento** vota, con fecha, las operaciones grandes, crear una empresa grande y quitar una a sus dueños sin pagar. Las demás las decide el Gobierno.
 - **Los demás países** también compran, venden, crean, rescatan y dejan caer empresas, más o menos según lo que pesa el Estado en su economía y el dinero que tienen.
+
+**La inversión de otros países (Fase 55)** está en la pestaña **Inversión**.
+
+- **El atractivo del país** va de 0 a 100, con 50 para un país normal. Suma o resta por nueve cosas: impuestos a las empresas, sueldos, energía, formación, comunicaciones, tamaño del mercado, orden, confianza y trato a las empresas (quitarlas sin pagar o cerrar sectores). Se ve punto a punto y se compara con cualquier otro país. Lo que ya había en 2010 no trae ni echa a nadie: solo cuentan los cambios.
+- **Si el atractivo baja,** llegan menos empresas, se cierran algunas de las pequeñas y las grandes amenazan más con irse. Si sube, al revés, pero más despacio.
+- **Una empresa de fuera busca dónde abrir.** Compara varios países y se ve la probabilidad de cada uno. Se le puede ofrecer suelo preparado, una rebaja de impuestos durante ocho años o dinero; cada empresa valora más una de las tres. Solo se paga si viene. También se puede rechazar. Si viene, tarda entre uno y dos años en abrir.
+- **Salir a buscarlas:** una campaña de un año para un sector y una región. Cuesta dinero, venga alguna o no.
+- **Una gran empresa que amenaza con irse** tiene nombre, un motivo y un país al que se iría. Si se le da lo que pide, promete quedarse cinco años. Si se va, cierra aquí, su sector pierde lo que hacía y abre allí.
+- **Fusiones y compras.** Dos empresas del país quieren unirse, o una de fuera quiere comprar una de aquí. Se puede autorizar (ganan más, pero sobran empleos y suben los precios), autorizar con condiciones (cuatro años sin despedir, sin subir precios y sin irse; puede que renuncien) o impedir (las empresas confían menos). Sin decisión en dos meses, queda autorizada.
+- **Cerrar un sector a los de fuera** gusta, sobre todo en defensa, agua, farmacia, transporte y aeronáutica, pero baja la confianza y el atractivo. No se puede cambiar hasta pasado un año.
+- **Los demás países** compiten por las mismas empresas, hacen ofertas y autorizan o impiden compras con las mismas reglas.
+- **En el mapa,** el emblema de la empresa viaja de un país a otro: en verde si llega, en rojo si se va, en gris si elige otro país. Si pasa al Estado sin pagar o la compra alguien de fuera, se cierra un anillo a su alrededor.
 
 ### 6.10 Comercio
 
@@ -2798,8 +2810,8 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 55 — v0.56.0 · Inversión extranjera y fusiones
 **Objetivo:** las empresas responden al entorno.
 **Tareas**
-1. Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25).
-2. Autorizar o bloquear fusiones (básico).
+1. Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25). Ofertas a las que buscan sitio y campañas para traerlas.
+2. Autorizar, condicionar o bloquear fusiones y compras desde fuera, y cerrar sectores.
 3. **Audiovisual:** animación en el mapa de inversiones, nacionalizaciones y deslocalizaciones.
 
 **Tests:** con la energía cara o con riesgo político, se van más empresas.
@@ -3797,6 +3809,11 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | El Estado puede comprar o vender el 25, el 51 o el 100 % de una empresa, o quedársela sin pagar, con un conflicto. Desde el 51 % decide lo que hace: ganar más, dar empleo, bajar precios o invertir | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Una gran empresa sin dinero da dos meses para decidir: prestarle, comprar una parte, buscarle comprador o dejar que cierre. La que es toda del Estado no quiebra, pero cuesta dinero todos los años | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Se pueden crear empresas públicas en el sector y la región que se elijan. Las operaciones grandes se votan en el Parlamento, con fecha | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las empresas de otros países llegan como proyectos concretos: comparan varios países y se les puede ofrecer suelo, dinero o una rebaja de impuestos; se ve la probabilidad de cada país y solo se paga si vienen | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Se puede salir a buscarlas con una campaña de un año para un sector y una región | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | El atractivo del país (de 0 a 100, con nueve motivos) decide cuántas llegan y cuántas se van. Lo que había en 2010 no mueve nada por sí solo: solo los cambios | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las grandes empresas que amenazan con irse tienen nombre, motivo y destino; si se van, cierran aquí y abren en el otro país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las fusiones y las compras desde fuera se autorizan, se autorizan con condiciones o se impiden. Se pueden cerrar sectores a los de fuera, con un coste en confianza y atractivo | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 
 ---
 

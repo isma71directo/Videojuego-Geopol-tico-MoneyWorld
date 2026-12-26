@@ -7,6 +7,21 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.56.0 - 2026-12-26
+
+Fase 55: inversión extranjera y fusiones.
+
+### Añadido
+
+- **Pestaña «Inversión»** en Economía › Sectores y empresas: el atractivo del país (de 0 a 100), con nueve motivos que suman o restan, comparado con el de cualquier otro país.
+- **Empresas de fuera que buscan dónde abrir:** se ve la probabilidad de cada país que comparan y se les puede ofrecer suelo preparado, una rebaja de impuestos o dinero. Solo se paga si vienen.
+- **Campañas** de un año para traer empresas de un sector a una región.
+- **Más motivos para irse:** energía cara, sueldos, desorden, falta de formación, malas comunicaciones o empresas quitadas a sus dueños sin pagar. La que amenaza con irse tiene nombre y destino.
+- **Fusiones y compras desde fuera:** autorizarlas, poner condiciones o impedirlas.
+- **Cerrar sectores** a las empresas de fuera.
+- **Mapa:** el emblema de la empresa viaja de un país a otro cuando llega, se va o elige otro sitio, y un anillo la rodea si cambia de dueños.
+- **Tres iconos y dos sonidos nuevos.**
+
 ## 0.55.0 - 2026-12-26
 
 Fase 54: empresas.
