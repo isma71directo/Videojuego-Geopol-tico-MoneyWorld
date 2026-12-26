@@ -299,6 +299,49 @@
   fill: #2f6f9f;
 }
 
+.maqueta__toma {
+  fill: none;
+  stroke: #cfd8e3;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.maqueta__flujo--agua {
+  stroke: #5db7ee;
+}
+
+/* Las balsas de una depuradora: el agua sale más limpia de cada una. */
+.maqueta__balsa {
+  fill: #6b7d52;
+}
+
+.maqueta__balsa[data-paso='1'] {
+  fill: #3f7d84;
+}
+
+.maqueta__balsa[data-paso='2'] {
+  fill: #3d8fc9;
+}
+
+.maqueta__brazo {
+  fill: none;
+  stroke: #e8eef5;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maqueta__brazo {
+    animation: maqueta-brazo 9s linear infinite;
+  }
+}
+
+@keyframes maqueta-brazo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .maqueta__casco {
   fill: #b9483d;
 }

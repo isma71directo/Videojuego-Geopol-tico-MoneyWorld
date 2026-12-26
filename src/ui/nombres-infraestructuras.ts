@@ -41,6 +41,9 @@ export const ICONO_INFRA: Readonly<Record<TipoInfra, NombreIcono>> = {
   almacenNuclear: 'almacen-nuclear',
   almacenProfundo: 'almacen-profundo',
   viviendas: 'vivienda-publica',
+  embalses: 'embalse',
+  desaladoras: 'desaladora',
+  depuradoras: 'depuradora',
 };
 /** Lo que se cuenta: edificios o, en el transporte, kilómetros, toneladas o viajeros. */
 export const cantidadInfra = (

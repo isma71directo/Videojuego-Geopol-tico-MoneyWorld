@@ -3858,6 +3858,36 @@
           "nombre": "Venta de vivienda pública",
           "titular": "{pais} vende viviendas públicas en {region}",
           "texto": "El Estado ingresa dinero de una vez, pero pierde las viviendas y lo que cobraba por su alquiler."
+        },
+        "agua": {
+          "nombre": "Decisión sobre el agua",
+          "titular": "{pais} {decisionAgua}",
+          "texto": "Lo que se decide para el campo tarda años en notarse del todo; los cortes, desde el primer mes."
+        },
+        "trasvase": {
+          "nombre": "Trasvase aprobado",
+          "titular": "{pais} llevará agua de {aguaDe} a {aguaA}",
+          "texto": "La región que recibe el agua lo celebra; la que la da protesta."
+        },
+        "trasvaseListo": {
+          "nombre": "Trasvase terminado",
+          "titular": "Llega a {aguaA} el agua de {aguaDe}",
+          "texto": "Si los embalses de la región que da el agua bajan demasiado, el trasvase se cierra hasta que se recuperen."
+        },
+        "trasvaseCerrado": {
+          "nombre": "Trasvase retirado",
+          "titular": "{pais} deja de llevar agua de {aguaDe} a {aguaA}",
+          "texto": "La región que recibía el agua vuelve a depender de la suya."
+        },
+        "faltaAgua": {
+          "nombre": "Falta agua",
+          "titular": "Falta agua en {region}",
+          "texto": "Los embalses están casi vacíos y no llega para todos: hay cortes. Se corta primero a quien se haya decidido."
+        },
+        "vuelveAgua": {
+          "nombre": "Fin de los cortes de agua",
+          "titular": "Terminan los cortes de agua en {region}",
+          "texto": "Los embalses se recuperan y vuelve a haber agua para todos."
         }
       },
       "clases": {
@@ -3941,7 +3971,12 @@
         "ataqueObjetivo": "Servicio bloqueado",
         "ataqueRescate": "Rescate que piden",
         "ataqueMeses": "Tiempo de recuperación",
-        "viviendasVendidas": "Viviendas vendidas"
+        "viviendasVendidas": "Viviendas vendidas",
+        "aguaTrasvase": "Agua al año",
+        "aguaMeses": "Duración de las obras",
+        "aguaHogares": "Agua que falta en los hogares",
+        "aguaCampo": "Agua que falta en el campo",
+        "aguaIndustria": "Agua que falta en la industria"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -8839,6 +8874,27 @@
           "los": "las viviendas públicas",
           "uno": "promoción de viviendas",
           "varios": "promociones de viviendas"
+        },
+        "embalses": {
+          "nombre": "Embalses",
+          "unidad": "hm³",
+          "los": "los embalses",
+          "uno": "embalse",
+          "varios": "embalses"
+        },
+        "desaladoras": {
+          "nombre": "Desaladoras",
+          "unidad": "hm³ al año",
+          "los": "las desaladoras",
+          "uno": "desaladora",
+          "varios": "desaladoras"
+        },
+        "depuradoras": {
+          "nombre": "Depuradoras",
+          "unidad": "hm³ al año",
+          "los": "las depuradoras",
+          "uno": "depuradora",
+          "varios": "depuradoras"
         }
       },
       "cifras": {
@@ -8871,7 +8927,10 @@
         "regasificadoras": "Gas que pueden descargar",
         "almacenNuclear": "Residuos que caben",
         "almacenProfundo": "Residuos que caben para siempre",
-        "viviendas": "Viviendas públicas"
+        "viviendas": "Viviendas públicas",
+        "embalses": "Agua que cabe",
+        "desaladoras": "Agua que pueden dar",
+        "depuradoras": "Agua que pueden limpiar"
       },
       "niveles": {
         "ruina": "En ruinas: buena parte está cerrada",
@@ -10011,6 +10070,32 @@
           "vivienda": "ofrece una vivienda a las personas sin hogar"
         }
       }
+    },
+    "agua": {
+      "noticia": {
+        "corta": {
+          "campo": "cortará primero el agua al campo si falta",
+          "industria": "cortará primero el agua a la industria si falta",
+          "hogares": "cortará primero el agua a los hogares si falta",
+          "turnos": "repartirá por igual los cortes de agua"
+        },
+        "riego": {
+          "sube": "paga la modernización del regadío",
+          "baja": "reduce el gasto en modernizar el regadío",
+          "quita": "deja de modernizar el regadío"
+        },
+        "tierra": {
+          "0": "reduce la tierra de regadío",
+          "1": "vuelve a la tierra de regadío de siempre",
+          "2": "amplía la tierra de regadío",
+          "3": "amplía mucho la tierra de regadío"
+        },
+        "pozos": {
+          "sube": "limita el agua que se saca de los pozos",
+          "baja": "permite sacar más agua de los pozos",
+          "quita": "deja sin límite el agua que se saca de los pozos"
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -10287,7 +10372,12 @@
       "red-cortada": "Internet cortado",
       "servidores": "Centro de datos",
       "sin-techo": "Personas sin hogar",
-      "vivienda-publica": "Vivienda pública"
+      "vivienda-publica": "Vivienda pública",
+      "embalse": "Embalse",
+      "desaladora": "Desaladora",
+      "depuradora": "Depuradora",
+      "grifo": "Agua del grifo",
+      "trasvase": "Trasvase"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

@@ -20,6 +20,7 @@ import {
   porMwh,
 } from './nombres-infraestructuras';
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
+import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
 import { cifrasDeVivienda, datosDeVivienda } from './nombres-vivienda';
 import { lineasDeHuelga, titularDeHuelga } from './nombres-huelgas';
 import { nombreRegion } from '../sim/regiones';
@@ -116,6 +117,7 @@ export function titularDe(hecho: Acontecimiento): string {
     region: hecho.territorio?.region ? nombreRegion(hecho.territorio.region) : '',
     ...datosDeInternet(hecho, pais),
     ...datosDeVivienda(hecho, pais),
+    ...datosDeAgua(hecho, pais),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -361,6 +363,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   for (const c of cifrasDeLaNuclear(hecho.energia ?? {})) poner(...c);
   for (const c of cifrasDeInternet(hecho.telecom)) poner(...c);
   for (const c of cifrasDeVivienda(hecho.vivienda)) poner(...c);
+  for (const c of cifrasDeAgua(hecho.agua)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -529,6 +532,12 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   rescateDatos: 'escudo-digital',
   vivienda: 'vivienda',
   ventaViviendas: 'venta-casa',
+  agua: 'grifo',
+  trasvase: 'trasvase',
+  trasvaseListo: 'trasvase',
+  trasvaseCerrado: 'trasvase',
+  faltaAgua: 'grifo',
+  vuelveAgua: 'embalse',
   faltaCombustible: 'barril',
   subeCombustible: 'carburantes',
   bajaCombustible: 'carburantes',

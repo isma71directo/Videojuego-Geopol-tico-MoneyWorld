@@ -228,6 +228,11 @@ import escudoDigital from './iconos/escudo-digital.svg?raw';
 import fibra from './iconos/fibra.svg?raw';
 import redCortada from './iconos/red-cortada.svg?raw';
 import sinTecho from './iconos/sin-techo.svg?raw';
+import embalse from './iconos/embalse.svg?raw';
+import desaladora from './iconos/desaladora.svg?raw';
+import depuradora from './iconos/depuradora.svg?raw';
+import grifo from './iconos/grifo.svg?raw';
+import trasvase from './iconos/trasvase.svg?raw';
 import viviendaPublica from './iconos/vivienda-publica.svg?raw';
 import servidores from './iconos/servidores.svg?raw';
 import almacenProfundo from './iconos/almacen-profundo.svg?raw';
@@ -501,6 +506,11 @@ const ICONOS = {
   fibra,
   'red-cortada': redCortada,
   'sin-techo': sinTecho,
+  embalse,
+  desaladora,
+  depuradora,
+  grifo,
+  trasvase,
   'vivienda-publica': viviendaPublica,
   servidores,
   'almacen-profundo': almacenProfundo,

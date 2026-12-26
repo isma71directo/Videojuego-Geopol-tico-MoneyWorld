@@ -53,6 +53,11 @@ const EDIFICIOS: Readonly<Partial<Record<TipoInfra, readonly Cuerpo[]>>> = {
     { x: 0.6, y: 4, ancho: 2.4, fondo: 2, plantas: 4, tono: 'claro' },
     { x: 4.2, y: 4, ancho: 2.4, fondo: 2, plantas: 3, tono: 'ladrillo' },
   ],
+  desaladoras: [
+    { x: 0.5, y: 0.5, ancho: 4.6, fondo: 1.8, plantas: 2, tono: 'claro' },
+    { x: 5.4, y: 0.5, ancho: 1.7, fondo: 1.2, plantas: 1, tono: 'acento' },
+  ],
+  depuradoras: [{ x: 0.5, y: 0.4, ancho: 2.8, fondo: 1.3, plantas: 2, tono: 'claro' }],
   puertos: [
     { x: 0.5, y: 0.5, ancho: 2, fondo: 2.2, plantas: 2, tono: 'pared' },
     { x: 3, y: 0.6, ancho: 1, fondo: 2.2, plantas: 2, tono: 'ladrillo', ciego: true },
@@ -347,6 +352,23 @@ function trazado(
 /** El mar de un puerto, o la pista de un aeropuerto, con lo que llega. */
 function delante(tipo: TipoInfra, acabada: boolean): SVGElement[] {
   const [w, d] = SOLAR;
+  if (tipo === 'desaladoras') {
+    // (El mar y los tubos por los que entra su agua.)
+    const tubos = [2, 2.7, 3.4].map((x) => {
+      const [a, b, c] = [iso(x, 2.3, 5), iso(x, 3.9, 5), iso(x, 5.6)];
+      return `M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}L${n1(c[0])} ${n1(c[1])}`;
+    });
+    return [
+      svg('path', {
+        class: 'maqueta__mar',
+        d: camino([iso(0, 4.2), iso(w, 4.2), iso(w, d), iso(0, d)]),
+      }),
+      svg('path', { class: 'maqueta__toma', d: tubos.join('') }),
+      ...(acabada
+        ? [svg('path', { class: 'maqueta__flujo maqueta__flujo--agua', d: tubos.join('') })]
+        : []),
+    ];
+  }
   if (tipo === 'puertos' || tipo === 'regasificadoras') {
     const casco = [iso(1.4, 5.1, 6), iso(6, 5.1, 6), iso(5.6, 5.1), iso(1.8, 5.1)];
     return [
@@ -602,6 +624,49 @@ const DEPOSITOS: readonly Pieza[] = [
 const CONTENEDORES: readonly Pieza[] = [1.1, 2.7, 4.3, 5.9].flatMap((x) =>
   [3.4, 5].map((y) => ({ que: 'tanque', x: x + 0.3, y, radio: 0.62, alto: 25 }) as const),
 );
+/** Los depósitos de una desaladora. */
+const DEPOSITOS_DE_AGUA: readonly Pieza[] = [
+  { que: 'tanque', x: 5.7, y: 2.7, radio: 0.62, alto: 20 },
+  { que: 'tanque', x: 7, y: 2.7, radio: 0.62, alto: 20 },
+];
+/** Una depuradora: balsas redondas, que se hacen de una en una; al acabar, con agua y un brazo que gira. */
+function balsas(hecho: number, acabada: boolean): SVGElement[] {
+  const parte = Math.max(0, Math.min(1, acabada ? 1 : hecho));
+  const sitios = [
+    [5.7, 1.7, 1.45],
+    [2.2, 4.4, 1.6],
+    [5.9, 5.1, 1.45],
+  ] as const;
+  return sitios.flatMap(([x, y, radio], i) => {
+    const alto = 9 * Math.max(0, Math.min(1, parte * 3 - i));
+    if (alto < 0.5) return [];
+    const p: Pieza = { que: 'tanque', x, y, radio, alto };
+    if (!acabada) return [redondo(p, 'pared')];
+    const [, a, b] = elipse(x, y, radio);
+    const [cx, cy] = iso(x, y, alto);
+    return [
+      redondo(p, 'pared'),
+      svg('ellipse', {
+        class: 'maqueta__balsa',
+        'data-paso': i,
+        cx: n1(cx),
+        cy: n1(cy),
+        rx: n1(a * 0.86),
+        ry: n1(b * 0.86),
+      }),
+      // (El brazo gira en un círculo aplastado, como la balsa.)
+      svg(
+        'g',
+        { transform: `translate(${n1(cx)} ${n1(cy)}) scale(1 ${(b / a).toFixed(2)})` },
+        svg('path', {
+          class: 'maqueta__brazo',
+          style: `animation-delay: ${-3 * i}s`,
+          d: `M0 0L${n1(a * 0.84)} 0`,
+        }),
+      ),
+    ];
+  });
+}
 /** Un almacén profundo: el pozo, que baja por escalones, y los contenedores en el fondo. */
 function galeria(hecho: number, acabada: boolean): SVGElement[] {
   const escalones = 4;
@@ -766,6 +831,16 @@ export function maquetaObra(tipo: TipoInfra, hecho: number, momento: MomentoObra
     piezas.push(...CONTENEDORES.slice(0, cuantos).flatMap((p) => pieza(p, 'gas', acabada)));
   }
   if (tipo === 'almacenProfundo') piezas.push(...galeria(hecho, acabada));
+  if (tipo === 'embalses') {
+    piezas.push(...presa(acabada ? 1 : Math.max(0, Math.min(1, hecho)), 36, acabada));
+  }
+  if (tipo === 'depuradoras') piezas.push(...balsas(hecho, acabada));
+  if (tipo === 'desaladoras') {
+    const parte = Math.max(0.04, Math.min(1, acabada ? 1 : hecho));
+    piezas.push(
+      ...DEPOSITOS_DE_AGUA.flatMap((p) => pieza({ ...p, alto: p.alto * parte }, 'gas', acabada)),
+    );
+  }
   if (tipo === 'lineas') piezas.push(...tendido(Math.max(0, Math.min(1, hecho)), acabada));
   piezas.unshift(...delante(tipo, acabada));
   if (INFRA[tipo].central) {

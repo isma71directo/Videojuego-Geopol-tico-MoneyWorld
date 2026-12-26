@@ -33,6 +33,7 @@ import type { EstadoPais, Partida } from './partida';
 import type { Ministerio, PresupuestoPais } from './presupuesto';
 import { plantasDe2010 } from './combustibles-2010';
 import { lineasDe2010 } from './red-electrica-2010';
+import { obrasDeAguaDe2010 } from './agua-2010';
 import { publicasDe2010 } from './vivienda-2010';
 import {
   enObrasEn2010,
@@ -299,10 +300,12 @@ function repartoDe2010(pais: string, zonas: readonly string[], tipo: TipoInfra):
         ? plantasDe2010(pais)
         : red === 'w'
           ? publicasDe2010(pais, zonas)
-          : // (Gasoductos y almacenes de residuos: ninguno, o contados aparte.)
-            red && esLetraRed(red)
-            ? redDe2010(pais, red)
-            : null;
+          : red === 'b' || red === 'd' || red === 'u'
+            ? obrasDeAguaDe2010(pais, zonas, red)
+            : // (Gasoductos y almacenes de residuos: ninguno, o contados aparte.)
+              red && esLetraRed(red)
+              ? redDe2010(pais, red)
+              : null;
   const filas = zonas.map((id, k) => {
     const { hab = 1, renta = 1, urb = 0.5 } = de2010[id] ?? {};
     const azar = crearAzar(semilla(`${id}${tipo}`));
@@ -370,10 +373,18 @@ const loQueDan = (pais: string): Record<TipoCentral, number> => {
     CENTRALES.map((tipo) => [tipo, (1000 * (genera?.[tipo] ?? 0)) / 8.76]),
   ) as Record<TipoCentral, number>;
 };
-/** Las viviendas públicas en las que vivía alguien en 2010. */
-const cuentaDe2010 = (pais: string, zonas: readonly string[]): Record<'viviendas', number> => ({
-  viviendas: INFRA.viviendas.llenas.alto * suma(publicasDe2010(pais, zonas)),
-});
+/** Las que cuenta otro archivo: la vivienda pública (src/sim/vivienda.ts) y las obras de agua (src/sim/agua.ts). */
+export type TipoAparte = 'viviendas' | 'embalses' | 'desaladoras' | 'depuradoras';
+/** Lo que se usaba de ellas en 2010. */
+const cuentaDe2010 = (pais: string, zonas: readonly string[]): Record<TipoAparte, number> => {
+  const de = (tipo: TipoAparte, cap: number[]): number => INFRA[tipo].llenas.alto * suma(cap);
+  return {
+    viviendas: de('viviendas', publicasDe2010(pais, zonas)),
+    embalses: de('embalses', obrasDeAguaDe2010(pais, zonas, 'b')),
+    desaladoras: de('desaladoras', obrasDeAguaDe2010(pais, zonas, 'd')),
+    depuradoras: de('depuradoras', obrasDeAguaDe2010(pais, zonas, 'u')),
+  };
+};
 /** La parte del año que trabajaban. */
 const cargaDe2010 = (pais: string, tipo: TipoCentral): number =>
   energiaDe2010(pais)?.carga[tipo] || energia.tipos[tipo].carga;
@@ -382,7 +393,7 @@ const cargaDe2010 = (pais: string, tipo: TipoCentral): number =>
 function losQueUsan(
   { demografia: d, educacion: e, economia, energia: luz }: InfraCompleta,
   pais: string,
-): Record<Exclude<TipoInfra, TipoCentral | 'viviendas'>, number> {
+): Record<Exclude<TipoInfra, TipoCentral | TipoAparte>, number> {
   const edad = (grupo: number): number => (d.h[grupo] ?? 0) + (d.m[grupo] ?? 0);
   const gente = habitantes(d);
   return {
@@ -751,7 +762,7 @@ const conEseCuidado = (de2010: number, cuidadas: number): number =>
 
 // ── Lo que cuestan ──
 
-const rentaPorHabitante = ({ economia, demografia }: InfraCompleta): number =>
+export const rentaPorHabitante = ({ economia, demografia }: InfraCompleta): number =>
   pibNominal(economia) / Math.max(1, habitantes(demografia));
 /** Lo que cuesta hacer nuevas unas plazas (dólares de hoy). */
 export function costeDeConstruir(estado: InfraCompleta, tipo: TipoInfra, plazas: number): number {
@@ -873,6 +884,7 @@ export type ImpedimentoObra =
   | 'demasiadas'
   | 'grande'
   | 'sinMar'
+  | 'limpia'
   | 'sinVecina'
   | 'yaHay'
   | 'sinEmpresa'
@@ -899,7 +911,7 @@ export function impedimentoObra(
   tipo: TipoInfra,
   region: string,
 ): ImpedimentoObra | null {
-  if (tipo === 'puertos' || tipo === 'regasificadoras') {
+  if (tipo === 'puertos' || tipo === 'regasificadoras' || tipo === 'desaladoras') {
     const zonas = zonasDe({ territorio });
     const puertos = redDe2010(paisDe({ infraestructuras: i }, zonas), 'p') ?? [];
     if (!((puertos[zonas.indexOf(region)] ?? 0) > 0)) return 'sinMar';

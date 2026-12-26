@@ -15,6 +15,7 @@
  */
 import config from './config/energia.json';
 import precios from './config/precio-luz.json';
+import { aguaEnLasPresas } from './agua';
 import { habitantes } from './demografia';
 import {
   gastoEnResiduos,
@@ -182,7 +183,11 @@ export function utilesPorRegion(estado: InfraCompleta): Record<TipoCentral, numb
   return porTipo((tipo) => {
     const { cap, estado: estados } = redes[tipo];
     const recurso = recursoDe(pais, tipo);
-    return cap.map((n, k) => (n > 0 ? n * parteAbierta(estados[k]!) * (recurso?.[k] ?? 1) : 0));
+    // (Las presas dan menos si los ríos bajan con poca agua: src/sim/agua.ts.)
+    const agua = tipo === 'hidraulica' ? cap.map((_, k) => aguaEnLasPresas(estado, k)) : null;
+    return cap.map((n, k) =>
+      n > 0 ? n * parteAbierta(estados[k]!) * (recurso?.[k] ?? 1) * (agua?.[k] ?? 1) : 0,
+    );
   });
 }
 export function utiles(estado: InfraCompleta): Record<TipoCentral, number> {

@@ -26,6 +26,7 @@ import { sistemaInfraestructuras } from './decidir-infraestructuras';
 import { sistemaEnergia } from './decidir-energia';
 import { sistemaTelecom } from './decidir-telecom';
 import { sistemaVivienda } from './decidir-vivienda';
+import { sistemaAgua } from './decidir-agua';
 import { sistemaSanidad } from './ley-sanidad';
 import { sistemaEpidemias } from './alerta-sanitaria';
 import { sistemaDecisiones } from './decisiones-ia';
@@ -65,6 +66,7 @@ const sistemas = [
   sistemaLaboral,
   sistemaPensiones,
   sistemaInfraestructuras,
+  sistemaAgua,
   sistemaEnergia,
   sistemaTelecom,
   sistemaVivienda,

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.49.0",
-  "actualizado": "2026-12-26T08:32:39Z",
+  "actualizado": "2026-12-26T08:54:09Z",
   "faseActiva": "fase-49",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 49 en curso: motor de la vivienda por regiones (alquiler, límite, ayudas, pisos turísticos, permisos, personas sin hogar y vivienda pública como obra).",
-    "siguientePaso": "f49-t2: agua por regiones (motor); después, las pantallas y el mapa (f49-t4) y lo audiovisual (f49-t3)",
+    "resumen": "Fase 49: hechas la vivienda y el agua por regiones (lluvia, embalses, pozos, cortes, regadío, trasvases y tres obras nuevas: embalses, desaladoras y depuradoras). Corregido un fallo de la Fase 47: tras un paro en los pozos, las centrales de gas de quien lo saca se quedaban paradas para siempre.",
+    "siguientePaso": "f49-t4: pantallas «Vivienda» y «Agua», con sus mapas por regiones, sus previsiones y sus capas del mapa",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.49.0 (fases 36 a 48). Mientras tanto se sigue con la Fase 49 en la misma rama.",
       "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, obras de agua; 22, trasvases entre regiones.",
@@ -2499,15 +2499,15 @@
         {
           "id": "f49-t2",
           "titulo": "Agua: presas, depuradoras, desaladoras, regadíos y estrés hídrico",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f49-t4",
           "titulo": "Pantallas «Vivienda» y «Agua» y sus capas del mapa",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         },
         {

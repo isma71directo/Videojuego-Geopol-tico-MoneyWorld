@@ -228,6 +228,13 @@ export const DECISIONES_HACIENDA = {
   // La vivienda (src/sim/decidir-vivienda.ts).
   vivienda: 'vivienda',
   ventaViviendas: 'vivienda',
+  // El agua (src/sim/decidir-agua.ts).
+  agua: 'medioambiente',
+  trasvase: 'medioambiente',
+  trasvaseListo: 'medioambiente',
+  trasvaseCerrado: 'medioambiente',
+  faltaAgua: 'medioambiente',
+  vuelveAgua: 'medioambiente',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',
@@ -365,6 +372,7 @@ export function anotarDecision(
     energia?: Acontecimiento['energia'];
     telecom?: Acontecimiento['telecom'];
     vivienda?: Acontecimiento['vivienda'];
+    agua?: Acontecimiento['agua'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -408,6 +416,7 @@ export function anotarDecision(
     ...(datos.energia ? { energia: datos.energia } : {}),
     ...(datos.telecom ? { telecom: datos.telecom } : {}),
     ...(datos.vivienda ? { vivienda: datos.vivienda } : {}),
+    ...(datos.agua ? { agua: datos.agua } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

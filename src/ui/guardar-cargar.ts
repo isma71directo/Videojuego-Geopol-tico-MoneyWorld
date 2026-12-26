@@ -32,6 +32,7 @@ import { ponerConexion } from '../sim/transporte';
 import { ponerCombustibles } from '../sim/combustibles';
 import { ponerResiduos } from '../sim/residuos';
 import { ponerTelecom } from '../sim/telecom';
+import { ponerAgua } from '../sim/agua';
 import { ponerVivienda } from '../sim/vivienda';
 import { ponerEnergia } from '../sim/energia';
 import { ponerSanidad } from '../sim/sanidad';
@@ -447,6 +448,7 @@ export async function cambiarDePartida(
   ponerCombustibles(partida);
   ponerResiduos(partida.paises);
   ponerTelecom(partida);
+  ponerAgua(partida);
   // Guardada antes de la v0.33.0: quién tiene su deuda (tarea f32-t2).
   ponerTenedores(partida);
   if (faltaBanca(partida)) {

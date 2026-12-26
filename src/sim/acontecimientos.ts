@@ -31,7 +31,9 @@ import type { HechoInfra } from './decidir-infraestructuras';
 import type { HechoEnergia } from './decidir-energia';
 import { trasElCiberataque, type HechoTelecom } from './decidir-telecom';
 import type { HechoVivienda } from './decidir-vivienda';
+import type { HechoAgua } from './decidir-agua';
 import { conEnergia, riesgoNuclear } from './energia';
+import { conAgua, notarElTiempo, riesgoPorLluvia } from './agua';
 import { conTelecom, frenaElControl } from './telecom';
 import { trasElAccidente } from './residuos';
 import { dondeSeVa, riesgoDeApagon } from './precio-luz';
@@ -175,6 +177,8 @@ export interface Acontecimiento {
   telecom?: HechoTelecom;
   /** Una decisión sobre la vivienda (Fase 49). */
   vivienda?: HechoVivienda;
+  /** Una decisión sobre el agua, o si falta (Fase 49). */
+  agua?: HechoAgua;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
@@ -287,7 +291,9 @@ export function malestar(estado: PaisConDatos): number {
       m.porDesigualdad * (efectos ? efectos.gini - efectos.base.gini : 0) +
       (estado.migracion ? malestarPorConvivencia(estado.migracion.convivencia) : 0) +
       // (Y si el alquiler sube mucho: tarea f49-t1.)
-      (estado.vivienda?.malestar ?? 0),
+      (estado.vivienda?.malestar ?? 0) +
+      // (O si falta el agua: tarea f49-t2.)
+      (estado.agua?.malestar ?? 0),
     m.minimo,
     m.maximo,
   );
@@ -308,7 +314,13 @@ export function probabilidadAlMes(
         ? // (Y un apagón, según cómo está la red eléctrica: tarea f46-t2.)
           riesgoDeApagon(estado, riesgoDe(tipo, id))
         : // (Los ciberataques crecen cada año, más si el país no se protege: tarea f48-t2.)
-          riesgoDe(tipo, id) * (tipo === 'ciberataque' ? (estado.telecom?.amenaza ?? 1) : 1);
+          // (Y las sequías y las inundaciones dependen de lo que ha llovido: tarea f49-t2.)
+          riesgoDe(tipo, id) *
+          (tipo === 'ciberataque'
+            ? (estado.telecom?.amenaza ?? 1)
+            : tipo === 'sequia' || tipo === 'inundacion'
+              ? riesgoPorLluvia(estado, tipo)
+              : 1);
   if (riesgo <= 0) return 0;
   const servicio = servicioDe(estado, definicion.ministerio);
   const alAnio =
@@ -483,6 +495,9 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
   if (tipo === 'ciberataque' && conTelecom(estado)) {
     const decide = pais === partida.jugador.paisId;
     hecho.telecom = trasElCiberataque(estado, intensidad, lugar, fecha, decide);
+  }
+  if ((tipo === 'sequia' || tipo === 'inundacion') && conAgua(estado)) {
+    notarElTiempo(estado, tipo, intensidad, lugar);
   }
   // Lo que se va recuperando: la producción, parte de lo destruido y el enfado (o la alegría).
   const meses = d.meses ?? 6;

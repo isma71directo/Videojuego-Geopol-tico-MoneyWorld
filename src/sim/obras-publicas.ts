@@ -99,6 +99,7 @@ import {
   sitiosDeGasoducto,
 } from './obras-gas';
 import type { EstadoPais, Partida } from './partida';
+import { conAgua, esDeAgua, gustoDelAgua, hm3DeUna, maximoDeAgua } from './agua';
 import { conVivienda, gustoDeViviendas, maximoDeViviendas, viviendasDeUna } from './vivienda';
 
 const P = config.problemas;
@@ -161,6 +162,7 @@ export function plazasDeUno(estado: InfraCompleta, tipo: TipoInfra): number {
   if (esDeCombustible(tipo)) return cabeEnUno(estado);
   if (esAlmacen(tipo)) return toneladasDeUno(estado);
   if (tipo === 'viviendas') return conVivienda(estado) ? viviendasDeUna(estado) : tamano;
+  if (esDeAgua(tipo)) return conAgua(estado) ? hm3DeUna(estado, tipo) : tamano;
   const total = i.redes[tipo].cap.reduce((t, n) => t + n, 0);
   if (red) return total > 0 ? Math.max(0.1, decimas(Math.min(tamano, 0.6 * total))) : tamano;
   return Math.max(1, Math.round(Math.min(tamano, 0.6 * total)));
@@ -181,6 +183,7 @@ export function maximoDeObra(
   if (esCentral(tipo)) return maximoDeCentral(estado, clase, tipo, suya);
   if (esAlmacen(tipo)) return ALMACENES_DE_UNA_VEZ;
   if (tipo === 'viviendas') return conVivienda(estado) ? maximoDeViviendas(estado, region) : 0;
+  if (esDeAgua(tipo)) return conAgua(estado) ? maximoDeAgua(estado, tipo, region) : 0;
   if (!(suya.cap > 0)) return tipo === 'metro' ? 3 : 1;
   const caben = (config.clases[clase].maximo * suya.cap) / plazasDeUno(estado, tipo);
   return Math.max(1, Math.round(caben));
@@ -272,6 +275,7 @@ export function gustoDeLaObra(
   if (esAlmacen(tipo)) return gustoDelAlmacen(tipo, suya.gente, plazasDeUno(estado, tipo), plazas);
   if (tipo === 'viviendas')
     return conVivienda(estado) ? gustoDeViviendas(estado, region, plazas) : [0, 0];
+  if (esDeAgua(tipo)) return conAgua(estado) ? gustoDelAgua(estado, tipo, region, plazas) : [0, 0];
   const [min, max] = G.limites as [number, number];
   const [poca, mucha] = G.falta as [number, number];
   const tamano = entre(plazas / Math.max(0.01, suya.cap) / G.plazas, min, max);
@@ -307,7 +311,14 @@ export const impedimentoNueva = (
           ? 'sinCompras'
           : esAlmacen(tipo) && !(conEnergia(estado) && conResiduos(estado))
             ? 'sinNucleares'
-            : null) ?? impedimentoObra(estado, tipo, region))
+            : // (Los ríos dan para unos embalses, y no se depura más agua de la que se ensucia.)
+              (tipo === 'embalses' || tipo === 'depuradoras') &&
+                conAgua(estado) &&
+                maximoDeAgua(estado, tipo, region) === 0
+              ? tipo === 'embalses'
+                ? 'sinRio'
+                : 'limpia'
+              : null) ?? impedimentoObra(estado, tipo, region))
     : 'bien';
 /** Y una central: la ley no deja, no hay ríos o el país no sabe hacerla. */
 function impedimentoCentral(

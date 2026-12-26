@@ -41,6 +41,8 @@ export interface ServiciosPais {
   internet?: Partial<Record<Ministerio, number>>;
   /** Y los que suma o quita lo que cuesta el alquiler, y los permisos para construir (Fase 49). */
   casas?: Partial<Record<Ministerio, number>>;
+  /** Y la falta de agua y los ríos sucios (Fase 49). */
+  agua?: Partial<Record<Ministerio, number>>;
   /** Y sus edificios: su estado y si caben los que los usan (src/sim/infraestructuras.ts). */
   edificios?: Partial<Record<Ministerio, number>>;
   /** La popularidad que han quitado (o dado) hasta ahora, en puntos (src/sim/peso-servicios.ts). */
@@ -143,7 +145,8 @@ export function calidadObjetivo(
     (servicios.sistema?.[ministerio] ?? 0) +
     (servicios.edificios?.[ministerio] ?? 0) +
     (servicios.internet?.[ministerio] ?? 0) +
-    (servicios.casas?.[ministerio] ?? 0);
+    (servicios.casas?.[ministerio] ?? 0) +
+    (servicios.agua?.[ministerio] ?? 0);
   if (antes <= 0) return acotar(servicios.base[ministerio] + tasas);
   const exigencia = Math.pow(
     Math.max(1, rentaDe(presupuesto, economia) / servicios.renta),
