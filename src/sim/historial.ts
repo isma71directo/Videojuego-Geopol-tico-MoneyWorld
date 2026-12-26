@@ -5,6 +5,7 @@
  * centrales; aquí solo se ponen en la misma medida. También da los datos al día de las capas del
  * mapa.
  */
+import { conAgua, esfuerzoDelPais } from './agua';
 import { bancoDelPais } from './banco-central';
 import { habitantes } from './demografia';
 import { pibNominal, type EconomiaPais } from './economia';
@@ -12,6 +13,7 @@ import { conInfraestructuras, estadoDeTodas } from './infraestructuras';
 import { mediaDelPais } from './transporte';
 import type { Partida } from './partida';
 import { saldo } from './presupuesto';
+import { conVivienda, pesoDelAlquiler } from './vivienda';
 
 /**
  * El PIB nominal de cada uno de los últimos `meses` meses (dólares al año): el real de cada mes por
@@ -121,6 +123,8 @@ export const CAMPOS_VIVOS = [
   'margenElectrico',
   'energiaComprada',
   'conexionInternet',
+  'pesoDelAlquiler',
+  'esfuerzoDelAgua',
 ] as const;
 export type CampoVivo = (typeof CAMPOS_VIVOS)[number];
 export const esCampoVivo = (campo: string): campo is CampoVivo =>
@@ -182,6 +186,12 @@ export function datoVivo(
     }
     case 'conexionInternet':
       return estado.telecom?.nota ?? null;
+    case 'pesoDelAlquiler':
+      // (La parte de los ingresos que se va en el alquiler: Fase 49.)
+      return conVivienda(estado) ? 100 * pesoDelAlquiler(estado) : null;
+    case 'esfuerzoDelAgua':
+      // (El agua que se gasta por cada cien que llegan: Fase 49.)
+      return conAgua(estado) ? 100 * esfuerzoDelPais(estado, partida.fecha) : null;
     case 'energiaComprada': {
       // (El petróleo y el gas que se compran a otros países, de cada cien que se gastan.)
       const suyos = Object.values(estado.energia?.combustibles ?? {});

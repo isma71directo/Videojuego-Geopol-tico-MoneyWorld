@@ -20,7 +20,18 @@ export const QUE_SE_MIRA = ['cambio', 'renta', 'paro'] as const;
 export type QueSeMira = (typeof QUE_SE_MIRA)[number];
 /** Y, en las infraestructuras, su estado y su ocupación (tarea f43-t2). */
 export type EnElMapaRegional =
-  QueSeMira | 'edificios' | 'uso' | 'conexion' | 'central' | 'luz' | 'internet';
+  | QueSeMira
+  | 'edificios'
+  | 'uso'
+  | 'conexion'
+  | 'central'
+  | 'luz'
+  | 'internet'
+  | 'alquiler'
+  | 'sube'
+  | 'faltan'
+  | 'agua'
+  | 'vacios';
 
 export interface OpcionesMapaRegiones {
   lugares: LugaresPais;
@@ -30,6 +41,8 @@ export interface OpcionesMapaRegiones {
   texto: (valor: number) => string;
   elegida: string | undefined;
   alElegir: (region: string) => void;
+  /** Los colores se reparten entre lo que vale la que menos y la que más, con al menos esta distancia. */
+  reparte?: number;
   /** Los caminos por los que se mueve la gente (con el cambio de población). */
   caminos?: Parameters<typeof ponerMovimientos>[2];
   /** Las autopistas y las vías que las unen (tarea f44-t3). */
@@ -50,6 +63,8 @@ export interface MapaDeRegiones {
 const TRAMOS_USO = [70, 80, 90, 100, 110, 125];
 /** Lo que produce una región frente a lo que gasta, en %. */
 const TRAMOS_LUZ = [15, 40, 65, 90, 130, 200];
+/** Lo que les falta a los embalses para llenarse, en %. */
+const TRAMOS_VACIOS = [15, 30, 45, 60, 75, 90];
 const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   cambio: 'cambioPoblacion',
   paro: 'paro',
@@ -59,11 +74,26 @@ const CAPA: Readonly<Record<Exclude<EnElMapaRegional, 'renta'>, string>> = {
   central: 'transporte',
   luz: 'transporte',
   internet: 'internet',
+  alquiler: 'alquiler',
+  sube: 'alquiler',
+  faltan: 'alquiler',
+  agua: 'agua',
+  vacios: 'agua',
 };
 function capaDe(que: EnElMapaRegional): CapaDatos | null {
   const capa = que === 'renta' ? null : capaPorId(CAPA[que]);
-  if (!capa || (que !== 'uso' && que !== 'luz')) return capa;
-  return { ...capa, tramos: que === 'uso' ? TRAMOS_USO : TRAMOS_LUZ };
+  const tramos = { uso: TRAMOS_USO, luz: TRAMOS_LUZ, vacios: TRAMOS_VACIOS }[que as 'uso'];
+  return capa && tramos ? { ...capa, tramos } : capa;
+}
+/** Los mismos colores, repartidos entre la región que menos tiene y la que más: se ve lo que las distingue. */
+export function repartida(capa: CapaDatos, valores: readonly number[], minimo: number): CapaDatos {
+  const hay = valores.filter(Number.isFinite);
+  if (hay.length === 0) return capa;
+  const [menor, mayor] = [Math.min(...hay), Math.max(...hay)];
+  const ancho = Math.max(minimo, mayor - menor);
+  const desde = (menor + mayor - ancho) / 2;
+  const clases = capa.colores.length;
+  return { ...capa, tramos: capa.tramos.map((_, i) => desde + (ancho * (i + 1)) / clases) };
 }
 
 export function mapaDeRegiones({
@@ -78,6 +108,7 @@ export function mapaDeRegiones({
   luz,
   sinLuz = [],
   antenas,
+  reparte,
 }: OpcionesMapaRegiones): MapaDeRegiones | null {
   const { regiones, vista } = lugares;
   if (!vista || regiones.length === 0) return null;
@@ -96,7 +127,8 @@ export function mapaDeRegiones({
       id && ahora[id] !== undefined ? ` ${texto(ahora[id])}` : '',
     );
   };
-  const capa = capaDe(que);
+  const suya = capaDe(que);
+  const capa = suya && reparte ? repartida(suya, Object.values(valores), reparte) : suya;
   const colorear = (camino: SVGElement, valor: number | undefined): void => {
     if (capa) camino.style.fill = colorDe(capa, valor);
     else camino.dataset.renta = String(tramoDeRenta(valor ?? 1));

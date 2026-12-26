@@ -306,7 +306,7 @@
   stroke-linejoin: round;
 }
 
-.maqueta__flujo--agua {
+.maqueta__flujo.maqueta__flujo--agua {
   stroke: #5db7ee;
 }
 

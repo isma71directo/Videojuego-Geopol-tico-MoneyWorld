@@ -467,6 +467,18 @@
           "unidad": "Conexión a internet, de 0 a 100",
           "unidadViva": "Conexión a internet, de 0 a 100",
           "valor": "{valor} sobre 100"
+        },
+        "alquiler": {
+          "nombre": "Alquiler",
+          "unidad": "Parte de los ingresos que se va en el alquiler (%)",
+          "unidadViva": "Parte de los ingresos que se va en el alquiler (%)",
+          "valor": "{valor} de los ingresos"
+        },
+        "agua": {
+          "nombre": "Agua que se gasta",
+          "unidad": "Agua que se gasta de cada 100 que llegan",
+          "unidadViva": "Agua que se gasta de cada 100 que llegan",
+          "valor": "{valor} de la que llega"
         }
       },
       "menu": {
@@ -711,6 +723,14 @@
           "internet": {
             "titulo": "Internet",
             "texto": "La fibra y las antenas de cada región, la ciberseguridad y los centros de datos."
+          },
+          "vivienda": {
+            "titulo": "Vivienda",
+            "texto": "El alquiler de cada región, la vivienda pública y las personas sin hogar."
+          },
+          "agua": {
+            "titulo": "Agua",
+            "texto": "Los embalses, las sequías, los trasvases y el agua que gasta cada región."
           }
         }
       },
@@ -1379,7 +1399,7 @@
         "educacion": "Educación",
         "defensa": "Defensa",
         "resto": "Otros ministerios",
-        "poblacion": "Población, trabajo, obras, energía e internet"
+        "poblacion": "Población, trabajo, obras, energía, internet, vivienda y agua"
       },
       "partidas": {
         "personal": "Personal",
@@ -8020,6 +8040,31 @@
           "nombre": "Conexión a internet",
           "menos": "Sin conexión",
           "mas": "Bien conectada"
+        },
+        "alquiler": {
+          "nombre": "Alquiler",
+          "menos": "Más barato",
+          "mas": "Más caro"
+        },
+        "sube": {
+          "nombre": "Cambio del alquiler",
+          "menos": "Sube menos",
+          "mas": "Sube más"
+        },
+        "faltan": {
+          "nombre": "Viviendas que faltan",
+          "menos": "Sobran",
+          "mas": "Faltan"
+        },
+        "agua": {
+          "nombre": "Agua que se gasta",
+          "menos": "Sobra agua",
+          "mas": "No llega"
+        },
+        "vacios": {
+          "nombre": "Agua guardada",
+          "menos": "Llenos",
+          "mas": "Vacíos"
         }
       },
       "region": {
@@ -10069,6 +10114,170 @@
           "albergues": "abre albergues para las personas sin hogar",
           "vivienda": "ofrece una vivienda a las personas sin hogar"
         }
+      },
+      "sinDatos": "No hay datos de la vivienda de este país.",
+      "comoFunciona": "El alquiler sube donde llegan más hogares que viviendas nuevas. Si pesa más en los ingresos, el Gobierno pierde apoyo, nacen menos hijos, se compra menos y más personas se quedan sin hogar.",
+      "partes": {
+        "titulo": "Partes de Vivienda",
+        "regiones": "Por regiones",
+        "alquiler": "Alquiler y permisos",
+        "techo": "Personas sin hogar"
+      },
+      "alquiler": "Alquiler: parte de los ingresos",
+      "alquilerPrevisto": "Alquiler previsto en la región",
+      "desde2010": "Alquiler desde 2010",
+      "alquilan": "Hogares que alquilan",
+      "faltan": "Viviendas que faltan",
+      "sobran": "Viviendas que sobran",
+      "publicas": "Viviendas públicas",
+      "sinHogar": "Personas sin hogar",
+      "porDiezMil": "{n} ({tasa} de cada 10.000)",
+      "popularidadAnio": "Popularidad al año por la vivienda",
+      "regiones": {
+        "titulo": "La vivienda por regiones",
+        "region": "Región",
+        "elegir": "Actuar",
+        "cerrar": "Cerrar",
+        "ver": {
+          "titulo": "Dato del mapa",
+          "alquiler": "Alquiler",
+          "sube": "Cambio desde 2010",
+          "faltan": "Viviendas que faltan"
+        },
+        "alquiler": "Alquiler (de los ingresos)",
+        "alMes": "Alquiler al mes",
+        "sube": "Desde 2010",
+        "compra": "Precio de compra",
+        "faltan": "Faltan",
+        "publicas": "Públicas",
+        "faltanDe100": "Faltan {n} de cada 100",
+        "sobranDe100": "Sobran {n} de cada 100",
+        "hasta": "Alquiler al que tiende",
+        "hogares": "Hogares",
+        "hay": "Viviendas en las que se puede vivir",
+        "hacer": {
+          "titulo": "Vivienda pública",
+          "construir": "Construir y reparar",
+          "vender": "Vender"
+        }
+      },
+      "venta": {
+        "parte": "Parte que se vende",
+        "cuantas": "Viviendas que se venden",
+        "ingreso": "Ingreso del Estado",
+        "popularidad": "Popularidad",
+        "nota": "Se venden por debajo del precio normal a quienes viven en ellas. El dinero llega de una vez, pero el Estado deja de cobrar su alquiler y queda menos vivienda barata para el futuro.",
+        "vender": "Vender viviendas en {region}"
+      },
+      "normas": {
+        "titulo": "Alquiler y permisos",
+        "nota": "Las normas se combinan. La previsión supone que lo demás sigue igual y que las obras en marcha se terminan.",
+        "limite": {
+          "titulo": "Límite al precio del alquiler",
+          "0": {
+            "nombre": "Ninguno",
+            "texto": "El precio lo fijan el dueño y el inquilino."
+          },
+          "1": {
+            "nombre": "Suave",
+            "texto": "Solo se limita lo que sube cada año. Baja poco el alquiler y casi ningún dueño retira su vivienda."
+          },
+          "2": {
+            "nombre": "Medio",
+            "texto": "Un precio máximo en cada zona. El alquiler baja desde el principio; con los años, algunos dueños retiran su vivienda y se construye menos."
+          },
+          "3": {
+            "nombre": "Estricto",
+            "texto": "El precio se rebaja por ley. Es lo que más gusta al principio, pero muchas viviendas dejan de alquilarse y acaban faltando."
+          }
+        },
+        "ayuda": {
+          "titulo": "Ayudas a los inquilinos",
+          "0": {
+            "nombre": "Ninguna",
+            "texto": "El Estado no paga parte del alquiler."
+          },
+          "1": {
+            "nombre": "Pequeña",
+            "texto": "Paga una pequeña parte del alquiler a los inquilinos con menos ingresos."
+          },
+          "2": {
+            "nombre": "Media",
+            "texto": "Paga casi un tercio del alquiler a los inquilinos con menos ingresos. Algunos dueños aprovechan para subirlo."
+          },
+          "3": {
+            "nombre": "Grande",
+            "texto": "Paga la mitad del alquiler a los inquilinos con menos ingresos. Cuesta mucho y los dueños suben el precio."
+          }
+        },
+        "turismo": {
+          "titulo": "Pisos turísticos",
+          "0": {
+            "nombre": "Sin límite",
+            "texto": "Crecen cada año: dan dinero al comercio y a la hostelería, y quitan viviendas a quienes viven en la ciudad."
+          },
+          "1": {
+            "nombre": "Con licencia",
+            "texto": "Necesitan licencia: crecen más despacio."
+          },
+          "2": {
+            "nombre": "Limitados",
+            "texto": "No se dan licencias nuevas y se retiran algunas."
+          },
+          "3": {
+            "nombre": "Prohibidos",
+            "texto": "Desaparecen en pocos años. Vuelven viviendas al alquiler, pero los comercios y la hostelería venden menos."
+          }
+        },
+        "suelo": {
+          "titulo": "Permisos para construir",
+          "0": {
+            "nombre": "De siempre",
+            "texto": "Las empresas construyen con los plazos y los límites de siempre."
+          },
+          "1": {
+            "nombre": "Más rápidos",
+            "texto": "Las empresas construyen más, con algo de daño para el medio ambiente."
+          },
+          "2": {
+            "nombre": "Sin trabas",
+            "texto": "Se construye mucho más, también en suelo protegido: el medio ambiente empeora y hay protestas."
+          }
+        }
+      },
+      "prevision": {
+        "titulo": "Previsión si todo sigue igual",
+        "conCambio": "Previsión con los cambios",
+        "hoy": "Hoy",
+        "en": "En {n} años",
+        "alquiler": "Alquiler (de los ingresos)",
+        "faltan": "Viviendas que faltan (en negativo, sobran)",
+        "construyen": "Viviendas que hacen las empresas al año",
+        "sinHogar": "Personas sin hogar",
+        "calle": "Personas que duermen en la calle",
+        "comercio": "Ventas del comercio y la hostelería",
+        "gasto": "Coste para el Estado, al año"
+      },
+      "techo": {
+        "titulo": "Personas sin hogar",
+        "explica": "El alquiler y el paro son los que más personas dejan sin hogar. Hay que decidir cómo se las atiende.",
+        "enDiez": "Sin hogar en 10 años",
+        "calle": "Duermen en la calle en 10 años",
+        "enVigor": "Es lo que se hace ahora.",
+        "aprobar": "Aprobar",
+        "nota": "Quien duerme en la calle se ve: baja la popularidad y sube la inseguridad.",
+        "nada": {
+          "nombre": "Sin programa propio",
+          "texto": "Solo las camas que ya ofrecen los ayuntamientos y las asociaciones."
+        },
+        "albergues": {
+          "nombre": "Albergues",
+          "texto": "Camas para casi todos cada noche. Es barato y se nota pronto, pero pocos salen de esa situación."
+        },
+        "vivienda": {
+          "nombre": "Una vivienda para cada persona",
+          "texto": "Se ofrece una vivienda y apoyo para mantenerla. Cuesta más, y cada año una parte deja de estar sin hogar."
+        }
       }
     },
     "agua": {
@@ -10095,6 +10304,202 @@
           "baja": "permite sacar más agua de los pozos",
           "quita": "deja sin límite el agua que se saca de los pozos"
         }
+      },
+      "sinDatos": "No hay datos del agua de este país.",
+      "comoFunciona": "Lo que sobra cada mes se guarda en los embalses; cuando no llega, se saca de ellos y, después, de los pozos. Si aun así falta, hay cortes. Cada año se gasta algo más y, donde es seco, llueve algo menos.",
+      "partes": {
+        "titulo": "Partes de Agua",
+        "regiones": "Por regiones",
+        "normas": "Cortes, campo y pozos"
+      },
+      "hm3": "{n} hm³",
+      "masDeCinco": "Más de 5 años",
+      "embalses": "Agua en los embalses",
+      "lluvia": "Lluvia",
+      "lluviaNormal": "La normal",
+      "lluviaMenos": "{n} % menos de lo normal",
+      "lluviaMas": "{n} % más de lo normal",
+      "gasta": "Se gasta al año",
+      "acuiferos": "Agua subterránea",
+      "depurada": "Agua usada que se depura",
+      "aguanta": "Aguanta con la mitad de lluvia",
+      "falta": {
+        "campo": "Falta en el campo",
+        "industria": "Falta en la industria",
+        "hogares": "Falta en los hogares"
+      },
+      "faltaA": {
+        "campo": "campo, {n} %",
+        "industria": "industria, {n} %",
+        "hogares": "hogares, {n} %"
+      },
+      "cortes": "Falta agua en {region}. Los cortes empiezan por {quien}.",
+      "decidir": "Decidir",
+      "regiones": {
+        "titulo": "El agua por regiones",
+        "region": "Región",
+        "elegir": "Actuar",
+        "cerrar": "Cerrar",
+        "ver": {
+          "titulo": "Dato del mapa",
+          "embalses": "Embalses",
+          "esfuerzo": "Gasto frente a lo que llega",
+          "acuifero": "Agua subterránea"
+        },
+        "lluvia": "Lluvia",
+        "embalses": "Embalses",
+        "gasta": "Gasto de lo que llega",
+        "aguanta": "Aguanta con la mitad de lluvia",
+        "falta": "Falta",
+        "llenos": "{n} de lo que cabe",
+        "sinEmbalses": "Sin embalses",
+        "gastaDe": "Gasta {n} de cada 100 que llegan",
+        "guarda": "Agua guardada en los embalses",
+        "guardaDe": "{n} de {cabe}"
+      },
+      "balance": {
+        "llega": "Llega al año",
+        "gasta": "Se gasta al año",
+        "rios": "Ríos",
+        "desaladoras": "Desaladoras",
+        "reutiliza": "Agua depurada",
+        "trasvases": "Trasvases",
+        "pozos": "Pozos",
+        "campo": "Campo",
+        "industria": "Industria",
+        "hogares": "Hogares"
+      },
+      "hacer": {
+        "titulo": "Qué hacer en la región",
+        "trasvase": "Traer agua",
+        "para": {
+          "embalses": "Guardan el agua de los años lluviosos para los secos. No dan más agua: solo sirven donde los ríos llevan bastante.",
+          "desaladoras": "Convierten el agua del mar en agua dulce, llueva o no. Gastan mucho cada año.",
+          "depuradoras": "Limpian el agua usada: mejoran el medio ambiente y la sanidad, y una parte se vuelve a usar.",
+          "trasvase": "Lleva agua de los ríos de una región vecina. La que la recibe lo celebra; la que la da protesta."
+        }
+      },
+      "trasvase": {
+        "de": "Región que da el agua",
+        "cuanto": "Parte de lo que puede dar",
+        "alAnio": "Agua al año",
+        "deLoQueGasta": "De lo que gasta esta región",
+        "deSusRios": "De los ríos de {region}",
+        "coste": "Coste",
+        "dura": "Duración de las obras",
+        "popularidad": "Popularidad",
+        "empezar": "Aprobar el trasvase",
+        "nota": "Si los embalses de la región que da el agua bajan demasiado, el trasvase se cierra solo hasta que se recuperan.",
+        "impide": {
+          "lejos": "Solo se puede traer agua de una región vecina.",
+          "yaHay": "Ya hay un trasvase entre estas dos regiones en el sentido contrario.",
+          "demasiados": "Ya hay demasiados trasvases en el país.",
+          "seca": "Los embalses de {region} están demasiado vacíos para dar agua.",
+          "poca": "{region} ya da toda el agua que puede."
+        }
+      },
+      "trasvases": {
+        "titulo": "Trasvases",
+        "uno": "De {de} a {a}",
+        "enObras": "{n} al año. Faltan {meses} de obras",
+        "abierto": "Lleva {n} al año",
+        "cerrado": "Cerrado: a la región que da el agua no le sobra",
+        "siSeRetira": "Popularidad si se retira: {n}",
+        "retirar": "Retirar"
+      },
+      "normas": {
+        "titulo": "Cortes, campo y pozos",
+        "nota": "La previsión supone que llueve lo normal y que las obras en marcha se terminan. Una sequía lo adelanta todo.",
+        "corta": {
+          "titulo": "Si falta agua, se corta primero a",
+          "campo": {
+            "nombre": "El campo",
+            "quien": "el campo",
+            "texto": "Se pierden cosechas y suben los precios de los alimentos, pero los hogares casi no lo notan."
+          },
+          "industria": {
+            "nombre": "La industria",
+            "quien": "la industria",
+            "texto": "Baja la producción de las fábricas. Se salvan las cosechas mientras baste."
+          },
+          "hogares": {
+            "nombre": "Los hogares",
+            "quien": "los hogares",
+            "texto": "Se salvan el campo y las fábricas, pero la popularidad se hunde y empeora la sanidad."
+          },
+          "turnos": {
+            "nombre": "A todos por igual",
+            "quien": "todos por igual",
+            "texto": "Cada uno pierde la misma parte: se nota un poco en todo."
+          }
+        },
+        "riego": {
+          "titulo": "Modernizar el regadío",
+          "0": {
+            "nombre": "No",
+            "texto": "Se riega como siempre."
+          },
+          "1": {
+            "nombre": "Poco",
+            "texto": "El Estado paga parte del riego por goteo. Con los años se gasta algo menos de agua."
+          },
+          "2": {
+            "nombre": "Bastante",
+            "texto": "Goteo en buena parte del campo: se ahorra uno de cada seis litros."
+          },
+          "3": {
+            "nombre": "Todo",
+            "texto": "Goteo y canales nuevos en casi todo el campo: se ahorra una cuarta parte del agua. Es lo más caro."
+          }
+        },
+        "tierra": {
+          "titulo": "Tierra de regadío",
+          "0": {
+            "nombre": "Reducirla",
+            "texto": "Se riega menos tierra: hay menos cosechas y sobra más agua. El campo protesta."
+          },
+          "1": {
+            "nombre": "La de ahora",
+            "texto": "Se riega la misma tierra."
+          },
+          "2": {
+            "nombre": "Ampliarla",
+            "texto": "Más cosechas y más gasto de agua cada año."
+          },
+          "3": {
+            "nombre": "Ampliarla mucho",
+            "texto": "Muchas más cosechas durante unos años. Donde el agua va justa, acaba faltando."
+          }
+        },
+        "pozos": {
+          "titulo": "Agua de los pozos",
+          "0": {
+            "nombre": "Sin límite",
+            "texto": "Se saca lo que haga falta. Donde se saca más de lo que se recupera, el agua subterránea se agota."
+          },
+          "1": {
+            "nombre": "Con control",
+            "texto": "Se cierran los pozos ilegales: se saca algo menos."
+          },
+          "2": {
+            "nombre": "Limitada",
+            "texto": "Se saca la mitad. El agua subterránea se recupera, pero en los años secos hay más cortes."
+          }
+        }
+      },
+      "prevision": {
+        "titulo": "Previsión si todo sigue igual",
+        "conCambio": "Previsión con los cambios",
+        "hoy": "Hoy",
+        "en": "En {n} años",
+        "embalses": "Agua en los embalses",
+        "acuiferos": "Agua subterránea",
+        "gasta": "Se gasta al año (hm³)",
+        "aguanta": "La región más seca aguanta con la mitad de lluvia",
+        "faltaCampo": "Falta en el campo",
+        "faltaHogares": "Falta en los hogares",
+        "cosechas": "Cosechas",
+        "gasto": "Coste para el Estado, al año"
       }
     }
   },

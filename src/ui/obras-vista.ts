@@ -79,6 +79,7 @@ import {
 } from './nombres-infraestructuras';
 import { conUnaVecina, puedeEmpresa, quienPaga } from './enlaces-vista';
 import { conOtroSitio } from './linea-vista';
+import { loQueNota } from './obras-casas-agua';
 import { esLinea } from '../sim/obras-red';
 import { esEnlace, loHariaUnaEmpresa } from '../sim/transporte';
 import { nombreMinisterio } from './nombres-gobierno';
@@ -114,6 +115,10 @@ interface Pedido {
   paga?: boolean;
 }
 let pedido: Pedido = { hacer: 'reparar', edificios: 1, ritmo: 'normal' };
+/** Al elegir una región donde lo normal es hacer algo nuevo (vivienda y agua: Fase 49). */
+export function prepararObraNueva(): void {
+  pedido = { hacer: 'construir', edificios: 1, ritmo: 'normal' };
+}
 
 /** El formulario para pedir una obra (o un cierre) en una región. */
 export function pedirObra(
@@ -179,7 +184,8 @@ export function pedirObra(
           'ul',
           { class: 'gob__cifras' },
           cifra(t(`${v}.ahorro`), t(`${v}.alAnio`, { n: dolares(c.ahorra) }), 'bien'),
-          ...loQueCambia(suya, tras, tipo),
+          ...(loQueNota(estado, tipo, region, -c.plazas, partida.fecha) ??
+            loQueCambia(suya, tras, tipo)),
           ...(c.indemniza
             ? [cifra(t('juego.energia.indemniza'), dolares(c.indemniza), 'mal')]
             : []),
@@ -238,7 +244,8 @@ export function pedirObra(
           ? cifra(t('juego.energia.nuevaPotencia'), `+${potencia(c.plazas)}`, 'bien')
           : cifra(t(`${v}.plazas`, { unidad: unidadInfra(tipo) }), `+${enteros(c.plazas)}`, 'bien'),
         ...elRecurso(estado, tipo, region),
-        ...loQueCambia(suya, tras, tipo),
+        ...(loQueNota(estado, tipo, region, c.plazas, partida.fecha) ??
+          loQueCambia(suya, tras, tipo)),
         INFRA[tipo].central
           ? cifra(
               t(`juego.energia.${c.mantener > 0 ? 'costara' : 'dara'}`),

@@ -97,6 +97,9 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'dependencia',
       // Internet (Fase 48).
       'internet',
+      // La vivienda y el agua (Fase 49).
+      'alquiler',
+      'agua',
       'crecimiento',
       'paro',
       'deuda',

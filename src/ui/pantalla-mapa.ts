@@ -119,7 +119,9 @@ import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-ma
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
 import { vistaEnergia } from './energia-vista';
+import { loQueEsperaAgua, mirarAgua, vistaAgua } from './agua-vista';
 import { loQueEsperaInternet, mirarInternet, vistaInternet } from './internet-vista';
+import { vistaVivienda } from './vivienda-vista';
 import { vistaTransporte } from './transporte-vista';
 import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
@@ -1286,6 +1288,17 @@ export function abrirPantallaMapa(
         },
       };
     }
+    // (Una región sin agua: Fase 49.)
+    const seca = partida && hecho ? loQueEsperaAgua(partida, hecho) : null;
+    if (partida && seca) {
+      return {
+        texto: t('juego.agua.decidir'),
+        alPulsar: () => {
+          mirarAgua(partida, 'regiones', seca.region);
+          abrirElemento('infraestructuras', 'agua');
+        },
+      };
+    }
     if (hecho?.moneda) return verMoneda;
     if (hecho?.banco && !hecho.votacion) return verBanco;
     if (!hecho || accionPosible(hecho) !== 'responder') return undefined;
@@ -1776,6 +1789,23 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           },
         }).elemento,
     );
+    // La vivienda y el agua (Fase 49); lo mismo, en sus ministerios.
+    const verCapa = (id: 'alquiler' | 'agua') => (): void => {
+      cerrarDespacho(true);
+      mapa.seleccionar(null);
+      selector.marcar(id);
+      ponerCapa(id);
+    };
+    ponerContenidoPestana(
+      'infraestructuras',
+      'vivienda',
+      () => vistaVivienda({ ...gobierno, lugares, verEnElMapa: verCapa('alquiler') }).elemento,
+    );
+    ponerContenidoPestana(
+      'infraestructuras',
+      'agua',
+      () => vistaAgua({ ...gobierno, lugares, verEnElMapa: verCapa('agua') }).elemento,
+    );
     ponerContenidoPestana(
       elementoDeMinisterio('telecomunicaciones'),
       'infraestructuras',
@@ -1786,7 +1816,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       ponerContenidoPestana(elementoDeMinisterio(ministerio), 'infraestructuras', () =>
         ministerio === 'energia'
           ? vistaEnergia({ ...gobierno, lugares, enElMinisterio: true, verCombustibles }).elemento
-          : vistaInfraestructuras(gobierno, ministerio).elemento,
+          : ministerio === 'vivienda' || ministerio === 'medioambiente'
+            ? el(
+                'div',
+                { class: 'obras' },
+                (ministerio === 'vivienda' ? vistaVivienda : vistaAgua)({
+                  ...gobierno,
+                  lugares,
+                  enElMinisterio: true,
+                }).elemento,
+                vistaInfraestructuras(gobierno, ministerio).elemento,
+              )
+            : vistaInfraestructuras(gobierno, ministerio).elemento,
       );
     }
     // La pestaña «Presupuesto» de cada ministerio (ajuste f19-a3): el suyo se decide ahí.

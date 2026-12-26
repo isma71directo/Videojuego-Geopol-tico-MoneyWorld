@@ -496,3 +496,19 @@ export function condicionesDeVenta(
       ) / 10 || 0,
   };
 }
+/** El alquiler al que irá una región con más viviendas públicas (o con menos, si se cierran). */
+export function trasViviendasPublicas(
+  estado: ConVivienda,
+  region: string,
+  cuantas: number,
+): [antes: number, despues: number] {
+  const k = Math.max(0, zonasDe(estado).indexOf(region));
+  const { infraestructuras: i } = estado;
+  const red = i.redes.viviendas;
+  const cap = red.cap.map((n, j) => (j === k ? Math.max(0, n + cuantas) : n));
+  const despues: ConVivienda = {
+    ...estado,
+    infraestructuras: { ...i, redes: { ...i.redes, viviendas: { ...red, cap } } },
+  };
+  return [alquilerPrevisto(estado)[k]!, alquilerPrevisto(despues)[k]!];
+}

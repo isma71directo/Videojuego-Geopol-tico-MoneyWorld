@@ -1,0 +1,131 @@
+/* Vivienda y agua (Fase 49): las normas, una al lado de otra; las tres maneras de atender a las personas sin hogar, y
+   lo que llega y lo que se gasta de agua en una región. */
+.casas__normas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 0.8rem;
+}
+
+.casas__norma {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.casas__norma .gob__nota {
+  margin: 0;
+}
+
+.casas__techos > li[data-elegida] {
+  border-color: var(--hecha);
+  background: color-mix(in srgb, var(--hecha) 8%, transparent);
+}
+
+.casas__techos .gob__titulo {
+  margin: 0;
+}
+
+.casas__techos .gob__titulo svg {
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--acento);
+}
+
+.casas__suyo {
+  margin: auto 0 0;
+  color: var(--hecha);
+  font-weight: 600;
+}
+
+/* Cada cifra, en su línea: «−26,3 %» no se parte. */
+.casas .infra__tabla > tbody > tr:not(.infra__detalle) > td {
+  white-space: nowrap;
+}
+
+/* En un panel estrecho, una columna menos: está en el detalle de la región. */
+@container (max-width: 540px) {
+  .casas [data-sobra~='1'] tr:not(.infra__detalle) > :nth-child(2),
+  .casas [data-sobra~='2'] tr:not(.infra__detalle) > :nth-child(3),
+  .casas [data-sobra~='3'] tr:not(.infra__detalle) > :nth-child(4) {
+    display: none;
+  }
+
+  .casas .agua__balance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .casas .agua__balance li {
+    grid-template-columns: 6.5rem minmax(0, 1fr) 5.4rem;
+  }
+
+  .casas .infra__tabla > * > tr:not(.infra__detalle) > * {
+    padding-inline: 5px;
+  }
+}
+
+/* Un embalse casi vacío. */
+.casas .internet__barra[data-tono='mal'] i {
+  background: var(--peligro);
+}
+
+.agua__balance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1rem 2rem;
+  margin-block-end: 0.8rem;
+}
+
+.agua__balance h5 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+}
+
+.agua__balance ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agua__balance li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 6.2rem;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.agua__balance strong {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.agua__linea {
+  block-size: 9px;
+  border-radius: 4px;
+  background: var(--superficie-2);
+}
+
+.agua__linea i {
+  display: block;
+  inline-size: calc(100% * var(--parte, 0));
+  block-size: 100%;
+  border-radius: 4px;
+  background: #3f9be0;
+  transition: inline-size 0.4s ease;
+}
+
+.agua__linea[data-que='gasta'] i {
+  background: var(--en-curso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agua__linea i {
+    transition: none;
+  }
+}

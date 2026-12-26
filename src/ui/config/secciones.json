@@ -174,7 +174,9 @@
         "situacion": 43,
         "transporte": 44,
         "energia": 45,
-        "internet": 48
+        "internet": 48,
+        "vivienda": 49,
+        "agua": 49
       }
     },
     "sanidad": {

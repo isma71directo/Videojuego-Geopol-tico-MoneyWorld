@@ -592,3 +592,83 @@ export function gustoDelAgua(
   const con = (n: number): number => Math.round(10 * n * parte * grande) / 10 || 0;
   return [con(empieza), con(acaba * seca)];
 }
+/** Cómo queda una región con una obra de agua (o sin ella, con menos de cero hm³). */
+export function trasObraDeAgua(
+  estado: ConAgua,
+  tipo: ObraDeAgua,
+  region: string,
+  hm3: number,
+  fecha: string,
+): { aguanta: [number, number]; depurada: [number, number] } {
+  const k = Math.max(0, zonasDe(estado).indexOf(region));
+  const { infraestructuras: i, agua: a } = estado;
+  const red = i.redes[tipo];
+  const mas = (l: readonly number[], n: number): number[] =>
+    l.map((x, j) => (j === k ? Math.max(0, x + n) : x));
+  const despues: ConAgua = {
+    ...estado,
+    infraestructuras: {
+      ...i,
+      redes: { ...i.redes, [tipo]: { ...red, cap: mas(red.cap, hm3) } },
+    },
+    // (Un embalse nuevo acaba tan lleno como los demás de la región.)
+    agua: {
+      ...a,
+      guarda:
+        tipo === 'embalses' ? mas(a.guarda, hm3 * Math.max(0.3, llenos(estado)[k]!)) : a.guarda,
+    },
+  };
+  return {
+    aguanta: [aguantan(estado, fecha)[k]!, aguantan(despues, fecha)[k]!],
+    depurada: [parteDepurada(estado), parteDepurada(despues)],
+  };
+}
+/** El agua que se gasta por cada una que llega (con lo que llueve hoy): por encima de 1, sale de lo guardado. */
+export function esfuerzoDe(b: Balance): number {
+  return todo(b.usan) / Math.max(1e-6, entra(b));
+}
+export function esfuerzoDelPais(estado: ConAgua, fecha: string): number {
+  const balance = balancePorRegiones(estado, fecha);
+  return suma(balance.map((b) => todo(b.usan))) / Math.max(1e-6, suma(balance.map(entra)));
+}
+/** Cómo está el agua de cada región, en el orden de las del país. */
+export interface AguaDeRegion {
+  region: string;
+  parte: number;
+  lluvia: number;
+  /** Lo que hay en los embalses y lo que cabe (hm³). */
+  guarda: number;
+  cabe: number;
+  lleno: number;
+  acuifero: number;
+  balance: Balance;
+  esfuerzo: number;
+  /** Los meses que aguanta si llueve la mitad (60, cinco años o más). */
+  aguanta: number;
+  falta: Record<UsoAgua, number>;
+}
+export function aguaPorRegiones(estado: ConAgua, fecha: string): AguaDeRegion[] {
+  const { agua: a, infraestructuras: i } = estado;
+  const partes = partesDe(estado);
+  const lluvia = lluviaDe(estado, fecha);
+  const balance = balancePorRegiones(estado, fecha, lluvia);
+  const meses = aguantan(estado, fecha);
+  const hay = llenos(estado);
+  return zonasDe(estado).map((region, k) => ({
+    region,
+    parte: partes[k]!,
+    lluvia: lluvia[k]!,
+    guarda: a.guarda[k]!,
+    cabe: i.redes.embalses.cap[k]!,
+    lleno: hay[k]!,
+    acuifero: a.acuifero[k]!,
+    balance: balance[k]!,
+    esfuerzo: esfuerzoDe(balance[k]!),
+    aguanta: meses[k]!,
+    falta: {
+      campo: a.falta.campo[k]!,
+      industria: a.falta.industria[k]!,
+      hogares: a.falta.hogares[k]!,
+    },
+  }));
+}
