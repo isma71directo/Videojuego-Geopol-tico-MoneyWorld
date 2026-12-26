@@ -315,7 +315,7 @@ describe('mediar', () => {
     expect(preverMedia(partida, 'ESP', ['USA', 'VEN'], 'hablar').no).toBe('yaHay');
     partida.fecha = fecha.dia;
     sistemaDiplomacia([{ ritmo: 'diario', fecha: fecha.dia }], partida, azar);
-    const hecho = pais(partida).historial!.find((x) => x.tipo === 'mediacion')!;
+    const hecho = pais(partida).historial!.find((x) => x.tipo === 'mediaConflicto')!;
     expect(hecho.diplomacia!.como).toBe(como);
     expect(nivelDeTension(partida, 'ARG', 'GBR')).toBe(como === 'bien' ? 0 : 1);
     if (como === 'bien') expect(relacionEntre(partida, ...par)).toBeGreaterThan(entreEllos + 15);
@@ -449,9 +449,9 @@ describe('las pantallas', () => {
     ['reconoceEstado', { con: 'PSE', y: 'ISR', si: true, paso: 1 }],
     ['reconoceEstado', { con: 'PSE', y: 'ISR', si: false }],
     ['reconoceEstado', { con: 'FRA', y: 'ISR', si: false, ajena: true }],
-    ['mediacion', { con: 'ARG', y: 'GBR', como: 'bien' }],
-    ['mediacion', { con: 'ARG', y: 'GBR', como: 'regular' }],
-    ['mediacion', { con: 'ARG', y: 'GBR', como: 'mal' }],
+    ['mediaConflicto', { con: 'ARG', y: 'GBR', como: 'bien' }],
+    ['mediaConflicto', { con: 'ARG', y: 'GBR', como: 'regular' }],
+    ['mediaConflicto', { con: 'ARG', y: 'GBR', como: 'mal' }],
   ])('la noticia de %s se cuenta bien: %o', (tipo, diplomacia) => {
     const hecho = {
       ...{ id: 'h1', tipo, pais: 'ESP', fecha: '2010-02-01', intensidad: 2, coste: 0, diplomacia },

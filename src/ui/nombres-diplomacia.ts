@@ -142,7 +142,7 @@ function datosDeTension(
           .join(' '),
       };
     }
-    case 'mediacion':
+    case 'mediaConflicto':
       return {
         mediaTitular: t(`${n}.media.${como}.titular`, conY),
         mediaTexto: t(`${n}.media.${como}.texto`),

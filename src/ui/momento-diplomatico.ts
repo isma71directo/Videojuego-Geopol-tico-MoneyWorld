@@ -41,7 +41,7 @@ export function escenaDe({
       ...{ propio: pais, suyo: con, firmado: true },
       semillas: { propia: numeroDe(pais), suya: numeroDe(con) },
     });
-  if (tipo === 'mediacion' && con && h.y && como === 'bien')
+  if (tipo === 'mediaConflicto' && con && h.y && como === 'bien')
     return escenaFirma({
       ...{ propio: con, suyo: h.y, firmado: true },
       semillas: { propia: numeroDe(con), suya: numeroDe(h.y) },
@@ -54,7 +54,7 @@ export function mostrarMomento(partida: Partida, hecho: Acontecimiento): boolean
   if (!escena) return false;
   const suena = hecho.tipo === 'cumbre' ? 'flashes' : 'firmaTratado';
   if (hecho.tipo !== 'visitaOficial' && hecho.diplomacia?.como !== 'mal') sonar(suena);
-  const con = hecho.tipo === 'mediacion' ? undefined : hecho.diplomacia?.con;
+  const con = hecho.tipo === 'mediaConflicto' ? undefined : hecho.diplomacia?.con;
   const relacion = con ? relacionEntre(partida, hecho.pais, con) : 0;
   const contenido = el(
     'div',

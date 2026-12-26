@@ -359,7 +359,7 @@ export const DECISIONES_HACIENDA = {
   tensionCede: 'exteriores',
   relacionesVuelven: 'exteriores',
   reconoceEstado: 'exteriores',
-  mediacion: 'exteriores',
+  mediaConflicto: 'exteriores',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',
   imagenSube: 'exteriores',

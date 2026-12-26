@@ -628,7 +628,7 @@ export function terminarMediacion(partida: Partida, x: Mediacion, azar: Azar): A
   return anotarDiplomacia(
     partida,
     pais,
-    'mediacion',
+    'mediaConflicto',
     { con: a, y: b, como },
     { coste: 0, intensidad: como === 'bien' ? 4 : 2, popularidad },
   );

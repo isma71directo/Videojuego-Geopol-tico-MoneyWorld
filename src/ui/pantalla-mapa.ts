@@ -1366,7 +1366,7 @@ export function abrirPantallaMapa(
   const PESTANA_DE: Partial<Record<Acontecimiento['tipo'], 'presion' | 'conflictos'>> = {
     ...{ ayudaPais: 'presion', ayudaPedida: 'presion', deudaPerdonada: 'presion' },
     ...{ tension: 'presion', tensionCede: 'presion', relacionesVuelven: 'presion' },
-    ...{ reconoceEstado: 'conflictos', mediacion: 'conflictos' },
+    ...{ reconoceEstado: 'conflictos', mediaConflicto: 'conflictos' },
   };
   const verConOtros = (
     { con, tema, pacto, pide }: NonNullable<Acontecimiento['diplomacia']>,

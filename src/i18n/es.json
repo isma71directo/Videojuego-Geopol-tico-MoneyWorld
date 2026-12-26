@@ -3227,9 +3227,9 @@
           "texto": "Permite presentar escritos y seguir un proceso por Internet."
         },
         "mediacion": {
-          "nombre": "Mediación",
-          "titular": "{mediaTitular}",
-          "texto": "{mediaTexto}"
+          "nombre": "Ley de mediación",
+          "titular": "{pais} fomenta los acuerdos antes de ir a juicio",
+          "texto": "Obliga a intentar un acuerdo en los pleitos civiles de menor cuantía."
         },
         "listasEspera": {
           "nombre": "Plan contra las listas de espera",
@@ -4790,6 +4790,11 @@
           "nombre": "Reconocimiento de un Estado",
           "titular": "{reconoceTitular}",
           "texto": "{reconoceTexto}"
+        },
+        "mediaConflicto": {
+          "nombre": "Mediación",
+          "titular": "{mediaTitular}",
+          "texto": "{mediaTexto}"
         }
       },
       "clases": {

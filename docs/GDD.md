@@ -1846,7 +1846,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 ### 6.19 Diplomacia y organizaciones internacionales
 
 - **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas (hechas: v0.59.0).
-- **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos.
+- **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos (hechas: v0.60.0).
 - **Organizaciones (estado de 2010):** ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, Unión Africana, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial, OMC.
   - Votaciones (resoluciones de la ONU, sanciones, adhesiones), requisitos de entrada y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…).
 - **Imagen internacional:** derechos humanos, democracia, fiabilidad. Afecta a la inversión, el turismo y los apoyos.
@@ -1881,6 +1881,28 @@ despacio hacia lo que sale de sumar los motivos:
 Se avisa de la imagen solo si cambia 5 puntos en medio año. Los demás países se mueven por las mismas reglas y a veces pagan una
 campaña. La capa «Relaciones» del mapa enseña cómo se lleva cada país con el que se escoja. Los parámetros están en
 `src/sim/config/relaciones.json` e `imagen.json`.
+
+**Acciones diplomáticas (v0.60.0), en Mundo › Diplomacia y Mundo › Pactos y conflictos**
+
+- **Embajadas:** ninguna, pequeña, mediana o grande en cada país. Empiezan como en 2010. Cada tamaño de más suma 3,5 puntos a la
+  relación y un 1,8 % a las ventas, poco a poco; hacen falta diplomáticos y cuestan dinero cada mes. Cerrarlas se recuerda.
+- **Visitas oficiales:** en la agenda, con su día y un motivo: comercio (más ventas), seguridad (facilita un pacto), cultura (más
+  imagen) o acercarse (se olvidan problemas). Antes de proponerlas se ven la probabilidad de que acepten y la de que salga bien.
+  Viajar demasiado quita popularidad.
+- **Cumbres:** de 3 a 24 invitados y cuatro temas. Cada país va según su relación con quien invita y según si va un rival suyo. Con
+  un acuerdo, mejora la relación con todos y la imagen; si fracasa, baja.
+- **Pactos:** no agresión, defensa mutua, tecnología, energía y extradición. El otro país contesta en un mes; los importantes los
+  vota el Parlamento. La defensa molesta a los rivales del aliado y obliga a ayudarle; romper un pacto se recuerda y baja la imagen.
+- **Ayuda:** dinero o alimentos a países más pobres, y perdonarles deuda. Con mucho paro sienta peor, y donde hay pocas libertades
+  una parte se puede perder. Los países con menos dinero también la pueden pedir, a cambio de algo de imagen.
+- **Presión, en tres pasos:** llamar al embajador, expulsar diplomáticos y romper relaciones. El otro país puede hacer lo mismo o
+  ceder si hay un motivo. Sin relaciones se vende un 10 % menos y no se firma nada.
+- **Estados en disputa:** siete. Reconocer uno mejora la relación con él y con quienes lo apoyan, y el país que lo considera suyo
+  responde.
+- **Mediar** entre dos países enfrentados: tarda, cuesta dinero y puede fracasar. Si sale bien, baja la tensión y sube la imagen.
+
+Los demás países hacen lo mismo entre ellos, con poca frecuencia. Las visitas, las cumbres y las firmas tienen su escena, que se abre
+al pulsar la noticia. Los parámetros están en `src/sim/config/diplomacia.json`, `pactos-paises.json` y `tension.json`.
 
 ### 6.20 Ejército y guerras
 
@@ -3993,6 +4015,13 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | El Gobierno puede apoyar o criticar al de otro país cuando pasa algo grave en él; apoyar a quien reprime cuesta imagen, y los países con más libertades critican al del jugador si reprime | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
 | 26/12/2026 | Campañas de imagen de un año, de tres tamaños, que convencen menos si lo que se hace las desmiente | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
 | 26/12/2026 | Pantalla Mundo › Diplomacia («Relaciones» e «Imagen»), capa del mapa con las relaciones del país que se escoja y una línea con los puntos cuando una relación cambia de golpe | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 7.1, 8 |
+| 26/12/2026 | Embajadas una por una, de tres tamaños: mejoran la relación y las ventas con ese país, y cuestan dinero y diplomáticos; cerrarlas se recuerda | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Visitas oficiales en la agenda, con su motivo; se ve antes la probabilidad, y pueden salir bien, regular o mal | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 8 |
+| 26/12/2026 | Cumbres con el tema y los invitados que se escojan; cada país decide si va, y pueden fracasar | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Cinco pactos entre países (no agresión, defensa mutua, tecnología, energía y extradición), cada uno con lo que da y lo que obliga; los importantes los vota el Parlamento | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.4 |
+| 26/12/2026 | Ayuda en dinero o alimentos, deuda perdonada y presión en tres pasos (embajador, diplomáticos y ruptura), a la que el otro país responde | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Se decide si se reconoce a siete Estados en disputa y se puede mediar entre dos países enfrentados | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Nueva entrada del menú, Mundo › Pactos y conflictos, y ventanas con escena para visitas, cumbres y firmas | Las pestañas no cabían en Diplomacia a 1280 × 720; parte audiovisual de la fase. | 6.19, 7.1, 8 |
 
 ---
 

@@ -7,6 +7,27 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.60.0 - 2026-12-26
+
+Fase 59: acciones diplomáticas.
+
+### Añadido
+
+- **Embajadas:** se abren, se amplían o se cierran una por una. Mejoran la relación y las ventas, y cuestan dinero todos los meses.
+- **Visitas oficiales:** van en la agenda, con su día y su motivo (comercio, seguridad, cultura o acercarse a un país). Pueden salir bien, regular o mal, y también se reciben.
+- **Cumbres:** se escogen el tema y los invitados, y cada país decide si va. Otros países también invitan.
+- **Pactos entre países:** no agresión, defensa mutua, tecnología, energía y extradición. Cada uno da algo y obliga a algo; los importantes los vota el Parlamento.
+- **Ayudar y perdonar deuda:** en dinero o en alimentos. Los países con menos dinero también pueden pedir ayuda.
+- **Presionar:** llamar al embajador, expulsar diplomáticos o romper relaciones. El otro país puede hacer lo mismo o ceder.
+- **Reconocer Estados en disputa y mediar** entre dos países enfrentados.
+- **Mundo › Pactos y conflictos:** nueva entrada del menú con los pactos, la presión y los conflictos.
+- **Audiovisual:** escenas del recibimiento en el aeropuerto, de la mesa de una cumbre y de la firma de un pacto, que se abren al pulsar la noticia; iconos y sonidos nuevos.
+
+### Cambiado
+
+- Dos países que no se reconocen no pueden tener embajadas, visitas ni pactos.
+- Sin relaciones diplomáticas se vende menos y no se firma nada.
+
 ## 0.59.0 - 2026-12-26
 
 Fase 58: relaciones internacionales.

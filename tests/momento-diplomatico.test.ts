@@ -85,21 +85,21 @@ describe('la ventana', () => {
     ],
     ['pactoFirmado', { con: 'BRA', pacto: 'tecnologia' }, '.escena-firma'],
     ['relacionesVuelven', { con: 'MAR', como: 'bien' }, '.escena-firma'],
-    ['mediacion', { con: 'ARG', y: 'GBR', como: 'bien' }, '.escena-firma'],
+    ['mediaConflicto', { con: 'ARG', y: 'GBR', como: 'bien' }, '.escena-firma'],
   ])('%s: el dibujo, lo que ha pasado y cómo queda la relación', (tipo, datos, escena) => {
     expect(mostrarMomento(partida, hecho(tipo, datos))).toBe(true);
     const sitio = document.querySelector(`[data-momento="${tipo}"]`)!;
     expect(sitio.querySelector(escena)).not.toBeNull();
     expect(sitio.textContent).not.toMatch(/juego\.|\{\w+\}|undefined|NaN|\bPIB\b/);
     expect(sitio.textContent!.includes('Relación con')).toBe(
-      tipo !== 'mediacion' && datos.con !== 'ESP',
+      tipo !== 'mediaConflicto' && datos.con !== 'ESP',
     );
   });
 
   it('las demás noticias no la tienen', () => {
     expect(escenaDe(hecho('tension', { con: 'MAR', paso: 1, pasoAntes: 0 }))).toBeNull();
     expect(escenaDe(hecho('relacionesVuelven', { con: 'MAR', como: 'mal' }))).toBeNull();
-    expect(escenaDe(hecho('mediacion', { con: 'ARG', y: 'GBR', como: 'mal' }))).toBeNull();
+    expect(escenaDe(hecho('mediaConflicto', { con: 'ARG', y: 'GBR', como: 'mal' }))).toBeNull();
     expect(mostrarMomento(partida, hecho('embajada', { con: 'MAR', nivel: 2, antes: 1 }))).toBe(
       false,
     );

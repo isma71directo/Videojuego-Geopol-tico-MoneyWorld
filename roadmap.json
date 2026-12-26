@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.59.0",
-  "actualizado": "2026-12-26T22:47:15Z",
-  "faseActiva": "fase-59",
+  "versionActual": "0.60.0",
+  "actualizado": "2026-12-26T22:47:41Z",
+  "faseActiva": "fase-60",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "f59-t4: escenas del recibimiento de una visita oficial, de la mesa de una cumbre y de la firma de un pacto, con su ventana, y tres sonidos nuevos.",
-    "siguientePaso": "Cerrar la Fase 59 (v0.60.0) y empezar la Fase 60 (servicios secretos).",
+    "resumen": "Cerrada la Fase 59 (v0.60.0): embajadas, visitas oficiales, cumbres, cinco pactos entre países, ayuda, presión, reconocimiento de Estados, mediación y las escenas de cada momento.",
+    "siguientePaso": "Fase 60 (servicios secretos y juego sucio): f60-t1, presupuesto, agentes y espiar a otros países.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.59.0 (fases 36 a 58 y la mejora del comercio). Mientras tanto se sigue con la Fase 59 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70) y de la Fase 59 (71 a 76), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.0 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue con la Fase 60 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) y de la Fase 60 (77 a 83), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2936,7 +2936,7 @@
       "dependeDe": ["fase-58"],
       "hechoCuando": "La diplomacia tiene consecuencias económicas y políticas",
       "pruebaJugador": "Mejorar las relaciones con un país mediante visitas y un tratado",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f59-t1",
@@ -6106,6 +6106,18 @@
         "Hasta tres países prioritarios, declaraciones a favor o en contra de otros Gobiernos y campañas de imagen",
         "Pantalla Mundo › Diplomacia, con las pestañas «Relaciones» e «Imagen»",
         "Capa del mapa con las relaciones del país que se escoja, y una línea con los puntos cuando una relación cambia"
+      ]
+    },
+    {
+      "version": "0.60.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Embajadas en cada país, de tres tamaños, que mejoran la relación y las ventas y cuestan dinero todos los meses",
+        "Visitas oficiales con su día y su motivo, que pueden salir bien o mal, y cumbres con el tema y los invitados que se escojan",
+        "Cinco pactos entre países: no agresión, defensa mutua, tecnología, energía y extradición",
+        "Ayuda a otros países, deuda perdonada, presión en tres pasos hasta romper relaciones, reconocimiento de Estados y mediación en conflictos",
+        "Pantallas Mundo › Diplomacia (acciones y cumbres) y Mundo › Pactos y conflictos",
+        "Escenas de las visitas, las cumbres y las firmas, con sus sonidos"
       ]
     }
   ]
