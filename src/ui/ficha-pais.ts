@@ -181,6 +181,8 @@ export interface OpcionesFicha {
   economiaEnVivo?: FuenteEconomia;
   /** Y su presupuesto (tarea f17-t4), debajo de la economía. */
   presupuestoEnVivo?: FuentePresupuesto;
+  /** Y sus sectores más grandes (Fase 52), entre la economía y el presupuesto. */
+  sectores?: () => HTMLElement[];
   /** Para compararlo con el propio (cómo se llama y qué hacer): tarea f26-t3. */
   comparar?: { con: string; alPulsar: () => void };
   /** Y lo que le pasa y decide (tarea f23-t4), en su pestaña. */
@@ -427,6 +429,7 @@ export function contenidoPanel(
                 // En la ficha, estrecha, el gráfico se dibuja más estrecho para que se lea.
                 opciones.comparar ? botonComparar(opciones.comparar) : null,
                 bloqueEconomia(opciones.economiaEnVivo, { anchoGrafico: 340 }).elemento,
+                ...(opciones.sectores?.() ?? []),
                 ...(opciones.presupuestoEnVivo
                   ? [bloquePresupuesto(opciones.presupuestoEnVivo, { anchoGrafico: 340 }).elemento]
                   : []),

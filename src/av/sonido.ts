@@ -122,6 +122,7 @@ export type Efecto =
   | 'reservaLlena'
   | 'empresaPublica'
   | 'cambioDePrecio'
+  | 'sectorEnMarcha'
   | 'marVacio'
   | 'redNueva'
   | 'cortesDeAgua'
@@ -614,6 +615,20 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0, duracion: 0.2, frecuencia: 2489, volumen: 0.04 },
     { forma: 'sine', inicio: 0.22, duracion: 0.4, frecuencia: 1244.5, volumen: 0.1 },
     { forma: 'sine', inicio: 0.22, duracion: 0.25, frecuencia: 2489, volumen: 0.04 },
+  ],
+  // Una ayuda a un sector: la fábrica arranca y coge ritmo.
+  sectorEnMarcha: [
+    { forma: 'ruido', inicio: 0, duracion: 0.1, frecuencia: 420, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.22, duracion: 0.09, frecuencia: 520, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.4, duracion: 0.08, frecuencia: 640, volumen: 0.12 },
+    {
+      forma: 'triangle',
+      inicio: 0.1,
+      duracion: 0.7,
+      frecuencia: 147,
+      frecuenciaFinal: 294,
+      volumen: 0.1,
+    },
   ],
   // Una mina que se agota o se cierra: la máquina pierde fuerza hasta pararse.
   minaSeApaga: [

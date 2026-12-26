@@ -226,7 +226,7 @@
     "sectores": {
       "icono": "industria",
       "pestanas": {
-        "sectores": 53,
+        "sectores": 52,
         "empresas": 54
       }
     },
@@ -466,6 +466,7 @@
     "49": "Vivienda y agua",
     "50": "Recursos naturales",
     "51": "Precios mundiales de los recursos",
+    "52": "Sectores productivos",
     "53": "Política industrial",
     "54": "Empresas",
     "57": "Comercio: política comercial",

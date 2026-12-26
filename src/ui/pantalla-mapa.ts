@@ -67,6 +67,7 @@ import { vistaCompromisos } from './compromisos-vista';
 import { listaDeTramites, pendientesDelConsejo } from './tramites-vista';
 import { olvidarConsejo, ordenDelDia, panelDelConsejo, propio } from './consejo-vista';
 import type { AccionGobierno } from '../sim/gobierno';
+import type { Rama } from '../sim/ramas';
 import { olvidarNombramientos, vistaMinistros } from './ministros-vista';
 import { olvidarPresidencia, vistaPresidencia } from './presidencia-vista';
 import {
@@ -145,6 +146,7 @@ import {
 import { mirarMinas, vistaMinas } from './minas-vista';
 import { vistaEmpresas } from './empresas-recursos-vista';
 import { vistaPrecios } from './precios-vista';
+import { mirarSectores, sectoresDeLaFicha, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -1212,6 +1214,15 @@ export function abrirPantallaMapa(
     ir: 'sanidad/epidemias',
     alPulsar: () => void abrirElemento('sanidad', 'epidemias'),
   };
+  /** El sector que se ha parado o al que le faltan piezas (Fase 52). */
+  const verSector = (rama: Rama) => ({
+    texto: t('juego.ramas.pantalla.ver'),
+    ir: 'sectores/sectores',
+    alPulsar: () => {
+      mirarSectores(partida!, partida!.jugador.paisId, rama);
+      void abrirElemento('sectores', 'sectores');
+    },
+  });
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1286,6 +1297,7 @@ export function abrirPantallaMapa(
     if (hecho?.ministros && !hecho.votacion) return verMinistros;
     if (hecho?.tipo === 'huelgaConvocada') return verHuelgas;
     if (hecho?.epidemia) return verEpidemias;
+    if (hecho?.ramas && partida) return verSector(hecho.ramas.rama);
     // (Un ciberataque sin resolver, o una red móvil que espera sus frecuencias: Fase 48.)
     const espera = partida && hecho ? loQueEsperaInternet(partida, hecho) : null;
     if (partida && espera) {
@@ -1840,6 +1852,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'campo',
       () => vistaCampo({ ...gobierno, lugares, verRecurso }).elemento,
     );
+    // Los veintiocho sectores (Fase 52).
+    ponerContenidoPestana('sectores', 'sectores', () => vistaSectores(gobierno).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(
@@ -2474,6 +2488,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
                     deAhora: pibDeAhora(partida, pais!.id),
+                    sectores: () =>
+                      sectoresDeLaFicha(partida, pais!.id, () => {
+                        mirarSectores(partida, pais!.id);
+                        abrirElemento('sectores', 'sectores');
+                      }),
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {

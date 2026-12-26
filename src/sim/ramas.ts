@@ -240,6 +240,9 @@ export function valoresDeRamas(
     (parte, i) => parte * sectores[SECTORES[GRUPO[i]!]!].valor * ajuste,
   );
 }
+/** Lo que producía cada sector en 2010 (dólares de 2010). */
+export const valoresDe2010 = (pais: string, { ramas: r }: Pick<ConRamas, 'ramas'>): number[] =>
+  repartoDe(pais).map((n, i) => (n / 1e4) * (r.base.grupos[GRUPO[i]!] ?? 0));
 /** Los que trabajan en cada sector, lo que cobran al año (dólares de 2010) y lo que se invierte. */
 export function trabajoDeRamas(
   estado: Pick<ConRamas, 'ramas' | 'economia' | 'presupuesto'>,

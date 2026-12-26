@@ -101,7 +101,7 @@ export interface PrevisionAyuda {
   pib: number;
   popularidad: number;
   /** Por qué no se puede. */
-  no?: 'igual' | 'espera' | 'maximo';
+  no?: 'estado' | 'igual' | 'espera' | 'maximo';
   desde?: string;
 }
 /** Qué pasaría con un nivel de ayuda (o de impuesto) para un sector. */
@@ -134,13 +134,15 @@ export function preverAyuda(
   const activas = Object.values(r.ayudas ?? {}).filter((a) => a.nivel !== 0).length;
   const libre = x ? sumarMeses(x.desde, A.espera) : fecha;
   const no =
-    nivel === antes
-      ? 'igual'
-      : fecha < libre
-        ? 'espera'
-        : antes === 0 && nivel !== 0 && activas >= A.maximo
-          ? 'maximo'
-          : undefined;
+    rama === 'publicos'
+      ? 'estado'
+      : nivel === antes
+        ? 'igual'
+        : fecha < libre
+          ? 'espera'
+          : antes === 0 && nivel !== 0 && activas >= A.maximo
+            ? 'maximo'
+            : undefined;
   return {
     antes,
     nivel,

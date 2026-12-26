@@ -825,7 +825,7 @@
         "pestanas": {
           "sectores": {
             "titulo": "Sectores",
-            "texto": "Los sectores productivos, sus insumos y los planes industriales."
+            "texto": "Lo que produce el país, sector a sector: qué necesita cada uno, quién lo usa y cómo ayudarlo."
           },
           "empresas": {
             "titulo": "Empresas",
@@ -11334,6 +11334,133 @@
           "mal": "Hay fábricas paradas",
           "bien": "Vuelven las fábricas paradas"
         }
+      },
+      "pantalla": {
+        "sinNada": "No hay datos de los sectores de este país.",
+        "pais": "País",
+        "deJugador": "{pais} (país propio)",
+        "conAyuda": "Sectores con ayuda o impuesto especial",
+        "cuesta": "Coste de las ayudas al año",
+        "ingresa": "Ingreso de los impuestos especiales al año",
+        "mayor": "El sector más grande",
+        "mosaico": "De qué vive {pais}",
+        "mosaicoNota": {
+          "anio": "Cada cuadro ocupa lo que produce el sector. Verde: ha crecido en el último año. Rojo: ha caído.",
+          "desde2010": "Cada cuadro ocupa lo que produce el sector. Verde: ha crecido desde 2010. Rojo: ha caído."
+        },
+        "tesela": "{sector}: {parte} de lo que produce el país",
+        "parado": "Una parte está parada",
+        "cifras": {
+          "produce": "Produce al año",
+          "parte": "Parte del total del país",
+          "empleos": "Empleos",
+          "sueldo": "Sueldo medio al año",
+          "rinde": "Producción por trabajador",
+          "inversion": "Inversión al año",
+          "anio": "Cambio en un año",
+          "desde2010": "Cambio desde 2010",
+          "puesto": "Puesto en el mundo",
+          "coste": "Coste de producir, frente a 2010"
+        },
+        "puesto": "{n}.º, con el {parte} del total",
+        "grafico": "Lo que produce cada año",
+        "graficoSerie": "Producción",
+        "necesita": "Qué necesita para crecer",
+        "necesitaNota": "Cuanto más llena está la barra, mejor está el país en eso. Las ayudas se aprovechan si el conjunto es bueno.",
+        "necesidades": {
+          "estudios": "Universidad e investigación",
+          "oficio": "Formación de los trabajadores",
+          "luz": "Electricidad barata y sin cortes",
+          "red": "Internet rápido",
+          "transporte": "Carreteras, trenes y puertos",
+          "sueldos": "Sueldos bajos",
+          "materias": "Materias primas propias",
+          "confianza": "Confianza de los inversores",
+          "mercado": "Un país grande donde vender",
+          "agua": "Agua para el campo",
+          "orden": "Seguridad y tranquilidad"
+        },
+        "encaje": {
+          "bueno": "En conjunto, el país tiene lo que necesita",
+          "medio": "En conjunto, el país tiene una parte de lo que necesita",
+          "malo": "En conjunto, al país le falta lo que necesita"
+        },
+        "porQue": "Por qué ha cambiado desde 2010",
+        "porQueNada": "Aún no ha cambiado casi nada.",
+        "efecto": "{que}: {n}",
+        "gasta": "Qué gasta para producir",
+        "gastaNota": "Parte de sus costes, y lo que ha subido o bajado el precio desde 2010.",
+        "igual": "igual",
+        "usan": "Quién usa lo que hace",
+        "usanNadie": "Lo que hace llega directamente a la población o a otros países.",
+        "quien": "Los países que más producen",
+        "todos": "Todos los sectores",
+        "columnas": {
+          "sector": "Sector",
+          "parte": "Del total",
+          "empleos": "Empleos",
+          "cambio": "En un año",
+          "desde2010": "Desde 2010"
+        },
+        "hacer": "Ayudar o cobrar más",
+        "hacerNota": "Una ayuda cuesta dinero cada año. Un impuesto especial da dinero, pero el sector mengua.",
+        "niveles": {
+          "-2": "Impuesto alto",
+          "-1": "Impuesto especial",
+          "0": "Nada",
+          "1": "Ayuda baja",
+          "2": "Ayuda media",
+          "3": "Ayuda alta"
+        },
+        "alAnio": "{n} al año",
+        "gratis": "Sin coste",
+        "prevision": {
+          "coste": "Coste al año",
+          "ingreso": "Ingreso al año",
+          "produce": "Producirá en unos 5 años",
+          "empleos": "Empleos",
+          "total": "Producción de todo el país"
+        },
+        "aprovecha": {
+          "bueno": "El país tiene lo que necesita este sector: la ayuda se aprovecha bien.",
+          "medio": "El país tiene una parte de lo que necesita este sector: la ayuda se aprovecha a medias.",
+          "malo": "Al país le falta lo que necesita este sector: casi todo el dinero se perdería."
+        },
+        "seVa": {
+          "mucho": "Es fácil llevarse este sector a otro país: con un impuesto especial se irán bastantes empresas.",
+          "poco": "Es difícil llevarse este sector a otro país: con un impuesto especial se irán pocas empresas."
+        },
+        "seQueda": "Al quitar la ayuda se conserva una parte de lo que ha crecido: {n}.",
+        "impide": {
+          "espera": "Se cambió hace poco. Se podrá volver a cambiar el {fecha}.",
+          "maximo": "Ya hay {n} sectores con una ayuda o un impuesto especial. Antes hay que quitar uno.",
+          "estado": "De este sector se ocupa el Estado: depende del presupuesto de cada ministerio."
+        },
+        "enOtro": {
+          "ayuda": "Su Gobierno ayuda a este sector: {nivel}.",
+          "impuesto": "Su Gobierno cobra a este sector un {nivel}."
+        },
+        "falta": {
+          "titulo": "Faltan {hace} en el mundo",
+          "texto": "Han dejado de hacerse en {paises}. Lo notan estos sectores: {sectores}.",
+          "sinPais": "La producción mundial ha caído de golpe. Lo notan estos sectores: {sectores}.",
+          "pierde": "Se deja de producir",
+          "evita": "Se evitaría",
+          "coste": "Coste al año",
+          "comprar": "Comprar a cualquier precio",
+          "dejar": "Dejar de comprar"
+        },
+        "paron": {
+          "titulo": "Fábricas paradas: {sector}",
+          "texto": "Está parado el {parte} de la producción. Volverá a la normalidad dentro de {meses}.",
+          "acelerar": "Pagar para que vuelva antes ({n})",
+          "pagado": "Ya se ha pagado para que vuelva antes."
+        },
+        "ficha": {
+          "titulo": "Sectores más grandes",
+          "ver": "Ver todos sus sectores"
+        },
+        "ver": "Ver el sector"
       }
     }
   },
@@ -11797,6 +11924,7 @@
       "corteDeVentas": "Venta de un mineral prohibida",
       "reservaLlena": "Reserva de un mineral",
       "empresaPublica": "Empresa que pasa al Estado",
+      "sectorEnMarcha": "Un sector se pone en marcha",
       "cambioDePrecio": "Cambio de un precio mundial"
     },
     "economia": {
