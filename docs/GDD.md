@@ -1302,6 +1302,28 @@ Los parámetros están en `src/sim/config/vivienda.json` y `src/sim/config/agua.
 - **Acciones:** conceder licencias, nacionalizar, cambiar regalías, prohibir exportaciones, crear reservas estratégicas, explorar.
 - Los recursos son **insumos** de la industria (6.9), de la energía (6.6), de la investigación y de la fabricación militar.
 
+### 6.8 bis Cómo funcionan los recursos naturales (Fase 50)
+
+**Los dieciocho recursos** están en una sola lista (Economía › Recursos naturales): lo que se produce al año, lo que vale, la parte del mundo y los años que durará. El petróleo y el gas se deciden en Energía (6.6 quater) y el agua, en Infraestructuras (6.7 ter); los demás, aquí.
+
+**Los doce minerales** están en regiones concretas, con lo que se saca y lo que queda en cada una. Lo que se saca se resta de las reservas: cuando quedan pocas, la mina produce menos cada año hasta que se agota, y la región pierde los empleos.
+
+| Decisión | Qué pasa |
+| --- | --- |
+| Parar, reducir, dejar normal o forzar la producción de un mineral | Forzar da más empleo e ingresos ahora, se agota antes y hay más accidentes. Reducir alarga las reservas y ensucia menos. |
+| Abrir una mina (pequeña, mediana o grande) en una región con reservas | Las empresas pagan la mina y el Estado, las carreteras, la electricidad y los permisos. Tarda entre 20 y 42 meses. En los países ricos hay protestas que la retrasan. |
+| Buscar yacimientos en una región con poco, bastante o mucho dinero | Puede salir bien, regular o nada. Es más probable donde ya hay ese mineral, y menos cada vez que se repite en el mismo sitio. |
+| Cerrar las minas de una región | Se paga la limpieza y se pierden los empleos. Lo que queda bajo tierra se puede volver a explotar. |
+| Bosques: proteger, replantar, como en 2010, talar más o talar para cultivar | Talar da madera y tierra de cultivo ahora; después hay menos bosque, menos madera y peor medio ambiente. |
+| Pesca: proteger, reducir, como en 2010 o sin límites | Sin límites se pesca más unos años y luego se agotan los peces. Proteger cuesta empleos en los puertos hasta que se recuperan. |
+| Criaderos de pescado: sin ayuda, con ayuda o con mucha ayuda | Crecen según lo que paga el Estado. |
+
+**Se nota en** la minería y el campo de la economía, el paro de las regiones con minas, puertos o bosques, los ingresos del Estado, el medio ambiente y la popularidad. Nada mejora solo: con las normas de 2010 se pesca algo más de lo que se recupera y las minas se van agotando.
+
+**Los demás países** abren minas, buscan, talan o protegen según su situación, y a veces se equivocan.
+
+**En el mapa,** la capa «Recursos naturales» enseña la parte del mundo que tiene cada país (reservas o producción) del recurso que se elija y, de cerca, la de cada región con sus yacimientos. En una partida sustituye a las capas de petróleo, gas y carbón. Las minas en obras y las búsquedas del jugador se ven siempre. El precio mundial, las licencias y la venta a otros países llegan en la Fase 51.
+
 ### 6.9 Industria, sectores y empresas
 
 **Sectores económicos** (unos 28, versión simplificada de los ~130 de Power & Revolution):
@@ -2664,6 +2686,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 1. Reservas y producción por país y región (datos de 2010), completando la producción de hierro, níquel y tierras raras que faltó en la Fase 1.
 2. Agotamiento, exploración y descubrimientos.
 3. **Audiovisual:** iconos de los 18 recursos y capa de recursos en el mapa.
+4. Pantalla «Recursos»: minas, búsquedas, bosques y pesca.
 
 **Tests:** producir agota las reservas; ningún país produce un recurso del que no tiene reservas.
 **Prueba en el PC:** ver en la capa de recursos dónde están el petróleo y el litio.
@@ -3693,6 +3716,11 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | El agua (Fase 49): cada región tiene sus ríos, sus embalses, sus pozos y su gasto. Las sequías los vacían. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | Si falta agua (Fase 49): se decide a quién se corta primero, y se construyen embalses, desaladoras y depuradoras. También se decide sobre el regadío y los pozos. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | Trasvases (Fase 49): entre regiones vecinas del mismo país. La región que da el agua protesta. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Recursos naturales (Fase 50): los dieciocho del diseño, con los minerales en regiones concretas y reservas que se agotan. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Producir más (Fase 50): se decide el ritmo de cada mineral y se abren o se cierran minas en las regiones que lo tienen, con empleo, ingresos, contaminación y protestas. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Buscar yacimientos (Fase 50): se elige la región y cuánto gastar; puede salir bien, regular o nada. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Bosques y pesca (Fase 50): se recuperan si no se abusa; si se abusa, se agotan y hay paro en esas regiones. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Mapa (Fase 50): una capa para todos los recursos, con un selector; en una partida sustituye a las tres de petróleo, gas y carbón. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 
 ---
 

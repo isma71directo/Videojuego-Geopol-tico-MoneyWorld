@@ -8,6 +8,7 @@ import { formatearFechaLarga } from '../compartido/fechas';
 import { entradasLeyenda, type CapaDatos, type EntradaLeyenda } from '../map/capas';
 import { t } from '../i18n';
 import { el, type Hijo } from './dom';
+import { recursoDelMapa } from './recursos-mapa';
 
 const formatoNumero = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 1,
@@ -24,9 +25,9 @@ function sufijo(capa: CapaDatos): string {
 }
 
 /** El valor 0, si tiene su propio color: «Sin reservas», «Sin contagios» o «No compra nada». */
-const textoCero = ({ formato }: CapaDatos): string =>
+const textoCero = ({ id, formato }: CapaDatos): string =>
   t(
-    `juego.mapa.capas.${{ cadaCienMil: 'sinContagios', porcentaje: 'sinCompras' }[formato as string] ?? 'sinReservas'}`,
+    `juego.mapa.capas.${id === 'recursos' ? 'sinNada' : ({ cadaCienMil: 'sinContagios', porcentaje: 'sinCompras' }[formato as string] ?? 'sinReservas')}`,
   );
 
 /** «Menos de 1.000 $», «1.000 a 2.500 $», «40.000 $ o más» o «Sin reservas». */
@@ -47,7 +48,8 @@ export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {
 
 /** Nombre de la capa: «Riqueza (PIB por habitante)», «Paro»… */
 export function nombreCapa(capa: CapaDatos): string {
-  return t(`juego.mapa.capas.${capa.id}.nombre`);
+  // (De los recursos naturales, el que se ha elegido: «Cobre: 24 %».)
+  return capa.id === 'recursos' ? recursoDelMapa() : t(`juego.mapa.capas.${capa.id}.nombre`);
 }
 
 /** Dato de un país en la capa, ya escrito: «30.659 $», «19,9 %», «Sin reservas»… */
@@ -58,7 +60,7 @@ export function textoValorCapa(capa: CapaDatos, valor: number): string {
     case 'personas':
       return personas(valor);
     case 'porcentaje':
-      return porcentaje(valor);
+      return capa.cero && valor <= 0 ? textoCero(capa) : porcentaje(valor);
     case 'cambio':
       return `${valor > 0.05 ? '+' : ''}${porcentaje(valor)}`;
     case 'densidad':
@@ -108,7 +110,11 @@ export function contenidoLeyenda(
       : null,
   ].filter((linea) => linea !== null);
   return [
-    el('h2', { class: 'leyenda__titulo', id: 'leyenda-titulo' }, nombreCapa(capa)),
+    el(
+      'h2',
+      { class: 'leyenda__titulo', id: 'leyenda-titulo' },
+      t(`juego.mapa.capas.${capa.id}.nombre`),
+    ),
     el(
       'p',
       { class: 'leyenda__unidad' },

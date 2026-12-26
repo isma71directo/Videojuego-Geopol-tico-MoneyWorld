@@ -21,10 +21,12 @@ import {
 import { zonasDe } from '../sim/infraestructuras';
 import type { Partida } from '../sim/partida';
 import { conRecursos, de2010, maderaYPesca, type ConRecursos } from '../sim/recursos';
+import type { Recurso } from '../sim/recursos-2010';
 import { cuantoTiene } from '../sim/resumen-recursos';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import {
+  boton,
   botonesDePartes,
   cambioPorCiento,
   cifra,
@@ -62,7 +64,11 @@ export function mirarCampo(partida: Partida, ver: VerCampo = 'bosques', region?:
   mirada = { partida: partida.id, ver, prueba: {}, ...(region ? { region } : {}) };
 }
 
-export function vistaCampo(opciones: OpcionesPanorama): VistaRefrescable {
+export interface OpcionesCampo extends OpcionesPanorama {
+  verRecurso?: (que: Recurso) => void;
+}
+const EN_EL_MAPA = { bosques: 'madera', mar: 'pesca', cultivos: 'cultivo' } as const;
+export function vistaCampo(opciones: OpcionesCampo): VistaRefrescable {
   const { partida, lugares } = opciones;
   if (mirada.partida !== partida.id) mirarCampo(partida);
   const vista = crearVista('banco poblacion infra energia internet casas recursos', (elemento) => {
@@ -113,6 +119,19 @@ export function vistaCampo(opciones: OpcionesPanorama): VistaRefrescable {
             })
           : []),
         nota(t(`${v}.explica.${mirada.ver}`)),
+        ...(opciones.verRecurso
+          ? [
+              el(
+                'div',
+                { class: 'gob__acciones' },
+                boton(
+                  t('juego.recursos.enElMapa.ver'),
+                  () => opciones.verRecurso?.(EN_EL_MAPA[mirada.ver]),
+                  { 'data-foco': 'campo-mapa' },
+                ),
+              ),
+            ]
+          : []),
       ),
       lasNormas(opciones, estado, repintar),
     );

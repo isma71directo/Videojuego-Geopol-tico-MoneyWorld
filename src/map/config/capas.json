@@ -173,8 +173,20 @@
       "rampa": { "tipo": "secuencial", "desde": [0.45, 0.1, 310], "hasta": [0.92, 0.15, 455] }
     },
     {
+      "id": "recursos",
+      "grupo": "recursos",
+      "campo": "parteDelRecurso",
+      "formato": "porcentaje",
+      "cero": true,
+      "soloPartida": true,
+      "porRegion": true,
+      "tramos": [0.1, 0.5, 2, 5, 15],
+      "rampa": { "tipo": "secuencial", "desde": [0.42, 0.08, 45], "hasta": [0.93, 0.16, 95] }
+    },
+    {
       "id": "petroleo",
       "grupo": "recursos",
+      "soloFuera": true,
       "campo": "reservasPetroleo",
       "formato": "reservas",
       "cero": true,
@@ -184,6 +196,7 @@
     {
       "id": "gas",
       "grupo": "recursos",
+      "soloFuera": true,
       "campo": "reservasGas",
       "formato": "reservas",
       "cero": true,
@@ -193,6 +206,7 @@
     {
       "id": "carbon",
       "grupo": "recursos",
+      "soloFuera": true,
       "campo": "reservasCarbon",
       "formato": "reservas",
       "cero": true,

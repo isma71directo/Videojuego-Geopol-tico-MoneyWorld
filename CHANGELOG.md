@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.51.0 - 2026-12-26
+
+Fase 50: recursos naturales.
+
+### Añadido
+
+- **Los dieciocho recursos de cada país,** en una lista con lo que se produce, lo que vale, la parte del mundo y los años que durará.
+- **Doce minerales en regiones concretas.** Las reservas se agotan: al final la mina produce menos cada año y la región pierde los empleos.
+- **Ritmo de cada mineral:** parar, reducir, normal o forzar.
+- **Minas nuevas** en las regiones con reservas, con su coste, su empleo y sus protestas, y cierre de las que hay.
+- **Búsqueda de yacimientos:** se elige la región y cuánto gastar; puede salir bien, regular o nada.
+- **Bosques, pesca, criaderos y tierra de cultivo,** con normas que se notan a los años.
+- **Sección «Recursos naturales»** en Economía y en el Ministerio de Industria.
+- **Capa «Recursos naturales»** en el mapa, con un selector y los yacimientos de cada región.
+
+### Cambiado
+
+- En una partida, las capas de petróleo, gas y carbón están dentro de «Recursos naturales».
+
+### Corregido
+
+- Con el juego en pausa, lo que se decidía en energía, internet, vivienda y agua no se veía en su pantalla hasta el mes siguiente.
+- Las cantidades de dinero negativas de algunas previsiones se escribían sin abreviar.
+
 ## 0.50.0 - 2026-12-26
 
 Fase 49: vivienda y agua.

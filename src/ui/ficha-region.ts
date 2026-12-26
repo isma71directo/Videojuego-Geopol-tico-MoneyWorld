@@ -35,6 +35,8 @@ export interface DatosRegion {
   cambio?: number;
   paro?: number;
   ciudades?: number;
+  /** La parte del mundo que tiene del recurso que se mira en el mapa (%). */
+  recurso?: number;
 }
 
 export interface ConjuntoRegiones {

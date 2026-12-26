@@ -479,7 +479,13 @@
           "unidad": "Agua que se gasta de cada 100 que llegan",
           "unidadViva": "Agua que se gasta de cada 100 que llegan",
           "valor": "{valor} de la que llega"
-        }
+        },
+        "recursos": {
+          "nombre": "Recursos naturales",
+          "unidad": "Parte del mundo",
+          "unidadViva": "Parte del mundo"
+        },
+        "sinNada": "Nada"
       },
       "menu": {
         "etiqueta": "Acciones del mapa",
@@ -10919,6 +10925,19 @@
           "ambiente": "Medio ambiente",
           "gasto": "Coste para el Estado, al año"
         }
+      },
+      "enElMapa": {
+        "ver": "Ver en el mapa del mundo",
+        "recurso": "Recurso",
+        "dato": "Dato",
+        "queda": "Reservas",
+        "saca": "Producción",
+        "unidad": {
+          "queda": "Parte de las reservas del mundo",
+          "saca": "Parte de la producción del mundo",
+          "pesca": "Parte de la pesca del mundo",
+          "cultivo": "Parte de la tierra de cultivo del mundo"
+        }
       }
     }
   },
@@ -11355,13 +11374,17 @@
       "corteSuministro": "Petróleo y gas: corte de suministro",
       "vuelveSuministro": "Petróleo y gas: vuelve el suministro",
       "buscaYacimiento": "Petróleo y gas: se busca un yacimiento",
-      "yacimientoEncontrado": "Petróleo y gas: yacimiento encontrado",
+      "yacimientoEncontrado": "Yacimiento encontrado",
       "redNueva": "Internet: red nueva en marcha",
       "ciberataque": "Internet: ciberataque",
       "coberturaEnElMapa": "Internet: cobertura en el mapa",
       "cortesDeAgua": "Empiezan los cortes de agua",
       "vuelveElAgua": "Vuelve el agua",
-      "llegaElTrasvase": "Se abre un trasvase"
+      "llegaElTrasvase": "Se abre un trasvase",
+      "minaAbierta": "Abre una mina",
+      "minaSeApaga": "Una mina se agota",
+      "sondeoVacio": "Búsqueda sin resultado",
+      "marVacio": "Se agotan los peces"
     },
     "economia": {
       "titulo": "Economía de un país",

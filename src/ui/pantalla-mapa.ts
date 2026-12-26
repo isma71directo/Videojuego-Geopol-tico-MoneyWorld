@@ -19,7 +19,7 @@ import { bancoDelPais } from '../sim/banco-central';
 import { cambioPara } from '../sim/moneda';
 import { durezaDe } from '../sim/economia';
 import { FECHA_INICIO, HORA_INICIO, type Partida } from '../sim/partida';
-import type { Recurso } from '../sim/recursos-2010';
+import { esMineral, type Recurso } from '../sim/recursos-2010';
 import { conectarGestos } from '../map/gestos';
 import { alCambiarAjuste, guardarAjuste, leerAjuste, medidorFpsActivo } from './ajustes';
 import { el, reemplazar } from './dom';
@@ -132,7 +132,16 @@ import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
 import { vistaRegiones } from './regiones-vista';
 import { mirarCampo, vistaCampo } from './campo-vista';
-import { vistaMinas } from './minas-vista';
+import {
+  colorDeRegion,
+  crearRecursosMapa,
+  elegirRecurso,
+  mirarEnElMapa,
+  parteDeLaRegion,
+  parteDelRecurso,
+  unidadDelMapa,
+} from './recursos-mapa';
+import { mirarMinas, vistaMinas } from './minas-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -795,7 +804,7 @@ export function abrirPantallaMapa(
           refrescarBancos();
           refrescarBolsa();
           refrescarIndicadores();
-          if (capa && esCampoVivo(capa.campo)) pintarCapa();
+          if (capa && (capa.id === 'recursos' || esCampoVivo(capa.campo))) pintarCapa();
           refrescarResumenes();
           refrescarLateral();
           contarInforme();
@@ -1794,7 +1803,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     // La vivienda y el agua (Fase 49); lo mismo, en sus ministerios.
-    const verCapa = (id: 'alquiler' | 'agua') => (): void => {
+    const verCapa = (id: 'alquiler' | 'agua' | 'recursos') => (): void => {
       cerrarDespacho(true);
       mapa.seleccionar(null);
       selector.marcar(id);
@@ -1811,6 +1820,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => vistaAgua({ ...gobierno, lugares, verEnElMapa: verCapa('agua') }).elemento,
     );
     // Los recursos naturales (Fase 50); las minas, también en el Ministerio de Industria.
+    const verRecurso = (que: Recurso): void => {
+      mirarEnElMapa(que);
+      verCapa('recursos')();
+    };
     const irARecurso = (que: Recurso): void => {
       if (que === 'agua') abrirElemento('infraestructuras', 'agua');
       else if (que === 'petroleo' || que === 'gas') {
@@ -1824,13 +1837,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana(
       'recursos',
       'minas',
-      () => vistaMinas({ ...gobierno, lugares, irARecurso }).elemento,
+      () => vistaMinas({ ...gobierno, lugares, irARecurso, verRecurso }).elemento,
     );
-    ponerContenidoPestana('recursos', 'campo', () => vistaCampo({ ...gobierno, lugares }).elemento);
+    ponerContenidoPestana(
+      'recursos',
+      'campo',
+      () => vistaCampo({ ...gobierno, lugares, verRecurso }).elemento,
+    );
     ponerContenidoPestana(
       elementoDeMinisterio('industria'),
       'infraestructuras',
-      () => vistaMinas({ ...gobierno, lugares, irARecurso, enElMinisterio: true }).elemento,
+      () => vistaMinas({ ...gobierno, lugares, irARecurso, verRecurso }).elemento,
     );
     ponerContenidoPestana(
       elementoDeMinisterio('telecomunicaciones'),
@@ -2115,6 +2132,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       })
     : null;
   if (sequias) lienzo.after(sequias.elemento);
+  // Los yacimientos, con la capa de los recursos, y las minas y búsquedas en marcha (tarea f50-t3).
+  const yacimientos = partida
+    ? crearRecursosMapa(
+        mapa,
+        partida,
+        () => capa?.id === 'recursos',
+        (region, que) => {
+          if (esMineral(que)) mirarMinas(partida, que, region);
+          abrirElemento('recursos', 'minas');
+        },
+      )
+    : null;
+  if (yacimientos) lienzo.after(yacimientos.elemento);
   // Los contagios de una epidemia (tarea f40-t3), con su capa.
   const propagacion = partida
     ? crearPropagacion(mapa, partida, () => capa?.id === 'contagios')
@@ -2171,6 +2201,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     apagones?.refrescar();
     if (cobertura?.refrescar().length) reproducir('coberturaEnElMapa');
     sequias?.refrescar();
+    yacimientos?.refrescar();
     movimientos?.colocar();
     redes?.colocar();
     redDeLuz?.colocar();
@@ -2178,6 +2209,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     apagones?.colocar();
     cobertura?.colocar();
     sequias?.colocar();
+    yacimientos?.colocar();
     obras?.refrescar();
     obras?.colocar();
     propagacion?.colocar();
@@ -2213,12 +2245,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   let capa: CapaDatos | null = capaPorId(
     new URLSearchParams(location.search).get('capa') ?? leerAjuste('capaMapa'),
   );
+  // (En una partida, el petróleo, el gas y el carbón están con los demás recursos; fuera, no hay datos vivos.)
+  if (capa && partida && capa.soloFuera) {
+    mirarEnElMapa(capa.id as Recurso);
+    capa = capaPorId('recursos');
+  } else if (capa && !partida && capa.soloPartida) capa = null;
   selector.marcar(capa?.id ?? POLITICA);
   /** Los datos de la partida que ya no son los de 2010 (tarea f26-t3). */
-  const vivos: DatosVivos = (campo, pais) =>
-    partida?.paises[pais.id]?.economia && esCampoVivo(campo)
+  const vivos: DatosVivos = (campo, pais) => {
+    if (partida && campo === 'parteDelRecurso') return parteDelRecurso(partida, pais.id);
+    return partida?.paises[pais.id]?.economia && esCampoVivo(campo)
       ? datoVivo(partida, pais.id, campo, pais.datos)
       : undefined;
+  };
   const pintarCapa = (): void => {
     propagacion?.refrescar();
     if (!capa || !conjunto) {
@@ -2232,7 +2271,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Las capas por región necesitan los datos de las regiones; al llegar, se vuelve a pintar.
     if (capa.porRegion) cargarDatosRegiones();
     const coloreado = colorearCapa(capa, conjunto.paises, vivos);
-    if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
+    const deRecursos = partida && capa.id === 'recursos';
+    if (deRecursos) coloreado.region = colorDeRegion(partida, capa);
+    else if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
+    yacimientos?.refrescar();
     mapa.capa = coloreado;
     reemplazar(
       leyenda,
@@ -2240,9 +2282,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         capa,
         mapa.hayPaisesSinDatos(coloreado),
         coloreado.sinDatos,
-        partida && esCampoVivo(capa.campo) ? partida.fecha : undefined,
+        partida && (deRecursos || esCampoVivo(capa.campo)) ? partida.fecha : undefined,
       ),
     );
+    if (deRecursos) {
+      // Qué recurso se mira, bajo el nombre de la capa.
+      const unidad = leyenda.querySelector('.leyenda__unidad');
+      unidad?.before(elegirRecurso(pintarCapa));
+      if (unidad) unidad.textContent = unidadDelMapa();
+    }
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.
     recuadroDe = null;
@@ -2254,8 +2302,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   let cargandoDatosRegiones = false;
   let senalado: { objetivo: Objetivo; x: number; y: number } | null = null;
   let seleccion: Objetivo | null = null;
-  const datosDe = (region: RegionSenalada): DatosRegion | null =>
-    datosRegiones ? (lasRegiones()[region.id] ?? null) : null;
+  const datosDe = (region: RegionSenalada): DatosRegion | null => {
+    const suyos = datosRegiones ? (lasRegiones()[region.id] ?? null) : null;
+    return suyos && partida && capa?.id === 'recursos'
+      ? { ...suyos, recurso: parteDeLaRegion(partida, region.id) }
+      : suyos;
+  };
   /** Las regiones como están ahora en la partida (Fase 36); se rehacen cada mes. */
   let regionesDeAhora: { fecha: string; regiones: ConjuntoRegiones['regiones'] } | null = null;
   const lasRegiones = (): ConjuntoRegiones['regiones'] => {

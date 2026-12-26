@@ -82,9 +82,10 @@ export function mirarMinas(partida: Partida, que?: Mineral, region?: string): vo
 }
 
 export interface OpcionesMinas extends OpcionesPanorama {
-  enElMinisterio?: boolean;
   /** Abre la pestaña de los demás recursos: los combustibles, el agua o los bosques y la pesca. */
   irARecurso: (que: Recurso) => void;
+  /** Lo enseña en el mapa del mundo. */
+  verRecurso?: (que: Recurso) => void;
 }
 type EstadoR = EstadoPais & ConRecursos;
 interface Contexto {
@@ -355,6 +356,17 @@ function elMineral(contexto: Contexto, que: Mineral): HTMLElement {
     { class: 'banco__panel recursos__mineral', 'aria-label': nombre, 'data-que': que },
     el('div', { class: 'recursos__titulo' }, icono(ICONO_RECURSO[que]), titulo(nombre)),
     nota(t(`${v}.para.${que}`)),
+    ...(opciones.verRecurso
+      ? [
+          el(
+            'div',
+            { class: 'gob__acciones' },
+            boton(t(`${v}.enElMapa.ver`), () => opciones.verRecurso?.(que), {
+              'data-foco': 'recurso-mapa',
+            }),
+          ),
+        ]
+      : []),
     el('div', { class: 'recursos__dos' }, quienMas(partida, que), cuantoSacar(contexto, que)),
     el('h4', {}, t(`${v}.regiones.titulo`)),
     ...(zonas.length === 1 && unica

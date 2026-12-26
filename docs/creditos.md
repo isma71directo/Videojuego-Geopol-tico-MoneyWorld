@@ -15,6 +15,8 @@ para el proyecto. Los retratos se dibujan con código: son interpretaciones, nun
 | [OCDE, Corporate income tax rates](https://data-explorer.oecd.org) | Tipo del impuesto de sociedades de 2010 (146 países) | CC BY 4.0 |
 | [Eurostat, cuentas de las administraciones públicas (gov_10a_main)](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table) | Gasto público extraordinario de 2010: rescates bancarios y otras operaciones de una sola vez (24 países) | CC BY 4.0 |
 | [Banco Mundial, World Development Indicators: agua (FAO, AQUASTAT)](https://data.worldbank.org/indicator/ER.H2O.INTR.K3) | Agua de los ríos y agua que gastan el campo, la industria y los hogares de cada país | CC BY 4.0 |
+| [Banco Mundial, World Development Indicators: bosques, pesca y tierra de cultivo (FAO)](https://data.worldbank.org/indicator/AG.LND.FRST.K2) | Superficie de bosque, pesca, criaderos y tierra de cultivo de cada país | CC BY 4.0 |
+| [FAOSTAT, producción forestal](https://www.fao.org/faostat/es/#data/FO) | Madera que se corta al año en los principales países | CC BY 4.0 |
 | [NASA POWER](https://power.larc.nasa.gov) | Lluvia y temperatura normales de cada región | Dominio público |
 | [Banco Mundial, Human Capital Index](https://www.worldbank.org/en/publication/human-capital) | Nota media de los alumnos en los exámenes internacionales | CC BY 4.0 |
 | [Banco Mundial, Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | Estabilidad política y ausencia de violencia de 2008–2010 | CC BY 4.0 |
@@ -27,6 +29,8 @@ para el proyecto. Los retratos se dibujan con código: son interpretaciones, nun
 | [DOSE](https://zenodo.org/records/20035157), de Wenz y otros | PIB, población y peso de cada sector (agricultura, industria y servicios) de 2010 por regiones (V2.14) | CC BY 4.0 |
 | [Global Power Plant Database](https://datasets.wri.org/datasets/global-power-plant-database), del World Resources Institute | Centrales eléctricas de cada tipo, con su potencia y su posición (v1.3), para las de cada región | CC BY 4.0 |
 | [USGS, «Major Mineral Deposits of the World»](https://mrdata.usgs.gov/major-deposits/) (Open-File Report 2005-1294) | Grandes yacimientos minerales con su ubicación, para los recursos de cada región | Dominio público |
+| [USGS, Mineral Commodity Summaries](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries) | Producción de hierro, níquel y tierras raras de 2010 y precios de los minerales | Dominio público |
+| [NEA y OIEA, «Uranium 2011: Resources, Production and Demand»](https://www.oecd-nea.org/jcms/pl_14716) | Reservas de uranio de cada país | Cifras citadas de una publicación oficial |
 | [Base de datos IANA de husos horarios (tzdata)](https://www.iana.org/time-zones) | Huso horario de cada país el 1 de enero de 2010, para la hora de la capital del jugador | Dominio público |
 | [CLDR](https://cldr.unicode.org) | Nombres de los países en español | Licencia Unicode |
 | [Natural Earth](https://www.naturalearthdata.com) | Fronteras, regiones y ciudades (1:10m), tierra firme, ríos, lagos, relieve sombreado con fondo oceánico y colores del terreno de Natural Earth II (1:50m) | Dominio público |

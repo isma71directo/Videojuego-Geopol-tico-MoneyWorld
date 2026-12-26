@@ -116,7 +116,7 @@ export function resumenDeRecursos(partida: Partida, pais: string): FilaRecurso[]
 export function quienTieneMas(
   partida: Pick<Partida, 'paises' | 'fecha'>,
   que: Recurso,
-  mirar: 'saca' | 'queda',
+  mirar: MirarRecurso,
   cuantos = 5,
 ): { pais: string; parte: number }[] {
   const lista = Object.entries(partida.paises).map(([pais, estado]) => ({
@@ -160,4 +160,43 @@ export function mineros(estado: ConRecursos): number {
   const parte = (config.efectos.empleo * vale) / Math.max(1, estado.economia.pib);
   // (Trabaja algo menos de la mitad de la población.)
   return Math.round(0.42 * habitantes(estado.demografia) * Math.min(0.3, parte));
+}
+
+/** Lo que se mira en el mapa del mundo: lo que queda de un recurso o lo que se saca. */
+export type MirarRecurso = 'queda' | 'saca';
+/** La parte del mundo (en %) que tiene cada país de un recurso. */
+export function partesPorPais(
+  { paises, fecha }: Pick<Partida, 'paises' | 'fecha'>,
+  que: Recurso,
+  mirar: MirarRecurso,
+): Map<string, number> {
+  const cual = mirar === 'saca' ? 0 : 1;
+  const suyos = Object.entries(paises).map(
+    ([pais, estado]) => [pais, cuantoTiene(estado, que, fecha)[cual]] as const,
+  );
+  const total = suma(suyos.map(([, n]) => n));
+  return new Map(suyos.map(([pais, n]) => [pais, total > 0 ? (100 * n) / total : 0]));
+}
+/** Cómo se reparte entre las regiones de un país (la suma es 1); vacío si no tiene. */
+export function repartoPorRegion(
+  estado: EstadoPais | undefined,
+  que: Recurso,
+  mirar: MirarRecurso,
+): [region: string, parte: number][] {
+  if (!conRecursos(estado)) return [];
+  const zonas = zonasDe(estado);
+  const suyo = de2010(estado);
+  const r = estado.recursos;
+  const partes: [number, number][] = esMineral(que)
+    ? (r.minas[que]?.hay ?? []).map((y) => [y[0], y[mirar === 'saca' ? 1 : 2]])
+    : que === 'petroleo' || que === 'gas'
+      ? (suyo.pozos[que] ?? [])
+      : que === 'agua'
+        ? []
+        : { madera: suyo.bosque, pesca: suyo.pesca, cultivo: suyo.cultivo }[que].partes.map(
+            (n, k) => [k, n],
+          );
+  const total = suma(partes.map(([, n]) => n));
+  if (!(total > 0)) return [];
+  return partes.flatMap(([k, n]) => (n > 0 && zonas[k] ? [[zonas[k], n / total]] : []));
 }

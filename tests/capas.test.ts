@@ -105,6 +105,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'deuda',
       'inflacion',
       'tipos',
+      // Los recursos naturales (Fase 50).
+      'recursos',
       'petroleo',
       'gas',
       'carbon',
@@ -265,12 +267,13 @@ describe('densidad y capas por región (tarea f6-t2)', () => {
     expect(colorearCapa(densidad, conjunto.paises).colores.has('VAT')).toBe(false);
   });
 
-  it('solo riqueza y las de población se ven por regiones', () => {
+  it('solo riqueza, las de población y los recursos se ven por regiones', () => {
     expect(CAPAS.filter((c) => c.porRegion).map((c) => c.id)).toEqual([
       'riqueza',
       'poblacion',
       'densidad',
       'cambioPoblacion',
+      'recursos',
     ]);
     expect(colorearRegiones(capa('paro'), {})).toBeUndefined();
   });
@@ -331,10 +334,18 @@ describe('desplegable de capas (tarea f6-t2)', () => {
   it('ofrece la capa política y todas las de datos, con rayas entre grupos', () => {
     const opciones = opcionesCapas();
     expect(opciones[0]!.id).toBe(POLITICA);
-    expect(opciones.map((o) => o.id).slice(1)).toEqual(CAPAS.map((c) => c.id));
+    expect(opciones.map((o) => o.id).slice(1)).toEqual(
+      CAPAS.filter((c) => !c.soloFuera).map((c) => c.id),
+    );
+    // El petróleo, el gas y el carbón, con los demás recursos; fuera de una partida, cada uno por su lado.
+    expect(opciones.some((o) => o.id === 'petroleo')).toBe(false);
+    expect(opcionesCapas(false).map((o) => o.id)).toEqual([
+      POLITICA,
+      ...CAPAS.filter((c) => !c.soloPartida).map((c) => c.id),
+    ]);
     expect(opciones.filter((o) => o.separadorAntes).map((o) => o.id)).toEqual([
       'riqueza',
-      'petroleo',
+      'recursos',
     ]);
   });
 

@@ -23,6 +23,7 @@ const ICONO_CAPA: Record<string, NombreIcono> = {
   internet: 'wifi',
   alquiler: 'vivienda',
   agua: 'grifo',
+  recursos: 'mina',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',
@@ -50,7 +51,7 @@ export interface OpcionCapa {
  * solo en una partida).
  */
 export function opcionesCapas(enPartida = true): OpcionCapa[] {
-  const capas = CAPAS.filter((capa) => enPartida || !capa.soloPartida);
+  const capas = CAPAS.filter((capa) => (enPartida ? !capa.soloFuera : !capa.soloPartida));
   return [
     { id: POLITICA, icono: 'politica', separadorAntes: false },
     ...capas.map((capa, i) => ({

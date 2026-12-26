@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
+import { capaPorId, COLOR_SIN_RESERVAS } from '../src/map/capas';
 import { crearAzar } from '../src/sim/azar';
 import { decidirGobierno, type AccionGobierno } from '../src/sim/gobierno';
 import { CAMPOS_AL_DECIDIR, crearMotor } from '../src/sim/motor';
@@ -14,10 +15,20 @@ import {
   minasPorRegion,
   mineros,
   quienTieneMas,
+  repartoPorRegion,
   resumenDeRecursos,
 } from '../src/sim/resumen-recursos';
 import { mirarCampo, vistaCampo, type VerCampo } from '../src/ui/campo-vista';
+import { SONIDO_TIPO } from '../src/ui/hechos-vista';
 import { mirarMinas, vistaMinas } from '../src/ui/minas-vista';
+import {
+  colorDeRegion,
+  crearRecursosMapa,
+  elegirRecurso,
+  mirarEnElMapa,
+  parteDelRecurso,
+  unidadDelMapa,
+} from '../src/ui/recursos-mapa';
 
 const { paises } = JSON.parse(
   readFileSync('public/data/paises-2010.json', 'utf8'),
@@ -201,6 +212,95 @@ describe('la pestaña «Bosques y pesca» (tarea f50-t4)', () => {
     foco('campo-aplicar')!.click();
     expect(de(partida).recursos.pesca.norma).toBe(0);
     expect(foco('campo-aplicar')).toBeNull();
+  });
+});
+
+describe('la capa «Recursos naturales» del mapa (tarea f50-t3)', () => {
+  const mapa = {
+    enlacesDeRegiones: (de: string) =>
+      de.startsWith('CHL') || de.startsWith('ESP')
+        ? [
+            [
+              [10, 10],
+              [10, 10],
+            ] as const,
+          ]
+        : [],
+  };
+  it('la parte del mundo de cada país y de cada región cuadra', () => {
+    const partida = nueva('CHL');
+    mirarEnElMapa('cobre');
+    expect(parteDelRecurso(partida, 'CHL')).toBeGreaterThan(15);
+    expect(parteDelRecurso(partida, 'LUX')).toBe(0);
+    const suma = Object.keys(partida.paises).reduce(
+      (n, pais) => n + (parteDelRecurso(partida, pais) ?? 0),
+      0,
+    );
+    expect(suma).toBeCloseTo(100, 3);
+    for (const que of ['cobre', 'petroleo', 'madera', 'pesca', 'cultivo'] as const) {
+      const reparto = repartoPorRegion(partida.paises.CHL, que, 'saca');
+      expect(
+        reparto.reduce((n, [, x]) => n + x, 0),
+        que,
+      ).toBeCloseTo(1, 5);
+    }
+    const capa = capaPorId('recursos')!;
+    const color = colorDeRegion(partida, capa);
+    const [grande] = [...repartoPorRegion(partida.paises.CHL, 'cobre', 'queda')].sort(
+      (a, b) => b[1] - a[1],
+    );
+    expect(capa.colores).toContain(color(grande![0]));
+    expect(color('CHL-no-existe')).toBe(COLOR_SIN_RESERVAS);
+  });
+
+  it('en la leyenda se elige el recurso, y si son reservas o producción', () => {
+    mirarEnElMapa('cobre');
+    const cambia = vi.fn();
+    let leyenda = elegirRecurso(cambia);
+    expect(leyenda.querySelectorAll('option')).toHaveLength(17);
+    expect(unidadDelMapa()).toContain('reservas');
+    [...leyenda.querySelectorAll('button')].find((b) => texto(b) === 'Producción')!.click();
+    expect(unidadDelMapa()).toContain('producción');
+    const lista = leyenda.querySelector('select')!;
+    lista.value = 'pesca';
+    lista.dispatchEvent(new Event('change'));
+    expect(cambia).toHaveBeenCalledTimes(2);
+    leyenda = elegirRecurso(cambia);
+    // De la pesca no hay reservas.
+    expect(leyenda.querySelectorAll('button')).toHaveLength(0);
+    expect(unidadDelMapa()).toContain('pesca');
+  });
+
+  it('con la capa se ven los yacimientos; las minas en marcha, siempre', () => {
+    const partida = nueva('CHL');
+    mirarEnElMapa('cobre');
+    let puesta = true;
+    const abrir = vi.fn();
+    const vista = crearRecursosMapa(mapa as never, partida, () => puesta, abrir);
+    vista.refrescar();
+    const vistos = (): number =>
+      [...vista.elemento.querySelectorAll<HTMLElement>('.yacimientos__uno')].filter(
+        (x) => !x.hidden,
+      ).length;
+    expect(vistos()).toBeGreaterThan(3);
+    puesta = false;
+    const [zona] = minasPorRegion(de(partida), 'cobre');
+    decidirGobierno(
+      partida,
+      { tipo: 'recursos', accion: { mina: { que: 'cobre', region: zona!.region, tamano: 0 } } },
+      crearAzar(3),
+    );
+    vista.refrescar();
+    expect(vistos()).toBe(0);
+    const marca = vista.elemento.querySelector<HTMLElement>('.recursos-mapa__marca')!;
+    expect(marca.title).toContain('Mina de cobre en');
+    marca.click();
+    expect(abrir).toHaveBeenCalledWith(zona!.region, 'cobre');
+  });
+
+  it('cada hecho suena según lo que cuenta', () => {
+    expect(SONIDO_TIPO.minaLista).toBe('minaAbierta');
+    expect(SONIDO_TIPO.busquedaNada).toBe('sondeoVacio');
   });
 });
 

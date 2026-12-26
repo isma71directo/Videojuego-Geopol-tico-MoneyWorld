@@ -115,6 +115,10 @@ export type Efecto =
   | 'vuelveSuministro'
   | 'buscaYacimiento'
   | 'yacimientoEncontrado'
+  | 'minaAbierta'
+  | 'minaSeApaga'
+  | 'sondeoVacio'
+  | 'marVacio'
   | 'redNueva'
   | 'cortesDeAgua'
   | 'vuelveElAgua'
@@ -568,6 +572,40 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.16, duracion: 0.12, frecuencia: 440, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.3, duracion: 0.12, frecuencia: 554.4, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.44, duracion: 0.34, frecuencia: 659.3, volumen: 0.13 },
+  ],
+  // Una mina que abre: la voladura, dos golpes de pico y dos notas que suben.
+  minaAbierta: [
+    { forma: 'ruido', inicio: 0, duracion: 0.3, frecuencia: 260, volumen: 0.17 },
+    { forma: 'square', inicio: 0.26, duracion: 0.03, frecuencia: 2093, volumen: 0.05 },
+    { forma: 'square', inicio: 0.4, duracion: 0.03, frecuencia: 2349.3, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.44, duracion: 0.12, frecuencia: 392, volumen: 0.11 },
+    { forma: 'triangle', inicio: 0.56, duracion: 0.3, frecuencia: 587.3, volumen: 0.12 },
+  ],
+  // Una mina que se agota o se cierra: la máquina pierde fuerza hasta pararse.
+  minaSeApaga: [
+    {
+      forma: 'sawtooth',
+      inicio: 0,
+      duracion: 0.6,
+      frecuencia: 196,
+      frecuenciaFinal: 102,
+      volumen: 0.07,
+    },
+    { forma: 'ruido', inicio: 0.05, duracion: 0.35, frecuencia: 320, volumen: 0.07 },
+    { forma: 'triangle', inicio: 0.58, duracion: 0.28, frecuencia: 146.8, volumen: 0.12 },
+  ],
+  // Se ha buscado y no hay nada: la perforadora gira y suena a hueco.
+  sondeoVacio: [
+    { forma: 'ruido', inicio: 0, duracion: 0.1, frecuencia: 900, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.13, duracion: 0.1, frecuencia: 780, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.26, duracion: 0.1, frecuencia: 660, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.42, duracion: 0.3, frecuencia: 174.6, volumen: 0.13 },
+  ],
+  // Los peces se agotan: una ola que se retira y dos notas que bajan.
+  marVacio: [
+    { forma: 'ruido', inicio: 0, duracion: 0.6, frecuencia: 1200, volumen: 0.07 },
+    { forma: 'sine', inicio: 0.2, duracion: 0.18, frecuencia: 493.9, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.42, duracion: 0.4, frecuencia: 329.6, volumen: 0.1 },
   ],
   // Empiezan los cortes de agua: el grifo se queda sin fuerza y caen tres gotas, cada vez más separadas.
   cortesDeAgua: [
