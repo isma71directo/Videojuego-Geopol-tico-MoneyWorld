@@ -4633,6 +4633,36 @@
           "nombre": "Canal ampliado",
           "titular": "{pais} termina de ampliar {paso}",
           "texto": "Caben más barcos y habrá menos accidentes."
+        },
+        "paisPrioritario": {
+          "nombre": "País prioritario",
+          "titular": "{prioridadTitular}",
+          "texto": "{prioridadTexto}"
+        },
+        "pronunciamiento": {
+          "nombre": "Declaración del Gobierno",
+          "titular": "{declaraTitular}",
+          "texto": "{declaraTexto}"
+        },
+        "campanaImagen": {
+          "nombre": "Campaña de imagen",
+          "titular": "{pais} paga una campaña de imagen en el mundo",
+          "texto": "{campanaTexto}"
+        },
+        "criticaFuera": {
+          "nombre": "Críticas de otros países",
+          "titular": "{quienesCritican} a {pais}",
+          "texto": "Es la respuesta a {asuntoReprime}. Las relaciones con ellos empeoran."
+        },
+        "imagenBaja": {
+          "nombre": "Peor imagen en el mundo",
+          "titular": "Empeora la imagen de {pais} en el mundo",
+          "texto": "{motivoImagen}Llegan menos empresas y menos turistas, y los demás países se fían menos."
+        },
+        "imagenSube": {
+          "nombre": "Mejor imagen en el mundo",
+          "titular": "Mejora la imagen de {pais} en el mundo",
+          "texto": "{motivoImagen}Llegan más empresas y más turistas, y los demás países se fían más."
         }
       },
       "clases": {
@@ -4787,7 +4817,8 @@
         "ronda": "Ronda",
         "sancionCorta": "Parte de lo que se compraba",
         "rutaParte": "Del comercio del país",
-        "rutaHasta": "Hasta"
+        "rutaHasta": "Hasta",
+        "imagenNota": "Imagen internacional"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7832,7 +7863,10 @@
         "limiteFuera": "El fin de un límite a lo que se le vende",
         "revisionNo": "No quiso revisar un contrato",
         "ayudaPaso": "Ayudó a abrir su canal o su estrecho",
-        "peaje": "El peaje de su canal"
+        "peaje": "El peaje de su canal",
+        "apoyo": "Una declaración de apoyo",
+        "critica": "Una crítica en público",
+        "dejaPrioridad": "Dejó de ser un país prioritario"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -12670,7 +12704,8 @@
         "mercado": "Mercado",
         "orden": "Orden y estabilidad",
         "confianza": "Confianza",
-        "trato": "Trato a las empresas"
+        "trato": "Trato a las empresas",
+        "imagen": "Imagen internacional"
       },
       "factorAyuda": {
         "impuestos": "Lo que pagan las empresas. Se cambia en Economía y Hacienda › Impuestos.",
@@ -12681,7 +12716,8 @@
         "mercado": "Lo que compra el país. Crece con la economía.",
         "orden": "Depende de la policía, de la popularidad del Gobierno y de las epidemias.",
         "confianza": "Depende de la prima de riesgo y de lo que esperan las empresas.",
-        "trato": "Baja al pasar empresas al Estado sin pagar y al cerrar sectores a los de fuera."
+        "trato": "Baja al pasar empresas al Estado sin pagar y al cerrar sectores a los de fuera.",
+        "imagen": "Sube y baja con lo que el país hace dentro y fuera. Se ve en Mundo › Diplomacia › Imagen."
       },
       "motivos": {
         "impuestos": "paga menos impuestos",
@@ -12692,7 +12728,8 @@
         "mercado": "el mercado es más grande",
         "orden": "hay más orden y estabilidad",
         "confianza": "hay más confianza en la economía",
-        "trato": "el trato a las empresas es mejor"
+        "trato": "el trato a las empresas es mejor",
+        "imagen": "su imagen en el mundo es mejor"
       },
       "proyecto": {
         "titulo": "Una empresa busca dónde abrir",
@@ -14127,6 +14164,263 @@
         "sube": "sube",
         "baja": "baja",
         "cierra": "No pasa ningún barco, y se espera que siga así hasta el {fecha}."
+      }
+    },
+    "diplomacia": {
+      "ver": "Ver las relaciones",
+      "verImagen": "Ver la imagen del país",
+      "verFuera": "Ver lo que pasa en el mundo",
+      "sinDatos": "No hay datos de este país.",
+      "niveles": {
+        "aliado": "Aliado",
+        "amigo": "Amigo",
+        "cordial": "Cordial",
+        "neutral": "Neutral",
+        "tensa": "Tensa",
+        "rival": "Rival",
+        "enemigo": "Enemigo"
+      },
+      "motivos": {
+        "votos": "Lo que votan en las Naciones Unidas",
+        "libertades": "Libertades de cada país",
+        "alianzas": "Alianzas en común",
+        "amistad": "Amistad de antes",
+        "conflicto": "Conflictos de antes",
+        "comercio": "Lo que comercian",
+        "cercania": "Son de la misma región",
+        "tratado": "Tratado de libre comercio",
+        "sanciones": "Sanciones",
+        "ayuda": "Ayuda en las emergencias",
+        "presion": "Presión por la deuda",
+        "acreedor": "Dinero prestado",
+        "imagen": "Imagen internacional de los dos",
+        "prioritario": "País prioritario",
+        "suRival": "Prioridad dada a un rival suyo",
+        "recuerdos": "Lo que se recuerda"
+      },
+      "porque": {
+        "defensa": "acuerdo de defensa",
+        "guerra": "una guerra",
+        "historia": "su historia",
+        "ideas": "ideas parecidas",
+        "incidente": "un incidente",
+        "negocios": "los negocios",
+        "nuclear": "el programa nuclear",
+        "ocupacion": "los territorios ocupados",
+        "reconocimiento": "un territorio que uno no reconoce",
+        "territorio": "un territorio que se disputan"
+      },
+      "imagen": {
+        "titulo": "Imagen internacional",
+        "nota": "Cómo se ve al país en el mundo, de 0 a 100. Cambia con lo que se hace dentro y fuera, y lo bueno y lo malo se van olvidando.",
+        "hoy": "Hoy",
+        "de2010": "Al empezar",
+        "va": "Hacia dónde va",
+        "puesto": "Puesto en el mundo",
+        "puestoDe": "{n} de {total}",
+        "porque": "Por qué ha cambiado",
+        "nada": "No ha pasado nada que la cambie.",
+        "evolucion": "Evolución",
+        "empieza": "La evolución se ve a partir del segundo mes.",
+        "motivos": {
+          "pagos": "Pagar lo que se debe",
+          "palabra": "Cumplir los acuerdos",
+          "represion": "Represión de protestas",
+          "libertades": "Leyes sobre libertades y medio ambiente",
+          "orden": "Orden en el país",
+          "corrupcion": "Corrupción",
+          "sanciones": "Sanciones",
+          "ayuda": "Ayuda a otros países",
+          "refugiados": "Trato a los refugiados",
+          "declaraciones": "Declaraciones del Gobierno",
+          "logros": "Logros y acontecimientos",
+          "campana": "Campaña de imagen"
+        },
+        "sirve": {
+          "titulo": "Para qué sirve",
+          "nota": "Lo que cambia frente a la imagen que el país tenía al empezar.",
+          "empresas": "Atractivo para las empresas de fuera",
+          "ventas": "Ventas y turistas de fuera",
+          "relacion": "Relación con los demás países",
+          "puntos": "{n} puntos",
+          "entre": "De {a} a {b} puntos"
+        }
+      },
+      "campana": {
+        "titulo": "Campañas de imagen",
+        "nota": "Anuncios, ferias y viajes de periodistas durante un año. Convencen menos si lo que se hace las desmiente.",
+        "niveles": {
+          "1": "Pequeña: ferias y prensa",
+          "2": "Mediana: también anuncios en las grandes ciudades",
+          "3": "Grande: también un gran acto en el país"
+        },
+        "cuesta": "Coste",
+        "gana": "Imagen",
+        "campana": "Campaña",
+        "enMarcha": "Hay una campaña en marcha hasta el {fecha}: suma {n} puntos.",
+        "confirmar": {
+          "titulo": "¿Pagar la campaña de imagen?",
+          "texto": "Cuesta {dinero}. Dura un año y sumaría {n} puntos con la situación de hoy.",
+          "aceptar": "Pagar la campaña"
+        },
+        "sinDinero": "No hay dinero suficiente en la tesorería."
+      },
+      "relaciones": {
+        "titulo": "Relaciones con el mundo",
+        "nota": "De −100 (enemigos) a 100 (aliados). De la relación dependen los contratos, los tratados, los préstamos, la inversión y los votos.",
+        "amigos": "Aliados y amigos",
+        "malas": "Rivales y enemigos",
+        "media": "Relación media",
+        "prioritarios": "Prioritarios",
+        "mejores": "Los más cercanos",
+        "peores": "Los más alejados",
+        "otro": "Otro país",
+        "mapa": "Ver en el mapa",
+        "con": "{a} y {b}",
+        "porque": "De dónde sale",
+        "alianzas": "En común: {lista}",
+        "territorio": "Se lleva con los demás como {pais}, el país del que depende.",
+        "recuerdos": "Lo que se recuerda",
+        "hasta": "hasta {fecha}",
+        "suyos": "Sus aliados",
+        "rivales": "Sus rivales",
+        "ninguno": "Ninguno"
+      },
+      "prioritarios": {
+        "titulo": "Países prioritarios",
+        "nota": "Hasta tres países a los que se dedica más atención. La relación mejora poco a poco, cuesta dinero todos los meses y molesta a sus rivales.",
+        "ninguno": "No hay ningún país prioritario. Se escogen al abrir un país en la lista de relaciones.",
+        "desde": "Desde el {fecha}",
+        "gana": "Relación ganada",
+        "alMes": "Al mes",
+        "alMesDe": "{n} al mes",
+        "poner": "Dar prioridad",
+        "quitar": "Quitar la prioridad",
+        "prevision": "Hasta {n} puntos más en {meses} meses, por {dinero} al mes.",
+        "molesta": "Molesta a {lista}.",
+        "no": {
+          "suyo": "",
+          "llenos": "Ya hay tres países prioritarios.",
+          "ya": "",
+          "territorio": "Es un territorio de otro país."
+        },
+        "confirmar": {
+          "titulo": "¿Quitar la prioridad a {pais}?",
+          "texto": "La relación pierde lo que había ganado y {pais} lo recordará.",
+          "aceptar": "Quitar la prioridad"
+        }
+      },
+      "mundo": {
+        "titulo": "Lo que pasa en el mundo",
+        "nota": "El Gobierno puede apoyar al de ese país o criticarlo, una vez por asunto. Sus aliados y sus rivales también toman nota.",
+        "nada": "No hay ningún asunto grave del que hablar.",
+        "hechos": {
+          "estallidoSocial": {
+            "0": "Estallido social en {pais}",
+            "1": "{pais} reprime el estallido social"
+          },
+          "caidaGobierno": {
+            "0": "Cae el Gobierno de {pais}",
+            "1": "Cae el Gobierno de {pais}"
+          },
+          "disturbios": {
+            "0": "Disturbios en {pais}",
+            "1": "{pais} reprime los disturbios"
+          },
+          "manifestaciones": {
+            "0": "Manifestaciones en {pais}",
+            "1": "{pais} reprime las manifestaciones"
+          }
+        },
+        "cuando": "{fecha}. Se puede hablar hasta el {hasta}.",
+        "favor": "Apoyar a su Gobierno",
+        "contra": "Criticar a su Gobierno",
+        "relacion": "Relación con {pais}",
+        "imagen": "Imagen",
+        "igual": "Sin cambios",
+        "ecos": "También cambia con {lista}.",
+        "dicho": {
+          "favor": "El Gobierno ha apoyado al de {pais}.",
+          "contra": "El Gobierno ha criticado al de {pais}."
+        }
+      },
+      "noticia": {
+        "pone": {
+          "titular": "{pais} da prioridad a sus relaciones con {paisCon}",
+          "texto": "Habrá más reuniones y más proyectos en común. La relación mejorará poco a poco."
+        },
+        "quita": {
+          "titular": "{pais} deja de dar prioridad a {paisCon}",
+          "texto": "La relación pierde lo que había ganado."
+        },
+        "favor": {
+          "titular": "{pais} apoya al Gobierno de {paisCon}",
+          "texto": "Lo dice tras {asunto}."
+        },
+        "contra": {
+          "titular": "{pais} critica al Gobierno de {paisCon}",
+          "texto": "Lo dice tras {asunto}."
+        },
+        "asuntos": {
+          "estallidoSocial": {
+            "0": "el estallido social",
+            "1": "la represión del estallido social"
+          },
+          "caidaGobierno": {
+            "0": "la caída del Gobierno",
+            "1": "la caída del Gobierno"
+          },
+          "disturbios": {
+            "0": "los disturbios",
+            "1": "la represión de los disturbios"
+          },
+          "manifestaciones": {
+            "0": "las manifestaciones",
+            "1": "la represión de las manifestaciones"
+          },
+          "huelga": {
+            "0": "la huelga",
+            "1": "la represión de la huelga"
+          }
+        },
+        "campana": {
+          "1": "Hay ferias y viajes de periodistas durante un año.",
+          "2": "Hay ferias, viajes de periodistas y anuncios en las grandes ciudades durante un año.",
+          "3": "Durante un año hay ferias, anuncios en las grandes ciudades y un gran acto en el país."
+        },
+        "critican": {
+          "uno": "{lista} critica",
+          "varios": "{lista} critican"
+        },
+        "motivo": "Lo que más cuenta: {motivo}. ",
+        "cambia": "{antes} → {nota}"
+      },
+      "mapa": {
+        "relacion": "Relación con {pais}"
+      },
+      "grupos": {
+        "OTAN": "OTAN",
+        "UE": "Unión Europea",
+        "OTSC": "Organización del Tratado de Seguridad Colectiva",
+        "CCG": "Consejo de Cooperación del Golfo",
+        "ALBA": "ALBA",
+        "cincoOjos": "Alianza de los Cinco Ojos",
+        "ASEAN": "ASEAN",
+        "OCS": "Organización de Cooperación de Shanghái",
+        "CARICOM": "Comunidad del Caribe",
+        "CEDEAO": "Comunidad de África Occidental",
+        "UNASUR": "UNASUR",
+        "SADC": "Comunidad de África Meridional",
+        "nordicos": "Consejo Nórdico",
+        "ligaArabe": "Liga Árabe",
+        "CEI": "Comunidad de Estados Independientes",
+        "pacifico": "Alianzas del Pacífico con Estados Unidos",
+        "iberoamericana": "Comunidad Iberoamericana",
+        "SICA": "Sistema de Integración Centroamericana",
+        "unionAfricana": "Unión Africana",
+        "commonwealth": "Commonwealth",
+        "francofonia": "Francofonía",
+        "surDeAsia": "Asociación de Asia del Sur"
       }
     }
   },

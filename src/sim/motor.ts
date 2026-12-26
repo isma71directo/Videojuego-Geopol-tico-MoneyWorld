@@ -216,6 +216,7 @@ const CAMBIA_AL_DECIDIR = {
   empresas: true,
   inversores: true,
   comercio: true,
+  imagen: true,
   alerta: true,
   deudaAjena: true,
   pedido: true,

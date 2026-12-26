@@ -36,7 +36,6 @@ import { ponerAgua } from '../sim/agua';
 import { ponerMinerales } from '../sim/mercado-recursos';
 import { ponerEmpresas } from '../sim/empresas';
 import { igualarAranceles } from '../sim/aranceles';
-import { ponerComercio } from '../sim/comercio';
 import { ponerInversores } from '../sim/inversores';
 import { ponerRamas } from '../sim/ramas';
 import { ponerRecursos } from '../sim/recursos';
@@ -54,7 +53,7 @@ import {
   type ArchivoPartida,
   type ResumenGuardado,
 } from '../sim/guardado';
-import type { Partida } from '../sim/partida';
+import { ponerElMundo, type Partida } from '../sim/partida';
 import { textoHora } from '../sim/reloj';
 import { cargarPartida, type AlmacenPartidas } from './almacen-partidas';
 import { elegirArchivo, leerArchivo } from './archivos-partida';
@@ -484,8 +483,8 @@ export async function cambiarDePartida(
   ponerEmpresas(partida);
   // (Y lo que atraen a las empresas de fuera: Fase 55.)
   ponerInversores(partida);
-  // (Y su comercio con los demás países, tarea f56-t1.)
-  ponerComercio(partida);
+  // (Y lo que tiene con los demás países: su comercio, los precios, las rutas y su imagen; Fases 56 a 58.)
+  ponerElMundo(partida);
   igualarAranceles(partida);
   opciones.alCargar(partida, ranura);
   return true;

@@ -56,6 +56,7 @@ import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
 import type { Peticion } from './quien-presta';
 import type { HechoRefugiados } from './refugiados';
+import type { HechoImagen } from './decidir-imagen';
 import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { perderHabitantes } from './demografia';
@@ -195,6 +196,8 @@ export interface Acontecimiento {
   empresa?: HechoEmpresa;
   /** El comercio con otro país (src/sim/decidir-comercio.ts). */
   comercio?: HechoComercio;
+  /** La imagen del país y lo que se dice de otros (src/sim/decidir-imagen.ts). */
+  imagen?: HechoImagen;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */

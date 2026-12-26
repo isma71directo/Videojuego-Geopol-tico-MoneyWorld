@@ -336,6 +336,13 @@ export const DECISIONES_HACIENDA = {
   canalPeaje: 'exteriores',
   canalObra: 'exteriores',
   canalAmplia: 'exteriores',
+  // La imagen del país y sus relaciones (src/sim/decidir-imagen.ts).
+  paisPrioritario: 'exteriores',
+  pronunciamiento: 'exteriores',
+  campanaImagen: 'exteriores',
+  criticaFuera: 'exteriores',
+  imagenBaja: 'exteriores',
+  imagenSube: 'exteriores',
   limiteAjeno: 'exteriores',
   // Los aranceles, las uniones aduaneras y la OMC (src/sim/decidir-aranceles.ts).
   arancelCambia: 'industria',
@@ -518,6 +525,7 @@ export function anotarDecision(
     industria?: Acontecimiento['industria'];
     empresa?: Acontecimiento['empresa'];
     comercio?: Acontecimiento['comercio'];
+    imagen?: Acontecimiento['imagen'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -567,6 +575,7 @@ export function anotarDecision(
     ...(datos.industria ? { industria: datos.industria } : {}),
     ...(datos.empresa ? { empresa: datos.empresa } : {}),
     ...(datos.comercio ? { comercio: datos.comercio } : {}),
+    ...(datos.imagen ? { imagen: datos.imagen } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

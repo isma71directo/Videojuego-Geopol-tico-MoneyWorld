@@ -22,6 +22,7 @@ import {
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
 import { cifrasDeComercio, datosDeComercio } from './nombres-comercio';
+import { cifrasDeImagen, datosDeImagen } from './nombres-diplomacia';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
 import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
@@ -138,6 +139,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeIndustria(hecho),
     ...datosDeEmpresas(hecho),
     ...datosDeComercio(hecho),
+    ...datosDeImagen(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -389,6 +391,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   for (const c of cifrasDeIndustria(hecho.industria, hecho.tipo)) poner(...c);
   for (const c of cifrasDeEmpresas(hecho.empresa, hecho.tipo)) poner(...c);
   for (const c of cifrasDeComercio(hecho.comercio)) poner(...c);
+  for (const c of cifrasDeImagen(hecho.imagen)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -650,6 +653,12 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   rutaPeligro: 'ruta-mar',
   rutaProtege: 'barco',
   rutaAyuda: 'barco',
+  paisPrioritario: 'diplomacia',
+  pronunciamiento: 'microfono',
+  campanaImagen: 'megafono',
+  criticaFuera: 'microfono',
+  imagenBaja: 'mundo',
+  imagenSube: 'mundo',
   canalPeaje: 'canal',
   canalObra: 'canal',
   canalAmplia: 'canal',
@@ -924,6 +933,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
           t(`juego.hechos.tipos.${hecho.tipo}.${textoDeEmpresa(hecho)}`, {
             ...datosDeEmpresas(hecho),
             ...datosDeComercio(hecho),
+            ...datosDeImagen(hecho),
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),
             ...datosDeLaEpidemia(hecho),

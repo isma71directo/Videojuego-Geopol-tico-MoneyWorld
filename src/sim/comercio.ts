@@ -15,6 +15,7 @@ import { pibNominal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
 import { conRamas, RAMAS, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
 import type { RutasPais } from './rutas';
+import { vendePorImagen } from './imagen';
 
 const { demanda: D, lazos: Z, seguro: S } = config;
 type PorPais = Readonly<Record<string, number>>;
@@ -245,7 +246,11 @@ export function mesDeComercio(pais: string, estado: ConComercio, mundo: MundoCom
   }
   if (x.lazos && !Object.keys(x.lazos).length) delete x.lazos;
   const nota = entre(
-    loQueLlega(x) + gana + (x.quedan?.vende ?? 0) + (x.rutas?.vende ?? 0),
+    loQueLlega(x) +
+      gana +
+      (x.quedan?.vende ?? 0) +
+      (x.rutas?.vende ?? 0) +
+      vendePorImagen(pais, estado),
     -D.limite,
     D.limite,
   );

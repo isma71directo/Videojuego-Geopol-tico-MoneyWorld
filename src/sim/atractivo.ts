@@ -6,6 +6,7 @@
  */
 import config from './config/inversores.json';
 import { pesoDeLosImpuestos } from './efectos-impuestos';
+import { atraePorImagen } from './imagen';
 import type { Partida } from './partida';
 import { notasDe, NECESIDADES, type ConRamas, type Necesidad } from './ramas';
 
@@ -19,6 +20,7 @@ export const FACTORES_ATRACTIVO = [
   'orden',
   'confianza',
   'trato',
+  'imagen',
 ] as const;
 export type FactorAtractivo = (typeof FACTORES_ATRACTIVO)[number];
 
@@ -54,7 +56,10 @@ export function puntosDelTrato(estado: ConRamas): number {
 /** Lo que suma o resta cada cosa frente a un país normal, en puntos (de 0 a 100). */
 export function puntosDelAtractivo(estado: ConRamas): Record<FactorAtractivo, number> {
   const notas = notasDelAtractivo(estado);
-  const puntos = { trato: puntosDelTrato(estado) } as Record<FactorAtractivo, number>;
+  const puntos = { trato: puntosDelTrato(estado), imagen: atraePorImagen(estado) } as Record<
+    FactorAtractivo,
+    number
+  >;
   for (const [f, pesa] of Object.entries(A.peso) as [keyof typeof A.peso, number][]) {
     puntos[f] = pesa * (notas[f] - A.centro) * POR_NOTA;
   }

@@ -13,8 +13,10 @@
 import { conDatos } from './acontecimientos';
 import { parteDe } from './comercio';
 import config from './config/relaciones.json';
+import imagen from './config/imagen.json';
 import datos from './config/relaciones-2010.json';
 import { sumarMeses } from './efectos';
+import { relacionPorImagen } from './imagen';
 import { hayTratado, sancionesEntre } from './libre-comercio';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
@@ -40,6 +42,9 @@ export type MotivoRelacion =
   | 'ayuda'
   | 'presion'
   | 'acreedor'
+  | 'imagen'
+  | 'prioritario'
+  | 'suRival'
   | 'recuerdos';
 export interface ParteRelacion {
   motivo: MotivoRelacion;
@@ -121,6 +126,12 @@ function deAntes(a: string, b: string): readonly ParteRelacion[] {
   return partes;
 }
 
+/** Cómo se llevaban en 2010, sin nada de lo que ha pasado después. */
+export const relacionDeAntes = (a: string, b: string): number =>
+  deQuienDepende(a) === deQuienDepende(b)
+    ? 100
+    : suma(deAntes(deQuienDepende(a), deQuienDepende(b)).map((p) => p.puntos));
+
 // ── Hoy ──
 
 /** Lo que recuerda un país de otro. */
@@ -170,6 +181,26 @@ export function partesDeLaRelacion(
     if (loQueTiene(presupuesto.tenedores, y) > 0.01 * totalIngresos(presupuesto)) {
       sumar('acreedor', P.acreedor);
       break;
+    }
+  }
+  // (La buena o la mala fama de cada uno cae mejor o peor a los demás: src/sim/imagen.ts.)
+  sumar(
+    'imagen',
+    relacionPorImagen(estadoA, libertadesDe(b)) + relacionPorImagen(estadoB, libertadesDe(a)),
+  );
+  for (const [x, y] of [
+    [a, b],
+    [b, a],
+  ] as const) {
+    const suyos = partida.paises[x]?.imagen?.prioritarios;
+    if (!suyos) continue;
+    const { puntos, tarda, rival } = imagen.prioritarios;
+    const lleva = (desde: string): number =>
+      Math.min(1, (Date.parse(partida.fecha) - Date.parse(desde)) / (tarda * 30.4 * 864e5));
+    for (const [con, desde] of Object.entries(suyos)) {
+      if (con === y) sumar('prioritario', puntos * lleva(desde));
+      else if (con !== x && relacionDeAntes(con, y) <= rival[0]!)
+        sumar('suRival', rival[1]! * lleva(desde));
     }
   }
   const { veces, maximo } = P.recuerdos;

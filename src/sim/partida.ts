@@ -49,6 +49,8 @@ import type { Aduana } from './aranceles';
 import type { Contrato } from './contratos';
 import { ponerMercado, type MercadoMundial } from './mercado-mundial';
 import { ponerRutas, type Rutas } from './rutas';
+import { ponerImagen, type ImagenPais } from './imagen';
+import { libertadesDe } from './relaciones';
 import type { Queja, Respuesta, Votacion } from './decidir-aranceles';
 import type { Sancion, Tratado, TratadoRoto } from './libre-comercio';
 import type { Propuesta } from './decidir-tratados';
@@ -265,6 +267,8 @@ export interface EstadoPais extends ValoresIniciales {
   inversores?: Inversores;
   /** A quién vende y a quién compra, y lo que hace para vender más fuera (Fase 56). */
   comercio?: ComercioPais;
+  /** Cómo se le ve en el mundo, y lo que se decide sobre ello (Fase 58). */
+  imagen?: ImagenPais;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -432,10 +436,18 @@ export function crearPartida(
   ponerRamas(partida);
   ponerEmpresas(partida);
   ponerInversores(partida);
+  ponerElMundo(partida);
+  return partida;
+}
+/**
+ * Lo que un país tiene con los demás: su comercio, los precios del mundo, las rutas por mar y su imagen. También completa las
+ * partidas guardadas antes de que existiera cada cosa.
+ */
+export function ponerElMundo(partida: Partida): void {
   ponerComercio(partida);
   ponerMercado(partida);
   ponerRutas(partida);
-  return partida;
+  ponerImagen(partida, libertadesDe);
 }
 
 /**

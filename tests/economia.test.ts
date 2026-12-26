@@ -10,7 +10,6 @@ import { ponerResiduos } from '../src/sim/residuos';
 import { ponerTelecom } from '../src/sim/telecom';
 import { ponerAgua } from '../src/sim/agua';
 import { ponerEmpresas } from '../src/sim/empresas';
-import { ponerComercio } from '../src/sim/comercio';
 import { ponerInversores } from '../src/sim/inversores';
 import { ponerRamas } from '../src/sim/ramas';
 import { ponerRecursos } from '../src/sim/recursos';
@@ -52,7 +51,7 @@ import {
 } from '../src/sim/presupuesto';
 import { completarMercado, sistemaMercado } from '../src/sim/deuda';
 import { paisCompleto } from './ayudas/pais-completo';
-import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { crearPartida, FORMATO_PARTIDA, ponerElMundo } from '../src/sim/partida';
 import { ponerAsesores } from '../src/sim/asesores';
 import { ponerReuniones } from '../src/sim/reuniones';
 import { faltanGabinetes, ponerGabinetes } from '../src/sim/ministros';
@@ -409,8 +408,8 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerEmpresas(cargada);
     // (Y lo que atraen a las de fuera, Fase 55.)
     ponerInversores(cargada);
-    // (Y su comercio, Fase 56.)
-    ponerComercio(cargada);
+    // (Y su comercio, Fase 56, y su imagen en el mundo, Fase 58.)
+    ponerElMundo(cargada);
     expect(cargada).toEqual(partida);
   });
 
