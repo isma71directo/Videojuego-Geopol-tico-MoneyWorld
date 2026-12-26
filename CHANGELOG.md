@@ -7,6 +7,21 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.53.0 - 2026-12-26
+
+Fase 52: sectores productivos.
+
+### Añadido
+
+- **Los 28 sectores de cada país,** con lo que producen, sus empleos, el sueldo medio, la producción por trabajador, la inversión y su puesto en el mundo.
+- **Pestaña «Sectores»** en Economía › Sectores y empresas: un mosaico con lo que produce cualquier país, y todo lo de cada sector.
+- **Unos sectores necesitan a otros,** además de materias primas y energía. Si se encarece lo que gastan, pierden peso.
+- **Qué necesita cada sector para crecer** y por qué ha cambiado desde 2010.
+- **Ayudar a un sector o cobrarle un impuesto especial,** con el coste, los empleos y la producción antes de decidir.
+- **Fábricas paradas** por un accidente o una catástrofe: si es un gran productor, falta en todo el mundo lo que hacía. Se puede pagar para que vuelva antes o comprar a cualquier precio.
+- **Los demás países** también deciden sobre sus sectores.
+- **Los seis sectores más grandes** en la ficha de cada país.
+
 ## 0.52.0 - 2026-12-26
 
 Fase 51: precios mundiales de los recursos.

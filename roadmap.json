@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.52.0",
-  "actualizado": "2026-12-26T11:13:06Z",
-  "faseActiva": "fase-52",
+  "versionActual": "0.53.0",
+  "actualizado": "2026-12-26T11:20:15Z",
+  "faseActiva": "fase-53",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 52 casi terminada: los 28 sectores con su pantalla (mosaico, qué necesita cada uno, quién lo usa, ayudas e impuestos especiales) y los más grandes en la ficha de cada país. Falta cerrar la versión.",
-    "siguientePaso": "Cerrar la Fase 52: pruebas al azar, diseño y versión 0.53.0.",
+    "resumen": "Cerrada la Fase 52 (v0.53.0): los 28 sectores de cada país, lo que se compran unos a otros, lo que necesitan para crecer, las ayudas e impuestos especiales y las industrias que se paran, con la pestaña «Sectores».",
+    "siguientePaso": "Fase 53 (política industrial): f53-t1, los planes por sector.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.52.0 (fases 36 a 51). Mientras tanto se sigue con la Fase 52 en la misma rama.",
-      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.53.0 (fases 36 a 52). Mientras tanto se sigue con la Fase 53 en la misma rama.",
+      "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas. De sectores: 30, cuántos sectores; 31, si unos necesitan a otros; 32, qué se decide ya; 33, sectores en crisis.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2603,7 +2603,7 @@
       "dependeDe": ["fase-51"],
       "hechoCuando": "El PIB es la suma de sectores interconectados",
       "pruebaJugador": "Ver los sectores más grandes de Alemania y de Arabia Saudí",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f52-t1",
@@ -5899,6 +5899,21 @@
         "Un yacimiento recién encontrado se señala en el mapa, y hay sonidos nuevos del mercado",
         "Corregido: el precio mundial del petróleo y del gas se pone al día en la pantalla cada mes",
         "Corregido: la ficha de un país enseña el PIB y el PIB por habitante de ahora, no los de 2010"
+      ]
+    },
+    {
+      "version": "0.53.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "La economía de cada país se divide en 28 sectores, con lo que producen, sus empleos, sus sueldos y su inversión",
+        "Pestaña «Sectores» en Economía › Sectores y empresas: un mosaico con lo que produce cualquier país",
+        "Unos sectores necesitan a otros, y también materias primas y energía: si sube su precio, lo notan",
+        "Cada sector crece si el país tiene lo que necesita: formación, electricidad, transporte, seguridad…",
+        "Ayudar a un sector o cobrarle un impuesto especial, con lo que cuesta y lo que se gana antes de decidir",
+        "Una industria puede pararse por un accidente o una catástrofe, y faltar en todo el mundo lo que hacía",
+        "Los demás países también ayudan a sus sectores o les cobran impuestos especiales",
+        "La ficha de cada país enseña sus seis sectores más grandes",
+        "Once iconos nuevos y el sonido de un sector que se pone en marcha"
       ]
     }
   ]

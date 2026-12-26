@@ -1356,6 +1356,22 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Acciones:** nacionalizar o privatizar, subvencionar, rescatar, atraer inversión extranjera (incentivos fiscales), crear empresas públicas, autorizar o bloquear fusiones, sancionar a empresas extranjeras.
 - **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); lo demás, con la Fase 55.
 
+### 6.9 bis Cómo funcionan los sectores (Fase 52)
+
+Están en **Economía › Sectores y empresas › Sectores**, para cualquier país; los seis más grandes salen también en la ficha de cada país.
+
+- **Veintiocho sectores** repartidos en los siete grupos de la economía. Siempre suman lo mismo que ella: lo que gana uno lo hace crecer a él y al país. De cada uno se ve lo que produce, su parte del total, los empleos, el sueldo medio, la producción por trabajador, la inversión, el cambio en un año y desde 2010, y el puesto en el mundo.
+- **Mosaico:** cada cuadro ocupa lo que produce el sector, en verde si crece y en rojo si cae. Los cuadros se mueven al cambiar de país.
+- **Se necesitan unos a otros:** cada sector gasta lo que hacen los demás, materias primas (6.8) y energía (6.6). Si se encarece la electricidad, el petróleo o el cobre, sube el coste de quien los usa y pierde peso frente a los demás países.
+- **Lo que necesita cada uno para crecer:** universidad e investigación, formación, electricidad barata y sin cortes, internet, transporte, sueldos bajos, materias primas propias, confianza, un país grande donde vender, agua o seguridad. Sale de los demás sistemas del juego: mejorar la enseñanza o la red eléctrica hace crecer los sectores que dependen de ellas, y descuidarlas los hunde.
+- **Por qué cambia:** la pantalla separa lo que se debe a esas necesidades, a los costes, a la moneda, a lo que se compra en el país, al precio mundial, a la ayuda del Estado y al conjunto de la economía.
+- **Ayudar a un sector o cobrarle un impuesto especial:** tres niveles de ayuda y dos de impuesto, en seis sectores como mucho y sin volver a cambiar el mismo en seis meses. Antes de aplicarlo se ve el coste, lo que producirá, los empleos y la popularidad.
+  - La ayuda tarda unos dos años en notarse. Se aprovecha si el país tiene lo que el sector necesita; si no, casi todo el dinero se pierde. Al quitarla queda menos de la mitad de lo ganado, y solo si duró varios años.
+  - El impuesto especial da dinero todos los años, pero el sector mengua, sobre todo si es fácil llevárselo a otro país.
+  - Los servicios públicos no entran aquí: dependen del presupuesto de cada ministerio.
+- **Fábricas paradas:** un accidente o una catástrofe puede parar durante meses una industria de un país. Si es un gran productor, falta en todo el mundo lo que hacía y lo notan los sectores que lo usan. Se puede pagar para que vuelva antes (en el país propio) o comprar a cualquier precio lo que falta.
+- **Los demás países** ayudan a sus sectores o les cobran una vez al año, con más o menos acierto; sin dinero, quitan antes las ayudas.
+
 ### 6.10 Comercio
 
 - **Bienes comerciables:** recursos (6.8) y productos de cada sector (6.9).
@@ -3744,6 +3760,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | El precio de cada recurso (Fase 51): uno mundial, que cambia con lo que sacan y gastan todos los países, y con algo de azar. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | Prohibir la venta fuera y guardar reservas (Fase 51): sí; los países que compraban se enfadan y compran menos de lo demás. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
 | 26/12/2026 | La ficha de un país enseña el PIB y el PIB por habitante de ahora, no los de 2010. | Fallo encontrado al revisar las pantallas. |
+| 26/12/2026 | Los sectores (v0.53.0): 28 agrupados en los siete de la economía; cada uno gasta lo que hacen los demás, materias primas y energía, y crece si el país tiene lo que necesita | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Ayudar a un sector o cobrarle un impuesto especial se adelanta de la Fase 53 a la 52, para que la fase tenga su decisión (regla 21). La 53 añade los planes de varios años y la reconversión | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Si se para un gran productor, falta en todo el mundo lo que hacía: se avisa, y se puede comprar a cualquier precio o esperar | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 
 ---
 
