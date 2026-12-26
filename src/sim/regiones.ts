@@ -62,6 +62,8 @@ export interface Territorio {
   semueven: number;
   /** Lo que atrae cada región por sus servicios, frente a 2010, y los empleos que dan sus obras. */
   servicios?: Record<string, number>;
+  /** Lo que atrae cada región por el alquiler, frente a las demás (src/sim/vivienda.ts). */
+  casas?: Record<string, number>;
   obras?: Record<string, number>;
   /** Cómo estaba todo al empezar. */
   base: { brecha: number; pierden: number };
@@ -184,7 +186,8 @@ export function movimientos(estado: EstadoConTerritorio): Record<string, number>
       M.ciudades * (urb - urbana) * (1 - urbana) +
       (plan ? (M.plan * L.tamanos[plan.tamano].gasto) / L.tamanos.grande.gasto : 0) +
       // (Mejores hospitales y colegios que en 2010, frente a las demás: src/sim/infraestructuras.ts.)
-      M.servicios * (territorio.servicios?.[id] ?? 0) -
+      M.servicios * (territorio.servicios?.[id] ?? 0) +
+      (territorio.casas?.[id] ?? 0) -
       M.llena * Math.log(Math.max(0.2, mas))
     );
   });

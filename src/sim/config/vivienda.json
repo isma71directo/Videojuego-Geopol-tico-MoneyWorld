@@ -1,0 +1,102 @@
+{
+  "$comentario": "La vivienda (Fase 49, GDD 6.5 bis): los hogares y las viviendas de cada región, lo que cuesta el alquiler y lo que decide el Gobierno. Motor en src/sim/vivienda.ts; lo de 2010, en vivienda-2010.json.",
+  "$comentarioRegiones": "Lo que cambia una región frente a la media del país, por cada unidad de más de ciudad y de renta (en logaritmo): los hogares por vivienda disponible, el alquiler y las viviendas públicas y los pisos turísticos.",
+  "regiones": {
+    "faltan": [0.1, 0.05],
+    "limites": [0.88, 1.2],
+    "alquiler": [0.35, 0.12],
+    "publicas": 1.2,
+    "turisticas": 1.5
+  },
+  "$comentarioHogares": "Cada año vive menos gente en cada hogar («menguan»), hasta «minimo».",
+  "hogares": { "menguan": 0.0035, "minimo": 1.95 },
+  "$comentarioAlquiler": "El alquiler es la parte de los ingresos que se va en él. Sube «falta» por cada unidad de más de hogares por vivienda, sigue a la burbuja del precio de compra («burbuja») y al paro («paro»), y tarda «meses» en notarse. «limites»: lo más que baja y sube frente a 2010. «dinero»: lo que ingresa un hogar frente a lo que produce. «compra»: años de ingresos que cuesta una vivienda normal en 2010, por nivel de renta.",
+  "alquiler": {
+    "falta": 3.6,
+    "burbuja": 0.35,
+    "paro": 0.7,
+    "meses": 16,
+    "limites": [0.5, 2],
+    "dinero": 0.5,
+    "compra": { "alto": 6, "medio-alto": 7, "medio-bajo": 8, "bajo": 9 },
+    "compraFalta": 1.4
+  },
+  "$comentarioConstruyen": "Lo que construyen las empresas al año, frente a las viviendas que hay: reponen las que se caen («repone»), siguen a los hogares nuevos («sigue», de lo que crecen), hacen más donde faltan («falta») y donde sube el precio («precio»), y dependen del crédito («credito»). «limites», al año.",
+  "construyen": {
+    "repone": 0.006,
+    "caen": 0.006,
+    "sigue": 0.6,
+    "falta": 0.15,
+    "precio": 0.06,
+    "credito": 3,
+    "limites": [0.0005, 0.045]
+  },
+  "$comentarioLimite": "El límite al alquiler (de nada a bajarlo por ley): lo que baja el alquiler enseguida, la parte de las viviendas alquiladas que sus dueños retiran con los años («retira», a un ritmo de «alAnio»), lo que se construye y lo que gusta o quita confianza al ponerlo.",
+  "limite": {
+    "baja": [0, 0.04, 0.1, 0.18],
+    "retira": [0, 0.03, 0.11, 0.26],
+    "alAnio": 0.22,
+    "construye": [1, 0.95, 0.82, 0.62],
+    "popularidad": [0, 1, 2.2, 3.2],
+    "confianza": [0, -1, -3, -7]
+  },
+  "$comentarioAyuda": "Las ayudas a quien vive de alquiler: el Estado paga la parte «paga» del alquiler a la parte «quienes» de los inquilinos con menos ingresos. Los dueños aprovechan para subirlo («sube»).",
+  "ayuda": {
+    "paga": [0, 0.15, 0.3, 0.5],
+    "quienes": 0.35,
+    "sube": [0, 0.008, 0.02, 0.045],
+    "popularidad": [0, 0.8, 1.6, 2.4]
+  },
+  "$comentarioTuristicas": "Los pisos turísticos crecen «crecen» al año desde «desde» si nadie los limita, hasta «maximo» veces los de 2010. Con cada nivel de límite cambian a otro ritmo. «da»: lo que produce el comercio y la hostelería por cada unidad de viviendas turísticas.",
+  "turisticas": {
+    "desde": 2012,
+    "crecen": [0.2, 0.07, -0.08, -0.45],
+    "maximo": 6,
+    "minimo": 0.05,
+    "da": 0.55,
+    "popularidad": [0, 0.4, 1, 0.8]
+  },
+  "$comentarioSuelo": "Los permisos para construir: cuánto se construye de más y lo que quita al medio ambiente (puntos de su servicio). «popularidad», al ponerlo.",
+  "suelo": { "construye": [1, 1.25, 1.6], "ambiente": [0, -2, -5], "popularidad": [0, 0.2, -0.8] },
+  "$comentarioPublicas": "La vivienda pública: el inquilino paga la parte «renta» del alquiler normal; «vende», lo que se saca al venderla frente a su precio, y «popularidad» y «maximo» por venta. «deUna»: lo más que se construye de una vez (parte de las viviendas de la región). «quitan»: lo que dejan de construir las empresas por cada una.",
+  "publicas": {
+    "renta": 0.45,
+    "vende": 0.55,
+    "maximo": 0.5,
+    "popularidad": 0.8,
+    "deUna": 0.03,
+    "quitan": 0.25,
+    "gusta": [0.8, 3.5]
+  },
+  "$comentarioVacias": "El recargo a las viviendas vacías (src/sim/impuestos.ts) saca al mercado hasta «maximo» de ellas; «mitad», el recargo con el que se saca la mitad (%).",
+  "vacias": { "maximo": 0.35, "mitad": 4 },
+  "$comentarioTecho": "Las personas sin hogar: suben con lo que pagan de más los inquilinos («alquiler») y con el paro («paro»), y tardan «meses». Cada nivel de «techo» da cama a una parte («camas») y saca de la calle para siempre a otra parte al año («salen»); cuesta «cuesta» veces lo que produce un habitante, por persona atendida.",
+  "techo": {
+    "alquiler": 2.2,
+    "paro": 6,
+    "meses": 14,
+    "limites": [0.15, 6],
+    "niveles": {
+      "nada": { "camas": 0.35, "salen": 0, "cuesta": 0, "popularidad": 0 },
+      "albergues": { "camas": 0.78, "salen": 0.02, "cuesta": 0.4, "popularidad": 0.7 },
+      "vivienda": { "camas": 0.6, "salen": 0.24, "cuesta": 0.85, "popularidad": 0.9 }
+    }
+  },
+  "$comentarioEfectos": "Lo que se nota de que los inquilinos paguen más (o menos) que en 2010, por cada unidad de sus ingresos y según cuántos son («peso»: la parte de alquiler con la que se nota del todo): popularidad al mes, hijos, desigualdad (Gini), producción y puntos de su servicio; y de las personas que duermen en la calle.",
+  "efectos": {
+    "peso": 0.3,
+    "popularidad": [1.6, 0.22],
+    "calle": [0.03, 0.06],
+    "hijos": [0.55, 0.1],
+    "gini": [6, 1.2],
+    "produccion": [0.09, 0.012],
+    "servicio": [45, 9],
+    "construccion": 0.35,
+    "region": 0.5,
+    "malestar": [1.6, 0.25]
+  },
+  "$comentarioPrecio": "Lo que sube el precio de compra de todo el país (src/sim/banca.ts) por cada unidad de más de hogares por vivienda.",
+  "precio": 1.3,
+  "$comentarioIa": "Los demás países, cada mes: si los inquilinos pagan «mal» más que en 2010 (tanto por uno), una probabilidad de hacer algo; «calle», si hay muchas más personas sin hogar; «afloja», de quitar lo que ya no hace falta.",
+  "ia": { "mal": 0.08, "hace": 0.025, "calle": 1.5, "techo": 0.03, "afloja": 0.01, "obra": 0.05 }
+}

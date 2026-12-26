@@ -33,6 +33,7 @@ import type { EstadoPais, Partida } from './partida';
 import type { Ministerio, PresupuestoPais } from './presupuesto';
 import { plantasDe2010 } from './combustibles-2010';
 import { lineasDe2010 } from './red-electrica-2010';
+import { publicasDe2010 } from './vivienda-2010';
 import {
   enObrasEn2010,
   redDe2010,
@@ -68,9 +69,11 @@ export interface DefinicionInfra {
   varia: [number, number];
   ciudad: number;
   /** Las de transporte: su letra en red-2010.json, si solo cambian con obras y si unen dos regiones. */
-  red?: LetraRed | 'e' | 'l' | 'g' | 'r' | 'n' | 'o';
+  red?: LetraRed | 'e' | 'l' | 'g' | 'r' | 'n' | 'o' | 'w' | 'b' | 'd' | 'u';
   fija?: boolean;
   enlace?: boolean;
+  /** Lo que se usan lo cuenta otro archivo: la vivienda pública y las obras de agua (Fase 49). */
+  cuenta?: boolean;
   /** Las centrales eléctricas (Fase 45): se miden en megavatios y uno cuesta lo mismo en casi todas partes. */
   central?: boolean;
   dolares?: number;
@@ -268,6 +271,9 @@ interface Reparto {
   llenas: number[];
   estado: number[];
 }
+/** Las de transporte, que están en red-2010.json; las demás letras tienen su propio archivo. */
+const esLetraRed = (red: NonNullable<DefinicionInfra['red']>): red is LetraRed =>
+  !'elgrnowbdu'.includes(red);
 const REPARTOS = new Map<string, Partial<Record<TipoInfra, Reparto>>>();
 export const semilla = (texto: string): number =>
   [...texto].reduce((n, letra) => (n * 31 + letra.charCodeAt(0)) % 2147483647, 7);
@@ -291,10 +297,12 @@ function repartoDe2010(pais: string, zonas: readonly string[], tipo: TipoInfra):
       ? lineasDe2010(pais)
       : red === 'r'
         ? plantasDe2010(pais)
-        : // (Gasoductos y almacenes de residuos: ninguno, o contados aparte.)
-          red && red !== 'e' && red !== 'g' && red !== 'n' && red !== 'o'
-          ? redDe2010(pais, red)
-          : null;
+        : red === 'w'
+          ? publicasDe2010(pais, zonas)
+          : // (Gasoductos y almacenes de residuos: ninguno, o contados aparte.)
+            red && esLetraRed(red)
+            ? redDe2010(pais, red)
+            : null;
   const filas = zonas.map((id, k) => {
     const { hab = 1, renta = 1, urb = 0.5 } = de2010[id] ?? {};
     const azar = crearAzar(semilla(`${id}${tipo}`));
@@ -362,6 +370,10 @@ const loQueDan = (pais: string): Record<TipoCentral, number> => {
     CENTRALES.map((tipo) => [tipo, (1000 * (genera?.[tipo] ?? 0)) / 8.76]),
   ) as Record<TipoCentral, number>;
 };
+/** Las viviendas públicas en las que vivía alguien en 2010. */
+const cuentaDe2010 = (pais: string, zonas: readonly string[]): Record<'viviendas', number> => ({
+  viviendas: INFRA.viviendas.llenas.alto * suma(publicasDe2010(pais, zonas)),
+});
 /** La parte del año que trabajaban. */
 const cargaDe2010 = (pais: string, tipo: TipoCentral): number =>
   energiaDe2010(pais)?.carga[tipo] || energia.tipos[tipo].carga;
@@ -370,7 +382,7 @@ const cargaDe2010 = (pais: string, tipo: TipoCentral): number =>
 function losQueUsan(
   { demografia: d, educacion: e, economia, energia: luz }: InfraCompleta,
   pais: string,
-): Record<Exclude<TipoInfra, TipoCentral>, number> {
+): Record<Exclude<TipoInfra, TipoCentral | 'viviendas'>, number> {
   const edad = (grupo: number): number => (d.h[grupo] ?? 0) + (d.m[grupo] ?? 0);
   const gente = habitantes(d);
   return {
@@ -426,7 +438,11 @@ export function ponerInfraestructuras(partida: Pick<Partida, 'paises' | 'fecha'>
     const faltan = TIPOS_INFRA.filter((tipo) => !antes?.redes[tipo]);
     if (!economia || !presupuesto || !demografia || faltan.length === 0) continue;
     const completo = estado as unknown as InfraCompleta;
-    const usan = { ...losQueUsan(completo, pais), ...loQueDan(pais) };
+    const usan = {
+      ...losQueUsan(completo, pais),
+      ...loQueDan(pais),
+      ...cuentaDe2010(pais, zonasDe(estado)),
+    };
     const zonas = zonasDe(estado);
     const gente = habitantes(demografia);
     const [presos, llenas, policias] = PROPIOS[pais] ?? ENTEROS[economia.nivelRenta];
@@ -569,10 +585,11 @@ export function porRegiones(estado: InfraCompleta, tipo: TipoInfra): InfraRegion
   const usan = base.llenas * abiertasDe2010(i, tipo, r);
   const { trae } = i.redes[tipo];
   const suyas = i.obras.filter((o) => o.tipo === tipo);
-  // (Las centrales trabajan todas lo mismo.)
-  const trabajan = INFRA[tipo].central
-    ? i.usan[tipo] / Math.max(0.01, suma(cap.map((n, k) => n * parteAbierta(estados[k] ?? 0))))
-    : null;
+  // (Las centrales trabajan todas lo mismo, y lo que cuenta otro archivo se reparte igual.)
+  const trabajan =
+    INFRA[tipo].central || INFRA[tipo].cuenta
+      ? i.usan[tipo] / Math.max(0.01, suma(cap.map((n, k) => n * parteAbierta(estados[k] ?? 0))))
+      : null;
   const marchan = suyas.length > 0 ? obrasEnMarcha(i) : NINGUNA;
   return zonas.map((region, k) => {
     const obra = suyas.find((o) => o.region === region || o.hasta === region);
@@ -704,8 +721,9 @@ const frente = (ahora: number, antes: number): number => (antes > 0 ? ahora / an
 
 /** Lo que se cuidan las de un tipo (1, como en 2010). */
 export function loQueSeCuidan(estado: InfraCompleta, tipo: TipoInfra): number {
-  const { conserva, base, usan } = estado.infraestructuras;
+  const { conserva, base, usan: hoy } = estado.infraestructuras;
   const b = base[tipo];
+  const usan = INFRA[tipo].cuenta ? { [tipo]: b.usan } : hoy;
   const pide = exigencia(estado, tipo);
   const [min, max] = U.limites as [number, number];
   const mantiene = frente(porUso(estado, tipo, 'mantenimiento', usan[tipo]), b.mantiene) / pide;
@@ -776,10 +794,12 @@ export const costeDeLasPropias = (estado: InfraCompleta): number =>
           tipo,
           suma(estado.infraestructuras.redes[tipo].propias ?? []) -
             (estado.infraestructuras.redes[tipo].empresa ?? 0),
-        ) *
-        (INFRA[tipo].mantiene + obras.mantener),
+        ) * mantenerUna(tipo),
     ),
   );
+/** Lo que cuesta al año el servicio de una plaza nueva, frente a construirla. */
+export const mantenerUna = (tipo: TipoInfra): number =>
+  INFRA[tipo].mantiene + (INFRA[tipo].cuenta ? 0 : obras.mantener);
 /** Lo que se gasta de más (o de menos) que en 2010, con las obras (dólares al año). */
 export const costeDeLasInfraestructuras = (estado: InfraCompleta): number =>
   Math.round(

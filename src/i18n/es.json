@@ -3848,6 +3848,16 @@
           "nombre": "Respuesta a un ciberataque",
           "titular": "{pais} {decisionInternet}",
           "texto": "Pagar resuelve antes el problema, pero anima a otros atacantes. Recuperar los datos lleva meses."
+        },
+        "vivienda": {
+          "nombre": "Decisión sobre la vivienda",
+          "titular": "{pais} {decisionVivienda}",
+          "texto": "El alquiler tarda más de un año en notar del todo lo que se decide."
+        },
+        "ventaViviendas": {
+          "nombre": "Venta de vivienda pública",
+          "titular": "{pais} vende viviendas públicas en {region}",
+          "texto": "El Estado ingresa dinero de una vez, pero pierde las viviendas y lo que cobraba por su alquiler."
         }
       },
       "clases": {
@@ -3930,7 +3940,8 @@
         "internetIngreso": "Ingresos del Estado",
         "ataqueObjetivo": "Servicio bloqueado",
         "ataqueRescate": "Rescate que piden",
-        "ataqueMeses": "Tiempo de recuperación"
+        "ataqueMeses": "Tiempo de recuperación",
+        "viviendasVendidas": "Viviendas vendidas"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -8821,6 +8832,13 @@
           "los": "los almacenes profundos de residuos",
           "uno": "almacén profundo de residuos",
           "varios": "almacenes profundos de residuos"
+        },
+        "viviendas": {
+          "nombre": "Vivienda pública",
+          "unidad": "viviendas",
+          "los": "las viviendas públicas",
+          "uno": "promoción de viviendas",
+          "varios": "promociones de viviendas"
         }
       },
       "cifras": {
@@ -8852,7 +8870,8 @@
         "gasoductos": "Capacidad de los nuevos",
         "regasificadoras": "Gas que pueden descargar",
         "almacenNuclear": "Residuos que caben",
-        "almacenProfundo": "Residuos que caben para siempre"
+        "almacenProfundo": "Residuos que caben para siempre",
+        "viviendas": "Viviendas públicas"
       },
       "niveles": {
         "ruina": "En ruinas: buena parte está cerrada",
@@ -9963,6 +9982,35 @@
       "puestoDe": "{n}.º de {total}",
       "efecto": "Producción en {n} años",
       "nivel": "Nivel"
+    },
+    "vivienda": {
+      "noticia": {
+        "limite": {
+          "sube": "limita más el precio del alquiler",
+          "baja": "suaviza el límite al precio del alquiler",
+          "quita": "retira el límite al precio del alquiler"
+        },
+        "ayuda": {
+          "sube": "aumenta las ayudas para pagar el alquiler",
+          "baja": "reduce las ayudas para pagar el alquiler",
+          "quita": "retira las ayudas para pagar el alquiler"
+        },
+        "turismo": {
+          "sube": "limita más los pisos turísticos",
+          "baja": "suaviza el límite a los pisos turísticos",
+          "quita": "deja de limitar los pisos turísticos"
+        },
+        "suelo": {
+          "sube": "facilita los permisos para construir viviendas",
+          "baja": "endurece los permisos para construir viviendas",
+          "quita": "vuelve a los permisos de construcción de siempre"
+        },
+        "techo": {
+          "nada": "deja de atender a las personas sin hogar",
+          "albergues": "abre albergues para las personas sin hogar",
+          "vivienda": "ofrece una vivienda a las personas sin hogar"
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -10237,7 +10285,9 @@
       "escudo-digital": "Ciberseguridad",
       "fibra": "Fibra óptica",
       "red-cortada": "Internet cortado",
-      "servidores": "Centro de datos"
+      "servidores": "Centro de datos",
+      "sin-techo": "Personas sin hogar",
+      "vivienda-publica": "Vivienda pública"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

@@ -225,6 +225,9 @@ export const DECISIONES_HACIENDA = {
   internetRegion: 'telecomunicaciones',
   tribunalInternet: 'telecomunicaciones',
   rescateDatos: 'telecomunicaciones',
+  // La vivienda (src/sim/decidir-vivienda.ts).
+  vivienda: 'vivienda',
+  ventaViviendas: 'vivienda',
   // Las epidemias (src/sim/alerta-sanitaria.ts).
   epidemiaNueva: 'sanidad',
   epidemiaLlega: 'sanidad',
@@ -361,6 +364,7 @@ export function anotarDecision(
     infraestructuras?: Acontecimiento['infraestructuras'];
     energia?: Acontecimiento['energia'];
     telecom?: Acontecimiento['telecom'];
+    vivienda?: Acontecimiento['vivienda'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -403,6 +407,7 @@ export function anotarDecision(
     ...(datos.infraestructuras ? { infraestructuras: datos.infraestructuras } : {}),
     ...(datos.energia ? { energia: datos.energia } : {}),
     ...(datos.telecom ? { telecom: datos.telecom } : {}),
+    ...(datos.vivienda ? { vivienda: datos.vivienda } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

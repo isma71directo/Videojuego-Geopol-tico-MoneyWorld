@@ -227,6 +227,8 @@ import antena from './iconos/antena.svg?raw';
 import escudoDigital from './iconos/escudo-digital.svg?raw';
 import fibra from './iconos/fibra.svg?raw';
 import redCortada from './iconos/red-cortada.svg?raw';
+import sinTecho from './iconos/sin-techo.svg?raw';
+import viviendaPublica from './iconos/vivienda-publica.svg?raw';
 import servidores from './iconos/servidores.svg?raw';
 import almacenProfundo from './iconos/almacen-profundo.svg?raw';
 import centralSolar from './iconos/central-solar.svg?raw';
@@ -498,6 +500,8 @@ const ICONOS = {
   'escudo-digital': escudoDigital,
   fibra,
   'red-cortada': redCortada,
+  'sin-techo': sinTecho,
+  'vivienda-publica': viviendaPublica,
   servidores,
   'almacen-profundo': almacenProfundo,
   apagon,

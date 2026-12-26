@@ -193,6 +193,21 @@
       "red": "o",
       "fija": true
     },
+    "viviendas": {
+      "ministerio": "vivienda",
+      "tamano": 200,
+      "coste": 4.2,
+      "mantiene": 0.006,
+      "meses": 22,
+      "peso": 1,
+      "llenas": { "alto": 0.97, "medio-alto": 0.97, "medio-bajo": 0.97, "bajo": 0.97 },
+      "estado": 2,
+      "varia": [0, 0],
+      "ciudad": 0,
+      "red": "w",
+      "fija": true,
+      "cuenta": true
+    },
     "metro": {
       "ministerio": "transportes",
       "tamano": 10,

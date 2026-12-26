@@ -40,6 +40,7 @@ import { ponerEducacion, type Educacion } from './educacion';
 import { ponerConexion } from './transporte';
 import { ponerResiduos } from './residuos';
 import { ponerTelecom, type Telecom } from './telecom';
+import { ponerVivienda, type Vivienda } from './vivienda';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
 import { ponerEnergia, type Energia } from './energia';
 import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
@@ -207,6 +208,8 @@ export interface EstadoPais extends ValoresIniciales {
   energia?: Energia;
   /** Internet y las telecomunicaciones (Fase 48). */
   telecom?: Telecom;
+  /** Las viviendas, los alquileres y las personas sin hogar (Fase 49). */
+  vivienda?: Vivienda;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -361,6 +364,8 @@ export function crearPartida(
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);
+  // (Con el precio de compra de cada país, que está en sus bancos.)
+  ponerVivienda(partida);
   ponerBolsas(partida, paises);
   ponerTenedores(partida);
   ponerGabinetes(partida, gobiernos);

@@ -32,6 +32,7 @@ import { ponerConexion } from '../sim/transporte';
 import { ponerCombustibles } from '../sim/combustibles';
 import { ponerResiduos } from '../sim/residuos';
 import { ponerTelecom } from '../sim/telecom';
+import { ponerVivienda } from '../sim/vivienda';
 import { ponerEnergia } from '../sim/energia';
 import { ponerSanidad } from '../sim/sanidad';
 import { completarServicios } from '../sim/servicios';
@@ -456,6 +457,8 @@ export async function cambiarDePartida(
     );
     ponerBanca(partida, paises);
   }
+  // (Y su vivienda, tarea f49-t1: con el precio de compra que hay en sus bancos.)
+  ponerVivienda(partida);
   if (faltanBolsas(partida)) {
     // … y sus bolsas (tarea f28-t3).
     const paises = await cargarDatosPaises().then(

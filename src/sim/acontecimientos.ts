@@ -30,6 +30,7 @@ import type { TemaChoque } from './medidas';
 import type { HechoInfra } from './decidir-infraestructuras';
 import type { HechoEnergia } from './decidir-energia';
 import { trasElCiberataque, type HechoTelecom } from './decidir-telecom';
+import type { HechoVivienda } from './decidir-vivienda';
 import { conEnergia, riesgoNuclear } from './energia';
 import { conTelecom, frenaElControl } from './telecom';
 import { trasElAccidente } from './residuos';
@@ -172,6 +173,8 @@ export interface Acontecimiento {
   energia?: HechoEnergia;
   /** Una decisión sobre internet, o un ciberataque (Fase 48). */
   telecom?: HechoTelecom;
+  /** Una decisión sobre la vivienda (Fase 49). */
+  vivienda?: HechoVivienda;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
@@ -282,7 +285,9 @@ export function malestar(estado: PaisConDatos): number {
       m.porPopularidad * (m.popularidad - popularidad) +
       m.porRecortes * Math.max(0, recortes) * (estado.reuniones?.recortes ?? 1) +
       m.porDesigualdad * (efectos ? efectos.gini - efectos.base.gini : 0) +
-      (estado.migracion ? malestarPorConvivencia(estado.migracion.convivencia) : 0),
+      (estado.migracion ? malestarPorConvivencia(estado.migracion.convivencia) : 0) +
+      // (Y si el alquiler sube mucho: tarea f49-t1.)
+      (estado.vivienda?.malestar ?? 0),
     m.minimo,
     m.maximo,
   );

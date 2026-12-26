@@ -47,6 +47,12 @@ const EDIFICIOS: Readonly<Partial<Record<TipoInfra, readonly Cuerpo[]>>> = {
     { x: 1, y: 1, ancho: 2, fondo: 2, plantas: 3, tono: 'pared' },
     { x: 3.2, y: 4.2, ancho: 1.8, fondo: 0.9, plantas: 1, tono: 'acento' },
   ],
+  viviendas: [
+    { x: 0.6, y: 0.5, ancho: 2.4, fondo: 2, plantas: 5, tono: 'ladrillo' },
+    { x: 4.2, y: 0.5, ancho: 2.4, fondo: 2, plantas: 4, tono: 'claro' },
+    { x: 0.6, y: 4, ancho: 2.4, fondo: 2, plantas: 4, tono: 'claro' },
+    { x: 4.2, y: 4, ancho: 2.4, fondo: 2, plantas: 3, tono: 'ladrillo' },
+  ],
   puertos: [
     { x: 0.5, y: 0.5, ancho: 2, fondo: 2.2, plantas: 2, tono: 'pared' },
     { x: 3, y: 0.6, ancho: 1, fondo: 2.2, plantas: 2, tono: 'ladrillo', ciego: true },
