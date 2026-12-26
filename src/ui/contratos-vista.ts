@@ -48,6 +48,7 @@ import { el } from './dom';
 import { boton, cifra, cifras, nota, porCiento, titulo } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { bienEnFrase, cantidadDeBien, iconoBien, precioDeBien } from './nombres-bienes';
+import { elPaso } from './nombres-rutas';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/industria.css';
 import './estilos/empresas.css';
@@ -363,7 +364,8 @@ function unoEnMarcha({ partida, pais, mandar, repintar }: Contexto, c: Contrato)
         cifraDeGana(gana),
         ...(firmado ? [cifra(t(`${m}.llega`), porCiento(llega), llega < 1 ? 'mal' : 'bien')] : []),
       ),
-      ...(llega < 1
+      ...(c.retiene ? [nota(t(`${m}.retiene`, { paso: elPaso(c.retiene) }))] : []),
+      ...(llega < 1 && (c.malos || !c.retiene)
         ? [
             nota(
               t(`${m}.${papel === 'compra' ? 'noLlega' : c.siFalta ? 'compraFuera' : 'faltan'}`, {

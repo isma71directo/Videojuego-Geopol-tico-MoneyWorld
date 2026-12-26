@@ -10,6 +10,7 @@ import {
   cambioDelPrecio,
   esCombustible,
   esMineral,
+  grupoDe,
   loQueBaila,
   loQueHay,
   loQueHayDe,
@@ -230,6 +231,15 @@ export function mesDeMercado(partida: Partida, fecha: string, azar: Azar): void 
   // (Y lo que otros países no dejan salir.)
   for (const [bien, n] of Object.entries(faltaPorLimites(partida)) as [BienDeSector, number][])
     falta[bien] = (falta[bien] ?? 0) + n;
+  // (Y lo que no puede salir por un canal o un estrecho cortado.)
+  const atrapados = partida.rutas?.atrapados;
+  if (atrapados) {
+    for (const bien of BIENES_DE_SECTOR) {
+      if (grupoDe(bien) === 'servicios') continue;
+      for (const { pais, parte } of mercadoDe(partida, bien).venden)
+        if (atrapados[pais]) falta[bien] = (falta[bien] ?? 0) + parte * atrapados[pais];
+    }
+  }
   const [min, max] = P.limites as [number, number];
   for (const bien of BIENES_DE_SECTOR) {
     const baila = P.vuelve * mercado.baila[bien] + azar.normal(0, loQueBaila(bien));

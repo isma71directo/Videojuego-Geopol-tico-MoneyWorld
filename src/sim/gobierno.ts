@@ -34,6 +34,7 @@ import { decidirAranceles, type AccionAranceles } from './decidir-aranceles';
 import { decidirTratados, type AccionTratados } from './decidir-tratados';
 import { decidirConcursos, type AccionConcursos } from './concursos';
 import { decidirLimites, type AccionLimites } from './limites';
+import { decidirRutas, type AccionRutas } from './decidir-rutas';
 import { decidirContratos, type AccionContratos } from './decidir-contratos';
 import { decidirInversores, type AccionInversores } from './decidir-inversores';
 import { decidirEmpresas, hayQueVotar, type AccionEmpresas } from './decidir-empresas';
@@ -95,6 +96,7 @@ export type AccionGobierno =
   | { tipo: 'contratos'; accion: AccionContratos }
   | { tipo: 'concursos'; accion: AccionConcursos }
   | { tipo: 'limites'; accion: AccionLimites }
+  | { tipo: 'rutas'; accion: AccionRutas }
   /** Los aranceles, las cuotas y las ayudas a la exportación (Fase 57): en una unión aduanera, se vota entre sus países. */
   | { tipo: 'aranceles'; accion: AccionAranceles }
   /** Los tratados de libre comercio y las sanciones (Fase 57). */
@@ -183,6 +185,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirConcursos(partida, pais, accion.accion) !== null;
     case 'limites':
       return decidirLimites(partida, pais, accion.accion, azar) !== null;
+    case 'rutas':
+      return decidirRutas(partida, pais, accion.accion) !== null;
     case 'aranceles':
       return decidirAranceles(partida, pais, accion.accion) !== null;
     case 'tratados':

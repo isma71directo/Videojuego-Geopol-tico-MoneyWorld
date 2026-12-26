@@ -28,6 +28,7 @@ import { conComercio, loQueExporta, parteDe, type ConComercio } from './comercio
 import config from './config/contratos.json';
 import { golpear } from './economia';
 import type { Partida } from './partida';
+import { loQueRetiene, type Paso } from './rutas';
 import { sitioDeRama, type Rama } from './ramas';
 import { conRecursos } from './recursos';
 
@@ -66,6 +67,8 @@ export interface Contrato extends Condiciones {
   siFalta?: 'comprar';
   /** La parte que ha llegado este mes, si no ha llegado todo, y los meses seguidos que lleva así. */
   llega?: number;
+  /** El canal o el estrecho en el que se ha quedado parte de lo que iba este mes. */
+  retiene?: Paso;
   malos?: number;
   /** El precio del mundo cuando se acordó, y la última vez que el otro pidió revisarlo o renovarlo. */
   mundo?: number;
@@ -290,6 +293,9 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
     const paga = loQuePaga(partida, c);
     const vale = c.cantidad * paga;
     let entrega = llega;
+    // (Lo que se queda parado en un canal o un estrecho llega tarde, sin culpa de nadie.)
+    const retiene = loQueRetiene(partida, c);
+    const sale = 1 - (retiene?.falta ?? 0);
     if (llega < 0.995) {
       if (!c.malos) fallan.push(c);
       c.llega = redondo(llega, 3);
@@ -310,6 +316,11 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
       delete c.llega;
       delete c.malos;
     }
+    if (retiene) {
+      c.llega = redondo(llega * sale, 3);
+      c.retiene = retiene.paso;
+      entrega *= sale;
+    } else delete c.retiene;
     // El precio: lo que gana uno lo pierde el otro.
     const gana = entrega * frenteAHoy(partida, c);
     const delEstado = esCombustible(c.bien) || esMineral(c.bien) ? E.estado : 0;
@@ -317,7 +328,7 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
     de.estado += delEstado * gana;
     a.precio -= gana;
     // Lo que se vende de más y lo que piden a su sector.
-    const nuevas = llega * ventasNuevas(partida, c);
+    const nuevas = sale * llega * ventasNuevas(partida, c);
     de.nuevas[c.compra] = (de.nuevas[c.compra] ?? 0) + nuevas;
     const hay = hayEn(c.vende, c.bien);
     if (hay && !esCombustible(c.bien) && !esMineral(c.bien)) {

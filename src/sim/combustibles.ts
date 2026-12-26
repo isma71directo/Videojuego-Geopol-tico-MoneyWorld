@@ -354,16 +354,18 @@ function mesDeUno(
 /** Mueve el mercado del mundo un mes: lo que se pide frente a lo que hay. */
 function moverPrecios(
   mundo: MercadoDelMundo,
-  paises: readonly EstadoConCombustibles[],
+  paises: readonly (readonly [string, EstadoConCombustibles])[],
+  /** Lo que no puede salir de cada país por un estrecho cortado. */
+  atrapados: Readonly<Record<string, number>>,
   azar: Azar,
 ): void {
   const pide = porCombustible(() => 0);
   const sobra = porCombustible(() => 0);
-  for (const { energia } of paises) {
+  for (const [pais, { energia }] of paises) {
     for (const que of COMBUSTIBLES) {
       const { gasta, saca } = energia.combustibles[que];
       if (gasta > saca) pide[que] += gasta - saca;
-      else sobra[que] += saca - gasta;
+      else sobra[que] += (saca - gasta) * (1 - (atrapados[pais] ?? 0));
     }
   }
   const [min, max] = M.limites as [number, number];
@@ -392,6 +394,7 @@ function moverPrecios(
 export function loQuePueden(
   paises: Partida['paises'],
   que: TipoCombustible,
+  atrapados: Readonly<Record<string, number>> = {},
 ): (vendedor: string) => number {
   const piden = new Map<string, [hoy: number, era: number]>();
   const apuntar = (vendedor: string, k: 0 | 1, twh: number): void => {
@@ -416,7 +419,7 @@ export function loQuePueden(
     // (Lo que se le pedía en 2010 le llegaba: se compara con aquello.)
     const llegaba = Math.max(suyo[1], sobraba);
     const sobra = (Math.max(0, c.saca - c.gasta) / sobraba) * llegaba;
-    return entre(sobra / suyo[0], 0, 1);
+    return entre(sobra / suyo[0], 0, 1) * (1 - (atrapados[vendedor] ?? 0));
   };
 }
 
@@ -432,13 +435,9 @@ export function mesDelMundo(partida: Partida, fecha: string, azar: Azar): void {
       mesDeUno(estado.energia.combustibles[que], que, estado, mundo.lento[que], fecha);
     }
   }
-  moverPrecios(
-    mundo,
-    suyos.map(([, e]) => e),
-    azar,
-  );
+  moverPrecios(mundo, suyos, partida.rutas?.crudo ?? {}, azar);
   for (const que of COMBUSTIBLES) {
-    const puede = loQuePueden(paises, que);
+    const puede = loQuePueden(paises, que, partida.rutas?.crudo);
     const vendido = new Map<string, number>();
     let enMercado = 0;
     for (const [pais, estado] of suyos) {

@@ -28,6 +28,7 @@ import config from './config/comercio.json';
 import type { Contrato, Papel } from './contratos';
 import vecinos from './config/vecinos.json';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
+import type { CausaDeCorte, Paso, Peaje } from './rutas';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import type { Sistema } from './motor';
@@ -62,6 +63,11 @@ export interface HechoComercio {
   rompe?: string;
   /** Lo que pide el otro sobre un contrato en marcha. */
   cambia?: 'renueva' | 'revisa';
+  /** Un canal o un estrecho: por qué se corta, hasta cuándo, si es una amenaza y el peaje. */
+  paso?: Paso;
+  corte?: { por: CausaDeCorte; hasta: string; cuanto: number };
+  amenaza?: true;
+  peaje?: Peaje;
   /** Las ofertas que llegan a un concurso (o cuántos se presentan). */
   ofertas?: number;
   /** Quién gana un concurso. */
@@ -295,7 +301,8 @@ function apuntarGasto(estado: ConComercio): void {
     ventasFuera(estado) * (S.prima[nivel]! + S.cubre[nivel]! * S.paga * cae) +
     (x.cuesta ?? 0) +
     (x.ayuda ?? 0) -
-    (x.recauda ?? 0);
+    (x.recauda ?? 0) -
+    (x.rutas?.paga ?? 0);
   if (gasto) {
     x.gasto = Math.round(gasto);
     presupuesto!.transversales.comercio = gasto * economia.nivelPrecios;

@@ -12,11 +12,13 @@ import { dependenciasDe, riesgoDeDepender } from './dependencias';
 import { sumarMeses } from './efectos';
 import { cambiaEn, lineasDelPais } from './mercado-mundial';
 import type { Partida } from './partida';
+import { PASOS, preverPaso, type Paso } from './rutas';
 
 export type ConsejoDeComercio =
   | { que: 'ofertas'; cuantas: number; hasta: string }
   | { que: 'falla'; bien: Bien; con: string; llega: number }
   | { que: 'acaba'; id: string; bien: Bien; con: string; hasta: string }
+  | { que: 'ruta'; paso: Paso; hasta: string; parte: number }
   | { que: 'concurso'; bien: Bien; con: string; hasta: string }
   | { que: 'vender'; bien: Bien; con: string; cantidad: number; interes: number }
   | { que: 'depende'; cosa: string; bien?: Bien; con: string; parte: number }
@@ -46,6 +48,14 @@ export function consejosDeComercio(partida: Partida, pais: string, n = 4): Conse
     } else if (c.firma <= fecha && c.hasta > fecha && c.hasta <= pronto) {
       lista.push({ que: 'acaba', id: c.id, bien: c.bien, con, hasta: c.hasta });
     }
+  }
+  // Un canal o un estrecho cortado por el que pasa una parte de lo que se vende y se compra.
+  const cortado = PASOS.map((paso) => preverPaso(partida, pais, paso))
+    .filter((p) => p?.corte && p.parte > 0.03)
+    .sort((a, b) => b!.parte - a!.parte)[0];
+  if (cortado) {
+    const { paso, parte, corte } = cortado;
+    lista.push({ que: 'ruta', paso, parte, hasta: corte!.hasta });
   }
   // El concurso de otro país al que aún no se ha enviado un precio.
   const abierto = estado.comercio.ajenos?.find((x) => x.precio === undefined && x.hasta > fecha);

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.58.2",
-  "actualizado": "2026-12-26T20:35:28Z",
+  "actualizado": "2026-12-26T20:54:27Z",
   "faseActiva": "fase-58",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Mejora del comercio, segunda parte (v0.58.2): tipos de precio, cantidades crecientes, exclusividad, renovar y cambiar contratos, concursos propios y de otros países y límites a la exportación. La Fase 58 sigue abierta (relaciones entre países, hechas).",
-    "siguientePaso": "f57-a7: rutas comerciales por mar, con canales y estrechos que se pueden cortar (0.58.3); después, f57-a8 (audiovisual) y f58-t2 (imagen internacional).",
+    "resumen": "Comercio a fondo (0.58.3): rutas por mar con ocho canales y estrechos que se pueden cortar, rumbo de los barcos, escolta, ayuda para abrirlos y peajes y obras de los canales de Suez y Panamá, con su pestaña «Rutas».",
+    "siguientePaso": "f57-a8: barcos por las rutas en el mapa, pasos cortados y capa por producto; después se cierra la 0.58.3 y sigue la fase 58 (imagen internacional).",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.2 (fases 36 a 57 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64) y de la mejora del comercio (65 a 70), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2871,17 +2871,17 @@
           "titulo": "Rutas comerciales por mar, con canales y estrechos que se pueden cortar, y qué hacer cuando pasa",
           "version": "0.58.3",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-a8",
           "titulo": "Audiovisual: rutas de los barcos en el mapa, capa por producto e iconos nuevos",
           "version": "0.58.3",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         }
       ]

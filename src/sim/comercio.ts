@@ -14,6 +14,7 @@ import type { Limite } from './limites';
 import { pibNominal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
 import { conRamas, RAMAS, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
+import type { RutasPais } from './rutas';
 
 const { demanda: D, lazos: Z, seguro: S } = config;
 type PorPais = Readonly<Record<string, number>>;
@@ -65,6 +66,8 @@ export interface ComercioPais extends TratosPais, ArancelesPais {
   /** Los productos que no deja vender fuera del todo, y lo que nota por ello (src/sim/limites.ts). */
   limites?: Partial<Record<BienDeSector, Limite>>;
   quedan?: { cesta: number; vende: number; sectores: Partial<Record<Rama, number>> };
+  /** El rumbo de sus barcos y lo que nota por los canales y estrechos con problemas (src/sim/rutas.ts). */
+  rutas?: RutasPais;
   /** Lo que se vende y se compra fuera cada trimestre (millones de dólares; solo el jugador). */
   serie?: [vende: number, compra: number][];
   serieDesde?: string;
@@ -241,7 +244,11 @@ export function mesDeComercio(pais: string, estado: ConComercio, mundo: MundoCom
     else x.lazos![a] = queda;
   }
   if (x.lazos && !Object.keys(x.lazos).length) delete x.lazos;
-  const nota = entre(loQueLlega(x) + gana + (x.quedan?.vende ?? 0), -D.limite, D.limite);
+  const nota = entre(
+    loQueLlega(x) + gana + (x.quedan?.vende ?? 0) + (x.rutas?.vende ?? 0),
+    -D.limite,
+    D.limite,
+  );
   if (Math.abs(nota) > 1e-4) economia.clientes = cinco(nota);
   else delete economia.clientes;
 }

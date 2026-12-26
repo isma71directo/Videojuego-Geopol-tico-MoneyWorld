@@ -14,6 +14,7 @@ import { consejosDeComercio, type ConsejoDeComercio } from '../sim/consejos-come
 import type { Grupo } from '../sim/aranceles';
 import { lineasDelPais } from '../sim/mercado-mundial';
 import type { Partida } from '../sim/partida';
+import type { Paso } from '../sim/rutas';
 import { laEvolucion, mirarComercio, type OpcionesComercio } from './comercio-vista';
 import { sonar } from './componentes/sonidos';
 import { mirarContrato } from './contratos-vista';
@@ -22,6 +23,7 @@ import { boton, cambioPorCiento, cifra, nota, porCiento, titulo, tonoDe } from '
 import { nombrePais } from './hechos-vista';
 import { nombreGrupo } from './nombres-aranceles';
 import { bienEnFrase, cantidadDeBien, iconoBien, nombreBien } from './nombres-bienes';
+import { elPaso } from './nombres-rutas';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/industria.css';
 import './estilos/inversores.css';
@@ -33,6 +35,8 @@ const v = 'juego.resumenComercio';
 export interface OpcionesResumen extends OpcionesComercio {
   irAProducto: (bien: Bien) => void;
   irASocios: () => void;
+  /** Abre un canal o un estrecho en «Rutas». */
+  irARutas?: (paso: Paso) => void;
 }
 interface Contexto {
   opciones: OpcionesResumen;
@@ -96,6 +100,7 @@ const ICONO: Readonly<Record<ConsejoDeComercio['que'], NombreIcono>> = {
   falla: 'advertencia',
   acaba: 'calendario',
   concurso: 'concurso',
+  ruta: 'ruta-mar',
   vender: 'exportar',
   depende: 'advertencia',
   sube: 'precio-mundial',
@@ -112,6 +117,7 @@ function losConsejos(contexto: Contexto): HTMLElement {
     };
     if (x.que === 'ofertas') datos.n = x.cuantas;
     if (x.que === 'falla') datos.n = porCiento(x.llega);
+    if (x.que === 'ruta') Object.assign(datos, { n: porCiento(x.parte), paso: elPaso(x.paso) });
     if (x.que === 'sube') datos.n = porCiento(x.cambia);
     if (x.que === 'vender') {
       datos.n = Math.round(x.interes);
@@ -125,6 +131,10 @@ function losConsejos(contexto: Contexto): HTMLElement {
     }
     const ir = (): void => {
       sonar('boton');
+      if (x.que === 'ruta') {
+        opciones.irARutas?.(x.paso);
+        return;
+      }
       if (x.que === 'vender') {
         mirarContrato(partida, {
           papel: 'vende',

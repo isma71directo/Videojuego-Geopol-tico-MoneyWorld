@@ -134,6 +134,8 @@ import { vistaTratados } from './tratados-vista';
 import { vistaResumenComercio } from './comercio-resumen-vista';
 import { vistaContratos } from './contratos-vista';
 import { mirarLimite, vistaLimites } from './limites-vista';
+import { mirarPaso, vistaRutas } from './rutas-vista';
+import type { Paso } from '../sim/rutas';
 import { mirarProducto, vistaMercadoMundial } from './mercado-mundial-vista';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
@@ -1310,6 +1312,19 @@ export function abrirPantallaMapa(
     ir: 'comercio/contratos',
     alPulsar: () => void abrirElemento('comercio', 'contratos'),
   };
+  const verLimites = {
+    texto: t('juego.limites.ver'),
+    ir: 'politicaComercial/exportaciones',
+    alPulsar: () => void abrirElemento('politicaComercial', 'exportaciones'),
+  };
+  const verRutas = (paso: Paso) => ({
+    texto: t('juego.rutas.ver'),
+    ir: 'comercio/rutas',
+    alPulsar: () => {
+      mirarPaso(partida!, paso);
+      void abrirElemento('comercio', 'rutas');
+    },
+  });
   const verAranceles = {
     texto: t('juego.aranceles.ver'),
     ir: 'politicaComercial/politica',
@@ -1403,6 +1418,8 @@ export function abrirPantallaMapa(
         return verInversion('verOperacion');
       return verInversion('ver');
     }
+    if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
+    if (hecho?.tipo.startsWith('limite')) return verLimites;
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
     if (hecho?.comercio?.tratado || hecho?.comercio?.sancion) return verTratados;
     if (hecho?.comercio?.grupo) return verAranceles;
@@ -2063,6 +2080,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           ...deComercio,
           irAProducto: mirarElProducto,
           irASocios: () => void abrirElemento('comercio', 'socios'),
+          irARutas: (paso) => {
+            mirarPaso(partida, paso);
+            void abrirElemento('comercio', 'rutas');
+          },
         }).elemento,
     );
     ponerContenidoPestana(
@@ -2079,6 +2100,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
+    ponerContenidoPestana('comercio', 'rutas', () => vistaRutas(gobierno).elemento);
     ponerContenidoPestana(
       'politicaComercial',
       'mercados',

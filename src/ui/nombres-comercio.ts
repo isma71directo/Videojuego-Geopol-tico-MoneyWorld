@@ -1,4 +1,5 @@
 /** Cómo se cuentan las noticias del comercio con otros países (Fase 56): sus nombres y sus cifras. */
+import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
@@ -9,6 +10,7 @@ import { cifrasDeAranceles, datosDeAranceles, nombreAduana } from './nombres-ara
 import { cifrasDeTratados, datosDeTratados } from './nombres-tratados';
 import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
 import { nombreRama } from './nombres-ramas';
+import { causaDelCorte, elPaso } from './nombres-rutas';
 
 const v = 'juego.comercio.noticia';
 
@@ -59,8 +61,32 @@ export function datosDeComercio({
     seguroTitular: t(`${v}.seguro.${h.seguro ?? 0}.titular`),
     seguroTexto: t(`${v}.seguro.${h.seguro ?? 0}.texto`),
     ...datosDelContrato(pais, h),
+    ...datosDeRutas(h),
     ...datosDeAranceles(pais, h),
     ...datosDeTratados(pais, h),
+  };
+}
+/** Un canal o un estrecho: por qué se corta, el peaje y lo que se decide. */
+function datosDeRutas(h: NonNullable<Acontecimiento['comercio']>): Record<string, string> {
+  if (!h.paso) return {};
+  const r = 'juego.rutas.noticia';
+  return {
+    paso: elPaso(h.paso),
+    pasoCausa: h.corte ? causaDelCorte(h.corte.por) : '',
+    pasoDura: h.corte
+      ? t(`${r}.${h.corte.cuanto > 0.99 ? 'cierra' : 'dura'}`, {
+          fecha: formatearFechaLarga(h.corte.hasta),
+          n: porCiento(h.corte.cuanto),
+        })
+      : '',
+    pasoPais: t(`${r}.${h.parte ? 'pasa' : 'noPasa'}`, { n: porCiento(h.parte ?? 0) }),
+    pasoPeligro:
+      h.amenaza && h.con
+        ? t(`${r}.amenaza`, { pais: nombrePais(h.con), paso: elPaso(h.paso) })
+        : t(`${r}.peligro`, { paso: elPaso(h.paso) }),
+    pasoProtege: t(`${r}.${h.gana ? 'protege' : 'retira'}`),
+    pasoPeaje: t(`${r}.${(h.ahora ?? 0) > (h.antes ?? 0) ? 'sube' : 'baja'}`),
+    pasoObra: h.fecha ? formatearFechaLarga(h.fecha) : '',
   };
 }
 export function cifrasDeComercio(
@@ -73,6 +99,11 @@ export function cifrasDeComercio(
     cifras.push(['contratoVale', dolares(cantidad * precio), 'neutro']);
     if (h.parte !== undefined) cifras.push(['contratoLlega', porCiento(h.parte), 'mal']);
     if (h.ventas) cifras.push(['contratoCobra', dolares(h.ventas), 'bien']);
+    return cifras;
+  }
+  if (h.paso) {
+    if (h.parte && !h.peaje) cifras.push(['rutaParte', porCiento(h.parte), 'neutro']);
+    if (h.corte) cifras.push(['rutaHasta', formatearFechaLarga(h.corte.hasta), 'neutro']);
     return cifras;
   }
   if (h.grupo) return cifrasDeAranceles(h);

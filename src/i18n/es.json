@@ -868,6 +868,10 @@
           "socios": {
             "titulo": "Socios",
             "texto": "Con qué países se comercia, qué se les vende y qué se les compra."
+          },
+          "rutas": {
+            "titulo": "Rutas",
+            "texto": "Los canales y estrechos por los que pasa el comercio del país, y qué hacer si se cortan."
           }
         }
       },
@@ -4584,6 +4588,46 @@
           "nombre": "Otro país limita sus ventas",
           "titular": "{paisCon} {limiteHace} la exportación: {bienContrato}",
           "texto": "Vende el {parteMundo} de todo el mundo, así que el precio subirá. Los contratos firmados se respetan."
+        },
+        "rutaCorta": {
+          "nombre": "Canal o estrecho cortado",
+          "titular": "Corte en {paso} por {pasoCausa}",
+          "texto": "{pasoDura} {pasoPais}"
+        },
+        "rutaAbre": {
+          "nombre": "Canal o estrecho abierto de nuevo",
+          "titular": "Los barcos vuelven a pasar por {paso}",
+          "texto": "Lo que esperaba irá llegando en las próximas semanas."
+        },
+        "rutaPeligro": {
+          "nombre": "Peligro en una ruta por mar",
+          "titular": "{pasoPeligro}",
+          "texto": "El seguro de los barcos sube. {pasoPais}"
+        },
+        "rutaProtege": {
+          "nombre": "Protección de una ruta por mar",
+          "titular": "{pais} {pasoProtege} {paso}",
+          "texto": "El peligro para los barcos cambia en los meses siguientes."
+        },
+        "rutaAyuda": {
+          "nombre": "Ayuda para abrir un paso",
+          "titular": "{pais} ayuda a abrir {paso}",
+          "texto": "Se abrirá antes de lo previsto."
+        },
+        "canalPeaje": {
+          "nombre": "Peaje de un canal",
+          "titular": "{pais} {pasoPeaje} lo que se paga por pasar por {paso}",
+          "texto": "Los barcos se acostumbran en unos meses."
+        },
+        "canalObra": {
+          "nombre": "Obras en un canal",
+          "titular": "{pais} empieza a ampliar {paso}",
+          "texto": "Las obras acabarán el {pasoObra}."
+        },
+        "canalAmplia": {
+          "nombre": "Canal ampliado",
+          "titular": "{pais} termina de ampliar {paso}",
+          "texto": "Caben más barcos y habrá menos accidentes."
         }
       },
       "clases": {
@@ -4736,7 +4780,9 @@
         "genteUnion": "Población a favor",
         "primaCuesta": "Coste al año",
         "ronda": "Ronda",
-        "sancionCorta": "Parte de lo que se compraba"
+        "sancionCorta": "Parte de lo que se compraba",
+        "rutaParte": "Del comercio del país",
+        "rutaHasta": "Hasta"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -7779,7 +7825,9 @@
         "eco": "Lo que se hizo a un aliado o a un rival suyo",
         "limite": "Un límite a lo que se le vende",
         "limiteFuera": "El fin de un límite a lo que se le vende",
-        "revisionNo": "No quiso revisar un contrato"
+        "revisionNo": "No quiso revisar un contrato",
+        "ayudaPaso": "Ayudó a abrir su canal o su estrecho",
+        "peaje": "El peaje de su canal"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -13082,7 +13130,8 @@
           "compra": "Compra a {pais}: {bien}"
         },
         "renovar": "Renovar",
-        "cambiar": "Cambiar las condiciones"
+        "cambiar": "Cambiar las condiciones",
+        "retiene": "Parte de lo de este mes se ha quedado en {paso}: llegará tarde y no hay multa."
       },
       "nuevo": {
         "titulo": "Nuevo contrato",
@@ -13871,6 +13920,11 @@
           "titulo": "{pais} convoca un concurso: {bien}",
           "texto": "Se decide el {fecha} y aún no se ha enviado ninguna oferta.",
           "boton": "Ver el concurso"
+        },
+        "ruta": {
+          "titulo": "Corte en {paso}",
+          "texto": "Por ahí va el {n} de lo que se vende y se compra. Se espera que se abra el {fecha}.",
+          "boton": "Decidir qué hacer"
         }
       },
       "paises": {
@@ -13935,7 +13989,130 @@
         "hasta": "Hasta el {fecha}",
         "vende": "Vende el {n} de todo el mundo"
       },
-      "verProducto": "Ver en el mercado mundial"
+      "verProducto": "Ver en el mercado mundial",
+      "ver": "Ver las exportaciones"
+    },
+    "rutas": {
+      "ver": "Ver las rutas",
+      "nombres": {
+        "suez": {
+          "nombre": "Canal de Suez",
+          "con": "el canal de Suez"
+        },
+        "panama": {
+          "nombre": "Canal de Panamá",
+          "con": "el canal de Panamá"
+        },
+        "ormuz": {
+          "nombre": "Estrecho de Ormuz",
+          "con": "el estrecho de Ormuz"
+        },
+        "mandeb": {
+          "nombre": "Golfo de Adén y Bab el-Mandeb",
+          "con": "el golfo de Adén"
+        },
+        "malaca": {
+          "nombre": "Estrecho de Malaca",
+          "con": "el estrecho de Malaca"
+        },
+        "gibraltar": {
+          "nombre": "Estrecho de Gibraltar",
+          "con": "el estrecho de Gibraltar"
+        },
+        "bosforo": {
+          "nombre": "Bósforo y Dardanelos",
+          "con": "el Bósforo"
+        },
+        "daneses": {
+          "nombre": "Estrechos daneses",
+          "con": "los estrechos daneses"
+        }
+      },
+      "estado": {
+        "abierto": "Abierto",
+        "peligroso": "Peligroso",
+        "cortado": "Cortado"
+      },
+      "causas": {
+        "accidente": "el accidente de un barco",
+        "sequia": "la falta de agua",
+        "conflicto": "los disturbios en el país",
+        "tension": "el cierre de sus aguas por Irán"
+      },
+      "pasos": {
+        "titulo": "Canales y estrechos",
+        "nota": "Casi todo lo que se vende y se compra lejos va en barco, por el camino más corto. Si un paso se corta, lo que no da un rodeo espera.",
+        "mapa": "Ver las rutas en el mapa",
+        "pasa": "Pasa por aquí el {n} de lo que se vende y se compra",
+        "noPasa": "No pasa por aquí nada importante para el país"
+      },
+      "detalle": {
+        "cortado": "Cortado por {causa}. No pasa el {n} de los barcos. Se espera que vuelva a la normalidad el {fecha}.",
+        "peligroso": {
+          "mandeb": "Los piratas de Somalia atacan a los barcos. El seguro es más caro y alguna carga no llega. Los barcos de guerra de varios países bajan el peligro.",
+          "malaca": "Hay robos a los barcos que pasan. Los países de la orilla vigilan el paso.",
+          "ormuz": "Hay tensión en la zona y el seguro de los barcos es más caro."
+        },
+        "amenaza": "Irán amenaza con cerrarlo por las sanciones que tiene. El seguro de los barcos sube, y si se cierra faltará petróleo en todo el mundo.",
+        "abierto": "Los barcos pasan con normalidad.",
+        "vale": "Pasa por aquí al año",
+        "rodeo": "Dar un rodeo alarga el viaje",
+        "sinSalida": "No hay otro camino",
+        "peligro": "Peligro",
+        "rumbo": "Qué hacen los barcos del país",
+        "cuesta": "Cuesta al mes",
+        "llega": "Llega a tiempo",
+        "rumbos": {
+          "libre": "Lo que decidan las empresas: {que}",
+          "seguir": "Seguir por aquí",
+          "rodeo": "Dar un rodeo ({n} más largo)"
+        },
+        "ahora": {
+          "libre": "por el precio",
+          "seguir": "siguen por aquí",
+          "rodeo": "dan un rodeo"
+        },
+        "proteger": "Enviar barcos de guerra",
+        "retirar": "Retirar los barcos de guerra",
+        "conEscolta": "Cuesta {dinero} al mes. Sus barcos corren la mitad de peligro, y para todos bajaría al {n}.",
+        "conRetirada": "Cuesta {dinero} al mes. Sin ellos, el peligro para todos subiría al {n}.",
+        "ayudar": "Ayudar a abrirlo",
+        "conAyuda": "Cuesta {dinero}. Se abriría {dias} días antes, y su país lo recordará.",
+        "yaAyuda": "Ya se ha enviado ayuda.",
+        "cerrado": "Cortado por {causa}. No pasa ningún barco. Se espera que vuelva a la normalidad el {fecha}."
+      },
+      "canal": {
+        "nota": "Cada barco paga por pasar. Con un peaje más alto se cobra más por cada uno, pero algunos se van por otro camino.",
+        "cobra": "Se cobra al año",
+        "pasan": "Barcos frente a 2010",
+        "ancho": "Ampliado",
+        "peaje": "Peaje",
+        "barcos": "Barcos",
+        "alAnio": "Se cobra",
+        "relacion": "Relación",
+        "peajes": {
+          "0": "Bajo",
+          "1": "Normal",
+          "2": "Alto",
+          "3": "Muy alto"
+        },
+        "espera": "El peaje se puede volver a cambiar el {fecha}.",
+        "ampliar": "Ampliar el canal",
+        "cuestaObra": "Cuesta {dinero} en {meses} meses. Cabrá un {mas} más de barcos y habrá menos accidentes.",
+        "enObras": "El canal está en obras: la ampliación acaba el {fecha}."
+      },
+      "noticia": {
+        "dura": "No pasa el {n} de los barcos, y se espera que siga así hasta el {fecha}.",
+        "pasa": "Por ahí va el {n} de lo que el país vende y compra fuera.",
+        "noPasa": "Por ahí apenas va comercio del país.",
+        "amenaza": "{pais} amenaza con cerrar {paso}",
+        "peligro": "Crece el peligro para los barcos en {paso}",
+        "protege": "envía barcos de guerra a proteger",
+        "retira": "retira los barcos de guerra que protegían",
+        "sube": "sube",
+        "baja": "baja",
+        "cierra": "No pasa ningún barco, y se espera que siga así hasta el {fecha}."
+      }
     }
   },
   "hojaDeRuta": {
@@ -14280,7 +14457,9 @@
       "turbina": "Turbinas y motores",
       "contenedor": "Contenedores y fletes",
       "concurso": "Concurso",
-      "limite": "Límite a la exportación"
+      "limite": "Límite a la exportación",
+      "canal": "Canales y estrechos",
+      "ruta-mar": "Ruta por mar"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

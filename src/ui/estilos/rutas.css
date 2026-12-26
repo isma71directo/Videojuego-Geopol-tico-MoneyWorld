@@ -1,0 +1,29 @@
+/* Los canales y estrechos por los que pasa el comercio del país. */
+.rutas__parte {
+  display: block;
+  block-size: 0.3rem;
+  inline-size: 100%;
+  margin-block-start: 0.35rem;
+  border-radius: 999px;
+  background: linear-gradient(var(--acento), var(--acento)) no-repeat 0 / calc(100% * var(--n)) 100%
+    var(--superficie-2);
+}
+
+.rutas__lista em[data-tono='medio'] {
+  color: var(--en-curso);
+}
+
+.rutas__peajes > * {
+  grid-template-columns: minmax(0, 1fr) 4.6rem 6.4rem 4.6rem;
+}
+
+.rutas__obra {
+  flex: 1 1 12rem;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+/* (La opción sin cifras ocupa toda la línea.) */
+.rutas .contratos__tipo strong:only-child {
+  grid-column: 1 / -1;
+}

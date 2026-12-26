@@ -254,6 +254,7 @@ const LLEGA_CADA_MES = {
   combustibles: true,
   minerales: true,
   mercado: true,
+  rutas: true,
   ramas: true,
   contratos: true,
   aduanas: true,
@@ -311,6 +312,7 @@ export interface GobiernoMotor {
   exterior?: Pick<
     Partida,
     | 'contratos'
+    | 'rutas'
     | 'aduanas'
     | 'quejas'
     | 'votaciones'
@@ -492,6 +494,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         ) as Partial<EstadoPais>,
         exterior: {
           contratos: partida!.contratos,
+          rutas: partida!.rutas,
           aduanas: partida!.aduanas,
           quejas: partida!.quejas,
           votaciones: partida!.votaciones,
