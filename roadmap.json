@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.51.0",
-  "actualizado": "2026-12-26T09:52:52Z",
+  "actualizado": "2026-12-26T10:15:20Z",
   "faseActiva": "fase-51",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 50 (v0.51.0): los dieciocho recursos naturales, con doce minerales por regiones que se agotan, minas nuevas, búsqueda de yacimientos, bosques, pesca y tierra de cultivo, la sección «Recursos naturales» y su capa del mapa. Corregido: en pausa ya se ve al momento lo que se decide en energía, internet, vivienda y agua.",
-    "siguientePaso": "Fase 51 (precios mundiales de los recursos): f51-t1, precios por oferta y demanda.",
+    "resumen": "Fase 51 en curso: motor del precio mundial de doce minerales, de quién son las empresas, la parte que cobra el Estado, la prohibición de vender fuera y las reservas. Corregido: el precio mundial del petróleo y del gas ya se pone al día cada mes en la pantalla.",
+    "siguientePaso": "f51-t2: pantallas «Empresas» y «Precios» de los recursos.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.51.0 (fases 36 a 50). Mientras tanto se sigue con la Fase 51 en la misma rama.",
       "Preguntas escritas en el chat (sin respuesta se hace la opción A). De energía: 7, cómo se decide el precio de la luz; 8, qué pasa si falta electricidad; 9, residuos y accidentes nucleares; 10, reservas y compra de petróleo y gas; 11, dónde se ve todo. De telecomunicaciones: 12, internet en las regiones; 13, de quién es la red; 14, control de internet; 15, ciberataques; 16, centros de datos. De vivienda y agua: 17, precio por regiones; 18, medidas contra el alquiler caro; 19, personas sin hogar; 20, agua por regiones; 21, a quién se corta el agua y qué obras hay; 22, trasvases entre regiones. De recursos: 23, qué recursos; 24, cómo se saca más; 25, buscar yacimientos; 26, bosques y pesca; 27, quién explota las minas; 28, el precio mundial; 29, prohibir la venta fuera y guardar reservas.",
@@ -2569,20 +2569,20 @@
       "dependeDe": ["fase-50"],
       "hechoCuando": "Los recursos generan ingresos y dependencias reales",
       "pruebaJugador": "Como Arabia Saudí, reducir la producción de petróleo y ver el precio",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f51-t1",
           "titulo": "Precios mundiales por oferta y demanda, con volatilidad",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f51-t2",
           "titulo": "Acciones: licencias, regalías, nacionalización, prohibición de exportar y reservas estratégicas",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         },
         {

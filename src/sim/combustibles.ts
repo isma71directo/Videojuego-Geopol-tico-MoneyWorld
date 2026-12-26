@@ -70,6 +70,8 @@ export interface Combustible {
   ritmo?: RitmoSacar;
   /** Lo que se podría sacar sin que el Gobierno diga nada (TWh al año); sin decirlo, lo que se saca. */
   puede?: number;
+  /** Lo que cambia al año lo que sacan las empresas por ser de quien son y por lo que cobra el Estado (Fase 51). */
+  anima?: number;
   /** Se buscan yacimientos nuevos, hasta esa fecha. */
   busca?: string;
   /** Un paro: la parte que no se saca y hasta cuándo. */
@@ -332,7 +334,10 @@ function mesDeUno(
   const quedan = c.reservas / Math.max(1e-6, c.saca);
   const [min, max] = Q.limites as [number, number];
   const crece = entre(
-    Q.crece + Q.precio * Math.log2(mundo) - Q.agota * entre(1 - quedan / Q.anios, 0, 1),
+    Q.crece +
+      Q.precio * Math.log2(mundo) +
+      (c.anima ?? 0) -
+      Q.agota * entre(1 - quedan / Q.anios, 0, 1),
     min,
     max,
   );
@@ -574,12 +579,12 @@ export function hayPara({ combustibles }: Pick<Energia, 'combustibles'>, tipo: s
 
 /** Lo que cuesta quemar en una central, frente a 2010. */
 export const encareceLaCentral = (
-  { combustibles }: Pick<Energia, 'combustibles'>,
+  { combustibles, minerales }: Pick<Energia, 'combustibles' | 'minerales'>,
   tipo: string,
 ): number =>
   combustibles && (tipo === 'gas' || tipo === 'petroleo')
     ? 0.1 + 0.9 * combustibles[tipo].precio
-    : 1;
+    : ((tipo === 'carbon' ? minerales?.[0] : tipo === 'nuclear' ? minerales?.[1] : 1) ?? 1);
 /** La parte de las centrales de gas o de petróleo que tiene con qué trabajar. */
 export const combustibleQueLlega = (
   { combustibles }: Pick<Energia, 'combustibles'>,

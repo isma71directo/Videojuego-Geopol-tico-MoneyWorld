@@ -42,6 +42,7 @@ import { ponerResiduos } from './residuos';
 import { ponerTelecom, type Telecom } from './telecom';
 import { ponerVivienda, type Vivienda } from './vivienda';
 import { ponerAgua, type Agua } from './agua';
+import { ponerMinerales, type MercadoDeMinerales } from './mercado-recursos';
 import { ponerRecursos, type Recursos } from './recursos';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
 import { ponerEnergia, type Energia } from './energia';
@@ -164,6 +165,8 @@ export interface Partida {
   emergencias?: { pais: string; hecho: string; limite: string }[];
   /** El mercado del petróleo y del gas (Fase 47). */
   combustibles?: MercadoDelMundo;
+  /** El precio de cada mineral en el mundo (Fase 51). */
+  minerales?: MercadoDeMinerales;
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];
@@ -369,6 +372,7 @@ export function crearPartida(
   ponerTelecom(partida);
   ponerAgua(partida);
   ponerRecursos(partida);
+  ponerMinerales(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);

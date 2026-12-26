@@ -3998,6 +3998,46 @@
           "nombre": "Vuelven los peces",
           "titular": "Los peces vuelven a {region}",
           "texto": "Con menos pesca se han recuperado, y los barcos vuelven a tener trabajo."
+        },
+        "explotacion": {
+          "nombre": "Reglas para las empresas",
+          "titular": "{pais} {decisionRecursos}",
+          "texto": "Si el Estado cobra más, ingresa más ahora y las empresas invierten menos. Lo que se saca cambia poco a poco, cada año."
+        },
+        "nacionaliza": {
+          "nombre": "Empresas que pasan al Estado",
+          "titular": "{pais} pasa al Estado las empresas de {mineral}",
+          "texto": "El Estado cobra más de lo que se saca y asume el riesgo: si baja el precio, ingresa menos. Si no se paga a los dueños, suben los intereses de la deuda y otros países compran menos."
+        },
+        "privatiza": {
+          "nombre": "Venta de empresas del Estado",
+          "titular": "{pais} vende sus empresas de {mineral}",
+          "texto": "El Estado cobra el precio de la venta y, desde ahora, una parte menor de lo que se saca."
+        },
+        "veto": {
+          "nombre": "Prohibido vender fuera",
+          "titular": "{pais} deja de vender {mineral} a otros países",
+          "texto": "Sube el precio en el mundo. Las minas producen solo lo que gasta el país y los que compraban buscan otros vendedores."
+        },
+        "finVeto": {
+          "nombre": "Vuelve la venta fuera",
+          "titular": "{pais} vuelve a vender {mineral} a otros países",
+          "texto": "Las minas recuperan la producción poco a poco y el precio baja en el mundo."
+        },
+        "reservaMineral": {
+          "nombre": "Reserva de un mineral",
+          "titular": "{pais} cambia su reserva de {mineral}",
+          "texto": "La reserva se llena o se vende durante unos meses, al precio de cada momento. Cubre lo que falta si se corta la venta."
+        },
+        "precioMineral": {
+          "nombre": "Cambio de precio",
+          "titular": "{precioMineral}",
+          "texto": "El precio depende de lo que sacan y de lo que gastan todos los países."
+        },
+        "faltaMineral": {
+          "nombre": "Falta un mineral",
+          "titular": "Falta {mineral} en el mundo",
+          "texto": "Las fábricas que lo usan producen menos. Una reserva cubre lo que falta durante unos meses."
         }
       },
       "clases": {
@@ -4092,7 +4132,21 @@
         "minaMeses": "Duración de las obras",
         "minaRetraso": "Retraso",
         "busquedaMeses": "Duración de la búsqueda",
-        "yacimientoHallado": "Reservas encontradas"
+        "yacimientoHallado": "Reservas encontradas",
+        "mineralCobra": "Parte que cobra el Estado",
+        "mineralPaga": "Pago a los dueños",
+        "mineralSinPagar": "No se paga",
+        "mineralVenta": "Ingreso por la venta",
+        "mineralParte": "Parte de lo que se vende en el mundo",
+        "mineralCompran": "Los que más compraban",
+        "mineralGuarda": "Meses de consumo guardados",
+        "mineralPrecio": "Precio, frente a 2010",
+        "mineralEfecto": "Efecto en el país",
+        "mineralEfectoGana": "Vende fuera: ingresa más",
+        "mineralEfectoPierde": "Vende fuera: ingresa menos",
+        "mineralEfectoCuesta": "Lo compra: cuesta más",
+        "mineralEfectoAhorra": "Lo compra: cuesta menos",
+        "mineralQuita": "Efecto en la producción"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -10674,6 +10728,18 @@
           "0": "retira la ayuda a los criaderos de pescado",
           "1": "ayuda a los criaderos de pescado",
           "2": "ayuda mucho a los criaderos de pescado"
+        },
+        "cobra": {
+          "sube": "cobra más a las empresas de {que}: del {antes} al {ahora}",
+          "baja": "cobra menos a las empresas de {que}: del {antes} al {ahora}"
+        },
+        "quien": {
+          "pais": "reserva las minas y los pozos de {que} a las empresas del país",
+          "fuera": "permite que las empresas de fuera exploten {que}"
+        },
+        "precio": {
+          "sube": "El precio mundial de {que} sube un {n}",
+          "baja": "El precio mundial de {que} baja un {n}"
         }
       },
       "sinDatos": "No hay datos de los recursos de este país.",
@@ -11233,7 +11299,9 @@
       "oro": "Oro",
       "plata": "Plata",
       "fosfatos": "Fosfatos",
-      "madera": "Madera"
+      "madera": "Madera",
+      "almacen": "Almacén y reservas",
+      "precio-mundial": "Precio mundial"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

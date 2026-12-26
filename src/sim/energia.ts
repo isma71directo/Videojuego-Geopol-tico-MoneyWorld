@@ -141,6 +141,8 @@ export interface Energia {
   /** Lo que gastan de más que en 2010 los centros de datos (TWh al año, Fase 48), y los megavatios de entonces. */
   centros?: [demas: number, de2010: number];
   gastoCombustibles?: number;
+  /** Lo que cuesta quemar carbón y uranio, frente a 2010 (Fase 51). */
+  minerales?: [carbon: number, nuclear: number];
   /** Los residuos nucleares (Fase 47). */
   residuos?: Residuos;
   /** La última vez que se avisó de que falta. */
@@ -220,7 +222,7 @@ export interface Produccion {
 const maximoDe = (tipo: TipoCentral, carga: number): number => Math.max(T[tipo].maximo, carga);
 /** Con lo que se produce una demanda (TWh), lo que se compra, lo que falta y lo que cuesta. */
 export function producir(
-  luz: Pick<Energia, 'base' | 'pagado' | 'red' | 'combustibles'>,
+  luz: Pick<Energia, 'base' | 'pagado' | 'red' | 'combustibles' | 'minerales'>,
   de2010: Energia2010,
   resto2010: number,
   potencia: Readonly<Record<TipoCentral, number>>,
@@ -269,11 +271,11 @@ export function producir(
   };
 }
 /** Lo que cuesta que funcione una central ($ de 2010 por MWh): sobre todo, lo que quema. */
-const loQueQuema = (luz: Pick<Energia, 'combustibles'>, tipo: TipoCentral): number =>
+const loQueQuema = (luz: Pick<Energia, 'combustibles' | 'minerales'>, tipo: TipoCentral): number =>
   T[tipo].variable * encareceLaCentral(luz, tipo);
 /** Lo que cuesta de media cada MWh que llega. */
 function loQueCuesta(
-  luz: Pick<Energia, 'base' | 'pagado' | 'combustibles'>,
+  luz: Pick<Energia, 'base' | 'pagado' | 'combustibles' | 'minerales'>,
   potencia: Readonly<Record<TipoCentral, number>>,
   genera: Readonly<Record<TipoCentral, number>>,
   compra: number,

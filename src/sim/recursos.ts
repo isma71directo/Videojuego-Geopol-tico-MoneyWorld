@@ -14,6 +14,9 @@
 import type { Azar } from './azar';
 import config from './config/recursos.json';
 import { cambiarEmpleo, moverSectores } from './economia';
+import { habitantes } from './demografia';
+import type { Energia } from './energia';
+import type { Explotacion } from './explotacion';
 import {
   paisDe,
   rentaPorHabitante,
@@ -104,14 +107,20 @@ export interface Recursos {
   /** Las veces que se ha buscado cada mineral en cada región. */
   buscado?: Record<string, number>;
   contador?: number;
-  /** Lo que valían la minería y el campo al empezar (dólares de 2010). */
-  base: { mineria: number; campo: number };
+  /** Lo que valían la minería, el campo y todo el país al empezar, y por habitante (dólares de 2010). */
+  base: { mineria: number; campo: number; pib?: number; renta?: number };
   /** Lo que ya han cambiado la minería, el campo y el empleo. */
   puesto: [mineria: number, campo: number, empleo: number];
   /** Lo que cuesta al Estado al año (dólares; negativo, lo que ingresa de más). */
   gasto?: number;
+  /** Los minerales que no se dejan vender fuera, y desde cuándo (Fase 51). */
+  veto?: Partial<Record<Mineral, string>>;
+  /** De quién son las empresas, lo que cobra el Estado y las reservas (Fase 51). */
+  explotacion?: Explotacion;
+  /** Lo que ha cambiado la producción del país por los precios del mundo (Fase 51). */
+  renta?: number;
 }
-export type ConRecursos = InfraCompleta & { recursos: Recursos };
+export type ConRecursos = InfraCompleta & { recursos: Recursos; energia?: Energia };
 export const conRecursos = <X extends EstadoConInfra & { recursos?: Recursos }>(
   estado: X | undefined,
 ): estado is X & ConRecursos =>
@@ -125,6 +134,15 @@ export const conRecursos = <X extends EstadoConInfra & { recursos?: Recursos }>(
 
 /** El precio de cada mineral frente a 2010. */
 export type Precios = Readonly<Partial<Record<Mineral, number>>>;
+/** Lo que hacen las empresas con los precios del mundo (src/sim/mercado-recursos.ts). */
+export interface Empuje {
+  /** Lo que amplían las minas al año (parte; negativo, las dejan caer). */
+  crece?: Partial<Record<Mineral, number>>;
+  /** Lo que encuentran al lado de lo que ya explotan, frente a lo normal. */
+  busca?: Partial<Record<Mineral, number>>;
+  /** Lo más que se saca, si no se deja vender fuera: lo que gasta el país. */
+  tope?: Partial<Record<Mineral, number>>;
+}
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const suma = (l: readonly number[]): number => l.reduce((t, n) => t + n, 0);
@@ -170,6 +188,8 @@ export function ponerRecursos({ paises }: Pick<Partida, 'paises'>): void {
       base: {
         mineria: Math.round(sectores.mineriaEnergia.valor),
         campo: Math.round(sectores.agricultura.valor),
+        pib: Math.round(estado.economia.pib),
+        renta: Math.round(estado.economia.pib / Math.max(1, habitantes(estado.demografia))),
       },
       puesto: [0, 0, 0],
     };
@@ -237,19 +257,23 @@ const alAnio = (l: readonly { coste: number; meses: number }[]): number =>
 /** Apunta en el presupuesto lo que cuestan las minas en obras, las búsquedas y las normas, y lo que se ingresa. */
 export function apuntarGastoRecursos(estado: ConRecursos, precios: Precios = {}): void {
   const { recursos: r, economia, presupuesto } = estado;
+  const x = r.explotacion;
   const era = suma(
     Object.entries(de2010(estado).minas).map(([que, l]) =>
       valeEn2010(que as Mineral, suma(l.map((y) => y[1]))),
     ),
   );
-  // (Las cantidades se guardan redondeadas: una diferencia mínima no cuenta.)
-  const cambia = valorDeMinas(estado, precios) - era;
+  // (Las cantidades se guardan redondeadas: una diferencia mínima no cuenta. Con lo que crece el país ya crecen los
+  // demás ingresos: para que las minas den de más, tienen que crecer algo.)
+  const crecido = Math.max(1, economia.pib / (r.base.pib ?? economia.pib)) ** E.crecido;
+  const cambia = valorDeMinas(estado, precios) - crecido * era;
   const deMas = Math.abs(cambia) < 2e-4 * era ? 0 : cambia;
   const gasto = Math.round(
     alAnio(r.obras ?? []) +
       alAnio(r.buscan ?? []) +
-      costeDeNormas(estado) -
-      E.estado * deMas * economia.nivelPrecios,
+      alAnio(x?.pagos ?? []) +
+      costeDeNormas(estado) +
+      ((x?.compras ?? 0) - (x?.ingresa ?? 0) - E.estado * deMas) * economia.nivelPrecios,
   );
   if (gasto) {
     r.gasto = gasto;
@@ -278,14 +302,18 @@ export const concienciaDe = (estado: InfraCompleta): number =>
 function mesDeMinas(
   estado: ConRecursos,
   azar: Azar | null,
+  { crece = {}, busca = {}, tope = {} }: Empuje,
 ): Pick<MesDeRecursos, 'agotadas' | 'accidentes'> {
   const agotadas: MesDeRecursos['agotadas'] = [];
   const accidentes: MesDeRecursos['accidentes'] = [];
   const { minas } = estado.recursos;
   for (const que of mineralesDe(estado)) {
     const m = minas[que]!;
-    const meta = R.veces[m.ritmo ?? 2]!;
+    const cabe = suma(m.hay.map((y) => y[1]));
+    const meta = Math.min(R.veces[m.ritmo ?? 2]!, cabe > 0 ? (tope[que] ?? Infinity) / cabe : 1);
     const hoy = m.va ?? 1;
+    const amplian = crece[que] ?? 0;
+    const repone = Math.min(A.reponeMas, A.repone * Math.max(0, busca[que] ?? 1));
     if (hoy !== meta) {
       const va = hoy + entre(meta - hoy, -R.alMes, R.alMes);
       if (Math.abs(va - 1) < 1e-9) delete m.va;
@@ -298,6 +326,8 @@ function mesDeMinas(
       const anios = queda / cap;
       // (Cuando queda poco, cada vez cuesta más sacarlo.)
       let puede = cap * (1 - (A.cae * entre(1 - anios / A.anios, 0, 1)) / 12);
+      // (Las empresas amplían donde queda para años; si no compensa, las dejan caer en todas partes.)
+      puede *= 1 + (amplian * (amplian > 0 ? entre(anios / A.anios - 1, 0, 1) : 1)) / 12;
       if (
         azar &&
         m.ritmo === 3 &&
@@ -306,7 +336,7 @@ function mesDeMinas(
         puede *= 0.85;
         accidentes.push({ que, k });
       }
-      y[2] = corto(Math.max(0, queda - (cap * veces * (1 - A.repone)) / 12), 7);
+      y[2] = corto(Math.max(0, queda - (cap * veces * (1 - repone)) / 12), 7);
       if (y[2] < A.cierra * puede) {
         agotadas.push({ que, k, valia: valeEn2010(que, cap) });
         puede = 0;
@@ -511,8 +541,9 @@ export function mesDeRecursos(
   estado: ConRecursos,
   azar: Azar | null,
   precios: Precios = {},
+  empuje: Empuje = {},
 ): MesDeRecursos {
-  const mes: MesDeRecursos = { ...mesDeMinas(estado, azar), ...mesDeObras(estado, azar) };
+  const mes: MesDeRecursos = { ...mesDeMinas(estado, azar, empuje), ...mesDeObras(estado, azar) };
   mesDeBosques(estado);
   const peces = mesDePesca(estado);
   if (peces) mes.peces = peces;

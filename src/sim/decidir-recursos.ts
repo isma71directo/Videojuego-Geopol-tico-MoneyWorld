@@ -7,9 +7,19 @@ import { avisar, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import config from './config/recursos.json';
 import { anotarDecision, tutelado, type TipoDecision } from './decisiones-ia';
+import {
+  avisarDelMercado,
+  decidirExplotacion,
+  esDeExplotacion,
+  explotacionDeLaIa,
+  mesDeExplotacion,
+  type AccionExplotacion,
+} from './decidir-explotacion';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import { semilla, zonasDe } from './infraestructuras';
+import type { Explotable, Quien } from './explotacion';
+import { empujeDe, mesDelMercado, notarPrecios } from './mercado-recursos';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { totalGastos, totalIngresos } from './presupuesto';
@@ -28,6 +38,7 @@ import {
   ponerYacimiento,
   valorDeMinas,
   type ConRecursos,
+  type Empuje,
   type NivelBosque,
   type NivelCriaderos,
   type NivelPesca,
@@ -57,11 +68,12 @@ export type AccionRecursos =
   | { mina: { que: Mineral; region: string; tamano: Tamano } }
   | { busca: { que: Mineral; region: string; gasto: Tamano } }
   | { cierra: { que: Mineral; region: string } }
-  | { deja: string };
+  | { deja: string }
+  | AccionExplotacion;
 
 /** Lo que se cuenta de una decisión sobre los recursos, o de lo que pasa con ellos. */
 export interface HechoRecursos {
-  que?: Mineral;
+  que?: Explotable;
   region?: string;
   ritmo?: [antes: NivelRitmo, ahora: NivelRitmo];
   bosque?: [antes: NivelBosque, ahora: NivelBosque];
@@ -73,6 +85,22 @@ export interface HechoRecursos {
   /** Lo que se ha encontrado, y si es poco, bastante o muchísimo. */
   hallado?: number;
   grande?: 0 | 1 | 2;
+  /** De quién eran y de quién son las empresas (Fase 51), y si se han pagado. */
+  quien?: [antes: Quien, ahora: Quien];
+  paga?: boolean;
+  /** Lo que cobra el Estado por venderlas (dólares). */
+  venta?: number;
+  /** La parte que cobra el Estado. */
+  cobra?: [antes: number, ahora: number];
+  /** La parte de lo que se vende en el mundo que se deja de vender, y a quién. */
+  parte?: number;
+  paises?: string[];
+  /** Los meses de gasto que se guardan. */
+  guarda?: [antes: number, ahora: number];
+  /** El precio de hace un año y el de ahora, si el país vende o compra, y lo que quita a la producción si falta. */
+  precio?: [antes: number, ahora: number];
+  vende?: boolean;
+  quita?: number;
 }
 
 type EstadoR = EstadoPais & ConRecursos;
@@ -80,8 +108,9 @@ const completo = (estado: EstadoPais | undefined): estado is EstadoR => conRecur
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 const decimas = (n: number): number => Math.round(10 * n) / 10 || 0;
 const suma = (l: readonly number[]): number => l.reduce((t, n) => t + n, 0);
-/** Los precios de los minerales frente a 2010 (se mueven desde la Fase 51). */
-const PRECIOS: Precios = {};
+/** Los precios de los minerales en el mundo, frente a 2010. */
+export const preciosDelMundo = ({ minerales }: Pick<Partida, 'minerales'>): Precios =>
+  minerales?.precio ?? {};
 
 // ── Lo que se manda ──
 
@@ -227,7 +256,7 @@ function cambiar(
   const primero = ritmos[0];
   const eraRitmo = primero ? (estado.recursos.minas[primero[0]]!.ritmo ?? 2) : 2;
   ponerCambio(estado, cambio);
-  apuntarGastoRecursos(estado, PRECIOS);
+  apuntarGastoRecursos(estado, preciosDelMundo(partida));
   const hecho = {
     ...Object.fromEntries(
       antes.filter(([k]) => cambio[k] !== undefined).map(([k, n]) => [k, [n, cambio[k]]]),
@@ -362,7 +391,7 @@ function abrir(
     quedan: c.meses,
     coste: c.coste,
   });
-  apuntarGastoRecursos(estado, PRECIOS);
+  apuntarGastoRecursos(estado, preciosDelMundo(partida));
   return anotarDecision(partida, pais, 'mina', {
     fecha,
     popularidad: c.popularidad,
@@ -420,7 +449,7 @@ function cerrar(
   m.saca = Number((suma(m.hay.map((z) => z[1])) * (m.va ?? R.veces[m.ritmo ?? 2]!)).toPrecision(5));
   estado.tesoreria -= c.coste;
   notarRecursos(estado);
-  apuntarGastoRecursos(estado, PRECIOS);
+  apuntarGastoRecursos(estado, preciosDelMundo(partida));
   return anotarDecision(partida, pais, 'minaCerrada', {
     fecha,
     popularidad: c.popularidad,
@@ -449,7 +478,7 @@ function dejar(
     r.buscan = r.buscan!.filter((b) => b !== busca);
     if (r.buscan.length === 0) delete r.buscan;
   }
-  apuntarGastoRecursos(estado, PRECIOS);
+  apuntarGastoRecursos(estado, preciosDelMundo(partida));
   const { que, region } = cual;
   return anotarDecision(partida, pais, obra ? 'minaCerrada' : 'busquedaNada', {
     fecha,
@@ -527,7 +556,7 @@ function buscar(
     quedan: meses,
     coste,
   });
-  apuntarGastoRecursos(estado, PRECIOS);
+  apuntarGastoRecursos(estado, preciosDelMundo(partida));
   return anotarDecision(partida, pais, 'busqueda', {
     fecha,
     popularidad: 0,
@@ -569,6 +598,7 @@ export function decidirRecursos(
   if ('mina' in accion) return abrir(partida, pais, estado, accion.mina, fecha);
   if ('busca' in accion) return buscar(partida, pais, estado, accion.busca, fecha);
   if ('cierra' in accion) return cerrar(partida, pais, estado, accion.cierra, fecha);
+  if (esDeExplotacion(accion)) return decidirExplotacion(partida, pais, accion, fecha);
   return dejar(partida, pais, estado, accion.deja, fecha);
 }
 
@@ -616,6 +646,7 @@ export function preverRecursos(
   cambio: CambioRecursos | null,
   anios: readonly number[],
   precios: Precios = {},
+  empuje: Empuje = {},
 ): PrevisionRecursos[] {
   const copia = structuredClone({
     economia: estado.economia,
@@ -630,7 +661,7 @@ export function preverRecursos(
   const salida: PrevisionRecursos[] = [];
   let mes = 0;
   for (const anio of anios) {
-    for (; mes < 12 * anio; mes++) mesDeRecursos(copia, null, precios);
+    for (; mes < 12 * anio; mes++) mesDeRecursos(copia, null, precios, empuje);
     salida.push(fotoDeRecursos(copia, precios));
   }
   return salida;
@@ -642,10 +673,14 @@ export function preverRecursos(
 export const sistemaRecursos: Sistema = (pasos, partida, azar) => {
   for (const { ritmo, fecha } of pasos) {
     if (ritmo !== 'mensual') continue;
+    mesDelMercado(partida, azar);
     for (const [id, estado] of Object.entries(partida.paises)) {
       if (!completo(estado)) continue;
       const esDelJugador = id === partida.jugador.paisId;
-      const mes = mesDeRecursos(estado, azar, PRECIOS);
+      const { minerales } = partida;
+      mesDeExplotacion(partida, id, estado, fecha);
+      const mes = mesDeRecursos(estado, azar, minerales?.precio, empujeDe(estado, id, minerales));
+      if (minerales) notarPrecios(estado, id, minerales, partida.combustibles?.precio);
       const zonas = zonasDe(estado);
       const partes = partesDe(estado);
       const contar = (
@@ -698,8 +733,12 @@ export const sistemaRecursos: Sistema = (pasos, partida, azar) => {
         }
       }
       if (mes.peces) avisarDeLosPeces(estado, mes.peces, contar);
-      if (!esDelJugador) comoIa(partida, id, estado, fecha, azar);
+      if (!esDelJugador) {
+        comoIa(partida, id, estado, fecha, azar);
+        if (fecha.slice(5, 7) === '01') explotacionDeLaIa(partida, id, estado, fecha, azar);
+      }
     }
+    avisarDelMercado(partida, fecha);
   }
 };
 function avisarDeLosPeces(
@@ -727,7 +766,9 @@ function comoIa(partida: Partida, pais: string, estado: EstadoR, fecha: string, 
   const alMes = (n: number): boolean => azar.probabilidad(n / 12);
   const zonas = zonasDe(estado);
   const hay = mineralesDe(estado);
-  if (hay.length > 0 && alMes(I.mina * (conciencia > 0.8 ? 0.4 : 1)) && !mercado?.quiebra) {
+  const caro = Math.max(0, ...hay.map((que) => partida.minerales?.lento[que] ?? 1));
+  const abren = I.mina * (conciencia > 0.8 ? 0.4 : 1) * entre(caro / 1.5, 1, 2.5);
+  if (hay.length > 0 && alMes(abren) && !mercado?.quiebra) {
     // Donde más queda por sacar. (Los países ricos casi nunca abren las que más ensucian.)
     const tamano = azar.elegir([0, 0, 1, 1, 2] as const);
     const sitios = hay.flatMap((que) =>
@@ -738,7 +779,9 @@ function comoIa(partida: Partida, pais: string, estado: EstadoR, fecha: string, 
             const da = impedimentoMina(estado, que, region, tamano)
               ? 0
               : valeEn2010(que, sacariaUnaMina(estado, que, region, tamano));
-            return { que, region, tamano, da: da * (0.3 + azar.siguiente()) };
+            // (Se busca lo que está caro.)
+            const precio = partida.minerales?.lento[que] ?? 1;
+            return { que, region, tamano, da: da * precio ** 1.5 * (0.3 + azar.siguiente()) };
           }),
     );
     const mejor = sitios.sort((a, b) => b.da - a.da)[0];

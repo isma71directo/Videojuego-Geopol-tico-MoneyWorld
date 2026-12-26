@@ -790,6 +790,8 @@ export function abrirPantallaMapa(
           partida.monedasPropias = mensaje.partida.monedasPropias;
           partida.salidas = mensaje.partida.salidas;
           partida.politicaMonetaria = mensaje.partida.politicaMonetaria;
+          partida.combustibles = mensaje.partida.combustibles;
+          partida.minerales = mensaje.partida.minerales;
           // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
           partida.fecha = mensaje.partida.fecha;
           refrescarEconomiaEnVivo();

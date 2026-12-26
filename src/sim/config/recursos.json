@@ -15,8 +15,8 @@
     "plata": { "unidad": "t", "precio": 650000, "sucio": 0.9 },
     "fosfatos": { "unidad": "Mt", "precio": 110000000, "sucio": 1.1 }
   },
-  "$comentarioAgota": "Las minas: cuando a un yacimiento le quedan menos de «anios» años, se saca cada vez menos (hasta «cae» al año); con menos de «cierra» años, se cierra. «repone»: la parte de lo que se saca que las empresas encuentran al lado de lo que ya explotan.",
-  "agota": { "anios": 9, "cae": 0.2, "cierra": 0.4, "repone": 0.45 },
+  "$comentarioAgota": "Las minas: cuando a un yacimiento le quedan menos de «anios» años, se saca cada vez menos (hasta «cae» al año); con menos de «cierra» años, se cierra. «repone»: la parte de lo que se saca que las empresas encuentran al lado de lo que ya explotan (con buenos precios, más, hasta «reponeMas»).",
+  "agota": { "anios": 9, "cae": 0.2, "cierra": 0.4, "repone": 0.45, "reponeMas": 0.9 },
   "$comentarioRitmo": "Lo que se saca si el Gobierno manda parar, sacar menos, lo normal o sacar más, lo que se tarda en llegar (parte al mes), lo que gusta en un país que viva de ello, y la probabilidad de un accidente grave al año si se fuerza.",
   "ritmo": {
     "veces": [0, 0.8, 1, 1.2],
@@ -83,7 +83,7 @@
       "ayuda": [0, 0.05, 0.13]
     }
   },
-  "$comentarioEfectos": "Lo que se nota. «mineria» y «campo»: la parte de lo que se saca de más o de menos que se añade a esos sectores, y sus límites; «tierra»: lo que rinde la tierra nueva; «empleo»: los puestos de trabajo por cada dólar, frente a lo que produce el país; «estado»: la parte que ingresa el Estado; «ambiente»: puntos de medio ambiente por las minas (por cada tanto por uno del PIB), los bosques y los peces, con sus límites.",
+  "$comentarioEfectos": "Lo que se nota. «mineria» y «campo»: la parte de lo que se saca de más o de menos que se añade a esos sectores, y sus límites; «tierra»: lo que rinde la tierra nueva; «empleo»: los puestos de trabajo por cada dólar, frente a lo que produce el país; «estado»: la parte que ingresa el Estado, y «crecido», lo que tienen que crecer para que ingrese de más si crece el país; «ambiente»: puntos de medio ambiente por las minas (por cada tanto por uno del PIB), los bosques y los peces, con sus límites.",
   "efectos": {
     "mineria": 0.75,
     "campo": 0.7,
@@ -91,6 +91,7 @@
     "tierra": 0.3,
     "empleo": 0.4,
     "estado": 0.14,
+    "crecido": 0.4,
     "ambiente": { "minas": 90, "bosque": 40, "peces": 10, "limites": [-14, 8] }
   },
   "$comentarioIa": "Los demás países: la probabilidad al año de tomar cada decisión.",

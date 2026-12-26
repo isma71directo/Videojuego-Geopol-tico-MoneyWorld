@@ -116,6 +116,8 @@ import cristales from './iconos/cristales.svg?raw';
 import gema from './iconos/gema.svg?raw';
 import lingote from './iconos/lingote.svg?raw';
 import banco from './iconos/banco.svg?raw';
+import almacen from './iconos/almacen.svg?raw';
+import precioMundial from './iconos/precio-mundial.svg?raw';
 import bolsa from './iconos/bolsa.svg?raw';
 import ampliar from './iconos/ampliar.svg?raw';
 import reducir from './iconos/reducir.svg?raw';
@@ -293,6 +295,8 @@ const ICONOS = {
   lingote,
   banco,
   bolsa,
+  almacen,
+  'precio-mundial': precioMundial,
   tipoSube,
   tipoBaja,
   ampliar,

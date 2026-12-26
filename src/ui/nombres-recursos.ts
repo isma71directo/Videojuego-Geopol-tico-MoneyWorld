@@ -1,11 +1,13 @@
 /** Los nombres y las cifras de los recursos naturales (Fase 50), para las noticias, los avisos y sus pantallas. */
-import { enteros } from '../compartido/formato';
+import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import config from '../sim/config/recursos.json';
 import type { HechoRecursos } from '../sim/decidir-recursos';
-import type { Mineral, Recurso } from '../sim/recursos-2010';
+import { esMineral, type Mineral, type Recurso } from '../sim/recursos-2010';
 import { nombreRegion } from '../sim/regiones';
+import { porCiento } from './gobierno-piezas';
+import { nombrePais } from './hechos-vista';
 import type { NombreIcono } from '../av/iconos';
 
 const g = 'juego.recursos';
@@ -32,7 +34,8 @@ export const ICONO_RECURSO = {
 } as const satisfies Record<Recurso, NombreIcono>;
 export const nombreRecurso = (que: Recurso): string => t(`${g}.nombres.${que}`);
 /** En medio de una frase: «el cobre» no, «cobre». */
-const enFrase = (que: Mineral): string => nombreRecurso(que).toLocaleLowerCase('es');
+export const enFrase = (que: Recurso): string => nombreRecurso(que).toLocaleLowerCase('es');
+const enumerar = new Intl.ListFormat('es', { type: 'conjunction' });
 
 const TONELADAS: Record<string, number> = { t: 1, kt: 1e3, Mt: 1e6 };
 const conComa = (n: number): string =>
@@ -49,11 +52,31 @@ export function enToneladas(toneladas: number): string {
 /** «ordena parar las minas de cobre», «protege los bosques»… */
 function loQueDecide(h: HechoRecursos): string {
   const n = `${g}.noticia`;
+  if (h.que && h.cobra) {
+    const [antes, ahora] = h.cobra;
+    return t(`${n}.cobra.${ahora > antes ? 'sube' : 'baja'}`, {
+      que: enFrase(h.que),
+      antes: porCiento(antes),
+      ahora: porCiento(ahora),
+    });
+  }
+  if (h.que && h.quien && h.quien[1] !== 'estado') {
+    return t(`${n}.quien.${h.quien[1]}`, { que: enFrase(h.que) });
+  }
   if (h.ritmo && h.que) return t(`${n}.ritmo.${h.ritmo[1]}`, { que: enFrase(h.que) });
   if (h.bosque) return t(`${n}.bosque.${h.bosque[1]}`);
   if (h.pesca) return t(`${n}.pesca.${h.pesca[1]}`);
   if (h.criaderos) return t(`${n}.criaderos.${h.criaderos[1]}`);
   return '';
+}
+/** «El precio mundial de cobre sube un 45 %». */
+function cambioDePrecio({ que, precio }: HechoRecursos): string {
+  if (!que || !precio) return '';
+  const cambia = precio[1] / precio[0] - 1;
+  return t(`${g}.noticia.precio.${cambia >= 0 ? 'sube' : 'baja'}`, {
+    que: enFrase(que),
+    n: porCiento(Math.abs(cambia)),
+  });
 }
 /** Lo que hace falta para el titular. */
 export function datosDeRecursos(
@@ -64,10 +87,46 @@ export function datosDeRecursos(
   return {
     decisionRecursos: loQueDecide(h),
     mineral: h.que ? enFrase(h.que) : '',
+    precioMineral: cambioDePrecio(h),
     // (En un país sin regiones, en el país entero.)
     ...(h.region !== undefined ? { region: h.region ? nombreRegion(h.region) : pais } : {}),
     hallazgo: h.grande === undefined ? '' : t(`${g}.hallazgo.${h.grande}`),
   };
+}
+type Cifras = [id: string, valor: string, tono: 'bien' | 'mal' | 'neutro'][];
+/** Las de quién los explota y del precio (Fase 51). */
+function cifrasDelMercado(h: HechoRecursos, tipo: string): Cifras {
+  const cifras: Cifras = [];
+  if (h.cobra) {
+    cifras.push(['mineralCobra', `${porCiento(h.cobra[0])} → ${porCiento(h.cobra[1])}`, 'neutro']);
+  }
+  if (h.paga === false) {
+    cifras.push(['mineralPaga', t('juego.hechos.datos.mineralSinPagar'), 'mal']);
+  }
+  if (h.venta) cifras.push(['mineralVenta', dolares(h.venta), 'bien']);
+  if (h.parte) cifras.push(['mineralParte', porCiento(h.parte), 'neutro']);
+  if (h.paises?.length) {
+    cifras.push(['mineralCompran', enumerar.format(h.paises.map(nombrePais)), 'neutro']);
+  }
+  if (h.guarda) cifras.push(['mineralGuarda', `${h.guarda[0]} → ${h.guarda[1]}`, 'neutro']);
+  if (h.precio) {
+    const [antes, ahora] = h.precio;
+    const signo = (n: number): string => `${n >= 1 ? '+' : '−'}${porCiento(Math.abs(n - 1))}`;
+    cifras.push(['mineralPrecio', `${signo(antes)} → ${signo(ahora)}`, 'neutro']);
+    if (tipo === 'precioMineral') {
+      const sube = ahora > antes;
+      const efecto = h.vende ? (sube ? 'Gana' : 'Pierde') : sube ? 'Cuesta' : 'Ahorra';
+      cifras.push([
+        'mineralEfecto',
+        t(`juego.hechos.datos.mineralEfecto${efecto}`),
+        h.vende === sube ? 'bien' : 'mal',
+      ]);
+    }
+  }
+  if (h.quita) {
+    cifras.push(['mineralQuita', `−${(100 * h.quita).toFixed(1).replace('.', ',')} %`, 'mal']);
+  }
+  return cifras;
 }
 /** Las cifras de un hecho sobre los recursos. */
 export function cifrasDeRecursos(
@@ -76,11 +135,14 @@ export function cifrasDeRecursos(
 ): [id: string, valor: string, tono: 'bien' | 'mal' | 'neutro'][] {
   if (!h) return [];
   const cifras: ReturnType<typeof cifrasDeRecursos> = [];
-  if (h.que && h.saca) {
+  cifras.push(...cifrasDelMercado(h, tipo));
+  if (h.que && esMineral(h.que) && h.saca) {
     const cierra = tipo === 'minaCerrada';
     cifras.push([cierra ? 'minaSacaba' : 'minaSaca', cantidadDe(h.que, h.saca), 'neutro']);
   }
-  if (h.que && h.hallado) cifras.push(['yacimientoHallado', cantidadDe(h.que, h.hallado), 'bien']);
+  if (h.que && esMineral(h.que) && h.hallado) {
+    cifras.push(['yacimientoHallado', cantidadDe(h.que, h.hallado), 'bien']);
+  }
   if (h.meses) {
     const id = { busqueda: 'busquedaMeses', protestaMina: 'minaRetraso' }[tipo] ?? 'minaMeses';
     cifras.push([
