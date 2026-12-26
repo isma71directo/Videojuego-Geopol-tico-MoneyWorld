@@ -7,6 +7,25 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.57.0 - 2026-12-26
+
+Fase 56: flujos de comercio entre países.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Socios»:** lo que se vende y se compra a cada país, de qué sectores, qué parte del total es y por qué cambia.
+- **Los clientes cuentan:** si un país entra en crisis, compra menos a todos los que le venden, y se nota en la producción y en el empleo. Vender casi todo a un solo país es un riesgo, y los asesores avisan.
+- **Pestaña «Abrir mercados»:** misiones comerciales a un país para un sector, con la probabilidad de que salgan bien, a medias o mal, y de qué depende. Cuestan dinero aunque salgan mal.
+- **Seguro para los exportadores,** con tres niveles.
+- **Los demás países** también envían misiones, ponen seguros y quitan clientes.
+- **Mapa:** capa «Comercio», con líneas en movimiento hacia los mayores clientes y proveedores del país seleccionado.
+- **Ficha de cada país:** lo que se comercia con él.
+- **Un icono y un sonido nuevos.**
+
+### Corregido
+
+- Tres pruebas automáticas tardaban demasiado en el servidor de GitHub y daban error sin que fallara nada: ahora tardan menos.
+
 ## 0.56.0 - 2026-12-26
 
 Fase 55: inversión extranjera y fusiones.

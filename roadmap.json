@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.56.0",
-  "actualizado": "2026-12-26T15:55:00Z",
-  "faseActiva": "fase-56",
+  "versionActual": "0.57.0",
+  "actualizado": "2026-12-26T15:58:48Z",
+  "faseActiva": "fase-57",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 56 (comercio: flujos) hecha: con quién comercia cada país y de qué sectores, cómo cambia cada mes, misiones comerciales, seguro para los exportadores y líneas en el mapa. Queda cerrarla.",
-    "siguientePaso": "Cerrar la Fase 56 (v0.57.0): GDD, versión y PR.",
+    "resumen": "Cerrada la Fase 56 (v0.57.0): el comercio con cada país y por sectores, los clientes que entran en crisis, las misiones comerciales, el seguro para los exportadores, los países que quitan clientes y la capa «Comercio» del mapa.",
+    "siguientePaso": "Fase 57 (comercio: política comercial): f57-t1, los contratos de exportación e importación.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.56.0 (fases 36 a 55). Mientras tanto se sigue con la Fase 56 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49) y 56 (50 a 53), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.57.0 (fases 36 a 56). Mientras tanto se sigue con la Fase 57 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53) y 57 (54 en adelante), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2746,7 +2746,7 @@
       "dependeDe": ["fase-55"],
       "hechoCuando": "El comercio conecta las economías del mundo",
       "pruebaJugador": "Ver en el mapa los principales socios de España",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f56-t1",
@@ -2765,7 +2765,7 @@
         {
           "id": "f56-t3",
           "titulo": "Audiovisual: líneas animadas de los flujos comerciales en el mapa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
@@ -5954,6 +5954,19 @@
         "Fusiones y compras desde fuera: autorizar, poner condiciones o impedir",
         "Se pueden cerrar sectores a las empresas de fuera, con un coste en confianza y atractivo",
         "En el mapa, el emblema de la empresa viaja de un país a otro cuando llega o se va"
+      ]
+    },
+    {
+      "version": "0.57.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Economía › Comercio: con qué países se comercia, cuánto se les vende y se les compra y de qué sectores",
+        "Si un cliente importante entra en crisis, bajan las ventas, la producción y el empleo; depender de un solo país es un riesgo",
+        "Misiones comerciales para abrir mercados, con la probabilidad de que salgan bien y de qué depende",
+        "Un seguro para los exportadores: el Estado paga una parte de lo que se pierde si los clientes compran menos",
+        "Los demás países también buscan clientes y pueden quitarlos",
+        "Capa «Comercio» en el mapa: líneas en movimiento hacia los mayores clientes y proveedores del país seleccionado",
+        "En la ficha de cada país, lo que se comercia con él"
       ]
     }
   ]

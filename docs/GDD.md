@@ -1417,6 +1417,19 @@ Están en **Economía › Sectores y empresas › Sectores**, para cualquier pa�
 - **OMC:** pertenencia y litigios por aranceles abusivos.
 - **Indicadores:** balanza comercial, principales socios, dependencia de un proveedor (riesgo).
 
+### 6.10 bis Cómo funcionan los flujos comerciales (Fase 56)
+
+Está en **Economía › Comercio**, en dos pestañas; también se llega desde la ficha de cada país.
+
+- **Socios:** lo que se vende y lo que se compra fuera, y la lista de países, que se ordena por lo que se les vende, por lo que se les compra o por la diferencia. Al elegir un país se ve qué sectores le venden, cuáles se le compran y por qué han cambiado las ventas.
+- **De qué depende lo que se vende.** De lo que compran los clientes: si un país entra en crisis, compra menos a todos los que le venden, cada uno según lo que pesa en sus ventas. También de los precios, los costes y la moneda (6.1), y de lo que se haya hecho en cada mercado. Lo que ya es normal deja de contar con los años: solo mueven las cuentas los cambios.
+- **Depender de un solo país** (más del 30 % de las ventas) es un riesgo. Se avisa en la pantalla y, cuando un cliente importante compra menos, los asesores lo cuentan y proponen abrir otros mercados.
+- **Abrir mercados:** una misión comercial a un país para un sector. Dura un año y puede haber dos a la vez; al mismo país no se vuelve hasta pasados dos años. Se ve antes la probabilidad de que salga bien, a medias o mal, y de qué depende: lo bueno que es el sector propio, si allí hace falta, la distancia, la moneda, los acuerdos, los precios y si ese país está en crisis. Cuesta dinero, salga bien o mal.
+- **Lo que se gana en un mercado lo pierden los demás** que venden allí, y se va perdiendo si no se cuida (la mitad en unos ocho años).
+- **Seguro para los exportadores,** con tres niveles: ninguno, básico y amplio. El Estado paga una parte de lo que se pierde si los clientes compran menos. Cuesta dinero aunque no pase nada, y solo se cambia cada seis meses.
+- **Los demás países** envían misiones, ponen seguros y quitan clientes con las mismas reglas.
+- **En el mapa,** la capa «Comercio» une al país seleccionado con sus mayores clientes (azul) y proveedores (ámbar). La línea es más gruesa cuanto más dinero pasa por ella, y las marcas avanzan hacia quien compra. Los demás países se colorean por lo que pesan en su comercio.
+
 ### 6.11 Sanidad
 
 - **Indicadores:** esperanza de vida, mortalidad infantil, médicos y enfermeros por cada 1.000 habitantes, camas por cada 1.000 habitantes, listas de espera, gasto sanitario (% PIB), cobertura (pública universal / mixta / privada).
@@ -2822,10 +2835,10 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Objetivo:** flujos comerciales entre países (6.10).
 **Tareas**
 1. Matriz de comercio bilateral inicial (datos de 2010 o modelo de gravedad).
-2. Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones.
+2. Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones. Misiones comerciales para abrir mercados y seguro para los exportadores (decisión de esta fase).
 3. **Audiovisual:** líneas animadas de los flujos comerciales en el mapa.
 
-**Tests:** el comercio inicial de cada país cuadra con su comercio de 2010 en % del PIB.
+**Tests:** el comercio inicial de cada país cuadra con su comercio de 2010 en % del PIB; si un gran cliente entra en crisis, bajan las ventas y la producción; una misión puede salir mal y se paga igual.
 **Prueba en el PC:** ver en el mapa los principales socios de España.
 **Hecho cuando:** el comercio conecta las economías del mundo.
 
@@ -3814,6 +3827,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | El atractivo del país (de 0 a 100, con nueve motivos) decide cuántas llegan y cuántas se van. Lo que había en 2010 no mueve nada por sí solo: solo los cambios | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Las grandes empresas que amenazan con irse tienen nombre, motivo y destino; si se van, cierran aquí y abren en el otro país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Las fusiones y las compras desde fuera se autorizan, se autorizan con condiciones o se impiden. Se pueden cerrar sectores a los de fuera, con un coste en confianza y atractivo | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | El comercio se ve socio a socio: cuánto se le vende, cuánto se le compra, de qué sectores y qué parte del total es, con una capa del mapa que lo dibuja | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Ya en esta fase se abren mercados: misiones comerciales a un país para un sector y un seguro para los exportadores. Los contratos, los aranceles y los tratados llegan en la Fase 57 | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Vender casi todo a un solo país es un riesgo: si ese país compra menos, bajan las ventas, la producción y el empleo, y los asesores avisan | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Los clientes se ganan y se pierden: lo que un país gana en un mercado lo pierden los demás que venden allí, y otros países también lo intentan | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
 
 ---
 
