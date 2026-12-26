@@ -230,8 +230,10 @@ describe('después de pedir', () => {
 describe('la IA y el motor', () => {
   it('la IA pide alguno de vez en cuando, y a veces lo gasta en gustar', () => {
     const fines = new Set<Fin>();
+    // (Copiar una partida cuesta mucho menos que crearla.)
+    const recien = nueva('DEU', 'ESP');
     for (let semilla = 1; semilla <= 30; semilla++) {
-      const { partida: otra, pais: deu } = nueva('DEU', 'ESP');
+      const { partida: otra, pais: deu } = structuredClone(recien);
       deu.postura = semilla % 2 ? 'derroche' : 'prudente';
       const suerte = { ...crearAzar(semilla), probabilidad: (p: number) => p < 0.02 || p >= 0.5 };
       sistemaProyectos([{ ritmo: 'mensual', fecha: '2010-02-01' }] as never, otra, suerte);

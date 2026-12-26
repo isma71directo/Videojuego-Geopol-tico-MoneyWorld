@@ -302,6 +302,13 @@ export const DECISIONES_HACIENDA = {
   compraBloqueada: 'industria',
   operacionRota: 'industria',
   empresaSeVa: 'industria',
+  // El comercio con otros países (src/sim/decidir-comercio.ts).
+  misionComercial: 'exteriores',
+  misionLogra: 'exteriores',
+  misionFalla: 'exteriores',
+  seguroExportacion: 'exteriores',
+  clienteCae: 'exteriores',
+  rivalGana: 'exteriores',
   bosques: 'medioambiente',
   pesca: 'agricultura',
   pescaAgotada: 'agricultura',
@@ -448,6 +455,7 @@ export function anotarDecision(
     ramas?: Acontecimiento['ramas'];
     industria?: Acontecimiento['industria'];
     empresa?: Acontecimiento['empresa'];
+    comercio?: Acontecimiento['comercio'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -496,6 +504,7 @@ export function anotarDecision(
     ...(datos.ramas ? { ramas: datos.ramas } : {}),
     ...(datos.industria ? { industria: datos.industria } : {}),
     ...(datos.empresa ? { empresa: datos.empresa } : {}),
+    ...(datos.comercio ? { comercio: datos.comercio } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

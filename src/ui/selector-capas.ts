@@ -24,6 +24,7 @@ const ICONO_CAPA: Record<string, NombreIcono> = {
   alquiler: 'vivienda',
   agua: 'grifo',
   recursos: 'mina',
+  comercio: 'comercio',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',

@@ -215,6 +215,7 @@ const CAMBIA_AL_DECIDIR = {
   ramas: true,
   empresas: true,
   inversores: true,
+  comercio: true,
   alerta: true,
   deudaAjena: true,
   pedido: true,

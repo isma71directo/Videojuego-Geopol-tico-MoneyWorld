@@ -236,7 +236,8 @@
     "comercio": {
       "icono": "comercio",
       "pestanas": {
-        "socios": 57,
+        "socios": 56,
+        "mercados": 56,
         "politica": 57
       }
     },
@@ -473,6 +474,7 @@
     "53": "Política industrial",
     "54": "Empresas",
     "55": "Inversión extranjera y fusiones",
+    "56": "Comercio: flujos",
     "57": "Comercio: política comercial",
     "58": "Relaciones internacionales",
     "59": "Acciones diplomáticas",

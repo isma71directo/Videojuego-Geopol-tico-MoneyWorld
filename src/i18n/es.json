@@ -485,7 +485,12 @@
           "unidad": "Parte del mundo",
           "unidadViva": "Parte del mundo"
         },
-        "sinNada": "Nada"
+        "sinNada": "Nada",
+        "comercio": {
+          "nombre": "Comercio",
+          "unidad": "Parte del comercio con el país elegido (%)",
+          "unidadViva": "Parte del comercio con el país elegido (%)"
+        }
       },
       "menu": {
         "etiqueta": "Acciones del mapa",
@@ -850,7 +855,11 @@
         "pestanas": {
           "socios": {
             "titulo": "Socios",
-            "texto": "Los socios comerciales principales y las dependencias de cada producto."
+            "texto": "Con qué países se comercia, qué se les vende y qué se les compra."
+          },
+          "mercados": {
+            "titulo": "Abrir mercados",
+            "texto": "Misiones comerciales para vender más fuera y seguro para las empresas que exportan."
           },
           "politica": {
             "titulo": "Política comercial",
@@ -4275,6 +4284,36 @@
           "nombre": "Una gran empresa se va",
           "titular": "{empresa} se va a {paisA}",
           "texto": "Cierra en el país y abre allí porque {motivoEmpresa}. Su sector lo notará durante años."
+        },
+        "misionComercial": {
+          "nombre": "Misión comercial",
+          "titular": "{pais} envía una misión comercial a {paisCon}",
+          "texto": "Durante un año se buscarán allí compradores para un sector: {sectorComercio}."
+        },
+        "misionLogra": {
+          "nombre": "Misión comercial con éxito",
+          "titular": "{paisCon} comprará más a {pais}",
+          "texto": "{comoSale} Sector: {sectorComercio}. Las ventas nuevas se pierden poco a poco si no se cuidan."
+        },
+        "misionFalla": {
+          "nombre": "Misión comercial sin éxito",
+          "titular": "La misión comercial a {paisCon} termina sin acuerdos",
+          "texto": "No ha encontrado compradores para el sector: {sectorComercio}. El dinero gastado no se recupera."
+        },
+        "seguroExportacion": {
+          "nombre": "Seguro a la exportación",
+          "titular": "{seguroTitular}",
+          "texto": "{seguroTexto}"
+        },
+        "clienteCae": {
+          "nombre": "Un buen cliente compra menos",
+          "titular": "{paisCon} compra menos a {pais}",
+          "texto": "En un año, sus compras en el exterior han bajado un {cambioComercio}. Las empresas que venden allí producen menos y contratan menos."
+        },
+        "rivalGana": {
+          "nombre": "Otro país gana clientes",
+          "titular": "{pais} gana ventas en {paisCon}",
+          "texto": "Una misión comercial ha abierto ese mercado a sus empresas. Sector: {sectorComercio}. Los demás países que venden allí pierden clientes."
         }
       },
       "clases": {
@@ -4414,7 +4453,10 @@
         "empresaInvierte": "Inversión",
         "empresaDe": "De",
         "empresaOferta": "Oferta",
-        "empresaFuturos": "Empleos previstos"
+        "empresaFuturos": "Empleos previstos",
+        "comercioNuevas": "Ventas nuevas al año",
+        "comercioPerdidas": "Ventas perdidas al año",
+        "comercioParte": "Parte de lo que se vende fuera"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -6180,6 +6222,10 @@
         "servicio": {
           "titulo": "{ministerio}: el servicio es deficiente",
           "texto": "Su calidad es de {valor} sobre 100. Resta popularidad y aumenta los daños cuando ocurre algo."
+        },
+        "clientes": {
+          "titulo": "El {valor} de lo que se vende fuera va a {pais}",
+          "texto": "Si ese país entra en crisis o deja de comprar, la producción y el empleo bajarán. Conviene vender más a otros."
         }
       },
       "soluciones": {
@@ -6222,6 +6268,10 @@
         "recompra": {
           "titulo": "Recomprar deuda por {n}",
           "texto": "Baja la deuda y se pagan menos intereses. El dinero sale de la tesorería."
+        },
+        "mision": {
+          "titulo": "Enviar una misión comercial a {pais}",
+          "texto": "Durante un año buscará compradores para un sector: {sector}. No siempre sale bien."
         }
       },
       "cifras": {
@@ -6234,7 +6284,9 @@
         "saca": "Se retiran",
         "pierde": "Se pierden",
         "confianza": "Confianza de las empresas",
-        "bien": "{n} de que salga bien"
+        "bien": "{n} de que salga bien",
+        "ventas": "Ventas nuevas al año",
+        "probabilidad": "Probabilidad"
       },
       "etiqueta": "Asesoría de {area}"
     },
@@ -8029,7 +8081,8 @@
           "finAccion": "Fin de una medida: {accion}",
           "empresa": "Último día para decidir sobre {empresa}",
           "proyecto": "{empresa} decide dónde abrir",
-          "operacion": "Último día para decidir sobre {empresa}"
+          "operacion": "Último día para decidir sobre {empresa}",
+          "mision": "Fin de la misión comercial a {pais}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -12366,6 +12419,150 @@
         "condiciones": "Durante cuatro años no podrá despedir, subir precios por la unión ni irse a otro país.",
         "bloquear": "El Gobierno lo impide."
       }
+    },
+    "comercio": {
+      "sinDatos": "No hay datos del comercio de este país.",
+      "noticia": {
+        "bien": "La misión ha encontrado los compradores que buscaba.",
+        "medias": "La misión ha encontrado menos compradores de los esperados.",
+        "seguro": {
+          "0": {
+            "titular": "{pais} retira el seguro a sus exportadores",
+            "texto": "Si un cliente deja de comprar, las empresas soportarán toda la pérdida."
+          },
+          "1": {
+            "titular": "{pais} asegura a sus exportadores",
+            "texto": "Si los clientes de otros países compran menos, el Estado pagará una parte de la pérdida."
+          },
+          "2": {
+            "titular": "{pais} amplía el seguro a sus exportadores",
+            "texto": "Si los clientes de otros países compran menos, el Estado pagará más de la mitad de la pérdida."
+          }
+        }
+      },
+      "cifras": {
+        "vende": "Vende fuera al año",
+        "compra": "Compra fuera al año",
+        "saldo": "Diferencia",
+        "clientes": "Por lo que compran los clientes",
+        "gana": "Por clientes ganados o perdidos",
+        "desde": "Ventas fuera desde 2010"
+      },
+      "socios": {
+        "titulo": "Con quién se comercia",
+        "nota": "Al seleccionar un país se ve qué se le vende, qué se le compra y por qué cambia.",
+        "ver": "Ordenar por",
+        "orden": {
+          "vende": "Lo que se le vende",
+          "compra": "Lo que se le compra",
+          "saldo": "La diferencia"
+        },
+        "pais": "País",
+        "vende": "Se le vende",
+        "compra": "Se le compra",
+        "saldo": "Diferencia",
+        "cambio": "Desde 2010",
+        "otros": "Los demás países",
+        "total": "Total",
+        "mas": "Ver más países",
+        "menos": "Ver menos países",
+        "depende": "El {n} de las ventas fuera va a {pais}. Si ese país entra en crisis, se notará en la producción y en el empleo.",
+        "reparte": "Las ventas están repartidas: el mayor cliente, {pais}, compra el {n}."
+      },
+      "detalle": {
+        "titulo": "Comercio con {pais}",
+        "seVende": "Qué se le vende",
+        "seCompra": "Qué se le compra",
+        "porque": "Por qué cambia lo que se le vende",
+        "motivos": {
+          "compra": "Lo que compra fuera",
+          "lazos": "Misiones comerciales",
+          "rivales": "Lo que ganan allí otros países"
+        },
+        "motivosAyuda": {
+          "compra": "Si le va bien, compra más a todos; si entra en crisis, compra menos.",
+          "lazos": "Lo ganado con las misiones se pierde poco a poco si no se cuida.",
+          "rivales": "Lo que otros países venden de más allí se lo quitan a los demás."
+        },
+        "igual": "Se le vende lo mismo que en 2010.",
+        "mapa": "Ver en el mapa",
+        "mision": "Enviar una misión comercial",
+        "suParte": "Es el {vende} de lo que se vende fuera y el {compra} de lo que se compra."
+      },
+      "evolucion": {
+        "titulo": "Lo que se vende y se compra fuera",
+        "ventas": "Ventas",
+        "compras": "Compras"
+      },
+      "mision": {
+        "titulo": "Misión comercial",
+        "nota": "Empresas y Gobierno viajan juntos para encontrar compradores para un sector. Dura {n} meses y puede haber {max} a la vez. Lo que se gana allí lo pierden otros países, y con los años se va perdiendo si no se cuida.",
+        "sector": "Sector",
+        "pais": "País",
+        "mejores": "Dónde se vendería más",
+        "otroSector": "Otro sector",
+        "otros": "Otro país",
+        "coste": "Cuesta",
+        "vende": "Ventas nuevas al año",
+        "bien": "Sale bien",
+        "medias": "Sale a medias",
+        "mal": "Sale mal",
+        "enviar": "Enviar la misión",
+        "por": "De qué depende",
+        "razones": {
+          "base": "Lo normal",
+          "encaje": "Lo bien que se produce en el país",
+          "falta": "Lo que necesita comprar",
+          "cerca": "Distancia, frontera y moneda",
+          "acuerdo": "Acuerdo comercial",
+          "moneda": "Precio de la moneda",
+          "saturado": "Ya se le vende mucho",
+          "seguida": "Misiones anteriores",
+          "crisis": "Cómo va su economía"
+        },
+        "no": {
+          "ya": "Ya hay una misión en ese país.",
+          "muchas": "Ya hay {max} misiones en marcha.",
+          "pronto": "Se podrá volver a ese país el {fecha}.",
+          "imposible": "No se puede enviar una misión a ese país.",
+          "dinero": "No hay dinero suficiente en la tesorería."
+        },
+        "enMarcha": "En marcha",
+        "hasta": "Termina el {fecha}",
+        "ninguna": "No hay ninguna misión en marcha."
+      },
+      "seguro": {
+        "titulo": "Seguro a la exportación",
+        "nota": "Si los clientes de otros países compran menos, el Estado paga una parte de lo que pierden las empresas. Cuesta dinero aunque no pase nada.",
+        "niveles": {
+          "0": "Sin seguro",
+          "1": "Básico",
+          "2": "Amplio"
+        },
+        "cubre": "Cubre",
+        "prima": "Cuesta al año",
+        "pierde": "Se dejaría de vender",
+        "paga": "Pagaría el Estado",
+        "si": "Si los clientes compran un 10 % menos:",
+        "poner": "Poner este seguro",
+        "quitar": "Retirar el seguro",
+        "actual": "En vigor",
+        "espera": "Se puede cambiar desde el {fecha}.",
+        "ahora": "Ahora cuesta {n} al año."
+      },
+      "ficha": {
+        "con": "Comercio con {pais}",
+        "propio": "Mayores clientes",
+        "leCompra": "Compra al año",
+        "leVende": "Vende al año",
+        "ver": "Ver el comercio"
+      },
+      "verSocio": "Ver el comercio con ese país",
+      "verMercados": "Ver las misiones y el seguro",
+      "mapa": {
+        "vende": "Lo que vende {pais}",
+        "compra": "Lo que compra {pais}"
+      }
     }
   },
   "hojaDeRuta": {
@@ -12681,7 +12878,8 @@
       "salvavidas": "Rescate",
       "fabrica-fuera": "Una empresa llega de fuera",
       "empresa-se-va": "Una empresa se va",
-      "fusion": "Unión de empresas"
+      "fusion": "Unión de empresas",
+      "maletin": "Misión comercial"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -12844,7 +13042,8 @@
       "empresaApurada": "Una empresa sin dinero",
       "compraEmpresa": "Compra o venta de una empresa",
       "llegaInversion": "Llega una inversión",
-      "seVaEmpresa": "Una empresa se va"
+      "seVaEmpresa": "Una empresa se va",
+      "sirenaBarco": "Sirena de un barco mercante"
     },
     "economia": {
       "titulo": "Economía de un país",

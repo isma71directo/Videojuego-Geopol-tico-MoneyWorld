@@ -193,7 +193,7 @@ describe('la demanda y el paso del tiempo', () => {
       pasar(libre, 12);
     }
     expect(suelta.energia.falta).toBeLessThan(0.01 * suelta.energia.demanda);
-  }, 30_000);
+  }, 40_000);
 });
 
 describe('lo que decide el Gobierno para las empresas (decisión del jugador, 25/12/2026)', () => {
@@ -216,7 +216,7 @@ describe('lo que decide el Gobierno para las empresas (decisión del jugador, 25
     expect(co2De(fra.energia.genera)).toBeGreaterThan(2 * co2De(otra.energia.genera));
     expect(fra.energia.coste + 100 * fra.energia.falta).toBeGreaterThan(otra.energia.coste);
     expect(fra.energia.puesto[0] + fra.energia.puesto[1]).toBeLessThan(-0.005);
-  }, 20_000);
+  }, 40_000);
 
   it('las ayudas traen centrales, y se pagan cada año; dejar de pagarlas sale caro', () => {
     const partida = nueva();
@@ -240,7 +240,7 @@ describe('lo que decide el Gobierno para las empresas (decisión del jugador, 25
     expect(esp.energia.primas.solar).toBeUndefined();
     expect(esp.economia.confianzaEmpresas).toBeLessThan(confianzaEmpresas);
     expect(esp.popularidad).toBeLessThan(popularidad);
-  }, 20_000);
+  }, 40_000);
 
   it('lo que no cambia nada, o no vale, no se decide', () => {
     const partida = nueva();
@@ -272,7 +272,7 @@ describe('lo que decide el Gobierno para las empresas (decisión del jugador, 25
     pasar(partida, 60);
     expect(cinco!.mw.carbon / resumenDe(deu, 'carbon').cap).toBeCloseTo(1, 1);
     expect(cinco!.mw.carbon).toBeLessThan(0.7 * 48_700);
-  }, 20_000);
+  }, 40_000);
 });
 
 describe('las centrales del Estado', () => {
@@ -292,7 +292,7 @@ describe('las centrales del Estado', () => {
     expect(esp.energia.estatales.gas).toBeCloseTo(c.plazas, 0);
     expect(resumenDe(esp, 'gas').cap).toBeGreaterThan(antes);
     expect(loQueGanaElEstado(esp)).not.toBe(0);
-  }, 20_000);
+  }, 40_000);
 
   it('en 2010 una planta solar pública da pérdidas o casi nada; una hidráulica, dinero', () => {
     const esp = de(nueva());
@@ -373,4 +373,4 @@ it('los demás países también deciden sobre sus centrales, y casi nunca se que
   }
   // La solar se abarata en todo el mundo.
   expect(de(partida, 'ESP').energia.tecnica!.solar!).toBeLessThan(0.75);
-}, 30_000);
+}, 40_000);

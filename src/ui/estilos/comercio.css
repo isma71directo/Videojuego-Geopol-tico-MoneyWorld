@@ -1,0 +1,206 @@
+/* El comercio con los demás países (Fase 56). Lo que se vende, en azul; lo que se compra, en ámbar. */
+.comercio {
+  --se-vende: var(--acento);
+  --se-compra: var(--en-curso);
+}
+
+.comercio__depende {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.comercio__depende[data-tono='mal'] {
+  color: var(--texto);
+}
+
+.comercio__depende svg {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--en-curso);
+}
+
+.comercio__orden {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.comercio__orden > span {
+  margin-inline-end: 0.3rem;
+  color: var(--texto-suave);
+}
+
+.comercio .industria__candidato small {
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.comercio .industria__candidato[aria-pressed='true'] small {
+  color: var(--texto);
+}
+
+/* La tabla de los socios. */
+.comercio__tabla thead th {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+.comercio__tabla thead th:nth-child(n + 4) {
+  text-align: end;
+}
+
+.comercio__tabla td:not(.inversores__barras) {
+  inline-size: auto;
+  white-space: nowrap;
+}
+
+.comercio__tabla td:nth-child(2),
+.comercio__tabla td:nth-child(3) {
+  inline-size: 27%;
+  text-align: start;
+}
+
+.comercio__tabla tr[data-elegido] > * {
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+}
+
+.comercio__socio {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.comercio__socio:hover {
+  color: var(--acento);
+}
+
+.comercio__valor {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: space-between;
+}
+
+.comercio__valor strong {
+  font-weight: 600;
+}
+
+.comercio__valor small {
+  color: var(--texto-suave);
+}
+
+.comercio__barra {
+  display: block;
+  overflow: hidden;
+  block-size: 0.35rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+}
+
+.comercio__barra i {
+  display: block;
+  inline-size: calc(100% * var(--n));
+  min-inline-size: 2px;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--se-vende);
+  transition: inline-size 0.5s ease;
+}
+
+.comercio__barra[data-que='compra'] i {
+  background: var(--se-compra);
+}
+
+/* Un socio. */
+.comercio__cabeza {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 1.15rem;
+}
+
+.comercio__cabeza h3 {
+  margin: 0;
+}
+
+.comercio__dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.comercio__sectores,
+.comercio__motivos {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.86rem;
+  list-style: none;
+}
+
+.comercio__sectores li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 0.2rem 0.5rem;
+  align-items: center;
+}
+
+.comercio__sectores .comercio__barra {
+  grid-column: 2 / -1;
+}
+
+.comercio__sectores svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--texto-suave);
+}
+
+.comercio__sectores strong,
+.comercio__motivos strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.comercio__motivos li {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) 4.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.comercio__motivos small {
+  color: var(--texto-suave);
+}
+
+.comercio__motivos [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.comercio__motivos [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+/* Las misiones y el seguro. */
+.comercio__marcha {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.comercio .sectores__pais > span {
+  flex: 0 0 5.5rem;
+}
+
+.comercio__seguros {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}

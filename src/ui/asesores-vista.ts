@@ -29,6 +29,7 @@ import {
   type Problema,
   type Solucion,
 } from '../sim/asesores';
+import { preverMision } from '../sim/decidir-comercio';
 import { competenciaDe, preverCambios } from '../sim/ministros';
 import { preverVotacion, type CambioImpuesto } from '../sim/parlamento';
 import type { Partida } from '../sim/partida';
@@ -54,6 +55,7 @@ import {
 } from './gobierno-piezas';
 import { nombreDeLaLey, nombrePais, textoDeLaLey } from './hechos-vista';
 import { nombreMinisterio } from './nombres-gobierno';
+import { nombreRama } from './nombres-ramas';
 import { previsionVoto } from './parlamento-vista';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 
@@ -90,6 +92,7 @@ const EN_TANTO: ReadonlySet<Problema> = new Set([
   'inflacion',
   'protestas',
   'vivienda',
+  'clientes',
 ]);
 function datosDelProblema({ problema, valor, ministerio, pais }: AvisoAsesor) {
   const cifra = EN_DINERO.has(problema)
@@ -150,6 +153,10 @@ function contarSolucion(partida: Partida, solucion: Solucion): { titulo: string;
     case 'recompra':
       datos.n = dolares(solucion.importe);
       break;
+    case 'mision':
+      datos.pais = nombrePais(solucion.con);
+      datos.sector = nombreRama(solucion.rama).toLocaleLowerCase('es');
+      break;
   }
   return {
     titulo: t(`${c}.soluciones.${clave}.titulo`, datos),
@@ -172,6 +179,14 @@ function cifrasDeLaSolucion(
       return [cifra(t(`${n}.ahorra`), dolares(-dineroDe(estado, solucion)), 'bien')];
     case 'recompra':
       return [cifra(t(`${n}.coste`), dolares(solucion.importe), 'mal')];
+    case 'mision': {
+      const p = preverMision(partida, paisId, solucion);
+      return [
+        cifra(t(`${n}.coste`), dolares(p.coste), 'mal'),
+        cifra(t(`${n}.ventas`), dolares(p.vende), 'bien'),
+        cifra(t(`${n}.probabilidad`), porCiento(p.bien)),
+      ];
+    }
     case 'iva': {
       const voto = preverVotacion(estado, [cambioDe(partida, solucion) as CambioImpuesto]);
       return voto

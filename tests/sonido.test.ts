@@ -177,6 +177,7 @@ describe('motor de sonido', () => {
     'empresaApurada',
     // Las que llegan de fuera y las que se van (Fase 55).
     'llegaInversion',
+    'sirenaBarco',
     'seVaEmpresa',
     'fabricaNueva',
     'cambioDePrecio',

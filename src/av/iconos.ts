@@ -287,6 +287,7 @@ import refresco from './iconos/refresco.svg?raw';
 import residuos from './iconos/residuos.svg?raw';
 import aduana from './iconos/aduana.svg?raw';
 import maleta from './iconos/maleta.svg?raw';
+import maletin from './iconos/maletin.svg?raw';
 import billete from './iconos/billete.svg?raw';
 import divisas from './iconos/divisas.svg?raw';
 import ejercito from './iconos/ejercito.svg?raw';
@@ -602,6 +603,7 @@ const ICONOS = {
   residuos,
   aduana,
   maleta,
+  maletin,
   billete,
   divisas,
   // Lo que pasa en el mundo (tarea f23-t4).

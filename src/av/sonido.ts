@@ -128,6 +128,7 @@ export type Efecto =
   | 'empresaApurada'
   | 'compraEmpresa'
   | 'llegaInversion'
+  | 'sirenaBarco'
   | 'seVaEmpresa'
   | 'fabricaNueva'
   | 'marVacio'
@@ -649,6 +650,13 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'sine', inicio: 0.36, duracion: 0.48, frecuencia: 1760, volumen: 0.09 },
   ],
   // Una de fuera que llega: un avión que se acerca y dos notas que suben.
+  // Dos toques graves de sirena, como un barco que sale del puerto (tarea f56-t3).
+  sirenaBarco: [
+    { forma: 'triangle', inicio: 0, frecuencia: 146, duracion: 0.28, volumen: 0.12 },
+    { forma: 'triangle', inicio: 0, frecuencia: 220, duracion: 0.28, volumen: 0.05 },
+    { forma: 'triangle', inicio: 0.34, frecuencia: 146, duracion: 0.54, volumen: 0.13 },
+    { forma: 'triangle', inicio: 0.34, frecuencia: 220, duracion: 0.54, volumen: 0.055 },
+  ],
   llegaInversion: [
     {
       forma: 'ruido',

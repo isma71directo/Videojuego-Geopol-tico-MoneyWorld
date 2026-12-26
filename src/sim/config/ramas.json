@@ -314,6 +314,7 @@
     "costeFuera": 1.6,
     "todos": 0.5,
     "moneda": 0.6,
+    "clientes": 0.6,
     "precio": 0.35,
     "tarda": 18,
     "limites": [-1.8, 1.4],

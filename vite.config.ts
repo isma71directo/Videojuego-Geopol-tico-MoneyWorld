@@ -50,7 +50,8 @@ export default defineConfig({
   },
   test: {
     include: ['tests/**/*.test.ts'],
-    // (Algunas simulan años de partida: el límite solo está para detectar las que se cuelgan.)
-    testTimeout: 15_000,
+    // (Algunas simulan años de partida con todos los países, y el servidor de GitHub tarda el triple: el límite solo está
+    // para detectar las que se cuelgan.)
+    testTimeout: 40_000,
   },
 });

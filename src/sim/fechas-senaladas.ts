@@ -10,6 +10,7 @@ import type { Acuerdo } from './acuerdos';
 import { solicitudDe } from './agenda-reuniones';
 import { sumarMeses } from './efectos';
 import type { Empresa } from './empresas';
+import type { Mision } from './comercio';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
 import type { Huelga } from './huelgas';
@@ -36,6 +37,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Una empresa de fuera elige dónde abrir, o se da por buena una fusión o una compra (Fase 55). */
   | { clase: 'proyecto'; proyecto: Proyecto }
   | { clase: 'operacion'; operacion: Operacion; empresa: Empresa }
+  /** Acaba una misión comercial (Fase 56). */
+  | { clase: 'mision'; mision: Mision }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -91,6 +94,9 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   const empresa = crisis && lista.find((e) => e.id === crisis.id);
   if (crisis && empresa) {
     fechas.push({ id: `empresa-${empresa.id}`, dia: crisis.hasta, clase: 'empresa', empresa });
+  }
+  for (const mision of estado.comercio?.misiones ?? []) {
+    fechas.push({ id: `mision-${mision.id}`, dia: mision.hasta, clase: 'mision', mision });
   }
   const { proyecto, operacion } = estado.inversores ?? {};
   if (proyecto) {

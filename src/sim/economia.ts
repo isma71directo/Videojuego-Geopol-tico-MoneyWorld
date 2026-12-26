@@ -210,6 +210,8 @@ export interface EconomiaPais {
   exterior?: SectorExterior;
   /** Lo que venden más (o menos) fuera por estar mejor unidas sus regiones (Fase 44, src/sim/transporte.ts). */
   conexion?: number;
+  /** Lo que venden más o menos fuera por lo que compran sus clientes y los que gana o pierde (logaritmo; Fase 56, src/sim/comercio.ts). */
+  clientes?: number;
   /**
    * Alertas en que está ahora (tarea f16-t4; solo las del país del jugador). Sin ellas, aún no
    * se ha mirado: la primera vez se anotan sin avisar.
@@ -665,7 +667,8 @@ function comercioCon(
   const vende =
     Math.exp(-com.exportaciones * notado) *
     (1 - (economia.exterior?.roces ?? 0)) *
-    (1 + (economia.conexion ?? 0));
+    (1 + (economia.conexion ?? 0)) *
+    Math.exp(economia.clientes ?? 0);
   return {
     exportaciones: exportaciones * (1 + propio * (vende - 1)),
     importaciones: importaciones * (1 + propio * (Math.exp(com.importaciones * notado) - 1)),

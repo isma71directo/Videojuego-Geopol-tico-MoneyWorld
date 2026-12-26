@@ -125,6 +125,14 @@
       "rampa": { "tipo": "secuencial", "desde": [0.4, 0.12, 245], "hasta": [0.9, 0.15, 425] }
     },
     {
+      "id": "comercio",
+      "campo": "parteDelComercio",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [0.2, 0.5, 1, 2.5, 5, 10],
+      "rampa": { "tipo": "secuencial", "desde": [0.4, 0.09, 280], "hasta": [0.9, 0.14, 175] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

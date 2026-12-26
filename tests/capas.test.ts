@@ -100,6 +100,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       // La vivienda y el agua (Fase 49).
       'alquiler',
       'agua',
+      // El comercio (Fase 56).
+      'comercio',
       'crecimiento',
       'paro',
       'deuda',

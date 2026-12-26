@@ -35,6 +35,7 @@ import { ponerTelecom } from '../sim/telecom';
 import { ponerAgua } from '../sim/agua';
 import { ponerMinerales } from '../sim/mercado-recursos';
 import { ponerEmpresas } from '../sim/empresas';
+import { ponerComercio } from '../sim/comercio';
 import { ponerInversores } from '../sim/inversores';
 import { ponerRamas } from '../sim/ramas';
 import { ponerRecursos } from '../sim/recursos';
@@ -482,6 +483,8 @@ export async function cambiarDePartida(
   ponerEmpresas(partida);
   // (Y lo que atraen a las empresas de fuera: Fase 55.)
   ponerInversores(partida);
+  // (Y su comercio con los demás países, tarea f56-t1.)
+  ponerComercio(partida);
   opciones.alCargar(partida, ranura);
   return true;
 }

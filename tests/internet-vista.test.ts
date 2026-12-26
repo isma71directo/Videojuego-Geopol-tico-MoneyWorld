@@ -85,8 +85,9 @@ beforeEach(() => document.body.replaceChildren());
 describe('la pantalla «Internet» (tarea f48-t4)', () => {
   it('enseña las cuatro partes en países muy distintos, sin que falte ningún texto', () => {
     for (const id of ['ESP', 'USA', 'CHN', 'PRK', 'LUX', 'TCD']) {
+      const partida = nueva(id, '2012-01-01');
       for (const parte of ['cobertura', 'empresas', 'control', 'centros'] as const) {
-        const { elemento } = montar(nueva(id, '2012-01-01'), parte);
+        const { elemento } = montar(partida, parte);
         expect(texto(elemento), `${id} ${parte}`).not.toMatch(/juego\.|NaN|undefined|Infinity/);
         expect(elemento.querySelectorAll('[aria-pressed="true"]').length).toBeGreaterThan(0);
       }

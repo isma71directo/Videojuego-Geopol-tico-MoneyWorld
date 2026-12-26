@@ -28,6 +28,7 @@ import { sistemaTelecom } from './decidir-telecom';
 import { sistemaVivienda } from './decidir-vivienda';
 import { sistemaAgua } from './decidir-agua';
 import { sistemaEmpresas } from './decidir-empresas';
+import { sistemaComercio } from './decidir-comercio';
 import { sistemaInversores } from './decidir-inversores';
 import { sistemaRamas } from './decidir-ramas';
 import { sistemaRecursos } from './decidir-recursos';
@@ -81,6 +82,7 @@ const sistemas = [
   sistemaRamas,
   sistemaEmpresas,
   sistemaInversores,
+  sistemaComercio,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

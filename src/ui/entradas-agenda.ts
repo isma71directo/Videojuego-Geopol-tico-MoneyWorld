@@ -75,6 +75,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   empresa: 'persiana',
   proyecto: 'fabrica-fuera',
   operacion: 'fusion',
+  mision: 'maletin',
   firma: 'contrato',
   tipos: 'banco',
   gobernador: 'banco',
@@ -115,6 +116,11 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       return { texto: texto({ empresa: nombreEmpresa(x.proyecto) }), ir: 'sectores/inversion' };
     case 'operacion':
       return { texto: texto({ empresa: nombreEmpresa(x.empresa) }), ir: 'sectores/inversion' };
+    case 'mision':
+      return {
+        texto: texto({ pais: nombrePais(x.mision.con) }),
+        ir: 'comercio/mercados',
+      };
     case 'firma':
       return {
         texto: texto({

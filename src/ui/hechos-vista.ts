@@ -21,6 +21,7 @@ import {
 } from './nombres-infraestructuras';
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
+import { cifrasDeComercio, datosDeComercio } from './nombres-comercio';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
 import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
@@ -136,6 +137,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeRamas(hecho),
     ...datosDeIndustria(hecho),
     ...datosDeEmpresas(hecho),
+    ...datosDeComercio(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -386,6 +388,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   for (const c of cifrasDeRamas(hecho.ramas)) poner(...c);
   for (const c of cifrasDeIndustria(hecho.industria, hecho.tipo)) poner(...c);
   for (const c of cifrasDeEmpresas(hecho.empresa, hecho.tipo)) poner(...c);
+  for (const c of cifrasDeComercio(hecho.comercio)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -619,6 +622,12 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   compraBloqueada: 'barrera',
   operacionRota: 'fusion',
   empresaSeVa: 'empresa-se-va',
+  misionComercial: 'maletin',
+  misionLogra: 'exportar',
+  misionFalla: 'maletin',
+  seguroExportacion: 'paraguas',
+  clienteCae: 'exportar',
+  rivalGana: 'comercio',
   planReforzado: 'maquina',
   planCancelado: 'candado',
   bosques: 'arbol',
@@ -793,6 +802,9 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   fusionPedida: 'propuesta',
   compraPedida: 'propuesta',
   empresaSeVa: 'seVaEmpresa',
+  misionLogra: 'sirenaBarco',
+  misionFalla: 'desacuerdo',
+  clienteCae: 'corteDeVentas',
   faltanPiezas: 'corteDeVentas',
   precioMineral: 'cambioDePrecio',
   pescaAgotada: 'marVacio',

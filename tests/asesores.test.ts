@@ -262,9 +262,11 @@ describe('lo que ven', () => {
     }
     expect([...vistos].sort()).toEqual([...PROBLEMAS].sort());
     expect([...tipos].sort()).toEqual(
-      ['campana', 'gasto', 'iva', 'medida', 'prioridades', 'recompra', 'recorte', 'regular'].concat(
-        ['sacar', 'sustituir'],
-      ),
+      ['campana', 'gasto', 'iva', 'medida', 'mision', 'prioridades', 'recompra', 'recorte'].concat([
+        'regular',
+        'sacar',
+        'sustituir',
+      ]),
     );
   });
 

@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.56.0",
-  "actualizado": "2026-12-26T15:23:54Z",
+  "actualizado": "2026-12-26T15:55:00Z",
   "faseActiva": "fase-56",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 55 (v0.56.0): el atractivo del país, las empresas de fuera que buscan sitio, las campañas para traerlas, las que se van con nombre y destino, las fusiones y compras, los sectores cerrados y el viaje de las empresas en el mapa.",
-    "siguientePaso": "Fase 56 (comercio: flujos): f56-t1, el comercio entre cada par de países en 2010.",
+    "resumen": "Fase 56 (comercio: flujos) hecha: con quién comercia cada país y de qué sectores, cómo cambia cada mes, misiones comerciales, seguro para los exportadores y líneas en el mapa. Queda cerrarla.",
+    "siguientePaso": "Cerrar la Fase 56 (v0.57.0): GDD, versión y PR.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.56.0 (fases 36 a 55). Mientras tanto se sigue con la Fase 56 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49) y 56 (50 a 53), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2751,23 +2751,23 @@
         {
           "id": "f56-t1",
           "titulo": "Matriz de comercio bilateral inicial (datos de 2010 o modelo de gravedad)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f56-t2",
           "titulo": "Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f56-t3",
           "titulo": "Audiovisual: líneas animadas de los flujos comerciales en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },

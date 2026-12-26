@@ -599,7 +599,9 @@ export function empujes(
       -D.moneda * f.vende * real,
       0.6 * (f.gente ?? 0) * gente +
         0.5 * (f.invierten ?? 0) * inversion +
-        0.6 * (f.estado ?? 0) * entre(estatal, -1, 1),
+        0.6 * (f.estado ?? 0) * entre(estatal, -1, 1) +
+        // (Lo que compran los clientes de fuera: Fase 56.)
+        D.clientes * f.vende * (economia.clientes ?? 0),
       D.precio * precio,
       (f.crece ?? 0) * anios,
     ];

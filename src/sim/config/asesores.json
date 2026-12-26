@@ -225,7 +225,15 @@
       "desde": 0,
       "por": 0.035,
       "medidas": ["promocionExportaciones", "acuerdoComercial", "planTurismo", "nuevasEmbajadas"],
-      "otras": []
+      "otras": ["mision"]
+    },
+    "clientes": {
+      "area": "mundo",
+      "desde": 0.3,
+      "por": 0.15,
+      "medidas": [],
+      "otras": ["mision"],
+      "repetir": 36
     },
     "exposicion": {
       "area": "mundo",

@@ -19,8 +19,15 @@ import {
 } from './acontecimientos';
 import { crearAzar, type Azar } from './azar';
 import { burbujaDe, estadoDe, solvencia, sumar } from './banca';
+import { conComercio, sociosDe } from './comercio';
 import config from './config/asesores.json';
 import { dineroEn } from './contagio';
+import {
+  decidirComercio,
+  mejoresDestinos,
+  mejoresSectores,
+  preverMision,
+} from './decidir-comercio';
 import { LEY, LEYES, notaDe, RECORTES, type TipoLey } from './decisiones-ia';
 import { UMBRAL_CIERRE } from './deuda';
 import { crecimientoInteranual, pibNominal, subidaDelParo } from './economia';
@@ -58,6 +65,7 @@ import type { CambioImpuesto } from './parlamento';
 import type { EstadoPais, Partida } from './partida';
 import { numeroDe, personaDe } from './personas';
 import { decidirBanca, preverExposicion } from './politica-bancaria';
+import type { Rama } from './ramas';
 import {
   campanaDesde,
   hacerCampana,
@@ -137,7 +145,9 @@ export type Solucion =
   | { tipo: 'regular'; que: ClaveRegulacion; valor: number }
   /** Sacar de un país la mitad de lo que tienen allí los bancos. */
   | { tipo: 'sacar'; pais: string }
-  | { tipo: 'recompra'; importe: number };
+  | { tipo: 'recompra'; importe: number }
+  /** Buscar clientes en otro país (Fase 56). */
+  | { tipo: 'mision'; con: string; rama: Rama };
 
 /** Un problema que ha visto un asesor. */
 export interface AvisoAsesor {
@@ -426,6 +436,13 @@ export function problemasDe(partida: Partida, pais: string): Visto[] {
   // Mundo.
   const compra = economia.demanda.importaciones - economia.demanda.exportaciones;
   mirar('comercio', compra, compra * pibNominal(economia));
+  // (De cuánto se vende fuera a un solo país: tarea f56-t2.)
+  const socios = sociosDe(partida, pais);
+  const primero = socios?.lista.reduce((a, b) => (b.vende > a.vende ? b : a));
+  if (socios && primero && socios.vende > 0) {
+    const parte = primero.vende / socios.vende;
+    mirar('clientes', parte, parte, { pais: primero.pais });
+  }
   if (banca) {
     const capital = sumar(banca.bancos, (b) => b.capital);
     for (const [en, parte] of Object.entries(banca.exposicion)) {
@@ -553,11 +570,15 @@ export function sePuedeAplicar(partida: Partida, solucion: Solucion): boolean {
     }
     case 'recompra':
       return estado.tesoreria >= solucion.importe && presupuesto.deuda > 0;
+    case 'mision': {
+      const { no, coste } = preverMision(partida, pais, solucion);
+      return no === null && estado.tesoreria >= coste;
+    }
   }
 }
 
 /** Las soluciones que no son una medida, según el problema. */
-function otrasDe(estado: ConGobierno, visto: Visto): Solucion[] {
+function otrasDe(partida: Partida, estado: ConGobierno, visto: Visto): Solucion[] {
   const { gabinete, banca } = estado;
   const conMinistro = ministeriosConMinistro(gabinete);
   const peor = (de: (m: Ministerio) => number): Ministerio =>
@@ -605,6 +626,15 @@ function otrasDe(estado: ConGobierno, visto: Visto): Solucion[] {
         return [{ tipo: 'sacar', pais: visto.pais! }];
       case 'recompra':
         return [{ tipo: 'recompra', importe: Math.round(estado.tesoreria * S.recompra) }];
+      case 'mision': {
+        // A otro país que no sea del que ya se depende.
+        const { paisId } = partida.jugador;
+        if (!conComercio(estado)) return [];
+        const [rama] = mejoresSectores(partida, paisId, estado, 1);
+        const destinos = rama ? mejoresDestinos(partida, paisId, rama, 2) : [];
+        const otro = destinos.find(({ con }) => con !== visto.pais);
+        return rama && otro ? [{ tipo: 'mision', con: otro.con, rama }] : [];
+      }
       default:
         return [];
     }
@@ -632,7 +662,7 @@ function proponer(
         Math.exp((S.porAcierto * (notaDe(ley, estado) - 0.5) * acierto) / 100) *
         (LEY[ley].recorte ? 1 : pesoPorLasCuentas(estado, ley, mira)),
     })),
-    ...otrasDe(estado, visto).map((solucion) => ({
+    ...otrasDe(partida, estado, visto).map((solucion) => ({
       solucion,
       peso: solucion.tipo === 'gasto' ? Math.exp(-aprieto) : 1,
     })),
@@ -808,6 +838,8 @@ function aplicarSolucion(
       return decidirBanca(partida, pais, solucion);
     case 'sacar':
       return decidirBanca(partida, pais, { tipo: 'exposicion', pais: solucion.pais });
+    case 'mision':
+      return decidirComercio(partida, pais, { mision: solucion }) !== null;
   }
 }
 

@@ -120,6 +120,14 @@ import { crearApagonMapa } from './apagon-mapa';
 import { crearAguaMapa } from './agua-mapa';
 import { crearCoberturaMapa } from './cobertura-mapa';
 import { crearFlujosDeCombustible, trazosDeCombustible } from './combustibles-mapa';
+import {
+  COLOR_DEL_MIRADO,
+  crearFlujosDeComercio,
+  leyendaDeComercio,
+  parteDelComercio,
+  trazosDeComercio,
+} from './comercio-mapa';
+import { comercioDeLaFicha, mirarComercio, vistaMercados, vistaSocios } from './comercio-vista';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
 import { mirarParte, vistaEnergia } from './energia-vista';
@@ -368,6 +376,8 @@ function datosCuadro(partida: Partida): DatosCuadro {
   };
 }
 
+/** Las capas que dependen de la partida y no son un dato de cada país por sí solo. */
+const DE_LA_PARTIDA: ReadonlySet<string> = new Set(['recursos', 'comercio']);
 /** Las noticias de la inversión de fuera y de las fusiones (Fase 55), con su propia pantalla. */
 const DE_INVERSION: ReadonlySet<string> = new Set([
   'proyectoLlega',
@@ -831,7 +841,7 @@ export function abrirPantallaMapa(
           refrescarBancos();
           refrescarBolsa();
           refrescarIndicadores();
-          if (capa && (capa.id === 'recursos' || esCampoVivo(capa.campo))) pintarCapa();
+          if (capa && (DE_LA_PARTIDA.has(capa.id) || esCampoVivo(capa.campo))) pintarCapa();
           refrescarResumenes();
           refrescarLateral();
           contarInforme();
@@ -1273,6 +1283,18 @@ export function abrirPantallaMapa(
     ir: 'sectores/inversion',
     alPulsar: () => void abrirElemento('sectores', 'inversion'),
   });
+  /** El comercio con un país (Fase 56). */
+  const verComercio = ({ tipo, comercio }: Acontecimiento) => {
+    const mercados = tipo === 'misionComercial' || tipo === 'seguroExportacion';
+    return {
+      texto: t(`juego.comercio.${mercados ? 'verMercados' : 'verSocio'}`),
+      ir: `comercio/${mercados ? 'mercados' : 'socios'}`,
+      alPulsar: () => {
+        mirarComercio(partida!, { socio: comercio?.con });
+        void abrirElemento('comercio', mercados ? 'mercados' : 'socios');
+      },
+    };
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1356,6 +1378,7 @@ export function abrirPantallaMapa(
         return verInversion('verOperacion');
       return verInversion('ver');
     }
+    if (hecho?.comercio && partida) return verComercio(hecho);
     if (hecho?.empresa && !hecho.votacion)
       return verEmpresa(hecho.empresa, hecho.tipo === 'empresaEnCrisis');
     // (Un ciberataque sin resolver, o una red móvil que espera sus frecuencias: Fase 48.)
@@ -1981,6 +2004,24 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           },
         }).elemento,
     );
+    // Con quién se comercia y cómo vender más fuera (Fase 56).
+    const verComercioEnElMapa = (socio?: string): void => {
+      const { paisId } = partida.jugador;
+      cerrarDespacho(true);
+      mapa.seleccionar(null);
+      selector.marcar('comercio');
+      ponerCapa('comercio');
+      const suyos = trazosDeComercio(partida, paisId).map(({ de, a }) => (de === paisId ? a : de));
+      mapa.encuadrarEnlaces(paisId, socio ? [socio] : suyos.slice(0, 8));
+      reproducir('sirenaBarco');
+    };
+    const deComercio = {
+      ...gobierno,
+      verEnElMapa: verComercioEnElMapa,
+      irAMercados: () => void abrirElemento('comercio', 'mercados'),
+    };
+    ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
+    ponerContenidoPestana('comercio', 'mercados', () => vistaMercados(deComercio).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(
@@ -2259,6 +2300,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       )
     : null;
   if (flujos) lienzo.after(flujos.elemento);
+  // Con quién se comercia, con su capa (tarea f56-t3).
+  const comercio = partida
+    ? crearFlujosDeComercio(mapa, partida, () => (capa?.id === 'comercio' ? paisQueSeMira() : null))
+    : null;
+  if (comercio) lienzo.after(comercio.elemento);
   const apagones = partida
     ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
     : null;
@@ -2353,6 +2399,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     redes?.refrescar();
     redDeLuz?.refrescar();
     flujos?.refrescar();
+    comercio?.refrescar();
     apagones?.refrescar();
     if (cobertura?.refrescar().length) reproducir('coberturaEnElMapa');
     sequias?.refrescar();
@@ -2361,6 +2408,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     redes?.colocar();
     redDeLuz?.colocar();
     flujos?.colocar();
+    comercio?.colocar();
     apagones?.colocar();
     cobertura?.colocar();
     sequias?.colocar();
@@ -2409,6 +2457,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** Los datos de la partida que ya no son los de 2010 (tarea f26-t3). */
   const vivos: DatosVivos = (campo, pais) => {
     if (partida && campo === 'parteDelRecurso') return parteDelRecurso(partida, pais.id);
+    if (partida && campo === 'parteDelComercio')
+      return parteDelComercio(partida, paisQueSeMira()!, pais.id);
     return partida?.paises[pais.id]?.economia && esCampoVivo(campo)
       ? datoVivo(partida, pais.id, campo, pais.datos)
       : undefined;
@@ -2427,6 +2477,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     if (capa.porRegion) cargarDatosRegiones();
     const coloreado = colorearCapa(capa, conjunto.paises, vivos);
     const deRecursos = partida && capa.id === 'recursos';
+    const mirado = capa.id === 'comercio' ? paisQueSeMira() : null;
+    if (mirado) coloreado.colores.set(mirado, COLOR_DEL_MIRADO);
     if (deRecursos) coloreado.region = colorDeRegion(partida, capa);
     else if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
     yacimientos?.refrescar();
@@ -2437,7 +2489,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         capa,
         mapa.hayPaisesSinDatos(coloreado),
         coloreado.sinDatos,
-        partida && (deRecursos || esCampoVivo(capa.campo)) ? partida.fecha : undefined,
+        partida && (DE_LA_PARTIDA.has(capa.id) || esCampoVivo(capa.campo))
+          ? partida.fecha
+          : undefined,
       ),
     );
     if (deRecursos) {
@@ -2446,6 +2500,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       unidad?.before(elegirRecurso(pintarCapa));
       if (unidad) unidad.textContent = unidadDelMapa();
     }
+    if (mirado) leyenda.append(leyendaDeComercio(nombrePais(mirado)));
     leyenda.hidden = false;
     // La ficha que está a la vista cambia de dato.
     recuadroDe = null;
@@ -2625,11 +2680,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     }),
                     presupuestoEnVivo: () => fuentePresupuesto(pais!.id),
                     deAhora: pibDeAhora(partida, pais!.id),
-                    sectores: () =>
-                      sectoresDeLaFicha(partida, pais!.id, () => {
+                    sectores: () => [
+                      ...sectoresDeLaFicha(partida, pais!.id, () => {
                         mirarSectores(partida, pais!.id);
                         abrirElemento('sectores', 'sectores');
                       }),
+                      // (Y lo que se comercia con él: tarea f56-t2.)
+                      ...comercioDeLaFicha(partida, pais!.id, (socio) => {
+                        mirarComercio(partida, { socio });
+                        abrirElemento('comercio', 'socios');
+                      }),
+                    ],
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {
@@ -2652,6 +2713,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   };
   mapa.alSeleccionar = (objetivo) => {
     seleccion = objetivo;
+    // (Los socios son los del país que se mira.)
+    if (capa?.id === 'comercio') pintarCapa();
     if (objetivo === null || !pintarPanel(objetivo)) {
       if (!panel.hidden) reproducir('deseleccionar');
       panel.hidden = true;
