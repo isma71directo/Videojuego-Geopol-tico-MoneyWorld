@@ -132,6 +132,31 @@ export function enlacesVisibles(
   });
 }
 
+/**
+ * Un camino por varios puntos del mundo, en la pantalla: de las veces que se repite el mundo, por donde más se ve (o null si
+ * no se ve). Cada punto, por el lado más corto desde el anterior (de Japón a Panamá, por el Pacífico).
+ */
+export function caminoVisible(
+  camara: Camara,
+  puntos: readonly (readonly [number, number])[],
+): [number, number][] | null {
+  let x = puntos[0]?.[0] ?? 0;
+  const seguidos = puntos.map(([px, py]): [number, number] => {
+    x += saltoHasta(x, px);
+    return [x, py];
+  });
+  const vistas = copiasVisibles(camara);
+  let mejor: { se: number; puntos: [number, number][] } | null = null;
+  for (const copia of [vistas[0]! - ANCHO_MUNDO, ...vistas, vistas.at(-1)! + ANCHO_MUNDO]) {
+    const suyos = seguidos.map(([a, b]) => mundoAPantalla(camara, a + copia, b));
+    const se = suyos.filter(
+      ([a, b]) => a > 0 && b > 0 && a < camara.ancho && b < camara.alto,
+    ).length;
+    if (se > (mejor?.se ?? 0)) mejor = { se, puntos: suyos };
+  }
+  return mejor?.puntos ?? null;
+}
+
 /** Zoom relativo a la vista más alejada (1 = mundo entero). */
 export function zoomRelativo(camara: Camara): number {
   return camara.k / zoomMinimo(camara.ancho, camara.alto);

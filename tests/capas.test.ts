@@ -102,6 +102,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'agua',
       // El comercio (Fase 56).
       'comercio',
+      // Quién vende y compra cada producto (Fase 57, 0.58.3).
+      'producto',
       'crecimiento',
       'paro',
       'deuda',

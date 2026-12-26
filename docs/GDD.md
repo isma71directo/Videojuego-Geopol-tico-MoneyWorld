@@ -1515,6 +1515,29 @@ subsuelo, se puede vender fuera sin límite, a la mitad o nada.
 - Los demás países lo hacen con la comida básica tras una mala cosecha o si sube mucho. En agosto de 2010, Rusia prohíbe vender
   cereales.
 
+**Rutas por mar (0.58.3), en Comercio › Rutas.** Lo que se vende y se compra lejos va en barco por el camino más corto; con los
+vecinos, casi todo va por tierra. Hay ocho pasos: Suez, Panamá, Ormuz, el golfo de Adén, Malaca, Gibraltar, el Bósforo y los
+estrechos daneses. De cada uno se ve qué parte del comercio del país pasa por él y si está abierto, es peligroso o está cortado.
+
+- **Por qué se cortan:** el accidente de un barco (días), la falta de agua en Panamá (meses, y solo en parte), disturbios serios
+  en el país dueño, o Irán, que amenaza con cerrar Ormuz si tiene muchas sanciones.
+- **Qué hacen los barcos del país:** seguir por ahí y esperar, o dar un rodeo, más largo y más caro. Se ve lo que cuesta y lo que
+  llega con cada opción. Si no se decide nada, lo hacen las empresas: rodean cuando el corte va para largo.
+- **Lo que se nota:** se vende menos, lo que se compra sube de precio, y lo de los contratos que pasa por ahí llega tarde, sin
+  multa. Con Ormuz cerrado falta petróleo y gas en todo el mundo.
+- **Peligro:** los piratas del golfo de Adén y los robos en Malaca encarecen el seguro. Los barcos de guerra lo bajan para todos,
+  y más para quien los envía; cuestan dinero cada mes. Si se retiran, el peligro vuelve.
+- **Ayudar a abrir un paso** cuesta dinero, lo adelanta y mejora la relación con su dueño.
+- **Egipto y Panamá** deciden el peaje de su canal, una vez cada seis meses, y si lo amplían. Un peaje más alto cobra más por
+  cada barco, pero algunos se van por otro camino y los países que más pasan lo recuerdan. Ampliar cuesta mucho mientras dura la
+  obra; después caben más barcos y hay menos accidentes. Panamá ya estaba en obras en 2010.
+- Solo se avisa si por el paso va una parte importante del comercio del país; si no, sale en las noticias.
+
+En el mapa, con la capa «Comercio», los barcos van por sus rutas, dan el rodeo o esperan delante del paso cortado. Los pasos cortados
+se ven con cualquier capa. La capa «Mercado de un producto» enseña qué países venden o compran más de cada uno.
+
+Los parámetros están en `src/sim/config/rutas.json`.
+
 ### 6.11 Sanidad
 
 - **Indicadores:** esperanza de vida, mortalidad infantil, médicos y enfermeros por cada 1.000 habitantes, camas por cada 1.000 habitantes, listas de espera, gasto sanitario (% PIB), cobertura (pública universal / mixta / privada).
@@ -3929,6 +3952,10 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Concursos: se publica lo que se quiere vender o comprar, llegan ofertas de varios países y se comparan; los demás países también los convocan y hay que competir en precio | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
 | 26/12/2026 | Se puede limitar o prohibir la exportación de un producto: baja el precio en el país, pero se vende menos, los productores pierden y los clientes lo recuerdan; los demás países también lo hacen | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
 | 26/12/2026 | Los límites de los demás países solo afectan a la comida básica y los ponen los países en los que comer pesa mucho en lo que gana cada familia | Así pasó con los cereales en 2010; un país rico no prohíbe vender vino por una mala cosecha. | 6.10 quater |
+| 26/12/2026 | El comercio lejano va en barco por ocho canales y estrechos que se pueden cortar (accidentes, falta de agua, disturbios en el país dueño o un país muy sancionado que amenaza con cerrar el suyo); se escoge seguir o dar un rodeo | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Las zonas peligrosas se protegen con barcos de guerra, que cuestan dinero cada mes; si nadie protege, el peligro crece. También se puede ayudar a abrir un paso cortado | Que las rutas tengan decisiones y no solo malas noticias. | 6.10 quater |
+| 26/12/2026 | Egipto y Panamá deciden el peaje y las obras de su canal: un peaje más alto cobra más por barco, pero pierde barcos y relaciones | Que también haya algo que ganar con las rutas. | 6.10 quater |
+| 26/12/2026 | Capa del mapa «Mercado de un producto» y barcos por las rutas en la capa del comercio, con los canales y estrechos marcados | Parte audiovisual de la mejora del comercio. | 6.10 quater, 7.1 |
 
 ---
 

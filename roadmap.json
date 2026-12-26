@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.58.2",
-  "actualizado": "2026-12-26T20:54:27Z",
+  "versionActual": "0.58.3",
+  "actualizado": "2026-12-26T21:03:18Z",
   "faseActiva": "fase-58",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Comercio a fondo (0.58.3): rutas por mar con ocho canales y estrechos que se pueden cortar, rumbo de los barcos, escolta, ayuda para abrirlos y peajes y obras de los canales de Suez y Panamá, con su pestaña «Rutas».",
-    "siguientePaso": "f57-a8: barcos por las rutas en el mapa, pasos cortados y capa por producto; después se cierra la 0.58.3 y sigue la fase 58 (imagen internacional).",
+    "resumen": "Mejora del comercio terminada (v0.58.3): rutas por mar con canales y estrechos que se cortan, rodeos, escolta, peajes y obras de los canales, barcos en el mapa y capa por producto. La Fase 58 sigue abierta (relaciones entre países, hechas).",
+    "siguientePaso": "f58-t2: imagen internacional (nota del país en el mundo, países prioritarios, pronunciarse y campañas); después, f58-t3 (pantalla Diplomacia y capa del mapa) y f58-t4 (audiovisual).",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.2 (fases 36 a 57 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.58.3 (fases 36 a 57 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64) y de la mejora del comercio (65 a 70), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
@@ -2880,9 +2880,9 @@
           "titulo": "Audiovisual: rutas de los barcos en el mapa, capa por producto e iconos nuevos",
           "version": "0.58.3",
           "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2907,8 +2907,8 @@
         {
           "id": "f58-t2",
           "titulo": "Imagen internacional",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         },
         {
@@ -6076,6 +6076,17 @@
         "Concursos: se pide oferta a varios países a la vez y se comparan; también se puede competir en los de otros países",
         "Límites a la exportación: cada producto se puede vender fuera sin límite, a la mitad o nada, con lo que se gana y se pierde antes de decidir",
         "Los demás países limitan la venta de comida básica tras una mala cosecha: Rusia, los cereales en agosto de 2010"
+      ]
+    },
+    {
+      "version": "0.58.3",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Rutas por mar: ocho canales y estrechos que se pueden cortar, con la parte del comercio del país que pasa por cada uno",
+        "Con un paso cortado se escoge esperar o dar un rodeo, y se puede ayudar a abrirlo; las zonas peligrosas se protegen con barcos de guerra",
+        "Egipto y Panamá deciden el peaje y las obras de su canal",
+        "En el mapa, los barcos van por sus rutas y dan el rodeo si hace falta; los pasos cortados se ven siempre",
+        "Capa nueva del mapa: qué países venden o compran más de cada producto"
       ]
     }
   ]

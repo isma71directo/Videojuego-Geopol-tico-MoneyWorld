@@ -7,6 +7,24 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.58.3 - 2026-12-26
+
+Mejora del comercio, tercera y última parte.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Rutas»:** los ocho canales y estrechos por los que va el comercio, la parte del país que pasa por cada uno y si está abierto, es peligroso o está cortado.
+- **Con un paso cortado** se escoge esperar o dar un rodeo, con lo que cuesta y lo que llega de cada forma, y se puede ayudar a abrirlo.
+- **Barcos de guerra** para proteger las zonas peligrosas. Si nadie las protege, el peligro crece y sube el seguro.
+- **Egipto y Panamá** deciden el peaje de su canal y si lo amplían.
+- **En el mapa,** los barcos van por sus rutas, dan el rodeo o esperan delante del paso cortado, que se ve con cualquier capa.
+- **Capa «Mercado de un producto»:** qué países venden o compran más de cada uno. Se abre también desde «Mercado mundial».
+
+### Cambiado
+
+- Lo de un contrato que se queda parado en un paso llega tarde, sin multa ni pérdida de confianza.
+- Estados Unidos, Brasil, Australia, Italia y España venden más de lo que mejor hacen (cereales, soja, carne y vino), y quien hace mucho de un producto compra menos fuera.
+
 ## 0.58.2 - 2026-12-26
 
 Mejora del comercio, segunda parte.

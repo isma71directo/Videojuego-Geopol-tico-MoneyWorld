@@ -134,6 +134,13 @@ import { vistaTratados } from './tratados-vista';
 import { vistaResumenComercio } from './comercio-resumen-vista';
 import { vistaContratos } from './contratos-vista';
 import { mirarLimite, vistaLimites } from './limites-vista';
+import {
+  elegirProducto,
+  mirarProductoEnElMapa,
+  parteDelProducto,
+  unidadDelProducto,
+} from './producto-mapa';
+import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
 import type { Paso } from '../sim/rutas';
 import { mirarProducto, vistaMercadoMundial } from './mercado-mundial-vista';
@@ -386,7 +393,7 @@ function datosCuadro(partida: Partida): DatosCuadro {
 }
 
 /** Las capas que dependen de la partida y no son un dato de cada país por sí solo. */
-const DE_LA_PARTIDA: ReadonlySet<string> = new Set(['recursos', 'comercio']);
+const DE_LA_PARTIDA: ReadonlySet<string> = new Set(['recursos', 'comercio', 'producto']);
 /** Las noticias de la inversión de fuera y de las fusiones (Fase 55), con su propia pantalla. */
 const DE_INVERSION: ReadonlySet<string> = new Set([
   'proyectoLlega',
@@ -2096,11 +2103,30 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
             mirarLimite(partida, bien);
             abrirElemento('politicaComercial', 'exportaciones');
           },
-          verEnElMapa: undefined,
+          verEnElMapa: (bien) => {
+            mirarProductoEnElMapa(bien);
+            cerrarDespacho(true);
+            mapa.seleccionar(null);
+            selector.marcar('producto');
+            ponerCapa('producto');
+            mapa.verMundo();
+          },
         }).elemento,
     );
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
-    ponerContenidoPestana('comercio', 'rutas', () => vistaRutas(gobierno).elemento);
+    ponerContenidoPestana(
+      'comercio',
+      'rutas',
+      () =>
+        vistaRutas({
+          ...gobierno,
+          verEnElMapa: () => {
+            verComercioEnElMapa();
+            // (Las rutas dan la vuelta al mundo.)
+            mapa.verMundo();
+          },
+        }).elemento,
+    );
     ponerContenidoPestana(
       'politicaComercial',
       'mercados',
@@ -2399,6 +2425,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ? crearFlujosDeComercio(mapa, partida, () => (capa?.id === 'comercio' ? paisQueSeMira() : null))
     : null;
   if (comercio) lienzo.after(comercio.elemento);
+  // Los canales y estrechos: los cortados, siempre; los demás, con la capa del comercio (tarea f57-a8).
+  const pasos = partida
+    ? crearPasosMapa(
+        mapa,
+        partida,
+        () => capa?.id === 'comercio',
+        (paso) => {
+          mirarPaso(partida, paso);
+          void abrirElemento('comercio', 'rutas');
+        },
+      )
+    : null;
+  if (pasos) lienzo.after(pasos.elemento);
   const apagones = partida
     ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
     : null;
@@ -2494,6 +2533,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     redDeLuz?.refrescar();
     flujos?.refrescar();
     comercio?.refrescar();
+    pasos?.refrescar();
     apagones?.refrescar();
     if (cobertura?.refrescar().length) reproducir('coberturaEnElMapa');
     sequias?.refrescar();
@@ -2503,6 +2543,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     redDeLuz?.colocar();
     flujos?.colocar();
     comercio?.colocar();
+    pasos?.colocar();
     apagones?.colocar();
     cobertura?.colocar();
     sequias?.colocar();
@@ -2551,6 +2592,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** Los datos de la partida que ya no son los de 2010 (tarea f26-t3). */
   const vivos: DatosVivos = (campo, pais) => {
     if (partida && campo === 'parteDelRecurso') return parteDelRecurso(partida, pais.id);
+    if (partida && campo === 'parteDelProducto') return parteDelProducto(partida, pais.id);
     if (partida && campo === 'parteDelComercio')
       return parteDelComercio(partida, paisQueSeMira()!, pais.id);
     return partida?.paises[pais.id]?.economia && esCampoVivo(campo)
@@ -2593,6 +2635,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       const unidad = leyenda.querySelector('.leyenda__unidad');
       unidad?.before(elegirRecurso(pintarCapa));
       if (unidad) unidad.textContent = unidadDelMapa();
+    }
+    if (partida && capa.id === 'producto') {
+      const unidad = leyenda.querySelector('.leyenda__unidad');
+      unidad?.before(elegirProducto(pintarCapa));
+      if (unidad) unidad.textContent = unidadDelProducto();
     }
     if (mirado) leyenda.append(leyendaDeComercio(nombrePais(mirado)));
     leyenda.hidden = false;

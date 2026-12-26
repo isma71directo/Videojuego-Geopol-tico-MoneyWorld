@@ -1,0 +1,119 @@
+/* Las rutas por mar en el mapa: los barcos y los canales y estrechos. */
+.comercio-mapa [data-espera] .flujos__linea {
+  stroke: #ff6961;
+  stroke-dasharray: 5px 7px;
+}
+
+.comercio-mapa [data-espera] .flujos__pasa {
+  display: none;
+}
+
+.comercio-mapa__puerto {
+  fill: rgb(8 14 26 / 85%);
+  stroke: var(--suyo);
+  stroke-width: 1.8;
+}
+
+.comercio-mapa__barco {
+  fill: color-mix(in srgb, var(--suyo) 45%, white);
+  stroke: rgb(6 12 24 / 85%);
+  stroke-width: 1.2;
+  offset-path: var(--camino);
+  offset-distance: 50%;
+  offset-rotate: auto;
+}
+
+.comercio-mapa__barco path:last-child {
+  fill: none;
+  stroke-width: 1.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comercio-mapa__barco {
+    animation: barco-navega var(--dura, 20s) linear var(--turno, 0s) infinite;
+  }
+
+  /* (Los que esperan se van juntando delante del paso.) */
+  [data-espera] .comercio-mapa__barco {
+    animation: barco-espera var(--dura, 20s) ease-out var(--turno, 0s) infinite;
+  }
+
+  .pasos-mapa__marca[data-estado='cortado'] {
+    animation: paso-cortado 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes barco-navega {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes barco-espera {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+
+  60%,
+  94% {
+    offset-distance: 97%;
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 97%;
+    opacity: 0;
+  }
+}
+
+.pasos-mapa__marca {
+  position: absolute;
+  inset-block-start: -13px;
+  inset-inline-start: -13px;
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  padding: 0;
+  border: 1.5px solid var(--suyo);
+  border-radius: 50%;
+  background: rgb(8 14 26 / 88%);
+  color: var(--suyo);
+  cursor: pointer;
+  pointer-events: auto;
+
+  --suyo: var(--hecha);
+}
+
+.pasos-mapa__marca[data-estado='peligroso'] {
+  --suyo: var(--en-curso);
+}
+
+.pasos-mapa__marca[data-estado='cortado'] {
+  --suyo: var(--peligro);
+}
+
+.pasos-mapa__marca[hidden] {
+  display: none;
+}
+
+.pasos-mapa__marca svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+@keyframes paso-cortado {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 105 97 / 55%);
+  }
+
+  60% {
+    box-shadow: 0 0 0 9px rgb(255 105 97 / 0%);
+  }
+}

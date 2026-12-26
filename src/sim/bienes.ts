@@ -108,8 +108,8 @@ export function repartoDe(pais: string): Readonly<Record<BienDeSector, Reparto>>
       return {
         bien,
         hace: dedica < NO_LO_HACE ? 0 : parte * dedica,
-        // (Quien más hace de algo compra algo menos de fuera.)
-        compra: parte * Math.min(1.25, Math.max(0.6, Math.max(0.05, dedica) ** -0.3)),
+        // (Quien más hace de algo compra menos de fuera.)
+        compra: parte * Math.min(1.25, Math.max(0.2, Math.max(0.05, dedica) ** -0.8)),
       };
     });
     const otros = Math.max(0, 1 - suma(bienes.map((bien) => FICHA[bien].parte)));

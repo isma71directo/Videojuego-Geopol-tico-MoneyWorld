@@ -17,6 +17,7 @@ import {
   interpolarCamara,
   zoomEn,
   copiasVisibles,
+  caminoVisible,
   enlacesVisibles,
   saltoHasta,
   mundoAPantalla,
@@ -519,6 +520,15 @@ export class MapaMundo {
     const b = this.centroDe(pais);
     if (!a || !b) return [];
     return enlacesVisibles(this.camara, a, b);
+  }
+
+  /** Un camino por varios sitios ([longitud, latitud]), en la pantalla: las rutas por mar (tarea f57-a8). */
+  caminoEnPantalla(sitios: readonly (readonly [number, number])[]): [number, number][] | null {
+    const puntos = sitios.flatMap((x) => {
+      const p = this.proyeccion([...x]);
+      return p ? [p] : [];
+    });
+    return puntos.length > 1 ? caminoVisible(this.camara, puntos) : null;
   }
 
   /** Lo mismo, entre dos países (tarea f47-t3). */

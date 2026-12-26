@@ -133,6 +133,14 @@
       "rampa": { "tipo": "secuencial", "desde": [0.4, 0.09, 280], "hasta": [0.9, 0.14, 175] }
     },
     {
+      "id": "producto",
+      "campo": "parteDelProducto",
+      "formato": "porcentaje",
+      "soloPartida": true,
+      "tramos": [0.1, 0.5, 1, 3, 7, 15],
+      "rampa": { "tipo": "secuencial", "desde": [0.45, 0.1, 310], "hasta": [0.92, 0.15, 455] }
+    },
+    {
       "id": "crecimiento",
       "campo": "crecimientoPib",
       "formato": "porcentaje",

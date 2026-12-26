@@ -490,6 +490,11 @@
           "nombre": "Comercio",
           "unidad": "Parte del comercio con el país elegido (%)",
           "unidadViva": "Parte del comercio con el país elegido (%)"
+        },
+        "producto": {
+          "nombre": "Mercado de un producto",
+          "unidad": "Parte del mundo (%)",
+          "unidadViva": "Parte del mundo (%)"
         }
       },
       "menu": {
@@ -13868,7 +13873,17 @@
         "cuestaMenos": "Producir cuesta un {n} menos en este sector ({sector}).",
         "limite": "{pais} {hace} la exportación. Vende el {n} de todo el mundo."
       },
-      "mesDe": "{mes}/{anio}"
+      "mesDe": "{mes}/{anio}",
+      "enElMapa": {
+        "producto": "Producto",
+        "dato": "Datos que se muestran",
+        "venden": "Lo venden",
+        "compran": "Lo compran",
+        "unidad": {
+          "venden": "De todo lo que se vende en el mundo (%)",
+          "compran": "De todo lo que se compra en el mundo (%)"
+        }
+      }
     },
     "resumenComercio": {
       "cifras": {

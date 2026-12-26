@@ -244,6 +244,8 @@ describe('Las líneas del mapa', () => {
               [100, 50],
             ] as const,
           ],
+    caminoEnPantalla: (sitios: readonly (readonly [number, number])[]) =>
+      sitios.map(([x, y]) => [5 * x, -5 * y]),
   } as unknown as Parameters<typeof crearFlujosDeComercio>[0];
   it('unen al país con sus mayores clientes y proveedores; más gruesas, cuanto más dinero', () => {
     const partida = nueva();
@@ -260,7 +262,26 @@ describe('Las líneas del mapa', () => {
     expect(grupos).toHaveLength(trazos.length);
     const ancho = (e: Element): number => Number(e.firstElementChild!.getAttribute('stroke-width'));
     expect(Math.max(...grupos.map(ancho))).toBeCloseTo(6, 0);
-    expect(grupos.some((g) => g.hasAttribute('hidden'))).toBe(true);
+    // (Con los vecinos, por tierra; con los de lejos, por mar y con barcos.)
+    const porMar = grupos.filter((g) => g.hasAttribute('data-mar'));
+    expect(porMar.length).toBeGreaterThan(0);
+    expect(porMar.length).toBeLessThan(grupos.length);
+    const barcos = flujos.elemento.querySelectorAll('.comercio-mapa__barco');
+    expect(barcos.length).toBeGreaterThan(0);
+    expect(barcos.length).toBeLessThanOrEqual(12);
+    expect(flujos.elemento.querySelector('[data-espera]')).toBeNull();
+    // Con Suez cerrado y sin dar el rodeo, los barcos de China esperan delante.
+    partida.rutas!.cortes.push({
+      ...{ paso: 'suez', por: 'accidente', cuanto: 1 },
+      desde: '2009-12-20',
+      hasta: '2010-03-01',
+    });
+    partida.paises.ESP!.comercio!.rutas = { rumbo: { suez: 'seguir' } };
+    flujos.refrescar();
+    expect(flujos.elemento.querySelector('[data-espera]')).not.toBeNull();
+    partida.paises.ESP!.comercio!.rutas = { rumbo: { suez: 'rodeo' } };
+    flujos.refrescar();
+    expect(flujos.elemento.querySelector('[data-espera]')).toBeNull();
     pais = null;
     flujos.refrescar();
     expect(flujos.elemento.childElementCount).toBe(0);
