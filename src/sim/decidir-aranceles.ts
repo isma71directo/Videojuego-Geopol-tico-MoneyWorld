@@ -39,6 +39,7 @@ import { paroCiclico, pibNominal } from './economia';
 import { loQueSubenLosPrecios, pesoDeLosImpuestos } from './efectos-impuestos';
 import { sumarMeses } from './efectos';
 import { conImpuesto } from './impuestos';
+import { hayTratado } from './libre-comercio';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
 import { idDelLider, opinionDe, personajeDe, recordarle } from './personajes';
@@ -50,7 +51,6 @@ import {
   estaEnLaOmc,
   esUnionAduanera,
   paisesDeLaAduana,
-  sinAranceles,
   type UnionAduanera,
 } from './tratados';
 
@@ -109,9 +109,9 @@ export interface Respuesta {
 
 // ── Ayudas ──
 
-const yoSoy = (partida: Partida): string => partida.jugador.paisId;
+export const yoSoy = (partida: Partida): string => partida.jugador.paisId;
 /** ¿Es la aduana del país del jugador? */
-const esMia = (partida: Partida, aduana: string): boolean =>
+export const esMia = (partida: Partida, aduana: string): boolean =>
   aduana === yoSoy(partida) || aduanaDe(yoSoy(partida)) === aduana;
 const aduanaDeLa = (partida: Partida, id: string): Aduana => ((partida.aduanas ??= {})[id] ??= {});
 /** El país que más pesa de una aduana (para hablar con él y para saber qué piensa). */
@@ -135,17 +135,18 @@ function limpiar(partida: Partida, id: string): void {
   if (!Object.keys(a).length) delete partida.aduanas![id];
   if (!Object.keys(partida.aduanas!).length) delete partida.aduanas;
 }
-function anotar(
+export function anotar(
   partida: Partida,
   pais: string,
   tipo: TipoDecision,
   comercio: HechoComercio,
-  { coste = 0, intensidad = 2, aviso = false, importante = false } = {},
+  { coste = 0, intensidad = 2, aviso = false, importante = false, popularidad = 0 } = {},
 ): Acontecimiento {
   const hecho = anotarDecision(partida, pais, tipo, {
     fecha: partida.fecha,
     coste,
     intensidad,
+    ...(popularidad ? { popularidad } : {}),
     comercio,
   });
   if (aviso && pais === yoSoy(partida)) avisar(partida, hecho, importante);
@@ -288,7 +289,7 @@ function politicaCon(p: Politica, c: CambioArancel, cambia: number): Politica {
   return { ...p, contra };
 }
 /** Lo que un país (o una unión) piensa del Gobierno del jugador; entre los demás, ni bien ni mal. */
-function opinionDeLa(partida: Partida, aduana: string, de: string): number {
+export function opinionDeLa(partida: Partida, aduana: string, de: string): number {
   if (!esMia(partida, de)) return 50;
   const lider = personajeDe(partida, idDelLider(cabezaDe(partida, aduana)));
   return lider ? opinionDe(partida, lider) : 50;
@@ -314,7 +315,8 @@ export function probabilidadDeResponder(
   const p =
     P.base +
     P.porDano * dano +
-    P.opinion * (50 - opinionDeLa(partida, quien, a)) -
+    P.opinion * (50 - opinionDeLa(partida, quien, a)) +
+    (hayTratado(partida, quien, a) ? P.tratado : 0) -
     P.teme * Math.max(0, depende - 0.2);
   return ya * entre(p, 0.03, P.maximo);
 }
@@ -351,7 +353,7 @@ function danosDe(
     .sort((a, b) => b.ventas - a.ventas);
 }
 /** Lo que cambia cada sector de un país entre dos situaciones (tanto por uno). */
-function sectoresEntre(
+export function sectoresEntre(
   antes: Parameters<typeof empujeDeBarreras>[2],
   ahora: Parameters<typeof empujeDeBarreras>[2],
 ): { rama: Rama; cambio: number }[] {
@@ -514,18 +516,19 @@ function gentesDe(partida: Partida, pais: string): number {
 }
 const sale = (paises: number, poblacion: number): boolean =>
   paises >= V.paises && poblacion >= V.poblacion;
-/** Cómo iría la votación si se pidiera hoy. */
-export function preverVoto(
+/** Cómo iría una votación si se pidiera hoy, por lo que le gusta a cada país (por encima de 0, a favor). */
+export function preverUnion(
   partida: Partida,
   union: UnionAduanera,
-  c: CambioArancel,
+  gusta: (pais: string) => number,
   pide: string,
+  ruido = U.azar,
 ): PrevisionVoto {
   const todos = paisesDeLaAduana(union).filter((id) => partida.paises[id]?.economia);
   const gente = todos.map((id) => gentesDe(partida, id));
   // (La probabilidad de que cada uno vote a favor; el que lo pide, seguro.)
   const favor = todos.map((id) =>
-    id === pide ? 1 : 1 / (1 + Math.exp((-1.7 * gusta(partida, id, union, c)) / U.azar)),
+    id === pide ? 1 : 1 / (1 + Math.exp((-1.7 * gusta(id)) / ruido)),
   );
   const todo = Math.max(1, suma(gente));
   const aFavor = suma(favor);
@@ -549,18 +552,38 @@ export function preverVoto(
     fecha: sumarMeses(partida.fecha, V.meses),
   };
 }
-function votar(partida: Partida, v: Votacion, azar: Azar): void {
+export const preverVoto = (
+  partida: Partida,
+  union: UnionAduanera,
+  c: CambioArancel,
+  pide: string,
+): PrevisionVoto => preverUnion(partida, union, (id) => gusta(partida, id, union, c), pide);
+/** Se cuentan los votos de una unión: cuántos a favor, de cuántos, qué parte de la población y si sale. */
+export function contarUnion(
+  partida: Partida,
+  { union, pide, voto }: Pick<Votacion, 'union' | 'pide' | 'voto'>,
+  gusta: (pais: string) => number,
+  azar: Azar,
+  ruido = U.azar,
+): { votos: [favor: number, todos: number]; parte: number; gana: boolean } {
   const yo = yoSoy(partida);
-  const todos = paisesDeLaAduana(v.union).filter((id) => partida.paises[id]?.economia);
+  const todos = paisesDeLaAduana(union).filter((id) => partida.paises[id]?.economia);
   const gente = todos.map((id) => gentesDe(partida, id));
   const votos = todos.map((id) =>
-    id === yo
-      ? (v.voto ?? v.pide === yo)
-      : id === v.pide || gusta(partida, id, v.union, v.cambio) + U.azar * azar.normal() > 0,
+    id === yo ? (voto ?? pide === yo) : id === pide || gusta(id) + ruido * azar.normal() > 0,
   );
   const favor = votos.filter(Boolean).length;
-  const poblacion = suma(gente.filter((_, i) => votos[i])) / Math.max(1, suma(gente));
-  const gana = sale(favor / todos.length, poblacion);
+  const parte = suma(gente.filter((_, i) => votos[i])) / Math.max(1, suma(gente));
+  return {
+    votos: [favor, todos.length],
+    parte: Math.round(1000 * parte) / 1000,
+    gana: sale(favor / todos.length, parte),
+  };
+}
+function votar(partida: Partida, v: Votacion, azar: Azar): void {
+  const yo = yoSoy(partida);
+  const cuenta = contarUnion(partida, v, (id) => gusta(partida, id, v.union, v.cambio), azar);
+  const { gana } = cuenta;
   const datos = datosDelCambio(partida, v.union, v.cambio);
   if (gana) {
     const masBarrera = sube(partida, v.union, v.cambio);
@@ -576,9 +599,7 @@ function votar(partida: Partida, v: Votacion, azar: Azar): void {
     {
       ...datos,
       union: v.union,
-      gana,
-      votos: [favor, todos.length],
-      parte: Math.round(1000 * poblacion) / 1000,
+      ...cuenta,
     },
     { intensidad: 3, aviso: true, importante: v.pide === yo },
   );
@@ -586,7 +607,7 @@ function votar(partida: Partida, v: Votacion, azar: Azar): void {
 
 // ── Decidir ──
 
-const nuevaId = (partida: Partida): string =>
+export const nuevaId = (partida: Partida): string =>
   `a${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`;
 /** Los que han puesto una barrera al país del jugador, y la suya contra ellos: se puede denunciar. */
 export function sePuedeDenunciar(partida: Partida, pais: string, otra: string, m: Medida): boolean {
@@ -620,6 +641,12 @@ function quitar(partida: Partida, aduana: string, m: Medida): void {
     const antes = arancelesDe2010(cabezaDe(partida, aduana), cabeza)[m.grupo];
     poner(partida, aduana, { general: m.grupo, valor: antes });
   } else if (cabeza?.comercio) ponerPrima(cabeza as ConComercio, m.grupo, 0);
+}
+/** Quita todos los aranceles especiales de una aduana contra otra. */
+export function quitarBarreras(partida: Partida, de: string, contra: string): void {
+  const a = partida.aduanas?.[de];
+  if (a?.contra) delete a.contra[contra];
+  limpiar(partida, de);
 }
 function ponerPrima({ comercio: x }: ConComercio, grupo: Grupo, nivel: number): void {
   if (nivel) (x.primas ??= {})[grupo] = nivel;
@@ -734,7 +761,7 @@ function cumplir(partida: Partida, q: Queja, cumple: boolean): Acontecimiento | 
       const a = aduanaDeLa(partida, q.de);
       a.permiso = { ...a.permiso, [q.contra]: sumarMeses(partida.fecha, 24) };
     } else {
-      const castigo = castigar(partida, q.de, q.contra, q.medida, O.castigo);
+      const castigo = castigar(partida, q.de, q.contra, q.medida, { veces: O.castigo });
       if (mia) return castigo;
     }
   }
@@ -774,14 +801,13 @@ function dondeDuele(partida: Partida, quien: string, a: string): Grupo {
   return GRUPOS.reduce((x, y) => (cuanto(y) > cuanto(x) ? y : x));
 }
 /** Pone un arancel especial como respuesta. */
-function castigar(
+export function castigar(
   partida: Partida,
   quien: string,
   a: string,
   medida: Medida,
-  veces = 1,
-  /** Lo que pierde quien responde (para saber cuándo quitarlo). */
-  dano?: number,
+  /** Cuántas veces lo que le han puesto (o un valor fijo) y lo que pierde quien responde, para saber cuándo quitarlo. */
+  { veces = 1, valor: fijo, dano }: { veces?: number; valor?: number; dano?: number } = {},
 ): Acontecimiento | null {
   const cabeza = cabezaDe(partida, a);
   const estado = partida.paises[cabeza];
@@ -797,7 +823,7 @@ function castigar(
           : arancelesDe(estado)[medida.grupo] - arancelesDe2010(cabeza, estado)[medida.grupo];
   // (A una ayuda a la exportación se responde en lo mismo que se ayuda.)
   const grupo = medida.clase === 'prima' ? medida.grupo : dondeDuele(partida, quien, a);
-  const valor = entre(Math.round((veces * barrera) / 5) * 5, min, max);
+  const valor = fijo ?? entre(Math.round((veces * barrera) / 5) * 5, min, max);
   poner(partida, quien, { contra: a, grupo, valor }, true);
   const puesto = partida.aduanas?.[quien]?.contra?.[a]?.[grupo];
   if (puesto) {
@@ -989,7 +1015,7 @@ function loQueSubiria(
   }
   const venden = new Map<string, number>();
   for (const de of Object.keys(partida.paises)) {
-    if (sinAranceles(cabeza, de)) continue;
+    if (hayTratado(partida, cabeza, de)) continue;
     const n = vendiaEn2010(de) * parteDe(de, cabeza) * vende(de)[grupo];
     venden.set(aduanaDe(de), (venden.get(aduanaDe(de)) ?? 0) + n);
   }
@@ -1023,7 +1049,8 @@ function proponer(partida: Partida, union: UnionAduanera, c: CambioArancel, azar
 function contarlo(partida: Partida, aduana: string, c: CambioArancel, datos: HechoComercio): void {
   const yo = yoSoy(partida);
   const mia = aduanaDe(yo);
-  const paga = 'contra' in c ? c.contra === mia : !sinAranceles(cabezaDe(partida, aduana), yo);
+  const paga =
+    'contra' in c ? c.contra === mia : !hayTratado(partida, cabezaDe(partida, aduana), yo);
   const parte = suma(paisesDeLaAduana(aduana).map((a) => parteDe(yo, a))) / 100;
   if (!paga || parte < I.llega) return;
   const resto = { ...datos };
@@ -1087,7 +1114,7 @@ function dia(partida: Partida, fecha: string, azar: Azar): void {
   for (const r of responden) {
     if (r.fecha > fecha || !hayMotivo(partida, r)) continue;
     if (r.como === 'arancel') {
-      castigar(partida, r.de, r.a, r.medida, 1, r.dano);
+      castigar(partida, r.de, r.a, r.medida, { dano: r.dano });
       continue;
     }
     const yaEsta = partida.quejas?.some(

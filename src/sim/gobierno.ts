@@ -11,6 +11,7 @@ import {
   registrarPactable,
   registrarEducacion,
   registrarEmpresas,
+  registrarTratado,
   registrarIndustria,
   registrarPoliticaEducativa,
   registrarSanidad,
@@ -30,6 +31,7 @@ import { decidirVivienda, type AccionVivienda } from './decidir-vivienda';
 import { decidirAgua, type AccionAgua } from './decidir-agua';
 import { decidirComercio, type AccionComercio } from './decidir-comercio';
 import { decidirAranceles, type AccionAranceles } from './decidir-aranceles';
+import { decidirTratados, type AccionTratados } from './decidir-tratados';
 import { decidirContratos, type AccionContratos } from './decidir-contratos';
 import { decidirInversores, type AccionInversores } from './decidir-inversores';
 import { decidirEmpresas, hayQueVotar, type AccionEmpresas } from './decidir-empresas';
@@ -91,6 +93,8 @@ export type AccionGobierno =
   | { tipo: 'contratos'; accion: AccionContratos }
   /** Los aranceles, las cuotas y las ayudas a la exportación (Fase 57): en una unión aduanera, se vota entre sus países. */
   | { tipo: 'aranceles'; accion: AccionAranceles }
+  /** Los tratados de libre comercio y las sanciones (Fase 57). */
+  | { tipo: 'tratados'; accion: AccionTratados }
   | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
@@ -173,6 +177,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirContratos(partida, pais, accion.accion) !== null;
     case 'aranceles':
       return decidirAranceles(partida, pais, accion.accion) !== null;
+    case 'tratados':
+      return 'firma' in accion.accion
+        ? registrarTratado(partida, accion.accion.firma, azar) !== null
+        : decidirTratados(partida, pais, accion.accion, azar) !== null;
     case 'regiones':
       return decidirRegiones(partida, pais, accion.accion) !== null;
     case 'laboral':

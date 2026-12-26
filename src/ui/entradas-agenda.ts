@@ -24,6 +24,7 @@ import type { MarcaDia } from './componentes/calendario';
 import { propio } from './consejo-vista';
 import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
 import { describirArancel, nombreAduana } from './nombres-aranceles';
+import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
 import { bienEnFrase } from './nombres-bienes';
 import { nombreEmpresa } from './nombres-empresas';
@@ -74,6 +75,8 @@ const deLaCita = (cita: Cita): Entrada => ({
 const ICONOS: Record<ClaseFecha, NombreIcono> = {
   union: 'urna',
   omc: 'ley',
+  propuesta: 'urna',
+  tratado: 'apreton',
   votacion: 'urna',
   tribunales: 'ley',
   huelga: 'megafono',
@@ -151,6 +154,23 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         }),
         ir: 'comercio/politica',
       };
+    case 'propuesta':
+      return {
+        texto: texto(
+          { union: nombreAduana(x.propuesta.union), cambio: describirPropuesta(x.propuesta.que) },
+          'union',
+        ),
+        ir: 'comercio/tratados',
+      };
+    case 'tratado': {
+      const { entre, espera, hasta } = x.negociacion;
+      const clase = espera ? 'tratadoResponder' : hasta ? 'tratadoFirmar' : 'tratado';
+      return {
+        texto: texto({ con: nombreAduana(entre[1]) }, clase),
+        ir: 'comercio/tratados',
+        ...(espera || hasta ? { tono: 'plazo' as const } : {}),
+      };
+    }
     case 'omc': {
       const { queja } = x;
       const suya = aduanaDe(queja.contra) === queja.contra ? queja.contra : aduanaDe(queja.contra);

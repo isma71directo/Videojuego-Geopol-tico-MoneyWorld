@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** Economía › Comercio › Política comercial (Fase 57): la pestaña, las noticias y la agenda. */
+/** Economía › Comercio › Aranceles (Fase 57): la pestaña, las noticias y la agenda. */
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';

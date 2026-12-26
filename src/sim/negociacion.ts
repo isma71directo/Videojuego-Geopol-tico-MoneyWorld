@@ -13,6 +13,7 @@ import { tutelado } from './decisiones-ia';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import { AGENTES, type Agente } from './laboral';
+import { impideAbrir, negociaLaUnion } from './negociar-tratados';
 import { borradorDe, ganasDePactar, type LeyPactable } from './pactos';
 import { sePuedeCambiar } from './ministros';
 import type { Partida } from './partida';
@@ -25,6 +26,7 @@ import {
   type PromesaPedida,
   type TipoPromesa,
 } from './promesas';
+import { aduanaDe } from './tratados';
 
 const { mesa: M, dinero: D, palabra: P } = config;
 
@@ -81,11 +83,7 @@ export interface DefinicionPeticion extends Definicion {
   ayudaOtro?: number;
 }
 /** Lo que se firma otro día, unas semanas después de acordarlo. */
-export const SE_FIRMAN: ReadonlySet<string> = new Set([
-  'comercio',
-  'frenarSalidas',
-  'trabajadores',
-]);
+export const SE_FIRMAN: ReadonlySet<string> = new Set(['frenarSalidas', 'trabajadores']);
 export const PETICION = config.peticiones as unknown as Record<TipoPeticion, DefinicionPeticion>;
 export interface DefinicionAmenaza extends Definicion {
   vale: number;
@@ -187,7 +185,28 @@ export function enApuros(
 }
 
 export type Impedimento =
-  'vota' | 'apuros' | 'procedencia' | 'trabajadores' | 'borrador' | 'enVigor' | 'porFirmar';
+  | 'vota'
+  | 'apuros'
+  | 'procedencia'
+  | 'trabajadores'
+  | 'borrador'
+  | 'enVigor'
+  | 'porFirmar'
+  // Un tratado de libre comercio (Fase 57).
+  | 'union'
+  | 'tratado'
+  | 'negociando'
+  | 'muchas'
+  | 'sancion';
+/** Por qué no se puede abrir la negociación de un tratado hablando con un líder. */
+function impideTratado(partida: Partida, pais: string): Impedimento | null {
+  const yo = partida.jugador.paisId;
+  if (negociaLaUnion(yo) || aduanaDe(yo) === aduanaDe(pais)) return 'union';
+  const no = impideAbrir(partida, yo, aduanaDe(pais));
+  // (Aunque haga poco que se intentó: hablarlo en persona permite volver a empezar.)
+  if (!no || no === 'pronto') return null;
+  return no === 'ya' ? 'negociando' : no === 'mismo' || no === 'depende' ? 'union' : no;
+}
 
 /** Por qué no se puede pedir algo hoy, o null si se puede. */
 export function impedimentoPeticion(
@@ -205,6 +224,7 @@ export function impedimentoPeticion(
   if (exige === 'trabajadores' && !tieneSentido(partida, personaje.pais, 'trabajadores')) {
     return 'trabajadores';
   }
+  if (pide === 'comercio') return impideTratado(partida, personaje.pais);
   // (Para pactar una ley hay que llevarla preparada: Fase 37.)
   const ley = leyQuePacta(pide);
   if (ley && !borradorDe(estado, ley)) return 'borrador';
@@ -232,35 +252,12 @@ export function vecesConseguida(partida: Partida, con: string, pide: TipoPeticio
   ).length;
 }
 
-/** Los acuerdos comerciales con otros países: los que están en vigor y, si se quiere, los que esperan su firma. */
-function otroComercio(partida: Partida, con: string, pendientes: boolean): number {
-  const { acuerdos = [], firmas = [] } = propio(partida).reuniones ?? {};
-  return (
-    acuerdos.filter((a) => a.pide === 'comercio' && a.con !== con && a.hasta > partida.fecha)
-      .length +
-    (pendientes ? firmas.filter((x) => x.con !== con && x.propuesta.pide === 'comercio').length : 0)
-  );
-}
-
-/**
- * La fuerza que tendría un acuerdo: lo repetido hace menos; el comercio, según el tamaño del otro y los
- * acuerdos que ya hay. Al firmar no se cuentan los `pendientes`: los de antes ya se han firmado, y los
- * que se acordaron después no quitan nada a este.
- */
-export function fuerzaDe(
-  partida: Partida,
-  personaje: Personaje,
-  pide: TipoPeticion,
-  { pendientes = true } = {},
-): number {
+/** La fuerza que tendría un acuerdo: lo repetido hace menos, y los migratorios dependen de cuántas personas vienen de allí. */
+export function fuerzaDe(partida: Partida, personaje: Personaje, pide: TipoPeticion): number {
   const veces = config.fuerza ** vecesConseguida(partida, personaje.id, pide);
   if (pide === 'frenarSalidas') return veces * parteQueViene(partida, personaje.pais);
   if (pide === 'trabajadores') return veces * trabajadoresQueEnviaria(partida, personaje.pais);
-  if (pide !== 'comercio') return veces;
-  const otro = partida.paises[personaje.pais] as PaisConDatos;
-  const razon = pibNominal(otro.economia) / Math.max(1, pibNominal(propio(partida).economia));
-  const otros = config.otroComercio ** otroComercio(partida, personaje.id, pendientes);
-  return veces * otros * entre(Math.sqrt(razon), 0.05, 1.2);
+  return veces;
 }
 
 const porFuerza = (factor: number, f: number): number => factor ** f;

@@ -6,6 +6,7 @@ import type { HechoComercio } from '../sim/decidir-comercio';
 import { porCiento } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { cifrasDeAranceles, datosDeAranceles, nombreAduana } from './nombres-aranceles';
+import { cifrasDeTratados, datosDeTratados } from './nombres-tratados';
 import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
 import { nombreRama } from './nombres-ramas';
 
@@ -51,6 +52,7 @@ export function datosDeComercio({
     seguroTexto: t(`${v}.seguro.${h.seguro ?? 0}.texto`),
     ...datosDelContrato(pais, h),
     ...datosDeAranceles(pais, h),
+    ...datosDeTratados(pais, h),
   };
 }
 export function cifrasDeComercio(
@@ -66,6 +68,7 @@ export function cifrasDeComercio(
     return cifras;
   }
   if (h.grupo) return cifrasDeAranceles(h);
+  if (h.tratado || h.sancion) return cifrasDeTratados(h);
   if (h.ventas)
     cifras.push([
       h.ventas > 0 ? 'comercioNuevas' : 'comercioPerdidas',

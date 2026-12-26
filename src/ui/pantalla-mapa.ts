@@ -129,6 +129,7 @@ import {
 } from './comercio-mapa';
 import { comercioDeLaFicha, mirarComercio, vistaMercados, vistaSocios } from './comercio-vista';
 import { vistaAranceles } from './aranceles-vista';
+import { vistaTratados } from './tratados-vista';
 import { vistaContratos } from './contratos-vista';
 import { crearRedDeLuz } from './red-mapa';
 import { cargarNudos, crearRedes, type Nudos } from './redes-mapa';
@@ -1309,6 +1310,11 @@ export function abrirPantallaMapa(
     ir: 'comercio/politica',
     alPulsar: () => void abrirElemento('comercio', 'politica'),
   };
+  const verTratados = {
+    texto: t('juego.tratados.ver'),
+    ir: 'comercio/tratados',
+    alPulsar: () => void abrirElemento('comercio', 'tratados'),
+  };
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1393,6 +1399,7 @@ export function abrirPantallaMapa(
       return verInversion('ver');
     }
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
+    if (hecho?.comercio?.tratado || hecho?.comercio?.sancion) return verTratados;
     if (hecho?.comercio?.grupo) return verAranceles;
     if (hecho?.comercio && partida) return verComercio(hecho);
     if (hecho?.empresa && !hecho.votacion)
@@ -2037,11 +2044,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       irAMercados: () => void abrirElemento('comercio', 'mercados'),
       irAContratos: () => void abrirElemento('comercio', 'contratos'),
       irAPolitica: () => void abrirElemento('comercio', 'politica'),
+      irATratados: () => void abrirElemento('comercio', 'tratados'),
     };
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
     ponerContenidoPestana('comercio', 'mercados', () => vistaMercados(deComercio).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('comercio', 'politica', () => vistaAranceles(gobierno).elemento);
+    ponerContenidoPestana('comercio', 'tratados', () => vistaTratados(gobierno).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
     ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
     ponerContenidoPestana(

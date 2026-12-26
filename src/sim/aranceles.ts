@@ -14,6 +14,7 @@ import {
   type ConComercio,
 } from './comercio';
 import config from './config/aranceles.json';
+import tratados from './config/tratados.json';
 import type { CambioArancel } from './decidir-aranceles';
 import { golpear, pibNominal } from './economia';
 import {
@@ -27,6 +28,7 @@ import {
 import type { EstadoPais, Partida } from './partida';
 import { basesDeIngresos } from './presupuesto';
 import { RAMAS, sitioDeRama, type Rama } from './ramas';
+import { mapaDe, type MapaTratos } from './libre-comercio';
 import { aduanaDe, paisesDeLaAduana, sinAranceles } from './tratados';
 
 const { efectos: E, limites: L } = config;
@@ -139,6 +141,9 @@ export function igualarAranceles({ paises }: Pick<Partida, 'paises'>): void {
     if (i && !estado.comercio?.aranceles) igualarArancel(i, id);
   }
 }
+/** Lo más que encarece comprar algo que ya casi no llega (logaritmo), y la parte de los servicios en lo que se vende. */
+const TOPE = tratados.sanciones.tope;
+const PARTE_SERVICIOS = tratados.efectos.parteServicios;
 const de2010 = new Map<string, Record<Grupo, number>>();
 /** Lo que pagaba cada grupo en 2010 (%). */
 export function arancelesDe2010(
@@ -173,7 +178,7 @@ export const medioCon = (
   valor: number,
 ): number => mediaDe({ ...arancelesDe(estado), [grupo]: valor });
 
-type ConAduanas = Pick<Partida, 'aduanas'>;
+type ConAduanas = Pick<Partida, 'aduanas' | 'tratados' | 'rotos' | 'sanciones'>;
 /** Los puntos de más que paga lo que vende `de` al entrar en `a` (%), aparte del arancel general. */
 export function especialDe(partida: ConAduanas, a: string, de: string, g: Grupo): number {
   const contra = partida.aduanas?.[aduanaDe(a)]?.contra;
@@ -192,6 +197,8 @@ export interface Politica {
   /** Los especiales, por aduana. */
   contra: Readonly<Record<string, PorGrupo>>;
   cupos: Readonly<PorGrupo>;
+  /** Los tratados y las sanciones con los demás. */
+  tratos: MapaTratos;
 }
 export function politicaDe(partida: ConAduanas, pais: string, estado: ConComercio): Politica {
   const aduana = partida.aduanas?.[aduanaDe(pais)];
@@ -204,12 +211,18 @@ export function politicaDe(partida: ConAduanas, pais: string, estado: ConComerci
       ]),
     ),
     cupos: aduana?.cupos ?? {},
+    tratos: mapaDe(partida),
   };
 }
 /** ¿Ha cambiado algo en lo que se paga por entrar en un país desde 2010? */
-function haCambiado(pais: string, estado: ConComercio, { generales, contra, cupos }: Politica) {
+function haCambiado(
+  pais: string,
+  estado: ConComercio,
+  { generales, contra, cupos, tratos }: Politica,
+) {
   const antes = arancelesDe2010(pais, estado);
   return (
+    tratos.cambia(pais) ||
     Object.keys(contra).length > 0 ||
     Object.values(cupos).some((n) => n < 1) ||
     GRUPOS.some((g) => Math.abs(generales[g] - antes[g]) > 0.05)
@@ -226,8 +239,10 @@ export interface Medicion {
   /** Cuánto menos le vende cada país (logaritmo) y lo que pierde cada grupo suyo. */
   frenos: Record<string, number>;
   danos: Record<string, PorGrupo>;
-  /** Lo que recaudan los especiales, de cada dólar que se compra fuera. */
+  /** Lo que recaudan los especiales (y lo que dejan de pagar los de un tratado nuevo), de cada dólar que se compra fuera. */
   recauda: number;
+  /** La parte de lo que se compra fuera que viene de países cuyas empresas pueden invertir más que antes. */
+  invierte: number;
 }
 /** Lo que vende fuera un país de cada grupo (parte del total). Se calcula una vez para cada uno. */
 export function loQueVendePorGrupos(partida: Partida): (pais: string) => Record<Grupo, number> {
@@ -255,7 +270,7 @@ export function medir(
   vende: (pais: string) => Record<Grupo, number>,
 ): Medicion {
   const antes = arancelesDe2010(pais, estado);
-  const { generales, contra, cupos } = politica;
+  const { generales, contra, cupos, tratos } = politica;
   const general = NADA();
   const cuota = NADA();
   for (const g of GRUPOS) {
@@ -269,10 +284,13 @@ export function medir(
   let extra = 0;
   let recauda = 0;
   let todo = 0;
+  let invierte = 0;
   for (const de of provee(pais)) {
     const suyos = vende(de);
     const llega = (vendiaEn2010(de) * parteDe(de, pais)) / 100;
-    const libre = sinAranceles(pais, de);
+    const sinPagar = sinAranceles(pais, de);
+    const trato = tratos.entre(pais, de);
+    let resto = 1;
     const mio = contra[de];
     const suya = aduanaDe(de) === de ? undefined : contra[aduanaDe(de)];
     let freno = 0;
@@ -280,16 +298,31 @@ export function medir(
     for (const g of GRUPOS) {
       const viene = llega * suyos[g];
       const puntos = (mio?.[g] ?? 0) + (suya?.[g] ?? 0);
-      const especial = puntos ? Math.log(1 + puntos / (100 + (libre ? 0 : generales[g]))) : 0;
-      const barrera = (libre ? 0 : general[g] + cuota[g]) + especial;
+      const paga = 1 - (g === 'alimentos' ? trato.alimentos : trato.industria);
+      const especial = puntos ? Math.log(1 + puntos / (100 + paga * generales[g])) : 0;
+      // (Lo que se paga ahora frente a lo de 2010, con lo que quita un tratado o pone una sanción.)
+      const barrera =
+        Math.log(1 + (paga * generales[g]) / 100) -
+        (sinPagar ? 0 : Math.log(1 + antes[g] / 100)) +
+        paga * cuota[g] +
+        especial -
+        trato.acerca +
+        trato.cierra;
       comprado[g] += viene;
-      if (!barrera) continue;
-      pagado[g] += viene * barrera;
-      extra += viene * (barrera - (libre ? 0 : general[g]));
+      resto -= suyos[g];
+      if (Math.abs(barrera) < 1e-9) continue;
+      const notada = Math.min(TOPE, barrera);
+      pagado[g] += viene * notada;
+      extra += viene * (notada - (sinPagar ? 0 : general[g]));
       recauda += (viene * puntos * Math.exp(-E.entre * barrera)) / 100;
+      recauda += (viene * generales[g] * (paga - (sinPagar ? 0 : 1))) / 100;
       freno += suyos[g] * barrera;
-      dano[g] = cinco(barrera);
+      dano[g] = cinco(notada);
     }
+    // Lo que no paga aranceles: los servicios, y la energía (que solo para un embargo).
+    freno +=
+      Math.max(0, resto) * (trato.embargo ? trato.cierra : 0) - PARTE_SERVICIOS * trato.servicios;
+    invierte += llega * trato.invierte;
     todo += llega;
     if (Math.abs(freno) * E.entre > E.minimo) {
       frenos[de] = cinco(-E.entre * freno);
@@ -306,6 +339,7 @@ export function medir(
     frenos,
     danos,
     recauda: recauda / de,
+    invierte: invierte / de,
   };
 }
 const quedan = (suyos: Record<Grupo, number>): PorGrupo =>
@@ -342,7 +376,9 @@ export function mesDeAranceles(partida: Partida): void {
       else delete x.encarece;
     }
     const lastre = x.lastre ?? 0;
-    const meta = E.lastre * total * Math.min(0.8, importaciones);
+    const meta =
+      (E.lastre * total - tratados.efectos.inversion * (mide?.invierte ?? 0)) *
+      Math.min(0.8, importaciones);
     const nuevo = Math.abs(meta - lastre) < 2e-5 ? meta : lastre + (meta - lastre) / E.tarda;
     if (nuevo !== lastre) {
       golpear(economia, {

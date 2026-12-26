@@ -1,5 +1,5 @@
 /**
- * Economía › Comercio › Política comercial (Fase 57): lo que pagan los demás por vender en el país. Los aranceles por grupos de
+ * Economía › Comercio › Aranceles (Fase 57): lo que pagan los demás por vender en el país. Los aranceles por grupos de
  * productos, los especiales contra un país, las cuotas y las ayudas a la exportación; antes de decidir se ve lo que se recauda, lo
  * que suben los precios, qué sectores ganan o pierden y quién puede responder. En una unión aduanera se pide y se vota.
  */
@@ -33,12 +33,14 @@ import {
   type CambioArancel,
   type Danado,
   type PrevisionArancel,
+  type PrevisionVoto,
   type Queja,
   type Votacion,
 } from '../sim/decidir-aranceles';
 import type { Partida } from '../sim/partida';
 import type { Rama } from '../sim/ramas';
-import { aduanaDe, esUnionAduanera, sinAranceles } from '../sim/tratados';
+import { hayTratado } from '../sim/libre-comercio';
+import { aduanaDe, esUnionAduanera } from '../sim/tratados';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import type { OpcionesGobierno } from './consejo-vista';
@@ -137,9 +139,8 @@ export function vistaAranceles(opciones: OpcionesGobierno): VistaRefrescable {
   );
   return vista;
 }
-/** La bandera de un país (de una unión, la de quien más pesa). */
 /** La bandera de un país o de la Unión Europea; las demás uniones, con un icono. */
-const bandera = (aduana: string): HTMLElement | SVGElement =>
+export const bandera = (aduana: string): HTMLElement | SVGElement =>
   esUnionAduanera(aduana) && aduana !== 'UE'
     ? icono('organizaciones')
     : el('img', {
@@ -149,13 +150,13 @@ const bandera = (aduana: string): HTMLElement | SVGElement =>
         loading: 'lazy',
       });
 /** «+0,35 %», «−0,02 %»; «casi nada» si no se nota. */
-const conDosDecimales = (n: number): string =>
+export const conDosDecimales = (n: number): string =>
   Math.abs(n) < 5e-5
     ? t(`${v}.previsto.casiNada`)
     : `${n > 0 ? '+' : '−'}${Math.abs(100 * n).toLocaleString('es-ES', { maximumFractionDigits: 2 })} %`;
-const siSeNota = (n: number, tono: 'bien' | 'mal'): 'bien' | 'mal' | undefined =>
+export const siSeNota = (n: number, tono: 'bien' | 'mal'): 'bien' | 'mal' | undefined =>
   Math.abs(n) < 5e-5 ? undefined : tono;
-const conSignoDinero = (n: number): string => `${n > 0 ? '+' : ''}${dolares(n)}`;
+export const conSignoDinero = (n: number): string => `${n > 0 ? '+' : ''}${dolares(n)}`;
 
 // ── Lo de ahora ──
 
@@ -510,7 +511,7 @@ function elCambio(contexto: Contexto): HTMLElement {
   );
 }
 /** Los sectores que ganan y los que pierden. */
-function losSectores(sectores: { rama: Rama; cambio: number }[]): HTMLElement | null {
+export function losSectores(sectores: { rama: Rama; cambio: number }[]): HTMLElement | null {
   const c = `${v}.previsto`;
   const lista = (cuales: typeof sectores, tono: 'bien' | 'mal'): HTMLElement | null =>
     cuales.length
@@ -577,6 +578,33 @@ function losDanados(danados: Danado[]): HTMLElement | null {
     ),
   );
 }
+/** Lo que se prevé que voten los países de la unión. */
+export function elVoto(con: PrevisionVoto): HTMLElement {
+  const c = `${v}.previsto`;
+  return el(
+    'div',
+    { class: 'aranceles__voto', 'data-tono': con.probable >= 0.5 ? 'bien' : 'mal' },
+    icono('urna'),
+    el(
+      'p',
+      {},
+      t(`${c}.voto`, {
+        union: nombreAduana(con.union),
+        favor: con.aFavor,
+        paises: con.paises,
+        gente: porCiento(con.poblacion),
+      }),
+      el(
+        'small',
+        {},
+        t(`${c}.votoAyuda`, {
+          probable: porCiento(con.probable),
+          fecha: formatearFechaLarga(con.fecha),
+        }),
+      ),
+    ),
+  );
+}
 function loPrevisto(
   { partida, pais, aduana, mandar }: Contexto,
   cambio: CambioArancel,
@@ -587,7 +615,7 @@ function loPrevisto(
   if (p.no === 'igual' || p.no === 'sinDatos') {
     return el('div', { class: 'industria__previsto aranceles__previsto' }, nota(t(`${c}.igual`)));
   }
-  const tratado = 'contra' in cambio && sinAranceles(pais, cabezaDe(partida, cambio.contra));
+  const tratado = 'contra' in cambio && hayTratado(partida, pais, cambio.contra);
   const con = p.voto;
   return el(
     'div',
@@ -618,33 +646,7 @@ function loPrevisto(
           }),
         ]
       : []),
-    ...(con
-      ? [
-          el(
-            'div',
-            { class: 'aranceles__voto', 'data-tono': con.probable >= 0.5 ? 'bien' : 'mal' },
-            icono('urna'),
-            el(
-              'p',
-              {},
-              t(`${c}.voto`, {
-                union: nombreAduana(con.union),
-                favor: con.aFavor,
-                paises: con.paises,
-                gente: porCiento(con.poblacion),
-              }),
-              el(
-                'small',
-                {},
-                t(`${c}.votoAyuda`, {
-                  probable: porCiento(con.probable),
-                  fecha: formatearFechaLarga(con.fecha),
-                }),
-              ),
-            ),
-          ),
-        ]
-      : []),
+    ...(con ? [elVoto(con)] : []),
     ...(p.no
       ? [
           nota(t(`${c}.no.${p.no}`, { fecha: p.desde ? formatearFechaLarga(p.desde) : '' }), {

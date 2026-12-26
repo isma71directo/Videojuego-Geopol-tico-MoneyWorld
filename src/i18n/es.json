@@ -862,12 +862,16 @@
             "texto": "Misiones comerciales para vender más fuera y seguro para las empresas que exportan."
           },
           "politica": {
-            "titulo": "Política comercial",
-            "texto": "Aranceles, cuotas, tratados de libre comercio, uniones aduaneras, embargos y sanciones."
+            "titulo": "Aranceles",
+            "texto": "Lo que pagan los productos de fuera: aranceles, cuotas y ayudas a la exportación."
           },
           "contratos": {
             "titulo": "Contratos",
             "texto": "Contratos para vender o comprar un producto a otro país durante unos años."
+          },
+          "tratados": {
+            "titulo": "Tratados",
+            "texto": "Tratados de libre comercio que se negocian por capítulos, sanciones y embargos."
           }
         }
       },
@@ -4362,7 +4366,7 @@
         "arancelRecibe": {
           "nombre": "Arancel de otro país",
           "titular": "{arancelRecibe}",
-          "texto": "Las empresas del país venderán menos allí. En Política comercial se puede responder, denunciarlo ante la OMC o dejarlo pasar."
+          "texto": "Las empresas del país venderán menos allí. En Comercio › Aranceles se puede responder, denunciarlo ante la OMC o dejarlo pasar."
         },
         "arancelFuera": {
           "nombre": "Fin de un arancel",
@@ -4382,7 +4386,7 @@
         "unionPropone": {
           "nombre": "Propuesta en la unión aduanera",
           "titular": "{unionPide}",
-          "texto": "Se vota el {unionFecha}. En Política comercial se decide el voto del país."
+          "texto": "Se vota el {unionFecha}. En Comercio › Aranceles se decide el voto del país."
         },
         "unionVoto": {
           "nombre": "Voto en la unión aduanera",
@@ -4408,6 +4412,111 @@
           "nombre": "Después del fallo de la OMC",
           "titular": "{omcCumple}",
           "texto": "{omcCumpleTexto}"
+        },
+        "tratadoAbre": {
+          "nombre": "Negociación de un tratado",
+          "titular": "{tratadoMia} y {tratadoCon} empiezan a negociar un tratado de libre comercio",
+          "texto": "Se hablará de cinco capítulos. La primera ronda es el {tratadoFecha}."
+        },
+        "tratadoNo": {
+          "nombre": "Negociación rechazada",
+          "titular": "{tratadoOtro} no quiere negociar un tratado de libre comercio",
+          "texto": "Se podrá volver a proponer dentro de un año, o antes si se acuerda en una reunión con su líder."
+        },
+        "tratadoOferta": {
+          "nombre": "Propuesta de un tratado",
+          "titular": "{tratadoOtro} propone un tratado de libre comercio",
+          "texto": "Espera una respuesta hasta el {tratadoFecha}, en Economía › Comercio › Tratados."
+        },
+        "tratadoPide": {
+          "nombre": "Cambio en una negociación",
+          "titular": "{tratadoMia} cambia lo que pide a {tratadoCon}: {tratadoCapitulos}",
+          "texto": "Contará en la próxima ronda."
+        },
+        "tratadoRonda": {
+          "nombre": "Ronda de una negociación",
+          "titular": "{rondaTitular}",
+          "texto": "{rondaTexto}"
+        },
+        "tratadoListo": {
+          "nombre": "Tratado acordado",
+          "titular": "{tratadoMia} y {tratadoCon} acuerdan un tratado de libre comercio",
+          "texto": "Todos los capítulos están cerrados. Hay que firmarlo antes del {tratadoFecha}, en Economía › Comercio › Tratados."
+        },
+        "tratadoDejado": {
+          "nombre": "Negociación abandonada",
+          "titular": "{tratadoMia} no negociará un tratado con {tratadoCon}",
+          "texto": "No se podrá volver a proponer en un año, salvo en una reunión con su líder."
+        },
+        "tratadoFracasa": {
+          "nombre": "Negociación fracasada",
+          "titular": "Fracasa la negociación del tratado con {tratadoCon}",
+          "texto": "Las dos partes no se han puesto de acuerdo. Se podrá volver a intentar dentro de un año."
+        },
+        "tratadoFirmado": {
+          "nombre": "Tratado de libre comercio",
+          "titular": "Entra en vigor el tratado de libre comercio entre {tratadoMia} y {tratadoCon}",
+          "texto": "Los dos venderán más al otro. Los sectores que compiten con el otro país tendrán más dificultades."
+        },
+        "tratadoRechazado": {
+          "nombre": "Tratado rechazado",
+          "titular": "El Parlamento rechaza el tratado con {tratadoCon}",
+          "texto": "Se puede volver a presentar mientras no acabe el plazo para firmarlo."
+        },
+        "tratadoSinVotos": {
+          "nombre": "Tratado rechazado fuera",
+          "titular": "El Parlamento de {tratadoCon} rechaza el tratado de libre comercio",
+          "texto": "El tratado no entra en vigor. Se podrá volver a intentar dentro de un año."
+        },
+        "tratadoRoto": {
+          "nombre": "Tratado roto",
+          "titular": "{tratadoMia} rompe el tratado de libre comercio con {tratadoCon}",
+          "texto": "Vuelven los aranceles entre los dos y la relación empeora."
+        },
+        "propuestaPide": {
+          "nombre": "Propuesta en la unión",
+          "titular": "{propuestaPide}",
+          "texto": "Los países de la unión lo votarán el {tratadoFecha}. El voto del país se decide en Economía › Comercio › Tratados."
+        },
+        "propuestaVoto": {
+          "nombre": "Voto en la unión",
+          "titular": "{propuestaVoto}",
+          "texto": "La votación es el {tratadoFecha}."
+        },
+        "propuestaVota": {
+          "nombre": "Votación en la unión",
+          "titular": "{propuestaVota}",
+          "texto": "{propuestaVotos}"
+        },
+        "sancionPuesta": {
+          "nombre": "Sanciones",
+          "titular": "{sancionTitular}",
+          "texto": "{sancionPorque} {sancionTexto}"
+        },
+        "sancionQuitada": {
+          "nombre": "Fin de unas sanciones",
+          "titular": "{sancionQuita}",
+          "texto": "El comercio entre los dos países vuelve poco a poco a la normalidad."
+        },
+        "sancionRecibe": {
+          "nombre": "Sanciones contra el país",
+          "titular": "{sancionTitular}",
+          "texto": "{sancionPorque} {sancionTexto}"
+        },
+        "sancionFuera": {
+          "nombre": "Fin de unas sanciones",
+          "titular": "{sancionQuita}",
+          "texto": "Las empresas del país vuelven a vender allí."
+        },
+        "sancionCorta": {
+          "nombre": "Respuesta a las sanciones",
+          "titular": "{tratadoOtro} responde a las sanciones y deja de vender petróleo o gas",
+          "texto": "De allí venía hasta el {sancionParte} de lo que se compraba. Dejará de venderlo durante seis meses."
+        },
+        "sancionCede": {
+          "nombre": "Las sanciones funcionan",
+          "titular": "{sancionCede}",
+          "texto": "Las sanciones ya se pueden retirar en Economía › Comercio › Tratados."
         }
       },
       "clases": {
@@ -4558,7 +4667,9 @@
         "cuotaCambia": "Entra",
         "votosUnion": "Países a favor",
         "genteUnion": "Población a favor",
-        "primaCuesta": "Coste al año"
+        "primaCuesta": "Coste al año",
+        "ronda": "Ronda",
+        "sancionCorta": "Parte de lo que se compraba"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -5056,7 +5167,8 @@
           "sanidad": "Ley del modelo sanitario",
           "educacion": "Ley de educación",
           "industria": "Plan industrial",
-          "empresas": "Operación con una gran empresa"
+          "empresas": "Operación con una gran empresa",
+          "tratado": "Tratado de libre comercio"
         }
       },
       "fijar": {
@@ -6077,7 +6189,8 @@
         "pensiones": "Se vota el {fecha}.",
         "sanidad": "Se vota el {fecha}.",
         "educacion": "Se vota el {fecha}.",
-        "industria": "Se vota el {fecha}."
+        "industria": "Se vota el {fecha}.",
+        "tratado": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -7582,7 +7695,12 @@
         "contratoRoto": "Un contrato roto",
         "arancel": "Un arancel especial contra su país",
         "arancelFuera": "La retirada de una barrera al comercio",
-        "omcIncumple": "Un fallo de la OMC sin cumplir"
+        "omcIncumple": "Un fallo de la OMC sin cumplir",
+        "tratado": "Un tratado de libre comercio",
+        "tratadoNo": "Una negociación rechazada",
+        "tratadoRoto": "Un tratado roto",
+        "sancion": "Las sanciones a su país",
+        "sancionFuera": "El fin de unas sanciones"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -7660,7 +7778,12 @@
           "porFirmar": "Ya hay un acuerdo sobre esto pendiente de firma.",
           "procedencia": "Casi nadie entra sin permiso desde ese país.",
           "trabajadores": "No quedan empleos para más personas de fuera, o ese país no tiene trabajadores que quieran venir.",
-          "borrador": "Primero hay que preparar la ley en Economía › Trabajo."
+          "borrador": "Primero hay que preparar la ley en Economía › Trabajo.",
+          "union": "Los tratados de comercio los negocia una unión de países, no este país por su cuenta.",
+          "tratado": "Ya hay un tratado de libre comercio entre los dos países.",
+          "negociando": "Ya se está negociando un tratado.",
+          "muchas": "Ya hay demasiadas negociaciones de tratados en marcha.",
+          "sancion": "Hay sanciones entre los dos países."
         },
         "fin": {
           "acuerdo": "Hay acuerdo",
@@ -7985,9 +8108,9 @@
           "hecho": "gastar menos en su ministerio"
         },
         "comercio": {
-          "nombre": "Acuerdo comercial",
-          "texto": "Quitar barreras. Ganan los dos países, más cuanto mayor sea el otro. Cada acuerdo en vigor reduce lo que aporta el siguiente.",
-          "hecho": "facilitar el comercio entre los dos países"
+          "nombre": "Negociar un tratado de libre comercio",
+          "texto": "Abrir la negociación con más interés por su parte. Se habla por capítulos en rondas de dos meses y, al cerrarlos, lo vota el Parlamento.",
+          "hecho": "negociar un tratado de libre comercio"
         },
         "apoyoExterior": {
           "nombre": "Apoyo público",
@@ -8195,7 +8318,11 @@
           "oferta": "Último día para contestar a la oferta de {pais}: {bien}",
           "union": "Votación en {union}: {cambio}",
           "omc": "Fallo de la OMC: {de} contra {contra}",
-          "omcPlazo": "Fin del plazo para cumplir el fallo de la OMC sobre la denuncia de {de}"
+          "omcPlazo": "Fin del plazo para cumplir el fallo de la OMC sobre la denuncia de {de}",
+          "propuesta": "Votación en {union}: {cambio}",
+          "tratado": "Ronda del tratado con {con}",
+          "tratadoResponder": "Fin del plazo para responder a {con} sobre un tratado",
+          "tratadoFirmar": "Fin del plazo para firmar el tratado con {con}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8218,7 +8345,9 @@
           "finContrato": "Contrato",
           "oferta": "Oferta",
           "union": "Votación",
-          "omc": "OMC"
+          "omc": "OMC",
+          "propuesta": "Votación",
+          "tratado": "Tratado"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -12615,7 +12744,8 @@
         "mision": "Enviar una misión comercial",
         "suParte": "Es el {vende} de lo que se vende fuera y el {compra} de lo que se compra.",
         "contrato": "Proponer un contrato",
-        "aranceles": "Cambiar los aranceles"
+        "aranceles": "Cambiar los aranceles",
+        "tratados": "Tratados y sanciones"
       },
       "evolucion": {
         "titulo": "Lo que se vende y se compra fuera",
@@ -12690,6 +12820,23 @@
       "mapa": {
         "vende": "Lo que vende {pais}",
         "compra": "Lo que compra {pais}"
+      },
+      "depende": {
+        "titulo": "De quién se depende",
+        "nota": "El país al que más se compra de cada cosa. Si un solo país vende casi todo, un corte, una guerra o un arancel deja al país sin ello o lo encarece.",
+        "que": "Qué se compra",
+        "quien": "El que más vende",
+        "parte": "Parte",
+        "riesgo": {
+          "alto": "Mucha dependencia",
+          "medio": "Dependencia",
+          "bajo": "Repartido"
+        },
+        "petroleo": "Petróleo",
+        "gas": "Gas",
+        "nada": "No se compra fuera",
+        "cliente": "A quién se vende",
+        "clienteTexto": "{pais} compra el {n} de todo lo que se vende fuera."
       }
     },
     "contratos": {
@@ -12850,7 +12997,8 @@
         "espera": "No ha aceptado. Se podrá proponer otra vez el {fecha}.",
         "sinPaso": "No hay por dónde llevar el gas: hace falta un gasoducto o una planta para los barcos.",
         "noTiene": "Quien vende no produce este producto.",
-        "pequeno": "La cantidad es demasiado pequeña."
+        "pequeno": "La cantidad es demasiado pequeña.",
+        "embargo": "Hay un embargo entre los dos países."
       },
       "noticia": {
         "alAnio": "{cantidad} al año",
@@ -12884,9 +13032,9 @@
       "proponerA": "Proponer un contrato"
     },
     "aranceles": {
-      "ver": "Ver la política comercial",
-      "enImpuestos": "Los aranceles se deciden en Economía › Comercio › Política comercial, por grupos de productos y por países.",
-      "titulo": "Política comercial",
+      "ver": "Ver los aranceles",
+      "enImpuestos": "Los aranceles se deciden en Economía › Comercio › Aranceles, por grupos de productos y por países.",
+      "titulo": "Aranceles",
       "suya": "Cada producto que entra en el país puede pagar un arancel. Protege a quien lo hace en casa y da ingresos, pero sube los precios, y los demás países pueden responder. {pais} decide los suyos.",
       "enUnion": "Los países de {union} no se cobran aranceles entre ellos y cobran lo mismo a los demás. Para cambiar algo hay que pedirlo y se vota entre todos.",
       "puntos": "{n} %",
@@ -13125,6 +13273,213 @@
           "recibida": {
             "si": "Se retira {medida}.",
             "no": "Sigue {medida}, y {otro} puede responder."
+          }
+        }
+      }
+    },
+    "tratados": {
+      "ver": "Ver los tratados",
+      "capitulos": {
+        "alimentos": {
+          "nombre": "Alimentos",
+          "ayuda": "Los aranceles de lo que se cultiva, se cría y se pesca."
+        },
+        "industria": {
+          "nombre": "Industria",
+          "ayuda": "Los aranceles de la ropa, los coches, las máquinas y lo demás."
+        },
+        "servicios": {
+          "nombre": "Servicios",
+          "ayuda": "Que bancos, transportes y otras empresas trabajen en el otro país."
+        },
+        "inversion": {
+          "nombre": "Inversión",
+          "ayuda": "Que las empresas de cada país puedan abrir fábricas en el otro."
+        },
+        "normas": {
+          "nombre": "Normas",
+          "ayuda": "Aceptar los controles del otro: menos trámites, pero menos control propio."
+        }
+      },
+      "aperturas": {
+        "0": "Nada",
+        "1": "En parte",
+        "2": "Del todo"
+      },
+      "propuesta": {
+        "abrir": "negociar un tratado de libre comercio con {con}",
+        "firmar": "firmar el tratado de libre comercio con {con}",
+        "romper": "romper el tratado de libre comercio con {con}",
+        "sancionar": "imponer {nivel} a {con}",
+        "levantar": "retirar las sanciones a {con}"
+      },
+      "enElParlamento": "Tratado de libre comercio con {con}",
+      "pendiente": "Ya hay una votación pendiente sobre este país.",
+      "supone": "Para {pais}: ventas, {ventas} al año; compras, {compras}; economía a la larga, {economia}.",
+      "previsto": {
+        "reparto": "Lo que se espera si se cierra a medio camino",
+        "ventas": "Ventas al año",
+        "compras": "Compras al año",
+        "produccionAyuda": "Lo que gana o pierde la economía con los años.",
+        "gusto": "Popularidad",
+        "gustoAyuda": "Los puntos que da o quita al aprobarse."
+      },
+      "oferta": {
+        "titulo": "{con} propone un tratado de libre comercio",
+        "nota": "Si se acepta, se negociará por capítulos en rondas de dos meses. Espera una respuesta hasta el {fecha}.",
+        "si": "Sentarse a negociar",
+        "no": "Rechazar la propuesta"
+      },
+      "mesa": {
+        "titulo": "Negociación con {con}",
+        "ronda": "Ronda {n} de {max} como mucho: el {fecha}.",
+        "cerrado": "Todos los capítulos están cerrados. Hay que firmar antes del {fecha}.",
+        "cerradoUnion": "Todos los capítulos están cerrados. La unión vota si lo firma antes del {fecha}.",
+        "animo": "Interés en seguir",
+        "nota": "En cada ronda se cierran los capítulos en los que se pide lo mismo, y el otro país puede acercarse en los demás. Si no se cierra ninguno, pierde interés.",
+        "capitulo": "Capítulo",
+        "pide": "{quien} pide",
+        "loQuePide": "Lo que pide {quien} en {capitulo}",
+        "capituloCerrado": "Cerrado",
+        "seAbre": "Se abre: {n}",
+        "igual": "Se cerrará en la próxima ronda",
+        "cede": "Se acercará: {n}",
+        "union": "Negocia {union} por todos sus países. Cuando se cierren los capítulos, se votará.",
+        "acepta": "Aceptar todo lo que pide",
+        "deja": "Abandonar la negociación"
+      },
+      "firma": {
+        "titulo": "Lo que se espera del tratado",
+        "firmar": "Firmar y llevarlo al Parlamento",
+        "decreto": "Firmar el tratado",
+        "espera": "Firmado: el Parlamento lo vota el {fecha}."
+      },
+      "vigor": {
+        "titulo": "Libre comercio en vigor",
+        "nota": "Con estos países no se pagan aranceles generales, o se pagan menos. Al elegir uno se ve qué pasaría si se rompe.",
+        "ninguno": "El país no tiene ningún tratado de libre comercio.",
+        "desde": "Tratado con {con} desde el {fecha}. {capitulos}.",
+        "de2010": "El tratado con {con} ya estaba en vigor en 2010.",
+        "siSeRompe": "Si se rompe",
+        "aviso": "Romperlo empeora la relación con {con} durante años, y no se podrá negociar otro en {meses} meses.",
+        "romper": "Romper el tratado",
+        "pedirRomper": "Pedir que se rompa"
+      },
+      "abrir": {
+        "titulo": "Negociar otro tratado",
+        "nota": "Cada país quiere abrir lo que vende bien y cerrar lo que protege. Los sectores que compiten con el otro país pierden; los que le venden, ganan.",
+        "notaUnion": "Los tratados los negocia {union} por todos sus países. Se puede pedir que empiece una negociación; se vota a los tres meses.",
+        "mejores": "Los que más interesan:",
+        "proponer": "Proponer la negociación a {con}",
+        "pedir": "Pedir que se negocie con {con}",
+        "probable": "Probabilidad de que {con} acepte negociar: {n}.",
+        "no": {
+          "mismo": "Con ese país no se puede negociar.",
+          "depende": "Ese país sigue los aranceles de otro: no negocia por su cuenta.",
+          "tratado": "Ya hay un tratado de libre comercio.",
+          "ya": "Ya se está negociando.",
+          "muchas": "No se pueden llevar más de {max} negociaciones a la vez.",
+          "pronto": "Se habló hace poco. Se podrá volver a proponer desde el {fecha}, o antes si se acuerda en una reunión con su líder.",
+          "sancion": "Hay sanciones entre los dos países."
+        }
+      },
+      "sanciones": {
+        "titulo": "Sanciones",
+        "nota": "Sancionar a un país reduce lo que se le vende y lo que se le compra, así que cuesta a los dos. Cuanto más pierde el sancionado, más fácil es que ceda.",
+        "niveles": {
+          "0": {
+            "nombre": "Retirarlas",
+            "ayuda": "Se vuelve a comerciar con normalidad y la relación mejora un poco.",
+            "frase": ""
+          },
+          "1": {
+            "nombre": "Limitadas",
+            "ayuda": "Solo a algunas empresas y personas: se comercia un 13 % menos.",
+            "frase": "sanciones limitadas"
+          },
+          "2": {
+            "nombre": "Amplias",
+            "ayuda": "A bancos y sectores enteros: se comercia un 55 % menos.",
+            "frase": "sanciones amplias"
+          },
+          "3": {
+            "nombre": "Embargo",
+            "ayuda": "No se compra ni se vende casi nada, tampoco petróleo ni gas, y se rompen los contratos con ese país.",
+            "frase": "un embargo"
+          }
+        },
+        "propia": "{Nivel} a {a}",
+        "ajena": "{de} mantiene {nivel} contra el país",
+        "otra": "{de} mantiene {nivel} a {a}",
+        "motivos": {
+          "aranceles": "Para que retire sus aranceles especiales.",
+          "represion": "Por reprimir las protestas.",
+          "nada": "Sin una petición concreta."
+        },
+        "revisar": "Retirarlas",
+        "poner": "Sancionar a un país",
+        "cambiar": "Cambiar o retirar las sanciones",
+        "aQuien": "A quién:",
+        "nivel": "Nivel",
+        "pide": {
+          "aranceles": "Se le pide que retire sus aranceles especiales. Probabilidad de que ceda en un año: {n}.",
+          "represion": "Se le pide que deje de reprimir las protestas. Probabilidad de que ceda en un año: {n}."
+        },
+        "sinMotivo": "No hay un motivo reciente: no se le pide nada concreto y no será popular.",
+        "responde": "Probabilidad de que responda con un arancel o sin vender energía: {n}.",
+        "energia": {
+          "petroleo": "Se deja de comprar el {n} del petróleo, que viene de {con}.",
+          "gas": "Se deja de comprar el {n} del gas, que viene de {con}."
+        },
+        "contratos": "Contratos que se rompen: {n}.",
+        "pierde": "{con} dejaría de vender el {n} de lo que vende fuera.",
+        "recupera": "{con} recuperaría el {n} de lo que vende fuera.",
+        "no": {
+          "mismo": "No se puede sancionar a un país de la misma unión.",
+          "depende": "Este país sigue los aranceles de otro.",
+          "igual": "No cambia nada: hay que elegir otro nivel.",
+          "pronto": "Hay que esperar al {fecha} para retirarlas.",
+          "sinDatos": "Con ese país no se comercia."
+        },
+        "aplicar": "{que}",
+        "pedir": "Pedir en la unión {que}"
+      },
+      "noticia": {
+        "ronda": {
+          "cierra": "Ronda {ronda} con {otro}: se cierra {capitulos}",
+          "nada": "Ronda {ronda} con {otro}: ningún acuerdo nuevo"
+        },
+        "acepta": {
+          "cierra": "{Mia} acepta lo que pide {otro}: {capitulos}",
+          "nada": "{Mia} acepta lo que pide {otro}"
+        },
+        "siguiente": "La siguiente ronda es el {fecha}.",
+        "quedan": "Quedan capítulos por cerrar.",
+        "pide": "{pide} propone en {mia} {que}",
+        "voto": {
+          "favor": "{pais} votará a favor de {que}",
+          "contra": "{pais} votará en contra de {que}"
+        },
+        "vota": {
+          "si": "{Mia} aprueba {que}",
+          "no": "{Mia} rechaza {que}"
+        },
+        "sancion": {
+          "pone": "{Quien} impone {nivel} a {sancionado}",
+          "quita": "{Quien} retira las sanciones a {sancionado}",
+          "texto": {
+            "1": "Los dos países comerciarán un poco menos.",
+            "2": "El comercio entre los dos países se reduce a menos de la mitad.",
+            "3": "Se corta casi todo el comercio entre los dos países, también el de petróleo y gas."
+          },
+          "motivo": {
+            "aranceles": "El motivo son los aranceles especiales de {sancionado}.",
+            "represion": "El motivo es la represión de las protestas.",
+            "nada": "No se ha pedido nada concreto a cambio."
+          },
+          "cede": {
+            "aranceles": "{Otro} cede y retira sus aranceles especiales",
+            "represion": "{Otro} cede y permite las protestas"
           }
         }
       }

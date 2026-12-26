@@ -31,6 +31,7 @@ import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import type { Sistema } from './motor';
+import type { Capitulo, MotivoSancion, NivelSancion } from './libre-comercio';
 import type { Partida } from './partida';
 import { numeroDe } from './personas';
 import { conRamas, encajeDe, FICHAS, RAMAS, sitioDeRama, type Rama } from './ramas';
@@ -69,6 +70,15 @@ export interface HechoComercio {
   pide?: string;
   votos?: [favor: number, todos: number];
   gana?: boolean;
+  /** Un tratado de libre comercio: lo que se propone a la unión, los capítulos cerrados y la ronda. */
+  tratado?: true;
+  /** Por qué ha cedido un sancionado. */
+  motivo?: MotivoSancion;
+  hace?: 'abrir' | 'firmar' | 'romper' | 'sancionar';
+  capitulos?: Capitulo[];
+  ronda?: number;
+  /** Una sanción (nivel 0: se quita). */
+  sancion?: { de: string; a: string; nivel: 0 | NivelSancion; motivo?: MotivoSancion };
   /** Quién ha denunciado a quién ante la OMC, y el día que cuenta. */
   denuncia?: string;
   fecha?: string;

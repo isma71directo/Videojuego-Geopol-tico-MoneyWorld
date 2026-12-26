@@ -4,8 +4,12 @@
  */
 import { aduanaDe } from '../sim/tratados';
 import { mirarAranceles } from './aranceles-vista';
+import { mirarTratados } from './tratados-vista';
+import { COMBUSTIBLES, type TipoCombustible } from '../sim/combustibles-2010';
+import { dependenciasDe, riesgoDeDepender, type Dependencia } from '../sim/dependencias';
+import { ICONO_GRUPO, nombreGrupo } from './nombres-aranceles';
 import { urlBandera } from '../av/banderas';
-import { icono } from '../av/iconos';
+import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
@@ -75,6 +79,8 @@ export interface OpcionesComercio extends OpcionesGobierno {
   irAContratos?: () => void;
   /** Y la de los aranceles. */
   irAPolitica?: () => void;
+  /** Y la de los tratados y las sanciones. */
+  irATratados?: () => void;
 }
 interface Mirada {
   partida: string;
@@ -147,6 +153,7 @@ export const vistaSocios = (opciones: OpcionesComercio): VistaRefrescable =>
     return [
       lasCifras(contexto, socios),
       losSocios(contexto, socios),
+      deQuienSeDepende(contexto, socios),
       ...elDetalle(contexto, socios),
       ...laEvolucion(contexto),
     ];
@@ -183,6 +190,70 @@ const conSignoDinero = (n: number): string =>
   `${n > 0 ? '+' : n < 0 ? '−' : ''}${dolares(Math.abs(n))}`;
 
 // ── Con quién ──
+
+// ── De quién se depende ──
+
+const esEnergia = (que: Dependencia['que']): que is TipoCombustible =>
+  (COMBUSTIBLES as readonly string[]).includes(que);
+function deQuienSeDepende({ partida, pais, repintar }: Contexto, socios: Socios): HTMLElement {
+  const c = `${v}.depende`;
+  const cliente = [...socios.lista].sort((a, b) => b.vende - a.vende)[0];
+  const una = ({ que, de, parte }: Dependencia): HTMLElement => {
+    const riesgo = riesgoDeDepender(parte);
+    const barra = el(
+      'span',
+      { class: 'comercio__barra', 'data-que': 'compra', 'aria-hidden': 'true' },
+      el('i', {}),
+    );
+    barra.style.setProperty('--n', String(parte));
+    const mirar = boton(
+      '',
+      () => {
+        sonar('pestana');
+        mirada.socio = de!;
+        repintar();
+      },
+      {
+        class: 'comercio__cosa',
+        'data-foco': `depende-${que}`,
+        'data-riesgo': de ? riesgo : 'nada',
+        disabled: de ? undefined : '',
+      },
+    );
+    mirar.append(
+      icono(esEnergia(que) ? ICONO_ENERGIA[que] : ICONO_GRUPO[que]),
+      el('strong', {}, esEnergia(que) ? t(`${c}.${que}`) : nombreGrupo(que)),
+      ...(de
+        ? [
+            el('span', { class: 'comercio__quien' }, bandera(de), nombrePais(de)),
+            el('em', {}, porCiento(parte)),
+            barra,
+            el('small', {}, t(`${c}.riesgo.${riesgo}`)),
+          ]
+        : [el('small', {}, t(`${c}.nada`))]),
+    );
+    return el('li', { 'data-que': que }, mirar);
+  };
+  return el(
+    'section',
+    { class: 'banco__panel', 'data-parte': 'depende' },
+    titulo(t(`${c}.titulo`)),
+    nota(t(`${c}.nota`)),
+    el('ul', { class: 'comercio__cosas' }, ...dependenciasDe(partida, pais).map(una)),
+    cliente && socios.vende > 0
+      ? nota(
+          t(`${c}.clienteTexto`, {
+            pais: nombrePais(cliente.pais),
+            n: porCiento(cliente.vende / socios.vende),
+          }),
+        )
+      : null,
+  );
+}
+const ICONO_ENERGIA: Readonly<Record<TipoCombustible, NombreIcono>> = {
+  petroleo: 'petroleo',
+  gas: 'gas',
+};
 
 const CUANTOS = [10, 30] as const;
 const valorDe = (s: Socio, orden: Orden): number =>
@@ -442,6 +513,18 @@ function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
                   opciones.irAPolitica!();
                 },
                 { 'data-foco': 'detalle-aranceles' },
+              ),
+            ]
+          : []),
+        ...(opciones.irATratados && aduanaDe(con) !== aduanaDe(pais)
+          ? [
+              boton(
+                t(`${d}.tratados`),
+                () => {
+                  mirarTratados(contexto.partida, { con: aduanaDe(con), sancion: con });
+                  opciones.irATratados!();
+                },
+                { 'data-foco': 'detalle-tratados' },
               ),
             ]
           : []),

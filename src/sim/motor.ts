@@ -260,6 +260,12 @@ const LLEGA_CADA_MES = {
   votaciones: true,
   // (Lo que van a responder los demás no se sabe hasta que lo hacen.)
   responden: false,
+  tratados: true,
+  rotos: true,
+  negociaciones: true,
+  propuestas: true,
+  sinTrato: true,
+  sanciones: true,
   // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
   fecha: true,
   // Llegan en cuanto cambian, con su propio mensaje.
@@ -300,7 +306,19 @@ export interface GobiernoMotor {
   tipo: 'gobierno';
   propio: Partial<EstadoPais>;
   /** Los contratos entre países, los aranceles, las denuncias y lo que se vota en las uniones aduaneras (Fase 57). */
-  exterior?: Pick<Partida, 'contratos' | 'aduanas' | 'quejas' | 'votaciones'>;
+  exterior?: Pick<
+    Partida,
+    | 'contratos'
+    | 'aduanas'
+    | 'quejas'
+    | 'votaciones'
+    | 'tratados'
+    | 'rotos'
+    | 'negociaciones'
+    | 'propuestas'
+    | 'sinTrato'
+    | 'sanciones'
+  >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
 }
@@ -474,6 +492,12 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           aduanas: partida!.aduanas,
           quejas: partida!.quejas,
           votaciones: partida!.votaciones,
+          tratados: partida!.tratados,
+          rotos: partida!.rotos,
+          negociaciones: partida!.negociaciones,
+          propuestas: partida!.propuestas,
+          sinTrato: partida!.sinTrato,
+          sanciones: partida!.sanciones,
         },
         ...(suyo
           ? {

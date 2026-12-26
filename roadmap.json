@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.57.0",
-  "actualizado": "2026-12-26T17:04:16Z",
+  "actualizado": "2026-12-26T17:40:09Z",
   "faseActiva": "fase-57",
   "ultimaSesion": {
     "fecha": "2026-12-26",
-    "resumen": "Fase 57 en marcha: hechos los contratos entre países (f57-t1) y los aranceles por grupos de productos y por país, las cuotas, las ayudas a la exportación, las votaciones de las uniones aduaneras y las denuncias ante la OMC (f57-t2).",
-    "siguientePaso": "Seguir con f57-t3: tratados de libre comercio por capítulos, sanciones y embargos, y la pantalla «Comercio» con las dependencias.",
+    "resumen": "Fase 57: hechos los contratos, los aranceles y los tratados. Se negocian tratados de libre comercio por capítulos (alimentos, industria, servicios, inversión y normas) que vota el Parlamento; en la Unión Europea se piden y se votan entre todos. También hay sanciones de tres niveles, hasta el embargo, y en «Socios» se ve de quién se depende para cada producto.",
+    "siguientePaso": "f57-t4: iconos de los productos, sello de aduana y firma de los tratados; después cerrar la 0.58.0.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.57.0 (fases 36 a 56). Mientras tanto se sigue con la Fase 57 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53) y 57 (54 en adelante), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2799,15 +2799,15 @@
         {
           "id": "f57-t3",
           "titulo": "Tratados de libre comercio y uniones aduaneras, embargos y sanciones, y pantalla «Comercio» con los socios principales y las dependencias",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-26",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-t4",
           "titulo": "Audiovisual: iconos de los bienes comerciados",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-26",
           "enlace": ""
         }
       ]

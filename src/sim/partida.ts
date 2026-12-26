@@ -48,6 +48,9 @@ import { ponerComercio, type ComercioPais } from './comercio';
 import type { Aduana } from './aranceles';
 import type { Contrato } from './contratos';
 import type { Queja, Respuesta, Votacion } from './decidir-aranceles';
+import type { Sancion, Tratado, TratadoRoto } from './libre-comercio';
+import type { Propuesta } from './decidir-tratados';
+import type { Negociacion } from './negociar-tratados';
 import { ponerInversores, type Inversores } from './inversores';
 import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
 import { ponerRecursos, type Recursos } from './recursos';
@@ -184,6 +187,15 @@ export interface Partida {
   quejas?: Queja[];
   votaciones?: Votacion[];
   responden?: Respuesta[];
+  /** Los tratados de libre comercio nuevos, los rotos, los que se negocian y las sanciones. */
+  tratados?: Tratado[];
+  rotos?: TratadoRoto[];
+  negociaciones?: Negociacion[];
+  /** Lo que se vota en una unión sobre tratados y sanciones. */
+  propuestas?: Propuesta[];
+  /** Con quién no se puede volver a negociar un tratado, y hasta cuándo. */
+  sinTrato?: Record<string, string>;
+  sanciones?: Sancion[];
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];

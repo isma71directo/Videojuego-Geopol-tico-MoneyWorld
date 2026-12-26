@@ -18,6 +18,8 @@ import { el } from './dom';
 import { boton, porCiento } from './gobierno-piezas';
 import { conSigno, nombreDeLaLey } from './hechos-vista';
 import { describirFamilias } from './nombres-familias';
+import { nombreAduana } from './nombres-aranceles';
+import { describirCapitulos } from './nombres-tratados';
 import { describirEmpresa } from './nombres-empresas';
 import { describirPlan } from './nombres-industria';
 import { describirLaboral } from './nombres-laborales';
@@ -39,6 +41,13 @@ function cambiosDe(tramite: Tramite, estado: EstadoPais): string[] {
   if (tramite.via === 'impuestos') return tramite.cambios.map(describirCambio);
   if (tramite.via === 'industria') return [describirPlan(tramite.cambio)];
   if (tramite.via === 'empresas') return [describirEmpresa(tramite.cambio, estado)];
+  if (tramite.via === 'tratado') {
+    const { con, abre } = tramite.cambio;
+    return [
+      t('juego.tratados.enElParlamento', { con: nombreAduana(con) }),
+      describirCapitulos(abre),
+    ];
+  }
   if (tramite.via === 'familias') {
     const antes = estado.familias?.politica;
     return antes ? describirFamilias({ cambio: tramite.cambio, antes }) : [];

@@ -299,7 +299,7 @@ export function quienPuedeVender(
 }
 
 /** Para siempre, hasta que se diga otra cosa. */
-const SIN_FECHA = '9999-01-01';
+export const SIN_FECHA = '9999-01-01';
 /** Decide sobre el petróleo o el gas en un país; null si no cambia nada. */
 export function decidirCombustible(
   partida: Partida,
@@ -342,7 +342,7 @@ export function decidirCombustible(
     const { a, si } = cambio.corta;
     hecho.otro = a;
     hecho.corta = si;
-    cortar(partida.paises, pais, a, que, si ? SIN_FECHA : null, fecha);
+    cortarCombustible(partida.paises, pais, a, que, si ? SIN_FECHA : null, fecha);
   }
   if (cambio.busca) {
     hecho.busca = true;
@@ -358,7 +358,7 @@ export function decidirCombustible(
   });
 }
 /** Un país deja de vender a otro hasta una fecha, o vuelve a hacerlo (null). */
-function cortar(
+export function cortarCombustible(
   paises: Partida['paises'],
   vendedor: string,
   comprador: string,
@@ -405,7 +405,7 @@ function acabarCortes(partida: Partida, fecha: string): void {
         estado.energia.combustibles[que].cortan ?? {},
       )) {
         if (hasta > fecha) continue;
-        cortar(partida.paises, vendedor, pais, que, null, fecha);
+        cortarCombustible(partida.paises, vendedor, pais, que, null, fecha);
         if (pais !== partida.jugador.paisId) continue;
         const hecho = anotarDecision(partida, vendedor, 'vuelveCombustible', {
           fecha,
@@ -460,7 +460,7 @@ function puedeCortar(partida: Partida, fecha: string, azar: Azar): void {
       const a = dependen[Math.floor(azar.siguiente() * dependen.length)]!;
       const [min, max] = X.meses as [number, number];
       const meses = min + Math.floor(azar.siguiente() * (max - min + 1));
-      cortar(paises, vendedor, a.pais, que, sumarMeses(fecha, meses), fecha);
+      cortarCombustible(paises, vendedor, a.pais, que, sumarMeses(fecha, meses), fecha);
       const suyo = paises[a.pais]!.energia!.combustibles![que];
       const hecho = anotarDecision(partida, vendedor, 'cortaCombustible', {
         fecha,

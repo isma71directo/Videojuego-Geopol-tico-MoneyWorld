@@ -561,10 +561,8 @@
     },
     "comercio": {
       "clase": "lider",
-      "base": 0.18,
-      "meses": 24,
-      "produccion": 0.006,
-      "produccionOtro": 0.004
+      "base": 0.3,
+      "meses": 0
     },
     "apoyoExterior": {
       "clase": "lider",
@@ -610,8 +608,6 @@
   },
   "$comentarioFuerza": "Volver a conseguir lo mismo en poco tiempo hace menos: esto por cada vez.",
   "fuerza": 0.7,
-  "$comentarioOtroComercio": "Cada acuerdo comercial en vigor con otro país deja esto de lo que aporta el siguiente: parte de lo que se vende a uno se deja de vender a otro. Así, firmar con todo el mundo tiene un límite.",
-  "otroComercio": 0.8,
   "$comentarioMigratorios": "Los acuerdos migratorios. «salidas»: de los que entran sin permiso, los que vienen de un país o pasan por él son «porOrigen» veces su parte entre los extranjeros (hasta «maxima»), si su renta es menor («rentaIgual»: desde ahí, nadie); de los que huyen de allí, retiene a «enUnaHuida». Entre los países de «librePaso» se entra sin permiso ni visado: no hay nada que acordar. «trabajadores»: los que envía al año, como mucho una parte de sus habitantes y de las entradas de 2010.",
   "migratorios": {
     "librePaso": "AUT BEL BGR CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HUN IRL ISL ITA LIE LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE",

@@ -38,6 +38,7 @@
     "porDano": 28,
     "maximo": 0.95,
     "opinion": 0.004,
+    "tratado": 0.2,
     "teme": 1.1,
     "omc": 0.4,
     "meses": [1, 4],

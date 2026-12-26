@@ -38,6 +38,7 @@ import {
 import type { HechoComercio } from './decidir-comercio';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import { sumarDias, sumarMeses } from './efectos';
+import { mapaDe } from './libre-comercio';
 import type { Sistema } from './motor';
 import type { Partida } from './partida';
 import { idDelLider, opinionDe, personajeDe, recordarle } from './personajes';
@@ -82,7 +83,8 @@ export const INTERESES = [
 ] as const;
 export type Interes = (typeof INTERESES)[number];
 export interface PrevisionContrato {
-  no: 'imposible' | 'ya' | 'muchos' | 'espera' | 'sinPaso' | 'noTiene' | 'pequeno' | null;
+  no:
+    'imposible' | 'embargo' | 'ya' | 'muchos' | 'espera' | 'sinPaso' | 'noTiene' | 'pequeno' | null;
   /** Desde cuándo se puede volver a proponer. */
   desde?: string;
   /** Lo que tienen los dos, y lo que tiene ya vendido quien vende. */
@@ -171,6 +173,7 @@ export function preverContrato(
     precio > hoy * (1 + arriba) + 1e-9 * hoy
   )
     return { ...nada, no: 'imposible' };
+  if (mapaDe(partida).entre(pais, con).embargo) return { ...nada, no: 'embargo' };
   // Lo que le interesa al otro.
   por.base = I.base;
   const aFavor = papel === 'vende' ? 1 - precio / hoy : precio / hoy - 1;

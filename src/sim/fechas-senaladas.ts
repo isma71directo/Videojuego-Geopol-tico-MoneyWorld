@@ -13,11 +13,13 @@ import type { Empresa } from './empresas';
 import type { Mision } from './comercio';
 import { contratosDelPais, type Contrato, type OfertaDeContrato } from './contratos';
 import type { Queja, Votacion } from './decidir-aranceles';
+import type { Propuesta } from './decidir-tratados';
+import type { Negociacion } from './negociar-tratados';
 import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
 import type { Huelga } from './huelgas';
-import type { Tramite } from './medidas';
+import { tratadoEnTramite, type Tramite } from './medidas';
 import type { Partida } from './partida';
 import type { IdPersonaje } from './personajes';
 import { mandoDe, proximaReunion } from './politica-monetaria';
@@ -48,6 +50,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Se vota un arancel en la unión aduanera, o falla la OMC (o acaba el plazo para cumplir). */
   | { clase: 'union'; votacion: Votacion }
   | { clase: 'omc'; queja: Queja }
+  /** Se vota en la unión un tratado o una sanción, o hay una ronda (o un plazo) de una negociación. */
+  | { clase: 'propuesta'; propuesta: Propuesta }
+  | { clase: 'tratado'; negociacion: Negociacion }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -73,6 +78,8 @@ const ORDEN: readonly ClaseFecha[] = [
   'votacion',
   'union',
   'omc',
+  'propuesta',
+  'tratado',
   'firma',
   'promesa',
   'peticion',
@@ -120,6 +127,19 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   for (const votacion of partida.votaciones ?? []) {
     if (votacion.union !== mia) continue;
     fechas.push({ id: `union-${votacion.id}`, dia: votacion.fecha, clase: 'union', votacion });
+  }
+  for (const propuesta of partida.propuestas ?? []) {
+    if (propuesta.union !== mia) continue;
+    const { id, fecha: dia } = propuesta;
+    fechas.push({ id: `propuesta-${id}`, dia, clase: 'propuesta', propuesta });
+  }
+  for (const negociacion of partida.negociaciones ?? []) {
+    if (!negociacion.entre.includes(mia)) continue;
+    // (Firmado y pendiente del Parlamento: ya está el día de la votación.)
+    const { id, espera, hasta, proxima } = negociacion;
+    if (hasta && (mia !== jugador.paisId || tratadoEnTramite(estado.gabinete))) continue;
+    const dia = espera ?? hasta ?? proxima;
+    fechas.push({ id: `tratado-${id}`, dia, clase: 'tratado', negociacion });
   }
   for (const queja of partida.quejas ?? []) {
     // (El fallo; o, si ya se ha perdido, hasta cuándo se puede cumplir.)
