@@ -23,6 +23,7 @@ import type { MarcaDia } from './componentes/calendario';
 import { propio } from './consejo-vista';
 import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
 import { elBancoInicial } from './nombres-banco';
+import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { elementoDeMinisterio } from './secciones';
@@ -71,6 +72,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   votacion: 'urna',
   tribunales: 'ley',
   huelga: 'megafono',
+  empresa: 'persiana',
   firma: 'contrato',
   tipos: 'banco',
   gobernador: 'banco',
@@ -83,7 +85,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   finAccion: 'ministros',
 };
 /** Las que son un plazo que se acaba. */
-const PLAZOS: ReadonlySet<ClaseFecha> = new Set(['promesa', 'peticion', 'respuesta']);
+const PLAZOS: ReadonlySet<ClaseFecha> = new Set(['empresa', 'promesa', 'peticion', 'respuesta']);
 
 /** Lo que cambia de una clase a otra: cómo se dice y a dónde lleva. */
 function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
@@ -99,6 +101,8 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         texto: texto({ huelga: nombreDeHuelga(x.huelga.alcance) }),
         ir: 'trabajo/huelgas',
       };
+    case 'empresa':
+      return { texto: texto({ empresa: nombreEmpresa(x.empresa) }), ir: 'sectores/empresas' };
     case 'firma':
       return {
         texto: texto({

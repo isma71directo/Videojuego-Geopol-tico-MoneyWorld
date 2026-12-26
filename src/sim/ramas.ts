@@ -172,6 +172,8 @@ export interface MejoraRama {
   /** Lo que se ha cerrado de forma ordenada (tanto por uno), y cuánto producen ahora quienes trabajaban en ello. */
   baja?: number;
   vuelve?: number;
+  /** Lo que añaden o quitan sus grandes empresas: las que crecen, las creadas y las que cierran (Fase 54). */
+  firmas?: number;
 }
 export interface Paron {
   rama: Rama;
@@ -229,6 +231,8 @@ const repartoDe = (pais: string): readonly number[] => DE_2010[pais] ?? MEDIO;
 /** Lo que multiplican a un sector sus planes industriales. */
 export const porPlanes = (x: MejoraRama | undefined): number =>
   x ? (1 + (x.sube ?? 0)) * (1 - (x.baja ?? 0)) : 1;
+/** Lo que lo multiplican sus grandes empresas (src/sim/empresas.ts). */
+export const porFirmas = (x: MejoraRama | undefined): number => 1 + (x?.firmas ?? 0);
 /** Lo que pesa cada sector en su grupo (tanto por uno), con lo que lleva crecido por las ayudas y los planes. */
 export function partesDeRamas(pais: string, { ramas: r }: Pick<ConRamas, 'ramas'>): number[] {
   const de2010 = repartoDe(pais);
@@ -238,6 +242,7 @@ export function partesDeRamas(pais: string, { ramas: r }: Pick<ConRamas, 'ramas'
       Math.exp(r.nivel[i] ?? 0) *
       (1 + (r.ayudas?.[RAMAS[i]!]?.va ?? 0)) *
       porPlanes(r.mejoras?.[RAMAS[i]!]) *
+      porFirmas(r.mejoras?.[RAMAS[i]!]) *
       (1 - (r.parado?.[RAMAS[i]!] ?? 0)),
   );
   for (const lista of DEL_GRUPO) {
@@ -724,14 +729,17 @@ function mesDeAyudas(estado: ConRamas, { valores, notas }: DeHoy, piezas: number
     const crece = suma(
       lista.map((i) => {
         const va = r.ayudas?.[RAMAS[i]!]?.va ?? 0;
-        const { sube = 0, baja = 0, vuelve = 1 } = r.mejoras?.[RAMAS[i]!] ?? {};
-        if (!va && !sube && !baja) return 0;
-        const sinAyuda = valores[i]! / (1 + va);
+        const { sube = 0, baja = 0, vuelve = 1, firmas = 0 } = r.mejoras?.[RAMAS[i]!] ?? {};
+        if (!va && !sube && !baja && !firmas) return 0;
+        const conFirmas = valores[i]! / (1 + va);
+        const sinAyuda = conFirmas / (1 + firmas);
         const sinPlan = sinAyuda / (1 + sube);
         // (Al cerrar fábricas de forma ordenada, sus trabajadores pasan a otros sectores.)
         const cerrado = (sinPlan / (1 - baja)) * baja;
         return (
-          (sinAyuda * va * A.nueva + sinPlan * sube * A.nueva - cerrado * (1 - vuelve)) / total
+          ((conFirmas * va + sinAyuda * firmas + sinPlan * sube) * A.nueva -
+            cerrado * (1 - vuelve)) /
+          total
         );
       }),
     );

@@ -146,7 +146,7 @@
   cursor: pointer;
 }
 
-.industria__candidato svg,
+.industria__candidato > svg,
 .industria__lista svg {
   flex: none;
   inline-size: 18px;

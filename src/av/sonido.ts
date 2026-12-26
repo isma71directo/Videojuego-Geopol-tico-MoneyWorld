@@ -123,6 +123,10 @@ export type Efecto =
   | 'empresaPublica'
   | 'cambioDePrecio'
   | 'sectorEnMarcha'
+  | 'cierraEmpresa'
+  | 'abreEmpresa'
+  | 'empresaApurada'
+  | 'compraEmpresa'
   | 'fabricaNueva'
   | 'marVacio'
   | 'redNueva'
@@ -625,6 +629,42 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'square', inicio: 0.16, duracion: 0.06, frecuencia: 820, volumen: 0.03 },
     { forma: 'triangle', inicio: 0.34, duracion: 0.5, frecuencia: 311, volumen: 0.12 },
     { forma: 'triangle', inicio: 0.36, duracion: 0.48, frecuencia: 392, volumen: 0.1 },
+  ],
+  // Una gran empresa que cierra (tarea f54-t3): la persiana baja a tirones y da contra el suelo.
+  cierraEmpresa: [
+    { forma: 'ruido', inicio: 0, duracion: 0.09, frecuencia: 1900, volumen: 0.09 },
+    { forma: 'ruido', inicio: 0.11, duracion: 0.09, frecuencia: 1700, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.22, duracion: 0.09, frecuencia: 1500, volumen: 0.11 },
+    { forma: 'ruido', inicio: 0.33, duracion: 0.1, frecuencia: 1300, volumen: 0.12 },
+    { forma: 'ruido', inicio: 0.48, duracion: 0.12, frecuencia: 260, volumen: 0.22 },
+    { forma: 'triangle', inicio: 0.48, duracion: 0.38, frecuencia: 110, volumen: 0.16 },
+  ],
+  // Una que abre: la persiana sube y suena la campanilla de la puerta.
+  abreEmpresa: [
+    { forma: 'ruido', inicio: 0, duracion: 0.08, frecuencia: 1300, volumen: 0.08 },
+    { forma: 'ruido', inicio: 0.09, duracion: 0.08, frecuencia: 1700, volumen: 0.08 },
+    { forma: 'sine', inicio: 0.24, duracion: 0.4, frecuencia: 1318.5, volumen: 0.09 },
+    { forma: 'sine', inicio: 0.36, duracion: 0.48, frecuencia: 1760, volumen: 0.09 },
+  ],
+  // Una que se queda sin dinero: tres golpes que bajan, como un motor que se ahoga.
+  empresaApurada: [
+    { forma: 'triangle', inicio: 0, duracion: 0.2, frecuencia: 233, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.22, duracion: 0.2, frecuencia: 196, volumen: 0.14 },
+    {
+      forma: 'triangle',
+      inicio: 0.44,
+      duracion: 0.42,
+      frecuencia: 175,
+      frecuenciaFinal: 116,
+      volumen: 0.15,
+    },
+    { forma: 'ruido', inicio: 0.44, duracion: 0.2, frecuencia: 300, volumen: 0.07 },
+  ],
+  // Comprar o vender una empresa: el sello en el contrato y una moneda.
+  compraEmpresa: [
+    { forma: 'ruido', inicio: 0, duracion: 0.05, frecuencia: 380, volumen: 0.16 },
+    { forma: 'triangle', inicio: 0, duracion: 0.07, frecuencia: 165, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.14, duracion: 0.14, frecuencia: 1975.5, volumen: 0.07 },
   ],
   // Una ayuda a un sector: la fábrica arranca y coge ritmo.
   sectorEnMarcha: [

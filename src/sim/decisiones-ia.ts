@@ -270,6 +270,20 @@ export const DECISIONES_HACIENDA = {
   planIndustrialMal: 'industria',
   planReforzado: 'industria',
   planCancelado: 'industria',
+  // Las grandes empresas (src/sim/decidir-empresas.ts).
+  empresaComprada: 'industria',
+  empresaQuitada: 'industria',
+  empresaVendida: 'industria',
+  empresaRechazada: 'industria',
+  ordenEmpresa: 'industria',
+  empresaCreada: 'industria',
+  empresaAbre: 'industria',
+  empresaNace: 'industria',
+  empresaEnCrisis: 'industria',
+  empresaRescatada: 'industria',
+  empresaConComprador: 'industria',
+  empresaSinComprador: 'industria',
+  empresaCierra: 'industria',
   bosques: 'medioambiente',
   pesca: 'agricultura',
   pescaAgotada: 'agricultura',
@@ -415,6 +429,7 @@ export function anotarDecision(
     recursos?: Acontecimiento['recursos'];
     ramas?: Acontecimiento['ramas'];
     industria?: Acontecimiento['industria'];
+    empresa?: Acontecimiento['empresa'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -462,6 +477,7 @@ export function anotarDecision(
     ...(datos.recursos ? { recursos: datos.recursos } : {}),
     ...(datos.ramas ? { ramas: datos.ramas } : {}),
     ...(datos.industria ? { industria: datos.industria } : {}),
+    ...(datos.empresa ? { empresa: datos.empresa } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

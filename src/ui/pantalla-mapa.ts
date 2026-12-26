@@ -130,6 +130,7 @@ import { vistaTransporte } from './transporte-vista';
 import { INFRA, TIPOS_INFRA } from '../sim/infraestructuras';
 import { vistaEducacion, vistaProfesores, vistaSistemaEducativo } from './educacion-vista';
 import { vistaModeloSanitario, vistaPersonalSanitario, vistaSanidad } from './sanidad-vista';
+import { mirarEmpresa, vistaGrandesEmpresas } from './empresas-vista';
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
 import { vistaRegiones } from './regiones-vista';
@@ -1230,6 +1231,16 @@ export function abrirPantallaMapa(
     ir: 'sectores/planes',
     alPulsar: () => void abrirElemento('sectores', 'planes'),
   };
+  /** La empresa de la noticia, si sigue abierta (Fase 54). */
+  const verEmpresa = ({ nombre }: { nombre?: string }, crisis: boolean) => ({
+    texto: t(`juego.empresas.${crisis ? 'verCrisis' : 'ver'}`),
+    ir: 'sectores/empresas',
+    alPulsar: () => {
+      const { lista = [] } = partida!.paises[partida!.jugador.paisId]?.empresas ?? {};
+      mirarEmpresa(partida!, lista.find((e) => e.nombre === nombre)?.id);
+      void abrirElemento('sectores', 'empresas');
+    },
+  });
   const verBanco = {
     texto: t('juego.banco.ver'),
     ir: 'economia/banco',
@@ -1306,6 +1317,8 @@ export function abrirPantallaMapa(
     if (hecho?.epidemia) return verEpidemias;
     if (hecho?.ramas && partida) return verSector(hecho.ramas.rama);
     if (hecho?.industria && !hecho.votacion) return verPlanes;
+    if (hecho?.empresa && !hecho.votacion)
+      return verEmpresa(hecho.empresa, hecho.tipo === 'empresaEnCrisis');
     // (Un ciberataque sin resolver, o una red móvil que espera sus frecuencias: Fase 48.)
     const espera = partida && hecho ? loQueEsperaInternet(partida, hecho) : null;
     if (partida && espera) {
@@ -1868,7 +1881,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana(
       'sectores',
       'sectores',
-      () => vistaSectores({ ...gobierno, hacerPlan }).elemento,
+      () =>
+        vistaSectores({
+          ...gobierno,
+          hacerPlan,
+          verEmpresa: (id) => {
+            mirarEmpresa(partida, id);
+            abrirElemento('sectores', 'empresas');
+          },
+        }).elemento,
     );
     // Los planes industriales y las relaciones entre los sectores (Fase 53).
     ponerContenidoPestana(
@@ -1886,6 +1907,24 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           verSector: (rama) => {
             mirarSectores(partida, partida.jugador.paisId, rama);
             abrirElemento('sectores', 'sectores');
+          },
+        }).elemento,
+    );
+    // Las grandes empresas (Fase 54).
+    ponerContenidoPestana(
+      'sectores',
+      'empresas',
+      () =>
+        vistaGrandesEmpresas({
+          ...gobierno,
+          lugares,
+          irAOtra: (cual) => {
+            if (cual === 'recursos') abrirElemento('recursos', 'empresas');
+            else if (cual === 'bancos') abrirElemento('economia', 'bancos');
+            else {
+              if (cual === 'energia') mirarParte(partida, 'centrales');
+              abrirElemento('infraestructuras', cual);
+            }
           },
         }).elemento,
     );

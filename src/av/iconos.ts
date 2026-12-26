@@ -168,7 +168,10 @@ import educacion from './iconos/educacion.svg?raw';
 import ciencia from './iconos/ciencia.svg?raw';
 import trabajo from './iconos/trabajo.svg?raw';
 import industria from './iconos/industria.svg?raw';
+import empresaPublica from './iconos/empresa-publica.svg?raw';
+import persiana from './iconos/persiana.svg?raw';
 import planIndustrial from './iconos/plan-industrial.svg?raw';
+import salvavidas from './iconos/salvavidas.svg?raw';
 import reconvertir from './iconos/reconvertir.svg?raw';
 import transportes from './iconos/transportes.svg?raw';
 import telecomunicaciones from './iconos/telecomunicaciones.svg?raw';
@@ -373,6 +376,9 @@ const ICONOS = {
   trabajo,
   industria,
   'plan-industrial': planIndustrial,
+  'empresa-publica': empresaPublica,
+  persiana,
+  salvavidas,
   reconvertir,
   transportes,
   telecomunicaciones,

@@ -35,6 +35,7 @@ import {
   RAMAS,
   sitioDeRama,
   trabajoDeRamas,
+  porFirmas,
   porPlanes,
   valoresDeRamas,
   type ConRamas,
@@ -66,7 +67,7 @@ export interface HechoRamas {
   coste?: number;
   /** Lo que ha cambiado en un año (tanto por uno) y por qué. */
   cambio?: number;
-  por?: Motivo | 'pais' | 'ayuda' | 'paron' | 'plan';
+  por?: Motivo | 'pais' | 'ayuda' | 'paron' | 'plan' | 'empresas';
   /** Lo que se ha parado, los meses, lo que pesa el país en el mundo y el desastre que lo ha causado. */
   parte?: number;
   meses?: number;
@@ -437,7 +438,9 @@ function avisarDeLosSectores(partida: Partida, estado: ConRamas, fecha: string):
         ? 'ayuda'
         : cambio > 0 && porPlanes(estado.ramas.mejoras?.[rama]) > 1.04
           ? 'plan'
-          : motivo;
+          : signo * (porFirmas(estado.ramas.mejoras?.[rama]) - 1) > 0.04
+            ? 'empresas'
+            : motivo;
   // (Si nadie ayuda al sector ni lo reconvierte, cierran fábricas.)
   const cierra =
     cambio < 0 && !estado.ramas.parado?.[rama]

@@ -21,6 +21,7 @@ import {
 } from './nombres-infraestructuras';
 import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
+import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
 import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
 import { cifrasDeRecursos, datosDeRecursos } from './nombres-recursos';
@@ -66,11 +67,14 @@ export function ponerContexto(nuevo: Contexto): void {
 
 /** La ciudad de un suceso: siempre la misma; las grandes salen más. */
 export function lugarDe(
-  hecho: Pick<Acontecimiento, 'pais' | 'lugar' | 'energia' | 'recursos' | 'industria'>,
+  hecho: Pick<Acontecimiento, 'pais' | 'lugar' | 'energia' | 'recursos' | 'industria' | 'empresa'>,
 ): Lugar | null {
   // (Un accidente nuclear, en la región de la central; un yacimiento, una mina o un plan industrial, en la suya.)
   const donde =
-    hecho.energia?.accidente?.region ?? hecho.recursos?.region ?? hecho.industria?.region;
+    hecho.energia?.accidente?.region ??
+    hecho.recursos?.region ??
+    hecho.industria?.region ??
+    hecho.empresa?.region;
   if (donde) {
     const sitio = contexto.sitioDeRegion?.(donde);
     if (sitio)
@@ -127,6 +131,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeRecursos(hecho, pais),
     ...datosDeRamas(hecho),
     ...datosDeIndustria(hecho),
+    ...datosDeEmpresas(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -376,6 +381,7 @@ export function cifrasDe(hecho: Acontecimiento): Cifra[] {
   for (const c of cifrasDeRecursos(hecho.recursos, hecho.tipo)) poner(...c);
   for (const c of cifrasDeRamas(hecho.ramas)) poner(...c);
   for (const c of cifrasDeIndustria(hecho.industria, hecho.tipo)) poner(...c);
+  for (const c of cifrasDeEmpresas(hecho.empresa, hecho.tipo)) poner(...c);
   for (const cual of ['hogares', 'industria'] as const) {
     const suyo = precio?.[cual];
     if (!suyo) continue;
@@ -579,6 +585,19 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   planIndustrialRechazado: 'plan-industrial',
   planIndustrialAcaba: 'plan-industrial',
   planIndustrialMal: 'advertencia',
+  empresaComprada: 'empresa-publica',
+  empresaQuitada: 'empresa-publica',
+  empresaVendida: 'apreton',
+  empresaRechazada: 'urna',
+  ordenEmpresa: 'empresa-publica',
+  empresaCreada: 'grua',
+  empresaAbre: 'empresa-publica',
+  empresaNace: 'empresas',
+  empresaEnCrisis: 'advertencia',
+  empresaRescatada: 'salvavidas',
+  empresaConComprador: 'apreton',
+  empresaSinComprador: 'empresas',
+  empresaCierra: 'persiana',
   planReforzado: 'maquina',
   planCancelado: 'candado',
   bosques: 'arbol',
@@ -742,6 +761,10 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   paronSector: 'alertaAccidente',
   planIndustrialAcaba: 'fabricaNueva',
   planIndustrialMal: 'cambioDePrecio',
+  empresaAbre: 'abreEmpresa',
+  empresaNace: 'abreEmpresa',
+  empresaEnCrisis: 'empresaApurada',
+  empresaCierra: 'cierraEmpresa',
   faltanPiezas: 'corteDeVentas',
   precioMineral: 'cambioDePrecio',
   pescaAgotada: 'marVacio',

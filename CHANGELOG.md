@@ -7,6 +7,22 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.55.0 - 2026-12-26
+
+Fase 54: empresas.
+
+### Añadido
+
+- **Pestaña «Empresas»** en Economía › Sectores y empresas: las mayores empresas del país, con un nombre y un emblema inventados, lo que ganan, sus empleos, cómo están y la parte del Estado.
+- **Por qué gana o pierde cada una:** el sector, lo que tiene el país, los costes, la orden del Gobierno, la gestión del Estado y sus propios aciertos y errores.
+- **Comprar y vender** el 25, el 51 o el 100 %, o pasarla al Estado sin pagar, con más intereses de la deuda y menos confianza de las empresas.
+- **Órdenes** a las empresas del Estado: ganar más, dar más empleo, bajar precios o invertir.
+- **Empresas sin dinero:** dos meses para prestarle, comprar una parte, buscarle comprador o dejar que cierre.
+- **Crear empresas públicas** en el sector y la región que se elijan.
+- **El Parlamento** vota las operaciones grandes, con fecha.
+- **Los demás países** también compran, venden, rescatan y dejan caer empresas.
+- **Tres iconos y cuatro sonidos nuevos:** una empresa que abre, que cierra, que se queda sin dinero o que cambia de dueño.
+
 ## 0.54.0 - 2026-12-26
 
 Fase 53: política industrial.

@@ -213,6 +213,7 @@ const CAMBIA_AL_DECIDIR = {
   agua: true,
   recursos: true,
   ramas: true,
+  empresas: true,
   alerta: true,
   deudaAjena: true,
   pedido: true,

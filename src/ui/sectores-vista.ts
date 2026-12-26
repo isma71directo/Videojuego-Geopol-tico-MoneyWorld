@@ -24,6 +24,7 @@ import {
   encajeDe,
   FICHAS,
   NIVELES_AYUDA,
+  porFirmas,
   porPlanes,
   porQueCuesta,
   type ConRamas,
@@ -47,6 +48,7 @@ import {
 } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
 import { repartirMosaico } from './mosaico';
+import { emblemaDe, nombreEmpresa } from './nombres-empresas';
 import { nombreClase } from './nombres-industria';
 import {
   elSector,
@@ -63,6 +65,8 @@ import { aplicarODeshacer, celda } from './tabla-regional';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/recursos.css';
 import './estilos/sectores.css';
+import './estilos/industria.css';
+import './estilos/empresas.css';
 
 const v = 'juego.ramas.pantalla';
 const enumerar = new Intl.ListFormat('es', { type: 'conjunction' });
@@ -88,10 +92,15 @@ interface Contexto {
   elegir: (rama: Rama) => void;
   mandar: (accion: AccionRamas, sonido?: Efecto) => void;
   hacerPlan: ((rama: Rama) => void) | undefined;
+  /** Ir a la ficha de una gran empresa (Fase 54). */
+  verEmpresa: ((id: string) => void) | undefined;
 }
 
 export function vistaSectores(
-  opciones: Pick<OpcionesPanorama, 'partida' | 'decidir'> & { hacerPlan?: (rama: Rama) => void },
+  opciones: Pick<OpcionesPanorama, 'partida' | 'decidir'> & {
+    hacerPlan?: (rama: Rama) => void;
+    verEmpresa?: (id: string) => void;
+  },
 ): VistaRefrescable {
   const { partida } = opciones;
   if (mirada.partida !== partida.id) mirarSectores(partida);
@@ -111,6 +120,7 @@ export function vistaSectores(
       estado,
       repintar,
       hacerPlan: opciones.hacerPlan,
+      verEmpresa: pais === opciones.partida.jugador.paisId ? opciones.verEmpresa : undefined,
       elegir: (rama) => {
         sonar('boton');
         mirada = { partida: partida.id, pais, rama };
@@ -355,12 +365,41 @@ function elSectorElegido(contexto: Contexto, fila: FilaRama): HTMLElement {
       porQueHaCambiado(contexto, fila),
       loQueGasta(contexto, rama),
       quienUsa(contexto, rama),
+      ...susEmpresas(contexto, rama),
       losQueMasHacen(contexto, mundo.paises),
     ),
   );
 }
 const bloque = (clase: string, texto: string, ...hijos: (HTMLElement | null)[]): HTMLElement =>
   el('div', { class: 'sectores__bloque', 'data-bloque': clase }, el('h5', {}, texto), ...hijos);
+
+/** Las grandes empresas del sector (Fase 54), para ir a la ficha de cada una. */
+function susEmpresas({ estado, verEmpresa }: Contexto, rama: Rama): HTMLElement[] {
+  const suyas = (estado.empresas?.lista ?? []).filter((e) => e.rama === rama);
+  if (!verEmpresa || !suyas.length) return [];
+  return [
+    bloque(
+      'empresas',
+      t(`${v}.susEmpresas`),
+      el(
+        'div',
+        { class: 'sectores__empresas' },
+        ...suyas.map((e) => {
+          const b = boton(
+            '',
+            () => {
+              sonar('pestana');
+              verEmpresa(e.id);
+            },
+            { class: 'industria__candidato', 'data-foco': `sector-empresa-${e.id}` },
+          );
+          b.append(emblemaDe(e, 28), el('span', {}, nombreEmpresa(e)));
+          return b;
+        }),
+      ),
+    ),
+  ];
+}
 
 /** El gráfico se dibuja al abrir el sector; con un trimestre nuevo, solo avanza. */
 let pintado = '';
@@ -574,6 +613,7 @@ function porQueHaCambiado(
     ['ayuda', ayuda] as const,
     ['paron', -parado] as const,
     ['plan', porPlanes(estado.ramas.mejoras?.[rama]) - 1] as const,
+    ['empresas', porFirmas(estado.ramas.mejoras?.[rama]) - 1] as const,
   ];
   // Lo que queda por explicar es lo que ha cambiado toda la economía del país.
   const resto = (1 + desde2010) / suyos.reduce((n, [, x]) => n * (1 + x), 1) - 1;

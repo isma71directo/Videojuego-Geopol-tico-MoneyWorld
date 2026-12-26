@@ -171,6 +171,10 @@ describe('motor de sonido', () => {
     'reservaLlena',
     'empresaPublica',
     'sectorEnMarcha',
+    // Las grandes empresas (Fase 54).
+    'cierraEmpresa',
+    'abreEmpresa',
+    'empresaApurada',
     'fabricaNueva',
     'cambioDePrecio',
   ];

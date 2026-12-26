@@ -319,3 +319,14 @@
     translate: 0 -2px;
   }
 }
+
+/* Las grandes empresas de un sector (Fase 54). */
+.sectores__empresas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sectores__empresas .industria__candidato {
+  padding-block: 0.15rem;
+}

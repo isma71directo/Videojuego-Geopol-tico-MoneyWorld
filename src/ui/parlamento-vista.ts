@@ -401,7 +401,7 @@ export function mostrarVotacion(
             ? 'sanidad'
             : hecho.educacion
               ? 'educacion'
-              : hecho.industria
+              : (hecho.industria ?? hecho.empresa)
                 ? 'industria'
                 : hecho.votacion?.decreto
                   ? 'impuestos'

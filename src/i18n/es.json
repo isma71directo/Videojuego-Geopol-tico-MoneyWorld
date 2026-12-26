@@ -837,7 +837,7 @@
           },
           "empresas": {
             "titulo": "Empresas",
-            "texto": "Empresas públicas y privadas por sector: nacionalizar, privatizar, rescatar y crear empresas públicas."
+            "texto": "Las grandes empresas del país: comprar, vender, dar órdenes a las del Estado, rescatarlas y crear otras nuevas."
           }
         }
       },
@@ -4119,6 +4119,71 @@
           "nombre": "Plan industrial cancelado",
           "titular": "{pais} cancela el plan para {verboPlan}",
           "texto": "El Estado deja de pagarlo. Se pierde más de la mitad de lo que había crecido el sector."
+        },
+        "empresaComprada": {
+          "nombre": "Compra de una empresa",
+          "titular": "{pais} compra el {parteEmpresa} de {empresa}",
+          "texto": "El Estado la paga a plazos durante dos años y cobra su parte de los beneficios. Con el 51 % o más decide lo que hace."
+        },
+        "empresaQuitada": {
+          "nombre": "Empresa que pasa al Estado sin pagar",
+          "titular": "{pais} pasa al Estado {empresa} sin pagar a sus dueños",
+          "texto": "No cuesta dinero, pero los dueños lo reclaman durante años, suben los intereses de la deuda y las demás empresas invierten menos."
+        },
+        "empresaVendida": {
+          "nombre": "Venta de una empresa del Estado",
+          "titular": "{pais} vende el {parteEmpresa} de {empresa}",
+          "texto": "El Estado cobra hoy el precio y deja de cobrar esa parte de los beneficios cada año."
+        },
+        "empresaRechazada": {
+          "nombre": "Operación rechazada",
+          "titular": "El Parlamento de {pais} rechaza {loQuePide}",
+          "texto": "El Gobierno pierde la votación y todo sigue como estaba."
+        },
+        "ordenEmpresa": {
+          "nombre": "Orden a una empresa del Estado",
+          "titular": "{empresa} tendrá que {ordenEmpresa}",
+          "texto": "Es del Estado, y el Gobierno decide lo que hace. Se nota poco a poco durante un año."
+        },
+        "empresaCreada": {
+          "nombre": "Nueva empresa pública",
+          "titular": "{pais} crea una empresa pública: {sectorEmpresa}",
+          "texto": "El Estado la paga hasta que abre. Los primeros años pierde dinero."
+        },
+        "empresaAbre": {
+          "nombre": "Abre una empresa pública",
+          "titular": "Abre {empresa}, una empresa del Estado",
+          "texto": "Empieza a producir y a contratar. En unos años se sabrá si gana dinero."
+        },
+        "empresaNace": {
+          "nombre": "Una empresa crece",
+          "titular": "{empresa} ya es una de las grandes empresas del país",
+          "texto": "Una empresa privada ha crecido hasta ser una de las mayores de su sector."
+        },
+        "empresaEnCrisis": {
+          "nombre": "Una gran empresa sin dinero",
+          "titular": "{empresa} se queda sin dinero",
+          "texto": "Lleva tiempo perdiendo y no puede pagar. Se puede prestarle dinero, comprar una parte, buscarle comprador o dejar que cierre."
+        },
+        "empresaRescatada": {
+          "nombre": "Rescate de una empresa",
+          "titular": "{pais} rescata a {empresa}",
+          "texto": "El dinero del Estado le da tiempo para arreglarse. En uno o dos años se verá si era suficiente."
+        },
+        "empresaConComprador": {
+          "nombre": "Comprador para una empresa",
+          "titular": "{empresa} encuentra comprador y no cierra",
+          "texto": "Los nuevos dueños ponen el dinero y recortan plantilla."
+        },
+        "empresaSinComprador": {
+          "nombre": "Sin comprador",
+          "titular": "Nadie quiere comprar {empresa}",
+          "texto": "Quedan las demás salidas, hasta que acabe el plazo."
+        },
+        "empresaCierra": {
+          "nombre": "Cierre de una gran empresa",
+          "titular": "Cierra {empresa}",
+          "texto": "Se pierden sus empleos y su sector produce menos. Con los años, otras empresas ocupan su sitio."
         }
       },
       "clases": {
@@ -4246,7 +4311,15 @@
         "planCambian": "Personas que han dejado el sector",
         "planResultado": "Resultado",
         "ramaCierra": "Empleos perdidos por los cierres",
-        "ramaDonde": "Donde más cierran"
+        "ramaDonde": "Donde más cierran",
+        "empresaParte": "Parte del Estado",
+        "empresaEmpleos": "Empleos",
+        "empresaSalvados": "Empleos que conserva",
+        "empresaPerdidos": "Empleos que se pierden",
+        "empresaGana": "Gana al año",
+        "empresaPierde": "Pierde al año",
+        "empresaVenta": "Dinero cobrado",
+        "empresaTamano": "Tamaño"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -4742,7 +4815,8 @@
           "pensiones": "Reforma de las pensiones",
           "sanidad": "Ley del modelo sanitario",
           "educacion": "Ley de educación",
-          "industria": "Plan industrial"
+          "industria": "Plan industrial",
+          "empresas": "Operación con una gran empresa"
         }
       },
       "fijar": {
@@ -7856,7 +7930,8 @@
           "finAmenaza": "Fin de las consecuencias de la amenaza a {con}",
           "peticion": "Fin del plazo para recibir a {con}",
           "respuesta": "Fin del plazo para responder: {hecho}",
-          "finAccion": "Fin de una medida: {accion}"
+          "finAccion": "Fin de una medida: {accion}",
+          "empresa": "Último día para decidir sobre {empresa}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -7871,7 +7946,8 @@
           "finAcuerdo": "Acuerdo",
           "peticion": "Petición",
           "respuesta": "Respuesta",
-          "finAccion": "Medida"
+          "finAccion": "Medida",
+          "empresa": "Empresa"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -11391,6 +11467,10 @@
         "plan": {
           "mal": "Se han cerrado fábricas de forma ordenada",
           "bien": "Los planes industriales"
+        },
+        "empresas": {
+          "mal": "Lo que han perdido sus grandes empresas",
+          "bien": "Lo que han crecido sus grandes empresas"
         }
       },
       "pantalla": {
@@ -11519,7 +11599,8 @@
           "ver": "Ver todos sus sectores"
         },
         "ver": "Ver el sector",
-        "conPlan": "Tiene un plan industrial ({plan}) hasta {fecha}."
+        "conPlan": "Tiene un plan industrial ({plan}) hasta {fecha}.",
+        "susEmpresas": "Sus grandes empresas"
       }
     },
     "industria": {
@@ -11670,6 +11751,345 @@
       "caro": "{a} paga más por lo que usa ({de}): producir le cuesta un {n} más",
       "ver": "Ver el sector",
       "plan": "Hacer un plan"
+    },
+    "empresas": {
+      "nombres": {
+        "agricultura": {
+          "0": "Agrícola {a}",
+          "1": "Campos {a}",
+          "2": "Cultivos {a}",
+          "nacional": "Compañía Nacional Agrícola"
+        },
+        "ganaderia": {
+          "0": "Ganadera {a}",
+          "1": "Granjas {a}",
+          "2": "Carnes {a}",
+          "nacional": "Compañía Nacional Ganadera"
+        },
+        "pesca": {
+          "0": "Pesquera {a}",
+          "1": "Flota {a}",
+          "2": "Conservas {a}",
+          "nacional": "Compañía Nacional de Pesca"
+        },
+        "silvicultura": {
+          "0": "Maderas {a}",
+          "1": "Forestal {a}",
+          "2": "Bosques {a}",
+          "nacional": "Compañía Nacional Forestal"
+        },
+        "agua": {
+          "0": "Aguas {a}",
+          "1": "Canales {a}",
+          "2": "Hidráulica {a}",
+          "nacional": "Compañía Nacional de Aguas"
+        },
+        "construccion": {
+          "0": "Construcciones {a}",
+          "1": "Obras {a}",
+          "2": "Grupo {a}",
+          "nacional": "Compañía Nacional de Construcción"
+        },
+        "alimentacion": {
+          "0": "Alimentos {a}",
+          "1": "Bebidas {a}",
+          "2": "Molinos {a}",
+          "nacional": "Compañía Nacional de Alimentos"
+        },
+        "textil": {
+          "0": "Textiles {a}",
+          "1": "Moda {a}",
+          "2": "Calzados {a}",
+          "nacional": "Compañía Nacional Textil"
+        },
+        "quimica": {
+          "0": "Química {a}",
+          "1": "Fertilizantes {a}",
+          "2": "Plásticos {a}",
+          "nacional": "Compañía Nacional Química"
+        },
+        "farmaceutica": {
+          "0": "Laboratorios {a}",
+          "1": "Farmacéutica {a}",
+          "2": "Biotecnología {a}",
+          "nacional": "Laboratorios Nacionales"
+        },
+        "metalurgia": {
+          "0": "Aceros {a}",
+          "1": "Metalúrgica {a}",
+          "2": "Siderúrgica {a}",
+          "nacional": "Compañía Nacional del Acero"
+        },
+        "automocion": {
+          "0": "Automóviles {a}",
+          "1": "Motor {a}",
+          "2": "Vehículos {a}",
+          "nacional": "Compañía Nacional del Automóvil"
+        },
+        "aeroespacial": {
+          "0": "Aeronáutica {a}",
+          "1": "Aviones {a}",
+          "2": "Espacial {a}",
+          "nacional": "Compañía Nacional Aeronáutica"
+        },
+        "defensa": {
+          "0": "Defensa {a}",
+          "1": "Astilleros {a}",
+          "2": "Sistemas {a}",
+          "nacional": "Compañía Nacional de Defensa"
+        },
+        "electronica": {
+          "0": "Electrónica {a}",
+          "1": "Circuitos {a}",
+          "2": "Pantallas {a}",
+          "nacional": "Compañía Nacional de Electrónica"
+        },
+        "maquinaria": {
+          "0": "Maquinaria {a}",
+          "1": "Motores {a}",
+          "2": "Herramientas {a}",
+          "nacional": "Compañía Nacional de Maquinaria"
+        },
+        "informatica": {
+          "0": "Programas {a}",
+          "1": "Informática {a}",
+          "2": "Datos {a}",
+          "nacional": "Compañía Nacional de Informática"
+        },
+        "comercio": {
+          "0": "Almacenes {a}",
+          "1": "Supermercados {a}",
+          "2": "Tiendas {a}",
+          "nacional": "Compañía Nacional de Comercio"
+        },
+        "transporte": {
+          "0": "Transportes {a}",
+          "1": "Navieras {a}",
+          "2": "Aerolíneas {a}",
+          "nacional": "Ferrocarriles Nacionales"
+        },
+        "turismo": {
+          "0": "Hoteles {a}",
+          "1": "Viajes {a}",
+          "2": "Balnearios {a}",
+          "nacional": "Compañía Nacional de Turismo"
+        },
+        "inmobiliario": {
+          "0": "Inmobiliaria {a}",
+          "1": "Edificios {a}",
+          "2": "Viviendas {a}",
+          "nacional": "Compañía Nacional Inmobiliaria"
+        },
+        "ocio": {
+          "0": "Espectáculos {a}",
+          "1": "Editorial {a}",
+          "2": "Cines {a}",
+          "nacional": "Compañía Nacional de Cultura"
+        }
+      },
+      "deRegion": "{nombre} ({region})",
+      "sinDatos": "No hay datos de las empresas de este país.",
+      "cifras": {
+        "cuantas": "Grandes empresas",
+        "delEstado": "Controladas por el Estado",
+        "cobra": "El Estado cobra de ellas al año",
+        "pone": "El Estado paga por ellas al año",
+        "empleos": "Empleos en grandes empresas"
+      },
+      "lista": "Las grandes empresas",
+      "listaNota": "El anillo de cada emblema es la parte del Estado. A la derecha, lo que gana al año y cómo está.",
+      "gana": "Gana {n} al año",
+      "pierde": "Pierde {n} al año",
+      "salud": {
+        "fuerte": "Fuerte",
+        "estable": "Estable",
+        "debil": "Débil",
+        "crisis": "Sin dinero"
+      },
+      "dueno": {
+        "privada": "Privada",
+        "estado": "Del Estado",
+        "parte": "{n} del Estado"
+      },
+      "sitio": "{sector} · {region}",
+      "ficha": {
+        "ventas": "Vende al año",
+        "gana": "Gana al año",
+        "pierde": "Pierde al año",
+        "empleos": "Empleos",
+        "vale": "Vale",
+        "estado": "Parte del Estado",
+        "cobra": "El Estado cobra al año",
+        "pone": "El Estado paga al año",
+        "debe": "Devuelve al Estado cada año"
+      },
+      "grafico": "Lo que gana al año",
+      "graficoSerie": "Beneficio",
+      "nueva": "La creó el Estado en {fecha}.",
+      "conflicto": "Los antiguos dueños reclaman su dinero. El conflicto dura hasta {fecha}.",
+      "porQue": "Por qué gana o pierde",
+      "porQueNota": "De cada 100 dólares que vende, lo que suma o resta cada cosa.",
+      "factores": {
+        "normal": "Lo normal en su sector",
+        "encaje": "Lo que el país tiene para este sector",
+        "sector": "La marcha del sector",
+        "costes": "Lo que cuesta producir",
+        "orden": "La orden del Gobierno",
+        "gestion": "La gestión del Estado",
+        "nueva": "Todavía está empezando",
+        "conflicto": "El conflicto con los antiguos dueños",
+        "rescates": "Se arriesga más porque hubo rescates",
+        "ajuste": "Los cambios en la empresa",
+        "racha": "Aciertos y errores propios"
+      },
+      "propiedad": "De quién es",
+      "partes": {
+        "0": "Nada",
+        "25": "25 %",
+        "51": "51 %",
+        "100": "Toda"
+      },
+      "parteDel": "Parte del Estado",
+      "decide": "Con el 51 % o más, el Gobierno decide lo que hace la empresa.",
+      "comoSeToma": "Cómo pasa al Estado",
+      "pagar": {
+        "si": "Comprarla",
+        "no": "Sin pagar"
+      },
+      "sinPagarNota": "No cuesta dinero, pero los dueños lo reclaman durante cuatro años, suben los intereses de la deuda y las empresas invierten menos.",
+      "previsto": {
+        "cuesta": "Cuesta en total",
+        "plazo": "Se paga en",
+        "cobra": "Se cobra hoy",
+        "alAnio": "El Estado cobraría al año",
+        "alAnioPone": "El Estado pagaría al año",
+        "popularidad": "Popularidad",
+        "prima": "Interés de la deuda",
+        "confianza": "Confianza de las empresas",
+        "empleos": "Empleos con los nuevos dueños"
+      },
+      "puntos": "{n} puntos",
+      "meses": "{n} meses",
+      "comprar": "Comprar",
+      "vender": "Vender",
+      "quitar": "Pasar al Estado sin pagar",
+      "presentar": "Presentar al Parlamento: se vota el {fecha}",
+      "seVota": "Es una operación grande: necesita el voto del Parlamento.",
+      "enTramite": "Hay una operación pendiente de votación. Hasta el {fecha} no se puede presentar otra grande.",
+      "impide": {
+        "pronto": "Ha cambiado de dueños hace poco. Se puede volver a cambiar desde el {fecha}.",
+        "crisis": "La empresa se ha quedado sin dinero. Antes hay que decidir qué se hace.",
+        "noVale": "No se puede hacer.",
+        "sector": "En este sector no se puede crear una empresa pública.",
+        "region": "Falta la región.",
+        "obras": "Ya se están creando dos empresas públicas. Hay que esperar a que abra una."
+      },
+      "orden": "Qué se le pide",
+      "ordenNota": "Cada orden mejora algo y empeora otra cosa. Se puede cambiar cada seis meses.",
+      "ordenes": {
+        "nada": "Nada especial",
+        "ganar": "Ganar más",
+        "empleo": "Más empleo",
+        "precios": "Bajar precios",
+        "invertir": "Invertir"
+      },
+      "ordenExplica": {
+        "nada": "La empresa decide por su cuenta y gana lo normal.",
+        "ganar": "Recorta plantilla y sube precios. Da más dinero al Estado.",
+        "empleo": "Contrata a más personas de las que necesita. Baja el paro y gana menos.",
+        "precios": "Vende más barato. Frena la inflación y gana menos.",
+        "invertir": "Crece durante años y, con ella, su sector. Mientras tanto gana menos."
+      },
+      "ordenPrevisto": {
+        "gana": "La empresa ganaría al año",
+        "pierde": "La empresa perdería al año",
+        "empleos": "Empleos",
+        "precios": "Sus precios",
+        "crece": "Crece al año",
+        "popularidad": "Popularidad"
+      },
+      "ordenar": "Dar la orden",
+      "ordenDesde": "La orden se puede cambiar desde el {fecha}.",
+      "ordenActual": "Es lo que se le pide ahora.",
+      "crisis": {
+        "titulo": "{empresa} se ha quedado sin dinero",
+        "texto": "Tiene {n} empleos. Si el {fecha} no se ha decidido nada, cerrará.",
+        "salidas": {
+          "prestar": "Prestarle dinero",
+          "entrar": "Comprar una parte",
+          "comprador": "Buscarle comprador",
+          "caer": "Dejar que cierre"
+        },
+        "explica": {
+          "prestar": "Devuelve el préstamo en cinco años, si se salva.",
+          "ponerDinero": "El Estado paga las pérdidas y la empresa sigue siendo suya.",
+          "entrar": "El Estado se queda con el 51 % y decide lo que hace.",
+          "comprador": "No cuesta dinero, pero los nuevos dueños recortan plantilla. Puede que nadie la quiera.",
+          "caer": "No cuesta dinero. Sus clientes pasan con los años a otras empresas."
+        },
+        "cuesta": "Cuesta",
+        "gratis": "Nada",
+        "sale": "Probabilidad de que se salve",
+        "saleComprador": "Probabilidad de encontrarlo",
+        "conserva": "Empleos que conserva",
+        "pierde": "Empleos que se pierden",
+        "popularidad": "Popularidad",
+        "elegir": "Elegir",
+        "no": {
+          "buscado": "Ya se ha buscado y nadie la quiere.",
+          "manda": "Ya es del Estado."
+        },
+        "aviso": "Cada rescate de una empresa privada anima a las demás a arriesgar más."
+      },
+      "crear": {
+        "titulo": "Crear una empresa pública",
+        "texto": "El Estado la paga hasta que abre y es su único dueño. Los primeros años pierde dinero.",
+        "abrir": "Crear una empresa pública…",
+        "cerrar": "Volver a las empresas",
+        "enObras": "Empresas públicas que se están creando",
+        "obra": "{sector} · {region} · abre en {fecha}",
+        "obraCuesta": "{n} al año",
+        "sector": "Sector",
+        "region": "Región",
+        "tamano": "Tamaño",
+        "mejores": "Las que mejor saldrían",
+        "tamanos": {
+          "pequeno": "Pequeña",
+          "mediano": "Mediana",
+          "grande": "Grande"
+        },
+        "previsto": {
+          "total": "Coste total",
+          "anual": "Coste al año",
+          "anios": "Tarda en abrir",
+          "produce": "Producirá al año",
+          "gana": "Ganará al año, pasados los primeros años",
+          "empleos": "Empleos"
+        },
+        "hacer": "Crear la empresa"
+      },
+      "otras": "Empresas que se llevan en otra pantalla",
+      "otrasSitios": {
+        "recursos": "Petróleo, gas y minas",
+        "energia": "Centrales eléctricas",
+        "bancos": "Bancos",
+        "internet": "Internet y telefonía"
+      },
+      "ver": "Ver la empresa",
+      "verCrisis": "Decidir qué se hace",
+      "verbos": {
+        "compra": "comprar el {n} de {empresa}",
+        "vende": "vender el {n} de {empresa}",
+        "quita": "pasar al Estado {empresa} sin pagar a sus dueños",
+        "crea": "crear una empresa pública: {sector}"
+      },
+      "ordenVerbo": {
+        "nada": "decidir por su cuenta",
+        "ganar": "ganar más dinero",
+        "empleo": "dar más empleo",
+        "precios": "bajar sus precios",
+        "invertir": "invertir más"
+      }
     }
   },
   "hojaDeRuta": {
@@ -11979,7 +12399,10 @@
       "tienda": "Tienda",
       "sombrilla": "Playa",
       "plan-industrial": "Plan industrial",
-      "reconvertir": "Reconversión"
+      "reconvertir": "Reconversión",
+      "empresa-publica": "Empresa pública",
+      "persiana": "Empresa que cierra",
+      "salvavidas": "Rescate"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -12136,7 +12559,11 @@
       "empresaPublica": "Empresa que pasa al Estado",
       "sectorEnMarcha": "Un sector se pone en marcha",
       "cambioDePrecio": "Cambio de un precio mundial",
-      "fabricaNueva": "Una fábrica abre"
+      "fabricaNueva": "Una fábrica abre",
+      "cierraEmpresa": "Una empresa cierra",
+      "abreEmpresa": "Una empresa abre",
+      "empresaApurada": "Una empresa sin dinero",
+      "compraEmpresa": "Compra o venta de una empresa"
     },
     "economia": {
       "titulo": "Economía de un país",

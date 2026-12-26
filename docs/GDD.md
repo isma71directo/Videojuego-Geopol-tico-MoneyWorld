@@ -1384,6 +1384,18 @@ Están en **Economía › Sectores y empresas › Sectores**, para cualquier pa�
 - **Los demás países** también lanzan planes, a veces equivocados, y los cancelan cuando les falta dinero o van mal.
 - **Pestaña «Relaciones»:** los veintiocho sectores en un círculo, unidos por líneas que dicen quién usa lo que hace otro y cuánto pesa en sus costes. Por las líneas van puntos; si algo no llega, la línea se corta, y si cuesta más, se ve en ámbar.
 
+**Las grandes empresas (Fase 54)** están en la pestaña **Empresas**: las mayores de cada país, de una a doce según el tamaño de su economía, con nombre y emblema inventados. Las demás van dentro de su sector. Las de petróleo, gas, minas, electricidad, bancos e internet se llevan en sus propias pantallas, enlazadas desde esta.
+
+- **De cada una se ve** lo que vende, lo que gana o pierde, sus empleos, lo que vale, la parte del Estado y cómo está: fuerte, estable, débil o sin dinero. Un gráfico enseña lo que ha ganado y unas barras dicen por qué: lo normal en su sector, lo que el país tiene para él, la marcha del sector, lo que cuesta producir, la orden del Gobierno, la gestión del Estado y los aciertos y errores propios.
+- **Comprar y vender.** El Estado puede tener el 25, el 51 o el 100 %. Se paga lo que vale (con una prima) durante dos años y se cobra cada año la parte de los beneficios. Al vender se cobra hoy un poco menos de lo que vale, se dejan de cobrar los beneficios y los nuevos dueños recortan plantilla.
+- **Pasarla al Estado sin pagar** no cuesta dinero, pero suben los intereses de la deuda, baja la confianza de las empresas y los dueños reclaman durante cuatro años, en los que la empresa gana menos.
+- **Órdenes.** Con el 51 % o más manda el Gobierno y puede pedirle que gane más, que dé más empleo, que baje los precios o que invierta. Cada una mejora algo y empeora otra cosa. Se puede cambiar cada seis meses.
+- **La gestión del Estado** depende del Ministerio de Industria y de quien lo dirige: si van mal, sus empresas ganan menos. Si una empresa es toda del Estado, no quiebra: paga él lo que pierde.
+- **Una gran empresa se puede quedar sin dinero.** Hay dos meses para elegir: prestarle dinero (lo devuelve si se salva), comprar una parte, buscarle comprador (puede que nadie la quiera) o dejar que cierre. Se ve la probabilidad de que se salve y los empleos que dependen de ello. Si no se decide nada, cierra; sus clientes pasan con los años a otras. Cada rescate de una privada anima a las demás a arriesgar más.
+- **Crear una empresa pública:** se eligen el sector, la región y el tamaño. Tarda de dos a cuatro años en abrir, pierde dinero los tres primeros y puede salir bien, a medias o mal, como un plan industrial. Dos a la vez como mucho.
+- **El Parlamento** vota, con fecha, las operaciones grandes, crear una empresa grande y quitar una a sus dueños sin pagar. Las demás las decide el Gobierno.
+- **Los demás países** también compran, venden, crean, rescatan y dejan caer empresas, más o menos según lo que pesa el Estado en su economía y el dinero que tienen.
+
 ### 6.10 Comercio
 
 - **Bienes comerciables:** recursos (6.8) y productos de cada sector (6.9).
@@ -2775,12 +2787,12 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 54 — v0.55.0 · Empresas
 **Objetivo:** empresas agregadas, públicas y privadas.
 **Tareas**
-1. Empresas agregadas por sector y país (públicas y privadas).
-2. Nacionalizar, privatizar, rescatar y crear empresas públicas.
+1. Las grandes empresas de cada país, públicas y privadas; las demás, agregadas en su sector.
+2. Nacionalizar, privatizar, dar órdenes, rescatar y crear empresas públicas.
 3. **Audiovisual:** emblemas genéricos de empresas por sector (sin logotipos reales).
 
 **Tests:** nacionalizar pasa los beneficios de la empresa al presupuesto.
-**Prueba en el PC:** nacionalizar el sector eléctrico y ver el impacto en el presupuesto y los precios.
+**Prueba en el PC:** comprar una empresa, pedirle que baje los precios y ver el impacto en el presupuesto y en lo que gana.
 **Hecho cuando:** el Estado puede ser empresario.
 
 #### Fase 55 — v0.56.0 · Inversión extranjera y fusiones
@@ -3779,6 +3791,12 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Los planes grandes se votan en el Parlamento, con fecha; los pequeños y medianos los aprueba el Gobierno | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Si un sector se hunde y no tiene ayuda ni plan, cierran fábricas donde más hay: más paro en esas regiones y menos popularidad | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 | 26/12/2026 | Las relaciones entre sectores se ven en su propia pestaña, con un diagrama animado | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Quedan confirmadas las opciones recomendadas de energía, telecomunicaciones, vivienda, agua, recursos naturales, sectores y planes industriales (preguntas 7 a 38) | Decisión del jugador. | 6.6 a 6.9 bis |
+
+| 26/12/2026 | Las grandes empresas (v0.55.0): las mayores de cada país, con nombre y emblema inventados; las demás, dentro de su sector. Se ve lo que ganan y por qué | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | El Estado puede comprar o vender el 25, el 51 o el 100 % de una empresa, o quedársela sin pagar, con un conflicto. Desde el 51 % decide lo que hace: ganar más, dar empleo, bajar precios o invertir | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Una gran empresa sin dinero da dos meses para decidir: prestarle, comprar una parte, buscarle comprador o dejar que cierre. La que es toda del Estado no quiebra, pero cuesta dinero todos los años | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Se pueden crear empresas públicas en el sector y la región que se elijan. Las operaciones grandes se votan en el Parlamento, con fecha | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
 
 ---
 

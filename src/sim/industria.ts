@@ -330,7 +330,7 @@ export function mesDePlanes(
       x.sube = cinco(x.sube * (1 - 1 / meses[nota < mal ? 0 : nota < regular ? 1 : 2]!));
       if (Math.abs(x.sube) < 5e-4) delete x.sube;
     }
-    if (!x.sube && !x.baja) delete r.mejoras![rama];
+    if (!x.sube && !x.baja && !x.firmas) delete r.mejoras![rama];
   }
   if (r.mejoras && !Object.keys(r.mejoras).length) delete r.mejoras;
   const guarda = sumarMeses(fecha, -config.recuerda);

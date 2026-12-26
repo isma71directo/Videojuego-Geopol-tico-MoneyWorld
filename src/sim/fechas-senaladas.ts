@@ -9,6 +9,7 @@ import type { Acontecimiento } from './acontecimientos';
 import type { Acuerdo } from './acuerdos';
 import { solicitudDe } from './agenda-reuniones';
 import { sumarMeses } from './efectos';
+import type { Empresa } from './empresas';
 import type { Firma } from './firmas';
 import type { Huelga } from './huelgas';
 import type { Tramite } from './medidas';
@@ -29,6 +30,8 @@ export type FechaSenalada = { id: string; dia: string } & (
     }
   /** Empieza una huelga convocada (Fase 38). */
   | { clase: 'huelga'; huelga: Huelga }
+  /** Cierra una gran empresa sin dinero si no se decide nada (Fase 54). */
+  | { clase: 'empresa'; empresa: Empresa }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -78,6 +81,12 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
 
   for (const huelga of estado.huelgas?.convocadas ?? []) {
     fechas.push({ id: huelga.id, dia: huelga.fecha, clase: 'huelga', huelga });
+  }
+
+  const { crisis, lista = [] } = estado.empresas ?? {};
+  const empresa = crisis && lista.find((e) => e.id === crisis.id);
+  if (crisis && empresa) {
+    fechas.push({ id: `empresa-${empresa.id}`, dia: crisis.hasta, clase: 'empresa', empresa });
   }
 
   const { firmas = [], promesas = [], acuerdos = [] } = estado.reuniones ?? {};

@@ -43,6 +43,7 @@ import { ponerTelecom, type Telecom } from './telecom';
 import { ponerVivienda, type Vivienda } from './vivienda';
 import { ponerAgua, type Agua } from './agua';
 import { ponerMinerales, type MercadoDeMinerales } from './mercado-recursos';
+import { ponerEmpresas, type Empresas } from './empresas';
 import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
 import { ponerRecursos, type Recursos } from './recursos';
 import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
@@ -224,6 +225,8 @@ export interface EstadoPais extends ValoresIniciales {
   recursos?: Recursos;
   /** Sus veintiocho sectores (Fase 52). */
   ramas?: Ramas;
+  /** Sus grandes empresas (Fase 54). */
+  empresas?: Empresas;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -389,6 +392,7 @@ export function crearPartida(
   ponerAsesores(partida);
   ponerReuniones(partida);
   ponerRamas(partida);
+  ponerEmpresas(partida);
   return partida;
 }
 
