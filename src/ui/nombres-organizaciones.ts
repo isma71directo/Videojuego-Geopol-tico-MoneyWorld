@@ -1,0 +1,109 @@
+/** Cómo se cuenta lo que se propone y se vota en las organizaciones internacionales (Fase 61): nombres, noticias y agenda. */
+import { formatearFechaLarga } from '../compartido/fechas';
+import { dolares } from '../compartido/formato';
+import { t } from '../i18n';
+import type { Acontecimiento } from '../sim/acontecimientos';
+import type { HechoOrg } from '../sim/decidir-propuestas';
+import type { Org } from '../sim/organizaciones';
+import type { MotivoGrave, QueSePide } from '../sim/votos-organizaciones';
+import { nombrePais } from './hechos-vista';
+
+const v = 'juego.organizaciones';
+const n = `${v}.noticia`;
+export const siglasDe = (org: Org): string => t(`${v}.orgs.${org}.siglas`);
+/** «la OTAN», para meterlo en una frase. */
+export const laOrg = (org: Org): string => t(`${v}.orgs.${org}.la`);
+export const enMayuscula = (texto: string): string =>
+  texto.charAt(0).toLocaleUpperCase('es') + texto.slice(1);
+/** «poner sanciones limitadas a Irán», «sacar menos petróleo». */
+export function propuestaEnFrase({ tipo, a, nivel, acuerdo }: QueSePide): string {
+  const cual =
+    tipo === 'petroleo' || tipo === 'sancion' || tipo === 'ayuda' || tipo === 'mision'
+      ? `.${(nivel ?? 1) < 0 ? 'menos' : (nivel ?? 1)}`
+      : tipo === 'acuerdo'
+        ? `.${acuerdo!}`
+        : '';
+  return t(`${v}.tipos.${tipo}.frase${cual}`, { pais: a ? nombrePais(a) : '' });
+}
+/** «Poner sanciones limitadas a Irán». */
+export const nombrePropuesta = (q: QueSePide): string => enMayuscula(propuestaEnFrase(q));
+export const nombreMotivoGrave = (motivo: MotivoGrave): string => t(`${v}.graves.${motivo}`);
+const lista = (ids: readonly string[]): string =>
+  new Intl.ListFormat('es').format(ids.map((id) => nombrePais(id)));
+
+/** Los datos de una noticia de una organización. */
+export function datosDeOrganizaciones({
+  tipo,
+  pais,
+  diplomacia,
+}: Pick<Acontecimiento, 'tipo' | 'pais' | 'diplomacia'>): Record<string, string> {
+  const h = diplomacia?.organizacion;
+  if (!h) return {};
+  const datos = {
+    ...{ org: laOrg(h.org), Org: enMayuscula(laOrg(h.org)), siglas: siglasDe(h.org) },
+    ...{ de: nombrePais(h.de), a: h.a ? nombrePais(h.a) : '', que: propuestaEnFrase(h) },
+    fecha: h.fecha ? formatearFechaLarga(h.fecha) : '',
+  };
+  switch (tipo) {
+    case 'propuestaOrg':
+      return {
+        orgTitular: t(`${n}.propone.${h.de === pais ? 'propia' : 'titular'}`, datos),
+        orgTexto: juntar(
+          t(`${n}.propone.texto`, datos),
+          h.a === pais && t(`${n}.propone.suyo`),
+          h.favor && t(`${n}.propone.favor`, datos),
+        ),
+      };
+    case 'votacionOrg':
+      return deLaVotacion(h, pais, datos);
+    case 'misionPaz':
+      return {
+        orgTitular: t(`${n}.mision.${h.bajas ? 'bajas' : 'acaba'}.titular`, datos),
+        orgTexto: t(`${n}.mision.${h.bajas ? 'bajas' : 'acaba'}.texto`, {
+          ...datos,
+          n: String(h.bajas ?? 0),
+        }),
+      };
+    case 'cedeOrg':
+      return {
+        orgTitular: t(`${n}.cede.titular`, { ...datos, pais: nombrePais(pais) }),
+        orgTexto: t(`${n}.cede.${h.motivo ?? 'represion'}`),
+      };
+    default:
+      return {};
+  }
+}
+const juntar = (...partes: (string | false | undefined)[]): string =>
+  partes.filter(Boolean).join(' ');
+function deLaVotacion(
+  h: HechoOrg,
+  pais: string,
+  datos: Record<string, string>,
+): Record<string, string> {
+  const veta = h.veta?.length ? lista(h.veta) : '';
+  // (La propuesta podía tener votos de sobra y caer por un veto.)
+  const como = h.sale ? 'sale' : veta && (h.si ?? 0) > (h.no ?? 0) ? 'veto' : 'no';
+  return {
+    orgTitular: t(`${n}.vota.${como}${como === 'veto' && h.veta!.length > 1 ? 'Varios' : ''}`, {
+      ...datos,
+      veta,
+    }),
+    orgTexto: juntar(
+      t(`${n}.vota.recuento`, {
+        ...{ si: String(h.si ?? 0), no: String(h.no ?? 0), abs: String(h.abs ?? 0) },
+      }),
+      h.mio && h.de !== pais && t(`${n}.vota.mio.${h.mio}`),
+      h.sale && t(`${v}.tipos.${h.tipo}.pasa${deQue(h)}`, datos),
+      Boolean(h.dinero) && t(`${n}.vota.dinero`, { ...datos, dinero: dolares(h.dinero ?? 0) }),
+    ),
+  };
+}
+/** La parte de los textos que depende del nivel o del acuerdo. */
+export const deQue = ({ tipo, nivel, acuerdo }: QueSePide): string =>
+  tipo === 'sancion'
+    ? `.${nivel ?? 1}`
+    : tipo === 'petroleo'
+      ? `.${(nivel ?? 0) < 0 ? 'menos' : (nivel ?? 0)}`
+      : tipo === 'acuerdo'
+        ? `.${acuerdo!}`
+        : '';

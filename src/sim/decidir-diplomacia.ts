@@ -9,6 +9,7 @@ import { avisar, conDatos, type Acontecimiento, type TipoHecho } from './acontec
 import type { Azar } from './azar';
 import { conComercio } from './comercio';
 import config from './config/diplomacia.json';
+import type { HechoOrg } from './decidir-propuestas';
 import { celebrarCumbre, preverCumbre, quienInvita, type NoViene } from './cumbres';
 import { sumarDias, sumarMeses } from './efectos';
 import {
@@ -92,6 +93,8 @@ export type AccionDiplomacia =
 
 /** Lo que cuenta una noticia de la diplomacia. */
 export interface HechoDiplomacia {
+  /** Lo que se propone o se vota en una organización (Fase 61). */
+  organizacion?: HechoOrg;
   con?: string;
   nivel?: NivelEmbajada;
   antes?: NivelEmbajada;

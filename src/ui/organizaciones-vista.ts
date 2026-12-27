@@ -36,6 +36,7 @@ import {
 import { el } from './dom';
 import { boton, cifra, cifras, nota, porCiento, titulo } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
+import { siglasDe } from './nombres-organizaciones';
 import type { VistaRefrescable } from './vista-refrescable';
 import './estilos/organizaciones.css';
 
@@ -46,9 +47,6 @@ export const ICONO_CLASE_ORG: Record<ClaseOrg, NombreIcono> = {
   region: 'regiones',
   economia: 'crecimiento',
 };
-export const siglasDe = (org: Org): string => t(`${v}.orgs.${org}.siglas`);
-/** «la OTAN», para meterlo en una frase. */
-export const laOrg = (org: Org): string => t(`${v}.orgs.${org}.la`);
 
 let mirada: { partida: string; org?: Org } = { partida: '' };
 /** Deja a la vista una organización (desde una noticia o la ficha de un país). */

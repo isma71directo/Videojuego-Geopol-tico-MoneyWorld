@@ -96,7 +96,7 @@ export function pesoEnElMundo(partida: Pick<Partida, 'paises' | 'fecha'>, pais: 
   }
   return suyo.pesos.get(pais) ?? 0;
 }
-type ConMundo = Pick<Partida, 'paises' | 'fecha' | 'sanciones' | 'rutas'>;
+type ConMundo = Pick<Partida, 'paises' | 'fecha' | 'sanciones' | 'rutas' | 'castigos'>;
 /** Por qué está donde está: lo que suma y lo que resta cada motivo frente a 2010. */
 export function partesDeLaImagen(partida: ConMundo, pais: string): ParteImagen[] {
   const estado = partida.paises[pais];
@@ -113,6 +113,13 @@ export function partesDeLaImagen(partida: ConMundo, pais: string): ParteImagen[]
     if (s.a === pais) sumar('sanciones', H.sanciones * s.nivel * pesoEnElMundo(partida, s.de));
     else if (s.de === pais && !s.motivo) sumar('sanciones', H.sinMotivo * s.nivel);
   }
+  // (Los de una organización, según lo que pesan los que los aplican.)
+  for (const c of partida.castigos ?? [])
+    if (c.a === pais)
+      sumar(
+        'sanciones',
+        H.sanciones * c.nivel * c.quienes.reduce((n, id) => n + pesoEnElMundo(partida, id), 0),
+      );
   for (const quienes of Object.values(partida.rutas?.protegen ?? {}))
     if (quienes?.includes(pais) && quienes.length < 8) sumar('ayuda', H.protege);
   // (Repetir lo mismo muchas veces no cuenta sin límite.)

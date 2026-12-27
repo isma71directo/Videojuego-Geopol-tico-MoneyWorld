@@ -5,6 +5,9 @@
  * config/tratados.json. Motor puro, sin interfaz.
  */
 import config from './config/tratados.json';
+import votos from './config/votos-organizaciones.json';
+import type { Convenio } from './decidir-propuestas';
+import type { Castigo } from './votos-organizaciones';
 import {
   aduanaDe,
   decidePorSuCuenta,
@@ -51,6 +54,9 @@ export interface ConTratados {
   tratados?: Tratado[];
   rotos?: TratadoRoto[];
   sanciones?: Sancion[];
+  /** Los castigos y los acuerdos de las organizaciones internacionales (Fase 61). */
+  castigos?: Castigo[];
+  convenios?: Convenio[];
 }
 
 const E = config.efectos;
@@ -87,11 +93,17 @@ export interface MapaTratos {
   /** ¿Ha cambiado algo de un país desde 2010? */
   cambia(pais: string): boolean;
 }
-function hacerMapa({ tratados = [], rotos = [], sanciones = [] }: ConTratados): MapaTratos {
+function hacerMapa({
+  tratados = [],
+  rotos = [],
+  sanciones = [],
+  castigos = [],
+  convenios = [],
+}: ConTratados): MapaTratos {
   const nuevos = new Map(tratados.map((x) => [clave(...x.entre), x]));
   const sinEl = new Set(rotos.map((x) => clave(...x.entre)));
   const tocados = new Set([...tratados, ...rotos].flatMap((x) => x.entre));
-  const castigados = new Map<string, Sancion>();
+  const castigados = new Map<string, Pick<Sancion, 'nivel'>>();
   for (const s of sanciones) {
     tocados.add(s.de).add(s.a);
     for (const de of paisesDeLaAduana(s.de)) {
@@ -99,6 +111,19 @@ function hacerMapa({ tratados = [], rotos = [], sanciones = [] }: ConTratados): 
       if ((castigados.get(k)?.nivel ?? 0) < s.nivel) castigados.set(k, s);
     }
   }
+  for (const s of castigos) {
+    tocados.add(s.a);
+    for (const de of s.quienes) {
+      tocados.add(de);
+      const k = clave(de, s.a);
+      if ((castigados.get(k)?.nivel ?? 0) < s.nivel) castigados.set(k, s);
+    }
+  }
+  // (Los miembros de una organización que han acordado comerciar más entre ellos.)
+  const cerca = convenios.filter((x) => x.acuerdo === 'comercio').map((x) => new Set(x.quienes));
+  for (const quienes of cerca) for (const id of quienes) tocados.add(id);
+  const acercan = (a: string, b: string): number =>
+    votos.acuerdos.comercio.acerca * cerca.filter((x) => x.has(a) && x.has(b)).length;
   const base = (a: string, b: string): Trato => {
     const [x, y] = [aduanaDe(a), aduanaDe(b)];
     const k = clave(x, y);
@@ -118,7 +143,9 @@ function hacerMapa({ tratados = [], rotos = [], sanciones = [] }: ConTratados): 
   };
   return {
     entre(a, b) {
-      const trato = base(a, b);
+      const suyo = base(a, b);
+      const mas = cerca.length ? acercan(a, b) : 0;
+      const trato = mas ? { ...suyo, acerca: suyo.acerca + mas } : suyo;
       const s = castigados.get(clave(a, b));
       return s
         ? { ...trato, cierra: config.sanciones.cierra[s.nivel]!, embargo: s.nivel === 3 }
@@ -129,16 +156,24 @@ function hacerMapa({ tratados = [], rotos = [], sanciones = [] }: ConTratados): 
 }
 let visto: { de: ConTratados; mapa: MapaTratos } | null = null;
 /** Lo que hay entre los países. (Se guarda el último: las listas se cambian enteras, nunca por dentro.) */
-export function mapaDe({ tratados, rotos, sanciones }: ConTratados): MapaTratos {
+export function mapaDe({
+  tratados,
+  rotos,
+  sanciones,
+  castigos,
+  convenios,
+}: ConTratados): MapaTratos {
   if (
     visto &&
     visto.de.tratados === tratados &&
     visto.de.rotos === rotos &&
-    visto.de.sanciones === sanciones
+    visto.de.sanciones === sanciones &&
+    visto.de.castigos === castigos &&
+    visto.de.convenios === convenios
   ) {
     return visto.mapa;
   }
-  const de = { tratados, rotos, sanciones };
+  const de = { tratados, rotos, sanciones, castigos, convenios };
   visto = { de, mapa: hacerMapa(de) };
   return visto.mapa;
 }

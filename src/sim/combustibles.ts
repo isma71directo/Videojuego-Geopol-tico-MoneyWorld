@@ -69,6 +69,8 @@ export interface Combustible {
   dias?: number;
   uso?: UsoReserva;
   ritmo?: RitmoSacar;
+  /** Lo que se saca de lo que se podría por lo pactado en la OPEP (tanto por uno): src/sim/decidir-propuestas.ts. */
+  cuota?: number;
   /** Lo que se podría sacar sin que el Gobierno diga nada (TWh al año); sin decirlo, lo que se saca. */
   puede?: number;
   /** Lo que cambia al año lo que sacan las empresas por ser de quien son y por lo que cobra el Estado (Fase 51). */
@@ -310,7 +312,8 @@ export function ponerCombustibles(partida: Pick<Partida, 'paises' | 'combustible
 // ── Cada mes ──
 
 /** Lo que se saca de verdad de lo que se podría: con lo que manda el Gobierno y sin lo que está parado. */
-const ritmoDe = ({ ritmo = 0 }: Pick<Combustible, 'ritmo'>): number => Q.ritmo[ritmo + 1]!;
+const ritmoDe = ({ ritmo = 0, cuota = 1 }: Pick<Combustible, 'ritmo' | 'cuota'>): number =>
+  cuota * Q.ritmo[ritmo + 1]!;
 
 /** El consumo y lo que se saca, en un mes. */
 function mesDeUno(

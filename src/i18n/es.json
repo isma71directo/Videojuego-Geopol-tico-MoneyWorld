@@ -983,6 +983,14 @@
             "titulo": "Miembros",
             "texto": "Quién está en cada organización, quién la dirige, cuándo se reúne y cómo se vota."
           },
+          "votaciones": {
+            "titulo": "Votaciones",
+            "texto": "Lo que se va a votar, qué haría cada país, el voto propio y lo que se puede proponer."
+          },
+          "vigor": {
+            "titulo": "En vigor",
+            "texto": "Las sanciones, las misiones de paz y los acuerdos que han decidido las organizaciones."
+          },
           "obligaciones": {
             "titulo": "Beneficios y obligaciones",
             "texto": "Ventajas y compromisos de cada organización: adhesiones, salidas y expulsiones."
@@ -5061,6 +5069,26 @@
           "nombre": "Ataque secreto",
           "titular": "{pais} acusa a {paisCon} de {ataqueQue}",
           "texto": "La relación entre los dos países empeora."
+        },
+        "propuestaOrg": {
+          "nombre": "Propuesta en una organización",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "votacionOrg": {
+          "nombre": "Votación en una organización",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "misionPaz": {
+          "nombre": "Misión de paz",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "cedeOrg": {
+          "nombre": "Un país cede ante las sanciones",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
         }
       },
       "clases": {
@@ -8306,7 +8334,16 @@
         "cadena": "Una cadena de tiendas que no pudo abrir",
         "juegoSucio": "Una operación secreta descubierta",
         "gobiernoAmigo": "Un Gobierno que debe un favor",
-        "canje": "Un cambio de presos"
+        "canje": "Un cambio de presos",
+        "votoOrg": "Lo que se votó en una organización",
+        "vetoOrg": "Un veto",
+        "votoPedido": "Presiones para cambiar un voto",
+        "favorHecho": "Un favor devuelto",
+        "favorNegado": "Un favor sin devolver",
+        "ayudaOrg": "La ayuda que propuso en una organización",
+        "misionOrg": "Los soldados de una misión de paz",
+        "incumpleOrg": "No cumplió lo que se había votado",
+        "paraisos": "Un acuerdo contra los paraísos fiscales"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8948,7 +8985,9 @@
           "aduana": "Fin del plazo para decidir: {que}",
           "secreta": "Acaba una operación secreta: {que}",
           "caso": "Fin del plazo para contestar al escándalo: {que}",
-          "ajena": "Fin del plazo para decidir sobre los agentes de {pais}"
+          "ajena": "Fin del plazo para decidir sobre los agentes de {pais}",
+          "votacionOrg": "Votación en {org}: {que}",
+          "reunionOrg": "Reunión de {org}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8983,7 +9022,9 @@
           "mediacion": "Mediación",
           "encargo": "Encargo",
           "problemaObra": "Obra parada",
-          "finObra": "Fin de obra"
+          "finObra": "Fin de obra",
+          "votacionOrg": "Votación",
+          "reunionOrg": "Reunión"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -16890,25 +16931,90 @@
       },
       "tipos": {
         "condena": {
-          "nombre": "Condenar a un país"
+          "nombre": "Condenar a un país",
+          "frase": "condenar a {pais}",
+          "pasa": "Si se aprueba, bajan la imagen de {a} y la popularidad de su Gobierno. Nadie está obligado a nada más."
         },
         "sancion": {
-          "nombre": "Poner sanciones"
+          "nombre": "Poner sanciones",
+          "frase": {
+            "1": "poner sanciones limitadas a {pais}",
+            "2": "poner sanciones amplias a {pais}"
+          },
+          "niveles": {
+            "1": "Limitadas",
+            "2": "Amplias"
+          },
+          "pasa": {
+            "1": "Si se aprueba, los miembros comercian un 13 % menos con {a} hasta que se retiren.",
+            "2": "Si se aprueba, los miembros comercian un 55 % menos con {a} hasta que se retiren."
+          }
         },
         "levanta": {
-          "nombre": "Quitar sanciones"
+          "nombre": "Quitar sanciones",
+          "frase": "quitar las sanciones a {pais}",
+          "pasa": "Si se aprueba, los miembros vuelven a comerciar con {a} con normalidad."
         },
         "mision": {
-          "nombre": "Enviar una misión de paz"
+          "nombre": "Enviar una misión de paz",
+          "frase": {
+            "1": "enviar una misión de paz pequeña a {pais}",
+            "2": "enviar una misión de paz a {pais}",
+            "3": "enviar una gran misión de paz a {pais}"
+          },
+          "niveles": {
+            "1": "Pequeña",
+            "2": "Mediana",
+            "3": "Grande"
+          },
+          "pasa": "Si se aprueba, durante dos años hay menos protestas en {a}. La pagan los miembros, y cada uno decide si envía soldados."
         },
         "ayuda": {
-          "nombre": "Dar ayuda a un país"
+          "nombre": "Dar ayuda a un país",
+          "frase": {
+            "1": "dar algo de ayuda a {pais}",
+            "2": "dar bastante ayuda a {pais}",
+            "3": "dar mucha ayuda a {pais}"
+          },
+          "niveles": {
+            "1": "Poca",
+            "2": "Bastante",
+            "3": "Mucha"
+          },
+          "pasa": "Si se aprueba, {a} recibe el dinero ese mismo día. Lo ponen quienes votan a favor, según su economía; en las organizaciones que prestan dinero sale de sus fondos."
         },
         "petroleo": {
-          "nombre": "Cuánto petróleo sacar"
+          "nombre": "Cuánto petróleo sacar",
+          "frase": {
+            "menos": "sacar menos petróleo",
+            "0": "sacar el petróleo de siempre",
+            "1": "sacar más petróleo"
+          },
+          "niveles": {
+            "menos": "Menos",
+            "0": "Lo de siempre",
+            "1": "Más"
+          },
+          "pasa": {
+            "menos": "Si se aprueba, los miembros sacan un 8 % menos y el petróleo se encarece en todo el mundo.",
+            "0": "Si se aprueba, cada miembro vuelve a sacar lo que puede y el precio se normaliza.",
+            "1": "Si se aprueba, los miembros sacan un 6 % más y el petróleo se abarata en todo el mundo."
+          }
         },
         "acuerdo": {
-          "nombre": "Un acuerdo económico"
+          "nombre": "Un acuerdo económico",
+          "frase": {
+            "estimulo": "gastar más para salir de la crisis",
+            "banca": "poner normas más duras a los bancos",
+            "paraisos": "actuar contra los paraísos fiscales",
+            "comercio": "comerciar con menos trabas"
+          },
+          "pasa": {
+            "estimulo": "Si se aprueba, quienes votan a favor gastan más y crecen más durante un año. Al siguiente se nota el hueco.",
+            "banca": "Si se aprueba, durante cinco años las crisis de los bancos hacen menos daño, pero se crece un poco menos.",
+            "paraisos": "Si se aprueba, los miembros recaudan más durante cinco años, y pierden los países donde se esconde el dinero.",
+            "comercio": "Si se aprueba, durante cinco años es más barato venderse unos a otros."
+          }
         }
       },
       "reglas": {
@@ -16934,7 +17040,301 @@
       },
       "suyas": "Las del país",
       "demas": "Las demás",
-      "enLaFicha": "Organizaciones"
+      "enLaFicha": "Organizaciones",
+      "acuerdos": {
+        "estimulo": "Gastar para salir de la crisis",
+        "banca": "Normas para los bancos",
+        "paraisos": "Contra los paraísos fiscales",
+        "comercio": "Menos trabas al comercio"
+      },
+      "graves": {
+        "represion": "la represión de unas protestas",
+        "libertades": "la falta de libertades",
+        "presiona": "las relaciones rotas sin motivo con otros países",
+        "espionaje": "un ataque secreto",
+        "nuclear": "su programa nuclear"
+      },
+      "verVotaciones": "Ver la votación",
+      "verVigor": "Ver lo que está en vigor",
+      "votaciones": {
+        "titulo": "Se va a votar",
+        "nota": "Lo que afecta al país. Lo que está marcado en naranja espera el voto propio; si no se decide, cuenta como abstención.",
+        "ninguna": "Ahora no hay ninguna votación pendiente en las organizaciones del país.",
+        "otras": "Otras votaciones",
+        "linea": "{siglas} · {fecha}",
+        "votos": {
+          "si": "A favor",
+          "abs": "Abstención",
+          "no": "En contra"
+        },
+        "votaria": {
+          "si": "votaría a favor",
+          "abs": "se abstendría",
+          "no": "votaría en contra"
+        },
+        "una": {
+          "autor": "Lo propone {de} en {org}. Se vota el {fecha}.",
+          "propia": "Es una propuesta propia en {org}. Se vota el {fecha}.",
+          "presenta": "La presenta {pais}, que está en el Consejo de Seguridad.",
+          "sale": "Probabilidad de que salga",
+          "saleQue": "Con lo que piensa hoy cada país. El día de la votación, los que dudan pueden cambiar.",
+          "hacenFalta": "Para aprobarse",
+          "retirar": "Retirar la propuesta",
+          "noVota": "El país no vota en esta ocasión.",
+          "sobrePais": "Se habla del propio país: no vota, pero puede convencer a los demás."
+        },
+        "mio": {
+          "titulo": "El voto del país",
+          "sale": "Probabilidad de que salga: {n}",
+          "relacion": "Relación con {pais}: {n}",
+          "nada": "No cambia la relación con nadie",
+          "veto": "Es un veto: basta para que no salga",
+          "favor": "{pais} pide que se le devuelva un favor. Si no se vota a favor, baja la relación ({n}) y la imagen ({imagen})."
+        },
+        "reparto": {
+          "titulo": "Qué haría cada país",
+          "nota": "Al pulsar un país se ve por qué, y qué se puede hacer para convencerlo.",
+          "peso": "{n} · {peso} de los votos",
+          "seguro": "probabilidad: {n}",
+          "veta": "puede vetar"
+        },
+        "votante": {
+          "titulo": "{pais} {voto}",
+          "total": "Total (a favor, a partir de {n})",
+          "decidido": "Es quien lo propone o lo presenta: votará a favor.",
+          "yaEsta": "Ya se ha intentado convencer a este país: {que}.",
+          "convencer": "Cómo convencerlo",
+          "antes": "Para convencer a otros países, antes hay que decidir el voto propio: a favor o en contra.",
+          "aFavor": "A favor: {antes} → {despues}",
+          "enContra": "En contra: {no} → {noDespues} · a favor: {antes} → {despues}",
+          "medios": {
+            "dinero": {
+              "nombre": "Darle dinero",
+              "cuesta": "Cuesta {dinero}, se gane o se pierda",
+              "riesgo": "Se sabe: {n}. Baja la imagen y se pierde el voto",
+              "hecho": "se le ha dado dinero"
+            },
+            "favor": {
+              "nombre": "Pedirle un favor",
+              "cuesta": "Durante {meses} meses puede pedir que se le devuelva",
+              "riesgo": "",
+              "hecho": "se le ha pedido un favor"
+            },
+            "presion": {
+              "nombre": "Presionarlo",
+              "cuesta": "Relación: {n}",
+              "riesgo": "Se enfada y vota al revés: {n}",
+              "hecho": "se le ha presionado"
+            }
+          },
+          "no": {
+            "yaEsta": "Ya se ha intentado con este país.",
+            "suyo": "Con este país no hace falta o no sirve.",
+            "dinero": "No hay dinero suficiente en la tesorería."
+          }
+        },
+        "motivos": {
+          "con": "Su relación con {a}",
+          "autor": "Su relación con {de}",
+          "suyo": "Es quien lo propone",
+          "peso": "Lo que pesa {de} en el mundo",
+          "dirige": "{de} dirige la organización",
+          "vende": "Lo que vende a {a}",
+          "soberania": "No quiere que se juzgue a otros por sus libertades",
+          "prudencia": "Prefiere no comprometerse",
+          "cansa": "{de} propone demasiadas cosas",
+          "aparte": "Tiene su propia idea sobre este asunto",
+          "sinMotivo": "No ve un motivo",
+          "dura": "Le parece demasiado duro",
+          "propio": "Se habla de su país",
+          "necesita": "La necesidad que hay en {a}",
+          "cuesta": "Lo que le toca pagar",
+          "rico": "Cree que {a} no lo necesita",
+          "malestar": "Las protestas en {a}",
+          "ella": "No quiere soldados de fuera",
+          "precio": "El precio del petróleo",
+          "economia": "Lo que gana o pierde con el acuerdo",
+          "yaCede": "No hay motivo para mantenerlas",
+          "medio": "Lo que se ha hecho para convencerlo",
+          "represion": "{a} ha reprimido protestas",
+          "libertades": "En {a} casi no hay libertades",
+          "presiona": "{a} ha roto relaciones sin motivo",
+          "espionaje": "{a} ha atacado en secreto a {de}",
+          "nuclear": "El programa nuclear de {a}"
+        },
+        "nueva": {
+          "titulo": "Proponer algo",
+          "nota": "Se vota en la siguiente reunión o, si urge, en una extraordinaria. Antes hay tiempo para convencer a otros países.",
+          "sinOrgs": "El país no está en ninguna organización donde se pueda proponer algo.",
+          "donde": "Dónde",
+          "que": "Qué",
+          "aQuien": "A quién",
+          "otro": "Otro país:",
+          "pais": "País:",
+          "nivel": "Cuánto",
+          "acuerdo": "Acuerdo",
+          "reparto": "Votos hoy",
+          "repartoQue": "A favor · abstenciones · en contra",
+          "fecha": "Se votaría el",
+          "importe": "Recibiría",
+          "pone": "Lo que pone el país",
+          "motivos": "Motivos que verían los demás: {motivos}.",
+          "sinMotivos": "No hay un motivo que los demás vean: será difícil que salga.",
+          "presenta": "Como el país no está en el Consejo de Seguridad, la presentaría {pais}.",
+          "extraordinaria": "La siguiente reunión queda lejos: se convocaría una extraordinaria.",
+          "siPierde": "Si se pierde la votación: popularidad {popularidad}, imagen {imagen}.",
+          "proponer": "Proponer"
+        },
+        "no": {
+          "noMiembro": "El país no está en esta organización.",
+          "suspendido": "El país está suspendido y no puede proponer nada.",
+          "noSePuede": "Esta organización no puede decidir eso.",
+          "faltaPais": "Falta escoger un país.",
+          "mismo": "No se puede proponer contra el propio país.",
+          "yaHay": "Ya está propuesto y pendiente de votar.",
+          "igual": "Eso ya está en marcha.",
+          "noHay": "Ese país no tiene sanciones de esta organización.",
+          "pronto": "Se votó hace poco. Se puede volver a proponer a partir del {fecha}.",
+          "muchas": "Ya hay {n} propuestas del país pendientes de votar.",
+          "nadie": "Ningún país del Consejo de Seguridad quiere presentarla.",
+          "rico": "Ese país no necesita esa ayuda.",
+          "tranquilo": "En ese país no hay tantas protestas como para enviar una misión."
+        },
+        "ultimas": {
+          "titulo": "Las últimas votaciones",
+          "de": "propuesta de {pais}",
+          "mio": "voto propio: {voto}",
+          "si": "Aprobada",
+          "no": "Rechazada"
+        }
+      },
+      "vigor": {
+        "titulo": "En vigor",
+        "nada": "Ahora no hay nada en vigor: ni sanciones, ni misiones de paz, ni acuerdos de las organizaciones.",
+        "castigos": {
+          "titulo": "Sanciones",
+          "nota": "Las aplican los miembros. Se pueden saltar, pero los demás lo ven.",
+          "niveles": {
+            "1": "Sanciones limitadas a {pais}",
+            "2": "Sanciones amplias a {pais}"
+          },
+          "desde": "desde el {fecha}",
+          "quienes": "las aplican {n} países",
+          "motivo": "motivo: {motivo}",
+          "cedio": "ya ha cedido: falta que se voten para quitarlas",
+          "fuera": "El país no está en {org}: no tiene que aplicarlas.",
+          "cederYa": "El país ya ha cedido. Falta que se vote quitar las sanciones.",
+          "aplicar": {
+            "nombre": "Aplicarlas",
+            "vende": "Se vende menos a {pais}: es el {n} de lo que se vende fuera",
+            "relacion": "Relación con {pais}: {n}"
+          },
+          "saltar": {
+            "nombre": "No aplicarlas",
+            "imagen": "Imagen: {n}",
+            "relacion": "Relación con los {cuantos} países más grandes que las aplican: {n}"
+          },
+          "ceder": {
+            "nombre": "Aceptar lo que piden",
+            "represion": "Se libera a los detenidos en las protestas",
+            "libertades": "Se dan más libertades",
+            "presiona": "Se deja de presionar a otros países",
+            "espionaje": "Se reconoce el ataque y se piden disculpas",
+            "nuclear": "Los inspectores entran en las centrales",
+            "cambia": "Popularidad: {n} · imagen: {imagen}. Después se vota quitarlas"
+          }
+        },
+        "misiones": {
+          "titulo": "Misiones de paz",
+          "nota": "Calman las protestas del país donde están. Las pagan todos los miembros, y enviar soldados mejora la imagen.",
+          "en": "Misión en {pais}",
+          "hasta": "hasta el {fecha}",
+          "cuesta": "Coste al mes",
+          "soldados": "Soldados propios",
+          "bajas": "Probabilidad de bajas al mes",
+          "bajasQue": "De que mueran o resulten heridos soldados propios en un mes.",
+          "enviar": "Soldados:",
+          "ninguno": "Ninguno",
+          "que": "Con soldados, cada mes suben un poco la imagen y la relación con ese país. Retirarlos antes de tiempo se ve mal."
+        },
+        "petroleo": {
+          "titulo": "Petróleo de la OPEP",
+          "nota": "Lo que saca cada miembro de lo que podría sacar.",
+          "ritmo": {
+            "menos": "Se saca un {n} menos",
+            "0": "Se saca lo de siempre",
+            "1": "Se saca un {n} más"
+          },
+          "desde": "desde el {fecha}",
+          "trampa": "sacan más de lo pactado: {paises}",
+          "cumplen": "todos cumplen",
+          "cumplir": {
+            "nombre": "Cumplir lo pactado",
+            "que": "Se vende menos, pero más caro"
+          },
+          "saltar": {
+            "nombre": "Sacar más de lo pactado",
+            "que": "Se vende más, y al mismo precio que los demás",
+            "cambia": "Relación con los miembros: {n} · imagen: {imagen}"
+          }
+        },
+        "acuerdos": {
+          "titulo": "Acuerdos económicos",
+          "nota": "Los primeros son los del país.",
+          "quienes": "{n} países",
+          "hasta": "hasta el {fecha}",
+          "ajeno": "el país no está",
+          "dinero": "Dinero al mes",
+          "crece": "Crecimiento al año",
+          "bancos": "Daño de una crisis de los bancos",
+          "comercio": "Vender a los miembros cuesta"
+        },
+        "favores": {
+          "titulo": "Favores que se deben",
+          "nota": "Estos países votaron lo que se les pidió. Pueden pedir que se les devuelva en otra votación.",
+          "hasta": "Hasta el {fecha}"
+        }
+      },
+      "noticia": {
+        "propone": {
+          "titular": "{de} propone {que}",
+          "propia": "El país propone {que}",
+          "texto": "Se vota en {org} el {fecha}.",
+          "suyo": "Se habla del propio país: hay tiempo para convencer a otros.",
+          "favor": "{de} pide que se le devuelva el favor que se le debe."
+        },
+        "vota": {
+          "sale": "{Org} decide {que}",
+          "no": "{Org} rechaza {que}",
+          "veto": "{veta} veta {que}",
+          "vetoVarios": "{veta} vetan {que}",
+          "recuento": "A favor: {si}; en contra: {no}; abstenciones: {abs}.",
+          "mio": {
+            "si": "El país ha votado a favor.",
+            "no": "El país ha votado en contra.",
+            "abs": "El país se ha abstenido."
+          },
+          "dinero": "{a} recibe {dinero}."
+        },
+        "mision": {
+          "bajas": {
+            "titular": "Atacan a los soldados del país en {a}",
+            "texto": "Hay {n} muertos y heridos en la misión de paz. Crecen las voces que piden que vuelvan."
+          },
+          "acaba": {
+            "titular": "Acaba la misión de paz en {a}",
+            "texto": "Los soldados de {org} vuelven a sus países."
+          }
+        },
+        "cede": {
+          "titular": "{pais} cede ante las sanciones de {org}",
+          "represion": "Libera a los detenidos en las protestas. Ahora se tiene que votar quitar las sanciones.",
+          "libertades": "Promete más libertades. Ahora se tiene que votar quitar las sanciones.",
+          "presiona": "Vuelve a hablar con los países con los que había roto. Ahora se tiene que votar quitar las sanciones.",
+          "espionaje": "Reconoce el ataque y pide disculpas. Ahora se tiene que votar quitar las sanciones.",
+          "nuclear": "Deja entrar a los inspectores en sus centrales nucleares. Ahora se tiene que votar quitar las sanciones."
+        }
+      }
     }
   },
   "hojaDeRuta": {

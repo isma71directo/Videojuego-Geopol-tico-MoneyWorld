@@ -297,6 +297,8 @@
       "icono": "organizaciones",
       "pestanas": {
         "organizaciones": 61,
+        "votaciones": 61,
+        "vigor": 61,
         "obligaciones": 62
       }
     },

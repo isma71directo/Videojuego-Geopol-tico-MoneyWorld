@@ -64,7 +64,10 @@ import { esDeFirma, mostrarFirma } from './firma-vista';
 import { mostrarMomento } from './momento-diplomatico';
 import { vistaContraespionaje } from './contraespionaje-vista';
 import { mirarOperacion, vistaOperaciones } from './operaciones-vista';
+import type { HechoOrg } from '../sim/decidir-propuestas';
+import { vistaEnVigor } from './en-vigor-vista';
 import { mirarOrg, orgsDeLaFicha, vistaOrganizaciones } from './organizaciones-vista';
+import { mirarPropuesta, vistaVotaciones } from './votaciones-vista';
 import { vistaRedes, vistaServicio } from './secretos-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
@@ -970,6 +973,12 @@ export function abrirPantallaMapa(
         refrescarEpidemias();
         return;
       }
+      if (mensaje.tipo === 'organizaciones') {
+        // Se ha propuesto o se ha votado algo en una organización (Fase 61).
+        Object.assign(partida, mensaje.mundo);
+        refrescarResumenes();
+        return;
+      }
       if (mensaje.tipo === 'fin') {
         // Ha caído el Gobierno: se acaba la partida (tareas f31-t2 y f31-t3).
         partida.fin = mensaje.fin;
@@ -1460,6 +1469,20 @@ export function abrirPantallaMapa(
       },
     };
   };
+  /** Lo que se vota o está en vigor en una organización (Fase 61). */
+  const verOrganizacion = (tipo: Acontecimiento['tipo'], { id, tipo: que, sale }: HechoOrg) => {
+    // (Lo aprobado que se queda un tiempo, en «En vigor».)
+    const queda = sale && que !== 'condena' && que !== 'ayuda' && que !== 'levanta';
+    const pestana = queda || /^(misionPaz|cedeOrg)$/.test(tipo) ? 'vigor' : 'votaciones';
+    return {
+      texto: t(`juego.organizaciones.${pestana === 'vigor' ? 'verVigor' : 'verVotaciones'}`),
+      ir: `organizaciones/${pestana}`,
+      alPulsar: () => {
+        mirarPropuesta(partida!, id);
+        void abrirElemento('organizaciones', pestana);
+      },
+    };
+  };
   const verAranceles = {
     texto: t('juego.aranceles.ver'),
     ir: 'politicaComercial/politica',
@@ -1560,6 +1583,8 @@ export function abrirPantallaMapa(
     }
     if (hecho?.imagen && partida) return verDiplomacia(hecho);
     if (hecho?.secretos && partida) return verSecretos(hecho.tipo, hecho.secretos);
+    if (hecho?.diplomacia?.organizacion && partida)
+      return verOrganizacion(hecho.tipo, hecho.diplomacia.organizacion);
     if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
       return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
@@ -2329,6 +2354,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'organizaciones',
       () => vistaOrganizaciones(deDiplomacia).elemento,
     );
+    ponerContenidoPestana(
+      'organizaciones',
+      'votaciones',
+      () => vistaVotaciones(deDiplomacia).elemento,
+    );
+    ponerContenidoPestana('organizaciones', 'vigor', () => vistaEnVigor(deDiplomacia).elemento);
     // El servicio secreto (Fase 60).
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);

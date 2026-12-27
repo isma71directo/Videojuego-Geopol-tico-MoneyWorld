@@ -23,6 +23,7 @@ import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
 import { cifrasDeComercio, datosDeComercio } from './nombres-comercio';
 import { cifrasDeImagen, datosDeDiplomacia, datosDeImagen } from './nombres-diplomacia';
+import { datosDeOrganizaciones } from './nombres-organizaciones';
 import { datosDeSecretos } from './nombres-secretos';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
@@ -145,6 +146,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeImagen(hecho),
     ...datosDeDiplomacia(hecho),
     ...datosDeSecretos(hecho),
+    ...datosDeOrganizaciones(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -710,6 +712,10 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   relacionesVuelven: 'embajada',
   reconoceEstado: 'reconocer',
   mediaConflicto: 'mediacion',
+  propuestaOrg: 'organizaciones',
+  votacionOrg: 'urna',
+  misionPaz: 'casco',
+  cedeOrg: 'mediacion',
   agentesDetenidos: 'esposas',
   operacionHecha: 'espia',
   operacionDescubierta: 'advertencia',
@@ -980,6 +986,10 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   tensionCede: 'negociacionAcuerdo',
   relacionesVuelven: 'banderaSube',
   mediaConflicto: 'firmaTratado',
+  propuestaOrg: 'propuesta',
+  votacionOrg: 'votoCuenta',
+  misionPaz: 'sirenas',
+  cedeOrg: 'negociacionAcuerdo',
   agentesDetenidos: 'celda',
   operacionHecha: 'operacionSale',
   operacionDescubierta: 'sirenas',
@@ -1043,6 +1053,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
             ...datosDeImagen(hecho),
             ...datosDeDiplomacia(hecho),
             ...datosDeSecretos(hecho),
+            ...datosDeOrganizaciones(hecho),
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),
             ...datosDeLaEpidemia(hecho),

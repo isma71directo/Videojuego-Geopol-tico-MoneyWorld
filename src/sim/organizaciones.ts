@@ -40,6 +40,8 @@ export interface FichaOrg {
   dirige: { pais: string; hasta: string; anos: number; turno: readonly string[] };
   reuniones: { meses: readonly number[]; dia: number; fijas: readonly string[] };
   propone: Partial<Record<TipoPropuesta, Regla>>;
+  /** Los acuerdos económicos que se pueden proponer. */
+  acuerdos: readonly string[];
 }
 const lista = (texto = ''): string[] => texto.split(' ').filter(Boolean);
 const PAISES = lista(pistas.paises);
@@ -64,6 +66,7 @@ interface Cruda {
   dirige: { pais: string; hasta: string; anos: number; turno?: string };
   reuniones: { meses: number[]; dia: number; fijas?: string[] };
   propone: Partial<Record<TipoPropuesta, string>>;
+  acuerdos?: string;
 }
 export const FICHAS_ORG = Object.fromEntries(
   Object.entries(config.organizaciones as unknown as Record<Org, Cruda>).map(([id, x]) => [
@@ -72,6 +75,7 @@ export const FICHAS_ORG = Object.fromEntries(
       ...x,
       miembros: (CONJUNTOS[x.miembros]?.() ?? lista(x.miembros)).sort(),
       suspendidos: lista(x.suspendidos),
+      acuerdos: lista(x.acuerdos),
       dirige: { ...x.dirige, turno: lista(x.dirige.turno) },
       reuniones: { ...x.reuniones, fijas: x.reuniones.fijas ?? [] },
     },

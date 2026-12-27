@@ -35,6 +35,7 @@
       "peso": 8,
       "dirige": { "pais": "PRT", "hasta": "2014-10-31", "anos": 5 },
       "reuniones": { "meses": [3, 6, 10, 12], "dia": 17 },
+      "acuerdos": "estimulo banca paraisos",
       "propone": { "condena": "unanimidad", "ayuda": "tercios", "acuerdo": "tercios" }
     },
     "otan": {
@@ -86,6 +87,7 @@
       "peso": 5,
       "dirige": { "pais": "THA", "hasta": "2012-12-31", "anos": 5 },
       "reuniones": { "meses": [4, 10], "dia": 28 },
+      "acuerdos": "estimulo comercio",
       "propone": { "ayuda": "mayoria", "acuerdo": "unanimidad" }
     },
     "mercosur": {
@@ -102,6 +104,7 @@
         "turno": "ARG BRA PRY URY"
       },
       "reuniones": { "meses": [6, 12], "dia": 16 },
+      "acuerdos": "comercio",
       "propone": { "condena": "unanimidad", "ayuda": "tercios", "acuerdo": "unanimidad" }
     },
     "oea": {
@@ -152,6 +155,7 @@
       "peso": 4,
       "dirige": { "pais": "KGZ", "hasta": "2012-12-31", "anos": 3 },
       "reuniones": { "meses": [6, 11], "dia": 11 },
+      "acuerdos": "comercio",
       "propone": { "condena": "unanimidad", "acuerdo": "unanimidad" }
     },
     "g8": {
@@ -168,6 +172,7 @@
         "turno": "CAN FRA USA GBR RUS DEU JPN ITA"
       },
       "reuniones": { "meses": [5], "dia": 26, "fijas": ["2010-06-25"] },
+      "acuerdos": "estimulo paraisos",
       "propone": { "condena": "unanimidad", "ayuda": "mayoria", "acuerdo": "unanimidad" }
     },
     "g20": {
@@ -188,6 +193,7 @@
         "dia": 11,
         "fijas": ["2010-06-26", "2010-11-11", "2011-11-03"]
       },
+      "acuerdos": "estimulo banca paraisos comercio",
       "propone": { "acuerdo": "tercios" }
     },
     "bric": {
@@ -204,6 +210,7 @@
         "turno": "BRA CHN IND RUS"
       },
       "reuniones": { "meses": [4, 11], "dia": 15 },
+      "acuerdos": "banca comercio",
       "propone": { "condena": "unanimidad", "acuerdo": "unanimidad" }
     },
     "fmi": {
@@ -237,6 +244,7 @@
       "peso": 5,
       "dirige": { "pais": "FRA", "hasta": "2013-08-31", "anos": 4 },
       "reuniones": { "meses": [7, 12], "dia": 14 },
+      "acuerdos": "comercio",
       "propone": { "acuerdo": "tercios" }
     }
   }

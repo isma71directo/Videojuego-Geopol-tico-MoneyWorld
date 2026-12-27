@@ -324,7 +324,9 @@ export function malestar(estado: PaisConDatos): number {
       // (Y si el alquiler sube mucho: tarea f49-t1.)
       (estado.vivienda?.malestar ?? 0) +
       // (O si falta el agua: tarea f49-t2.)
-      (estado.agua?.malestar ?? 0),
+      (estado.agua?.malestar ?? 0) -
+      // (Y menos, con una misión de paz: Fase 61.)
+      (estado.orgs?.calma ?? 0),
     m.minimo,
     m.maximo,
   );

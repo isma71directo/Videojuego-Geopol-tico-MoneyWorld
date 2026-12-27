@@ -219,6 +219,7 @@ const CAMBIA_AL_DECIDIR = {
   imagen: true,
   diplomacia: true,
   secretos: true,
+  orgs: false,
   tiendas: true,
   alerta: true,
   deudaAjena: true,
@@ -280,6 +281,15 @@ const LLEGA_CADA_MES = {
   sanciones: true,
   organizaciones: true,
   consejo: true,
+  propuestasOrg: true,
+  votadas: true,
+  castigos: true,
+  misionesPaz: true,
+  convenios: true,
+  opep: true,
+  ceden: true,
+  favores: true,
+  pedidas: false,
   // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
   fecha: true,
   // Llegan en cuanto cambian, con su propio mensaje.
@@ -341,6 +351,14 @@ export interface GobiernoMotor {
     | 'restablecidas'
     | 'organizaciones'
     | 'consejo'
+    | 'propuestasOrg'
+    | 'votadas'
+    | 'castigos'
+    | 'misionesPaz'
+    | 'convenios'
+    | 'opep'
+    | 'ceden'
+    | 'favores'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
@@ -353,6 +371,16 @@ export interface EpidemiasMotor {
   pasadas: Partida['epidemiasPasadas'];
   propio: Pick<EstadoPais, 'alerta' | 'popularidad'>;
 }
+
+/** Lo que se va a votar en las organizaciones y lo que hay en vigor, el día que cambia (Fase 61). */
+export interface OrganizacionesMotor {
+  tipo: 'organizaciones';
+  mundo: Pick<Partida, (typeof DE_LAS_ORGANIZACIONES)[number]>;
+}
+const DE_LAS_ORGANIZACIONES = [
+  ...(['propuestasOrg', 'votadas', 'castigos', 'misionesPaz'] as const),
+  ...(['convenios', 'opep', 'ceden', 'favores'] as const),
+] as const;
 
 /** La partida ha acabado (tarea f31-t2): el tiempo ya no avanza. */
 export interface FinMotor {
@@ -370,6 +398,7 @@ export type MensajeMotor =
   | BancaMotor
   | GobiernoMotor
   | EpidemiasMotor
+  | OrganizacionesMotor
   | FinMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
@@ -483,6 +512,17 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     ]);
   };
 
+  /** Las organizaciones, si se ha propuesto o votado algo desde la última vez que se contaron. */
+  let votacionesContadas = '';
+  const organizaciones = (): OrganizacionesMotor[] => {
+    if (!partida) return [];
+    const ids = (partida.propuestasOrg ?? []).map((p) => p.id).join();
+    if (ids === votacionesContadas) return [];
+    votacionesContadas = ids;
+    const mundo = Object.fromEntries(DE_LAS_ORGANIZACIONES.map((c) => [c, partida![c]]));
+    return structuredClone([{ tipo: 'organizaciones' as const, mundo }]);
+  };
+
   /** Los bancos del país del jugador, para la pantalla. */
   const banca = (otro?: string): BancaMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
@@ -530,6 +570,14 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           sanciones: partida!.sanciones,
           organizaciones: partida!.organizaciones,
           consejo: partida!.consejo,
+          propuestasOrg: partida!.propuestasOrg,
+          votadas: partida!.votadas,
+          castigos: partida!.castigos,
+          misionesPaz: partida!.misionesPaz,
+          convenios: partida!.convenios,
+          opep: partida!.opep,
+          ceden: partida!.ceden,
+          favores: partida!.favores,
         },
         ...(suyo
           ? {
@@ -795,6 +843,7 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         mensajes.push(
           ...(cambiaLaMoneda ? banco() : []),
           ...epidemias(),
+          ...organizaciones(),
           ...(cambiaElGobierno ? gobierno() : []),
           ...nuevas,
         );

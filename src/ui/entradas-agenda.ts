@@ -31,11 +31,14 @@ import { nombreOperacion } from './nombres-secretos';
 import { bienEnFrase } from './nombres-bienes';
 import { encargoEnFrase } from './nombres-encargos';
 import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
+import { laOrg, propuestaEnFrase } from './nombres-organizaciones';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { elementoDeMinisterio } from './secciones';
+import { mirarOrg } from './organizaciones-vista';
 import { nombreDelTramite } from './tramites-vista';
+import { mirarPropuesta } from './votaciones-vista';
 
 const a = 'juego.reuniones.agenda';
 
@@ -53,6 +56,8 @@ export interface Entrada {
   firma?: Firma;
   /** Dónde se ve (o se decide) todo lo de esa fecha: «parlamento/hemiciclo». */
   ir?: string;
+  /** Lo que se deja a la vista antes de ir. */
+  mira?: (partida: Partida) => void;
   /** Lo que pasó, para abrirlo. */
   hecho?: Acontecimiento;
 }
@@ -80,6 +85,8 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   union: 'urna',
   omc: 'ley',
   propuesta: 'urna',
+  votacionOrg: 'urna',
+  reunionOrg: 'organizaciones',
   tratado: 'tratado',
   votacion: 'urna',
   tribunales: 'ley',
@@ -281,6 +288,19 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         ...(espera || hasta ? { tono: 'plazo' as const } : {}),
       };
     }
+    case 'votacionOrg':
+      return {
+        texto: texto({ org: laOrg(x.propuesta.org), que: propuestaEnFrase(x.propuesta) }),
+        ir: 'organizaciones/votaciones',
+        tono: 'cita',
+        mira: (partida) => mirarPropuesta(partida, x.propuesta.id),
+      };
+    case 'reunionOrg':
+      return {
+        texto: texto({ org: laOrg(x.org) }),
+        ir: 'organizaciones/organizaciones',
+        mira: (partida) => mirarOrg(partida, x.org),
+      };
     case 'omc': {
       const { queja } = x;
       const suya = aduanaDe(queja.contra) === queja.contra ? queja.contra : aduanaDe(queja.contra);

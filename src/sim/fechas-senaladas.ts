@@ -9,7 +9,10 @@ import type { TipoAccion } from './acciones-datos';
 import type { Acontecimiento } from './acontecimientos';
 import type { Acuerdo } from './acuerdos';
 import { solicitudDe } from './agenda-reuniones';
+import { leToca } from './decidir-propuestas';
 import { sumarMeses } from './efectos';
+import { orgsDe, proximaReunionDe, type Org } from './organizaciones';
+import type { PropuestaOrg } from './votos-organizaciones';
 import type { Empresa } from './empresas';
 import type { Mision } from './comercio';
 import {
@@ -93,6 +96,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'mediacion'; mediacion: Mediacion }
   /** Contesta el otro país sobre un pacto, o se vota o se firma. */
   | { clase: 'pacto'; trato: TratoPacto; que: 'contesta' | 'vota' | 'firma' }
+  /** Se vota algo que toca al país en una organización, o se reúne una de las suyas (Fase 61). */
+  | { clase: 'votacionOrg'; propuesta: PropuestaOrg }
+  | { clase: 'reunionOrg'; org: Org }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -116,6 +122,7 @@ const ORDEN: readonly ClaseFecha[] = [
   'respuesta',
   'huelga',
   'votacion',
+  'votacionOrg',
   'union',
   'omc',
   'propuesta',
@@ -134,6 +141,7 @@ const ORDEN: readonly ClaseFecha[] = [
   'finAccion',
   'finAcuerdo',
   'gobernador',
+  'reunionOrg',
   'deuda',
 ];
 
@@ -168,6 +176,17 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
       firma >= hoy ? ['contrato' as const, firma] : ['finContrato' as const, hasta];
     fechas.push({ id: `contrato-${id}`, dia, clase, contrato, pais: jugador.paisId });
   }
+  for (const propuesta of partida.propuestasOrg ?? []) {
+    if (propuesta.de !== jugador.paisId && !leToca(partida, propuesta)) continue;
+    const { id, fecha: dia } = propuesta;
+    fechas.push({ id, dia, clase: 'votacionOrg', propuesta });
+  }
+  // (La próxima reunión de cada organización del país.)
+  for (const org of orgsDe(partida, jugador.paisId))
+    fechas.push({
+      ...{ id: `reunion-${org}`, clase: 'reunionOrg', org },
+      dia: proximaReunionDe(org, hoy),
+    });
   const mia = aduanaDe(jugador.paisId);
   for (const votacion of partida.votaciones ?? []) {
     if (votacion.union !== mia) continue;

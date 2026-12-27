@@ -4,6 +4,7 @@
  */
 import { conDatos } from './acontecimientos';
 import type { Azar } from './azar';
+import { propuestasCadaDia, propuestasCadaMes } from './decidir-propuestas';
 import { pibNominal } from './economia';
 import type { Sistema } from './motor';
 import {
@@ -65,8 +66,12 @@ export const loQuePagaEnCuotas = (partida: Partida, pais: string): number =>
 
 export const sistemaOrganizaciones: Sistema = (pasos, partida, azar) => {
   for (const { ritmo, fecha } of pasos) {
-    if (ritmo === 'diario') acabanLosMandatos(partida, fecha, azar);
+    if (ritmo === 'diario') {
+      acabanLosMandatos(partida, fecha, azar);
+      propuestasCadaDia(partida, fecha, azar);
+    }
     if (ritmo !== 'mensual') continue;
+    propuestasCadaMes(partida, azar);
     for (const [pais, estado] of Object.entries(partida.paises))
       if (conDatos(estado)) estado.tesoreria -= loQuePagaEnCuotas(partida, pais);
   }

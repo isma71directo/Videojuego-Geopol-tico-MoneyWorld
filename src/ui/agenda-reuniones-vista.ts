@@ -149,11 +149,11 @@ function entrada({ partida, decidir, abrirHecho }: OpcionesReunion, x: Entrada):
       : []),
     ...(x.ir
       ? [
-          el(
-            'button',
-            { type: 'button', class: 'boton', 'data-ir': x.ir, 'data-foco': `ir-${x.id}` },
-            t(`${a}.verlo`),
-          ),
+          // (El cambio de pantalla lo hace el despacho, con «data-ir».)
+          boton(t(`${a}.verlo`), () => x.mira?.(partida), {
+            'data-ir': x.ir,
+            'data-foco': `ir-${x.id}`,
+          }),
         ]
       : []),
   ];

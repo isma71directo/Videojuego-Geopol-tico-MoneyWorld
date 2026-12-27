@@ -66,13 +66,15 @@ export interface PrevisionSancion extends PrevisionTratado {
 }
 /** Las sanciones con una más, cambiada o sin ella. */
 const conOtra = (
-  { tratados, rotos, sanciones = [] }: ConTratados,
+  { tratados, rotos, sanciones = [], castigos, convenios }: ConTratados,
   de: string,
   a: string,
   nivel: 0 | NivelSancion,
 ): ConTratados => ({
   tratados,
   rotos,
+  castigos,
+  convenios,
   sanciones: [
     ...sanciones.filter((s) => s.de !== de || s.a !== a),
     ...(nivel ? [{ id: '', de, a, nivel, desde: '' }] : []),
