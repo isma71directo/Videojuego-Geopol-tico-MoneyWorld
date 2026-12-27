@@ -53,7 +53,15 @@
       "id": "economia",
       "tecla": "e",
       "icono": "pib",
-      "elementos": ["economia", "trabajo", "recursos", "sectores", "comercio", "politicaComercial"]
+      "elementos": [
+        "economia",
+        "trabajo",
+        "recursos",
+        "sectores",
+        "comercio",
+        "politicaComercial",
+        "rutas"
+      ]
     },
     {
       "id": "mundo",
@@ -239,8 +247,14 @@
         "resumen": 57,
         "mundial": 57,
         "contratos": 57,
+        "encargos": 57,
         "reservas": 57,
-        "socios": 56,
+        "socios": 56
+      }
+    },
+    "rutas": {
+      "icono": "ruta-mar",
+      "pestanas": {
         "rutas": 57
       }
     },

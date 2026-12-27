@@ -17,6 +17,7 @@ import { conQuienContratar, queContratar } from './decidir-contratos';
 import { dependenciasDe, riesgoDeDepender } from './dependencias';
 import { sumarMeses } from './efectos';
 import { cambiaEn, lineasDelPais } from './mercado-mundial';
+import { encargosDe, preverEncargo, TODA_LA_AYUDA, type TipoEncargo } from './encargos';
 import type { Partida } from './partida';
 import { PASOS, preverPaso, type Paso } from './rutas';
 
@@ -26,6 +27,9 @@ export type ConsejoDeComercio =
   | { que: 'acaba'; id: string; bien: Bien; con: string; hasta: string }
   | { que: 'ruta'; paso: Paso; hasta: string; parte: number }
   | { que: 'concurso'; bien: Bien; con: string; hasta: string }
+  /** Un gran encargo sin oferta (y con cuánta probabilidad se ganaría con toda la ayuda), o una obra con un problema. */
+  | { que: 'encargo'; id: string; tipo: TipoEncargo; con: string; hasta: string; gana: number }
+  | { que: 'obra'; id: string; tipo: TipoEncargo; con: string; hasta: string }
   | { que: 'vender'; bien: Bien; con: string; cantidad: number; interes: number }
   | { que: 'depende'; cosa: string; bien?: Bien; con: string; parte: number }
   | { que: 'sube'; bien: Bien; cambia: number }
@@ -67,6 +71,22 @@ export function consejosDeComercio(partida: Partida, pais: string, n = 4): Conse
   if (cortado) {
     const { paso, parte, corte } = cortado;
     lista.push({ que: 'ruta', paso, parte, hasta: corte!.hasta });
+  }
+  // Una gran obra parada por un problema, y un gran encargo al que aún no se ha presentado nadie.
+  const { obras = [], abiertos = [] } = encargosDe(estado);
+  const parada = obras.find((o) => o.problema);
+  if (parada) {
+    const { id, tipo, de, problema } = parada;
+    lista.push({ que: 'obra', id, tipo, con: de, hasta: problema!.hasta });
+  }
+  const pedido = abiertos
+    .filter((e) => !e.apoyo && e.hasta > fecha)
+    .map((e) => ({ e, gana: preverEncargo(partida, pais, e, TODA_LA_AYUDA).gana }))
+    .filter((x) => x.gana >= 0.2)
+    .sort((a, b) => b.gana - a.gana)[0];
+  if (pedido) {
+    const { id, tipo, de, hasta } = pedido.e;
+    lista.push({ que: 'encargo', id, tipo, con: de, hasta, gana: pedido.gana });
   }
   // El concurso de otro país al que aún no se ha enviado un precio.
   const abierto = estado.comercio.ajenos?.find((x) => x.precio === undefined && x.hasta > fecha);

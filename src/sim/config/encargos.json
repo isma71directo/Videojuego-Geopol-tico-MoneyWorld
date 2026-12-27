@@ -1,0 +1,172 @@
+{
+  "$comentario": "Los grandes encargos de otros países (0.60.2): trenes, metros, presas, barcos… «rama»: el sector que lo hace; «bien»: el producto; «vale»: lo que puede costar (miles de millones de dólares de 2010); «anios»: lo que se tarda; «saben»: los países con empresas que lo hacen, y lo buenas que son (0 a 10); «piden»: los países que lo piden; «minimo»: con qué nota se puede presentar un país. En los de «grande», un sector grande también da para presentarse aunque el país no esté en la lista.",
+  "tipos": {
+    "tren": {
+      "rama": "maquinaria",
+      "vale": [2.5, 9],
+      "anios": 5,
+      "saben": "JPN9 FRA9 DEU8.5 ESP8.5 CHN8 ITA7 KOR6.5 CAN6 SWE5.5 CHE5.5",
+      "piden": "SAU TUR USA BRA MAR RUS IND VNM PRT POL KAZ EGY IRN MEX THA MYS IDN ZAF ARG GBR"
+    },
+    "metro": {
+      "rama": "maquinaria",
+      "vale": [1.2, 7],
+      "anios": 5,
+      "saben": "FRA9 DEU9 JPN8.5 CHN8.5 CAN8 ESP8 KOR7.5 ITA7 USA5 CZE5 RUS5 BRA5",
+      "piden": "SAU QAT PER PAN COL IND EGY TUR BRA VEN DZA VNM IDN PHL ARE IRN CHL ECU DOM THA UKR PAK"
+    },
+    "aviones": {
+      "rama": "aeroespacial",
+      "vale": [0.8, 5],
+      "anios": 4,
+      "saben": "USA9.5 FRA9 DEU8 GBR7 BRA7 CAN7 ESP6.5 RUS5 ITA5 UKR4.5",
+      "piden": "ARE QAT IND CHN IDN TUR MYS SAU BRA VNM RUS ETH MEX AUS THA PHL IRN KAZ ZAF CHL COL"
+    },
+    "barcos": {
+      "rama": "maquinaria",
+      "vale": [0.4, 2.5],
+      "anios": 3,
+      "saben": "KOR9.5 JPN8.5 CHN8 ITA6 ESP6 FRA6 DEU6 FIN6 NLD6 NOR6 POL5 TUR5 ROU4.5 HRV5 VNM4.5 PHL4.5",
+      "piden": "QAT NOR GRC RUS NGA DZA IND BRA AUS SGP IDN MYS AGO MEX DNK USA CHL"
+    },
+    "presa": {
+      "rama": "construccion",
+      "grande": true,
+      "vale": [0.8, 5],
+      "anios": 6,
+      "saben": "CHN9 BRA8.5 ITA8 FRA7.5 ESP7.5 TUR7 CAN7 JPN7 RUS7 IND6.5 AUT6.5 CHE6.5 KOR6 PRT6 IRN5 ARG5 COL5",
+      "piden": "ETH COD PAK LAO ECU COL UGA SDN MMR KEN TZA AGO ZMB NPL GEO TJK CMR GIN VNM PER HND KHM"
+    },
+    "nuclear": {
+      "rama": "maquinaria",
+      "vale": [5, 18],
+      "anios": 8,
+      "saben": "RUS9 FRA8.5 KOR8.5 JPN8 USA8 CHN6.5 CAN6.5",
+      "piden": "TUR VNM BLR BGD EGY JOR SAU POL HUN FIN CZE ZAF ARG IRN GBR ARE"
+    },
+    "autopista": {
+      "rama": "construccion",
+      "grande": true,
+      "vale": [0.4, 3.5],
+      "anios": 4,
+      "saben": "ESP9 CHN8.5 FRA8.5 TUR8 ITA8 KOR7.5 BRA7.5 DEU7.5 USA7.5 JPN7.5 AUT7 SWE7 GBR7 PRT6.5 MEX6.5 IND6 EGY6 ISR6 GRC5.5 HRV5 SRB5 IRN5 COL5 ARG5 LBN5",
+      "piden": "POL ROU DZA COL MEX PER CHL KAZ NGA AGO KEN LBY IRQ UKR CRI PAK UGA ETH SRB BGR GHA SEN CIV TZA PHL ECU QAT KWT"
+    },
+    "puerto": {
+      "rama": "construccion",
+      "grande": true,
+      "vale": [0.3, 2.5],
+      "anios": 4,
+      "saben": "CHN9 NLD9 BEL8.5 KOR8 ESP7.5 FRA7.5 JPN7.5 DNK7 TUR7 ITA7 ARE7 SGP7 IND6 PRT6 EGY5.5 GRC5",
+      "piden": "PER BRA COL AGO KEN TZA NGA GHA CMR CIV DJI MAR EGY IRQ OMN QAT PAK LKA BGD MMR VNM IDN URY AUS SEN MEX"
+    },
+    "desaladora": {
+      "rama": "construccion",
+      "vale": [0.25, 1.5],
+      "anios": 3,
+      "saben": "ESP9 ISR9 FRA8.5 KOR8.5 ITA8 SGP7.5 JPN7.5 USA6.5 CHN6 TUR5.5 SAU5.5 EGY5",
+      "piden": "DZA SAU ARE KWT QAT OMN AUS CYP LBY ISR MAR CHL EGY TUN JOR IRN IND PER"
+    },
+    "satelite": {
+      "rama": "aeroespacial",
+      "vale": [0.15, 0.7],
+      "anios": 3,
+      "saben": "FRA9 USA9 RUS8 CHN7.5 DEU7 ITA7 GBR7 JPN7 ISR7 IND6.5 CAN6.5 ESP5.5 UKR5 ARG4.5",
+      "piden": "VNM BRA ARG TUR KAZ AZE MEX VEN BOL NGA EGY ARE THA IDN CHL PER MAR DZA QAT LAO"
+    },
+    "parque": {
+      "rama": "maquinaria",
+      "grande": true,
+      "vale": [0.2, 1.8],
+      "anios": 3,
+      "saben": "DNK9 DEU9 ESP9 CHN8.5 USA8 FRA7 JPN7 IND6.5 ITA6.5 PRT6 KOR6 SWE6",
+      "piden": "MAR ZAF EGY MEX BRA CHL IND TUR KEN ETH JOR PAK ROU POL ARG URY PER THA UKR CRI"
+    },
+    "telefonia": {
+      "rama": "electronica",
+      "vale": [0.2, 1.4],
+      "anios": 3,
+      "saben": "SWE9 CHN9 FIN8.5 FRA8 KOR7.5 USA7 DEU7 JPN6.5 ISR6 IND5",
+      "piden": "IND IDN NGA BGD PAK IRN ETH MMR VNM EGY COD KEN PHL BRA IRQ DZA ZAF UKR AFG SDN"
+    },
+    "hospitales": {
+      "rama": "construccion",
+      "grande": true,
+      "vale": [0.15, 0.9],
+      "anios": 3,
+      "saben": "ESP8 FRA8 GBR8 DEU8 TUR8 AUT8 ITA7.5 CHN7 KOR7 PRT6.5 IND6 EGY5 IRN5 CUB5 MEX5",
+      "piden": "AGO GHA PER TKM IRQ LBY NGA KEN SAU KWT ECU BOL NIC CIV SEN UZB KAZ HND PRY DZA"
+    }
+  },
+  "$comentarioPuede": "«minimo»: la nota con la que un país se puede presentar; «crece»: lo que cambia si su sector crece frente a 2010 (por logaritmo); «sector»: la nota por el tamaño del sector: la base, lo que suma multiplicarlo por diez y el máximo; «sinEmpresa»: lo que resta no tener ninguna empresa grande del sector ni de los que se le parecen («parecidos»).",
+  "puede": { "minimo": 4, "crece": 2, "sector": [3.3, 1.5, 6], "sinEmpresa": 0.6 },
+  "parecidos": {
+    "maquinaria": ["metalurgia", "automocion", "construccion"],
+    "aeroespacial": ["defensa", "maquinaria", "metalurgia"],
+    "electronica": ["telecomunicaciones", "informatica", "maquinaria"],
+    "construccion": ["agua", "inmobiliario", "metalurgia"]
+  },
+  "$comentarioPuntos": "Los puntos de cada país que se presenta: «sabe», por cada punto de la nota; «relacion», por cada punto de −100 a 100; «lejos», lo que resta duplicar la distancia desde «cerca» (km); «rebaja», por cada 1 % menos; «credito», según la parte que se presta, y «apuro», lo que lo multiplica que quien compra vaya mal de dinero; «tecnologia», enseñar cómo se hace; «delegacion», ir a presentarla; «fama», cómo se han cumplido otros; «tratado», tener libre comercio; «reparte»: los puntos que separan una victoria segura de una derrota.",
+  "puntos": {
+    "sabe": 7,
+    "relacion": 0.14,
+    "lejos": 2.2,
+    "cerca": 2000,
+    "rebaja": 0.9,
+    "credito": { "0": 0, "0.5": 4, "0.85": 7 },
+    "apuro": 1,
+    "tecnologia": 7,
+    "delegacion": 4,
+    "fama": 10,
+    "tratado": 3,
+    "reparte": 11
+  },
+  "rebajaMaxima": 0.2,
+  "delegacion": { "cuesta": 3000000 },
+  "$comentarioRivales": "«cuantos»: contra cuántos se compite, como mucho; «ayudan»: los puntos que suman sus Gobiernos (de nada al máximo); «prestan»: los que suman siempre más, porque su Estado presta mucho.",
+  "rivales": { "cuantos": 5, "ayudan": 13, "prestan": { "CHN": 6, "KOR": 3, "JPN": 3 } },
+  "$comentarioCredito": "Lo que presta el Estado a quien compra: el interés, lo que suma la prima de riesgo y el máximo; los años que tarda en devolverlo cuando acaba la obra, y la parte que se recupera si deja de pagar.",
+  "credito": { "interes": [0.025, 0.4, 0.08], "anios": 8, "recupera": 0.3 },
+  "$comentarioObra": "«nuevo»: la parte de lo que vale que se vende de más; «mantiene»: la parte de lo que vale que se cobra cada año por mantenerlo, y los años; «aprende»: la nota a la que llega el otro país si se le enseña, y lo que gana si ya sabía; «solidez»: lo que mejora la empresa al ganarlo y al acabarlo bien; «crece»: lo que crece, según lo que pesa en sus ventas, y el máximo.",
+  "obra": {
+    "nuevo": 0.7,
+    "mantiene": [0.02, 8],
+    "aprende": [5, 1],
+    "solidez": [3, 6],
+    "crece": [0.5, 0.12]
+  },
+  "$comentarioProblemas": "«mes»: la probabilidad cada mes, lo que suma cada punto que le falta a la nota para llegar a 10 y lo que suma que el país esté revuelto; «maximo»: cuántos puede haber en una obra; «plazo»: los días para decidir; «cuesta»: la parte de lo que vale (mínimo y máximo); «meses»: el retraso; «empresa»: lo que baja la solidez de la empresa si lo paga ella: lo de menos, según lo que pesa en sus ventas, y el máximo; «negocia»: la probabilidad de que lo pague el cliente, y lo que suman cada punto de relación y la fama.",
+  "problemas": {
+    "tipos": ["coste", "suelo", "accidente", "politica", "materiales"],
+    "mes": [0.01, 0.004, 0.015],
+    "maximo": 3,
+    "plazo": 45,
+    "cuesta": [0.03, 0.08],
+    "meses": [4, 10],
+    "empresa": [4, 60, 22],
+    "negocia": [0.4, 0.0035, 0.2]
+  },
+  "$comentarioFama": "Cómo se han cumplido los encargos (−1 a 1): lo que suma acabar uno (menos cuanta más se tiene), lo que resta cada retraso, negociar sin éxito y dejarlo a medias, y lo que se olvida cada mes.",
+  "fama": { "acaba": 0.25, "retraso": 0.1, "falla": 0.08, "deja": 0.5, "olvida": 0.004 },
+  "$comentarioDejar": "Dejar una obra a medias: la multa (parte de lo que falta por hacer), y lo que se nota en la imagen, con los meses. «acaba»: lo que se nota acabar una grande.",
+  "dejar": { "multa": 0.12, "imagen": [-1.5, 24], "acaba": [0.8, 24] },
+  "$comentarioRitmo": "La probabilidad cada mes de que otro país pida algo que el del jugador puede hacer; cuántos puede haber abiertos y los días hasta que se decide; entre dos países que lo piden, suele tocar el que mejor conoce al del jugador; «avisa»: con qué probabilidad de ganar se avisa; «pib»: la parte de lo que produce al año quien compra que puede valer, como mucho.",
+  "ritmo": { "mes": 0.11, "abiertos": 3, "dias": [100, 170], "avisa": 0.05, "pib": 0.06 },
+  "$comentarioRecuerdos": "Lo que recuerdan los dos países: los puntos y los meses.",
+  "recuerdos": {
+    "encargo": { "puntos": 5, "meses": 48 },
+    "encargoMal": { "puntos": -4, "meses": 24 },
+    "encargoDejado": { "puntos": -14, "meses": 48 }
+  },
+  "$comentarioHistoria": "Los que salieron de verdad por esos años (con acontecimientos históricos): el día, el país, qué, lo que vale y los años.",
+  "historia": [
+    ["2010-03-08", "SAU", "tren", 9.4, 6],
+    ["2010-04-05", "PAN", "metro", 1.9, 4],
+    ["2010-05-12", "TUR", "nuclear", 18, 8],
+    ["2011-02-14", "VNM", "nuclear", 9, 8],
+    ["2012-06-04", "QAT", "metro", 8.2, 7],
+    ["2012-09-10", "SAU", "metro", 22, 6],
+    ["2013-08-05", "PER", "metro", 5.8, 6],
+    ["2014-10-06", "EGY", "nuclear", 20, 9]
+  ]
+}

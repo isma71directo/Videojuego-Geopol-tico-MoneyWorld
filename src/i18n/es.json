@@ -877,13 +877,13 @@
             "titulo": "Contratos",
             "texto": "Contratos para vender o comprar un producto a otro país durante unos años."
           },
+          "encargos": {
+            "titulo": "Encargos",
+            "texto": "Trenes, metros, presas o barcos que piden otros países y pueden hacer las empresas del país."
+          },
           "socios": {
             "titulo": "Socios",
             "texto": "Con qué países se comercia, qué se les vende y qué se les compra."
-          },
-          "rutas": {
-            "titulo": "Rutas",
-            "texto": "Los canales y estrechos por los que pasa el comercio del país, y qué hacer si se cortan."
           },
           "reservas": {
             "titulo": "Reservas",
@@ -909,6 +909,15 @@
           "tratados": {
             "titulo": "Tratados",
             "texto": "Tratados de libre comercio que se negocian por capítulos, sanciones y embargos."
+          }
+        }
+      },
+      "rutas": {
+        "titulo": "Rutas y aduanas",
+        "pestanas": {
+          "rutas": {
+            "titulo": "Rutas",
+            "texto": "Los canales y estrechos por los que pasa el comercio del país, y qué hacer si se cortan."
           }
         }
       },
@@ -4837,6 +4846,46 @@
           "nombre": "Impago de un contrato",
           "titular": "{paisCon} deja de pagar un contrato",
           "texto": "Producto: {bienContrato}. Va mal de dinero y no paga lo que debe. El contrato se termina."
+        },
+        "encargoAbre": {
+          "nombre": "Gran encargo de otro país",
+          "titular": "{paisCon} pide {encargo}",
+          "texto": "Vale {encargoVale} y se tarda {encargoAnios} años. Se decide el {encargoFecha}. Las empresas del país se pueden presentar en Economía › Comercio › Encargos."
+        },
+        "encargoGana": {
+          "nombre": "Gran encargo ganado",
+          "titular": "{pais} hará {encargo} para {paisCon}",
+          "texto": "Se empieza ya, y se tardará {encargoAnios} años. Da ventas y empleo mientras dura la obra."
+        },
+        "encargoPierde": {
+          "nombre": "Gran encargo perdido",
+          "titular": "{paisCon} no escoge a {pais} para hacer {encargo}",
+          "texto": "Lo hará {quienGana}."
+        },
+        "encargoProblema": {
+          "nombre": "Problema en una obra fuera",
+          "titular": "{encargoProblema}: {encargo} para {paisCon}",
+          "texto": "{encargoProblemaTexto} Hay que decidir antes del {encargoFecha} quién lo paga, en Economía › Comercio › Encargos."
+        },
+        "encargoSalida": {
+          "nombre": "Decisión sobre una obra fuera",
+          "titular": "Se decide qué hacer con la obra de {paisCon}",
+          "texto": "{encargoSalida}"
+        },
+        "encargoAcaba": {
+          "nombre": "Obra acabada en otro país",
+          "titular": "{pais} acaba {encargo} para {paisCon}",
+          "texto": "{encargoFin}{encargoAprende}"
+        },
+        "encargoDeja": {
+          "nombre": "Obra a medias en otro país",
+          "titular": "{pais} deja sin acabar {encargo} para {paisCon}",
+          "texto": "{encargoPorQue}"
+        },
+        "encargoImpago": {
+          "nombre": "Préstamo sin devolver",
+          "titular": "{paisCon} deja de devolver lo que se le prestó",
+          "texto": "Era el crédito para {encargo}. Solo se recupera una parte."
         }
       },
       "clases": {
@@ -4997,7 +5046,13 @@
         "reservaGana": "Ganancia",
         "reservaMundo": "Precio en el mundo",
         "contratoPierde": "No se cobrará",
-        "contratoAdelanto": "Pagado al firmar"
+        "contratoAdelanto": "Pagado al firmar",
+        "encargoVale": "Lo que vale",
+        "encargoCompiten": "Países que compiten",
+        "encargoHabia": "Probabilidad que había",
+        "encargoArreglo": "Lo que cuesta",
+        "encargoRetraso": "Retraso",
+        "encargoPierde": "No se recupera"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -8064,7 +8119,10 @@
         "relacionesVuelven": "Se volvió a tener relaciones",
         "dejaDeReconocer": "Se dejó de reconocer al país",
         "mediacion": "Una mediación",
-        "espionaje": "Agentes secretos detenidos"
+        "espionaje": "Agentes secretos detenidos",
+        "encargo": "Una gran obra bien hecha",
+        "encargoMal": "Una gran obra con mucho retraso",
+        "encargoDejado": "Una gran obra a medias"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8697,7 +8755,10 @@
           "pacto_contesta": "{pais} contesta sobre {pacto}",
           "pacto_vota": "Se vota {pacto} con {pais}",
           "pacto_firma": "Se firma {pacto} con {pais}",
-          "mediacion": "Acaba la mediación entre {a} y {b}"
+          "mediacion": "Acaba la mediación entre {a} y {b}",
+          "encargo": "{pais} decide quién hace {encargo}",
+          "problemaObra": "Último día para decidir sobre la obra de {pais}: {encargo}",
+          "finObra": "Fin previsto de la obra de {pais}: {encargo}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -8729,7 +8790,10 @@
           "cumbre": "Cumbre",
           "invitacion": "Invitación",
           "pacto": "Pacto",
-          "mediacion": "Mediación"
+          "mediacion": "Mediación",
+          "encargo": "Encargo",
+          "problemaObra": "Obra parada",
+          "finObra": "Fin de obra"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -14262,6 +14326,16 @@
           "titulo": "Lo guardado vale más: {bien}",
           "texto": "Vale un {n} más de lo que costó.",
           "boton": "Vender"
+        },
+        "encargo": {
+          "titulo": "{pais} pide {encargo}",
+          "texto": "Se decide el {fecha} y aún no se ha enviado ninguna oferta. Con ayuda del Gobierno, la probabilidad de ganar puede llegar al {n}.",
+          "boton": "Ver el encargo"
+        },
+        "obra": {
+          "titulo": "Un problema en la obra de {pais}: {encargo}",
+          "texto": "Hay que decidir antes del {fecha} quién lo paga.",
+          "boton": "Decidir qué hacer"
         }
       },
       "paises": {
@@ -15614,6 +15688,221 @@
         "orden": "Se cumple la orden que había. "
       },
       "frente": "Precio frente a lo normal"
+    },
+    "encargos": {
+      "ver": "Ver los encargos",
+      "abiertos": "Encargos que se pueden ganar",
+      "nota": "Otros países piden grandes obras, trenes o barcos, y se presentan empresas de varios países. Gana quien sabe hacerlo mejor, está más cerca, se lleva bien con ese país y ofrece mejores condiciones.",
+      "ninguno": "Ahora no hay ningún encargo abierto. Se avisa cuando otro país pide algo que las empresas del país saben hacer.",
+      "presentado": "Oferta enviada",
+      "vale": "Vale",
+      "dura": "Se tarda",
+      "anios": "{n} años",
+      "seDecide": "Se decide",
+      "unMes": "un mes",
+      "meses": "{n} meses",
+      "presentarse": "Presentarse",
+      "cambiar": "Cambiar la oferta",
+      "retirar": "Retirarla",
+      "enviada": "La oferta está enviada. Se puede cambiar hasta el día en que se decide.",
+      "sinCambios": "Es la oferta que ya se ha enviado.",
+      "no": {
+        "imposible": "Las empresas del país todavía no saben hacerlo bastante bien.",
+        "embargo": "Hay un embargo entre los dos países.",
+        "dinero": "No hay bastante dinero en el Tesoro."
+      },
+      "apoyo": {
+        "titulo": "Lo que ayuda el Gobierno",
+        "rebaja": "Rebaja del precio",
+        "rebajaQue": "La paga el Estado a la empresa mientras dura la obra.",
+        "credito": "Crédito al otro país",
+        "creditoQue": "El Estado presta parte de lo que vale. Se devuelve con intereses en los ocho años siguientes a la obra, si el otro país paga.",
+        "partes": {
+          "0": "Ninguno",
+          "50": "La mitad",
+          "85": "Casi todo (85 %)"
+        },
+        "tecnologia": "Enseñar cómo se hace",
+        "tecnologiaCorto": "Aprenden a competir",
+        "tecnologiaQue": "Gusta mucho, pero al acabar la obra ese país podrá presentarse a otros encargos como este.",
+        "delegacion": "Ir a presentar la oferta",
+        "delegacionCorto": "Un viaje con las empresas",
+        "delegacionQue": "Una delegación del Gobierno y de las empresas viaja a explicar la oferta. No se recupera lo gastado."
+      },
+      "previsto": {
+        "titulo": "Quién puede ganar",
+        "ventas": "Ventas",
+        "alAnio": "{n} al año",
+        "empleos": "Empleos",
+        "empleosQue": "Los que da mientras dura la obra.",
+        "rebaja": "Paga el Estado",
+        "rebajaQue": "En total, repartido entre los años de la obra.",
+        "delegacion": "El viaje",
+        "presta": "Presta el Estado",
+        "prestaQue": "Poco a poco, mientras dura la obra.",
+        "interes": "Interés",
+        "riesgo": "Riesgo de no cobrar",
+        "problemas": "Riesgo de problemas",
+        "problemasQue": "La probabilidad de que surja al menos uno durante la obra. Es menor cuanto mejor saben hacerlo las empresas."
+      },
+      "puntos": {
+        "titulo": "De dónde salen los puntos del país",
+        "sabe": "Lo que saben hacer sus empresas",
+        "relacion": "Relación entre los dos países",
+        "lejos": "Distancia",
+        "rebaja": "Rebaja del precio",
+        "credito": "Crédito",
+        "tecnologia": "Enseñar cómo se hace",
+        "delegacion": "Presentar la oferta en persona",
+        "fama": "Cómo se han cumplido otros encargos",
+        "tratado": "Libre comercio entre los dos",
+        "secretos": "Lo que se sabe por el servicio secreto"
+      },
+      "obras": {
+        "titulo": "Obras en otros países",
+        "ninguna": "Las empresas del país no tienen ninguna gran obra fuera.",
+        "lleva": "Hecho: {n}",
+        "acaba": "Fin previsto: {fecha}",
+        "acabada": "Acabada el {fecha}. Se cobra por mantenerla.",
+        "empresa": "la hace {empresa}",
+        "retraso": "Retraso",
+        "puesto": "Ha puesto el Estado",
+        "debe": "Deben al Estado",
+        "debeQue": "Lo prestado y sus intereses. Se devuelve al acabar la obra.",
+        "dejar": {
+          "boton": "Dejar la obra",
+          "titulo": "Dejar a medias: {que}, {pais}",
+          "texto": "Hay que pagar una multa de {multa}. Empeoran la relación con ese país, la imagen del país y la fama de sus empresas.",
+          "textoDebe": "Hay que pagar una multa de {multa} y se pierden unos {pierde} de lo prestado. Empeoran la relación con ese país, la imagen del país y la fama de sus empresas.",
+          "aceptar": "Dejar la obra",
+          "cancelar": "Seguir con ella"
+        }
+      },
+      "problemas": {
+        "hasta": "Hay que decidir antes del {fecha}.",
+        "coste": {
+          "nombre": "La obra cuesta más de lo previsto",
+          "texto": "El precio que se ofreció se queda corto."
+        },
+        "suelo": {
+          "nombre": "El terreno es peor de lo esperado",
+          "texto": "Hay que cambiar una parte del proyecto."
+        },
+        "accidente": {
+          "nombre": "Un accidente detiene los trabajos",
+          "texto": "Hay que reparar los daños y mejorar la seguridad."
+        },
+        "politica": {
+          "nombre": "El otro Gobierno pide cambios",
+          "texto": "Quiere añadir trabajos que no estaban en el contrato."
+        },
+        "materiales": {
+          "nombre": "Faltan materiales",
+          "texto": "Llegan tarde y más caros."
+        }
+      },
+      "salidas": {
+        "pagar": {
+          "nombre": "Lo paga el Estado"
+        },
+        "empresa": {
+          "nombre": "Lo paga la empresa"
+        },
+        "negociar": {
+          "nombre": "Pedir que lo pague el otro país"
+        },
+        "paga": "Cuesta {n}",
+        "empresaPierde": "La solidez de la empresa cambia {n}",
+        "aTiempo": "No se retrasa",
+        "retraso": "Se retrasa {meses}; fama {fama}",
+        "sale": "Acepta con una probabilidad del {n}",
+        "siFalla": "Si no: {meses} de retraso; fama {fama}"
+      },
+      "saben": {
+        "titulo": "Lo que saben hacer las empresas del país",
+        "nota": "Sobre 100. Con 40 ya se pueden presentar. Sube si crece su sector y si hay una gran empresa que se dedique a ello.",
+        "fama": "Fama en grandes encargos",
+        "sinFama": "Sin fama todavía",
+        "famaQue": "De −100 a 100. Sube al acabar bien las obras y baja con los retrasos.",
+        "acabadas": "Obras acabadas",
+        "poco": "Falta poco: tiene que crecer el sector de {sector}.",
+        "nada": "No hay empresas que lo hagan."
+      },
+      "tipos": {
+        "tren": {
+          "nombre": "Tren de alta velocidad",
+          "frase": "un tren de alta velocidad"
+        },
+        "metro": {
+          "nombre": "Metro",
+          "frase": "una red de metro"
+        },
+        "aviones": {
+          "nombre": "Aviones de pasajeros",
+          "frase": "aviones de pasajeros"
+        },
+        "barcos": {
+          "nombre": "Barcos",
+          "frase": "barcos para transportar mercancías y combustibles"
+        },
+        "presa": {
+          "nombre": "Presa",
+          "frase": "una gran presa"
+        },
+        "nuclear": {
+          "nombre": "Central nuclear",
+          "frase": "una central nuclear"
+        },
+        "autopista": {
+          "nombre": "Autopista",
+          "frase": "una autopista"
+        },
+        "puerto": {
+          "nombre": "Puerto",
+          "frase": "un puerto para grandes barcos"
+        },
+        "desaladora": {
+          "nombre": "Desaladora",
+          "frase": "una planta para quitar la sal al agua del mar"
+        },
+        "satelite": {
+          "nombre": "Satélite",
+          "frase": "un satélite de comunicaciones"
+        },
+        "parque": {
+          "nombre": "Parques eólicos y solares",
+          "frase": "parques eólicos y solares"
+        },
+        "telefonia": {
+          "nombre": "Red de telefonía móvil",
+          "frase": "una red de telefonía móvil"
+        },
+        "hospitales": {
+          "nombre": "Hospitales",
+          "frase": "varios hospitales nuevos"
+        }
+      },
+      "noticia": {
+        "salida": {
+          "pagar": "Lo paga el Estado y la obra sigue sin retraso.",
+          "empresa": "Lo paga la empresa y la obra se retrasa {meses}.",
+          "nada": "No se decidió nada a tiempo: lo paga la empresa y la obra se retrasa {meses}.",
+          "negociar": {
+            "bien": "El otro país acepta pagarlo y la obra sigue sin retraso.",
+            "mal": "El otro país no lo paga y la obra se retrasa {meses}."
+          }
+        },
+        "fin": {
+          "bien": "Se ha acabado a tiempo.",
+          "tarde": "Se ha acabado con {meses} de retraso.",
+          "mal": "Se ha acabado con {meses} de retraso, y el otro país no está contento."
+        },
+        "aprende": " Ahora ese país también sabe hacerlo.",
+        "deja": {
+          "propio": "La obra se queda a medias. El Estado paga una multa y los demás países se fían menos.",
+          "embargo": "El embargo entre los dos países obliga a parar los trabajos."
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -16148,7 +16437,8 @@
       "flashes": "Fotógrafos en una cumbre",
       "celda": "Detención de un agente",
       "almacenEntra": "Guardar en la reserva",
-      "almacenSale": "Sacar de la reserva"
+      "almacenSale": "Sacar de la reserva",
+      "encargoGanado": "Gran encargo ganado o acabado"
     },
     "economia": {
       "titulo": "Economía de un país",

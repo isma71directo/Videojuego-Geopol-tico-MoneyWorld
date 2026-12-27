@@ -137,6 +137,7 @@ import { vistaTratados } from './tratados-vista';
 import { vistaResumenComercio } from './comercio-resumen-vista';
 import { vistaContratos } from './contratos-vista';
 import { mirarReserva, vistaReservas } from './almacen-vista';
+import { mirarEncargo, vistaEncargos } from './encargos-vista';
 import { mirarLimite, vistaLimites } from './limites-vista';
 import {
   elegirProducto,
@@ -1340,6 +1341,14 @@ export function abrirPantallaMapa(
     alPulsar: () => void abrirElemento('comercio', 'contratos'),
   };
   const DE_RESERVAS: readonly string[] = ['reservaCompra', 'reservaVende', 'reservaSuelta'];
+  const verEncargo = (cual: string): typeof verContratos => ({
+    texto: t('juego.encargos.ver'),
+    ir: 'comercio/encargos',
+    alPulsar: () => {
+      mirarEncargo(partida!, cual);
+      void abrirElemento('comercio', 'encargos');
+    },
+  });
   const verReservas = {
     texto: t('juego.reservas.ver'),
     ir: 'comercio/reservas',
@@ -1352,10 +1361,10 @@ export function abrirPantallaMapa(
   };
   const verRutas = (paso: Paso) => ({
     texto: t('juego.rutas.ver'),
-    ir: 'comercio/rutas',
+    ir: 'rutas/rutas',
     alPulsar: () => {
       mirarPaso(partida!, paso);
-      void abrirElemento('comercio', 'rutas');
+      void abrirElemento('rutas', 'rutas');
     },
   });
   /** Las relaciones con otro país, o la imagen del propio (Fase 58). */
@@ -1504,6 +1513,7 @@ export function abrirPantallaMapa(
       return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
     if (hecho && DE_RESERVAS.includes(hecho.tipo)) return verReservas;
+    if (hecho?.comercio?.encargo) return verEncargo(hecho.comercio.encargo.id);
     if (hecho?.tipo.startsWith('limite')) return verLimites;
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
     if (hecho?.comercio?.tratado || hecho?.comercio?.sancion) return verTratados;
@@ -2165,13 +2175,17 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           ...deComercio,
           irAProducto: mirarElProducto,
           irASocios: () => void abrirElemento('comercio', 'socios'),
+          irAEncargos: (cual) => {
+            mirarEncargo(partida, cual);
+            void abrirElemento('comercio', 'encargos');
+          },
           irAReservas: (bien, que) => {
             mirarReserva(partida, bien, que);
             abrirElemento('comercio', 'reservas');
           },
           irARutas: (paso) => {
             mirarPaso(partida, paso);
-            void abrirElemento('comercio', 'rutas');
+            void abrirElemento('rutas', 'rutas');
           },
         }).elemento,
     );
@@ -2201,7 +2215,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     );
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
     ponerContenidoPestana(
-      'comercio',
+      'rutas',
       'rutas',
       () =>
         vistaRutas({
@@ -2245,6 +2259,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
+    ponerContenidoPestana('comercio', 'encargos', () => vistaEncargos(gobierno).elemento);
     // Las reservas de productos del Estado (0.60.1).
     ponerContenidoPestana('comercio', 'reservas', () => vistaReservas(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
@@ -2548,7 +2563,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         () => capa?.id === 'comercio',
         (paso) => {
           mirarPaso(partida, paso);
-          void abrirElemento('comercio', 'rutas');
+          void abrirElemento('rutas', 'rutas');
         },
       )
     : null;

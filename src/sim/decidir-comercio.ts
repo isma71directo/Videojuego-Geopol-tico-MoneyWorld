@@ -26,6 +26,7 @@ import {
 } from './comercio';
 import config from './config/comercio.json';
 import type { Contrato, Papel } from './contratos';
+import type { Encargo, ProblemaObra, SalidaObra } from './encargos';
 import vecinos from './config/vecinos.json';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import type { CausaDeCorte, Paso, Peaje } from './rutas';
@@ -98,6 +99,22 @@ export interface HechoComercio {
   /** Quién ha denunciado a quién ante la OMC, y el día que cuenta. */
   denuncia?: string;
   fecha?: string;
+  /** Un gran encargo de otro país (src/sim/encargos.ts): qué es y lo que vale (dólares de 2010). */
+  encargo?: Pick<Encargo, 'id' | 'tipo' | 'vale' | 'anios'> & {
+    hasta?: string;
+    /** La probabilidad que había de ganarlo. */
+    probabilidad?: number;
+    /** El problema, lo que cuesta (dólares corrientes), los meses de retraso, lo que se decide y si sale bien. */
+    que?: ProblemaObra['que'];
+    cuesta?: number;
+    meses?: number;
+    salida?: SalidaObra | 'nada';
+    sale?: boolean;
+    /** Lo prestado que no se recupera, si es por un embargo, y si el otro país ha aprendido a hacerlo. */
+    pierde?: number;
+    embargo?: boolean;
+    aprende?: boolean;
+  };
 }
 /** Los sectores que se pueden vender fuera con una misión (el petróleo, el gas y las minas ya tienen su mercado). */
 export const RAMAS_QUE_SALEN: readonly Rama[] = RAMAS.filter(

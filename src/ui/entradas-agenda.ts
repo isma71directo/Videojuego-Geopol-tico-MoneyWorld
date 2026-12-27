@@ -27,6 +27,7 @@ import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
 import { bienEnFrase } from './nombres-bienes';
+import { encargoEnFrase } from './nombres-encargos';
 import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
@@ -93,6 +94,9 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   contrato: 'contrato',
   finContrato: 'contrato',
   concurso: 'concurso',
+  encargo: 'grua',
+  problemaObra: 'advertencia',
+  finObra: 'grua',
   oferta: 'reloj-arena',
   firma: 'contrato',
   tipos: 'banco',
@@ -110,6 +114,7 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'empresa',
   'operacion',
   'oferta',
+  'problemaObra',
   'promesa',
   'peticion',
   'invitacion',
@@ -211,6 +216,20 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         ir: 'comercio/contratos',
       };
     }
+    case 'encargo':
+      return {
+        texto: texto({
+          pais: nombrePais(x.encargo.de),
+          encargo: encargoEnFrase(x.encargo.tipo),
+        }),
+        ir: 'comercio/encargos',
+      };
+    case 'problemaObra':
+    case 'finObra':
+      return {
+        texto: texto({ pais: nombrePais(x.obra.de), encargo: encargoEnFrase(x.obra.tipo) }),
+        ir: 'comercio/encargos',
+      };
     case 'union':
       return {
         texto: texto({

@@ -9,6 +9,7 @@ import { nombrePais } from './hechos-vista';
 import { cifrasDeAranceles, datosDeAranceles, nombreAduana } from './nombres-aranceles';
 import { cifrasDeTratados, datosDeTratados } from './nombres-tratados';
 import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
+import { cifrasDeEncargos, datosDeEncargos } from './nombres-encargos';
 import { nombreRama } from './nombres-ramas';
 import { causaDelCorte, elPaso } from './nombres-rutas';
 
@@ -66,6 +67,12 @@ export function datosDeComercio({
     ...datosDeRutas(h),
     ...datosDeAranceles(pais, h),
     ...datosDeTratados(pais, h),
+    ...(h.encargo
+      ? {
+          ...datosDeEncargos({ comercio: h }),
+          quienGana: h.quien ? nombrePais(h.quien) : t(`${c}.otroPais`),
+        }
+      : {}),
   };
 }
 /** Un canal o un estrecho: por qué se corta, el peaje y lo que se decide. */
@@ -96,6 +103,7 @@ export function cifrasDeComercio(
 ): [id: string, valor: string, tono: 'bien' | 'mal' | 'neutro'][] {
   if (!h) return [];
   const cifras: ReturnType<typeof cifrasDeComercio> = [];
+  if (h.encargo) return cifrasDeEncargos(h);
   if (h.contrato) {
     const { cantidad, precio } = h.contrato;
     cifras.push(['contratoVale', dolares(cantidad * precio), 'neutro']);

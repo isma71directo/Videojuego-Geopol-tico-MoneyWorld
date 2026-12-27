@@ -24,6 +24,7 @@ import { boton, cambioPorCiento, cifra, nota, porCiento, titulo, tonoDe } from '
 import { nombrePais } from './hechos-vista';
 import { nombreGrupo } from './nombres-aranceles';
 import { bienEnFrase, cantidadDeBien, iconoBien, nombreBien } from './nombres-bienes';
+import { encargoEnFrase } from './nombres-encargos';
 import { elPaso } from './nombres-rutas';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/industria.css';
@@ -36,6 +37,8 @@ const v = 'juego.resumenComercio';
 export interface OpcionesResumen extends OpcionesComercio {
   irAProducto: (bien: Bien) => void;
   irASocios: () => void;
+  /** Abre un gran encargo de otro país. */
+  irAEncargos?: (cual: string) => void;
   /** Comprar para la reserva o vender lo guardado. */
   irAReservas?: (bien: BienGuardable, que: 'compra' | 'vende') => void;
   /** Abre un canal o un estrecho en «Rutas». */
@@ -103,6 +106,8 @@ const ICONO: Readonly<Record<ConsejoDeComercio['que'], NombreIcono>> = {
   falla: 'advertencia',
   acaba: 'calendario',
   concurso: 'concurso',
+  encargo: 'grua',
+  obra: 'advertencia',
   ruta: 'ruta-mar',
   vender: 'exportar',
   depende: 'advertencia',
@@ -121,6 +126,8 @@ function losConsejos(contexto: Contexto): HTMLElement {
       ...('hasta' in x ? { fecha: formatearFechaLarga(x.hasta) } : {}),
     };
     if (x.que === 'ofertas') datos.n = x.cuantas;
+    if (x.que === 'encargo' || x.que === 'obra') datos.encargo = encargoEnFrase(x.tipo);
+    if (x.que === 'encargo') datos.n = porCiento(x.gana);
     if (x.que === 'falla') datos.n = porCiento(x.llega);
     if (x.que === 'ruta') Object.assign(datos, { n: porCiento(x.parte), paso: elPaso(x.paso) });
     if (x.que === 'sube' || x.que === 'guardar' || x.que === 'sacar')
@@ -139,6 +146,10 @@ function losConsejos(contexto: Contexto): HTMLElement {
       sonar('boton');
       if (x.que === 'ruta') {
         opciones.irARutas?.(x.paso);
+        return;
+      }
+      if (x.que === 'encargo' || x.que === 'obra') {
+        opciones.irAEncargos?.(x.id);
         return;
       }
       if (x.que === 'guardar' || x.que === 'sacar') {

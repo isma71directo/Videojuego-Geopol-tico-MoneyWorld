@@ -125,6 +125,7 @@ describe('motor de sonido', () => {
 
   const OCASIONALES = [
     'firmaAcuerdo',
+    'encargoGanado',
     'relacionMejora',
     'relacionEmpeora',
     'sintoniaCampana',

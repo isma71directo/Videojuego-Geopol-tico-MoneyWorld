@@ -7,6 +7,22 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.60.2 - 2026-12-27
+
+Segunda ronda de mejora del comercio, segunda parte.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Encargos»:** otros países piden trenes, metros, aviones, barcos, presas, puertos o satélites, y las empresas del país compiten con las de otros. Se ve la probabilidad de cada uno y de dónde sale.
+- **Lo que ofrece el Gobierno:** una rebaja, un crédito, enseñar cómo se hace o un viaje para presentar la oferta. Cada cosa sube la probabilidad y tiene su precio.
+- **Las obras:** duran años, dan ventas y empleo, y a veces surgen problemas que decide el Gobierno. Acabarlas bien da fama; dejarlas a medias la quita.
+- **Lo que saben hacer las empresas del país,** en trece tipos de encargo.
+- Los encargos y los plazos están en la agenda y en «Qué conviene mirar».
+
+### Cambiado
+
+- «Rutas» pasa a un apartado propio de Economía, «Rutas y aduanas».
+
 ## 0.60.1 - 2026-12-27
 
 Segunda ronda de mejora del comercio, primera parte.

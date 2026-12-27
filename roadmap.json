@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.60.1",
-  "actualizado": "2026-12-27T11:55:03Z",
+  "versionActual": "0.60.2",
+  "actualizado": "2026-12-27T12:13:28Z",
   "faseActiva": "fase-60",
   "ultimaSesion": {
     "fecha": "2026-12-27",
-    "resumen": "Segunda ronda del comercio, primera parte (v0.60.1): reservas de productos del Estado y formas de pago de los contratos. La Fase 60 sigue abierta (servicio secreto y agentes, hechos).",
-    "siguientePaso": "f59-a3: grandes encargos de otros países (0.60.2); después, marcas, tiendas y aduanas (0.60.3) y f60-t2: operaciones secretas.",
+    "resumen": "Segunda ronda del comercio, segunda parte (v0.60.2): grandes encargos de otros países, con lo que ayuda el Gobierno y las obras. La Fase 60 sigue abierta (servicio secreto y agentes, hechos).",
+    "siguientePaso": "f59-a4 a a6: productos con marca, tiendas y aduanas (0.60.3); después, f60-t2: operaciones secretas.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.1 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.2 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) de la Fase 60 (77 a 83) y de la segunda ronda del comercio (84 a 89), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
@@ -2990,18 +2990,18 @@
           "id": "f59-a3",
           "titulo": "Grandes encargos: obras, trenes, aviones o barcos para otros países, con las empresas del país, plazos y riesgos",
           "version": "0.60.2",
-          "estado": "en-curso",
+          "estado": "hecha",
           "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
           "fecha": "2026-12-27",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f59-a4",
           "titulo": "Productos con marca propia: calidad y fama en el mundo",
           "version": "0.60.3",
-          "estado": "pendiente",
+          "estado": "en-curso",
           "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
-          "fecha": null,
+          "fecha": "2026-12-27",
           "enlace": ""
         },
         {
@@ -6184,6 +6184,16 @@
         "Órdenes que compran o venden solas cuando el precio llega",
         "Los contratos se pueden pagar por adelantado, a crédito o con otro producto, con el riesgo de que el otro país no pague",
         "Ejército › Servicios secretos: primera parte, con los medios, los agentes y lo que se sabe de cada país"
+      ]
+    },
+    {
+      "version": "0.60.2",
+      "fecha": "2026-12-27",
+      "cambios": [
+        "Grandes encargos de otros países: trenes, metros, barcos, presas o satélites que pueden hacer las empresas del país",
+        "Lo que ofrece el Gobierno para ganarlos: rebaja, crédito, enseñar cómo se hace y viajar a presentar la oferta, con la probabilidad a la vista",
+        "Obras que duran años, con problemas que decidir, fama y el riesgo de no cobrar",
+        "Apartado nuevo «Rutas y aduanas» en Economía"
       ]
     }
   ]

@@ -137,6 +137,7 @@ export type Efecto =
   | 'firmaTratado'
   | 'celda'
   | 'almacenEntra'
+  | 'encargoGanado'
   | 'almacenSale'
   | 'llegaAvion'
   | 'flashes'
@@ -746,6 +747,15 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       frecuenciaFinal: 120,
       volumen: 0.16,
     },
+  ],
+  // Se gana (o se acaba) una gran obra en otro país: el motor de la grúa, dos golpes de metal y tres notas que suben (0.60.2).
+  encargoGanado: [
+    { forma: 'sawtooth', inicio: 0, duracion: 0.22, frecuencia: 110, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.2, duracion: 0.05, frecuencia: 2400, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.2, duracion: 0.12, frecuencia: 587, volumen: 0.1 },
+    { forma: 'ruido', inicio: 0.36, duracion: 0.05, frecuencia: 2600, volumen: 0.09 },
+    { forma: 'triangle', inicio: 0.36, duracion: 0.12, frecuencia: 740, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.52, duracion: 0.34, frecuencia: 880, volumen: 0.13 },
   ],
   // Se guarda algo en la reserva del Estado: la carretilla, la caja que se posa y una nota que baja (0.60.1).
   almacenEntra: [

@@ -325,6 +325,15 @@ export const DECISIONES_HACIENDA = {
   concursoAjeno: 'exteriores',
   concursoGana: 'exteriores',
   concursoPierde: 'exteriores',
+  // Los grandes encargos de otros países (src/sim/decidir-encargos.ts).
+  encargoAbre: 'exteriores',
+  encargoGana: 'exteriores',
+  encargoPierde: 'exteriores',
+  encargoProblema: 'exteriores',
+  encargoSalida: 'exteriores',
+  encargoAcaba: 'exteriores',
+  encargoDeja: 'exteriores',
+  encargoImpago: 'exteriores',
   // Los límites a lo que se vende fuera (src/sim/limites.ts).
   limiteExportar: 'exteriores',
   limiteFuera: 'exteriores',

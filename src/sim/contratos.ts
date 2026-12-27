@@ -27,9 +27,10 @@ import { conCombustibles } from './combustibles';
 import { conComercio, loQueExporta, parteDe, type ConComercio } from './comercio';
 import config from './config/contratos.json';
 import { golpear } from './economia';
+import { loQuePoneElEstado, loQueVendenLasObras, type EncargosPais } from './encargos';
 import type { Partida } from './partida';
 import { loQueRetiene, type Paso } from './rutas';
-import { sitioDeRama, type Rama } from './ramas';
+import { conRamas, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
 import { conRecursos } from './recursos';
 
 const E = config.efectos;
@@ -124,6 +125,8 @@ export interface TratosPais {
   /** Los concursos que ha convocado, y los de otros países a los que se puede presentar. */
   concursos?: Concurso[];
   ajenos?: ConcursoAjeno[];
+  /** Los grandes encargos de otros países (src/sim/encargos.ts). */
+  encargos?: EncargosPais;
   /** Lo que otros no quieren, y hasta cuándo no se puede volver a proponer. */
   rechazos?: Record<string, string>;
 }
@@ -371,6 +374,18 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
     if (gasta > 0) {
       a.cubre[c.bien] = Math.min(1, (a.cubre[c.bien] ?? 0) + (entrega * c.cantidad) / gasta);
     }
+  }
+  // Las obras que se hacen en otros países también son ventas, y trabajo para su sector.
+  for (const [pais, estado] of Object.entries(partida.paises)) {
+    if (!conComercio(estado) || !estado.comercio.encargos?.obras || !conRamas(estado)) continue;
+    const cuenta = cuentaDe(pais);
+    const valores = valoresDeRamas(pais, estado);
+    for (const { a, rama, vale } of loQueVendenLasObras(estado)) {
+      cuenta.nuevas[a] = (cuenta.nuevas[a] ?? 0) + vale;
+      const hace = Math.max(1, valores[sitioDeRama(rama)]!);
+      cuenta.pedidos[rama] = (cuenta.pedidos[rama] ?? 0) + Math.min(0.5, vale / hace);
+    }
+    cuenta.estado -= loQuePoneElEstado(estado);
   }
   for (const [pais, estado] of Object.entries(partida.paises)) {
     if (conComercio(estado)) notar(pais, estado, cuentas.get(pais));

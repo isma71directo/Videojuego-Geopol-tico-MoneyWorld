@@ -307,6 +307,13 @@
   }
 }
 
+/* Con muchas pestañas y poco sitio, van más juntas para que se vean todas. */
+@container (max-width: 500px) {
+  .despacho .pestanas__pestana {
+    padding-inline: 9px;
+  }
+}
+
 .despacho .pestanas__pestana--vacia {
   opacity: 0.55;
 }

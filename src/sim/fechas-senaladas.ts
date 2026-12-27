@@ -20,6 +20,7 @@ import {
   type OfertaDeContrato,
 } from './contratos';
 import type { Queja, Votacion } from './decidir-aranceles';
+import type { Encargo, ObraFuera } from './encargos';
 import type { Propuesta } from './decidir-tratados';
 import type { Negociacion } from './negociar-tratados';
 import { aduanaDe } from './tratados';
@@ -58,6 +59,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'oferta'; oferta: OfertaDeContrato }
   /** Llegan las ofertas de un concurso propio, o se resuelve uno de otro país. */
   | { clase: 'concurso'; concurso: Concurso | ConcursoAjeno }
+  /** Se decide quién hace un gran encargo, acaba el plazo para resolver un problema de la obra, o se termina. */
+  | { clase: 'encargo'; encargo: Encargo }
+  | { clase: 'problemaObra' | 'finObra'; obra: ObraFuera }
   /** Se vota un arancel en la unión aduanera, o falla la OMC (o acaba el plazo para cumplir). */
   | { clase: 'union'; votacion: Votacion }
   | { clase: 'omc'; queja: Queja }
@@ -202,6 +206,15 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   }
   for (const concurso of [...concursos, ...ajenos]) {
     fechas.push({ id: concurso.id, dia: concurso.hasta, clase: 'concurso', concurso });
+  }
+  const { abiertos = [], obras = [] } = estado.comercio?.encargos ?? {};
+  for (const encargo of abiertos)
+    fechas.push({ id: encargo.id, dia: encargo.hasta, clase: 'encargo', encargo });
+  for (const obra of obras) {
+    if (obra.hecho) continue;
+    fechas.push({ id: `fin-${obra.id}`, dia: obra.acaba, clase: 'finObra', obra });
+    if (obra.problema)
+      fechas.push({ id: obra.id, dia: obra.problema.hasta, clase: 'problemaObra', obra });
   }
   const { proyecto, operacion } = estado.inversores ?? {};
   if (proyecto) {

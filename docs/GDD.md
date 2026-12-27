@@ -1468,8 +1468,8 @@ Está en **Economía › Comercio**, en las pestañas «Contratos», «Aranceles
 
 ### 6.10 quater El mercado mundial (mejora del comercio, 0.58.1 a 0.58.3)
 
-Está en **Economía › Comercio** (Resumen, Mercado mundial, Contratos y Socios) y **Economía › Política comercial** (Abrir
-mercados, Aranceles y Tratados).
+Está en **Economía › Comercio** (Resumen, Mercado, Contratos, Encargos, Reservas y Socios), **Economía › Política comercial** (Abrir
+mercados, Aranceles, Exportaciones y Tratados) y **Economía › Rutas y aduanas**.
 
 - **Productos:** 59, en ocho grupos (energía, minerales, alimentos y campo, materiales, industria, tecnología, transporte y
   servicios). Cada sector reparte sus ventas entre sus productos, y cada país es fuerte en los suyos: Brasil en café y soja,
@@ -1515,7 +1515,7 @@ subsuelo, se puede vender fuera sin límite, a la mitad o nada.
 - Los demás países lo hacen con la comida básica tras una mala cosecha o si sube mucho. En agosto de 2010, Rusia prohíbe vender
   cereales.
 
-**Rutas por mar (0.58.3), en Comercio › Rutas.** Lo que se vende y se compra lejos va en barco por el camino más corto; con los
+**Rutas por mar (0.58.3), en Rutas y aduanas › Rutas.** Lo que se vende y se compra lejos va en barco por el camino más corto; con los
 vecinos, casi todo va por tierra. Hay ocho pasos: Suez, Panamá, Ormuz, el golfo de Adén, Malaca, Gibraltar, el Bósforo y los
 estrechos daneses. De cada uno se ve qué parte del comercio del país pasa por él y si está abierto, es peligroso o está cortado.
 
@@ -1563,7 +1563,22 @@ las fábricas, medicinas, carburantes y chips. El petróleo, el gas y los minera
   se perdería. Si se rompe el contrato, lo que se debe se paga entero.
 - Los demás países también ofrecen contratos de estas formas.
 
-Los parámetros están en `src/sim/config/almacen.json` y `src/sim/config/contratos.json` («pagos»).
+**Grandes encargos (0.60.2), en Comercio › Encargos.** Otros países piden trenes, metros, aviones, barcos, presas, centrales, puertos,
+satélites o hospitales, y se presentan empresas de varios países.
+
+- **Quién se puede presentar:** cada país tiene una nota de 0 a 100 en cada tipo, según lo que ya sabían hacer sus empresas en 2010, el
+  tamaño de su sector y si tiene una gran empresa. Con 40 basta. Si el sector crece, la nota sube; si se hunde, baja.
+- **Quién gana:** cuenta lo que se sabe hacer, la relación entre los dos países, la distancia, el libre comercio, la fama y lo que ayuda
+  cada Gobierno. Antes de presentarse se ve la probabilidad de cada país.
+- **Lo que puede ofrecer el Gobierno:** una rebaja que paga el Estado, un crédito para el otro país (que puede no devolverse), enseñar
+  cómo se hace (gusta, pero crea un rival para siempre) y viajar a presentar la oferta.
+- **La obra** dura años. Da ventas y empleo, y mejora a la empresa que la hace. Pueden surgir problemas: los paga el Estado, los paga la
+  empresa (pierde solidez y se retrasa) o se pide al otro país que los pague, y puede negarse. Sin decidir a tiempo, sale peor.
+- **Fama:** sube al acabar bien y baja con los retrasos o al dejar una obra a medias. Pesa en los encargos siguientes.
+- Un embargo para la obra. Los demás países también ganan encargos y venden más con ellos. Con acontecimientos históricos salen algunos de
+  la época.
+
+Los parámetros están en `src/sim/config/almacen.json`, `src/sim/config/contratos.json` («pagos») y `src/sim/config/encargos.json`.
 
 ### 6.11 Sanidad
 
@@ -4051,6 +4066,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Nueva entrada del menú, Mundo › Pactos y conflictos, y ventanas con escena para visitas, cumbres y firmas | Las pestañas no cabían en Diplomacia a 1280 × 720; parte audiovisual de la fase. | 6.19, 7.1, 8 |
 | 27/12/2026 | El Estado puede guardar 17 productos: los compra, paga el almacén, los vende o los saca al país, y deja órdenes según el precio (pregunta 84) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
 | 27/12/2026 | Un contrato se puede pagar al recibirlo, por adelantado, a crédito o con otro producto; quien espera puede quedarse sin cobrar (pregunta 85) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Grandes encargos: otros países piden trenes, metros, barcos o presas y compiten las empresas del país; el Gobierno decide cuánto ayudar y qué hacer con los problemas de cada obra (pregunta 86) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Las rutas por mar pasan a un apartado propio, «Rutas y aduanas», para que todas las pestañas de Comercio se vean en pantallas pequeñas | Mejora de la interfaz. | 6.10 quater |
 
 ---
 
