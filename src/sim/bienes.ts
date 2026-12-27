@@ -283,7 +283,10 @@ export function loQueHayDe(
       // (Y lo que no se deja vender fuera se queda en casa: src/sim/limites.ts.)
       const corta = estado.comercio.limites?.[bien]?.corta ?? 0;
       const sobra = Math.max(0, normal + Math.sign(cosecha - 1) * cambia) * (1 - corta);
-      hay.set(bien, { hace, gasta: hace - sobra + compra, sobra, compra, guarda: 0 });
+      // (Lo que tiene guardado el Estado: src/sim/almacen.ts.)
+      const reserva = estado.comercio.almacen?.hay as Partial<Record<Bien, { hay: number }>>;
+      const guarda = reserva?.[bien]?.hay ?? 0;
+      hay.set(bien, { hace, gasta: hace - sobra + compra, sobra, compra, guarda });
     }
   }
   return hay;

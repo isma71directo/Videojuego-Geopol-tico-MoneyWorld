@@ -33,6 +33,7 @@ import { decidirComercio, type AccionComercio } from './decidir-comercio';
 import { decidirAranceles, type AccionAranceles } from './decidir-aranceles';
 import { decidirTratados, type AccionTratados } from './decidir-tratados';
 import { decidirConcursos, type AccionConcursos } from './concursos';
+import { decidirReserva, type AccionReserva } from './almacen';
 import { decidirLimites, type AccionLimites } from './limites';
 import { decidirDiplomacia, type AccionDiplomacia } from './decidir-diplomacia';
 import { decidirSecretos, type AccionSecretos } from './decidir-secretos';
@@ -99,6 +100,8 @@ export type AccionGobierno =
   | { tipo: 'contratos'; accion: AccionContratos }
   | { tipo: 'concursos'; accion: AccionConcursos }
   | { tipo: 'limites'; accion: AccionLimites }
+  /** Las reservas de productos del Estado. */
+  | { tipo: 'reserva'; accion: AccionReserva }
   | { tipo: 'rutas'; accion: AccionRutas }
   /** Los países prioritarios, lo que se dice de lo que pasa fuera y las campañas de imagen (Fase 58). */
   | { tipo: 'imagen'; accion: AccionImagen }
@@ -194,6 +197,8 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirConcursos(partida, pais, accion.accion) !== null;
     case 'limites':
       return decidirLimites(partida, pais, accion.accion, azar) !== null;
+    case 'reserva':
+      return decidirReserva(partida, pais, accion.accion);
     case 'diplomacia':
       return decidirDiplomacia(partida, pais, accion.accion, azar) !== false;
     case 'secretos':

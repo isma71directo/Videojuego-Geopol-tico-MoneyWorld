@@ -1,10 +1,10 @@
 /** Cómo se cuentan las noticias del comercio con otros países (Fase 56): sus nombres y sus cifras. */
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dolares } from '../compartido/formato';
+import { dineroConSigno, dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoComercio } from '../sim/decidir-comercio';
-import { porCiento } from './gobierno-piezas';
+import { cambioPorCiento, porCiento } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { cifrasDeAranceles, datosDeAranceles, nombreAduana } from './nombres-aranceles';
 import { cifrasDeTratados, datosDeTratados } from './nombres-tratados';
@@ -42,6 +42,8 @@ function datosDelContrato(pais: string, h: HechoComercio): Record<string, string
     nOfertas: String(h.ofertas ?? 0),
     quienGana: h.quien ? nombrePais(h.quien) : t(`${c}.otroPais`),
     limiteHace: t(`${c}.limite.${nivel}`),
+    cantidadReserva: cantidadDeBien(bien, h.cantidad ?? 0),
+    ordenReserva: h.orden ? t('juego.reservas.noticia.orden') : '',
     parteMundo: porCiento(h.parte ?? 0),
     rompeContrato: t(`${c}.rompe.${quien}`, de),
     rompeTexto: t(`${c}.rompeTexto.${h.parte === undefined ? quien : 'cansado'}`, de),
@@ -104,6 +106,13 @@ export function cifrasDeComercio(
   if (h.paso) {
     if (h.parte && !h.peaje) cifras.push(['rutaParte', porCiento(h.parte), 'neutro']);
     if (h.corte) cifras.push(['rutaHasta', formatearFechaLarga(h.corte.hasta), 'neutro']);
+    return cifras;
+  }
+  if (h.cantidad !== undefined) {
+    const { dinero = 0, ventas, cambio } = h;
+    if (dinero > 0) cifras.push(['reservaDinero', dolares(dinero), 'neutro']);
+    if (ventas) cifras.push(['reservaGana', dineroConSigno(ventas), ventas > 0 ? 'bien' : 'mal']);
+    if (cambio) cifras.push(['reservaMundo', cambioPorCiento(cambio), 'neutro']);
     return cifras;
   }
   if (h.grupo) return cifrasDeAranceles(h);

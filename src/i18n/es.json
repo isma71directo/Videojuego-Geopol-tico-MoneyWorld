@@ -870,7 +870,7 @@
             "texto": "Lo que se vende y se compra fuera, qué ha cambiado y qué conviene mirar."
           },
           "mundial": {
-            "titulo": "Mercado mundial",
+            "titulo": "Mercado",
             "texto": "El precio de cada producto, quién lo vende, quién lo compra y qué puesto tiene el país."
           },
           "contratos": {
@@ -884,6 +884,10 @@
           "rutas": {
             "titulo": "Rutas",
             "texto": "Los canales y estrechos por los que pasa el comercio del país, y qué hacer si se cortan."
+          },
+          "reservas": {
+            "titulo": "Reservas",
+            "texto": "Comprar productos cuando están baratos, guardarlos y venderlos o sacarlos al país cuando hacen falta."
           }
         }
       },
@@ -4813,6 +4817,21 @@
           "nombre": "Agentes detenidos",
           "titular": "{paisCon} detiene a {agentes} de {pais}",
           "texto": "Trabajaban para el servicio secreto. Se pierden también parte de los contactos que tenían."
+        },
+        "reservaCompra": {
+          "nombre": "Compra para la reserva",
+          "titular": "{pais} guarda {cantidadReserva}: {bienContrato}",
+          "texto": "{ordenReserva}El Estado lo compra en el mercado mundial y lo guarda para más adelante."
+        },
+        "reservaVende": {
+          "nombre": "Venta de la reserva",
+          "titular": "{pais} vende {cantidadReserva} de su reserva: {bienContrato}",
+          "texto": "{ordenReserva}Sale de los almacenes del Estado al mercado mundial."
+        },
+        "reservaSuelta": {
+          "nombre": "Reserva para el país",
+          "titular": "{pais} saca de su reserva: {bienContrato}",
+          "texto": "Se reparten {cantidadReserva} dentro del país, más baratos que en el mercado mundial. Los precios suben menos mientras dura."
         }
       },
       "clases": {
@@ -4968,7 +4987,10 @@
         "sancionCorta": "Parte de lo que se compraba",
         "rutaParte": "Del comercio del país",
         "rutaHasta": "Hasta",
-        "imagenNota": "Imagen internacional"
+        "imagenNota": "Imagen internacional",
+        "reservaDinero": "Dinero",
+        "reservaGana": "Ganancia",
+        "reservaMundo": "Precio en el mundo"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -14087,7 +14109,8 @@
         "vende": "Vender con un contrato",
         "compra": "Comprar con un contrato",
         "mapa": "Ver en el mapa",
-        "limitar": "Limitar su exportación"
+        "limitar": "Limitar su exportación",
+        "guardar": "Comprar para la reserva"
       },
       "motivos": {
         "titulo": "Por qué cambia el precio",
@@ -14165,6 +14188,16 @@
           "titulo": "Corte en {paso}",
           "texto": "Por ahí va el {n} de lo que se vende y se compra. Se espera que se abra el {fecha}.",
           "boton": "Decidir qué hacer"
+        },
+        "guardar": {
+          "titulo": "Buen momento para guardar: {bien}",
+          "texto": "Está un {n} más barato de lo normal. Se puede comprar para la reserva y venderlo cuando suba.",
+          "boton": "Ver la reserva"
+        },
+        "sacar": {
+          "titulo": "Lo guardado vale más: {bien}",
+          "texto": "Vale un {n} más de lo que costó.",
+          "boton": "Vender"
         }
       },
       "paises": {
@@ -15419,6 +15452,104 @@
         "uno": "1 agente",
         "varios": "{n} agentes"
       }
+    },
+    "reservas": {
+      "ver": "Ver las reservas",
+      "mover": "Comprar, vender o sacar",
+      "nota": "El petróleo, el gas y los minerales tienen sus propias reservas, en Recursos naturales y en Energía.",
+      "que": {
+        "compra": "Comprar",
+        "vende": "Vender fuera",
+        "suelta": "Sacar al país"
+      },
+      "producto": "Producto",
+      "otro": "Otro producto",
+      "cantidad": "Cantidad",
+      "pagado": "Lo que se pagó",
+      "durante": "Repartido en",
+      "unMes": "1 mes",
+      "meses": "{n} meses",
+      "menosDeUnMes": "Menos de un mes",
+      "sinNada": "Todavía no hay nada guardado",
+      "tope": {
+        "cabe": "Hasta {cantidad}: lo que gasta el país en un año.",
+        "mercado": "Hasta {cantidad} de una vez: más movería demasiado el mercado.",
+        "dinero": "Hasta {cantidad}: no hay dinero para más.",
+        "hay": "Hay guardadas {cantidad}."
+      },
+      "no": {
+        "imposible": "No se puede hacer.",
+        "dinero": "No hay dinero suficiente en la tesorería.",
+        "lleno": "Ya se guarda todo lo que cabe.",
+        "vacio": "No hay nada guardado de este producto.",
+        "poco": "Es demasiado poco.",
+        "mucho": "Es más de lo que se puede mover de una vez."
+      },
+      "cifras": {
+        "compra": "Cuesta",
+        "vende": "Se cobra",
+        "suelta": "Se cobra",
+        "precio": "Precio",
+        "gana": "Ganancia",
+        "ganaQue": "Frente a lo que se pagó, sin contar el almacén.",
+        "alMes": "Almacén al mes",
+        "para": "Habría para",
+        "paraQue": "Lo que gasta el país de este producto.",
+        "empata": "Para no perder en un año",
+        "empataQue": "Lo que tiene que subir el precio para cubrir el almacén y lo que se estropea.",
+        "mundo": "Precio en el mundo",
+        "cubre": "Parte de lo que gasta el país",
+        "precios": "Precios del país",
+        "popularidad": "Popularidad"
+      },
+      "hacer": {
+        "compra": "Comprar {cantidad}",
+        "vende": "Vender {cantidad}",
+        "suelta": "Sacar {cantidad} al país"
+      },
+      "noEstaCaro": "No ha subido de precio en el último año: molesta a quienes lo producen.",
+      "hay": {
+        "titulo": "Reservas del Estado",
+        "nada": "El Estado no guarda nada todavía. Se puede comprar un producto cuando está barato y venderlo más caro, usarlo en un contrato o sacarlo al país si falta.",
+        "vale": "Valor de hoy",
+        "siSeVende": "Si se vende hoy",
+        "siSeVendeQue": "Lo que se ganaría o se perdería frente a lo que se pagó.",
+        "gasto": "Almacén al mes",
+        "ganado": "Ganado hasta ahora",
+        "ganadoQue": "Lo vendido y lo sacado, menos lo que se ha pagado por guardar.",
+        "cuanto": "{cantidad} · {meses} de lo que gasta el país",
+        "pagado": "Se pagó a {precio}",
+        "saliendo": "Salen {cantidad} al mes hasta el {fecha}.",
+        "parar": "Dejar de sacar"
+      },
+      "orden": {
+        "titulo": "Órdenes",
+        "nota": "Se cumplen solas el primer día de mes en que el precio llega.",
+        "preparar": {
+          "compra": "Dejar una orden: comprar si baja",
+          "vende": "Dejar una orden: vender si sube"
+        },
+        "precio": {
+          "compra": "Comprar si baja a",
+          "vende": "Vender si sube a"
+        },
+        "queHace": {
+          "compra": "Se comprarán {cantidad} de {bien} cuando el precio baje a {precio}.",
+          "vende": "Se venderán {cantidad} de {bien} cuando el precio suba a {precio}."
+        },
+        "dejar": "Dejar la orden",
+        "cancelar": "Cancelar",
+        "una": {
+          "compra": "Comprar {cantidad} de {bien} a {precio} o menos",
+          "vende": "Vender {cantidad} de {bien} a {precio} o más"
+        },
+        "hoy": "Hoy está a {precio}.",
+        "quitar": "Quitar"
+      },
+      "noticia": {
+        "orden": "Se cumple la orden que había. "
+      },
+      "frente": "Precio frente a lo normal"
     }
   },
   "hojaDeRuta": {
@@ -15951,7 +16082,9 @@
       "firmaTratado": "Firma de un tratado",
       "llegaAvion": "Llegada de una visita oficial",
       "flashes": "Fotógrafos en una cumbre",
-      "celda": "Detención de un agente"
+      "celda": "Detención de un agente",
+      "almacenEntra": "Guardar en la reserva",
+      "almacenSale": "Sacar de la reserva"
     },
     "economia": {
       "titulo": "Economía de un país",

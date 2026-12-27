@@ -366,6 +366,10 @@ export const DECISIONES_HACIENDA = {
   imagenBaja: 'exteriores',
   imagenSube: 'exteriores',
   limiteAjeno: 'exteriores',
+  // Las reservas de productos del Estado (src/sim/almacen.ts).
+  reservaCompra: 'industria',
+  reservaVende: 'industria',
+  reservaSuelta: 'industria',
   // Los aranceles, las uniones aduaneras y la OMC (src/sim/decidir-aranceles.ts).
   arancelCambia: 'industria',
   arancelRecibe: 'exteriores',

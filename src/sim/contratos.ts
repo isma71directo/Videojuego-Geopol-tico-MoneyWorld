@@ -214,6 +214,12 @@ export const frenteAHoy = (
   c: Pick<Contrato, 'bien' | 'cantidad' | 'precio' | 'tipo' | 'prima'>,
 ): number => c.cantidad * (loQuePaga(partida, c) - precioDeHoy(partida, c.bien));
 
+/** Lo que guarda el Estado de los productos que no tienen su propia reserva (src/sim/almacen.ts). */
+const guardadoDelEstado = (
+  { comercio }: Pick<ConComercio, 'comercio'>,
+  bien: Bien,
+): { hay: number } | undefined =>
+  (comercio.almacen?.hay as Partial<Record<Bien, { hay: number }>>)?.[bien];
 /** Saca de la reserva lo que no llega a hacerse. */
 function sacarDeLaReserva(partida: Partida, pais: string, bien: Bien, unidades: number): void {
   const estado = partida.paises[pais];
@@ -223,6 +229,9 @@ function sacarDeLaReserva(partida: Partida, pais: string, bien: Bien, unidades: 
   } else if (esMineral(bien) && conRecursos(estado)) {
     const g = estado.recursos.explotacion?.guarda?.[bien];
     if (g) g.hay = redondo(Math.max(0, g.hay - enSuMercado(bien, unidades)));
+  } else if (conComercio(estado)) {
+    const g = guardadoDelEstado(estado, bien);
+    if (g) g.hay = Number(Math.max(0, g.hay - unidades).toPrecision(7));
   }
 }
 
@@ -273,12 +282,18 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
       0,
     );
     const { hace = 0, guarda = 0, sobra = 0, gasta = 0 } = hay ?? {};
-    const falta = Math.max(0, pide - hace);
+    // (De la reserva del Estado sale todo lo que no sobra: así no falta en casa.)
+    const propio = esCombustible(bien) || esMineral(bien);
+    const falta = Math.max(0, pide - (propio ? hace : Math.min(sobra, hace)));
     const saca = Math.min(falta / 12, guarda);
-    if (saca > 0) sacarDeLaReserva(partida, vende, bien, saca);
+    if (saca > 0) {
+      sacarDeLaReserva(partida, vende, bien, saca);
+      if (!propio) cuentaDe(vende).estado += 12 * saca * precioDeHoy(partida, bien);
+    }
     puede.set(clave, entre((hace + 12 * saca) / Math.max(1e-9, pide), 0, 1));
     // (Si se vende más de lo que sobra, en casa hay menos.)
-    const deMas = entre((Math.min(pide, hace) - sobra) / Math.max(1e-9, gasta), 0, 0.6);
+    const deCasa = Math.min(pide - 12 * saca, hace);
+    const deMas = entre((deCasa - sobra) / Math.max(1e-9, gasta), 0, 0.6);
     const { economia } = partida.paises[vende]!;
     if (deMas > 0 && economia) {
       const pesa = (gasta * precioDe2010(bien)) / Math.max(1, economia.pib);

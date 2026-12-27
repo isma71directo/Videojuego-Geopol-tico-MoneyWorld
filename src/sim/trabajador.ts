@@ -35,6 +35,7 @@ import { sistemaRelaciones } from './relaciones';
 import { sistemaMercadoMundial } from './mercado-mundial';
 import { sistemaConcursos } from './concursos';
 import { sistemaContratos } from './decidir-contratos';
+import { sistemaAlmacen } from './almacen';
 import { sistemaLimites } from './limites';
 import { sistemaDiplomacia } from './decidir-diplomacia';
 import { sistemaSecretos } from './decidir-secretos';
@@ -102,6 +103,7 @@ const sistemas = [
   sistemaRutas,
   sistemaMercadoMundial,
   sistemaLimites,
+  sistemaAlmacen,
   sistemaContratos,
   sistemaConcursos,
   sistemaComercio,

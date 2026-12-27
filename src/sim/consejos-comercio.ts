@@ -3,6 +3,12 @@
  * concursos de otros países, lo que sobra y alguien quiere comprar, lo que llega casi todo de un solo país y lo que sube de precio. Motor puro, sin interfaz.
  */
 import { grupoDe } from './aranceles';
+import {
+  BIENES_QUE_SE_GUARDAN,
+  frenteALoNormal,
+  type BienGuardable,
+  type Guardado,
+} from './almacen';
 import { grupoDe as grupoDeBien, precioDeHoy, ramaDe, type Bien } from './bienes';
 import { COMBUSTIBLES } from './combustibles-2010';
 import { conComercio } from './comercio';
@@ -22,12 +28,17 @@ export type ConsejoDeComercio =
   | { que: 'concurso'; bien: Bien; con: string; hasta: string }
   | { que: 'vender'; bien: Bien; con: string; cantidad: number; interes: number }
   | { que: 'depende'; cosa: string; bien?: Bien; con: string; parte: number }
-  | { que: 'sube'; bien: Bien; cambia: number };
+  | { que: 'sube'; bien: Bien; cambia: number }
+  /** Un producto barato que se puede guardar, y lo guardado que ya vale bastante más de lo que costó. */
+  | { que: 'guardar'; bien: BienGuardable; cambia: number }
+  | { que: 'sacar'; bien: BienGuardable; cambia: number };
 
 /** Desde qué parte de lo que se compra fuera importa que un producto suba, y cuánto tiene que subir. */
 const PESA = 0.012;
 const SUBE = 0.08;
 const AVISA_ANTES = 6;
+/** Desde cuánto conviene guardar o vender lo guardado, frente a lo normal y a lo que se pagó. */
+const [BARATO, GANA] = [-0.12, 0.15];
 
 /** Lo que conviene mirar, de más a menos urgente: como mucho, `n` cosas. */
 export function consejosDeComercio(partida: Partida, pais: string, n = 4): ConsejoDeComercio[] {
@@ -63,6 +74,16 @@ export function consejosDeComercio(partida: Partida, pais: string, n = 4): Conse
     const { bien, con, hasta } = abierto;
     lista.push({ que: 'concurso', bien, con, hasta });
   }
+  // Lo guardado que ya se puede vender con ganancia.
+  const guardado = Object.entries(estado.comercio.almacen?.hay ?? {}) as [
+    BienGuardable,
+    Guardado,
+  ][];
+  const gana = guardado
+    .map(([bien, g]) => ({ bien, cambia: precioDeHoy(partida, bien) / g.pagado - 1 }))
+    .filter((x) => x.cambia >= GANA && frenteALoNormal(partida, x.bien) > 0)
+    .sort((a, b) => b.cambia - a.cambia)[0];
+  if (gana) lista.push({ que: 'sacar', ...gana });
   if (lista.length >= n) return lista.slice(0, n);
   // Lo que sobra y alguien quiere: el primero que diría que sí.
   for (const { bien } of queContratar(partida, pais, 'vende', 6)) {
@@ -108,5 +129,12 @@ export function consejosDeComercio(partida: Partida, pais: string, n = 4): Conse
     .filter((x) => x.cambia >= SUBE && x.queda > 0.5)
     .sort((a, b) => b.cambia - a.cambia)[0];
   if (sube) lista.push({ que: 'sube', bien: sube.bien, cambia: sube.cambia });
+  const barato = BIENES_QUE_SE_GUARDAN.map((bien) => ({
+    bien,
+    cambia: frenteALoNormal(partida, bien),
+  }))
+    .filter((x) => x.cambia <= BARATO && !estado.comercio.almacen?.hay[x.bien])
+    .sort((a, b) => a.cambia - b.cambia)[0];
+  if (barato) lista.push({ que: 'guardar', ...barato });
   return lista.slice(0, n);
 }

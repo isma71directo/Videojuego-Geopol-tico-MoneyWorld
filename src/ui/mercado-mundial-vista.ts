@@ -23,6 +23,7 @@ import {
   type BienDeSector,
   type GrupoDeBienes,
 } from '../sim/bienes';
+import { seGuarda, type BienGuardable } from '../sim/almacen';
 import { conComercio } from '../sim/comercio';
 import { comprometido, type Papel } from '../sim/contratos';
 import { BIENES_QUE_SE_LIMITAN, limiteDe } from '../sim/limites';
@@ -70,6 +71,8 @@ export interface OpcionesMercado extends OpcionesGobierno {
   irAContratos: () => void;
   /** Limitar lo que se vende fuera de un producto. */
   irALimites?: ((bien: BienDeSector) => void) | undefined;
+  /** Comprar para la reserva del Estado. */
+  irAReservas?: ((bien: BienGuardable) => void) | undefined;
   /** Enseñar en el mapa quién vende y quién compra un producto. */
   verEnElMapa?: ((bien: Bien) => void) | undefined;
 }
@@ -310,6 +313,12 @@ function elDetalle(contexto: Contexto, bien: Bien): HTMLElement {
             'data-foco': `limitar-${bien}`,
           })
         : null,
+      opciones.irAReservas && seGuarda(bien)
+        ? boton(t(`${d}.guardar`), () => opciones.irAReservas!(bien), {
+            class: 'boton boton--pequeno',
+            'data-foco': `guardar-${bien}`,
+          })
+        : null,
       opciones.verEnElMapa
         ? boton(t(`${d}.mapa`), () => opciones.verEnElMapa!(bien), {
             class: 'boton boton--pequeno',
@@ -320,7 +329,14 @@ function elDetalle(contexto: Contexto, bien: Bien): HTMLElement {
   );
 }
 /** El precio de cada mes, en su medida. */
-function elPrecio(partida: Partida, bien: Bien): HTMLElement[] {
+export function elPrecio(
+  partida: Partida,
+  bien: Bien,
+  {
+    alto = 150,
+    referencia,
+  }: { alto?: number; referencia?: { valor: number; etiqueta: string } } = {},
+): HTMLElement[] {
   const serie = serieDelPrecio(partida, bien);
   if (serie.length < 4) return [];
   const [anio, mes] = partida.fecha.split('-').map(Number) as [number, number];
@@ -332,7 +348,8 @@ function elPrecio(partida: Partida, bien: Bien): HTMLElement[] {
   return [
     graficoLineas({
       titulo: t(`${v}.evolucion`),
-      alto: 150,
+      alto,
+      ...(referencia ? { referencias: [referencia] } : {}),
       series: [{ nombre: nombreBien(bien), puntos }],
       formatoX: (x) =>
         Math.abs(x - Math.round(x)) < 0.01

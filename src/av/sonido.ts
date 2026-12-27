@@ -136,6 +136,8 @@ export type Efecto =
   | 'fanfarria'
   | 'firmaTratado'
   | 'celda'
+  | 'almacenEntra'
+  | 'almacenSale'
   | 'llegaAvion'
   | 'flashes'
   | 'llegaInversion'
@@ -744,6 +746,32 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
       frecuenciaFinal: 120,
       volumen: 0.16,
     },
+  ],
+  // Se guarda algo en la reserva del Estado: la carretilla, la caja que se posa y una nota que baja (0.60.1).
+  almacenEntra: [
+    { forma: 'ruido', inicio: 0, duracion: 0.12, frecuencia: 520, volumen: 0.07 },
+    {
+      forma: 'triangle',
+      inicio: 0.1,
+      duracion: 0.12,
+      frecuencia: 210,
+      frecuenciaFinal: 130,
+      volumen: 0.16,
+    },
+    { forma: 'sine', inicio: 0.18, duracion: 0.12, frecuencia: 392, volumen: 0.07 },
+  ],
+  // Y al sacarlo: al revés, y una nota que sube.
+  almacenSale: [
+    {
+      forma: 'triangle',
+      inicio: 0,
+      duracion: 0.1,
+      frecuencia: 140,
+      frecuenciaFinal: 220,
+      volumen: 0.14,
+    },
+    { forma: 'ruido', inicio: 0.06, duracion: 0.12, frecuencia: 760, volumen: 0.06 },
+    { forma: 'sine', inicio: 0.16, duracion: 0.13, frecuencia: 523, volumen: 0.08 },
   ],
   // Llega el avión de una visita oficial: el motor que se apaga y dos notas de la guardia.
   llegaAvion: [

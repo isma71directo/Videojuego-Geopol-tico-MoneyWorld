@@ -477,10 +477,15 @@ const DE_CONTRATO = Object.entries(productos.bienes).map(
   ([bien, f]) => [bien, f.rama, f.parte] as const,
 );
 function llegaPorContrato({ comercio }: Pick<EstadoPais, 'comercio'>, rama: Rama): number {
-  if (!comercio?.cubre) return 0;
-  const cubre = comercio.cubre as Partial<Record<string, number>>;
+  // (Y lo que saca el Estado de su reserva.)
+  const suelta = comercio?.almacen?.suelta as Partial<Record<string, { cubre: number }>>;
+  if (!comercio?.cubre && !suelta) return 0;
+  const cubre = (comercio?.cubre ?? {}) as Partial<Record<string, number>>;
   return DE_CONTRATO.reduce(
-    (n, [bien, de, parte]) => (de === rama ? n + C.cubre * parte * (cubre[bien] ?? 0) : n),
+    (n, [bien, de, parte]) =>
+      de === rama
+        ? n + C.cubre * parte * Math.min(1, (cubre[bien] ?? 0) + (suelta?.[bien]?.cubre ?? 0))
+        : n,
     0,
   );
 }

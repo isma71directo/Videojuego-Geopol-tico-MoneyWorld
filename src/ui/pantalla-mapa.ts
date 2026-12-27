@@ -136,6 +136,7 @@ import { vistaAranceles } from './aranceles-vista';
 import { vistaTratados } from './tratados-vista';
 import { vistaResumenComercio } from './comercio-resumen-vista';
 import { vistaContratos } from './contratos-vista';
+import { mirarReserva, vistaReservas } from './almacen-vista';
 import { mirarLimite, vistaLimites } from './limites-vista';
 import {
   elegirProducto,
@@ -1338,6 +1339,12 @@ export function abrirPantallaMapa(
     ir: 'comercio/contratos',
     alPulsar: () => void abrirElemento('comercio', 'contratos'),
   };
+  const DE_RESERVAS: readonly string[] = ['reservaCompra', 'reservaVende', 'reservaSuelta'];
+  const verReservas = {
+    texto: t('juego.reservas.ver'),
+    ir: 'comercio/reservas',
+    alPulsar: () => void abrirElemento('comercio', 'reservas'),
+  };
   const verLimites = {
     texto: t('juego.limites.ver'),
     ir: 'politicaComercial/exportaciones',
@@ -1496,6 +1503,7 @@ export function abrirPantallaMapa(
     if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
       return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
+    if (hecho && DE_RESERVAS.includes(hecho.tipo)) return verReservas;
     if (hecho?.tipo.startsWith('limite')) return verLimites;
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
     if (hecho?.comercio?.tratado || hecho?.comercio?.sancion) return verTratados;
@@ -2157,6 +2165,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           ...deComercio,
           irAProducto: mirarElProducto,
           irASocios: () => void abrirElemento('comercio', 'socios'),
+          irAReservas: (bien, que) => {
+            mirarReserva(partida, bien, que);
+            abrirElemento('comercio', 'reservas');
+          },
           irARutas: (paso) => {
             mirarPaso(partida, paso);
             void abrirElemento('comercio', 'rutas');
@@ -2169,6 +2181,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () =>
         vistaMercadoMundial({
           ...deComercio,
+          irAReservas: (bien) => {
+            mirarReserva(partida, bien);
+            abrirElemento('comercio', 'reservas');
+          },
           irALimites: (bien) => {
             mirarLimite(partida, bien);
             abrirElemento('politicaComercial', 'exportaciones');
@@ -2229,6 +2245,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
+    // Las reservas de productos del Estado (0.60.1).
+    ponerContenidoPestana('comercio', 'reservas', () => vistaReservas(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
     ponerContenidoPestana(
       'politicaComercial',

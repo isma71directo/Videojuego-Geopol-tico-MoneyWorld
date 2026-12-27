@@ -9,6 +9,7 @@ import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import { type Bien } from '../sim/bienes';
 import { COMBUSTIBLES } from '../sim/combustibles-2010';
+import type { BienGuardable } from '../sim/almacen';
 import { conComercio, sociosDe, type ConComercio, type Socios } from '../sim/comercio';
 import { consejosDeComercio, type ConsejoDeComercio } from '../sim/consejos-comercio';
 import type { Grupo } from '../sim/aranceles';
@@ -35,6 +36,8 @@ const v = 'juego.resumenComercio';
 export interface OpcionesResumen extends OpcionesComercio {
   irAProducto: (bien: Bien) => void;
   irASocios: () => void;
+  /** Comprar para la reserva o vender lo guardado. */
+  irAReservas?: (bien: BienGuardable, que: 'compra' | 'vende') => void;
   /** Abre un canal o un estrecho en «Rutas». */
   irARutas?: (paso: Paso) => void;
 }
@@ -104,6 +107,8 @@ const ICONO: Readonly<Record<ConsejoDeComercio['que'], NombreIcono>> = {
   vender: 'exportar',
   depende: 'advertencia',
   sube: 'precio-mundial',
+  guardar: 'almacen',
+  sacar: 'almacen',
 };
 function losConsejos(contexto: Contexto): HTMLElement {
   const { opciones, partida, pais } = contexto;
@@ -118,7 +123,8 @@ function losConsejos(contexto: Contexto): HTMLElement {
     if (x.que === 'ofertas') datos.n = x.cuantas;
     if (x.que === 'falla') datos.n = porCiento(x.llega);
     if (x.que === 'ruta') Object.assign(datos, { n: porCiento(x.parte), paso: elPaso(x.paso) });
-    if (x.que === 'sube') datos.n = porCiento(x.cambia);
+    if (x.que === 'sube' || x.que === 'guardar' || x.que === 'sacar')
+      datos.n = porCiento(Math.abs(x.cambia));
     if (x.que === 'vender') {
       datos.n = Math.round(x.interes);
       datos.cantidad = cantidadDeBien(x.bien, x.cantidad);
@@ -133,6 +139,10 @@ function losConsejos(contexto: Contexto): HTMLElement {
       sonar('boton');
       if (x.que === 'ruta') {
         opciones.irARutas?.(x.paso);
+        return;
+      }
+      if (x.que === 'guardar' || x.que === 'sacar') {
+        opciones.irAReservas?.(x.bien, x.que === 'guardar' ? 'compra' : 'vende');
         return;
       }
       if (x.que === 'vender') {

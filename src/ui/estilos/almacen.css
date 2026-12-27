@@ -1,0 +1,63 @@
+/* Las reservas de productos del Estado (0.60.1). */
+.reservas .reservas__fila {
+  cursor: default;
+}
+
+.reservas .reservas__fila:hover strong {
+  color: inherit;
+}
+
+.reservas .industria__candidato small[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.reservas .industria__candidato small[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.reservas .industria__candidato:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reservas__orden {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.reservas__orden p {
+  margin: 0;
+}
+
+.reservas__ordenes {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservas__ordenes li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.reservas__ordenes svg {
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--acento);
+}
+
+.reservas__ordenes small {
+  display: block;
+  color: var(--texto-suave);
+}

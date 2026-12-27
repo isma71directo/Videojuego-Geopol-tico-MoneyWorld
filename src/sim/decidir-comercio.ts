@@ -60,6 +60,10 @@ export interface HechoComercio {
   /** Un contrato (Fase 57), visto desde el país del hecho, o el producto que no se ha querido, y quién lo rompe. */
   contrato?: Pick<Contrato, 'id' | 'bien' | 'cantidad' | 'precio' | 'hasta'> & { papel: Papel };
   bien?: Bien;
+  /** Lo que se guarda, se vende o se saca de la reserva, lo que cuesta (dólares corrientes), y si es por una orden. */
+  cantidad?: number;
+  dinero?: number;
+  orden?: true;
   rompe?: string;
   /** Lo que pide el otro sobre un contrato en marcha. */
   cambia?: 'renueva' | 'revisa';

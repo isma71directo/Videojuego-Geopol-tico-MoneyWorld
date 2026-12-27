@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.60.0",
-  "actualizado": "2026-12-27T11:23:21Z",
+  "actualizado": "2026-12-27T11:45:57Z",
   "faseActiva": "fase-60",
   "ultimaSesion": {
     "fecha": "2026-12-27",
-    "resumen": "Fase 60, primera tarea: Ejército › Servicios secretos, con los medios, los agentes, dónde están y lo que se sabe de cada país.",
-    "siguientePaso": "Segunda ronda de mejora del comercio (0.60.1) y después f60-t2: operaciones secretas.",
+    "resumen": "Segunda ronda de mejora del comercio: Economía › Comercio › Reservas, para comprar productos, guardarlos, venderlos o sacarlos al país, con órdenes según el precio.",
+    "siguientePaso": "f59-a2: cómo se paga un contrato (0.60.1); después, los grandes encargos (0.60.2) y f60-t2: operaciones secretas.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.0 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue con la Fase 60 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) y de la Fase 60 (77 a 83), escritas en el chat; sin respuesta se hace la opción A.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) de la Fase 60 (77 a 83) y de la segunda ronda del comercio (84 a 89), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -2972,18 +2972,18 @@
           "id": "f59-a1",
           "titulo": "Reservas del Estado: comprar un producto, guardarlo, venderlo o sacarlo al país si falta, con órdenes automáticas según el precio",
           "version": "0.60.1",
-          "estado": "pendiente",
+          "estado": "hecha",
           "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
-          "fecha": null,
-          "enlace": ""
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f59-a2",
           "titulo": "Cómo se paga un contrato: al recibirlo, por adelantado, a crédito o con otro producto",
           "version": "0.60.1",
-          "estado": "pendiente",
+          "estado": "en-curso",
           "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
-          "fecha": null,
+          "fecha": "2026-12-27",
           "enlace": ""
         },
         {
