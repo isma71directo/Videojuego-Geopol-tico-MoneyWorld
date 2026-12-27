@@ -1,0 +1,145 @@
+/* El comercio interior: dónde se compra y con qué leyes (0.60.3). */
+.tiendas {
+  --barrio: #3987e5;
+  --grandes: #d95926;
+  --internet: #199e70;
+}
+
+.tiendas [data-sitio='barrio'] {
+  background: var(--barrio);
+}
+
+.tiendas [data-sitio='grandes'] {
+  background: var(--grandes);
+}
+
+.tiendas [data-sitio='internet'] {
+  background: var(--internet);
+}
+
+.tiendas__tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.tiendas__tabla caption {
+  padding-block-end: 0.35rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  text-align: start;
+}
+
+.tiendas__tabla th,
+.tiendas__tabla td {
+  padding: 0.3rem 0.4rem;
+  font-weight: 400;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.tiendas__tabla tbody th {
+  text-align: start;
+}
+
+.tiendas__tabla caption > span:first-child {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.tiendas__clave {
+  display: inline-block;
+  margin-inline-start: 0.9rem;
+  white-space: nowrap;
+}
+
+.tiendas__clave i {
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline-end: 0.35rem;
+  border-radius: 2px;
+}
+
+.tiendas__tabla tbody td {
+  white-space: nowrap;
+}
+
+.tiendas__tabla [data-propio] th,
+.tiendas__tabla [data-propio] td {
+  font-weight: 600;
+}
+
+.tiendas__grafico {
+  inline-size: 40%;
+}
+
+.tiendas__barra {
+  display: flex;
+  gap: 2px;
+  block-size: 12px;
+}
+
+.tiendas__barra i {
+  inline-size: var(--parte);
+  min-inline-size: 1px;
+  border-radius: 2px;
+}
+
+.tiendas__leyes h5,
+.tiendas__ley h5 {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.tiendas__ley {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.tiendas__ley .nota,
+.tiendas__ley p {
+  margin: 0;
+}
+
+.tiendas__ley [data-hoy]:not([aria-pressed='true']) {
+  border-style: dashed;
+  border-color: var(--acento);
+}
+
+.tiendas__salidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0.6rem;
+}
+
+.tiendas__salida {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tiendas__salida:hover,
+.tiendas__salida:focus-visible {
+  border-color: var(--acento);
+}
+
+.tiendas__salida small {
+  color: var(--texto-suave);
+}
+
+.tiendas__salida small[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.tiendas__salida small[data-tono='mal'] {
+  color: var(--peligro);
+}

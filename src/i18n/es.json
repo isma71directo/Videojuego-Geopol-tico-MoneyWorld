@@ -916,6 +916,15 @@
           }
         }
       },
+      "tiendas": {
+        "titulo": "Comercio interior",
+        "pestanas": {
+          "tiendas": {
+            "titulo": "Tiendas",
+            "texto": "Tiendas de barrio, grandes superficies e internet: horarios, permisos, normas y ayudas."
+          }
+        }
+      },
       "rutas": {
         "titulo": "Rutas y aduanas",
         "pestanas": {
@@ -4910,6 +4919,36 @@
           "nombre": "Escándalo en otro país",
           "titular": "Escándalo con un producto de {pais}: {marcaBien}",
           "texto": "{marcaPasa} {marcaRival}"
+        },
+        "leyTiendas": {
+          "nombre": "Ley del comercio",
+          "titular": "{pais} cambia las normas de las tiendas",
+          "texto": "{leyTiendas}"
+        },
+        "leyTiendasRechazada": {
+          "nombre": "Ley del comercio rechazada",
+          "titular": "El Parlamento de {pais} rechaza las nuevas normas de las tiendas",
+          "texto": "Todo sigue como estaba. {leyTiendas}"
+        },
+        "tiendasCierran": {
+          "nombre": "Protesta de las tiendas",
+          "titular": "Las tiendas de barrio de {pais} cierran para protestar",
+          "texto": "Sus dueños creen que la nueva ley les quitará clientes."
+        },
+        "ayudaTiendas": {
+          "nombre": "Ayudas a las tiendas",
+          "titular": "Cambian las ayudas a las tiendas de barrio de {pais}",
+          "texto": "{ayudaTiendas}"
+        },
+        "cadenaPide": {
+          "nombre": "Una cadena quiere abrir",
+          "titular": "Una cadena de {cadenaPais} quiere abrir {cadenaTiendas} tiendas grandes en {pais}",
+          "texto": "Daría {cadenaEmpleos} empleos y quitaría clientes a las tiendas de barrio. Hay que contestar antes del {cadenaFecha} en Economía › Comercio interior."
+        },
+        "cadenaRespuesta": {
+          "nombre": "Respuesta a una cadena",
+          "titular": "El Gobierno contesta a la cadena de {cadenaPais}",
+          "texto": "{cadenaSalida}"
         }
       },
       "clases": {
@@ -5576,7 +5615,8 @@
           "educacion": "Ley de educación",
           "industria": "Plan industrial",
           "empresas": "Operación con una gran empresa",
-          "tratado": "Tratado de libre comercio"
+          "tratado": "Tratado de libre comercio",
+          "tiendas": "Ley del comercio"
         }
       },
       "fijar": {
@@ -6598,7 +6638,9 @@
         "sanidad": "Se vota el {fecha}.",
         "educacion": "Se vota el {fecha}.",
         "industria": "Se vota el {fecha}.",
-        "tratado": "Se vota el {fecha}."
+        "tratado": "Se vota el {fecha}.",
+        "tiendas": "Se vota el {fecha}.",
+        "empresas": "Se vota el {fecha}."
       },
       "explicar": "Campaña para explicarla: {votos} votos por {coste}",
       "pendiente": "Votación: {ley}",
@@ -8147,7 +8189,8 @@
         "espionaje": "Agentes secretos detenidos",
         "encargo": "Una gran obra bien hecha",
         "encargoMal": "Una gran obra con mucho retraso",
-        "encargoDejado": "Una gran obra a medias"
+        "encargoDejado": "Una gran obra a medias",
+        "cadena": "Una cadena de tiendas que no pudo abrir"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8784,7 +8827,8 @@
           "encargo": "{pais} decide quién hace {encargo}",
           "problemaObra": "Último día para decidir sobre la obra de {pais}: {encargo}",
           "finObra": "Fin previsto de la obra de {pais}: {encargo}",
-          "escandaloMarca": "Último día para responder al escándalo: {bien}"
+          "escandaloMarca": "Último día para responder al escándalo: {bien}",
+          "cadena": "Fin del plazo para contestar a la cadena de tiendas de {pais}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -16039,6 +16083,119 @@
         "rival": {
           "gana": "Las empresas del país venden lo mismo y pueden quedarse con parte de sus clientes durante un año.",
           "nada": "Casi no afecta a lo que vende el país."
+        }
+      }
+    },
+    "tiendas": {
+      "ver": "Ver el comercio interior",
+      "titulo": "Dónde se compra",
+      "nota": "Las tiendas de barrio dan más empleo y están cerca de todos. Las grandes superficies e internet son más baratas, pero les quitan clientes. Las compras por internet crecen cada año aunque no se cambie ninguna ley.",
+      "de100": "De cada 100 $ que se compran",
+      "sitios": {
+        "barrio": "Tiendas de barrio",
+        "grandes": "Grandes superficies",
+        "internet": "Internet"
+      },
+      "alAnio": "{n} al año",
+      "cifras": {
+        "lejos": "Personas sin una tienda cerca",
+        "lejosQue": "Cuantas menos tiendas de barrio quedan, más personas tienen que ir lejos a comprar. Molesta a la población.",
+        "hasta": "Lo que ya se nota",
+        "hastaPrecios": "precios {n}",
+        "precios": "Precios",
+        "empleo": "Empleo",
+        "sector": "Sector del comercio",
+        "tasa": "Cobra el Estado al año",
+        "popularidad": "Popularidad",
+        "cierre": "Riesgo de protesta",
+        "cierreQue": "La probabilidad de que las tiendas de barrio cierren unos días para protestar."
+      },
+      "leyesTitulo": "Leyes del comercio",
+      "hoy": "Así es ahora",
+      "leyes": {
+        "horario": {
+          "nombre": "Horarios",
+          "que": "Con más horas abiertas se vende más y se contrata a más personas, pero las tiendas pequeñas no pueden abrir tanto.",
+          "niveles": {
+            "0": "Cerrado los domingos",
+            "1": "Algunos domingos al año",
+            "2": "Domingos en zonas turísticas",
+            "3": "Libertad de horarios"
+          }
+        },
+        "grandes": {
+          "nombre": "Permisos para grandes superficies",
+          "que": "Bajan los precios y hacen crecer el sector. A cambio, cierran tiendas de barrio y se pierde empleo en ellas.",
+          "niveles": {
+            "0": "Casi ninguno",
+            "1": "Con límites",
+            "2": "Libres"
+          }
+        },
+        "internet": {
+          "nombre": "Venta por internet",
+          "que": "Con las mismas normas que una tienda, internet crece más despacio. La tasa a los repartos da dinero al Estado y sube un poco los precios.",
+          "niveles": {
+            "0": "Sin normas propias",
+            "1": "Las mismas normas que una tienda",
+            "2": "Con tasa a los repartos"
+          }
+        }
+      },
+      "enCinco": "Dentro de cinco años",
+      "siSigue": "Sin cambios",
+      "siCambia": "Con la ley nueva",
+      "gusta": {
+        "titulo": "Qué opinan",
+        "clientes": "Quienes compran",
+        "tenderos": "Tiendas de barrio",
+        "empleados": "Trabajadores de las tiendas"
+      },
+      "sinCambios": "Al escoger otro nivel se ve lo que cambiaría y lo que votaría el Parlamento.",
+      "enTramite": "Hay una ley en trámite, que se vota el {fecha}. {que}.",
+      "espera": "La última ley es reciente. Se puede presentar otra desde el {fecha}.",
+      "presentar": "Llevar al Parlamento (se vota el {fecha})",
+      "decretar": "Aprobar la ley",
+      "deshacer": "Dejarlo como está",
+      "ayuda": {
+        "titulo": "Ayudas a las tiendas de barrio",
+        "nota": "Dinero para reformar el local, vender también por internet y pagar el alquiler. Conservan más clientes mientras dura.",
+        "niveles": {
+          "0": "Ninguna",
+          "1": "Poca",
+          "2": "Media",
+          "3": "Mucha"
+        },
+        "gratis": "Sin coste",
+        "aprobar": "Aprobar la ayuda",
+        "quitar": "Quitar la ayuda"
+      },
+      "cadena": {
+        "titulo": "Una cadena de {pais} quiere abrir en el país",
+        "nota": "Abriría {n} tiendas grandes y daría {empleos} empleos. Hay que contestar antes del {fecha}; si no, se va a otro país.",
+        "si": "Permitirlo",
+        "condiciones": "Permitirlo con condiciones",
+        "no": "No permitirlo",
+        "da": "Da {n} empleos",
+        "pierden": "Las tiendas de barrio pierden {n} puntos de lo que venden",
+        "acepta": "Tiene que comprar productos del país y abrir lejos de las zonas con tiendas. Acepta con una probabilidad del {n}",
+        "nada": "Todo sigue igual. Molesta a {pais}",
+        "popularidad": "Popularidad: {n}"
+      },
+      "noticia": {
+        "ayuda": {
+          "0": "El Estado deja de pagarla.",
+          "1": "El Estado pagará una parte pequeña de las reformas.",
+          "2": "El Estado pagará una parte de las reformas y de los alquileres.",
+          "3": "El Estado pagará casi todas las reformas y una parte de los alquileres."
+        },
+        "cadena": {
+          "si": "El Gobierno lo permite y empiezan las obras.",
+          "no": "El Gobierno no lo permite.",
+          "condiciones": {
+            "bien": "El Gobierno pone condiciones y la cadena las acepta.",
+            "mal": "El Gobierno pone condiciones y la cadena prefiere otro país."
+          }
         }
       }
     }

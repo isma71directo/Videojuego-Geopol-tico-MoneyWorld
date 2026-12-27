@@ -59,6 +59,8 @@ import {
 import { pideDe, votarTratado } from './decidir-tratados';
 import { preverVotoTratado, type PideTratado } from './negociar-tratados';
 import { preverVotoIndustria, votarIndustria } from './decidir-industria';
+import { loQueCambia, preverVotoTiendas, tiendasDesde, votarTiendas } from './decidir-tiendas';
+import { conTiendas, type CambioTiendas } from './tiendas';
 import { recordarle } from './personajes';
 import { cambioLaboral, type Agente, type CambioLaboral } from './laboral';
 import { familiasDesde, preverVotoFamilias, votarFamilias } from './ley-familias';
@@ -209,6 +211,12 @@ export interface TramiteTratado extends EnTramite {
   cambio: PideTratado;
 }
 /** Las leyes con palancas: se presentan con lo que cambian. */
+/** Una ley sobre las tiendas (0.60.3): horarios, grandes superficies o venta por internet. */
+export interface TramiteTiendas extends EnTramite {
+  via: 'tiendas';
+  cambio: CambioTiendas;
+  campana?: number;
+}
 export type TramiteDePalancas =
   | TramiteMigracion
   | TramiteFamilias
@@ -218,6 +226,7 @@ export type TramiteDePalancas =
   | TramiteEducacion
   | TramiteIndustria
   | TramiteEmpresas
+  | TramiteTiendas
   | TramiteTratado;
 export type Tramite = TramiteLey | TramiteImpuestos | TramiteDePalancas;
 
@@ -317,6 +326,7 @@ export function preverTramite(estado: EstadoPais, tramite: Tramite): PrevisionVo
   if (tramite.via === 'sanidad') return preverVotoSanidad(estado, tramite.cambio, tramite);
   if (tramite.via === 'educacion') return preverVotoEducacion(estado, tramite.cambio, tramite);
   if (tramite.via === 'industria') return preverVotoIndustria(estado, tramite.cambio, tramite);
+  if (tramite.via === 'tiendas') return preverVotoTiendas(estado, tramite.cambio, tramite);
   if (tramite.via === 'empresas') return preverVotoEmpresas(estado, tramite.cambio, tramite);
   if (tramite.via === 'tratado') return preverVotoTratado(estado, tramite.cambio, tramite);
   return votoDeLaMedida(estado as ConGobierno, tramite.ley, tramite.via, tramite.campana);
@@ -655,6 +665,7 @@ export const sePuedeRetirar = ({ via }: Pick<Tramite, 'via'>): boolean =>
   via === 'sanidad' ||
   via === 'educacion' ||
   via === 'industria' ||
+  via === 'tiendas' ||
   via === 'empresas' ||
   via === 'tratado';
 
@@ -681,6 +692,10 @@ export const sanidadEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteSanidad | null =>
   (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteSanidad => x.via === 'sanidad') ?? null;
+export const tiendasEnTramite = (
+  gabinete: Pick<Gabinete, 'mesa'> | undefined,
+): TramiteTiendas | null =>
+  (gabinete?.mesa?.tramites ?? []).find((x): x is TramiteTiendas => x.via === 'tiendas') ?? null;
 export const industriaEnTramite = (
   gabinete: Pick<Gabinete, 'mesa'> | undefined,
 ): TramiteIndustria | null =>
@@ -740,6 +755,23 @@ export function registrarIndustria(
     vale ? { ...pide } : null,
     null,
     (cambio) => votarIndustria(partida, pais, cambio, azar),
+  );
+}
+/** Una ley sobre las tiendas: se vota unas semanas después (o vale desde hoy, donde no se vota). */
+export function registrarTiendas(
+  partida: Partida,
+  pide: CambioTiendas,
+  azar: Azar,
+): { hecho?: Acontecimiento; tramite?: TramiteTiendas } | null {
+  const pais = partida.jugador.paisId;
+  const estado = partida.paises[pais];
+  const cambio = conTiendas(estado) ? loQueCambia(estado.tiendas, pide) : {};
+  return registrarDePalancas<TramiteTiendas>(
+    partida,
+    'tiendas',
+    Object.keys(cambio).length ? cambio : null,
+    estado ? tiendasDesde(estado, partida.fecha) : null,
+    (x) => votarTiendas(partida, pais, x, azar),
   );
 }
 /** Un tratado de libre comercio con todo cerrado: se firma y se lleva al Parlamento. */
@@ -991,6 +1023,11 @@ function resolverTramite(partida: Partida, pais: string, tramite: Tramite, azar:
   if (tramite.via === 'industria') {
     const { cambio, vota: fecha, campana } = tramite;
     votarIndustria(partida, pais, cambio, azar, { fecha, campana });
+    return;
+  }
+  if (tramite.via === 'tiendas') {
+    const { cambio, vota: fecha, campana } = tramite;
+    votarTiendas(partida, pais, cambio, azar, { fecha, campana });
     return;
   }
   if (tramite.via === 'tratado') {

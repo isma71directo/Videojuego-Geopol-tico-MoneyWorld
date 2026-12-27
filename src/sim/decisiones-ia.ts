@@ -325,6 +325,13 @@ export const DECISIONES_HACIENDA = {
   concursoAjeno: 'exteriores',
   concursoGana: 'exteriores',
   concursoPierde: 'exteriores',
+  // Las tiendas del país (src/sim/decidir-tiendas.ts).
+  leyTiendas: 'industria',
+  leyTiendasRechazada: 'industria',
+  tiendasCierran: 'industria',
+  ayudaTiendas: 'industria',
+  cadenaPide: 'industria',
+  cadenaRespuesta: 'industria',
   // La fama de los productos (src/sim/marcas.ts).
   marcaPlan: 'industria',
   marcaEscandalo: 'industria',
@@ -564,6 +571,7 @@ export function anotarDecision(
     recursos?: Acontecimiento['recursos'];
     ramas?: Acontecimiento['ramas'];
     industria?: Acontecimiento['industria'];
+    tiendas?: Acontecimiento['tiendas'];
     empresa?: Acontecimiento['empresa'];
     comercio?: Acontecimiento['comercio'];
     imagen?: Acontecimiento['imagen'];
@@ -616,6 +624,7 @@ export function anotarDecision(
     ...(datos.recursos ? { recursos: datos.recursos } : {}),
     ...(datos.ramas ? { ramas: datos.ramas } : {}),
     ...(datos.industria ? { industria: datos.industria } : {}),
+    ...(datos.tiendas ? { tiendas: datos.tiendas } : {}),
     ...(datos.empresa ? { empresa: datos.empresa } : {}),
     ...(datos.comercio ? { comercio: datos.comercio } : {}),
     ...(datos.imagen ? { imagen: datos.imagen } : {}),

@@ -54,6 +54,7 @@ import type { Embajadas } from './embajadas';
 import type { Pacto } from './pactos-paises';
 import type { Tension } from './tension';
 import { ponerImagen, type ImagenPais } from './imagen';
+import { ponerTiendas, type Tiendas } from './tiendas';
 import { ponerSecretos, type Secretos } from './secretos';
 import type { DiplomaciaPais } from './viajes';
 import { libertadesDe } from './relaciones';
@@ -285,6 +286,8 @@ export interface EstadoPais extends ValoresIniciales {
   imagen?: ImagenPais;
   /** Sus diplomáticos, sus visitas y sus cumbres (Fase 59); solo el país del jugador. */
   diplomacia?: DiplomaciaPais;
+  /** Dónde se compra y con qué leyes (0.60.3); solo el país del jugador. */
+  tiendas?: Tiendas;
   /** El servicio secreto del país del jugador (Fase 60). */
   secretos?: Secretos;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
@@ -468,6 +471,7 @@ export function ponerElMundo(partida: Partida): void {
   ponerImagen(partida, libertadesDe);
   ponerDiplomacia(partida);
   ponerSecretos(partida);
+  ponerTiendas(partida);
 }
 
 /**

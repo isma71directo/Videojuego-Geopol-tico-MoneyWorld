@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.60.2",
-  "actualizado": "2026-12-27T12:24:06Z",
+  "actualizado": "2026-12-27T12:36:19Z",
   "faseActiva": "fase-60",
   "ultimaSesion": {
     "fecha": "2026-12-27",
-    "resumen": "Segunda ronda del comercio, segunda parte (v0.60.2): grandes encargos de otros países, con lo que ayuda el Gobierno y las obras. La Fase 60 sigue abierta (servicio secreto y agentes, hechos).",
-    "siguientePaso": "f59-a5: comercio interior (tiendas, grandes superficies, horarios e internet); después f59-a6: aduanas, y se cierra la 0.60.3.",
+    "resumen": "Segunda ronda de mejoras del comercio (0.60.3, en marcha). Marcas: fama de los productos, inversión, sello de calidad y escándalos. Comercio interior: dónde se compra, leyes de horarios, grandes superficies e internet que vota el Parlamento, ayudas a las tiendas de barrio y cadenas de otros países que quieren abrir.",
+    "siguientePaso": "f59-a6: las aduanas (cuánto se controla, contrabando y retrasos) y cerrar la 0.60.3.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.2 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) de la Fase 60 (77 a 83) y de la segunda ronda del comercio (84 a 89), escritas en el chat; sin respuesta se hace la opción A.",
@@ -3008,10 +3008,10 @@
           "id": "f59-a5",
           "titulo": "Comercio interior: tiendas, grandes superficies, horarios y ventas por internet",
           "version": "0.60.3",
-          "estado": "en-curso",
+          "estado": "hecha",
           "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
           "fecha": "2026-12-27",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f59-a6",

@@ -36,6 +36,7 @@ import type { HechoComercio } from './decidir-comercio';
 import type { HechoEmpresa } from './decidir-empresas';
 import { ganasDeIrse, irse, quienSeIria } from './traslados';
 import type { HechoIndustria } from './decidir-industria';
+import type { HechoTiendas } from './decidir-tiendas';
 import type { HechoRamas } from './decidir-ramas';
 import type { HechoRecursos } from './decidir-recursos';
 import { conEnergia, riesgoNuclear } from './energia';
@@ -194,6 +195,8 @@ export interface Acontecimiento {
   ramas?: HechoRamas;
   /** Un plan industrial (src/sim/decidir-industria.ts). */
   industria?: HechoIndustria;
+  /** Las tiendas del país (src/sim/decidir-tiendas.ts). */
+  tiendas?: HechoTiendas;
   /** Una gran empresa (src/sim/decidir-empresas.ts). */
   empresa?: HechoEmpresa;
   /** El comercio con otro país (src/sim/decidir-comercio.ts). */

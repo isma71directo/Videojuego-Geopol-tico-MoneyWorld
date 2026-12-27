@@ -96,6 +96,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   concurso: 'concurso',
   encargo: 'grua',
   escandaloMarca: 'advertencia',
+  cadena: 'tienda',
   problemaObra: 'advertencia',
   finObra: 'grua',
   oferta: 'reloj-arena',
@@ -117,6 +118,7 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'oferta',
   'problemaObra',
   'escandaloMarca',
+  'cadena',
   'promesa',
   'peticion',
   'invitacion',
@@ -218,6 +220,8 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         ir: 'comercio/contratos',
       };
     }
+    case 'cadena':
+      return { texto: texto({ pais: nombrePais(x.cadena.de) }), ir: 'tiendas/tiendas' };
     case 'escandaloMarca':
       return { texto: texto({ bien: bienEnFrase(x.bien) }), ir: 'politicaComercial/marcas' };
     case 'encargo':

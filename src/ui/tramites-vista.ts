@@ -22,6 +22,7 @@ import { nombreAduana } from './nombres-aranceles';
 import { describirCapitulos } from './nombres-tratados';
 import { describirEmpresa } from './nombres-empresas';
 import { describirPlan } from './nombres-industria';
+import { describirTiendas } from './nombres-tiendas';
 import { describirLaboral } from './nombres-laborales';
 import { describirPensiones } from './nombres-pensiones';
 import { describirEducacion } from './nombres-educacion';
@@ -40,6 +41,7 @@ export interface OpcionesTramites {
 function cambiosDe(tramite: Tramite, estado: EstadoPais): string[] {
   if (tramite.via === 'impuestos') return tramite.cambios.map(describirCambio);
   if (tramite.via === 'industria') return [describirPlan(tramite.cambio)];
+  if (tramite.via === 'tiendas') return describirTiendas(tramite.cambio);
   if (tramite.via === 'empresas') return [describirEmpresa(tramite.cambio, estado)];
   if (tramite.via === 'tratado') {
     const { con, abre } = tramite.cambio;

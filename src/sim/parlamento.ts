@@ -89,6 +89,7 @@ export type LeyVotada =
   | 'sanidad'
   | 'educacion'
   | 'industria'
+  | 'tiendas'
   | 'empresas'
   | 'tratado'
   | 'pacto'

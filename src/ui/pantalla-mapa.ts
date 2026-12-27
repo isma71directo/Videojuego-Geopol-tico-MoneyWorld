@@ -140,6 +140,7 @@ import { mirarReserva, vistaReservas } from './almacen-vista';
 import { mirarEncargo, vistaEncargos } from './encargos-vista';
 import { mirarLimite, vistaLimites } from './limites-vista';
 import { mirarMarca, vistaMarcas } from './marcas-vista';
+import { vistaTiendas } from './tiendas-vista';
 import {
   elegirProducto,
   mirarProductoEnElMapa,
@@ -1350,6 +1351,11 @@ export function abrirPantallaMapa(
       void abrirElemento('comercio', 'encargos');
     },
   });
+  const verTiendas = {
+    texto: t('juego.tiendas.ver'),
+    ir: 'tiendas/tiendas',
+    alPulsar: () => void abrirElemento('tiendas', 'tiendas'),
+  };
   const verMarca = (bien: BienDeSector): typeof verContratos => ({
     texto: t('juego.marcas.ver'),
     ir: 'politicaComercial/marcas',
@@ -1522,6 +1528,7 @@ export function abrirPantallaMapa(
       return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
     if (hecho && DE_RESERVAS.includes(hecho.tipo)) return verReservas;
+    if (hecho?.tiendas && !hecho.votacion) return verTiendas;
     if (hecho?.comercio?.marca) return verMarca(hecho.comercio.marca.bien);
     if (hecho?.comercio?.encargo) return verEncargo(hecho.comercio.encargo.id);
     if (hecho?.tipo.startsWith('limite')) return verLimites;
@@ -2251,6 +2258,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'marcas',
       () => vistaMarcas({ ...gobierno, irAProducto: mirarElProducto }).elemento,
     );
+    ponerContenidoPestana('tiendas', 'tiendas', () => vistaTiendas(gobierno).elemento);
     // Cómo se lleva con los demás países, y su imagen en el mundo (Fase 58).
     const deDiplomacia = {
       ...gobierno,

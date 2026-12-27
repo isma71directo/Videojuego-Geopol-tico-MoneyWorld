@@ -26,6 +26,7 @@ import { cifrasDeImagen, datosDeDiplomacia, datosDeImagen } from './nombres-dipl
 import { datosDeSecretos } from './nombres-secretos';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
+import { datosDeTiendas } from './nombres-tiendas';
 import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
 import { cifrasDeRecursos, datosDeRecursos } from './nombres-recursos';
 import { cifrasDeVivienda, datosDeVivienda } from './nombres-vivienda';
@@ -138,6 +139,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeRecursos(hecho, pais),
     ...datosDeRamas(hecho),
     ...datosDeIndustria(hecho),
+    ...datosDeTiendas(hecho),
     ...datosDeEmpresas(hecho),
     ...datosDeComercio(hecho),
     ...datosDeImagen(hecho),
@@ -648,6 +650,12 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   concursoAjeno: 'concurso',
   concursoGana: 'concurso',
   concursoPierde: 'concurso',
+  leyTiendas: 'tienda',
+  leyTiendasRechazada: 'parlamento',
+  tiendasCierran: 'persiana',
+  ayudaTiendas: 'tienda',
+  cadenaPide: 'tienda',
+  cadenaRespuesta: 'tienda',
   marcaPlan: 'sello',
   marcaEscandalo: 'advertencia',
   marcaSalida: 'sello',
@@ -916,6 +924,7 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   concursoNadie: 'desacuerdo',
   concursoGana: 'firmaAcuerdo',
   concursoPierde: 'desacuerdo',
+  cadenaPide: 'propuesta',
   marcaPlan: 'firmaAcuerdo',
   marcaEscandalo: 'desacuerdo',
   encargoAbre: 'propuesta',
@@ -1001,6 +1010,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
       : [
           t(`juego.hechos.tipos.${hecho.tipo}.${textoDeEmpresa(hecho)}`, {
             ...datosDeEmpresas(hecho),
+            ...datosDeTiendas(hecho),
             ...datosDeComercio(hecho),
             ...datosDeImagen(hecho),
             ...datosDeDiplomacia(hecho),

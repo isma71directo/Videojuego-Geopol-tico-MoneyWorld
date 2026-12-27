@@ -13,6 +13,7 @@ import {
   registrarEmpresas,
   registrarTratado,
   registrarIndustria,
+  registrarTiendas,
   registrarPoliticaEducativa,
   registrarSanidad,
   registrarMigracion,
@@ -45,6 +46,7 @@ import { decidirContratos, type AccionContratos } from './decidir-contratos';
 import { decidirInversores, type AccionInversores } from './decidir-inversores';
 import { decidirEmpresas, hayQueVotar, type AccionEmpresas } from './decidir-empresas';
 import { decidirIndustria, type AccionIndustria } from './decidir-industria';
+import { decidirTiendas, type AccionTiendas } from './decidir-tiendas';
 import { decidirRamas, type AccionRamas } from './decidir-ramas';
 import { decidirRecursos, type AccionRecursos } from './decidir-recursos';
 import { decidirInfraestructuras, type AccionInfra } from './decidir-infraestructuras';
@@ -94,6 +96,8 @@ export type AccionGobierno =
   | { tipo: 'sectores'; accion: AccionRamas }
   /** Los planes industriales (Fase 53): los grandes se votan. */
   | { tipo: 'industria'; accion: AccionIndustria }
+  /** Las tiendas del país (0.60.3): las leyes se votan. */
+  | { tipo: 'tiendas'; accion: AccionTiendas }
   /** Las grandes empresas (Fase 54): lo grande se vota. */
   | { tipo: 'empresas'; accion: AccionEmpresas }
   /** La inversión de otros países y las fusiones (Fase 55): sin votación. */
@@ -183,6 +187,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
       return decidirRecursos(partida, pais, accion.accion) !== null;
     case 'sectores':
       return decidirRamas(partida, pais, accion.accion) !== null;
+    case 'tiendas':
+      return 'cambio' in accion.accion
+        ? registrarTiendas(partida, accion.accion.cambio, azar) !== null
+        : decidirTiendas(partida, pais, accion.accion, azar) !== null;
     case 'industria':
       return 'plan' in accion.accion && accion.accion.plan.tamano === 'grande'
         ? registrarIndustria(partida, accion.accion.plan, azar) !== null

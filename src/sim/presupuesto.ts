@@ -176,6 +176,7 @@ export const TRANSVERSALES_NUEVOS = [
   'sectores',
   'empresas',
   'comercio',
+  'tiendas',
 ] as const;
 export type TransversalNuevo = (typeof TRANSVERSALES_NUEVOS)[number];
 

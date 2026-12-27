@@ -1,0 +1,141 @@
+{
+  "$comentario": "Las tiendas del país (0.60.3): de cada 100 $ que se compran, cuántos en tiendas de barrio, en grandes superficies y por internet, y las leyes de 2010 (horario 0–3, permisos 0–2, internet 0–2). Primero, según lo rico que es el país.",
+  "porRenta": {
+    "bajo": [95, 5, 0],
+    "medio-bajo": [85, 15, 0],
+    "medio-alto": [64, 35, 1],
+    "alto": [38, 57, 5]
+  },
+  "leyesPorRenta": {
+    "bajo": [3, 1, 0],
+    "medio-bajo": [3, 1, 0],
+    "medio-alto": [3, 2, 0],
+    "alto": [2, 1, 0]
+  },
+  "de2010": {
+    "ESP": [48, 49, 3],
+    "FRA": [30, 64, 6],
+    "DEU": [27, 65, 8],
+    "GBR": [22, 68, 10],
+    "USA": [15, 78, 7],
+    "ITA": [56, 42, 2],
+    "PRT": [44, 54, 2],
+    "NLD": [30, 62, 8],
+    "BEL": [34, 62, 4],
+    "AUT": [30, 64, 6],
+    "CHE": [30, 63, 7],
+    "SWE": [24, 68, 8],
+    "NOR": [28, 64, 8],
+    "DNK": [26, 65, 9],
+    "FIN": [24, 69, 7],
+    "IRL": [30, 65, 5],
+    "GRC": [66, 32, 2],
+    "POL": [46, 51, 3],
+    "JPN": [40, 54, 6],
+    "KOR": [36, 53, 11],
+    "CHN": [62, 35, 3],
+    "IND": [93, 7, 0],
+    "BRA": [52, 46, 2],
+    "MEX": [55, 44, 1],
+    "ARG": [58, 41, 1],
+    "RUS": [60, 38, 2],
+    "TUR": [70, 29, 1],
+    "MAR": [84, 16, 0],
+    "EGY": [90, 10, 0],
+    "AUS": [22, 74, 4],
+    "CAN": [20, 77, 3],
+    "ZAF": [38, 61, 1]
+  },
+  "leyes2010": {
+    "ESP": [1, 1, 0],
+    "FRA": [1, 0, 1],
+    "DEU": [0, 1, 1],
+    "GBR": [2, 1, 0],
+    "USA": [3, 2, 0],
+    "ITA": [1, 1, 0],
+    "PRT": [2, 1, 0],
+    "NLD": [1, 1, 0],
+    "BEL": [1, 0, 0],
+    "AUT": [0, 1, 0],
+    "CHE": [0, 1, 0],
+    "NOR": [0, 1, 0],
+    "SWE": [3, 1, 0],
+    "FIN": [2, 1, 0],
+    "DNK": [1, 0, 0],
+    "IRL": [3, 1, 0],
+    "GRC": [1, 1, 0],
+    "POL": [2, 2, 0],
+    "JPN": [3, 1, 0],
+    "KOR": [3, 1, 0],
+    "IND": [3, 0, 0],
+    "CAN": [3, 2, 0],
+    "AUS": [2, 1, 0]
+  },
+  "$comentarioInternet": "Lo que crecen solas las compras por internet: hasta cuántos puntos de más, según lo rico que es el país, y en cuántos años se hace casi todo el camino.",
+  "internet": {
+    "llega": { "bajo": 3, "medio-bajo": 6, "medio-alto": 14, "alto": 20 },
+    "anios": 14
+  },
+  "$comentarioLeyes": "Cada ley, de lo más cerrado a lo más libre (internet: de sin normas a con tasa). «grandes»: los puntos que ganan o pierden las grandes superficies; «internet»: lo que multiplica lo que crece internet; «barrio»: lo que se quita a los demás y se queda en las tiendas de barrio; «empleo»: puestos (parte de los que trabajan, en %); «precios», en %; «turismo» y «sector»: lo que cambia su sector, en %.",
+  "leyes": {
+    "horario": {
+      "grandes": [-3, 0, 2, 5],
+      "empleo": [-0.05, 0, 0.05, 0.13],
+      "precios": [0.05, 0, -0.03, -0.1],
+      "sector": [-0.4, 0, 0.4, 0.9]
+    },
+    "grandes": {
+      "grandes": [-5, 0, 6],
+      "empleo": [0, 0, 0.02],
+      "precios": [0.1, 0, -0.08],
+      "sector": [-0.3, 0, 0.5]
+    },
+    "internet": {
+      "grandes": [0, 0, 1],
+      "crece": [1, 0.85, 0.6],
+      "empleo": [0, 0.01, 0.02],
+      "precios": [0, 0.03, 0.1],
+      "sector": [0, -0.05, -0.2]
+    }
+  },
+  "$comentarioAyuda": "Ayudar a las tiendas de barrio: lo que cuesta al año (parte de lo que se compra en ellas), los puntos que conservan y lo que gusta a sus dueños.",
+  "ayuda": { "cuesta": [0, 0.002, 0.005, 0.01], "barrio": [0, 2, 4, 6], "gusta": [0, 1.2, 2.2, 3] },
+  "$comentarioTasa": "La tasa a los repartos: la parte de lo que se compra por internet que cobra el Estado.",
+  "tasa": 0.025,
+  "$comentarioCompras": "La parte de lo que gastan los hogares que se compra en tiendas.",
+  "compras": 0.42,
+  "$comentarioEfectos": "Por cada 10 puntos que pasan de las tiendas de barrio a grandes superficies o a internet: precios (%), empleo (% de los que trabajan) y sector (%).",
+  "efectos": {
+    "grandes": { "precios": -0.3, "empleo": -0.11, "sector": 0.8 },
+    "internet": { "precios": -0.4, "empleo": -0.2, "sector": 1.2 }
+  },
+  "$comentarioLejos": "Las personas que no tienen una tienda cerca (%): lo de partida si todo fueran tiendas de barrio, y lo que baja cada punto de compras en ellas; y lo que quita cada una de esas personas de más, en popularidad.",
+  "lejos": { "nadie": 24, "porPunto": 0.42, "popularidad": 0.35, "maximo": 24 },
+  "$comentarioTarda": "En cuántos meses se hace la mayor parte de un cambio.",
+  "tarda": 30,
+  "$comentarioGusta": "Lo que gusta subir un paso cada ley a quien compra, a los dueños de las tiendas de barrio y a quienes trabajan en ellas; y lo que pesa cada uno en la popularidad.",
+  "gusta": {
+    "horario": [1.4, -1.8, -1.5],
+    "grandes": [1.1, -2.6, 0.3],
+    "internet": [-1.2, 1.8, 0.5]
+  },
+  "pesan": [1.1, 0.75, 0.45],
+  "$comentarioVoto": "Como las demás leyes: src/sim/config/industria.json («voto»). «meses»: los que pasan entre una ley y la siguiente.",
+  "voto": { "base": 0.03, "porPopularidad": 0.035 },
+  "meses": 12,
+  "$comentarioCierre": "Que las tiendas de barrio cierren unos días en protesta: desde cuánto les molesta una ley, la probabilidad por cada punto y la mayor; y lo que quita.",
+  "cierre": { "desde": 1.5, "porPunto": 0.16, "maximo": 0.75, "popularidad": -1.2 },
+  "$comentarioCadena": "Una gran cadena de otro país quiere abrir tiendas: la probabilidad cada mes (por permisos: casi ninguno, con límite o libres), los puntos que ganaría, los días para contestar y cada cuántos meses como mucho. «condiciones»: la probabilidad de que las acepte, lo que quita menos a las de barrio, los puestos de más y lo que sube la industria de los alimentos.",
+  "cadena": {
+    "mes": [0, 0.03, 0.05],
+    "puntos": [1.5, 4],
+    "dias": 30,
+    "espera": 18,
+    "empleos": 0.0009,
+    "invierte": 0.0008,
+    "de": ["FRA", "DEU", "USA", "GBR", "SWE", "NLD", "ESP", "PRT", "JPN", "ZAF"],
+    "si": { "popularidad": [0.5, -0.45] },
+    "condiciones": { "acepta": 0.62, "quita": 0.55, "alimentos": 0.004, "popularidad": 0.35 },
+    "no": { "popularidad": -0.1, "relacion": [-3, 12] }
+  }
+}

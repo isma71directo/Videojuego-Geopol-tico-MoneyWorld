@@ -60,7 +60,8 @@
         "sectores",
         "comercio",
         "politicaComercial",
-        "rutas"
+        "rutas",
+        "tiendas"
       ]
     },
     {
@@ -266,6 +267,12 @@
         "politica": 57,
         "exportaciones": 57,
         "tratados": 57
+      }
+    },
+    "tiendas": {
+      "icono": "tienda",
+      "pestanas": {
+        "tiendas": 57
       }
     },
     "diplomacia": {

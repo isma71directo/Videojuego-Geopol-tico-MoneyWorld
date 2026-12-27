@@ -252,6 +252,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       diplomacia: { diplomaticos: expect.any(Number) },
       // (Y su servicio secreto, Fase 60.)
       secretos: partida.paises.ESP!.secretos,
+      // (Y dónde se compra, 0.60.3.)
+      tiendas: partida.paises.ESP!.tiendas,
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
       // Y su ley laboral (Fase 37).
