@@ -33,7 +33,12 @@ import { nivelDeTension } from '../src/sim/tension';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
 import { mirarRelacion } from '../src/ui/diplomacia-vista';
 import { detalleDe, titularDe } from '../src/ui/hechos-vista';
-import { mirarOperacion, vistaOperaciones } from '../src/ui/operaciones-vista';
+import {
+  mirarDentro,
+  mirarOperacion,
+  vistaEnMarcha,
+  vistaOperaciones,
+} from '../src/ui/operaciones-vista';
 
 const conjunto = JSON.parse(readFileSync('public/data/paises-2010.json', 'utf8')) as ConjuntoPaises;
 const gobiernos = (
@@ -347,8 +352,8 @@ describe('si se descubre', () => {
 });
 
 describe('la pantalla y las noticias', () => {
-  const ver = (partida: Partida, orden = vi.fn()) => {
-    const vista = vistaOperaciones({
+  const ver = (partida: Partida, orden = vi.fn(), cual = vistaOperaciones) => {
+    const vista = cual({
       partida,
       decidir: orden,
     } as unknown as Parameters<typeof vistaOperaciones>[0]);
@@ -372,14 +377,23 @@ describe('la pantalla y las noticias', () => {
       tipo: 'secretos',
       accion: { operacion: { tipo: 'desacreditar', a: 'VEN', como: 'cuidado' } },
     });
-    vista.querySelector<HTMLElement>('[data-foco="donde-true"]')!.click();
-    expect(vista.querySelectorAll('.secretos__operacion')).toHaveLength(DENTRO.length);
+    mirarDentro(true);
+    const propio = ver(partida).vista;
+    expect(propio.querySelectorAll('.secretos__operacion')).toHaveLength(DENTRO.length);
+    mirarDentro(false);
   });
   it('un caso descubierto sale arriba, con sus tres respuestas', () => {
     const partida = nueva();
     const c = descubrir(partida, 'ESP', { tipo: 'sobornar', a: 'VEN', agentes: 2 }, true);
     empezar(partida, 'desacreditar', 'MAR');
-    const { vista, orden } = ver(partida);
+    // En el país donde ha sido, y en «En marcha» con las demás.
+    mirarRelacion(partida, 'MAR');
+    const deMar = ver(partida).vista;
+    expect(deMar.querySelector('[data-parte="caso"]')).toBeNull();
+    expect(deMar.querySelectorAll('[data-parte="marcha"] li')).toHaveLength(1);
+    mirarRelacion(partida, 'VEN');
+    expect(ver(partida).vista.querySelector('[data-parte="caso"]')).not.toBeNull();
+    const { vista, orden } = ver(partida, vi.fn(), vistaEnMarcha);
     expect(vista.querySelector('section')!.dataset.parte).toBe('caso');
     expect(vista.querySelectorAll('[data-parte="caso"] .tiendas__salida')).toHaveLength(3);
     expect(vista.querySelector('[data-parte="marcha"] li')).not.toBeNull();

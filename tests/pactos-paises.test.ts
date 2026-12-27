@@ -39,7 +39,7 @@ import type { Invitacion } from '../src/sim/viajes';
 import { mirarRelacion } from '../src/ui/diplomacia-vista';
 import { entradasDe } from '../src/ui/entradas-agenda';
 import { detalleDe, titularDe } from '../src/ui/hechos-vista';
-import { vistaPactos } from '../src/ui/pactos-paises-vista';
+import { vistaPactos, vistaPactosEnVigor } from '../src/ui/pactos-paises-vista';
 
 const conjunto = JSON.parse(readFileSync('public/data/paises-2010.json', 'utf8')) as ConjuntoPaises;
 const gobiernos = (
@@ -298,12 +298,12 @@ describe('cumplir o romper', () => {
 });
 
 describe('la pestaña «Pactos»', () => {
-  function abrir(partida: Partida) {
+  function abrir(partida: Partida, vista = vistaPactos) {
     const decidir = vi.fn(({ accion }: { accion: AccionDiplomacia }) => {
       hacer(partida, accion);
       return Promise.resolve(true);
     });
-    const { elemento } = vistaPactos({ partida, decidir } as unknown as Parameters<
+    const { elemento } = vista({ partida, decidir } as unknown as Parameters<
       typeof vistaPactos
     >[0]);
     document.body.replaceChildren(elemento);
@@ -336,7 +336,12 @@ describe('la pestaña «Pactos»', () => {
     expect(parte('tratos').querySelectorAll('li')).toHaveLength(1);
     ponerPacto(partida, 'ESP', 'BRA', 'tecnologia');
     foco('pacto-defensa').click();
-    expect(parte('pactos').querySelectorAll('li')).toHaveLength(1);
+    // (En un país, los suyos; en «En vigor», los de todos.)
+    expect(parte('pactos').querySelectorAll('li')).toHaveLength(0);
+    const todos = abrir(partida, vistaPactosEnVigor);
+    expect(todos.parte('pactos').querySelectorAll('li')).toHaveLength(1);
+    expect(todos.parte('tratos').querySelectorAll('li')).toHaveLength(1);
+    expect(todos.elemento.textContent).not.toMatch(SUELTO);
     expect(elemento.textContent).not.toMatch(SUELTO);
   });
 
@@ -350,6 +355,9 @@ describe('la pestaña «Pactos»', () => {
       ...{ id: 'i1', de: 'BRA', desde: partida.fecha, hasta: sumarDias(partida.fecha, 20) },
       ...x,
     } as Invitacion;
+    mirarRelacion(partida, 'ARG');
+    expect(abrir(partida).parte('invitacion')).toBeNull();
+    mirarRelacion(partida, suya(partida).invitacion!.de);
     const { foco, parte } = abrir(partida);
     expect(parte('invitacion').textContent).not.toMatch(SUELTO);
     foco('invitacion-no').click();

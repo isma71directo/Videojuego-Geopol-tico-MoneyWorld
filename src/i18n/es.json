@@ -943,25 +943,41 @@
         "pestanas": {
           "relaciones": {
             "titulo": "Relaciones",
-            "texto": "Con quién se lleva bien o mal el país y por qué, los países prioritarios y lo que pasa en el mundo."
+            "texto": "Los países más cercanos y los más alejados, los prioritarios y lo que pasa en el mundo."
           },
           "imagen": {
             "titulo": "Imagen",
             "texto": "Cómo se ve al país en el mundo, por qué cambia, para qué sirve y las campañas de imagen."
           },
-          "acciones": {
-            "titulo": "Acciones",
-            "texto": "Qué se puede hacer con cada país: la embajada, las visitas oficiales y lo que hay en la agenda."
+          "visitas": {
+            "titulo": "Visitas",
+            "texto": "Las visitas y las cumbres que hay en la agenda, y las que están por contestar."
           },
           "cumbres": {
             "titulo": "Cumbres",
             "texto": "Organizar una cumbre: el tema, los invitados, quién iría y la probabilidad de que acabe en acuerdo."
+          },
+          "pais": {
+            "titulo": "Relación",
+            "texto": "Cómo es la relación con el país, por qué es así y con quién se lleva bien o mal."
+          },
+          "acciones": {
+            "titulo": "Acciones",
+            "texto": "Qué se puede hacer con el país: la embajada, las visitas oficiales y lo que hay en la agenda."
           }
         }
       },
       "pactos": {
         "titulo": "Pactos y conflictos",
         "pestanas": {
+          "vigor": {
+            "titulo": "En vigor",
+            "texto": "Los pactos firmados con todos los países, lo que se negocia y lo que otros proponen."
+          },
+          "conflictos": {
+            "titulo": "Conflictos",
+            "texto": "Estados que no todos reconocen, países enfrentados entre los que mediar y la tensión en el mundo."
+          },
           "pactos": {
             "titulo": "Pactos",
             "texto": "No agresión, defensa, tecnología, energía y extradición: lo que da cada pacto, a lo que obliga y si el otro país acepta."
@@ -969,10 +985,6 @@
           "presion": {
             "titulo": "Ayuda y presión",
             "texto": "Enviar dinero o alimentos, perdonar una deuda, llamar al embajador, expulsar diplomáticos o romper relaciones."
-          },
-          "conflictos": {
-            "titulo": "Conflictos",
-            "texto": "Estados que no todos reconocen, países enfrentados entre los que mediar y la tensión en el mundo."
           }
         }
       },
@@ -1303,17 +1315,25 @@
             "titulo": "El servicio",
             "texto": "Los medios del servicio secreto, sus agentes y dónde están."
           },
-          "redes": {
-            "titulo": "En otros países",
-            "texto": "Los agentes que hay en cada país, los contactos que consiguen y lo que se sabe de él."
+          "donde": {
+            "titulo": "Dónde hay agentes",
+            "texto": "Todos los países donde hay agentes y los contactos que tienen."
           },
-          "operaciones": {
-            "titulo": "Operaciones",
-            "texto": "Lo que se prepara a escondidas en otro país o en el propio, con la probabilidad de que salga bien y la de que se descubra."
+          "marcha": {
+            "titulo": "En marcha",
+            "texto": "Todas las operaciones que se preparan, las que hacen efecto y las que se han descubierto."
           },
           "contra": {
             "titulo": "Contraespionaje",
             "texto": "Los agentes de otros países que se descubren, qué se hace con ellos y los presos de los dos lados."
+          },
+          "redes": {
+            "titulo": "Agentes",
+            "texto": "Los agentes que hay en el país, los contactos que consiguen y lo que se sabe de él."
+          },
+          "operaciones": {
+            "titulo": "Operaciones",
+            "texto": "Lo que se prepara a escondidas en otro país o en el propio, con la probabilidad de que salga bien y la de que se descubra."
           }
         }
       }
@@ -14900,7 +14920,7 @@
       "prioritarios": {
         "titulo": "Países prioritarios",
         "nota": "Hasta tres países a los que se dedica más atención. La relación mejora poco a poco, cuesta dinero todos los meses y molesta a sus rivales.",
-        "ninguno": "No hay ningún país prioritario. Se escogen al abrir un país en la lista de relaciones.",
+        "ninguno": "No hay ningún país prioritario. Se escogen en la pestaña «Relación» de cada país.",
         "desde": "Desde el {fecha}",
         "gana": "Relación ganada",
         "alMes": "Al mes",
@@ -15344,7 +15364,8 @@
           "titulo": "En la agenda",
           "nada": "No hay visitas ni cumbres programadas.",
           "cumbre": "Cumbre sobre {tema}",
-          "paises": "{n} países"
+          "paises": "{n} países",
+          "nadaCon": "No hay ninguna visita programada con {pais}."
         },
         "cancelar": {
           "boton": "Cancelar",
@@ -15541,7 +15562,8 @@
           "texto": "Se pierde lo que da. {pais} lo recordará durante años ({n} puntos menos), y empeorarán la imagen y la popularidad.",
           "aceptar": "Romper el pacto"
         },
-        "secretos": "Los agentes saben lo que quiere: +{n} puntos."
+        "secretos": "Los agentes saben lo que quiere: +{n} puntos.",
+        "ningunoCon": "No hay ningún pacto en vigor con {pais}."
       },
       "verPresion": "Ver la ayuda y la presión",
       "verConflictos": "Ver los conflictos",
@@ -15732,6 +15754,20 @@
         "titulo": "Diplomacia",
         "relacion": "Relación con {pais}",
         "fecha": "{fecha}"
+      },
+      "desplegable": {
+        "general": "General",
+        "escogido": "Escogido",
+        "prioritarios": "Prioritarios",
+        "cercanos": "Los más cercanos",
+        "alejados": "Los más alejados",
+        "conPactos": "Con pactos",
+        "tensos": "Con tensión",
+        "agentes": "Con agentes",
+        "otro": "Otro país…",
+        "espera": "Espera respuesta",
+        "caso": "Hay una operación descubierta",
+        "propio": "Dentro del país"
       }
     },
     "secretos": {
@@ -15786,7 +15822,7 @@
         "titulo": "Dónde hay agentes",
         "nota": "Con el tiempo consiguen contactos: cuantos más, más se sabe del país.",
         "cuantos": "{n} agentes, {contactos} contactos de 100",
-        "ninguno": "No hay agentes en ningún país. Escoger uno abajo y enviar a los que no tienen tarea."
+        "ninguno": "No hay agentes en ningún país. Al abrir un país en la lista de la izquierda se pueden enviar los que no tienen tarea."
       },
       "red": {
         "titulo": "Agentes en el país",
@@ -16028,13 +16064,12 @@
           "suerte": "Sale bien: {sale} · Se descubre: {descubre} · Agentes: {agentes}",
           "dejar": "Dejarla",
           "dejarQue": "Vuelven los agentes, pero no el dinero.",
-          "efecto": "Hace efecto hasta el {fecha}"
+          "efecto": "Hace efecto hasta el {fecha}",
+          "nada": "No hay ninguna operación en marcha. Se preparan al abrir un país en la lista de la izquierda."
         },
         "nueva": {
           "titulo": "Preparar una operación",
           "nota": "Lo que no se consigue de otra forma, a escondidas. Si se descubre, es un escándalo.",
-          "fuera": "En otro país",
-          "dentro": "En el propio país",
           "dentroQue": "No hacen falta contactos, pero si se descubre se pierde mucha más popularidad. Cuanta más libertad hay en el país, más fácil es que se sepa.",
           "contactos": "Contactos en {pais}: {n}. Agentes sin tarea: {libres}.",
           "como": "Cómo se hace",
@@ -16056,7 +16091,7 @@
             "yaHay": "Ya se está preparando.",
             "descanso": "No se puede repetir hasta el {fecha}.",
             "muchas": "Ya hay tres operaciones en marcha.",
-            "contactos": "Hace falta un {n} % de contactos: hay que enviar agentes en «En otros países» y esperar.",
+            "contactos": "Hace falta un {n} % de contactos: hay que enviar agentes en «Agentes» y esperar.",
             "agentes": "Hacen falta {agentes} agentes sin tarea.",
             "dinero": "No hay dinero suficiente."
           }

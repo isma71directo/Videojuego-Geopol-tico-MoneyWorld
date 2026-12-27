@@ -1,19 +1,29 @@
 // @vitest-environment happy-dom
 /** Los desplegables de la lista del despacho (ajuste f60-a1): se escoge en la lista y las pestañas son las de lo escogido. */
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { icono } from '../src/av/iconos';
+import type { ConjuntoPaises } from '../src/datos/paises';
+import { crearPartida } from '../src/sim/partida';
 import { abrirElemento, cerrarDespacho, prepararDespacho } from '../src/ui/despacho';
 import {
   avisarLineas,
   conGeneral,
+  desplegableDe,
   GENERAL,
+  lineasDe,
   ponerDesplegable,
   quitarDesplegables,
   type Linea,
 } from '../src/ui/desplegables';
+import { ponerDesplegables } from '../src/ui/desplegables-partida';
 import { el } from '../src/ui/dom';
 import { ponerContenidoPestana } from '../src/ui/secciones';
 
+const conjunto = JSON.parse(readFileSync('public/data/paises-2010.json', 'utf8')) as ConjuntoPaises;
+const { paises: gobiernos } = JSON.parse(
+  readFileSync('public/data/gobiernos-2010.json', 'utf8'),
+) as { paises: Parameters<typeof crearPartida>[2] };
 const linea = (id: string, mas: Partial<Linea> = {}): Linea => ({
   ...{ id, nombre: id.toUpperCase(), dibujo: () => icono('mundo') },
   ...mas,
@@ -141,5 +151,60 @@ describe('los desplegables de la lista', () => {
     seccion().focus();
     seccion().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
     expect((document.activeElement as HTMLElement).dataset.linea).toBe(GENERAL);
+  });
+});
+
+describe('los países, en la lista', () => {
+  const partida = crearPartida(
+    { paisId: 'ESP', dificultad: 'normal', eventosHistoricos: true, semilla: 60 },
+    conjunto.paises,
+    gobiernos,
+  );
+  const ids = (elemento: string): string[] => lineasDe(desplegableDe(elemento)!).map((x) => x.id);
+  it('en «Diplomacia», los prioritarios, los cercanos y los alejados, sin repetir ninguno', () => {
+    ponerDesplegables(partida);
+    const lista = ids('diplomacia');
+    expect(lista[0]).toBe(GENERAL);
+    expect(new Set(lista).size).toBe(lista.length);
+    expect(lista.length).toBeGreaterThan(8);
+    const d = desplegableDe('diplomacia')!;
+    const [cerca] = d.grupos().find((x) => x.id === 'cercanos')!.lineas;
+    expect(cerca).toMatchObject({ tono: 'bien', detalle: expect.stringMatching(/^\+\d+$/) });
+    d.elegir('BRA');
+    expect(
+      d
+        .grupos()
+        .find((x) => x.id === 'escogido')!
+        .lineas.map((x) => x.id),
+    ).toEqual(['BRA']);
+    expect(d.pestanas!('BRA')).toEqual(['pais', 'acciones']);
+    // (Es el mismo país en las otras secciones.)
+    expect(ids('pactos')).toContain('BRA');
+  });
+  it('se marca el que espera respuesta, en la sección donde se contesta', () => {
+    ponerDesplegables(partida);
+    const suya = partida.paises.ESP!.diplomacia!;
+    const avisan = (elemento: string): string[] =>
+      lineasDe(desplegableDe(elemento)!)
+        .filter((x) => x.avisa)
+        .map((x) => x.id);
+    suya.invitacion = {
+      ...{ id: 'i1', de: 'ARG', clase: 'pacto', pacto: 'energia' },
+      ...{ desde: '2010-02-20', hasta: '2010-01-28' },
+    };
+    expect(avisan('pactos')).toEqual(['ARG']);
+    expect(avisan('diplomacia')).toEqual([]);
+    delete suya.invitacion;
+  });
+  it('en «Servicios secretos», también el propio país, sin agentes que enviar', () => {
+    ponerDesplegables(partida);
+    const d = desplegableDe('secretos')!;
+    d.elegir('ESP');
+    expect(d.elegida()).toBe('ESP');
+    expect(d.pestanas!('ESP')).toEqual(['operaciones']);
+    d.aPestana!('redes');
+    expect(d.elegida()).not.toBe('ESP');
+    d.aPestana!('contra');
+    expect(d.elegida()).toBe(GENERAL);
   });
 });

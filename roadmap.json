@@ -1,7 +1,7 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.61.0",
-  "actualizado": "2026-12-27T14:19:07Z",
+  "actualizado": "2026-12-27T14:28:06Z",
   "faseActiva": "fase-61",
   "ultimaSesion": {
     "fecha": "2026-12-27",
@@ -3079,17 +3079,17 @@
           "titulo": "Desplegables de países en Diplomacia, Pactos y conflictos y Servicios secretos",
           "version": "0.61.1",
           "origen": "Mensaje del jugador, 27/12/2026: desplegables con las organizaciones del país y dentro sus pestañas (miembros, votaciones…), y lo mismo en las demás pantallas donde tenga sentido",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-27",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f60-a3",
           "titulo": "Desplegables de regiones, sectores, recursos, personajes y socios comerciales en sus pantallas",
           "version": "0.61.1",
           "origen": "Mensaje del jugador, 27/12/2026: desplegables con las organizaciones del país y dentro sus pestañas (miembros, votaciones…), y lo mismo en las demás pantallas donde tenga sentido",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-27",
           "enlace": ""
         }
       ]

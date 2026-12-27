@@ -14,7 +14,7 @@ import {
   partesDeLaRelacion,
   relacionesDe,
 } from '../src/sim/relaciones';
-import { mirarRelacion, vistaImagen, vistaRelaciones } from '../src/ui/diplomacia-vista';
+import { mirarRelacion, vistaImagen, vistaPais, vistaRelaciones } from '../src/ui/diplomacia-vista';
 import { capaPorId, entradasLeyenda } from '../src/map/capas';
 import { nombreMotivoImagen } from '../src/ui/nombres-diplomacia';
 import { textoEntrada, textoValorCapa } from '../src/ui/leyenda';
@@ -36,17 +36,20 @@ const nueva = (): Partida => ({ ...structuredClone(base), id: `d${++n}` });
 const SUELTO = /juego\.|\{\w+\}|undefined|NaN|\bPIB\b/;
 
 type Vista = typeof vistaRelaciones;
-function abrir(vista: Vista, partida: Partida, verEnElMapa = vi.fn()) {
+function abrir(vista: Vista, partida: Partida, verEnElMapa = vi.fn(), verPais = vi.fn()) {
   const decidir = vi.fn(({ accion }: { accion: AccionImagen }) => {
     decidirImagen(partida, 'ESP', accion);
     return Promise.resolve(true);
   });
-  const { elemento } = vista({ partida, decidir, verEnElMapa } as unknown as Parameters<Vista>[0]);
+  const { elemento } = vista({
+    ...{ partida, decidir, verEnElMapa, verPais },
+  } as unknown as Parameters<Vista>[0]);
   document.body.replaceChildren(elemento);
   return {
     elemento,
     decidir,
     verEnElMapa,
+    verPais,
     pulsar: (que: string) => elemento.querySelector<HTMLElement>(que)!.click(),
     parte: (que: string) => elemento.querySelector<HTMLElement>(`[data-parte="${que}"]`)!,
   };
@@ -76,15 +79,18 @@ beforeEach(() => document.body.replaceChildren());
 describe('las relaciones', () => {
   it('enseña los más cercanos y los más alejados, y de dónde sale cada punto', () => {
     const partida = nueva();
-    const { elemento, parte, pulsar } = abrir(vistaRelaciones, partida);
+    const { elemento, parte, pulsar, verPais } = abrir(vistaRelaciones, partida);
     const lista = relacionesDe(partida, 'ESP');
     const filas = [...parte('conQuien').querySelectorAll<HTMLElement>('.diplomacia__fila')];
     expect(filas).toHaveLength(16);
     expect(filas[0]!.dataset.pais).toBe(lista[0]!.pais);
     expect(filas[8]!.dataset.pais).toBe(lista.at(-1)!.pais);
     pulsar(`[data-foco="relacion-${lista.at(-1)!.pais}"]`);
-    expect(parte('pais').dataset.pais).toBe(lista.at(-1)!.pais);
-    expect(parte('pais').querySelectorAll('.diplomacia__partes li')).toHaveLength(
+    // (Al pulsar un país se abre el suyo.)
+    expect(verPais).toHaveBeenCalledWith('relacion');
+    const suyo = abrir(vistaPais, partida).parte('pais');
+    expect(suyo.dataset.pais).toBe(lista.at(-1)!.pais);
+    expect(suyo.querySelectorAll('.diplomacia__partes li')).toHaveLength(
       partesDeLaRelacion(partida, 'ESP', lista.at(-1)!.pais).filter((x) => Math.round(x.puntos))
         .length,
     );
@@ -95,22 +101,21 @@ describe('las relaciones', () => {
     apuntarEntre(partida, 'ESP', 'MAR', { tipo: 'critica', puntos: -6, meses: 24 });
     for (const pais of ['USA', 'RUS', 'MAR', 'GEO', 'ISR', 'VEN', 'IND', 'COD', 'NOR']) {
       mirarRelacion(partida, pais);
-      const { elemento, parte } = abrir(vistaRelaciones, partida);
+      const { elemento, parte } = abrir(vistaPais, partida);
       expect(parte('pais').dataset.pais).toBe(pais);
       expect(elemento.textContent, pais).not.toMatch(SUELTO);
     }
     mirarRelacion(partida, 'MAR');
-    expect(abrir(vistaRelaciones, partida).parte('pais').textContent).toContain(
-      'Una crítica en público',
-    );
+    expect(abrir(vistaPais, partida).parte('pais').textContent).toContain('Una crítica en público');
   });
   it('se da prioridad a un país, y para quitarla se pregunta antes', async () => {
     const partida = nueva();
     mirarRelacion(partida, 'MAR');
-    const { pulsar, parte } = abrir(vistaRelaciones, partida);
-    expect(parte('pais').textContent).toContain('Molesta a');
-    pulsar('[data-foco="prioridad"]');
+    const pais = abrir(vistaPais, partida);
+    expect(pais.parte('pais').textContent).toContain('Molesta a');
+    pais.pulsar('[data-foco="prioridad"]');
     expect(partida.paises.ESP!.imagen!.prioritarios).toEqual({ MAR: partida.fecha });
+    const { pulsar, parte } = abrir(vistaRelaciones, partida);
     expect(parte('prioritarios').textContent).not.toMatch(SUELTO);
     expect(parte('prioritarios').querySelectorAll('li[data-pais]')).toHaveLength(1);
     pulsar('[data-parte="prioritarios"] [data-foco="sin-prioridad-MAR"]');
@@ -134,10 +139,12 @@ describe('las relaciones', () => {
   it('se ven en el mapa las propias o las del otro país', () => {
     const partida = nueva();
     mirarRelacion(partida, 'RUS');
-    const { pulsar, verEnElMapa } = abrir(vistaRelaciones, partida);
-    pulsar('[data-foco="relaciones-mapa"]');
-    pulsar('[data-foco="pais-mapa"]');
-    expect(verEnElMapa.mock.calls).toEqual([['ESP'], ['RUS']]);
+    const todas = abrir(vistaRelaciones, partida);
+    todas.pulsar('[data-foco="relaciones-mapa"]');
+    expect(todas.verEnElMapa.mock.calls).toEqual([['ESP']]);
+    const suyas = abrir(vistaPais, partida);
+    suyas.pulsar('[data-foco="pais-mapa"]');
+    expect(suyas.verEnElMapa.mock.calls).toEqual([['RUS']]);
   });
 });
 

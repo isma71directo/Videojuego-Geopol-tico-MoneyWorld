@@ -63,13 +63,13 @@ import { proximasDe } from './entradas-agenda';
 import { esDeFirma, mostrarFirma } from './firma-vista';
 import { mostrarMomento } from './momento-diplomatico';
 import { vistaContraespionaje } from './contraespionaje-vista';
-import { mirarOperacion, vistaOperaciones } from './operaciones-vista';
+import { mirarOperacion, mirarDentro, vistaOperaciones, vistaEnMarcha } from './operaciones-vista';
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import { vistaEnVigor } from './en-vigor-vista';
 import { mirarOrg } from './nombres-organizaciones';
 import { orgsDeLaFicha, vistaMiembros, vistaOrganizacion } from './organizaciones-vista';
 import { mirarPropuesta, vistaVotaciones } from './votaciones-vista';
-import { vistaRedes, vistaServicio } from './secretos-vista';
+import { vistaRedes, vistaDonde, vistaServicio } from './secretos-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
 import { olvidarEscogerDia } from './escoger-dia';
@@ -160,12 +160,12 @@ import {
 import { crearCambiosDeRelacion } from './relaciones-mapa';
 import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
-import { vistaAccionesDiplomaticas } from './acciones-diplomacia-vista';
+import { vistaAccionesDiplomaticas, vistaVisitas } from './acciones-diplomacia-vista';
 import { vistaCumbres } from './cumbres-vista';
-import { vistaPactos } from './pactos-paises-vista';
+import { vistaPactos, vistaPactosEnVigor } from './pactos-paises-vista';
 import { vistaPresion } from './ayuda-presion-vista';
 import { mirarEstado, vistaConflictos } from './conflictos-vista';
-import { mirarRelacion, vistaImagen, vistaRelaciones } from './diplomacia-vista';
+import { mirarRelacion, vistaImagen, vistaPais, vistaRelaciones } from './diplomacia-vista';
 import { relacionEntre } from '../sim/relaciones';
 import type { Paso } from '../sim/rutas';
 import { mirarProducto, vistaMercadoMundial } from './mercado-mundial-vista';
@@ -1422,10 +1422,10 @@ export function abrirPantallaMapa(
     const suya = /^(imagen|campanaImagen)/.test(tipo);
     return {
       texto: t(`juego.diplomacia.${suya ? 'verImagen' : 'ver'}`),
-      ir: `diplomacia/${suya ? 'imagen' : 'relaciones'}`,
+      ir: `diplomacia/${suya ? 'imagen' : 'pais'}`,
       alPulsar: () => {
         if (imagen?.con) mirarRelacion(partida!, imagen.con);
-        void abrirElemento('diplomacia', suya ? 'imagen' : 'relaciones');
+        void abrirElemento('diplomacia', suya ? 'imagen' : 'pais');
       },
     };
   };
@@ -2334,8 +2334,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Cómo se lleva con los demás países, y su imagen en el mundo (Fase 58).
     const deDiplomacia = {
       ...gobierno,
+      verPais: (que: 'relacion' | 'agentes') =>
+        void (que === 'agentes'
+          ? abrirElemento('secretos', 'redes')
+          : abrirElemento('diplomacia', 'pais')),
       verAcciones: () => void abrirElemento('diplomacia', 'acciones'),
-      verOperaciones: () => void abrirElemento('secretos', 'operaciones'),
+      verOperaciones: () => {
+        mirarDentro(false);
+        void abrirElemento('secretos', 'operaciones');
+      },
       verEnElMapa: (pais: string) => {
         cerrarDespacho(true);
         mapa.seleccionar(pais === partida.jugador.paisId ? null : pais);
@@ -2345,6 +2352,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       },
     };
     ponerContenidoPestana('diplomacia', 'relaciones', () => vistaRelaciones(deDiplomacia).elemento);
+    ponerContenidoPestana('diplomacia', 'pais', () => vistaPais(deDiplomacia).elemento);
+    ponerContenidoPestana('diplomacia', 'visitas', () => vistaVisitas(deDiplomacia).elemento);
     ponerContenidoPestana('diplomacia', 'imagen', () => vistaImagen(deDiplomacia).elemento);
     ponerContenidoPestana(
       'diplomacia',
@@ -2352,6 +2361,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => vistaAccionesDiplomaticas(deDiplomacia).elemento,
     );
     ponerContenidoPestana('diplomacia', 'cumbres', () => vistaCumbres(deDiplomacia).elemento);
+    ponerContenidoPestana('pactos', 'vigor', () => vistaPactosEnVigor(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'pactos', () => vistaPactos(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'presion', () => vistaPresion(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'conflictos', () => vistaConflictos(deDiplomacia).elemento);
@@ -2372,6 +2382,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('organizaciones', 'vigor', () => vistaEnVigor(deDiplomacia).elemento);
     // El servicio secreto (Fase 60).
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
+    ponerContenidoPestana('secretos', 'donde', () => vistaDonde(deDiplomacia).elemento);
+    ponerContenidoPestana('secretos', 'marcha', () => vistaEnMarcha(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'operaciones', () => vistaOperaciones(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'contra', () => vistaContraespionaje(deDiplomacia).elemento);
@@ -3118,7 +3130,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                           reunirse: () =>
                             reunirseConSuLider(partida, pais!.id, () => {
                               mirarRelacion(partida, pais!.id);
-                              abrirElemento('diplomacia', 'relaciones');
+                              abrirElemento('diplomacia', 'pais');
                             }),
                           comparar: {
                             con: conjunto!.paises[partida.jugador.paisId]!.nombre,

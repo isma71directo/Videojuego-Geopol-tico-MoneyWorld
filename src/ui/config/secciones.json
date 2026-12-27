@@ -281,16 +281,19 @@
       "pestanas": {
         "relaciones": 58,
         "imagen": 58,
-        "acciones": 59,
-        "cumbres": 59
+        "visitas": 59,
+        "cumbres": 59,
+        "pais": 58,
+        "acciones": 59
       }
     },
     "pactos": {
       "icono": "pacto",
       "pestanas": {
+        "vigor": 59,
+        "conflictos": 59,
         "pactos": 59,
-        "presion": 59,
-        "conflictos": 59
+        "presion": 59
       }
     },
     "organizaciones": {
@@ -307,6 +310,8 @@
       "icono": "espia",
       "pestanas": {
         "servicio": 60,
+        "donde": 60,
+        "marcha": 60,
         "redes": 60,
         "operaciones": 60,
         "contra": 60

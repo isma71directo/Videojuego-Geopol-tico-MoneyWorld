@@ -52,15 +52,26 @@ export const vistaPactos = (opciones: OpcionesDiplomacia): VistaRefrescable =>
   crearDiplomacia(opciones, 'diplomacia--pactos', (contexto) => {
     const { partida, pais } = contexto;
     const con = elMirado(contexto, relacionesDe(partida, pais));
-    const pide = partida.paises[pais]!.diplomacia?.invitacion;
     return [
-      ...(pide && pide.clase !== 'visita' && pide.clase !== 'cumbre' ? laInvitacion(contexto) : []),
+      ...loQuePiden(contexto, con),
       elPais(contexto, con),
       proponer(contexto, con),
-      ...losTratos(contexto),
-      losQueHay(contexto),
+      ...losTratos(contexto, con),
+      losQueHay(contexto, con),
     ];
   });
+/** Los de todos los países: lo que piden, lo que se negocia y lo que hay en vigor. */
+export const vistaPactosEnVigor = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+  crearDiplomacia(opciones, 'diplomacia--pactos', (contexto) => [
+    ...loQuePiden(contexto),
+    ...losTratos(contexto),
+    losQueHay(contexto),
+  ]);
+function loQuePiden(contexto: Contexto, con?: string): HTMLElement[] {
+  const pide = contexto.partida.paises[contexto.pais]!.diplomacia?.invitacion;
+  const suya = pide && pide.clase !== 'visita' && pide.clase !== 'cumbre';
+  return suya && (!con || pide.de === con) ? laInvitacion(contexto) : [];
+}
 
 /** Lo que da un pacto, en pocas palabras y con su cifra. */
 function loQueDa(
@@ -237,9 +248,9 @@ const fila = (con: string, tipo: TipoPacto, mas: string, b: HTMLElement, id: str
       b,
     ),
   );
-function losTratos({ partida, pais, hacer }: Contexto): HTMLElement[] {
+function losTratos({ partida, pais, hacer }: Contexto, solo?: string): HTMLElement[] {
   const suya = partida.paises[pais]!.diplomacia;
-  const tratos = suya?.tratos ?? [];
+  const tratos = (suya?.tratos ?? []).filter((x) => !solo || x.con === solo);
   if (!tratos.length) return [];
   const vota = partida.paises[pais]!.camara?.vota;
   return [
@@ -273,10 +284,10 @@ function losTratos({ partida, pais, hacer }: Contexto): HTMLElement[] {
     ),
   ];
 }
-function losQueHay(contexto: Contexto): HTMLElement {
+function losQueHay(contexto: Contexto, solo?: string): HTMLElement {
   const { partida, pais, hacer } = contexto;
   const { economia } = partida.paises[pais]!;
-  const suyos = pactosDe(partida, pais);
+  const suyos = pactosDe(partida, pais).filter((x) => !solo || elOtro(x, pais) === solo);
   const h = `${c}.da`;
   const da = (tipo: TipoPacto, con: string, ahorra: number): string => {
     const alAno = (parte: number): string =>
@@ -329,6 +340,6 @@ function losQueHay(contexto: Contexto): HTMLElement {
             );
           }),
         )
-      : nota(t(`${c}.ninguno`)),
+      : nota(t(`${c}.ninguno${solo ? 'Con' : ''}`, { pais: solo ? nombrePais(solo) : '' })),
   );
 }

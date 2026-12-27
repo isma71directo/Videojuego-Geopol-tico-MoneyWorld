@@ -36,7 +36,7 @@ import {
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
 import { mirarRelacion } from '../src/ui/diplomacia-vista';
 import { detalleDe, titularDe } from '../src/ui/hechos-vista';
-import { vistaRedes, vistaServicio } from '../src/ui/secretos-vista';
+import { vistaDonde, vistaRedes, vistaServicio } from '../src/ui/secretos-vista';
 
 const conjunto = JSON.parse(readFileSync('public/data/paises-2010.json', 'utf8')) as ConjuntoPaises;
 const gobiernos = (
@@ -271,8 +271,10 @@ describe('las pantallas', () => {
     expect(elemento.querySelectorAll('[data-sabe="false"]')).toHaveLength(5);
     pulsar(elemento, 'agentes+5');
     expect(suyo(partida).redes.DZA!.agentes).toBe(5);
-    pulsar(elemento, 'red-MAR');
-    expect(elemento.querySelectorAll('[data-sabe="true"]').length).toBeGreaterThan(1);
+    // (En «Dónde hay agentes» se pasa al de otro país.)
+    pulsar(abrir(vistaDonde, partida).elemento, 'red-MAR');
+    const otro = abrir(vistaRedes, partida).elemento;
+    expect(otro.querySelectorAll('[data-sabe="true"]').length).toBeGreaterThan(1);
     suyo(partida).redes.MAR!.contactos = 90;
     const { elemento: lleno } = abrir(vistaRedes, partida);
     expect(lleno.querySelectorAll('[data-sabe="true"]')).toHaveLength(5);

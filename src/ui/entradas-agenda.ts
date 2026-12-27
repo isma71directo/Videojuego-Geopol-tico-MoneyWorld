@@ -22,6 +22,7 @@ import { aduanaDe } from '../sim/tratados';
 import { describirCambio, ES_DE_IMPUESTOS } from './cambios-presupuesto';
 import type { MarcaDia } from './componentes/calendario';
 import { propio } from './consejo-vista';
+import { mirarRelacion } from './diplomacia-vista';
 import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
 import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { describirPropuesta } from './nombres-tratados';
@@ -179,6 +180,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         dias: x.visita.dias,
         tono: 'cita',
         ir: 'diplomacia/acciones',
+        mira: (partida) => mirarRelacion(partida, x.visita.con),
       };
     case 'cumbre':
       return {
@@ -191,6 +193,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       return {
         texto: texto({ pais: nombrePais(x.invitacion.de) }),
         ir: PESTANA_INVITA[x.invitacion.clase],
+        mira: (partida) => mirarRelacion(partida, x.invitacion.de),
       };
     case 'mediacion': {
       const [uno, otro] = x.mediacion.entre;
@@ -205,6 +208,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         texto: texto({ pais: nombrePais(con), pacto: nombrePacto(tipo) }, `pacto_${x.que}`),
         ...(x.que === 'contesta' ? {} : { tono: 'cita' as const }),
         ir: 'pactos/pactos',
+        mira: (partida) => mirarRelacion(partida, con),
       };
     }
     case 'contrato':
@@ -242,7 +246,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
     case 'secreta':
     case 'caso': {
       const { tipo } = x.clase === 'caso' ? x.caso : x.secreta;
-      return { texto: texto({ que: nombreOperacion(tipo) }), ir: 'secretos/operaciones' };
+      return { texto: texto({ que: nombreOperacion(tipo) }), ir: 'secretos/marcha' };
     }
     case 'aduana':
       return { texto: texto({ que: nombreSuceso(x.suceso) }), ir: 'rutas/aduanas' };

@@ -83,8 +83,8 @@ export function conGeneral({
   /** La primera línea y sus pestañas. */
   general: Omit<Linea, 'id'>;
   delGeneral: readonly string[];
-  /** Las pestañas de las demás. */
-  deLaLinea: readonly string[];
+  /** Las pestañas de las demás (o de cada una). */
+  deLaLinea: readonly string[] | ((id: string) => readonly string[]);
   /** Lo último que se ha mirado. */
   mirada: () => string;
   mirar: (id: string) => void;
@@ -92,6 +92,8 @@ export function conGeneral({
   otras?: Desplegable['otras'];
 }): Desplegable {
   let enGeneral = true;
+  const de = (id: string): readonly string[] =>
+    id === GENERAL ? delGeneral : typeof deLaLinea === 'function' ? deLaLinea(id) : deLaLinea;
   return {
     grupos: () => [{ id: 'general', lineas: [{ ...general, id: GENERAL }] }, ...grupos()],
     elegida: () => (enGeneral ? GENERAL : mirada()),
@@ -99,11 +101,11 @@ export function conGeneral({
       enGeneral = id === GENERAL;
       if (!enGeneral) mirar(id);
     },
-    pestanas: (id) => (id === GENERAL ? delGeneral : deLaLinea),
+    pestanas: de,
     aPestana: (pestana) => {
-      const vale = (cuales: readonly string[]): boolean => cuales.includes(pestana);
-      if (vale(enGeneral ? delGeneral : deLaLinea)) return;
-      if (vale(enGeneral ? deLaLinea : delGeneral)) enGeneral = !enGeneral;
+      const vale = (general: boolean): boolean =>
+        de(general ? GENERAL : mirada()).includes(pestana);
+      if (!vale(enGeneral) && vale(!enGeneral)) enGeneral = !enGeneral;
     },
     ...(otras ? { otras } : {}),
   };

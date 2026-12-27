@@ -18,7 +18,6 @@ import {
   preverPlazas,
 } from '../sim/embajadas';
 import { relacionEntre, relacionesDe } from '../sim/relaciones';
-import { deQuienDepende } from '../sim/tratados';
 import {
   DISCURSOS,
   impedimentoViaje,
@@ -40,7 +39,6 @@ import {
   crearDiplomacia,
   elMirado,
   entero,
-  mirarRelacion,
   nombreNivel,
   type Contexto,
   type OpcionesDiplomacia,
@@ -52,7 +50,6 @@ import {
   cambioPorCiento,
   cifra,
   cifras,
-  desplegable,
   nota,
   porCiento,
   titulo,
@@ -94,13 +91,23 @@ export const vistaAccionesDiplomaticas = (opciones: OpcionesDiplomacia): VistaRe
     const lista = relacionesDe(contexto.partida, contexto.pais);
     const con = elMirado(contexto, lista);
     return [
-      ...laInvitacion(contexto),
+      ...(laQueEspera(contexto)?.de === con ? laInvitacion(contexto) : []),
       elPais(contexto, con),
       laEmbajada(contexto, con),
       laVisita(contexto, con),
-      laAgenda(contexto),
+      laAgenda(contexto, con),
     ];
   });
+const laQueEspera = ({ partida, pais }: Contexto): Invitacion | undefined => {
+  const x = partida.paises[pais]!.diplomacia?.invitacion;
+  return x?.clase === 'visita' || x?.clase === 'cumbre' ? x : undefined;
+};
+/** Las visitas y las cumbres con todos los países, y las que están por contestar. */
+export const vistaVisitas = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+  crearDiplomacia(opciones, 'diplomacia--acciones', (contexto) => [
+    ...(laQueEspera(contexto) ? laInvitacion(contexto) : []),
+    laAgenda(contexto),
+  ]);
 
 /** Una opción en una lista de la que se escoge una. */
 export function opcion(
@@ -160,19 +167,11 @@ export function filaDeOpciones<T extends string>(
 // ── El país ──
 
 export function elPais(contexto: Contexto, con: string): HTMLElement {
-  const { partida, pais, repintar } = contexto;
+  const { partida, pais } = contexto;
   const puntos = relacionEntre(partida, pais, con);
-  const paises = Object.keys(partida.paises)
-    .filter((id) => deQuienDepende(id) === id && id !== deQuienDepende(pais))
-    .map((id): [string, string] => [id, nombrePais(id)])
-    .sort((x, y) => x[1].localeCompare(y[1], 'es'));
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'pais', 'data-pais': con },
-    desplegable(t(`${a}.con`), 'accion-pais', paises, con, (id) => {
-      mirarRelacion(partida, id);
-      repintar();
-    }),
     el(
       'div',
       { class: 'diplomacia__cabeza' },
@@ -460,7 +459,7 @@ export function cancelarViaje({ hacer }: Contexto, x: Visita | Cumbre): HTMLElem
     { class: 'boton boton--pequeno', 'data-foco': `cancela-${x.id}` },
   );
 }
-function laAgenda(contexto: Contexto): HTMLElement {
+function laAgenda(contexto: Contexto, solo?: string): HTMLElement {
   const { partida, pais } = contexto;
   const { visitas = [], cumbres = [] } = partida.paises[pais]!.diplomacia ?? {};
   const g = `${a}.agenda`;
@@ -475,7 +474,9 @@ function laAgenda(contexto: Contexto): HTMLElement {
       texto: t(`${g}.cumbre`, { tema: temaDeCumbre(x.tema) }),
       mas: t(`${g}.paises`, { n: String(x.quienes.length + 1) }),
     })),
-  ].sort((r, s) => r.x.desde.localeCompare(s.x.desde));
+  ]
+    .filter(({ con }) => !solo || con === solo)
+    .sort((r, s) => r.x.desde.localeCompare(s.x.desde));
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'agenda' },
@@ -503,7 +504,7 @@ function laAgenda(contexto: Contexto): HTMLElement {
             ),
           ),
         )
-      : nota(t(`${g}.nada`)),
+      : nota(t(`${g}.nada${solo ? 'Con' : ''}`, { pais: solo ? nombrePais(solo) : '' })),
   );
 }
 /** Lo que se dice de cada cosa que piden. */

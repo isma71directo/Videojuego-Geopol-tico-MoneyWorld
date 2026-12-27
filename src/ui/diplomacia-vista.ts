@@ -43,16 +43,8 @@ import { graficoLineas } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import type { OpcionesGobierno } from './consejo-vista';
 import { el } from './dom';
-import {
-  boton,
-  cambioPorCiento,
-  cifra,
-  cifras,
-  desplegable,
-  nota,
-  titulo,
-  tonoDe,
-} from './gobierno-piezas';
+import { boton, cambioPorCiento, cifra, cifras, nota, titulo, tonoDe } from './gobierno-piezas';
+import { avisarLineas } from './desplegables';
 import { conSigno, nombrePais } from './hechos-vista';
 import { listaDePaises, nombreMotivoImagen, notaDeImagen } from './nombres-diplomacia';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
@@ -67,6 +59,8 @@ const v = 'juego.diplomacia';
 const CUANTOS = 8;
 
 export interface OpcionesDiplomacia extends OpcionesGobierno {
+  /** Ir al país que se acaba de escoger: su relación, o los agentes que hay en él. */
+  verPais?: ((que: 'relacion' | 'agentes') => void) | undefined;
   /** Ir a lo que se puede hacer con un país (Fase 59). */
   verAcciones?: (() => void) | undefined;
   /** Ir a las operaciones secretas (Fase 60). */
@@ -106,7 +100,10 @@ export function crearDiplomacia(
         sitio.replaceChildren(nota(t(`${v}.sinDatos`)));
         return;
       }
-      const repintar = (): void => vista.actualizar();
+      const repintar = (): void => {
+        vista.actualizar();
+        avisarLineas();
+      };
       sitio.replaceChildren(
         ...partes({
           ...{ opciones, partida, pais, estado, repintar },
@@ -127,13 +124,13 @@ export function crearDiplomacia(
 export const vistaRelaciones = (opciones: OpcionesDiplomacia): VistaRefrescable =>
   crearDiplomacia(opciones, 'diplomacia--relaciones', (contexto) => {
     const lista = relacionesDe(contexto.partida, contexto.pais);
-    return [
-      conQuien(contexto, lista),
-      elPais(contexto, lista),
-      losAsuntos(contexto),
-      losPrioritarios(contexto),
-    ];
+    return [conQuien(contexto, lista), losAsuntos(contexto), losPrioritarios(contexto)];
   });
+/** La relación con el país escogido: por qué es así y con quién se lleva él. */
+export const vistaPais = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+  crearDiplomacia(opciones, 'diplomacia--relaciones', (contexto) => [
+    elPais(contexto, relacionesDe(contexto.partida, contexto.pais)),
+  ]);
 export const vistaImagen = (opciones: OpcionesDiplomacia): VistaRefrescable =>
   crearDiplomacia(opciones, 'diplomacia--imagen', (contexto) => [
     laNota(contexto),
@@ -158,21 +155,16 @@ function barra(n: number, maximo: number): HTMLElement {
   return b;
 }
 export const nombreNivel = (n: number): string => t(`${v}.niveles.${nivelDeRelacion(n)}`);
-function filaDePais(
-  { repintar }: Contexto,
-  { pais, puntos }: Relacion,
-  elegido: boolean,
-): HTMLElement {
+function filaDePais({ partida, opciones }: Contexto, { pais, puntos }: Relacion): HTMLElement {
   const b = boton(
     '',
     () => {
       sonar('pestana');
-      mirada.pais = pais;
-      repintar();
+      mirarRelacion(partida, pais);
+      opciones.verPais?.('relacion');
     },
     {
       class: 'diplomacia__fila',
-      'aria-pressed': String(elegido),
       'data-foco': `relacion-${pais}`,
       'data-pais': pais,
     },
@@ -188,15 +180,17 @@ function filaDePais(
 
 // ── Relaciones ──
 
-export const elMirado = ({ partida, pais }: Contexto, lista: readonly Relacion[]): string => {
-  const { pais: x } = mirada;
+export const elMirado = (
+  { partida, pais }: Pick<Contexto, 'partida' | 'pais'>,
+  lista: readonly Relacion[],
+): string => {
+  const x = mirada.partida === partida.id ? mirada.pais : undefined;
   if (x && x !== deQuienDepende(pais) && partida.paises[x]) return x;
   return prioritariosDe(partida, pais)[0] ?? lista[0]!.pais;
 };
 function conQuien(contexto: Contexto, lista: readonly Relacion[]): HTMLElement {
-  const { opciones, partida, pais, repintar } = contexto;
+  const { opciones, partida, pais } = contexto;
   const r = `${v}.relaciones`;
-  const mirado = elMirado(contexto, lista);
   const cuantos = (niveles: readonly string[]): string =>
     String(lista.filter((x) => niveles.includes(nivelDeRelacion(x.puntos))).length);
   const columna = (que: 'mejores' | 'peores', suyos: readonly Relacion[]): HTMLElement =>
@@ -204,7 +198,7 @@ function conQuien(contexto: Contexto, lista: readonly Relacion[]): HTMLElement {
       'div',
       { 'data-que': que },
       el('h4', { class: 'diplomacia__sub' }, t(`${r}.${que}`)),
-      ...suyos.map((x) => filaDePais(contexto, x, x.pais === mirado)),
+      ...suyos.map((x) => filaDePais(contexto, x)),
     );
   return el(
     'section',
@@ -222,18 +216,6 @@ function conQuien(contexto: Contexto, lista: readonly Relacion[]): HTMLElement {
     el(
       'div',
       { class: 'diplomacia__buscar' },
-      desplegable(
-        t(`${r}.otro`),
-        'otro-pais',
-        lista
-          .map(({ pais: id }): [string, string] => [id, nombrePais(id)])
-          .sort((a, b) => a[1].localeCompare(b[1], 'es')),
-        mirado,
-        (id) => {
-          mirada.pais = id;
-          repintar();
-        },
-      ),
       ...(opciones.verEnElMapa
         ? [
             boton(t(`${r}.mapa`), () => opciones.verEnElMapa!(pais), {

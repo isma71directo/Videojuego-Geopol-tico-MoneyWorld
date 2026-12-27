@@ -62,26 +62,57 @@ export const mirarOperacion = (tipo: TipoOperacion): void => {
   mirada.dentro = esDentro(tipo);
   mirada.tipo = { ...mirada.tipo, [mirada.dentro ? 'dentro' : 'fuera']: tipo };
 };
+/** En el propio país o en otro (el que se mira en la diplomacia). */
+export const mirarDentro = (dentro: boolean): void => {
+  mirada.dentro = dentro;
+};
+export const seMiraDentro = (): boolean => mirada.dentro;
 type Contexto = ContextoSecreto & { lanzar: (accion: AccionOperacion) => void };
 
-export const vistaOperaciones = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+const crearOperaciones = (
+  opciones: OpcionesDiplomacia,
+  partes: (contexto: Contexto) => HTMLElement[],
+): VistaRefrescable =>
   crearSecretos(opciones, 'operaciones', (x) => {
-    const { partida, pais, suyo } = x;
-    if (mirada.partida !== partida.id)
-      mirada = { partida: partida.id, dentro: false, tipo: {}, como: 'normal' };
-    const contexto: Contexto = {
+    if (mirada.partida !== x.partida.id)
+      mirada = { ...mirada, partida: x.partida.id, tipo: {}, como: 'normal' };
+    return partes({
       ...x,
       lanzar: (accion) => {
         opciones.decidir({ tipo: 'secretos', accion });
         x.repintar();
       },
-    };
-    const con = elMirado(x, relacionesDe(partida, pais));
+    });
+  });
+/** Las de un país (o las de dentro del propio): lo que hay en marcha allí, y una nueva. */
+export const vistaOperaciones = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+  crearOperaciones(opciones, (contexto) => {
+    const { partida, pais, suyo } = contexto;
+    const con = elMirado(contexto, relacionesDe(partida, pais));
+    const a = mirada.dentro ? pais : con;
     return [
-      ...(suyo.casos ?? []).map((caso) => elCaso(contexto, caso)),
-      ...(suyo.operaciones || suyo.efectos ? [enMarcha(contexto)] : []),
+      ...(suyo.casos ?? []).filter((x) => x.a === a).map((caso) => elCaso(contexto, caso)),
+      ...enMarcha(contexto, a),
       cualHacer(contexto, con),
     ];
+  });
+/** Todas las que hay en marcha y lo que se ha descubierto. */
+export const vistaEnMarcha = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+  crearOperaciones(opciones, (contexto) => {
+    const partes = [
+      ...(contexto.suyo.casos ?? []).map((caso) => elCaso(contexto, caso)),
+      ...enMarcha(contexto),
+    ];
+    return partes.length
+      ? partes
+      : [
+          el(
+            'section',
+            { class: 'banco__panel', 'data-parte': 'nada' },
+            titulo(t(`${v}.marcha.titulo`)),
+            nota(t(`${v}.marcha.nada`)),
+          ),
+        ];
   });
 
 const conIcono = (tipo: TipoOperacion, ...hijos: (HTMLElement | string)[]): HTMLElement => {
@@ -152,7 +183,10 @@ function elCaso({ partida, pais, lanzar }: Contexto, caso: CasoSecreto): HTMLEle
 
 // ── Lo que está en marcha ──
 
-function enMarcha({ partida, pais, suyo, lanzar }: Contexto): HTMLElement {
+function enMarcha({ partida, pais, suyo, lanzar }: Contexto, solo?: string): HTMLElement[] {
+  const suyas = (suyo.operaciones ?? []).filter((x) => !solo || x.a === solo);
+  const efectos = (suyo.efectos ?? []).filter((x) => !solo || x.a === solo);
+  if (!suyas.length && !efectos.length) return [];
   const m = `${v}.marcha`;
   const dia = (fecha: string): number => Date.parse(fecha);
   const una = (o: OperacionSecreta): HTMLElement => {
@@ -186,32 +220,34 @@ function enMarcha({ partida, pais, suyo, lanzar }: Contexto): HTMLElement {
       }),
     );
   };
-  return el(
-    'section',
-    { class: 'banco__panel', 'data-parte': 'marcha' },
-    titulo(t(`${m}.titulo`)),
+  return [
     el(
-      'ul',
-      { class: 'secretos__operaciones' },
-      ...(suyo.operaciones ?? []).map(una),
-      ...(suyo.efectos ?? []).map((x) =>
-        el(
-          'li',
-          { 'data-efecto': x.tipo },
-          conIcono(
-            x.tipo,
-            el('strong', {}, nombreOperacion(x.tipo)),
-            ...(x.a === pais ? [] : [bandera(x.a), el('span', {}, nombrePais(x.a))]),
-          ),
+      'section',
+      { class: 'banco__panel', 'data-parte': 'marcha' },
+      titulo(t(`${m}.titulo`)),
+      el(
+        'ul',
+        { class: 'secretos__operaciones' },
+        ...suyas.map(una),
+        ...efectos.map((x) =>
           el(
-            'small',
-            { 'data-tono': 'bien' },
-            t(`${m}.efecto`, { fecha: formatearFechaLarga(x.hasta) }),
+            'li',
+            { 'data-efecto': x.tipo },
+            conIcono(
+              x.tipo,
+              el('strong', {}, nombreOperacion(x.tipo)),
+              ...(x.a === pais ? [] : [bandera(x.a), el('span', {}, nombrePais(x.a))]),
+            ),
+            el(
+              'small',
+              { 'data-tono': 'bien' },
+              t(`${m}.efecto`, { fecha: formatearFechaLarga(x.hasta) }),
+            ),
           ),
         ),
       ),
     ),
-  );
+  ];
 }
 
 // ── Una nueva ──
@@ -273,18 +309,6 @@ function cualHacer(contexto: Contexto, con: string): HTMLElement {
     { class: 'banco__panel', 'data-parte': 'nueva' },
     titulo(t(`${m}.titulo`)),
     nota(t(`${m}.nota`)),
-    el(
-      'div',
-      { class: 'industria__candidatos' },
-      ...([false, true] as const).map((x) =>
-        pastilla(
-          t(`${m}.${x ? 'dentro' : 'fuera'}`),
-          x === dentro,
-          mirar(() => (mirada.dentro = x)),
-          `donde-${x}`,
-        ),
-      ),
-    ),
     ...(dentro
       ? [nota(t(`${m}.dentroQue`))]
       : [

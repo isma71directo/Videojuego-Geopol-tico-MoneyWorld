@@ -353,7 +353,8 @@ function crearDespacho(): NonNullable<typeof abierto> {
   const ir = (destino: string): void => {
     const apartado = apartadoDe(destino)!;
     const cambiaApartado = apartadoDe(actual) !== apartado;
-    if (actual !== destino) recogido = false;
+    // (Lo que se abre se ve desplegado; solo se recoge al pulsar la sección otra vez.)
+    recogido = false;
     actual = destino;
     ultimoDe.set(apartado, destino);
     elemento.dataset.actual = destino;

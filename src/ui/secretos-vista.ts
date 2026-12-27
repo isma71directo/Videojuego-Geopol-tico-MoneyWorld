@@ -83,13 +83,11 @@ export const vistaServicio = (opciones: OpcionesDiplomacia): VistaRefrescable =>
 export const vistaRedes = (opciones: OpcionesDiplomacia): VistaRefrescable =>
   crearSecretos(opciones, 'redes', (contexto) => {
     const con = elMirado(contexto, relacionesDe(contexto.partida, contexto.pais));
-    return [
-      dondeHay(contexto, con),
-      elPais(contexto, con),
-      losDeAlli(contexto, con),
-      elInforme(contexto, con),
-    ];
+    return [elPais(contexto, con), losDeAlli(contexto, con), elInforme(contexto, con)];
   });
+/** Todos los países donde hay agentes. */
+export const vistaDonde = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+  crearSecretos(opciones, 'redes', (contexto) => [dondeHay(contexto)]);
 
 /** Una barra de 0 a 100, con la marca de hasta dónde llegaría. */
 export function barraSecreta(n: number, hasta?: number): HTMLElement {
@@ -308,8 +306,8 @@ export function contador(
 
 // ── En otros países ──
 
-function dondeHay(contexto: ContextoSecreto, mirado: string): HTMLElement {
-  const { partida, suyo, repintar } = contexto;
+function dondeHay(contexto: ContextoSecreto): HTMLElement {
+  const { partida, suyo, opciones } = contexto;
   const v = `${s}.redes`;
   const redes = Object.entries(suyo.redes).sort((a, b) => b[1].contactos - a[1].contactos);
   return el(
@@ -327,11 +325,10 @@ function dondeHay(contexto: ContextoSecreto, mirado: string): HTMLElement {
               () => {
                 sonar('pestana');
                 mirarRelacion(partida, id);
-                repintar();
+                opciones.verPais?.('agentes');
               },
               {
                 class: 'secretos__red',
-                'aria-pressed': String(id === mirado),
                 'data-foco': `red-${id}`,
                 title: t(`${v}.cuantos`, {
                   n: String(red.agentes),

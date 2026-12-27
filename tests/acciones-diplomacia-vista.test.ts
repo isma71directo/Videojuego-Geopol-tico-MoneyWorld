@@ -13,7 +13,7 @@ import {
 import { embajadaDe, embajadaDe2010, preverEmbajada } from '../src/sim/embajadas';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { MOTIVOS_VISITA, TEMAS_CUMBRE } from '../src/sim/viajes';
-import { vistaAccionesDiplomaticas } from '../src/ui/acciones-diplomacia-vista';
+import { vistaAccionesDiplomaticas, vistaVisitas } from '../src/ui/acciones-diplomacia-vista';
 import { vistaCumbres } from '../src/ui/cumbres-vista';
 import { mirarRelacion } from '../src/ui/diplomacia-vista';
 import { entradasDe } from '../src/ui/entradas-agenda';
@@ -117,11 +117,17 @@ describe('la pestaña «Acciones»', () => {
       ...{ id: 'i1', de: 'BRA', clase: 'visita', motivo: 'comercio' },
       ...{ desde: '2010-02-20', hasta: '2010-01-28' },
     };
+    // (La de un país no sale en los demás, pero sí en «Visitas», con todas.)
+    mirarRelacion(partida, 'ARG');
+    expect(abrir(vistaAccionesDiplomaticas, partida).parte('invitacion')).toBeNull();
+    expect(abrir(vistaVisitas, partida).parte('invitacion')).toBeTruthy();
+    mirarRelacion(partida, 'BRA');
     const { elemento, foco, parte } = abrir(vistaAccionesDiplomaticas, partida);
     expect(parte('invitacion').textContent).not.toMatch(SUELTO);
     foco('invitacion-si').click();
     expect(elemento.querySelector('[data-parte="invitacion"]')).toBeNull();
     expect(partida.paises.ESP!.diplomacia!.visitas).toHaveLength(1);
+    expect(abrir(vistaVisitas, partida).parte('agenda').querySelectorAll('li')).toHaveLength(1);
   });
 });
 
