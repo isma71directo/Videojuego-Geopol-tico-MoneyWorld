@@ -21,6 +21,8 @@ import {
 } from './contratos';
 import type { Queja, Votacion } from './decidir-aranceles';
 import type { Encargo, ObraFuera } from './encargos';
+import type { BienDeSector } from './bienes';
+import type { Marca } from './marcas';
 import type { Propuesta } from './decidir-tratados';
 import type { Negociacion } from './negociar-tratados';
 import { aduanaDe } from './tratados';
@@ -61,6 +63,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'concurso'; concurso: Concurso | ConcursoAjeno }
   /** Se decide quién hace un gran encargo, acaba el plazo para resolver un problema de la obra, o se termina. */
   | { clase: 'encargo'; encargo: Encargo }
+  /** Acaba el plazo para responder a un escándalo con un producto del país. */
+  | { clase: 'escandaloMarca'; bien: BienDeSector }
   | { clase: 'problemaObra' | 'finObra'; obra: ObraFuera }
   /** Se vota un arancel en la unión aduanera, o falla la OMC (o acaba el plazo para cumplir). */
   | { clase: 'union'; votacion: Votacion }
@@ -207,6 +211,9 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   for (const concurso of [...concursos, ...ajenos]) {
     fechas.push({ id: concurso.id, dia: concurso.hasta, clase: 'concurso', concurso });
   }
+  for (const [bien, m] of Object.entries(estado.comercio?.marcas ?? {}) as [BienDeSector, Marca][])
+    if (m.escandalo)
+      fechas.push({ id: `marca-${bien}`, dia: m.escandalo.hasta, clase: 'escandaloMarca', bien });
   const { abiertos = [], obras = [] } = estado.comercio?.encargos ?? {};
   for (const encargo of abiertos)
     fechas.push({ id: encargo.id, dia: encargo.hasta, clase: 'encargo', encargo });

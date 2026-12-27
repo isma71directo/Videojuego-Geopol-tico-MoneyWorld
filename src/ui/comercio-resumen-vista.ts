@@ -7,7 +7,7 @@ import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
-import { type Bien } from '../sim/bienes';
+import { type Bien, type BienDeSector } from '../sim/bienes';
 import { COMBUSTIBLES } from '../sim/combustibles-2010';
 import type { BienGuardable } from '../sim/almacen';
 import { conComercio, sociosDe, type ConComercio, type Socios } from '../sim/comercio';
@@ -37,6 +37,8 @@ const v = 'juego.resumenComercio';
 export interface OpcionesResumen extends OpcionesComercio {
   irAProducto: (bien: Bien) => void;
   irASocios: () => void;
+  /** Abre la fama de un producto. */
+  irAMarcas?: (bien: BienDeSector) => void;
   /** Abre un gran encargo de otro país. */
   irAEncargos?: (cual: string) => void;
   /** Comprar para la reserva o vender lo guardado. */
@@ -108,6 +110,7 @@ const ICONO: Readonly<Record<ConsejoDeComercio['que'], NombreIcono>> = {
   concurso: 'concurso',
   encargo: 'grua',
   obra: 'advertencia',
+  marca: 'advertencia',
   ruta: 'ruta-mar',
   vender: 'exportar',
   depende: 'advertencia',
@@ -146,6 +149,10 @@ function losConsejos(contexto: Contexto): HTMLElement {
       sonar('boton');
       if (x.que === 'ruta') {
         opciones.irARutas?.(x.paso);
+        return;
+      }
+      if (x.que === 'marca') {
+        opciones.irAMarcas?.(x.bien);
         return;
       }
       if (x.que === 'encargo' || x.que === 'obra') {

@@ -325,6 +325,11 @@ export const DECISIONES_HACIENDA = {
   concursoAjeno: 'exteriores',
   concursoGana: 'exteriores',
   concursoPierde: 'exteriores',
+  // La fama de los productos (src/sim/marcas.ts).
+  marcaPlan: 'industria',
+  marcaEscandalo: 'industria',
+  marcaSalida: 'industria',
+  marcaAjena: 'exteriores',
   // Los grandes encargos de otros países (src/sim/decidir-encargos.ts).
   encargoAbre: 'exteriores',
   encargoGana: 'exteriores',

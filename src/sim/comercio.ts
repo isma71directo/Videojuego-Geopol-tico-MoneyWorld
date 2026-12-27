@@ -12,6 +12,7 @@ import config from './config/comercio.json';
 import type { BienDeSector } from './bienes';
 import type { TratosPais } from './contratos';
 import type { Limite } from './limites';
+import type { Marcas, Prestigio } from './marcas';
 import { pibNominal, type EconomiaPais } from './economia';
 import type { EstadoPais, Partida } from './partida';
 import { conRamas, RAMAS, sitioDeRama, valoresDeRamas, type Rama } from './ramas';
@@ -72,6 +73,9 @@ export interface ComercioPais extends TratosPais, ArancelesPais {
   quedan?: { cesta: number; vende: number; sectores: Partial<Record<Rama, number>> };
   /** Las reservas de productos del Estado (src/sim/almacen.ts). */
   almacen?: Almacen;
+  /** La fama de sus productos, si ha cambiado desde 2010, y lo que nota por ella (src/sim/marcas.ts). */
+  marcas?: Marcas;
+  prestigio?: Prestigio;
   /** El rumbo de sus barcos y lo que nota por los canales y estrechos con problemas (src/sim/rutas.ts). */
   rutas?: RutasPais;
   /** Lo que se vende y se compra fuera cada trimestre (millones de dólares; solo el jugador). */
@@ -257,6 +261,7 @@ export function mesDeComercio(pais: string, estado: ConComercio, mundo: MundoCom
     loQueLlega(x) +
       gana +
       (x.quedan?.vende ?? 0) +
+      (x.prestigio?.vende ?? 0) +
       (x.rutas?.vende ?? 0) +
       vendePorImagen(pais, estado),
     -D.limite,

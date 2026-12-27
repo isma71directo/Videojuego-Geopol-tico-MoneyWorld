@@ -11,7 +11,7 @@ import {
   type DatosVivos,
 } from '../map/capas';
 import { crearAzar } from '../sim/azar';
-import type { Bien } from '../sim/bienes';
+import type { Bien, BienDeSector } from '../sim/bienes';
 import { empezarEpidemia } from '../sim/epidemias';
 import { datoVivo, esCampoVivo } from '../sim/historial';
 import { ponerElMes } from '../sim/motor';
@@ -139,6 +139,7 @@ import { vistaContratos } from './contratos-vista';
 import { mirarReserva, vistaReservas } from './almacen-vista';
 import { mirarEncargo, vistaEncargos } from './encargos-vista';
 import { mirarLimite, vistaLimites } from './limites-vista';
+import { mirarMarca, vistaMarcas } from './marcas-vista';
 import {
   elegirProducto,
   mirarProductoEnElMapa,
@@ -1349,6 +1350,14 @@ export function abrirPantallaMapa(
       void abrirElemento('comercio', 'encargos');
     },
   });
+  const verMarca = (bien: BienDeSector): typeof verContratos => ({
+    texto: t('juego.marcas.ver'),
+    ir: 'politicaComercial/marcas',
+    alPulsar: () => {
+      mirarMarca(partida!, bien);
+      void abrirElemento('politicaComercial', 'marcas');
+    },
+  });
   const verReservas = {
     texto: t('juego.reservas.ver'),
     ir: 'comercio/reservas',
@@ -1513,6 +1522,7 @@ export function abrirPantallaMapa(
       return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
     if (hecho && DE_RESERVAS.includes(hecho.tipo)) return verReservas;
+    if (hecho?.comercio?.marca) return verMarca(hecho.comercio.marca.bien);
     if (hecho?.comercio?.encargo) return verEncargo(hecho.comercio.encargo.id);
     if (hecho?.tipo.startsWith('limite')) return verLimites;
     if (hecho?.comercio?.contrato || hecho?.comercio?.bien) return verContratos;
@@ -2175,6 +2185,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           ...deComercio,
           irAProducto: mirarElProducto,
           irASocios: () => void abrirElemento('comercio', 'socios'),
+          irAMarcas: (bien) => {
+            mirarMarca(partida, bien);
+            void abrirElemento('politicaComercial', 'marcas');
+          },
           irAEncargos: (cual) => {
             mirarEncargo(partida, cual);
             void abrirElemento('comercio', 'encargos');
@@ -2231,6 +2245,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'politicaComercial',
       'mercados',
       () => vistaMercados(deComercio).elemento,
+    );
+    ponerContenidoPestana(
+      'politicaComercial',
+      'marcas',
+      () => vistaMarcas({ ...gobierno, irAProducto: mirarElProducto }).elemento,
     );
     // Cómo se lleva con los demás países, y su imagen en el mundo (Fase 58).
     const deDiplomacia = {

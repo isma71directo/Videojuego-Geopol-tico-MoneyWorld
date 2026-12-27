@@ -9,7 +9,13 @@ import {
   type BienGuardable,
   type Guardado,
 } from './almacen';
-import { grupoDe as grupoDeBien, precioDeHoy, ramaDe, type Bien } from './bienes';
+import {
+  grupoDe as grupoDeBien,
+  precioDeHoy,
+  ramaDe,
+  type Bien,
+  type BienDeSector,
+} from './bienes';
 import { COMBUSTIBLES } from './combustibles-2010';
 import { conComercio } from './comercio';
 import { comprometido, contratosDelPais } from './contratos';
@@ -18,6 +24,7 @@ import { dependenciasDe, riesgoDeDepender } from './dependencias';
 import { sumarMeses } from './efectos';
 import { cambiaEn, lineasDelPais } from './mercado-mundial';
 import { encargosDe, preverEncargo, TODA_LA_AYUDA, type TipoEncargo } from './encargos';
+import type { Marca } from './marcas';
 import type { Partida } from './partida';
 import { PASOS, preverPaso, type Paso } from './rutas';
 
@@ -30,6 +37,8 @@ export type ConsejoDeComercio =
   /** Un gran encargo sin oferta (y con cuánta probabilidad se ganaría con toda la ayuda), o una obra con un problema. */
   | { que: 'encargo'; id: string; tipo: TipoEncargo; con: string; hasta: string; gana: number }
   | { que: 'obra'; id: string; tipo: TipoEncargo; con: string; hasta: string }
+  /** Un escándalo con un producto del país, sin respuesta. */
+  | { que: 'marca'; bien: BienDeSector; hasta: string }
   | { que: 'vender'; bien: Bien; con: string; cantidad: number; interes: number }
   | { que: 'depende'; cosa: string; bien?: Bien; con: string; parte: number }
   | { que: 'sube'; bien: Bien; cambia: number }
@@ -72,6 +81,11 @@ export function consejosDeComercio(partida: Partida, pais: string, n = 4): Conse
     const { paso, parte, corte } = cortado;
     lista.push({ que: 'ruta', paso, parte, hasta: corte!.hasta });
   }
+  // Un escándalo con un producto del país.
+  const mancha = (Object.entries(estado.comercio.marcas ?? {}) as [BienDeSector, Marca][]).find(
+    ([, m]) => m.escandalo,
+  );
+  if (mancha) lista.push({ que: 'marca', bien: mancha[0], hasta: mancha[1].escandalo!.hasta });
   // Una gran obra parada por un problema, y un gran encargo al que aún no se ha presentado nadie.
   const { obras = [], abiertos = [] } = encargosDe(estado);
   const parada = obras.find((o) => o.problema);

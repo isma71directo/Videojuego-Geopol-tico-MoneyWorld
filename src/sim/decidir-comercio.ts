@@ -6,7 +6,7 @@
 import { avisar, type Acontecimiento } from './acontecimientos';
 import type { ClaseMedida, Grupo } from './aranceles';
 import type { Azar } from './azar';
-import type { Bien } from './bienes';
+import type { Bien, BienDeSector } from './bienes';
 import { bancoDelPais } from './uniones';
 import {
   aparteDeLoQueCompra,
@@ -27,6 +27,7 @@ import {
 import config from './config/comercio.json';
 import type { Contrato, Papel } from './contratos';
 import type { Encargo, ProblemaObra, SalidaObra } from './encargos';
+import type { NivelMarca, QuePasa, SalidaEscandalo } from './marcas';
 import vecinos from './config/vecinos.json';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import type { CausaDeCorte, Paso, Peaje } from './rutas';
@@ -99,6 +100,17 @@ export interface HechoComercio {
   /** Quién ha denunciado a quién ante la OMC, y el día que cuenta. */
   denuncia?: string;
   fecha?: string;
+  /** La fama de un producto (src/sim/marcas.ts): lo que se decide, o el escándalo y cómo acaba. */
+  marca?: {
+    bien: BienDeSector;
+    nivel?: NivelMarca;
+    sello?: boolean;
+    que?: QuePasa;
+    hasta?: string;
+    fama?: number;
+    salida?: SalidaEscandalo | 'nada';
+    cree?: boolean;
+  };
   /** Un gran encargo de otro país (src/sim/encargos.ts): qué es y lo que vale (dólares de 2010). */
   encargo?: Pick<Encargo, 'id' | 'tipo' | 'vale' | 'anios'> & {
     hasta?: string;
@@ -321,6 +333,7 @@ function apuntarGasto(estado: ConComercio): void {
   const gasto =
     ventasFuera(estado) * (S.prima[nivel]! + S.cubre[nivel]! * S.paga * cae) +
     (x.cuesta ?? 0) +
+    (x.prestigio?.paga ?? 0) +
     (x.ayuda ?? 0) -
     (x.recauda ?? 0) -
     (x.rutas?.paga ?? 0);

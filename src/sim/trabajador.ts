@@ -37,6 +37,7 @@ import { sistemaConcursos } from './concursos';
 import { sistemaEncargos } from './decidir-encargos';
 import { sistemaContratos } from './decidir-contratos';
 import { sistemaAlmacen } from './almacen';
+import { sistemaMarcas } from './marcas';
 import { sistemaLimites } from './limites';
 import { sistemaDiplomacia } from './decidir-diplomacia';
 import { sistemaSecretos } from './decidir-secretos';
@@ -106,6 +107,7 @@ const sistemas = [
   sistemaLimites,
   sistemaAlmacen,
   sistemaEncargos,
+  sistemaMarcas,
   sistemaContratos,
   sistemaConcursos,
   sistemaComercio,

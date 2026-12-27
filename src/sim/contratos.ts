@@ -387,6 +387,11 @@ export function mesDeContratos(partida: Partida): { fallan: Contrato[]; rompen: 
     }
     cuenta.estado -= loQuePoneElEstado(estado);
   }
+  // Lo que se gana (o se pierde) porque los productos del país tienen más fama que en 2010.
+  for (const [pais, estado] of Object.entries(partida.paises)) {
+    const precio = estado.comercio?.prestigio?.precio;
+    if (precio) cuentaDe(pais).precio += precio;
+  }
   for (const [pais, estado] of Object.entries(partida.paises)) {
     if (conComercio(estado)) notar(pais, estado, cuentas.get(pais));
   }

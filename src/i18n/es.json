@@ -895,8 +895,12 @@
         "titulo": "Política comercial",
         "pestanas": {
           "mercados": {
-            "titulo": "Abrir mercados",
+            "titulo": "Mercados",
             "texto": "Misiones comerciales para vender más fuera y seguro para las empresas que exportan."
+          },
+          "marcas": {
+            "titulo": "Marcas",
+            "texto": "La fama de los productos del país en el mundo: en cuáles se invierte y qué hacer si hay un escándalo."
           },
           "politica": {
             "titulo": "Aranceles",
@@ -4886,6 +4890,26 @@
           "nombre": "Préstamo sin devolver",
           "titular": "{paisCon} deja de devolver lo que se le prestó",
           "texto": "Era el crédito para {encargo}. Solo se recupera una parte."
+        },
+        "marcaPlan": {
+          "nombre": "Fama de un producto",
+          "titular": "Cambia lo que se hace por la fama de un producto: {marcaBien}",
+          "texto": "{marcaPlan}"
+        },
+        "marcaEscandalo": {
+          "nombre": "Escándalo con un producto",
+          "titular": "Escándalo con un producto del país: {marcaBien}",
+          "texto": "{marcaPasa} Hay que decidir antes del {marcaFecha} en Economía › Política comercial › Marcas."
+        },
+        "marcaSalida": {
+          "nombre": "Respuesta a un escándalo",
+          "titular": "El Gobierno responde al escándalo: {marcaBien}",
+          "texto": "{marcaSalida}"
+        },
+        "marcaAjena": {
+          "nombre": "Escándalo en otro país",
+          "titular": "Escándalo con un producto de {pais}: {marcaBien}",
+          "texto": "{marcaPasa} {marcaRival}"
         }
       },
       "clases": {
@@ -5052,7 +5076,8 @@
         "encargoHabia": "Probabilidad que había",
         "encargoArreglo": "Lo que cuesta",
         "encargoRetraso": "Retraso",
-        "encargoPierde": "No se recupera"
+        "encargoPierde": "No se recupera",
+        "marcaFama": "Fama del producto"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -8758,7 +8783,8 @@
           "mediacion": "Acaba la mediación entre {a} y {b}",
           "encargo": "{pais} decide quién hace {encargo}",
           "problemaObra": "Último día para decidir sobre la obra de {pais}: {encargo}",
-          "finObra": "Fin previsto de la obra de {pais}: {encargo}"
+          "finObra": "Fin previsto de la obra de {pais}: {encargo}",
+          "escandaloMarca": "Último día para responder al escándalo: {bien}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -13528,7 +13554,8 @@
         "ahora": "Lo que ya tiene acordado",
         "historia": "Cómo se ha cumplido hasta ahora",
         "secretos": "Lo que saben los agentes",
-        "pago": "Cómo se paga"
+        "pago": "Cómo se paga",
+        "marca": "La fama del producto"
       },
       "no": {
         "imposible": "No se puede acordar esa cantidad.",
@@ -14335,6 +14362,11 @@
         "obra": {
           "titulo": "Un problema en la obra de {pais}: {encargo}",
           "texto": "Hay que decidir antes del {fecha} quién lo paga.",
+          "boton": "Decidir qué hacer"
+        },
+        "marca": {
+          "titulo": "Un escándalo sin resolver: {bien}",
+          "texto": "Hay que decidir antes del {fecha} qué responde el Gobierno.",
           "boton": "Decidir qué hacer"
         }
       },
@@ -15901,6 +15933,112 @@
         "deja": {
           "propio": "La obra se queda a medias. El Estado paga una multa y los demás países se fían menos.",
           "embargo": "El embargo entre los dos países obliga a parar los trabajos."
+        }
+      }
+    },
+    "marcas": {
+      "ver": "Ver los productos con marca",
+      "titulo": "La fama de los productos del país",
+      "nota": "Un producto con fama se vende más caro y se vende más. Se gana poco a poco, invirtiendo en unos pocos productos y exigiendo calidad, y se pierde deprisa con un escándalo. La raya marca la fama que tenía en 2010.",
+      "productos": "Productos del país",
+      "otro": "Ver otro producto",
+      "sinProductos": "El país casi no vende fuera productos con marca.",
+      "vende": "Vende {n} al año",
+      "de2010": "En 2010 era {n}",
+      "como": {
+        "0": "Casi nadie lo conoce",
+        "1": "Poco conocido",
+        "2": "Fama normal",
+        "3": "Buena fama",
+        "4": "De los mejores del mundo"
+      },
+      "nivel": "Inversión del Estado",
+      "niveles": {
+        "0": "Nada",
+        "1": "Poca",
+        "2": "Media",
+        "3": "Mucha"
+      },
+      "gratis": "Sin coste",
+      "alAnio": "{n} al año",
+      "sello": {
+        "nombre": "Sello de calidad",
+        "corto": "Con sello",
+        "no": "Sin sello",
+        "si": "Exigir sello",
+        "que": "El sello obliga a las empresas a pasar controles. Les cuesta dinero, pero sube la fama y baja el riesgo de un escándalo."
+      },
+      "aplicar": {
+        "invertir": "Aprobar",
+        "dejar": "Dejar de invertir",
+        "exigir": "Exigir el sello",
+        "quitar": "Quitar el sello"
+      },
+      "verProducto": "Ver en el mercado mundial",
+      "no": {
+        "imposible": "El país no vende fuera este producto.",
+        "muchos": "Ya se invierte en {n} productos a la vez. Hay que dejar uno antes.",
+        "dinero": "No hay bastante dinero en el Tesoro."
+      },
+      "cifras": {
+        "invierte": "Productos en los que se invierte",
+        "gasta": "Gasto del Estado al año",
+        "gana": "Ganan las empresas al año",
+        "ganaQue": "Lo que cobran y venden de más, o de menos, que con la fama de 2010.",
+        "llega": "Fama a la que llega",
+        "llegaEn": "{n} en unos {anios} años",
+        "precio": "Por vender más caro, al año",
+        "precioQue": "Lo que cobran de más las empresas cuando el producto tenga esa fama, menos lo que les cuesta el sello.",
+        "ventas": "Por vender más, al año",
+        "cuesta": "Paga el Estado al año",
+        "riesgo": "Riesgo de escándalo en un año",
+        "riesgoQue": "Cuanta más fama tiene un producto, más atención recibe en todo el mundo. El sello reduce el riesgo."
+      },
+      "ganaDe": "Por el escándalo de {pais} se vende un {n} más hasta el {fecha}. Si ahora se invierte, la fama sube el doble de deprisa.",
+      "cae": "Por el escándalo se vende un {n} menos hasta el {fecha}.",
+      "rivales": "Con quién compite",
+      "que": {
+        "intoxicacion": "Varias personas de otros países han enfermado después de comerlo.",
+        "fraude": "Se ha descubierto que algunas empresas engañaban sobre lo que vendían.",
+        "defecto": "Un fallo de fabricación lo hace peligroso y se piden explicaciones.",
+        "emisiones": "Se ha descubierto que contamina mucho más de lo que decían los fabricantes.",
+        "trabajo": "Un reportaje muestra malas condiciones de trabajo en las empresas que lo hacen.",
+        "datos": "Se ha sabido que se guardaban datos de los clientes sin su permiso.",
+        "vertido": "Una fábrica ha contaminado un río y lo han publicado los medios de todo el mundo.",
+        "seguridad": "Varios turistas han sufrido robos y agresiones, y otros países recomiendan no viajar."
+      },
+      "escandalo": {
+        "hay": "Escándalo sin resolver",
+        "titulo": "Escándalo: {bien}",
+        "hasta": "Hay que decidir antes del {fecha}.",
+        "retirar": "Retirarlo y ayudar a los afectados",
+        "investigar": "Investigar y poner multas",
+        "negar": "Negarlo",
+        "cuesta": "Paga el Estado: {n}",
+        "noCuesta": "No cuesta dinero",
+        "pierde": "La fama baja {n} puntos más y se vende un {ventas} menos durante unos meses",
+        "cree": "Lo creen con una probabilidad del {n}: baja {bien} puntos. Si no, baja {mal} y molesta a la población"
+      },
+      "noticia": {
+        "plan": {
+          "0": "El Estado no invierte en él.",
+          "1": "El Estado invertirá un poco cada año en calidad y publicidad.",
+          "2": "El Estado invertirá cada año en calidad y publicidad.",
+          "3": "El Estado invertirá mucho cada año en calidad y publicidad."
+        },
+        "sello": "Las empresas tendrán que pasar controles de calidad.",
+        "salida": {
+          "retirar": "Se retira lo que se había vendido y se ayuda a los afectados. La fama se recupera antes.",
+          "investigar": "Se investiga y se multa a las empresas responsables.",
+          "negar": {
+            "bien": "El Gobierno lo niega y casi todos lo creen.",
+            "mal": "El Gobierno lo niega, pero se publican más pruebas. Es peor que antes."
+          },
+          "nada": "El Gobierno no ha dicho nada a tiempo y la fama baja más."
+        },
+        "rival": {
+          "gana": "Las empresas del país venden lo mismo y pueden quedarse con parte de sus clientes durante un año.",
+          "nada": "Casi no afecta a lo que vende el país."
         }
       }
     }

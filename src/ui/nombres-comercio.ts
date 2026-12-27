@@ -10,6 +10,7 @@ import { cifrasDeAranceles, datosDeAranceles, nombreAduana } from './nombres-ara
 import { cifrasDeTratados, datosDeTratados } from './nombres-tratados';
 import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
 import { cifrasDeEncargos, datosDeEncargos } from './nombres-encargos';
+import { cifrasDeMarcas, datosDeMarcas } from './nombres-marcas';
 import { nombreRama } from './nombres-ramas';
 import { causaDelCorte, elPaso } from './nombres-rutas';
 
@@ -67,6 +68,7 @@ export function datosDeComercio({
     ...datosDeRutas(h),
     ...datosDeAranceles(pais, h),
     ...datosDeTratados(pais, h),
+    ...datosDeMarcas({ comercio: h }),
     ...(h.encargo
       ? {
           ...datosDeEncargos({ comercio: h }),
@@ -104,6 +106,7 @@ export function cifrasDeComercio(
   if (!h) return [];
   const cifras: ReturnType<typeof cifrasDeComercio> = [];
   if (h.encargo) return cifrasDeEncargos(h);
+  if (h.marca) return cifrasDeMarcas(h);
   if (h.contrato) {
     const { cantidad, precio } = h.contrato;
     cifras.push(['contratoVale', dolares(cantidad * precio), 'neutro']);
