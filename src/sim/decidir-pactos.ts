@@ -41,6 +41,7 @@ import {
   relacionDeAntes,
   relacionEntre,
 } from './relaciones';
+import { loQueAyuda } from './secretos';
 import type { DiplomaciaPais, Invitacion } from './viajes';
 import { anotarDiplomacia, enLaImagen, losImportantes } from './visitas';
 
@@ -69,6 +70,8 @@ export interface PrevisionPacto {
   puntos: number;
   /** Los puntos que da haber hablado de seguridad en una visita o una cumbre. */
   facilita: number;
+  /** Los que da saber lo que quiere, gracias al servicio secreto. */
+  secretos: number;
   popularidad: number;
   imagen: number;
   vota: boolean;
@@ -114,6 +117,7 @@ export function preverPacto(
   const hay = relacionEntre(partida, pais, con);
   const facil = suya?.facilita?.[con];
   const facilita = facil && facil.hasta > partida.fecha ? facil.puntos : 0;
+  const secretos = Math.round(loQueAyuda(partida, pais, con, 'pacto'));
   const coste = cuestaLaOferta(partida, con, ofrece);
   const tratos = suya?.tratos ?? [];
   const espera = suya?.sinPacto?.[claveSinPacto(con, tipo)];
@@ -138,11 +142,12 @@ export function preverPacto(
     ...(pronto ? { desde: espera } : {}),
     hay,
     pide: config.tipos[tipo].pide,
-    acepta: no ? 0 : aceptaria(hay + facilita + config.ofrece[ofrece]!, tipo),
+    acepta: no ? 0 : aceptaria(hay + facilita + secretos + config.ofrece[ofrece]!, tipo),
     coste,
     mes: cuestaAlMes(partida, pais, tipo),
     puntos: decimas(puntosDelPacto(tipo, no ? 0 : conflictoEntre(partida, pais, con))),
     facilita,
+    secretos,
     popularidad,
     imagen:
       tipo === 'extradicion' && libertadesDe(con) < config.extradicion.pocas

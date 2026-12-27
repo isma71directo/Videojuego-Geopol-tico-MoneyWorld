@@ -218,6 +218,7 @@ const CAMBIA_AL_DECIDIR = {
   comercio: true,
   imagen: true,
   diplomacia: true,
+  secretos: true,
   alerta: true,
   deudaAjena: true,
   pedido: true,

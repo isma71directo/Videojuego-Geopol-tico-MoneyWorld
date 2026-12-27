@@ -78,6 +78,16 @@ const CLAVES = [
   'pideReconocer',
   'media',
 ] as const;
+/** Los que pueden subir la presión contra un país: se llevan mal con él y tienen relaciones. */
+export const quienesPresionarian = (partida: Partida, contra: string): string[] =>
+  losImportantes(partida, 80).filter(
+    (x) => relacionEntre(partida, contra, x) <= I.contra && !sinRelaciones(partida, contra, x),
+  );
+/** La probabilidad de que uno la suba en un año. */
+export function presionariaEnUnAno(partida: Partida, de: string, contra: string): number {
+  const lista = quienesPresionarian(partida, contra);
+  return lista.includes(de) ? 1 - (1 - I.jugador / lista.length) ** 12 : 0;
+}
 export const esDeTension = (accion: object): accion is AccionTension =>
   CLAVES.some((x) => x in accion);
 
@@ -879,9 +889,7 @@ function losDemas(partida: Partida, azar: Azar): void {
     }
   }
   if (azar.probabilidad(I.jugador)) {
-    const contra = losImportantes(partida, 80).filter(
-      (x) => relacionEntre(partida, yo, x) <= I.contra && !sinRelaciones(partida, yo, x),
-    );
+    const contra = quienesPresionarian(partida, yo);
     if (contra.length) subir(azar.elegir(contra), yo);
   }
   if (azar.probabilidad(R.ia)) {

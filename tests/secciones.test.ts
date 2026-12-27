@@ -270,7 +270,7 @@ describe('el despacho central (tarea f22-t1)', () => {
     expect(despachoAbierto()).toBeNull();
     // Otra letra cambia de apartado; la misma lo cierra.
     c.alTeclear(tecla(document.body, 'j'));
-    expect(despachoAbierto()!.actual).toBe('fuerzas');
+    expect(despachoAbierto()!.actual).toBe('secretos');
     c.alTeclear(tecla(document.body, 'v'));
     expect(despachoAbierto()!.actual).toBe('investigacion');
     c.alTeclear(tecla(document.body, 'V'));

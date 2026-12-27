@@ -57,6 +57,7 @@ import type { HechoBanco } from './politica-monetaria';
 import type { Peticion } from './quien-presta';
 import type { HechoRefugiados } from './refugiados';
 import type { HechoDiplomacia } from './decidir-diplomacia';
+import type { HechoSecretos } from './decidir-secretos';
 import type { HechoImagen } from './decidir-imagen';
 import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
@@ -201,6 +202,8 @@ export interface Acontecimiento {
   imagen?: HechoImagen;
   /** Las embajadas, las visitas y las cumbres (src/sim/decidir-diplomacia.ts). */
   diplomacia?: HechoDiplomacia;
+  /** Los servicios secretos (src/sim/decidir-secretos.ts). */
+  secretos?: HechoSecretos;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */

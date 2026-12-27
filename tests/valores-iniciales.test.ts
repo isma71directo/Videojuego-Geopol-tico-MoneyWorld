@@ -250,6 +250,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       imagen: { nota: 77, base: 77 },
       // (Y los diplomáticos que tiene, Fase 59.)
       diplomacia: { diplomaticos: expect.any(Number) },
+      // (Y su servicio secreto, Fase 60.)
+      secretos: partida.paises.ESP!.secretos,
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
       // Y su ley laboral (Fase 37).

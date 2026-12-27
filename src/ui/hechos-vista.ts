@@ -23,6 +23,7 @@ import { cifrasDeInternet, datosDeInternet } from './nombres-telecom';
 import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
 import { cifrasDeComercio, datosDeComercio } from './nombres-comercio';
 import { cifrasDeImagen, datosDeDiplomacia, datosDeImagen } from './nombres-diplomacia';
+import { datosDeSecretos } from './nombres-secretos';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
 import { cifrasDeRamas, datosDeRamas } from './nombres-ramas';
@@ -141,6 +142,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeComercio(hecho),
     ...datosDeImagen(hecho),
     ...datosDeDiplomacia(hecho),
+    ...datosDeSecretos(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
     ...datosDeLaRegulacion(hecho),
@@ -677,6 +679,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   relacionesVuelven: 'embajada',
   reconoceEstado: 'reconocer',
   mediaConflicto: 'mediacion',
+  agentesDetenidos: 'esposas',
   criticaFuera: 'microfono',
   imagenBaja: 'imagen-mundo',
   imagenSube: 'imagen-mundo',
@@ -920,6 +923,7 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   tensionCede: 'negociacionAcuerdo',
   relacionesVuelven: 'banderaSube',
   mediaConflicto: 'firmaTratado',
+  agentesDetenidos: 'celda',
   criticaFuera: 'relacionEmpeora',
   imagenBaja: 'relacionEmpeora',
   imagenSube: 'relacionMejora',
@@ -973,6 +977,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
             ...datosDeComercio(hecho),
             ...datosDeImagen(hecho),
             ...datosDeDiplomacia(hecho),
+            ...datosDeSecretos(hecho),
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),
             ...datosDeLaEpidemia(hecho),

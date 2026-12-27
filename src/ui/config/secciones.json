@@ -65,7 +65,7 @@
       "id": "ejercito",
       "tecla": "j",
       "icono": "ejercito",
-      "elementos": ["fuerzas", "equipamiento", "bases", "guerras"]
+      "elementos": ["secretos", "fuerzas", "equipamiento", "bases", "guerras"]
     },
     {
       "id": "investigacion",
@@ -274,6 +274,13 @@
       "pestanas": {
         "organizaciones": 61,
         "obligaciones": 62
+      }
+    },
+    "secretos": {
+      "icono": "espia",
+      "pestanas": {
+        "servicio": 60,
+        "redes": 60
       }
     },
     "fuerzas": {
@@ -499,6 +506,7 @@
     "57": "Comercio: política comercial",
     "58": "Relaciones internacionales",
     "59": "Acciones diplomáticas",
+    "60": "Servicios secretos y juego sucio",
     "61": "Organizaciones internacionales",
     "62": "Organizaciones: beneficios y obligaciones",
     "64": "Opinión pública",

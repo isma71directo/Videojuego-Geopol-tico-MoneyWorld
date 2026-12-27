@@ -131,6 +131,7 @@ describe('motor de sonido', () => {
     'banderaSube',
     'fanfarria',
     'firmaTratado',
+    'celda',
     'llegaAvion',
     'firmaRechazada',
     'selloDeAduana',

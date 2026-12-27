@@ -1253,6 +1253,19 @@
             "texto": "El precio mundial de cada recurso, lo que vende y compra el país, y las reservas."
           }
         }
+      },
+      "secretos": {
+        "titulo": "Servicios secretos",
+        "pestanas": {
+          "servicio": {
+            "titulo": "El servicio",
+            "texto": "Los medios del servicio secreto, sus agentes y dónde están."
+          },
+          "redes": {
+            "titulo": "En otros países",
+            "texto": "Los agentes que hay en cada país, los contactos que consiguen y lo que se sabe de él."
+          }
+        }
       }
     },
     "buscador": {
@@ -4795,6 +4808,11 @@
           "nombre": "Mediación",
           "titular": "{mediaTitular}",
           "texto": "{mediaTexto}"
+        },
+        "agentesDetenidos": {
+          "nombre": "Agentes detenidos",
+          "titular": "{paisCon} detiene a {agentes} de {pais}",
+          "texto": "Trabajaban para el servicio secreto. Se pierden también parte de los contactos que tenían."
         }
       },
       "clases": {
@@ -8016,7 +8034,8 @@
         "tension": "Una crisis diplomática",
         "relacionesVuelven": "Se volvió a tener relaciones",
         "dejaDeReconocer": "Se dejó de reconocer al país",
-        "mediacion": "Una mediación"
+        "mediacion": "Una mediación",
+        "espionaje": "Agentes secretos detenidos"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -13405,7 +13424,8 @@
         "tipo": "El tipo de precio",
         "exclusivo": "La exclusividad",
         "ahora": "Lo que ya tiene acordado",
-        "historia": "Cómo se ha cumplido hasta ahora"
+        "historia": "Cómo se ha cumplido hasta ahora",
+        "secretos": "Lo que saben los agentes"
       },
       "no": {
         "imposible": "No se puede acordar esa cantidad.",
@@ -15097,7 +15117,8 @@
           "titulo": "¿Romper el pacto con {pais}?",
           "texto": "Se pierde lo que da. {pais} lo recordará durante años ({n} puntos menos), y empeorarán la imagen y la popularidad.",
           "aceptar": "Romper el pacto"
-        }
+        },
+        "secretos": "Los agentes saben lo que quiere: +{n} puntos."
       },
       "verPresion": "Ver la ayuda y la presión",
       "verConflictos": "Ver los conflictos",
@@ -15287,6 +15308,116 @@
         "titulo": "Diplomacia",
         "relacion": "Relación con {pais}",
         "fecha": "{fecha}"
+      }
+    },
+    "secretos": {
+      "ver": "Ver lo que se sabe",
+      "cancelar": "Cancelar",
+      "alMes": "{dinero} al mes",
+      "mas": "Poner {n} más",
+      "menos": "Quitar {n}",
+      "servicio": {
+        "titulo": "El servicio secreto",
+        "nota": "Averigua lo que otros países no cuentan y protege al propio de los agentes de fuera. Todo depende de lo bueno que sea y de cuántos agentes tenga.",
+        "nivel": "Nivel",
+        "nivelQue": "De 0 a 100. Con más nivel, los agentes consiguen más y es más difícil que los detengan.",
+        "agentes": "Agentes",
+        "libres": "Sin tarea",
+        "mes": "Gasto al mes",
+        "mesQue": "Lo que cuesta de más o de menos que en 2010.",
+        "igual": "Como en 2010",
+        "va": "El nivel es {hoy} y va hacia {va} con los medios que tiene."
+      },
+      "medios": {
+        "titulo": "Medios",
+        "nota": "Equipos, formación y pagos a informadores. El nivel cambia poco a poco, en unos {meses} meses.",
+        "puntos": "Nivel: {n}",
+        "niveles": {
+          "0": "Mínimos",
+          "1": "Pocos",
+          "2": "Los de 2010",
+          "3": "Muchos",
+          "4": "Máximos"
+        }
+      },
+      "agentes": {
+        "titulo": "Agentes",
+        "nota": "Un agente nuevo tarda {meses} meses en formarse. Los que no tienen tarea se pueden enviar a otro país.",
+        "casa": "Protegen el país",
+        "fuera": "En otros países",
+        "libres": "Sin tarea",
+        "llegan": "{n} agentes nuevos, desde el {fecha}.",
+        "formar": "Formar {n} · {coste}",
+        "despedir": "Despedir {n}",
+        "despedirTexto": "Se ahorran {ahorra} al mes, pero el servicio pierde experiencia: {puntos} de nivel.",
+        "despedirSi": "Despedir",
+        "no": {
+          "yaHay": "Ya hay agentes formándose",
+          "dinero": "No hay dinero suficiente",
+          "ocupados": "No hay agentes sin tarea",
+          "muchos": "Son demasiados a la vez"
+        }
+      },
+      "redes": {
+        "titulo": "Dónde hay agentes",
+        "nota": "Con el tiempo consiguen contactos: cuantos más, más se sabe del país.",
+        "cuantos": "{n} agentes, {contactos} contactos de 100",
+        "ninguno": "No hay agentes en ningún país. Escoger uno abajo y enviar a los que no tienen tarea."
+      },
+      "red": {
+        "titulo": "Agentes en el país",
+        "libres": "Sin tarea: {n}",
+        "contactos": "Contactos",
+        "hasta": "Pueden llegar a",
+        "hastaQue": "Con estos agentes, en un año y medio más o menos.",
+        "riesgo": "Detenciones",
+        "riesgoQue": "La probabilidad de que en un año detengan a alguno.",
+        "sin": "No hay agentes. Con cinco se llegaría a un {cinco} de los contactos.",
+        "no": {
+          "suya": "Es parte del propio país.",
+          "territorio": "Depende de otro país: hay que enviar a los agentes allí."
+        }
+      },
+      "informe": {
+        "titulo": "Lo que se sabe de {pais}",
+        "nota": "Con más contactos se saben más cosas.",
+        "falta": "Hace falta un {falta} % de contactos; hay un {hay} %.",
+        "que": {
+          "dinero": "Su dinero",
+          "gobierno": "Su Gobierno",
+          "negocia": "Lo que quiere al negociar",
+          "planes": "Lo que prepara",
+          "tecnologia": "Su tecnología"
+        },
+        "dinero": {
+          "caja": "Dinero en caja",
+          "saldo": "Saldo al año",
+          "deuda": "Deuda, de lo que ingresa en un año",
+          "sirve": "Sirve para saber si podrá pagar un préstamo o un contrato."
+        },
+        "gobierno": {
+          "popularidad": "Popularidad",
+          "protestas": "Protestas en un año",
+          "sirve": "Un Gobierno débil cede antes si se le presiona."
+        },
+        "negocia": {
+          "contrato": "Contratos",
+          "pacto": "Pactos",
+          "tratado": "Ceder en un tratado",
+          "sirve": "Puntos de más al negociar con este país, por saber lo que quiere."
+        },
+        "planes": {
+          "presion": "Más presión contra el país en un año",
+          "sirve": "Sirve para prepararse antes de que pase."
+        },
+        "tecnologia": {
+          "vale": "Copiarla valdría, al año",
+          "sirve": "Hacen falta estos contactos para intentarlo."
+        }
+      },
+      "noticia": {
+        "uno": "1 agente",
+        "varios": "{n} agentes"
       }
     }
   },
@@ -15644,7 +15775,8 @@
       "ayuda-exterior": "Ayuda a otro país",
       "tension": "Tensión entre países",
       "reconocer": "Reconocer a un Estado",
-      "mediacion": "Mediación entre países"
+      "mediacion": "Mediación entre países",
+      "espia": "Espía"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -15818,7 +15950,8 @@
       "fanfarria": "Recibimiento oficial",
       "firmaTratado": "Firma de un tratado",
       "llegaAvion": "Llegada de una visita oficial",
-      "flashes": "Fotógrafos en una cumbre"
+      "flashes": "Fotógrafos en una cumbre",
+      "celda": "Detención de un agente"
     },
     "economia": {
       "titulo": "Economía de un país",

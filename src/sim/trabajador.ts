@@ -37,6 +37,7 @@ import { sistemaConcursos } from './concursos';
 import { sistemaContratos } from './decidir-contratos';
 import { sistemaLimites } from './limites';
 import { sistemaDiplomacia } from './decidir-diplomacia';
+import { sistemaSecretos } from './decidir-secretos';
 import { sistemaImagen } from './decidir-imagen';
 import { sistemaRutas } from './decidir-rutas';
 import { sistemaInversores } from './decidir-inversores';
@@ -95,6 +96,7 @@ const sistemas = [
   sistemaRelaciones,
   sistemaImagen,
   sistemaDiplomacia,
+  sistemaSecretos,
   sistemaTratados,
   sistemaAranceles,
   sistemaRutas,

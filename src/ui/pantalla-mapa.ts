@@ -62,6 +62,7 @@ import { formatearFecha } from '../compartido/fechas';
 import { proximasDe } from './entradas-agenda';
 import { esDeFirma, mostrarFirma } from './firma-vista';
 import { mostrarMomento } from './momento-diplomatico';
+import { vistaRedes, vistaServicio } from './secretos-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
 import { olvidarEscogerDia } from './escoger-dia';
@@ -1362,6 +1363,15 @@ export function abrirPantallaMapa(
       },
     };
   };
+  /** Lo que se sabe de un país y los agentes que hay en él (Fase 60). */
+  const verSecretos = ({ con }: NonNullable<Acontecimiento['secretos']>) => ({
+    texto: t('juego.secretos.ver'),
+    ir: 'secretos/redes',
+    alPulsar: () => {
+      if (con) mirarRelacion(partida!, con);
+      void abrirElemento('secretos', 'redes');
+    },
+  });
   /** Lo que se puede hacer con otro país, o las cumbres (Fase 59). */
   const PESTANA_DE: Partial<Record<Acontecimiento['tipo'], 'presion' | 'conflictos'>> = {
     ...{ ayudaPais: 'presion', ayudaPedida: 'presion', deudaPerdonada: 'presion' },
@@ -1482,6 +1492,7 @@ export function abrirPantallaMapa(
       return verInversion('ver');
     }
     if (hecho?.imagen && partida) return verDiplomacia(hecho);
+    if (hecho?.secretos && partida) return verSecretos(hecho.secretos);
     if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
       return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
@@ -2214,6 +2225,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('pactos', 'pactos', () => vistaPactos(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'presion', () => vistaPresion(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'conflictos', () => vistaConflictos(deDiplomacia).elemento);
+    // El servicio secreto (Fase 60).
+    ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
+    ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('politicaComercial', 'politica', () => vistaAranceles(gobierno).elemento);
     ponerContenidoPestana(

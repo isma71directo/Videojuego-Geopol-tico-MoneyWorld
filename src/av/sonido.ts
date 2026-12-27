@@ -135,6 +135,7 @@ export type Efecto =
   | 'banderaSube'
   | 'fanfarria'
   | 'firmaTratado'
+  | 'celda'
   | 'llegaAvion'
   | 'flashes'
   | 'llegaInversion'
@@ -729,6 +730,20 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.46, duracion: 0.4, frecuencia: 392, volumen: 0.1 },
     { forma: 'triangle', inicio: 0.46, duracion: 0.4, frecuencia: 493.9, volumen: 0.08 },
     { forma: 'sine', inicio: 0.5, duracion: 0.38, frecuencia: 587.3, volumen: 0.1 },
+  ],
+  // Detienen a alguien: las esposas y la puerta de la celda (tarea f60-t1).
+  celda: [
+    { forma: 'square', inicio: 0, duracion: 0.03, frecuencia: 2600, volumen: 0.05 },
+    { forma: 'square', inicio: 0.06, duracion: 0.03, frecuencia: 2200, volumen: 0.05 },
+    { forma: 'ruido', inicio: 0.24, duracion: 0.1, frecuencia: 420, volumen: 0.18 },
+    {
+      forma: 'triangle',
+      inicio: 0.24,
+      duracion: 0.45,
+      frecuencia: 190,
+      frecuenciaFinal: 120,
+      volumen: 0.16,
+    },
   ],
   // Llega el avión de una visita oficial: el motor que se apaga y dos notas de la guardia.
   llegaAvion: [

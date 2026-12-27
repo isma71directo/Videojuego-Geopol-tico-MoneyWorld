@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.60.0",
-  "actualizado": "2026-12-26T22:47:41Z",
+  "actualizado": "2026-12-27T11:23:21Z",
   "faseActiva": "fase-60",
   "ultimaSesion": {
-    "fecha": "2026-12-26",
-    "resumen": "Cerrada la Fase 59 (v0.60.0): embajadas, visitas oficiales, cumbres, cinco pactos entre países, ayuda, presión, reconocimiento de Estados, mediación y las escenas de cada momento.",
-    "siguientePaso": "Fase 60 (servicios secretos y juego sucio): f60-t1, presupuesto, agentes y espiar a otros países.",
+    "fecha": "2026-12-27",
+    "resumen": "Fase 60, primera tarea: Ejército › Servicios secretos, con los medios, los agentes, dónde están y lo que se sabe de cada país.",
+    "siguientePaso": "Segunda ronda de mejora del comercio (0.60.1) y después f60-t2: operaciones secretas.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.0 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue con la Fase 60 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) y de la Fase 60 (77 a 83), escritas en el chat; sin respuesta se hace la opción A.",
@@ -2966,6 +2966,62 @@
           "fecha": "2026-12-26",
           "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
+      ],
+      "ajustes": [
+        {
+          "id": "f59-a1",
+          "titulo": "Reservas del Estado: comprar un producto, guardarlo, venderlo o sacarlo al país si falta, con órdenes automáticas según el precio",
+          "version": "0.60.1",
+          "estado": "pendiente",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f59-a2",
+          "titulo": "Cómo se paga un contrato: al recibirlo, por adelantado, a crédito o con otro producto",
+          "version": "0.60.1",
+          "estado": "pendiente",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f59-a3",
+          "titulo": "Grandes encargos: obras, trenes, aviones o barcos para otros países, con las empresas del país, plazos y riesgos",
+          "version": "0.60.2",
+          "estado": "pendiente",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f59-a4",
+          "titulo": "Productos con marca propia: calidad y fama en el mundo",
+          "version": "0.60.3",
+          "estado": "pendiente",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f59-a5",
+          "titulo": "Comercio interior: tiendas, grandes superficies, horarios y ventas por internet",
+          "version": "0.60.3",
+          "estado": "pendiente",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f59-a6",
+          "titulo": "Aduanas: control, contrabando y retrasos",
+          "version": "0.60.3",
+          "estado": "pendiente",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": null,
+          "enlace": ""
+        }
       ]
     },
     {
@@ -2977,14 +3033,14 @@
       "dependeDe": ["fase-59"],
       "hechoCuando": "Una operación puede dar ventaja o acabar en un escándalo",
       "pruebaJugador": "Espiar a un país y tratar de desacreditar a un rival",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f60-t1",
           "titulo": "Servicio secreto: presupuesto, agentes y espiar a otros países",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f60-t2",

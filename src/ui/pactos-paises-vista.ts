@@ -188,6 +188,7 @@ function proponer(contexto: Contexto, con: string): HTMLElement {
             p.mes ? cifra(t(`${c}.alMes`), dolares(p.mes)) : null,
           ),
           p.facilita ? nota(t(`${c}.facilita`, { n: String(p.facilita) })) : null,
+          p.secretos ? nota(t(`${c}.secretos`, { n: String(p.secretos) })) : null,
           el(
             'div',
             { class: 'gob__acciones diplomacia__acciones' },

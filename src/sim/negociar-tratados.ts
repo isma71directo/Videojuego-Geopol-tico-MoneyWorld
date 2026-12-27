@@ -35,6 +35,7 @@ import { preverLey, type PrevisionVoto as PrevisionParlamento } from './parlamen
 import type { EstadoPais, Partida } from './partida';
 import { habitantesDe } from './presupuesto';
 import { sitioDeRama, valoresDeRamas, conRamas, type Rama } from './ramas';
+import { loQueAyuda } from './secretos';
 import { aduanaDe, decidePorSuCuenta, esUnionAduanera, paisesDeLaAduana } from './tratados';
 
 const { abrir: A, cede: C, quiere: Q, gusto: G, ley: W } = config;
@@ -408,7 +409,8 @@ export function probabilidadDeCeder(
   return entre(
     C.base +
       C.gana * n.gana +
-      C.opinion * (opinionDeLa(partida, n.entre[quien], n.entre[1 - quien]!) - 50) -
+      C.opinion * (opinionDeLa(partida, n.entre[quien], n.entre[1 - quien]!) - 50) +
+      loQueAyuda(partida, n.entre[1 - quien]!, n.entre[quien], 'tratado') -
       C.importa * importa(suyo[capitulo]) -
       C.lejos * (lejos - 1),
     C.minimo,

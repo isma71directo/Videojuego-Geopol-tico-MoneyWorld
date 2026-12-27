@@ -4,6 +4,7 @@
  */
 import microfono from './iconos/microfono.svg?raw';
 import lugar from './iconos/lugar.svg?raw';
+import espia from './iconos/espia.svg?raw';
 import esposas from './iconos/esposas.svg?raw';
 import tren from './iconos/tren.svg?raw';
 import autobus from './iconos/autobus.svg?raw';
@@ -515,6 +516,7 @@ const ICONOS = {
   exportar,
   microfono,
   lugar,
+  espia,
   esposas,
   tren,
   autobus,

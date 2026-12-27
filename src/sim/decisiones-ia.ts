@@ -360,6 +360,8 @@ export const DECISIONES_HACIENDA = {
   relacionesVuelven: 'exteriores',
   reconoceEstado: 'exteriores',
   mediaConflicto: 'exteriores',
+  // Los servicios secretos (src/sim/decidir-secretos.ts).
+  agentesDetenidos: 'defensa',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',
   imagenSube: 'exteriores',
@@ -547,6 +549,7 @@ export function anotarDecision(
     comercio?: Acontecimiento['comercio'];
     imagen?: Acontecimiento['imagen'];
     diplomacia?: Acontecimiento['diplomacia'];
+    secretos?: Acontecimiento['secretos'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -598,6 +601,7 @@ export function anotarDecision(
     ...(datos.comercio ? { comercio: datos.comercio } : {}),
     ...(datos.imagen ? { imagen: datos.imagen } : {}),
     ...(datos.diplomacia ? { diplomacia: datos.diplomacia } : {}),
+    ...(datos.secretos ? { secretos: datos.secretos } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

@@ -51,6 +51,7 @@ import type { Partida } from './partida';
 import { idDelLider, opinionDe, personajeDe } from './personajes';
 import { apuntarEntre, opinionEntre } from './relaciones';
 import { numeroDe } from './personas';
+import { loQueAyuda } from './secretos';
 
 const { limites: L, interes: I, romper: R, ofertas: O, ia: A, revisar: V } = config;
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -89,6 +90,7 @@ export const INTERESES = [
   'lejos',
   'opinion',
   'fama',
+  'secretos',
   'anios',
   'tendencia',
   'tipo',
@@ -248,6 +250,8 @@ export function preverContrato(
   );
   por.opinion = I.opinion * (opinionDeOtro(partida, pais, con) - 50);
   por.fama = -I.fama * (1 - famaDe(estado));
+  // (Los agentes del servicio secreto saben lo que quiere: Fase 60.)
+  por.secretos = loQueAyuda(partida, pais, con, 'contrato');
   por.anios = -I.anios * Math.max(0, anios - 3);
   // (Si el precio está subiendo, quien vende prefiere esperar, y quien compra se da prisa.)
   // Con un precio que sigue al del mundo, da igual; con un mínimo y un máximo, importa la mitad.
