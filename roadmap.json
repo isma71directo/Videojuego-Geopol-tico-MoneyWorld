@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.60.3",
-  "actualizado": "2026-12-27T13:14:53Z",
-  "faseActiva": "fase-60",
+  "versionActual": "0.61.0",
+  "actualizado": "2026-12-27T13:24:19Z",
+  "faseActiva": "fase-61",
   "ultimaSesion": {
     "fecha": "2026-12-27",
-    "resumen": "Hecho f60-t3: contraespionaje. Otros países espían al del jugador a escondidas, intentan robar tecnología, desacreditar, sabotear o atacar por internet, y se los puede descubrir, expulsar, detener o vigilar. Los presos se pueden cambiar. También se espían entre ellos.",
-    "siguientePaso": "f60-t4: informe secreto, escena de la operación, iconos y sonidos; y cerrar la 0.61.0",
+    "resumen": "Cerrada la Fase 60 (v0.61.0): servicio secreto con agentes e informes de otros países, operaciones secretas con su riesgo, escándalos, contraespionaje, presos y las escenas nocturnas.",
+    "siguientePaso": "Fase 61 (organizaciones internacionales): f61-t1, las organizaciones con sus miembros de 2010.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.3 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) de la Fase 60 (77 a 83) y de la segunda ronda del comercio (84 a 89), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.61.0 (fases 36 a 60 y la mejora del comercio). Mientras tanto se sigue con la Fase 61 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89) y de la Fase 61 (desde la 90), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -3033,7 +3033,7 @@
       "dependeDe": ["fase-59"],
       "hechoCuando": "Una operación puede dar ventaja o acabar en un escándalo",
       "pruebaJugador": "Espiar a un país y tratar de desacreditar a un rival",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f60-t1",
@@ -3059,9 +3059,9 @@
         {
           "id": "f60-t4",
           "titulo": "Audiovisual: informes secretos, iconos y sonidos",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-27",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -6203,6 +6203,18 @@
         "Fama de los productos del país: invertir en unos pocos, sello de calidad y escándalos con plazo para decidir",
         "Comercio interior: tiendas de barrio, grandes superficies e internet, con leyes que vota el Parlamento, ayudas y cadenas de otros países",
         "Aduanas: cuánto se controla y qué se busca más, contrabando, espera en la frontera, escáneres, alijos y sobornos"
+      ]
+    },
+    {
+      "version": "0.61.0",
+      "fecha": "2026-12-27",
+      "cambios": [
+        "Servicio secreto con medios, nivel y agentes, que se reparten entre proteger el país, otros países y las operaciones",
+        "Informes de cada país: su dinero, su Gobierno, lo que quiere al negociar, lo que prepara y su tecnología",
+        "Seis operaciones secretas en otros países y tres dentro del propio, con su probabilidad y su riesgo antes de decidir",
+        "Escándalos con un mes para negarlo, reconocerlo o cesar al jefe del servicio",
+        "Contraespionaje: otros países también espían y atacan, y se decide qué hacer con sus agentes",
+        "Escenas nocturnas en las noticias, carpeta de cada país, iconos y sonidos"
       ]
     }
   ]

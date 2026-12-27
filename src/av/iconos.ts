@@ -4,6 +4,11 @@
  */
 import microfono from './iconos/microfono.svg?raw';
 import lugar from './iconos/lugar.svg?raw';
+import expediente from './iconos/expediente.svg?raw';
+import mecha from './iconos/mecha.svg?raw';
+import candadoRoto from './iconos/candado-roto.svg?raw';
+import prismaticos from './iconos/prismaticos.svg?raw';
+import bulo from './iconos/bulo.svg?raw';
 import espia from './iconos/espia.svg?raw';
 import esposas from './iconos/esposas.svg?raw';
 import tren from './iconos/tren.svg?raw';
@@ -517,6 +522,11 @@ const ICONOS = {
   microfono,
   lugar,
   espia,
+  expediente,
+  mecha,
+  'candado-roto': candadoRoto,
+  prismaticos,
+  bulo,
   esposas,
   tren,
   autobus,

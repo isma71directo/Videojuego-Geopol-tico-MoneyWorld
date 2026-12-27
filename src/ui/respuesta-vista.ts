@@ -66,6 +66,7 @@ import {
 } from './hechos-vista';
 import { ICONO_ACCION } from './iconos-acciones';
 import { mudanzaDe } from './mudanzas-mapa';
+import { escenaSecreta } from './momento-secreto';
 import { nombreMinisterio } from './nombres-gobierno';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
 import './estilos/ministerio.css';
@@ -79,6 +80,8 @@ export interface FuenteRespuestas {
   verEnElMapa?: (hecho: Acontecimiento) => void;
   /** Dibuja en el mapa el contagio de una crisis. */
   verContagio?: (hecho: Acontecimiento) => void;
+  /** La pantalla donde se decide o se ve más de esto, si la tiene (tarea f60-t4). */
+  verMas?: (hecho: Acontecimiento) => { texto: string; alPulsar: () => void } | undefined;
   /** Abre una acción de un ministerio (tarea f33-t2). */
   verAccion?: (accion: TipoAccion) => void;
 }
@@ -554,6 +557,17 @@ function verEnElMapa(hecho: Acontecimiento): HTMLElement | null {
   return boton;
 }
 
+/** El botón que lleva a la pantalla de lo que se cuenta. */
+function verMas(hecho: Acontecimiento): HTMLElement | null {
+  const mas = fuente!.verMas?.(hecho);
+  if (!mas) return null;
+  const boton = el('button', { class: 'boton respuesta__mas', type: 'button' }, mas.texto);
+  boton.addEventListener('click', () => {
+    abierta?.ventana.cerrar(true);
+    mas.alPulsar();
+  });
+  return boton;
+}
 /** Dibuja el contagio en el mapa y cierra la ventana, que lo taparía. */
 function verContagio(hecho: Acontecimiento): void {
   abierta?.ventana.cerrar(true);
@@ -633,6 +647,8 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
           apoyo: hecho.huelga?.apoyo ?? 0.17 * hecho.intensidad,
         })
       : null,
+    // (Lo que hacen los servicios secretos, de noche: tarea f60-t4.)
+    escenaSecreta(hecho),
     // (Una obra que se inaugura, o con un caso de corrupción, con su maqueta: tarea f43-t3.)
     ...maquetaDelHecho(hecho),
     el(
@@ -690,6 +706,7 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
               ? crisisAjena(hecho)
               : []),
     accionesAnte(hecho),
+    verMas(hecho),
     listaDeContagio(hecho, fuente!.verContagio && verContagio),
     aDondeHuyen(hecho, fuente!.verContagio && (() => verContagio(hecho))),
     verEnElMapa(hecho),

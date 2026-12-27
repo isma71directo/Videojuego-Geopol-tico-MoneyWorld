@@ -15792,7 +15792,16 @@
         "tecnologia": {
           "vale": "Copiarla valdría, al año",
           "sirve": "Hacen falta estos contactos para intentarlo."
-        }
+        },
+        "abrir": "Abrir el informe",
+        "ventana": "Informe del servicio secreto",
+        "sello": "Secreto",
+        "fuente": "{agentes} · {contactos} de contactos · {fecha}",
+        "tachado": "Hace falta un {falta} % de contactos.",
+        "antes": "Lo último",
+        "nada": "No ha habido operaciones.",
+        "operar": "Preparar una operación",
+        "relaciones": "Tratar con este país"
       },
       "noticia": {
         "uno": "1 agente",
@@ -17111,7 +17120,12 @@
       "tension": "Tensión entre países",
       "reconocer": "Reconocer a un Estado",
       "mediacion": "Mediación entre países",
-      "espia": "Espía"
+      "espia": "Espía",
+      "expediente": "Informe secreto",
+      "mecha": "Sabotaje",
+      "candado-roto": "Ataque por internet",
+      "prismaticos": "Vigilancia",
+      "bulo": "Noticia falsa"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -17289,7 +17303,11 @@
       "celda": "Detención de un agente",
       "almacenEntra": "Guardar en la reserva",
       "almacenSale": "Sacar de la reserva",
-      "encargoGanado": "Gran encargo ganado o acabado"
+      "encargoGanado": "Gran encargo ganado o acabado",
+      "informeSecreto": "Abrir un informe secreto",
+      "operacionEnMarcha": "Una operación secreta en marcha",
+      "operacionSale": "Fin de una operación secreta",
+      "sirenas": "Agentes descubiertos"
     },
     "economia": {
       "titulo": "Economía de un país",

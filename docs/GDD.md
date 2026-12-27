@@ -2002,7 +2002,36 @@ al pulsar la noticia. Los parámetros están en `src/sim/config/diplomacia.json`
 - **Indicadores:** criminalidad, tasa de homicidios, terrorismo, población penitenciaria, corrupción (0–100), independencia judicial, confianza en la policía.
 - **Terrorismo:** grupos activos en 2010 con su capacidad y objetivos. Atentados con impacto en la opinión pública y la economía.
 - **Corrupción:** reduce la eficacia del gasto (una parte se pierde), provoca escándalos que afectan a ministros y partidos, y se combate con fiscalía, tribunales y transparencia.
-- **Servicios de inteligencia (lo básico, en la Fase 60; el resto, en la v1.3):** espionaje, contraespionaje, operaciones encubiertas, robo de tecnología, desestabilización y ciberataques.
+- **Servicios de inteligencia (hechos en la v0.61.0; el resto, en la v1.3):** espionaje, contraespionaje, operaciones encubiertas, robo de tecnología, desestabilización y ciberataques.
+
+**Servicios secretos (v0.61.0), en Ejército › Servicios secretos**
+
+- **El servicio:** un nivel de 0 a 100 que tiende poco a poco a lo que se gasta en él, con cinco escalones de medios y su coste al
+  mes. Tiene agentes: se forman en unos meses, cuestan dinero y se reparten entre proteger el país, trabajar en otros y las
+  operaciones. Cada país empieza con su servicio de 2010.
+- **En otros países:** los agentes consiguen contactos (0–100 %), poco a poco y más despacio donde es difícil. Con más contactos se
+  sabe más: su dinero, cómo está su Gobierno, lo que quiere al negociar (ayuda en contratos, pactos y tratados), lo que prepara
+  contra el país y su tecnología. También los pueden detener. El informe de cada país se abre como una carpeta, con tachado lo que
+  no se sabe.
+- **Operaciones en otro país:** sobornar a cargos, desacreditar a su Gobierno, dar dinero a sus protestas, copiar su tecnología,
+  sabotear y atacar por internet. **Dentro del país:** vigilar o desacreditar a la oposición y callar a la prensa, con más riesgo
+  cuanto más libre es el país. Antes de empezar se ven el coste, los meses, la probabilidad de que salga bien, la de que se
+  descubra y lo que pasaría; se puede ir con prisa o con cuidado. Cada una da algo que se nota: votos, contratos, clientes,
+  productividad, un Gobierno que cede antes u otro nuevo.
+- **Si se descubre:** un mes para negarlo (se cree o no), reconocerlo o cesar al jefe del servicio. Baja la relación, la imagen y la
+  popularidad, y el otro país puede aumentar la presión. Sin respuesta, es peor.
+- **Contraespionaje:** los demás también espían, más los rivales y los que tienen mejor servicio, y no se avisa de ello. Pueden
+  robar tecnología, desacreditar al Gobierno, pagar protestas, sabotear o atacar por internet. Con más agentes que protejan el
+  país se los descubre antes, sus ataques salen peor y se sabe quién ha sido. A los descubiertos se los expulsa, se los detiene o
+  se los vigila (dan contactos en su país, pero se pueden dar cuenta).
+- **Presos:** los agentes detenidos de los dos lados se pueden cambiar, soltar o traer pagando. Un ataque con autor conocido es un
+  motivo para presionar a ese país, que puede ceder y prometer que no volverá a espiar en tres años.
+- **Los demás países** también se espían entre ellos, con poca frecuencia. En junio de 2010 Estados Unidos detiene a diez agentes de
+  Rusia, y en septiembre Irán sufre un ataque por internet.
+
+Las noticias tienen su escena nocturna (una farola, una sala de ordenadores, las torres de la luz, una furgoneta que escucha o un
+puente) y un botón que lleva a donde se decide. Los parámetros están en `src/sim/config/secretos.json`,
+`operaciones-secretas.json` y `contraespionaje.json`.
 
 ### 6.21 bis Calidad de los servicios (v0.23.0)
 
@@ -2074,7 +2103,7 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
    - **Mapa vivo:** relieve sombreado y fondo oceánico, ríos y lagos, ciudades y, según avance el juego, infraestructuras, unidades, rutas comerciales y efectos (crisis, protestas, combates, desastres). Más detalle cuanto más se acerca el jugador.
    - **Modos de mapa:** el mismo mapa con distintas capas, cada una con su leyenda. Riqueza (de más rico a más pobre), población (total o densidad), crecimiento, paro, deuda, inflación y recursos llegan con el sistema de capas (Fase 6); la capa se elige en un desplegable que se abre con un clic o con la tecla C, y al acercarse, las de riqueza y población colorean también las regiones; relaciones, organizaciones y alianzas, comercio, energía, independentismo, conflictos, militar y elecciones llegan con su sistema.
    - Barra superior: fecha, controles de tiempo, tesorería, popularidad, alertas.
-   - Barra de menú: Gobierno · Economía · Política · Mundo · Ejército · Más, con atajo de teclado para cada sección. **Decisión del jugador (16/11/2026, ajuste f7-a4 de la v0.8.2, sustituye a la de la v0.8.1):** barra grande abajo, como en los simuladores geopolíticos de PC, con 8 apartados y sin «Más»: **Gobierno** (Presidencia, Consejo de Ministros, Presupuesto, Impuestos), **Ministerios** (los 19 ministerios de la sección 6.4; Presidencia va en Gobierno), **Política** (Parlamento, Leyes, Partidos y elecciones, Sociedad, Población, Regiones), **Economía** (Economía, Sectores y empresas, Comercio), **Mundo** (Diplomacia, Organizaciones), **Ejército** (Fuerzas armadas, Equipamiento, Bases, Guerras), **Investigación** e **Informes** (Noticias, Informe del mes, Historial de la partida, Comparador). Cada apartado abre una sub-barra encima con sus elementos y cada elemento abre su ventana (Investigación, directamente). Cada ministerio tiene su ventana con resumen, presupuesto, leyes del departamento, acciones e infraestructuras. Todo está vacío hasta su fase, con el aviso de en qué fase se llena cada pestaña. Atajos: la letra subrayada (G, I, P, E, U, J, V y N; la M sigue siendo silenciar y la C, elegir la capa).
+   - Barra de menú: Gobierno · Economía · Política · Mundo · Ejército · Más, con atajo de teclado para cada sección. **Decisión del jugador (16/11/2026, ajuste f7-a4 de la v0.8.2, sustituye a la de la v0.8.1):** barra grande abajo, como en los simuladores geopolíticos de PC, con 8 apartados y sin «Más»: **Gobierno** (Presidencia, Consejo de Ministros, Presupuesto, Impuestos), **Ministerios** (los 19 ministerios de la sección 6.4; Presidencia va en Gobierno), **Política** (Parlamento, Leyes, Partidos y elecciones, Sociedad, Población, Regiones), **Economía** (Economía, Sectores y empresas, Comercio), **Mundo** (Diplomacia, Organizaciones), **Ejército** (Servicios secretos —desde la v0.61.0—, Fuerzas armadas, Equipamiento, Bases, Guerras), **Investigación** e **Informes** (Noticias, Informe del mes, Historial de la partida, Comparador). Cada apartado abre una sub-barra encima con sus elementos y cada elemento abre su ventana (Investigación, directamente). Cada ministerio tiene su ventana con resumen, presupuesto, leyes del departamento, acciones e infraestructuras. Todo está vacío hasta su fase, con el aviso de en qué fase se llena cada pestaña. Atajos: la letra subrayada (G, I, P, E, U, J, V y N; la M sigue siendo silenciar y la C, elegir la capa).
    - **Capas del mapa:** político, alianzas, relaciones con mi país, PIB per cápita, crecimiento, paro, deuda, energía (mix y apagones), recursos, independentismo por región, conflictos, militar y elecciones.
    - Al pasar el ratón por un país se ve su nombre y sus datos clave; un clic abre su ficha y el clic derecho, un menú de acciones (diplomacia, comercio, ejército).
 4. **Consejo de Ministros** (Fase 29): el orden del día (propuestas, desacuerdos y lo que está pendiente de una votación), los ministros (retratos con su competencia, ocho candidatos y la previsión de los cambios) y la tabla de ministerios con su indicador principal y sus alertas. Las prioridades, las campañas y las uniones de ministerios están en Presidencia › Acciones.
@@ -4105,6 +4134,14 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 27/12/2026 | Los productos tienen fama: se invierte en unos pocos, se exige un sello de calidad y se decide qué hacer con un escándalo; con más fama se venden más y más caros (pregunta 87) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
 | 27/12/2026 | Comercio interior: dónde se compra, leyes de horarios, grandes superficies y venta por internet que vota el Parlamento, ayudas a las tiendas de barrio y cadenas de otros países que quieren abrir (pregunta 88) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
 | 27/12/2026 | Aduanas: cuánto se controla y qué se busca más, con menos contrabando a cambio de más espera; escáneres, alijos y sobornos (pregunta 89) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | El servicio secreto tiene medios, un nivel y agentes, que se reparten entre proteger el país, otros países y las operaciones | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Los contactos en un país enseñan lo que esconde: su dinero, su Gobierno, lo que quiere al negociar, lo que prepara y su tecnología; varios ayudan en contratos, pactos y tratados | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21, 6.19 |
+| 27/12/2026 | Seis operaciones en otros países y tres dentro del propio, con más riesgo cuanto más libre es el país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Antes de una operación se ven la probabilidad de que salga bien, la de que se descubra y lo que pasaría | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21, 8 |
+| 27/12/2026 | Una operación descubierta es un escándalo con un mes para negarlo, reconocerlo o cesar al jefe del servicio | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Los demás países también espían y atacan; los agentes que protegen el país los descubren, y se los expulsa, detiene o vigila | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Los agentes presos se pueden cambiar, soltar o traer pagando, y un ataque con autor conocido es motivo para presionar a ese país | Mecánica añadida: da una salida a los agentes perdidos y algo que ganar al detener a los de fuera. | 6.21, 6.19 |
+| 27/12/2026 | La ventana de una noticia lleva un botón a la pantalla donde se decide | Algunas noticias pedían una respuesta y no decían dónde; el jugador quiere tenerlo todo a un clic. | 8 |
 
 ---
 

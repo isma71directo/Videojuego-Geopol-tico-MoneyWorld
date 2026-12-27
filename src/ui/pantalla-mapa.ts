@@ -832,6 +832,11 @@ export function abrirPantallaMapa(
           reproducir(SONIDO_RESPUESTA[opcion] ?? 'presupuestoAprobado');
         }
       },
+      // (Lo que se responde en la propia ventana ya tiene ahí sus salidas.)
+      verMas: (hecho) =>
+        hecho.pais === partida.jugador.paisId && accionPosible(hecho) !== 'responder'
+          ? accionDe({ hecho })
+          : undefined,
       verEnElMapa: (hecho) => {
         const mudanza = mudanzaDe(hecho);
         if (mudanza?.de && mudanza.a) {
@@ -1505,7 +1510,12 @@ export function abrirPantallaMapa(
     );
   }
   /** Lo que se puede hacer ante un suceso propio: abrir su ventana (tarea f23-t3). */
-  function accionDe({ hecho, asesor, alerta, solicitud }: Suceso): AccionAviso | undefined {
+  function accionDe({
+    hecho,
+    asesor,
+    alerta,
+    solicitud,
+  }: Pick<Suceso, 'hecho' | 'asesor' | 'alerta' | 'solicitud'>): AccionAviso | undefined {
     if (alerta) {
       const ir = DE_LA_DEUDA.has(alerta.tipo)
         ? `${elementoDeMinisterio('economia')}/deuda`
@@ -2292,6 +2302,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     const deDiplomacia = {
       ...gobierno,
       verAcciones: () => void abrirElemento('diplomacia', 'acciones'),
+      verOperaciones: () => void abrirElemento('secretos', 'operaciones'),
       verEnElMapa: (pais: string) => {
         cerrarDespacho(true);
         mapa.seleccionar(pais === partida.jugador.paisId ? null : pais);

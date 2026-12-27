@@ -42,12 +42,12 @@ import './estilos/tiendas.css';
 const v = 'juego.secretos.operaciones';
 export const ICONO_OPERACION: Record<TipoOperacion, NombreIcono> = {
   sobornar: 'saco',
-  desacreditar: 'noticias',
+  desacreditar: 'bulo',
   financiarOposicion: 'megafono',
   robarTecnologia: 'chip',
-  sabotear: 'apagon',
-  ciberatacar: 'ordenador',
-  vigilarOposicion: 'ojo',
+  sabotear: 'mecha',
+  ciberatacar: 'candado-roto',
+  vigilarOposicion: 'prismaticos',
   desacreditarOposicion: 'microfono',
   callarPrensa: 'silencio',
 };
@@ -349,7 +349,7 @@ function cualHacer(contexto: Contexto, con: string): HTMLElement {
       boton(
         t(`${m}.empezar`, { coste: dolares(p.coste) }),
         () => {
-          sonar('seleccionar');
+          sonar('operacionEnMarcha');
           lanzar({ operacion: { tipo, a, como } });
         },
         { class: 'boton', 'data-foco': 'empezar', ...(p.no ? { disabled: '' } : {}) },

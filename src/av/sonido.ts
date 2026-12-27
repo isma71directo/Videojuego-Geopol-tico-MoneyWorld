@@ -136,6 +136,10 @@ export type Efecto =
   | 'fanfarria'
   | 'firmaTratado'
   | 'celda'
+  | 'informeSecreto'
+  | 'operacionEnMarcha'
+  | 'operacionSale'
+  | 'sirenas'
   | 'almacenEntra'
   | 'encargoGanado'
   | 'almacenSale'
@@ -733,6 +737,40 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0.46, duracion: 0.4, frecuencia: 392, volumen: 0.1 },
     { forma: 'triangle', inicio: 0.46, duracion: 0.4, frecuencia: 493.9, volumen: 0.08 },
     { forma: 'sine', inicio: 0.5, duracion: 0.38, frecuencia: 587.3, volumen: 0.1 },
+  ],
+  // Se abre un informe secreto: la carpeta, el papel y el sello (tarea f60-t4).
+  informeSecreto: [
+    { forma: 'ruido', inicio: 0, duracion: 0.09, frecuencia: 1500, volumen: 0.07 },
+    { forma: 'ruido', inicio: 0.1, duracion: 0.08, frecuencia: 3200, volumen: 0.04 },
+    { forma: 'ruido', inicio: 0.24, duracion: 0.05, frecuencia: 460, volumen: 0.2 },
+    { forma: 'sine', inicio: 0.24, duracion: 0.12, frecuencia: 150, volumen: 0.16 },
+  ],
+  // Empieza una operación secreta: la radio que se enciende y tres pitidos en clave.
+  operacionEnMarcha: [
+    { forma: 'ruido', inicio: 0, duracion: 0.1, frecuencia: 5200, volumen: 0.04 },
+    { forma: 'sine', inicio: 0.12, duracion: 0.05, frecuencia: 880, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.21, duracion: 0.05, frecuencia: 880, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.3, duracion: 0.15, frecuencia: 880, volumen: 0.1 },
+  ],
+  // Se sabe cómo ha salido una operación: tres notas graves y un pitido lejano.
+  operacionSale: [
+    { forma: 'triangle', inicio: 0, duracion: 0.16, frecuencia: 196, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.15, duracion: 0.16, frecuencia: 233.1, volumen: 0.14 },
+    { forma: 'triangle', inicio: 0.3, duracion: 0.4, frecuencia: 293.7, volumen: 0.14 },
+    { forma: 'sine', inicio: 0.52, duracion: 0.06, frecuencia: 1174, volumen: 0.05 },
+  ],
+  // Los han descubierto: la sirena, que sube y baja dos veces.
+  sirenas: [
+    ...[0, 0.42].flatMap((inicio): Nota[] => [
+      {
+        ...{ forma: 'sawtooth', inicio, duracion: 0.2 },
+        ...{ frecuencia: 520, frecuenciaFinal: 860, volumen: 0.05 },
+      },
+      {
+        ...{ forma: 'sawtooth', inicio: inicio + 0.2, duracion: 0.2 },
+        ...{ frecuencia: 860, frecuenciaFinal: 520, volumen: 0.05 },
+      },
+    ]),
   ],
   // Detienen a alguien: las esposas y la puerta de la celda (tarea f60-t1).
   celda: [

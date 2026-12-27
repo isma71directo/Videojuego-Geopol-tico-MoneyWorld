@@ -69,6 +69,8 @@ const CUANTOS = 8;
 export interface OpcionesDiplomacia extends OpcionesGobierno {
   /** Ir a lo que se puede hacer con un país (Fase 59). */
   verAcciones?: (() => void) | undefined;
+  /** Ir a las operaciones secretas (Fase 60). */
+  verOperaciones?: (() => void) | undefined;
   /** Enseñar en el mapa cómo se lleva un país con los demás. */
   verEnElMapa?: ((pais: string) => void) | undefined;
 }

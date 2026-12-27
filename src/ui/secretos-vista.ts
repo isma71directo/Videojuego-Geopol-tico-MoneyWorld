@@ -13,7 +13,6 @@ import {
   preverRed,
   type AccionSecretos,
 } from '../sim/decidir-secretos';
-import { informeSecreto } from '../sim/informe-secreto';
 import {
   agentesFuera,
   agentesLibres,
@@ -25,7 +24,6 @@ import {
   MEDIOS,
   QUE_SE_SABE,
   type Medios,
-  type QueSeSabe,
   type Secretos,
 } from '../sim/secretos';
 import { relacionesDe } from '../sim/relaciones';
@@ -43,8 +41,9 @@ import {
   type OpcionesDiplomacia,
 } from './diplomacia-vista';
 import { el } from './dom';
-import { boton, cambioPorCiento, cifra, cifras, nota, porCiento, titulo } from './gobierno-piezas';
+import { boton, cifra, cifras, nota, porCiento, titulo } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
+import { abrirInforme, datosDelInforme, ICONO_DE } from './informe-secreto';
 import type { VistaRefrescable } from './vista-refrescable';
 import './estilos/acciones-diplomacia.css';
 import './estilos/secretos.css';
@@ -393,58 +392,30 @@ function losDeAlli(contexto: ContextoSecreto, en: string): HTMLElement {
         ]),
   );
 }
-const ICONO_DE: Record<QueSeSabe, NombreIcono> = {
-  dinero: 'presupuesto',
-  gobierno: 'gobierno',
-  negocia: 'mesa-redonda',
-  planes: 'tension',
-  tecnologia: 'investigacion',
-};
-function elInforme({ partida, pais }: ContextoSecreto, en: string): HTMLElement {
+function elInforme({ partida, pais, suyo, opciones }: ContextoSecreto, en: string): HTMLElement {
   const v = `${s}.informe`;
   const contactos = contactosEn(partida, pais, en);
-  const x = informeSecreto(partida, pais, en);
-  const datos: Partial<Record<QueSeSabe, [string, string, ('bien' | 'mal')?][]>> = {
-    ...(x.dinero
-      ? {
-          dinero: [
-            ['caja', dolares(x.dinero.caja)],
-            ['saldo', dineroConSigno(x.dinero.saldo), x.dinero.saldo < 0 ? 'mal' : 'bien'],
-            ['deuda', porCiento(x.dinero.deuda)],
-          ],
-        }
-      : {}),
-    ...(x.gobierno
-      ? {
-          gobierno: [
-            ['popularidad', porCiento(x.gobierno.popularidad / 100)],
-            ['protestas', porCiento(x.gobierno.protestas)],
-          ],
-        }
-      : {}),
-    ...(x.negocia
-      ? {
-          negocia: [
-            ['contrato', conSigno(Math.round(x.negocia.contrato)), 'bien'],
-            ['pacto', conSigno(Math.round(x.negocia.pacto)), 'bien'],
-            ['tratado', cambioPorCiento(x.negocia.tratado), 'bien'],
-          ],
-        }
-      : {}),
-    ...(x.planes
-      ? {
-          planes: [
-            ['presion', porCiento(x.planes.presion), x.planes.presion >= 0.2 ? 'mal' : undefined],
-          ],
-        }
-      : {}),
-    ...(x.tecnologia ? { tecnologia: [['vale', dolares(x.tecnologia.vale), 'bien']] } : {}),
-  };
+  const datos = datosDelInforme(partida, pais, en);
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'informe' },
     titulo(t(`${v}.titulo`, { pais: nombrePais(en) })),
     nota(t(`${v}.nota`)),
+    suyo.redes[en]
+      ? el(
+          'div',
+          { class: 'gob__acciones' },
+          boton(
+            t(`${v}.abrir`),
+            () =>
+              abrirInforme(partida, pais, en, {
+                operar: opciones.verOperaciones,
+                relaciones: opciones.verAcciones,
+              }),
+            { class: 'boton', 'data-foco': 'informe' },
+          ),
+        )
+      : null,
     el(
       'ul',
       { class: 'secretos__informe' },

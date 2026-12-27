@@ -79,6 +79,20 @@ afterEach(() => {
 });
 
 describe('responder en la pantalla (tarea f23-t3)', () => {
+  it('una noticia con su propia pantalla lleva a ella (tarea f60-t4)', () => {
+    let visto = '';
+    prepararRespuestas({
+      partida,
+      enviar: (orden) => ordenes.push(orden),
+      verMas: ({ id }) => ({ texto: 'Ver', alPulsar: () => (visto = id) }),
+    });
+    const hecho = pasa('terremoto');
+    const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;
+    cuerpo.querySelector<HTMLElement>('.respuesta__mas')!.click();
+    expect(visto).toBe(hecho.id);
+    expect(document.querySelector('.respuesta')).toBeNull();
+  });
+
   it('en una catástrofe propia se ve lo que se consigue antes de aprobar el gasto', () => {
     const hecho = pasa('terremoto');
     const { cuerpo } = abrirRespuesta('ESP', hecho.id)!;

@@ -7,6 +7,27 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.61.0 - 2026-12-27
+
+Fase 60: servicios secretos y juego sucio.
+
+### Añadido
+
+- **Ejército › Servicios secretos:** nueva entrada del menú con cuatro pestañas.
+- **El servicio:** se escogen sus medios y cuántos agentes tiene, y se reparten. Con más dinero es mejor, poco a poco.
+- **Agentes en otros países:** consiguen contactos, y con ellos se sabe lo que el otro país esconde. Ayuda a negociar contratos, pactos y tratados.
+- **Informe secreto:** una carpeta de cada país, con tachado lo que todavía no se sabe.
+- **Operaciones:** sobornar, desacreditar, pagar protestas, copiar tecnología, sabotear y atacar por internet. Dentro del país: vigilar o desacreditar a la oposición y callar a la prensa. Antes de empezar se ven el coste, la probabilidad y el riesgo.
+- **Escándalos:** si se descubre una operación, hay un mes para negarlo, reconocerlo o cesar al jefe del servicio.
+- **Contraespionaje:** otros países espían y atacan. A los agentes descubiertos se los expulsa, se los detiene o se los vigila.
+- **Presos:** los agentes de los dos lados se pueden cambiar, soltar o traer pagando.
+- **Audiovisual:** cinco escenas nocturnas en las noticias, la carpeta secreta, iconos y sonidos nuevos.
+
+### Cambiado
+
+- Las noticias que tienen su propia pantalla llevan un botón que va directo a ella.
+- Un ataque con autor conocido es un motivo para presionar a ese país.
+
 ## 0.60.3 - 2026-12-27
 
 Segunda ronda de mejora del comercio, última parte.
