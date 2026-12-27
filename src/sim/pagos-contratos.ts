@@ -8,7 +8,6 @@
  * Quien espera puede quedarse sin cobrar: si el otro país va mal de dinero, es más fácil que deje de pagar. Lo que se debe se
  * apunta en dólares corrientes en el propio contrato. Motor puro, sin interfaz; los parámetros, en config/contratos.json.
  */
-import { conComercio, type ConComercio } from './comercio';
 import config from './config/contratos.json';
 import type { ComoSePaga, Contrato, Papel } from './contratos';
 import { riesgoDeImpago } from './deuda-ajena';
@@ -197,9 +196,4 @@ export function loQueSeDebe(
     else if (debe === pais) n.debe += c.debe;
   }
   return n;
-}
-/** Si quien tiene que pagar al firmar tiene bastante dinero. */
-export function tieneParaElAdelanto(partida: Partida, compra: string, dinero: number): boolean {
-  const estado = partida.paises[compra];
-  return conComercio(estado) && (estado as ConComercio).tesoreria >= dinero;
 }

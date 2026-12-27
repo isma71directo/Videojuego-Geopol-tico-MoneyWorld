@@ -26,6 +26,7 @@ import { nombreGrupo } from './nombres-aranceles';
 import { bienEnFrase, cantidadDeBien, iconoBien, nombreBien } from './nombres-bienes';
 import { encargoEnFrase } from './nombres-encargos';
 import { elPaso } from './nombres-rutas';
+import { nombreSuceso } from './nombres-aduanas';
 import { crearVista, type VistaRefrescable } from './vista-refrescable';
 import './estilos/industria.css';
 import './estilos/inversores.css';
@@ -39,6 +40,8 @@ export interface OpcionesResumen extends OpcionesComercio {
   irASocios: () => void;
   /** Abre la fama de un producto. */
   irAMarcas?: (bien: BienDeSector) => void;
+  irAAduanas?: () => void;
+  irATiendas?: () => void;
   /** Abre un gran encargo de otro país. */
   irAEncargos?: (cual: string) => void;
   /** Comprar para la reserva o vender lo guardado. */
@@ -111,6 +114,8 @@ const ICONO: Readonly<Record<ConsejoDeComercio['que'], NombreIcono>> = {
   encargo: 'grua',
   obra: 'advertencia',
   marca: 'advertencia',
+  aduana: 'aduana',
+  cadena: 'tienda',
   ruta: 'ruta-mar',
   vender: 'exportar',
   depende: 'advertencia',
@@ -129,6 +134,7 @@ function losConsejos(contexto: Contexto): HTMLElement {
       ...('hasta' in x ? { fecha: formatearFechaLarga(x.hasta) } : {}),
     };
     if (x.que === 'ofertas') datos.n = x.cuantas;
+    if (x.que === 'aduana') datos.que = nombreSuceso(x.suceso);
     if (x.que === 'encargo' || x.que === 'obra') datos.encargo = encargoEnFrase(x.tipo);
     if (x.que === 'encargo') datos.n = porCiento(x.gana);
     if (x.que === 'falla') datos.n = porCiento(x.llega);
@@ -149,6 +155,14 @@ function losConsejos(contexto: Contexto): HTMLElement {
       sonar('boton');
       if (x.que === 'ruta') {
         opciones.irARutas?.(x.paso);
+        return;
+      }
+      if (x.que === 'aduana') {
+        opciones.irAAduanas?.();
+        return;
+      }
+      if (x.que === 'cadena') {
+        opciones.irATiendas?.();
         return;
       }
       if (x.que === 'marca') {

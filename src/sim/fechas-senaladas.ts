@@ -22,6 +22,7 @@ import {
 import type { Queja, Votacion } from './decidir-aranceles';
 import type { Encargo, ObraFuera } from './encargos';
 import type { BienDeSector } from './bienes';
+import type { SucesoAduana } from './aduanas';
 import type { Marca } from './marcas';
 import type { Cadena } from './tiendas';
 import type { Propuesta } from './decidir-tratados';
@@ -66,6 +67,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'encargo'; encargo: Encargo }
   /** Acaba el plazo para responder a un escándalo con un producto del país. */
   | { clase: 'escandaloMarca'; bien: BienDeSector }
+  /** Hay que decidir qué se hace con un alijo o con un caso de sobornos en las aduanas. */
+  | { clase: 'aduana'; suceso: SucesoAduana }
   /** Acaba el plazo para contestar a una cadena que quiere abrir tiendas grandes. */
   | { clase: 'cadena'; cadena: Cadena }
   | { clase: 'problemaObra' | 'finObra'; obra: ObraFuera }
@@ -217,6 +220,8 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
   for (const [bien, m] of Object.entries(estado.comercio?.marcas ?? {}) as [BienDeSector, Marca][])
     if (m.escandalo)
       fechas.push({ id: `marca-${bien}`, dia: m.escandalo.hasta, clase: 'escandaloMarca', bien });
+  const suceso = estado.comercio?.aduanas?.suceso;
+  if (suceso) fechas.push({ id: 'aduana', dia: suceso.hasta, clase: 'aduana', suceso });
   const cadena = estado.tiendas?.cadena;
   if (cadena) fechas.push({ id: 'cadena', dia: cadena.hasta, clase: 'cadena', cadena });
   const { abiertos = [], obras = [] } = estado.comercio?.encargos ?? {};

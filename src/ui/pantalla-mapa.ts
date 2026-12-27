@@ -141,6 +141,7 @@ import { mirarEncargo, vistaEncargos } from './encargos-vista';
 import { mirarLimite, vistaLimites } from './limites-vista';
 import { mirarMarca, vistaMarcas } from './marcas-vista';
 import { vistaTiendas } from './tiendas-vista';
+import { vistaAduanas } from './aduanas-vista';
 import {
   elegirProducto,
   mirarProductoEnElMapa,
@@ -1351,6 +1352,11 @@ export function abrirPantallaMapa(
       void abrirElemento('comercio', 'encargos');
     },
   });
+  const verAduanas = {
+    texto: t('juego.aduanas.ver'),
+    ir: 'rutas/aduanas',
+    alPulsar: () => void abrirElemento('rutas', 'aduanas'),
+  };
   const verTiendas = {
     texto: t('juego.tiendas.ver'),
     ir: 'tiendas/tiendas',
@@ -1529,6 +1535,7 @@ export function abrirPantallaMapa(
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
     if (hecho && DE_RESERVAS.includes(hecho.tipo)) return verReservas;
     if (hecho?.tiendas && !hecho.votacion) return verTiendas;
+    if (hecho?.comercio?.aduanas) return verAduanas;
     if (hecho?.comercio?.marca) return verMarca(hecho.comercio.marca.bien);
     if (hecho?.comercio?.encargo) return verEncargo(hecho.comercio.encargo.id);
     if (hecho?.tipo.startsWith('limite')) return verLimites;
@@ -2192,6 +2199,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           ...deComercio,
           irAProducto: mirarElProducto,
           irASocios: () => void abrirElemento('comercio', 'socios'),
+          irAAduanas: verAduanas.alPulsar,
+          irATiendas: verTiendas.alPulsar,
           irAMarcas: (bien) => {
             mirarMarca(partida, bien);
             void abrirElemento('politicaComercial', 'marcas');
@@ -2259,6 +2268,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => vistaMarcas({ ...gobierno, irAProducto: mirarElProducto }).elemento,
     );
     ponerContenidoPestana('tiendas', 'tiendas', () => vistaTiendas(gobierno).elemento);
+    ponerContenidoPestana('rutas', 'aduanas', () => vistaAduanas(gobierno).elemento);
     // Cómo se lleva con los demás países, y su imagen en el mundo (Fase 58).
     const deDiplomacia = {
       ...gobierno,

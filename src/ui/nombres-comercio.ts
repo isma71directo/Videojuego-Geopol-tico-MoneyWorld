@@ -10,6 +10,7 @@ import { cifrasDeAranceles, datosDeAranceles, nombreAduana } from './nombres-ara
 import { cifrasDeTratados, datosDeTratados } from './nombres-tratados';
 import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
 import { cifrasDeEncargos, datosDeEncargos } from './nombres-encargos';
+import { datosDeAduanas } from './nombres-aduanas';
 import { cifrasDeMarcas, datosDeMarcas } from './nombres-marcas';
 import { nombreRama } from './nombres-ramas';
 import { causaDelCorte, elPaso } from './nombres-rutas';
@@ -69,6 +70,7 @@ export function datosDeComercio({
     ...datosDeAranceles(pais, h),
     ...datosDeTratados(pais, h),
     ...datosDeMarcas({ comercio: h }),
+    ...datosDeAduanas({ comercio: h }),
     ...(h.encargo
       ? {
           ...datosDeEncargos({ comercio: h }),

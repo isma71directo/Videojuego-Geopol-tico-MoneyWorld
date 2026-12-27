@@ -256,7 +256,8 @@
     "rutas": {
       "icono": "ruta-mar",
       "pestanas": {
-        "rutas": 57
+        "rutas": 57,
+        "aduanas": 57
       }
     },
     "politicaComercial": {

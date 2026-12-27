@@ -44,6 +44,7 @@ import { sistemaDiplomacia } from './decidir-diplomacia';
 import { sistemaSecretos } from './decidir-secretos';
 import { sistemaImagen } from './decidir-imagen';
 import { sistemaRutas } from './decidir-rutas';
+import { sistemaAduanas } from './decidir-aduanas';
 import { sistemaInversores } from './decidir-inversores';
 import { sistemaRamas } from './decidir-ramas';
 import { sistemaRecursos } from './decidir-recursos';
@@ -104,6 +105,7 @@ const sistemas = [
   sistemaTratados,
   sistemaAranceles,
   sistemaRutas,
+  sistemaAduanas,
   sistemaMercadoMundial,
   sistemaLimites,
   sistemaAlmacen,

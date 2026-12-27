@@ -332,6 +332,14 @@ export const DECISIONES_HACIENDA = {
   ayudaTiendas: 'industria',
   cadenaPide: 'industria',
   cadenaRespuesta: 'industria',
+  // Las aduanas (src/sim/decidir-aduanas.ts).
+  aduanaPlan: 'interior',
+  aduanaObras: 'interior',
+  aduanaLista: 'interior',
+  aduanaAlijo: 'interior',
+  aduanaSoborno: 'interior',
+  aduanaSalida: 'interior',
+  aduanaColas: 'interior',
   // La fama de los productos (src/sim/marcas.ts).
   marcaPlan: 'industria',
   marcaEscandalo: 'industria',

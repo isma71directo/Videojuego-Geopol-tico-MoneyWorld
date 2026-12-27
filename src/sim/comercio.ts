@@ -5,6 +5,7 @@
  * entra en crisis, se vende menos fuera, y eso se nota en la producción y en el empleo. Lo que se decide está en
  * decidir-comercio.ts. Parámetros en config/comercio.json. Motor puro, sin interfaz.
  */
+import type { Aduanas } from './aduanas';
 import type { Almacen } from './almacen';
 import type { ArancelesPais } from './aranceles';
 import datos from './config/comercio-2010.json';
@@ -78,6 +79,8 @@ export interface ComercioPais extends TratosPais, ArancelesPais {
   prestigio?: Prestigio;
   /** El rumbo de sus barcos y lo que nota por los canales y estrechos con problemas (src/sim/rutas.ts). */
   rutas?: RutasPais;
+  /** Lo que se controla en la frontera (src/sim/aduanas.ts); solo el país del jugador. */
+  aduanas?: Aduanas;
   /** Lo que se vende y se compra fuera cada trimestre (millones de dólares; solo el jugador). */
   serie?: [vende: number, compra: number][];
   serieDesde?: string;
@@ -263,6 +266,7 @@ export function mesDeComercio(pais: string, estado: ConComercio, mundo: MundoCom
       (x.quedan?.vende ?? 0) +
       (x.prestigio?.vende ?? 0) +
       (x.rutas?.vende ?? 0) +
+      (x.aduanas?.vende ?? 0) +
       vendePorImagen(pais, estado),
     -D.limite,
     D.limite,

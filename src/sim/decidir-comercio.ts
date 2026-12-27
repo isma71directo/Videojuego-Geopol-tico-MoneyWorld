@@ -27,6 +27,7 @@ import {
 import config from './config/comercio.json';
 import type { Contrato, Papel } from './contratos';
 import type { Encargo, ProblemaObra, SalidaObra } from './encargos';
+import type { HechoAduanas } from './aduanas';
 import type { NivelMarca, QuePasa, SalidaEscandalo } from './marcas';
 import vecinos from './config/vecinos.json';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
@@ -111,6 +112,8 @@ export interface HechoComercio {
     salida?: SalidaEscandalo | 'nada';
     cree?: boolean;
   };
+  /** Las aduanas (src/sim/aduanas.ts): lo que se decide, un alijo o un caso de sobornos. */
+  aduanas?: HechoAduanas;
   /** Un gran encargo de otro país (src/sim/encargos.ts): qué es y lo que vale (dólares de 2010). */
   encargo?: Pick<Encargo, 'id' | 'tipo' | 'vale' | 'anios'> & {
     hasta?: string;
@@ -334,6 +337,7 @@ function apuntarGasto(estado: ConComercio): void {
     ventasFuera(estado) * (S.prima[nivel]! + S.cubre[nivel]! * S.paga * cae) +
     (x.cuesta ?? 0) +
     (x.prestigio?.paga ?? 0) +
+    (x.aduanas?.paga ?? 0) +
     (x.ayuda ?? 0) -
     (x.recauda ?? 0) -
     (x.rutas?.paga ?? 0);

@@ -7,6 +7,19 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.60.3 - 2026-12-27
+
+Segunda ronda de mejora del comercio, última parte.
+
+### Añadido
+
+- **Economía › Política comercial, pestaña «Marcas»:** la fama de los productos del país frente a la de otros. Se invierte en unos pocos, se exige un sello de calidad y se decide qué hacer con un escándalo.
+- **Economía › Comercio interior:** cuánto se compra en tiendas de barrio, en grandes superficies y por internet. Leyes de horarios, permisos y venta por internet que vota el Parlamento, con lo que cambiará en cinco años y qué opina cada grupo.
+- **Ayudas a las tiendas de barrio** y **cadenas de otros países** que quieren abrir: permitirlo, poner condiciones o negarse.
+- **Economía › Rutas y aduanas, pestaña «Aduanas»:** cuánto se controla y qué se busca más. Con más control entra menos contrabando, pero se espera más y se vende menos fuera.
+- **Escáneres, paso rápido, alijos y sobornos** en las aduanas, con el riesgo de cada salida a la vista.
+- Los plazos nuevos están en la agenda y en «Qué conviene mirar».
+
 ## 0.60.2 - 2026-12-27
 
 Segunda ronda de mejora del comercio, segunda parte.

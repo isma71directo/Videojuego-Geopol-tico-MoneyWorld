@@ -1468,8 +1468,8 @@ Está en **Economía › Comercio**, en las pestañas «Contratos», «Aranceles
 
 ### 6.10 quater El mercado mundial (mejora del comercio, 0.58.1 a 0.58.3)
 
-Está en **Economía › Comercio** (Resumen, Mercado, Contratos, Encargos, Reservas y Socios), **Economía › Política comercial** (Abrir
-mercados, Aranceles, Exportaciones y Tratados) y **Economía › Rutas y aduanas**.
+Está en **Economía › Comercio** (Resumen, Mercado, Contratos, Encargos, Reservas y Socios), **Economía › Política comercial** (Mercados,
+Marcas, Aranceles, Exportaciones y Tratados), **Economía › Comercio interior** y **Economía › Rutas y aduanas**.
 
 - **Productos:** 59, en ocho grupos (energía, minerales, alimentos y campo, materiales, industria, tecnología, transporte y
   servicios). Cada sector reparte sus ventas entre sus productos, y cada país es fuerte en los suyos: Brasil en café y soja,
@@ -1578,7 +1578,41 @@ satélites o hospitales, y se presentan empresas de varios países.
 - Un embargo para la obra. Los demás países también ganan encargos y venden más con ellos. Con acontecimientos históricos salen algunos de
   la época.
 
-Los parámetros están en `src/sim/config/almacen.json`, `src/sim/config/contratos.json` («pagos») y `src/sim/config/encargos.json`.
+**Marcas (0.60.3), en Política comercial › Marcas.** Cada país tiene una fama de 0 a 100 en los productos que pueden tenerla: vino, ropa,
+coches, relojes, turismo… El acero o el cemento no tienen marca.
+
+- **Con más fama** se vende más y más caro, y quien compra acepta mejor los contratos. La fama de 2010 es la de cada país.
+- **Se invierte** en tres productos como máximo, con tres niveles. La fama tarda años en subir y baja si se deja de pagar.
+- **Sello de calidad:** sube la fama y evita parte de los escándalos, pero encarece el producto.
+- **Escándalos:** una intoxicación, un fallo de seguridad o trabajo infantil hunden la fama. Hay que decidir en un plazo si se retira el
+  producto, se investiga o se niega. Negarlo es gratis, pero puede no creerlo nadie. Quien vende lo mismo en otro país gana ventas.
+
+**Comercio interior (0.60.3), en Economía › Comercio interior.** De cada 100 dólares que se compran, cuántos se gastan en tiendas de
+barrio, en grandes superficies y por internet, comparado con otros países.
+
+- **Si no se cambia nada,** internet crece cada año y quita clientes a las tiendas. Los efectos se miden frente a eso.
+- **Tres leyes,** que vota el Parlamento y solo se pueden cambiar una vez al año: horarios, permisos para grandes superficies y normas
+  de la venta por internet, con una tasa a los repartos. Abrir más baja los precios y hace crecer el sector, pero cierran tiendas de
+  barrio, hay personas que se quedan sin una cerca y sus dueños pueden protestar. Protegerlas hace lo contrario.
+- **Antes de votar** se ve dónde se comprará dentro de cinco años, los precios, el empleo y qué opinan quienes compran, las tiendas de
+  barrio y sus trabajadores.
+- **Ayudas** a las tiendas de barrio, en tres niveles que se pagan cada año.
+- **Cadenas de otros países** quieren abrir: se permite, se ponen condiciones (y puede irse) o no se permite, y molesta a su país.
+
+**Aduanas (0.60.3), en Rutas y aduanas › Aduanas.** Solo pasa por ellas lo que se compra fuera de la unión aduanera del país.
+
+- **Contrabando:** no paga impuestos, quita ventas a las fábricas del país y trae inseguridad. Crece con los aranceles y con unos malos
+  servicios de Interior.
+- **Cuánto se revisa,** en cuatro niveles: más control encuentra más contrabando, pero cuesta dinero, alarga la espera en la frontera y
+  se vende menos fuera. Con esperas muy largas hay quejas.
+- **Qué se busca más:** drogas (inseguridad), tabaco y alcohol (impuestos) o copias falsas (fábricas). Evita un daño y agrava los otros.
+- **Paso rápido** para empresas de confianza: menos espera y algo más de contrabando. **Escáneres:** tardan y cuestan, y mejoran las dos
+  cosas.
+- **Alijos:** contarlo a la prensa o seguir la pista, que puede perderse. **Sobornos:** investigar, cambiar a toda la plantilla o no
+  decir nada, con el riesgo de que se sepa.
+
+Los parámetros están en `src/sim/config/almacen.json`, `src/sim/config/contratos.json` («pagos»), `src/sim/config/encargos.json`,
+`src/sim/config/marcas.json`, `src/sim/config/tiendas.json` y `src/sim/config/aduanas.json`.
 
 ### 6.11 Sanidad
 
@@ -4068,6 +4102,9 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 27/12/2026 | Un contrato se puede pagar al recibirlo, por adelantado, a crédito o con otro producto; quien espera puede quedarse sin cobrar (pregunta 85) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
 | 27/12/2026 | Grandes encargos: otros países piden trenes, metros, barcos o presas y compiten las empresas del país; el Gobierno decide cuánto ayudar y qué hacer con los problemas de cada obra (pregunta 86) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
 | 27/12/2026 | Las rutas por mar pasan a un apartado propio, «Rutas y aduanas», para que todas las pestañas de Comercio se vean en pantallas pequeñas | Mejora de la interfaz. | 6.10 quater |
+| 27/12/2026 | Los productos tienen fama: se invierte en unos pocos, se exige un sello de calidad y se decide qué hacer con un escándalo; con más fama se venden más y más caros (pregunta 87) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Comercio interior: dónde se compra, leyes de horarios, grandes superficies y venta por internet que vota el Parlamento, ayudas a las tiendas de barrio y cadenas de otros países que quieren abrir (pregunta 88) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Aduanas: cuánto se controla y qué se busca más, con menos contrabando a cambio de más espera; escáneres, alijos y sobornos (pregunta 89) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
 
 ---
 

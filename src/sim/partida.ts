@@ -54,6 +54,7 @@ import type { Embajadas } from './embajadas';
 import type { Pacto } from './pactos-paises';
 import type { Tension } from './tension';
 import { ponerImagen, type ImagenPais } from './imagen';
+import { ponerAduanas } from './aduanas';
 import { ponerTiendas, type Tiendas } from './tiendas';
 import { ponerSecretos, type Secretos } from './secretos';
 import type { DiplomaciaPais } from './viajes';
@@ -472,6 +473,7 @@ export function ponerElMundo(partida: Partida): void {
   ponerDiplomacia(partida);
   ponerSecretos(partida);
   ponerTiendas(partida);
+  ponerAduanas(partida);
 }
 
 /**

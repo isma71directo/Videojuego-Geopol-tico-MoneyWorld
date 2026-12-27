@@ -1,0 +1,68 @@
+{
+  "contrabando": {
+    "base": 0.6,
+    "porCalidad": 0.052,
+    "maximo": 14,
+    "porArancel": 0.05,
+    "meses": 6,
+    "especiales": 2.4
+  },
+  "espera": { "base": 3, "porCalidad": 0.13, "maximo": 120 },
+  "nivel": {
+    "contrabando": [1.8, 1, 0.66, 0.42],
+    "espera": [0.5, 1, 1.9, 3.8],
+    "cuesta": [-0.0009, 0, 0.0012, 0.0034]
+  },
+  "rapida": { "contrabando": 1.14, "espera": 0.72 },
+  "modernas": {
+    "cuesta": 0.0026,
+    "meses": 18,
+    "cadaAnio": 0.0003,
+    "contrabando": 0.8,
+    "espera": 0.62
+  },
+  "foco": { "suyo": 0.6, "demas": 1.2 },
+  "danos": {
+    "vende": 0.0007,
+    "precios": 0.00012,
+    "sectores": { "textil": 0.008, "electronica": 0.005, "alimentacion": 0.003, "quimica": 0.002 },
+    "popularidad": 0.6,
+    "pasoPopularidad": 0.8
+  },
+  "cada": 3,
+  "colas": { "horas": 26, "cada": 10, "popularidad": -0.7 },
+  "sucesos": {
+    "cada": 5,
+    "dias": 14,
+    "alijo": {
+      "mes": 0.022,
+      "nivel": [0.5, 1, 1.5, 1.9],
+      "focoDrogas": 1.5,
+      "maximo": 0.12,
+      "que": ["drogas", "tabaco", "copias", "armas"]
+    },
+    "soborno": {
+      "mes": 0.012,
+      "nivel": [1.4, 1, 0.9, 1.1],
+      "porCalidad": 0.02,
+      "modernas": 0.55,
+      "popularidad": -0.8
+    }
+  },
+  "salidas": {
+    "prensa": { "popularidad": 1 },
+    "pista": {
+      "sale": 0.52,
+      "modernas": 0.14,
+      "bien": { "popularidad": 1.8, "contrabando": [0.7, 14] },
+      "mal": { "popularidad": -0.4 }
+    },
+    "investigar": { "popularidad": -0.3, "contrabando": [0.82, 14] },
+    "relevar": { "popularidad": 0.6, "contrabando": [0.75, 20], "espera": [1.7, 4] },
+    "callar": {
+      "sale": 0.55,
+      "mal": { "popularidad": -3, "imagen": [-1.5, 12] },
+      "contrabando": [1.2, 12]
+    }
+  }
+}

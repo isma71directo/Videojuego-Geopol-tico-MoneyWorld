@@ -640,6 +640,8 @@ export function empujes(
         Math.log(1 + Math.max(-0.5, estado.comercio?.quedan?.sectores[RAMAS[i]!] ?? 0)) +
         // (Y con más fama en el mundo, más.)
         Math.log(1 + (estado.comercio?.prestigio?.sectores[RAMAS[i]!] ?? 0)) +
+        // (Lo que entra de contrabando quita ventas a las fábricas del país: src/sim/aduanas.ts.)
+        Math.log(1 + (estado.comercio?.aduanas?.sectores?.[RAMAS[i]!] ?? 0)) +
         // (Las tiendas grandes y las ventas por internet hacen crecer el sector del comercio: src/sim/tiendas.ts.)
         (RAMAS[i] === 'comercio' ? Math.log(1 + (estado.tiendas?.nota?.sector ?? 0) / 100) : 0),
       D.precio * precio,

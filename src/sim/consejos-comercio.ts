@@ -24,6 +24,7 @@ import { dependenciasDe, riesgoDeDepender } from './dependencias';
 import { sumarMeses } from './efectos';
 import { cambiaEn, lineasDelPais } from './mercado-mundial';
 import { encargosDe, preverEncargo, TODA_LA_AYUDA, type TipoEncargo } from './encargos';
+import type { SucesoAduana } from './aduanas';
 import type { Marca } from './marcas';
 import type { Partida } from './partida';
 import { PASOS, preverPaso, type Paso } from './rutas';
@@ -39,6 +40,8 @@ export type ConsejoDeComercio =
   | { que: 'obra'; id: string; tipo: TipoEncargo; con: string; hasta: string }
   /** Un escándalo con un producto del país, sin respuesta. */
   | { que: 'marca'; bien: BienDeSector; hasta: string }
+  | { que: 'aduana'; suceso: SucesoAduana; hasta: string }
+  | { que: 'cadena'; con: string; hasta: string }
   | { que: 'vender'; bien: Bien; con: string; cantidad: number; interes: number }
   | { que: 'depende'; cosa: string; bien?: Bien; con: string; parte: number }
   | { que: 'sube'; bien: Bien; cambia: number }
@@ -86,6 +89,11 @@ export function consejosDeComercio(partida: Partida, pais: string, n = 4): Conse
     ([, m]) => m.escandalo,
   );
   if (mancha) lista.push({ que: 'marca', bien: mancha[0], hasta: mancha[1].escandalo!.hasta });
+  // Un alijo o unos sobornos en las aduanas, y una cadena de tiendas que espera respuesta.
+  const { suceso } = estado.comercio.aduanas ?? {};
+  if (suceso) lista.push({ que: 'aduana', suceso, hasta: suceso.hasta });
+  const { cadena } = estado.tiendas ?? {};
+  if (cadena) lista.push({ que: 'cadena', con: cadena.de, hasta: cadena.hasta });
   // Una gran obra parada por un problema, y un gran encargo al que aún no se ha presentado nadie.
   const { obras = [], abiertos = [] } = encargosDe(estado);
   const parada = obras.find((o) => o.problema);

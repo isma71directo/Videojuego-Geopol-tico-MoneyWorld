@@ -931,6 +931,10 @@
           "rutas": {
             "titulo": "Rutas",
             "texto": "Los canales y estrechos por los que pasa el comercio del país, y qué hacer si se cortan."
+          },
+          "aduanas": {
+            "titulo": "Aduanas",
+            "texto": "El contrabando y la espera en la frontera: cuánto se controla, qué se busca más y los escáneres nuevos."
           }
         }
       },
@@ -4949,6 +4953,41 @@
           "nombre": "Respuesta a una cadena",
           "titular": "El Gobierno contesta a la cadena de {cadenaPais}",
           "texto": "{cadenaSalida}"
+        },
+        "aduanaPlan": {
+          "nombre": "Cambios en las aduanas",
+          "titular": "{pais} cambia los controles en sus aduanas",
+          "texto": "{aduanaPlan}"
+        },
+        "aduanaObras": {
+          "nombre": "Escáneres para las aduanas",
+          "titular": "Las aduanas de {pais} tendrán escáneres y programas nuevos",
+          "texto": "Podrán revisar un contenedor sin abrirlo."
+        },
+        "aduanaLista": {
+          "nombre": "Escáneres en las aduanas",
+          "titular": "Los escáneres de las aduanas de {pais} ya funcionan",
+          "texto": "Se encuentra más contrabando y se espera menos en la frontera."
+        },
+        "aduanaAlijo": {
+          "nombre": "Alijo en la aduana",
+          "titular": "{aduanaSuceso} en la aduana",
+          "texto": "Aún no se sabe fuera. Hay que decidir qué se hace antes del {aduanaFecha} en Economía › Rutas y aduanas."
+        },
+        "aduanaSoborno": {
+          "nombre": "Sobornos en las aduanas",
+          "titular": "Agentes de las aduanas de {pais} cobraban por no revisar",
+          "texto": "Hay que decidir qué se hace antes del {aduanaFecha} en Economía › Rutas y aduanas."
+        },
+        "aduanaSalida": {
+          "nombre": "Decisión sobre las aduanas",
+          "titular": "{aduanaSuceso}: así acaba",
+          "texto": "{aduanaSalida}"
+        },
+        "aduanaColas": {
+          "nombre": "Esperas en la frontera",
+          "titular": "Largas esperas en las fronteras de {pais}",
+          "texto": "Los camiones y los barcos esperan {aduanaHoras} de media. Las empresas pierden ventas fuera."
         }
       },
       "clases": {
@@ -8828,7 +8867,8 @@
           "problemaObra": "Último día para decidir sobre la obra de {pais}: {encargo}",
           "finObra": "Fin previsto de la obra de {pais}: {encargo}",
           "escandaloMarca": "Último día para responder al escándalo: {bien}",
-          "cadena": "Fin del plazo para contestar a la cadena de tiendas de {pais}"
+          "cadena": "Fin del plazo para contestar a la cadena de tiendas de {pais}",
+          "aduana": "Fin del plazo para decidir: {que}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -14412,6 +14452,16 @@
           "titulo": "Un escándalo sin resolver: {bien}",
           "texto": "Hay que decidir antes del {fecha} qué responde el Gobierno.",
           "boton": "Decidir qué hacer"
+        },
+        "aduana": {
+          "titulo": "{que}, sin resolver",
+          "texto": "Hay que decidir antes del {fecha} qué se hace.",
+          "boton": "Decidir qué hacer"
+        },
+        "cadena": {
+          "titulo": "Una cadena de tiendas de {pais} espera respuesta",
+          "texto": "Hay que contestar antes del {fecha} si puede abrir en el país.",
+          "boton": "Ver el comercio interior"
         }
       },
       "paises": {
@@ -16195,6 +16245,135 @@
           "condiciones": {
             "bien": "El Gobierno pone condiciones y la cadena las acepta.",
             "mal": "El Gobierno pone condiciones y la cadena prefiere otro país."
+          }
+        }
+      }
+    },
+    "aduanas": {
+      "ver": "Ver las aduanas",
+      "titulo": "La frontera hoy",
+      "nota": "Lo que entra de contrabando no paga impuestos, quita ventas a las fábricas del país y trae inseguridad. A cambio, cuanto más se revisa, más esperan los camiones y los barcos, y se vende menos fuera.",
+      "union": "Lo que se compra a los países de la misma unión aduanera pasa sin controles.",
+      "en2010": "En 2010: {n}",
+      "horas": "{n} h",
+      "niveles": {
+        "0": "Casi sin controles",
+        "1": "Control normal",
+        "2": "Más control",
+        "3": "Se revisa todo"
+      },
+      "focos": {
+        "nada": "Todo por igual",
+        "drogas": "Drogas",
+        "tabaco": "Tabaco y alcohol",
+        "copias": "Copias falsas"
+      },
+      "cifras": {
+        "contrabando": "Entra de contrabando",
+        "espera": "Espera en la frontera",
+        "pierde": "Se deja de cobrar al año",
+        "pasa": "Pasa por la aduana",
+        "pasaQue": "La parte de lo que se compra fuera que viene de países sin unión aduanera.",
+        "saldo": "Para el Estado al año",
+        "saldoQue": "Los impuestos que se cobran de más, menos lo que cuesta el control.",
+        "ventas": "Ventas fuera al año",
+        "precios": "Precios",
+        "popularidad": "Popularidad",
+        "popularidadQue": "Con más contrabando hay más inseguridad, y la población lo nota."
+      },
+      "plan": {
+        "titulo": "Cómo se controla",
+        "nivel": "Cuánto se revisa",
+        "nivelQue": "Más agentes encuentran más contrabando, pero cuestan dinero y alargan la espera.",
+        "foco": "Qué se busca más",
+        "focoQue": {
+          "nada": "Los agentes se reparten sin dar prioridad a nada.",
+          "drogas": "Baja la inseguridad. Entran más tabaco y más copias falsas sin pagar.",
+          "tabaco": "El Estado cobra más impuestos. Entran más drogas y más copias falsas.",
+          "copias": "Venden más las fábricas de ropa y de electrónica. Entran más drogas y más tabaco."
+        },
+        "rapida": "Paso rápido para empresas de confianza",
+        "rapidaQue": "Las empresas que cumplen siempre pasan sin esperar. Alguna lo aprovecha para hacer contrabando.",
+        "si": "Sí",
+        "no": "No",
+        "espera": "El último cambio es reciente. Se puede hacer otro desde el {fecha}.",
+        "aprobar": "Aprobar el cambio",
+        "deshacer": "Dejarlo como está"
+      },
+      "cambiara": "Lo que cambiará",
+      "modernas": {
+        "titulo": "Escáneres y programas nuevos",
+        "nota": "Revisan un contenedor sin abrirlo. Tardan {meses} meses en estar listos y cuestan {dinero}, que se pagan durante las obras. Después hay que mantenerlos cada año.",
+        "comprar": "Comprarlos por {dinero}",
+        "enObras": "Se están instalando. Funcionarán desde el {fecha}.",
+        "lista": "Ya funcionan: se encuentra más contrabando y se espera menos."
+      },
+      "suceso": {
+        "alijos": {
+          "drogas": "Un alijo de drogas",
+          "tabaco": "Un alijo de tabaco",
+          "copias": "Un alijo de copias falsas",
+          "armas": "Un alijo de armas"
+        },
+        "soborno": "Un caso de sobornos en las aduanas",
+        "nota": {
+          "alijo": "Los agentes han encontrado un gran alijo y aún no se sabe fuera. Hay que decidir antes del {fecha}; si no, saldrá en la prensa.",
+          "soborno": "Varios agentes cobraban por dejar pasar mercancías sin revisar. Hay que decidir antes del {fecha}; si no, el caso quedará sin aclarar."
+        },
+        "salidas": {
+          "prensa": {
+            "nombre": "Contarlo a la prensa",
+            "que": "Se muestra el alijo y se detiene a quien lo llevaba."
+          },
+          "pista": {
+            "nombre": "Seguir la pista",
+            "que": "Se deja pasar vigilado para llegar hasta los jefes."
+          },
+          "investigar": {
+            "nombre": "Investigar el caso",
+            "que": "Un juez estudia el caso y aparta a los culpables."
+          },
+          "relevar": {
+            "nombre": "Cambiar a toda la plantilla",
+            "que": "Entran agentes nuevos, que al principio trabajan más despacio."
+          },
+          "callar": {
+            "nombre": "No decir nada",
+            "que": "Los mismos agentes siguen en su puesto."
+          }
+        },
+        "contrabando": "Contrabando: {n} durante {meses} meses",
+        "espera": "Espera: {n} durante {meses} meses",
+        "popularidad": "Popularidad: {n}",
+        "siNo": {
+          "pista": "Riesgo de perder la pista: {riesgo} (popularidad: {n})",
+          "callar": "Riesgo de que se sepa: {riesgo} (popularidad: {n})"
+        }
+      },
+      "noticia": {
+        "nivel": {
+          "0": "Casi no se revisará lo que llega: se esperará menos y entrará más contrabando.",
+          "1": "Se vuelve a un control normal.",
+          "2": "Se revisará más de lo que llega.",
+          "3": "Se revisará todo lo que llega: habrá esperas largas."
+        },
+        "foco": {
+          "drogas": "Los agentes buscarán sobre todo drogas.",
+          "tabaco": "Los agentes buscarán sobre todo tabaco y alcohol.",
+          "copias": "Los agentes buscarán sobre todo copias falsas."
+        },
+        "rapida": "Las empresas de confianza pasarán sin esperar.",
+        "salida": {
+          "prensa": "El Gobierno muestra el alijo a la prensa.",
+          "pista": {
+            "bien": "La pista lleva hasta los jefes, que acaban detenidos.",
+            "mal": "Se pierde la pista y no se detiene a nadie."
+          },
+          "investigar": "Un juez investiga el caso y los culpables pierden su puesto.",
+          "relevar": "El Gobierno cambia a toda la plantilla de la aduana.",
+          "callar": {
+            "bien": "No se sabe nada más del caso.",
+            "mal": "La prensa descubre que el Gobierno conocía el caso y no hizo nada."
           }
         }
       }
