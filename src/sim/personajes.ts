@@ -165,7 +165,9 @@ export function personajeDe(
   }
   const pais = clase === 'lider' ? id.slice('lider-'.length) : propio;
   if (clase === 'lider' && (pais === propio || !conDatos(partida.paises[pais]))) return null;
-  const semilla = numeroDe(`reunion-${pais}-${clase}`);
+  // (Si ha caído el Gobierno, hay otra persona al frente: Fase 60.)
+  const van = clase === 'lider' ? (partida.paises[propio]?.secretos?.caidos?.[pais] ?? 0) : 0;
+  const semilla = numeroDe(`reunion-${pais}-${clase}${van ? `-${van}` : ''}`);
   const suya = personaDe(pais, semilla).ideologia;
   // (La oposición piensa distinto que el Gobierno; los sindicatos y la patronal, como los suyos.)
   const { ideas } = clases[clase];

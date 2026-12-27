@@ -10,7 +10,8 @@ import type { Partida } from './partida';
 const T = config.tension;
 export type NivelTension = 0 | 1 | 2 | 3;
 export const NIVELES_TENSION: readonly NivelTension[] = [0, 1, 2, 3];
-export type MotivoTension = 'aranceles' | 'represion' | 'reconoce' | 'responde' | 'conflicto';
+export type MotivoTension =
+  'aranceles' | 'represion' | 'reconoce' | 'responde' | 'conflicto' | 'espionaje';
 /** Lo que ha hecho un país contra otro, y desde cuándo. */
 export interface Tension {
   nivel: Exclude<NivelTension, 0>;

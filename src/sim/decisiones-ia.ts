@@ -392,6 +392,11 @@ export const DECISIONES_HACIENDA = {
   mediaConflicto: 'exteriores',
   // Los servicios secretos (src/sim/decidir-secretos.ts).
   agentesDetenidos: 'defensa',
+  operacionHecha: 'defensa',
+  operacionDescubierta: 'defensa',
+  casoCerrado: 'defensa',
+  gobiernoCae: 'defensa',
+  espionajeResponde: 'exteriores',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',
   imagenSube: 'exteriores',

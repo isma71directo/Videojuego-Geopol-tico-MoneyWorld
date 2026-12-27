@@ -304,7 +304,8 @@
       "icono": "espia",
       "pestanas": {
         "servicio": 60,
-        "redes": 60
+        "redes": 60,
+        "operaciones": 60
       }
     },
     "fuerzas": {

@@ -41,6 +41,7 @@ import { sistemaMarcas } from './marcas';
 import { sistemaTiendas } from './decidir-tiendas';
 import { sistemaLimites } from './limites';
 import { sistemaDiplomacia } from './decidir-diplomacia';
+import { sistemaOperaciones } from './decidir-operaciones';
 import { sistemaSecretos } from './decidir-secretos';
 import { sistemaImagen } from './decidir-imagen';
 import { sistemaRutas } from './decidir-rutas';
@@ -102,6 +103,7 @@ const sistemas = [
   sistemaImagen,
   sistemaDiplomacia,
   sistemaSecretos,
+  sistemaOperaciones,
   sistemaTratados,
   sistemaAranceles,
   sistemaRutas,

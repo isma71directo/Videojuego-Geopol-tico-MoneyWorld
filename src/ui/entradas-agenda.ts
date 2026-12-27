@@ -27,6 +27,7 @@ import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
 import { nombreSuceso } from './nombres-aduanas';
+import { nombreOperacion } from './nombres-secretos';
 import { bienEnFrase } from './nombres-bienes';
 import { encargoEnFrase } from './nombres-encargos';
 import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
@@ -98,6 +99,8 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   encargo: 'grua',
   escandaloMarca: 'advertencia',
   cadena: 'tienda',
+  secreta: 'espia',
+  caso: 'advertencia',
   aduana: 'aduana',
   problemaObra: 'advertencia',
   finObra: 'grua',
@@ -121,6 +124,7 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'problemaObra',
   'escandaloMarca',
   'cadena',
+  'caso',
   'aduana',
   'promesa',
   'peticion',
@@ -225,6 +229,11 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
     }
     case 'cadena':
       return { texto: texto({ pais: nombrePais(x.cadena.de) }), ir: 'tiendas/tiendas' };
+    case 'secreta':
+    case 'caso': {
+      const { tipo } = x.clase === 'caso' ? x.caso : x.secreta;
+      return { texto: texto({ que: nombreOperacion(tipo) }), ir: 'secretos/operaciones' };
+    }
     case 'aduana':
       return { texto: texto({ que: nombreSuceso(x.suceso) }), ir: 'rutas/aduanas' };
     case 'escandaloMarca':

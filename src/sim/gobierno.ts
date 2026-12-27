@@ -40,6 +40,7 @@ import { decidirMarcas, type AccionMarcas } from './marcas';
 import { decidirAduanas, type AccionAduanas } from './decidir-aduanas';
 import { decidirLimites, type AccionLimites } from './limites';
 import { decidirDiplomacia, type AccionDiplomacia } from './decidir-diplomacia';
+import { decidirOperacion, esDeOperacion, type AccionOperacion } from './decidir-operaciones';
 import { decidirSecretos, type AccionSecretos } from './decidir-secretos';
 import { decidirImagen, type AccionImagen } from './decidir-imagen';
 import { decidirRutas, type AccionRutas } from './decidir-rutas';
@@ -118,7 +119,7 @@ export type AccionGobierno =
   /** Las embajadas, las visitas oficiales y las cumbres (Fase 59). */
   | { tipo: 'diplomacia'; accion: AccionDiplomacia }
   /** El servicio secreto: medios, agentes y operaciones (Fase 60). */
-  | { tipo: 'secretos'; accion: AccionSecretos }
+  | { tipo: 'secretos'; accion: AccionSecretos | AccionOperacion }
   /** Los aranceles, las cuotas y las ayudas a la exportación (Fase 57): en una unión aduanera, se vota entre sus países. */
   | { tipo: 'aranceles'; accion: AccionAranceles }
   /** Los tratados de libre comercio y las sanciones (Fase 57). */
@@ -222,7 +223,9 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
     case 'diplomacia':
       return decidirDiplomacia(partida, pais, accion.accion, azar) !== false;
     case 'secretos':
-      return decidirSecretos(partida, pais, accion.accion);
+      return esDeOperacion(accion.accion)
+        ? decidirOperacion(partida, pais, accion.accion, azar)
+        : decidirSecretos(partida, pais, accion.accion);
     case 'imagen':
       return decidirImagen(partida, pais, accion.accion) !== null;
     case 'rutas':

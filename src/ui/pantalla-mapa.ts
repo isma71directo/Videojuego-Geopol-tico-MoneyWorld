@@ -62,6 +62,7 @@ import { formatearFecha } from '../compartido/fechas';
 import { proximasDe } from './entradas-agenda';
 import { esDeFirma, mostrarFirma } from './firma-vista';
 import { mostrarMomento } from './momento-diplomatico';
+import { mirarOperacion, vistaOperaciones } from './operaciones-vista';
 import { vistaRedes, vistaServicio } from './secretos-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
@@ -1401,14 +1402,18 @@ export function abrirPantallaMapa(
     };
   };
   /** Lo que se sabe de un país y los agentes que hay en él (Fase 60). */
-  const verSecretos = ({ con }: NonNullable<Acontecimiento['secretos']>) => ({
-    texto: t('juego.secretos.ver'),
-    ir: 'secretos/redes',
-    alPulsar: () => {
-      if (con) mirarRelacion(partida!, con);
-      void abrirElemento('secretos', 'redes');
-    },
-  });
+  const verSecretos = ({ con, operacion }: NonNullable<Acontecimiento['secretos']>) => {
+    const pestana = operacion ? 'operaciones' : 'redes';
+    return {
+      texto: t(`juego.secretos.${operacion ? 'verOperaciones' : 'ver'}`),
+      ir: `secretos/${pestana}`,
+      alPulsar: () => {
+        if (con) mirarRelacion(partida!, con);
+        if (operacion) mirarOperacion(operacion);
+        void abrirElemento('secretos', pestana);
+      },
+    };
+  };
   /** Lo que se puede hacer con otro país, o las cumbres (Fase 59). */
   const PESTANA_DE: Partial<Record<Acontecimiento['tipo'], 'presion' | 'conflictos'>> = {
     ...{ ayudaPais: 'presion', ayudaPedida: 'presion', deudaPerdonada: 'presion' },
@@ -2295,6 +2300,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // El servicio secreto (Fase 60).
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);
+    ponerContenidoPestana('secretos', 'operaciones', () => vistaOperaciones(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('comercio', 'encargos', () => vistaEncargos(gobierno).elemento);
     // Las reservas de productos del Estado (0.60.1).

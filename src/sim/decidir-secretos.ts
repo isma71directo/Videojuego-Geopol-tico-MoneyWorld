@@ -9,6 +9,7 @@ import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import { sumarMeses } from './efectos';
 import { escalaDe } from './embajadas';
 import type { Sistema } from './motor';
+import type { RespuestaCaso, TipoOperacion } from './operaciones-secretas';
 import type { Partida } from './partida';
 import {
   agentesLibres,
@@ -23,6 +24,7 @@ import {
   type Secretos,
 } from './secretos';
 import { apuntarEntre } from './relaciones';
+import type { NivelTension } from './tension';
 import { deQuienDepende } from './tratados';
 import { enLaImagen } from './visitas';
 
@@ -42,6 +44,14 @@ export interface HechoSecretos {
   con?: string;
   /** Los agentes detenidos. */
   agentes?: number;
+  /** Una operación: cuál, si salió bien, hasta cuándo se puede contestar, lo que se contestó y si se creyó. */
+  operacion?: TipoOperacion;
+  salio?: boolean;
+  hasta?: string;
+  respuesta?: RespuestaCaso | 'callar';
+  creen?: boolean;
+  /** El paso de presión del otro país. */
+  paso?: NivelTension;
 }
 
 // ── Prever ──

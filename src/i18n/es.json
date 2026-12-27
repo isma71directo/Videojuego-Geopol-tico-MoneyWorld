@@ -1294,6 +1294,10 @@
           "redes": {
             "titulo": "En otros países",
             "texto": "Los agentes que hay en cada país, los contactos que consiguen y lo que se sabe de él."
+          },
+          "operaciones": {
+            "titulo": "Operaciones",
+            "texto": "Lo que se prepara a escondidas en otro país o en el propio, con la probabilidad de que salga bien y la de que se descubra."
           }
         }
       }
@@ -4988,6 +4992,31 @@
           "nombre": "Esperas en la frontera",
           "titular": "Largas esperas en las fronteras de {pais}",
           "texto": "Los camiones y los barcos esperan {aduanaHoras} de media. Las empresas pierden ventas fuera."
+        },
+        "operacionHecha": {
+          "nombre": "Operación secreta",
+          "titular": "{operacionTitular}",
+          "texto": "{operacionTexto}"
+        },
+        "operacionDescubierta": {
+          "nombre": "Operación descubierta",
+          "titular": "Se descubre una operación secreta de {pais}",
+          "texto": "{operacionSale} Hay que contestar antes del {hasta}."
+        },
+        "casoCerrado": {
+          "nombre": "Escándalo del servicio secreto",
+          "titular": "{respuesta}",
+          "texto": "{operacionSale}"
+        },
+        "gobiernoCae": {
+          "nombre": "Cambio de Gobierno",
+          "titular": "Cae el Gobierno de {paisCon}",
+          "texto": "El nuevo Gobierno sabe a quién debe el cargo y quiere llevarse bien."
+        },
+        "espionajeResponde": {
+          "nombre": "Respuesta al espionaje",
+          "titular": "{pasoPresion}",
+          "texto": "Es su respuesta a lo que ha hecho el servicio secreto."
         }
       },
       "clases": {
@@ -5443,7 +5472,8 @@
         "acuerdos": "Acuerdos y represalias",
         "coste": "Coste de la medida",
         "pacto": "Pacto con sindicatos o empresarios",
-        "huelga": "Seguimiento de la huelga contra la ley"
+        "huelga": "Seguimiento de la huelga contra la ley",
+        "vigilada": "Se sabe lo que prepara la oposición"
       },
       "llevar": "Registrar la ley",
       "decretar": "Aprobar por decreto",
@@ -8229,7 +8259,9 @@
         "encargo": "Una gran obra bien hecha",
         "encargoMal": "Una gran obra con mucho retraso",
         "encargoDejado": "Una gran obra a medias",
-        "cadena": "Una cadena de tiendas que no pudo abrir"
+        "cadena": "Una cadena de tiendas que no pudo abrir",
+        "juegoSucio": "Una operación secreta descubierta",
+        "gobiernoAmigo": "Un Gobierno que debe un favor"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8868,7 +8900,9 @@
           "finObra": "Fin previsto de la obra de {pais}: {encargo}",
           "escandaloMarca": "Último día para responder al escándalo: {bien}",
           "cadena": "Fin del plazo para contestar a la cadena de tiendas de {pais}",
-          "aduana": "Fin del plazo para decidir: {que}"
+          "aduana": "Fin del plazo para decidir: {que}",
+          "secreta": "Acaba una operación secreta: {que}",
+          "caso": "Fin del plazo para contestar al escándalo: {que}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -15714,7 +15748,197 @@
       },
       "noticia": {
         "uno": "1 agente",
-        "varios": "{n} agentes"
+        "varios": "{n} agentes",
+        "respuesta": {
+          "negar": {
+            "bien": "El Gobierno lo niega y casi todos lo creen.",
+            "mal": "El Gobierno lo niega, pero nadie lo cree."
+          },
+          "reconocer": "El Gobierno lo reconoce y pide disculpas.",
+          "jefe": "El Gobierno cesa al jefe del servicio secreto.",
+          "callar": "El Gobierno no ha dado explicaciones."
+        },
+        "paso": {
+          "1": "{pais} llama a su embajador.",
+          "2": "{pais} expulsa a diplomáticos.",
+          "3": "{pais} rompe las relaciones."
+        }
+      },
+      "verOperaciones": "Ver las operaciones",
+      "operaciones": {
+        "tipos": {
+          "sobornar": {
+            "nombre": "Sobornar a altos cargos",
+            "que": "El otro país cede más al negociar.",
+            "bien": "Hay altos cargos de {pais} que cobran del servicio secreto",
+            "mal": "Fracasa un soborno en {pais}",
+            "logra": "Durante un año, {pais} cederá más en contratos, pactos y tratados.",
+            "falla": "Nadie ha aceptado el dinero.",
+            "sale": "Se sabe que el servicio secreto pagaba a altos cargos de {pais}."
+          },
+          "desacreditar": {
+            "nombre": "Desacreditar a su Gobierno",
+            "que": "Baja su popularidad y su imagen, y cede antes si se le presiona.",
+            "bien": "El Gobierno de {pais} pierde apoyo por varias filtraciones",
+            "mal": "Las filtraciones sobre {pais} no tienen efecto",
+            "logra": "Pierde popularidad e imagen, y durante un año cederá antes si se le presiona.",
+            "falla": "La prensa no las ha creído.",
+            "sale": "Se sabe que las filtraciones contra el Gobierno de {pais} venían del servicio secreto."
+          },
+          "financiarOposicion": {
+            "nombre": "Financiar a su oposición",
+            "que": "Causa protestas y puede caer su Gobierno.",
+            "bien": "La oposición de {pais} sale a la calle con dinero del servicio secreto",
+            "mal": "La oposición de {pais} no consigue apoyos",
+            "logra": "Hay protestas y el Gobierno pierde popularidad.",
+            "falla": "El dinero no ha servido de nada.",
+            "sale": "Se sabe que el servicio secreto financiaba a la oposición de {pais}."
+          },
+          "robarTecnologia": {
+            "nombre": "Copiar su tecnología",
+            "que": "Las empresas del país producen más.",
+            "bien": "El servicio secreto consigue tecnología de {pais}",
+            "mal": "No se consigue la tecnología de {pais}",
+            "logra": "Las empresas del país ya la usan y producen más.",
+            "falla": "Los planos eran falsos.",
+            "sale": "Se sabe que el servicio secreto ha robado tecnología de {pais}."
+          },
+          "sabotear": {
+            "nombre": "Sabotear su industria",
+            "que": "Causa un accidente o un apagón, y sus clientes compran más al país.",
+            "bien": "El sabotaje en {pais} sale bien",
+            "mal": "Fracasa el sabotaje en {pais}",
+            "logra": "Parece un accidente. Sus clientes buscan otros vendedores.",
+            "falla": "La carga no ha funcionado y no ha pasado nada.",
+            "sale": "Se sabe que el servicio secreto ha saboteado instalaciones de {pais}."
+          },
+          "ciberatacar": {
+            "nombre": "Lanzar un ciberataque",
+            "que": "Causa daños y copia datos. No hacen falta contactos.",
+            "bien": "El ciberataque contra {pais} sale bien",
+            "mal": "{pais} detiene el ciberataque a tiempo",
+            "logra": "Hay daños en sus redes y se han copiado datos de su Gobierno.",
+            "falla": "Sus defensas han funcionado.",
+            "sale": "Se sabe que el ciberataque contra {pais} venía del servicio secreto."
+          },
+          "vigilarOposicion": {
+            "nombre": "Vigilar a la oposición",
+            "que": "Más votos en el Parlamento y menos protestas.",
+            "bien": "El servicio secreto ya vigila a la oposición",
+            "mal": "No se consigue vigilar a la oposición",
+            "logra": "Durante un año se sabrá lo que prepara.",
+            "falla": "Los agentes han tenido que retirarse.",
+            "sale": "Se sabe que el Gobierno vigilaba a la oposición."
+          },
+          "desacreditarOposicion": {
+            "nombre": "Desacreditar a la oposición",
+            "que": "Sube la popularidad del Gobierno.",
+            "bien": "Un escándalo daña a la oposición",
+            "mal": "Las acusaciones contra la oposición no convencen",
+            "logra": "El Gobierno gana popularidad.",
+            "falla": "Las pruebas eran débiles y nadie las ha publicado.",
+            "sale": "Se sabe que el Gobierno inventó acusaciones contra la oposición."
+          },
+          "callarPrensa": {
+            "nombre": "Presionar a la prensa",
+            "que": "Las malas noticias quitan menos popularidad.",
+            "bien": "Varios periódicos dejan de criticar al Gobierno",
+            "mal": "La prensa no cede a las presiones",
+            "logra": "Durante un año, las malas noticias quitarán menos popularidad.",
+            "falla": "Los periodistas siguen publicando.",
+            "sale": "Se sabe que el Gobierno presionaba a la prensa."
+          }
+        },
+        "como": {
+          "rapida": "Deprisa",
+          "normal": "A su ritmo",
+          "cuidado": "Con cuidado"
+        },
+        "pideContactos": "Contactos: {n} %",
+        "pideAgentes": "Agentes: {n}",
+        "dano": {
+          "relacion": "relación {n}",
+          "imagen": "imagen {n}",
+          "popularidad": "popularidad {n}"
+        },
+        "gana": {
+          "ventaja": "{pais} cederá más en contratos, pactos y tratados.",
+          "suya": "El Gobierno de {pais} pierde entre {min} y {max} puntos de popularidad.",
+          "suyaUna": "El Gobierno de {pais} pierde popularidad ({min}) y hay protestas.",
+          "cede": "Será casi el doble de fácil que ceda si se le presiona.",
+          "cae": "Probabilidad de que caiga el Gobierno: {n}. Con el nuevo, la relación mejora ({relacion}).",
+          "alAno": "La producción del país crece {dinero} al año.",
+          "dano": "Un accidente industrial o un apagón en {pais}.",
+          "vende": "Se vende más a sus clientes ({n}): {paises}.",
+          "contactos": "Daños en sus redes y {n} contactos más durante un tiempo.",
+          "votos": "Votos en el Parlamento: {n}.",
+          "protestas": "Protestas: {n}.",
+          "propia": "Popularidad del Gobierno: {n}.",
+          "noticias": "Lo que quitan las malas noticias: {n}.",
+          "dura": "Dura {n} meses."
+        },
+        "marcha": {
+          "titulo": "En marcha",
+          "acaba": "Acaba el {fecha}",
+          "suerte": "Sale bien: {sale} · Se descubre: {descubre} · Agentes: {agentes}",
+          "dejar": "Dejarla",
+          "dejarQue": "Vuelven los agentes, pero no el dinero.",
+          "efecto": "Hace efecto hasta el {fecha}"
+        },
+        "nueva": {
+          "titulo": "Preparar una operación",
+          "nota": "Lo que no se consigue de otra forma, a escondidas. Si se descubre, es un escándalo.",
+          "fuera": "En otro país",
+          "dentro": "En el propio país",
+          "dentroQue": "No hacen falta contactos, pero si se descubre se pierde mucha más popularidad. Cuanta más libertad hay en el país, más fácil es que se sepa.",
+          "contactos": "Contactos en {pais}: {n}. Agentes sin tarea: {libres}.",
+          "como": "Cómo se hace",
+          "sale": "Sale bien",
+          "saleQue": "Depende de los contactos y de lo bueno que es el servicio frente al del otro país.",
+          "descubre": "Se descubre",
+          "descubreQue": "Salga bien o mal. Con cuidado, menos; si sale mal, más.",
+          "coste": "Coste",
+          "tarda": "Tarda",
+          "meses": "{n} meses",
+          "mesesUno": "{n} mes",
+          "gana": "Si sale bien: {que}",
+          "pierde": "Si se descubre: {dano}.",
+          "responde": "Probabilidad de que el otro país suba la presión: {n}.",
+          "empezar": "Preparar · {coste}",
+          "no": {
+            "suyo": "Aquí no se puede.",
+            "parada": "El servicio no puede hacer operaciones hasta el {fecha}.",
+            "yaHay": "Ya se está preparando.",
+            "descanso": "No se puede repetir hasta el {fecha}.",
+            "muchas": "Ya hay tres operaciones en marcha.",
+            "contactos": "Hace falta un {n} % de contactos: hay que enviar agentes en «En otros países» y esperar.",
+            "agentes": "Hacen falta {agentes} agentes sin tarea.",
+            "dinero": "No hay dinero suficiente."
+          }
+        },
+        "caso": {
+          "titulo": "Se ha descubierto: {que} ({pais})",
+          "tituloDentro": "Se ha descubierto: {que}",
+          "nota": "Hay que contestar antes del {fecha}. Sin respuesta, el daño es mayor.",
+          "detenidos": "Agentes detenidos: {n}.",
+          "creen": "Se cree, un {n}: {dano}",
+          "noCreen": "Si no se cree: {dano}",
+          "vuelven": "Vuelven los agentes detenidos: {n}",
+          "nivel": "Nivel del servicio: {n}. Sin operaciones durante {meses} meses.",
+          "responde": "Probabilidad de que el otro país suba la presión: {n}",
+          "negar": {
+            "nombre": "Negarlo",
+            "que": "Decir que no ha sido el Gobierno."
+          },
+          "reconocer": {
+            "nombre": "Reconocerlo",
+            "que": "Pedir disculpas. Se olvida antes."
+          },
+          "jefe": {
+            "nombre": "Cesar al jefe del servicio",
+            "que": "Decir que actuó sin permiso."
+          }
+        }
       }
     },
     "reservas": {

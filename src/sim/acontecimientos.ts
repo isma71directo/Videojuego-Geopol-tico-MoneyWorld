@@ -22,6 +22,7 @@ import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
 import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector } from './economia';
 import { sumarDias } from './efectos';
+import { pesanLasNoticias, protestasVigiladas } from './efectos-secretos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Fin } from './obras';
@@ -362,7 +363,10 @@ export function probabilidadAlMes(
       : 1) *
     Math.exp(((definicion.prevencion ?? 0) * (50 - servicio)) / 30) *
     // (Con internet vigilado o cortado, cuesta más organizarse.)
-    (definicion.clase === 'protesta' ? malestar(estado) * frenaElControl(estado, 'protestas') : 1) *
+    // (Y si se vigila a la oposición: Fase 60.)
+    (definicion.clase === 'protesta'
+      ? malestar(estado) * frenaElControl(estado, 'protestas') * protestasVigiladas(estado)
+      : 1) *
     // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
     tentacion(tipo, estado.presupuesto) *
     // (Y según lo demás que atrae o aleja: sueldos, energía, orden, trato… Fase 55.)
@@ -481,7 +485,9 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
   const d = DEFINICION[previsto.tipo];
   const impacto = impactoDe(previsto, estado);
   // (Con internet censurado, las malas noticias se conocen menos.)
-  if (impacto.popularidad < 0) impacto.popularidad *= frenaElControl(estado, 'noticias');
+  // (Y si se presiona a la prensa: Fase 60.)
+  if (impacto.popularidad < 0)
+    impacto.popularidad *= frenaElControl(estado, 'noticias') * pesanLasNoticias(estado);
   const pibAntes = economia.pib;
   const habitantes = habitantesDe(estado);
   const muertos = habitantes > 0 ? impacto.fallecidos / habitantes : 0;

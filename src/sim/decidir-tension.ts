@@ -6,6 +6,7 @@
 import { avisar, cambiarPopularidad, conDatos, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import { pibNominal } from './economia';
+import operaciones from './config/operaciones-secretas.json';
 import config from './config/tension.json';
 import relaciones from './config/relaciones.json';
 import { quitarBarreras } from './decidir-aranceles';
@@ -17,6 +18,7 @@ import { pesoEnElMundo } from './imagen';
 import type { Partida } from './partida';
 import { habitantesDe, totalIngresos } from './presupuesto';
 import { apuntarEntre, CONFLICTOS, libertadesDe, relacionEntre } from './relaciones';
+import { efectoEn } from './secretos';
 import {
   apuntarRestablecidas,
   claveTension,
@@ -818,7 +820,9 @@ function ceden(partida: Partida, azar: Azar): void {
     const [de, a] = clave.split('>') as [string, string];
     if (x.motivo !== 'aranceles' && x.motivo !== 'represion') continue;
     // (El jugador no cede solo: decide él.)
-    if (a === yo || !azar.probabilidad(T.cede[x.nivel]!)) continue;
+    // (Y un Gobierno al que se ha desacreditado cede antes: Fase 60.)
+    const veces = efectoEn(partida, de, 'desacreditar', a) ? operaciones.gana.desacreditar.cede : 1;
+    if (a === yo || !azar.probabilidad(veces * T.cede[x.nivel]!)) continue;
     if (x.motivo === 'aranceles')
       for (const contra of new Set([de, aduanaDe(de)]))
         quitarBarreras(partida, aduanaDe(a), contra);

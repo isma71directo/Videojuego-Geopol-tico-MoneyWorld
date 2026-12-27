@@ -35,6 +35,7 @@ import {
   type Impuesto,
   type ImpuestosPais,
 } from './impuestos';
+import { votosPorVigilar } from './efectos-secretos';
 import { votosDelGobierno } from './ministros';
 import type { EstadoPais, Partida } from './partida';
 import {
@@ -110,6 +111,7 @@ export type FactorVoto =
   | 'gobierno'
   | 'oposicion'
   | 'acuerdos'
+  | 'vigilada'
   | 'medida'
   | 'ministro'
   | 'urgencia'
@@ -262,7 +264,7 @@ function reaccionALosCambios(
 
 /** Cuántos votarían a favor, y por qué. */
 function apoyoA(
-  estado: Pick<EstadoPais, 'popularidad' | 'gabinete' | 'reuniones'>,
+  estado: Pick<EstadoPais, 'popularidad' | 'gabinete' | 'reuniones' | 'secretos'>,
   camara: Camara,
   cuentas: { deficit: number; pib: number },
   reaccion: Reaccion & { dinero: number },
@@ -293,6 +295,8 @@ function apoyoA(
     // (Lo que piensa la oposición: tarea f34-t1.)
     { factor: 'oposicion', valor: estado.reuniones?.votos?.oposicion ?? 0 },
     { factor: 'acuerdos', valor: estado.reuniones?.votos?.acuerdos ?? 0 },
+    // (Y lo que se sabe de ella, si se la vigila: Fase 60.)
+    { factor: 'vigilada', valor: votosPorVigilar(estado) },
     { factor: 'cansancio', valor: -camara.cansancio },
     ...propios,
   ];
