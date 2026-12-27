@@ -4832,6 +4832,11 @@
           "nombre": "Reserva para el país",
           "titular": "{pais} saca de su reserva: {bienContrato}",
           "texto": "Se reparten {cantidadReserva} dentro del país, más baratos que en el mercado mundial. Los precios suben menos mientras dura."
+        },
+        "contratoImpago": {
+          "nombre": "Impago de un contrato",
+          "titular": "{paisCon} deja de pagar un contrato",
+          "texto": "Producto: {bienContrato}. Va mal de dinero y no paga lo que debe. El contrato se termina."
         }
       },
       "clases": {
@@ -4990,7 +4995,9 @@
         "imagenNota": "Imagen internacional",
         "reservaDinero": "Dinero",
         "reservaGana": "Ganancia",
-        "reservaMundo": "Precio en el mundo"
+        "reservaMundo": "Precio en el mundo",
+        "contratoPierde": "No se cobrará",
+        "contratoAdelanto": "Pagado al firmar"
       },
       "puntos": "{puntos} puntos",
       "punto": "{puntos} punto",
@@ -13133,7 +13140,7 @@
         "tratados": "Tratados"
       },
       "evolucion": {
-        "titulo": "Lo que se vende y se compra fuera",
+        "titulo": "Cómo han cambiado las ventas y las compras",
         "ventas": "Ventas",
         "compras": "Compras"
       },
@@ -13382,7 +13389,16 @@
         },
         "renovar": "Renovar",
         "cambiar": "Cambiar las condiciones",
-        "retiene": "Parte de lo de este mes se ha quedado en {paso}: llegará tarde y no hay multa."
+        "retiene": "Parte de lo de este mes se ha quedado en {paso}: llegará tarde y no hay multa.",
+        "cobrara": "Queda por cobrar",
+        "debe": "Queda por pagar",
+        "cobraraUno": "Queda por cobrar",
+        "debeUno": "Queda por pagar",
+        "riesgo": "Riesgo de impago al año",
+        "riesgoQue": "La probabilidad de que deje de pagar. Depende de cómo vayan sus cuentas.",
+        "romperDebe": "También habrá que pagar {dinero}, lo que se debe.",
+        "romperCobra": "{pais} pagará los {dinero} que debe.",
+        "romperCambio": "También acaba lo acordado a cambio: {bien}."
       },
       "nuevo": {
         "titulo": "Nuevo contrato",
@@ -13447,7 +13463,8 @@
         "exclusivo": "La exclusividad",
         "ahora": "Lo que ya tiene acordado",
         "historia": "Cómo se ha cumplido hasta ahora",
-        "secretos": "Lo que saben los agentes"
+        "secretos": "Lo que saben los agentes",
+        "pago": "Cómo se paga"
       },
       "no": {
         "imposible": "No se puede acordar esa cantidad.",
@@ -13461,7 +13478,10 @@
         "exclusivo": "Uno de los dos países tiene ya un contrato exclusivo de este producto con otro.",
         "otros": "Para acordar la exclusividad, ninguno de los dos puede tener contratos de este producto con otros países.",
         "pronto": "El contrato es muy reciente: se puede cambiar a partir de los seis meses de la firma.",
-        "limite": "Quien vende ha prohibido la exportación de este producto."
+        "limite": "Quien vende ha prohibido la exportación de este producto.",
+        "sinDinero": "No hay dinero en la tesorería para pagar por adelantado.",
+        "otroSinDinero": "Ese país no tiene dinero para pagar por adelantado.",
+        "cambio": "El intercambio no se puede hacer con ese producto: hay que escoger otro."
       },
       "noticia": {
         "alAnio": "{cantidad} al año",
@@ -13605,6 +13625,50 @@
           "cantidad": "Al año",
           "precio": "Frente a hoy",
           "vale": "Valor al año"
+        }
+      },
+      "pagos": {
+        "titulo": "Cómo se paga",
+        "sinNada": "No hay ningún producto con el que hacer el intercambio con ese país.",
+        "conQue": "A cambio de",
+        "recibirlo": {
+          "nombre": "Al recibirlo"
+        },
+        "adelantado": {
+          "nombre": "Por adelantado",
+          "vende": "El Estado cobra al firmar lo de un año y lo devuelve poco a poco, según se entrega. El otro país pedirá un precio más bajo.",
+          "compra": "El Estado paga al firmar lo de un año y lo recupera poco a poco, según llega. El otro país acepta un precio más bajo, pero puede dejar de cumplir."
+        },
+        "credito": {
+          "nombre": "A crédito",
+          "vende": "Durante el primer año el Estado espera, y después cobra todo con intereses. Es más fácil que acepte, pero puede dejar de pagar.",
+          "compra": "Durante el primer año no se paga nada, y después se paga todo con intereses."
+        },
+        "trueque": {
+          "nombre": "Con otro producto",
+          "vende": "No se mueve dinero: llega otro producto que vale lo mismo. Conviene con países que van mal de dinero.",
+          "compra": "No se mueve dinero: se entrega otro producto que vale lo mismo. Conviene con países que van mal de dinero."
+        },
+        "cifras": {
+          "aCambio": "Llega a cambio",
+          "seEntrega": "Se entrega a cambio",
+          "deQue": "{cantidad} de {bien} al año",
+          "alFirmar": {
+            "cobra": "Se cobra al firmar",
+            "paga": "Se paga al firmar"
+          },
+          "espera": {
+            "cobra": "No se paga cada mes, durante {n} meses",
+            "paga": "Se adelanta cada mes, durante {n} meses"
+          },
+          "despues": {
+            "cobra": "Después se cobra al mes",
+            "paga": "Después se paga al mes"
+          },
+          "intereses": "Intereses",
+          "interesesQue": "Lo que suman en todo el contrato, y el interés al año. Es más alto si quien compra va mal de dinero.",
+          "riesgo": "Riesgo de impago",
+          "riesgoQue": "La probabilidad de que el otro país deje de pagar o de entregar antes de acabar. Se perderían hasta {dinero}."
         }
       }
     },

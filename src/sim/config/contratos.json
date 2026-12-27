@@ -18,6 +18,22 @@
     "exclusivo": 1.3,
     "simula": 0.2
   },
+  "$comentarioPagos": "Cómo se paga un contrato (0.60.1). «adelanto»: los años que se pagan al firmar, como mucho; «espera»: los que se tarda en empezar a cobrar un crédito; «interes»: el interés al año del crédito, lo que suma por la prima de riesgo de quien compra y el máximo; «recupera»: la parte que se cobra si el otro deja de pagar; «apuro»: la prima (puntos) con la que un país va del todo mal de dinero; «puntos»: lo que cambia el interés del otro país, según gane tiempo o tenga que esperar; «trueque»: lo que resta no recibir dinero y lo que suma si va mal de dinero; «ofrecen»: la probabilidad de que lo que ofrecen los demás no se pague al recibirlo.",
+  "pagos": {
+    "adelanto": 1,
+    "espera": 1,
+    "interes": [0.03, 0.8, 0.15],
+    "recupera": 0.3,
+    "apuro": 8,
+    "puntos": {
+      "gusta": { "adelantado": 14, "credito": 10 },
+      "apurado": 6,
+      "espera": { "adelantado": 14, "credito": 9 },
+      "riesgo": 10
+    },
+    "trueque": [-6, 14],
+    "ofrecen": 0.25
+  },
   "$comentarioInteres": "Lo que le interesa un contrato al otro país (0 a 100): desde «firma» lo acepta; desde «duda», propone otro precio; por debajo, no quiere, y no se le puede volver a ofrecer lo mismo en «espera» meses. «humor»: lo que cambia según el día. «precio»: puntos por cada 1 % a favor o en contra; «opinion»: por cada punto por encima o por debajo de 50; «fama»: lo que resta no haber cumplido otros; «lejos»: lo que resta la distancia.",
   "interes": {
     "base": 46,

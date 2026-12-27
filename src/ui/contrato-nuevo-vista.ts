@@ -9,6 +9,7 @@ import { loMasQueSePide, preverConcurso, type PideConcurso } from '../sim/concur
 import config from '../sim/config/contratos.json';
 import {
   famaDe,
+  FORMAS_DE_PAGO,
   loQuePaga,
   siCambiaElPrecio,
   TIPOS_DE_PRECIO,
@@ -20,6 +21,7 @@ import {
 import {
   ANIOS_DE_CONTRATO,
   CAMBIO_DE_PRECIO,
+  conQuePagar,
   conQuienContratar,
   CRECE_CADA_ANIO,
   INTERESES,
@@ -35,6 +37,7 @@ import {
   avisoDeMas,
   bandera,
   cifraDeGana,
+  cifrasDelPago,
   conSignoDinero,
   frenteAlDeHoy,
   mirada,
@@ -443,8 +446,18 @@ function lasCondiciones(
     anios: m.anios,
     ...condicionesDe(m),
     ...(m.cambia ? { cambia: m.cambia } : {}),
+    ...(m.pago && !m.cambia ? { pago: m.pago } : {}),
+    ...(m.pago === 'trueque' && m.aCambio ? { aCambio: m.aCambio } : {}),
   });
   if (m.anios === 1) m.crece = undefined;
+  // Con qué se puede pagar, si es con otro producto (según lo que cabría sin él).
+  const conQue =
+    m.pago === 'trueque' && !m.cambia
+      ? conQuePagar(partida, pais, { ...pide(), pago: undefined, cantidad: m.cantidad ?? 0 })
+      : [];
+  if (m.pago === 'trueque' && !(m.aCambio && conQue.includes(m.aCambio))) m.aCambio = conQue[0];
+  const sinCambio = m.pago === 'trueque' && !m.aCambio;
+  if (sinCambio) m.pago = undefined;
   // (Si crece cada año, el límite es lo que se entrega el último.)
   const antes = preverContrato(partida, pais, pide());
   const maximo = antes.maximo / (1 + (m.crece ?? 0)) ** (m.anios - 1);
@@ -493,7 +506,53 @@ function lasCondiciones(
     ...(maximo > 0 ? [cantidad.elemento, reparto, precio.elemento] : []),
     losAnios(elige),
     ...(maximo > 0 ? [demas.elemento] : []),
+    ...(maximo > 0 && !m.cambia ? elPago(conQue, sinCambio, elige) : []),
     previsto,
+  ];
+}
+/** Cómo se paga: al recibirlo, por adelantado, a crédito o con otro producto. */
+function elPago(
+  conQue: readonly Bien[],
+  sinCambio: boolean,
+  elige: (cambios: Partial<Mirada>) => void,
+): HTMLElement[] {
+  const n = `${v}.pagos`;
+  const m = mirada;
+  const forma = m.pago ?? 'recibirlo';
+  const ficha = (que: string, texto: string, es: boolean, cambios: Partial<Mirada>): HTMLElement =>
+    boton(texto, () => elige(cambios), {
+      class: 'industria__candidato',
+      'aria-pressed': String(es),
+      'data-foco': que,
+    });
+  return [
+    el(
+      'div',
+      { class: 'industria__candidatos', role: 'group', 'aria-label': t(`${n}.titulo`) },
+      el('span', {}, t(`${n}.titulo`)),
+      ...FORMAS_DE_PAGO.map((x) =>
+        ficha(`pago-${x}`, t(`${n}.${x}.nombre`), x === forma, {
+          pago: x === 'recibirlo' ? undefined : x,
+          aCambio: undefined,
+        }),
+      ),
+    ),
+    ...(sinCambio ? [nota(t(`${n}.sinNada`))] : []),
+    ...(m.pago ? [nota(t(`${n}.${m.pago}.${m.papel}`))] : []),
+    ...(conQue.length
+      ? [
+          el(
+            'div',
+            { class: 'industria__candidatos', role: 'group', 'aria-label': t(`${n}.conQue`) },
+            el('span', {}, t(`${n}.conQue`)),
+            ...conQue.map((x) => {
+              const b = ficha(`cambio-${x}`, '', x === m.aCambio, { aCambio: x });
+              b.append(icono(iconoBien(x)), el('span', {}, nombreBien(x)));
+              return b;
+            }),
+          ),
+        ]
+      : []),
   ];
 }
 /** De dónde sale lo que se vende: de lo que sobra, de lo que se gasta en casa o de lo que aún no se produce. */
@@ -600,6 +659,7 @@ function loPrevisto(
         ? cifra(t(`${n}.nuevas`), `+${dolares(p.nuevas)}`, 'bien', t(`${n}.nuevasAyuda`))
         : cifra(t(`${n}.cubre`), porCiento(p.cubre), 'bien', t(`${n}.cubreAyuda`)),
     ),
+    ...elPagoPrevisto(p, papel),
     ...avisoDeMas(papel, pide.cantidad, p),
     ...(famaDe(estado) < 0.9 ? [nota(t(`${n}.famaBaja`))] : []),
     el(
@@ -623,6 +683,10 @@ function loPrevisto(
           { 'data-foco': 'contrato-proponer' },
         ),
   ];
+}
+function elPagoPrevisto(p: PrevisionContrato, papel: Papel): HTMLElement[] {
+  const suyas = cifrasDelPago(p, papel);
+  return suyas.length ? [el('h5', {}, t(`${v}.pagos.titulo`)), cifras(...suyas)] : [];
 }
 const esDe = (c: Contrato, con: string, bien: Bien): boolean =>
   c.bien === bien && (c.vende === con || c.compra === con);

@@ -11,6 +11,7 @@ import {
   BIENES,
   enSuMercado,
   faltaEnElMundo,
+  grupoDe,
   loQueHay,
   loQueHayDe,
   loQueSePreve,
@@ -31,11 +32,13 @@ import {
   contratosDelPais,
   deMedia,
   desdeQueSeAcordo,
+  enVigor,
   famaDe,
   frenteAHoy,
   loQuePaga,
   mesDeContratos,
   ventasNuevas,
+  type ComoSePaga,
   type Condiciones,
   type Contrato,
   type OfertaDeContrato,
@@ -47,6 +50,19 @@ import { sumarDias, sumarMeses } from './efectos';
 import { mapaDe } from './libre-comercio';
 import { loImpideUnLimite } from './limites';
 import type { Sistema } from './motor';
+import {
+  apuroDe,
+  dejarDePagar,
+  interesDe,
+  liquidar,
+  loQueGustaElPago,
+  mesDePago,
+  pagarAlFirmar,
+  preverPago,
+  quienDebe,
+  riesgoDelMes,
+  type PrevisionPago,
+} from './pagos-contratos';
 import type { Partida } from './partida';
 import { idDelLider, opinionDe, personajeDe } from './personajes';
 import { apuntarEntre, opinionEntre } from './relaciones';
@@ -59,7 +75,7 @@ const entre = (n: number, min: number, max: number): number => Math.min(max, Mat
 export const ANIOS_DE_CONTRATO: readonly number[] = L.anios;
 export const CAMBIO_DE_PRECIO = L.precio as [min: number, max: number];
 export const CRECE_CADA_ANIO: readonly number[] = config.condiciones.crece;
-export interface PideContrato extends Condiciones {
+export interface PideContrato extends Condiciones, ComoSePaga {
   con: string;
   bien: Bien;
   /** Lo que haría el país que lo propone. */
@@ -95,6 +111,7 @@ export const INTERESES = [
   'tendencia',
   'tipo',
   'exclusivo',
+  'pago',
   'ahora',
   'historia',
 ] as const;
@@ -113,6 +130,9 @@ export interface PrevisionContrato {
     | 'limite'
     | 'otros'
     | 'pronto'
+    | 'sinDinero'
+    | 'otroSinDinero'
+    | 'cambio'
     | null;
   /** Desde cuándo se puede volver a proponer. */
   desde?: string;
@@ -137,6 +157,9 @@ export interface PrevisionContrato {
   /** Lo que se vende de más gracias a él (dólares de 2010 al año) y la parte de lo que gasta quien compra. */
   nuevas: number;
   cubre: number;
+  /** Lo que se mueve si no se paga al recibirlo, o lo que se da a cambio. */
+  pago?: PrevisionPago | undefined;
+  cambio?: { bien: Bien; cantidad: number; p: PrevisionContrato } | undefined;
 }
 const claveDe = (con: string, bien: Bien, papel: Papel): string => `${con}-${bien}-${papel}`;
 /** Lo que cabe del gas que se quiere traer (en su unidad); lo demás se puede llevar siempre. */
@@ -160,6 +183,7 @@ export function preverContrato(
   pide: PideContrato,
 ): PrevisionContrato {
   const { con, bien, papel, cantidad, precio, anios, tipo, crece = 0, exclusivo, cambia } = pide;
+  const { pago, aCambio } = pide;
   const [vende, compra] = papel === 'vende' ? [pais, con] : [con, pais];
   const [estado, otro] = [partida.paises[pais], partida.paises[con]];
   // El que se cambia no cuenta: el nuevo ocupa su sitio.
@@ -178,9 +202,15 @@ export function preverContrato(
   const preve = loQueSePreve(partida, vende, bien, anios, vendedor);
   const libre = Math.max(0, vendedor.sobra - vendido);
   const cabe = loQueCabeDe(partida, bien, vende, compra);
+  // Si se paga con otro producto, es otro contrato que vale lo mismo.
+  const cambio =
+    pago === 'trueque' && aCambio && aCambio !== bien
+      ? laVuelta(partida, pais, { ...pide, aCambio })
+      : undefined;
   const maximo = Math.max(
     0,
     Math.min(
+      cambio ? (cambio.p.maximo * precioDeHoy(partida, cambio.bien)) / precio : Infinity,
       vendedor.hace + preve + vendedor.guarda / Math.max(1, anios) - vendido,
       comprador.gasta - comprado,
       cabe - comprado,
@@ -204,6 +234,7 @@ export function preverContrato(
     frente: 0,
     nuevas: 0,
     cubre: 0,
+    cambio,
   };
   const [abajo, arriba] = CAMBIO_DE_PRECIO;
   if (
@@ -212,7 +243,8 @@ export function preverContrato(
     con === pais ||
     !ANIOS_DE_CONTRATO.includes(anios) ||
     !CRECE_CADA_ANIO.includes(crece) ||
-    (cambia !== undefined && !viejo) ||
+    (cambia !== undefined && (!viejo || viejo.pareja || pago)) ||
+    (pago === 'trueque' && !cambio) ||
     !(cantidad > 0 && precio > 0) ||
     precio < hoy * (1 + abajo) - 1e-9 * hoy ||
     precio > hoy * (1 + arriba) + 1e-9 * hoy
@@ -266,6 +298,12 @@ export function preverContrato(
     const todo = papel === 'vende' ? comprador.compra : vendedor.sobra;
     por.exclusivo = (si + no) * Math.min(1, media / Math.max(1e-9, todo) / desde) - no;
   }
+  const { nivelPrecios } = estado.economia;
+  const previsto = preverPago(partida, pais, {
+    ...{ con, papel, pago, anios },
+    vale: cantidad * precio * nivelPrecios,
+  });
+  por.pago = loQueGustaElPago(partida, pais, con, papel, pago);
   let porPrecio = I.precio;
   if (viejo) {
     const [cada, mas, menos] = V.historia as [number, number, number];
@@ -281,6 +319,12 @@ export function preverContrato(
       por.ahora = 100 * cada100 * gana;
       porPrecio += cada100;
     }
+  }
+  if (cambio) {
+    // (Mira los dos a la vez: lo que le sobra puede compensar lo que no le hace falta.)
+    const solo = INTERESES.reduce((n, i) => n + por[i], 0);
+    const [no, si] = config.pagos.trueque as [number, number];
+    por.pago = (cambio.p.interes - solo) / 2 + no + si * apuroDe(partida, con);
   }
   for (const i of INTERESES) por[i] = entre(por[i], -80, 80);
   const interes = entre(
@@ -307,7 +351,12 @@ export function preverContrato(
     if (conOtros.some((c) => c.exclusivo)) return 'exclusivo';
     if (exclusivo && conOtros.length) return 'otros';
     if (rechazo && rechazo > partida.fecha) return 'espera';
+    if (cambio?.p.no && cambio.p.no !== 'espera' && cambio.p.no !== 'pequeno') return 'cambio';
     if (ultima > maximo * 1.0001) return 'imposible';
+    if (previsto && previsto.alFirmar < 0 && estado.tesoreria < -previsto.alFirmar)
+      return 'sinDinero';
+    if (previsto && previsto.alFirmar > 0 && otro.tesoreria < previsto.alFirmar)
+      return 'otroSinDinero';
     return cantidad * precio < L.minimo ? 'pequeno' : null;
   })();
   return {
@@ -317,11 +366,50 @@ export function preverContrato(
     interes,
     porPrecio,
     por,
+    pago: previsto,
     responde: interes >= I.firma ? 'si' : interes >= I.duda ? 'duda' : 'no',
     frente: frenteAHoy(partida, pide),
     nuevas: ventasNuevas(partida, { bien, vende, compra, cantidad, exclusivo }),
     cubre: cantidad / Math.max(1e-9, comprador.gasta),
   };
+}
+
+/** Lo que se da a cambio de un producto: otro contrato al revés, que vale lo mismo al precio de hoy. */
+function laVuelta(
+  partida: Partida,
+  pais: string,
+  { con, papel, cantidad, precio, anios, crece, aCambio }: PideContrato & { aCambio: Bien },
+): { bien: Bien; cantidad: number; p: PrevisionContrato; pide: PideContrato } {
+  const hoy = precioDeHoy(partida, aCambio);
+  const pide: PideContrato = {
+    ...{ con, bien: aCambio, papel: papel === 'vende' ? 'compra' : 'vende' },
+    ...{ cantidad: (cantidad * precio) / hoy, precio: hoy, anios, crece },
+  };
+  return { bien: aCambio, cantidad: pide.cantidad, p: preverContrato(partida, pais, pide), pide };
+}
+/** Con qué productos se podría pagar: lo que le sobra a uno y compra el otro, de más a menos conveniente. */
+export function conQuePagar(partida: Partida, pais: string, pide: PideContrato, n = 5): Bien[] {
+  const alReves: Papel = pide.papel === 'vende' ? 'compra' : 'vende';
+  // (Los servicios no se cambian por productos.)
+  if (grupoDe(pide.bien) === 'servicios') return [];
+  return queContratar(partida, pais, alReves, 24)
+    .filter(({ bien }) => bien !== pide.bien && grupoDe(bien) !== 'servicios')
+    .map(({ bien }) => ({
+      bien,
+      ...laVuelta(partida, pais, { ...pide, aCambio: bien, cantidad: 0 }).p,
+    }))
+    .map((x) => ({ bien: x.bien, cabe: x.maximo * precioDeHoy(partida, x.bien) }))
+    .filter(({ cabe }) => cabe >= L.minimo)
+    .map(({ bien, cabe }) => {
+      const cantidad = Math.min(pide.cantidad, (0.98 * cabe) / pide.precio);
+      const { p } = laVuelta(partida, pais, { ...pide, aCambio: bien, cantidad });
+      const parte = cantidad / Math.max(1e-9, pide.cantidad);
+      return { bien, no: p.no, vale: p.interes * Math.min(1, 0.4 + parte) };
+    })
+    .filter(({ no }) => !no || no === 'espera' || no === 'pequeno')
+    .sort((a, b) => b.vale - a.vale)
+    .slice(0, n)
+    .map(({ bien }) => bien);
 }
 
 // ── Decidir ──
@@ -386,7 +474,7 @@ export function acordar(
   };
   const viejo = cambia ? partida.contratos?.find((c) => c.id === cambia) : undefined;
   if (viejo) {
-    const { id, vende, compra, firma, siFalta } = viejo;
+    const { id, vende, compra, firma, siFalta, pago, debe, interes } = viejo;
     const c: Contrato = {
       id,
       bien,
@@ -397,6 +485,10 @@ export function acordar(
       firma,
       hasta: sumarMeses(partida.fecha, 12 * anios),
       ...(siFalta ? { siFalta } : {}),
+      // (Lo que se debía se sigue pagando hasta el nuevo final.)
+      ...(pago ? { pago } : {}),
+      ...(debe ? { debe } : {}),
+      ...(interes ? { interes } : {}),
     };
     partida.contratos = partida.contratos!.map((x) => (x === viejo ? c : x));
     return c;
@@ -404,7 +496,8 @@ export function acordar(
   const [vende, compra] = papel === 'vende' ? [pais, con] : [con, pais];
   const [min, max] = L.firma as [number, number];
   const n = numeroDe(`${partida.semilla}-${vende}-${compra}-${bien}-${partida.fecha}`);
-  const firma = sumarDias(partida.fecha, dias ?? min + (n % (max - min)));
+  const espera = dias ?? min + (n % (max - min));
+  const firma = sumarDias(partida.fecha, espera);
   const c: Contrato = {
     id: `t${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
     bien,
@@ -413,9 +506,31 @@ export function acordar(
     ...pactado,
     firma,
     hasta: sumarMeses(firma, 12 * anios),
+    ...(pide.pago ? { pago: pide.pago } : {}),
+    ...(pide.pago === 'credito' ? { interes: interesDe(partida, compra) } : {}),
   };
   partida.contratos = [...(partida.contratos ?? []), c];
+  if (pide.pago === 'trueque' && pide.aCambio) {
+    const vuelta = laVuelta(partida, pais, { ...pide, aCambio: pide.aCambio });
+    const otro = acordar(partida, pais, vuelta.pide, espera);
+    Object.assign(otro, { pago: 'trueque', pareja: c.id });
+    c.pareja = otro.id;
+  }
   return c;
+}
+/** Lo que se da a cambio en un trueque se cuenta una sola vez. */
+const esLaVuelta = (c: Contrato): boolean =>
+  c.pareja !== undefined && Number(c.pareja.slice(1)) < Number(c.id.slice(1));
+/** Con qué se paga, si es con otro producto. */
+export const aCambioDe = (
+  partida: Pick<Partida, 'contratos'>,
+  c: Contrato,
+): Contrato | undefined =>
+  c.pareja ? partida.contratos?.find((x) => x.id === c.pareja) : undefined;
+/** Quita un contrato, y el que va con él. */
+function quitar(partida: Partida, c: Contrato): void {
+  partida.contratos = (partida.contratos ?? []).filter((y) => y !== c && y.id !== c.pareja);
+  if (!partida.contratos.length) delete partida.contratos;
 }
 const recordar = (
   partida: Partida,
@@ -573,8 +688,9 @@ function romper(partida: Partida, pais: string, estado: ConComercio, c: Contrato
   const con = c.vende === pais ? c.compra : c.vende;
   const paga = loQueCuestaRomper(c, partida.fecha) * estado.economia.nivelPrecios;
   const firmado = c.firma <= partida.fecha;
-  partida.contratos = partida.contratos!.filter((y) => y !== c);
-  if (!partida.contratos.length) delete partida.contratos;
+  // (Lo que se debía se paga entero.)
+  liquidar(partida, c);
+  quitar(partida, c);
   estado.tesoreria -= paga;
   const otro = partida.paises[con];
   if (otro) otro.tesoreria += paga;
@@ -695,7 +811,8 @@ function nuevaOferta(partida: Partida, pais: string, estado: ConComercio, azar: 
   const hay = loQueHay(partida, pais, elegido.bien);
   const base = papel === 'vende' ? hay.sobra : hay.compra;
   const cantidad = Math.min(con.cantidad, base * (min + (max - min) * azar.siguiente()));
-  const pide = O.precio * (2 * azar.siguiente() - 0.7) - con.p.por.opinion / 400;
+  const comoPaga = pagoAlAzar(partida, con.con, papel, azar);
+  const pide = O.precio * (2 * azar.siguiente() - 0.7) - con.p.por.opinion / 400 + comoPaga.precio;
   const precio =
     precioDeHoy(partida, elegido.bien) *
     (1 + (papel === 'vende' ? -1 : 1) * entre(pide, -0.1, 0.15));
@@ -710,8 +827,11 @@ function nuevaOferta(partida: Partida, pais: string, estado: ConComercio, azar: 
     precio,
     anios,
     ...condicionesAlAzar(azar),
+    ...(comoPaga.pago ? { pago: comoPaga.pago } : {}),
     hasta: sumarDias(partida.fecha, O.dias),
   };
+  if (oferta.pago && preverContrato(partida, pais, oferta).no === 'otroSinDinero')
+    delete oferta.pago;
   x.ofertas = [...(x.ofertas ?? []), oferta];
   anotar(
     partida,
@@ -731,6 +851,22 @@ function nuevaOferta(partida: Partida, pais: string, estado: ConComercio, azar: 
     { aviso: true },
   );
 }
+/**
+ * Cómo quieren pagar (o cobrar) los demás, y lo que cambia el precio que piden (más de 0, a su favor): quien va mal de dinero
+ * busca tiempo y lo compensa; quien va bien lo da a cambio de un precio mejor.
+ */
+function pagoAlAzar(
+  partida: Partida,
+  con: string,
+  papel: Papel,
+  azar: Azar,
+): { pago?: 'adelantado' | 'credito'; precio: number } {
+  if (!azar.probabilidad(config.pagos.ofrecen)) return { precio: 0 };
+  const mal = apuroDe(partida, con) > 0.35;
+  return (papel === 'vende') === mal
+    ? { pago: 'credito', precio: mal ? -0.03 : 0.03 }
+    : { pago: 'adelantado', precio: mal ? -0.06 : 0.04 };
+}
 /** Cómo se fija el precio en lo que ofrecen los demás: casi siempre, fijo. */
 export function condicionesAlAzar(azar: Azar): Pick<Condiciones, 'tipo'> {
   const n = azar.siguiente();
@@ -742,7 +878,7 @@ function pedirCambios(partida: Partida, pais: string, estado: ConComercio, azar:
   const { comercio: x } = estado;
   const [mes, desde, cada] = V.pide as [number, number, number];
   for (const c of contratosDelPais(partida, pais)) {
-    if (c.firma > fecha || x.ofertas?.some((o) => o.cambia === c.id)) continue;
+    if (c.firma > fecha || c.pareja || x.ofertas?.some((o) => o.cambia === c.id)) continue;
     const papel: Papel = c.vende === pais ? 'vende' : 'compra';
     const con = papel === 'vende' ? c.compra : c.vende;
     const acaba = c.hasta <= sumarMeses(fecha, V.avisa);
@@ -834,9 +970,12 @@ function diaDeContratos(partida: Partida, fecha: string): void {
     if (c.crece && c.firma < fecha && fecha === aniversarioDe(c.firma, fecha))
       c.cantidad = Number((c.cantidad * (1 + c.crece)).toPrecision(6));
     if (c.firma !== fecha) continue;
+    if (esLaVuelta(c)) continue;
     recordar(partida, c.vende, c.compra, 'contrato');
+    const dinero = pagarAlFirmar(partida, c);
     if (c.vende === yo || c.compra === yo) {
-      anotar(partida, yo, 'contratoFirmado', datosDelContrato(c, yo), { aviso: true });
+      const hecho = { ...datosDelContrato(c, yo), ...(dinero ? { dinero } : {}) };
+      anotar(partida, yo, 'contratoFirmado', hecho, { aviso: true });
     }
   }
   const acaban = (partida.contratos ?? []).filter((c) => c.hasta <= fecha);
@@ -844,7 +983,8 @@ function diaDeContratos(partida: Partida, fecha: string): void {
     partida.contratos = partida.contratos!.filter((c) => c.hasta > fecha);
     if (!partida.contratos.length) delete partida.contratos;
     for (const c of acaban) {
-      if (c.vende !== yo && c.compra !== yo) continue;
+      liquidar(partida, c);
+      if ((c.vende !== yo && c.compra !== yo) || esLaVuelta(c)) continue;
       anotar(partida, yo, 'contratoAcaba', datosDelContrato(c, yo), { aviso: true });
     }
   }
@@ -884,6 +1024,7 @@ export const sistemaContratos: Sistema = (pasos, partida, azar) => {
       );
     }
     for (const c of rompen) romperPorNoLlegar(partida, c);
+    losPagos(partida, azar);
     const mes = Number(fecha.slice(5, 7));
     const estado = conDatos(partida, yo);
     if (estado) {
@@ -901,10 +1042,34 @@ export const sistemaContratos: Sistema = (pasos, partida, azar) => {
     }
   }
 };
+/** Lo que se paga antes o después de recibirlo; y si el otro país va muy mal de dinero, puede dejar de pagar. */
+function losPagos(partida: Partida, azar: Azar): void {
+  const yo = partida.jugador.paisId;
+  for (const c of [...(partida.contratos ?? [])]) {
+    if (!c.pago || !enVigor(c, partida.fecha)) continue;
+    mesDePago(partida, c);
+    const riesgo = riesgoDelMes(partida, c);
+    if (!(riesgo > 0) || !azar.probabilidad(riesgo)) continue;
+    const { debe: quien } = quienDebe(c);
+    const dinero = dejarDePagar(partida, c);
+    quitar(partida, c);
+    const otro = conDatos(partida, quien);
+    if (otro) cambiarFama(otro, -R.fama);
+    recordar(partida, yo, quien, 'contratoRoto', 0.4);
+    anotar(
+      partida,
+      yo,
+      'contratoImpago',
+      { ...datosDelContrato(c, yo), rompe: quien, dinero },
+      { intensidad: 3, aviso: true, importante: true },
+    );
+  }
+}
 /** Quien compra se cansa de esperar y busca a otro. */
 function romperPorNoLlegar(partida: Partida, c: Contrato): void {
-  partida.contratos = (partida.contratos ?? []).filter((y) => y !== c);
-  if (!partida.contratos.length) delete partida.contratos;
+  if (!partida.contratos?.includes(c)) return;
+  liquidar(partida, c);
+  quitar(partida, c);
   const vende = conDatos(partida, c.vende);
   if (vende) cambiarFama(vende, -R.fama / 2);
   recordar(partida, c.vende, c.compra, 'contratoRoto');

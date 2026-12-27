@@ -7,18 +7,24 @@ import { type Bien } from '../sim/bienes';
 import type { ConComercio } from '../sim/comercio';
 import type { AccionConcursos } from '../sim/concursos';
 import config from '../sim/config/contratos.json';
-import { frenteAHoy, type Condiciones, type Contrato, type Papel } from '../sim/contratos';
+import {
+  frenteAHoy,
+  type ComoSePaga,
+  type Condiciones,
+  type Contrato,
+  type Papel,
+} from '../sim/contratos';
 import type { AccionContratos, PrevisionContrato } from '../sim/decidir-contratos';
 import type { Partida } from '../sim/partida';
 import { el } from './dom';
 import { cifra, nota, porCiento } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
-import { precioDeBien } from './nombres-bienes';
+import { bienEnFrase, cantidadDeBien, precioDeBien } from './nombres-bienes';
 
 const v = 'juego.contratos';
 
 /** El contrato que se piensa. */
-export interface Mirada extends Condiciones {
+export interface Mirada extends Condiciones, ComoSePaga {
   partida: string;
   papel: Papel;
   bien?: Bien | undefined;
@@ -49,6 +55,8 @@ export const SIN_CONDICIONES = {
   exclusivo: undefined,
   concurso: undefined,
   cambia: undefined,
+  pago: undefined,
+  aCambio: undefined,
 } as const;
 /** Deja preparado un contrato con ese país (desde su ficha o desde sus socios). */
 export function mirarContrato(partida: Partida, cambios: Partial<Omit<Mirada, 'partida'>>): void {
@@ -102,10 +110,68 @@ export function comoSePaga(
   });
 }
 /** Lo demás que se ha pactado, en una línea; vacío si no hay nada. */
-export const loPactado = (c: Condiciones): string[] => [
+export const loPactado = (c: Condiciones & ComoSePaga): string[] => [
+  ...(c.pago ? [t(`${v}.pagos.${c.pago}.nombre`)] : []),
   ...(c.crece ? [t(`${v}.pactado.crece`, { n: porCiento(c.crece) })] : []),
   ...(c.exclusivo ? [t(`${v}.pactado.exclusivo`)] : []),
 ];
+/** Lo que se cobra y se paga, y cuándo, si no es al recibirlo; y lo que se arriesga. */
+export function cifrasDelPago(p: PrevisionContrato, papel: Papel): HTMLElement[] {
+  const c = `${v}.pagos.cifras`;
+  const { pago, cambio } = p;
+  if (cambio) {
+    return [
+      cifra(
+        t(`${c}.${papel === 'vende' ? 'aCambio' : 'seEntrega'}`),
+        t(`${c}.deQue`, {
+          cantidad: cantidadDeBien(cambio.bien, cambio.cantidad),
+          bien: bienEnFrase(cambio.bien),
+        }),
+      ),
+    ];
+  }
+  if (!pago) return [];
+  const { alFirmar, espera, despues, meses, interes, intereses, riesgo, pierde } = pago;
+  const dinero = (clave: string, n: number): HTMLElement =>
+    cifra(
+      t(`${c}.${clave}.${n > 0 ? 'cobra' : 'paga'}`),
+      dolares(Math.abs(n)),
+      n > 0 ? 'bien' : 'mal',
+    );
+  return [
+    ...(alFirmar ? [dinero('alFirmar', alFirmar)] : []),
+    ...(espera
+      ? [
+          cifra(
+            t(`${c}.espera.${espera > 0 ? 'cobra' : 'paga'}`, { n: meses }),
+            dolares(Math.abs(espera)),
+            espera > 0 ? 'bien' : 'mal',
+          ),
+        ]
+      : []),
+    dinero('despues', despues),
+    ...(interes
+      ? [
+          cifra(
+            t(`${c}.intereses`),
+            `${dolares(Math.abs(intereses))} · ${porCiento(interes)}`,
+            intereses > 0 ? 'bien' : 'mal',
+            t(`${c}.interesesQue`),
+          ),
+        ]
+      : []),
+    ...(pierde
+      ? [
+          cifra(
+            t(`${c}.riesgo`),
+            porCiento(riesgo),
+            riesgo > 0.1 ? 'mal' : undefined,
+            t(`${c}.riesgoQue`, { dinero: dolares(pierde) }),
+          ),
+        ]
+      : []),
+  ];
+}
 /** Un aviso si se vende más de lo que sobra. */
 export function avisoDeMas(papel: Papel, cantidad: number, p: PrevisionContrato): HTMLElement[] {
   if (papel !== 'vende' || cantidad <= p.libre * 1.001) return [];

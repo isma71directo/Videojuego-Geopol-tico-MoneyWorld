@@ -101,6 +101,17 @@ export function cifrasDeComercio(
     cifras.push(['contratoVale', dolares(cantidad * precio), 'neutro']);
     if (h.parte !== undefined) cifras.push(['contratoLlega', porCiento(h.parte), 'mal']);
     if (h.ventas) cifras.push(['contratoCobra', dolares(h.ventas), 'bien']);
+    if (h.dinero) {
+      cifras.push(
+        h.rompe
+          ? ['contratoPierde', dolares(h.dinero), 'mal']
+          : [
+              'contratoAdelanto',
+              dolares(h.dinero),
+              h.contrato.papel === 'vende' ? 'bien' : 'neutro',
+            ],
+      );
+    }
     return cifras;
   }
   if (h.paso) {

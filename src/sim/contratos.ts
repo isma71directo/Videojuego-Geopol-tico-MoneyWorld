@@ -50,7 +50,16 @@ export interface Condiciones {
   /** Mientras dure, ninguno de los dos contrata ese producto con otros. */
   exclusivo?: true | undefined;
 }
-export interface Contrato extends Condiciones {
+/** Cómo se paga (src/sim/pagos-contratos.ts). */
+export const FORMAS_DE_PAGO = ['recibirlo', 'adelantado', 'credito', 'trueque'] as const;
+export type FormaDePago = (typeof FORMAS_DE_PAGO)[number];
+export interface ComoSePaga {
+  /** Sin decirlo, al recibirlo. */
+  pago?: Exclude<FormaDePago, 'recibirlo'> | undefined;
+  /** Si se paga con otro producto, cuál (al proponerlo). */
+  aCambio?: Bien | undefined;
+}
+export interface Contrato extends Condiciones, Pick<ComoSePaga, 'pago'> {
   id: string;
   bien: Bien;
   vende: string;
@@ -70,12 +79,17 @@ export interface Contrato extends Condiciones {
   /** El canal o el estrecho en el que se ha quedado parte de lo que iba este mes. */
   retiene?: Paso;
   malos?: number;
+  /** Lo que queda por pagar o por entregar (dólares corrientes), y el interés al año. */
+  debe?: number;
+  interes?: number;
+  /** El otro contrato, si se paga con otro producto. */
+  pareja?: string;
   /** El precio del mundo cuando se acordó, y la última vez que el otro pidió revisarlo o renovarlo. */
   mundo?: number;
   pidio?: string;
 }
 /** Lo que se ofrece desde fuera, o la respuesta a lo que se ha propuesto. */
-export interface OfertaDeContrato extends Condiciones {
+export interface OfertaDeContrato extends Condiciones, ComoSePaga {
   id: string;
   con: string;
   bien: Bien;

@@ -18,12 +18,14 @@ import {
   type Papel,
 } from '../sim/contratos';
 import {
+  aCambioDe,
   ANIOS_DE_CONTRATO,
   impideAceptar,
   loQueCuestaRomper,
   preverContrato,
 } from '../sim/decidir-contratos';
 import { sumarMeses } from '../sim/efectos';
+import { loQueSeDebe, quienDebe, riesgoDelMes } from '../sim/pagos-contratos';
 import { pedirConfirmacion } from './componentes/confirmacion';
 import { sonar } from './componentes/sonidos';
 import { losConcursos, ofertasDeConcursos } from './concursos-vista';
@@ -34,6 +36,7 @@ import {
   avisoDeMas,
   bandera,
   cifraDeGana,
+  cifrasDelPago,
   comoSePaga,
   conSignoDinero,
   frenteAlDeHoy,
@@ -149,6 +152,7 @@ function lasOfertas(contexto: Contexto): HTMLElement[] {
         cifra(t(`${v}.tipos.titulo`), comoSePaga(x, hoy)),
         cifra(t(`${v}.vale`), dolares(x.cantidad * x.precio)),
         cifraDeGana(loQueGana(partida, x, x.papel)),
+        ...cifrasDelPago(p, x.papel),
         cifra(t(`${o}.hasta`), formatearFechaLarga(x.hasta)),
       ),
       ...(imposible ? [nota(textoDelNo(p))] : []),
@@ -182,13 +186,14 @@ function lasOfertas(contexto: Contexto): HTMLElement[] {
           () => {
             sonar('pestana');
             const { papel, bien, con, anios, cantidad, tipo, crece, exclusivo, cambia } = x;
+            const { pago, aCambio } = x;
             mirarContrato(partida, {
               papel,
               bien,
               con,
               anios,
               cantidad,
-              ...{ tipo, crece, exclusivo, cambia },
+              ...{ tipo, crece, exclusivo, cambia, pago, aCambio },
               precio: Math.round(200 * (x.precio / hoy - 1)) / 200,
             });
             repintar();
@@ -216,6 +221,7 @@ function losQueHay(contexto: Contexto): HTMLElement {
   const suyos = contratosDelPais(partida, pais).filter((c) => c.hasta > partida.fecha);
   const fama = famaDe(estado);
   const { cuesta = 0 } = estado.comercio;
+  const { cobrara, debe } = loQueSeDebe(partida, pais);
   const suma = (papel: Papel): number =>
     suyos.reduce((n, c) => n + (c[papel] === pais ? c.cantidad * loQuePaga(partida, c) : 0), 0);
   return el(
@@ -243,6 +249,8 @@ function losQueHay(contexto: Contexto): HTMLElement {
             ),
           ]
         : []),
+      ...(cobrara ? [cifra(t(`${m}.cobrara`), dolares(cobrara))] : []),
+      ...(debe ? [cifra(t(`${m}.debe`), dolares(debe), 'mal')] : []),
     ),
     ...(suyos.length
       ? [el('ul', { class: 'contratos__lista' }, ...suyos.map((c) => unoEnMarcha(contexto, c)))]
@@ -256,13 +264,28 @@ function unoEnMarcha({ partida, pais, mandar, repintar }: Contexto, c: Contrato)
   const firmado = c.firma <= partida.fecha;
   const llega = c.llega ?? 1;
   const paga = loQueCuestaRomper(c, partida.fecha) * partida.paises[pais]!.economia!.nivelPrecios;
+  // (Lo que se debe por haber cobrado antes o por pagar después, y a quién.)
+  const { debe = 0 } = c;
+  const loDebe = debe > 0 && quienDebe(c).debe === pais;
+  const cambio = aCambioDe(partida, c);
   const rompe = async (): Promise<void> => {
     const seguro = await pedirConfirmacion({
       titulo: t(`${m}.romper`),
-      texto: t(`${m}.${firmado ? 'romperTexto' : 'romperAntes'}`, {
-        pais: nombrePais(con),
-        dinero: dolares(paga),
-      }),
+      texto: [
+        t(`${m}.${firmado ? 'romperTexto' : 'romperAntes'}`, {
+          pais: nombrePais(con),
+          dinero: dolares(paga),
+        }),
+        ...(debe
+          ? [
+              t(`${m}.${loDebe ? 'romperDebe' : 'romperCobra'}`, {
+                pais: nombrePais(con),
+                dinero: dolares(debe),
+              }),
+            ]
+          : []),
+        ...(cambio ? [t(`${m}.romperCambio`, { bien: bienEnFrase(cambio.bien) })] : []),
+      ].join(' '),
       aceptar: t(`${m}.romperSi`),
       cancelar: t(`${m}.romperNo`),
       peligro: true,
@@ -331,7 +354,7 @@ function unoEnMarcha({ partida, pais, mandar, repintar }: Contexto, c: Contrato)
     const hoyVale = precioDeHoy(partida, c.bien);
     const paga = loQuePaga(partida, c);
     // Desde los seis meses se puede cambiar; cerca del final, renovar.
-    const sePuede = c.firma <= sumarMeses(partida.fecha, -config.revisar.antes);
+    const sePuede = !c.pareja && c.firma <= sumarMeses(partida.fecha, -config.revisar.antes);
     const acaba = c.hasta <= sumarMeses(partida.fecha, config.revisar.renueva);
     const cambiar = (): void => {
       sonar('pestana');
@@ -362,6 +385,37 @@ function unoEnMarcha({ partida, pais, mandar, repintar }: Contexto, c: Contrato)
           : []),
         ...(c.exclusivo ? [cifra(t(`${v}.exclusivo.titulo`), t(`${v}.exclusivo.si`))] : []),
         cifraDeGana(gana),
+        ...(c.pago ? [cifra(t(`${v}.pagos.titulo`), t(`${v}.pagos.${c.pago}.nombre`))] : []),
+        ...(cambio
+          ? [
+              cifra(
+                t(`${v}.pagos.cifras.${cambio.vende === pais ? 'seEntrega' : 'aCambio'}`),
+                t(`${v}.pagos.cifras.deQue`, {
+                  cantidad: cantidadDeBien(cambio.bien, cambio.cantidad),
+                  bien: bienEnFrase(cambio.bien),
+                }),
+              ),
+            ]
+          : []),
+        ...(debe
+          ? [
+              cifra(
+                t(`${m}.${loDebe ? 'debeUno' : 'cobraraUno'}`),
+                dolares(debe),
+                loDebe ? 'mal' : undefined,
+              ),
+            ]
+          : []),
+        ...(debe && !loDebe
+          ? [
+              cifra(
+                t(`${m}.riesgo`),
+                porCiento(1 - (1 - riesgoDelMes(partida, c)) ** 12),
+                undefined,
+                t(`${m}.riesgoQue`),
+              ),
+            ]
+          : []),
         ...(firmado ? [cifra(t(`${m}.llega`), porCiento(llega), llega < 1 ? 'mal' : 'bien')] : []),
       ),
       ...(c.retiene ? [nota(t(`${m}.retiene`, { paso: elPaso(c.retiene) }))] : []),

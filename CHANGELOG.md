@@ -7,6 +7,26 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.60.1 - 2026-12-27
+
+Segunda ronda de mejora del comercio, primera parte.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Reservas»:** el Estado compra un producto cuando está barato, lo guarda pagando el almacén y lo vende cuando está caro, lo saca al país si falta o lo usa para cumplir un contrato.
+- **Órdenes:** comprar si baja de un precio o vender si sube de otro. Se cumplen solas.
+- **Cómo se paga un contrato:** al recibirlo, por adelantado, a crédito o con otro producto. Antes de firmar se ve lo que se cobra, cuándo, los intereses y la probabilidad de que el otro país no pague.
+- **Consejos nuevos** en el resumen del comercio: un producto barato que conviene guardar, y lo guardado que ya vale más.
+- **Ejército › Servicios secretos:** primera parte de la Fase 60, con los medios del servicio, los agentes en otros países y lo que se sabe de cada uno.
+
+### Cambiado
+
+- El arancel se puede ajustar con un decimal, y se lee igual en el control y en el botón.
+
+### Corregido
+
+- La popularidad de las visitas, las cumbres y los pactos se contaba dos veces.
+
 ## 0.60.0 - 2026-12-26
 
 Fase 59: acciones diplomáticas.

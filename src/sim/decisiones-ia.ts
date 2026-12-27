@@ -316,6 +316,7 @@ export const DECISIONES_HACIENDA = {
   contratoFirmado: 'exteriores',
   contratoFalla: 'exteriores',
   contratoRoto: 'exteriores',
+  contratoImpago: 'exteriores',
   contratoAcaba: 'exteriores',
   contratoCambia: 'exteriores',
   // Los concursos (src/sim/concursos.ts).

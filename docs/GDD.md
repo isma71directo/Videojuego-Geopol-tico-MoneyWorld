@@ -1538,6 +1538,33 @@ se ven con cualquier capa. La capa «Mercado de un producto» enseña qué país
 
 Los parámetros están en `src/sim/config/rutas.json`.
 
+### 6.10 quinquies Segunda ronda del comercio (0.60.1 a 0.60.3)
+
+**Reservas del Estado (0.60.1), en Comercio › Reservas.** El Estado puede comprar y guardar 17 productos: comida, materias primas para
+las fábricas, medicinas, carburantes y chips. El petróleo, el gas y los minerales tienen ya sus propias reservas.
+
+- **Guardar cuesta:** el almacén se paga todos los meses y una parte se estropea, más en lo que dura menos (carne, leche, medicinas).
+  Los intermediarios se quedan una parte al comprar y otra al vender, y comprar o vender mucho de una vez mueve el precio del mundo.
+- **Se gana** si se compra barato y se vende caro. Al revés, o si el precio no se mueve, se pierde dinero.
+- **Se puede sacar al país,** repartido en unos meses y más barato que en el mercado mundial: los precios suben menos mientras dura. Si
+  es comida y está cara, gusta; si no ha subido, molesta a quienes la producen.
+- **Sirve para cumplir contratos:** lo que falta sale de la reserva, sin quitárselo al país.
+- **Órdenes:** comprar si baja de un precio o vender si sube de otro. Se cumplen solas y se avisa.
+- Otros países con reservas también compran barato y venden caro.
+
+**Cómo se paga un contrato (0.60.1).** Además de al recibirlo:
+
+- **Por adelantado:** quien compra paga al firmar lo de un año, y lo recupera según llega. Quien vende tiene antes el dinero, pero le
+  piden un precio más bajo.
+- **A crédito:** quien vende espera un año y después lo cobra todo con intereses, más altos si quien compra va mal de dinero.
+- **Con otro producto:** no se mueve dinero. Son dos contratos que valen lo mismo y acaban a la vez. Interesa a los países que van mal
+  de dinero; los demás prefieren cobrar.
+- **Riesgo:** quien espera ve antes de decidir la probabilidad de que el otro no pague, según la prima de riesgo de ese país, y lo que
+  se perdería. Si se rompe el contrato, lo que se debe se paga entero.
+- Los demás países también ofrecen contratos de estas formas.
+
+Los parámetros están en `src/sim/config/almacen.json` y `src/sim/config/contratos.json` («pagos»).
+
 ### 6.11 Sanidad
 
 - **Indicadores:** esperanza de vida, mortalidad infantil, médicos y enfermeros por cada 1.000 habitantes, camas por cada 1.000 habitantes, listas de espera, gasto sanitario (% PIB), cobertura (pública universal / mixta / privada).
@@ -4022,6 +4049,8 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 26/12/2026 | Ayuda en dinero o alimentos, deuda perdonada y presión en tres pasos (embajador, diplomáticos y ruptura), a la que el otro país responde | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
 | 26/12/2026 | Se decide si se reconoce a siete Estados en disputa y se puede mediar entre dos países enfrentados | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
 | 26/12/2026 | Nueva entrada del menú, Mundo › Pactos y conflictos, y ventanas con escena para visitas, cumbres y firmas | Las pestañas no cabían en Diplomacia a 1280 × 720; parte audiovisual de la fase. | 6.19, 7.1, 8 |
+| 27/12/2026 | El Estado puede guardar 17 productos: los compra, paga el almacén, los vende o los saca al país, y deja órdenes según el precio (pregunta 84) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Un contrato se puede pagar al recibirlo, por adelantado, a crédito o con otro producto; quien espera puede quedarse sin cobrar (pregunta 85) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
 
 ---
 

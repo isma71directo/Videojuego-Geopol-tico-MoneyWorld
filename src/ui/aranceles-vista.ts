@@ -477,8 +477,8 @@ function elCambio(contexto: Contexto): HTMLElement {
         etiqueta: t(`${c}.${medio}`),
         min: 0,
         max: LIMITE_ARANCEL,
-        paso: 1,
-        valor: Math.round(valor),
+        paso: 0.1,
+        valor: Math.round(10 * valor) / 10,
         formato: (n) => puntos(n),
         alCambiar: (n) => {
           mirada.valor = n;
