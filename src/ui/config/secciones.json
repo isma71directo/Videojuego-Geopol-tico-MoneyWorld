@@ -305,7 +305,8 @@
       "pestanas": {
         "servicio": 60,
         "redes": 60,
-        "operaciones": 60
+        "operaciones": 60,
+        "contra": 60
       }
     },
     "fuerzas": {

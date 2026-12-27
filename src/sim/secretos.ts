@@ -8,9 +8,11 @@
  *
  * Lo que se decide está en decidir-secretos.ts. Parámetros en config/secretos.json. Motor puro, sin interfaz.
  */
+import contra from './config/contraespionaje.json';
 import operaciones from './config/operaciones-secretas.json';
 import config from './config/secretos.json';
 import vecinos from './config/vecinos.json';
+import type { Presos, RedAjena } from './contraespionaje';
 import { pibNominal } from './economia';
 import { embajadaDe, escalaDe } from './embajadas';
 import { pesoEnElMundo } from './imagen';
@@ -58,6 +60,14 @@ export interface Secretos {
   /** Hasta cuándo no se puede repetir cada una en cada país, y hasta cuándo están todas paradas. */
   descansos?: Record<string, string>;
   parada?: string;
+  /** Los agentes de otros países que hay en el propio (contraespionaje.ts): el jugador solo sabe de los descubiertos. */
+  ajenas?: RedAjena[];
+  /** Los de otros países presos en el propio, y los propios presos fuera. */
+  presos?: Record<string, Presos>;
+  detenidos?: Record<string, Presos>;
+  /** Hasta cuándo hay motivo para presionar a un país por espiar, y hasta cuándo prometió no volver a hacerlo. */
+  ofensas?: Record<string, string>;
+  prometen?: Record<string, string>;
   /** Los Gobiernos que han caído por el servicio secreto (cuántas veces en cada país). */
   caidos?: Record<string, number>;
 }
@@ -106,11 +116,15 @@ export const agentesFuera = ({ redes }: Pick<Secretos, 'redes'>): number =>
   Object.values(redes).reduce((n, x) => n + x.agentes, 0);
 /** Los que no tienen tarea. */
 export const agentesLibres = (
-  s: Pick<Secretos, 'redes' | 'agentes' | 'casa' | 'operaciones'>,
+  s: Pick<Secretos, 'redes' | 'agentes' | 'casa' | 'operaciones' | 'ajenas'>,
 ): number => s.agentes - s.casa - agentesFuera(s) - agentesOcupados(s);
-/** Los que están preparando una operación. */
-export const agentesOcupados = ({ operaciones: lista }: Pick<Secretos, 'operaciones'>): number =>
-  (lista ?? []).reduce((n, x) => n + x.agentes, 0);
+/** Los que están preparando una operación o vigilando a agentes de otro país. */
+export const agentesOcupados = ({
+  operaciones: lista = [],
+  ajenas = [],
+}: Pick<Secretos, 'operaciones' | 'ajenas'>): number =>
+  lista.reduce((n, x) => n + x.agentes, 0) +
+  contra.hallazgo.vigilar.agentes * ajenas.filter((x) => x.vigilada).length;
 
 /** Dónde interesa tener agentes: los que pesan, los vecinos y con los que se lleva mal. */
 export function dondeInteresa(partida: ConRedes, pais: string, cuantos: number): string[] {
@@ -208,8 +222,14 @@ export function unMesMas(partida: ConRedes, pais: string, en: string, red: RedSe
 export const QUE_SE_SABE = Object.keys(config.informes) as QueSeSabe[];
 export type QueSeSabe = keyof typeof config.informes;
 export const contactosPara = (que: QueSeSabe): number => config.informes[que];
-export const contactosEn = (partida: Pick<Partida, 'paises'>, pais: string, en: string): number =>
-  secretosDe(partida, pais)?.redes[en]?.contactos ?? 0;
+export function contactosEn(partida: Pick<Partida, 'paises'>, pais: string, en: string): number {
+  const s = secretosDe(partida, pais);
+  // (Vigilar a sus agentes sin que lo sepan también da contactos.)
+  const dobles = s?.ajenas?.some((x) => x.vigilada && x.de === en)
+    ? contra.hallazgo.vigilar.contactos
+    : 0;
+  return Math.max(dobles, s?.redes[en]?.contactos ?? 0);
+}
 export const seSabe = (
   partida: Pick<Partida, 'paises'>,
   pais: string,

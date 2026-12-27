@@ -13,6 +13,7 @@ import {
 } from './acontecimientos';
 import type { Azar } from './azar';
 import config from './config/operaciones-secretas.json';
+import { apresar } from './contraespionaje';
 import { anotarSecreto } from './decidir-secretos';
 import { ponerTension } from './decidir-tension';
 import { golpear } from './economia';
@@ -110,7 +111,7 @@ export function decidirOperacion(
 // ── Al terminar ──
 
 /** Pasa algo malo en el otro país, como si fuera un accidente. */
-function causar(
+export function causar(
   partida: Partida,
   tipo: TipoAcontecimiento,
   pais: string,
@@ -299,6 +300,7 @@ export function contestar(
   const meses = que === 'reconocer' ? Math.round(K.meses * R.reconocer.meses) : K.meses;
   hacerDano(partida, pais, caso, dano, meses);
   if (p?.vuelven) s.agentes += p.vuelven;
+  else apresar(s, 'detenidos', caso.a, caso.agentes, partida.fecha);
   if (p?.nivel) s.nivel = Math.max(5, s.nivel + p.nivel);
   if (p?.parada) s.parada = sumarMeses(partida.fecha, p.parada);
   const con = caso.a === pais ? {} : { con: caso.a };

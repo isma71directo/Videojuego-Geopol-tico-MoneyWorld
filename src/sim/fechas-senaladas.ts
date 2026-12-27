@@ -27,6 +27,7 @@ import type { Marca } from './marcas';
 import type { Cadena } from './tiendas';
 import type { Propuesta } from './decidir-tratados';
 import type { Negociacion } from './negociar-tratados';
+import type { RedAjena } from './contraespionaje';
 import type { CasoSecreto, OperacionSecreta } from './operaciones-secretas';
 import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
@@ -75,6 +76,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Acaba una operación secreta, y el plazo para contestar por una descubierta. */
   | { clase: 'secreta'; secreta: OperacionSecreta }
   | { clase: 'caso'; caso: CasoSecreto }
+  /** Agentes de otro país descubiertos: el plazo para decidir qué se hace con ellos. */
+  | { clase: 'ajena'; ajena: RedAjena }
   | { clase: 'problemaObra' | 'finObra'; obra: ObraFuera }
   /** Se vota un arancel en la unión aduanera, o falla la OMC (o acaba el plazo para cumplir). */
   | { clase: 'union'; votacion: Votacion }
@@ -232,6 +235,8 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     fechas.push({ id: secreta.id, dia: secreta.hasta, clase: 'secreta', secreta });
   for (const caso of estado.secretos?.casos ?? [])
     fechas.push({ id: caso.id, dia: caso.hasta, clase: 'caso', caso });
+  for (const ajena of estado.secretos?.ajenas ?? [])
+    if (ajena.hasta) fechas.push({ id: ajena.id, dia: ajena.hasta, clase: 'ajena', ajena });
   const { abiertos = [], obras = [] } = estado.comercio?.encargos ?? {};
   for (const encargo of abiertos)
     fechas.push({ id: encargo.id, dia: encargo.hasta, clase: 'encargo', encargo });

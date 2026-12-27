@@ -101,6 +101,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   cadena: 'tienda',
   secreta: 'espia',
   caso: 'advertencia',
+  ajena: 'espia',
   aduana: 'aduana',
   problemaObra: 'advertencia',
   finObra: 'grua',
@@ -125,6 +126,7 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'escandaloMarca',
   'cadena',
   'caso',
+  'ajena',
   'aduana',
   'promesa',
   'peticion',
@@ -229,6 +231,8 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
     }
     case 'cadena':
       return { texto: texto({ pais: nombrePais(x.cadena.de) }), ir: 'tiendas/tiendas' };
+    case 'ajena':
+      return { texto: texto({ pais: nombrePais(x.ajena.de) }), ir: 'secretos/contra' };
     case 'secreta':
     case 'caso': {
       const { tipo } = x.clase === 'caso' ? x.caso : x.secreta;

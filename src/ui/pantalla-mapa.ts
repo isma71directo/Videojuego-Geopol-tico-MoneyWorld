@@ -62,6 +62,7 @@ import { formatearFecha } from '../compartido/fechas';
 import { proximasDe } from './entradas-agenda';
 import { esDeFirma, mostrarFirma } from './firma-vista';
 import { mostrarMomento } from './momento-diplomatico';
+import { vistaContraespionaje } from './contraespionaje-vista';
 import { mirarOperacion, vistaOperaciones } from './operaciones-vista';
 import { vistaRedes, vistaServicio } from './secretos-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
@@ -417,6 +418,15 @@ const DE_LA_PARTIDA: ReadonlySet<string> = new Set([
   'comercio',
   'producto',
   'relaciones',
+]);
+/** Las noticias que se siguen en la pestaña del contraespionaje. */
+const DE_CONTRAESPIONAJE: ReadonlySet<string> = new Set([
+  'redDescubierta',
+  'redSalida',
+  'redEscapa',
+  'ataqueSecreto',
+  'ataqueEvitado',
+  'presosVuelven',
 ]);
 /** Las noticias de la inversión de fuera y de las fusiones (Fase 55), con su propia pantalla. */
 const DE_INVERSION: ReadonlySet<string> = new Set([
@@ -1402,14 +1412,18 @@ export function abrirPantallaMapa(
     };
   };
   /** Lo que se sabe de un país y los agentes que hay en él (Fase 60). */
-  const verSecretos = ({ con, operacion }: NonNullable<Acontecimiento['secretos']>) => {
-    const pestana = operacion ? 'operaciones' : 'redes';
+  const verSecretos = (
+    tipo: Acontecimiento['tipo'],
+    { con, operacion }: NonNullable<Acontecimiento['secretos']>,
+  ) => {
+    const contra = DE_CONTRAESPIONAJE.has(tipo);
+    const pestana = contra ? 'contra' : operacion ? 'operaciones' : 'redes';
     return {
-      texto: t(`juego.secretos.${operacion ? 'verOperaciones' : 'ver'}`),
+      texto: t(`juego.secretos.${contra ? 'verContra' : operacion ? 'verOperaciones' : 'ver'}`),
       ir: `secretos/${pestana}`,
       alPulsar: () => {
         if (con) mirarRelacion(partida!, con);
-        if (operacion) mirarOperacion(operacion);
+        if (operacion && !contra) mirarOperacion(operacion);
         void abrirElemento('secretos', pestana);
       },
     };
@@ -1534,7 +1548,7 @@ export function abrirPantallaMapa(
       return verInversion('ver');
     }
     if (hecho?.imagen && partida) return verDiplomacia(hecho);
-    if (hecho?.secretos && partida) return verSecretos(hecho.secretos);
+    if (hecho?.secretos && partida) return verSecretos(hecho.tipo, hecho.secretos);
     if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
       return verConOtros(hecho.diplomacia, hecho.tipo);
     if (hecho?.comercio?.paso) return verRutas(hecho.comercio.paso);
@@ -2301,6 +2315,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'operaciones', () => vistaOperaciones(deDiplomacia).elemento);
+    ponerContenidoPestana('secretos', 'contra', () => vistaContraespionaje(deDiplomacia).elemento);
     ponerContenidoPestana('comercio', 'contratos', () => vistaContratos(gobierno).elemento);
     ponerContenidoPestana('comercio', 'encargos', () => vistaEncargos(gobierno).elemento);
     // Las reservas de productos del Estado (0.60.1).

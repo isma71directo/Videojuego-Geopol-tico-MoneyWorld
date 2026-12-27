@@ -5,6 +5,7 @@
 import { avisar, conDatos, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import config from './config/secretos.json';
+import { apresar, type QuePresos, type SalidaRed } from './contraespionaje';
 import { anotarDecision, type TipoDecision } from './decisiones-ia';
 import { sumarMeses } from './efectos';
 import { escalaDe } from './embajadas';
@@ -50,6 +51,9 @@ export interface HechoSecretos {
   hasta?: string;
   respuesta?: RespuestaCaso | 'callar';
   creen?: boolean;
+  /** Lo que se hizo con los agentes de otro país, o con los presos. */
+  salida?: SalidaRed;
+  que?: QuePresos;
   /** El paso de presión del otro país. */
   paso?: NivelTension;
 }
@@ -209,6 +213,7 @@ function detener(partida: Partida, pais: string, en: string, azar: Azar): Aconte
   const agentes = Math.max(1, Math.round(red.agentes * parte));
   const quedan = red.agentes - agentes;
   s.agentes -= agentes;
+  apresar(s, 'detenidos', en, agentes, partida.fecha);
   if (quedan > 0)
     s.redes = {
       ...s.redes,

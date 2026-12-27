@@ -8,6 +8,7 @@ import type { Azar } from './azar';
 import { pibNominal } from './economia';
 import operaciones from './config/operaciones-secretas.json';
 import config from './config/tension.json';
+import { ofensaDe, prometerNoEspiar } from './contraespionaje';
 import relaciones from './config/relaciones.json';
 import { quitarBarreras } from './decidir-aranceles';
 import { motivoContra } from './decidir-sanciones';
@@ -279,9 +280,11 @@ export interface PrevisionTension {
   popularidad: number;
   imagen: number;
 }
-/** Por qué se le presiona: porque pone barreras o porque reprime a su población. */
+/** Por qué se le presiona: porque pone barreras, porque reprime a su población o porque espía. */
 const porQue = (partida: Partida, pais: string, a: string): MotivoTension | null =>
-  motivoContra(partida, aduanaDe(pais), a) ?? motivoContra(partida, pais, a);
+  motivoContra(partida, aduanaDe(pais), a) ??
+  motivoContra(partida, pais, a) ??
+  (ofensaDe(partida, pais, a) ? 'espionaje' : null);
 export function preverTension(
   partida: Partida,
   pais: string,
@@ -818,7 +821,7 @@ function ceden(partida: Partida, azar: Azar): void {
   const yo = partida.jugador.paisId;
   for (const [clave, x] of Object.entries(partida.tension ?? {})) {
     const [de, a] = clave.split('>') as [string, string];
-    if (x.motivo !== 'aranceles' && x.motivo !== 'represion') continue;
+    if (x.motivo !== 'aranceles' && x.motivo !== 'represion' && x.motivo !== 'espionaje') continue;
     // (El jugador no cede solo: decide él.)
     // (Y un Gobierno al que se ha desacreditado cede antes: Fase 60.)
     const veces = efectoEn(partida, de, 'desacreditar', a) ? operaciones.gana.desacreditar.cede : 1;
@@ -826,6 +829,7 @@ function ceden(partida: Partida, azar: Azar): void {
     if (x.motivo === 'aranceles')
       for (const contra of new Set([de, aduanaDe(de)]))
         quitarBarreras(partida, aduanaDe(a), contra);
+    if (x.motivo === 'espionaje') prometerNoEspiar(partida, de, a);
     ponerTension(partida, de, a, 0);
     if (tensionDe(partida, a, de)) ponerTension(partida, a, de, 0);
     if (de !== yo) continue;

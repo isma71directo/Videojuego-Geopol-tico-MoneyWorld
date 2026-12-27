@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.60.3",
-  "actualizado": "2026-12-27T13:04:06Z",
+  "actualizado": "2026-12-27T13:14:53Z",
   "faseActiva": "fase-60",
   "ultimaSesion": {
     "fecha": "2026-12-27",
-    "resumen": "Hecho f60-t2: operaciones secretas en otros países y en el propio (sobornar, desacreditar, financiar a la oposición, copiar tecnología, sabotaje, ciberataque, vigilar a la oposición, presionar a la prensa), con la probabilidad de que salgan bien y de que se descubran, y los escándalos con tres respuestas.",
-    "siguientePaso": "f60-t3: contraespionaje y espionaje de los demás países",
+    "resumen": "Hecho f60-t3: contraespionaje. Otros países espían al del jugador a escondidas, intentan robar tecnología, desacreditar, sabotear o atacar por internet, y se los puede descubrir, expulsar, detener o vigilar. Los presos se pueden cambiar. También se espían entre ellos.",
+    "siguientePaso": "f60-t4: informe secreto, escena de la operación, iconos y sonidos; y cerrar la 0.61.0",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.60.3 (fases 36 a 59 y la mejora del comercio). Mientras tanto se sigue en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76) de la Fase 60 (77 a 83) y de la segunda ronda del comercio (84 a 89), escritas en el chat; sin respuesta se hace la opción A.",
@@ -3052,15 +3052,15 @@
         {
           "id": "f60-t3",
           "titulo": "Contraespionaje, y la IA también lo hace",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-27",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f60-t4",
           "titulo": "Audiovisual: informes secretos, iconos y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
+          "estado": "en-curso",
+          "fecha": "2026-12-27",
           "enlace": ""
         }
       ]

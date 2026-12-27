@@ -1298,6 +1298,10 @@
           "operaciones": {
             "titulo": "Operaciones",
             "texto": "Lo que se prepara a escondidas en otro país o en el propio, con la probabilidad de que salga bien y la de que se descubra."
+          },
+          "contra": {
+            "titulo": "Contraespionaje",
+            "texto": "Los agentes de otros países que se descubren, qué se hace con ellos y los presos de los dos lados."
           }
         }
       }
@@ -5017,6 +5021,46 @@
           "nombre": "Respuesta al espionaje",
           "titular": "{pasoPresion}",
           "texto": "Es su respuesta a lo que ha hecho el servicio secreto."
+        },
+        "redDescubierta": {
+          "nombre": "Agentes de otro país",
+          "titular": "Se descubre a {agentes} de {paisCon}",
+          "texto": "Espían al país. Hay que decidir antes del {hasta} qué se hace con ellos."
+        },
+        "redSalida": {
+          "nombre": "Agentes de otro país",
+          "titular": "{redTitular}",
+          "texto": "{redTexto}"
+        },
+        "redEscapa": {
+          "nombre": "Agentes de otro país",
+          "titular": "Se van los agentes de {paisCon}",
+          "texto": "Ya sabían que se los había descubierto."
+        },
+        "ataqueSecreto": {
+          "nombre": "Ataque de otro país",
+          "titular": "{ataqueTitular}",
+          "texto": "{ataqueTexto}"
+        },
+        "ataqueEvitado": {
+          "nombre": "Ataque evitado",
+          "titular": "Se evita {ataqueQue} de {paisCon}",
+          "texto": "Los agentes que protegen el país lo han descubierto a tiempo."
+        },
+        "presosVuelven": {
+          "nombre": "Agentes presos",
+          "titular": "{presosTitular}",
+          "texto": "Los agentes ya están en su país."
+        },
+        "espiasAjenos": {
+          "nombre": "Agentes detenidos",
+          "titular": "{pais} detiene a {agentes} de {paisCon}",
+          "texto": "Trabajaban para su servicio secreto. La relación entre los dos países empeora."
+        },
+        "ataqueAjeno": {
+          "nombre": "Ataque secreto",
+          "titular": "{pais} acusa a {paisCon} de {ataqueQue}",
+          "texto": "La relación entre los dos países empeora."
         }
       },
       "clases": {
@@ -8261,7 +8305,8 @@
         "encargoDejado": "Una gran obra a medias",
         "cadena": "Una cadena de tiendas que no pudo abrir",
         "juegoSucio": "Una operación secreta descubierta",
-        "gobiernoAmigo": "Un Gobierno que debe un favor"
+        "gobiernoAmigo": "Un Gobierno que debe un favor",
+        "canje": "Un cambio de presos"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -8902,7 +8947,8 @@
           "cadena": "Fin del plazo para contestar a la cadena de tiendas de {pais}",
           "aduana": "Fin del plazo para decidir: {que}",
           "secreta": "Acaba una operación secreta: {que}",
-          "caso": "Fin del plazo para contestar al escándalo: {que}"
+          "caso": "Fin del plazo para contestar al escándalo: {que}",
+          "ajena": "Fin del plazo para decidir sobre los agentes de {pais}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -15074,7 +15120,8 @@
         },
         "cede": {
           "aranceles": "Quita los aranceles que había puesto.",
-          "represion": "Promete no reprimir a su población."
+          "represion": "Promete no reprimir a su población.",
+          "espionaje": "Se lleva a sus agentes y promete no volver a espiar durante tres años."
         },
         "media": {
           "bien": {
@@ -15503,7 +15550,8 @@
           "sinMotivo": "No hay un motivo claro para presionar a {pais}: la imagen empeoraría.",
           "motivo": {
             "aranceles": "Motivo: {pais} pone aranceles a lo que vende el país. Puede que ceda y los quite.",
-            "represion": "Motivo: {pais} reprime a su población. Puede que ceda y deje de hacerlo."
+            "represion": "Motivo: {pais} reprime a su población. Puede que ceda y deje de hacerlo.",
+            "espionaje": "Motivo: {pais} espía al país. Puede que ceda y retire a sus agentes."
           },
           "paso": "Paso",
           "responde": "Hace lo mismo",
@@ -15762,6 +15810,49 @@
           "1": "{pais} llama a su embajador.",
           "2": "{pais} expulsa a diplomáticos.",
           "3": "{pais} rompe las relaciones."
+        },
+        "ataque": {
+          "robarTecnologia": {
+            "titular": "Roban tecnología a empresas de {pais}",
+            "que": "un robo de tecnología"
+          },
+          "desacreditar": {
+            "titular": "Una campaña de noticias falsas daña al Gobierno de {pais}",
+            "que": "una campaña de noticias falsas"
+          },
+          "financiarOposicion": {
+            "titular": "Las protestas en {pais} recibían dinero de otro país",
+            "que": "un pago a grupos de protesta"
+          },
+          "sabotear": {
+            "titular": "El último accidente en {pais} fue un sabotaje",
+            "que": "un sabotaje"
+          },
+          "ciberatacar": {
+            "titular": "El ciberataque contra {pais} venía de otro país",
+            "que": "un ciberataque"
+          }
+        },
+        "autor": "Ha sido {pais}. Sirve de motivo para presionarlo.",
+        "sinAutor": "No se sabe quién ha sido.",
+        "salida": {
+          "expulsar": {
+            "titular": "Se expulsa a {agentes} de {paisCon}",
+            "texto": "No se ha contado nada en público."
+          },
+          "detener": {
+            "titular": "Se detiene a {agentes} de {paisCon}",
+            "texto": "Quedan presos. Se pueden cambiar por agentes propios."
+          },
+          "vigilar": {
+            "titular": "Se vigila a {agentes} de {paisCon}",
+            "texto": "No saben que se los ha descubierto."
+          }
+        },
+        "presos": {
+          "canje": "Cambio de agentes presos con {paisCon}",
+          "soltar": "Se suelta a {agentes} de {paisCon}",
+          "traer": "{paisCon} suelta a {agentes}"
         }
       },
       "verOperaciones": "Ver las operaciones",
@@ -15938,6 +16029,68 @@
             "nombre": "Cesar al jefe del servicio",
             "que": "Decir que actuó sin permiso."
           }
+        }
+      },
+      "verContra": "Ver el contraespionaje",
+      "contra": {
+        "hallazgo": {
+          "titulo": "Se ha descubierto a {agentes} de {pais}",
+          "nota": "Espían al país. Hay que decidir antes del {fecha}; después se irán.",
+          "expulsar": {
+            "nombre": "Expulsarlos",
+            "que": "Sin contarlo. El otro país también quitará contactos al propio."
+          },
+          "detener": {
+            "nombre": "Detenerlos y contarlo",
+            "que": "Quedan presos y se pueden cambiar por agentes propios."
+          },
+          "vigilar": {
+            "nombre": "Vigilarlos",
+            "que": "No saben que se los ha descubierto: lo que intenten saldrá mal."
+          },
+          "popularidad": "Popularidad: {n}",
+          "imagen": "Imagen: {n}",
+          "relacion": "Relación: {n}",
+          "pierde": "Contactos allí: −{n}",
+          "presos": "Presos: {n}",
+          "contactos": "Se sabe de su país como con un {n} % de contactos",
+          "ocupa": "Ocupa a {n} agentes",
+          "fuga": "Se dan cuenta en un año: {n}",
+          "responde": "Probabilidad de que el otro país suba la presión: {n}",
+          "no": "Hacen falta {n} agentes sin tarea"
+        },
+        "protege": {
+          "titulo": "Los que protegen el país",
+          "nota": "Otros países también envían agentes, sin que se sepa. Cuantos más protegen el país, antes se los descubre y peor les sale lo que intentan.",
+          "libres": "Sin tarea: {n}",
+          "descubrir": "Se los descubre en un año",
+          "descubrirQue": "La probabilidad de descubrir en un año a los agentes de un país con un servicio como el propio.",
+          "autor": "Se sabe quién ataca",
+          "autorQue": "La probabilidad de saber qué país está detrás de un ataque.",
+          "frena": "Ataques que salen bien",
+          "frenaQue": "Lo que baja la probabilidad de que un ataque salga bien."
+        },
+        "vigiladas": {
+          "titulo": "Agentes vigilados",
+          "nota": "No saben que se los ha descubierto. Se puede terminar cuando convenga."
+        },
+        "presos": {
+          "titulo": "Agentes presos",
+          "nota": "Se pueden cambiar unos por otros. A los cuatro años quedan libres.",
+          "aqui": "Presos en el país: {n}",
+          "alli": "Propios presos allí: {n}",
+          "canje": "Cambiarlos",
+          "soltar": "Soltarlos",
+          "traer": "Pagar para que vuelvan · {coste}",
+          "no": {
+            "dinero": "No hay dinero suficiente",
+            "relacion": "La relación es demasiado mala: solo aceptarían un cambio"
+          }
+        },
+        "ultimos": {
+          "titulo": "Lo último que se sabe",
+          "ninguno": "No se ha descubierto nada todavía.",
+          "motivo": "Hay motivo para presionar por espionaje a: {paises}. Se hace en Mundo › Pactos y conflictos."
         }
       }
     },
