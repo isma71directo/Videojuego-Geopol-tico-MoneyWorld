@@ -278,6 +278,8 @@ const LLEGA_CADA_MES = {
   reconocen: true,
   restablecidas: true,
   sanciones: true,
+  organizaciones: true,
+  consejo: true,
   // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
   fecha: true,
   // Llegan en cuanto cambian, con su propio mensaje.
@@ -337,6 +339,8 @@ export interface GobiernoMotor {
     | 'tension'
     | 'reconocen'
     | 'restablecidas'
+    | 'organizaciones'
+    | 'consejo'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
@@ -524,6 +528,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           reconocen: partida!.reconocen,
           restablecidas: partida!.restablecidas,
           sanciones: partida!.sanciones,
+          organizaciones: partida!.organizaciones,
+          consejo: partida!.consejo,
         },
         ...(suyo
           ? {

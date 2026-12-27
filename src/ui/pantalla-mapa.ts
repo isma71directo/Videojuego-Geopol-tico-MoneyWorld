@@ -64,6 +64,7 @@ import { esDeFirma, mostrarFirma } from './firma-vista';
 import { mostrarMomento } from './momento-diplomatico';
 import { vistaContraespionaje } from './contraespionaje-vista';
 import { mirarOperacion, vistaOperaciones } from './operaciones-vista';
+import { mirarOrg, orgsDeLaFicha, vistaOrganizaciones } from './organizaciones-vista';
 import { vistaRedes, vistaServicio } from './secretos-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
 import { botonReunirse, olvidarCitar, prepararReuniones } from './citar-vista';
@@ -2322,6 +2323,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('pactos', 'pactos', () => vistaPactos(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'presion', () => vistaPresion(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'conflictos', () => vistaConflictos(deDiplomacia).elemento);
+    // Las organizaciones internacionales (Fase 61).
+    ponerContenidoPestana(
+      'organizaciones',
+      'organizaciones',
+      () => vistaOrganizaciones(deDiplomacia).elemento,
+    );
     // El servicio secreto (Fase 60).
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'redes', () => vistaRedes(deDiplomacia).elemento);
@@ -3059,6 +3066,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                       }),
                     ],
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),
+                    organizaciones: () =>
+                      orgsDeLaFicha(partida, pais!.id, (org) => {
+                        mirarOrg(partida, org);
+                        abrirElemento('organizaciones', 'organizaciones');
+                      }),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {
                           // (Hablar con quien lo gobierna: Fase 34.)

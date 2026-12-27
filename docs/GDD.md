@@ -3158,8 +3158,9 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Objetivo:** el orden internacional de 2010.
 **Tareas**
 1. ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010.
-2. Votaciones, adhesiones, salidas y expulsiones.
-3. **Audiovisual:** emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada.
+2. Propuestas y votaciones, con lo que votaría cada país y cómo convencerlo; las reuniones salen en la agenda.
+3. Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización.
+4. **Audiovisual:** emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada.
 
 **Tests:** los miembros de cada organización coinciden con los de 2010.
 **Prueba en el PC:** proponer sanciones en el Consejo de Seguridad y ver el veto.

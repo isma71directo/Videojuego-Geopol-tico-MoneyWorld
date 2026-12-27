@@ -181,6 +181,8 @@ export interface OpcionesFicha {
   economiaEnVivo?: FuenteEconomia;
   /** Y su presupuesto (tarea f17-t4), debajo de la economía. */
   presupuestoEnVivo?: FuentePresupuesto;
+  /** Las organizaciones en las que está (Fase 61), al final del resumen. */
+  organizaciones?: () => HTMLElement[];
   /** Y sus sectores más grandes (Fase 52), entre la economía y el presupuesto. */
   sectores?: () => HTMLElement[];
   /** Para compararlo con el propio (cómo se llama y qué hacer): tarea f26-t3. */
@@ -328,6 +330,7 @@ function pestanaResumen(
   conjunto: ConjuntoPaises,
   gobiernos: ConjuntoGobiernos | null | undefined,
   fondo: string,
+  organizaciones: HTMLElement[] = [],
 ): Hijo[] {
   return [
     ...bloqueGobierno(pais, conjunto, gobiernos, fondo),
@@ -338,6 +341,7 @@ function pestanaResumen(
       filaTexto(t('juego.mapa.pais.region'), pais.regionNombre),
       filaTexto(t('juego.mapa.pais.nivelRenta'), t('juego.mapa.pais.renta.' + pais.nivelRenta)),
       ...CAMPOS_RESUMEN.map((campo) => filaDato(pais, conjunto, campo)),
+      ...organizaciones,
     ),
   ];
 }
@@ -418,6 +422,7 @@ export function contenidoPanel(
             conjunto,
             opciones.gobiernos,
             opciones.colorPais ?? '#3a4a66',
+            opciones.organizaciones?.(),
           ),
       },
       {

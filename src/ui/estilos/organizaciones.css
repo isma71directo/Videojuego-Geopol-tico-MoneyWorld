@@ -1,0 +1,166 @@
+/* Las organizaciones internacionales (Fase 61). */
+.organizaciones__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px;
+  margin-block-end: 10px;
+}
+
+.organizaciones__una {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 9px;
+  align-items: center;
+  padding: 7px 9px;
+  font: inherit;
+  color: var(--texto);
+  text-align: start;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  cursor: pointer;
+}
+
+.organizaciones__una > svg {
+  grid-row: 1 / span 2;
+  inline-size: 34px;
+  block-size: 34px;
+}
+
+.organizaciones__una strong {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.organizaciones__una small {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--texto-suave);
+}
+
+.organizaciones__una[data-dentro='true'] small {
+  color: var(--hecha);
+}
+
+.organizaciones__una[data-dentro='false'] > svg {
+  opacity: 0.6;
+}
+
+.organizaciones__una:hover,
+.organizaciones__una[aria-pressed='true'] {
+  border-color: var(--acento);
+}
+
+.organizaciones__una[aria-pressed='true'] {
+  background: var(--superficie-2);
+}
+
+.organizaciones__datos {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.6fr) minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.organizaciones__datos dt {
+  color: var(--texto-suave);
+}
+
+.organizaciones__datos dd {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+
+.organizaciones__sillas,
+.organizaciones__miembros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.organizaciones__sillas > li,
+.organizaciones__miembros > li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.organizaciones__sillas span,
+.organizaciones__miembros span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.organizaciones__sillas small {
+  margin-inline-start: auto;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.organizaciones__sillas > li[data-veto] {
+  border-color: var(--en-curso);
+}
+
+.organizaciones__sillas > li[data-veto] small {
+  color: var(--en-curso);
+}
+
+.organizaciones__sillas > li[data-yo],
+.organizaciones__miembros > li[data-tono='yo'] {
+  border-color: var(--acento);
+}
+
+/* Muchos miembros: solo las banderas, con el nombre al pasar el ratón. */
+.organizaciones__miembros[data-muchos='true'] {
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+}
+
+.organizaciones__miembros[data-muchos='true'] > li {
+  justify-content: center;
+  padding: 5px 3px;
+}
+
+.organizaciones__miembros > li {
+  border-block-end-width: 3px;
+}
+
+.organizaciones__miembros > li[data-tono='bien'] {
+  border-block-end-color: var(--hecha);
+}
+
+.organizaciones__miembros > li[data-tono='mal'] {
+  border-block-end-color: var(--peligro);
+}
+
+.organizaciones__miembros > li[data-suspendido] {
+  opacity: 0.45;
+}
+
+/* En la ficha de un país. */
+.organizaciones__ficha dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.organizaciones__ficha .boton {
+  padding: 2px 7px;
+  font-size: 11.5px;
+}

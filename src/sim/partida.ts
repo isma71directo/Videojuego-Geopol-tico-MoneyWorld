@@ -56,6 +56,7 @@ import type { Tension } from './tension';
 import { ponerImagen, type ImagenPais } from './imagen';
 import { ponerAduanas } from './aduanas';
 import { ponerTiendas, type Tiendas } from './tiendas';
+import type { EstadoOrg, Org } from './organizaciones';
 import { ponerSecretos, type Secretos } from './secretos';
 import type { DiplomaciaPais } from './viajes';
 import { libertadesDe } from './relaciones';
@@ -223,6 +224,9 @@ export interface Partida {
   tension?: Record<string, Tension>;
   reconocen?: Record<string, boolean>;
   restablecidas?: string[];
+  /** Lo que ha cambiado en las organizaciones desde 2010 y los elegidos del Consejo de Seguridad: src/sim/organizaciones.ts (Fase 61). */
+  organizaciones?: Partial<Record<Org, EstadoOrg>>;
+  consejo?: Record<string, string>;
   /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
   epidemias?: Epidemia[];
   epidemiasPasadas?: EpidemiaPasada[];

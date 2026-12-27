@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.61.0",
-  "actualizado": "2026-12-27T13:24:19Z",
+  "actualizado": "2026-12-27T13:33:56Z",
   "faseActiva": "fase-61",
   "ultimaSesion": {
     "fecha": "2026-12-27",
-    "resumen": "Cerrada la Fase 60 (v0.61.0): servicio secreto con agentes e informes de otros países, operaciones secretas con su riesgo, escándalos, contraespionaje, presos y las escenas nocturnas.",
-    "siguientePaso": "Fase 61 (organizaciones internacionales): f61-t1, las organizaciones con sus miembros de 2010.",
+    "resumen": "Hecho f61-t1: 17 organizaciones con sus miembros de 2010, el Consejo de Seguridad, quién las dirige, sus reuniones y sus cuotas; pantalla Mundo › Organizaciones y sus nombres en la ficha de cada país.",
+    "siguientePaso": "f61-t2: propuestas y votaciones en las organizaciones",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.61.0 (fases 36 a 60 y la mejora del comercio). Mientras tanto se sigue con la Fase 61 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89) y de la Fase 61 (desde la 90), escritas en el chat; sin respuesta se hace la opción A.",
@@ -3074,24 +3074,31 @@
       "dependeDe": ["fase-60"],
       "hechoCuando": "Las organizaciones existen y votan",
       "pruebaJugador": "Proponer sanciones en el Consejo de Seguridad y ver el veto",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f61-t1",
           "titulo": "ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f61-t2",
-          "titulo": "Votaciones, adhesiones, salidas y expulsiones; sus reuniones salen en la agenda (petición del jugador)",
-          "estado": "pendiente",
-          "fecha": null,
+          "titulo": "Propuestas y votaciones: sanciones, condenas, misiones de paz, ayuda, petróleo y acuerdos económicos, con lo que votaría cada país y cómo convencerlo; sus reuniones salen en la agenda (petición del jugador)",
+          "estado": "en-curso",
+          "fecha": "2026-12-27",
           "enlace": ""
         },
         {
           "id": "f61-t3",
+          "titulo": "Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f61-t4",
           "titulo": "Audiovisual: emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada",
           "estado": "pendiente",
           "fecha": null,

@@ -981,7 +981,7 @@
         "pestanas": {
           "organizaciones": {
             "titulo": "Miembros",
-            "texto": "ONU, UE, OTAN, Mercosur, OPEP, G20 y las demás, con sus miembros y sus votaciones."
+            "texto": "Quién está en cada organización, quién la dirige, cuándo se reúne y cómo se vota."
           },
           "obligaciones": {
             "titulo": "Beneficios y obligaciones",
@@ -16763,6 +16763,178 @@
           }
         }
       }
+    },
+    "organizaciones": {
+      "ver": "Ver la organización",
+      "titulo": "Las organizaciones",
+      "nota": "En cada una se habla, se vota y se paga una cuota. Las del propio país salen primero.",
+      "dentro": "Miembro",
+      "suspendido": "Suspendido",
+      "miembros": "{n} países",
+      "orgs": {
+        "onu": {
+          "siglas": "ONU",
+          "la": "la ONU",
+          "nombre": "Naciones Unidas",
+          "que": "Casi todos los países del mundo. Su Asamblea opina, y su Consejo de Seguridad puede obligar."
+        },
+        "ue": {
+          "siglas": "UE",
+          "la": "la Unión Europea",
+          "nombre": "Unión Europea",
+          "que": "Comparten mercado, aranceles y muchas leyes, y algunos también la moneda."
+        },
+        "otan": {
+          "siglas": "OTAN",
+          "la": "la OTAN",
+          "nombre": "Organización del Tratado del Atlántico Norte",
+          "que": "Un ataque contra uno es un ataque contra todos."
+        },
+        "otsc": {
+          "siglas": "OTSC",
+          "la": "la OTSC",
+          "nombre": "Organización del Tratado de Seguridad Colectiva",
+          "que": "La alianza militar de Rusia y varios de sus vecinos."
+        },
+        "unionAfricana": {
+          "siglas": "Unión Africana",
+          "la": "la Unión Africana",
+          "nombre": "Unión Africana",
+          "que": "Los países de África. Puede sancionar, enviar misiones de paz y suspender a quien da un golpe de Estado."
+        },
+        "asean": {
+          "siglas": "ASEAN",
+          "la": "la ASEAN",
+          "nombre": "Asociación de Naciones del Sudeste Asiático",
+          "que": "Diez países del sudeste de Asia que quieren vender más entre ellos."
+        },
+        "mercosur": {
+          "siglas": "Mercosur",
+          "la": "el Mercosur",
+          "nombre": "Mercado Común del Sur",
+          "que": "Un mercado común en Sudamérica, con los mismos aranceles hacia fuera."
+        },
+        "oea": {
+          "siglas": "OEA",
+          "la": "la OEA",
+          "nombre": "Organización de los Estados Americanos",
+          "que": "Los países de América. Defiende la democracia y ayuda en las catástrofes."
+        },
+        "ligaArabe": {
+          "siglas": "Liga Árabe",
+          "la": "la Liga Árabe",
+          "nombre": "Liga de los Estados Árabes",
+          "que": "Los países árabes, que hablan con una sola voz cuando se ponen de acuerdo."
+        },
+        "opep": {
+          "siglas": "OPEP",
+          "la": "la OPEP",
+          "nombre": "Organización de Países Exportadores de Petróleo",
+          "que": "Doce países que venden petróleo y deciden cuánto sacar para mover su precio."
+        },
+        "ocs": {
+          "siglas": "OCS",
+          "la": "la OCS",
+          "nombre": "Organización de Cooperación de Shanghái",
+          "que": "China, Rusia y Asia Central se ayudan en la seguridad y en la economía."
+        },
+        "g8": {
+          "siglas": "G8",
+          "la": "el G8",
+          "nombre": "Grupo de los Ocho",
+          "que": "Las mayores economías ricas y Rusia. Acuerdan medidas económicas y ayuda a otros países."
+        },
+        "g20": {
+          "siglas": "G20",
+          "la": "el G20",
+          "nombre": "Grupo de los Veinte",
+          "que": "Las economías más grandes, ricas y en desarrollo. Desde la crisis de 2008 es donde se acuerdan las grandes medidas."
+        },
+        "bric": {
+          "siglas": "BRIC",
+          "la": "los BRIC",
+          "nombre": "Brasil, Rusia, India y China",
+          "que": "Cuatro economías que crecen deprisa y quieren influir más en el mundo."
+        },
+        "fmi": {
+          "siglas": "FMI",
+          "la": "el FMI",
+          "nombre": "Fondo Monetario Internacional",
+          "que": "Presta a los países que no pueden pagar. Cada uno vota según lo que pesa su economía."
+        },
+        "bancoMundial": {
+          "siglas": "Banco Mundial",
+          "la": "el Banco Mundial",
+          "nombre": "Banco Mundial",
+          "que": "Da dinero a los países con menos recursos para que crezcan."
+        },
+        "omc": {
+          "siglas": "OMC",
+          "la": "la OMC",
+          "nombre": "Organización Mundial del Comercio",
+          "que": "Pone las normas del comercio y dice quién tiene razón cuando dos países discuten por un arancel."
+        }
+      },
+      "ficha": {
+        "miembros": "Miembros",
+        "produce": "Producen del total del mundo",
+        "produceQue": "Lo que suman las economías de sus miembros, del total del mundo.",
+        "cuota": "Cuota al mes",
+        "nada": "Nada",
+        "dirige": "La dirige",
+        "hasta": "{pais}, hasta el {fecha}",
+        "reunion": "Próxima reunión",
+        "sede": "Sede",
+        "desde": "{pais}, desde {ano}",
+        "sinSede": "Sin sede fija, desde {ano}"
+      },
+      "tipos": {
+        "condena": {
+          "nombre": "Condenar a un país"
+        },
+        "sancion": {
+          "nombre": "Poner sanciones"
+        },
+        "levanta": {
+          "nombre": "Quitar sanciones"
+        },
+        "mision": {
+          "nombre": "Enviar una misión de paz"
+        },
+        "ayuda": {
+          "nombre": "Dar ayuda a un país"
+        },
+        "petroleo": {
+          "nombre": "Cuánto petróleo sacar"
+        },
+        "acuerdo": {
+          "nombre": "Un acuerdo económico"
+        }
+      },
+      "reglas": {
+        "consejo": "Consejo de Seguridad: 9 de 15 y sin veto",
+        "mayoria": "Más votos a favor que en contra",
+        "tercios": "Dos de cada tres votos",
+        "unanimidad": "Nadie en contra",
+        "peso": "Cada voto, según su economía"
+      },
+      "consejo": {
+        "titulo": "Consejo de Seguridad",
+        "nota": "Quince países. Cinco están siempre y pueden vetar; los otros diez se eligen por dos años.",
+        "dentro": "El país está en el Consejo.",
+        "fuera": "El país no está en el Consejo.",
+        "veto": "Veto",
+        "hasta": "Hasta {ano}"
+      },
+      "lista": {
+        "titulo": "Los miembros",
+        "nota": "De mayor a menor economía. En verde, los que se llevan bien con el país; en rojo, los que se llevan mal.",
+        "relacion": "relación {n}",
+        "suspendido": "suspendido, no vota"
+      },
+      "suyas": "Las del país",
+      "demas": "Las demás",
+      "enLaFicha": "Organizaciones"
     }
   },
   "hojaDeRuta": {
