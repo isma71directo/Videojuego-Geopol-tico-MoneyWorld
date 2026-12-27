@@ -1,8 +1,8 @@
 /**
- * Mundo › Organizaciones (Fase 61): las organizaciones internacionales, quién está en cada una, quién la dirige, cuándo se reúne,
- * cómo se vota y el Consejo de Seguridad.
+ * Mundo › Organizaciones (Fase 61): la organización que se escoge en la lista: quién está en ella, quién la dirige, cuándo se
+ * reúne, cómo se vota, lo que falta por votarse y el Consejo de Seguridad.
  */
-import { icono, type NombreIcono } from '../av/iconos';
+import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
@@ -15,18 +15,15 @@ import {
   FICHAS_ORG,
   FIJOS,
   miembrosDe,
-  ORGS,
   orgsDe,
   proximaReunionDe,
   quienDirige,
   suspendido,
   TIPOS_PROPUESTA,
-  type ClaseOrg,
   type Org,
 } from '../sim/organizaciones';
 import type { Partida } from '../sim/partida';
 import { opinionEntre } from '../sim/relaciones';
-import { sonar } from './componentes/sonidos';
 import {
   bandera,
   crearDiplomacia,
@@ -36,89 +33,47 @@ import {
 import { el } from './dom';
 import { boton, cifra, cifras, nota, porCiento, titulo } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
-import { siglasDe } from './nombres-organizaciones';
+import { laMirada, laOrg, siglasDe } from './nombres-organizaciones';
+import { mirarPropuesta, tarjetaDePropuesta } from './votaciones-vista';
 import type { VistaRefrescable } from './vista-refrescable';
 import './estilos/organizaciones.css';
 
 const v = 'juego.organizaciones';
-export const ICONO_CLASE_ORG: Record<ClaseOrg, NombreIcono> = {
-  mundo: 'mundo',
-  defensa: 'ejercito',
-  region: 'regiones',
-  economia: 'crecimiento',
-};
-
-let mirada: { partida: string; org?: Org } = { partida: '' };
-/** Deja a la vista una organización (desde una noticia o la ficha de un país). */
-export function mirarOrg(partida: Partida, org: Org): void {
-  mirada = { partida: partida.id, org };
-}
-export const laMirada = (partida: Partida): Org =>
-  (mirada.partida === partida.id ? mirada.org : undefined) ??
-  orgsDe(partida, partida.jugador.paisId)[0] ??
-  'onu';
-
-export const vistaOrganizaciones = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+export const vistaOrganizacion = (opciones: OpcionesDiplomacia): VistaRefrescable =>
   crearDiplomacia(opciones, 'organizaciones', (contexto) => {
     const org = laMirada(contexto.partida);
     return [
-      lasOrganizaciones(contexto, org),
       laFicha(contexto, org),
+      loPendiente(contexto, org),
       ...(org === 'onu' ? [elConsejo(contexto)] : []),
-      losMiembros(contexto, org),
     ];
   });
+export const vistaMiembros = (opciones: OpcionesDiplomacia): VistaRefrescable =>
+  crearDiplomacia(opciones, 'organizaciones', (contexto) => [
+    losMiembros(contexto, laMirada(contexto.partida)),
+  ]);
 
-/** Los botones con todas; las del país, primero. */
-export function lasOrganizaciones(
-  { partida, pais, repintar }: Contexto,
-  mirada: Org,
-  cuales: readonly Org[] = ORGS,
-): HTMLElement {
-  const una = (org: Org): HTMLElement => {
-    const dentro = esMiembro(partida, org, pais);
-    const b = boton(
-      '',
-      () => {
-        sonar('pestana');
-        mirarOrg(partida, org);
-        repintar();
-      },
-      {
-        class: 'organizaciones__una',
-        'aria-pressed': String(org === mirada),
-        'data-foco': `org-${org}`,
-        'data-dentro': String(dentro),
-      },
-    );
-    b.append(
-      icono(ICONO_CLASE_ORG[FICHAS_ORG[org].clase]),
-      el('strong', {}, siglasDe(org)),
-      el(
-        'small',
-        {},
-        t(
-          `${v}.${dentro ? (suspendido(partida, org, pais) ? 'suspendido' : 'dentro') : 'miembros'}`,
-          { n: enteros(miembrosDe(partida, org).length) },
-        ),
-      ),
-    );
-    return b;
-  };
+/** Lo que falta por votarse en ella; al pulsarlo se ve la votación. */
+function loPendiente({ partida, pais }: Contexto, org: Org): HTMLElement {
+  const p = `${v}.pendiente`;
+  const suyas = (partida.propuestasOrg ?? []).filter((x) => x.org === org);
   return el(
     'section',
-    { class: 'banco__panel', 'data-parte': 'organizaciones' },
-    titulo(t(`${v}.titulo`), orgsDe(partida, pais).length),
-    nota(t(`${v}.nota`)),
-    ...(['suyas', 'demas'] as const).flatMap((grupo) => {
-      const suyas = cuales.filter((org) => esMiembro(partida, org, pais) === (grupo === 'suyas'));
-      return suyas.length
-        ? [
-            el('h4', { class: 'diplomacia__sub' }, t(`${v}.${grupo}`)),
-            el('div', { class: 'organizaciones__lista' }, ...suyas.map(una)),
-          ]
-        : [];
-    }),
+    { class: 'banco__panel', 'data-parte': 'pendiente' },
+    titulo(t(`${p}.titulo`), suyas.length),
+    ...(suyas.length
+      ? [
+          el(
+            'div',
+            { class: 'organizaciones__lista organizaciones__lista--ancha' },
+            ...suyas.map((x) => {
+              const b = tarjetaDePropuesta(partida, pais, x, () => mirarPropuesta(partida, x.id));
+              b.dataset.ir = 'organizaciones/votaciones';
+              return b;
+            }),
+          ),
+        ]
+      : [nota(t(`${p}.nada`))]),
   );
 }
 function laFicha({ partida, pais }: Contexto, org: Org): HTMLElement {
@@ -129,11 +84,22 @@ function laFicha({ partida, pais }: Contexto, org: Org): HTMLElement {
   const cuota = cuotaDe(partida, org, pais);
   const produce = miembros.reduce((n, id) => n + pesoEnElMundo(partida, id), 0);
   const tipos = TIPOS_PROPUESTA.filter((x) => propone[x]);
+  const estado = !esMiembro(partida, org, pais)
+    ? 'fuera'
+    : suspendido(partida, org, pais)
+      ? 'suspendido'
+      : 'dentro';
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'ficha' },
     titulo(t(`${v}.orgs.${org}.nombre`)),
     nota(t(`${v}.orgs.${org}.que`)),
+    el(
+      'p',
+      { class: 'organizaciones__estado', 'data-estado': estado },
+      icono(estado === 'dentro' ? 'hecho' : 'candado'),
+      t(`${v}.estado.${estado}`, { org: laOrg(org) }),
+    ),
     cifras(
       cifra(t(`${f}.miembros`), enteros(miembros.length)),
       cifra(t(`${f}.produce`), porCiento(produce), undefined, t(`${f}.produceQue`)),

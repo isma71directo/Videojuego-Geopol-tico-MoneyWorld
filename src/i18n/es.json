@@ -979,9 +979,13 @@
       "organizaciones": {
         "titulo": "Organizaciones",
         "pestanas": {
-          "organizaciones": {
+          "resumen": {
+            "titulo": "Resumen",
+            "texto": "Qué hace la organización, quién la dirige, cuándo se reúne y cómo se vota."
+          },
+          "miembros": {
             "titulo": "Miembros",
-            "texto": "Quién está en cada organización, quién la dirige, cuándo se reúne y cómo se vota."
+            "texto": "Qué países están en ella y cómo se llevan con el país."
           },
           "votaciones": {
             "titulo": "Votaciones",
@@ -992,7 +996,7 @@
             "texto": "Las sanciones, las misiones de paz y los acuerdos que han decidido las organizaciones."
           },
           "obligaciones": {
-            "titulo": "Beneficios y obligaciones",
+            "titulo": "Obligaciones",
             "texto": "Ventajas y compromisos de cada organización: adhesiones, salidas y expulsiones."
           }
         }
@@ -16807,11 +16811,6 @@
     },
     "organizaciones": {
       "ver": "Ver la organización",
-      "titulo": "Las organizaciones",
-      "nota": "En cada una se habla, se vota y se paga una cuota. Las del propio país salen primero.",
-      "dentro": "Miembro",
-      "suspendido": "Suspendido",
-      "miembros": "{n} países",
       "orgs": {
         "onu": {
           "siglas": "ONU",
@@ -17038,8 +17037,6 @@
         "relacion": "relación {n}",
         "suspendido": "suspendido, no vota"
       },
-      "suyas": "Las del país",
-      "demas": "Las demás",
       "enLaFicha": "Organizaciones",
       "acuerdos": {
         "estimulo": "Gastar para salir de la crisis",
@@ -17058,10 +17055,9 @@
       "verVigor": "Ver lo que está en vigor",
       "votaciones": {
         "titulo": "Se va a votar",
-        "nota": "Lo que afecta al país. Lo que está marcado en naranja espera el voto propio; si no se decide, cuenta como abstención.",
-        "ninguna": "Ahora no hay ninguna votación pendiente en las organizaciones del país.",
-        "otras": "Otras votaciones",
-        "linea": "{siglas} · {fecha}",
+        "nota": "Lo que está marcado en naranja espera el voto propio; si no se decide, cuenta como abstención.",
+        "ninguna": "Ahora no hay ninguna votación pendiente en {org}.",
+        "linea": "Se vota el {fecha}",
         "votos": {
           "si": "A favor",
           "abs": "Abstención",
@@ -17165,8 +17161,6 @@
         "nueva": {
           "titulo": "Proponer algo",
           "nota": "Se vota en la siguiente reunión o, si urge, en una extraordinaria. Antes hay tiempo para convencer a otros países.",
-          "sinOrgs": "El país no está en ninguna organización donde se pueda proponer algo.",
-          "donde": "Dónde",
           "que": "Qué",
           "aQuien": "A quién",
           "otro": "Otro país:",
@@ -17183,7 +17177,9 @@
           "presenta": "Como el país no está en el Consejo de Seguridad, la presentaría {pais}.",
           "extraordinaria": "La siguiente reunión queda lejos: se convocaría una extraordinaria.",
           "siPierde": "Si se pierde la votación: popularidad {popularidad}, imagen {imagen}.",
-          "proponer": "Proponer"
+          "proponer": "Proponer",
+          "fuera": "El país no puede proponer nada en {org}: para eso hay que ser miembro.",
+          "nada": "En {org} no se vota: solo se habla."
         },
         "no": {
           "noMiembro": "El país no está en esta organización.",
@@ -17210,7 +17206,7 @@
       },
       "vigor": {
         "titulo": "En vigor",
-        "nada": "Ahora no hay nada en vigor: ni sanciones, ni misiones de paz, ni acuerdos de las organizaciones.",
+        "nada": "Ahora no hay nada en vigor en {org}: ni sanciones, ni misiones de paz, ni acuerdos.",
         "castigos": {
           "titulo": "Sanciones",
           "nota": "Las aplican los miembros. Se pueden saltar, pero los demás lo ven.",
@@ -17334,6 +17330,20 @@
           "espionaje": "Reconoce el ataque y pide disculpas. Ahora se tiene que votar quitar las sanciones.",
           "nuclear": "Deja entrar a los inspectores en sus centrales nucleares. Ahora se tiene que votar quitar las sanciones."
         }
+      },
+      "estado": {
+        "dentro": "El país es miembro: vota y puede proponer.",
+        "suspendido": "El país está suspendido: no vota ni puede proponer nada.",
+        "fuera": "El país no está en {org}: no vota ni puede proponer nada."
+      },
+      "desplegable": {
+        "suyas": "Las del país",
+        "demas": "Las demás",
+        "vota": "Falta el voto del país"
+      },
+      "pendiente": {
+        "titulo": "Próximas votaciones",
+        "nada": "Ahora no hay ninguna votación pendiente."
       }
     }
   },

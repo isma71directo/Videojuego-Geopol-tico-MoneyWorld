@@ -6,6 +6,7 @@ import type { ConjuntoPaises } from '../src/datos/paises';
 import { crearAzar } from '../src/sim/azar';
 import relaciones from '../src/sim/config/relaciones-2010.json';
 import { loQuePagaEnCuotas, sistemaOrganizaciones } from '../src/sim/decidir-organizaciones';
+import { presentar } from '../src/sim/decidir-propuestas';
 import {
   consejoDe,
   cuotaDe,
@@ -25,7 +26,10 @@ import {
 } from '../src/sim/organizaciones';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { cerrarVentanas } from '../src/ui/componentes/ventana';
-import { mirarOrg, orgsDeLaFicha, vistaOrganizaciones } from '../src/ui/organizaciones-vista';
+import { desplegableDe, lineasDe, quitarDesplegables } from '../src/ui/desplegables';
+import { ponerDesplegables } from '../src/ui/desplegables-partida';
+import { mirarOrg } from '../src/ui/nombres-organizaciones';
+import { orgsDeLaFicha, vistaMiembros, vistaOrganizacion } from '../src/ui/organizaciones-vista';
 
 const conjunto = JSON.parse(readFileSync('public/data/paises-2010.json', 'utf8')) as ConjuntoPaises;
 const gobiernos = (
@@ -131,26 +135,51 @@ describe('las reuniones, quién dirige y las cuotas', () => {
 });
 
 describe('la pantalla', () => {
-  const ver = (partida: Partida): HTMLElement => {
-    const vista = vistaOrganizaciones({
+  const ver = (partida: Partida, vista = vistaOrganizacion): HTMLElement => {
+    const { elemento } = vista({
       partida,
       decidir: () => undefined,
-    } as unknown as Parameters<typeof vistaOrganizaciones>[0]);
-    document.body.replaceChildren(vista.elemento);
-    return vista.elemento;
+    } as unknown as Parameters<typeof vistaOrganizacion>[0]);
+    document.body.replaceChildren(elemento);
+    return elemento;
   };
-  it('están las 17, y al pulsar una se ven sus miembros', () => {
-    const vista = ver(base);
-    expect(vista.querySelectorAll('.organizaciones__una')).toHaveLength(17);
-    expect(vista.querySelectorAll('[data-parte="consejo"] li')).toHaveLength(15);
-    vista.querySelector<HTMLElement>('[data-foco="org-otan"]')!.click();
-    expect(vista.querySelectorAll('[data-parte="miembros"] li')).toHaveLength(28);
-    expect(vista.querySelector('[data-parte="consejo"]')).toBeNull();
+  it('en la lista están las del país y, recogidas, las demás; al escoger una se ve lo suyo', () => {
+    const partida = structuredClone(base);
+    ponerDesplegables(partida);
+    const d = desplegableDe('organizaciones')!;
+    const [suyas, demas] = d.grupos();
+    expect(suyas!.lineas.map((x) => x.nombre)).toEqual([
+      ...['ONU', 'UE', 'OTAN', 'FMI', 'Banco Mundial', 'OMC'],
+    ]);
+    expect(demas).toMatchObject({ cerrado: true });
+    expect(demas!.lineas).toHaveLength(11);
+    expect(ver(partida).querySelectorAll('[data-parte="consejo"] li')).toHaveLength(15);
+    d.elegir('otan');
+    expect(d.elegida()).toBe('otan');
+    expect(ver(partida, vistaMiembros).querySelectorAll('[data-parte="miembros"] li')).toHaveLength(
+      28,
+    );
+    expect(ver(partida).querySelector('[data-parte="consejo"]')).toBeNull();
+    quitarDesplegables();
+  });
+  it('se marca la que espera el voto del país', () => {
+    const partida = structuredClone(base);
+    presentar(partida, 'DEU', { org: 'ue', tipo: 'acuerdo', acuerdo: 'paraisos' });
+    ponerDesplegables(partida);
+    const avisan = () =>
+      lineasDe(desplegableDe('organizaciones')!)
+        .filter((x) => x.avisa)
+        .map((x) => x.id);
+    expect(avisan()).toEqual(['ue']);
+    partida.propuestasOrg = partida.propuestasOrg!.map((p) => ({ ...p, voto: 'no' }));
+    expect(avisan()).toEqual([]);
+    quitarDesplegables();
   });
   it('todas tienen sus textos', () => {
     for (const org of ORGS) {
       mirarOrg(base, org);
-      expect(ver(base).textContent, org).not.toMatch(/\{|juego\.|PIB|undefined/);
+      for (const vista of [vistaOrganizacion, vistaMiembros])
+        expect(ver(base, vista).textContent, org).not.toMatch(/\{|juego\.|PIB|undefined/);
     }
   });
   it('en la ficha de un país salen las suyas, sin las de casi todos', () => {

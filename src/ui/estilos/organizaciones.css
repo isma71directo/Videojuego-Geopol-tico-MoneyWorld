@@ -58,6 +58,29 @@
   background: var(--superficie-2);
 }
 
+.organizaciones__estado {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.organizaciones__estado > svg {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.organizaciones__estado[data-estado='dentro'] {
+  color: var(--hecha);
+}
+
+.organizaciones__estado[data-estado='suspendido'] {
+  color: var(--en-curso);
+}
+
 .organizaciones__datos {
   display: grid;
   grid-template-columns: minmax(130px, 0.6fr) minmax(0, 1fr);

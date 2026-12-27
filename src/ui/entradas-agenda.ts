@@ -31,12 +31,11 @@ import { nombreOperacion } from './nombres-secretos';
 import { bienEnFrase } from './nombres-bienes';
 import { encargoEnFrase } from './nombres-encargos';
 import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
-import { laOrg, propuestaEnFrase } from './nombres-organizaciones';
+import { laOrg, mirarOrg, propuestaEnFrase } from './nombres-organizaciones';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { elementoDeMinisterio } from './secciones';
-import { mirarOrg } from './organizaciones-vista';
 import { nombreDelTramite } from './tramites-vista';
 import { mirarPropuesta } from './votaciones-vista';
 
@@ -298,7 +297,7 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
     case 'reunionOrg':
       return {
         texto: texto({ org: laOrg(x.org) }),
-        ir: 'organizaciones/organizaciones',
+        ir: 'organizaciones/resumen',
         mira: (partida) => mirarOrg(partida, x.org),
       };
     case 'omc': {

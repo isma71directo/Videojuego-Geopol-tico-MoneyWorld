@@ -8,16 +8,27 @@ import { dineroConSigno, dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import { parteDe } from '../sim/comercio';
 import config from '../sim/config/votos-organizaciones.json';
-import { loQueCuestaLaMision, loQueDaElConvenio, type MisionPaz } from '../sim/decidir-propuestas';
-import { esMiembro } from '../sim/organizaciones';
+import {
+  loQueCuestaLaMision,
+  loQueDaElConvenio,
+  type Convenio,
+  type MisionPaz,
+} from '../sim/decidir-propuestas';
+import { esMiembro, type Org } from '../sim/organizaciones';
 import type { Castigo } from '../sim/votos-organizaciones';
 import { bandera, type OpcionesDiplomacia } from './diplomacia-vista';
 import { el } from './dom';
 import { boton, cifra, cifras, nota, porCiento, titulo } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
-import { laOrg, nombreMotivoGrave, propuestaEnFrase, siglasDe } from './nombres-organizaciones';
+import {
+  ICONO_PROPUESTA,
+  laMirada,
+  laOrg,
+  nombreMotivoGrave,
+  propuestaEnFrase,
+} from './nombres-organizaciones';
 import type { VistaRefrescable } from './vista-refrescable';
-import { crearVistaOrg, ICONO_PROPUESTA, pastilla } from './votaciones-vista';
+import { crearVistaOrg, pastilla } from './votaciones-vista';
 
 const v = 'juego.organizaciones.vigor';
 const { mision: Q, deja: D, petroleo: O } = config;
@@ -25,13 +36,23 @@ type Contexto = Parameters<Parameters<typeof crearVistaOrg>[2]>[0];
 
 export const vistaEnVigor = (opciones: OpcionesDiplomacia): VistaRefrescable =>
   crearVistaOrg(opciones, 'organizaciones--vigor', (contexto) => {
-    const { partida } = contexto;
+    const { partida, pais } = contexto;
+    const org = laMirada(partida);
+    const deElla = <T extends { org: Org }>(lista?: readonly T[]): T[] =>
+      (lista ?? []).filter((x) => x.org === org);
+    const castigos = deElla(partida.castigos);
+    const misiones = deElla(partida.misionesPaz);
+    const acuerdos = deElla(partida.convenios);
+    // (Un favor se puede devolver en cualquiera en la que estén los dos.)
+    const favores = Object.entries(partida.favores ?? {}).filter(
+      ([id]) => esMiembro(partida, org, id) && esMiembro(partida, org, pais),
+    );
     const partes = [
-      ...(partida.castigos?.length ? [losCastigos(contexto)] : []),
-      ...(partida.misionesPaz?.length ? [lasMisiones(contexto)] : []),
-      ...(partida.opep ? [elPetroleo(contexto)] : []),
-      ...(partida.convenios?.length ? [losAcuerdos(contexto)] : []),
-      ...(Object.keys(partida.favores ?? {}).length ? [losFavores(contexto)] : []),
+      ...(castigos.length ? [losCastigos(contexto, castigos)] : []),
+      ...(misiones.length ? [lasMisiones(contexto, misiones)] : []),
+      ...(org === 'opep' && partida.opep ? [elPetroleo(contexto)] : []),
+      ...(acuerdos.length ? [losAcuerdos(contexto, acuerdos)] : []),
+      ...(favores.length ? [losFavores(favores)] : []),
     ];
     return partes.length
       ? partes
@@ -40,7 +61,7 @@ export const vistaEnVigor = (opciones: OpcionesDiplomacia): VistaRefrescable =>
             'section',
             { class: 'banco__panel', 'data-parte': 'nada' },
             titulo(t(`${v}.titulo`)),
-            nota(t(`${v}.nada`)),
+            nota(t(`${v}.nada`, { org: laOrg(org) })),
           ),
         ];
   });
@@ -78,13 +99,15 @@ const seccion = (parte: string, ...fichas: HTMLElement[]): HTMLElement =>
     el('ul', { class: 'organizaciones__vigor' }, ...fichas),
   );
 
-function losCastigos({ partida, pais, decide }: Contexto): HTMLElement {
+function losCastigos(
+  { partida, pais, decide }: Contexto,
+  castigos: readonly Castigo[],
+): HTMLElement {
   const c = `${v}.castigos`;
   const una = (x: Castigo): HTMLElement => {
     const yo = x.a === pais;
     const aplica = x.quienes.includes(pais);
     const datos = [
-      siglasDe(x.org),
       t(`${c}.desde`, { fecha: formatearFechaLarga(x.desde) }),
       t(`${c}.quienes`, { n: enteros(x.quienes.length) }),
       x.motivo ? t(`${c}.motivo`, { motivo: nombreMotivoGrave(x.motivo) }) : t(`${c}.cedio`),
@@ -151,7 +174,7 @@ function losCastigos({ partida, pais, decide }: Contexto): HTMLElement {
   };
   // (Primero las que tocan al país.)
   const toca = (x: Castigo): number => (x.a === pais ? 0 : esMiembro(partida, x.org, pais) ? 1 : 2);
-  return seccion('castigos', ...[...partida.castigos!].sort((a, b) => toca(a) - toca(b)).map(una));
+  return seccion('castigos', ...[...castigos].sort((a, b) => toca(a) - toca(b)).map(una));
 }
 /** Una de las maneras de actuar, marcada si es la de ahora. */
 function opcion(
@@ -171,7 +194,10 @@ function opcion(
   return b;
 }
 
-function lasMisiones({ partida, pais, decide }: Contexto): HTMLElement {
+function lasMisiones(
+  { partida, pais, decide }: Contexto,
+  misiones: readonly MisionPaz[],
+): HTMLElement {
   const m = `${v}.misiones`;
   const una = (x: MisionPaz): HTMLElement => {
     const suya = esMiembro(partida, x.org, pais) && x.en !== pais;
@@ -181,7 +207,6 @@ function lasMisiones({ partida, pais, decide }: Contexto): HTMLElement {
       x.en,
       t(`${m}.en`, { pais: nombrePais(x.en) }),
       [
-        siglasDe(x.org),
         t(`juego.organizaciones.tipos.mision.niveles.${x.nivel}`),
         t(`${m}.hasta`, { fecha: formatearFechaLarga(x.hasta) }),
       ],
@@ -217,10 +242,7 @@ function lasMisiones({ partida, pais, decide }: Contexto): HTMLElement {
   };
   const toca = (x: MisionPaz): number =>
     x.en === pais ? 0 : esMiembro(partida, x.org, pais) ? 1 : 2;
-  return seccion(
-    'misiones',
-    ...[...partida.misionesPaz!].sort((a, b) => toca(a) - toca(b)).map(una),
-  );
+  return seccion('misiones', ...[...misiones].sort((a, b) => toca(a) - toca(b)).map(una));
 }
 
 function elPetroleo({ partida, pais, decide }: Contexto): HTMLElement {
@@ -271,12 +293,12 @@ function elPetroleo({ partida, pais, decide }: Contexto): HTMLElement {
   );
 }
 
-function losAcuerdos({ partida, pais }: Contexto): HTMLElement {
+function losAcuerdos({ partida, pais }: Contexto, acuerdos: readonly Convenio[]): HTMLElement {
   const a = `${v}.acuerdos`;
-  const suyos = partida.convenios!.filter(
+  const suyos = acuerdos.filter(
     (x) => x.quienes.includes(pais) || loQueDaElConvenio(partida, x, pais).dinero,
   );
-  const otros = partida.convenios!.filter((x) => !suyos.includes(x));
+  const otros = acuerdos.filter((x) => !suyos.includes(x));
   return seccion(
     'acuerdos',
     ...[...suyos, ...otros].map((x) => {
@@ -288,7 +310,6 @@ function losAcuerdos({ partida, pais }: Contexto): HTMLElement {
         null,
         t(`juego.organizaciones.acuerdos.${x.acuerdo}`),
         [
-          siglasDe(x.org),
           t(`${a}.quienes`, { n: enteros(x.quienes.length) }),
           t(`${a}.hasta`, { fecha: formatearFechaLarga(x.hasta) }),
           ...(mio ? [] : [t(`${a}.ajeno`)]),
@@ -326,7 +347,7 @@ function losAcuerdos({ partida, pais }: Contexto): HTMLElement {
   );
 }
 
-function losFavores({ partida }: Contexto): HTMLElement {
+function losFavores(favores: readonly (readonly [string, string])[]): HTMLElement {
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'favores' },
@@ -335,7 +356,7 @@ function losFavores({ partida }: Contexto): HTMLElement {
     el(
       'ul',
       { class: 'organizaciones__sillas' },
-      ...Object.entries(partida.favores!).map(([id, hasta]) =>
+      ...favores.map(([id, hasta]) =>
         el(
           'li',
           { 'data-pais': id },

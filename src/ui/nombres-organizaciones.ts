@@ -1,15 +1,42 @@
 /** Cómo se cuenta lo que se propone y se vota en las organizaciones internacionales (Fase 61): nombres, noticias y agenda. */
+import type { NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoOrg } from '../sim/decidir-propuestas';
-import type { Org } from '../sim/organizaciones';
+import { orgsDe, type ClaseOrg, type Org, type TipoPropuesta } from '../sim/organizaciones';
+import type { Partida } from '../sim/partida';
 import type { MotivoGrave, QueSePide } from '../sim/votos-organizaciones';
 import { nombrePais } from './hechos-vista';
 
 const v = 'juego.organizaciones';
 const n = `${v}.noticia`;
+export const ICONO_CLASE_ORG: Record<ClaseOrg, NombreIcono> = {
+  mundo: 'mundo',
+  defensa: 'ejercito',
+  region: 'regiones',
+  economia: 'crecimiento',
+};
+export const ICONO_PROPUESTA: Record<TipoPropuesta, NombreIcono> = {
+  condena: 'megafono',
+  sancion: 'sancion',
+  levanta: 'hecho',
+  mision: 'casco',
+  ayuda: 'ayuda-exterior',
+  petroleo: 'barril',
+  acuerdo: 'pacto',
+};
+let mirada: { partida: string; org?: Org } = { partida: '' };
+/** Deja a la vista una organización (desde la lista, una noticia o la ficha de un país). */
+export function mirarOrg(partida: Partida, org: Org): void {
+  mirada = { partida: partida.id, org };
+}
+export const laMirada = (partida: Partida): Org =>
+  (mirada.partida === partida.id ? mirada.org : undefined) ??
+  orgsDe(partida, partida.jugador.paisId)[0] ??
+  'onu';
+
 export const siglasDe = (org: Org): string => t(`${v}.orgs.${org}.siglas`);
 /** «la OTAN», para meterlo en una frase. */
 export const laOrg = (org: Org): string => t(`${v}.orgs.${org}.la`);

@@ -66,7 +66,8 @@ import { vistaContraespionaje } from './contraespionaje-vista';
 import { mirarOperacion, vistaOperaciones } from './operaciones-vista';
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import { vistaEnVigor } from './en-vigor-vista';
-import { mirarOrg, orgsDeLaFicha, vistaOrganizaciones } from './organizaciones-vista';
+import { mirarOrg } from './nombres-organizaciones';
+import { orgsDeLaFicha, vistaMiembros, vistaOrganizacion } from './organizaciones-vista';
 import { mirarPropuesta, vistaVotaciones } from './votaciones-vista';
 import { vistaRedes, vistaServicio } from './secretos-vista';
 import { abrirReunion, olvidarReunion } from './reunion-vista';
@@ -92,6 +93,8 @@ import { crearLugares } from './lugares-accion';
 import { ACCION, ACCIONES, type TipoAccion } from '../sim/acciones-datos';
 import { refrescarDiarias, refrescarResumenes } from './vista-refrescable';
 import { consejoMinistros, estadoServicio, resumenMinisterio } from './resumen-ministerio';
+import { quitarDesplegables } from './desplegables';
+import { ponerDesplegables } from './desplegables-partida';
 import { elementoDeMinisterio, ponerContenido, ponerContenidoPestana } from './secciones';
 import { presupuestoMinisterio, refrescarPresupuestosMinisterio } from './presupuesto-ministerio';
 import { deudaTesoro, refrescarDeudaTesoro } from './deuda-tesoro';
@@ -1470,7 +1473,10 @@ export function abrirPantallaMapa(
     };
   };
   /** Lo que se vota o está en vigor en una organización (Fase 61). */
-  const verOrganizacion = (tipo: Acontecimiento['tipo'], { id, tipo: que, sale }: HechoOrg) => {
+  const verOrganizacion = (
+    tipo: Acontecimiento['tipo'],
+    { id, org, tipo: que, sale }: HechoOrg,
+  ) => {
     // (Lo aprobado que se queda un tiempo, en «En vigor».)
     const queda = sale && que !== 'condena' && que !== 'ayuda' && que !== 'levanta';
     const pestana = queda || /^(misionPaz|cedeOrg)$/.test(tipo) ? 'vigor' : 'votaciones';
@@ -1479,6 +1485,7 @@ export function abrirPantallaMapa(
       ir: `organizaciones/${pestana}`,
       alPulsar: () => {
         mirarPropuesta(partida!, id);
+        mirarOrg(partida!, org);
         void abrirElemento('organizaciones', pestana);
       },
     };
@@ -2348,12 +2355,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     ponerContenidoPestana('pactos', 'pactos', () => vistaPactos(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'presion', () => vistaPresion(deDiplomacia).elemento);
     ponerContenidoPestana('pactos', 'conflictos', () => vistaConflictos(deDiplomacia).elemento);
+    // Lo que se escoge en la lista de la izquierda en cada sección (ajuste f60-a1).
+    ponerDesplegables(partida);
     // Las organizaciones internacionales (Fase 61).
     ponerContenidoPestana(
       'organizaciones',
-      'organizaciones',
-      () => vistaOrganizaciones(deDiplomacia).elemento,
+      'resumen',
+      () => vistaOrganizacion(deDiplomacia).elemento,
     );
+    ponerContenidoPestana('organizaciones', 'miembros', () => vistaMiembros(deDiplomacia).elemento);
     ponerContenidoPestana(
       'organizaciones',
       'votaciones',
@@ -3100,7 +3110,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                     organizaciones: () =>
                       orgsDeLaFicha(partida, pais!.id, (org) => {
                         mirarOrg(partida, org);
-                        abrirElemento('organizaciones', 'organizaciones');
+                        abrirElemento('organizaciones', 'resumen');
                       }),
                     ...(pais!.id !== partida.jugador.paisId
                       ? {
@@ -3329,6 +3339,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     barraPartida?.destruir();
     carril.destruir();
     prepararDespacho({});
+    quitarDesplegables();
     prepararRespuestas(null);
     ponerContenido('efectos', null);
     ponerContenidoPestana('noticias', 'noticias', null);

@@ -2,7 +2,7 @@
  * Mundo › Organizaciones › Votaciones (Fase 61, tarea f61-t2): lo que se va a votar, qué haría cada país y por qué, el voto propio,
  * cómo convencer a los demás, y proponer algo nuevo.
  */
-import { icono, type NombreIcono } from '../av/iconos';
+import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
@@ -20,7 +20,7 @@ import {
 import { pesoEnElMundo } from '../sim/imagen';
 import {
   FICHAS_ORG,
-  orgsDe,
+  esMiembro,
   suspendido,
   TIPOS_PROPUESTA,
   vaPorSuCuenta,
@@ -61,10 +61,12 @@ import { boton, cifra, cifras, desplegable, nota, porCiento, titulo } from './go
 import { conSigno, nombrePais } from './hechos-vista';
 import {
   deQue,
+  ICONO_PROPUESTA,
+  laMirada,
   laOrg,
+  mirarOrg,
   nombreMotivoGrave,
   nombrePropuesta,
-  siglasDe,
 } from './nombres-organizaciones';
 import type { VistaRefrescable } from './vista-refrescable';
 import './estilos/tiendas.css';
@@ -72,15 +74,6 @@ import './estilos/organizaciones.css';
 
 const v = 'juego.organizaciones.votaciones';
 const tipos = 'juego.organizaciones.tipos';
-export const ICONO_PROPUESTA: Record<TipoPropuesta, NombreIcono> = {
-  condena: 'megafono',
-  sancion: 'sancion',
-  levanta: 'hecho',
-  mision: 'casco',
-  ayuda: 'ayuda-exterior',
-  petroleo: 'barril',
-  acuerdo: 'pacto',
-};
 /** Con más votantes, solo las banderas. */
 const MUCHOS = 40;
 
@@ -89,15 +82,23 @@ interface Mirada {
   /** La propuesta abierta y el país del que se mira el voto. */
   id?: string | undefined;
   pais?: string | undefined;
-  nueva: { org?: Org; tipo?: TipoPropuesta; a?: string; nivel?: number; acuerdo?: AcuerdoOrg };
+  nueva: { tipo?: TipoPropuesta; a?: string; nivel?: number; acuerdo?: AcuerdoOrg };
 }
 let mirada: Mirada = { partida: '', nueva: {} };
 /** Deja a la vista una propuesta (desde una noticia o la agenda). */
 export function mirarPropuesta(partida: Partida, id?: string): void {
+  const suya = [...(partida.propuestasOrg ?? []), ...(partida.votadas ?? [])].find(
+    (p) => p.id === id,
+  );
+  if (suya) mirarOrg(partida, suya.org);
   mirada = { partida: partida.id, id, nueva: {} };
 }
 /** Deja preparada una propuesta sobre un país. */
-export function prepararPropuesta(partida: Partida, nueva: Mirada['nueva']): void {
+export function prepararPropuesta(
+  partida: Partida,
+  { org, ...nueva }: Mirada['nueva'] & { org: Org },
+): void {
+  mirarOrg(partida, org);
   mirada = { partida: partida.id, nueva };
 }
 type ConVotos = Contexto & { decide: (accion: AccionOrg) => void };
@@ -121,14 +122,18 @@ export const vistaVotaciones = (opciones: OpcionesDiplomacia): VistaRefrescable 
   crearVistaOrg(opciones, 'organizaciones--votaciones', (contexto) => {
     const { partida, pais } = contexto;
     if (mirada.partida !== partida.id) mirada = { partida: partida.id, nueva: {} };
-    const todas = partida.propuestasOrg ?? [];
-    const suyas = todas.filter((p) => p.de === pais || leToca(partida, p));
-    const abierta = todas.find((p) => p.id === mirada.id) ?? suyas[0];
+    const org = laMirada(partida);
+    const suyas = (partida.propuestasOrg ?? []).filter((p) => p.org === org);
+    const abierta =
+      suyas.find((p) => p.id === mirada.id) ??
+      suyas.find((p) => p.de === pais || leToca(partida, p)) ??
+      suyas[0];
+    const votadas = (partida.votadas ?? []).filter((x) => x.org === org);
     return [
-      lasAbiertas(contexto, suyas, abierta),
+      lasAbiertas(contexto, org, suyas, abierta),
       ...(abierta ? [laVotacion(contexto, abierta)] : []),
-      proponer(contexto),
-      ...(partida.votadas?.length ? [lasUltimas(contexto)] : []),
+      proponer(contexto, org),
+      ...(votadas.length ? [lasUltimas(contexto, votadas)] : []),
     ];
   });
 
@@ -157,59 +162,58 @@ const mirar =
 
 // ── Lo que se va a votar ──
 
+/** ¿Espera el voto del país? */
+export const faltaElVoto = (partida: Partida, pais: string, p: PropuestaOrg): boolean =>
+  p.de !== pais && !p.voto && puedeVotar(partida, p);
+/** El botón de una propuesta: qué es y cuándo se vota. */
+export function tarjetaDePropuesta(
+  partida: Partida,
+  pais: string,
+  p: PropuestaOrg,
+  alPulsar: () => void,
+): HTMLElement {
+  const b = boton('', alPulsar, {
+    class: 'organizaciones__una',
+    'data-foco': `votacion-${p.id}`,
+  });
+  b.append(
+    icono(ICONO_PROPUESTA[p.tipo]),
+    el('strong', { title: nombrePropuesta(p) }, nombrePropuesta(p)),
+    el('small', {}, t(`${v}.linea`, { fecha: formatearFechaLarga(p.fecha) })),
+  );
+  if (faltaElVoto(partida, pais, p)) b.dataset.falta = '';
+  return b;
+}
 function lasAbiertas(
   contexto: ConVotos,
+  org: Org,
   suyas: readonly PropuestaOrg[],
   abierta: PropuestaOrg | undefined,
 ): HTMLElement {
   const { partida, pais } = contexto;
-  const otras = (partida.propuestasOrg ?? []).filter((p) => !suyas.includes(p));
-  const una = (p: PropuestaOrg): HTMLElement => {
-    const b = boton(
-      '',
-      mirar(contexto, () => {
-        mirada.id = p.id;
-        mirada.pais = undefined;
-      }),
-      {
-        class: 'organizaciones__una',
-        'aria-pressed': String(p === abierta),
-        'data-foco': `votacion-${p.id}`,
-      },
-    );
-    b.append(
-      icono(ICONO_PROPUESTA[p.tipo]),
-      el('strong', { title: nombrePropuesta(p) }, nombrePropuesta(p)),
-      el(
-        'small',
-        {},
-        t(`${v}.linea`, { siglas: siglasDe(p.org), fecha: formatearFechaLarga(p.fecha) }),
-      ),
-    );
-    if (p.de !== pais && !p.voto && puedeVotar(partida, p)) b.dataset.falta = '';
-    return b;
-  };
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'abiertas' },
     titulo(t(`${v}.titulo`), suyas.length),
-    nota(t(`${v}.${suyas.length ? 'nota' : 'ninguna'}`)),
+    nota(t(`${v}.${suyas.length ? 'nota' : 'ninguna'}`, { org: laOrg(org) })),
     ...(suyas.length
       ? [
           el(
             'div',
             { class: 'organizaciones__lista organizaciones__lista--ancha' },
-            ...suyas.map(una),
-          ),
-        ]
-      : []),
-    ...(otras.length
-      ? [
-          el('h4', { class: 'diplomacia__sub' }, t(`${v}.otras`)),
-          el(
-            'div',
-            { class: 'organizaciones__lista organizaciones__lista--ancha' },
-            ...otras.map(una),
+            ...suyas.map((p) => {
+              const b = tarjetaDePropuesta(
+                partida,
+                pais,
+                p,
+                mirar(contexto, () => {
+                  mirada.id = p.id;
+                  mirada.pais = undefined;
+                }),
+              );
+              b.setAttribute('aria-pressed', String(p === abierta));
+              return b;
+            }),
           ),
         ]
       : []),
@@ -543,20 +547,17 @@ function sugeridos(partida: Partida, yo: string, org: Org, tipo: TipoPropuesta):
     .slice(0, 6)
     .map(({ id }) => id);
 }
-function proponer(contexto: ConVotos): HTMLElement {
+function proponer(contexto: ConVotos, org: Org): HTMLElement {
   const { partida, pais, decide } = contexto;
   const f = `${v}.nueva`;
   const { nueva } = mirada;
-  const orgs = orgsDe(partida, pais).filter(
-    (org) => !suspendido(partida, org, pais) && Object.keys(FICHAS_ORG[org].propone).length,
-  );
-  const org = nueva.org && orgs.includes(nueva.org) ? nueva.org : orgs[0];
-  if (!org)
+  const dentro = esMiembro(partida, org, pais) && !suspendido(partida, org, pais);
+  if (!dentro || !Object.keys(FICHAS_ORG[org].propone).length)
     return el(
       'section',
       { class: 'banco__panel', 'data-parte': 'nueva' },
       titulo(t(`${f}.titulo`)),
-      nota(t(`${f}.sinOrgs`)),
+      nota(t(`${f}.${dentro ? 'nada' : 'fuera'}`, { org: laOrg(org) })),
     );
   const suyos = TIPOS_PROPUESTA.filter((x) => FICHAS_ORG[org].propone[x]);
   const tipo = nueva.tipo && suyos.includes(nueva.tipo) ? nueva.tipo : suyos[0]!;
@@ -573,7 +574,7 @@ function proponer(contexto: ConVotos): HTMLElement {
     ...(tipo === 'acuerdo' && acuerdo ? { acuerdo } : {}),
   };
   const poner = (cambio: Mirada['nueva']) =>
-    mirar(contexto, () => (mirada.nueva = { ...mirada.nueva, org, tipo, ...cambio }));
+    mirar(contexto, () => (mirada.nueva = { ...mirada.nueva, tipo, ...cambio }));
   const paises = Object.keys(partida.paises)
     .filter((id) => vaPorSuCuenta(id) && conDatos(partida.paises[id]))
     .map((id): [string, string] => [id, nombrePais(id)])
@@ -594,18 +595,14 @@ function proponer(contexto: ConVotos): HTMLElement {
     'section',
     { class: 'banco__panel', 'data-parte': 'nueva' },
     titulo(t(`${f}.titulo`)),
-    nota(t(`${f}.nota`)),
-    fila(
-      t(`${f}.donde`),
-      ...orgs.map((x) => pastilla(siglasDe(x), x === org, poner({ org: x }), `donde-${x}`)),
-    ),
+    nota(t(`${f}.nota`, { org: laOrg(org) })),
     fila(
       t(`${f}.que`),
       ...suyos.map((x) =>
         pastilla(
           t(`${tipos}.${x}.nombre`),
           x === tipo,
-          mirar(contexto, () => (mirada.nueva = { org, tipo: x })),
+          mirar(contexto, () => (mirada.nueva = { tipo: x })),
           `que-${x}`,
           icono(ICONO_PROPUESTA[x]),
         ),
@@ -742,7 +739,7 @@ function proponer(contexto: ConVotos): HTMLElement {
 
 // ── Lo que ya se ha votado ──
 
-function lasUltimas({ partida, pais }: ConVotos): HTMLElement {
+function lasUltimas({ pais }: ConVotos, votadas: readonly Votada[]): HTMLElement {
   const u = `${v}.ultimas`;
   const una = (x: Votada): HTMLElement => {
     const mio = VOTOS.find((voto) => x[voto].includes(pais));
@@ -758,7 +755,6 @@ function lasUltimas({ partida, pais }: ConVotos): HTMLElement {
           'small',
           {},
           [
-            siglasDe(x.org),
             formatearFechaLarga(x.fecha),
             t(`${u}.de`, { pais: nombrePais(x.de) }),
             ...(mio ? [t(`${u}.mio`, { voto: t(`${v}.votos.${mio}`).toLowerCase() })] : []),
@@ -781,10 +777,6 @@ function lasUltimas({ partida, pais }: ConVotos): HTMLElement {
     'section',
     { class: 'banco__panel', 'data-parte': 'ultimas' },
     titulo(t(`${u}.titulo`)),
-    el(
-      'ul',
-      { class: 'organizaciones__ultimas' },
-      ...[...partida.votadas!].reverse().slice(0, 10).map(una),
-    ),
+    el('ul', { class: 'organizaciones__ultimas' }, ...[...votadas].reverse().slice(0, 10).map(una)),
   );
 }

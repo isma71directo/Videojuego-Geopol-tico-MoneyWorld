@@ -4,7 +4,8 @@
  *
  * - **Carril:** a la izquierda de la pantalla, siempre a la vista, los 8 apartados. Un clic (o su
  *   letra: G, I, P, E, U, J, V y N) abre el despacho en ese apartado; otro lo cierra.
- * - **Lista:** los ministerios y secciones del apartado.
+ * - **Lista:** los ministerios y secciones del apartado. Algunas se despliegan: las organizaciones
+ *   del país, los países, las regiones… (`desplegables.ts`); las pestañas son las de lo escogido.
  * - **Centro:** lo elegido, con sus pestañas. Se abre por la primera que ya tiene contenido y
  *   recuerda la última que se miró.
  * - **Lateral:** los indicadores del país y las acciones (los da la pantalla del mapa).
@@ -14,6 +15,15 @@
 import { icono, type NombreIcono } from '../av/iconos';
 import { t } from '../i18n';
 import { alReves, animar, DURACIONES, retirar } from './componentes/animacion';
+import {
+  alCambiarLineas,
+  desplegableDe,
+  lineasDe,
+  seVe,
+  type Desplegable,
+  type GrupoLineas,
+  type Linea,
+} from './desplegables';
 import { indiceConTecla } from './componentes/geometria';
 import { ocultarInformacion } from './componentes/info';
 import { crearPestanas } from './componentes/pestanas';
@@ -63,6 +73,8 @@ let abierto: (Despacho & { ir(elemento: string): void; pintarLateral(): void }) 
 /** Lo último que se miró en cada apartado y la última pestaña de cada elemento. */
 const ultimoDe = new Map<string, string>();
 const pestanaDe = new Map<string, string>();
+/** Los grupos de los desplegables que el jugador ha abierto o recogido. */
+const abiertos = new Map<string, boolean>();
 const oyentes = new Set<() => void>();
 const avisar = (): void => oyentes.forEach((f) => f());
 
@@ -71,6 +83,7 @@ export function prepararDespacho(nuevo: EntornoDespacho): void {
   entorno = nuevo;
   ultimoDe.clear();
   pestanaDe.clear();
+  abiertos.clear();
 }
 
 export const apartadoDe = (elemento: string): string | null =>
@@ -99,7 +112,10 @@ export function refrescarLateral(): void {
 /** Abre un ministerio o una sección en el despacho (y el despacho, si está cerrado). */
 export function abrirElemento(elemento: string, pestana?: string): Despacho | null {
   if (!apartadoDe(elemento) || pestanasDe(elemento).length === 0) return null;
-  if (pestana) pestanaDe.set(elemento, pestana);
+  if (pestana) {
+    pestanaDe.set(elemento, pestana);
+    desplegableDe(elemento)?.aPestana?.(pestana);
+  }
   if (!despachoAbierto()) abierto = crearDespacho();
   else if (abierto!.actual === elemento && !pestana) return abierto;
   abierto!.ir(elemento);
@@ -110,7 +126,7 @@ export function abrirElemento(elemento: string, pestana?: string): Despacho | nu
 function centro(elemento: string): HTMLElement {
   const real = contenidoReal(elemento);
   if (real) return real;
-  const pestanas = pestanasDe(elemento);
+  const pestanas = pestanasDe(elemento).filter(({ id }) => seVe(elemento, id));
   const [unica] = pestanas;
   if (pestanas.length === 1 && unica) return contenidoDe(elemento, unica);
   const llenas = pestanas.filter((p) => pestanaLlena(elemento, p.id));
@@ -122,7 +138,7 @@ function centro(elemento: string): HTMLElement {
     })),
     {
       etiqueta: tituloElemento(elemento),
-      inicial: pestanaDe.get(elemento) ?? llenas[0]?.id,
+      inicial: (pestanas.find(({ id }) => id === pestanaDe.get(elemento)) ?? llenas[0])?.id,
       alCambiar: (id) => pestanaDe.set(elemento, id),
     },
   );
@@ -147,6 +163,85 @@ function recorrer(evento: KeyboardEvent, botones: readonly HTMLButtonElement[]):
   evento.preventDefault();
   botones.forEach((boton, i) => (boton.tabIndex = i === destino ? 0 : -1));
   botones[destino]!.focus();
+}
+
+/** La cabecera: la sección y lo escogido en su desplegable. */
+function ponerTitulo(titulo: HTMLElement, elemento: string, d: Desplegable | undefined): void {
+  const linea = d && lineasDe(d).find(({ id }) => id === d.elegida());
+  titulo.replaceChildren(
+    tituloElemento(elemento),
+    ...(linea
+      ? [el('span', { class: 'despacho__escogido' }, ` › ${linea.titulo ?? linea.nombre}`)]
+      : []),
+  );
+}
+/** Las líneas de un desplegable, debajo de su sección. */
+function crearLineas(
+  elemento: string,
+  desplegable: Desplegable,
+  { escoger, repintar }: { escoger: (id: string) => void; repintar: () => void },
+): HTMLElement {
+  const elegida = desplegable.elegida();
+  const una = ({ id, nombre, titulo, dibujo, detalle, tono, avisa }: Linea): HTMLElement => {
+    const boton = el(
+      'button',
+      {
+        class: 'despacho__linea',
+        type: 'button',
+        'data-linea': id,
+        title: [titulo ?? nombre, avisa].filter(Boolean).join(' · '),
+        ...(id === elegida ? { 'aria-current': 'true' } : {}),
+        ...(avisa ? { 'data-avisa': '' } : {}),
+      },
+      dibujo(),
+      el('span', {}, nombre),
+      detalle ? el('small', tono ? { 'data-tono': tono } : {}, detalle) : null,
+      avisa ? el('span', { class: 'oculto-visual' }, avisa) : null,
+    );
+    boton.addEventListener('click', () => escoger(id));
+    return el('li', {}, boton);
+  };
+  const uno = ({ id, titulo, lineas, cerrado }: GrupoLineas): Hijo[] => {
+    if (!lineas.length) return [];
+    if (!titulo) return lineas.map(una);
+    const clave = `${elemento}/${id}`;
+    const abierto = abiertos.get(clave) ?? (!cerrado || lineas.some((x) => x.id === elegida));
+    const boton = el(
+      'button',
+      {
+        class: 'despacho__grupo',
+        type: 'button',
+        'data-linea': `grupo-${id}`,
+        'aria-expanded': String(abierto),
+      },
+      el('span', {}, titulo),
+      el('small', {}, String(lineas.length)),
+    );
+    boton.addEventListener('click', () => {
+      abiertos.set(clave, !abierto);
+      sonar('boton');
+      repintar();
+    });
+    return [el('li', {}, boton), ...(abierto ? lineas.map(una) : [])];
+  };
+  const { otras } = desplegable;
+  const lista = otras
+    ? el(
+        'select',
+        { class: 'despacho__otras', 'aria-label': otras.texto, 'data-linea': 'otras' },
+        el('option', { value: '' }, otras.texto),
+        ...otras.opciones().map(([id, nombre]) => el('option', { value: id }, nombre)),
+      )
+    : null;
+  lista?.addEventListener('change', () => {
+    if (lista.value) escoger(lista.value);
+  });
+  return el(
+    'ul',
+    { class: 'despacho__lineas', 'aria-label': tituloElemento(elemento) },
+    ...desplegable.grupos().flatMap(uno),
+    lista ? el('li', {}, lista) : null,
+  );
 }
 
 function crearDespacho(): NonNullable<typeof abierto> {
@@ -196,7 +291,48 @@ function crearDespacho(): NonNullable<typeof abierto> {
     lateral,
   );
 
-  const botones = (): HTMLButtonElement[] => [...lista.querySelectorAll('button')];
+  const botones = (): HTMLButtonElement[] => [
+    ...lista.querySelectorAll<HTMLButtonElement>('.despacho__elemento'),
+  ];
+  /** El desplegable de la sección a la vista: se recoge pulsándola otra vez. */
+  let recogido = false;
+  const pintarDesplegable = (): void => {
+    const foco = lista.contains(document.activeElement)
+      ? (document.activeElement as HTMLElement).dataset.linea
+      : undefined;
+    lista.querySelector('.despacho__lineas')?.remove();
+    const desplegable = desplegableDe(actual);
+    for (const boton of botones()) {
+      const suyo = boton.dataset.elemento!;
+      if (!desplegableDe(suyo)) continue;
+      boton.setAttribute('aria-expanded', String(suyo === actual && !recogido));
+    }
+    ponerTitulo(titulo, actual, desplegable);
+    if (!desplegable || recogido) return;
+    const lineas = crearLineas(actual, desplegable, {
+      escoger: (id) => {
+        if (id === desplegable.elegida()) return;
+        sonar('despachoIr');
+        desplegable.elegir(id);
+        verLoEscogido();
+      },
+      repintar: pintarDesplegable,
+    });
+    botones()
+      .find((x) => x.dataset.elemento === actual)
+      ?.after(lineas);
+    if (foco !== undefined)
+      [...lineas.querySelectorAll<HTMLElement>('[data-linea]')]
+        .find((x) => x.dataset.linea === foco)
+        ?.focus({ preventScroll: true });
+  };
+  const verLoEscogido = (): void => {
+    cuerpo.replaceChildren(centro(actual));
+    cuerpo.scrollTop = 0;
+    pintarDesplegable();
+    pintarLateral();
+    void animar(cuerpo, [{ opacity: 0 }, { opacity: 1 }], DURACIONES.pestana);
+  };
   const pintarNotas = (): void => {
     for (const boton of botones()) {
       boton.querySelector('.despacho__nota')?.remove();
@@ -206,6 +342,7 @@ function crearDespacho(): NonNullable<typeof abierto> {
   };
   const pintarLateral = (): void => {
     pintarNotas();
+    if (!lista.querySelector('select:focus')) pintarDesplegable();
     const hijos = entorno.lateral?.(actual) ?? [];
     lateral.hidden = hijos.length === 0;
     elemento.classList.toggle('despacho--sin-lateral', lateral.hidden);
@@ -216,6 +353,7 @@ function crearDespacho(): NonNullable<typeof abierto> {
   const ir = (destino: string): void => {
     const apartado = apartadoDe(destino)!;
     const cambiaApartado = apartadoDe(actual) !== apartado;
+    if (actual !== destino) recogido = false;
     actual = destino;
     ultimoDe.set(apartado, destino);
     elemento.dataset.actual = destino;
@@ -231,7 +369,13 @@ function crearDespacho(): NonNullable<typeof abierto> {
             el('span', {}, nombreElemento(id).replace(/(Teleco|Adminis)(muni|tra)/, '$1\u00ad$2')),
           );
           boton.addEventListener('click', () => {
-            if (id === actual) return;
+            if (id === actual) {
+              if (!desplegableDe(id)) return;
+              recogido = !recogido;
+              sonar('boton');
+              pintarDesplegable();
+              return;
+            }
             sonar('despachoIr');
             ir(id);
           });
@@ -245,16 +389,19 @@ function crearDespacho(): NonNullable<typeof abierto> {
       else boton.removeAttribute('aria-current');
       boton.tabIndex = elegido ? 0 : -1;
     }
-    titulo.textContent = tituloElemento(destino);
     iconoTitulo.replaceChildren(icono(iconoElemento(destino)!));
     cuerpo.replaceChildren(centro(destino));
     cuerpo.scrollTop = 0;
+    pintarDesplegable();
     pintarLateral();
     void animar(cuerpo, [{ opacity: 0 }, { opacity: 1 }], DURACIONES.pestana);
     avisar();
   };
 
-  lista.addEventListener('keydown', (evento) => recorrer(evento, botones()));
+  lista.addEventListener('keydown', (evento) =>
+    recorrer(evento, [...lista.querySelectorAll('button')]),
+  );
+  const dejarDeMirar = alCambiarLineas(pintarDesplegable);
   // Cualquier botón con «data-ir» (un ministerio del Consejo, una acción del lateral) lleva a él.
   elemento.addEventListener('click', (evento) => {
     const destino = (evento.target as Element).closest<HTMLElement>('[data-ir]')?.dataset.ir;
@@ -276,6 +423,7 @@ function crearDespacho(): NonNullable<typeof abierto> {
     if (abierto?.elemento !== elemento) return;
     abierto = null;
     window.removeEventListener('resize', alCambiarPantalla);
+    dejarDeMirar();
     ocultarInformacion();
     retirar(elemento, alReves(FOTOGRAMAS_DESPACHO), DURACIONES.cerrarVentana, alInstante);
     entorno.alCambiar?.(0);

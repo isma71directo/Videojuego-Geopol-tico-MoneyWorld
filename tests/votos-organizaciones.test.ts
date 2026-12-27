@@ -25,7 +25,14 @@ import { sumarMeses } from '../src/sim/efectos';
 import { fechasSenaladas } from '../src/sim/fechas-senaladas';
 import { archivoDe, aTexto, deTexto } from '../src/sim/guardado';
 import { mapaDe } from '../src/sim/libre-comercio';
-import { consejoDe, FICHAS_ORG, FIJOS, ORGS, TIPOS_PROPUESTA } from '../src/sim/organizaciones';
+import {
+  consejoDe,
+  FICHAS_ORG,
+  FIJOS,
+  ORGS,
+  TIPOS_PROPUESTA,
+  type Org,
+} from '../src/sim/organizaciones';
 import { crearMotor } from '../src/sim/motor';
 import { crearPartida, type Partida } from '../src/sim/partida';
 import { apuntarEntre, relacionEntre } from '../src/sim/relaciones';
@@ -46,6 +53,7 @@ import type { OpcionesDiplomacia } from '../src/ui/diplomacia-vista';
 import { vistaEnVigor } from '../src/ui/en-vigor-vista';
 import { entradasDe } from '../src/ui/entradas-agenda';
 import { detalleDe, titularDe } from '../src/ui/hechos-vista';
+import { mirarOrg } from '../src/ui/nombres-organizaciones';
 import { mirarPropuesta, prepararPropuesta, vistaVotaciones } from '../src/ui/votaciones-vista';
 
 const conjunto = JSON.parse(readFileSync('public/data/paises-2010.json', 'utf8')) as ConjuntoPaises;
@@ -554,16 +562,25 @@ describe('las pantallas', () => {
     for (const acuerdo of ['estimulo', 'banca', 'paraisos', 'comercio'] as const)
       aprobar(partida, 'USA', { org: 'g20', tipo: 'acuerdo', acuerdo });
     partida.favores = { USA: '2011-01-01' };
-    const { elemento, foco, parte } = abrir(partida, vistaEnVigor);
-    for (const que of ['castigos', 'misiones', 'petroleo', 'acuerdos', 'favores'])
-      expect(parte(que), que).toBeTruthy();
-    foco(`saltar-${partida.castigos![0]!.id}`).click();
+    /** Lo de cada organización, en la suya. */
+    const de = (org: Org, ...partes: string[]) => {
+      mirarOrg(partida, org);
+      const visto = abrir(partida, vistaEnVigor);
+      const hay = [...visto.elemento.querySelectorAll<HTMLElement>('[data-parte]')];
+      expect(hay.map((x) => x.dataset.parte)).toEqual(partes);
+      expect(visto.elemento.textContent).not.toMatch(SUELTO);
+      return visto;
+    };
+    const onu = de('onu', 'castigos', 'misiones', 'favores');
+    onu.foco(`saltar-${partida.castigos![0]!.id}`).click();
     expect(partida.castigos![0]!.quienes).not.toContain('SAU');
-    foco('opep-saltar').click();
-    expect(partida.opep!.trampa).toEqual(['SAU']);
-    foco(`soldados-${partida.misionesPaz![0]!.id}-1`).click();
+    onu.foco(`soldados-${partida.misionesPaz![0]!.id}-1`).click();
     expect(partida.misionesPaz![0]!.soldados).toBe(1);
-    expect(elemento.textContent).not.toMatch(SUELTO);
+    de('opep', 'petroleo').foco('opep-saltar').click();
+    expect(partida.opep!.trampa).toEqual(['SAU']);
+    de('g20', 'acuerdos', 'favores');
+    de('otan', 'nada');
+    mirarOrg(partida, 'onu');
     partida.jugador.paisId = 'IRN';
     expect(abrir(partida, vistaEnVigor).foco(`ceder-${partida.castigos![0]!.id}`)).toBeTruthy();
   });
