@@ -16934,7 +16934,7 @@
           "siglas": "Unión Africana",
           "la": "la Unión Africana",
           "nombre": "Unión Africana",
-          "que": "Los países de África. Puede sancionar, enviar misiones de paz y suspender a quien da un golpe de Estado."
+          "que": "Los países de África. Puede sancionar, enviar misiones de paz y suspender a quien reprime a su población."
         },
         "asean": {
           "siglas": "ASEAN",
@@ -17329,7 +17329,8 @@
           "de": "propuesta de {pais}",
           "mio": "voto propio: {voto}",
           "si": "Aprobada",
-          "no": "Rechazada"
+          "no": "Rechazada",
+          "ver": "Ver el recuento"
         }
       },
       "vigor": {

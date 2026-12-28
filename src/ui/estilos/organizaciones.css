@@ -405,11 +405,6 @@
 }
 
 .organizaciones__ultimas > li {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: center;
-  padding: 6px 9px;
   background: var(--panel-1);
   border: 1px solid var(--borde);
   border-inline-start: 3px solid var(--peligro);
@@ -420,7 +415,32 @@
   border-inline-start-color: var(--hecha);
 }
 
-.organizaciones__ultimas > li > span {
+.organizaciones__pasada {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  inline-size: 100%;
+  padding: 6px 9px;
+  font: inherit;
+  color: var(--texto);
+  text-align: start;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.organizaciones__pasada:hover,
+.organizaciones__pasada[aria-expanded='true'] {
+  background: var(--superficie-2);
+}
+
+.organizaciones__ultimas .escena-votacion {
+  margin-block: 0;
+  border-radius: 0;
+}
+
+.organizaciones__pasada > span {
   display: grid;
   gap: 2px;
   min-inline-size: 0;
@@ -432,7 +452,7 @@
   color: var(--texto-suave);
 }
 
-.organizaciones__ultimas svg,
+.organizaciones__pasada > svg,
 .organizaciones__cabeza svg {
   inline-size: 22px;
   block-size: 22px;
@@ -597,4 +617,27 @@
 
 .organizaciones--cargos [data-parte='campana'] .tiendas__salidas {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}
+
+/* El emblema junto al nombre. */
+.organizaciones__portada {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.organizaciones__portada > div {
+  min-inline-size: 0;
+}
+
+.organizaciones__ficha .boton {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.organizaciones__portada .gob__titulo {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }

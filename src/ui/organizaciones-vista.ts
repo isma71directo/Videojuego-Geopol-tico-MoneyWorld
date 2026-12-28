@@ -24,6 +24,7 @@ import {
 } from '../sim/organizaciones';
 import type { Partida } from '../sim/partida';
 import { opinionEntre } from '../sim/relaciones';
+import { emblemaOrg } from './componentes/emblema-org';
 import {
   bandera,
   crearDiplomacia,
@@ -92,8 +93,12 @@ function laFicha({ partida, pais }: Contexto, org: Org): HTMLElement {
   return el(
     'section',
     { class: 'banco__panel', 'data-parte': 'ficha' },
-    titulo(t(`${v}.orgs.${org}.nombre`)),
-    nota(t(`${v}.orgs.${org}.que`)),
+    el(
+      'div',
+      { class: 'organizaciones__portada' },
+      emblemaOrg(org, 64),
+      el('div', {}, titulo(t(`${v}.orgs.${org}.nombre`)), nota(t(`${v}.orgs.${org}.que`))),
+    ),
     el(
       'p',
       { class: 'organizaciones__estado', 'data-estado': estado },
@@ -152,12 +157,14 @@ export function orgsDeLaFicha(
       el(
         'dd',
         {},
-        ...suyas.map((org) =>
-          boton(siglasDe(org), () => abrir(org), {
+        ...suyas.map((org) => {
+          const b = boton(siglasDe(org), () => abrir(org), {
             class: 'boton boton--pequeno',
             title: t(`${v}.orgs.${org}.nombre`),
-          }),
-        ),
+          });
+          b.prepend(emblemaOrg(org, 16));
+          return b;
+        }),
       ),
     ),
   ];

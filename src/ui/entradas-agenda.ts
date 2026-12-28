@@ -89,7 +89,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   votacionOrg: 'urna',
   reunionOrg: 'organizaciones',
   eleccionOrg: 'urna',
-  miembroOrg: 'entrada',
+  miembroOrg: 'apreton',
   tratado: 'tratado',
   votacion: 'urna',
   tribunales: 'ley',

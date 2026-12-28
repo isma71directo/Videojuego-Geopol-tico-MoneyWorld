@@ -7,25 +7,13 @@ import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import type { EleccionOrg, HechoEleccion } from '../sim/elecciones-organizaciones';
 import type { Requisito } from '../sim/miembros-organizaciones';
-import {
-  FICHAS_ORG,
-  orgsDe,
-  type ClaseOrg,
-  type Org,
-  type TipoPropuesta,
-} from '../sim/organizaciones';
+import { FICHAS_ORG, orgsDe, type Org, type TipoPropuesta } from '../sim/organizaciones';
 import type { Partida } from '../sim/partida';
 import type { MotivoGrave, QueSePide } from '../sim/votos-organizaciones';
 import { nombrePais } from './hechos-vista';
 
 const v = 'juego.organizaciones';
 const n = `${v}.noticia`;
-export const ICONO_CLASE_ORG: Record<ClaseOrg, NombreIcono> = {
-  mundo: 'mundo',
-  defensa: 'ejercito',
-  region: 'regiones',
-  economia: 'crecimiento',
-};
 export const ICONO_PROPUESTA: Record<TipoPropuesta, NombreIcono> = {
   condena: 'megafono',
   sancion: 'sancion',
@@ -34,7 +22,7 @@ export const ICONO_PROPUESTA: Record<TipoPropuesta, NombreIcono> = {
   ayuda: 'ayuda-exterior',
   petroleo: 'barril',
   acuerdo: 'pacto',
-  entra: 'entrada',
+  entra: 'apreton',
   suspende: 'pausa',
   readmite: 'hecho',
   expulsa: 'salir',

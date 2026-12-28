@@ -1924,7 +1924,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas (hechas: v0.59.0).
 - **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos (hechas: v0.60.0).
 - **Organizaciones (estado de 2010):** ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, Unión Africana, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial, OMC.
-  - Votaciones (resoluciones de la ONU, sanciones, adhesiones), requisitos de entrada y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…).
+  - Votaciones (resoluciones de la ONU, sanciones, adhesiones) y requisitos de entrada (hechos: v0.62.0), y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…; Fase 62).
 - **Imagen internacional:** derechos humanos, democracia, fiabilidad. Afecta a la inversión, el turismo y los apoyos.
 
 **Relaciones e imagen (v0.59.0), en Mundo › Diplomacia.** La relación entre dos países es una suma, y cada punto tiene su motivo:
@@ -1979,6 +1979,30 @@ campaña. La capa «Relaciones» del mapa enseña cómo se lleva cada país con 
 
 Los demás países hacen lo mismo entre ellos, con poca frecuencia. Las visitas, las cumbres y las firmas tienen su escena, que se abre
 al pulsar la noticia. Los parámetros están en `src/sim/config/diplomacia.json`, `pactos-paises.json` y `tension.json`.
+
+**Organizaciones internacionales (v0.62.0), en Mundo › Organizaciones**
+
+- **Son 17,** con sus miembros de 2010, su sede, su cuota, sus reuniones (salen en la agenda) y quién las dirige.
+- **Propuestas:** según la organización, condenar, poner o quitar sanciones, enviar una misión de paz, dar ayuda, cambiar la producción
+  de petróleo, firmar un acuerdo económico, y dejar entrar, suspender, readmitir o expulsar a un país. Se votan en la siguiente reunión.
+- **Cómo se vota:** mayoría, dos tercios, unanimidad, según el peso de cada uno o en el Consejo de Seguridad (nueve de quince y ningún
+  veto). Cada país suma motivos: su relación con cada parte, lo que ha hecho el acusado, lo que le vende, sus libertades, quién lo
+  propone y quién dirige la organización. Se ven todos antes de votar, con la probabilidad de cada voto.
+- **Convencer a otros:** con la buena relación, con dinero o con un acuerdo; cada medio tiene su coste y puede fallar. Votar a favor o
+  en contra cambia la relación con quien propone y con el país del que se habla.
+- **Lo aprobado:** las sanciones, el petróleo y los acuerdos obligan. No cumplirlos baja la imagen y la relación con los demás, y puede
+  acabar en una suspensión. Proponer mucho en un año cansa a los demás.
+- **Consejo de Seguridad:** cinco países con veto y diez que se escogen por dos años, cinco cada año y por zonas.
+- **Entrar:** requisitos de lugar, libertades, cuentas, calma y otros; después votan los miembros y hay un plazo. Se mira otra vez al
+  acabar. **Salir** tiene un aviso previo, durante el que se puede dar marcha atrás.
+- **Suspender o expulsar:** por reprimir a la población, romper relaciones sin motivo o saltarse lo pactado en la OPEP (los golpes de
+  Estado se sumarán cuando existan en el juego). El país suspendido no vota ni propone.
+- **Quién dirige cada organización** se vota al acabar cada mandato. Se puede presentar un candidato y pagarle una campaña de tres
+  tamaños; si gana, las propuestas del país tienen más apoyo.
+
+Los demás países proponen, votan, entran, salen y se presentan con las mismas reglas. Cada organización tiene un emblema propio y las
+votaciones, una sala donde se encienden los votos uno a uno. Los parámetros están en `src/sim/config/organizaciones.json`,
+`votos-organizaciones.json`, `miembros-organizaciones.json` y `elecciones-organizaciones.json`.
 
 ### 6.20 Ejército y guerras
 
@@ -3165,7 +3189,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 1. ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010.
 2. Propuestas y votaciones, con lo que votaría cada país y cómo convencerlo; las reuniones salen en la agenda.
 3. Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización.
-4. **Audiovisual:** emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada.
+4. **Audiovisual:** un emblema propio para cada organización (ninguno es el oficial) y sala de votación animada.
 
 **Tests:** los miembros de cada organización coinciden con los de 2010.
 **Prueba en el PC:** proponer sanciones en el Consejo de Seguridad y ver el veto.
@@ -4149,6 +4173,14 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 27/12/2026 | Los agentes presos se pueden cambiar, soltar o traer pagando, y un ataque con autor conocido es motivo para presionar a ese país | Mecánica añadida: da una salida a los agentes perdidos y algo que ganar al detener a los de fuera. | 6.21, 6.19 |
 | 27/12/2026 | La ventana de una noticia lleva un botón a la pantalla donde se decide | Algunas noticias pedían una respuesta y no decían dónde; el jugador quiere tenerlo todo a un clic. | 8 |
 | 28/12/2026 | Desplegables en la lista del despacho: se escoge la organización, el país, la región, el sector… y las pestañas son las de lo escogido; lo común va en «General». Regla para todas las pantallas nuevas | Petición del jugador (27/12/2026): sin ellos no quedaba claro de qué se estaba viendo cada pestaña. | 7 |
+| 28/12/2026 | Las propuestas de una organización tienen fecha en la agenda; antes se ve qué votaría cada país y por qué, y se le puede convencer (pregunta 90) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 8 |
+| 28/12/2026 | Lo que se puede proponer depende de la organización: sanciones, condenas, misiones de paz, ayuda, petróleo, acuerdos y miembros (pregunta 91) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Consejo de Seguridad con cinco países con veto y diez que cambian cada dos años; se puede presentar la candidatura (pregunta 92) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Se puede entrar y salir de las organizaciones, con requisitos, votación y plazo; un país puede acabar suspendido o expulsado (pregunta 93) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | No cumplir lo votado es posible, pero baja la imagen y la relación con los demás (pregunta 94) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Se vota quién dirige cada organización, con candidato propio (pregunta 95) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Campañas de tres tamaños para las candidaturas, y marcha atrás antes de que acabe el plazo de una salida | Mecánicas añadidas: dan algo que decidir mientras se espera la votación. | 6.19 |
+| 28/12/2026 | Emblemas propios para todas las organizaciones, en lugar de los oficiales; la sala de votación se puede volver a ver desde las últimas votaciones y desde la noticia | Los oficiales no tienen una licencia clara; parte audiovisual de la fase. | 6.19, 7.1, 9 |
 
 ---
 

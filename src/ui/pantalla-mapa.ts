@@ -2669,7 +2669,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** La ventana de una noticia. */
   function abrirNoticia(hecho: Acontecimiento): void {
     if (partida && esDeFirma(hecho)) mostrarFirma(partida, hecho);
-    else if (partida && mostrarMomento(partida, hecho)) return;
+    else if (partida && mostrarMomento(partida, hecho, accionDe({ hecho }))) return;
     else if (hecho.votacion) abrirVotacion(hecho);
     else abrirRespuesta(hecho.pais, hecho.id);
   }

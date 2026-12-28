@@ -1,0 +1,104 @@
+{
+  "$comentario": "Los emblemas de las organizaciones internacionales (Fase 61, tarea f61-t4): propios, dibujados con código sobre un cuadro de 48 × 48; ninguno es el oficial. «forma»: el contorno; «color»: el fondo; «lleno» y «linea»: el dibujo en claro; «oro»: en dorado; «aro»: un círculo de puntos dorados (cuántos, a qué distancia del centro y su tamaño).",
+  "formas": {
+    "circulo": "M24 3a21 21 0 1 1 0 42a21 21 0 1 1 0-42z",
+    "escudo": "M24 3l18 6v14c0 11-7.5 18.5-18 22C13.5 41.5 6 34 6 23V9z",
+    "hexagono": "M24 3l18.5 10.5v21L24 45 5.5 34.5v-21z",
+    "cuadro": "M11 4h26a7 7 0 0 1 7 7v26a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z"
+  },
+  "emblemas": {
+    "onu": {
+      "forma": "circulo",
+      "color": "#2f7fc4",
+      "linea": "M24 11.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 1 1 0-25M11.5 24h25M24 11.5c-7.5 7-7.5 18 0 25M24 11.5c7.5 7 7.5 18 0 25"
+    },
+    "ue": {
+      "forma": "circulo",
+      "color": "#26409a",
+      "linea": "M13.5 30h21M15.5 30c0-14 17-14 17 0M20 29v-7M24 29v-9M28 29v-7",
+      "aro": [12, 16.5, 1.5]
+    },
+    "otan": {
+      "forma": "escudo",
+      "color": "#1d4e86",
+      "linea": "M12 33c4-3.4 8-3.4 12 0s8 3.4 12 0M12 26.5c4-3.4 8-3.4 12 0s8 3.4 12 0",
+      "oro": "M24 9l2.2 4.5 5 .7-3.6 3.5.9 4.9L24 20.3l-4.5 2.3.9-4.9-3.6-3.5 5-.7z"
+    },
+    "otsc": {
+      "forma": "escudo",
+      "color": "#8c2f39",
+      "lleno": "M15.5 35V22H14v-8h4.5v3.5h3V14h5v3.5h3V14H34v8h-1.500v13H27v-6a3 3 0 0 0-6 0v6z"
+    },
+    "unionAfricana": {
+      "forma": "circulo",
+      "color": "#2e7d4f",
+      "lleno": "M21 36l1.500-12h3L27 36zM11 22c0-3.500 2.500-5.500 5.500-5.500 1.500-3.500 4.300-5 7.500-5s6 1.500 7.500 5c3 0 5.500 2 5.500 5.500 0 2.500-5 4-13 4s-13-1.500-13-4z",
+      "linea": "M14 36.500h20"
+    },
+    "asean": {
+      "forma": "hexagono",
+      "color": "#c0572a",
+      "linea": "M24 34c-5.500-5-6.500-13 0-21c6.500 8 5.500 16 0 21M24 34c-8.500 0-12.500-5-13.500-12.500c6.500 0 11 4.500 13.500 12.500M24 34c8.500 0 12.500-5 13.500-12.500c-6.500 0-11 4.500-13.500 12.500"
+    },
+    "mercosur": {
+      "forma": "circulo",
+      "color": "#2a7f9e",
+      "oro": "M14.500 25.500a9.500 9.500 0 0 1 19 0z",
+      "linea": "M11.500 31c4-3 8-3 12.500 0s8.500 3 12.500 0M16 37c2.700-2 5.300-2 8 0s5.300 2 8 0"
+    },
+    "oea": {
+      "forma": "cuadro",
+      "color": "#3b5fa5",
+      "linea": "M8.500 24a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0-13 0M17.500 24a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0-13 0M26.500 24a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0-13 0"
+    },
+    "ligaArabe": {
+      "forma": "circulo",
+      "color": "#1f6f5c",
+      "linea": "M15 36.500h4V27a9 9 0 1 1 10 0v9.500h4",
+      "oro": "M24 14l1.500 2h2.500v2.500l2 1.500-2 1.500V24h-2.500L24 26l-1.500-2H20v-2.500L18 20l2-1.500V16h2.500z"
+    },
+    "opep": {
+      "forma": "hexagono",
+      "color": "#2b4f74",
+      "lleno": "M24 9.500c5.500 7.500 9 12 9 17a9 9 0 0 1-18 0c0-5 3.500-9.500 9-17z",
+      "hueco": "M19.500 27a4.500 4.500 0 0 0 4.500 4.500"
+    },
+    "ocs": {
+      "forma": "hexagono",
+      "color": "#4b6a3a",
+      "linea": "M9.500 33l9-15 6 9 4.500-6.500L38.500 33z"
+    },
+    "g8": {
+      "forma": "cuadro",
+      "color": "#5b4b8a",
+      "lleno": "M24 17a7 7 0 1 1 0 14a7 7 0 1 1 0-14z",
+      "aro": [8, 14, 2.6]
+    },
+    "g20": {
+      "forma": "cuadro",
+      "color": "#8a5a2b",
+      "lleno": "M24 15a9 9 0 1 1 0 18a9 9 0 1 1 0-18z",
+      "aro": [20, 15.5, 1.7]
+    },
+    "bric": {
+      "forma": "cuadro",
+      "color": "#a5432f",
+      "lleno": "M9 14.500h14v8.500H9zM25 14.500h14v8.500H25zM9 25h9v8.500H9zM20 25h19v8.500H20z"
+    },
+    "fmi": {
+      "forma": "circulo",
+      "color": "#6b6f2a",
+      "linea": "M24 11.500v24M17 35.500h14M13 16h22M13 16l-4 9.500h8zM35 16l-4 9.500h8z"
+    },
+    "bancoMundial": {
+      "forma": "cuadro",
+      "color": "#2f6f7d",
+      "lleno": "M24 10l14.500 7.500V21h-29v-3.500zM12.500 23h4v9h-4zM22 23h4v9h-4zM31.500 23h4v9h-4zM9.500 34h29v3.500h-29z"
+    },
+    "omc": {
+      "forma": "circulo",
+      "color": "#7a3f6b",
+      "linea": "M12 18.500h22M29 13l5.500 5.500L29 24M36 30H14M19 24.500L13.500 30l5.500 5.500"
+    }
+  }
+}

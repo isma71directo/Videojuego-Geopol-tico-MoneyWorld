@@ -7,6 +7,25 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.62.0 - 2026-12-28
+
+Fase 61: organizaciones internacionales.
+
+### Añadido
+
+- **Mundo › Organizaciones:** la ONU, la Unión Europea, la OTAN, la OTSC, la Unión Africana, la ASEAN, Mercosur, la OEA, la Liga Árabe, la OPEP, la OCS, el G8, el G20, los BRIC, el FMI, el Banco Mundial y la OMC, con sus miembros de 2010.
+- **Votaciones:** cada propuesta tiene su fecha en la agenda. Antes se ve qué votaría cada país y por qué, y se le puede convencer con dinero, con acuerdos o por la buena relación.
+- **Qué se propone:** sanciones, condenas, misiones de paz, ayuda, la producción de petróleo y acuerdos económicos, según la organización.
+- **Consejo de Seguridad:** quince países, cinco con veto. Los otros diez cambian cada dos años y se puede presentar la candidatura del país.
+- **Lo que se aprueba:** se puede cumplir o no. No cumplirlo baja la imagen y la relación con los demás.
+- **Entrar y salir:** cada organización tiene sus requisitos y sus miembros votan. También se puede salir, y a quien reprime a su población, rompe relaciones sin motivo o se salta lo pactado en la OPEP lo pueden suspender o expulsar.
+- **Cargos:** se vota quién dirige cada organización, con candidato propio y campaña.
+- **Audiovisual:** un emblema propio para cada organización y una sala de votación donde se encienden los votos. Las votaciones pasadas se pueden volver a ver.
+
+### Cambiado
+
+- Las normas de la Organización Mundial del Comercio sobre los aranceles se aplican solo mientras el país es miembro.
+
 ## 0.61.1 - 2026-12-28
 
 Desplegables en la lista de la izquierda, a petición del jugador.

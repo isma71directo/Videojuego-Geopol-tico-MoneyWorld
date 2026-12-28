@@ -714,7 +714,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   mediaConflicto: 'mediacion',
   propuestaOrg: 'organizaciones',
   votacionOrg: 'urna',
-  miembroOrg: 'entrada',
+  miembroOrg: 'apreton',
   eleccionOrg: 'urna',
   misionPaz: 'casco',
   cedeOrg: 'mediacion',

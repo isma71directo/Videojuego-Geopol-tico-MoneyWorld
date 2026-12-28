@@ -302,7 +302,7 @@ interface Cambio {
 }
 const ICONO_CAMBIO: Record<Cambio['que'], NombreIcono> = {
   pide: 'urna',
-  viene: 'entrada',
+  viene: 'apreton',
   va: 'salir',
   entro: 'hecho',
   salio: 'salir',

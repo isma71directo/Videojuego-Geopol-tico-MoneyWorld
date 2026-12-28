@@ -6,7 +6,7 @@ import { mirarElMundo, sociosDe } from '../sim/comercio';
 import { solicitudDe } from '../sim/agenda-reuniones';
 import { prioritariosDe } from '../sim/decidir-imagen';
 import { EXPLOTABLES, type Explotable } from '../sim/explotacion';
-import { esMiembro, FICHAS_ORG, ORGS, type Org } from '../sim/organizaciones';
+import { esMiembro, ORGS, type Org } from '../sim/organizaciones';
 import { elOtro, pactosDe } from '../sim/pactos-paises';
 import type { Partida } from '../sim/partida';
 import { idDelLider, opinionDe, type IdPersonaje } from '../sim/personajes';
@@ -32,7 +32,7 @@ import { nombreCorto } from './entradas-agenda';
 import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { mirarMinas } from './minas-vista';
-import { ICONO_CLASE_ORG, laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
+import { laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
 import { ICONO_RAMA, nombreRama } from './nombres-ramas';
 import { ICONO_RECURSO, nombreRecurso, recursoMirado } from './nombres-recursos';
 import { mirarDentro, seMiraDentro } from './operaciones-vista';
@@ -43,6 +43,7 @@ import { GRUPOS } from './red-sectores';
 import { mirarRegion, regionMirada } from './regiones-vista';
 import { enPartes, mirarSectores, sectorMirado } from './sectores-vista';
 import { faltaElApoyo } from './cargos-vista';
+import { emblemaOrg } from './componentes/emblema-org';
 import { faltaElVoto } from './votaciones-vista';
 
 /** Mundo › Organizaciones: primero las del país. */
@@ -51,7 +52,7 @@ function lasOrganizaciones(partida: Partida): void {
   const { paisId } = partida.jugador;
   const linea = (org: Org): Linea => ({
     ...{ id: org, nombre: siglasDe(org), titulo: t(`juego.organizaciones.orgs.${org}.nombre`) },
-    dibujo: () => icono(ICONO_CLASE_ORG[FICHAS_ORG[org].clase]),
+    dibujo: () => emblemaOrg(org, 18),
     avisa: partida.propuestasOrg?.some((p) => p.org === org && faltaElVoto(partida, paisId, p))
       ? t(`${o}.vota`)
       : partida.eleccionesOrg?.some(
