@@ -56,6 +56,7 @@ import type { Tension } from './tension';
 import type { ConElBancoMundial } from './banco-mundial';
 import type { DefensaComun } from './defensa-comun';
 import { ponerFondos, type FondosUe } from './fondos-union';
+import { ponerGrupos, type GruposPais } from './grupos';
 import { misionDe2010 } from './mision-2010';
 import { ponerImagen, type ImagenPais } from './imagen';
 import { ponerPlazos } from './limite-gasto';
@@ -322,6 +323,8 @@ export interface EstadoPais extends ValoresIniciales {
   orgs?: { calma?: number; bancos?: number };
   /** Los fondos de la Unión Europea y el límite de gasto (Fase 62); solo sus miembros. */
   fondos?: FondosUe;
+  /** Los grupos sociales: lo contentos que están (src/sim/grupos.ts). */
+  grupos?: GruposPais;
   /** Lo que ha prometido a su alianza (solo el país del jugador) y sus préstamos del Banco Mundial (Fase 62). */
   defensaComun?: DefensaComun;
   bancoMundial?: ConElBancoMundial;
@@ -511,6 +514,7 @@ export function ponerElMundo(partida: Partida): void {
   ponerAduanas(partida);
   ponerFondos(partida);
   ponerPlazos(partida);
+  ponerGrupos(partida);
 }
 
 /**

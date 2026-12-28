@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.63.0",
-  "actualizado": "2026-12-28T10:50:28Z",
+  "actualizado": "2026-12-28T11:03:27Z",
   "faseActiva": "fase-63",
   "ultimaSesion": {
     "fecha": "2026-12-28",
     "resumen": "Cerrada la Fase 62 (v0.63.0): fondos y límite de gasto de la Unión Europea, defensa común, préstamos del Banco Mundial, las obligaciones de cada organización, la capa de alianzas y la animación de entradas y salidas.",
-    "siguientePaso": "Fase 63 (grupos sociales): f63-t1, los grupos con su tamaño, lo que quieren y su ideología en cada país.",
+    "siguientePaso": "Seguir con la f63-t2: la pantalla Política › Sociedad con su desplegable de grupos y lo que hacen los grupos",
     "pendienteDelJugador": [
       "Probar y fusionar la PR 60 con las fases 61 y 62 (v0.63.0). Mientras tanto se sigue con la Fase 63 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89), de la Fase 61 (90 a 95), de la Fase 62 (96 a 101) y de la Fase 63 (desde la 102), escritas en el chat; sin respuesta se hace la opción A.",
@@ -3185,24 +3185,31 @@
       "dependeDe": ["fase-62"],
       "hechoCuando": "Cada decisión tiene ganadores y perdedores visibles",
       "pruebaJugador": "Subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f63-t1",
-          "titulo": "Grupos sociales con tamaño estimado por país, prioridades e ideología media",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Los 17 grupos sociales: cuántos son en cada país, su ideología, lo que les importa y lo contentos que están según lo que pasa en todo el juego",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f63-t2",
-          "titulo": "Satisfacción de cada grupo calculada a partir de todos los sistemas anteriores",
-          "estado": "pendiente",
-          "fecha": null,
+          "titulo": "Pantalla Política › Sociedad con un desplegable de grupos (cómo están, por qué y qué quieren) y lo que hacen: popularidad, trabajar mejor o peor, irse del país o convocar huelgas",
+          "estado": "en-curso",
+          "fecha": "2026-12-28",
           "enlace": ""
         },
         {
           "id": "f63-t3",
+          "titulo": "Quién gana y quién pierde antes de decidir, y lo que se puede hacer por un grupo: reunirse, pactar una medida con fecha, dar una ayuda o hacer una campaña",
+          "estado": "pendiente",
+          "fecha": null,
+          "enlace": ""
+        },
+        {
+          "id": "f63-t4",
           "titulo": "Audiovisual: iconos de los 17 grupos sociales",
           "estado": "pendiente",
           "fecha": null,

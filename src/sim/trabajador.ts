@@ -63,6 +63,7 @@ import { sistemaTenedores } from './quien-presta';
 import { sistemaDeudaAjena } from './deuda-ajena';
 import { sistemaEfectos } from './efectos-impuestos';
 import { sistemaServicios } from './servicios';
+import { sistemaGrupos } from './grupos';
 import { sistemaAcciones } from './acciones';
 import { sistemaAccionesIa } from './acciones-ia';
 import { sistemaAcreedores } from './acreedores';
@@ -132,6 +133,7 @@ const sistemas = [
   sistemaProyectos,
   sistemaEfectos,
   sistemaServicios,
+  sistemaGrupos,
   sistemaReuniones,
   sistemaAlertas,
   sistemaAsesores,

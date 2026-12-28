@@ -1,0 +1,477 @@
+{
+  "$comentario": "Los grupos sociales (Fase 63; decisión del jugador pendiente, preguntas 102 a 107, opción A). «ideologia»: de −100 (izquierda) a 100 (derecha). «moviliza»: su capacidad de movilización, de 0 a 100. «temas»: lo que le importa, y cuánto (se reparte sobre la suma). Con signo menos, le gusta que baje.",
+  "grupos": {
+    "trabajadores": {
+      "ideologia": -20,
+      "moviliza": 45,
+      "temas": {
+        "empleo": 20,
+        "sueldos": 18,
+        "derechos": 14,
+        "precios": 12,
+        "impuestos": 10,
+        "sanidad": 8,
+        "pensiones": 6,
+        "vivienda": 5,
+        "desigualdad": 4,
+        "transporte": 3
+      }
+    },
+    "claseMedia": {
+      "ideologia": 5,
+      "moviliza": 30,
+      "temas": {
+        "impuestos": 18,
+        "economia": 12,
+        "educacion": 12,
+        "sanidad": 12,
+        "precios": 10,
+        "vivienda": 8,
+        "empleo": 8,
+        "corrupcion": 7,
+        "familias": 6,
+        "seguridad": 5,
+        "cuentas": 2
+      }
+    },
+    "empresarios": {
+      "ideologia": 45,
+      "moviliza": 45,
+      "temas": {
+        "impuestosEmpresas": 22,
+        "empresas": 20,
+        "economia": 16,
+        "despido": 16,
+        "cuentas": 6,
+        "corrupcion": 6,
+        "luz": 5,
+        "justicia": 5,
+        "transporte": 4
+      }
+    },
+    "funcionarios": {
+      "ideologia": -15,
+      "moviliza": 65,
+      "temas": {
+        "publico": 45,
+        "pensiones": 10,
+        "precios": 10,
+        "impuestos": 8,
+        "sanidad": 8,
+        "educacion": 8,
+        "corrupcion": 6,
+        "empleo": 5
+      }
+    },
+    "jubilados": {
+      "ideologia": 20,
+      "moviliza": 35,
+      "temas": {
+        "pensiones": 42,
+        "sanidad": 24,
+        "precios": 16,
+        "seguridad": 8,
+        "luz": 5,
+        "cuentas": 5
+      }
+    },
+    "jovenes": {
+      "ideologia": -22,
+      "moviliza": 55,
+      "temas": {
+        "empleo": 24,
+        "vivienda": 20,
+        "educacion": 14,
+        "sueldos": 12,
+        "libertades": 8,
+        "medioambiente": 7,
+        "cultura": 6,
+        "igualdad": 5,
+        "derechos": 4
+      }
+    },
+    "estudiantes": {
+      "ideologia": -35,
+      "moviliza": 75,
+      "temas": {
+        "educacion": 46,
+        "empleo": 14,
+        "vivienda": 10,
+        "libertades": 10,
+        "cultura": 8,
+        "medioambiente": 8,
+        "transporte": 4
+      }
+    },
+    "parados": {
+      "ideologia": -15,
+      "moviliza": 40,
+      "temas": {
+        "prestaciones": 34,
+        "empleo": 34,
+        "vivienda": 10,
+        "precios": 8,
+        "sanidad": 7,
+        "desigualdad": 7
+      }
+    },
+    "agricultores": {
+      "ideologia": 30,
+      "moviliza": 60,
+      "temas": {
+        "campo": 50,
+        "territorio": 12,
+        "impuestos": 10,
+        "transporte": 10,
+        "luz": 8,
+        "precios": 6,
+        "medioambiente": -4
+      }
+    },
+    "religiosos": {
+      "ideologia": 45,
+      "moviliza": 45,
+      "temas": {
+        "religion": 42,
+        "familias": 18,
+        "seguridad": 10,
+        "educacion": 8,
+        "precios": 8,
+        "economia": 8,
+        "sanidad": 6
+      }
+    },
+    "laicos": {
+      "ideologia": -40,
+      "moviliza": 30,
+      "temas": {
+        "religion": -30,
+        "libertades": 22,
+        "igualdad": 16,
+        "cultura": 12,
+        "educacion": 12,
+        "corrupcion": 8
+      }
+    },
+    "ecologistas": {
+      "ideologia": -50,
+      "moviliza": 65,
+      "temas": {
+        "medioambiente": 68,
+        "transporte": 10,
+        "libertades": 10,
+        "igualdad": 6,
+        "cultura": 6
+      }
+    },
+    "militares": {
+      "ideologia": 45,
+      "moviliza": 20,
+      "temas": {
+        "defensa": 42,
+        "seguridad": 20,
+        "publico": 16,
+        "territorio": 10,
+        "precios": 6,
+        "pensiones": 6
+      }
+    },
+    "inmigrantes": {
+      "ideologia": -15,
+      "moviliza": 25,
+      "temas": {
+        "acogida": 34,
+        "convivencia": 20,
+        "empleo": 18,
+        "sueldos": 8,
+        "vivienda": 8,
+        "sanidad": 6,
+        "igualdad": 6
+      }
+    },
+    "minorias": {
+      "ideologia": -25,
+      "moviliza": 45,
+      "temas": {
+        "igualdad": 30,
+        "libertades": 20,
+        "convivencia": 16,
+        "cultura": 14,
+        "territorio": 10,
+        "empleo": 10
+      }
+    },
+    "regionalistas": {
+      "ideologia": 5,
+      "moviliza": 60,
+      "temas": {
+        "territorio": 56,
+        "libertades": 13,
+        "cultura": 12,
+        "economia": 10,
+        "transporte": 9
+      }
+    },
+    "claseAlta": {
+      "ideologia": 55,
+      "moviliza": 25,
+      "temas": {
+        "impuestosAltos": 32,
+        "economia": 20,
+        "empresas": 14,
+        "cuentas": 14,
+        "seguridad": 10,
+        "justicia": 6,
+        "corrupcion": 4
+      }
+    }
+  },
+  "$comentarioContento": "Lo contento que está un grupo: 50 más, por cada tema, su peso por lo bien que va («va») y por lo que ha cambiado frente a lo que ya se daba por normal («cambia»). Cada mes recorre «ritmo» de lo que le falta, y lo que se da por normal se acerca «costumbre» a lo de hoy. «dificultad»: lo que se hace más difícil.",
+  "contento": {
+    "va": 1.1,
+    "cambia": 1.5,
+    "ritmo": 0.22,
+    "costumbre": 0.028,
+    "redondeo": 1
+  },
+  "$comentarioTamanos": "Cuántos son. «porCuenta»: quien trabaja por su cuenta o tiene empresa, de los ocupados que no trabajan en el campo, según el nivel de renta. «claseMedia» y «claseAlta»: partes de la población; «desigualdad», lo que quita a la clase media cada punto de más de Gini desde 2010 (tanto por uno), y «paro», cada punto de más de paro. «ecologistas»: parte de la población, y «entorno», lo que crece si empeora el medio ambiente. «policia»: los empleados de Interior que son agentes. «porCohesion»: lo que crecen los regionalistas por cada punto que baja la cohesión.",
+  "tamanos": {
+    "porCuenta": {
+      "alto": 0.11,
+      "medioAlto": 0.16,
+      "medioBajo": 0.21,
+      "bajo": 0.25
+    },
+    "claseMedia": {
+      "alto": 0.54,
+      "medioAlto": 0.36,
+      "medioBajo": 0.21,
+      "bajo": 0.1
+    },
+    "claseAlta": {
+      "alto": 0.04,
+      "medioAlto": 0.025,
+      "medioBajo": 0.015,
+      "bajo": 0.01
+    },
+    "ecologistas": {
+      "alto": 0.09,
+      "medioAlto": 0.04,
+      "medioBajo": 0.022,
+      "bajo": 0.012
+    },
+    "policia": 0.6,
+    "desigualdad": 2.2,
+    "paro": 1.1,
+    "entorno": 0.012,
+    "porCohesion": 0.012
+  },
+  "$comentarioCreencias": "Religiosos y laicos, en tanto por ciento de la población: por región y, si es distinto, por país.",
+  "creencias": {
+    "regiones": {
+      "ECS": [35, 30],
+      "LCN": [62, 12],
+      "MEA": [86, 5],
+      "NAC": [50, 22],
+      "SSF": [85, 4],
+      "SAS": [86, 6],
+      "EAS": [38, 30]
+    },
+    "paises": {
+      "ESP": [38, 27],
+      "FRA": [25, 42],
+      "DEU": [34, 36],
+      "GBR": [30, 38],
+      "ITA": [54, 20],
+      "POL": [74, 10],
+      "IRL": [64, 14],
+      "PRT": [60, 14],
+      "GRC": [64, 12],
+      "SWE": [15, 50],
+      "NOR": [18, 45],
+      "DNK": [18, 45],
+      "FIN": [24, 36],
+      "NLD": [25, 45],
+      "BEL": [28, 38],
+      "CHE": [36, 30],
+      "AUT": [42, 26],
+      "CZE": [12, 60],
+      "EST": [12, 55],
+      "LVA": [22, 40],
+      "HUN": [34, 32],
+      "ROU": [78, 7],
+      "BGR": [44, 24],
+      "SRB": [56, 15],
+      "HRV": [62, 14],
+      "SVN": [34, 34],
+      "ISL": [22, 42],
+      "USA": [58, 18],
+      "CAN": [38, 30],
+      "MEX": [72, 8],
+      "BRA": [76, 8],
+      "URY": [30, 42],
+      "CUB": [28, 42],
+      "CHL": [52, 20],
+      "ARG": [54, 18],
+      "CHN": [12, 58],
+      "JPN": [15, 50],
+      "KOR": [40, 40],
+      "PRK": [2, 72],
+      "VNM": [18, 50],
+      "MNG": [42, 26],
+      "RUS": [40, 30],
+      "UKR": [50, 24],
+      "BLR": [36, 34],
+      "KAZ": [54, 20],
+      "TUR": [78, 11],
+      "ISR": [48, 36],
+      "IRN": [80, 10],
+      "SAU": [95, 1],
+      "AUS": [34, 36],
+      "NZL": [30, 40],
+      "PHL": [86, 4],
+      "IDN": [92, 2],
+      "THA": [86, 4],
+      "MYS": [84, 4],
+      "SGP": [58, 20],
+      "HKG": [34, 42],
+      "TWN": [48, 28],
+      "ZAF": [72, 12],
+      "BWA": [66, 14]
+    }
+  },
+  "$comentarioMinorias": "Minorías étnicas o lingüísticas, y regionalistas o nacionalistas, en tanto por ciento de la población.",
+  "minorias": {
+    "normal": 10,
+    "paises": {
+      "ESP": 5,
+      "FRA": 8,
+      "DEU": 6,
+      "GBR": 10,
+      "USA": 34,
+      "CAN": 22,
+      "BRA": 45,
+      "MEX": 13,
+      "RUS": 19,
+      "CHN": 8,
+      "IND": 30,
+      "IDN": 40,
+      "NGA": 50,
+      "ZAF": 21,
+      "BEL": 11,
+      "CHE": 18,
+      "EST": 30,
+      "LVA": 36,
+      "LTU": 15,
+      "UKR": 20,
+      "TUR": 20,
+      "IRN": 38,
+      "IRQ": 25,
+      "SYR": 20,
+      "MMR": 32,
+      "MYS": 40,
+      "LKA": 25,
+      "BOL": 45,
+      "GTM": 40,
+      "PER": 28,
+      "ECU": 14,
+      "ISR": 22,
+      "SVK": 11,
+      "ROU": 10,
+      "BGR": 15,
+      "HUN": 6,
+      "SRB": 15,
+      "MKD": 35,
+      "BIH": 50,
+      "KAZ": 34,
+      "KGZ": 28,
+      "ETH": 48,
+      "KEN": 45,
+      "COD": 50,
+      "SDN": 38,
+      "TCD": 45,
+      "CMR": 45,
+      "JPN": 2,
+      "KOR": 1,
+      "PRK": 1,
+      "PRT": 3,
+      "ITA": 4,
+      "GRC": 6,
+      "POL": 3,
+      "DNK": 4,
+      "SWE": 7,
+      "NOR": 5,
+      "FIN": 6,
+      "AUS": 12,
+      "NZL": 24,
+      "MDA": 24,
+      "GEO": 16,
+      "AFG": 45,
+      "PAK": 35,
+      "NPL": 38,
+      "VNM": 14,
+      "LAO": 34,
+      "EGY": 9,
+      "MAR": 32,
+      "DZA": 26,
+      "TUN": 2,
+      "LBY": 9,
+      "SAU": 10
+    }
+  },
+  "regionalistas": {
+    "normal": 2,
+    "paises": {
+      "ESP": 17,
+      "BEL": 28,
+      "GBR": 12,
+      "CAN": 10,
+      "ITA": 7,
+      "FRA": 2,
+      "IRQ": 17,
+      "TUR": 9,
+      "RUS": 5,
+      "CHN": 3,
+      "IND": 6,
+      "IDN": 4,
+      "PHL": 6,
+      "THA": 5,
+      "MMR": 18,
+      "LKA": 12,
+      "SDN": 20,
+      "ETH": 12,
+      "NGA": 12,
+      "MLI": 8,
+      "BOL": 12,
+      "UKR": 12,
+      "GEO": 10,
+      "MDA": 11,
+      "AZE": 5,
+      "BIH": 30,
+      "SRB": 8,
+      "CHE": 5,
+      "CYP": 18,
+      "PAK": 8,
+      "YEM": 20,
+      "SOM": 25,
+      "MAR": 5,
+      "CMR": 6,
+      "COD": 7,
+      "AGO": 5,
+      "PNG": 7,
+      "TZA": 5,
+      "SEN": 4,
+      "UGA": 6
+    }
+  },
+  "$comentarioPeso": "Lo que pesa cada grupo en la opinión del país: cuántos son × («base» + el resto según su capacidad de movilización).",
+  "peso": {
+    "base": 0.35
+  },
+  "$comentarioPopularidad": "Lo que cambia la popularidad lo que piensan los grupos: «porPunto», por cada punto que cambia la media desde 2010; «maxima» y «alMes», la parte de lo que falta que se nota cada mes. Lo que ya han quitado o dado los servicios no se cuenta otra vez, ni las decisiones, que se notan en el momento.",
+  "popularidad": {
+    "porPunto": 0.6,
+    "maxima": 14,
+    "alMes": 0.18
+  }
+}

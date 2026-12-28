@@ -1,0 +1,173 @@
+{
+  "$comentario": "Los temas que importan a los grupos sociales (Fase 63), cada uno con una nota de −50 (muy mal) a 50 (muy bien); 0 es lo normal. Son parámetros de calibración. Cada nota suma «por cuánto» × (lo que hay − «desde»).",
+  "tope": 50,
+  "empleo": {
+    "desde": 0.08,
+    "por": -260
+  },
+  "sueldos": {
+    "real": 260,
+    "minimo": [0.32, 80],
+    "convenios": [0.5, 16]
+  },
+  "derechos": {
+    "jornada": [40, -1.6],
+    "despido": [25, 0.35],
+    "temporales": [0.18, -70],
+    "convenios": [0.5, 22]
+  },
+  "despido": {
+    "jornada": [40, 1.4],
+    "despido": [25, -0.45],
+    "temporales": [0.18, 45],
+    "convenios": [0.5, -18],
+    "minimo": [0.32, -70]
+  },
+  "precios": {
+    "desde": 0.03,
+    "por": -520,
+    "bajan": -0.005,
+    "porBajar": 900
+  },
+  "$comentarioImpuestos": "Los impuestos, frente a los de 2010: en puntos de la producción que se pagan de más («por»), y lo que nunca gusta («siempre»). «altos»: lo que paga quien más gana (veces el sueldo medio) y los impuestos a las rentas altas.",
+  "impuestos": {
+    "siempre": -6,
+    "por": -1500
+  },
+  "impuestosEmpresas": {
+    "siempre": -6,
+    "por": -2000
+  },
+  "impuestosAltos": {
+    "siempre": -4,
+    "veces": 8,
+    "tipo": -1.6,
+    "por": -6000
+  },
+  "sanidad": {
+    "por": 1.4
+  },
+  "educacion": {
+    "por": 1.4
+  },
+  "justicia": {
+    "por": 1.4
+  },
+  "cultura": {
+    "por": 1.4
+  },
+  "igualdad": {
+    "por": 1.4,
+    "guarderias": [0.3, 12]
+  },
+  "pensiones": {
+    "cuantia": [0.5, 55],
+    "cobertura": [0.65, 32],
+    "edad": [64, -1.6],
+    "cuentas": [0.1, -14],
+    "animo": [50, 0.6]
+  },
+  "prestaciones": {
+    "cuantia": [0.45, 60],
+    "duracion": [12, 0.7],
+    "renta": [0.04, 130],
+    "empleo": 0.15
+  },
+  "vivienda": {
+    "alquiler": [0.28, -260],
+    "servicio": 0.6,
+    "sinHogar": -4000
+  },
+  "desigualdad": {
+    "desde": 36,
+    "por": -2
+  },
+  "transporte": {
+    "servicio": 1
+  },
+  "economia": {
+    "desde": 0.022,
+    "por": 900,
+    "sinDato": 0
+  },
+  "$comentarioCorrupcion": "«justicia»: con una justicia normal, 1; «escandalo», cada caso conocido en los últimos doce meses.",
+  "corrupcion": {
+    "justicia": -24,
+    "escandalo": -7,
+    "casos": [
+      "corrupcion",
+      "escandaloMinistro",
+      "obraCorrupta",
+      "pagoPublicado",
+      "operacionDescubierta"
+    ]
+  },
+  "familias": {
+    "servicio": 0.5,
+    "ayuda": [25, 0.25],
+    "permiso": [16, 0.5],
+    "guarderias": [0.3, 30]
+  },
+  "seguridad": {
+    "servicio": 1.2,
+    "hecho": -5,
+    "hechos": ["disturbios", "estallidoSocial"]
+  },
+  "cuentas": {
+    "deficit": [-0.06, 110],
+    "deuda": [1.6, -7]
+  },
+  "empresas": {
+    "confianza": [100, 1.1],
+    "servicio": 0.7
+  },
+  "luz": {
+    "precio": -90,
+    "falta": -500
+  },
+  "publico": {
+    "empleados": 160,
+    "sueldo": 260,
+    "impago": -30
+  },
+  "libertades": {
+    "pais": [50, 0.7],
+    "control": {
+      "libre": 0,
+      "vigilada": -9,
+      "censurada": -22,
+      "cortada": -38
+    }
+  },
+  "medioambiente": {
+    "servicio": 0.9,
+    "limpia": [0.22, 40],
+    "bosque": 60
+  },
+  "campo": {
+    "servicio": 0.8,
+    "agua": -70,
+    "vende": 90,
+    "impuestos": -9000
+  },
+  "territorio": {
+    "cohesion": [50, 0.7],
+    "dinero": 70
+  },
+  "religion": {
+    "planificacion": -70,
+    "concertada": 60
+  },
+  "defensa": {
+    "servicio": 1,
+    "gasto": 70
+  },
+  "acogida": {
+    "integracion": [1, 26],
+    "asilo": [0.35, 40],
+    "expulsiones": -900
+  },
+  "convivencia": {
+    "por": 1
+  }
+}
