@@ -45,10 +45,12 @@
     "por": -6000
   },
   "sanidad": {
-    "por": 1.4
+    "por": 1.4,
+    "pago": -2500
   },
   "educacion": {
-    "por": 1.4
+    "por": 1.4,
+    "pago": -4000
   },
   "justicia": {
     "por": 1.4
@@ -71,6 +73,7 @@
     "cuantia": [0.45, 60],
     "duracion": [12, 0.7],
     "renta": [0.04, 130],
+    "pagada": 40,
     "empleo": 0.15
   },
   "vivienda": {

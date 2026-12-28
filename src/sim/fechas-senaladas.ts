@@ -37,6 +37,7 @@ import type { CasoSecreto, OperacionSecreta } from './operaciones-secretas';
 import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
+import type { PactoGrupo, ReunionGrupo } from './grupos';
 import type { TratoPacto } from './pactos-paises';
 import type { Cumbre, Invitacion, Mediacion, Visita } from './viajes';
 import type { Huelga } from './huelgas';
@@ -94,6 +95,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'visita'; visita: Visita }
   | { clase: 'cumbre'; cumbre: Cumbre }
   | { clase: 'invitacion'; invitacion: Invitacion }
+  /** Una reunión con un grupo social, o el fin del plazo de lo que se pactó con él (Fase 63). */
+  | { clase: 'reunionGrupo'; reunion: ReunionGrupo }
+  | { clase: 'pactoGrupo'; pacto: PactoGrupo }
   /** Acaba la mediación entre dos países. */
   | { clase: 'mediacion'; mediacion: Mediacion }
   /** Contesta el otro país sobre un pacto, o se vota o se firma. */
@@ -150,6 +154,8 @@ const ORDEN: readonly ClaseFecha[] = [
   'pacto',
   'cumbre',
   'visita',
+  'reunionGrupo',
+  'pactoGrupo',
   'tribunales',
   'cambios',
   'tipos',
@@ -210,6 +216,11 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     ] as const)
       if (dia) fechas.push({ id: `${que}-${org}`, dia, clase: 'miembroOrg', org, que });
   const { gasto, mal } = partida.paises[jugador.paisId]?.fondos ?? {};
+  const { reuniones, pactos: conGrupos } = partida.paises[jugador.paisId]?.grupos ?? {};
+  for (const reunion of reuniones ?? [])
+    fechas.push({ id: reunion.id, dia: reunion.desde, clase: 'reunionGrupo', reunion });
+  for (const pacto of conGrupos ?? [])
+    fechas.push({ id: pacto.id, dia: pacto.hasta, clase: 'pactoGrupo', pacto });
   const promete = partida.paises[jugador.paisId]?.defensaComun?.promete;
   if (promete) {
     const { org, hasta: dia } = promete;

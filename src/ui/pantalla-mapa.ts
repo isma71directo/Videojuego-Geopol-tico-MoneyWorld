@@ -219,6 +219,7 @@ import { vistaDueno, vistaEmpresas } from './empresas-recursos-vista';
 import { vistaPrecio, vistaPrecios } from './precios-vista';
 import { pensarPlan, vistaIndustria } from './industria-vista';
 import { vistaRed } from './red-sectores';
+import { vistaGestos } from './gestos-grupos-vista';
 import { vistaGrupo, vistaGrupos } from './grupos-vista';
 import { mirarSectores, sectoresDeLaFicha, vistaSector, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
@@ -273,6 +274,7 @@ import {
   vistaInforme,
 } from './informe-vista';
 import { informeDe, mesesConInforme } from '../sim/informe';
+import { preverGrupos } from '../sim/prever-grupos';
 import { configuracionAvisos, preferenciasAvisos, vistaNotificaciones } from './notificaciones';
 import {
   clasificar,
@@ -1874,6 +1876,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       banco: partida.bancos?.[bancoDelPais(id, partida)],
       cambio: cambioPara(partida, id),
       banca: partida.paises[id]?.banca,
+      quienGana: (cambios: readonly CambioPresupuesto[]) =>
+        partida && preverGrupos(partida, id, { cambios }),
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
@@ -2236,6 +2240,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     const deGrupos = { partida, verGrupo: () => void abrirElemento('sociedad', 'grupo') };
     ponerContenidoPestana('sociedad', 'grupos', () => vistaGrupos(deGrupos).elemento);
     ponerContenidoPestana('sociedad', 'grupo', () => vistaGrupo(deGrupos).elemento);
+    ponerContenidoPestana('sociedad', 'gestos', () => vistaGestos(gobierno).elemento);
     // Los planes industriales y las relaciones entre los sectores (Fase 53).
     ponerContenidoPestana(
       'sectores',

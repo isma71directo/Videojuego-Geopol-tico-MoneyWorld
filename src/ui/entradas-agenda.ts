@@ -27,6 +27,7 @@ import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
 import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
+import { mirarGrupo } from './grupos-vista';
 import { nombreSuceso } from './nombres-aduanas';
 import { nombreOperacion } from './nombres-secretos';
 import { bienEnFrase } from './nombres-bienes';
@@ -36,6 +37,7 @@ import { mirarEleccion } from './cargos-vista';
 import { laOrg, mirarOrg, nombreEleccion, propuestaEnFrase } from './nombres-organizaciones';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
+import { losDelGrupo, nombreTema } from './nombres-grupos';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { elementoDeMinisterio } from './secciones';
 import { nombreDelTramite } from './tramites-vista';
@@ -106,6 +108,8 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   invitacion: 'reloj-arena',
   pacto: 'pacto',
   mediacion: 'mediacion',
+  reunionGrupo: 'mesa-redonda',
+  pactoGrupo: 'reloj-arena',
   contrato: 'contrato',
   finContrato: 'contrato',
   concurso: 'concurso',
@@ -145,6 +149,7 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'promesa',
   'peticion',
   'invitacion',
+  'pactoGrupo',
   'respuesta',
 ]);
 
@@ -188,6 +193,19 @@ function detalleDe(partida: Partida, x: FechaSenalada): Pick<Entrada, 'texto'> &
         tono: 'cita',
         ir: 'diplomacia/acciones',
         mira: (partida) => mirarRelacion(partida, x.visita.con),
+      };
+    case 'reunionGrupo':
+      return {
+        texto: texto({ con: losDelGrupo(x.reunion.con) }),
+        tono: 'cita',
+        ir: 'sociedad/gestos',
+        mira: (partida) => mirarGrupo(partida, x.reunion.con),
+      };
+    case 'pactoGrupo':
+      return {
+        texto: texto({ con: losDelGrupo(x.pacto.con), tema: nombreTema(x.pacto.tema) }),
+        ir: 'sociedad/gestos',
+        mira: (partida) => mirarGrupo(partida, x.pacto.con),
       };
     case 'cumbre':
       return {

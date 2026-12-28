@@ -33,6 +33,8 @@ import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { mirarMinas } from './minas-vista';
 import type { Grupo } from '../sim/grupos';
+import { avanceDelPacto } from '../sim/decidir-grupos';
+import { sumarMeses } from '../sim/efectos';
 import { grupoMirado, mirarGrupo, porPeso, tonoDelGrupo } from './grupos-vista';
 import { ICONO_GRUPO, nombreGrupo } from './nombres-grupos';
 import { laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
@@ -459,6 +461,14 @@ function losSociosDelPais(partida: Partida): void {
   );
 }
 
+/** ¿Queda poco para cumplir algo pactado con un grupo, y aún falta? */
+const acabaElPlazo = (partida: Partida, grupo: Grupo): boolean =>
+  (partida.paises[partida.jugador.paisId]?.grupos?.pactos ?? []).some(
+    (x) =>
+      x.con === grupo &&
+      x.hasta <= sumarMeses(partida.fecha, 2) &&
+      avanceDelPacto(partida, partida.jugador.paisId, x) < 1,
+  );
 /** Política › Sociedad: los grupos sociales, primero los que más pesan. */
 function losGrupos(partida: Partida): void {
   const { paisId } = partida.jugador;
@@ -468,6 +478,7 @@ function losGrupos(partida: Partida): void {
       ...{ id: grupo, nombre: nombreGrupo(grupo) },
       dibujo: () => icono(ICONO_GRUPO[grupo]),
       ...{ detalle: String(Math.round(n)), tono: tonoDelGrupo(n) },
+      avisa: acabaElPlazo(partida, grupo) ? t('juego.grupos.desplegable.plazo') : undefined,
     };
   };
   ponerDesplegable(
@@ -475,7 +486,7 @@ function losGrupos(partida: Partida): void {
     conGeneral({
       general: general(),
       delGeneral: ['grupos', 'temas', 'medios'],
-      deLaLinea: ['grupo'],
+      deLaLinea: ['grupo', 'gestos'],
       mirada: () => grupoMirado(partida),
       mirar: (id) => mirarGrupo(partida, id as Grupo),
       grupos: () => {

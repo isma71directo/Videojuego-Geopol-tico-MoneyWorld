@@ -3,7 +3,7 @@
  * lo de cada uno: cuántos son, lo contentos que están y por qué, lo que quieren y lo que hacen.
  */
 import { icono } from '../av/iconos';
-import { formatearMes } from '../compartido/fechas';
+import { formatearFechaLarga, formatearMes } from '../compartido/fechas';
 import { enteros } from '../compartido/formato';
 import { t } from '../i18n';
 import { conDatos, type PaisConDatos } from '../sim/acontecimientos';
@@ -20,6 +20,7 @@ import {
   tamanosDe,
   type Grupo,
   type GruposPais,
+  loQueQueda,
   type PuntosDeTema,
 } from '../sim/grupos';
 import type { Partida } from '../sim/partida';
@@ -285,36 +286,55 @@ function quienesSon(estado: ConGrupos, pais: string, grupo: Grupo): HTMLElement 
 function porQue(partida: Partida, pais: string, grupo: Grupo): HTMLElement {
   const u = `${v}.uno`;
   const motivos = motivosDelGrupo(partida, pais, grupo).sort((a, b) => suma(b) - suma(a));
-  const mayor = Math.max(4, ...motivos.map((m) => Math.abs(suma(m))));
+  // (Y lo que se ha hecho por ellos, o por otros, que aún recuerdan.)
+  const gestos = (partida.paises[pais]!.grupos?.gestos ?? [])
+    .filter((x) => x.con === grupo)
+    .map((x) => ({ ...x, queda: loQueQueda(x, partida.fecha) }))
+    .filter(({ queda }) => Math.abs(queda) >= 0.1);
+  const mayor = Math.max(
+    4,
+    ...motivos.map((m) => Math.abs(suma(m))),
+    ...gestos.map(({ queda }) => Math.abs(queda)),
+  );
+  const fila = (nombre: string, detalle: string, n: number, datos: Record<string, string>) => {
+    const parte = (50 * Math.abs(n)) / mayor;
+    return el(
+      'li',
+      datos,
+      el('span', { class: 'grupos__tema' }, nombre, el('small', {}, detalle)),
+      el(
+        'span',
+        { class: 'grupos__doble', 'aria-hidden': 'true' },
+        el('i', {
+          'data-tono': n < 0 ? 'mal' : 'bien',
+          style: `inline-size: ${parte.toFixed(1)}%; inset-inline-start: ${(n < 0 ? 50 - parte : 50).toFixed(1)}%`,
+        }),
+      ),
+      el('b', { 'data-tono': tonoSi(n) }, puntos(n)),
+    );
+  };
   return panel(
     'porque',
     titulo(t(`${u}.porque`)),
     el(
       'ul',
       { class: 'grupos__motivos' },
-      ...motivos.map((m) => {
-        const n = suma(m);
-        const parte = (50 * Math.abs(n)) / mayor;
-        return el(
-          'li',
+      ...motivos.map((m) =>
+        fila(
+          nombreTema(m.tema),
+          t(`${u}.vaCambia`, { va: puntos(m.va), cambia: puntos(m.cambia) }),
+          suma(m),
           { 'data-tema': m.tema },
-          el(
-            'span',
-            { class: 'grupos__tema' },
-            nombreTema(m.tema),
-            el('small', {}, t(`${u}.vaCambia`, { va: puntos(m.va), cambia: puntos(m.cambia) })),
-          ),
-          el(
-            'span',
-            { class: 'grupos__doble', 'aria-hidden': 'true' },
-            el('i', {
-              'data-tono': n < 0 ? 'mal' : 'bien',
-              style: `inline-size: ${parte.toFixed(1)}%; inset-inline-start: ${(n < 0 ? 50 - parte : 50).toFixed(1)}%`,
-            }),
-          ),
-          el('b', { 'data-tono': tonoSi(n) }, puntos(n)),
-        );
-      }),
+        ),
+      ),
+      ...gestos.map((x) =>
+        fila(
+          t(`${v}.gestos.recuerda.${x.que}`),
+          t(`${v}.gestos.recuerdaDesde`, { fecha: formatearFechaLarga(x.fecha) }),
+          x.queda,
+          { 'data-gesto': x.que },
+        ),
+      ),
     ),
     nota(t(`${u}.porqueAyuda`)),
   );

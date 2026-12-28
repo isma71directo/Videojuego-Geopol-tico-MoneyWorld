@@ -243,3 +243,121 @@
 .grupos__hace > [data-que='bien'] {
   border-color: var(--hecha);
 }
+
+/* Quién gana y quién pierde, antes de decidir (tarea f63-t3). */
+.quien-gana {
+  margin: 0.6rem 0 0;
+}
+
+.quien-gana h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.quien-gana__lados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.5rem;
+}
+
+.quien-gana__lado {
+  padding: 0.45rem 0.6rem;
+  border-left: 3px solid var(--hecha);
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--hecha) 9%, transparent);
+  font-size: 0.82rem;
+}
+
+.quien-gana__lado[data-lado='pierden'] {
+  border-left-color: var(--peligro);
+  background: color-mix(in srgb, var(--peligro) 9%, transparent);
+}
+
+.quien-gana__lado ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quien-gana__lado li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.quien-gana__lado li svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--texto-suave);
+}
+
+.quien-gana__lado li b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.quien-gana__nadie,
+.quien-gana__mas,
+.quien-gana__media {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+.quien-gana__lado .quien-gana__nadie {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.quien-gana__media {
+  margin: 0.4rem 0 0;
+}
+
+/* Lo que se puede hacer por un grupo (tarea f63-t3). */
+.grupos__temas {
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+}
+
+.grupos__impide {
+  color: var(--en-curso);
+}
+
+.grupos__pactos {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.grupos__pactos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(4rem, 1fr) 3rem auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.grupos__pactos .grupos__barra {
+  background: var(--superficie-2);
+}
+
+.grupos__pactos small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.grupos__pactos b {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

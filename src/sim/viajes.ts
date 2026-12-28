@@ -4,6 +4,7 @@
  */
 import type { TipoHecho } from './acontecimientos';
 import config from './config/diplomacia.json';
+import configGrupos from './config/grupos.json';
 import { sumarDias } from './efectos';
 import type { TipoPacto, TratoPacto } from './pactos-paises';
 import type { Partida } from './partida';
@@ -89,25 +90,35 @@ export interface Tramo {
   desde: string;
   dias: number;
 }
-/** Las visitas y las cumbres que hay en la agenda. */
+/** Las visitas, las cumbres y las reuniones con los grupos sociales que hay en la agenda. */
 export const viajesDe = (partida: Pick<Partida, 'paises' | 'jugador'>): Tramo[] => [
   ...(suya(partida)?.visitas ?? []),
   ...(suya(partida)?.cumbres ?? []),
+  ...(partida.paises[partida.jugador.paisId]?.grupos?.reuniones ?? []).map((x) => ({
+    ...x,
+    dias: 1,
+  })),
 ];
 export const coinciden = (a: Omit<Tramo, 'id'>, b: Omit<Tramo, 'id'>): boolean =>
   a.desde < sumarDias(b.desde, b.dias) && b.desde < sumarDias(a.desde, a.dias);
 
+type ClaseViaje = 'visita' | 'cumbre' | 'grupo';
+/** Con cuántos días de antelación, como mínimo y como máximo. */
+const PLAZOS: Readonly<Record<ClaseViaje, readonly [number, number]>> = {
+  visita: [config.visitas.antelacion, config.visitas.maximo],
+  cumbre: [config.cumbres.antelacion, config.cumbres.maximoDias],
+  grupo: [configGrupos.gestos.reunion.antelacion, configGrupos.gestos.reunion.maximo],
+};
 export type ImpedimentoViaje = 'pasado' | 'antelacion' | 'lejos' | 'ocupado';
 /** Por qué no puede empezar un día una visita o una cumbre, o null si puede. */
 export function impedimentoViaje(
   partida: Partida,
-  clase: 'visita' | 'cumbre',
+  clase: ClaseViaje,
   desde: string,
   dias: number,
 ): ImpedimentoViaje | null {
   const { fecha: hoy } = partida;
-  const { antelacion } = clase === 'visita' ? config.visitas : config.cumbres;
-  const maximo = clase === 'visita' ? config.visitas.maximo : config.cumbres.maximoDias;
+  const [antelacion, maximo] = PLAZOS[clase];
   if (desde < hoy) return 'pasado';
   if (desde < sumarDias(hoy, antelacion)) return 'antelacion';
   if (desde > sumarDias(hoy, maximo)) return 'lejos';
@@ -119,11 +130,11 @@ export function impedimentoViaje(
 /** El primer día libre desde uno. */
 export function primerDiaLibre(
   partida: Partida,
-  clase: 'visita' | 'cumbre',
+  clase: ClaseViaje,
   dias: number,
   desde?: string,
 ): string | null {
-  const { antelacion } = clase === 'visita' ? config.visitas : config.cumbres;
+  const [antelacion] = PLAZOS[clase];
   const primero = sumarDias(partida.fecha, antelacion);
   for (let dia = desde && desde > primero ? desde : primero; ; dia = sumarDias(dia, 1)) {
     const impide = impedimentoViaje(partida, clase, dia, dias);

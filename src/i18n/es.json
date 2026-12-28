@@ -694,6 +694,10 @@
             "titulo": "Cómo está",
             "texto": "Lo que piensa un grupo social, por qué, lo que quiere y lo que hace."
           },
+          "gestos": {
+            "titulo": "Qué hacer",
+            "texto": "Reunirse con un grupo social, pactar una mejora con fecha, darle una ayuda o hacer una campaña."
+          },
           "temas": {
             "titulo": "Opinión pública",
             "texto": "Temas de preocupación, popularidad del gobierno y valoración de los ministros."
@@ -1897,7 +1901,7 @@
         "programas": "Programas y ayudas",
         "programasAyuda": "Ayudas, subvenciones y programas del ministerio, destinados a los hogares y a las empresas."
       },
-      "obras": "Las obras, con un presupuesto de construcción que se ejecuta según avanzan, llegarán en la Fase 43. Hasta entonces, la inversión es una partida que se puede aumentar o reducir.",
+      "obras": "Las obras nuevas se encargan en Política › Infraestructuras y se pagan según avanzan. La inversión es una partida más del ministerio: cuenta para la calidad de su servicio y se puede aumentar o reducir.",
       "total": "Con estos cambios: {dinero} al año ({cambio}).",
       "aplicar": "Aplicar los cambios",
       "ordenado": "Aprobado: {n} cambios, cada uno en su fecha (véase «Cambios pendientes»)."
@@ -5193,6 +5197,11 @@
           "nombre": "Préstamos para países con menos renta",
           "titular": "{orgTitular}",
           "texto": "{orgTexto}"
+        },
+        "gestoGrupo": {
+          "nombre": "Grupos sociales",
+          "titular": "{gestoTitular}",
+          "texto": "{gestoTexto}"
         }
       },
       "clases": {
@@ -9102,7 +9111,9 @@
           "miembroOrgSale": "El país deja {org}",
           "gastoUnion": "Fin del plazo de la Unión Europea para gastar menos",
           "malUsoUnion": "Fin del plazo para responder a la Unión Europea por {dinero} mal usados",
-          "promesaDefensa": "Fin del plazo prometido a {org} para gastar el mínimo en defensa"
+          "promesaDefensa": "Fin del plazo prometido a {org} para gastar el mínimo en defensa",
+          "reunionGrupo": "Reunión con {con}",
+          "pactoGrupo": "Fin del plazo de lo pactado con {con}: {tema}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -18497,7 +18508,121 @@
       },
       "desplegable": {
         "mas": "Los que más pesan",
-        "menos": "Los demás"
+        "menos": "Los demás",
+        "plazo": "Queda poco para cumplir lo pactado"
+      },
+      "prever": {
+        "titulo": "Quién gana y quién pierde",
+        "ganan": "Ganan",
+        "pierden": "Pierden",
+        "nadie": "Nadie lo nota",
+        "mas": "y {n} más",
+        "media": "Opinión media de la población: {puntos} puntos en los próximos meses",
+        "igual": "Ningún grupo social cambia de opinión.",
+        "ayuda": "Lo que cambia la opinión de cada grupo, de 0 a 100, si todo lo demás sigue igual",
+        "breve": "Ganan: {ganan}. Pierden: {pierden}.",
+        "ninguno": "ninguno"
+      },
+      "gestos": {
+        "probabilidad": "Probabilidad de que salga bien",
+        "gana": "Lo que gana",
+        "siBien": "Si sale bien",
+        "siMal": "Si sale mal",
+        "cuesta": "Cuesta",
+        "nadaDeDinero": "Un día de agenda",
+        "no": {
+          "descanso": "Hay que esperar hasta el {fecha} para repetirlo.",
+          "dinero": "No hay dinero en la tesorería: hacen falta {dinero}.",
+          "maximo": "Ya hay {n} pactos en marcha: hay que esperar a que acabe uno.",
+          "yaPactado": "Ya hay un pacto con este grupo sobre ese tema.",
+          "enAgenda": "Ya hay una reunión en la agenda."
+        },
+        "reunion": {
+          "titulo": "Reunirse con sus representantes",
+          "nota": "Escucharlos les gusta, si la reunión sale bien. Es más fácil si no están muy descontentos y el Gobierno es popular.",
+          "programar": "Poner en la agenda",
+          "sinDias": "No hay días libres",
+          "con": "Reunión con {con}",
+          "puesta": "En la agenda: {dia}",
+          "anular": "Anular",
+          "anularAyuda": "Anularla les sienta mal."
+        },
+        "pacto": {
+          "titulo": "Pactar una mejora con fecha",
+          "nota": "El Gobierno se compromete a mejorar un tema que le importa al grupo. No cuesta dinero al firmarlo, pero si no se cumple a tiempo el daño es mucho mayor.",
+          "tema": "Tema",
+          "opcion": "{tema} (ahora, {puntos})",
+          "nivel": "Compromiso",
+          "niveles": {
+            "modesto": "Modesto",
+            "importante": "Importante",
+            "grande": "Grande"
+          },
+          "pide": "Qué hay que lograr",
+          "sube": "Mejorar {n} puntos",
+          "baja": "Bajar {n} puntos",
+          "pideAyuda": "La nota del tema va de −50 a 50. Hoy es {nota}.",
+          "antes": "Antes del",
+          "alFirmar": "Al firmarlo",
+          "siCumple": "Si se cumple",
+          "siNo": "Si no se cumple",
+          "firmar": "Firmar el pacto"
+        },
+        "pactado": {
+          "titulo": "Pactos en marcha",
+          "que": "{grupo}: {tema}",
+          "hasta": "Hasta el {fecha}",
+          "avance": "Conseguido: {parte}",
+          "nota": "Se dan por cumplidos cuando se llega a la mejora pactada, a partir de la mitad del plazo."
+        },
+        "ayuda": {
+          "titulo": "Darle una ayuda en dinero",
+          "nota": "Un pago único a cada persona del grupo. Gusta enseguida y se va olvidando; repetirla cuenta la mitad.",
+          "tamano": "Cuánto",
+          "tamanos": {
+            "pequena": "Pequeña",
+            "media": "Mediana",
+            "grande": "Grande"
+          },
+          "dar": "Dar la ayuda"
+        },
+        "campana": {
+          "titulo": "Hacer una campaña para explicarse",
+          "nota": "Anuncios y entrevistas sobre lo que el Gobierno hace por el grupo. Si está muy descontento, es fácil que siente peor.",
+          "hacer": "Empezar la campaña"
+        },
+        "recuerda": {
+          "reunionBien": "Reunión con el Gobierno",
+          "reunionMal": "Una reunión que salió mal",
+          "pacto": "Pacto firmado",
+          "cumplido": "Un pacto cumplido",
+          "incumplido": "Un pacto sin cumplir",
+          "ayuda": "Ayuda en dinero",
+          "campanaBien": "Campaña del Gobierno",
+          "campanaMal": "Una campaña que no convenció",
+          "celos": "Lo que se ha hecho por otros grupos"
+        },
+        "recuerdaDesde": "{fecha}. Se va olvidando.",
+        "titular": {
+          "reunionBien": "Buena reunión del Gobierno con {los}",
+          "reunionMal": "El Gobierno y {los} no se entienden",
+          "pacto": "El Gobierno firma un pacto con {los}",
+          "cumplido": "El Gobierno cumple lo que pactó con {los}",
+          "incumplido": "El Gobierno no cumple lo que pactó con {los}",
+          "ayuda": "El Gobierno da una ayuda a {los}",
+          "campanaBien": "La campaña del Gobierno convence a {los}",
+          "campanaMal": "La campaña del Gobierno no convence a {los}"
+        },
+        "texto": {
+          "reunionBien": "Los representantes salen satisfechos: {puntos}.",
+          "reunionMal": "La reunión acaba sin acuerdo y el grupo está más descontento: {puntos}.",
+          "pacto": "El tema «{tema}» tiene que mejorar antes del {hasta}. Por ahora, el grupo está más contento: {puntos}.",
+          "cumplido": "El tema «{tema}» ha mejorado lo prometido y el grupo lo agradece: {puntos}.",
+          "incumplido": "El tema «{tema}» no ha mejorado lo prometido y el grupo se siente engañado: {puntos}.",
+          "ayuda": "Cada persona recibe un pago único. El grupo está más contento: {puntos}.",
+          "campanaBien": "El grupo entiende mejor lo que se hace: {puntos}.",
+          "campanaMal": "Los anuncios se ven como propaganda y el grupo está más descontento: {puntos}."
+        }
       }
     }
   },

@@ -24,6 +24,7 @@ import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
 import { cifrasDeComercio, datosDeComercio } from './nombres-comercio';
 import { cifrasDeImagen, datosDeDiplomacia, datosDeImagen } from './nombres-diplomacia';
 import { datosDeOrganizaciones } from './nombres-organizaciones';
+import { datosDeGestos } from './nombres-grupos';
 import { datosDeSecretos } from './nombres-secretos';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
@@ -146,6 +147,7 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeImagen(hecho),
     ...datosDeDiplomacia(hecho),
     ...datosDeSecretos(hecho),
+    ...datosDeGestos(hecho),
     ...datosDeOrganizaciones(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
@@ -724,6 +726,7 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   cedeOrg: 'mediacion',
   agentesDetenidos: 'esposas',
   operacionHecha: 'espia',
+  gestoGrupo: 'mesa-redonda',
   operacionDescubierta: 'advertencia',
   casoCerrado: 'espia',
   gobiernoCae: 'gobierno',
@@ -1065,6 +1068,7 @@ export function lineasDe(hecho: Acontecimiento): string[] {
             ...datosDeImagen(hecho),
             ...datosDeDiplomacia(hecho),
             ...datosDeSecretos(hecho),
+            ...datosDeGestos(hecho),
             ...datosDeOrganizaciones(hecho),
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),

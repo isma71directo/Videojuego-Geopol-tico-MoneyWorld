@@ -1,6 +1,8 @@
 /** Cómo se llaman los grupos sociales y lo que les importa (Fase 63), con su icono y la pantalla en la que se decide. */
 import type { NombreIcono } from '../av/iconos';
 import { t } from '../i18n';
+import { formatearFechaLarga } from '../compartido/fechas';
+import type { Acontecimiento } from '../sim/acontecimientos';
 import type { Grupo } from '../sim/grupos';
 import type { Ministerio } from '../sim/presupuesto';
 import type { Tema } from '../sim/temas-sociales';
@@ -73,3 +75,23 @@ const DONDE: Readonly<Record<Tema, string>> = {
   convivencia: 'poblacion/migracion',
 };
 export const dondeSeDecide = (tema: Tema): string => DONDE[tema];
+
+/** Lo que se dice en las noticias de lo que se hace por un grupo. */
+export function datosDeGestos({ gesto }: Pick<Acontecimiento, 'gesto'>): Record<string, string> {
+  if (!gesto) return {};
+  const { con, que, puntos, tema, hasta } = gesto;
+  const datos = {
+    los: losDelGrupo(con),
+    puntos: t(`${g}.general.puntos`, { puntos: conSigno.format(puntos).replace('-', '−') }),
+    tema: tema ? nombreTema(tema) : '',
+    hasta: hasta ? formatearFechaLarga(hasta) : '',
+  };
+  return {
+    gestoTitular: t(`${g}.gestos.titular.${que}`, datos),
+    gestoTexto: t(`${g}.gestos.texto.${que}`, datos),
+  };
+}
+const conSigno = new Intl.NumberFormat('es', {
+  maximumFractionDigits: 1,
+  signDisplay: 'exceptZero',
+});

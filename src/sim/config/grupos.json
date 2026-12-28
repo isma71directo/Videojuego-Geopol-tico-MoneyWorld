@@ -512,5 +512,111 @@
     }
   },
   "mesesSerie": 60,
-  "$comentarioSerie": "Los meses que se guardan para el gráfico del país del jugador."
+  "$comentarioSerie": "Los meses que se guardan para el gráfico del país del jugador.",
+  "$comentarioGestos": "Lo que se puede hacer por un grupo (tarea f63-t3). Los puntos se suman a lo contento que está y se olvidan poco a poco en «dura» meses; «enseguida» es la parte que se nota el mismo día. «descanso»: los meses que hay que esperar para repetirlo. «reunion» y «campana»: la probabilidad de que salgan bien es «base» más «porContento» por punto de contento sobre 50 y «porPopularidad» por punto de popularidad sobre 40. «pacto»: en cada nivel, cuánto tiene que mejorar el tema (en puntos de su nota, de −50 a 50), en cuántos meses (lo que cambia deprisa con una ley o con la economía tiene que mejorar «deLey.por» veces más), y lo que se gana al firmarlo y al cumplirlo o se pierde si no se cumple. «ayuda»: lo que recibe cada persona (parte de un mes de sueldo medio) y lo que gusta; repetirla cuenta «repetida». «molesta»: lo que se enfadan los grupos de ideas contrarias (desde «distancia» puntos). «ia»: la probabilidad al mes de que otro país haga algo por su grupo más descontento, y la de que pague para cumplir un pacto si le sobra dinero (tiene en la tesorería «tesoreria» veces lo que cuesta).",
+  "gestos": {
+    "enseguida": 0.6,
+    "reunion": {
+      "antelacion": 3,
+      "maximo": 60,
+      "descanso": 4,
+      "base": 0.6,
+      "porContento": 0.007,
+      "porPopularidad": 0.004,
+      "limites": [0.15, 0.95],
+      "bien": 5,
+      "mal": -3,
+      "dura": 8
+    },
+    "pacto": {
+      "maximo": 3,
+      "tope": 35,
+      "dura": 24,
+      "deLey": {
+        "por": 2.5,
+        "temas": [
+          "empleo",
+          "sueldos",
+          "derechos",
+          "despido",
+          "precios",
+          "impuestos",
+          "impuestosEmpresas",
+          "impuestosAltos",
+          "pensiones",
+          "prestaciones",
+          "desigualdad",
+          "economia",
+          "familias",
+          "libertades",
+          "religion",
+          "acogida",
+          "luz"
+        ]
+      },
+      "niveles": {
+        "modesto": {
+          "mejora": 1,
+          "meses": 6,
+          "firma": 2,
+          "cumple": 5,
+          "incumple": -7
+        },
+        "importante": {
+          "mejora": 2.5,
+          "meses": 12,
+          "firma": 4,
+          "cumple": 9,
+          "incumple": -13
+        },
+        "grande": {
+          "mejora": 5,
+          "meses": 18,
+          "firma": 6,
+          "cumple": 14,
+          "incumple": -20
+        }
+      }
+    },
+    "ayuda": {
+      "descanso": 6,
+      "dura": 14,
+      "repetida": 0.5,
+      "tamanos": {
+        "pequena": {
+          "parte": 0.08,
+          "puntos": 4
+        },
+        "media": {
+          "parte": 0.2,
+          "puntos": 8
+        },
+        "grande": {
+          "parte": 0.5,
+          "puntos": 14
+        }
+      }
+    },
+    "campana": {
+      "descanso": 6,
+      "coste": 3e-5,
+      "base": 0.55,
+      "porContento": 0.007,
+      "porPopularidad": 0.005,
+      "limites": [0.1, 0.9],
+      "bien": 4,
+      "mal": -2,
+      "dura": 7
+    },
+    "molesta": {
+      "distancia": 50,
+      "parte": 0.18
+    },
+    "ia": {
+      "probabilidad": 0.05,
+      "pagaPacto": 0.45,
+      "desde": 38,
+      "tesoreria": 3
+    }
+  }
 }

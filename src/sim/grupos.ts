@@ -11,6 +11,7 @@
  *
  * Motor puro, sin interfaz; parámetros en src/sim/config/grupos.json.
  */
+import { diasEntre } from '../compartido/fechas';
 import { conDatos, type PaisConDatos } from './acontecimientos';
 import config from './config/grupos.json';
 import { habitantes, type Demografia } from './demografia';
@@ -51,6 +52,42 @@ export const IMPORTA = Object.fromEntries(
 ) as unknown as Readonly<Record<Grupo, readonly (readonly [Tema, number])[]>>;
 const LUGAR = Object.fromEntries(TEMAS.map((t, i) => [t, i])) as Record<Tema, number>;
 
+/** Algo que un grupo recuerda: suma o quita puntos, cada vez menos, hasta que se olvida. */
+export interface GestoGrupo {
+  con: Grupo;
+  que: QueGesto;
+  puntos: number;
+  fecha: string;
+  hasta: string;
+}
+export type QueGesto =
+  | 'reunionBien'
+  | 'reunionMal'
+  | 'pacto'
+  | 'cumplido'
+  | 'incumplido'
+  | 'ayuda'
+  | 'campanaBien'
+  | 'campanaMal'
+  | 'celos';
+export interface ReunionGrupo {
+  id: string;
+  con: Grupo;
+  desde: string;
+}
+/** Una mejora pactada: la nota de un tema tiene que llegar a «meta» antes de una fecha. */
+export interface PactoGrupo {
+  id: string;
+  con: Grupo;
+  tema: Tema;
+  nivel: 'modesto' | 'importante' | 'grande';
+  firmado: string;
+  hasta: string;
+  /** La nota del tema al firmarlo y la que se ha prometido. */
+  desde: number;
+  meta: number;
+}
+
 export interface GruposPais {
   /** Lo contento que está cada grupo, de 0 a 100. */
   contento: Record<Grupo, number>;
@@ -71,6 +108,13 @@ export interface GruposPais {
   serie?: Record<Grupo, number[]>;
   /** Lo que ya hacen de más o de menos que en 2010 (src/sim/efectos-grupos.ts). */
   hacen?: LoQueHacen;
+  /** Lo que se ha hecho por ellos, o contra ellos, y aún se recuerda (src/sim/decidir-grupos.ts). */
+  gestos?: GestoGrupo[];
+  /** Las reuniones con sus representantes, y lo pactado con ellos. */
+  reuniones?: ReunionGrupo[];
+  pactos?: PactoGrupo[];
+  /** Cuándo se hizo algo por última vez con un grupo («ayuda jubilados»). */
+  ultimos?: Record<string, string>;
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -200,9 +244,25 @@ export function motivosDelGrupo(
   });
 }
 
+/** Lo que queda de un gesto un día. */
+export const loQueQueda = ({ puntos, fecha, hasta }: GestoGrupo, hoy: string): number =>
+  hoy >= hasta ? 0 : (puntos * diasEntre(hoy, hasta)) / Math.max(1, diasEntre(fecha, hasta));
+/** Los puntos que le dan o le quitan a un grupo los gestos que aún recuerda. */
+export const puntosDeGestos = (
+  { gestos = [] }: Pick<GruposPais, 'gestos'>,
+  grupo: Grupo,
+  hoy: string,
+): number => gestos.reduce((t, x) => (x.con === grupo ? t + loQueQueda(x, hoy) : t), 0);
+
 /** Lo contento que estaría un grupo con unas notas, si nada cambiara más. */
-function haciaDonde(grupo: Grupo, notas: number[], normal: number[], dureza: number): number {
-  let suma = 50;
+export function haciaDonde(
+  grupo: Grupo,
+  notas: number[],
+  normal: number[],
+  dureza: number,
+  gestos = 0,
+): number {
+  let suma = 50 + gestos;
   for (const [tema, peso] of IMPORTA[grupo]) {
     const i = LUGAR[tema];
     const [va, cambia] = loQueSuma(peso, notas[i]!, normal[i] ?? notas[i]!, dureza);
@@ -258,7 +318,7 @@ export function avanzarGrupos(
   const notas = notasDeLosTemas(estado, grupos.base, pais, fecha);
   for (const g of GRUPOS_SOCIALES) {
     const antes = grupos.contento[g];
-    const va = haciaDonde(g, notas, grupos.normal, dureza);
+    const va = haciaDonde(g, notas, grupos.normal, dureza, puntosDeGestos(grupos, g, fecha));
     grupos.contento[g] = Math.round(100 * (antes + K.ritmo * (va - antes))) / 100;
   }
   grupos.normal = notas.map((n, i) => {

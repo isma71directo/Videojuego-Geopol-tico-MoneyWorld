@@ -7,7 +7,7 @@
  */
 import type { PaisConDatos } from './acontecimientos';
 import config from './config/temas-sociales.json';
-import { crecimientoInteranual } from './economia';
+import { crecimientoInteranual, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import {
   cuotaIrpf,
@@ -18,9 +18,8 @@ import {
   type Impuesto,
   type ImpuestosPais,
 } from './impuestos';
-import type { PoliticaLaboral } from './laboral';
+import { prestacionDe, type PoliticaLaboral } from './laboral';
 import { corrupcionDe } from './obras-publicas';
-import { cargaDeImpuestos } from './personajes';
 import { encarecida } from './precio-luz';
 import {
   gastoMinisterio,
@@ -75,17 +74,16 @@ export type Tema = (typeof TEMAS)[number];
 /** Lo que había al empezar a contar: con ello se comparan las notas. */
 export interface Base2010 {
   /** Lo que se pagaba en impuestos (tanto por uno de la producción) y quien más ganaba (tipo medio, %). */
-  personas: number;
-  empresas: number;
-  altos: number;
+  pagan: Record<Bolsillo, number>;
   tipoAlto: number;
-  campo: number;
   /** Los empleados públicos, por habitante, y lo que cobraban frente al sueldo medio. */
   publicos: number;
   sueldoPublico: number;
-  /** El gasto en Defensa y en las regiones (tanto por uno de todo el gasto). */
+  /** El gasto en Defensa y en las regiones, frente a lo que produce el país (tanto por uno). */
   defensa: number;
   regiones: number;
+  /** Lo que cobraba cada parado, frente a lo que dice la ley (dólares de 2010). */
+  paga?: number;
   /** Lo que producía el campo (dólares de 2010). */
   produceCampo: number;
 }
@@ -94,29 +92,54 @@ const entre = (n: number, min: number, max: number): number => Math.min(max, Mat
 const media = (lista: readonly number[]): number =>
   lista.length ? lista.reduce((a, b) => a + b, 0) / lista.length : 0;
 
-/** Lo que se paga en los impuestos de unos grupos (tanto por uno de la producción). */
-const pagan = (i: ImpuestosPais, grupos: readonly GrupoPagador[]): number =>
-  (Object.keys(i.activos) as Impuesto[])
-    .filter((k) => i.activos[k] && grupos.includes(DEFINICIONES[k].grupo as GrupoPagador))
-    .reduce(
-      (t, k) => t + tipoMedio(k, i) * rendimientoDe(i, k) * i.pesos[DEFINICIONES[k].categoria],
-      0,
-    );
+/** De qué bolsillo sale cada impuesto, según a quién afecta. */
+const BOLSILLOS = ['personas', 'empresas', 'altos', 'campo', 'enfermos', 'estudiantes'] as const;
+type Bolsillo = (typeof BOLSILLOS)[number];
+const DE_QUIEN: Partial<Record<GrupoPagador, Bolsillo | null>> = {
+  rentasAltas: 'altos',
+  ahorradores: 'altos',
+  pymes: 'empresas',
+  empresas: 'empresas',
+  grandesEmpresas: 'empresas',
+  bancos: 'empresas',
+  agricultores: 'campo',
+  enfermos: 'enfermos',
+  jubilados: 'enfermos',
+  estudiantes: 'estudiantes',
+  extranjeros: null,
+};
+/** Lo que se paga en impuestos con los tipos de hoy, por bolsillos (tanto por uno de la producción). */
+function loQueSePaga(i: ImpuestosPais): Record<Bolsillo, number> {
+  const total = Object.fromEntries(BOLSILLOS.map((b) => [b, 0])) as Record<Bolsillo, number>;
+  for (const k of Object.keys(i.activos) as Impuesto[]) {
+    if (!i.activos[k]) continue;
+    const { afecta, categoria } = DEFINICIONES[k];
+    const paga = tipoMedio(k, i, i.desigualdad) * rendimientoDe(i, k) * i.pesos[categoria];
+    if (k === 'cotizaciones') {
+      const { empresa, trabajador } = i.cotizaciones;
+      const parte = empresa / Math.max(1e-9, empresa + trabajador);
+      total.empresas += paga * parte;
+      total.personas += paga * (1 - parte);
+      continue;
+    }
+    for (const quien of afecta) {
+      const bolsillo = quien in DE_QUIEN ? DE_QUIEN[quien] : 'personas';
+      if (bolsillo) total[bolsillo] += paga / afecta.length;
+    }
+  }
+  return total;
+}
 /** El tipo medio (%) que paga en el impuesto de la renta quien gana varias veces el sueldo medio. */
 const tipoAlto = (i: ImpuestosPais): number => {
   const { veces } = T.impuestosAltos;
   return i.activos.irpf ? (100 * cuotaIrpf(veces, i.irpf)) / veces : 0;
 };
-const DE_LOS_ALTOS: readonly GrupoPagador[] = ['rentasAltas', 'ahorradores'];
-const DEL_CAMPO: readonly GrupoPagador[] = ['agricultores'];
 
 const empleados = ({ presupuesto }: PaisConDatos): number =>
   MINISTERIOS.reduce((t, m) => t + presupuesto.empleados[m], 0);
-const gastoEn = ({ presupuesto }: PaisConDatos): number =>
-  Math.max(
-    1,
-    MINISTERIOS.reduce((t, m) => t + gastoMinisterio(presupuesto, m), 0),
-  );
+/** Lo que se gasta en un ministerio, frente a lo que produce el país (tanto por uno). */
+const gastaEn = ({ presupuesto, economia }: PaisConDatos, m: Ministerio): number =>
+  gastoMinisterio(presupuesto, m) / Math.max(1, pibNominal(economia));
 /** Lo que cobra de media un empleado público, frente al sueldo medio del país. */
 function sueldoPublico(estado: PaisConDatos): number {
   const { presupuesto, economia } = estado;
@@ -125,21 +148,22 @@ function sueldoPublico(estado: PaisConDatos): number {
   return personal / Math.max(1, empleados(estado)) / Math.max(1e-9, sueldo);
 }
 
+/** Lo que cobra cada parado, frente a lo que dice la ley laboral, sin contar lo que suben los precios. */
+function paga({ laboral, presupuesto, economia }: PaisConDatos): number {
+  const ley = laboral ? prestacionDe(laboral.politica, laboral.base.derecho) : 0;
+  return ley > 0 ? presupuesto.prestacionParado / economia.nivelPrecios / ley : 0;
+}
+
 export function baseDeLosTemas(estado: PaisConDatos): Base2010 {
   const { presupuesto, economia } = estado;
-  const { personas, empresas } = cargaDeImpuestos(presupuesto.impuestos);
-  const total = gastoEn(estado);
-  const parte = (m: Ministerio): number => gastoMinisterio(presupuesto, m) / total;
   return {
-    personas,
-    empresas,
-    altos: pagan(presupuesto.impuestos, DE_LOS_ALTOS),
+    pagan: loQueSePaga(presupuesto.impuestos),
     tipoAlto: tipoAlto(presupuesto.impuestos),
-    campo: pagan(presupuesto.impuestos, DEL_CAMPO),
     publicos: empleados(estado) / presupuesto.activos,
     sueldoPublico: sueldoPublico(estado),
-    defensa: parte('defensa'),
-    regiones: parte('territorial'),
+    defensa: gastaEn(estado, 'defensa'),
+    regiones: gastaEn(estado, 'territorial'),
+    paga: paga(estado),
     produceCampo: economia.sectores.agricultura.valor,
   };
 }
@@ -155,7 +179,13 @@ const segunLaLey = (
     0,
   );
 
-type Nota = (estado: PaisConDatos, base: Base2010, pais: string, fecha: string) => number;
+type Nota = (
+  estado: PaisConDatos,
+  base: Base2010,
+  pais: string,
+  fecha: string,
+  pagan: Record<Bolsillo, number>,
+) => number;
 
 /** `por` × (lo que hay − lo normal). */
 const suma = (valor: number, [desde, por]: readonly number[]): number => por! * (valor - desde!);
@@ -194,18 +224,21 @@ const NOTAS: Readonly<Record<Tema, Nota>> = {
     const { desde, por, bajan, porBajar } = T.precios;
     return por * (inflacion - desde) + (inflacion < bajan ? porBajar * (inflacion - bajan) : 0);
   },
-  impuestos: ({ presupuesto }, base) =>
-    T.impuestos.siempre +
-    T.impuestos.por * (cargaDeImpuestos(presupuesto.impuestos).personas - base.personas),
-  impuestosEmpresas: ({ presupuesto }, base) =>
-    T.impuestosEmpresas.siempre +
-    T.impuestosEmpresas.por * (cargaDeImpuestos(presupuesto.impuestos).empresas - base.empresas),
-  impuestosAltos: ({ presupuesto: { impuestos } }, base) =>
+  impuestos: (_, base, __, ___, pagan) =>
+    T.impuestos.siempre + T.impuestos.por * (pagan.personas - base.pagan.personas),
+  impuestosEmpresas: (_, base, __, ___, pagan) =>
+    T.impuestosEmpresas.siempre + T.impuestosEmpresas.por * (pagan.empresas - base.pagan.empresas),
+  impuestosAltos: ({ presupuesto: { impuestos } }, base, _, __, pagan) =>
     T.impuestosAltos.siempre +
     T.impuestosAltos.tipo * (tipoAlto(impuestos) - base.tipoAlto) +
-    T.impuestosAltos.por * (pagan(impuestos, DE_LOS_ALTOS) - base.altos),
-  sanidad: (estado) => T.sanidad.por * calidad(estado, 'sanidad'),
-  educacion: (estado) => T.educacion.por * calidad(estado, 'educacion'),
+    T.impuestosAltos.por * (pagan.altos - base.pagan.altos),
+  // (Lo que se paga al usarlas también cuenta: el copago, las matrículas.)
+  sanidad: (estado, base, _, __, pagan) =>
+    T.sanidad.por * calidad(estado, 'sanidad') +
+    T.sanidad.pago * (pagan.enfermos - base.pagan.enfermos),
+  educacion: (estado, base, _, __, pagan) =>
+    T.educacion.por * calidad(estado, 'educacion') +
+    T.educacion.pago * (pagan.estudiantes - base.pagan.estudiantes),
   justicia: (estado) => T.justicia.por * calidad(estado, 'justicia'),
   cultura: (estado) => T.cultura.por * calidad(estado, 'cultura'),
   igualdad: (estado) =>
@@ -219,13 +252,17 @@ const NOTAS: Readonly<Record<Tema, Nota>> = {
         suma(p.politica.cuentas, T.pensiones.cuentas) +
         suma(p.animo, T.pensiones.animo)
       : 0,
-  prestaciones: ({ laboral, economia }) =>
-    laboral
-      ? suma(laboral.politica.cuantia, T.prestaciones.cuantia) +
-        suma(laboral.politica.duracion, T.prestaciones.duracion) +
-        suma(laboral.politica.renta, T.prestaciones.renta) +
-        T.prestaciones.empleo * T.empleo.por * (economia.paro - T.empleo.desde)
-      : 0,
+  prestaciones: (estado, base) => {
+    const { laboral, economia } = estado;
+    if (!laboral) return 0;
+    return (
+      (base.paga ? T.prestaciones.pagada * (paga(estado) / base.paga - 1) : 0) +
+      suma(laboral.politica.cuantia, T.prestaciones.cuantia) +
+      suma(laboral.politica.duracion, T.prestaciones.duracion) +
+      suma(laboral.politica.renta, T.prestaciones.renta) +
+      T.prestaciones.empleo * T.empleo.por * (economia.paro - T.empleo.desde)
+    );
+  },
   vivienda: (estado) => {
     const { vivienda: v, presupuesto } = estado;
     if (!v) return T.vivienda.servicio * calidad(estado, 'vivienda');
@@ -296,22 +333,18 @@ const NOTAS: Readonly<Record<Tema, Nota>> = {
       (recursos ? T.medioambiente.bosque * (recursos.bosque.hay - 1) : 0)
     );
   },
-  campo: (estado, base) => {
-    const { agua, economia, presupuesto } = estado;
+  campo: (estado, base, _, __, pagan) => {
+    const { agua, economia } = estado;
     return (
       T.campo.servicio * calidad(estado, 'agricultura') +
       (agua ? T.campo.agua * media(agua.falta.campo) : 0) +
       T.campo.vende * (economia.sectores.agricultura.valor / Math.max(1, base.produceCampo) - 1) +
-      T.campo.impuestos * (pagan(presupuesto.impuestos, DEL_CAMPO) - base.campo)
+      T.campo.impuestos * (pagan.campo - base.pagan.campo)
     );
   },
   territorio: (estado, base) =>
     (estado.territorio ? suma(estado.territorio.cohesion, T.territorio.cohesion) : 0) +
-    T.territorio.dinero *
-      (gastoMinisterio(estado.presupuesto, 'territorial') /
-        gastoEn(estado) /
-        Math.max(1e-6, base.regiones) -
-        1),
+    T.territorio.dinero * (gastaEn(estado, 'territorial') / Math.max(1e-6, base.regiones) - 1),
   religion: ({ familias, educacion }) =>
     (familias
       ? T.religion.planificacion * (familias.hoy.planificacion - familias.base.planificacion)
@@ -321,11 +354,7 @@ const NOTAS: Readonly<Record<Tema, Nota>> = {
       : 0),
   defensa: (estado, base) =>
     T.defensa.servicio * calidad(estado, 'defensa') +
-    T.defensa.gasto *
-      (gastoMinisterio(estado.presupuesto, 'defensa') /
-        gastoEn(estado) /
-        Math.max(1e-6, base.defensa) -
-        1),
+    T.defensa.gasto * (gastaEn(estado, 'defensa') / Math.max(1e-6, base.defensa) - 1),
   acogida: ({ migracion: m }) =>
     m
       ? suma(m.politica.integracion, T.acogida.integracion) +
@@ -342,8 +371,11 @@ export const notasDeLosTemas = (
   base: Base2010,
   pais: string,
   fecha: string,
-): number[] =>
-  TEMAS.map(
+): number[] => {
+  const pagan = loQueSePaga(estado.presupuesto.impuestos);
+  return TEMAS.map((tema) => {
+    const nota = entre(NOTAS[tema](estado, base, pais, fecha, pagan), -tope, tope);
     // (Sin «−0», que no se guarda igual.)
-    (tema) => Math.round(10 * entre(NOTAS[tema](estado, base, pais, fecha), -tope, tope)) / 10 + 0,
-  );
+    return Math.round(10 * nota) / 10 + 0;
+  });
+};
