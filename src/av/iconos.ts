@@ -2,6 +2,23 @@
  * Iconos vectoriales de los indicadores y de la interfaz (GDD, sección 7.1). Son SVG propios, dibujados con
  * trazo y `currentColor`, así que toman el color del texto que los rodea.
  */
+import grupoTrabajadores from './iconos/grupo-trabajadores.svg?raw';
+import grupoClaseMedia from './iconos/grupo-clase-media.svg?raw';
+import grupoEmpresarios from './iconos/grupo-empresarios.svg?raw';
+import grupoFuncionarios from './iconos/grupo-funcionarios.svg?raw';
+import grupoJubilados from './iconos/grupo-jubilados.svg?raw';
+import grupoJovenes from './iconos/grupo-jovenes.svg?raw';
+import grupoEstudiantes from './iconos/grupo-estudiantes.svg?raw';
+import grupoParados from './iconos/grupo-parados.svg?raw';
+import grupoAgricultores from './iconos/grupo-agricultores.svg?raw';
+import grupoReligiosos from './iconos/grupo-religiosos.svg?raw';
+import grupoLaicos from './iconos/grupo-laicos.svg?raw';
+import grupoEcologistas from './iconos/grupo-ecologistas.svg?raw';
+import grupoMilitares from './iconos/grupo-militares.svg?raw';
+import grupoInmigrantes from './iconos/grupo-inmigrantes.svg?raw';
+import grupoMinorias from './iconos/grupo-minorias.svg?raw';
+import grupoRegionalistas from './iconos/grupo-regionalistas.svg?raw';
+import grupoClaseAlta from './iconos/grupo-clase-alta.svg?raw';
 import microfono from './iconos/microfono.svg?raw';
 import lugar from './iconos/lugar.svg?raw';
 import expediente from './iconos/expediente.svg?raw';
@@ -714,6 +731,24 @@ const ICONOS = {
   megafono,
   ayuda,
   trofeo,
+  // Grupos sociales (tarea f63-t4).
+  'grupo-trabajadores': grupoTrabajadores,
+  'grupo-clase-media': grupoClaseMedia,
+  'grupo-empresarios': grupoEmpresarios,
+  'grupo-funcionarios': grupoFuncionarios,
+  'grupo-jubilados': grupoJubilados,
+  'grupo-jovenes': grupoJovenes,
+  'grupo-estudiantes': grupoEstudiantes,
+  'grupo-parados': grupoParados,
+  'grupo-agricultores': grupoAgricultores,
+  'grupo-religiosos': grupoReligiosos,
+  'grupo-laicos': grupoLaicos,
+  'grupo-ecologistas': grupoEcologistas,
+  'grupo-militares': grupoMilitares,
+  'grupo-inmigrantes': grupoInmigrantes,
+  'grupo-minorias': grupoMinorias,
+  'grupo-regionalistas': grupoRegionalistas,
+  'grupo-clase-alta': grupoClaseAlta,
   // Regímenes políticos (tarea f8-t3).
   'regimen-parlamentario': regimenParlamentario,
   'regimen-presidencial': regimenPresidencial,

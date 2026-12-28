@@ -15,6 +15,7 @@ import { conDatos, type PaisConDatos } from './acontecimientos';
 import config from './config/grupos.json';
 import { habitantes, type Demografia } from './demografia';
 import { durezaDe } from './economia';
+import { hacerNotar, type LoQueHacen } from './efectos-grupos';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { MINISTERIOS } from './presupuesto';
@@ -56,9 +57,20 @@ export interface GruposPais {
   /** Lo que ya se da por normal en cada tema (en el orden de TEMAS). */
   normal: number[];
   /** Lo que había al empezar a contar. */
-  base: Base2010 & { gini: number; paro: number; media: number; entorno: number; cohesion: number };
+  base: Base2010 & {
+    gini: number;
+    paro: number;
+    media: number;
+    entorno: number;
+    cohesion: number;
+    contento: Record<Grupo, number>;
+  };
   /** La popularidad que han quitado o dado hasta ahora, en puntos. */
   notada?: number;
+  /** En el país del jugador, cómo han estado al final de cada mes. */
+  serie?: Record<Grupo, number[]>;
+  /** Lo que ya hacen de más o de menos que en 2010 (src/sim/efectos-grupos.ts). */
+  hacen?: LoQueHacen;
 }
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -224,6 +236,7 @@ export function estrenarGrupos(estado: EstadoPais, pais: string, fecha: string):
       entorno: presupuesto.servicios?.calidad.medioambiente ?? 50,
       cohesion: territorio?.cohesion ?? 50,
       media: 50,
+      contento: { ...contento },
     },
   };
   estado.grupos.base.media = redondo(mediaDe(contento, pesosDe(estado, pais)));
@@ -262,6 +275,20 @@ export function avanzarGrupos(
   const nota = P.alMes * (entre(suyo, -P.maxima, P.maxima) - (grupos.notada ?? 0));
   grupos.notada = (grupos.notada ?? 0) + nota;
   estado.popularidad = entre(estado.popularidad + nota, 0, 100);
+  hacerNotar(estado, tamanosDe(estado, pais), pesosDe(estado, pais));
+}
+
+/** Guarda cómo están este mes, para el gráfico del jugador. */
+function apuntarGrupos(grupos: GruposPais): void {
+  const serie = grupos.serie ?? ({} as Record<Grupo, number[]>);
+  grupos.serie = Object.fromEntries(
+    GRUPOS_SOCIALES.map((g) => [
+      g,
+      [...(serie[g] ?? [grupos.base.contento[g]]), redondo(grupos.contento[g])].slice(
+        -config.mesesSerie,
+      ),
+    ]),
+  ) as Record<Grupo, number[]>;
 }
 
 /** Sistema de los grupos sociales: cada mes, después de los servicios. */
@@ -273,6 +300,7 @@ export const sistemaGrupos: Sistema = (pasos, partida) => {
       if (!conDatos(estado)) continue;
       if (!estado.grupos) estrenarGrupos(estado, pais, paso.fecha);
       else avanzarGrupos(estado as PaisConDatos & { grupos: GruposPais }, pais, paso.fecha, dureza);
+      if (pais === partida.jugador.paisId) apuntarGrupos(estado.grupos!);
     }
   }
 };

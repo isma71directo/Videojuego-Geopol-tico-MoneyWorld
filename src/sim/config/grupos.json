@@ -473,5 +473,44 @@
     "porPunto": 0.6,
     "maxima": 14,
     "alMes": 0.18
-  }
+  },
+  "$comentarioHacen": "Lo que hace un grupo según lo contento que está (tarea f63-t2). Por debajo de «mal» puntos está descontento, y por encima de «bien», contento: de −1 (0 puntos) a 1 (100 puntos). Solo cuenta lo que cambia desde 2010. Cada efecto, [si está muy descontento, si está muy contento]: «produce», lo que produce todo el país; «campo», lo que produce el campo; «consume», la confianza de los consumidores (puntos); «invierte», el capital que se queda en el país cada año; «servicios», la calidad de los servicios de esos ministerios (puntos); «seVan», la parte del grupo que se va del país cada año (negativo, los que se quedan). Las protestas: «malestar» × lo descontento que está cada grupo × lo que pesa.",
+  "hacen": {
+    "mal": 42,
+    "bien": 60,
+    "malestar": 1.5,
+    "trabajadores": {
+      "produce": [-0.022, 0.01]
+    },
+    "claseMedia": {
+      "consume": [-9, 4]
+    },
+    "empresarios": {
+      "invierte": [-0.012, 0.005]
+    },
+    "funcionarios": {
+      "servicios": [-9, 4]
+    },
+    "jovenes": {
+      "seVan": [0.012, -0.003]
+    },
+    "estudiantes": {
+      "seVan": [0.01, -0.002]
+    },
+    "agricultores": {
+      "campo": [-0.07, 0.03]
+    },
+    "militares": {
+      "servicios": [-14, 5],
+      "ministerios": ["defensa", "interior"]
+    },
+    "inmigrantes": {
+      "seVan": [0.03, -0.005]
+    },
+    "claseAlta": {
+      "invierte": [-0.012, 0.004]
+    }
+  },
+  "mesesSerie": 60,
+  "$comentarioSerie": "Los meses que se guardan para el gráfico del país del jugador."
 }

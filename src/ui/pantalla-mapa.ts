@@ -219,6 +219,7 @@ import { vistaDueno, vistaEmpresas } from './empresas-recursos-vista';
 import { vistaPrecio, vistaPrecios } from './precios-vista';
 import { pensarPlan, vistaIndustria } from './industria-vista';
 import { vistaRed } from './red-sectores';
+import { vistaGrupo, vistaGrupos } from './grupos-vista';
 import { mirarSectores, sectoresDeLaFicha, vistaSector, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
@@ -2231,6 +2232,10 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     };
     ponerContenidoPestana('sectores', 'sectores', () => vistaSectores(deSectores).elemento);
     ponerContenidoPestana('sectores', 'sector', () => vistaSector(deSectores).elemento);
+    // Los grupos sociales (Fase 63).
+    const deGrupos = { partida, verGrupo: () => void abrirElemento('sociedad', 'grupo') };
+    ponerContenidoPestana('sociedad', 'grupos', () => vistaGrupos(deGrupos).elemento);
+    ponerContenidoPestana('sociedad', 'grupo', () => vistaGrupo(deGrupos).elemento);
     // Los planes industriales y las relaciones entre los sectores (Fase 53).
     ponerContenidoPestana(
       'sectores',

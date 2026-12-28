@@ -156,7 +156,8 @@
     "sociedad": {
       "icono": "sociedad",
       "pestanas": {
-        "grupos": 64,
+        "grupos": 63,
+        "grupo": 63,
         "temas": 64,
         "medios": 65
       }
@@ -553,6 +554,7 @@
     "60": "Servicios secretos y juego sucio",
     "61": "Organizaciones internacionales",
     "62": "Organizaciones: beneficios y obligaciones",
+    "63": "Grupos sociales",
     "64": "Opinión pública",
     "65": "Medios de comunicación",
     "68": "Líderes y vida de los partidos",

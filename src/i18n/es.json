@@ -688,7 +688,11 @@
         "pestanas": {
           "grupos": {
             "titulo": "Grupos sociales",
-            "texto": "Los grupos sociales con su tamaño, sus prioridades y su satisfacción."
+            "texto": "Los diecisiete grupos sociales: cuántos son, lo contentos que están y por qué."
+          },
+          "grupo": {
+            "titulo": "Cómo está",
+            "texto": "Lo que piensa un grupo social, por qué, lo que quiere y lo que hace."
           },
           "temas": {
             "titulo": "Opinión pública",
@@ -18219,6 +18223,282 @@
       "clientes": "Los que más compran",
       "proveedores": "Los que más venden",
       "escogido": "Escogido"
+    },
+    "grupos": {
+      "nombres": {
+        "trabajadores": "Trabajadores",
+        "claseMedia": "Clase media",
+        "empresarios": "Empresarios",
+        "funcionarios": "Funcionarios",
+        "jubilados": "Jubilados",
+        "jovenes": "Jóvenes",
+        "estudiantes": "Estudiantes",
+        "parados": "Parados",
+        "agricultores": "Agricultores",
+        "religiosos": "Religiosos",
+        "laicos": "Laicos",
+        "ecologistas": "Ecologistas",
+        "militares": "Militares y policías",
+        "inmigrantes": "Inmigrantes",
+        "minorias": "Minorías",
+        "regionalistas": "Regionalistas",
+        "claseAlta": "Clase alta"
+      },
+      "los": {
+        "trabajadores": "los trabajadores",
+        "claseMedia": "la clase media",
+        "empresarios": "los empresarios",
+        "funcionarios": "los funcionarios",
+        "jubilados": "los jubilados",
+        "jovenes": "los jóvenes",
+        "estudiantes": "los estudiantes",
+        "parados": "los parados",
+        "agricultores": "los agricultores",
+        "religiosos": "los religiosos",
+        "laicos": "los laicos",
+        "ecologistas": "los ecologistas",
+        "militares": "los militares y los policías",
+        "inmigrantes": "los inmigrantes",
+        "minorias": "las minorías",
+        "regionalistas": "los regionalistas",
+        "claseAlta": "la clase alta"
+      },
+      "quienes": {
+        "trabajadores": "Quienes trabajan para otros, fuera del campo. Miran el empleo, los sueldos y los derechos laborales.",
+        "claseMedia": "Los hogares que viven con cierta holgura. Miran los impuestos, la economía, los colegios y los hospitales.",
+        "empresarios": "Quienes tienen una empresa o trabajan por su cuenta. Miran lo que pagan, las ventas y las normas de despido.",
+        "funcionarios": "Quienes trabajan para el Estado. Miran su sueldo y cuántos puestos públicos hay.",
+        "jubilados": "Quienes ya han llegado a la edad de jubilación. Miran las pensiones, la sanidad y los precios.",
+        "jovenes": "De 16 a 29 años. Miran el empleo, el alquiler y los estudios.",
+        "estudiantes": "Quienes estudian secundaria o en la universidad. Miran, sobre todo, la educación.",
+        "parados": "Quienes buscan trabajo y no lo encuentran. Miran las prestaciones y el empleo.",
+        "agricultores": "Quienes viven del campo. Miran las cosechas, el agua, las ayudas y sus impuestos.",
+        "religiosos": "Quienes practican una religión. Miran la familia, los colegios concertados y las costumbres.",
+        "laicos": "Quienes quieren al Estado separado de la religión. Miran las libertades y la igualdad.",
+        "ecologistas": "Quienes ponen por delante el medio ambiente. Miran la energía, los bosques y la contaminación.",
+        "militares": "Las fuerzas armadas y de seguridad. Miran el gasto en Defensa y los medios de la policía.",
+        "inmigrantes": "Quienes han llegado de otros países. Miran cómo se les acoge, la convivencia y el empleo.",
+        "minorias": "Las minorías étnicas o lingüísticas. Miran la igualdad, las libertades y la convivencia.",
+        "regionalistas": "Quienes quieren más poder para su región. Miran el dinero que recibe y la unión del territorio.",
+        "claseAlta": "Los hogares con más dinero. Miran los impuestos a las rentas altas, la economía y las cuentas del Estado."
+      },
+      "temas": {
+        "empleo": {
+          "nombre": "Empleo",
+          "pide": "Que baje el paro"
+        },
+        "sueldos": {
+          "nombre": "Sueldos",
+          "pide": "Que suban los sueldos"
+        },
+        "derechos": {
+          "nombre": "Derechos laborales",
+          "pide": "Menos horas, más indemnización por despido y menos contratos temporales"
+        },
+        "despido": {
+          "nombre": "Normas de despido",
+          "pide": "Que contratar y despedir cueste menos"
+        },
+        "precios": {
+          "nombre": "Precios",
+          "pide": "Que los precios suban menos"
+        },
+        "impuestos": {
+          "nombre": "Impuestos de los hogares",
+          "pide": "Pagar menos impuestos"
+        },
+        "impuestosEmpresas": {
+          "nombre": "Impuestos de las empresas",
+          "pide": "Que las empresas paguen menos"
+        },
+        "impuestosAltos": {
+          "nombre": "Impuestos a las rentas altas",
+          "pide": "Que quien más gana pague menos"
+        },
+        "sanidad": {
+          "nombre": "Sanidad",
+          "pide": "Mejores hospitales"
+        },
+        "educacion": {
+          "nombre": "Educación",
+          "pide": "Mejores colegios y universidades"
+        },
+        "justicia": {
+          "nombre": "Justicia",
+          "pide": "Juzgados más rápidos"
+        },
+        "cultura": {
+          "nombre": "Cultura",
+          "pide": "Más cultura y deporte"
+        },
+        "igualdad": {
+          "nombre": "Igualdad",
+          "pide": "Más igualdad y más guarderías"
+        },
+        "pensiones": {
+          "nombre": "Pensiones",
+          "pide": "Mejores pensiones"
+        },
+        "prestaciones": {
+          "nombre": "Prestaciones por desempleo",
+          "pide": "Prestaciones más altas y durante más tiempo"
+        },
+        "vivienda": {
+          "nombre": "Vivienda",
+          "pide": "Que baje el alquiler"
+        },
+        "desigualdad": {
+          "nombre": "Desigualdad",
+          "pide": "Que haya menos diferencias de renta"
+        },
+        "transporte": {
+          "nombre": "Transporte",
+          "pide": "Mejores carreteras y trenes"
+        },
+        "economia": {
+          "nombre": "Economía",
+          "pide": "Que la economía crezca más"
+        },
+        "corrupcion": {
+          "nombre": "Corrupción",
+          "pide": "Menos corrupción"
+        },
+        "familias": {
+          "nombre": "Ayudas a las familias",
+          "pide": "Más ayudas por hijo y más guarderías"
+        },
+        "seguridad": {
+          "nombre": "Seguridad",
+          "pide": "Más seguridad en las calles"
+        },
+        "cuentas": {
+          "nombre": "Cuentas del Estado",
+          "pide": "Menos déficit y menos deuda"
+        },
+        "empresas": {
+          "nombre": "Marcha de las empresas",
+          "pide": "Que las empresas vendan más"
+        },
+        "luz": {
+          "nombre": "Precio de la luz",
+          "pide": "Que baje la luz"
+        },
+        "publico": {
+          "nombre": "Empleo público",
+          "pide": "Más puestos públicos y mejor pagados"
+        },
+        "libertades": {
+          "nombre": "Libertades",
+          "pide": "Más libertades"
+        },
+        "medioambiente": {
+          "nombre": "Medio ambiente",
+          "pide": "Energía limpia y naturaleza protegida",
+          "pideMenos": "Menos normas ambientales"
+        },
+        "campo": {
+          "nombre": "Campo",
+          "pide": "Más ayudas y agua para el campo"
+        },
+        "territorio": {
+          "nombre": "Regiones",
+          "pide": "Más dinero y más unión entre las regiones"
+        },
+        "religion": {
+          "nombre": "Religión y costumbres",
+          "pide": "Más colegios concertados y menos planificación familiar",
+          "pideMenos": "Que la religión pese menos en las leyes"
+        },
+        "defensa": {
+          "nombre": "Defensa",
+          "pide": "Más gasto en Defensa"
+        },
+        "acogida": {
+          "nombre": "Acogida",
+          "pide": "Una acogida mejor y menos expulsiones"
+        },
+        "convivencia": {
+          "nombre": "Convivencia",
+          "pide": "Una convivencia mejor"
+        }
+      },
+      "general": {
+        "titulo": "Lo que piensa la población",
+        "ayuda": "La media de todos los grupos, de 0 a 100. Cada uno cuenta según cuántos son y cuánto se hacen oír.",
+        "media": "Opinión media",
+        "popularidad": "Popularidad del Gobierno",
+        "suman": "Popularidad que suman los grupos",
+        "sumanAyuda": "Los puntos que han dado o quitado los grupos a la popularidad desde el principio.",
+        "protestas": "Riesgo de protestas por el descontento",
+        "protestasAyuda": "Lo que suben o bajan las protestas por los grupos descontentos.",
+        "desde": "{puntos} desde el principio",
+        "puntos": "{puntos} puntos",
+        "lista": "Los grupos, de más a menos peso",
+        "listaAyuda": "Junto a cada grupo, cuántas personas son y qué parte de la población. Una persona puede estar en varios.",
+        "personas": "{n} · {parte}",
+        "queja": "Le preocupa: {tema}",
+        "ver": "Ver el grupo {grupo}",
+        "igual": "Igual",
+        "contento": "{grupo}: {n} sobre 100"
+      },
+      "uno": {
+        "contento": "Satisfacción",
+        "cuantos": "Cuántos son",
+        "parte": "De la población",
+        "desde": "Desde el principio",
+        "peso": "Peso en la popularidad",
+        "pesoAyuda": "Cuánto cuenta este grupo en la opinión de todo el país.",
+        "moviliza": "Movilización",
+        "movilizaAyuda": "Su capacidad para organizarse y salir a la calle, de 0 a 100.",
+        "ideologia": "Ideología",
+        "izquierda": "Izquierda",
+        "derecha": "Derecha",
+        "centro": "Centro",
+        "ideologiaTexto": "Ideología media: {donde}",
+        "lados": {
+          "0": "muy a la izquierda",
+          "1": "a la izquierda",
+          "2": "en el centro",
+          "3": "a la derecha",
+          "4": "muy a la derecha"
+        },
+        "porque": "Por qué está así",
+        "porqueAyuda": "Se parte de 50 puntos. Cada tema suma o quita según cómo va y según lo que ha cambiado hace poco.",
+        "vaCambia": "Cómo va: {va} · Ha cambiado: {cambia}",
+        "pesa": "Le importa: {parte}",
+        "quiere": "Qué quiere",
+        "quiereNada": "Está conforme con todo lo que le importa.",
+        "ir": "Ir",
+        "hace": "Qué hace",
+        "haceAyuda": "Por debajo de {mal} puntos está descontento y, por encima de {bien}, contento. Solo cuenta lo que cambia desde el principio.",
+        "ahora": "Ahora: {que}",
+        "siMal": "Si está muy descontento: {que}",
+        "siBien": "Si está muy contento: {que}",
+        "nada": "nada fuera de lo normal",
+        "evolucion": "Cómo ha cambiado",
+        "evolucionEje": "Satisfacción"
+      },
+      "niveles": {
+        "mal": "Descontento",
+        "normal": "Ni contento ni descontento",
+        "bien": "Contento"
+      },
+      "hacen": {
+        "produce": "la producción del país cambia un {n}",
+        "campo": "la producción del campo cambia un {n}",
+        "consume": "la confianza de los consumidores cambia {n} puntos al año",
+        "invierte": "el dinero invertido en el país cambia un {n} al año",
+        "servicios": "los servicios públicos cambian {n} puntos",
+        "serviciosDe": "{ministerios} cambian {n} puntos",
+        "seVan": "se van del país {n} personas más al año",
+        "seQuedan": "se quedan en el país {n} personas más al año",
+        "protestas": "las protestas son un {n} más probables",
+        "protestasMenos": "las protestas son un {n} menos probables"
+      },
+      "desplegable": {
+        "mas": "Los que más pesan",
+        "menos": "Los demás"
+      }
     }
   },
   "hojaDeRuta": {
@@ -18581,7 +18861,24 @@
       "mecha": "Sabotaje",
       "candado-roto": "Ataque por internet",
       "prismaticos": "Vigilancia",
-      "bulo": "Noticia falsa"
+      "bulo": "Noticia falsa",
+      "grupo-trabajadores": "Grupo: trabajadores",
+      "grupo-clase-media": "Grupo: clase media",
+      "grupo-empresarios": "Grupo: empresarios",
+      "grupo-funcionarios": "Grupo: funcionarios",
+      "grupo-jubilados": "Grupo: jubilados",
+      "grupo-jovenes": "Grupo: jóvenes",
+      "grupo-estudiantes": "Grupo: estudiantes",
+      "grupo-parados": "Grupo: parados",
+      "grupo-agricultores": "Grupo: agricultores",
+      "grupo-religiosos": "Grupo: religiosos",
+      "grupo-laicos": "Grupo: laicos",
+      "grupo-ecologistas": "Grupo: ecologistas",
+      "grupo-militares": "Grupo: militares y policías",
+      "grupo-inmigrantes": "Grupo: inmigrantes",
+      "grupo-minorias": "Grupo: minorías",
+      "grupo-regionalistas": "Grupo: regionalistas",
+      "grupo-clase-alta": "Grupo: clase alta"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

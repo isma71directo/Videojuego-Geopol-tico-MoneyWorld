@@ -32,6 +32,9 @@ import { nombreCorto } from './entradas-agenda';
 import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { mirarMinas } from './minas-vista';
+import type { Grupo } from '../sim/grupos';
+import { grupoMirado, mirarGrupo, porPeso, tonoDelGrupo } from './grupos-vista';
+import { ICONO_GRUPO, nombreGrupo } from './nombres-grupos';
 import { laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
 import { ICONO_RAMA, nombreRama } from './nombres-ramas';
 import { ICONO_RECURSO, nombreRecurso, recursoMirado } from './nombres-recursos';
@@ -456,12 +459,44 @@ function losSociosDelPais(partida: Partida): void {
   );
 }
 
+/** Política › Sociedad: los grupos sociales, primero los que más pesan. */
+function losGrupos(partida: Partida): void {
+  const { paisId } = partida.jugador;
+  const linea = (grupo: Grupo): Linea => {
+    const n = partida.paises[paisId]?.grupos?.contento[grupo] ?? 50;
+    return {
+      ...{ id: grupo, nombre: nombreGrupo(grupo) },
+      dibujo: () => icono(ICONO_GRUPO[grupo]),
+      ...{ detalle: String(Math.round(n)), tono: tonoDelGrupo(n) },
+    };
+  };
+  ponerDesplegable(
+    'sociedad',
+    conGeneral({
+      general: general(),
+      delGeneral: ['grupos', 'temas', 'medios'],
+      deLaLinea: ['grupo'],
+      mirada: () => grupoMirado(partida),
+      mirar: (id) => mirarGrupo(partida, id as Grupo),
+      grupos: () => {
+        const todos = porPeso(partida);
+        const d = 'juego.grupos.desplegable';
+        return [
+          { id: 'mas', titulo: t(`${d}.mas`), lineas: todos.slice(0, 8).map(linea) },
+          { id: 'menos', titulo: t(`${d}.menos`), lineas: todos.slice(8).map(linea) },
+        ];
+      },
+    }),
+  );
+}
+
 /** Pone los de todas las secciones. */
 export function ponerDesplegables(partida: Partida): void {
   lasOrganizaciones(partida);
   losPaises(partida);
   lasRegiones(partida);
   losSectores(partida);
+  losGrupos(partida);
   losRecursos(partida);
   losPersonajes(partida);
   losSociosDelPais(partida);

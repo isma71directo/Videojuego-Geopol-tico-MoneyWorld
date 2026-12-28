@@ -1,0 +1,245 @@
+/* Los grupos sociales (Fase 63). */
+.grupos__lista,
+.grupos__motivos,
+.grupos__quiere,
+.grupos__hace {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grupos__fila {
+  display: grid;
+  grid-template:
+    'icono quien queja n cambio' auto
+    'icono barra barra barra barra' auto / 26px minmax(0, 1.4fr) minmax(0, 1fr) 2.2rem 2.6rem;
+  gap: 0.4rem 0.7rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.grupos__fila:hover,
+.grupos__fila:focus-visible {
+  border-color: var(--acento);
+}
+
+.grupos__fila > .grupos__barra {
+  grid-area: barra;
+}
+
+.grupos__fila > svg {
+  grid-area: icono;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--acento);
+}
+
+.grupos__quien {
+  grid-area: quien;
+  display: grid;
+}
+
+.grupos__quien small,
+.grupos__queja,
+.grupos__tema small {
+  color: var(--texto-suave);
+}
+
+.grupos__queja {
+  grid-area: queja;
+  text-align: end;
+}
+
+.grupos__n {
+  grid-area: n;
+  font-size: 1.05rem;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos__cambio {
+  grid-area: cambio;
+  color: var(--texto-suave);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.grupos [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.grupos__barra {
+  display: block;
+  overflow: hidden;
+  block-size: 8px;
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+
+.grupos__barra > span {
+  display: block;
+  block-size: 100%;
+  border-radius: 4px;
+  background: var(--acento);
+  transition: inline-size 0.5s ease;
+}
+
+.grupos__barra[data-nivel='mal'] > span {
+  background: var(--peligro);
+}
+
+.grupos__barra[data-nivel='bien'] > span {
+  background: var(--hecha);
+}
+
+.grupos__cabecera {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.grupos__cabecera > svg {
+  inline-size: 56px;
+  block-size: 56px;
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: var(--superficie-2);
+  color: var(--acento);
+}
+
+.grupos__cabecera h3,
+.grupos__cabecera p {
+  margin: 0;
+}
+
+.grupos__nota {
+  display: grid;
+  justify-items: end;
+}
+
+.grupos__nota b {
+  font-size: 2rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos__nota small {
+  color: var(--texto-suave);
+}
+
+.grupos__ideologia {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.grupos__eje {
+  position: relative;
+  block-size: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--borde) calc(50% - 1px),
+    var(--texto-suave) calc(50% - 1px) calc(50% + 1px),
+    var(--borde) calc(50% + 1px)
+  );
+}
+
+.grupos__eje i {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 14px;
+  block-size: 14px;
+  border: 2px solid var(--panel-1);
+  border-radius: 50%;
+  background: var(--mando);
+  transform: translate(-50%, -50%);
+}
+
+.grupos__motivos > li {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(8rem, 1.1fr) 3.2rem;
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+}
+
+.grupos__motivos > li > b {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos__tema {
+  display: grid;
+}
+
+.grupos__doble {
+  position: relative;
+  block-size: 12px;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 1px),
+    var(--texto-suave) calc(50% - 1px) 50%,
+    transparent 50%
+  );
+}
+
+.grupos__doble i {
+  position: absolute;
+  inset-block: 1px;
+  border-radius: 3px;
+}
+
+.grupos__doble i[data-tono='bien'] {
+  background: var(--hecha);
+}
+
+.grupos__doble i[data-tono='mal'] {
+  background: var(--peligro);
+}
+
+.grupos__quiere > li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.6rem;
+  border-inline-start: 3px solid var(--mando);
+  background: var(--superficie-2);
+}
+
+.grupos__hace > li {
+  padding: 0.35rem 0.6rem;
+  border-inline-start: 3px solid var(--borde);
+}
+
+.grupos__hace > [data-que='ahora'] {
+  border-color: var(--acento);
+  background: var(--superficie-2);
+}
+
+.grupos__hace > [data-que='mal'] {
+  border-color: var(--peligro);
+}
+
+.grupos__hace > [data-que='bien'] {
+  border-color: var(--hecha);
+}

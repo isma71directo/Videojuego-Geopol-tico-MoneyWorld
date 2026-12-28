@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import type { PaisConDatos } from '../src/sim/acontecimientos';
+import { malestar } from '../src/sim/acontecimientos';
 import { habitantes } from '../src/sim/demografia';
+import { HACE, hacerNotar, QUE_HACEN } from '../src/sim/efectos-grupos';
 import {
   avanzarGrupos,
   GRUPO,
@@ -17,6 +19,7 @@ import {
   type Grupo,
   type GruposPais,
 } from '../src/sim/grupos';
+import { MUNDO_2010, salidasDe } from '../src/sim/migracion';
 import { crearPartida, ponerElMundo, type Partida } from '../src/sim/partida';
 import { TEMAS } from '../src/sim/temas-sociales';
 
@@ -217,6 +220,53 @@ describe('lo que mueven', () => {
     suyo.presupuesto.servicios!.notada = -20;
     meses(otra, 12);
     expect(suyo.popularidad).toBeCloseTo(60, 5);
+  });
+
+  it('los descontentos trabajan peor, se van y protestan; al principio, nadie', () => {
+    const partida = nueva();
+    const estado = de(partida);
+    meses(partida, 1);
+    const { produce, campo: suelo, malestar: enojo, seVan } = estado.grupos.hacen!;
+    for (const n of [produce, suelo, enojo]) expect(Math.abs(n)).toBeLessThan(0.0005);
+    expect(Math.abs(seVan)).toBeLessThan(200);
+    const [pib, campo, tranquilos] = [
+      estado.economia.pib,
+      estado.economia.sectores.agricultura.valor,
+      malestar(estado),
+    ];
+    const salidas = salidasDe(estado, MUNDO_2010, { expulsados: 0 });
+    for (const g of GRUPOS_SOCIALES) estado.grupos.contento[g] = 10;
+    hacerNotar(estado, tamanosDe(estado, 'ESP'), pesosDe(estado, 'ESP'));
+    expect(estado.economia.pib).toBeLessThan(pib * 0.99);
+    expect(estado.economia.pib).toBeGreaterThan(pib * 0.95);
+    expect(estado.economia.sectores.agricultura.valor / campo).toBeLessThan(0.95);
+    expect(malestar(estado)).toBeGreaterThan(tranquilos + 0.5);
+    expect(salidasDe(estado, MUNDO_2010, { expulsados: 0 })).toBeGreaterThan(salidas + 50000);
+    // Los funcionarios y los policías, en los servicios.
+    expect(estado.presupuesto.servicios!.grupos!.sanidad).toBeLessThan(-3);
+    expect(estado.presupuesto.servicios!.grupos!.interior).toBeLessThan(
+      estado.presupuesto.servicios!.grupos!.sanidad!,
+    );
+    // Y si vuelven a estar como al principio, se recupera.
+    estado.grupos.contento = { ...estado.grupos.base.contento };
+    const { capital } = estado.economia.sectores.manufactura;
+    hacerNotar(estado, tamanosDe(estado, 'ESP'), pesosDe(estado, 'ESP'));
+    expect(estado.economia.sectores.manufactura.capital).toBe(capital);
+    expect(estado.economia.sectores.agricultura.valor / campo).toBeGreaterThan(0.98);
+    expect(estado.presupuesto.servicios!.grupos).toBeUndefined();
+    expect(malestar(estado)).toBeCloseTo(tranquilos, 6);
+  });
+
+  it('muy contentos, también hay algo que ganar, pero menos', () => {
+    for (const [, efectos] of Object.entries(HACE)) {
+      for (const que of QUE_HACEN) {
+        const par = efectos?.[que];
+        if (!par) continue;
+        const [mal, bien] = par;
+        expect(Math.sign(mal), que).toBe(-Math.sign(bien));
+        expect(Math.abs(bien), que).toBeLessThan(Math.abs(mal));
+      }
+    }
   });
 
   it('una partida de antes los recibe al cargarla y no cambia nada de golpe', () => {
