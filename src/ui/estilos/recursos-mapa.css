@@ -141,3 +141,8 @@
     translate: 0 2px;
   }
 }
+
+/* Un solo botón debajo de lo que se escoge (la capa de las alianzas). */
+.leyenda__mirar--una {
+  grid-template-columns: 1fr;
+}

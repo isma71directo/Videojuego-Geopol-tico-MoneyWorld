@@ -42,6 +42,7 @@ import { pedirConfirmacion } from './componentes/confirmacion';
 import { graficoLineas } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import type { OpcionesGobierno } from './consejo-vista';
+import type { LoQueSeMira } from './alianzas-mapa';
 import { el } from './dom';
 import { boton, cambioPorCiento, cifra, cifras, nota, titulo, tonoDe } from './gobierno-piezas';
 import { avisarLineas } from './desplegables';
@@ -67,6 +68,8 @@ export interface OpcionesDiplomacia extends OpcionesGobierno {
   verOperaciones?: (() => void) | undefined;
   /** Enseñar en el mapa cómo se lleva un país con los demás. */
   verEnElMapa?: ((pais: string) => void) | undefined;
+  /** Enseñar en el mapa los miembros de una organización, o quién defendería al país (Fase 62). */
+  verAlianza?: ((que: LoQueSeMira) => void) | undefined;
 }
 let mirada: { partida: string; pais?: string | undefined } = { partida: '' };
 /** Deja a la vista un país (desde una noticia, el mapa o su ficha). */

@@ -502,6 +502,12 @@
           "unidadViva": "De −100 (enemigos) a 100 (aliados)",
           "valor": "{valor} puntos",
           "opcion": "Relaciones con cada país"
+        },
+        "alianzas": {
+          "nombre": "Alianzas",
+          "unidad": "Miembros de cada organización",
+          "unidadViva": "Miembros de cada organización",
+          "opcion": "Alianzas y organizaciones"
         }
       },
       "menu": {
@@ -18164,6 +18170,29 @@
           "debe": "Se debe al banco",
           "llega": "Faltan {meses} meses de entregas.",
           "entregado": "Pedido el {fecha}. Ya ha llegado todo."
+        }
+      },
+      "enElMapa": {
+        "boton": "Ver en el mapa",
+        "quien": "Ver los aliados en el mapa",
+        "escoger": "Lo que se ve en el mapa",
+        "defensa": "Aliados de un país",
+        "verOrg": "Abrir la organización",
+        "verPactos": "Abrir los pactos",
+        "clases": {
+          "fuera": "No pertenece",
+          "entra": "Quiere entrar",
+          "sale": "Ha avisado de que se va",
+          "suspendido": "Suspendido, no vota",
+          "miembro": "Miembro",
+          "noAgresion": "Pacto de no agresión",
+          "pacto": "Pacto de defensa",
+          "alianza": "Misma alianza militar",
+          "nada": "Sin alianza"
+        },
+        "pie": {
+          "org": "{org} tiene {n} miembros.",
+          "defensa": "Con quién tiene {pais} una alianza o un pacto. Al pulsar otro país se ven los suyos."
         }
       }
     },

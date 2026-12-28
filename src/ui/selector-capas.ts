@@ -26,6 +26,7 @@ const ICONO_CAPA: Record<string, NombreIcono> = {
   recursos: 'mina',
   comercio: 'comercio',
   relaciones: 'diplomacia',
+  alianzas: 'organizaciones',
   politica: 'politica',
   riqueza: 'pib',
   poblacion: 'poblacion',

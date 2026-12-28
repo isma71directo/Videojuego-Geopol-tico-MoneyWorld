@@ -18,11 +18,14 @@ export type FormatoCapa =
   | 'densidad'
   | 'cadaCienMil'
   | 'nota'
-  | 'puntos';
+  | 'puntos'
+  /** Cada número es una cosa distinta, con su nombre (las alianzas: f62-t3). */
+  | 'clase';
 
 type RampaConfig =
   | { tipo: 'secuencial'; desde: Oklch; hasta: Oklch }
-  | { tipo: 'divergente'; centro: Oklch; bajo: Brazo; alto: Brazo };
+  | { tipo: 'divergente'; centro: Oklch; bajo: Brazo; alto: Brazo }
+  | { tipo: 'clases'; colores: Oklch[] };
 
 interface CapaConfig {
   id: string;
@@ -73,6 +76,8 @@ function crearCapa(config: CapaConfig): CapaDatos {
   let colores: string[];
   if (rampa.tipo === 'secuencial') {
     colores = rampaSecuencial(clases, rampa.desde, rampa.hasta);
+  } else if (rampa.tipo === 'clases') {
+    colores = rampa.colores.map(hexDeOklch);
   } else {
     const indice = config.tramos.indexOf(config.centro ?? Number.NaN);
     if (indice < 0) throw new Error(`Capa ${config.id}: el centro debe ser uno de los tramos`);

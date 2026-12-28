@@ -68,6 +68,14 @@ import { mirarOperacion, mirarDentro, vistaOperaciones, vistaEnMarcha } from './
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import { vistaEnVigor } from './en-vigor-vista';
 import { vistaObligaciones } from './obligaciones-vista';
+import {
+  claseEnElMapa,
+  deDefensa,
+  elegirAlianza,
+  mirarAlianza,
+  pieDeAlianzas,
+  type LoQueSeMira,
+} from './alianzas-mapa';
 import { mirarOrg } from './nombres-organizaciones';
 import { mirarEleccion, vistaCargos } from './cargos-vista';
 import { vistaPertenencia } from './pertenencia-vista';
@@ -431,11 +439,14 @@ function datosCuadro(partida: Partida): DatosCuadro {
 /** Las capas que dependen de la partida y no son un dato de cada país por sí solo. */
 /** Las capas que enseñan lo que un país tiene con los demás: el elegido o, si no, el del jugador. */
 const DEL_MIRADO: ReadonlySet<string> = new Set(['comercio', 'relaciones']);
+const esDelMirado = ({ id }: CapaDatos): boolean =>
+  DEL_MIRADO.has(id) || (id === 'alianzas' && deDefensa());
 const DE_LA_PARTIDA: ReadonlySet<string> = new Set([
   'recursos',
   'comercio',
   'producto',
   'relaciones',
+  'alianzas',
 ]);
 /** Las noticias que se siguen en la pestaña del contraespionaje. */
 const DE_CONTRAESPIONAJE: ReadonlySet<string> = new Set([
@@ -990,6 +1001,7 @@ export function abrirPantallaMapa(
       if (mensaje.tipo === 'organizaciones') {
         // Se ha propuesto o se ha votado algo en una organización (Fase 61).
         Object.assign(partida, mensaje.mundo);
+        if (capa?.id === 'alianzas') pintarCapa();
         refrescarResumenes();
         return;
       }
@@ -2390,6 +2402,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         ponerCapa('relaciones');
         mapa.verMundo();
       },
+      verAlianza: (que: LoQueSeMira) => {
+        mirarAlianza(que);
+        cerrarDespacho(true);
+        mapa.seleccionar(null);
+        selector.marcar('alianzas');
+        ponerCapa('alianzas');
+        mapa.verMundo();
+      },
     };
     ponerContenidoPestana('diplomacia', 'relaciones', () => vistaRelaciones(deDiplomacia).elemento);
     ponerContenidoPestana('diplomacia', 'pais', () => vistaPais(deDiplomacia).elemento);
@@ -2934,11 +2954,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       return partida.paises[pais.id]?.economia
         ? relacionEntre(partida, paisQueSeMira()!, pais.id)
         : null;
+    if (partida && campo === 'alianza') return claseEnElMapa(partida, paisQueSeMira()!, pais.id);
     if (partida && campo === 'parteDelComercio')
       return parteDelComercio(partida, paisQueSeMira()!, pais.id);
     return partida?.paises[pais.id]?.economia && esCampoVivo(campo)
       ? datoVivo(partida, pais.id, campo, pais.datos)
       : undefined;
+  };
+  /** De la leyenda de las alianzas a su pantalla. */
+  const abrirAlianza = (que: LoQueSeMira): void => {
+    if (que !== 'defensa') mirarOrg(partida!, que);
+    void (que === 'defensa'
+      ? abrirElemento('pactos', 'vigor')
+      : abrirElemento('organizaciones', 'miembros'));
   };
   const pintarCapa = (): void => {
     propagacion?.refrescar();
@@ -2954,7 +2982,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     if (capa.porRegion) cargarDatosRegiones();
     const coloreado = colorearCapa(capa, conjunto.paises, vivos);
     const deRecursos = partida && capa.id === 'recursos';
-    const mirado = DEL_MIRADO.has(capa.id) ? paisQueSeMira() : null;
+    const mirado = esDelMirado(capa) ? paisQueSeMira() : null;
     if (mirado) coloreado.colores.set(mirado, COLOR_DEL_MIRADO);
     if (deRecursos) coloreado.region = colorDeRegion(partida, capa);
     else if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
@@ -2982,7 +3010,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       unidad?.before(elegirProducto(pintarCapa));
       if (unidad) unidad.textContent = unidadDelProducto();
     }
-    if (mirado)
+    if (partida && capa.id === 'alianzas') {
+      leyenda
+        .querySelector('.leyenda__unidad')
+        ?.replaceWith(elegirAlianza(pintarCapa, abrirAlianza));
+      leyenda.append(
+        el(
+          'p',
+          { class: 'leyenda__pie' },
+          pieDeAlianzas(partida, nombrePais(paisQueSeMira() ?? partida.jugador.paisId)),
+        ),
+      );
+    } else if (mirado)
       leyenda.append(
         capa.id === 'relaciones'
           ? el(
@@ -3214,7 +3253,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   mapa.alSeleccionar = (objetivo) => {
     seleccion = objetivo;
     // (Los socios son los del país que se mira.)
-    if (capa && DEL_MIRADO.has(capa.id)) pintarCapa();
+    if (capa && esDelMirado(capa)) pintarCapa();
     if (objetivo === null || !pintarPanel(objetivo)) {
       if (!panel.hidden) reproducir('deseleccionar');
       panel.hidden = true;
