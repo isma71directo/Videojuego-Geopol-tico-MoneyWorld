@@ -7,6 +7,24 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.65.0 - 2026-12-28
+
+Fase 64: opinión pública.
+
+### Añadido
+
+- **Política › Sociedad › Opinión pública:** los temas que más preocupan, con la parte de la población que nombra cada uno y lo que ha cambiado. El botón «Ver cómo ha cambiado» pasa los meses uno a uno.
+- **Cada tema, en la lista de la izquierda:** cómo va, de qué depende, qué grupos lo nombran más, la nota del ministro que lo lleva y dónde se decide.
+- **Preocupa más** lo que va mal, lo que empeora, lo que sale en las noticias y aquello de lo que habla el Gobierno. Lo que más preocupa cuenta más: arreglarlo da más y descuidarlo quita más.
+- **Popularidad del líder:** cada uno tiene su carisma. Si gusta más de lo normal frente a su Gobierno, tira de él; si gusta menos, le resta. También facilita o complica las reuniones y las campañas con los grupos sociales.
+- **Nota de los ministros:** de 0 a 10, según cómo va lo que llevan. Cuentan más los que llevan lo que más preocupa.
+- **Qué mueve la popularidad:** los grupos, los servicios, los ministros, el líder y cada decisión o noticia que aún se recuerda, con sus puntos.
+- **Hablar de un tema:** un discurso para destacarlo, defender lo hecho o quitarle importancia. Va en la agenda, puede salir mal y antes se ve qué grupos ganan y cuáles pierden. Los líderes de otros países también lo hacen.
+
+### Cambiado
+
+- La ayuda de la popularidad de la barra explica de qué depende.
+
 ## 0.64.0 - 2026-12-28
 
 Fase 63: grupos sociales.

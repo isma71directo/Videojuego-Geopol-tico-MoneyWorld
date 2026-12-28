@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.64.0",
-  "actualizado": "2026-12-28T11:57:09Z",
-  "faseActiva": "fase-64",
+  "versionActual": "0.65.0",
+  "actualizado": "2026-12-28T11:58:39Z",
+  "faseActiva": "fase-65",
   "ultimaSesion": {
     "fecha": "2026-12-28",
-    "resumen": "Fase 64: lo que preocupa a la población, la popularidad del Gobierno y del líder, la nota de los ministros y los discursos sobre un tema.",
-    "siguientePaso": "Cerrar la Fase 64 (v0.65.0) y empezar la 65 (medios de comunicación)",
+    "resumen": "Fases 63 y 64 cerradas (v0.65.0): grupos sociales, lo que preocupa a la población, popularidad del líder, nota de los ministros y discursos.",
+    "siguientePaso": "Fase 65 (v0.66.0): medios de comunicación",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR 60 con las fases 61, 62 y 63 (v0.64.0). Mientras tanto se sigue con la Fase 64 en la misma rama.",
-      "Preguntas 39 a 107 (fases 54 a 63), escritas en el chat, y las de la Fase 64 (desde la 108); sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR 60 con las fases 61 a 64 (v0.65.0). Mientras tanto se sigue con la Fase 65 en la misma rama.",
+      "Preguntas 39 a 113 (fases 54 a 64), escritas en el chat, y las de la Fase 65 (desde la 114); sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -3226,7 +3226,7 @@
       "dependeDe": ["fase-63"],
       "hechoCuando": "El gobierno tiene una popularidad que responde a su gestión",
       "pruebaJugador": "Ver cómo cambia la popularidad tras una medida impopular",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f64-t1",
@@ -6311,6 +6311,18 @@
         "Quién gana y quién pierde, antes de decidir, en los impuestos, los presupuestos y las leyes de cada ministerio",
         "Reuniones con sus representantes, pactos con fecha, ayudas en dinero y campañas para cada grupo",
         "Pantalla Política › Sociedad con una lista de grupos y un icono para cada uno"
+      ]
+    },
+    {
+      "version": "0.65.0",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Lo que preocupa a la población: 20 temas, cuántos nombran cada uno, por qué y a quién le preocupa más",
+        "Lo que más preocupa cuenta más en lo contentos que están los grupos sociales",
+        "Popularidad del Gobierno y del líder por separado, con lo que las mueve y las decisiones que aún se recuerdan",
+        "Nota de cada ministro, de 0 a 10: una mala nota quita popularidad",
+        "Discursos del líder: destacar un tema, defender lo hecho o quitarle importancia, con su probabilidad antes de decidir",
+        "Gráfico animado de lo que preocupa, mes a mes"
       ]
     }
   ]

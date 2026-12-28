@@ -1767,6 +1767,22 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 
 Los parámetros están en `src/sim/config/grupos.json` y `temas-sociales.json`.
 
+**Cómo funciona la opinión pública (v0.65.0), en Política › Sociedad.**
+
+- **Lo que preocupa:** 20 temas que juntan los 34 que miran los grupos. Cada persona nombra tres. Un tema se nombra más si va mal, si
+  empeora, si sale en las noticias (escándalos, epidemias, cierres de empresas, huelgas…) o si el Gobierno habla de él; lo que ya preocupa
+  a muchos se contagia.
+- **Para qué sirve:** lo que más preocupa pesa más en lo contentos que están los grupos (entre la mitad y algo más del doble que en 2010),
+  y lo demás, menos.
+- **El líder:** tiene su popularidad y su carisma. Si gusta más de lo normal frente a su Gobierno, tira de él (hasta 6 puntos); también
+  cambia la probabilidad de que salgan bien las reuniones, las campañas y los discursos.
+- **Los ministros:** la nota de 0 a 10 es su imagen. Cambia con lo que llevan, su preparación y los escándalos. La media, que cuenta más a
+  quien lleva lo que más preocupa, mueve la popularidad hasta 5 puntos.
+- **Hablar de un tema:** un discurso para destacarlo, defender lo hecho o quitarle importancia. Va en la agenda, ocupa un día y hay que
+  esperar dos meses para otro. Es más difícil cuanto peor va el tema. Se nota cinco meses.
+
+Los parámetros están en `src/sim/config/opinion.json`.
+
 ### 6.14 bis Población y migraciones (Fase 35)
 **Población (tarea f35-t1; motor en `src/sim/demografia.ts` y `poblacion.ts`, parámetros en `config/demografia.json`):**
 - Cada país tiene su población por sexo y grupos de cinco años (0–4 a 75–79, y 80 o más), con los datos de 2010 de la ONU: edades, hijos por mujer, nacimientos, muertes, esperanza de vida, migración y de dónde proceden los inmigrantes.
@@ -3271,10 +3287,10 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 64 — v0.65.0 · Opinión pública
 **Objetivo:** popularidad y temas de preocupación.
 **Tareas**
-1. Temas de preocupación con peso cambiante.
-2. Popularidad del gobierno y del líder; valoración de los ministros.
-3. Pantalla «Sociedad» con grupos y temas.
-4. **Audiovisual:** gráficos animados de satisfacción y de temas de preocupación.
+1. Lo que preocupa: cuántos nombran cada tema y lo que pesa en cada grupo.
+2. Popularidad del Gobierno y del líder, nota de los ministros y discursos sobre un tema.
+3. Pantallas «Opinión pública» y «Popularidad», y cada preocupación en la lista de Sociedad.
+4. **Audiovisual:** gráfico animado de lo que preocupa, mes a mes, e iconos de discurso y de opinión pública.
 
 **Tests:** si el paro sube, el paro gana peso entre los temas de preocupación.
 **Prueba en el PC:** ver cómo cambia la popularidad tras una medida impopular.
@@ -4241,6 +4257,13 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 28/12/2026 | La popularidad depende en parte de los grupos, y los descontentos trabajan peor, se van o protestan (pregunta 106) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
 | 28/12/2026 | Los grupos cambian de tamaño (pregunta 107) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14, 6.14 bis |
 | 28/12/2026 | Los demás países también dan ayudas y firman pactos con sus grupos; no salen en las noticias | Las mismas reglas para todos sin llenar los avisos. | 6.14 |
+| 28/12/2026 | Lo que preocupa se ve como una lista de temas con la parte de la población que nombra cada uno (pregunta 108) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Preocupa más lo que va mal, lo que sale en las noticias y lo que dice el Gobierno (pregunta 109) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Lo que más preocupa pesa más en los grupos y en la popularidad (pregunta 110) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Dos popularidades, la del Gobierno y la del líder, y se ve qué las mueve (pregunta 111) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Los ministros tienen nota de 0 a 10; la suya es la imagen que ya tenían desde la Fase 29 (pregunta 112) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14, 6.4 |
+| 28/12/2026 | El líder puede hablar de un tema, en la agenda y con riesgo (pregunta 113) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Cada líder tiene un carisma inventado, siempre el mismo en cada país | Da personalidad hasta que lleguen los líderes de la Fase 68. | 6.14 |
 
 ---
 
