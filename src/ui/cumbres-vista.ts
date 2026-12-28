@@ -9,7 +9,8 @@ import config from '../sim/config/diplomacia.json';
 import { preverCumbre, type Invitado, type PrevisionCumbre } from '../sim/cumbres';
 import { pesoEnElMundo } from '../sim/imagen';
 import type { Partida } from '../sim/partida';
-import { gruposDe, relacionesDe, type Grupo } from '../sim/relaciones';
+import { gruposDe, type Grupo } from '../sim/alianzas';
+import { relacionesDe } from '../sim/relaciones';
 import { deQuienDepende } from '../sim/tratados';
 import { impedimentoViaje, primerDiaLibre, TEMAS_CUMBRE, type TemaCumbre } from '../sim/viajes';
 import { cancelarViaje, filaDeOpciones, laInvitacion } from './acciones-diplomacia-vista';
@@ -91,11 +92,11 @@ function gruposQueSeOfrecen({
     },
     { id: 'amigos', nombre: t(`${c}.grupos.amigos`), ids: lista.slice(0, 10).map((x) => x.pais) },
     { id: 'grandes', nombre: t(`${c}.grupos.grandes`), ids: por(todos).slice(0, 12) },
-    ...gruposDe(pais)
+    ...gruposDe(partida, pais)
       .slice(0, 3)
       .map((g: Grupo) => ({
         ...{ id: g, nombre: t(`juego.diplomacia.grupos.${g}`) },
-        ids: por(todos.filter((x) => gruposDe(x).includes(g))),
+        ids: por(todos.filter((x) => gruposDe(partida, x).includes(g))),
       })),
   ].filter((x) => x.ids.length >= 2);
 }

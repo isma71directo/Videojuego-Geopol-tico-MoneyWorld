@@ -10,6 +10,8 @@ import type { Azar } from './azar';
 import { conComercio } from './comercio';
 import config from './config/diplomacia.json';
 import type { HechoFondos } from './fondos-union';
+import type { HechoCredito } from './banco-mundial';
+import type { HechoDefensa } from './defensa-comun';
 import type { HechoGasto } from './limite-gasto';
 import type { HechoMiembro } from './decidir-miembros';
 import type { HechoOrg } from './decidir-propuestas';
@@ -105,6 +107,9 @@ export interface HechoDiplomacia {
   /** Los fondos de la Unión Europea y su límite de gasto (Fase 62). */
   fondos?: HechoFondos;
   gasto?: HechoGasto;
+  /** El gasto en defensa que pide una alianza y un préstamo del Banco Mundial (Fase 62). */
+  defensa?: HechoDefensa;
+  credito?: HechoCredito;
   con?: string;
   nivel?: NivelEmbajada;
   antes?: NivelEmbajada;

@@ -137,3 +137,55 @@
   opacity: 0.6;
   cursor: default;
 }
+
+/* Lo que da y lo que pide. */
+.obligaciones__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 0.4rem 1.2rem;
+}
+
+.obligaciones__lista {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.obligaciones__lista > li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.obligaciones__lista > li > svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+.obligaciones__lista > li[data-si='no'] > svg {
+  color: var(--peligro);
+}
+
+.obligaciones__como {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: end;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.obligaciones__estado {
+  color: var(--hecha);
+}
+
+[data-si='no'] .obligaciones__estado {
+  color: var(--peligro);
+}

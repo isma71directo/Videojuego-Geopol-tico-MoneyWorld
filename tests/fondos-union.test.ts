@@ -346,7 +346,7 @@ describe('la pestaña «Obligaciones»', () => {
     const { elemento, decidir } = abrir(partida);
     expect(
       [...elemento.querySelectorAll('[data-parte]')].map((x) => x.getAttribute('data-parte')),
-    ).toEqual(['cuentas', 'reparto', 'limite', 'trato']);
+    ).toEqual(['puntos', 'cuentas', 'reparto', 'limite', 'trato']);
     expect(elemento.textContent).not.toMatch(SUELTO);
     pulsar(elemento, 'campo-1');
     expect(elemento.textContent).toMatch(/Falta por repartir un 5 %/);

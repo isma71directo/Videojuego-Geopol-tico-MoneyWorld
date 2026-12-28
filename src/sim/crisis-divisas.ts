@@ -25,6 +25,7 @@ import {
   type Moneda,
   type NivelControles,
 } from './moneda';
+import { esMiembro } from './organizaciones';
 import type { Partida } from './partida';
 import { costeDe, decidirMoneda, type AccionMoneda, type Coste } from './politica-cambiaria';
 import { popularidadDeLosTipos } from './politica-monetaria';
@@ -59,7 +60,9 @@ const riesgoDe = (base: number, moneda: Moneda): number =>
   entre(base * (0.6 + Math.max(0, desalineacion(moneda)) / c.escala), c.limites[0]!, c.limites[1]!);
 
 const ofertaDelFmi = (partida: Partida, pais: string) =>
-  ofertasDeAyuda(pais, partida.paises, partida.fecha).find((oferta) => oferta.fuente === 'fmi');
+  ofertasDeAyuda(pais, partida.paises, partida.fecha, esMiembro(partida, 'fmi', pais)).find(
+    (oferta) => oferta.fuente === 'fmi',
+  );
 
 /** Lo que haría una salida, o null si no se puede (ya hay un corralito, o el FMI no presta). */
 export function preverDivisas(

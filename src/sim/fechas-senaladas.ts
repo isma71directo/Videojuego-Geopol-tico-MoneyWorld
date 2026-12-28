@@ -106,6 +106,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'miembroOrg'; org: Org; que: 'entra' | 'sale' }
   /** Acaba el plazo de la Unión Europea para gastar menos, o el de responder por dinero mal usado (Fase 62). */
   | { clase: 'gastoUnion' }
+  /** Acaba el plazo que se prometió a una alianza para gastar el mínimo en defensa. */
+  | { clase: 'promesaDefensa'; org: Org }
   | { clase: 'malUsoUnion'; dinero: number }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
@@ -135,6 +137,7 @@ const ORDEN: readonly ClaseFecha[] = [
   'miembroOrg',
   'malUsoUnion',
   'gastoUnion',
+  'promesaDefensa',
   'union',
   'omc',
   'propuesta',
@@ -207,6 +210,11 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     ] as const)
       if (dia) fechas.push({ id: `${que}-${org}`, dia, clase: 'miembroOrg', org, que });
   const { gasto, mal } = partida.paises[jugador.paisId]?.fondos ?? {};
+  const promete = partida.paises[jugador.paisId]?.defensaComun?.promete;
+  if (promete) {
+    const { org, hasta: dia } = promete;
+    fechas.push({ id: 'promesa-defensa', dia, clase: 'promesaDefensa', org });
+  }
   if (gasto?.hasta) fechas.push({ id: 'gasto-union', dia: gasto.hasta, clase: 'gastoUnion' });
   if (mal) fechas.push({ id: 'mal-uso', dia: mal.hasta, clase: 'malUsoUnion', dinero: mal.dinero });
   // (La próxima reunión de cada organización del país.)

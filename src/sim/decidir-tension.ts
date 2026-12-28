@@ -10,6 +10,7 @@ import operaciones from './config/operaciones-secretas.json';
 import config from './config/tension.json';
 import { ofensaDe, prometerNoEspiar } from './contraespionaje';
 import relaciones from './config/relaciones.json';
+import { proteccionDe } from './defensa-comun';
 import { quitarBarreras } from './decidir-aranceles';
 import { motivoContra } from './decidir-sanciones';
 import { perdonarDeuda, tieneDe, valorDeLaDeuda } from './deuda-ajena';
@@ -89,7 +90,9 @@ export const quienesPresionarian = (partida: Partida, contra: string): string[] 
 /** La probabilidad de que uno la suba en un año. */
 export function presionariaEnUnAno(partida: Partida, de: string, contra: string): number {
   const lista = quienesPresionarian(partida, contra);
-  return lista.includes(de) ? 1 - (1 - I.jugador / lista.length) ** 12 : 0;
+  // (Una alianza que protege los hace pensárselo.)
+  const alMes = (I.jugador * (1 - proteccionDe(partida, contra))) / lista.length;
+  return lista.includes(de) ? 1 - (1 - alMes) ** 12 : 0;
 }
 export const esDeTension = (accion: object): accion is AccionTension =>
   CLAVES.some((x) => x in accion);
@@ -892,11 +895,12 @@ function losDemas(partida: Partida, azar: Azar): void {
     );
     if (enfrentados.length) {
       const [a, b] = azar.elegir(enfrentados).entre;
-      if (azar.probabilidad(0.5)) subir(a, b);
-      else subir(b, a);
+      const [de, contra] = azar.probabilidad(0.5) ? [a, b] : [b, a];
+      const protege = proteccionDe(partida, contra);
+      if (!protege || !azar.probabilidad(protege)) subir(de, contra);
     }
   }
-  if (azar.probabilidad(I.jugador)) {
+  if (azar.probabilidad(I.jugador * (1 - proteccionDe(partida, yo)))) {
     const contra = quienesPresionarian(partida, yo);
     if (contra.length) subir(azar.elegir(contra), yo);
   }

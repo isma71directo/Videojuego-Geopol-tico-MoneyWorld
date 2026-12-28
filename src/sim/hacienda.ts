@@ -43,6 +43,7 @@ import {
   type ImpuestosPais,
 } from './impuestos';
 import { impuestoNuevoDeLaIa, olvidar, votarSubidaIa, type VotoIa } from './parlamento';
+import { esMiembro } from './organizaciones';
 import type { EstadoPais, Partida as PartidaDelJuego } from './partida';
 import { horaAbsoluta, momentoDe } from './reloj';
 import { programar } from './sucesos';
@@ -564,7 +565,7 @@ export const sistemaHacienda: Sistema = (pasos, partida, azar) => {
         votar: estado.camara && azar ? { estado, azar } : undefined,
         // (Solo si pide ayuda este mes: lo que le ofrecen hoy.)
         ofertas: pideAyuda(presupuesto, esJugador ? cambios : undefined, paso.fecha)
-          ? ofertasDeAyuda(id, partida.paises, paso.fecha)
+          ? ofertasDeAyuda(id, partida.paises, paso.fecha, esMiembro(partida, 'fmi', id))
           : undefined,
       });
       if (aviso.votado) anotarVotoIa(partida, id, aviso.votado, paso.fecha);

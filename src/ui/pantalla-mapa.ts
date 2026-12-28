@@ -112,6 +112,7 @@ import { vistaSimulador } from './simulador-vista';
 import { mostrarVotacion, refrescarParlamento, vistaParlamento } from './parlamento-vista';
 import { ponerNombresDePaises } from './cambios-presupuesto';
 import { ofertasDeAyuda } from '../sim/acreedores';
+import { esMiembro } from '../sim/organizaciones';
 import { MINISTERIOS, type CambioPresupuesto } from '../sim/presupuesto';
 import { contenidoEfectosEnCurso } from './efectos-en-curso';
 import {
@@ -1611,12 +1612,13 @@ export function abrirPantallaMapa(
         },
       };
     }
-    if ((hecho?.diplomacia?.fondos || hecho?.diplomacia?.gasto) && partida)
+    const { fondos, gasto, defensa, credito } = hecho?.diplomacia ?? {};
+    if ((fondos || gasto || defensa || credito) && partida)
       return {
         texto: t('juego.organizaciones.verObligaciones'),
         ir: 'organizaciones/obligaciones',
         alPulsar: () => {
-          mirarOrg(partida!, 'ue');
+          mirarOrg(partida!, defensa?.org ?? (credito ? 'bancoMundial' : 'ue'));
           void abrirElemento('organizaciones', 'obligaciones');
         },
       };
@@ -2609,7 +2611,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
               motor?.enviar({ tipo: 'quiebra', medida });
               reproducir('presupuestoAprobado');
             }),
-          ofertas: () => ofertasDeAyuda(partida.jugador.paisId, partida.paises, partida.fecha),
+          ofertas: () =>
+            ofertasDeAyuda(
+              partida.jugador.paisId,
+              partida.paises,
+              partida.fecha,
+              esMiembro(partida, 'fmi', partida.jugador.paisId),
+            ),
         }).elemento,
     );
   }

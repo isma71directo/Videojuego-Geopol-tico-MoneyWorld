@@ -91,6 +91,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   eleccionOrg: 'urna',
   miembroOrg: 'apreton',
   gastoUnion: 'presupuesto',
+  promesaDefensa: 'ejercito',
   malUsoUnion: 'ayuda-exterior',
   tratado: 'tratado',
   votacion: 'urna',
@@ -328,6 +329,13 @@ function detalleDe(partida: Partida, x: FechaSenalada): Pick<Entrada, 'texto'> &
         ir: 'organizaciones/obligaciones',
         tono: 'cita',
         mira: (partida) => mirarOrg(partida, 'ue'),
+      };
+    case 'promesaDefensa':
+      return {
+        texto: texto({ org: laOrg(x.org) }),
+        ir: 'organizaciones/obligaciones',
+        tono: 'cita',
+        mira: (partida) => mirarOrg(partida, x.org),
       };
     case 'reunionOrg':
       return {

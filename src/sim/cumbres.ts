@@ -15,7 +15,8 @@ import { sumarMeses } from './efectos';
 import { escalaDe } from './embajadas';
 import { pesoEnElMundo } from './imagen';
 import type { Partida } from './partida';
-import { apuntarEntre, gruposDe, libertadesDe, relacionEntre } from './relaciones';
+import { gruposDe } from './alianzas';
+import { apuntarEntre, libertadesDe, relacionEntre } from './relaciones';
 import { seReconocen } from './tension';
 import { deQuienDepende } from './tratados';
 import type { Cumbre, TemaCumbre } from './viajes';
@@ -41,7 +42,7 @@ export function leInteresa(partida: Partida, pais: string, tema: TemaCumbre): nu
   const { economia, mercado } = estado;
   if (tema === 'economia') return entre((economia.paro - 6) / 8, -0.2, 1);
   if (tema === 'clima') return entre((libertadesDe(pais) - 55) / 40, -1, 1);
-  if (tema === 'seguridad') return gruposDe(pais).length > 1 ? 0.5 : 0;
+  if (tema === 'seguridad') return gruposDe(partida, pais).length > 1 ? 0.5 : 0;
   // (La paz, a quien tiene cerca un conflicto.)
   const cerca = Object.keys(partida.paises).filter(
     (x) =>

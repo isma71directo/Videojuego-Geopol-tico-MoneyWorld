@@ -91,6 +91,8 @@ function aprobar(partida: Partida, de: string, q: QueSePide, todos = 99): Aconte
   partida.fecha = p.fecha;
   return votar(partida, { ...p, otros }, fijo(0.5));
 }
+/** La misión que se ha aprobado en la partida (sin contar la de 2010, Fase 62). */
+const nuevaMision = (partida: Partida) => partida.misionesPaz!.find((m) => m.tenia === undefined)!;
 const SUELTO = /juego\.|\{\w+\}|undefined|NaN|\bPIB\b/;
 afterEach(() => cerrarVentanas());
 
@@ -392,10 +394,10 @@ describe('lo que se aprueba', () => {
     aprobar(partida, 'FRA', { org: 'onu', tipo: 'mision', a: 'SDN', nivel: 2 });
     propuestasCadaMes(partida, fijo(0.99));
     expect(malestar(pais(partida, 'SDN'))).toBeCloseTo(antes - config.mision.calma[1]!, 5);
-    const [m] = partida.misionesPaz!;
-    const sin = loQueCuestaLaMision(partida, m!, 'ESP');
-    expect(hacer(partida, { soldados: { mision: m!.id, nivel: 3 } })).toBe(true);
-    const con = partida.misionesPaz![0]!;
+    const m = nuevaMision(partida);
+    const sin = loQueCuestaLaMision(partida, m, 'ESP');
+    expect(hacer(partida, { soldados: { mision: m.id, nivel: 3 } })).toBe(true);
+    const con = nuevaMision(partida);
     expect(loQueCuestaLaMision(partida, con, 'ESP')).toBeGreaterThan(10 * sin);
     const imagenAntes = imagen(partida);
     propuestasCadaMes(partida, fijo(0.99));
@@ -407,7 +409,7 @@ describe('lo que se aprueba', () => {
     expect(pais(partida).historial!.some((h) => h.tipo === 'misionPaz')).toBe(true);
     partida.fecha = m!.hasta;
     propuestasCadaMes(partida, fijo(0.99));
-    expect(partida.misionesPaz?.some((x) => x.id === m!.id) ?? false).toBe(false);
+    expect(partida.misionesPaz?.some((x) => x.id === m.id) ?? false).toBe(false);
   });
   it('la OPEP decide cuánto se saca; quien saca más de lo pactado vende más y pierde amigos', () => {
     const partida = nueva('SAU');
@@ -574,12 +576,14 @@ describe('las pantallas', () => {
     const onu = de('onu', 'castigos', 'misiones', 'favores');
     onu.foco(`saltar-${partida.castigos![0]!.id}`).click();
     expect(partida.castigos![0]!.quienes).not.toContain('SAU');
-    onu.foco(`soldados-${partida.misionesPaz![0]!.id}-1`).click();
-    expect(partida.misionesPaz![0]!.soldados).toBe(1);
+    onu.foco(`soldados-${nuevaMision(partida).id}-1`).click();
+    expect(nuevaMision(partida).soldados).toBe(1);
     de('opep', 'petroleo').foco('opep-saltar').click();
     expect(partida.opep!.trampa).toEqual(['SAU']);
     de('g20', 'acuerdos', 'favores');
-    de('otan', 'nada');
+    // (La misión que ya tenía en 2010, y donde no hay nada en marcha.)
+    de('otan', 'misiones');
+    de('oea', 'nada');
     mirarOrg(partida, 'onu');
     partida.jugador.paisId = 'IRN';
     expect(abrir(partida, vistaEnVigor).foco(`ceder-${partida.castigos![0]!.id}`)).toBeTruthy();

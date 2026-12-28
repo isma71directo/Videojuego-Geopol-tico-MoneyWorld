@@ -5173,6 +5173,16 @@
           "nombre": "Límite de gasto de la Unión Europea",
           "titular": "{orgTitular}",
           "texto": "{orgTexto}"
+        },
+        "defensaComun": {
+          "nombre": "Defensa común",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "creditoMundial": {
+          "nombre": "Préstamos para países con menos renta",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
         }
       },
       "clases": {
@@ -8431,7 +8441,8 @@
         "entraOrg": "La entrada en una organización",
         "saleOrg": "La salida de una organización",
         "apoyoOrg": "El voto en una elección",
-        "tratoUe": "El reparto de los fondos europeos"
+        "tratoUe": "El reparto de los fondos europeos",
+        "defensaComun": "El gasto en defensa"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -9080,7 +9091,8 @@
           "miembroOrgEntra": "El país entra en {org}",
           "miembroOrgSale": "El país deja {org}",
           "gastoUnion": "Fin del plazo de la Unión Europea para gastar menos",
-          "malUsoUnion": "Fin del plazo para responder a la Unión Europea por {dinero} mal usados"
+          "malUsoUnion": "Fin del plazo para responder a la Unión Europea por {dinero} mal usados",
+          "promesaDefensa": "Fin del plazo prometido a {org} para gastar el mínimo en defensa"
         },
         "cortas": {
           "votacion": "Votación",
@@ -9121,7 +9133,8 @@
           "eleccionOrg": "Elección",
           "miembroOrg": "Entrada",
           "gastoUnion": "Límite de gasto",
-          "malUsoUnion": "Fondos europeos"
+          "malUsoUnion": "Fondos europeos",
+          "promesaDefensa": "Gasto en defensa"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -17395,7 +17408,8 @@
           "bajasQue": "De que mueran o resulten heridos soldados propios en un mes.",
           "enviar": "Soldados:",
           "ninguno": "Ninguno",
-          "que": "Con soldados, cada mes suben un poco la imagen y la relación con ese país. Retirarlos antes de tiempo se ve mal."
+          "que": "Con soldados, cada mes suben un poco la imagen y la relación con ese país. Retirarlos antes de tiempo se ve mal.",
+          "antes": "Es una misión de antes de 2010. Retirar soldados ahorra dinero y gusta a la población, pero molesta a los aliados; enviar más, al revés."
         },
         "petroleo": {
           "titulo": "Petróleo de la OPEP",
@@ -17592,6 +17606,38 @@
           "multa": {
             "titular": "La Unión Europea multa a {pais} por gastar demasiado",
             "texto": "Paga {dinero} y pierde parte de los fondos durante un año. Tiene un plazo nuevo hasta el {fecha}."
+          }
+        },
+        "defensa": {
+          "critica": {
+            "titular": "Los aliados piden al país más gasto en defensa",
+            "texto": "Gasta {gasta} al año y se le piden {pide}. La relación con ellos empeora."
+          },
+          "promete": {
+            "titular": "El país promete gastar más en defensa",
+            "texto": "Ha dicho a {org} que llegará a {pide} al año antes del {fecha}."
+          },
+          "cumple": {
+            "titular": "El país cumple su promesa sobre el gasto en defensa",
+            "texto": "Gasta {gasta} al año. Los aliados lo agradecen."
+          },
+          "falla": {
+            "titular": "El país no cumple su promesa sobre el gasto en defensa",
+            "texto": "Gasta {gasta} al año y había prometido {pide}. La alianza lo protege menos durante dos años."
+          }
+        },
+        "credito": {
+          "si": {
+            "titular": "{Banco} presta {dinero} a {pais}",
+            "texto": "Es para {para}. El dinero llega durante tres años."
+          },
+          "no": {
+            "titular": "{Banco} no presta a {pais}",
+            "texto": "Había pedido {dinero} para {para}. Se puede volver a pedir dentro de un año."
+          },
+          "acaba": {
+            "titular": "{pais} acaba lo que pagó {banco}",
+            "texto": "Han sido {dinero} para {para}."
           }
         }
       },
@@ -17812,9 +17858,9 @@
       },
       "verObligaciones": "Ver las obligaciones",
       "obligaciones": {
-        "titulo": "Ventajas y obligaciones",
-        "nada": "Pertenecer a {org} no obliga a nada más que a pagar la cuota y a cumplir lo que se vota.",
-        "fuera": "El país no pertenece a {org}: no le debe nada, pero tampoco tiene sus ventajas.",
+        "titulo": "Lo que da y lo que pide",
+        "nada": "Nada en especial.",
+        "fuera": "El país no pertenece a {org}. Esto es lo que tendría y lo que se le pediría dentro.",
         "ue": {
           "cuentas": {
             "titulo": "Cuentas con la Unión Europea",
@@ -17947,6 +17993,177 @@
               "aporta": "No se ha conseguido pagar menos en el próximo reparto."
             }
           }
+        },
+        "nota": "Lo que gana el país por pertenecer a {org} y lo que tiene que cumplir.",
+        "ver": "Ver",
+        "da": {
+          "titulo": "Lo que da",
+          "no": "No la tiene",
+          "protege": {
+            "nombre": "Protección",
+            "que": "Los países con mala relación se atreven menos a presionar."
+          },
+          "mercado": {
+            "nombre": "Comercio sin aranceles",
+            "que": "Parte de las ventas al exterior que va a los demás miembros."
+          },
+          "fondos": {
+            "nombre": "Fondos",
+            "que": "Dinero para el campo, las regiones, las obras y la formación."
+          },
+          "creditos": {
+            "nombre": "Préstamos baratos",
+            "que": "Para obras, escuelas, salud o el campo. Solo para países con poca renta."
+          },
+          "ayuda": {
+            "nombre": "Préstamo de urgencia",
+            "que": "Cuando el Estado se queda sin dinero o la moneda se hunde."
+          },
+          "tribunal": {
+            "nombre": "Tribunal de comercio",
+            "que": "Se puede denunciar a quien ponga barreras injustas."
+          },
+          "precio": {
+            "nombre": "Precio del petróleo",
+            "que": "Entre todos se decide cuánto se produce, y eso cambia el precio."
+          },
+          "misiones": {
+            "nombre": "Misiones de paz",
+            "que": "Se pueden pedir para calmar un país con muchas protestas."
+          },
+          "acuerdos": {
+            "nombre": "Acuerdos económicos",
+            "que": "Se pueden proponer medidas entre todos."
+          },
+          "voto": {
+            "nombre": "Voz y voto",
+            "que": "El país vota lo que se decide y puede hacer propuestas."
+          }
+        },
+        "pide": {
+          "titulo": "Lo que pide",
+          "si": "Se cumple",
+          "no": "No se cumple",
+          "minimo": {
+            "nombre": "Gastar un mínimo en defensa",
+            "que": "Los aliados se enfadan si el país gasta menos."
+          },
+          "limite": {
+            "nombre": "No gastar demasiado",
+            "que": "Hay un límite para lo que se gasta por encima de lo que se ingresa."
+          },
+          "aduana": {
+            "nombre": "Aranceles comunes",
+            "que": "Los decide la unión, no cada país. Tampoco se firman tratados de comercio por separado."
+          },
+          "produccion": {
+            "nombre": "Producir lo pactado",
+            "que": "Sacar más petróleo de lo acordado da dinero, pero los demás lo recuerdan."
+          },
+          "barreras": {
+            "nombre": "No poner barreras injustas",
+            "que": "Los aranceles muy altos y las ayudas a las propias empresas se pueden denunciar."
+          },
+          "castigos": {
+            "nombre": "Aplicar las sanciones",
+            "que": "Las que aprueben los demás miembros contra otro país."
+          },
+          "normas": {
+            "nombre": "Respetar las normas",
+            "que": "Reprimir a la población o recortar las libertades puede costar el voto."
+          },
+          "recorte": {
+            "nombre": "Gastar menos si presta",
+            "que": "Con un préstamo de urgencia hay que reducir el gasto cada año."
+          },
+          "cuota": {
+            "nombre": "Cuota al año",
+            "que": "Según lo que produce cada país."
+          }
+        },
+        "defensa": {
+          "titulo": "Defensa común",
+          "nota": "{org} protege más a quien cumple: cuenta lo que se gasta en defensa y los soldados que se envían a sus misiones.",
+          "barra": "El país cumple el {n} de lo que se le pide.",
+          "minimo": "Mínimo: {dinero}",
+          "gasta": "Se gasta en defensa",
+          "falta": "Falta al año",
+          "nada": "Nada",
+          "misiones": "Por las misiones",
+          "misionesQue": "Lo que suman los soldados propios en las misiones de la alianza.",
+          "cumple": "Se cumple",
+          "protege": "Presión de otros países",
+          "protegeQue": "Lo que baja la probabilidad de que otro país presione al propio. Cumpliendo del todo, un {n}.",
+          "como": {
+            "bien": "El país cumple. Cada junio mejora la relación con los aliados: {n} con {guia}.",
+            "mal": "Si sigue así, cada junio empeora la relación con los aliados: {n} con {guia}.",
+            "promete": "Los aliados esperan que se llegue al mínimo antes del {fecha}."
+          },
+          "falla": "El país no cumplió su promesa: hasta el {fecha} la alianza lo protege la mitad.",
+          "promete": {
+            "nombre": "Prometer que se llegará al mínimo",
+            "hasta": "Plazo: {fecha}",
+            "gana": "Relación con {pais}: {n}",
+            "popularidad": "Popularidad: {n}",
+            "falla": "Si no se cumple: relación {n} e imagen {imagen}"
+          },
+          "presupuesto": {
+            "nombre": "Cambiar el gasto en defensa",
+            "que": "En el presupuesto del Ministerio de Defensa."
+          },
+          "mision": {
+            "nombre": "Cambiar los soldados de la misión",
+            "que": "Enviar más ayuda a cumplir; retirarlos ahorra dinero y evita bajas."
+          }
+        },
+        "credito": {
+          "titulo": "Préstamos baratos",
+          "nota": "El dinero llega durante {meses} meses y se devuelve en {anios} años. Lo que se construye se queda.",
+          "rico": "El país produce demasiado por habitante para pedirlos: son para los que tienen menos renta.",
+          "paraQue": "Para qué:",
+          "cuanto": "Cuánto:",
+          "para": {
+            "obras": {
+              "nombre": "Obras",
+              "para": "obras",
+              "que": "Carreteras, puertos, agua y electricidad: es lo que más hace crecer la economía."
+            },
+            "escuelas": {
+              "nombre": "Escuelas",
+              "para": "escuelas",
+              "que": "Más formación: la economía crece y baja el paro."
+            },
+            "salud": {
+              "nombre": "Salud",
+              "para": "hospitales y vacunas",
+              "que": "Hospitales y vacunas: es lo que más agradece la población."
+            },
+            "campo": {
+              "nombre": "Campo",
+              "para": "el campo",
+              "que": "Riego, caminos y maquinaria: crece la agricultura."
+            }
+          },
+          "probabilidad": "Lo aprueban",
+          "intereses": "Intereses al año",
+          "interesesQue": "Al {tipo}. Fuera se pagaría cerca del {mercado}.",
+          "aprovecha": "Se aprovecha",
+          "aprovechaQue": "Con mucha corrupción, una parte del dinero se pierde.",
+          "produccion": "Economía",
+          "campo": "Agricultura",
+          "paro": "Paro",
+          "popularidad": "Popularidad al acabar",
+          "no": {
+            "espera": "Se podrá pedir otro préstamo el {fecha}.",
+            "tope": "El país ya debe demasiado al banco para pedir tanto.",
+            "noMiembro": "El país no es miembro.",
+            "rico": "El país tiene demasiada renta."
+          },
+          "pedir": "Pedir el préstamo",
+          "tiene": "Préstamos en marcha",
+          "debe": "Se debe al banco",
+          "llega": "Faltan {meses} meses de entregas.",
+          "entregado": "Pedido el {fecha}. Ya ha llegado todo."
         }
       }
     },

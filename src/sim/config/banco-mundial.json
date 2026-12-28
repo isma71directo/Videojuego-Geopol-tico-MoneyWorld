@@ -1,0 +1,30 @@
+{
+  "$comentario": "Los préstamos del Banco Mundial (Fase 62, tarea f62-t2). «renta»: lo que produce por habitante, como mucho, quien los puede pedir (dólares al año). «tipo», «plazo» (meses) y «entrega»: el interés, cuándo se devuelve y en cuántos meses llega el dinero. «cuanto»: los tres tamaños (partes de lo que produce) y «tope», lo máximo que se puede deber a la vez. «descanso»: los meses hasta poder pedir otro.",
+  "renta": 12000,
+  "tipo": 0.015,
+  "plazo": 240,
+  "entrega": 36,
+  "cuanto": [0.004, 0.008, 0.014],
+  "tope": 0.03,
+  "descanso": 12,
+  "$comentarioAprueba": "La probabilidad de que lo aprueben: fija, por la corrupción que pasa de lo normal, por la relación con quien dirige el banco, por cada tamaño y si no paga su deuda.",
+  "aprueba": {
+    "base": 0.82,
+    "corrupcion": -0.16,
+    "relacion": 0.003,
+    "tamano": -0.07,
+    "impago": -0.4,
+    "limites": [0.05, 0.95]
+  },
+  "$comentarioAprovecha": "Qué parte del dinero se aprovecha: con la corrupción normal y por cada punto de más; el mínimo y el máximo.",
+  "aprovecha": { "base": 0.9, "corrupcion": -0.22, "limites": [0.35, 1] },
+  "$comentarioPara": "Lo que se nota por cada dólar (partes de lo que produce el país, y para siempre): «produccion», lo que crece la economía; «paro», lo que baja; «campo», lo que crece la agricultura; «popularidad», los puntos al acabar por cada centésima de lo que produce.",
+  "para": {
+    "obras": { "produccion": 0.3, "paro": 0, "campo": 0, "popularidad": 0.8 },
+    "escuelas": { "produccion": 0.2, "paro": 0.12, "campo": 0, "popularidad": 1.4 },
+    "salud": { "produccion": 0.1, "paro": 0, "campo": 0, "popularidad": 3 },
+    "campo": { "produccion": 0, "paro": 0.04, "campo": 0.32, "popularidad": 1.2 }
+  },
+  "$comentarioIa": "Los demás países: la probabilidad de que pidan uno cada enero.",
+  "ia": 0.05
+}

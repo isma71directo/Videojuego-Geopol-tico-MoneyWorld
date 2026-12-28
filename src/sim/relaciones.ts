@@ -11,6 +11,7 @@
  * Motor puro, sin interfaz; parámetros en src/sim/config/relaciones.json.
  */
 import { conDatos } from './acontecimientos';
+import { gruposJuntos, hanCambiado, type Grupo } from './alianzas';
 import { parteDe } from './comercio';
 import config from './config/relaciones.json';
 import imagen from './config/imagen.json';
@@ -31,7 +32,7 @@ import { deQuienDepende, paisesDeLaAduana, unionAduaneraDe } from './tratados';
 const { partes: P, eco: E } = config;
 export const NIVELES_RELACION = Object.keys(config.niveles) as NivelRelacion[];
 export type NivelRelacion = keyof typeof config.niveles;
-export type Grupo = keyof typeof datos.grupos;
+export type { Grupo };
 export type MotivoRelacion =
   | 'votos'
   | 'libertades'
@@ -97,19 +98,16 @@ export const CONFLICTOS = Object.entries(PARES).flatMap(
     return puntos ? [{ entre: par.split(' ') as [string, string], puntos, motivo: peor[0] }] : [];
   },
 );
-const GRUPOS = Object.entries(datos.grupos).map(([id, [puntos, ids]]) => ({
-  id: id as Grupo,
-  puntos: puntos as number,
-  quienes: new Set((ids as string).split(' ')),
-}));
 /** De 0 (ninguna) a 100. */
 export const libertadesDe = (pais: string): number => LIBERTADES[pais] ?? 50;
-/** Las alianzas y los grupos en los que está un país, de más fuerte a menos. */
-export const gruposDe = (pais: string): Grupo[] =>
-  GRUPOS.filter(({ quienes }) => quienes.has(pais))
-    .sort((a, b) => b.puntos - a.puntos)
-    .map(({ id }) => id);
-
+/** Lo que suman las alianzas y los grupos en los que están los dos. */
+function susAlianzas(partida: ConRelaciones | null, a: string, b: string): ParteRelacion | null {
+  const suyas = gruposJuntos(partida, a, b);
+  if (!suyas.length) return null;
+  const [primera, ...otras] = suyas.map(({ puntos }) => puntos);
+  const puntos = redondo(Math.min(P.alianzas.maximo, primera! + P.alianzas.otras * suma(otras)));
+  return puntos ? { motivo: 'alianzas', puntos, detalle: suyas.map(({ id }) => id) } : null;
+}
 const yaVistas = new Map<string, readonly ParteRelacion[]>();
 /** Lo que venía de antes: no cambia durante la partida. */
 function deAntes(a: string, b: string): readonly ParteRelacion[] {
@@ -121,18 +119,8 @@ function deAntes(a: string, b: string): readonly ParteRelacion[] {
     const n = redondo(puntos);
     if (n) partes.push({ motivo, puntos: n, ...(detalle ? { detalle } : {}) });
   };
-  const suyas = GRUPOS.filter(({ quienes }) => quienes.has(a) && quienes.has(b)).sort(
-    (x, y) => y.puntos - x.puntos,
-  );
-  if (suyas.length) {
-    const [primera, ...otras] = suyas.map(({ puntos }) => puntos);
-    const total = primera! + P.alianzas.otras * suma(otras);
-    sumar(
-      'alianzas',
-      Math.min(P.alianzas.maximo, total),
-      suyas.map(({ id }) => id),
-    );
-  }
+  const alianzas = susAlianzas(null, a, b);
+  if (alianzas) partes.push(alianzas);
   const pares = PARES[clave] ?? [];
   for (const [motivo, vale] of [
     ['amistad', (n: number) => n > 0],
@@ -184,6 +172,16 @@ export function partesDeLaRelacion(
   if (a === b) return [];
   const [estadoA, estadoB] = [partida.paises[a], partida.paises[b]];
   const partes = [...deAntes(a, b)];
+  // (Al entrar en una alianza o salir de ella, cambia quiénes son sus aliados.)
+  const cambiados = hanCambiado(partida);
+  if (cambiados.has(a) || cambiados.has(b)) {
+    const [antes, hoy] = [
+      partes.findIndex((x) => x.motivo === 'alianzas'),
+      susAlianzas(partida, a, b),
+    ];
+    if (antes >= 0) partes.splice(antes, 1);
+    if (hoy) partes.unshift(hoy);
+  }
   const sumar = (motivo: MotivoRelacion, puntos: number): void => {
     const n = redondo(puntos);
     if (n) partes.push({ motivo, puntos: n });

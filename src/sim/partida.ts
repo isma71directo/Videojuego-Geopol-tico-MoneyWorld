@@ -53,7 +53,10 @@ import { ponerDiplomacia } from './decidir-diplomacia';
 import type { Embajadas } from './embajadas';
 import type { Pacto } from './pactos-paises';
 import type { Tension } from './tension';
+import type { ConElBancoMundial } from './banco-mundial';
+import type { DefensaComun } from './defensa-comun';
 import { ponerFondos, type FondosUe } from './fondos-union';
+import { misionDe2010 } from './mision-2010';
 import { ponerImagen, type ImagenPais } from './imagen';
 import { ponerPlazos } from './limite-gasto';
 import { ponerAduanas } from './aduanas';
@@ -319,6 +322,9 @@ export interface EstadoPais extends ValoresIniciales {
   orgs?: { calma?: number; bancos?: number };
   /** Los fondos de la Unión Europea y el límite de gasto (Fase 62); solo sus miembros. */
   fondos?: FondosUe;
+  /** Lo que ha prometido a su alianza (solo el país del jugador) y sus préstamos del Banco Mundial (Fase 62). */
+  defensaComun?: DefensaComun;
+  bancoMundial?: ConElBancoMundial;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -486,6 +492,7 @@ export function crearPartida(
   ponerRamas(partida);
   ponerEmpresas(partida);
   ponerInversores(partida);
+  partida.misionesPaz = [misionDe2010(partida)];
   ponerElMundo(partida);
   return partida;
 }

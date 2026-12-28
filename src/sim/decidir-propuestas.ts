@@ -9,7 +9,11 @@
 import { avisar, cambiarPopularidad, conDatos, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
 import { decidirFondos, type AccionFondos } from './fondos-union';
+import { pedirCredito, type PideCredito } from './banco-mundial';
+import defensa from './config/defensa-comun.json';
+import { prometer, quienesMiran, type AlianzaMilitar } from './defensa-comun';
 import { pedirMasTiempo } from './limite-gasto';
+import { bajasEnUnMes, nivelDeAntes, soldadosDeLaMision } from './mision-2010';
 import config from './config/votos-organizaciones.json';
 import relaciones from './config/relaciones.json';
 import { golpear, pibNominal } from './economia';
@@ -84,6 +88,7 @@ const {
   deja: D,
   ia: I,
 } = config;
+const M10 = defensa.mision2010;
 /** Lo mismo, sin una de sus claves. */
 const sin = <T>(todo: Record<string, T>, clave: string): Record<string, T> =>
   Object.fromEntries(Object.entries(todo).filter(([k]) => k !== clave));
@@ -99,7 +104,9 @@ export interface MisionPaz {
   nivel: number;
   desde: string;
   hasta: string;
+  /** El nivel de los soldados propios, y los que ya tenía el país en 2010 si la misión es de antes (Fase 62). */
   soldados?: number;
+  tenia?: number;
 }
 export interface Convenio {
   id: string;
@@ -161,6 +168,9 @@ export type AccionOrg =
   | AccionEleccion
   /** Los fondos de la Unión Europea, y pedir más tiempo para no pasarse del límite de gasto (Fase 62). */
   | AccionFondos
+  /** Comprometerse con una alianza a llegar al gasto mínimo en defensa, y pedir un préstamo al Banco Mundial. */
+  | { promete: AlianzaMilitar }
+  | { credito: PideCredito }
   | { masTiempo: true };
 
 const recordar = (
@@ -691,12 +701,19 @@ export function decidirOrganizaciones(
   if ('soldados' in accion) {
     const { mision, nivel } = accion.soldados;
     const m = partida.misionesPaz?.find((x) => x.id === mision);
-    if (!m || m.en === pais || !(nivel in Q.soldados) || (m.soldados ?? 0) === nivel) return false;
+    if (!m || m.en === pais || !(nivel in soldadosDeLaMision(m)) || (m.soldados ?? 0) === nivel)
+      return false;
     if (!esMiembro(partida, m.org, pais)) return false;
     // (Marcharse antes de tiempo se ve mal; llegar gusta fuera, y dentro no a todos.)
     const mas = nivel - (m.soldados ?? 0);
-    cambiarPopularidad(partida.paises[pais]!, m.id, mas > 0 ? Q.popularidad[0]! * mas : 0.2);
+    const vieja = m.tenia !== undefined;
+    const gusta = mas > 0 ? Q.popularidad[0]! * mas : vieja ? -M10.retiraPopularidad * mas : 0.2;
+    cambiarPopularidad(partida.paises[pais]!, m.id, gusta);
     if (mas < 0) enLaImagen(partida, pais, 0.8 * mas, 18);
+    // (En la que ya había en 2010, los aliados cuentan con esos soldados.)
+    if (vieja)
+      for (const id of quienesMiran(partida, 'otan', pais))
+        recordar(partida, pais, id, 'defensaComun', -M10.retira * mas, 24);
     partida.misionesPaz = partida.misionesPaz!.map((x) =>
       x === m ? { ...x, soldados: nivel } : x,
     );
@@ -708,6 +725,8 @@ export function decidirOrganizaciones(
     return decidirEleccion(partida, pais, accion, azar);
   if ('fondos' in accion || 'malUso' in accion || 'trato' in accion)
     return decidirFondos(partida, pais, accion, azar);
+  if ('promete' in accion) return prometer(partida, pais, accion.promete);
+  if ('credito' in accion) return pedirCredito(partida, pais, accion.credito, azar);
   if ('masTiempo' in accion) return pedirMasTiempo(partida, pais, azar);
   if ('sacaMas' in accion) {
     const { opep } = partida;
@@ -803,8 +822,16 @@ export function loQueCuestaLaMision(partida: Partida, m: MisionPaz, pais: string
   if (!esMiembro(partida, m.org, pais) || pais === m.en) return 0;
   const total = miembrosDe(partida, m.org).reduce((n, id) => n + pesoEnElMundo(partida, id), 0);
   const parte = pesoEnElMundo(partida, pais) / Math.max(1e-9, total);
-  return Q.cuesta * m.nivel * parte + Q.porSoldado * Q.soldados[m.soldados ?? 0]!;
+  // (Lo común de una misión de antes ya se paga en el presupuesto de defensa.)
+  const comun = m.tenia === undefined ? Q.cuesta * m.nivel * parte : 0;
+  return comun + Q.porSoldado * soldadosDeLaMision(m)[m.soldados ?? 0]!;
 }
+/** Lo que cambia las cuentas al mes: de una misión de antes de 2010, solo lo que se añade o se quita. */
+const loQueSePaga = (partida: Partida, m: MisionPaz, pais: string): number =>
+  loQueCuestaLaMision(partida, m, pais) -
+  (m.tenia === undefined
+    ? 0
+    : loQueCuestaLaMision(partida, { ...m, soldados: nivelDeAntes(m) }, pais));
 function mesDeLasMisiones(partida: Partida, azar: Azar): void {
   const { misionesPaz } = partida;
   if (!misionesPaz) return;
@@ -813,20 +840,25 @@ function mesDeLasMisiones(partida: Partida, azar: Azar): void {
     for (const id of miembrosDe(partida, m.org)) {
       const estado = partida.paises[id];
       if (estado)
-        estado.tesoreria -= loQueCuestaLaMision(
-          partida,
-          m.soldados && id !== yo ? { ...m, soldados: 0 } : m,
-          id,
-        );
+        estado.tesoreria -=
+          id === yo
+            ? loQueSePaga(partida, m, id)
+            : m.tenia === undefined
+              ? loQueCuestaLaMision(partida, m.soldados ? { ...m, soldados: 0 } : m, id)
+              : 0;
     }
     const datos: HechoOrg = {
       ...{ id: m.id, org: m.org, tipo: 'mision' as const, de: yo, a: m.en, nivel: m.nivel },
     };
-    const cuantos = Q.soldados[m.soldados ?? 0]!;
+    const cuantos = m.soldados ? soldadosDeLaMision(m)[m.soldados]! : 0;
+    // (Lo de antes ya se tenía en cuenta: solo se nota lo que se añade.)
+    const deMas = Math.max(0, (m.soldados ?? 0) - nivelDeAntes(m));
+    if (deMas) {
+      enLaImagen(partida, yo, Q.imagen[0]! * deMas, 24, 'ayuda');
+      recordar(partida, yo, m.en, 'misionOrg', Q.relacion * deMas, 24);
+    }
     if (cuantos) {
-      enLaImagen(partida, yo, Q.imagen[0]! * (m.soldados ?? 0), 24, 'ayuda');
-      recordar(partida, yo, m.en, 'misionOrg', Q.relacion * (m.soldados ?? 0), 24);
-      if (azar.probabilidad((Q.bajas * cuantos) / 1000)) {
+      if (azar.probabilidad(bajasEnUnMes(m))) {
         const bajas = azar.entero(1, 2 + Math.round(cuantos / 300));
         const popularidad = Q.popularidad[bajas > 3 ? 2 : 1]!;
         const hecho = anotarOrg(
@@ -892,7 +924,7 @@ function mesDeLosConvenios(partida: Partida): void {
 function ponerLoQueNotan(partida: Partida): void {
   const calma: Record<string, number> = {};
   const bancos = new Set<string>();
-  for (const m of partida.misionesPaz ?? [])
+  for (const m of (partida.misionesPaz ?? []).filter((x) => x.tenia === undefined))
     calma[m.en] = Math.max(calma[m.en] ?? 0, Q.calma[m.nivel - 1]!);
   for (const x of partida.convenios ?? [])
     if (x.acuerdo === 'banca') for (const id of x.quienes) bancos.add(id);

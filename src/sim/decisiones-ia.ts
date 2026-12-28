@@ -412,6 +412,8 @@ export const DECISIONES_HACIENDA = {
   eleccionOrg: 'exteriores',
   fondosUnion: 'economia',
   gastoUnion: 'economia',
+  defensaComun: 'defensa',
+  creditoMundial: 'economia',
   ataqueAjeno: 'exteriores',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',

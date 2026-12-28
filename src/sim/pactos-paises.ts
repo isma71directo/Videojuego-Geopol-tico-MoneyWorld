@@ -7,7 +7,7 @@ import { conDatos } from './acontecimientos';
 import { contratosDe } from './combustibles';
 import { COMBUSTIBLES } from './combustibles-2010';
 import config from './config/pactos-paises.json';
-import datos from './config/relaciones-2010.json';
+import { yaAliados } from './alianzas';
 import { sumarMeses } from './efectos';
 import { escalaDe } from './embajadas';
 import { seReconocen, sinRelaciones } from './tension';
@@ -56,16 +56,13 @@ export const pactoEntre = (
 ): Pacto | undefined =>
   pactos?.find((p) => p.tipo === tipo && p.entre.includes(a) && p.entre.includes(b));
 
-const ALIANZAS = config.defensa.grupos.map(
-  (g) => new Set((datos.grupos[g as keyof typeof datos.grupos][1] as string).split(' ')),
-);
 const NEUTRALES = new Set(config.defensa.neutrales.split(' '));
-/** ¿Ya se defienden el uno al otro por una alianza de antes? */
-export const yaAliados = (a: string, b: string): boolean =>
-  ALIANZAS.some((x) => x.has(a) && x.has(b));
-/** Se defienden: por una alianza de antes o por un pacto. */
-export const seDefienden = (partida: ConPactos, a: string, b: string): boolean =>
-  yaAliados(a, b) || pactoEntre(partida, a, b, 'defensa') !== undefined;
+/** Se defienden: por una alianza o por un pacto. */
+export const seDefienden = (
+  partida: ConPactos & Pick<Partida, 'organizaciones'>,
+  a: string,
+  b: string,
+): boolean => yaAliados(partida, a, b) || pactoEntre(partida, a, b, 'defensa') !== undefined;
 
 // ── Lo que da cada uno ──
 

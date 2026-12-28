@@ -112,6 +112,29 @@ export function datosDeOrganizaciones({
       orgTexto: t(`${n}.gasto.${paso}.texto`, datos),
     };
   }
+  if (diplomacia?.defensa) {
+    const { paso, org, gasta, pide, hasta } = diplomacia.defensa;
+    const datos = {
+      ...{ org: laOrg(org), gasta: dolares(gasta), pide: dolares(pide) },
+      fecha: hasta ? formatearFechaLarga(hasta) : '',
+    };
+    return {
+      orgTitular: t(`${n}.defensa.${paso}.titular`, datos),
+      orgTexto: t(`${n}.defensa.${paso}.texto`, datos),
+    };
+  }
+  if (diplomacia?.credito) {
+    const { paso, para, importe } = diplomacia.credito;
+    const datos = {
+      ...{ pais: nombrePais(pais), dinero: dolares(importe) },
+      ...{ banco: laOrg('bancoMundial'), Banco: enMayuscula(laOrg('bancoMundial')) },
+      para: t(`${v}.obligaciones.credito.para.${para}.para`),
+    };
+    return {
+      orgTitular: t(`${n}.credito.${paso}.titular`, datos),
+      orgTexto: t(`${n}.credito.${paso}.texto`, datos),
+    };
+  }
   if (diplomacia?.eleccion) return deLaEleccion(diplomacia.eleccion, pais);
   const h = diplomacia?.organizacion;
   if (!h) return {};

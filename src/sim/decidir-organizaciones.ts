@@ -8,6 +8,8 @@ import { cambiarOrg, miembrosCadaDia } from './decidir-miembros';
 import { propuestasCadaDia, propuestasCadaMes } from './decidir-propuestas';
 import { pibNominal } from './economia';
 import { eleccionesCadaDia, mesDeLosCargos } from './elecciones-organizaciones';
+import { mesDelBancoMundial } from './banco-mundial';
+import { mesDeLaDefensa } from './defensa-comun';
 import { mesDeLosFondos } from './fondos-union';
 import { mesDelLimite } from './limite-gasto';
 import type { Sistema } from './motor';
@@ -77,6 +79,8 @@ export const sistemaOrganizaciones: Sistema = (pasos, partida, azar) => {
     mesDeLosCargos(partida);
     mesDeLosFondos(partida, azar);
     mesDelLimite(partida, azar);
+    mesDeLaDefensa(partida);
+    mesDelBancoMundial(partida, azar);
     for (const [pais, estado] of Object.entries(partida.paises))
       if (conDatos(estado)) estado.tesoreria -= loQuePagaEnCuotas(partida, pais);
   }

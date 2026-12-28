@@ -221,6 +221,8 @@ const CAMBIA_AL_DECIDIR = {
   secretos: true,
   orgs: false,
   fondos: true,
+  defensaComun: true,
+  bancoMundial: true,
   tiendas: true,
   alerta: true,
   deudaAjena: true,
