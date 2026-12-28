@@ -41,6 +41,7 @@ import { sumarMeses } from './efectos';
 import { conImpuesto } from './impuestos';
 import { hayTratado } from './libre-comercio';
 import type { Sistema } from './motor';
+import { esMiembro } from './organizaciones';
 import type { Partida } from './partida';
 import { idDelLider, opinionDe, personajeDe } from './personajes';
 import { apuntarEntreAduanas, opinionEntre } from './relaciones';
@@ -49,7 +50,6 @@ import { conRamas, FICHAS, RAMAS, sitioDeRama, valoresDeRamas, type Rama } from 
 import {
   aduanaDe,
   decidePorSuCuenta,
-  estaEnLaOmc,
   esUnionAduanera,
   paisesDeLaAduana,
   type UnionAduanera,
@@ -617,8 +617,8 @@ export function sePuedeDenunciar(partida: Partida, pais: string, otra: string, m
   const mia = aduanaDe(pais);
   return (
     otra !== mia &&
-    estaEnLaOmc(pais) &&
-    estaEnLaOmc(cabezaDe(partida, otra)) &&
+    esMiembro(partida, 'omc', pais) &&
+    esMiembro(partida, 'omc', cabezaDe(partida, otra)) &&
     !partida.quejas?.some((q) => q.de === mia && q.contra === otra && mismaMedida(q.medida, m)) &&
     sigue(partida, otra, m) &&
     (m.clase !== 'contra' || m.contra === mia)
@@ -870,7 +870,8 @@ function mirarLoNuevo(partida: Partida, azar: Azar): void {
         const yaVa = partida.responden?.some((r) => r.de === quien && r.a === aduana);
         if (yaVa || !azar.probabilidad(responde)) continue;
         const enOmc =
-          estaEnLaOmc(cabezaDe(partida, quien)) && estaEnLaOmc(cabezaDe(partida, aduana));
+          esMiembro(partida, 'omc', cabezaDe(partida, quien)) &&
+          esMiembro(partida, 'omc', cabezaDe(partida, aduana));
         const como = enOmc && azar.probabilidad(P.omc) ? 'omc' : 'arancel';
         const fecha = sumarMeses(partida.fecha, azar.entero(P.meses[0]!, P.meses[1]!));
         (partida.responden ??= []).push({ de: quien, a: aduana, medida, fecha, como, dano });

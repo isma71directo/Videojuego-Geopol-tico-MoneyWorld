@@ -1029,7 +1029,15 @@
           },
           "obligaciones": {
             "titulo": "Obligaciones",
-            "texto": "Ventajas y compromisos de cada organización: adhesiones, salidas y expulsiones."
+            "texto": "Las ventajas y los compromisos de cada organización."
+          },
+          "cargos": {
+            "titulo": "Cargos",
+            "texto": "Quién dirige la organización, las elecciones abiertas y la candidatura del país."
+          },
+          "entrar": {
+            "titulo": "Entrar y salir",
+            "texto": "Lo que se pide para entrar, lo que pasaría al salir y los países que entran, se van o están suspendidos."
           }
         }
       },
@@ -5145,6 +5153,16 @@
           "nombre": "Un país cede ante las sanciones",
           "titular": "{orgTitular}",
           "texto": "{orgTexto}"
+        },
+        "miembroOrg": {
+          "nombre": "Entradas y salidas de una organización",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "eleccionOrg": {
+          "nombre": "Elecciones en una organización",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
         }
       },
       "clases": {
@@ -8399,7 +8417,10 @@
         "ayudaOrg": "La ayuda que propuso en una organización",
         "misionOrg": "Los soldados de una misión de paz",
         "incumpleOrg": "No cumplió lo que se había votado",
-        "paraisos": "Un acuerdo contra los paraísos fiscales"
+        "paraisos": "Un acuerdo contra los paraísos fiscales",
+        "entraOrg": "La entrada en una organización",
+        "saleOrg": "La salida de una organización",
+        "apoyoOrg": "El voto en una elección"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -9043,7 +9064,10 @@
           "caso": "Fin del plazo para contestar al escándalo: {que}",
           "ajena": "Fin del plazo para decidir sobre los agentes de {pais}",
           "votacionOrg": "Votación en {org}: {que}",
-          "reunionOrg": "Reunión de {org}"
+          "reunionOrg": "Reunión de {org}",
+          "eleccionOrg": "Elección en {org}: {que}",
+          "miembroOrgEntra": "El país entra en {org}",
+          "miembroOrgSale": "El país deja {org}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -9080,7 +9104,9 @@
           "problemaObra": "Obra parada",
           "finObra": "Fin de obra",
           "votacionOrg": "Votación",
-          "reunionOrg": "Reunión"
+          "reunionOrg": "Reunión",
+          "eleccionOrg": "Elección",
+          "miembroOrg": "Entrada"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -17082,6 +17108,26 @@
             "paraisos": "Si se aprueba, los miembros recaudan más durante cinco años, y pierden los países donde se esconde el dinero.",
             "comercio": "Si se aprueba, durante cinco años es más barato venderse unos a otros."
           }
+        },
+        "entra": {
+          "nombre": "Dejar entrar a un país",
+          "frase": "dejar entrar a {pais}",
+          "pasa": "Si se aprueba, {a} será miembro cuando pase el plazo, si entonces sigue cumpliendo lo que se pide."
+        },
+        "suspende": {
+          "nombre": "Suspender a un miembro",
+          "frase": "suspender a {pais}",
+          "pasa": "Si se aprueba, {a} deja de votar y de proponer hasta que se vote su vuelta."
+        },
+        "readmite": {
+          "nombre": "Quitar una suspensión",
+          "frase": "que {pais} vuelva a votar",
+          "pasa": "Si se aprueba, {a} vuelve a votar y a proponer desde ese mismo día."
+        },
+        "expulsa": {
+          "nombre": "Expulsar a un miembro",
+          "frase": "expulsar a {pais}",
+          "pasa": "Si se aprueba, {a} deja de ser miembro ese mismo día."
         }
       },
       "reglas": {
@@ -17117,7 +17163,8 @@
         "libertades": "la falta de libertades",
         "presiona": "las relaciones rotas sin motivo con otros países",
         "espionaje": "un ataque secreto",
-        "nuclear": "su programa nuclear"
+        "nuclear": "su programa nuclear",
+        "trampa": "sacar más petróleo del pactado"
       },
       "verVotaciones": "Ver la votación",
       "verVigor": "Ver lo que está en vigor",
@@ -17224,7 +17271,14 @@
           "libertades": "En {a} casi no hay libertades",
           "presiona": "{a} ha roto relaciones sin motivo",
           "espionaje": "{a} ha atacado en secreto a {de}",
-          "nuclear": "El programa nuclear de {a}"
+          "nuclear": "El programa nuclear de {a}",
+          "cumple": "{a} cumple lo que se pide",
+          "cerrada": "Le cuesta abrir la organización a otro país",
+          "aporta": "Lo que pesa {a} en el mundo",
+          "pobre": "{a} es mucho más pobre: habría que ayudarlo",
+          "pocasLibertades": "En {a} hay pocas libertades",
+          "estado": "Si reconoce o no a {a} como Estado",
+          "trampa": "{a} saca más petróleo del pactado"
         },
         "nueva": {
           "titulo": "Proponer algo",
@@ -17247,7 +17301,8 @@
           "siPierde": "Si se pierde la votación: popularidad {popularidad}, imagen {imagen}.",
           "proponer": "Proponer",
           "fuera": "El país no puede proponer nada en {org}: para eso hay que ser miembro.",
-          "nada": "En {org} no se vota: solo se habla."
+          "nada": "En {org} no se vota: solo se habla.",
+          "requisitos": "No puede entrar todavía. Le falta: {faltan}."
         },
         "no": {
           "noMiembro": "El país no está en esta organización.",
@@ -17262,7 +17317,12 @@
           "muchas": "Ya hay {n} propuestas del país pendientes de votar.",
           "nadie": "Ningún país del Consejo de Seguridad quiere presentarla.",
           "rico": "Ese país no necesita esa ayuda.",
-          "tranquilo": "En ese país no hay tantas protestas como para enviar una misión."
+          "tranquilo": "En ese país no hay tantas protestas como para enviar una misión.",
+          "yaDentro": "Ese país ya es miembro.",
+          "noEstaDentro": "Ese país no es miembro.",
+          "requisitos": "Falta cumplir algún requisito.",
+          "yaSuspendido": "Ese país ya está suspendido.",
+          "noSuspendido": "Ese país no está suspendido."
         },
         "ultimas": {
           "titulo": "Las últimas votaciones",
@@ -17365,7 +17425,15 @@
           "propia": "El país propone {que}",
           "texto": "Se vota en {org} el {fecha}.",
           "suyo": "Se habla del propio país: hay tiempo para convencer a otros.",
-          "favor": "{de} pide que se le devuelva el favor que se le debe."
+          "favor": "{de} pide que se le devuelva el favor que se le debe.",
+          "entra": {
+            "titular": "{de} pide entrar en {org}",
+            "propia": "El país pide entrar en {org}"
+          },
+          "readmite": {
+            "titular": "{de} pide volver a votar en {org}",
+            "propia": "El país pide volver a votar en {org}"
+          }
         },
         "vota": {
           "sale": "{Org} decide {que}",
@@ -17397,6 +17465,52 @@
           "presiona": "Vuelve a hablar con los países con los que había roto. Ahora se tiene que votar quitar las sanciones.",
           "espionaje": "Reconoce el ataque y pide disculpas. Ahora se tiene que votar quitar las sanciones.",
           "nuclear": "Deja entrar a los inspectores en sus centrales nucleares. Ahora se tiene que votar quitar las sanciones."
+        },
+        "miembro": {
+          "entra": {
+            "titular": "{pais} entra en {org}",
+            "texto": "Ya es miembro: puede votar y proponer."
+          },
+          "retrasa": {
+            "titular": "Se retrasa la entrada de {pais} en {org}",
+            "texto": "Ya no cumple todos los requisitos. Se revisará de nuevo el {fecha}."
+          },
+          "avisa": {
+            "titular": "{pais} avisa de que deja {org}",
+            "texto": "Será miembro hasta el {fecha}. Antes puede dar marcha atrás."
+          },
+          "seQueda": {
+            "titular": "{pais} se queda en {org}",
+            "texto": "Da marcha atrás y sigue siendo miembro."
+          },
+          "sale": {
+            "titular": "{pais} deja {org}",
+            "texto": "Ya no es miembro: no vota ni puede proponer nada."
+          }
+        },
+        "eleccion": {
+          "dirige": {
+            "abre": {
+              "titular": "Se escoge quién dirigirá {org}",
+              "texto": "Se presentan: {quienes}. Se vota el {fecha}. El país también se puede presentar."
+            },
+            "acaba": "{quienes} dirigirá {org}",
+            "gana": "El país dirigirá {org}",
+            "pierde": "El país no consigue dirigir {org}"
+          },
+          "consejo": {
+            "abre": {
+              "titular": "Se escogen miembros del Consejo de Seguridad",
+              "texto": "Por {grupo} se presentan: {quienes}. Se vota el {fecha}. El país también se puede presentar."
+            },
+            "acaba": "{quienes} entra en el Consejo de Seguridad",
+            "acabaVarios": "{quienes} entran en el Consejo de Seguridad",
+            "gana": "El país entra en el Consejo de Seguridad",
+            "pierde": "El país se queda fuera del Consejo de Seguridad"
+          },
+          "votos": "Votos: {votos}.",
+          "mios": "El país ha tenido {n}.",
+          "desde": "Estará dos años, desde el 1 de enero."
         }
       },
       "estado": {
@@ -17407,11 +17521,201 @@
       "desplegable": {
         "suyas": "Las del país",
         "demas": "Las demás",
-        "vota": "Falta el voto del país"
+        "vota": "Falta el voto del país",
+        "elecciones": "Falta decidir el voto del país en una elección"
       },
       "pendiente": {
         "titulo": "Próximas votaciones",
         "nada": "Ahora no hay ninguna votación pendiente."
+      },
+      "verPertenencia": "Ver quién entra y quién sale",
+      "verCargos": "Ver las elecciones",
+      "pertenencia": {
+        "yaPedido": "Ya se ha pedido. Se vota el {fecha}; hasta entonces se puede convencer a otros países.",
+        "pedir": {
+          "entra": "Pedir la entrada",
+          "readmite": "Pedir volver a votar"
+        },
+        "entrar": {
+          "titulo": "Entrar en la organización",
+          "nota": "Se pide la entrada y la votan los miembros. Si la aprueban, se entra cuando pasa el plazo.",
+          "entrara": "La entrada está aprobada: el país será miembro el {fecha}, si sigue cumpliendo los requisitos.",
+          "seRetrasa": "La entrada está aprobada para el {fecha}, pero falta algún requisito: si no se cumple ese día, se retrasa medio año.",
+          "requisitos": "Lo que se pide",
+          "votacion": "La votación",
+          "hacenFalta": "Para aprobarse",
+          "seVota": "Se votaría el",
+          "dentro": "Se entraría el",
+          "dentroQue": "Si se aprueba y ese día se siguen cumpliendo los requisitos."
+        },
+        "requisitos": {
+          "independiente": "Ser un Estado independiente",
+          "onu": "Ser miembro de la ONU",
+          "libertades": "Libertades",
+          "calma": "Protestas",
+          "cuentas": "Lo que gasta el Estado, de lo que ingresa",
+          "renta": "Riqueza por habitante, de la media de los miembros",
+          "tamano": "Tamaño de la economía, del total del mundo",
+          "petroleo": "Vender más petróleo del que se compra",
+          "aranceles": "Aranceles",
+          "paz": "Tener relaciones con todos los miembros",
+          "pazCon": "Volver a tener relaciones con {pais}",
+          "minimo": "Hoy: {hoy} · al menos: {pide}",
+          "maximo": "Hoy: {hoy} · como mucho: {pide}",
+          "deCien": "{n} de 100",
+          "si": "Se cumple",
+          "no": "No se cumple",
+          "lugares": {
+            "europa": "Estar en Europa",
+            "atlantico": "Estar en Europa o en Norteamérica",
+            "exsovietico": "Estar en la antigua Unión Soviética o cerca",
+            "africa": "Estar en África",
+            "sudeste": "Estar en el Sudeste Asiático",
+            "sudamerica": "Estar en Sudamérica",
+            "america": "Estar en América",
+            "arabe": "Ser un país árabe",
+            "asia": "Estar en Asia",
+            "emergente": "Ser una gran economía emergente"
+          }
+        },
+        "volver": {
+          "titulo": "Volver a votar",
+          "nota": "El país está suspendido. Para volver a votar en {org} lo tienen que aprobar los demás; cuesta menos si ya se ha corregido el motivo."
+        },
+        "salir": {
+          "titulo": "Salir de la organización",
+          "nota": "Hay que avisar con {meses} meses. Hasta entonces se sigue siendo miembro y se puede dar marcha atrás.",
+          "notaUno": "Hay que avisar con un mes. Hasta entonces se sigue siendo miembro y se puede dar marcha atrás.",
+          "seVa": "El país ha avisado de que se va: dejará de ser miembro el {fecha}.",
+          "dia": "Se saldría el",
+          "ahorra": "Se ahorra al mes",
+          "nada": "Nada",
+          "popularidad": "Popularidad",
+          "imagen": "Imagen",
+          "relacion": "Relación",
+          "relacionQue": "Con cada uno de los {n} miembros más grandes.",
+          "pierde": "Al salir se pierden el voto, los acuerdos de la organización y los cargos. Para volver hay que pedirlo de nuevo.",
+          "quedarse": "Dar marcha atrás",
+          "avisar": "Avisar de la salida"
+        },
+        "demas": {
+          "titulo": "Otros países",
+          "nadie": "Ahora no entra ni sale ningún otro país.",
+          "viene": "Entra el {fecha}",
+          "va": "Se va el {fecha}",
+          "entro": "Entró el {fecha}",
+          "salio": "Salió el {fecha}",
+          "suspendido": "Suspendido desde el {fecha}",
+          "suspendidoAntes": "Suspendido desde antes de 2010",
+          "vota": {
+            "entra": "Pide entrar: se vota el {fecha}",
+            "suspende": "Se vota suspenderlo el {fecha}",
+            "readmite": "Se vota su vuelta el {fecha}",
+            "expulsa": "Se vota expulsarlo el {fecha}"
+          }
+        }
+      },
+      "cargos": {
+        "abiertas": "Elecciones abiertas",
+        "consejo": "Consejo de Seguridad: {grupo}",
+        "deDirigir": "Quién dirigirá la organización",
+        "grupos": {
+          "africa": "África",
+          "asia": "Asia y Pacífico",
+          "latina": "América Latina",
+          "occidente": "Europa occidental y otros",
+          "este": "Europa del Este"
+        },
+        "dirige": {
+          "titulo": "Quién la dirige",
+          "porTurno": "Los miembros se turnan: a cada uno le toca durante {dura}.",
+          "porVotos": "Se escoge por votación, para {dura}.",
+          "dura": {
+            "meses": "{n} meses",
+            "ano": "un año",
+            "anos": "{n} años"
+          },
+          "hoy": "La dirige",
+          "elegido": "La dirigirá después",
+          "sigue": "Le toca después",
+          "candidatos": "Se presentan candidatos el",
+          "consejo": "Candidatos al Consejo de Seguridad el",
+          "electos": "Entran en el Consejo de Seguridad el 1 de enero",
+          "propio": "La dirige el país: cada mes mejora un poco su imagen."
+        },
+        "eleccion": {
+          "nota": "Votan todos los miembros el {fecha}.",
+          "plaza": "Gana quien tenga más votos.",
+          "plazas": "Hay {n} plazas: ganan quienes tengan más votos.",
+          "porPeso": "Cada voto cuenta según la economía del país.",
+          "candidatos": "Los candidatos",
+          "aQuien": "Falta decidir el voto del país. Votar a un candidato mejora la relación con él y molesta un poco a los demás.",
+          "yaVota": "El voto del país ya está decidido. Se puede cambiar hasta el día de la votación.",
+          "votos": "{n} votos",
+          "peso": "{n} de los votos",
+          "gana": "Gana: {n}",
+          "ganaQue": "Probabilidad de que gane, con lo que piensa hoy cada país.",
+          "votar": "Votar",
+          "votado": "Voto del país",
+          "votarQue": "Relación con {pais}: {n}"
+        },
+        "candidatura": {
+          "titulo": "La candidatura del país",
+          "gana": "Si gana: popularidad {popularidad}, imagen {imagen}.",
+          "pierde": "Si pierde: popularidad {popularidad}, imagen {imagen}.",
+          "retira": "Si se retira ahora: popularidad {popularidad}, imagen {imagen}.",
+          "presentarse": "Presentar la candidatura",
+          "retirarse": "Retirar la candidatura",
+          "no": {
+            "noMiembro": "El país no es miembro: no se puede presentar.",
+            "suspendido": "El país está suspendido: no se puede presentar.",
+            "permanente": "El país está siempre en el Consejo de Seguridad: no le hace falta.",
+            "costumbre": "Por costumbre, los países más poderosos no la dirigen.",
+            "yaEsta": "El país ya está en el Consejo de Seguridad: no puede repetir seguido.",
+            "otraZona": "Estas plazas son para otra zona del mundo.",
+            "seVa": "El país ha avisado de que se va de la organización.",
+            "pronto": "El país se presentó hace menos de dos años: hay que esperar."
+          }
+        },
+        "campana": {
+          "titulo": "La campaña",
+          "nota": "Con más campaña, más países votan al país. Lo gastado no vuelve, se gane o se pierda.",
+          "niveles": {
+            "0": "Sin campaña",
+            "1": "Pequeña",
+            "2": "Mediana",
+            "3": "Grande"
+          },
+          "gana": "Probabilidad de ganar: {n}",
+          "pasada": "Ya hecha",
+          "esta": "En marcha: {dinero} gastados",
+          "gratis": "No cuesta nada",
+          "cuesta": "Cuesta {dinero}",
+          "sinDinero": "No hay dinero suficiente en la tesorería."
+        },
+        "votantes": {
+          "titulo": "Conseguir votos",
+          "nota": "Primero, los países que están más cerca de cambiar su voto.",
+          "nadie": "Todos los países prefieren ya al país.",
+          "otro": "Otro país:",
+          "aFavor": "{pais} votaría al país",
+          "prefiere": "{pais} prefiere a {otro}",
+          "faltan": "Puntos que faltan",
+          "ventaja": "Puntos de ventaja",
+          "faltanQue": "Lo que separa a sus dos candidatos preferidos. El día de la votación puede cambiar un poco.",
+          "suma": "Suma {n} puntos",
+          "motivos": {
+            "suyo": "Es candidato",
+            "con": "Su relación con el país",
+            "peso": "Lo que pesa el país en el mundo",
+            "imagen": "La imagen del país",
+            "grupo": "Son de la misma zona del mundo",
+            "repite": "El país ya la dirige",
+            "historia": "Los apoyos que ya tenía",
+            "campana": "La campaña",
+            "medio": "Lo que se ha hecho para convencerlo"
+          }
+        }
       }
     },
     "desplegables": {

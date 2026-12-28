@@ -1,0 +1,55 @@
+{
+  "$comentario": "Las elecciones de las organizaciones internacionales (Fase 61, tarea f61-t3): los diez miembros del Consejo de Seguridad que no son permanentes (cinco cada año, por dos años) y quien dirige cada organización.",
+  "$comentarioConsejo": "«abre» y «vota»: el mes y el día en que se presentan los candidatos y en que se vota; los elegidos entran el 1 de enero. «plazas»: las de cada grupo de países en los años pares y en los impares. «grupos»: los países de cada uno (los demás, en «asia»).",
+  "consejo": {
+    "abre": "06-01",
+    "vota": "10-12",
+    "anos": 2,
+    "plazas": {
+      "par": { "africa": 1, "asia": 1, "latina": 1, "occidente": 2 },
+      "impar": { "africa": 2, "asia": 1, "latina": 1, "este": 1 }
+    },
+    "grupos": {
+      "africa": "AGO BDI BEN BFA BWA CAF CIV CMR COD COG COM CPV DJI DZA EGY ERI ETH GAB GHA GIN GMB GNB GNQ KEN LBR LBY LSO MAR MDG MLI MOZ MRT MUS MWI NAM NER NGA RWA SDN SEN SLE SOM STP SWZ SYC TCD TGO TUN TZA UGA ZAF ZMB ZWE",
+      "este": "ALB ARM AZE BGR BIH BLR CZE EST GEO HRV HUN LTU LVA MDA MKD MNE POL ROU RUS SRB SVK SVN UKR",
+      "latina": "ARG ATG BHS BLZ BOL BRA BRB CHL COL CRI CUB DMA DOM ECU GRD GTM GUY HND HTI JAM KNA LCA MEX NIC PAN PER PRY SLV SUR TTO URY VCT VEN",
+      "occidente": "AND AUS AUT BEL CAN CHE DEU DNK ESP FIN FRA GBR GRC IRL ISL ISR ITA LIE LUX MCO MLT NLD NOR NZL PRT SMR SWE TUR USA"
+    }
+  },
+  "$comentarioDirige": "«abre»: los días antes del final del mandato en que se presentan los candidatos; «vota»: los días antes en que se vota; «candidatos»: cuántos se presentan como mucho, sin contar al del jugador; «nunca»: los que por costumbre no la dirigen.",
+  "dirige": {
+    "abre": 150,
+    "vota": 20,
+    "candidatos": 3,
+    "nunca": { "onu": "USA GBR FRA RUS CHN", "otan": "USA" }
+  },
+  "$comentarioPuntos": "Lo que piensa cada votante de un candidato (puntos): por su relación; por lo que pesa en el mundo (por cada vez que pesa diez veces más, y máximo); por su imagen (cada punto por encima de 50); si es de su misma zona; si ya la dirige; por la campaña (según su nivel); lo que puede cambiar cada votante el día de la votación («azar»), y lo que puede subir o bajar un candidato para todos («dia»).",
+  "puntos": {
+    "con": 0.6,
+    "peso": [4, 12],
+    "imagen": 0.25,
+    "grupo": 10,
+    "repite": 9,
+    "historia": 16,
+    "campana": [0, 8, 15, 21],
+    "azar": 16,
+    "dia": 11
+  },
+  "$comentarioCampana": "Lo que cuesta cada nivel de campaña: una parte de lo que ingresa el Estado en un año, con un mínimo y un máximo (dólares). Lo gastado no vuelve.",
+  "campana": { "parte": [0, 0.00004, 0.00015, 0.0004], "minimo": 1000000, "maximo": 200000000 },
+  "$comentarioDeja": "Ganar o perder: popularidad e imagen. «retira»: retirarse con la campaña hecha. «apoya»: la relación con el candidato al que se vota, y con los que se dejan fuera. «cargo»: la imagen que se gana cada mes en el cargo (dirigir, por cada punto de «peso»; y estar en el Consejo) y los meses que dura.",
+  "deja": {
+    "gana": [1.4, 2.5],
+    "pierde": [-0.8, -1],
+    "retira": [-0.2, -0.5],
+    "apoya": [6, -2],
+    "cargo": [0.012, 0.08, 24],
+    "meses": 24,
+    "descanso": 24
+  },
+  "$comentarioHistoria": "Los candidatos que hubo de verdad, y los que ganaron: cuentan con apoyos de antes.",
+  "historia": {
+    "2010": { "van": "ZAF IND COL DEU PRT CAN", "ganan": "ZAF IND COL DEU PRT" },
+    "2011": { "van": "MAR TGO MRT PAK KGZ GTM AZE SVN", "ganan": "MAR TGO PAK GTM AZE" }
+  }
+}

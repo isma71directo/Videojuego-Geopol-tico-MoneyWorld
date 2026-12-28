@@ -16,6 +16,7 @@ import { pesoEnElMundo } from './imagen';
 import {
   consejoDe,
   enElConsejo,
+  esDeMiembros,
   esMiembro,
   esOrg,
   FICHAS_ORG,
@@ -33,10 +34,19 @@ import type { Partida } from './partida';
 import { habitantesDe, totalIngresos } from './presupuesto';
 import { apuntarEntre, CONFLICTOS, libertadesDe, relacionEntre } from './relaciones';
 import { parteDe } from './comercio';
+import {
+  aplicarMiembro,
+  avisarDeLaSalida,
+  candidatasDeMiembros,
+  quedarse,
+} from './decidir-miembros';
 import { descansaHasta } from './decidir-tension';
+import { decidirEleccion, type AccionEleccion } from './elecciones-organizaciones';
+import { cuandoEntra, cumpleParaEntrar } from './miembros-organizaciones';
 import { anotarDiplomacia, enLaImagen } from './visitas';
 import {
   ACUERDOS_ORG,
+  esContra,
   esParaiso,
   esRico,
   importeDeLaAyuda,
@@ -141,7 +151,12 @@ export type AccionOrg =
   /** Sacar más petróleo del pactado en la OPEP. */
   | { sacaMas: boolean }
   /** Aceptar lo que piden los demás para que quiten el castigo. */
-  | { cede: MotivoGrave };
+  | { cede: MotivoGrave }
+  /** Avisar de que se sale de una organización, o dar marcha atrás (f61-t3). */
+  | { sale: Org }
+  | { seQueda: Org }
+  /** Las elecciones: ser candidato, hacer campaña, pedir votos y escoger a quién se vota. */
+  | AccionEleccion;
 
 const recordar = (
   partida: Partida,
@@ -167,7 +182,12 @@ export type NoPropuesta =
   | 'muchas'
   | 'nadie'
   | 'rico'
-  | 'tranquilo';
+  | 'tranquilo'
+  | 'yaDentro'
+  | 'noEstaDentro'
+  | 'requisitos'
+  | 'yaSuspendido'
+  | 'noSuspendido';
 export interface PrevisionPropuesta {
   no: NoPropuesta | null;
   desde?: string;
@@ -188,7 +208,7 @@ export function cuandoSeVota(partida: Partida, q: QueSePide): { fecha: string; e
   if (reglaDe(q) === 'consejo')
     return { fecha: diaHabil(sumarDias(partida.fecha, N.consejo)), extra: false };
   const fecha = proximaReunionDe(q.org, partida.fecha, N.prepara);
-  const urge = q.tipo !== 'acuerdo' && q.tipo !== 'petroleo';
+  const urge = !['acuerdo', 'petroleo', 'entra', 'expulsa'].includes(q.tipo);
   return urge && dias(partida.fecha, fecha) > N.lejos
     ? { fecha: diaHabil(sumarDias(partida.fecha, N.extraordinaria)), extra: true }
     : { fecha, extra: false };
@@ -204,8 +224,9 @@ export function quienLaPresenta(partida: Partida, pais: string, a?: string): str
 const conPais = (tipo: TipoPropuesta): boolean => tipo !== 'petroleo' && tipo !== 'acuerdo';
 export function porQueNo(partida: Partida, pais: string, q: QueSePide): NoPropuesta | null {
   const { org, tipo, a, nivel, acuerdo } = q;
-  if (!esMiembro(partida, org, pais)) return 'noMiembro';
-  if (suspendido(partida, org, pais)) return 'suspendido';
+  // (Quien pide entrar no es miembro, y quien pide volver está suspendido.)
+  if (!esMiembro(partida, org, pais) && !(tipo === 'entra' && a === pais)) return 'noMiembro';
+  if (suspendido(partida, org, pais) && !(tipo === 'readmite' && a === pais)) return 'suspendido';
   if (!reglaDe(q)) return 'noSePuede';
   if (tipo === 'acuerdo' && !FICHAS_ORG[org].acuerdos.includes(acuerdo!)) return 'noSePuede';
   if (tipo === 'petroleo') {
@@ -214,7 +235,11 @@ export function porQueNo(partida: Partida, pais: string, q: QueSePide): NoPropue
   }
   if (conPais(tipo)) {
     if (!a || !conDatos(partida.paises[a])) return 'faltaPais';
-    if (a === pais && tipo !== 'ayuda' && tipo !== 'mision') return 'mismo';
+    if (a === pais && (esContra(tipo) || tipo === 'levanta')) return 'mismo';
+    if (esDeMiembros(tipo)) {
+      const no = porQueNoMiembro(partida, q);
+      if (no) return no;
+    }
     const hay = partida.castigos?.find((c) => c.org === org && c.a === a);
     if (tipo === 'sancion' && hay?.nivel === nivel) return 'igual';
     if (tipo === 'levanta' && !hay) return 'noHay';
@@ -238,6 +263,18 @@ export function porQueNo(partida: Partida, pais: string, q: QueSePide): NoPropue
   if (reglaDe(q) === 'consejo' && !enElConsejo(partida, pais) && !quienLaPresenta(partida, pais, a))
     return 'nadie';
   return null;
+}
+function porQueNoMiembro(partida: Partida, { org, tipo, a }: QueSePide): NoPropuesta | null {
+  const dentro = esMiembro(partida, org, a!);
+  if (tipo === 'entra') {
+    if (dentro) return 'yaDentro';
+    if (cuandoEntra(partida, org, a!)) return 'igual';
+    return cumpleParaEntrar(partida, org, a!) ? null : 'requisitos';
+  }
+  if (!dentro) return 'noEstaDentro';
+  const no = suspendido(partida, org, a!);
+  if (tipo === 'suspende' && no) return 'yaSuspendido';
+  return tipo === 'readmite' && !no ? 'noSuspendido' : null;
 }
 const montar = (partida: Partida, de: string, q: QueSePide, fecha: string): PropuestaOrg => {
   const { org, tipo, a, nivel, acuerdo } = q;
@@ -373,7 +410,7 @@ export const haciaDonde = (partida: Partida, p: PropuestaOrg): number =>
   p.de === partida.jugador.paisId || p.voto === 'si'
     ? 1
     : p.voto === 'no' || p.a === partida.jugador.paisId
-      ? p.a === partida.jugador.paisId && !['condena', 'sancion'].includes(p.tipo)
+      ? p.a === partida.jugador.paisId && !esContra(p.tipo)
         ? 1
         : -1
       : 0;
@@ -436,6 +473,7 @@ const nuevo = (partida: Partida): string =>
 function aplicar(partida: Partida, p: PropuestaOrg, votos: Votada): number {
   const { org, tipo, de, a, nivel = 1, fecha } = p;
   const estado = a ? partida.paises[a] : undefined;
+  if (esDeMiembros(tipo)) aplicarMiembro(partida, p);
   switch (tipo) {
     case 'condena':
       enLaImagen(partida, a!, (D.condena.imagen * FICHAS_ORG[org].peso) / 10, D.condena.meses);
@@ -583,7 +621,7 @@ export function votar(partida: Partida, p: PropuestaOrg, azar: Azar): Acontecimi
     descansar(partida, claveDeLaPropuesta(p), sale && tipo === 'ayuda' ? A.descanso : N.descanso);
   }
   const mio = VOTOS.find((v) => recuento[v].includes(yo));
-  const contraMi = a === yo && sale && tipo !== 'ayuda' && tipo !== 'levanta';
+  const contraMi = a === yo && sale && (esContra(tipo) || tipo === 'mision');
   const hecho = anotarOrg(
     partida,
     toca ? yo : de,
@@ -659,6 +697,10 @@ export function decidirOrganizaciones(
     );
     return true;
   }
+  if ('sale' in accion) return avisarDeLaSalida(partida, pais, accion.sale);
+  if ('seQueda' in accion) return quedarse(partida, pais, accion.seQueda);
+  if ('candidato' in accion || 'campana' in accion || 'apoya' in accion || 'pideVoto' in accion)
+    return decidirEleccion(partida, pais, accion, azar);
   if ('sacaMas' in accion) {
     const { opep } = partida;
     if (!opep || typeof accion.sacaMas !== 'boolean' || !esMiembro(partida, 'opep', pais))
@@ -905,7 +947,7 @@ type Candidata = QueSePide & { amigo: boolean; de?: string };
 /** Lo que se podría proponer hoy en una organización, si hay motivo. */
 function candidatas(partida: Partida, org: Org, azar: Azar): Candidata[] {
   const { propone } = FICHAS_ORG[org];
-  const van: Candidata[] = [];
+  const van: Candidata[] = candidatasDeMiembros(partida, org, azar);
   const miembros = miembrosDe(partida, org);
   // (Las de una región, y las alianzas que no son la OTAN, hablan sobre todo de los suyos.)
   const { clase } = FICHAS_ORG[org];
@@ -1027,11 +1069,19 @@ function loDeLaHistoria(partida: Partida, fecha: string): void {
   if (!partida.opciones.eventosHistoricos) return;
   for (const x of config.historia) {
     if (x.desde !== fecha || x.de === partida.jugador.paisId || !esOrg(x.org)) continue;
-    const q = { org: x.org, tipo: x.tipo as TipoPropuesta, a: x.a, nivel: x.nivel };
-    if (porQueNo(partida, x.de, q)) continue;
+    const { nivel } = x as { nivel?: number };
+    const q: QueSePide = {
+      ...{ org: x.org, tipo: x.tipo as TipoPropuesta, a: x.a },
+      ...(nivel ? { nivel } : {}),
+    };
+    // (Lo que de verdad pasó no espera a que se cumplan los requisitos: se miran el día que entra.)
+    const no = porQueNo(partida, x.de, q);
+    if (no && no !== 'requisitos') continue;
     const hecho = presentar(partida, x.de, q, x.fecha);
-    const suya = partida.propuestasOrg!.find((p) => p.de === x.de && p.a === x.a)!;
-    cambiarPropuesta(partida, suya.id, { otros: x.otros });
+    const suya = partida.propuestasOrg!.find(
+      (p) => p.org === x.org && p.tipo === x.tipo && p.de === x.de && p.a === x.a,
+    )!;
+    cambiarPropuesta(partida, suya.id, { otros: x.otros as unknown as Record<string, number> });
     if (hecho) avisar(partida, hecho, x.a === partida.jugador.paisId);
   }
 }

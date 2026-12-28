@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.61.1",
-  "actualizado": "2026-12-27T14:28:06Z",
+  "actualizado": "2026-12-28T09:57:15Z",
   "faseActiva": "fase-61",
   "ultimaSesion": {
     "fecha": "2026-12-28",
-    "resumen": "Versión 0.61.1 (petición del jugador): desplegables en la lista de la izquierda del despacho en Organizaciones, Diplomacia, Pactos y conflictos, Servicios secretos, Regiones, Sectores, Recursos, Reuniones y Comercio; las pestañas son las de lo escogido y lo común va en «General». De la Fase 61 están hechas las organizaciones con sus miembros y las propuestas y votaciones.",
-    "siguientePaso": "Fase 61, tarea f61-t3: entrar, salir, suspender y expulsar de las organizaciones, y elegir a los miembros del Consejo de Seguridad y a quien dirige cada una.",
+    "resumen": "Fase 61, organizaciones internacionales: ya se puede pedir la entrada en una organización (con sus requisitos y su votación), avisar de la salida y dar marcha atrás, suspender y expulsar; y hay elecciones para el Consejo de Seguridad y para quien dirige cada una, con candidatura, campaña y petición de votos. Dos pestañas nuevas en cada organización: «Cargos» y «Entrar y salir».",
+    "siguientePaso": "f61-t4: audiovisual (emblemas propios de las organizaciones y sala de votación animada) y cerrar la v0.62.0",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.61.0 (fases 36 a 60 y la mejora del comercio). Mientras tanto se sigue con la Fase 61 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89) y de la Fase 61 (desde la 90), escritas en el chat; sin respuesta se hace la opción A.",
@@ -3122,9 +3122,9 @@
         {
           "id": "f61-t3",
           "titulo": "Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f61-t4",

@@ -11,7 +11,9 @@ import type { Acuerdo } from './acuerdos';
 import { solicitudDe } from './agenda-reuniones';
 import { leToca } from './decidir-propuestas';
 import { sumarMeses } from './efectos';
-import { orgsDe, proximaReunionDe, type Org } from './organizaciones';
+import { grupoOnuDe, type EleccionOrg } from './elecciones-organizaciones';
+import { cuandoEntra, cuandoSale } from './miembros-organizaciones';
+import { esMiembro, ORGS, orgsDe, proximaReunionDe, type Org } from './organizaciones';
 import type { PropuestaOrg } from './votos-organizaciones';
 import type { Empresa } from './empresas';
 import type { Mision } from './comercio';
@@ -99,6 +101,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Se vota algo que toca al país en una organización, o se reúne una de las suyas (Fase 61). */
   | { clase: 'votacionOrg'; propuesta: PropuestaOrg }
   | { clase: 'reunionOrg'; org: Org }
+  /** Se escoge quién dirige una de sus organizaciones, o el Consejo de Seguridad; o el país entra o sale de una. */
+  | { clase: 'eleccionOrg'; eleccion: EleccionOrg }
+  | { clase: 'miembroOrg'; org: Org; que: 'entra' | 'sale' }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -123,6 +128,8 @@ const ORDEN: readonly ClaseFecha[] = [
   'huelga',
   'votacion',
   'votacionOrg',
+  'eleccionOrg',
+  'miembroOrg',
   'union',
   'omc',
   'propuesta',
@@ -181,6 +188,19 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     const { id, fecha: dia } = propuesta;
     fechas.push({ id, dia, clase: 'votacionOrg', propuesta });
   }
+  // (Del Consejo de Seguridad, solo la de su zona del mundo.)
+  for (const eleccion of partida.eleccionesOrg ?? []) {
+    const { id, org, que, grupo, fecha: dia } = eleccion;
+    if (!esMiembro(partida, org, jugador.paisId)) continue;
+    if (que === 'consejo' && grupo !== grupoOnuDe(jugador.paisId)) continue;
+    fechas.push({ id, dia, clase: 'eleccionOrg', eleccion });
+  }
+  for (const org of ORGS)
+    for (const [que, dia] of [
+      ['entra', cuandoEntra(partida, org, jugador.paisId)],
+      ['sale', cuandoSale(partida, org, jugador.paisId)],
+    ] as const)
+      if (dia) fechas.push({ id: `${que}-${org}`, dia, clase: 'miembroOrg', org, que });
   // (La próxima reunión de cada organización del país.)
   for (const org of orgsDe(partida, jugador.paisId))
     fechas.push({

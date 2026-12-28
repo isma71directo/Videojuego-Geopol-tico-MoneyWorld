@@ -32,7 +32,8 @@ import { nombreOperacion } from './nombres-secretos';
 import { bienEnFrase } from './nombres-bienes';
 import { encargoEnFrase } from './nombres-encargos';
 import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
-import { laOrg, mirarOrg, propuestaEnFrase } from './nombres-organizaciones';
+import { mirarEleccion } from './cargos-vista';
+import { laOrg, mirarOrg, nombreEleccion, propuestaEnFrase } from './nombres-organizaciones';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
@@ -87,6 +88,8 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   propuesta: 'urna',
   votacionOrg: 'urna',
   reunionOrg: 'organizaciones',
+  eleccionOrg: 'urna',
+  miembroOrg: 'entrada',
   tratado: 'tratado',
   votacion: 'urna',
   tribunales: 'ley',
@@ -297,6 +300,23 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         ir: 'organizaciones/votaciones',
         tono: 'cita',
         mira: (partida) => mirarPropuesta(partida, x.propuesta.id),
+      };
+    case 'eleccionOrg':
+      return {
+        texto: texto({ org: laOrg(x.eleccion.org), que: nombreEleccion(x.eleccion) }),
+        ir: 'organizaciones/cargos',
+        tono: 'cita',
+        mira: (partida) => mirarEleccion(partida, x.eleccion.org, x.eleccion.id),
+      };
+    case 'miembroOrg':
+      return {
+        texto: texto(
+          { org: laOrg(x.org) },
+          x.que === 'entra' ? 'miembroOrgEntra' : 'miembroOrgSale',
+        ),
+        ir: 'organizaciones/entrar',
+        tono: 'cita',
+        mira: (partida) => mirarOrg(partida, x.org),
       };
     case 'reunionOrg':
       return {

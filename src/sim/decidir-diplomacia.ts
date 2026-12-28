@@ -9,7 +9,9 @@ import { avisar, conDatos, type Acontecimiento, type TipoHecho } from './acontec
 import type { Azar } from './azar';
 import { conComercio } from './comercio';
 import config from './config/diplomacia.json';
+import type { HechoMiembro } from './decidir-miembros';
 import type { HechoOrg } from './decidir-propuestas';
+import type { HechoEleccion } from './elecciones-organizaciones';
 import { celebrarCumbre, preverCumbre, quienInvita, type NoViene } from './cumbres';
 import { sumarDias, sumarMeses } from './efectos';
 import {
@@ -95,6 +97,9 @@ export type AccionDiplomacia =
 export interface HechoDiplomacia {
   /** Lo que se propone o se vota en una organización (Fase 61). */
   organizacion?: HechoOrg;
+  /** Entrar o salir de una organización, y las elecciones a sus cargos. */
+  miembro?: HechoMiembro;
+  eleccion?: HechoEleccion;
   con?: string;
   nivel?: NivelEmbajada;
   antes?: NivelEmbajada;

@@ -68,6 +68,8 @@ import { mirarOperacion, mirarDentro, vistaOperaciones, vistaEnMarcha } from './
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import { vistaEnVigor } from './en-vigor-vista';
 import { mirarOrg } from './nombres-organizaciones';
+import { mirarEleccion, vistaCargos } from './cargos-vista';
+import { vistaPertenencia } from './pertenencia-vista';
 import { orgsDeLaFicha, vistaMiembros, vistaOrganizacion } from './organizaciones-vista';
 import { mirarPropuesta, vistaVotaciones } from './votaciones-vista';
 import { vistaRedes, vistaDonde, vistaServicio } from './secretos-vista';
@@ -1597,6 +1599,28 @@ export function abrirPantallaMapa(
     }
     if (hecho?.imagen && partida) return verDiplomacia(hecho);
     if (hecho?.secretos && partida) return verSecretos(hecho.tipo, hecho.secretos);
+    if (hecho?.diplomacia?.miembro && partida) {
+      const { org } = hecho.diplomacia.miembro;
+      return {
+        texto: t('juego.organizaciones.verPertenencia'),
+        ir: 'organizaciones/entrar',
+        alPulsar: () => {
+          mirarOrg(partida!, org);
+          void abrirElemento('organizaciones', 'entrar');
+        },
+      };
+    }
+    if (hecho?.diplomacia?.eleccion && partida) {
+      const { org } = hecho.diplomacia.eleccion;
+      return {
+        texto: t('juego.organizaciones.verCargos'),
+        ir: 'organizaciones/cargos',
+        alPulsar: () => {
+          mirarEleccion(partida!, org);
+          void abrirElemento('organizaciones', 'cargos');
+        },
+      };
+    }
     if (hecho?.diplomacia?.organizacion && partida)
       return verOrganizacion(hecho.tipo, hecho.diplomacia.organizacion);
     if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
@@ -2382,6 +2406,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'organizaciones',
       'votaciones',
       () => vistaVotaciones(deDiplomacia).elemento,
+    );
+    ponerContenidoPestana('organizaciones', 'cargos', () => vistaCargos(deDiplomacia).elemento);
+    ponerContenidoPestana(
+      'organizaciones',
+      'entrar',
+      () => vistaPertenencia(deDiplomacia).elemento,
     );
     ponerContenidoPestana('organizaciones', 'vigor', () => vistaEnVigor(deDiplomacia).elemento);
     // El servicio secreto (Fase 60).

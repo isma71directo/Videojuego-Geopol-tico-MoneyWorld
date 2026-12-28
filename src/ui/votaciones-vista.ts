@@ -20,6 +20,7 @@ import {
 import { pesoEnElMundo } from '../sim/imagen';
 import {
   FICHAS_ORG,
+  esDeMiembros,
   esMiembro,
   suspendido,
   TIPOS_PROPUESTA,
@@ -27,9 +28,11 @@ import {
   type Org,
   type TipoPropuesta,
 } from '../sim/organizaciones';
+import { cumpleParaEntrar, requisitosDe } from '../sim/miembros-organizaciones';
 import type { Partida } from '../sim/partida';
 import { relacionEntre } from '../sim/relaciones';
 import {
+  esContra,
   loQueHaHecho,
   malestarDe,
   MEDIOS_CONVENCER,
@@ -67,6 +70,7 @@ import {
   mirarOrg,
   nombreMotivoGrave,
   nombrePropuesta,
+  nombreRequisito,
 } from './nombres-organizaciones';
 import type { VistaRefrescable } from './vista-refrescable';
 import './estilos/tiendas.css';
@@ -101,7 +105,7 @@ export function prepararPropuesta(
   mirarOrg(partida, org);
   mirada = { partida: partida.id, nueva };
 }
-type ConVotos = Contexto & { decide: (accion: AccionOrg) => void };
+export type ConVotos = Contexto & { decide: (accion: AccionOrg) => void };
 
 /** La vista de una pestaña de las organizaciones, con lo que se puede decidir. */
 export const crearVistaOrg = (
@@ -152,7 +156,7 @@ export const pastilla = (
   if (hijo) b.prepend(hijo);
   return b;
 };
-const mirar =
+export const mirar =
   ({ repintar }: Contexto, cambia: () => void) =>
   (): void => {
     sonar('pestana');
@@ -536,7 +540,11 @@ function sugeridos(partida: Partida, yo: string, org: Org, tipo: TipoPropuesta):
     if (tipo === 'levanta')
       return Number(partida.castigos?.some((c) => c.org === org && c.a === id));
     if (tipo === 'mision') return malestarDe(partida, id) - config.mision.malestar;
-    return loQueHaHecho(partida, id, yo).reduce((n, x) => n + x.puntos, 0);
+    if (esDeMiembros(tipo) && esMiembro(partida, org, id) === (tipo === 'entra')) return 0;
+    if (tipo === 'entra') return Number(cumpleParaEntrar(partida, org, id));
+    if (tipo === 'readmite') return Number(suspendido(partida, org, id));
+    if (tipo === 'suspende' && suspendido(partida, org, id)) return 0;
+    return loQueHaHecho(partida, id, yo, org).reduce((n, x) => n + x.puntos, 0);
   };
   return todos
     .map((id) => ({ id, n: nota(id) }))
@@ -576,14 +584,20 @@ function proponer(contexto: ConVotos, org: Org): HTMLElement {
   const poner = (cambio: Mirada['nueva']) =>
     mirar(contexto, () => (mirada.nueva = { ...mirada.nueva, tipo, ...cambio }));
   const paises = Object.keys(partida.paises)
-    .filter((id) => vaPorSuCuenta(id) && conDatos(partida.paises[id]))
+    .filter(
+      (id) =>
+        vaPorSuCuenta(id) &&
+        conDatos(partida.paises[id]) &&
+        (!esDeMiembros(tipo) || esMiembro(partida, org, id) === (tipo !== 'entra')),
+    )
     .map((id): [string, string] => [id, nombrePais(id)])
     .sort((x, y) => x[1].localeCompare(y[1], 'es'));
   const p = preverPropuestaOrg(partida, pais, q);
   const cuantos = (voto: Voto): string =>
     enteros(p.votos.filter((x) => (x.pais === pais ? voto === 'si' : x.voto === voto)).length);
-  const motivos =
-    a && (tipo === 'condena' || tipo === 'sancion') ? loQueHaHecho(partida, a, pais) : null;
+  const motivos = a && esContra(tipo) ? loQueHaHecho(partida, a, pais, org) : null;
+  const faltan =
+    a && tipo === 'entra' ? requisitosDe(partida, org, a).filter((x) => !x.cumple) : [];
   const fila = (nombre: string, ...hijos: HTMLElement[]): HTMLElement =>
     el(
       'div',
@@ -690,6 +704,15 @@ function proponer(contexto: ConVotos, org: Org): HTMLElement {
                     ),
                   })
                 : t(`${f}.sinMotivos`),
+            ),
+          ]
+        : []),
+      ...(faltan.length
+        ? [
+            nota(
+              t(`${f}.requisitos`, {
+                faltan: new Intl.ListFormat('es').format(faltan.map(nombreRequisito)),
+              }),
             ),
           ]
         : []),

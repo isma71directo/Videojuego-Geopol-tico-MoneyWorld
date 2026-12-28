@@ -408,6 +408,8 @@ export const DECISIONES_HACIENDA = {
   votacionOrg: 'exteriores',
   misionPaz: 'exteriores',
   cedeOrg: 'exteriores',
+  miembroOrg: 'exteriores',
+  eleccionOrg: 'exteriores',
   ataqueAjeno: 'exteriores',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',

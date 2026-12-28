@@ -42,6 +42,7 @@ import { mirarPrecios } from './precios-vista';
 import { GRUPOS } from './red-sectores';
 import { mirarRegion, regionMirada } from './regiones-vista';
 import { enPartes, mirarSectores, sectorMirado } from './sectores-vista';
+import { faltaElApoyo } from './cargos-vista';
 import { faltaElVoto } from './votaciones-vista';
 
 /** Mundo › Organizaciones: primero las del país. */
@@ -53,7 +54,11 @@ function lasOrganizaciones(partida: Partida): void {
     dibujo: () => icono(ICONO_CLASE_ORG[FICHAS_ORG[org].clase]),
     avisa: partida.propuestasOrg?.some((p) => p.org === org && faltaElVoto(partida, paisId, p))
       ? t(`${o}.vota`)
-      : undefined,
+      : partida.eleccionesOrg?.some(
+            (e) => e.org === org && e.que === 'dirige' && faltaElApoyo(partida, paisId, e),
+          )
+        ? t(`${o}.elecciones`)
+        : undefined,
   });
   const grupo = (id: 'suyas' | 'demas') => ({
     ...{ id, titulo: t(`${o}.${id}`), cerrado: id === 'demas' },

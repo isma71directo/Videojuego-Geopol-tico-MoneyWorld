@@ -469,3 +469,132 @@
   gap: 9px;
   align-items: center;
 }
+
+/* Entrar y salir, y los cargos. */
+.organizaciones__requisitos,
+.organizaciones__cambios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.organizaciones__cambios {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+}
+
+.organizaciones__requisitos > li,
+.organizaciones__cambios > li,
+.organizaciones__candidatos > li {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 6px 9px;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.organizaciones__requisitos > li {
+  border-inline-start: 3px solid var(--hecha);
+}
+
+.organizaciones__requisitos > li[data-cumple='false'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.organizaciones__requisitos svg,
+.organizaciones__cambios > li > svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+.organizaciones__requisitos > li[data-cumple='true'] svg {
+  color: var(--hecha);
+}
+
+.organizaciones__requisitos > li[data-cumple='false'] svg {
+  color: var(--peligro);
+}
+
+.organizaciones__requisitos span,
+.organizaciones__cambios > li > span,
+.organizaciones__candidatos > li > span:first-of-type {
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+.organizaciones__requisitos strong,
+.organizaciones__cambios strong,
+.organizaciones__candidatos strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.organizaciones__requisitos small,
+.organizaciones__cambios small,
+.organizaciones__candidatos small {
+  font-size: 12px;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.organizaciones__cambios > li > .boton,
+.organizaciones__candidatos > li > .boton {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.organizaciones__candidatos {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.organizaciones__candidatos > li > span:first-of-type {
+  flex: 0 0 170px;
+}
+
+.organizaciones__candidatos > li[data-yo] {
+  border-color: var(--acento);
+}
+
+.organizaciones__candidatos > li > .boton {
+  min-inline-size: 118px;
+}
+
+.organizaciones__gana {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-block-size: 24px;
+  overflow: hidden;
+  background: var(--superficie-2);
+  border-radius: var(--radio-pequeno);
+}
+
+.organizaciones__gana i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: color-mix(in srgb, var(--acento) 45%, transparent);
+}
+
+.organizaciones__gana small {
+  position: relative;
+  padding-inline: 8px;
+  color: var(--texto);
+}
+
+.organizaciones--cargos [data-parte='campana'] .tiendas__salidas {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}

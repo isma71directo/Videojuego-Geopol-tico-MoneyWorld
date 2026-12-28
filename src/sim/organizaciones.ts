@@ -3,6 +3,7 @@
  * Consejo de Seguridad. Se parte de 2010 y en la partida solo se guarda lo que cambia. Parámetros en config/organizaciones.json.
  * Motor puro, sin interfaz.
  */
+import dentroYFuera from './config/miembros-organizaciones.json';
 import config from './config/organizaciones.json';
 import pistas from './config/organizaciones-paises.json';
 import { pibNominal } from './economia';
@@ -24,8 +25,17 @@ export const TIPOS_PROPUESTA = [
   'ayuda',
   'petroleo',
   'acuerdo',
+  'entra',
+  'suspende',
+  'readmite',
+  'expulsa',
 ] as const;
 export type TipoPropuesta = (typeof TIPOS_PROPUESTA)[number];
+/** Lo que cambia quién está en una organización (Fase 61, tarea f61-t3). */
+export const DE_MIEMBROS = ['entra', 'suspende', 'readmite', 'expulsa'] as const;
+export type TipoMiembro = (typeof DE_MIEMBROS)[number];
+export const esDeMiembros = (tipo: string): tipo is TipoMiembro =>
+  (DE_MIEMBROS as readonly string[]).includes(tipo);
 export type Regla = 'consejo' | 'mayoria' | 'tercios' | 'unanimidad' | 'peso';
 
 export interface FichaOrg {
@@ -73,6 +83,7 @@ export const FICHAS_ORG = Object.fromEntries(
     id,
     {
       ...x,
+      propone: { ...x.propone, ...dentroYFuera.vota[id as Org] },
       miembros: (CONJUNTOS[x.miembros]?.() ?? lista(x.miembros)).sort(),
       suspendidos: lista(x.suspendidos),
       acuerdos: lista(x.acuerdos),
@@ -87,9 +98,14 @@ export interface EstadoOrg {
   /** Los que han entrado y los que ya no están, con el día. */
   entran?: Record<string, string>;
   salen?: Record<string, string>;
-  /** Los que no votan (true), o los de 2010 que ya vuelven a votar (false). */
-  suspendidos?: Record<string, boolean>;
+  /** Los que no votan, con el día en que se los suspendió; vacío, los de 2010 que ya vuelven a votar. */
+  suspendidos?: Record<string, string>;
+  /** Los que ya tienen aprobada la entrada y los que han avisado de que se van, con el día en que vale. */
+  vienen?: Record<string, string>;
+  van?: Record<string, string>;
   dirige?: { pais: string; hasta: string };
+  /** Quién la dirigirá después: ya se ha votado. */
+  sigue?: string;
 }
 export type ConOrgs = Pick<Partida, 'organizaciones' | 'consejo'>;
 
@@ -110,8 +126,10 @@ export function miembrosDe({ organizaciones }: ConOrgs, org: Org): readonly stri
   ].sort();
 }
 /** ¿Es miembro, pero no puede votar? */
-export const suspendido = ({ organizaciones }: ConOrgs, org: Org, pais: string): boolean =>
-  organizaciones?.[org]?.suspendidos?.[pais] ?? FICHAS_ORG[org].suspendidos.includes(pais);
+export function suspendido({ organizaciones }: ConOrgs, org: Org, pais: string): boolean {
+  const desde = organizaciones?.[org]?.suspendidos?.[pais];
+  return desde === undefined ? FICHAS_ORG[org].suspendidos.includes(pais) : desde !== '';
+}
 /** Los que votan: los miembros sin suspender. */
 export const votantesDe = (partida: ConOrgs, org: Org): string[] =>
   miembrosDe(partida, org).filter((id) => !suspendido(partida, org, id));

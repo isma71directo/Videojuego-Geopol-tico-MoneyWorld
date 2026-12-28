@@ -56,6 +56,7 @@ import type { Tension } from './tension';
 import { ponerImagen, type ImagenPais } from './imagen';
 import { ponerAduanas } from './aduanas';
 import { ponerTiendas, type Tiendas } from './tiendas';
+import type { EleccionOrg } from './elecciones-organizaciones';
 import type { EstadoOrg, Org } from './organizaciones';
 import type { Convenio, MisionPaz, Votada } from './decidir-propuestas';
 import type { Castigo, PropuestaOrg } from './votos-organizaciones';
@@ -229,6 +230,9 @@ export interface Partida {
   /** Lo que ha cambiado en las organizaciones desde 2010 y los elegidos del Consejo de Seguridad: src/sim/organizaciones.ts (Fase 61). */
   organizaciones?: Partial<Record<Org, EstadoOrg>>;
   consejo?: Record<string, string>;
+  /** Las elecciones que hay abiertas en las organizaciones, y los que entrarán en el Consejo el 1 de enero: src/sim/elecciones-organizaciones.ts. */
+  eleccionesOrg?: EleccionOrg[];
+  electos?: string[];
   /** Lo que se vota en las organizaciones y lo que hay en vigor: src/sim/decidir-propuestas.ts. */
   propuestasOrg?: PropuestaOrg[];
   votadas?: Votada[];
