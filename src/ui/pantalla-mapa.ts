@@ -176,6 +176,7 @@ import {
   parteDelProducto,
   unidadDelProducto,
 } from './producto-mapa';
+import { crearAdhesiones } from './adhesiones-mapa';
 import { crearCambiosDeRelacion } from './relaciones-mapa';
 import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
@@ -1002,6 +1003,7 @@ export function abrirPantallaMapa(
         // Se ha propuesto o se ha votado algo en una organización (Fase 61).
         Object.assign(partida, mensaje.mundo);
         if (capa?.id === 'alianzas') pintarCapa();
+        mirarAdhesiones();
         refrescarResumenes();
         return;
       }
@@ -2784,6 +2786,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // Lo que cambia la relación con otros países, unos segundos (tarea f58-t4).
   const relaciones = partida ? crearCambiosDeRelacion(mapa, partida) : null;
   if (relaciones) lienzo.after(relaciones.elemento);
+  // Los países que entran en una organización, o salen (tarea f62-t4).
+  const adhesiones = partida ? crearAdhesiones(mapa, partida) : null;
+  if (adhesiones) lienzo.after(adhesiones.elemento);
   const apagones = partida
     ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
     : null;
@@ -2831,9 +2836,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       if (capa?.id === 'relaciones') pintarCapa();
     }
   }
+  /** Quién ha entrado en una organización o ha salido: se ve y, si es de las del país, suena. */
+  function mirarAdhesiones(): void {
+    // (Las noticias del propio país ya suenan solas.)
+    const suya = adhesiones
+      ?.refrescar()
+      .find(({ org, pais }) => pais !== miPais && esMiembro(partida!, org, miPais!));
+    if (suya)
+      reproducir(suya.que === 'entra' || suya.que === 'readmite' ? 'entraMiembro' : 'saleMiembro');
+  }
   function refrescarMarcas(): void {
     marcas?.refrescar();
     mirarRelaciones();
+    mirarAdhesiones();
     yacimientos?.refrescar();
     const nuevos = contagio?.refrescar() ?? [];
     if (nuevos.length > 0) {
@@ -2901,6 +2916,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     comercio?.colocar();
     pasos?.colocar();
     relaciones?.colocar();
+    adhesiones?.colocar();
     apagones?.colocar();
     cobertura?.colocar();
     sequias?.colocar();

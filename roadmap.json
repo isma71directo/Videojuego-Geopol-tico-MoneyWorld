@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.62.0",
-  "actualizado": "2026-12-28T10:46:14Z",
+  "actualizado": "2026-12-28T10:50:25Z",
   "faseActiva": "fase-62",
   "ultimaSesion": {
     "fecha": "2026-12-28",
     "resumen": "Fusionada la PR 59 (hasta la 0.61.1) y abierta la PR 60 con la Fase 61. En la Fase 62: las uniones aduaneras y las alianzas siguen a los miembros, la Unión Europea tiene fondos y límite de gasto, hay defensa común y préstamos del Banco Mundial, y cada organización dice lo que da y lo que pide. El mapa tiene una capa de alianzas.",
-    "siguientePaso": "f62-t4: animación de las entradas y salidas de una organización en el mapa; después cerrar la v0.63.0 y empezar la Fase 63 (grupos sociales), con sus preguntas desde la 102.",
+    "siguientePaso": "Cerrar la v0.63.0 y empezar la Fase 63 (grupos sociales).",
     "pendienteDelJugador": [
       "Probar y fusionar la PR 60 con la Fase 61 (v0.62.0). Mientras tanto se sigue con la Fase 62 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89), de la Fase 61 (90 a 95) y de la Fase 62 (desde la 96), escritas en el chat; sin respuesta se hace la opción A.",
@@ -3170,9 +3170,9 @@
         {
           "id": "f62-t4",
           "titulo": "Audiovisual: animación de adhesiones y salidas en el mapa",
-          "estado": "en-curso",
+          "estado": "hecha",
           "fecha": "2026-12-28",
-          "enlace": ""
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },

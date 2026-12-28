@@ -1,0 +1,173 @@
+/* Quién entra y quién sale de una organización, en el mapa (Fase 62). */
+.adhesiones-mapa [data-pasa] {
+  --suyo: var(--hecha);
+}
+
+.adhesiones-mapa [data-pasa='sale'] {
+  --suyo: var(--peligro);
+}
+
+.adhesiones-mapa [data-pasa='suspende'] {
+  --suyo: var(--en-curso);
+}
+
+.adhesiones-mapa [hidden] {
+  display: none;
+}
+
+.adhesiones-mapa__fondo,
+.adhesiones-mapa__pasa {
+  fill: none;
+  stroke: var(--suyo);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.adhesiones-mapa__fondo {
+  opacity: 0.4;
+}
+
+.adhesiones-mapa__pasa {
+  stroke-dasharray: 100;
+}
+
+/* (Al que se suspende no le llega ni le falta nada: solo pierde el voto.) */
+.adhesiones-mapa [data-pasa='suspende'] :is(.adhesiones-mapa__fondo, .adhesiones-mapa__pasa) {
+  display: none;
+}
+
+.adhesiones-mapa__onda {
+  fill: none;
+  stroke: var(--suyo);
+  stroke-width: 3;
+}
+
+.adhesiones-mapa [data-pasa='suspende'] .adhesiones-mapa__emblema {
+  filter: grayscale(1) brightness(0.8);
+}
+
+.adhesiones-mapa__texto text {
+  fill: var(--texto);
+  stroke: var(--fondo);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .adhesiones-mapa [data-pasa] {
+    animation: adhesiones-se-va 6.4s ease both;
+  }
+
+  .adhesiones-mapa__pasa {
+    animation: adhesiones-llega 1.1s ease var(--turno) both;
+  }
+
+  .adhesiones-mapa__emblema {
+    animation: adhesiones-se-pone 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--turno) + 1s) both;
+  }
+
+  .adhesiones-mapa__onda {
+    animation: adhesiones-onda 1.3s ease-out calc(var(--turno) + 1.3s) 2 both;
+  }
+
+  .adhesiones-mapa__texto {
+    animation: adhesiones-asoma 0.5s ease calc(var(--turno) + 1.4s) both;
+  }
+
+  .adhesiones-mapa [data-pasa='sale'] .adhesiones-mapa__fondo {
+    stroke-dasharray: 2 3;
+  }
+
+  .adhesiones-mapa [data-pasa='sale'] .adhesiones-mapa__pasa {
+    animation: adhesiones-se-deshace 1.8s ease calc(var(--turno) + 0.8s) both;
+  }
+
+  .adhesiones-mapa [data-pasa='sale'] .adhesiones-mapa__emblema {
+    animation: adhesiones-cae 2.2s ease-in calc(var(--turno) + 1.6s) both;
+  }
+
+  .adhesiones-mapa [data-pasa='suspende'] .adhesiones-mapa__emblema {
+    animation: adhesiones-sin-color 1.6s ease calc(var(--turno) + 0.6s) both;
+  }
+}
+
+@keyframes adhesiones-se-va {
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes adhesiones-llega {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes adhesiones-se-deshace {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes adhesiones-se-pone {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.7);
+  }
+}
+
+@keyframes adhesiones-onda {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes adhesiones-asoma {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes adhesiones-cae {
+  25% {
+    transform: rotate(-9deg);
+  }
+
+  45% {
+    opacity: 1;
+    transform: rotate(9deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(54px) rotate(34deg);
+  }
+}
+
+@keyframes adhesiones-sin-color {
+  from {
+    filter: none;
+  }
+}

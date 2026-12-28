@@ -18193,6 +18193,12 @@
         "pie": {
           "org": "{org} tiene {n} miembros.",
           "defensa": "Con quién tiene {pais} una alianza o un pacto. Al pulsar otro país se ven los suyos."
+        },
+        "pasa": {
+          "entra": "Entra en {org}",
+          "sale": "Deja {org}",
+          "suspende": "{Org} le quita el voto",
+          "readmite": "{Org} le devuelve el voto"
         }
       }
     },
@@ -18757,7 +18763,9 @@
       "informeSecreto": "Abrir un informe secreto",
       "operacionEnMarcha": "Una operación secreta en marcha",
       "operacionSale": "Fin de una operación secreta",
-      "sirenas": "Agentes descubiertos"
+      "sirenas": "Agentes descubiertos",
+      "entraMiembro": "Un país entra en una organización",
+      "saleMiembro": "Un país sale de una organización"
     },
     "economia": {
       "titulo": "Economía de un país",

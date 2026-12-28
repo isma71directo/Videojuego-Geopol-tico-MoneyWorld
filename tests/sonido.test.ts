@@ -128,6 +128,8 @@ describe('motor de sonido', () => {
     'encargoGanado',
     'relacionMejora',
     'relacionEmpeora',
+    'entraMiembro',
+    'saleMiembro',
     'sintoniaCampana',
     'banderaSube',
     'fanfarria',
