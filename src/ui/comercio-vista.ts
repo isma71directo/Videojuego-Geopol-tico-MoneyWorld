@@ -524,7 +524,7 @@ function elDetalle(contexto: Contexto, socios: Socios, cual: string | undefined)
               ),
             ]
           : []),
-        ...(opciones.irAPolitica && aduanaDe(con) !== aduanaDe(pais)
+        ...(opciones.irAPolitica && aduanaDe(partida, con) !== aduanaDe(partida, pais)
           ? [
               boton(
                 t(`${d}.aranceles`),
@@ -536,12 +536,12 @@ function elDetalle(contexto: Contexto, socios: Socios, cual: string | undefined)
               ),
             ]
           : []),
-        ...(opciones.irATratados && aduanaDe(con) !== aduanaDe(pais)
+        ...(opciones.irATratados && aduanaDe(partida, con) !== aduanaDe(partida, pais)
           ? [
               boton(
                 t(`${d}.tratados`),
                 () => {
-                  mirarTratados(contexto.partida, { con: aduanaDe(con), sancion: con });
+                  mirarTratados(contexto.partida, { con: aduanaDe(partida, con), sancion: con });
                   opciones.irATratados!();
                 },
                 { 'data-foco': 'detalle-tratados' },

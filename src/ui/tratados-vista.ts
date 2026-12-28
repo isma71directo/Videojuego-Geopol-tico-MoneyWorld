@@ -117,7 +117,7 @@ export function vistaTratados(opciones: OpcionesGobierno): VistaRefrescable {
         return;
       }
       const repintar = (): void => vista.actualizar();
-      const aduana = aduanaDe(pais);
+      const aduana = aduanaDe(partida, pais);
       const contexto: Contexto = {
         partida,
         pais,
@@ -163,7 +163,7 @@ const todasLasAduanas = ({ partida, aduana }: Contexto): [string, string][] =>
     ...new Set(
       Object.keys(partida.paises)
         .filter((id) => conComercio(partida.paises[id]))
-        .map(aduanaDe),
+        .map((id) => aduanaDe(partida, id)),
     ),
   ]
     .filter((id) => id !== aduana)
@@ -270,7 +270,7 @@ function unaPropuesta({ partida, pais, mandar }: Contexto, p: Propuesta): HTMLEl
 }
 /** En una frase, lo que una propuesta de la unión le hace al país. */
 function loQueSupone(partida: Partida, pais: string, que: QueSePropone): HTMLElement {
-  const aduana = aduanaDe(pais);
+  const aduana = aduanaDe(partida, pais);
   const p =
     que.hace === 'sancionar'
       ? preverSancion(partida, pais, que.con, que.nivel)
@@ -394,7 +394,7 @@ function unaMesa(contexto: Contexto, n: Negociacion): HTMLElement {
           }),
         ]),
     ...(enUnion
-      ? [nota(t(`${c}.union`, { union: nombreAduana(aduanaDe(pais)) }))]
+      ? [nota(t(`${c}.union`, { union: nombreAduana(aduanaDe(partida, pais)) }))]
       : cerrado
         ? []
         : [
@@ -466,7 +466,7 @@ function elTablero({ partida, pais, enUnion, mandar }: Contexto, n: Negociacion)
         : el(
             'span',
             { class: 'tratados__partes' },
-            el('span', {}, `${mayuscula(nombreAduana(enUnion ? aduanaDe(pais) : pais))}:`),
+            el('span', {}, `${mayuscula(nombreAduana(enUnion ? aduanaDe(partida, pais) : pais))}:`),
             enUnion || n.hasta
               ? el('strong', {}, nombreApertura(mio))
               : el(
@@ -535,7 +535,7 @@ function losTratados(contexto: Contexto): HTMLElement {
   const todos = conQuienHayTratado(partida, aduana, Object.keys(partida.paises));
   const cuanto = new Map<string, number>();
   for (const s of sociosDe(partida, pais)?.lista ?? []) {
-    const suya = aduanaDe(s.pais);
+    const suya = aduanaDe(partida, s.pais);
     cuanto.set(suya, (cuanto.get(suya) ?? 0) + s.vende + s.compra);
   }
   const lista = todos.sort((a, b) => (cuanto.get(b) ?? 0) - (cuanto.get(a) ?? 0));
@@ -801,7 +801,7 @@ function aQuien({ partida, pais, aduana }: Contexto): string[] {
   const socios = [...(sociosDe(partida, pais)?.lista ?? [])]
     .sort((a, b) => b.vende + b.compra - a.vende - a.compra)
     .map((s) => s.pais)
-    .filter((id) => aduanaDe(id) !== aduana);
+    .filter((id) => aduanaDe(partida, id) !== aduana);
   const conMotivo = socios.filter((id) => motivoContra(partida, aduana, id));
   return [...new Set([...conMotivo.slice(0, 3), ...socios])].slice(0, 6);
 }
@@ -823,7 +823,7 @@ function laSancion(contexto: Contexto): HTMLElement[] {
   const voto = enUnion && !p.no ? preverPropuesta(partida, pais, que) : null;
   const pendiente = partida.propuestas?.some((x) => x.union === aduana && x.que.con === a);
   const otros = Object.keys(partida.paises)
-    .filter((id) => conComercio(partida.paises[id]) && aduanaDe(id) !== aduana)
+    .filter((id) => conComercio(partida.paises[id]) && aduanaDe(partida, id) !== aduana)
     .map((id): [string, string] => [id, nombrePais(id)])
     .sort((x, y) => x[1].localeCompare(y[1], 'es'));
   const avisos = [

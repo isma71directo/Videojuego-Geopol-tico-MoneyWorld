@@ -392,8 +392,8 @@ describe('Limitar lo que se vende fuera', () => {
   });
   it('dentro de la Unión Europea se sigue vendiendo, y los contratos firmados se respetan', () => {
     const partida = nueva();
-    expect(fueraDeSuUnion('ESP')).toBeLessThan(0.6);
-    expect(fueraDeSuUnion('ARG')).toBeGreaterThan(0.6);
+    expect(fueraDeSuUnion({} as Partida, 'ESP')).toBeLessThan(0.6);
+    expect(fueraDeSuUnion({} as Partida, 'ARG')).toBeGreaterThan(0.6);
     enVigor(partida, {
       bien: 'fruta',
       compra: 'CHE',

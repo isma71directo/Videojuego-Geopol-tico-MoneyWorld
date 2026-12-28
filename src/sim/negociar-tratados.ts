@@ -85,14 +85,15 @@ const rentaDe = (estado: EstadoPais | undefined): number => {
 };
 /** Lo que vende una aduana a otra de unos grupos (millones de dólares de 2010). */
 function venta(
+  partida: Partida,
   vende: (pais: string) => Record<Grupo, number>,
   de: string,
   a: string,
   grupos: readonly Grupo[],
 ): number {
-  const clientes = paisesDeLaAduana(a);
+  const clientes = paisesDeLaAduana(partida, a);
   return suma(
-    paisesDeLaAduana(de).map(
+    paisesDeLaAduana(partida, de).map(
       (x) =>
         (vendiaEn2010(x) *
           suma(grupos.map((g) => vende(x)[g])) *
@@ -114,11 +115,14 @@ export function loQueQuiere(partida: Partida, quien: string, con: string): Capit
   const rica = mia / Math.max(1, suya);
   const porRenta = (r: number): Apertura => (r >= Q.rico ? 2 : r <= 1 / Q.rico ? 0 : 1);
   // (Quien vende menos industria no la cierra del todo: también la necesita.)
-  const industria = segun(venta(vende, quien, con, INDUSTRIA), venta(vende, con, quien, INDUSTRIA));
+  const industria = segun(
+    venta(partida, vende, quien, con, INDUSTRIA),
+    venta(partida, vende, con, quien, INDUSTRIA),
+  );
   return {
     alimentos: segun(
-      venta(vende, quien, con, ['alimentos']),
-      venta(vende, con, quien, ['alimentos']),
+      venta(partida, vende, quien, con, ['alimentos']),
+      venta(partida, vende, con, quien, ['alimentos']),
     ),
     industria: industria || 1,
     servicios: porRenta(rica),
@@ -138,10 +142,11 @@ const conOtro = (partida: Partida, a: string, b: string, abre: Capitulos | null)
   const otros = (partida.tratados ?? []).filter((x) => claveDe(...x.entre) !== par);
   const rotos = (partida.rotos ?? []).filter((x) => claveDe(...x.entre) !== par);
   const nuevo: Tratado[] = abre ? [{ entre: [a, b], desde: partida.fecha, abre }] : [];
+  const { sanciones, castigos, convenios, organizaciones } = partida;
   return {
+    ...{ sanciones, castigos, convenios, organizaciones },
     tratados: [...otros, ...nuevo],
     rotos: abre ? rotos : [...rotos, { entre: [a, b], desde: partida.fecha }],
-    sanciones: partida.sanciones,
   };
 };
 export interface PrevisionTratado {
@@ -161,12 +166,13 @@ export interface PrevisionTratado {
   suyo: number;
 }
 const cuanto = (
+  partida: Partida,
   frenos: (pais: string) => Readonly<Record<string, number>>,
   de: string,
   a: string,
 ): number =>
   suma(
-    paisesDeLaAduana(a).map((x) => {
+    paisesDeLaAduana(partida, a).map((x) => {
       const n = frenos(x)[de] ?? 0;
       return n ? (vendiaEn2010(de) * parteDe(de, x) * (Math.exp(n) - 1)) / 100 : 0;
     }),
@@ -215,9 +221,9 @@ export function preverConLosDemas(
   };
   const frenos = (ahora: boolean) => (id: string) => mide(id, ahora)?.frenos ?? {};
   const cambia = (de: string, a: string): number =>
-    cuanto(frenos(true), de, a) - cuanto(frenos(false), de, a);
-  const suyos = paisesDeLaAduana(con);
-  const mios = paisesDeLaAduana(aduanaDe(pais));
+    cuanto(partida, frenos(true), de, a) - cuanto(partida, frenos(false), de, a);
+  const suyos = paisesDeLaAduana(partida, con);
+  const mios = paisesDeLaAduana(partida, aduanaDe(partida, pais));
   const { economia, comercio: x } = estado;
   const hoy = pibNominal(economia) / Math.max(1, economia.pib);
   const [antes, ahora] = [mide(pais, false)!, mide(pais, true)!];
@@ -279,7 +285,12 @@ export function preverTratado(
   con: string,
   abre: Capitulos | null,
 ): PrevisionTratado {
-  const p = preverConLosDemas(partida, pais, con, conOtro(partida, aduanaDe(pais), con, abre));
+  const p = preverConLosDemas(
+    partida,
+    pais,
+    con,
+    conOtro(partida, aduanaDe(partida, pais), con, abre),
+  );
   if (!abre) return { ...p, gusto: p.gusto + config.romper.popularidad };
   // (Aceptar las normas del otro molesta a una parte.)
   const gusto = algoAbierto(abre) ? G.base + p.gusto - G.normas * abre.normas : 0;
@@ -307,8 +318,12 @@ export const preverVotoTratado = (
 export type NoAbrir = 'mismo' | 'depende' | 'tratado' | 'ya' | 'muchas' | 'pronto' | 'sancion';
 /** Lo que impide negociar con alguien; null si se puede. */
 export function impideAbrir(partida: Partida, pais: string, con: string): NoAbrir | null {
-  const mia = aduanaDe(pais);
-  if (con === mia || aduanaDe(con) !== con || !conComercio(partida.paises[cabezaDe(partida, con)]))
+  const mia = aduanaDe(partida, pais);
+  if (
+    con === mia ||
+    aduanaDe(partida, con) !== con ||
+    !conComercio(partida.paises[cabezaDe(partida, con)])
+  )
     return 'mismo';
   if (!decidePorSuCuenta(con) || !decidePorSuCuenta(mia)) return 'depende';
   if (hayTratado(partida, mia, con)) return 'tratado';
@@ -318,8 +333,8 @@ export function impideAbrir(partida: Partida, pais: string, con: string): NoAbri
   const cuando = partida.sinTrato?.[claveDe(mia, con)];
   if (cuando && cuando > partida.fecha) return 'pronto';
   if (
-    paisesDeLaAduana(mia).some((a) =>
-      paisesDeLaAduana(con).some((b) => sancionesEntre(partida, a, b).length > 0),
+    paisesDeLaAduana(partida, mia).some((a) =>
+      paisesDeLaAduana(partida, con).some((b) => sancionesEntre(partida, a, b).length > 0),
     )
   ) {
     return 'sancion';
@@ -334,19 +349,19 @@ export const probabilidadDeAbrir = (
   suyo: number,
 ): number =>
   entre(
-    A.base + A.gana * suyo + A.opinion * (opinionDeLa(partida, con, aduanaDe(pais)) - 50),
+    A.base + A.gana * suyo + A.opinion * (opinionDeLa(partida, con, aduanaDe(partida, pais)) - 50),
     A.minimo,
     A.maximo,
   );
 /** Con quién conviene más negociar: por lo que se comercia y lo que pagan ahora los productos. */
 export function conQuienTratar(partida: Partida, pais: string, cuantos = 6): string[] {
-  const mia = aduanaDe(pais);
+  const mia = aduanaDe(partida, pais);
   const vende = loQueVendePorGrupos(partida);
   const TODOS: readonly Grupo[] = ['alimentos', ...INDUSTRIA];
   const vistas = new Set<string>();
   const notas: { con: string; nota: number }[] = [];
   for (const id of Object.keys(partida.paises)) {
-    const con = aduanaDe(id);
+    const con = aduanaDe(partida, id);
     if (vistas.has(con)) continue;
     vistas.add(con);
     const no = impideAbrir(partida, pais, con);
@@ -359,8 +374,10 @@ export function conQuienTratar(partida: Partida, pais: string, cuantos = 6): str
       con,
       nota:
         (0.4 + (1.2 * opina) / 100) *
-        (venta(vende, mia, con, TODOS) * paga +
-          0.6 * venta(vende, con, mia, TODOS) * (0.02 + arancelMedio(partida.paises[pais]!) / 100)),
+        (venta(partida, vende, mia, con, TODOS) * paga +
+          0.6 *
+            venta(partida, vende, con, mia, TODOS) *
+            (0.02 + arancelMedio(partida.paises[pais]!) / 100)),
     });
   }
   return notas
@@ -419,6 +436,7 @@ export function probabilidadDeCeder(
 }
 export const estaCerrado = (n: Negociacion): boolean => n.cerrados.length === CAPITULOS.length;
 /** ¿Es una unión la que negocia por el país? */
-export const negociaLaUnion = (pais: string): boolean => esUnionAduanera(aduanaDe(pais));
+export const negociaLaUnion = (partida: Partida, pais: string): boolean =>
+  esUnionAduanera(aduanaDe(partida, pais));
 /** Lo que recaudan hoy los aranceles de un país (dólares corrientes): para comparar. */
 export const recaudaHoy = (estado: ConComercio): number => loQueRecaudan(estado);

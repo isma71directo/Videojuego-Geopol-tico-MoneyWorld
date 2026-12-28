@@ -73,6 +73,9 @@ type ConRelaciones = Pick<
   | 'tension'
   | 'reconocen'
   | 'restablecidas'
+  | 'castigos'
+  | 'convenios'
+  | 'organizaciones'
 >;
 
 const entre = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
@@ -187,8 +190,8 @@ export function partesDeLaRelacion(
   };
   if (estadoA?.mercado && estadoA.mercado.region === estadoB?.mercado?.region)
     sumar('cercania', P.cercania.region);
-  const union = unionAduaneraDe(a);
-  if (!(union && union === unionAduaneraDe(b)) && hayTratado(partida, a, b))
+  const union = unionAduaneraDe(partida, a);
+  if (!(union && union === unionAduaneraDe(partida, b)) && hayTratado(partida, a, b))
     sumar('tratado', P.tratado);
   sumar('sanciones', suma(sancionesEntre(partida, a, b).map(({ nivel }) => P.sanciones[nivel]!)));
   const ayudas = (estadoA?.ayudadoPor?.[b] ?? 0) + (estadoB?.ayudadoPor?.[a] ?? 0);
@@ -327,7 +330,7 @@ export function apuntarEntreAduanas(
 ): void {
   const pesa = (id: string): number => partida.paises[id]?.economia?.pib ?? 0;
   const [suyos, otros] = [de, a].map((x) =>
-    paisesDeLaAduana(x)
+    paisesDeLaAduana(partida, x)
       .filter((id) => pesa(id) > 0)
       .sort((x, y) => pesa(y) - pesa(x)),
   ) as [string[], string[]];

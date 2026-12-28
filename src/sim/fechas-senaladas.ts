@@ -104,6 +104,9 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Se escoge quién dirige una de sus organizaciones, o el Consejo de Seguridad; o el país entra o sale de una. */
   | { clase: 'eleccionOrg'; eleccion: EleccionOrg }
   | { clase: 'miembroOrg'; org: Org; que: 'entra' | 'sale' }
+  /** Acaba el plazo de la Unión Europea para gastar menos, o el de responder por dinero mal usado (Fase 62). */
+  | { clase: 'gastoUnion' }
+  | { clase: 'malUsoUnion'; dinero: number }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -130,6 +133,8 @@ const ORDEN: readonly ClaseFecha[] = [
   'votacionOrg',
   'eleccionOrg',
   'miembroOrg',
+  'malUsoUnion',
+  'gastoUnion',
   'union',
   'omc',
   'propuesta',
@@ -201,13 +206,16 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
       ['sale', cuandoSale(partida, org, jugador.paisId)],
     ] as const)
       if (dia) fechas.push({ id: `${que}-${org}`, dia, clase: 'miembroOrg', org, que });
+  const { gasto, mal } = partida.paises[jugador.paisId]?.fondos ?? {};
+  if (gasto?.hasta) fechas.push({ id: 'gasto-union', dia: gasto.hasta, clase: 'gastoUnion' });
+  if (mal) fechas.push({ id: 'mal-uso', dia: mal.hasta, clase: 'malUsoUnion', dinero: mal.dinero });
   // (La próxima reunión de cada organización del país.)
   for (const org of orgsDe(partida, jugador.paisId))
     fechas.push({
       ...{ id: `reunion-${org}`, clase: 'reunionOrg', org },
       dia: proximaReunionDe(org, hoy),
     });
-  const mia = aduanaDe(jugador.paisId);
+  const mia = aduanaDe(partida, jugador.paisId);
   for (const votacion of partida.votaciones ?? []) {
     if (votacion.union !== mia) continue;
     fechas.push({ id: `union-${votacion.id}`, dia: votacion.fecha, clase: 'union', votacion });

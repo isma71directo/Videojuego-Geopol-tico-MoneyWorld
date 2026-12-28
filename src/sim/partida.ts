@@ -53,7 +53,9 @@ import { ponerDiplomacia } from './decidir-diplomacia';
 import type { Embajadas } from './embajadas';
 import type { Pacto } from './pactos-paises';
 import type { Tension } from './tension';
+import { ponerFondos, type FondosUe } from './fondos-union';
 import { ponerImagen, type ImagenPais } from './imagen';
+import { ponerPlazos } from './limite-gasto';
 import { ponerAduanas } from './aduanas';
 import { ponerTiendas, type Tiendas } from './tiendas';
 import type { EleccionOrg } from './elecciones-organizaciones';
@@ -315,6 +317,8 @@ export interface EstadoPais extends ValoresIniciales {
   secretos?: Secretos;
   /** Lo que nota de las organizaciones (Fase 61): la calma de una misión de paz y las normas de los bancos. */
   orgs?: { calma?: number; bancos?: number };
+  /** Los fondos de la Unión Europea y el límite de gasto (Fase 62); solo sus miembros. */
+  fondos?: FondosUe;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -498,6 +502,8 @@ export function ponerElMundo(partida: Partida): void {
   ponerSecretos(partida);
   ponerTiendas(partida);
   ponerAduanas(partida);
+  ponerFondos(partida);
+  ponerPlazos(partida);
 }
 
 /**

@@ -8,6 +8,8 @@
  */
 import { avisar, cambiarPopularidad, conDatos, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
+import { decidirFondos, type AccionFondos } from './fondos-union';
+import { pedirMasTiempo } from './limite-gasto';
 import config from './config/votos-organizaciones.json';
 import relaciones from './config/relaciones.json';
 import { golpear, pibNominal } from './economia';
@@ -156,7 +158,10 @@ export type AccionOrg =
   | { sale: Org }
   | { seQueda: Org }
   /** Las elecciones: ser candidato, hacer campaña, pedir votos y escoger a quién se vota. */
-  | AccionEleccion;
+  | AccionEleccion
+  /** Los fondos de la Unión Europea, y pedir más tiempo para no pasarse del límite de gasto (Fase 62). */
+  | AccionFondos
+  | { masTiempo: true };
 
 const recordar = (
   partida: Partida,
@@ -701,6 +706,9 @@ export function decidirOrganizaciones(
   if ('seQueda' in accion) return quedarse(partida, pais, accion.seQueda);
   if ('candidato' in accion || 'campana' in accion || 'apoya' in accion || 'pideVoto' in accion)
     return decidirEleccion(partida, pais, accion, azar);
+  if ('fondos' in accion || 'malUso' in accion || 'trato' in accion)
+    return decidirFondos(partida, pais, accion, azar);
+  if ('masTiempo' in accion) return pedirMasTiempo(partida, pais, azar);
   if ('sacaMas' in accion) {
     const { opep } = partida;
     if (!opep || typeof accion.sacaMas !== 'boolean' || !esMiembro(partida, 'opep', pais))

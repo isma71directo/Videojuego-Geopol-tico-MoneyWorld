@@ -9,6 +9,8 @@ import { avisar, conDatos, type Acontecimiento, type TipoHecho } from './acontec
 import type { Azar } from './azar';
 import { conComercio } from './comercio';
 import config from './config/diplomacia.json';
+import type { HechoFondos } from './fondos-union';
+import type { HechoGasto } from './limite-gasto';
 import type { HechoMiembro } from './decidir-miembros';
 import type { HechoOrg } from './decidir-propuestas';
 import type { HechoEleccion } from './elecciones-organizaciones';
@@ -100,6 +102,9 @@ export interface HechoDiplomacia {
   /** Entrar o salir de una organización, y las elecciones a sus cargos. */
   miembro?: HechoMiembro;
   eleccion?: HechoEleccion;
+  /** Los fondos de la Unión Europea y su límite de gasto (Fase 62). */
+  fondos?: HechoFondos;
+  gasto?: HechoGasto;
   con?: string;
   nivel?: NivelEmbajada;
   antes?: NivelEmbajada;

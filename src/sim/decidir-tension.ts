@@ -282,7 +282,7 @@ export interface PrevisionTension {
 }
 /** Por qué se le presiona: porque pone barreras, porque reprime a su población o porque espía. */
 const porQue = (partida: Partida, pais: string, a: string): MotivoTension | null =>
-  motivoContra(partida, aduanaDe(pais), a) ??
+  motivoContra(partida, aduanaDe(partida, pais), a) ??
   motivoContra(partida, pais, a) ??
   (ofensaDe(partida, pais, a) ? 'espionaje' : null);
 export function preverTension(
@@ -827,8 +827,8 @@ function ceden(partida: Partida, azar: Azar): void {
     const veces = efectoEn(partida, de, 'desacreditar', a) ? operaciones.gana.desacreditar.cede : 1;
     if (a === yo || !azar.probabilidad(veces * T.cede[x.nivel]!)) continue;
     if (x.motivo === 'aranceles')
-      for (const contra of new Set([de, aduanaDe(de)]))
-        quitarBarreras(partida, aduanaDe(a), contra);
+      for (const contra of new Set([de, aduanaDe(partida, de)]))
+        quitarBarreras(partida, aduanaDe(partida, a), contra);
     if (x.motivo === 'espionaje') prometerNoEspiar(partida, de, a);
     ponerTension(partida, de, a, 0);
     if (tensionDe(partida, a, de)) ponerTension(partida, a, de, 0);

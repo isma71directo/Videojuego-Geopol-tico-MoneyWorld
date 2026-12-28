@@ -220,6 +220,7 @@ const CAMBIA_AL_DECIDIR = {
   diplomacia: true,
   secretos: true,
   orgs: false,
+  fondos: true,
   tiendas: true,
   alerta: true,
   deudaAjena: true,

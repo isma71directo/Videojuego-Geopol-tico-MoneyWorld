@@ -1,0 +1,139 @@
+/* Lo que da y lo que pide cada organización (Fase 62). */
+.obligaciones__programas {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.obligaciones__programas > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto minmax(5rem, auto);
+  gap: 0.3rem 0.7rem;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.obligaciones__programas > li > svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+.obligaciones__que {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.obligaciones__que small {
+  color: var(--texto-suave);
+}
+
+.obligaciones__mueve {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.obligaciones__mueve b {
+  min-inline-size: 3.2em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.obligaciones__paso {
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--panel-2);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.obligaciones__paso:hover:not(:disabled),
+.obligaciones__paso:focus-visible {
+  border-color: var(--acento);
+}
+
+.obligaciones__paso:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.obligaciones__dinero {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.obligaciones__barra {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  block-size: 5px;
+  border-radius: 3px;
+  background: var(--panel-1);
+  overflow: hidden;
+}
+
+.obligaciones__barra i {
+  display: block;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--acento);
+  transition: inline-size 0.25s ease;
+}
+
+.gob__nota.obligaciones__aviso {
+  color: var(--en-curso);
+}
+
+/* Cuánto se gasta de más y dónde está el límite. */
+.obligaciones__limite {
+  position: relative;
+  block-size: 12px;
+  margin-block: 1.5rem 0.4rem;
+  border-radius: 6px;
+  background: var(--panel-1);
+}
+
+.obligaciones__limite i {
+  display: block;
+  block-size: 100%;
+  border-radius: 6px;
+  background: var(--hecha);
+  transition: inline-size 0.4s ease;
+}
+
+.obligaciones__limite[data-tono='mal'] i {
+  background: var(--peligro);
+}
+
+.obligaciones__limite b {
+  position: absolute;
+  inset-block: -5px;
+  inline-size: 2px;
+  background: var(--texto);
+}
+
+.obligaciones__limite b span {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  translate: -50% -2px;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tiendas__salida:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

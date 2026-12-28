@@ -4,10 +4,12 @@
  */
 import { icono, type NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dolares, enteros } from '../compartido/formato';
+import { dineroConSigno, dolares, enteros } from '../compartido/formato';
 import { t } from '../i18n';
+import { preverUnion } from '../sim/cambio-de-aduana';
 import { preverPropuestaOrg, type PrevisionPropuesta } from '../sim/decidir-propuestas';
 import { sumarMeses } from '../sim/efectos';
+import { cuentasDe, siEntrara } from '../sim/fondos-union';
 import {
   cuandoEntra,
   cuandoSale,
@@ -29,7 +31,16 @@ import { VOTOS, type PropuestaOrg, type QueSePide } from '../sim/votos-organizac
 import { sonar } from './componentes/sonidos';
 import { bandera, type OpcionesDiplomacia } from './diplomacia-vista';
 import { el } from './dom';
-import { boton, cifra, cifras, nota, porCiento, titulo, tonoDe } from './gobierno-piezas';
+import {
+  boton,
+  cambioPorCiento,
+  cifra,
+  cifras,
+  nota,
+  porCiento,
+  titulo,
+  tonoDe,
+} from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
 import { laMirada, laOrg, nombreRequisito } from './nombres-organizaciones';
 import { crearVistaOrg, mirarPropuesta, type ConVotos } from './votaciones-vista';
@@ -162,8 +173,50 @@ function paraEntrar(contexto: ConVotos, org: Org): HTMLElement {
           ),
           ...laPeticion(contexto, q, p),
         ]),
+    ...loQueCambia(contexto, org, true),
   );
 }
+/** Al entrar en una unión aduanera o al dejarla: los aranceles, las ventas y, en la Unión Europea, los fondos (Fase 62). */
+function loQueCambia(
+  { partida, pais }: Pick<ConVotos, 'partida' | 'pais'>,
+  org: Org,
+  entra: boolean,
+): HTMLElement[] {
+  const c = `${v}.cambia`;
+  const p = preverUnion(partida, pais, org, entra);
+  if (!p) return [];
+  const suyas = org === 'ue' ? (entra ? siEntrara(partida, pais) : cuentasDe(partida, pais)) : null;
+  const [antes, despues] = p.arancel;
+  const neto = suyas ? (entra ? 1 : -1) * (suyas.recibe - suyas.aporta) : 0;
+  return [
+    el('h5', {}, t(`${c}.titulo`)),
+    cifras(
+      cifra(
+        t(`${c}.ventas`),
+        cambioPorCiento(p.ventas),
+        tonoDe(Math.round(1000 * p.ventas)),
+        t(`${c}.ventasQue`, { n: porCiento(p.parte) }),
+      ),
+      ...(entra ? [cifra(t(`${c}.arancel`), `${decima(antes)} → ${decima(despues)}`)] : []),
+      ...(suyas
+        ? [
+            cifra(
+              t(`${c}.fondos`),
+              dineroConSigno(neto),
+              tonoDe(neto),
+              t(`${c}.fondosQue`, {
+                aporta: dolares(suyas.aporta),
+                recibe: dolares(suyas.recibe),
+              }),
+            ),
+          ]
+        : []),
+    ),
+    nota(t(`${c}.${entra ? 'entra' : 'sale'}`)),
+  ];
+}
+const decima = (n: number): string =>
+  `${n.toLocaleString('es-ES', { maximumFractionDigits: 1 })} %`;
 const laRegla = (org: Org, tipo: TipoPropuesta): string => {
   const regla = FICHAS_ORG[org].propone[tipo];
   return regla ? t(`juego.organizaciones.reglas.${regla}`) : '—';
@@ -269,6 +322,7 @@ function paraSalir({ partida, pais, decide }: ConVotos, org: Org): HTMLElement {
             ),
           ),
         ]),
+    ...(dia ? [] : loQueCambia({ partida, pais }, org, false)),
     nota(t(`${s}.pierde`)),
     botones(
       dia

@@ -67,6 +67,7 @@ import { vistaContraespionaje } from './contraespionaje-vista';
 import { mirarOperacion, mirarDentro, vistaOperaciones, vistaEnMarcha } from './operaciones-vista';
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import { vistaEnVigor } from './en-vigor-vista';
+import { vistaObligaciones } from './obligaciones-vista';
 import { mirarOrg } from './nombres-organizaciones';
 import { mirarEleccion, vistaCargos } from './cargos-vista';
 import { vistaPertenencia } from './pertenencia-vista';
@@ -1610,6 +1611,15 @@ export function abrirPantallaMapa(
         },
       };
     }
+    if ((hecho?.diplomacia?.fondos || hecho?.diplomacia?.gasto) && partida)
+      return {
+        texto: t('juego.organizaciones.verObligaciones'),
+        ir: 'organizaciones/obligaciones',
+        alPulsar: () => {
+          mirarOrg(partida!, 'ue');
+          void abrirElemento('organizaciones', 'obligaciones');
+        },
+      };
     if (hecho?.diplomacia?.eleccion && partida) {
       const { org } = hecho.diplomacia.eleccion;
       return {
@@ -2414,6 +2424,11 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       () => vistaPertenencia(deDiplomacia).elemento,
     );
     ponerContenidoPestana('organizaciones', 'vigor', () => vistaEnVigor(deDiplomacia).elemento);
+    ponerContenidoPestana(
+      'organizaciones',
+      'obligaciones',
+      () => vistaObligaciones(deDiplomacia).elemento,
+    );
     // El servicio secreto (Fase 60).
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'donde', () => vistaDonde(deDiplomacia).elemento);

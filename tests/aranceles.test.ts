@@ -113,25 +113,27 @@ describe('los aranceles de 2010', () => {
     }
   });
   it('dentro de una unión y con un tratado no se pagan', () => {
-    expect(aduanaDe('ESP')).toBe('UE');
-    expect(aduanaDe('USA')).toBe('USA');
-    expect(paisesDeLaAduana('UE')).toHaveLength(27);
-    expect(sinAranceles('ESP', 'DEU')).toBe(true);
-    expect(sinAranceles('USA', 'MEX')).toBe(true);
+    const P = {};
+    expect(aduanaDe(P, 'ESP')).toBe('UE');
+    expect(aduanaDe(P, 'USA')).toBe('USA');
+    expect(paisesDeLaAduana(P, 'UE')).toHaveLength(27);
+    expect(sinAranceles(P, 'ESP', 'DEU')).toBe(true);
+    expect(sinAranceles(P, 'USA', 'MEX')).toBe(true);
     expect(teniaTratado('USA', 'CHN')).toBe(false);
-    expect(sinAranceles('USA', 'PRI')).toBe(true);
+    expect(sinAranceles(P, 'USA', 'PRI')).toBe(true);
     expect(decidePorSuCuenta('PRI')).toBe(false);
     expect(estaEnLaOmc('CHN')).toBe(true);
     expect(estaEnLaOmc('RUS')).toBe(false);
     for (const u of UNIONES_ADUANERAS) {
-      for (const id of paisesDeLaAduana(u)) expect(conjunto.paises[id], `${u} ${id}`).toBeDefined();
+      for (const id of paisesDeLaAduana(P, u))
+        expect(conjunto.paises[id], `${u} ${id}`).toBeDefined();
     }
   });
   it('una unión cobra lo mismo en todos sus países, también en las partidas de antes', () => {
     const partida = nueva();
     const medio = (id: string): number => arancelMedio(de(partida, id));
     for (const u of UNIONES_ADUANERAS) {
-      const [uno, ...otros] = paisesDeLaAduana(u).map(medio);
+      const [uno, ...otros] = paisesDeLaAduana(partida, u).map(medio);
       for (const n of otros) expect(n, u).toBe(uno);
     }
     // Una partida anterior: cada país con el suyo.
@@ -442,7 +444,7 @@ describe('en una unión aduanera', () => {
     const apoyo = (id: string, valor: number): number => gusta(partida, id, 'UE', aChina(valor));
     expect(apoyo('ITA', 5)).toBeGreaterThan(apoyo('ITA', 60));
     const media = (v: number): number =>
-      paisesDeLaAduana('UE').reduce((n, id) => n + apoyo(id, v), 0) / 27;
+      paisesDeLaAduana(partida, 'UE').reduce((n, id) => n + apoyo(id, v), 0) / 27;
     expect(media(5)).toBeGreaterThan(media(30));
   });
   it('si lo pide otro, el voto del jugador cuenta', () => {

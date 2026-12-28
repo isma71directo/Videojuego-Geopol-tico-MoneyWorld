@@ -410,6 +410,8 @@ export const DECISIONES_HACIENDA = {
   cedeOrg: 'exteriores',
   miembroOrg: 'exteriores',
   eleccionOrg: 'exteriores',
+  fondosUnion: 'economia',
+  gastoUnion: 'economia',
   ataqueAjeno: 'exteriores',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',

@@ -1,12 +1,13 @@
 /** Cómo se cuenta lo que se propone y se vota en las organizaciones internacionales (Fase 61): nombres, noticias y agenda. */
 import type { NombreIcono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
-import { dolares } from '../compartido/formato';
+import { dineroConSigno, dolares } from '../compartido/formato';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import type { EleccionOrg, HechoEleccion } from '../sim/elecciones-organizaciones';
 import type { Requisito } from '../sim/miembros-organizaciones';
+import type { HechoFondos } from '../sim/fondos-union';
 import { FICHAS_ORG, orgsDe, type Org, type TipoPropuesta } from '../sim/organizaciones';
 import type { Partida } from '../sim/partida';
 import type { MotivoGrave, QueSePide } from '../sim/votos-organizaciones';
@@ -69,6 +70,18 @@ export const nombreMotivoGrave = (motivo: MotivoGrave): string => t(`${v}.graves
 const lista = (ids: readonly string[]): string =>
   new Intl.ListFormat('es').format(ids.map((id) => nombrePais(id)));
 
+/** Lo que se cuenta de los fondos de la Unión Europea. */
+function deLosFondos({ paso, dinero = 0, hasta, que }: HechoFondos): Record<string, string> {
+  const datos = {
+    dinero: paso === 'reparto' ? dineroConSigno(dinero) : dolares(dinero),
+    fecha: hasta ? formatearFechaLarga(hasta) : '',
+  };
+  return {
+    orgTitular: t(`${n}.fondos.${paso}.${que ?? 'titular'}`, datos),
+    orgTexto: t(`${n}.fondos.${paso}.texto`, datos),
+  };
+}
+
 /** Los datos de una noticia de una organización. */
 export function datosDeOrganizaciones({
   tipo,
@@ -84,6 +97,19 @@ export function datosDeOrganizaciones({
     return {
       orgTitular: t(`${n}.miembro.${paso}.titular`, datos),
       orgTexto: t(`${n}.miembro.${paso}.texto`, datos),
+    };
+  }
+  if (diplomacia?.fondos) return deLosFondos(diplomacia.fondos);
+  if (diplomacia?.gasto) {
+    const { paso, hasta, exceso = 0, dinero = 0 } = diplomacia.gasto;
+    const datos = {
+      ...{ pais: nombrePais(pais), dinero: dolares(dinero) },
+      exceso: `${Math.round(100 * exceso)} %`,
+      fecha: hasta ? formatearFechaLarga(hasta) : '',
+    };
+    return {
+      orgTitular: t(`${n}.gasto.${paso}.titular`, datos),
+      orgTexto: t(`${n}.gasto.${paso}.texto`, datos),
     };
   }
   if (diplomacia?.eleccion) return deLaEleccion(diplomacia.eleccion, pais);

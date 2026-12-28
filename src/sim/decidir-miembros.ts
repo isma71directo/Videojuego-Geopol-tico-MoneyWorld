@@ -8,6 +8,7 @@
  */
 import { avisar, cambiarPopularidad, conDatos, type Acontecimiento } from './acontecimientos';
 import type { Azar } from './azar';
+import { cambiarDeUnion } from './cambio-de-aduana';
 import config from './config/miembros-organizaciones.json';
 import relaciones from './config/relaciones.json';
 import { sumarDias, sumarMeses } from './efectos';
@@ -109,6 +110,7 @@ function entrar(partida: Partida, org: Org, pais: string): void {
     vienen: sin(vienen, pais),
     ...(de2010 ? {} : { entran: { ...entran, [pais]: partida.fecha } }),
   });
+  cambiarDeUnion(partida, pais, true, org);
   seNota(partida, org, pais, 'entra');
   contar(partida, pais, { org, paso: 'entra' });
 }
@@ -125,6 +127,7 @@ function sacar(partida: Partida, org: Org, pais: string): void {
     },
     ...(de2010 ? { salen: { ...salen, [pais]: partida.fecha } } : {}),
   });
+  cambiarDeUnion(partida, pais, false, org);
   partida.castigos = partida.castigos?.map((x) =>
     x.org === org && x.quienes.includes(pais)
       ? { ...x, quienes: x.quienes.filter((id) => id !== pais) }

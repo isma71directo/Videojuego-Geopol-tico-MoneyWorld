@@ -105,7 +105,7 @@ function elegir(contexto: Contexto, repintar: () => void): HTMLElement[] {
     .map((l) => l.bien as BienDeSector);
   const lista = [...new Set([...puestos, ...venden])];
   const bien = mirada.bien ?? lista[0];
-  const union = aduanaDe(pais);
+  const union = aduanaDe(partida, pais);
   const cabeza = [
     titulo(t(`${v}.titulo`)),
     nota(t(`${v}.nota`)),

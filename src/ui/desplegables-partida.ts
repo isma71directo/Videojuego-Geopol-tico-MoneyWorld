@@ -59,7 +59,9 @@ function lasOrganizaciones(partida: Partida): void {
             (e) => e.org === org && e.que === 'dirige' && faltaElApoyo(partida, paisId, e),
           )
         ? t(`${o}.elecciones`)
-        : undefined,
+        : org === 'ue' && partida.paises[paisId]?.fondos?.mal
+          ? t(`${o}.fondos`)
+          : undefined,
   });
   const grupo = (id: 'suyas' | 'demas') => ({
     ...{ id, titulo: t(`${o}.${id}`), cerrado: id === 'demas' },

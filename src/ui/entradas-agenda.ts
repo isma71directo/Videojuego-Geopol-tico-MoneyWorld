@@ -90,6 +90,8 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   reunionOrg: 'organizaciones',
   eleccionOrg: 'urna',
   miembroOrg: 'apreton',
+  gastoUnion: 'presupuesto',
+  malUsoUnion: 'ayuda-exterior',
   tratado: 'tratado',
   votacion: 'urna',
   tribunales: 'ley',
@@ -135,6 +137,7 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'problemaObra',
   'escandaloMarca',
   'cadena',
+  'malUsoUnion',
   'caso',
   'ajena',
   'aduana',
@@ -153,7 +156,7 @@ const PESTANA_INVITA = {
   apoyo: 'pactos/pactos',
   extradita: 'pactos/pactos',
 } as const;
-function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
+function detalleDe(partida: Partida, x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
   const texto = (datos: Record<string, string | number> = {}, clase: string = x.clase): string =>
     t(`${a}.fechas.${clase}`, datos);
   switch (x.clase) {
@@ -318,6 +321,14 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         tono: 'cita',
         mira: (partida) => mirarOrg(partida, x.org),
       };
+    case 'gastoUnion':
+    case 'malUsoUnion':
+      return {
+        texto: texto('dinero' in x ? { dinero: dolares(x.dinero) } : {}),
+        ir: 'organizaciones/obligaciones',
+        tono: 'cita',
+        mira: (partida) => mirarOrg(partida, 'ue'),
+      };
     case 'reunionOrg':
       return {
         texto: texto({ org: laOrg(x.org) }),
@@ -326,7 +337,10 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       };
     case 'omc': {
       const { queja } = x;
-      const suya = aduanaDe(queja.contra) === queja.contra ? queja.contra : aduanaDe(queja.contra);
+      const suya =
+        aduanaDe(partida, queja.contra) === queja.contra
+          ? queja.contra
+          : aduanaDe(partida, queja.contra);
       return {
         texto: texto(
           { contra: nombreAduana(suya), de: nombreAduana(queja.de) },
@@ -387,14 +401,14 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
   }
 }
 
-const deLaFecha = (x: FechaSenalada): Entrada => ({
+const deLaFecha = (partida: Partida, x: FechaSenalada): Entrada => ({
   id: `fecha-${x.id}`,
   desde: x.dia,
   dias: 1,
   icono: ICONOS[x.clase],
   corto: t(`${a}.cortas.${x.clase}`),
   tono: PLAZOS.has(x.clase) ? 'plazo' : 'fecha',
-  ...detalleDe(x),
+  ...detalleDe(partida, x),
 });
 
 /** Una votación o una firma de hace poco. */
@@ -413,7 +427,7 @@ const deLoPasado = (hecho: Acontecimiento): Entrada => ({
 export const entradasDe = (partida: Partida): Entrada[] =>
   [
     ...(propio(partida)?.reuniones?.citas ?? []).map(deLaCita),
-    ...fechasSenaladas(partida).map(deLaFecha),
+    ...fechasSenaladas(partida).map((x) => deLaFecha(partida, x)),
     ...fechasPasadas(partida, config.agenda.recuerda).map(deLoPasado),
   ].sort((x, y) => x.desde.localeCompare(y.desde));
 

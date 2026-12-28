@@ -1,14 +1,14 @@
 {
   "$schema": "./roadmap.schema.json",
   "versionActual": "0.62.0",
-  "actualizado": "2026-12-28T10:04:22Z",
+  "actualizado": "2026-12-28T10:25:18Z",
   "faseActiva": "fase-62",
   "ultimaSesion": {
     "fecha": "2026-12-28",
-    "resumen": "Cerrada la Fase 61 (v0.62.0): las 17 organizaciones, sus votaciones, entrar y salir, las elecciones, los emblemas y la sala de votación.",
-    "siguientePaso": "Fase 62 (beneficios y obligaciones de las organizaciones): f62-t1, fondos de la UE, defensa colectiva, OPEP, OMC y uniones aduaneras que sigan a los miembros.",
+    "resumen": "Fusionada la PR 59 (hasta la 0.61.1) y abierta la PR 60 con la Fase 61. En la Fase 62: las uniones aduaneras siguen a los miembros, y la Unión Europea tiene fondos y límite de gasto.",
+    "siguientePaso": "f62-t2: defensa común (gasto mínimo y misiones), préstamos del FMI y del Banco Mundial solo a sus miembros, y las obligaciones de las demás organizaciones; después la capa de alianzas (f62-t3).",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.62.0 (fases 36 a 61 y la mejora del comercio). Mientras tanto se sigue con la Fase 62 en la misma rama.",
+      "Probar y fusionar la PR 60 con la Fase 61 (v0.62.0). Mientras tanto se sigue con la Fase 62 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89), de la Fase 61 (90 a 95) y de la Fase 62 (desde la 96), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
@@ -3143,25 +3143,32 @@
       "objetivo": "Pertenecer a una organización tiene consecuencias",
       "dependeDe": ["fase-61"],
       "hechoCuando": "Las organizaciones influyen en las decisiones de los países",
-      "pruebaJugador": "Ver la capa de alianzas y solicitar la entrada en una organización",
-      "estado": "pendiente",
+      "pruebaJugador": "Con un país de la Unión Europea, cambiar en qué se gastan los fondos y ver el límite de gasto; y mirar la capa de alianzas en el mapa",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f62-t1",
-          "titulo": "Beneficios y obligaciones (fondos de la UE, defensa colectiva, cuotas de la OPEP y normas de la OMC)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Uniones aduaneras que siguen a los miembros, fondos de la Unión Europea y límite de gasto",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f62-t2",
+          "titulo": "Defensa común (gasto mínimo y misiones), préstamos del FMI y del Banco Mundial solo a sus miembros, y las obligaciones de cada organización",
+          "estado": "en-curso",
+          "fecha": "2026-12-28",
+          "enlace": ""
+        },
+        {
+          "id": "f62-t3",
           "titulo": "Capa de alianzas en el mapa",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
-          "id": "f62-t3",
+          "id": "f62-t4",
           "titulo": "Audiovisual: animación de adhesiones y salidas en el mapa",
           "estado": "pendiente",
           "fecha": null,

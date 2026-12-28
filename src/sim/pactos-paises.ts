@@ -164,8 +164,8 @@ export function impidePacto(
   if (pactoEntre(partida, a, b, tipo)) return 'ya';
   if ((tipo === 'defensa' || tipo === 'noAgresion') && seDefienden(partida, a, b)) return 'aliados';
   if (tipo === 'defensa' && (NEUTRALES.has(a) || NEUTRALES.has(b))) return 'neutral';
-  const union = unionAduaneraDe(a);
-  if (tipo !== 'defensa' && union === 'UE' && union === unionAduaneraDe(b)) return 'union';
+  const union = unionAduaneraDe(partida, a);
+  if (tipo !== 'defensa' && union === 'UE' && union === unionAduaneraDe(partida, b)) return 'union';
   if (sancionesEntre(partida, a, b).length) return 'sancion';
   if (
     tipo === 'energia' &&

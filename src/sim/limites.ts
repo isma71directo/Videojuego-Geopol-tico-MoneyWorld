@@ -61,8 +61,8 @@ export const limiteDe = (
 ): Limite | undefined => estado?.comercio.limites?.[bien as BienDeSector];
 
 /** La parte de lo que vende fuera un país que no va a su unión aduanera. */
-export function fueraDeSuUnion(pais: string): number {
-  const suyos = paisesDeLaAduana(aduanaDe(pais)).filter((a) => a !== pais);
+export function fueraDeSuUnion(partida: Partida, pais: string): number {
+  const suyos = paisesDeLaAduana(partida, aduanaDe(partida, pais)).filter((a) => a !== pais);
   return entre(1 - suyos.reduce((n, a) => n + parteDe(pais, a), 0) / 100, 0, 1);
 }
 /** Si quien vende no puede firmar un contrato nuevo con ese país. */
@@ -74,7 +74,9 @@ export function loImpideUnLimite(
 ): boolean {
   const estado = partida.paises[vende];
   if (!conComercio(estado) || limiteDe(estado, bien)?.nivel !== 2) return false;
-  return aduanaDe(vende) !== aduanaDe(compra) || aduanaDe(vende) === vende;
+  return (
+    aduanaDe(partida, vende) !== aduanaDe(partida, compra) || aduanaDe(partida, vende) === vende
+  );
 }
 
 // ── Lo que se prevé ──
@@ -131,7 +133,7 @@ export function preverLimite(
   const hay = loQueHayDe(partida, pais, [bien]).get(bien)!;
   // (Lo que saldría sin ningún límite.)
   const sinLimite = hay.sobra / Math.max(0.02, 1 - (hoy?.corta ?? 0));
-  const corta = (1 - SALE[nivel]!) * fueraDeSuUnion(pais);
+  const corta = (1 - SALE[nivel]!) * fueraDeSuUnion(partida, pais);
   const cambia = corta - (hoy?.corta ?? 0);
   const vale = sinLimite * precioDeHoy(partida, bien);
   const fuera = Math.max(1, economia.pib * economia.demanda.exportaciones);
@@ -147,7 +149,7 @@ export function preverLimite(
       : G.quita * Math.min(G.peor, -100 * G.productores * deCasa) - (come && sube > 0.05 ? 0.5 : 0);
   const mercado = mercadoDe(partida, bien);
   const pesa = hoy?.pesa ?? mercado.venden.find((x) => x.pais === pais)?.parte ?? 0;
-  const unidos = new Set(paisesDeLaAduana(aduanaDe(pais)));
+  const unidos = new Set(paisesDeLaAduana(partida, aduanaDe(partida, pais)));
   const [menos, mas] = K.puntos as [number, number];
   const clientes = mercado.compran
     .filter((x) => x.pais !== pais && !unidos.has(x.pais))
@@ -209,7 +211,7 @@ export function decidirLimites(
   const otros = { ...x.limites };
   delete otros[bien];
   if (nivel) {
-    const corta = redondo((1 - SALE[nivel]!) * fueraDeSuUnion(pais));
+    const corta = redondo((1 - SALE[nivel]!) * fueraDeSuUnion(partida, pais));
     x.limites = {
       ...otros,
       [bien]: {

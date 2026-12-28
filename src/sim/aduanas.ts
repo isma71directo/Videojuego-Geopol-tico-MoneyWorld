@@ -130,11 +130,17 @@ export function haciaDondeVan(
   };
 }
 /** La parte de lo que se compra fuera que pasa por la aduana (tanto por uno): lo de la propia unión, no. */
-export function loQuePasa(partida: Pick<Partida, 'paises'>, pais: string): number {
+export function loQuePasa(
+  partida: Pick<Partida, 'paises' | 'organizaciones'>,
+  pais: string,
+): number {
   const socios = sociosDe(partida, pais);
   if (!socios?.compra) return 0;
-  const suya = aduanaDe(pais);
-  const dentro = socios.lista.reduce((n, s) => n + (aduanaDe(s.pais) === suya ? s.compra : 0), 0);
+  const suya = aduanaDe(partida, pais);
+  const dentro = socios.lista.reduce(
+    (n, s) => n + (aduanaDe(partida, s.pais) === suya ? s.compra : 0),
+    0,
+  );
   return entre(1 - dentro / socios.compra, 0, 1);
 }
 /** Lo que llega por la aduana al año (dólares de 2010). */

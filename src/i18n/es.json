@@ -5163,6 +5163,16 @@
           "nombre": "Elecciones en una organización",
           "titular": "{orgTitular}",
           "texto": "{orgTexto}"
+        },
+        "fondosUnion": {
+          "nombre": "Fondos de la Unión Europea",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "gastoUnion": {
+          "nombre": "Límite de gasto de la Unión Europea",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
         }
       },
       "clases": {
@@ -8420,7 +8430,8 @@
         "paraisos": "Un acuerdo contra los paraísos fiscales",
         "entraOrg": "La entrada en una organización",
         "saleOrg": "La salida de una organización",
-        "apoyoOrg": "El voto en una elección"
+        "apoyoOrg": "El voto en una elección",
+        "tratoUe": "El reparto de los fondos europeos"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -9067,7 +9078,9 @@
           "reunionOrg": "Reunión de {org}",
           "eleccionOrg": "Elección en {org}: {que}",
           "miembroOrgEntra": "El país entra en {org}",
-          "miembroOrgSale": "El país deja {org}"
+          "miembroOrgSale": "El país deja {org}",
+          "gastoUnion": "Fin del plazo de la Unión Europea para gastar menos",
+          "malUsoUnion": "Fin del plazo para responder a la Unión Europea por {dinero} mal usados"
         },
         "cortas": {
           "votacion": "Votación",
@@ -9106,7 +9119,9 @@
           "votacionOrg": "Votación",
           "reunionOrg": "Reunión",
           "eleccionOrg": "Elección",
-          "miembroOrg": "Entrada"
+          "miembroOrg": "Entrada",
+          "gastoUnion": "Límite de gasto",
+          "malUsoUnion": "Fondos europeos"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -17512,6 +17527,72 @@
           "votos": "Votos: {votos}.",
           "mios": "El país ha tenido {n}.",
           "desde": "Estará dos años, desde el 1 de enero."
+        },
+        "fondos": {
+          "cambia": {
+            "titular": "Nuevo reparto de los fondos europeos",
+            "texto": "El país cambia en qué los gasta."
+          },
+          "mal": {
+            "titular": "La Unión Europea reclama fondos mal usados",
+            "texto": "Hay {dinero} sin justificar. Se puede devolver el dinero o recurrir hasta el {fecha}."
+          },
+          "devuelve": {
+            "titular": "El país devuelve fondos europeos",
+            "texto": "Se devuelven {dinero} que no se habían justificado. La Unión deja de retener el resto."
+          },
+          "gana": {
+            "titular": "El país gana el recurso por los fondos europeos",
+            "texto": "No tiene que devolver los {dinero} que se le reclamaban."
+          },
+          "pierde": {
+            "titular": "El país pierde el recurso por los fondos europeos",
+            "texto": "Tiene que pagar {dinero}, más de lo que se le reclamaba."
+          },
+          "nada": {
+            "titular": "La Unión Europea retiene fondos al país",
+            "texto": "No se ha respondido por los {dinero} mal usados. Parte de los fondos queda retenida hasta el {fecha}."
+          },
+          "reparto": {
+            "titular": "Entra en vigor el nuevo reparto de los fondos europeos",
+            "texto": "Entre lo que se paga y lo que se recibe, el resultado para el país es de {dinero} al año."
+          },
+          "tratoSi": {
+            "recibe": "El país recibirá más fondos europeos",
+            "aporta": "El país pagará menos a la Unión Europea",
+            "texto": "Son {dinero} al año desde el {fecha}."
+          },
+          "tratoNo": {
+            "recibe": "El país no consigue más fondos europeos",
+            "aporta": "El país no consigue pagar menos a la Unión Europea",
+            "texto": "Los demás miembros no lo han aceptado. El nuevo reparto empieza el {fecha}."
+          }
+        },
+        "gasto": {
+          "abre": {
+            "titular": "La Unión Europea da un plazo a {pais} para gastar menos",
+            "texto": "Gasta un {exceso} más de lo que ingresa. Tiene hasta el {fecha} para corregirlo."
+          },
+          "cumple": {
+            "titular": "{pais} vuelve a cumplir el límite de gasto",
+            "texto": "La Unión Europea cierra el plazo que le había dado."
+          },
+          "mas": {
+            "titular": "{pais} consigue más tiempo para gastar menos",
+            "texto": "La Unión Europea alarga el plazo hasta el {fecha}."
+          },
+          "niega": {
+            "titular": "La Unión Europea no da más tiempo a {pais}",
+            "texto": "El plazo para gastar menos acaba el {fecha}."
+          },
+          "perdona": {
+            "titular": "{pais} no cumple, pero evita la multa",
+            "texto": "Ha mejorado bastante y la Unión Europea le da hasta el {fecha}."
+          },
+          "multa": {
+            "titular": "La Unión Europea multa a {pais} por gastar demasiado",
+            "texto": "Paga {dinero} y pierde parte de los fondos durante un año. Tiene un plazo nuevo hasta el {fecha}."
+          }
         }
       },
       "estado": {
@@ -17523,7 +17604,8 @@
         "suyas": "Las del país",
         "demas": "Las demás",
         "vota": "Falta el voto del país",
-        "elecciones": "Falta decidir el voto del país en una elección"
+        "elecciones": "Falta decidir el voto del país en una elección",
+        "fondos": "Falta responder por los fondos mal usados"
       },
       "pendiente": {
         "titulo": "Próximas votaciones",
@@ -17614,6 +17696,16 @@
             "readmite": "Se vota su vuelta el {fecha}",
             "expulsa": "Se vota expulsarlo el {fecha}"
           }
+        },
+        "cambia": {
+          "titulo": "Lo que cambia en el comercio",
+          "ventas": "Ventas al exterior",
+          "ventasQue": "Los países de la unión compran el {n} de lo que el país vende fuera.",
+          "arancel": "Arancel medio propio",
+          "fondos": "Fondos europeos al año",
+          "fondosQue": "Se pagan {aporta} y se reciben {recibe}.",
+          "entra": "Dentro de la unión no se pagan aranceles y los de fuera pasan a ser los comunes: dejan de valer los tratados y los aranceles propios.",
+          "sale": "Vuelven los aranceles con los países de la unión, y se podrán decidir los propios y firmar tratados."
         }
       },
       "cargos": {
@@ -17715,6 +17807,145 @@
             "historia": "Los apoyos que ya tenía",
             "campana": "La campaña",
             "medio": "Lo que se ha hecho para convencerlo"
+          }
+        }
+      },
+      "verObligaciones": "Ver las obligaciones",
+      "obligaciones": {
+        "titulo": "Ventajas y obligaciones",
+        "nada": "Pertenecer a {org} no obliga a nada más que a pagar la cuota y a cumplir lo que se vota.",
+        "fuera": "El país no pertenece a {org}: no le debe nada, pero tampoco tiene sus ventajas.",
+        "ue": {
+          "cuentas": {
+            "titulo": "Cuentas con la Unión Europea",
+            "nota": "Cada miembro paga su parte y recibe fondos. Para usarlos hay que poner también dinero propio.",
+            "aporta": "Se paga al año",
+            "recibe": "Se recibe al año",
+            "neto": "Diferencia",
+            "propio": "Dinero propio",
+            "pierde": "Sin usar",
+            "pierdeQue": "Lo que corresponde al país y se pierde por falta de dinero propio o porque está retenido.",
+            "retiene": "La Unión retiene el {parte} de los fondos hasta el {fecha}."
+          },
+          "reparto": {
+            "titulo": "En qué se gastan los fondos",
+            "nota": "El reparto se puede cambiar una vez al año. Lo que se nota llega poco a poco.",
+            "espera": "El reparto se podrá volver a cambiar el {fecha}. El dinero propio, cuando se quiera.",
+            "programas": {
+              "campo": {
+                "nombre": "Campo",
+                "que": "Ayudas a agricultores y ganaderos: crece la agricultura."
+              },
+              "regiones": {
+                "nombre": "Regiones con menos renta",
+                "que": "Empresas y servicios donde hay menos renta: se acercan a las demás."
+              },
+              "obras": {
+                "nombre": "Obras",
+                "que": "Carreteras, trenes, agua y energía: es lo que más hace crecer la economía."
+              },
+              "formacion": {
+                "nombre": "Formación y empleo",
+                "que": "Cursos y ayudas para contratar: baja el paro."
+              }
+            },
+            "sube": "Subir {programa}",
+            "baja": "Bajar {programa}",
+            "falta": "Falta por repartir un {n} %.",
+            "sobra": "Se ha repartido un {n} % de más.",
+            "propia": {
+              "titulo": "Dinero propio que se pone:",
+              "niveles": {
+                "0": "Lo justo (se usa el {usa})",
+                "1": "Lo normal (se usa el {usa})",
+                "2": "Todo lo necesario (se usa el {usa})"
+              },
+              "que": "Cuanto más dinero se mueve, más fácil es que una parte se use mal. Probabilidad en un año: {riesgo}. Baja con menos corrupción."
+            },
+            "cambia": {
+              "recibe": "Fondos al año",
+              "cuesta": "Gasto propio al año",
+              "produccion": "Economía",
+              "anios": "Cuando se note del todo, dentro de unos {n} años.",
+              "campo": "Agricultura",
+              "paro": "Paro",
+              "brecha": "Regiones con menos renta",
+              "acerca": "Se acercan más",
+              "aleja": "Se acercan menos",
+              "igual": "Igual",
+              "popularidad": "Popularidad",
+              "nota": "El efecto completo llega en unos {n} años y se mantiene mientras se siga gastando así."
+            },
+            "aplicar": "Aplicar",
+            "deshacer": "Dejarlo como estaba"
+          },
+          "mal": {
+            "titulo": "Dinero mal usado",
+            "nota": "La Unión ha encontrado gastos sin justificar por {dinero} y ha retenido parte de los fondos. Hay que responder antes del {fecha}.",
+            "devuelve": {
+              "nombre": "Devolver el dinero",
+              "cuesta": "Coste: {dinero}",
+              "imagen": "Imagen del país: {n}"
+            },
+            "recurre": {
+              "nombre": "Recurrir",
+              "gana": "Probabilidad de ganar y no pagar nada: {n}",
+              "pierde": "Si se pierde: {dinero} e imagen {imagen}"
+            },
+            "popularidad": "Popularidad: {n}",
+            "nada": "Si no se responde, la Unión retiene el {parte} de los fondos durante {meses} meses."
+          },
+          "limite": {
+            "titulo": "Límite de gasto",
+            "nota": "Un miembro no puede gastar más de un {n} por encima de lo que ingresa.",
+            "barra": "Se gasta un {n} más de lo que se ingresa; el límite es un {limite}.",
+            "tope": "Límite: {n}",
+            "ingresa": "Se ingresa al año",
+            "gasta": "Se gasta al año",
+            "exceso": "De más",
+            "nada": "Nada",
+            "sobra": "Hay que corregir",
+            "sobraQue": "Lo que habría que gastar de menos, o ingresar de más, cada año para cumplir.",
+            "plazo": "Plazo",
+            "mejora": "Corregido",
+            "mejoraQue": "Cuánto se ha avanzado desde que se dio el plazo. Con un 60 %, al acabar no hay multa.",
+            "multas": "Multas",
+            "como": {
+              "bien": "El país cumple.",
+              "encima": "El país se pasa del límite. Si sigue así {meses} meses más, la Unión le dará un plazo para corregirlo.",
+              "plazo": "Si al acabar el plazo no se ha corregido lo suficiente, hay una multa de {multa} y se retiene el {parte} de los fondos durante un año.",
+              "cumple": "El país ya cumple. Si sigue así {debajo} meses más, sale de la lista."
+            },
+            "pide": {
+              "nombre": "Pedir un año más",
+              "negado": "La Unión ya ha dicho que no a otro año.",
+              "pronto": "Se puede pedir desde el {fecha}.",
+              "probabilidad": "Probabilidad de que lo acepten: {n}",
+              "hasta": "El plazo acabaría el {fecha}.",
+              "porque": "Ayudan haber mejorado, tener mucho paro y llevarse bien con los países grandes."
+            }
+          },
+          "trato": {
+            "titulo": "Próximo reparto",
+            "nota": "El {fecha} se vuelve a decidir cuánto recibe cada país. Los más pobres reciben más; si la economía mejora, toca menos.",
+            "recibe": "Se recibirá al año",
+            "cambia": "Cambio",
+            "pide": {
+              "recibe": "Negociar para recibir más",
+              "aporta": "Negociar para pagar menos"
+            },
+            "gana": "Si sale bien: {dinero} al año",
+            "pronto": "Se puede negociar desde el {fecha}.",
+            "probabilidad": "Probabilidad: {n}",
+            "enfada": "Si sale bien, lo pagan los demás: relación {n} con los cinco más grandes.",
+            "si": {
+              "recibe": "Se ha conseguido recibir más en el próximo reparto.",
+              "aporta": "Se ha conseguido pagar menos en el próximo reparto."
+            },
+            "no": {
+              "recibe": "No se ha conseguido recibir más en el próximo reparto.",
+              "aporta": "No se ha conseguido pagar menos en el próximo reparto."
+            }
           }
         }
       }

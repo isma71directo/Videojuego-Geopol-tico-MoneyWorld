@@ -254,6 +254,8 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       secretos: partida.paises.ESP!.secretos,
       // (Y dónde se compra, 0.60.3.)
       tiendas: partida.paises.ESP!.tiendas,
+      // Los fondos de la Unión Europea y su límite de gasto (tarea f62-t1).
+      fondos: partida.paises.ESP!.fondos,
       // Y sus regiones (Fase 36).
       territorio: partida.paises.ESP!.territorio,
       // Y su ley laboral (Fase 37).
