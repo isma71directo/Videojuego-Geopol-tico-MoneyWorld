@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.62.0",
-  "actualizado": "2026-12-28T10:50:25Z",
-  "faseActiva": "fase-62",
+  "versionActual": "0.63.0",
+  "actualizado": "2026-12-28T10:50:28Z",
+  "faseActiva": "fase-63",
   "ultimaSesion": {
     "fecha": "2026-12-28",
-    "resumen": "Fusionada la PR 59 (hasta la 0.61.1) y abierta la PR 60 con la Fase 61. En la Fase 62: las uniones aduaneras y las alianzas siguen a los miembros, la Unión Europea tiene fondos y límite de gasto, hay defensa común y préstamos del Banco Mundial, y cada organización dice lo que da y lo que pide. El mapa tiene una capa de alianzas.",
-    "siguientePaso": "Cerrar la v0.63.0 y empezar la Fase 63 (grupos sociales).",
+    "resumen": "Cerrada la Fase 62 (v0.63.0): fondos y límite de gasto de la Unión Europea, defensa común, préstamos del Banco Mundial, las obligaciones de cada organización, la capa de alianzas y la animación de entradas y salidas.",
+    "siguientePaso": "Fase 63 (grupos sociales): f63-t1, los grupos con su tamaño, lo que quieren y su ideología en cada país.",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR 60 con la Fase 61 (v0.62.0). Mientras tanto se sigue con la Fase 62 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89), de la Fase 61 (90 a 95) y de la Fase 62 (desde la 96), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR 60 con las fases 61 y 62 (v0.63.0). Mientras tanto se sigue con la Fase 63 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89), de la Fase 61 (90 a 95), de la Fase 62 (96 a 101) y de la Fase 63 (desde la 102), escritas en el chat; sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -3144,7 +3144,7 @@
       "dependeDe": ["fase-61"],
       "hechoCuando": "Las organizaciones influyen en las decisiones de los países",
       "pruebaJugador": "Con un país de la Unión Europea, cambiar en qué se gastan los fondos y ver el límite de gasto; y mirar la capa de alianzas en el mapa",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f62-t1",
@@ -6280,6 +6280,19 @@
         "Entrar, salir, suspender y expulsar, con sus requisitos, su votación y su plazo",
         "Elecciones de quien dirige cada organización, con candidato propio y campaña",
         "Emblemas propios de cada organización y sala de votación animada"
+      ]
+    },
+    {
+      "version": "0.63.0",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Fondos de la Unión Europea: cada miembro paga su parte, recibe dinero y escoge en qué lo gasta; hay que poner una parte propia",
+        "Límite de gasto en la Unión, con plazo, multa y la posibilidad de pedir más tiempo",
+        "Defensa común en la OTAN y la OTSC: un mínimo de gasto, misiones con soldados propios y más protección para quien cumple",
+        "Préstamos baratos del Banco Mundial para países con menos renta; el FMI solo presta a sus miembros",
+        "Las uniones aduaneras y las alianzas siguen a los miembros: al entrar o salir cambian los aranceles y los aliados",
+        "Pestaña «Obligaciones»: lo que da y lo que pide cada organización, y si el país cumple",
+        "Capa «Alianzas» en el mapa y animación de las entradas y salidas"
       ]
     }
   ]

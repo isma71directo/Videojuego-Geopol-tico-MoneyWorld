@@ -1924,7 +1924,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas (hechas: v0.59.0).
 - **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos (hechas: v0.60.0).
 - **Organizaciones (estado de 2010):** ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, Unión Africana, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial, OMC.
-  - Votaciones (resoluciones de la ONU, sanciones, adhesiones) y requisitos de entrada (hechos: v0.62.0), y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…; Fase 62).
+  - Votaciones (resoluciones de la ONU, sanciones, adhesiones) y requisitos de entrada (hechos: v0.62.0), y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…; hechos: v0.63.0).
 - **Imagen internacional:** derechos humanos, democracia, fiabilidad. Afecta a la inversión, el turismo y los apoyos.
 
 **Relaciones e imagen (v0.59.0), en Mundo › Diplomacia.** La relación entre dos países es una suma, y cada punto tiene su motivo:
@@ -2003,6 +2003,30 @@ al pulsar la noticia. Los parámetros están en `src/sim/config/diplomacia.json`
 Los demás países proponen, votan, entran, salen y se presentan con las mismas reglas. Cada organización tiene un emblema propio y las
 votaciones, una sala donde se encienden los votos uno a uno. Los parámetros están en `src/sim/config/organizaciones.json`,
 `votos-organizaciones.json`, `miembros-organizaciones.json` y `elecciones-organizaciones.json`.
+
+**Beneficios y obligaciones (v0.63.0), en Mundo › Organizaciones › Obligaciones.** Cada organización dice lo que da, lo que pide y si
+el país cumple. Además:
+
+- **Fondos de la Unión Europea:** cada miembro paga según lo que produce y recibe según su campo y lo que produce por habitante; el
+  reparto entre países se vuelve a hacer en 2014, 2021 y 2028, y el año antes se puede negociar. El país escoge cuánto va al campo, a
+  las regiones, a las obras y a la formación, y cuánto dinero propio pone (tres niveles): con menos, una parte se queda sin usar; con
+  más, sube el riesgo de que se use mal. Entonces la Unión reclama dinero, y se devuelve, se recurre o se dejan retener los fondos.
+- **Límite de gasto:** no se puede gastar más de un 10 % por encima de lo que se ingresa. Tras un año así, la Unión da un plazo; en 2010
+  ya lo tienen casi todos. Se puede pedir más tiempo (cuenta lo que ya se ha mejorado y el paro). Sin cumplir: multa y fondos retenidos.
+- **Defensa común (OTAN y OTSC):** cuenta lo que se gasta en defensa frente al mínimo de la alianza y los soldados en sus misiones. Lo
+  que se cumple baja la probabilidad de que otro país presione. Cada junio la relación con los aliados mejora o empeora. Se puede
+  prometer que se llegará al mínimo en tres años; si se falla, la alianza protege la mitad durante dos.
+- **Misión de Afganistán:** ya está en marcha en 2010, con los soldados de cada país. Solo se nota en las cuentas lo que se cambia.
+- **Banco Mundial:** los países con poca renta piden préstamos baratos a veinte años para obras, escuelas, salud o el campo. El dinero
+  llega en tres años; con mucha corrupción, una parte no se aprovecha. **FMI:** solo presta a sus miembros.
+- **Uniones aduaneras y alianzas:** siguen a los miembros. Al entrar en la Unión o en Mercosur se quitan los aranceles de dentro y se
+  aplican los comunes; al salir, vuelven, y se ve antes de decidir.
+- **En el mapa:** la capa «Alianzas» (una organización o los aliados de un país) y una animación cuando un país entra, sale o pierde el
+  voto.
+
+Los demás países siguen las mismas reglas en los fondos y el límite de gasto, y también piden préstamos; la revisión de la defensa se
+hace solo con el país del jugador. Los parámetros están en `src/sim/config/fondos-union.json`, `limite-gasto.json`,
+`defensa-comun.json` y `banco-mundial.json`.
 
 ### 6.20 Ejército y guerras
 
@@ -3198,12 +3222,13 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 62 — v0.63.0 · Organizaciones: beneficios y obligaciones
 **Objetivo:** pertenecer a una organización tiene consecuencias.
 **Tareas**
-1. Beneficios y obligaciones (fondos de la UE, defensa colectiva, cuotas de la OPEP y normas de la OMC).
-2. Capa de alianzas en el mapa.
-3. **Audiovisual:** animación de adhesiones y salidas en el mapa.
+1. Uniones aduaneras que siguen a los miembros, fondos de la Unión Europea y límite de gasto.
+2. Defensa común (gasto mínimo y misiones), préstamos del FMI y del Banco Mundial solo a sus miembros, y las obligaciones de cada organización.
+3. Capa de alianzas en el mapa.
+4. **Audiovisual:** animación de adhesiones y salidas en el mapa.
 
 **Tests:** solicitar la entrada en la UE comprueba los requisitos y requiere unanimidad.
-**Prueba en el PC:** ver la capa de alianzas y solicitar la entrada en una organización.
+**Prueba en el PC:** con un país de la Unión Europea, cambiar en qué se gastan los fondos y ver el límite de gasto; y mirar la capa de alianzas en el mapa.
 **Hecho cuando:** las organizaciones influyen en las decisiones de los países.
 
 > 🎮 **HITO ALFA 3:** el mundo está conectado por la economía, el comercio y la diplomacia.
@@ -4181,6 +4206,14 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 28/12/2026 | Se vota quién dirige cada organización, con candidato propio (pregunta 95) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
 | 28/12/2026 | Campañas de tres tamaños para las candidaturas, y marcha atrás antes de que acabe el plazo de una salida | Mecánicas añadidas: dan algo que decidir mientras se espera la votación. | 6.19 |
 | 28/12/2026 | Emblemas propios para todas las organizaciones, en lugar de los oficiales; la sala de votación se puede volver a ver desde las últimas votaciones y desde la noticia | Los oficiales no tienen una licencia clara; parte audiovisual de la fase. | 6.19, 7.1, 9 |
+| 28/12/2026 | Fondos de la Unión Europea: cada país paga y recibe, escoge en qué gasta y pone una parte propia (pregunta 96) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Límite de gasto en la Unión, con plazo, multa y más tiempo si se negocia; se mide sobre lo que se ingresa, no sobre lo que se produce (pregunta 97) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.2 |
+| 28/12/2026 | Las alianzas de defensa piden un gasto mínimo y soldados, y protegen más a quien cumple (pregunta 98) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Al entrar o salir de una unión aduanera cambian los aranceles de verdad (pregunta 99) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.10 |
+| 28/12/2026 | Capa «Alianzas»: se escoge una organización, o los aliados de un país (pregunta 100) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 8 |
+| 28/12/2026 | El FMI y el Banco Mundial solo ayudan a sus miembros; los países con menos renta piden préstamos baratos (pregunta 101) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.2 |
+| 28/12/2026 | La misión de Afganistán ya está en marcha al empezar, con los soldados de cada país | Mecánica añadida: da algo que decidir desde 2010 a los miembros de la OTAN. | 6.19 |
+| 28/12/2026 | La animación de entradas y salidas va en el mapa y no en una pantalla aparte | Se ve dónde pasa sin cortar la partida. | 7.1, 9 |
 
 ---
 

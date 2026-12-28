@@ -7,6 +7,30 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.63.0 - 2026-12-28
+
+Fase 62: beneficios y obligaciones de las organizaciones.
+
+### Añadido
+
+- **Mundo › Organizaciones › Obligaciones:** lo que da y lo que pide cada organización, con cifras, y si el país cumple.
+- **Fondos de la Unión Europea:** cada miembro paga su parte y recibe dinero para el campo, las regiones, las obras y la formación. Se escoge el reparto y cuánto dinero propio se pone: sin poner bastante, una parte se pierde. Si se usa mal, la Unión lo reclama, y se puede devolver o recurrir.
+- **Límite de gasto en la Unión:** quien gasta mucho más de lo que ingresa tiene un plazo para arreglarlo. Se puede pedir más tiempo; si no se cumple, hay multa y fondos retenidos.
+- **Defensa común:** la OTAN y la OTSC piden gastar un mínimo en defensa. Cuanto más se cumple, menos se atreven otros países a presionar. Se puede prometer que se llegará al mínimo, y no cumplirlo tiene consecuencias.
+- **Misión de Afganistán:** los soldados que cada país tenía allí en 2010 se pueden aumentar, reducir o retirar.
+- **Préstamos del Banco Mundial:** los países con menos renta piden dinero barato para obras, escuelas, salud o el campo. Con mucha corrupción, una parte se pierde.
+- **Mapa:** la capa «Alianzas» enseña los miembros de cada organización, los suspendidos, los que quieren entrar y los que se van, y también los aliados de cada país. Cuando un país entra o sale, se ve en el mapa.
+
+### Cambiado
+
+- Al entrar en una unión aduanera o salir de ella cambian de verdad los aranceles, los tratados y las ventas.
+- Las alianzas que cuentan para la relación y la defensa entre dos países siguen a los miembros de cada momento.
+- El FMI solo presta a los países que son miembros.
+
+### Corregido
+
+- Lo que se calculaba antes de firmar un tratado no tenía en cuenta las sanciones ni los acuerdos de las organizaciones.
+
 ## 0.62.0 - 2026-12-28
 
 Fase 61: organizaciones internacionales.
