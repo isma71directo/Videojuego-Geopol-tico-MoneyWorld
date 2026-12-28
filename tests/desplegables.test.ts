@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
 /** Los desplegables de la lista del despacho (ajuste f60-a1): se escoge en la lista y las pestañas son las de lo escogido. */
 import { readFileSync } from 'node:fs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { icono } from '../src/av/iconos';
 import type { ConjuntoPaises } from '../src/datos/paises';
 import { crearPartida } from '../src/sim/partida';
+import { ponerElMundo } from '../src/sim/partida';
+import { vistaSocio, vistaSocios } from '../src/ui/comercio-vista';
 import { abrirElemento, cerrarDespacho, prepararDespacho } from '../src/ui/despacho';
 import {
   avisarLineas,
@@ -18,7 +20,11 @@ import {
 } from '../src/ui/desplegables';
 import { ponerDesplegables } from '../src/ui/desplegables-partida';
 import { el } from '../src/ui/dom';
-import { ponerContenidoPestana } from '../src/ui/secciones';
+import { vistaDueno } from '../src/ui/empresas-recursos-vista';
+import { olvidarPersonajes, vistaPersonaje, vistaPersonajes } from '../src/ui/personajes-vista';
+import { vistaPrecio } from '../src/ui/precios-vista';
+import { pestanasDe, ponerContenidoPestana } from '../src/ui/secciones';
+import { vistaSector, vistaSectores } from '../src/ui/sectores-vista';
 
 const conjunto = JSON.parse(readFileSync('public/data/paises-2010.json', 'utf8')) as ConjuntoPaises;
 const { paises: gobiernos } = JSON.parse(
@@ -206,5 +212,75 @@ describe('los países, en la lista', () => {
     expect(d.elegida()).not.toBe('ESP');
     d.aPestana!('contra');
     expect(d.elegida()).toBe(GENERAL);
+  });
+});
+
+describe('regiones, sectores, recursos, personajes y socios (ajuste f60-a3)', () => {
+  const partida = crearPartida(
+    { paisId: 'ESP', dificultad: 'normal', eventosHistoricos: true, semilla: 61 },
+    conjunto.paises,
+    gobiernos,
+  );
+  ponerElMundo(partida);
+  const de = (elemento: string) => {
+    ponerDesplegables(partida);
+    return desplegableDe(elemento)!;
+  };
+  it('cada sección tiene «General» con sus pestañas y, en cada línea, otras', () => {
+    for (const elemento of ['regiones', 'sectores', 'recursos', 'reuniones', 'comercio']) {
+      const d = de(elemento);
+      const lineas = lineasDe(d);
+      expect(lineas[0]!.id, elemento).toBe(GENERAL);
+      expect(lineas.length, elemento).toBeGreaterThan(5);
+      expect(new Set(lineas.map((x) => x.id)).size, elemento).toBe(lineas.length);
+      for (const { id, nombre, titulo = '', detalle = '', avisa = '' } of lineas) {
+        const suyas = d.pestanas!(id);
+        expect(suyas.length, `${elemento} ${id}`).toBeGreaterThan(0);
+        expect(`${nombre}${titulo}${detalle}${avisa}`).not.toMatch(/juego\.|undefined|NaN|\bPIB\b/);
+        d.elegir(id);
+        expect(d.elegida(), `${elemento} ${id}`).toBe(id);
+        // (Todas las pestañas están en la configuración de la sección.)
+        for (const pestana of suyas)
+          expect(pestanasDe(elemento).map((x) => x.id)).toContain(pestana);
+      }
+    }
+  });
+  it('el recurso escogido es el mismo en la explotación, los propietarios y el precio', () => {
+    const d = de('recursos');
+    d.elegir('cobre');
+    expect(d.pestanas!('cobre')).toEqual(['mina', 'dueno', 'precio']);
+    // El petróleo se saca en otra pantalla, y de lo que no hay solo se ve el precio.
+    expect(d.pestanas!('petroleo')).toEqual(['dueno', 'precio']);
+    const falta = d.grupos().find((x) => x.id === 'faltan')!;
+    expect(falta.cerrado).toBe(true);
+    expect(d.pestanas!(falta.lineas[0]!.id)).toEqual(['precio']);
+    const opciones = { partida, decidir: vi.fn(), irACombustibles: vi.fn() };
+    expect(
+      vistaDueno(opciones).elemento.querySelector('[data-que]')!.getAttribute('data-que'),
+    ).toBe('cobre');
+    const { elemento } = vistaPrecio(opciones);
+    expect(elemento.querySelector('[data-que]')!.getAttribute('data-que')).toBe('cobre');
+    expect(elemento.querySelector('.precios__lista')).toBeNull();
+  });
+  it('en la de todos se escoge uno y se abre el suyo', () => {
+    const ver = vi.fn();
+    const opciones = {
+      partida,
+      decidir: vi.fn(),
+      verSector: ver,
+      verSocio: ver,
+      verPersonaje: ver,
+    };
+    const pulsar = (elemento: HTMLElement, que: string): void =>
+      elemento.querySelector<HTMLElement>(`[data-foco="${que}"]`)!.click();
+    pulsar(vistaSectores(opciones).elemento, 'sector-turismo');
+    expect(vistaSector(opciones).elemento.querySelector('section')!.dataset.rama).toBe('turismo');
+    pulsar(vistaSocios(opciones).elemento, 'socio-FRA');
+    expect(vistaSocio(opciones).elemento.querySelector('section')!.dataset.pais).toBe('FRA');
+    olvidarPersonajes();
+    pulsar(vistaPersonajes(opciones).elemento, 'personaje-prensa');
+    const personaje = vistaPersonaje(opciones).elemento.querySelector('article')!;
+    expect(personaje.dataset.personaje).toBe('prensa');
+    expect(ver).toHaveBeenCalledTimes(3);
   });
 });

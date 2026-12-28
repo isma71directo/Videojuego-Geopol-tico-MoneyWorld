@@ -38,7 +38,7 @@ const PARTES = {
   gobierno: 'ministros',
   mundo: 'mundo',
 } as const satisfies Record<string, NombreIcono>;
-type Parte = keyof typeof PARTES;
+export type Parte = keyof typeof PARTES;
 
 let parte: Parte = 'pais';
 /** El último que se ha mirado en cada parte, y los países que se han buscado. */
@@ -284,10 +284,8 @@ function otroPais(partida: Partida, vistos: readonly string[], alElegir: (pais: 
     'select',
     { 'data-foco': 'otro-lider', 'aria-label': t(`${c}.otroPais`) },
     el('option', { value: '' }, t(`${c}.otroPais`)),
-    ...Object.keys(partida.paises)
-      .filter((id) => !vistos.includes(id) && personajeDe(partida, idDelLider(id)))
-      .map((id) => [id, nombrePais(id)] as const)
-      .sort((a, b) => a[1].localeCompare(b[1], 'es'))
+    ...otrosLideres(partida)
+      .filter(([id]) => !vistos.includes(id))
       .map(([id, nombre]) => el('option', { value: id }, nombre)),
   ) as HTMLSelectElement;
   lista.addEventListener('change', () => {
@@ -300,27 +298,61 @@ export interface OpcionesPersonajes {
   partida: Partida;
   /** Lo que se puede hacer con el que se mira. */
   acciones?: (personaje: Personaje) => Hijo[];
+  /** Abrir la pestaña del que se acaba de escoger; sin ella, va en la misma. */
+  verPersonaje?: () => void;
+}
+
+/** Con quién se puede hablar en cada parte. */
+export function personajesDe(partida: Partida, cual: Parte): Personaje[] {
+  if (cual === 'gobierno') return ministrosConQuienHablar(partida);
+  const ids = cual === 'pais' ? DEL_PAIS : paisesQueSeVen(partida).map(idDelLider);
+  return ids.map((id) => personajeDe(partida, id)).filter((p) => p !== null);
+}
+const paisesQueSeVen = (partida: Partida): string[] => [
+  ...new Set([...buscados, ...lideresCercanos(partida)]),
+];
+/** El que se mira. */
+export function personajeMirado(partida: Partida): Personaje | undefined {
+  const lista = personajesDe(partida, parte);
+  return lista.find(({ id }) => id === mirado.get(parte)) ?? lista[0];
+}
+/** Los demás países con quien se puede hablar. */
+export const otrosLideres = (partida: Partida): [string, string][] =>
+  Object.keys(partida.paises)
+    .filter((id) => personajeDe(partida, idDelLider(id)))
+    .map((id): [string, string] => [id, nombrePais(id)])
+    .sort((a, b) => a[1].localeCompare(b[1], 'es'));
+
+/** La pestaña de uno: cómo es, qué piensa y lo que se puede hacer con él. */
+export function vistaPersonaje({ partida, acciones }: OpcionesPersonajes): VistaRefrescable {
+  const vista = crearVista('gob reuniones', (elemento) => {
+    const suyo = propio(partida) ? personajeMirado(partida) : undefined;
+    elemento.replaceChildren(
+      suyo ? detalle(partida, suyo, acciones?.(suyo) ?? []) : nota(t('juego.presupuesto.sinDatos')),
+    );
+  });
+  return vista;
 }
 
 /** La pestaña: con quién se puede hablar. */
-export function vistaPersonajes({ partida, acciones }: OpcionesPersonajes): VistaRefrescable {
+export function vistaPersonajes({
+  partida,
+  acciones,
+  verPersonaje,
+}: OpcionesPersonajes): VistaRefrescable {
   const vista = crearVista('gob reuniones', (elemento) => {
     if (!propio(partida)) {
       elemento.replaceChildren(nota(t('juego.presupuesto.sinDatos')));
       return;
     }
-    const paises = [...new Set([...buscados, ...lideresCercanos(partida)])];
-    const lista =
-      parte === 'gobierno'
-        ? ministrosConQuienHablar(partida)
-        : (parte === 'pais' ? DEL_PAIS : paises.map(idDelLider))
-            .map((id) => personajeDe(partida, id))
-            .filter((p) => p !== null);
-    const elegido = lista.find(({ id }) => id === mirado.get(parte)) ?? lista[0];
+    const paises = paisesQueSeVen(partida);
+    const lista = personajesDe(partida, parte);
+    const elegido = verPersonaje ? undefined : personajeMirado(partida);
     const elegir = (id: IdPersonaje): void => {
       mirarPersonaje(id);
       sonar('seleccionar');
-      vista.actualizar();
+      if (verPersonaje) verPersonaje();
+      else vista.actualizar();
     };
     elemento.replaceChildren(
       ...[
@@ -338,7 +370,7 @@ export function vistaPersonajes({ partida, acciones }: OpcionesPersonajes): Vist
         el(
           'ul',
           { class: 'reuniones__lista', 'data-parte': parte },
-          ...lista.map((p) => ficha(partida, p, p === elegido, () => elegir(p.id))),
+          ...lista.map((p) => ficha(partida, p, p.id === elegido?.id, () => elegir(p.id))),
         ),
         parte === 'mundo' ? otroPais(partida, paises, (pais) => elegir(idDelLider(pais))) : null,
         elegido ? detalle(partida, elegido, acciones?.(elegido) ?? []) : null,

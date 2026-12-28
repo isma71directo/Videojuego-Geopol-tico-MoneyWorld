@@ -33,7 +33,7 @@ import {
   tonoDe,
 } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
-import { ICONO_RECURSO, nombreRecurso } from './nombres-recursos';
+import { ICONO_RECURSO, mirarRecurso, nombreRecurso, recursoMirado } from './nombres-recursos';
 import { eleccion } from './obras-piezas';
 import type { OpcionesPanorama } from './panorama-infra';
 import { aplicarODeshacer, celda } from './tabla-regional';
@@ -50,14 +50,14 @@ const ICONO_QUIEN = {
 
 interface Mirada {
   partida: string;
-  que?: Explotable;
   quien?: Quien;
   paga: boolean;
   cobra?: number;
 }
 let mirada: Mirada = { partida: '', paga: true };
 export function mirarEmpresas(partida: Partida, que?: Explotable): void {
-  mirada = { partida: partida.id, paga: true, ...(que ? { que } : {}) };
+  mirada = { partida: partida.id, paga: true };
+  if (que) mirarRecurso(partida, que);
 }
 
 interface Contexto {
@@ -66,11 +66,19 @@ interface Contexto {
   estado: EstadoPais & ConRecursos;
   repintar: () => void;
   mandar: (accion: AccionExplotacion, sonido?: Efecto) => void;
+  /** Abrir la pestaña del recurso que se acaba de escoger; sin ella, va en la misma. */
+  verDueno: (() => void) | undefined;
 }
+interface OpcionesDueno extends Pick<OpcionesPanorama, 'partida' | 'decidir'> {
+  verDueno?: () => void;
+}
+/** De quién son las empresas de todos los recursos. */
+export const vistaEmpresas = (opciones: OpcionesDueno): VistaRefrescable =>
+  crear(opciones, opciones.verDueno ? 'todos' : 'junto');
+/** Las de un recurso: comprarlas o venderlas, y lo que cobra el Estado. */
+export const vistaDueno = (opciones: OpcionesDueno): VistaRefrescable => crear(opciones, 'uno');
 
-export function vistaEmpresas(
-  opciones: Pick<OpcionesPanorama, 'partida' | 'decidir'>,
-): VistaRefrescable {
+function crear(opciones: OpcionesDueno, parte: 'todos' | 'uno' | 'junto'): VistaRefrescable {
   const { partida } = opciones;
   if (mirada.partida !== partida.id) mirarEmpresas(partida);
   const vista = crearVista('banco poblacion infra energia internet casas recursos', (elemento) => {
@@ -90,15 +98,20 @@ export function vistaEmpresas(
       mandar: (accion, sonido = 'presupuestoAprobado') => {
         sonar(sonido);
         opciones.decidir({ tipo: 'recursos', accion });
-        mirarEmpresas(partida, mirada.que);
+        mirarEmpresas(partida);
         repintar();
       },
+      verDueno: opciones.verDueno,
     };
-    const elegida = filas.find((f) => f.que === mirada.que) ?? filas[0]!;
+    const elegida = filas.find((f) => f.que === recursoMirado(partida)) ?? filas[0]!;
     elemento.replaceChildren(
-      lasCifras(contexto, filas),
-      laLista(contexto, filas, elegida.que),
-      elRecurso(contexto, elegida),
+      ...(parte === 'uno'
+        ? []
+        : [
+            lasCifras(contexto, filas),
+            laLista(contexto, filas, parte === 'junto' ? elegida.que : undefined),
+          ]),
+      ...(parte === 'todos' ? [] : [elRecurso(contexto, elegida)]),
     );
   });
   return vista;
@@ -129,9 +142,9 @@ function lasCifras({ estado, pais }: Contexto, filas: readonly FilaEmpresa[]): H
 // ── La lista ──
 
 function laLista(
-  { repintar, partida }: Contexto,
+  { repintar, partida, verDueno }: Contexto,
   filas: readonly FilaEmpresa[],
-  elegido: Explotable,
+  elegido: Explotable | undefined,
 ): HTMLElement {
   return el(
     'section',
@@ -171,7 +184,8 @@ function laLista(
                   () => {
                     sonar('boton');
                     mirarEmpresas(partida, f.que);
-                    repintar();
+                    if (verDueno) verDueno();
+                    else repintar();
                   },
                   {
                     class: 'regiones__nombre',
@@ -236,7 +250,8 @@ function deQuien(
     cambia && !impide ? condicionesDeEmpresa(estado, pais, que, quien, paga, partida) : null;
   const elegir = (x: Quien): void => {
     sonar('pestana');
-    mirada = { partida: partida.id, que, paga: true, quien: x };
+    mirarRecurso(partida, que);
+    mirada = { partida: partida.id, paga: true, quien: x };
     repintar();
   };
   return el(
@@ -342,7 +357,8 @@ function loQueCobra(
     valor: Math.round(100 * cobra),
     formato: (n) => `${n} %`,
     alSoltar: (n) => {
-      mirada = { partida: partida.id, que, paga: true, cobra: n / 100 };
+      mirarRecurso(partida, que);
+      mirada = { partida: partida.id, paga: true, cobra: n / 100 };
       repintar();
     },
   });

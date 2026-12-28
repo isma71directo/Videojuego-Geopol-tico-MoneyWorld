@@ -112,7 +112,8 @@
       "pestanas": {
         "agenda": 34,
         "compromisos": 34,
-        "personajes": 34
+        "personajes": 34,
+        "personaje": 34
       }
     },
     "presupuesto": {
@@ -172,6 +173,8 @@
       "icono": "regiones",
       "pestanas": {
         "territorio": 36,
+        "region": 36,
+        "plan": 36,
         "regiones": 79,
         "independentismo": 80
       }
@@ -229,13 +232,17 @@
         "minas": 50,
         "campo": 50,
         "empresas": 51,
-        "precios": 51
+        "precios": 51,
+        "mina": 50,
+        "dueno": 51,
+        "precio": 51
       }
     },
     "sectores": {
       "icono": "industria",
       "pestanas": {
         "sectores": 52,
+        "sector": 52,
         "planes": 53,
         "red": 53,
         "empresas": 54,
@@ -250,7 +257,8 @@
         "contratos": 57,
         "encargos": 57,
         "reservas": 57,
-        "socios": 56
+        "socios": 56,
+        "socio": 56
       }
     },
     "rutas": {

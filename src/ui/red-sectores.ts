@@ -21,7 +21,7 @@ import './estilos/red-sectores.css';
 const v = 'juego.redSectores';
 
 /** El círculo, en el sentido del reloj desde abajo a la izquierda. */
-const GRUPOS = {
+export const GRUPOS = {
   tierra: [
     'agricultura',
     'ganaderia',

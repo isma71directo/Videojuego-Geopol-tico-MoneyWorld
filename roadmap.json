@@ -1,12 +1,12 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.61.0",
+  "versionActual": "0.61.1",
   "actualizado": "2026-12-27T14:28:06Z",
   "faseActiva": "fase-61",
   "ultimaSesion": {
-    "fecha": "2026-12-27",
-    "resumen": "Hecho f61-t2: propuestas y votaciones en las organizaciones (sanciones, condenas, misiones de paz, ayuda, petróleo y acuerdos), con lo que votaría cada país, por qué y cómo convencerlo; lo aprobado sale en «En vigor» y las fechas, en la agenda.",
-    "siguientePaso": "Desplegables en la lista de la izquierda (petición del jugador, 27/12/2026): las organizaciones del país y, en las demás pantallas, los países, las regiones o los sectores",
+    "fecha": "2026-12-28",
+    "resumen": "Versión 0.61.1 (petición del jugador): desplegables en la lista de la izquierda del despacho en Organizaciones, Diplomacia, Pactos y conflictos, Servicios secretos, Regiones, Sectores, Recursos, Reuniones y Comercio; las pestañas son las de lo escogido y lo común va en «General». De la Fase 61 están hechas las organizaciones con sus miembros y las propuestas y votaciones.",
+    "siguientePaso": "Fase 61, tarea f61-t3: entrar, salir, suspender y expulsar de las organizaciones, y elegir a los miembros del Consejo de Seguridad y a quien dirige cada una.",
     "pendienteDelJugador": [
       "Probar y fusionar la PR con las versiones 0.37.0 a 0.61.0 (fases 36 a 60 y la mejora del comercio). Mientras tanto se sigue con la Fase 61 en la misma rama.",
       "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89) y de la Fase 61 (desde la 90), escritas en el chat; sin respuesta se hace la opción A.",
@@ -3088,9 +3088,9 @@
           "titulo": "Desplegables de regiones, sectores, recursos, personajes y socios comerciales en sus pantallas",
           "version": "0.61.1",
           "origen": "Mensaje del jugador, 27/12/2026: desplegables con las organizaciones del país y dentro sus pestañas (miembros, votaciones…), y lo mismo en las demás pantallas donde tenga sentido",
-          "estado": "en-curso",
-          "fecha": "2026-12-27",
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -6251,6 +6251,15 @@
         "Escándalos con un mes para negarlo, reconocerlo o cesar al jefe del servicio",
         "Contraespionaje: otros países también espían y atacan, y se decide qué hacer con sus agentes",
         "Escenas nocturnas en las noticias, carpeta de cada país, iconos y sonidos"
+      ]
+    },
+    {
+      "version": "0.61.1",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Desplegables en la lista de la izquierda: se escoge la organización, el país, la región, el sector, el recurso, el personaje o el socio comercial, y las pestañas de la derecha son las de lo escogido",
+        "Lo que es de todos a la vez va en la primera línea, «General», con sus propias pestañas",
+        "Cada línea lleva su cifra (la relación, los contactos, lo que pesa…) y un punto naranja si espera una decisión"
       ]
     }
   ]

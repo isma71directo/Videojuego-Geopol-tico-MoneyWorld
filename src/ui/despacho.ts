@@ -193,7 +193,7 @@ function crearLineas(
         ...(id === elegida ? { 'aria-current': 'true' } : {}),
         ...(avisa ? { 'data-avisa': '' } : {}),
       },
-      dibujo(),
+      dibujo?.() ?? null,
       el('span', {}, nombre),
       detalle ? el('small', tono ? { 'data-tono': tono } : {}, detalle) : null,
       avisa ? el('span', { class: 'oculto-visual' }, avisa) : null,

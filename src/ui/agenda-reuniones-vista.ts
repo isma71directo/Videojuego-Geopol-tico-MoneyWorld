@@ -243,7 +243,7 @@ function convocar(partida: Partida, fecha: string): Hijo[] {
           {
             type: 'button',
             class: 'agenda__quien',
-            'data-ir': 'reuniones/personajes',
+            'data-ir': 'reuniones/personaje',
             'data-foco': `ver-${id}`,
           },
           retratoDelPersonaje(personaje),

@@ -596,7 +596,11 @@
           },
           "personajes": {
             "titulo": "Personajes",
-            "texto": "Con quién se puede hablar, cómo es cada uno y qué piensa del Gobierno."
+            "texto": "Con quién se puede hablar y qué piensa cada uno del Gobierno."
+          },
+          "personaje": {
+            "titulo": "El personaje",
+            "texto": "Cómo es, qué piensa del Gobierno y por qué, y qué hace por su cuenta."
           }
         }
       },
@@ -712,7 +716,15 @@
         "pestanas": {
           "territorio": {
             "titulo": "Población e inversión",
-            "texto": "La población de cada región, el reparto de la inversión pública y los planes para una región."
+            "texto": "La población de todas las regiones y el reparto de la inversión pública."
+          },
+          "region": {
+            "titulo": "La región",
+            "texto": "Cómo le va a la región: su población, su renta, su paro y sus edificios."
+          },
+          "plan": {
+            "titulo": "Plan",
+            "texto": "Dinero durante varios años para que la región gane población y renta."
           },
           "regiones": {
             "titulo": "Autonomía",
@@ -842,7 +854,11 @@
         "pestanas": {
           "sectores": {
             "titulo": "Sectores",
-            "texto": "Lo que produce el país, sector a sector: qué necesita cada uno, quién lo usa y cómo ayudarlo."
+            "texto": "Lo que produce el país y lo que pesa cada sector."
+          },
+          "sector": {
+            "titulo": "El sector",
+            "texto": "Lo que produce el sector, qué necesita, quién lo usa y cómo ayudarlo."
           },
           "planes": {
             "titulo": "Planes industriales",
@@ -881,13 +897,17 @@
             "titulo": "Encargos",
             "texto": "Trenes, metros, presas o barcos que piden otros países y pueden hacer las empresas del país."
           },
+          "reservas": {
+            "titulo": "Reservas",
+            "texto": "Comprar productos cuando están baratos, guardarlos y venderlos o sacarlos al país cuando hacen falta."
+          },
           "socios": {
             "titulo": "Socios",
             "texto": "Con qué países se comercia, qué se les vende y qué se les compra."
           },
-          "reservas": {
-            "titulo": "Reservas",
-            "texto": "Comprar productos cuando están baratos, guardarlos y venderlos o sacarlos al país cuando hacen falta."
+          "socio": {
+            "titulo": "El socio",
+            "texto": "Lo que se le vende y se le compra, y por qué ha cambiado."
           }
         }
       },
@@ -1291,8 +1311,8 @@
         "titulo": "Recursos naturales",
         "pestanas": {
           "minas": {
-            "titulo": "Minas",
-            "texto": "Los recursos del país, dónde están y cuánto queda, con las minas nuevas y la búsqueda de yacimientos."
+            "titulo": "Recursos",
+            "texto": "Los recursos del país, cuánto valen y cuánto duran, y las minas y búsquedas en marcha."
           },
           "campo": {
             "titulo": "Bosques y pesca",
@@ -1305,6 +1325,18 @@
           "precios": {
             "titulo": "Precios",
             "texto": "El precio mundial de cada recurso, lo que vende y compra el país, y las reservas."
+          },
+          "mina": {
+            "titulo": "Explotación",
+            "texto": "Dónde está, cuánto queda y cuánto se saca, con las minas nuevas y la búsqueda de yacimientos."
+          },
+          "dueno": {
+            "titulo": "Propietarios",
+            "texto": "De quién son las empresas que lo explotan y la parte que cobra el Estado."
+          },
+          "precio": {
+            "titulo": "Precio",
+            "texto": "Cómo ha cambiado su precio en el mundo, quién lo vende y quién lo compra, y las reservas."
           }
         }
       },
@@ -13456,7 +13488,8 @@
         "suParte": "Es el {vende} de lo que se vende fuera y el {compra} de lo que se compra.",
         "contrato": "Proponer un contrato",
         "aranceles": "Cambiar los aranceles",
-        "tratados": "Tratados"
+        "tratados": "Tratados",
+        "nada": "No se comercia con ese país."
       },
       "evolucion": {
         "titulo": "Cómo han cambiado las ventas y las compras",
@@ -17380,6 +17413,24 @@
         "titulo": "Próximas votaciones",
         "nada": "Ahora no hay ninguna votación pendiente."
       }
+    },
+    "desplegables": {
+      "conPlan": "Con un plan",
+      "sinPlan": "Sin plan",
+      "regiones": "Regiones",
+      "tierra": "Campo, minas y energía",
+      "servicios": "Servicios",
+      "fabricas": "Fábricas y obras",
+      "parado": "El sector está parado",
+      "suyos": "Los del país",
+      "faltan": "Los que no tiene",
+      "personajes_pais": "El país",
+      "personajes_gobierno": "El Gobierno",
+      "personajes_mundo": "Otros países",
+      "pideHablar": "Pide una reunión",
+      "clientes": "Los que más compran",
+      "proveedores": "Los que más venden",
+      "escogido": "Escogido"
     }
   },
   "hojaDeRuta": {

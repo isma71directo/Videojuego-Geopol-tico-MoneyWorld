@@ -55,7 +55,8 @@ import {
   nombreDeLaAccion,
 } from './hechos-vista';
 import { ponerLideres, ponerPaises, nombreMinisterio } from './nombres-gobierno';
-import { olvidarPersonajes, vistaPersonajes } from './personajes-vista';
+import type { Personaje } from '../sim/personajes';
+import { olvidarPersonajes, vistaPersonaje, vistaPersonajes } from './personajes-vista';
 import { impuestosEnTramite, type TramiteImpuestos } from '../sim/medidas';
 import type { AccionReunion } from '../sim/reuniones';
 import { formatearFecha } from '../compartido/fechas';
@@ -140,7 +141,13 @@ import {
   parteDelComercio,
   trazosDeComercio,
 } from './comercio-mapa';
-import { comercioDeLaFicha, mirarComercio, vistaMercados, vistaSocios } from './comercio-vista';
+import {
+  comercioDeLaFicha,
+  mirarComercio,
+  vistaMercados,
+  vistaSocio,
+  vistaSocios,
+} from './comercio-vista';
 import { vistaAranceles } from './aranceles-vista';
 import { vistaTratados } from './tratados-vista';
 import { vistaResumenComercio } from './comercio-resumen-vista';
@@ -183,7 +190,7 @@ import { mirarEmpresa, vistaGrandesEmpresas } from './empresas-vista';
 import { vistaInversores } from './inversores-vista';
 import { huelgasPendientes, vistaHuelgas } from './huelgas-vista';
 import { regionesEnVivo } from './regiones-en-vivo';
-import { vistaRegiones } from './regiones-vista';
+import { vistaPlanRegional, vistaRegion, vistaRegiones } from './regiones-vista';
 import { mirarCampo, vistaCampo } from './campo-vista';
 import {
   colorDeRegion,
@@ -194,12 +201,12 @@ import {
   parteDelRecurso,
   unidadDelMapa,
 } from './recursos-mapa';
-import { mirarMinas, vistaMinas } from './minas-vista';
-import { vistaEmpresas } from './empresas-recursos-vista';
-import { vistaPrecios } from './precios-vista';
+import { mirarMinas, vistaMina, vistaMinas } from './minas-vista';
+import { vistaDueno, vistaEmpresas } from './empresas-recursos-vista';
+import { vistaPrecio, vistaPrecios } from './precios-vista';
 import { pensarPlan, vistaIndustria } from './industria-vista';
 import { vistaRed } from './red-sectores';
-import { mirarSectores, sectoresDeLaFicha, vistaSectores } from './sectores-vista';
+import { mirarSectores, sectoresDeLaFicha, vistaSector, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
 import { contenidoVentanaPresupuesto, refrescarPresupuestoEnVivo } from './presupuesto-en-vivo';
@@ -1326,10 +1333,10 @@ export function abrirPantallaMapa(
   /** El sector que se ha parado o al que le faltan piezas (Fase 52). */
   const verSector = (rama: Rama) => ({
     texto: t('juego.ramas.pantalla.ver'),
-    ir: 'sectores/sectores',
+    ir: 'sectores/sector',
     alPulsar: () => {
       mirarSectores(partida!, partida!.jugador.paisId, rama);
-      void abrirElemento('sectores', 'sectores');
+      void abrirElemento('sectores', 'sector');
     },
   });
   const verPlanes = {
@@ -1358,11 +1365,11 @@ export function abrirPantallaMapa(
     const mercados = tipo === 'misionComercial' || tipo === 'seguroExportacion';
     return {
       texto: t(`juego.comercio.${mercados ? 'verMercados' : 'verSocio'}`),
-      ir: mercados ? 'politicaComercial/mercados' : 'comercio/socios',
+      ir: mercados ? 'politicaComercial/mercados' : 'comercio/socio',
       alPulsar: () => {
         mirarComercio(partida!, { socio: comercio?.con });
         if (mercados) void abrirElemento('politicaComercial', 'mercados');
-        else void abrirElemento('comercio', 'socios');
+        else void abrirElemento('comercio', 'socio');
       },
     };
   };
@@ -1980,24 +1987,23 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       },
       ciudades: () => mapa.listaCiudades,
     });
-    ponerContenidoPestana(
-      'regiones',
-      'territorio',
-      () =>
-        vistaRegiones({
-          ...gobierno,
-          lugares,
-          verEnElMapa: () => {
-            cerrarDespacho(true);
-            mapa.seleccionar(null);
-            selector.marcar('cambioPoblacion');
-            ponerCapa('cambioPoblacion');
-            const vista = lugares.lugares?.vista;
-            if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
-            reproducir('movimientosEnElMapa');
-          },
-        }).elemento,
-    );
+    const deRegiones = {
+      ...gobierno,
+      lugares,
+      verRegion: () => void abrirElemento('regiones', 'region'),
+      verEnElMapa: () => {
+        cerrarDespacho(true);
+        mapa.seleccionar(null);
+        selector.marcar('cambioPoblacion');
+        ponerCapa('cambioPoblacion');
+        const vista = lugares.lugares?.vista;
+        if (vista) mapa.encuadrarRegiones(partida.jugador.paisId, vista);
+        reproducir('movimientosEnElMapa');
+      },
+    };
+    ponerContenidoPestana('regiones', 'territorio', () => vistaRegiones(deRegiones).elemento);
+    ponerContenidoPestana('regiones', 'region', () => vistaRegion(deRegiones).elemento);
+    ponerContenidoPestana('regiones', 'plan', () => vistaPlanRegional(deRegiones).elemento);
     ponerContenidoPestana('consejo', 'orden', () => ordenDelDia(gobierno).elemento);
     ponerContenidoPestana('consejo', 'ministros', () => vistaMinistros(gobierno).elemento);
     ponerContenidoPestana(
@@ -2009,15 +2015,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     // Las reuniones (Fase 34): la agenda y con quién se puede hablar.
     ponerContenidoPestana('reuniones', 'agenda', () => vistaAgenda(reuniones).elemento);
     ponerContenidoPestana('reuniones', 'compromisos', () => vistaCompromisos(partida).elemento);
-    ponerContenidoPestana(
-      'reuniones',
-      'personajes',
-      () =>
-        vistaPersonajes({
-          partida,
-          acciones: (personaje) => [botonReunirse(personaje.id, { principal: true })],
-        }).elemento,
-    );
+    const dePersonajes = {
+      partida,
+      verPersonaje: () => void abrirElemento('reuniones', 'personaje'),
+      acciones: (personaje: Personaje) => [botonReunirse(personaje.id, { principal: true })],
+    };
+    ponerContenidoPestana('reuniones', 'personajes', () => vistaPersonajes(dePersonajes).elemento);
+    ponerContenidoPestana('reuniones', 'personaje', () => vistaPersonaje(dePersonajes).elemento);
     // Las acciones de cada ministerio (tarea f33-t2); en Presidencia, también dirigir el Gobierno.
     const accionesDelMinisterio = (ministerio: (typeof MINISTERIOS)[number]) =>
       vistaAcciones({
@@ -2151,11 +2155,12 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         abrirElemento('recursos', 'campo');
       }
     };
-    ponerContenidoPestana(
-      'recursos',
-      'minas',
-      () => vistaMinas({ ...gobierno, lugares, irARecurso, verRecurso }).elemento,
-    );
+    const deMinas = {
+      ...{ ...gobierno, lugares, irARecurso, verRecurso },
+      verMina: () => void abrirElemento('recursos', 'mina'),
+    };
+    ponerContenidoPestana('recursos', 'minas', () => vistaMinas(deMinas).elemento);
+    ponerContenidoPestana('recursos', 'mina', () => vistaMina(deMinas).elemento);
     ponerContenidoPestana(
       'recursos',
       'campo',
@@ -2166,19 +2171,16 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       pensarPlan(partida, rama);
       abrirElemento('sectores', 'planes');
     };
-    ponerContenidoPestana(
-      'sectores',
-      'sectores',
-      () =>
-        vistaSectores({
-          ...gobierno,
-          hacerPlan,
-          verEmpresa: (id) => {
-            mirarEmpresa(partida, id);
-            abrirElemento('sectores', 'empresas');
-          },
-        }).elemento,
-    );
+    const deSectores = {
+      ...{ ...gobierno, hacerPlan },
+      verSector: () => void abrirElemento('sectores', 'sector'),
+      verEmpresa: (id: string) => {
+        mirarEmpresa(partida, id);
+        abrirElemento('sectores', 'empresas');
+      },
+    };
+    ponerContenidoPestana('sectores', 'sectores', () => vistaSectores(deSectores).elemento);
+    ponerContenidoPestana('sectores', 'sector', () => vistaSector(deSectores).elemento);
     // Los planes industriales y las relaciones entre los sectores (Fase 53).
     ponerContenidoPestana(
       'sectores',
@@ -2194,7 +2196,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
           hacerPlan,
           verSector: (rama) => {
             mirarSectores(partida, partida.jugador.paisId, rama);
-            abrirElemento('sectores', 'sectores');
+            abrirElemento('sectores', 'sector');
           },
         }).elemento,
     );
@@ -2244,6 +2246,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     const deComercio = {
       ...gobierno,
       verEnElMapa: verComercioEnElMapa,
+      verSocio: () => void abrirElemento('comercio', 'socio'),
       irAMercados: () => void abrirElemento('politicaComercial', 'mercados'),
       irAContratos: () => void abrirElemento('comercio', 'contratos'),
       irAPolitica: () => void abrirElemento('politicaComercial', 'politica'),
@@ -2306,6 +2309,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         }).elemento,
     );
     ponerContenidoPestana('comercio', 'socios', () => vistaSocios(deComercio).elemento);
+    ponerContenidoPestana('comercio', 'socio', () => vistaSocio(deComercio).elemento);
     ponerContenidoPestana(
       'rutas',
       'rutas',
@@ -2399,12 +2403,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     );
     ponerContenidoPestana('politicaComercial', 'tratados', () => vistaTratados(gobierno).elemento);
     // De quién son las empresas y los precios del mundo (Fase 51).
-    ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(gobierno).elemento);
-    ponerContenidoPestana(
-      'recursos',
-      'precios',
-      () => vistaPrecios({ ...gobierno, irACombustibles: () => irARecurso('petroleo') }).elemento,
-    );
+    const deDuenos = {
+      ...gobierno,
+      verDueno: () => void abrirElemento('recursos', 'dueno'),
+    };
+    ponerContenidoPestana('recursos', 'empresas', () => vistaEmpresas(deDuenos).elemento);
+    ponerContenidoPestana('recursos', 'dueno', () => vistaDueno(deDuenos).elemento);
+    const dePrecios = {
+      ...gobierno,
+      irACombustibles: () => irARecurso('petroleo'),
+      verPrecio: () => void abrirElemento('recursos', 'precio'),
+    };
+    ponerContenidoPestana('recursos', 'precios', () => vistaPrecios(dePrecios).elemento);
+    ponerContenidoPestana('recursos', 'precio', () => vistaPrecio(dePrecios).elemento);
     ponerContenidoPestana(
       elementoDeMinisterio('industria'),
       'infraestructuras',
@@ -2728,7 +2739,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         () => capa?.id === 'recursos',
         (region, que) => {
           if (esMineral(que)) mirarMinas(partida, que, region);
-          abrirElemento('recursos', 'minas');
+          abrirElemento('recursos', esMineral(que) ? 'mina' : 'minas');
         },
       )
     : null;
@@ -3115,7 +3126,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
                       // (Y lo que se comercia con él: tarea f56-t2.)
                       ...comercioDeLaFicha(partida, pais!.id, (socio) => {
                         mirarComercio(partida, { socio });
-                        abrirElemento('comercio', 'socios');
+                        abrirElemento('comercio', 'socio');
                       }),
                     ],
                     historial: () => historialPais(partida, pais!.id, abrirNoticia),

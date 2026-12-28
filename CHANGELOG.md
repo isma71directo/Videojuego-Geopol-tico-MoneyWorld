@@ -7,6 +7,24 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.61.1 - 2026-12-28
+
+Desplegables en la lista de la izquierda, a petición del jugador.
+
+### Añadido
+
+- **Escoger en la lista:** al abrir una sección se despliegan debajo las organizaciones, los países, las regiones, los sectores, los recursos, los personajes o los socios comerciales. Las pestañas de la derecha son las de lo escogido, y la cabecera lo dice: «Organizaciones › Unión Europea».
+- **Mundo › Organizaciones:** primero las del país, y recogidas las demás. Cada una tiene su resumen, sus miembros, sus votaciones y lo que está en vigor.
+- **Diplomacia, Pactos y conflictos y Servicios secretos:** los países prioritarios, los más cercanos, los más alejados, los que tienen pactos o tensión y los que tienen agentes. Los demás se escogen en una lista.
+- **Regiones, Sectores, Recursos, Reuniones y Comercio:** lo mismo, con la cifra más útil de cada uno.
+- **«General»:** la primera línea reúne lo que es de todos a la vez.
+- Un punto naranja señala la línea que espera una decisión: un voto, una respuesta o una operación descubierta.
+
+### Cambiado
+
+- El plan de cada región tiene su propia pestaña.
+- Las visitas, los pactos en vigor, los países con agentes y las operaciones en marcha tienen su propia pestaña en «General».
+
 ## 0.61.0 - 2026-12-27
 
 Fase 60: servicios secretos y juego sucio.

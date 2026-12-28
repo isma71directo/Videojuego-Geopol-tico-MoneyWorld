@@ -4,6 +4,8 @@ import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
 import config from '../sim/config/recursos.json';
 import type { HechoRecursos } from '../sim/decidir-recursos';
+import type { Explotable } from '../sim/explotacion';
+import type { Partida } from '../sim/partida';
 import { esMineral, type Mineral, type Recurso } from '../sim/recursos-2010';
 import { nombreRegion } from '../sim/regiones';
 import { porCiento } from './gobierno-piezas';
@@ -153,3 +155,11 @@ export function cifrasDeRecursos(
   }
   return cifras;
 }
+
+/** El recurso que se mira: el mismo en las minas, en las empresas y en los precios. */
+let mirado: { partida: string; que?: Explotable } = { partida: '' };
+export function mirarRecurso(partida: Pick<Partida, 'id'>, que: Explotable): void {
+  mirado = { partida: partida.id, que };
+}
+export const recursoMirado = (partida: Pick<Partida, 'id'>): Explotable | undefined =>
+  mirado.partida === partida.id ? mirado.que : undefined;

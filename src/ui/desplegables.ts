@@ -14,7 +14,7 @@ export interface Linea {
   /** El nombre entero, para la cabecera (si en la lista va abreviado). */
   titulo?: string;
   /** Su icono o su bandera. */
-  dibujo: () => Element;
+  dibujo?: () => Element;
   /** Una cifra a la derecha, y si es buena o mala. */
   detalle?: string;
   tono?: 'bien' | 'mal' | undefined;

@@ -46,6 +46,7 @@ import {
   titulo,
   tonoDe,
 } from './gobierno-piezas';
+import { avisarLineas } from './desplegables';
 import { conSigno, nombrePais } from './hechos-vista';
 import { repartirMosaico } from './mosaico';
 import { emblemaDe, nombreEmpresa } from './nombres-empresas';
@@ -78,6 +79,14 @@ interface Mirada {
   nivel?: NivelAyuda;
 }
 let mirada: Mirada = { partida: '', pais: '' };
+/** De qué país son los sectores que se ven, y cuál se mira. */
+export function sectorMirado(partida: Partida): { pais: string; rama: Rama } {
+  if (mirada.partida !== partida.id) mirarSectores(partida);
+  const { pais, rama } = mirada;
+  return { pais, rama: rama ?? elMayor(filasDeRamas(partida, pais))?.rama ?? 'comercio' };
+}
+const elMayor = (filas: readonly FilaRama[]): FilaRama | undefined =>
+  filas.find((f) => f.rama !== 'publicos') ?? filas[0];
 /** Qué país y qué sector se miran (al abrir la pantalla desde otra). */
 export function mirarSectores(partida: Partida, pais = partida.jugador.paisId, rama?: Rama): void {
   mirada = { partida: partida.id, pais, ...(rama ? { rama } : {}) };
@@ -96,12 +105,19 @@ interface Contexto {
   verEmpresa: ((id: string) => void) | undefined;
 }
 
-export function vistaSectores(
-  opciones: Pick<OpcionesPanorama, 'partida' | 'decidir'> & {
-    hacerPlan?: (rama: Rama) => void;
-    verEmpresa?: (id: string) => void;
-  },
-): VistaRefrescable {
+export interface OpcionesSectores extends Pick<OpcionesPanorama, 'partida' | 'decidir'> {
+  hacerPlan?: (rama: Rama) => void;
+  verEmpresa?: (id: string) => void;
+  /** Abrir la pestaña del sector que se acaba de escoger; sin ella, el sector va en la misma. */
+  verSector?: () => void;
+}
+/** Todos los sectores: el mosaico, lo que se ha parado y la lista. */
+export const vistaSectores = (opciones: OpcionesSectores): VistaRefrescable =>
+  crear(opciones, opciones.verSector ? 'todos' : 'junto');
+/** Un sector: lo que hace falta para que crezca, quién lo usa y cómo ayudarlo. */
+export const vistaSector = (opciones: OpcionesSectores): VistaRefrescable => crear(opciones, 'uno');
+
+function crear(opciones: OpcionesSectores, que: 'todos' | 'uno' | 'junto'): VistaRefrescable {
   const { partida } = opciones;
   if (mirada.partida !== partida.id) mirarSectores(partida);
   const vista = crearVista('banco poblacion infra recursos sectores', (elemento) => {
@@ -124,7 +140,9 @@ export function vistaSectores(
       elegir: (rama) => {
         sonar('boton');
         mirada = { partida: partida.id, pais, rama };
+        if (que === 'todos') return opciones.verSector!();
         repintar();
+        avisarLineas();
       },
       mandar: (accion, sonido = 'presupuestoAprobado') => {
         sonar(sonido);
@@ -134,16 +152,19 @@ export function vistaSectores(
       },
     };
     const filas = filasDeRamas(partida, pais);
-    const elegida =
-      filas.find((f) => f.rama === mirada.rama) ??
-      filas.find((f) => f.rama !== 'publicos') ??
-      filas[0]!;
+    const elegida = filas.find((f) => f.rama === mirada.rama) ?? elMayor(filas)!;
+    // (Con el sector en su pestaña, en la de todos no hay ninguno escogido.)
+    const marcada = que === 'junto' ? elegida.rama : undefined;
     elemento.replaceChildren(
       elegirPais(partida, repintar),
-      ...(propio ? [lasCifras(contexto), ...lasCrisis(contexto)] : []),
-      elMosaico(contexto, filas, elegida.rama),
-      elSectorElegido(contexto, elegida),
-      laLista(contexto, filas, elegida.rama),
+      ...(que === 'uno'
+        ? [elSectorElegido(contexto, elegida)]
+        : [
+            ...(propio ? [lasCifras(contexto), ...lasCrisis(contexto)] : []),
+            elMosaico(contexto, filas, marcada),
+            ...(que === 'junto' ? [elSectorElegido(contexto, elegida)] : []),
+            laLista(contexto, filas, marcada),
+          ]),
     );
   });
   return vista;
@@ -172,6 +193,7 @@ function elegirPais(partida: Partida, repintar: () => void): HTMLElement {
     mirarSectores(partida, lista.value, mirada.rama);
     lista.blur();
     repintar();
+    avisarLineas();
   });
   return el('label', { class: 'sectores__pais' }, el('span', {}, t(`${v}.pais`)), lista);
 }
@@ -264,7 +286,7 @@ const tinte = (cambio: number, tope: number): number => Math.max(-1, Math.min(1,
 function elMosaico(
   { pais, elegir }: Contexto,
   filas: readonly FilaRama[],
-  elegida: Rama,
+  elegida: Rama | undefined,
 ): HTMLElement {
   const porAnio = filas.some((f) => f.cambio !== null);
   const teselas = repartirMosaico(
@@ -316,7 +338,7 @@ function elMosaico(
 const loQueCambia = (n: number): string =>
   n >= 9.95 ? `×${enteros(Math.round(1 + n))}` : cambioPorCiento(n);
 /** «24 %»; si es poco, con un decimal. */
-const enPartes = (n: number): string =>
+export const enPartes = (n: number): string =>
   n >= 0.0995 ? porCiento(n) : `${(100 * n).toFixed(1).replace('.', ',')} %`;
 
 // ── Un sector ──
@@ -723,7 +745,11 @@ function losQueMasHacen(
 
 // ── Todos ──
 
-function laLista({ elegir }: Contexto, filas: readonly FilaRama[], elegida: Rama): HTMLElement {
+function laLista(
+  { elegir }: Contexto,
+  filas: readonly FilaRama[],
+  elegida: Rama | undefined,
+): HTMLElement {
   const porAnio = filas.some((f) => f.cambio !== null);
   return el(
     'section',

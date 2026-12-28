@@ -292,7 +292,7 @@ function losPaises({ opciones, partida }: Contexto, socios: Socios): HTMLElement
               () => {
                 sonar('pestana');
                 mirarComercio(partida, { socio: s.pais });
-                opciones.irASocios();
+                (opciones.verSocio ?? opciones.irASocios)();
               },
               { class: 'resumen-comercio__pais', 'data-foco': `${que}-${s.pais}` },
             );

@@ -74,6 +74,8 @@ type Orden = (typeof ORDENES)[number];
 export interface OpcionesComercio extends OpcionesGobierno {
   /** Enseñar en el mapa el comercio, y a ese país. */
   verEnElMapa?: (socio?: string) => void;
+  /** Abrir la pestaña del socio que se acaba de escoger; sin ella, va en la misma. */
+  verSocio?: () => void;
   /** Abrir la pestaña de las misiones. */
   irAMercados?: () => void;
   /** Abrir la de los contratos (Fase 57). */
@@ -103,6 +105,14 @@ export function mirarComercio(partida: Partida, { con, socio }: { con?: string; 
   const m = alDia(partida);
   if (con) m.con = con;
   if (socio) m.socio = socio;
+}
+
+/** El socio que se mira: al empezar, al que más se le vende. */
+export function socioMirado(partida: Partida): string {
+  const m = alDia(partida);
+  if (m.socio) return m.socio;
+  const { lista = [] } = sociosDe(partida, partida.jugador.paisId, mirarElMundo(partida)) ?? {};
+  return [...lista].sort((a, b) => b.vende - a.vende)[0]?.pais ?? '';
 }
 
 interface Contexto {
@@ -155,8 +165,15 @@ export const vistaSocios = (opciones: OpcionesComercio): VistaRefrescable =>
       lasCifras(contexto, socios),
       losSocios(contexto, socios),
       deQuienSeDepende(contexto, socios),
-      ...elDetalle(contexto, socios),
+      ...(opciones.verSocio ? [] : elDetalle(contexto, socios, mirada.socio)),
     ];
+  });
+/** Un socio: lo que se le vende y se le compra, y por qué ha cambiado. */
+export const vistaSocio = (opciones: OpcionesComercio): VistaRefrescable =>
+  crear(opciones, (contexto) => {
+    const socios = sociosDe(contexto.partida, contexto.pais, contexto.mundo)!;
+    const suyo = elDetalle(contexto, socios, socioMirado(contexto.partida));
+    return suyo.length ? suyo : [nota(t(`${v}.detalle.nada`))];
   });
 export const vistaMercados = (opciones: OpcionesComercio): VistaRefrescable =>
   crear(opciones, (contexto) => [lasMisiones(contexto), laMision(contexto), elSeguro(contexto)]);
@@ -266,7 +283,8 @@ function cambioDelSocio({ estado, mundo }: Contexto, socio: string): number {
 function losSocios(contexto: Contexto, socios: Socios): HTMLElement {
   const { repintar } = contexto;
   const s = `${v}.socios`;
-  const { orden, todos, socio } = mirada;
+  const { orden, todos } = mirada;
+  const socio = contexto.opciones.verSocio ? undefined : mirada.socio;
   const porVentas = [...socios.lista].sort((a, b) => b.vende - a.vende);
   const ordenados = [...socios.lista].sort((a, b) =>
     orden === 'saldo'
@@ -308,9 +326,11 @@ function losSocios(contexto: Contexto, socios: Socios): HTMLElement {
     );
     ver.addEventListener('click', () => {
       sonar('pestana');
-      if (mirada.socio === x.pais) delete mirada.socio;
+      const { verSocio } = contexto.opciones;
+      if (mirada.socio === x.pais && !verSocio) delete mirada.socio;
       else mirada.socio = x.pais;
-      repintar();
+      if (verSocio) verSocio();
+      else repintar();
     });
     return el(
       'tr',
@@ -407,9 +427,9 @@ const verMapa = ({ opciones }: Contexto, socio?: string): HTMLElement[] =>
 
 // ── Un país ──
 
-function elDetalle(contexto: Contexto, socios: Socios): HTMLElement[] {
+function elDetalle(contexto: Contexto, socios: Socios, cual: string | undefined): HTMLElement[] {
   const { opciones, partida, pais, estado, mundo } = contexto;
-  const suyo = socios.lista.find((x) => x.pais === mirada.socio);
+  const suyo = socios.lista.find((x) => x.pais === cual);
   if (!suyo) return [];
   const d = `${v}.detalle`;
   const con = suyo.pais;

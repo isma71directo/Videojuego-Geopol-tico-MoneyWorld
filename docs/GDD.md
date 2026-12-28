@@ -2094,6 +2094,11 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
 - Cada sección se abre por la primera pestaña que ya tiene contenido y recuerda la última que se miró; las vacías se ven apagadas.
 - En la lista, cada ministerio lleva la calidad de su servicio. A la derecha: las cifras del país con su tendencia, lo decidido que aún no vale con su día y los accesos a Presupuesto, Impuestos, Deuda, Economía y Efectos.
 - La barra superior enseña las mismas cifras con el despacho cerrado.
+- **Desplegables (v0.61.1, petición del jugador, 27/12/2026):** cuando una sección trata de varias cosas iguales (organizaciones, países, regiones, sectores, recursos, personajes, socios…), se escogen en la lista de la izquierda, debajo de su sección, y las pestañas del centro son **solo las de lo escogido**. La cabecera lo dice («Organizaciones › Unión Europea»). Reglas para todas las pantallas que vengan:
+  - Primero va lo del país (sus organizaciones, sus regiones) o lo más útil; lo demás, en grupos recogidos o en una lista.
+  - Lo que es de todos a la vez va en la primera línea, «General», con sus propias pestañas.
+  - Cada línea lleva una cifra (la relación, lo que pesa, la opinión…) y un punto naranja si espera una decisión.
+  - Los enlaces de noticias, avisos, agenda y mapa abren directamente la línea y la pestaña que tocan.
 
 **Pantallas**
 1. **Inicio:** nueva partida, cargar, ajustes, enlace a la Hoja de ruta, versión del juego.
@@ -4143,6 +4148,7 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 27/12/2026 | Los demás países también espían y atacan; los agentes que protegen el país los descubren, y se los expulsa, detiene o vigila | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
 | 27/12/2026 | Los agentes presos se pueden cambiar, soltar o traer pagando, y un ataque con autor conocido es motivo para presionar a ese país | Mecánica añadida: da una salida a los agentes perdidos y algo que ganar al detener a los de fuera. | 6.21, 6.19 |
 | 27/12/2026 | La ventana de una noticia lleva un botón a la pantalla donde se decide | Algunas noticias pedían una respuesta y no decían dónde; el jugador quiere tenerlo todo a un clic. | 8 |
+| 28/12/2026 | Desplegables en la lista del despacho: se escoge la organización, el país, la región, el sector… y las pestañas son las de lo escogido; lo común va en «General». Regla para todas las pantallas nuevas | Petición del jugador (27/12/2026): sin ellos no quedaba claro de qué se estaba viendo cada pestaña. | 7 |
 
 ---
 

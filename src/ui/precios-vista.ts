@@ -38,7 +38,14 @@ import {
 import { conSigno, nombrePais } from './hechos-vista';
 import { cantidadDeRecurso } from './minas-vista';
 import { porUnidad } from './nombres-infraestructuras';
-import { cantidadDe, enFrase, ICONO_RECURSO, nombreRecurso } from './nombres-recursos';
+import {
+  cantidadDe,
+  enFrase,
+  ICONO_RECURSO,
+  mirarRecurso,
+  nombreRecurso,
+  recursoMirado,
+} from './nombres-recursos';
 import { eleccion } from './obras-piezas';
 import type { OpcionesPanorama } from './panorama-infra';
 import { aplicarODeshacer, celda } from './tabla-regional';
@@ -54,7 +61,6 @@ const TONELADAS: Record<string, number> = { t: 1, kt: 1e3, Mt: 1e6 };
 
 interface Mirada {
   partida: string;
-  que?: Explotable;
   veto?: boolean;
   meses?: number;
   /** Los meses que tenía la serie la última vez que se dibujó, para mover solo lo nuevo. */
@@ -62,11 +68,14 @@ interface Mirada {
 }
 let mirada: Mirada = { partida: '' };
 export function mirarPrecios(partida: Partida, que?: Explotable): void {
-  mirada = { partida: partida.id, ...(que ? { que } : {}) };
+  mirada = { partida: partida.id };
+  if (que) mirarRecurso(partida, que);
 }
 
 export interface OpcionesPrecios extends Pick<OpcionesPanorama, 'partida' | 'decidir'> {
   irACombustibles: () => void;
+  /** Abrir la pestaña del recurso que se acaba de escoger; sin ella, va en la misma. */
+  verPrecio?: () => void;
 }
 interface Contexto {
   opciones: OpcionesPrecios;
@@ -92,7 +101,13 @@ const valorDe = (que: Explotable, precio: number): number => {
   return tonelada > 3e5 ? tonelada / 1000 : tonelada;
 };
 
-export function vistaPrecios(opciones: OpcionesPrecios): VistaRefrescable {
+/** Los precios de todos los recursos. */
+export const vistaPrecios = (opciones: OpcionesPrecios): VistaRefrescable =>
+  crear(opciones, opciones.verPrecio ? 'todos' : 'junto');
+/** El de uno: cómo ha cambiado, quién lo vende y lo que se guarda. */
+export const vistaPrecio = (opciones: OpcionesPrecios): VistaRefrescable => crear(opciones, 'uno');
+
+function crear(opciones: OpcionesPrecios, parte: 'todos' | 'uno' | 'junto'): VistaRefrescable {
   const { partida } = opciones;
   if (mirada.partida !== partida.id) mirarPrecios(partida);
   const vista = crearVista('banco poblacion infra energia internet casas recursos', (elemento) => {
@@ -117,12 +132,16 @@ export function vistaPrecios(opciones: OpcionesPrecios): VistaRefrescable {
     };
     const filas = preciosDeHoy(partida, partida.jugador.paisId);
     const orden = [...filas].sort((a, b) => Math.abs(b.vale) - Math.abs(a.vale));
-    const elegida = filas.find((f) => f.que === mirada.que) ?? orden[0]!;
+    const elegida = filas.find((f) => f.que === recursoMirado(partida)) ?? orden[0]!;
     elemento.replaceChildren(
-      laCinta(filas),
-      lasCifras(contexto, filas),
-      laLista(contexto, orden, elegida.que),
-      elRecurso(contexto, elegida),
+      ...(parte === 'uno'
+        ? []
+        : [
+            laCinta(filas),
+            lasCifras(contexto, filas),
+            laLista(contexto, orden, parte === 'junto' ? elegida.que : undefined),
+          ]),
+      ...(parte === 'todos' ? [] : [elRecurso(contexto, elegida)]),
     );
   });
   return vista;
@@ -195,9 +214,9 @@ function elPrecioEnDos(texto: string): HTMLElement {
 }
 
 function laLista(
-  { repintar, estado }: Contexto,
+  { opciones, repintar, estado }: Contexto,
   filas: readonly FilaPrecio[],
-  elegido: Explotable,
+  elegido: Explotable | undefined,
 ): HTMLElement {
   return el(
     'section',
@@ -237,8 +256,9 @@ function laLista(
                   nombreRecurso(f.que),
                   () => {
                     sonar('boton');
-                    mirada = { partida: mirada.partida, que: f.que };
-                    repintar();
+                    mirarPrecios(opciones.partida, f.que);
+                    if (opciones.verPrecio) opciones.verPrecio();
+                    else repintar();
                   },
                   {
                     class: 'regiones__nombre',

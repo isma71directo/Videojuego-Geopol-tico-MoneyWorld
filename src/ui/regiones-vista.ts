@@ -37,6 +37,7 @@ import { esCentral } from '../sim/energia-2010';
 import { conInfraestructuras, INFRA, porRegiones, TIPOS_INFRA } from '../sim/infraestructuras';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
+import { avisarLineas } from './desplegables';
 import { el } from './dom';
 import { boton, cambioPorCiento, cifra, nota, porCiento, titulo, tonoDe } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
@@ -74,6 +75,8 @@ export interface OpcionesRegiones {
   lugares: ReturnType<typeof crearLugares>;
   /** Enseñar los movimientos en el mapa del mundo (tarea f36-t3). */
   verEnElMapa?: () => void;
+  /** Abrir la pestaña de la región que se acaba de escoger; sin ella, la región va en la misma. */
+  verRegion?: () => void;
 }
 
 type Columna = 'nombre' | 'hab' | 'cambio' | 'renta' | 'paro';
@@ -93,6 +96,21 @@ const nueva = (partida: string): Mirada => ({
   orden: 'cambio',
 });
 let mirada: Mirada = nueva('');
+/** La región que se mira: al empezar, la que más población pierde. */
+export function regionMirada(partida: Partida): string {
+  if (mirada.partida !== partida.id) mirada = nueva(partida.id);
+  const estado = partida.paises[partida.jugador.paisId];
+  if (!conTerritorio(estado)) return '';
+  if (!mirada.region || !estado.territorio.regiones[mirada.region]) {
+    const crece = creceAlAnio(estado);
+    mirada.region = Object.keys(crece).sort((a, b) => crece[a]! - crece[b]!)[0]!;
+  }
+  return mirada.region;
+}
+export function mirarRegion(partida: Partida, region: string): void {
+  if (mirada.partida !== partida.id) mirada = nueva(partida.id);
+  mirada.region = region;
+}
 
 /** Lo que ha cambiado la población de cada región desde 2010 (tanto por uno). */
 export function cambioDesde2010(
@@ -537,7 +555,19 @@ function laTabla(
 
 // ── La vista ──
 
-export function vistaRegiones(opciones: OpcionesRegiones): VistaRefrescable {
+/** Las de todo el país: las cifras, el mapa, el reparto de la inversión y la tabla. */
+export const vistaRegiones = (opciones: OpcionesRegiones): VistaRefrescable =>
+  crear(opciones, opciones.verRegion ? 'todas' : 'junto');
+/** Una región: cómo le va y sus edificios. */
+export const vistaRegion = (opciones: OpcionesRegiones): VistaRefrescable => crear(opciones, 'una');
+/** El plan de una región: el que hay en marcha, o uno nuevo. */
+export const vistaPlanRegional = (opciones: OpcionesRegiones): VistaRefrescable =>
+  crear(opciones, 'plan');
+
+function crear(
+  opciones: OpcionesRegiones,
+  que: 'todas' | 'una' | 'plan' | 'junto',
+): VistaRefrescable {
   const { partida, lugares } = opciones;
   const pais = partida.jugador.paisId;
   if (mirada.partida !== partida.id) mirada = nueva(partida.id);
@@ -557,46 +587,65 @@ export function vistaRegiones(opciones: OpcionesRegiones): VistaRefrescable {
       cine.pasando = null;
       vista.actualizar();
     };
-    const crece = creceAlAnio(estado);
-    // (Al abrir, la región que más gente pierde.)
-    if (!mirada.region || !estado.territorio.regiones[mirada.region]) {
-      mirada.region = Object.keys(crece).sort((a, b) => crece[a]! - crece[b]!)[0]!;
-    }
-    const region = mirada.region;
+    const region = regionMirada(partida);
     const elegir = (id: string): void => {
       mirada.region = id;
+      if (que === 'todas') return opciones.verRegion!();
       repintar();
+      avisarLineas();
     };
     const plan = estado.territorio.planes.find((p) => p.region === region);
+    const suPlan = (): HTMLElement[] =>
+      plan
+        ? planEnMarcha(opciones, estado, plan, repintar)
+        : planNuevo(opciones, estado, region, repintar);
+    if (que === 'plan') {
+      elemento.replaceChildren(
+        el(
+          'section',
+          { class: 'banco__panel regiones__region' },
+          titulo(t(`${r}.plan.titulo`)),
+          ...suPlan(),
+        ),
+      );
+      return;
+    }
+    const mapa = elMapa(opciones, estado, pais, elegir, repintar, cine, que !== 'todas');
+    const suya = (): HTMLElement =>
+      el(
+        'div',
+        { class: 'regiones__region' },
+        titulo(nombreRegion(region)),
+        lasDeLaRegion(estado, pais, region),
+        ...susEdificios(partida, estado, region),
+        ...(que === 'una'
+          ? []
+          : [el('h4', { class: 'regiones__plan' }, t(`${r}.plan.titulo`)), ...suPlan()]),
+      );
     elemento.replaceChildren(
-      lasCifras(estado),
+      ...(que === 'una' ? [] : [lasCifras(estado)]),
       el(
         'section',
         { class: 'banco__panel', 'aria-label': t(`${r}.mapa.titulo`) },
-        el(
-          'div',
-          { class: 'poblacion__cuerpo' },
-          elMapa(opciones, estado, pais, elegir, repintar, cine),
-          el(
-            'div',
-            { class: 'regiones__region' },
-            titulo(nombreRegion(region)),
-            lasDeLaRegion(estado, pais, region),
-            ...susEdificios(partida, estado, region),
-            el('h4', { class: 'regiones__plan' }, t(`${r}.plan.titulo`)),
-            ...(plan
-              ? planEnMarcha(opciones, estado, plan, repintar)
-              : planNuevo(opciones, estado, region, repintar)),
-          ),
-        ),
+        que === 'todas'
+          ? mapa
+          : el(
+              'div',
+              { class: 'poblacion__cuerpo' },
+              ...(que === 'una' ? [suya(), mapa] : [mapa, suya()]),
+            ),
       ),
-      elReparto(opciones, estado, (mueve) => (seMueve = mueve), repintar),
-      el(
-        'section',
-        { class: 'banco__panel', 'aria-label': t(`${r}.tabla.titulo`) },
-        titulo(t(`${r}.tabla.titulo`), Object.keys(crece).length),
-        laTabla(estado, pais, elegir, repintar),
-      ),
+      ...(que === 'una'
+        ? []
+        : [
+            elReparto(opciones, estado, (mueve) => (seMueve = mueve), repintar),
+            el(
+              'section',
+              { class: 'banco__panel', 'aria-label': t(`${r}.tabla.titulo`) },
+              titulo(t(`${r}.tabla.titulo`), Object.keys(estado.territorio.regiones).length),
+              laTabla(estado, pais, elegir, repintar),
+            ),
+          ]),
     );
   });
   if (!lugares.lugares) lugares.pedir().then(vista.actualizar, () => undefined);
@@ -672,8 +721,10 @@ function elMapa(
   elegir: (region: string) => void,
   repintar: () => void,
   cine: Cine,
+  conElegida: boolean,
 ): HTMLElement {
-  const { que, region } = mirada;
+  const { que } = mirada;
+  const region = conElegida ? mirada.region : undefined;
   const { regiones } = estado.territorio;
   const suyos = (valor: (id: string) => number): Record<string, number> =>
     Object.fromEntries(Object.keys(regiones).map((id) => [id, valor(id)]));
@@ -704,15 +755,6 @@ function elMapa(
       alElegir: elegir,
       ...(que === 'cambio' ? { caminos: flujosEntreRegiones(estado, CAMINOS) } : {}),
     });
-  const lista = el(
-    'select',
-    { class: 'lugar__lista', 'aria-label': t(`${r}.mapa.lista`), 'data-foco': 'regiones-lista' },
-    ...Object.keys(regiones)
-      .sort((a, b) => nombreRegion(a).localeCompare(nombreRegion(b), 'es'))
-      .map((id) => el('option', { value: id }, nombreRegion(id))),
-  ) as HTMLSelectElement;
-  lista.value = region ?? '';
-  lista.addEventListener('change', () => elegir(lista.value));
   return el(
     'div',
     { class: 'lugar regiones__mapa' },
@@ -754,6 +796,5 @@ function elMapa(
           ),
         )
       : null,
-    lista,
   );
 }

@@ -1,24 +1,47 @@
 /** Lo que se escoge en la lista del despacho en cada sección de una partida (`desplegables.ts`). */
 import { icono } from '../av/iconos';
+import { dolares } from '../compartido/formato';
 import { t } from '../i18n';
+import { mirarElMundo, sociosDe } from '../sim/comercio';
+import { solicitudDe } from '../sim/agenda-reuniones';
 import { prioritariosDe } from '../sim/decidir-imagen';
+import { EXPLOTABLES, type Explotable } from '../sim/explotacion';
 import { esMiembro, FICHAS_ORG, ORGS, type Org } from '../sim/organizaciones';
 import { elOtro, pactosDe } from '../sim/pactos-paises';
 import type { Partida } from '../sim/partida';
+import { idDelLider, opinionDe, type IdPersonaje } from '../sim/personajes';
+import type { Rama } from '../sim/ramas';
+import { esMineral } from '../sim/recursos-2010';
+import { conTerritorio, creceAlAnio, nombreRegion } from '../sim/regiones';
 import { relacionEntre, relacionesDe } from '../sim/relaciones';
+import { resumenDeRecursos, type FilaRecurso } from '../sim/resumen-recursos';
+import { filasDeRamas } from '../sim/resumen-ramas';
 import { tensionEntre } from '../sim/tension';
+import { mirarComercio, socioMirado } from './comercio-vista';
 import {
   conGeneral,
+  GENERAL,
   ponerDesplegable,
   type Desplegable,
   type GrupoLineas,
   type Linea,
 } from './desplegables';
 import { bandera, elMirado, entero, mirarRelacion } from './diplomacia-vista';
-import { porCiento, tonoDe } from './gobierno-piezas';
+import { mirarEmpresas } from './empresas-recursos-vista';
+import { nombreCorto } from './entradas-agenda';
+import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
+import { mirarMinas } from './minas-vista';
 import { ICONO_CLASE_ORG, laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
+import { ICONO_RAMA, nombreRama } from './nombres-ramas';
+import { ICONO_RECURSO, nombreRecurso, recursoMirado } from './nombres-recursos';
 import { mirarDentro, seMiraDentro } from './operaciones-vista';
+import { ICONO_CLASE, quienEs } from './personajes-piezas';
+import { mirarPersonaje, otrosLideres, personajeMirado, personajesDe } from './personajes-vista';
+import { mirarPrecios } from './precios-vista';
+import { GRUPOS } from './red-sectores';
+import { mirarRegion, regionMirada } from './regiones-vista';
+import { enPartes, mirarSectores, sectorMirado } from './sectores-vista';
 import { faltaElVoto } from './votaciones-vista';
 
 /** Mundo › Organizaciones: primero las del país. */
@@ -78,7 +101,7 @@ function dePaises(partida: Partida, elemento: string, opciones: DePaises): Despl
     avisa: opciones.avisa?.(pais),
   });
   const base = conGeneral({
-    general: { nombre: t(`${d}.general`), dibujo: () => icono('mundo') },
+    general: general(),
     delGeneral: opciones.delGeneral,
     deLaLinea: opciones.deLaLinea,
     mirada: () => (propio?.elegida() ? paisId : mirado()),
@@ -212,8 +235,226 @@ function losPaises(partida: Partida): void {
   });
 }
 
+// ── Regiones, sectores, recursos, personajes y socios ──
+
+const g = 'juego.desplegables';
+/** La primera línea de una sección, con el mismo icono en todas. */
+const general = () => ({ nombre: t(`${d}.general`), dibujo: () => icono('mundo') });
+const grupoDe = (id: string, lineas: readonly Linea[], cerrado = false): GrupoLineas[] =>
+  lineas.length ? [{ id, titulo: t(`${g}.${id}`), lineas, cerrado }] : [];
+const porAnio = (n: number): Pick<Linea, 'detalle' | 'tono'> => ({
+  detalle: cambioPorCiento(n),
+  tono: Math.abs(n) < 0.0005 ? undefined : tonoDe(n),
+});
+
+/** Política › Regiones: las que tienen un plan y las demás, con lo que gana o pierde cada una al año. */
+function lasRegiones(partida: Partida): void {
+  const estado = () => partida.paises[partida.jugador.paisId];
+  ponerDesplegable(
+    'regiones',
+    conGeneral({
+      general: general(),
+      delGeneral: ['territorio', 'regiones', 'independentismo'],
+      deLaLinea: ['region', 'plan'],
+      mirada: () => regionMirada(partida),
+      mirar: (id) => mirarRegion(partida, id),
+      grupos: () => {
+        const suyo = estado();
+        if (!conTerritorio(suyo)) return [];
+        const crece = creceAlAnio(suyo);
+        const { regiones, planes } = suyo.territorio;
+        const conPlan = new Set(planes.map((x) => x.region));
+        const lineas = Object.keys(regiones)
+          .sort((x, y) => nombreRegion(x).localeCompare(nombreRegion(y), 'es'))
+          .map((id) => ({
+            ...{ id, nombre: nombreRegion(id) },
+            ...porAnio(crece[id]!),
+          }));
+        return [
+          ...grupoDe(
+            'conPlan',
+            lineas.filter((x) => conPlan.has(x.id)),
+          ),
+          ...grupoDe(
+            conPlan.size ? 'sinPlan' : 'regiones',
+            lineas.filter((x) => !conPlan.has(x.id)),
+          ),
+        ];
+      },
+    }),
+  );
+}
+
+/** Economía › Sectores: los veintiocho, en sus tres grupos, con lo que pesa cada uno. */
+function losSectores(partida: Partida): void {
+  ponerDesplegable(
+    'sectores',
+    conGeneral({
+      general: general(),
+      delGeneral: ['sectores', 'planes', 'red', 'empresas', 'inversion'],
+      deLaLinea: ['sector'],
+      mirada: () => sectorMirado(partida).rama,
+      mirar: (id) => mirarSectores(partida, sectorMirado(partida).pais, id as Rama),
+      grupos: () => {
+        const filas = new Map(
+          filasDeRamas(partida, sectorMirado(partida).pais).map((f) => [f.rama, f]),
+        );
+        return (Object.entries(GRUPOS) as [string, readonly Rama[]][]).flatMap(([id, ramas]) =>
+          grupoDe(
+            id,
+            ramas
+              .flatMap((rama) => filas.get(rama) ?? [])
+              .sort((x, y) => y.valor - x.valor)
+              .map((f) => ({
+                ...{ id: f.rama, nombre: nombreRama(f.rama) },
+                dibujo: () => icono(ICONO_RAMA[f.rama]),
+                detalle: enPartes(f.parte),
+                avisa: f.parado > 0 ? t(`${g}.parado`) : undefined,
+              })),
+            true,
+          ),
+        );
+      },
+    }),
+  );
+}
+
+/** Economía › Recursos: los que tiene el país y los demás, que solo se compran. */
+function losRecursos(partida: Partida): void {
+  const { paisId } = partida.jugador;
+  const suyos = (): FilaRecurso[] =>
+    resumenDeRecursos(partida, paisId)
+      .filter((f) => (EXPLOTABLES as readonly string[]).includes(f.que))
+      .sort((x, y) => y.vale - x.vale || y.mundoQueda - x.mundoQueda);
+  const linea = (que: Explotable, detalle?: string): Linea => ({
+    ...{ id: que, nombre: nombreRecurso(que), dibujo: () => icono(ICONO_RECURSO[que]) },
+    ...(detalle ? { detalle } : {}),
+  });
+  ponerDesplegable(
+    'recursos',
+    conGeneral({
+      general: general(),
+      delGeneral: ['minas', 'campo', 'empresas', 'precios'],
+      deLaLinea: (que) => {
+        const tiene = suyos().some((f) => f.que === que);
+        // (El petróleo y el gas se sacan en «Infraestructuras › Energía».)
+        return [...(tiene ? [...(esMineral(que) ? ['mina'] : []), 'dueno'] : []), 'precio'];
+      },
+      mirada: () => recursoMirado(partida) ?? suyos()[0]?.que ?? 'petroleo',
+      mirar: (id) => {
+        const que = id as Explotable;
+        mirarMinas(partida);
+        mirarEmpresas(partida);
+        mirarPrecios(partida, que);
+      },
+      grupos: () => {
+        const tiene = suyos();
+        return [
+          ...grupoDe(
+            'suyos',
+            tiene.map((f) =>
+              linea(f.que as Explotable, f.vale >= 1e5 ? dolares(f.vale) : undefined),
+            ),
+          ),
+          ...grupoDe(
+            'faltan',
+            EXPLOTABLES.filter((que) => !tiene.some((f) => f.que === que)).map((que) => linea(que)),
+            true,
+          ),
+        ];
+      },
+    }),
+  );
+}
+
+/** Gobierno › Reuniones: con quién se puede hablar, con lo que piensa del Gobierno (de 0 a 100). */
+function losPersonajes(partida: Partida): void {
+  const grupos = ['pais', 'gobierno', 'mundo'] as const;
+  ponerDesplegable(
+    'reuniones',
+    conGeneral({
+      general: general(),
+      delGeneral: ['agenda', 'compromisos', 'personajes'],
+      deLaLinea: ['personaje'],
+      mirada: () => personajeMirado(partida)?.id ?? GENERAL,
+      mirar: (id) => mirarPersonaje((id in partida.paises ? idDelLider(id) : id) as IdPersonaje),
+      grupos: () => {
+        const pide = solicitudDe(partida)?.con;
+        return grupos.flatMap((id) =>
+          grupoDe(
+            `personajes_${id}`,
+            personajesDe(partida, id).map((x) => {
+              const quien = quienEs(x);
+              const opinion = Math.round(opinionDe(partida, x));
+              return {
+                ...{ id: x.id, nombre: nombreCorto(x.id), titulo: quien.nombre },
+                dibujo: () => (x.clase === 'lider' ? bandera(x.pais) : icono(ICONO_CLASE[x.clase])),
+                ...{ detalle: String(opinion), tono: tonoDe(Math.trunc((opinion - 50) / 15)) },
+                avisa: pide === x.id ? t(`${g}.pideHablar`) : undefined,
+              };
+            }),
+            id !== 'pais',
+          ),
+        );
+      },
+      otras: { texto: t(`${d}.otro`), opciones: () => otrosLideres(partida) },
+    }),
+  );
+}
+/** Economía › Comercio: a quién se le vende más y a quién se le compra más. */
+function losSociosDelPais(partida: Partida): void {
+  const { paisId } = partida.jugador;
+  const socios = () => {
+    const x = sociosDe(partida, paisId, mirarElMundo(partida));
+    return { vende: x?.vende ?? 1, compra: x?.compra ?? 1, lista: x?.lista ?? [] };
+  };
+  ponerDesplegable(
+    'comercio',
+    conGeneral({
+      general: general(),
+      delGeneral: ['resumen', 'mundial', 'contratos', 'encargos', 'reservas', 'socios'],
+      deLaLinea: ['socio'],
+      mirada: () => socioMirado(partida),
+      mirar: (socio) => mirarComercio(partida, { socio }),
+      grupos: () => {
+        const suyos = socios();
+        const los = (que: 'vende' | 'compra') =>
+          [...suyos.lista].sort((x, y) => y[que] - x[que]).slice(0, CUANTOS);
+        const linea =
+          (que: 'vende' | 'compra') =>
+          (x: (typeof suyos.lista)[number]): Linea => ({
+            ...{ id: x.pais, nombre: nombrePais(x.pais), dibujo: () => bandera(x.pais) },
+            detalle: porCiento(x[que] / Math.max(1, suyos[que])),
+          });
+        const clientes = los('vende');
+        const ids = new Set(clientes.map((x) => x.pais));
+        const proveedores = los('compra').filter((x) => !ids.has(x.pais));
+        proveedores.forEach((x) => ids.add(x.pais));
+        const mirado = suyos.lista.find((x) => x.pais === socioMirado(partida));
+        return [
+          ...(mirado && !ids.has(mirado.pais) ? grupoDe('escogido', [linea('vende')(mirado)]) : []),
+          ...grupoDe('clientes', clientes.map(linea('vende'))),
+          ...grupoDe('proveedores', proveedores.map(linea('compra'))),
+        ];
+      },
+      otras: {
+        texto: t(`${d}.otro`),
+        opciones: () =>
+          socios()
+            .lista.map(({ pais }): [string, string] => [pais, nombrePais(pais)])
+            .sort((x, y) => x[1].localeCompare(y[1], 'es')),
+      },
+    }),
+  );
+}
+
 /** Pone los de todas las secciones. */
 export function ponerDesplegables(partida: Partida): void {
   lasOrganizaciones(partida);
   losPaises(partida);
+  lasRegiones(partida);
+  losSectores(partida);
+  losRecursos(partida);
+  losPersonajes(partida);
+  losSociosDelPais(partida);
 }

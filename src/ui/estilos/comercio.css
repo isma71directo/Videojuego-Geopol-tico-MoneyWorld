@@ -217,8 +217,10 @@
   font-size: 1.15rem;
 }
 
-.comercio__cabeza h3 {
+.comercio__cabeza :is(h3, .gob__titulo) {
   margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .comercio__dos {

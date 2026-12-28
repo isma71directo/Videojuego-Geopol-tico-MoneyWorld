@@ -11,7 +11,14 @@ import type { EstadoConTerritorio } from '../src/sim/regiones';
 import { contenidoPanelRegion, type ConjuntoRegiones } from '../src/ui/ficha-region';
 import type { crearLugares } from '../src/ui/lugares-accion';
 import { regionesEnVivo } from '../src/ui/regiones-en-vivo';
-import { cambioDesde2010, textoReparto, vistaRegiones } from '../src/ui/regiones-vista';
+import {
+  cambioDesde2010,
+  regionMirada,
+  textoReparto,
+  vistaPlanRegional,
+  vistaRegion,
+  vistaRegiones,
+} from '../src/ui/regiones-vista';
 
 const leer = <T>(ruta: string): T => JSON.parse(readFileSync(ruta, 'utf8')) as T;
 const { paises } = leer<ConjuntoPaises>('public/data/paises-2010.json');
@@ -118,7 +125,7 @@ describe('Política › Regiones', () => {
     }
   });
 
-  it('se elige una región en el mapa, en la lista o en la tabla', () => {
+  it('se elige una región en el mapa o en la tabla', () => {
     const { raiz, pulsar } = montar();
     const elegida = (): string | null | undefined =>
       raiz.querySelector('.regiones__region .gob__titulo')?.textContent;
@@ -128,10 +135,30 @@ describe('Política › Regiones', () => {
     expect(elegida()).toBe('Galicia');
     pulsar('region-ESP-canarias');
     expect(elegida()).toBe('Canarias');
-    const lista = raiz.querySelector<HTMLSelectElement>('[data-foco="regiones-lista"]')!;
-    lista.value = 'ESP-extremadura';
-    lista.dispatchEvent(new Event('change'));
-    expect(elegida()).toBe('Extremadura');
+  });
+
+  it('en el despacho, la región va en su pestaña y las demás en «General» (ajuste f60-a3)', () => {
+    const verRegion = vi.fn();
+    const opciones = {
+      ...{ partida, decidir: vi.fn(), verRegion },
+      lugares: lugares(Object.keys(estado().territorio.regiones)),
+    };
+    const { elemento: todas } = vistaRegiones(opciones);
+    expect(todas.querySelector('.regiones__region')).toBeNull();
+    todas.querySelector<HTMLElement>('[data-foco="region-ESP-galicia"]')!.click();
+    expect(verRegion).toHaveBeenCalledOnce();
+    expect(regionMirada(partida)).toBe('ESP-galicia');
+    const { elemento: una } = vistaRegion(opciones);
+    expect(una.querySelector('.gob__titulo')!.textContent).toBe('Galicia');
+    expect(una.querySelector('.regiones__tabla')).toBeNull();
+    expect(una.querySelector('.regiones__reparto')).toBeNull();
+    expect(una.querySelector('[data-foco="plan-aprobar"]')).toBeNull();
+    const { elemento: plan } = vistaPlanRegional(opciones);
+    plan.querySelector<HTMLElement>('[data-foco="plan-aprobar"]')!.click();
+    expect(opciones.decidir).toHaveBeenCalledWith({
+      tipo: 'regiones',
+      accion: { tipo: 'plan', region: 'ESP-galicia', tamano: expect.any(String) as string },
+    });
   });
 
   it('se aprueba un plan con su previsión, se ve cómo va y se puede retirar', () => {

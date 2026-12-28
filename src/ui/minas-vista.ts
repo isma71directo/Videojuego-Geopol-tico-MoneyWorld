@@ -47,7 +47,14 @@ import { el } from './dom';
 import { boton, botonesDePartes, cifra, nota, porCiento, titulo, tonoDe } from './gobierno-piezas';
 import { conSigno, nombrePais } from './hechos-vista';
 import { cantidadCombustible } from './nombres-infraestructuras';
-import { cantidadDe, enToneladas, ICONO_RECURSO, nombreRecurso } from './nombres-recursos';
+import {
+  cantidadDe,
+  enToneladas,
+  ICONO_RECURSO,
+  mirarRecurso,
+  nombreRecurso,
+  recursoMirado,
+} from './nombres-recursos';
 import { eleccion, meses, nombreZona } from './obras-piezas';
 import type { OpcionesPanorama } from './panorama-infra';
 import { tablaDeAnios, type FilaDeAnios } from './prevision-anios';
@@ -68,7 +75,6 @@ const TAMANOS = ['0', '1', '2'] as const;
 
 interface Mirada {
   partida: string;
-  que?: Mineral;
   region?: string;
   hacer: Hacer;
   tamano: Tamano;
@@ -79,7 +85,8 @@ const nueva = (partida: string): Mirada => ({ partida, hacer: 'abrir', tamano: 1
 let mirada = nueva('');
 /** Al llegar desde un aviso: qué mineral y qué región se enseñan. */
 export function mirarMinas(partida: Partida, que?: Mineral, region?: string): void {
-  mirada = { ...nueva(partida.id), ...(que ? { que } : {}), ...(region ? { region } : {}) };
+  mirada = { ...nueva(partida.id), ...(region ? { region } : {}) };
+  if (que) mirarRecurso(partida, que);
 }
 
 export interface OpcionesMinas extends OpcionesPanorama {
@@ -87,6 +94,8 @@ export interface OpcionesMinas extends OpcionesPanorama {
   irARecurso: (que: Recurso) => void;
   /** Lo enseña en el mapa del mundo. */
   verRecurso?: (que: Recurso) => void;
+  /** Abrir la pestaña del mineral que se acaba de escoger; sin ella, va en la misma. */
+  verMina?: () => void;
 }
 type EstadoR = EstadoPais & ConRecursos;
 interface Contexto {
@@ -96,7 +105,13 @@ interface Contexto {
   mandar: (accion: AccionRecursos, sonido?: Efecto) => void;
 }
 
-export function vistaMinas(opciones: OpcionesMinas): VistaRefrescable {
+/** Todos los recursos del país, y las minas y búsquedas en marcha. */
+export const vistaMinas = (opciones: OpcionesMinas): VistaRefrescable =>
+  crear(opciones, opciones.verMina ? 'todos' : 'junto');
+/** Un mineral: dónde está, cuánto queda y cuánto se saca. */
+export const vistaMina = (opciones: OpcionesMinas): VistaRefrescable => crear(opciones, 'uno');
+
+function crear(opciones: OpcionesMinas, parte: 'todos' | 'uno' | 'junto'): VistaRefrescable {
   const { partida } = opciones;
   if (mirada.partida !== partida.id) mirarMinas(partida);
   const vista = crearVista('banco poblacion infra energia internet casas recursos', (elemento) => {
@@ -119,16 +134,22 @@ export function vistaMinas(opciones: OpcionesMinas): VistaRefrescable {
     const filas = resumenDeRecursos(partida, partida.jugador.paisId);
     // (Al empezar, el mineral que más vale.)
     const suyos = filas.filter((f) => esMineral(f.que));
+    const mirado = recursoMirado(partida);
     const que =
-      mirada.que && suyos.some((f) => f.que === mirada.que)
-        ? mirada.que
+      mirado && suyos.some((f) => f.que === mirado)
+        ? (mirado as Mineral)
         : ([...suyos].sort((a, b) => b.vale - a.vale || b.mundoQueda - a.mundoQueda)[0]?.que as
             Mineral | undefined);
+    const suyo = que ? elMineral(contexto, que) : nota(t(`${v}.sinMinerales`));
     elemento.replaceChildren(
-      lasCifras(estado, opciones),
-      ...enMarcha(contexto),
-      laLista(contexto, filas, que),
-      ...(que ? [elMineral(contexto, que)] : [nota(t(`${v}.sinMinerales`))]),
+      ...(parte === 'uno'
+        ? [suyo]
+        : [
+            lasCifras(estado, opciones),
+            ...enMarcha(contexto),
+            laLista(contexto, filas, parte === 'junto' ? que : undefined),
+            ...(parte === 'junto' || !que ? [suyo] : []),
+          ]),
     );
   });
   return vista;
@@ -282,8 +303,9 @@ function laLista(
               opciones.irARecurso(f.que);
               return;
             }
-            mirada = { ...nueva(mirada.partida), que: f.que };
-            repintar();
+            mirarMinas(opciones.partida, f.que);
+            if (opciones.verMina) opciones.verMina();
+            else repintar();
           };
           const es = f.que === elegido;
           const ritmo = suyo ? estado.recursos.minas[f.que as Mineral]?.ritmo : undefined;

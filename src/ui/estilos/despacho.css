@@ -293,15 +293,14 @@
   position: relative;
   grid-template-columns: 18px minmax(0, 1fr) auto;
   min-height: 26px;
-  padding: 3px 10px 3px 26px;
+  padding: 4px 10px 4px 22px;
   font-size: 12.5px;
   line-height: 1.2;
 }
 
 .despacho__linea > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .despacho__linea small,
@@ -309,6 +308,10 @@
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.despacho__linea:not(:has(> :is(svg, img))) {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .despacho__linea [data-tono='bien'] {
