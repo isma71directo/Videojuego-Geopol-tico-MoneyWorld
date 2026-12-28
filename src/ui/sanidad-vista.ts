@@ -65,6 +65,7 @@ import {
   enPersonas,
   enPorciento,
   leyDePoblacion,
+  losGrupos,
   masDinero,
   tablaPrevision,
   type FilaPrevista,
@@ -540,6 +541,7 @@ export function vistaPersonalSanitario(opciones: OpcionesSanidad): VistaRefresca
       efecto.replaceChildren(
         titulo(t(`${s}.prevision.titulo`, { anio })),
         tablaPrevision(`${s}.prevision`, CON_PERSONAL, antes, cambio && con(cambio)),
+        ...(cambio ? losGrupos(partida, 'personalSanitario', cambio) : []),
         ...(espera
           ? [nota(t(`${v}.espera`, { fecha: formatearFechaLarga(espera) }))]
           : !cambio

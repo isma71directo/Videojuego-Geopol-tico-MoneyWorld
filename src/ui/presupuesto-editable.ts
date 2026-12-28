@@ -35,6 +35,7 @@ import {
 } from '../sim/presupuesto';
 import type { Gabinete } from '../sim/ministros';
 import type { Camara } from '../sim/parlamento';
+import type { QuienGana } from '../sim/prever-grupos';
 import type { Reuniones } from '../sim/reuniones';
 import { cambioEnPorcentaje, listaDePendientes } from './cambios-presupuesto';
 import { animar } from './componentes/animacion';
@@ -42,6 +43,7 @@ import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
 import { ICONO_MINISTERIO } from './presupuesto-en-vivo';
+import { quienGana } from './quien-gana';
 import { pibNominalPorMes } from '../sim/historial';
 import { textoRating } from './rating';
 import './estilos/presupuesto.css';
@@ -71,6 +73,8 @@ export type FuenteEditor = () => {
   cambio?: CambioPrevisto;
   /** Sus bancos (Fase 28). */
   banca?: Banca;
+  /** Quién gana y quién pierde con unos cambios (Fase 63). */
+  quienGana?: (cambios: readonly CambioPresupuesto[]) => QuienGana | null;
 } | null;
 
 export interface OpcionesEditor {
@@ -301,6 +305,8 @@ export function editorPresupuesto(opciones: OpcionesEditor): EditorPresupuesto {
     class: 'presupuesto-editable__prevision',
     'aria-label': t('juego.hacienda.previsionTitulo'),
   });
+  /** Los grupos sociales que ganan y los que pierden con el ajuste (Fase 63). */
+  const gana = el('div', { 'aria-live': 'polite' });
   const pendientes = el('div', { class: 'presupuesto-editable__pendientes' });
   const aviso = el('p', { class: 'presupuesto-editable__aviso', role: 'status' });
 
@@ -356,6 +362,10 @@ export function editorPresupuesto(opciones: OpcionesEditor): EditorPresupuesto {
   /** La previsión a 12 meses (tarea f19-t3) con el ajuste general que se prepara. */
   const pintarPrevision = (): void => {
     const actual = opciones.fuente();
+    const cambios = cambiosDelAjuste();
+    gana.replaceChildren(
+      ...(cambios.length > 0 ? quienGana(actual?.quienGana?.(cambios) ?? null) : []),
+    );
     const presupuesto = actual?.presupuesto;
     if (!actual || !presupuesto || !actual.economia) {
       prevision.replaceChildren();
@@ -542,6 +552,7 @@ export function editorPresupuesto(opciones: OpcionesEditor): EditorPresupuesto {
         atajo(t('juego.hacienda.recortar'), -5),
         atajo(t('juego.hacienda.sinCambios'), 0),
       ),
+      gana,
       el('div', { class: 'presupuesto-editable__pie' }, aplicar, aviso),
       pendientes,
       el('h3', { class: 'panel-pais__apartado' }, t('juego.hacienda.ministeriosTitulo')),

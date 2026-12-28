@@ -104,7 +104,9 @@ export type AccionTratados =
 
 const hecho = (partida: Partida, con: string, mas: HechoComercio = {}): HechoComercio => ({
   con,
-  ...(esUnionAduanera(aduanaDe(yoSoy(partida))) ? { union: aduanaDe(yoSoy(partida)) } : {}),
+  ...(esUnionAduanera(aduanaDe(partida, yoSoy(partida)))
+    ? { union: aduanaDe(partida, yoSoy(partida)) }
+    : {}),
   tratado: true,
   ...mas,
 });
@@ -146,7 +148,7 @@ function romperTratado(partida: Partida, a: string, b: string): void {
   const quedan = partida.tratados?.filter((x) => claveDe(...x.entre) !== par);
   if (quedan?.length) partida.tratados = quedan;
   else delete partida.tratados;
-  if (eraDe2010(a, b)) {
+  if (eraDe2010(partida, a, b)) {
     partida.rotos = [...(partida.rotos ?? []), { entre: [a, b], desde: partida.fecha }];
   }
   dejarPasar(partida, a, b, B.meses);
@@ -170,8 +172,8 @@ export function gustaPropuesta(partida: Partida, pais: string, que: QueSePropone
       : que.hace === 'romper'
         ? null
         : aMedias(
-            loQueQuiere(partida, aduanaDe(pais), que.con),
-            loQueQuiere(partida, que.con, aduanaDe(pais)),
+            loQueQuiere(partida, aduanaDe(partida, pais), que.con),
+            loQueQuiere(partida, que.con, aduanaDe(partida, pais)),
           );
   const p = preverTratado(partida, pais, que.con, abre);
   const vende = p.ventas / Math.max(1, estado.economia.pib * estado.economia.nivelPrecios);
@@ -182,7 +184,7 @@ export const preverPropuesta = (
   pais: string,
   que: QueSePropone,
 ): PrevisionVoto | null => {
-  const union = aduanaDe(pais);
+  const union = aduanaDe(partida, pais);
   return esUnionAduanera(union)
     ? preverUnion(partida, union, (id) => gustaPropuesta(partida, id, que), pais, U.azar)
     : null;
@@ -308,10 +310,10 @@ function sentarse(partida: Partida, mia: string, con: string, azar: Azar): Acont
 /** Abre la mesa con un país con el que ya se ha hablado (en una reunión de líderes). */
 export function abrirPorAcuerdo(partida: Partida, con: string): Acontecimiento | null {
   const yo = yoSoy(partida);
-  const suya = aduanaDe(con);
+  const suya = aduanaDe(partida, con);
   const no = impideAbrir(partida, yo, suya);
-  if ((no && no !== 'pronto') || esUnionAduanera(aduanaDe(yo))) return null;
-  const n = abrirMesa(partida, nuevaId(partida), aduanaDe(yo), suya, R.animo + 20);
+  if ((no && no !== 'pronto') || esUnionAduanera(aduanaDe(partida, yo))) return null;
+  const n = abrirMesa(partida, nuevaId(partida), aduanaDe(partida, yo), suya, R.animo + 20);
   return anotar(partida, yo, 'tratadoAbre', hecho(partida, suya, { fecha: n.proxima }));
 }
 
@@ -323,7 +325,7 @@ export function decidirTratados(
 ): Acontecimiento | null {
   const estado = partida.paises[pais];
   if (!conComercio(estado) || !conDatos(estado)) return null;
-  const mia = aduanaDe(pais);
+  const mia = aduanaDe(partida, pais);
   const union = esUnionAduanera(mia) ? mia : null;
   if ('abre' in accion) {
     const con = accion.abre;
@@ -334,7 +336,8 @@ export function decidirTratados(
   }
   if ('rompe' in accion) {
     const con = accion.rompe;
-    if (con === mia || aduanaDe(con) !== con || !hayTratado(partida, mia, con)) return null;
+    if (con === mia || aduanaDe(partida, con) !== con || !hayTratado(partida, mia, con))
+      return null;
     if (!decidePorSuCuenta(con) || !decidePorSuCuenta(mia)) return null;
     if (union) {
       return yaSePropone(partida, union, con)
@@ -371,7 +374,7 @@ export function decidirTratados(
       partida,
       pais,
       nivel ? 'sancionPuesta' : 'sancionQuitada',
-      datosDeLaSancion({ de: mia, a, nivel: nivel || antes!.nivel, motivo }, pais),
+      datosDeLaSancion(partida, { de: mia, a, nivel: nivel || antes!.nivel, motivo }, pais),
       { intensidad: 3, popularidad: p.gusto },
     );
   }
@@ -504,7 +507,7 @@ export function votarTratado(
   { fecha = partida.fecha, campana = 0 }: { fecha?: string; campana?: number } = {},
 ): Acontecimiento | null {
   const estado = partida.paises[pais];
-  const mia = aduanaDe(pais);
+  const mia = aduanaDe(partida, pais);
   if (!conDatos(estado) || hayTratado(partida, mia, pide.con)) return null;
   const { camara } = estado;
   const prevision = camara?.vota ? preverVotoTratado(estado, pide, { campana }) : null;
@@ -600,13 +603,13 @@ function dia(partida: Partida, azar: Azar): void {
 /** Los demás también firman tratados; alguno se lo pide al jugador, y en su unión se votan. */
 function losDemas(partida: Partida, azar: Azar): void {
   const yo = yoSoy(partida);
-  const mia = aduanaDe(yo);
+  const mia = aduanaDe(partida, yo);
   const union = esUnionAduanera(mia) ? mia : null;
   const ocupada = partida.negociaciones?.some((n) => n.entre.includes(mia));
   if (azar.probabilidad(union ? I.enLaUnion : I.pide) && !ocupada) {
     const [con] = barajados(conQuienTratar(partida, yo, 8), azar);
     if (con && union && !yaSePropone(partida, union, con)) {
-      const quieren = paisesDeLaAduana(union).filter(
+      const quieren = paisesDeLaAduana(partida, union).filter(
         (id) => id !== yo && gustaPropuesta(partida, id, { hace: 'abrir', con }) > 0,
       );
       if (quieren.length) proponer(partida, union, azar.elegir(quieren), { hace: 'abrir', con });
@@ -623,10 +626,12 @@ function losDemas(partida: Partida, azar: Azar): void {
   const vistas = new Set<string>([mia]);
   const grandes: { aduana: string; pesa: number }[] = [];
   for (const id of Object.keys(partida.paises)) {
-    const aduana = aduanaDe(id);
+    const aduana = aduanaDe(partida, id);
     if (vistas.has(aduana) || !decidePorSuCuenta(aduana)) continue;
     vistas.add(aduana);
-    const pib = suma(paisesDeLaAduana(aduana).map((x) => partida.paises[x]?.economia?.pib ?? 0));
+    const pib = suma(
+      paisesDeLaAduana(partida, aduana).map((x) => partida.paises[x]?.economia?.pib ?? 0),
+    );
     if (pib > 0) grandes.push({ aduana, pesa: Math.sqrt(pib) });
   }
   let queda = azar.siguiente() * suma(grandes.map((x) => x.pesa));
@@ -665,7 +670,7 @@ export const sistemaTratados: Sistema = (pasos, partida, azar) => {
     for (const { de, a, nivel } of aQuienSancionarian(partida, azar)) {
       if (esMia(partida, de) && esUnionAduanera(de)) {
         const yo = yoSoy(partida);
-        const otros = paisesDeLaAduana(de).filter(
+        const otros = paisesDeLaAduana(partida, de).filter(
           (id) => id !== yo && conComercio(partida.paises[id]),
         );
         if (!yaSePropone(partida, de, a)) {
@@ -684,7 +689,11 @@ export const sistemaTratados: Sistema = (pasos, partida, azar) => {
         partida,
         mia ? yoSoy(partida) : cabezaDe(partida, de),
         mia ? 'sancionRecibe' : 'sancionPuesta',
-        datosDeLaSancion({ de, a, nivel, motivo: 'represion' }, mia ? a : cabezaDe(partida, de)),
+        datosDeLaSancion(
+          partida,
+          { de, a, nivel, motivo: 'represion' },
+          mia ? a : cabezaDe(partida, de),
+        ),
         { intensidad: 3, aviso: mia, importante: mia },
       );
     }

@@ -7,6 +7,87 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.65.0 - 2026-12-28
+
+Fase 64: opinión pública.
+
+### Añadido
+
+- **Política › Sociedad › Opinión pública:** los temas que más preocupan, con la parte de la población que nombra cada uno y lo que ha cambiado. El botón «Ver cómo ha cambiado» pasa los meses uno a uno.
+- **Cada tema, en la lista de la izquierda:** cómo va, de qué depende, qué grupos lo nombran más, la nota del ministro que lo lleva y dónde se decide.
+- **Preocupa más** lo que va mal, lo que empeora, lo que sale en las noticias y aquello de lo que habla el Gobierno. Lo que más preocupa cuenta más: arreglarlo da más y descuidarlo quita más.
+- **Popularidad del líder:** cada uno tiene su carisma. Si gusta más de lo normal frente a su Gobierno, tira de él; si gusta menos, le resta. También facilita o complica las reuniones y las campañas con los grupos sociales.
+- **Nota de los ministros:** de 0 a 10, según cómo va lo que llevan. Cuentan más los que llevan lo que más preocupa.
+- **Qué mueve la popularidad:** los grupos, los servicios, los ministros, el líder y cada decisión o noticia que aún se recuerda, con sus puntos.
+- **Hablar de un tema:** un discurso para destacarlo, defender lo hecho o quitarle importancia. Va en la agenda, puede salir mal y antes se ve qué grupos ganan y cuáles pierden. Los líderes de otros países también lo hacen.
+
+### Cambiado
+
+- La ayuda de la popularidad de la barra explica de qué depende.
+
+## 0.64.0 - 2026-12-28
+
+Fase 63: grupos sociales.
+
+### Añadido
+
+- **Política › Sociedad:** los 17 grupos sociales del país (trabajadores, jubilados, jóvenes, agricultores…). En la lista se ve lo contento que está cada uno, de 0 a 100, y en su ficha, cuántos son, por qué está así, qué quiere y dónde se decide.
+- **Lo que hacen:** si están muy descontentos, los trabajadores producen menos, los empresarios invierten menos, los jóvenes se van del país y suben las protestas. Si están muy contentos, pasa lo contrario, aunque se nota menos.
+- **Popularidad:** una parte sale de lo que piensan los grupos. Cuenta cuántos son y su capacidad para movilizarse.
+- **Cambian de tamaño:** con el paro, los estudios, la edad de jubilación, la inmigración o la desigualdad.
+- **Quién gana y quién pierde:** en los impuestos, en el presupuesto y en las leyes de trabajo, pensiones, familias, migración, sanidad y educación se ve qué grupos ganan y cuáles pierden antes de decidir.
+- **Qué hacer por un grupo:** reunirse con sus representantes (va en la agenda y puede salir mal), pactar una mejora con fecha, darle una ayuda en dinero o hacer una campaña. Los grupos de ideas contrarias se molestan, y un pacto sin cumplir hace más daño que no haberlo firmado.
+- **Los demás países** también dan ayudas, hacen campañas y firman pactos con sus grupos más descontentos, y no siempre los cumplen.
+- **Agenda y noticias:** las reuniones con los grupos y el fin de plazo de cada pacto.
+- **17 iconos**, uno para cada grupo.
+
+### Corregido
+
+- La ayuda del presupuesto de cada ministerio todavía anunciaba las obras como algo futuro.
+
+## 0.63.0 - 2026-12-28
+
+Fase 62: beneficios y obligaciones de las organizaciones.
+
+### Añadido
+
+- **Mundo › Organizaciones › Obligaciones:** lo que da y lo que pide cada organización, con cifras, y si el país cumple.
+- **Fondos de la Unión Europea:** cada miembro paga su parte y recibe dinero para el campo, las regiones, las obras y la formación. Se escoge el reparto y cuánto dinero propio se pone: sin poner bastante, una parte se pierde. Si se usa mal, la Unión lo reclama, y se puede devolver o recurrir.
+- **Límite de gasto en la Unión:** quien gasta mucho más de lo que ingresa tiene un plazo para arreglarlo. Se puede pedir más tiempo; si no se cumple, hay multa y fondos retenidos.
+- **Defensa común:** la OTAN y la OTSC piden gastar un mínimo en defensa. Cuanto más se cumple, menos se atreven otros países a presionar. Se puede prometer que se llegará al mínimo, y no cumplirlo tiene consecuencias.
+- **Misión de Afganistán:** los soldados que cada país tenía allí en 2010 se pueden aumentar, reducir o retirar.
+- **Préstamos del Banco Mundial:** los países con menos renta piden dinero barato para obras, escuelas, salud o el campo. Con mucha corrupción, una parte se pierde.
+- **Mapa:** la capa «Alianzas» enseña los miembros de cada organización, los suspendidos, los que quieren entrar y los que se van, y también los aliados de cada país. Cuando un país entra o sale, se ve en el mapa.
+
+### Cambiado
+
+- Al entrar en una unión aduanera o salir de ella cambian de verdad los aranceles, los tratados y las ventas.
+- Las alianzas que cuentan para la relación y la defensa entre dos países siguen a los miembros de cada momento.
+- El FMI solo presta a los países que son miembros.
+
+### Corregido
+
+- Lo que se calculaba antes de firmar un tratado no tenía en cuenta las sanciones ni los acuerdos de las organizaciones.
+
+## 0.62.0 - 2026-12-28
+
+Fase 61: organizaciones internacionales.
+
+### Añadido
+
+- **Mundo › Organizaciones:** la ONU, la Unión Europea, la OTAN, la OTSC, la Unión Africana, la ASEAN, Mercosur, la OEA, la Liga Árabe, la OPEP, la OCS, el G8, el G20, los BRIC, el FMI, el Banco Mundial y la OMC, con sus miembros de 2010.
+- **Votaciones:** cada propuesta tiene su fecha en la agenda. Antes se ve qué votaría cada país y por qué, y se le puede convencer con dinero, con acuerdos o por la buena relación.
+- **Qué se propone:** sanciones, condenas, misiones de paz, ayuda, la producción de petróleo y acuerdos económicos, según la organización.
+- **Consejo de Seguridad:** quince países, cinco con veto. Los otros diez cambian cada dos años y se puede presentar la candidatura del país.
+- **Lo que se aprueba:** se puede cumplir o no. No cumplirlo baja la imagen y la relación con los demás.
+- **Entrar y salir:** cada organización tiene sus requisitos y sus miembros votan. También se puede salir, y a quien reprime a su población, rompe relaciones sin motivo o se salta lo pactado en la OPEP lo pueden suspender o expulsar.
+- **Cargos:** se vota quién dirige cada organización, con candidato propio y campaña.
+- **Audiovisual:** un emblema propio para cada organización y una sala de votación donde se encienden los votos. Las votaciones pasadas se pueden volver a ver.
+
+### Cambiado
+
+- Las normas de la Organización Mundial del Comercio sobre los aranceles se aplican solo mientras el país es miembro.
+
 ## 0.61.1 - 2026-12-28
 
 Desplegables en la lista de la izquierda, a petición del jugador.

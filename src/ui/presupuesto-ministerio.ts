@@ -35,6 +35,7 @@ import {
   type FuenteEditor,
 } from './presupuesto-editable';
 import { ICONO_PARTIDA } from './presupuesto-en-vivo';
+import { quienGana } from './quien-gana';
 import './estilos/presupuesto.css';
 
 const h = config.hacienda;
@@ -104,6 +105,8 @@ export function presupuestoMinisterio(
   const total = el('p', { class: 'presupuesto-ministerio__total' });
   const aviso = el('p', { class: 'presupuesto-editable__aviso', role: 'status' });
   const pendientes = el('div');
+  /** Los grupos sociales que ganan y los que pierden (Fase 63). */
+  const gana = el('div', { 'aria-live': 'polite' });
 
   /** Los cambios del borrador (solo los que cambian algo). */
   const cambiosDe = (b: Borrador, prestacionActual: number): CambioPresupuesto[] => {
@@ -167,6 +170,10 @@ export function presupuestoMinisterio(
         dinero: dolares(nuevo),
         cambio: cambioEnPorcentaje(gasto > 0 ? nuevo / gasto - 1 : 0),
       });
+      const cambios = cambiosDe(borrador, presupuesto.prestacionParado);
+      gana.replaceChildren(
+        ...(cambios.length > 0 ? quienGana(actual.quienGana?.(cambios) ?? null) : []),
+      );
     };
 
     // ── Personal: puestos nuevos o despidos, en cifras ──
@@ -304,10 +311,12 @@ export function presupuestoMinisterio(
         alCambiar: (v) => {
           borrador.revalorizacion = v / 100;
           conIpc.checked = false;
+          pintarTotal();
         },
       });
       conIpc.addEventListener('change', () => {
         borrador.revalorizacion = conIpc.checked ? null : pensiones.valor / 100;
+        pintarTotal();
       });
       const prestacion = crearDeslizador({
         etiqueta: t('juego.hacienda.prestacion'),
@@ -321,6 +330,7 @@ export function presupuestoMinisterio(
           }),
         alCambiar: (v) => {
           borrador.prestacion = v;
+          pintarTotal();
         },
       });
       pensionesYParo.push(
@@ -405,6 +415,7 @@ export function presupuestoMinisterio(
       ),
       ...pensionesYParo,
       total,
+      gana,
       el('div', { class: 'presupuesto-editable__pie' }, aplicar, aviso),
       pendientes,
     );

@@ -49,7 +49,7 @@ const queBandera = (partida: Partida, id: string): string =>
 function firmaDeTratado(partida: Partida, hecho: Acontecimiento): HTMLElement | null {
   const { con, union } = hecho.comercio ?? {};
   if (!con) return null;
-  const mia = union ?? aduanaDe(hecho.pais);
+  const mia = union ?? aduanaDe(partida, hecho.pais);
   const abre = tratadoEntre(partida, mia, con)?.abre;
   const { votacion: v } = hecho;
   return el(

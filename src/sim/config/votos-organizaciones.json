@@ -10,7 +10,11 @@
       "sancion": -0.55,
       "levanta": 0.5,
       "mision": 0.15,
-      "ayuda": 0.35
+      "ayuda": 0.35,
+      "entra": 0.45,
+      "suspende": -0.5,
+      "readmite": 0.5,
+      "expulsa": -0.55
     },
     "autor": 0.28,
     "peso": [4, 11],
@@ -185,6 +189,25 @@
       "popularidad": 0.5,
       "meses": 30
     },
+    "entra": {
+      "vota": [6, -9],
+      "meses": 36
+    },
+    "suspende": {
+      "autor": -12,
+      "vota": [-5, 5],
+      "meses": 36
+    },
+    "readmite": {
+      "autor": 10,
+      "vota": [5, -5],
+      "meses": 30
+    },
+    "expulsa": {
+      "autor": -20,
+      "vota": [-8, 6],
+      "meses": 48
+    },
     "veto": [-6, -0.8],
     "incumple": {
       "relacion": -4,
@@ -238,6 +261,87 @@
       "nivel": 1,
       "fecha": "2010-06-09",
       "otros": { "BRA": -80, "TUR": -80, "LBN": -14, "RUS": 25, "CHN": 45 }
+    },
+    {
+      "desde": "2010-02-09",
+      "org": "unionAfricana",
+      "tipo": "suspende",
+      "de": "NGA",
+      "a": "NER",
+      "fecha": "2010-02-19",
+      "otros": { "*": 72 }
+    },
+    {
+      "desde": "2010-11-22",
+      "org": "unionAfricana",
+      "tipo": "readmite",
+      "de": "SEN",
+      "a": "GIN",
+      "fecha": "2010-12-10",
+      "otros": { "*": 40 }
+    },
+    {
+      "desde": "2010-11-29",
+      "org": "bric",
+      "tipo": "entra",
+      "de": "ZAF",
+      "a": "ZAF",
+      "fecha": "2010-12-24",
+      "otros": { "*": 40 }
+    },
+    {
+      "desde": "2011-02-24",
+      "org": "unionAfricana",
+      "tipo": "readmite",
+      "de": "NGA",
+      "a": "NER",
+      "fecha": "2011-03-16",
+      "otros": { "*": 40 }
+    },
+    {
+      "desde": "2011-05-09",
+      "org": "oea",
+      "tipo": "readmite",
+      "de": "COL",
+      "a": "HND",
+      "fecha": "2011-06-01",
+      "otros": { "*": 30, "ECU": -40 }
+    },
+    {
+      "desde": "2011-06-10",
+      "org": "ue",
+      "tipo": "entra",
+      "de": "HRV",
+      "a": "HRV",
+      "fecha": "2011-12-09",
+      "otros": { "*": 45 }
+    },
+    {
+      "desde": "2011-09-23",
+      "org": "onu",
+      "tipo": "entra",
+      "de": "PSE",
+      "a": "PSE",
+      "fecha": "2011-11-11",
+      "otros": { "USA": -60 }
+    },
+    {
+      "desde": "2011-11-10",
+      "org": "omc",
+      "tipo": "entra",
+      "de": "RUS",
+      "a": "RUS",
+      "fecha": "2011-12-16",
+      "otros": { "*": 30 }
+    },
+    {
+      "desde": "2012-07-02",
+      "org": "mercosur",
+      "tipo": "entra",
+      "de": "VEN",
+      "a": "VEN",
+      "fecha": "2012-07-31",
+      "otros": { "*": 45 }
     }
   ],
   "guarda": 24

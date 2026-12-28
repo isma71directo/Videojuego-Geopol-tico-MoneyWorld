@@ -14,6 +14,7 @@ import {
   type Convenio,
   type MisionPaz,
 } from '../sim/decidir-propuestas';
+import { bajasEnUnMes, soldadosDeLaMision } from '../sim/mision-2010';
 import { esMiembro, type Org } from '../sim/organizaciones';
 import type { Castigo } from '../sim/votos-organizaciones';
 import { bandera, type OpcionesDiplomacia } from './diplomacia-vista';
@@ -31,7 +32,7 @@ import type { VistaRefrescable } from './vista-refrescable';
 import { crearVistaOrg, pastilla } from './votaciones-vista';
 
 const v = 'juego.organizaciones.vigor';
-const { mision: Q, deja: D, petroleo: O } = config;
+const { deja: D, petroleo: O } = config;
 type Contexto = Parameters<Parameters<typeof crearVistaOrg>[2]>[0];
 
 export const vistaEnVigor = (opciones: OpcionesDiplomacia): VistaRefrescable =>
@@ -202,6 +203,7 @@ function lasMisiones(
   const una = (x: MisionPaz): HTMLElement => {
     const suya = esMiembro(partida, x.org, pais) && x.en !== pais;
     const lleva = x.soldados ?? 0;
+    const soldados = soldadosDeLaMision(x);
     return ficha(
       'mision',
       x.en,
@@ -213,10 +215,10 @@ function lasMisiones(
       suya
         ? cifras(
             cifra(t(`${m}.cuesta`), dolares(loQueCuestaLaMision(partida, x, pais)), 'mal'),
-            cifra(t(`${m}.soldados`), enteros(Q.soldados[lleva]!)),
+            cifra(t(`${m}.soldados`), enteros(soldados[lleva]!)),
             cifra(
               t(`${m}.bajas`),
-              porCiento((Q.bajas * Q.soldados[lleva]!) / 1000),
+              porCiento(bajasEnUnMes(x)),
               lleva ? 'mal' : undefined,
               t(`${m}.bajasQue`),
             ),
@@ -227,7 +229,7 @@ function lasMisiones(
             'div',
             { class: 'industria__candidatos' },
             el('span', {}, t(`${m}.enviar`)),
-            ...Q.soldados.map((n, i) =>
+            ...soldados.map((n, i) =>
               pastilla(
                 n ? enteros(n) : t(`${m}.ninguno`),
                 i === lleva,
@@ -237,7 +239,7 @@ function lasMisiones(
             ),
           )
         : null,
-      suya ? nota(t(`${m}.que`)) : null,
+      suya ? nota(t(`${m}.${x.tenia === undefined ? 'que' : 'antes'}`)) : null,
     );
   };
   const toca = (x: MisionPaz): number =>

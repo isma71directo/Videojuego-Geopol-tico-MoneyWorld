@@ -207,7 +207,7 @@ export function salariosDe(estado: EstadoConLaboral): {
 // ── Las prestaciones ──
 
 /** Lo que cobra de media cada parado al año, frente al salario medio, con una ley (tanto por uno). */
-const prestacionDe = (p: PoliticaLaboral, derecho: number): number =>
+export const prestacionDe = (p: PoliticaLaboral, derecho: number): number =>
   p.cuantia * cobran(p.duracion) * derecho;
 
 /** Los hogares que cobran la renta mínima. */

@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.61.1",
-  "actualizado": "2026-12-27T14:28:06Z",
-  "faseActiva": "fase-61",
+  "versionActual": "0.65.0",
+  "actualizado": "2026-12-28T11:58:39Z",
+  "faseActiva": "fase-65",
   "ultimaSesion": {
     "fecha": "2026-12-28",
-    "resumen": "Versión 0.61.1 (petición del jugador): desplegables en la lista de la izquierda del despacho en Organizaciones, Diplomacia, Pactos y conflictos, Servicios secretos, Regiones, Sectores, Recursos, Reuniones y Comercio; las pestañas son las de lo escogido y lo común va en «General». De la Fase 61 están hechas las organizaciones con sus miembros y las propuestas y votaciones.",
-    "siguientePaso": "Fase 61, tarea f61-t3: entrar, salir, suspender y expulsar de las organizaciones, y elegir a los miembros del Consejo de Seguridad y a quien dirige cada una.",
+    "resumen": "Fases 63 y 64 cerradas (v0.65.0): grupos sociales, lo que preocupa a la población, popularidad del líder, nota de los ministros y discursos.",
+    "siguientePaso": "Fase 65 (v0.66.0): medios de comunicación",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR con las versiones 0.37.0 a 0.61.0 (fases 36 a 60 y la mejora del comercio). Mientras tanto se sigue con la Fase 61 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89) y de la Fase 61 (desde la 90), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR 60 con las fases 61 a 64 (v0.65.0). Mientras tanto se sigue con la Fase 65 en la misma rama.",
+      "Preguntas 39 a 113 (fases 54 a 64), escritas en el chat, y las de la Fase 65 (desde la 114); sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -3103,7 +3103,7 @@
       "dependeDe": ["fase-60"],
       "hechoCuando": "Las organizaciones existen y votan",
       "pruebaJugador": "Proponer sanciones en el Consejo de Seguridad y ver el veto",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f61-t1",
@@ -3122,16 +3122,16 @@
         {
           "id": "f61-t3",
           "titulo": "Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f61-t4",
           "titulo": "Audiovisual: emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -3143,29 +3143,36 @@
       "objetivo": "Pertenecer a una organización tiene consecuencias",
       "dependeDe": ["fase-61"],
       "hechoCuando": "Las organizaciones influyen en las decisiones de los países",
-      "pruebaJugador": "Ver la capa de alianzas y solicitar la entrada en una organización",
-      "estado": "pendiente",
+      "pruebaJugador": "Con un país de la Unión Europea, cambiar en qué se gastan los fondos y ver el límite de gasto; y mirar la capa de alianzas en el mapa",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f62-t1",
-          "titulo": "Beneficios y obligaciones (fondos de la UE, defensa colectiva, cuotas de la OPEP y normas de la OMC)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Uniones aduaneras que siguen a los miembros, fondos de la Unión Europea y límite de gasto",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f62-t2",
-          "titulo": "Capa de alianzas en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Defensa común (gasto mínimo y misiones), préstamos del FMI y del Banco Mundial solo a sus miembros, y las obligaciones de cada organización",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f62-t3",
+          "titulo": "Capa de alianzas en el mapa",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f62-t4",
           "titulo": "Audiovisual: animación de adhesiones y salidas en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -3178,28 +3185,35 @@
       "dependeDe": ["fase-62"],
       "hechoCuando": "Cada decisión tiene ganadores y perdedores visibles",
       "pruebaJugador": "Subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f63-t1",
-          "titulo": "Grupos sociales con tamaño estimado por país, prioridades e ideología media",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Los 17 grupos sociales: cuántos son en cada país, su ideología, lo que les importa y lo contentos que están según lo que pasa en todo el juego",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f63-t2",
-          "titulo": "Satisfacción de cada grupo calculada a partir de todos los sistemas anteriores",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Pantalla Política › Sociedad con un desplegable de grupos (cómo están, por qué y qué quieren) y lo que hacen: popularidad, trabajar mejor o peor, irse del país o convocar huelgas",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f63-t3",
+          "titulo": "Quién gana y quién pierde antes de decidir, y lo que se puede hacer por un grupo: reunirse, pactar una medida con fecha, dar una ayuda o hacer una campaña",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f63-t4",
           "titulo": "Audiovisual: iconos de los 17 grupos sociales",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -3212,35 +3226,35 @@
       "dependeDe": ["fase-63"],
       "hechoCuando": "El gobierno tiene una popularidad que responde a su gestión",
       "pruebaJugador": "Ver cómo cambia la popularidad tras una medida impopular",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f64-t1",
-          "titulo": "Temas de preocupación con peso cambiante",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Lo que preocupa a la población: cuántos nombran cada tema, según cómo va, las noticias y lo que dice el Gobierno, y lo que pesa en cada grupo",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f64-t2",
-          "titulo": "Popularidad del gobierno y del líder; valoración de los ministros",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Popularidad del Gobierno y del líder, nota de los ministros y discursos del líder sobre un tema, en la agenda",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f64-t3",
-          "titulo": "Pantalla «Sociedad» con grupos y temas",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Pantallas Opinión pública y Popularidad en Política › Sociedad, y cada preocupación en la lista, con «Por qué preocupa» y «Hablar de ello»",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f64-t4",
-          "titulo": "Audiovisual: gráficos animados de satisfacción y de temas de preocupación",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Audiovisual: gráfico animado de lo que preocupa mes a mes, barras que crecen e iconos de discurso y de opinión pública",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -6260,6 +6274,55 @@
         "Desplegables en la lista de la izquierda: se escoge la organización, el país, la región, el sector, el recurso, el personaje o el socio comercial, y las pestañas de la derecha son las de lo escogido",
         "Lo que es de todos a la vez va en la primera línea, «General», con sus propias pestañas",
         "Cada línea lleva su cifra (la relación, los contactos, lo que pesa…) y un punto naranja si espera una decisión"
+      ]
+    },
+    {
+      "version": "0.62.0",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Las 17 organizaciones internacionales con sus miembros de 2010, sus reuniones y quién las dirige",
+        "Propuestas y votaciones: sanciones, condenas, misiones de paz, ayuda, petróleo y acuerdos económicos, con lo que votaría cada país y por qué",
+        "Se puede convencer a otros países con dinero, con acuerdos o por la buena relación",
+        "Consejo de Seguridad con cinco países con veto y diez que cambian cada dos años; se puede presentar la candidatura",
+        "Entrar, salir, suspender y expulsar, con sus requisitos, su votación y su plazo",
+        "Elecciones de quien dirige cada organización, con candidato propio y campaña",
+        "Emblemas propios de cada organización y sala de votación animada"
+      ]
+    },
+    {
+      "version": "0.63.0",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Fondos de la Unión Europea: cada miembro paga su parte, recibe dinero y escoge en qué lo gasta; hay que poner una parte propia",
+        "Límite de gasto en la Unión, con plazo, multa y la posibilidad de pedir más tiempo",
+        "Defensa común en la OTAN y la OTSC: un mínimo de gasto, misiones con soldados propios y más protección para quien cumple",
+        "Préstamos baratos del Banco Mundial para países con menos renta; el FMI solo presta a sus miembros",
+        "Las uniones aduaneras y las alianzas siguen a los miembros: al entrar o salir cambian los aranceles y los aliados",
+        "Pestaña «Obligaciones»: lo que da y lo que pide cada organización, y si el país cumple",
+        "Capa «Alianzas» en el mapa y animación de las entradas y salidas"
+      ]
+    },
+    {
+      "version": "0.64.0",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Los 17 grupos sociales: cuántos son en cada país, lo contentos que están, por qué y qué quieren",
+        "Lo que hacen: trabajan mejor o peor, invierten más o menos, se van del país o protestan, y mueven la popularidad",
+        "Quién gana y quién pierde, antes de decidir, en los impuestos, los presupuestos y las leyes de cada ministerio",
+        "Reuniones con sus representantes, pactos con fecha, ayudas en dinero y campañas para cada grupo",
+        "Pantalla Política › Sociedad con una lista de grupos y un icono para cada uno"
+      ]
+    },
+    {
+      "version": "0.65.0",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Lo que preocupa a la población: 20 temas, cuántos nombran cada uno, por qué y a quién le preocupa más",
+        "Lo que más preocupa cuenta más en lo contentos que están los grupos sociales",
+        "Popularidad del Gobierno y del líder por separado, con lo que las mueve y las decisiones que aún se recuerdan",
+        "Nota de cada ministro, de 0 a 10: una mala nota quita popularidad",
+        "Discursos del líder: destacar un tema, defender lo hecho o quitarle importancia, con su probabilidad antes de decidir",
+        "Gráfico animado de lo que preocupa, mes a mes"
       ]
     }
   ]

@@ -27,14 +27,19 @@ import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
 import { describirArancel, nombreAduana } from './nombres-aranceles';
 import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
+import { mirarGrupo } from './grupos-vista';
 import { nombreSuceso } from './nombres-aduanas';
 import { nombreOperacion } from './nombres-secretos';
 import { bienEnFrase } from './nombres-bienes';
 import { encargoEnFrase } from './nombres-encargos';
 import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
-import { laOrg, mirarOrg, propuestaEnFrase } from './nombres-organizaciones';
+import { mirarEleccion } from './cargos-vista';
+import { laOrg, mirarOrg, nombreEleccion, propuestaEnFrase } from './nombres-organizaciones';
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
+import { losDelGrupo, nombreTema } from './nombres-grupos';
+import { deQueSeHabla } from './nombres-opinion';
+import { mirarPreocupacion } from './opinion-vista';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { elementoDeMinisterio } from './secciones';
 import { nombreDelTramite } from './tramites-vista';
@@ -87,6 +92,11 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   propuesta: 'urna',
   votacionOrg: 'urna',
   reunionOrg: 'organizaciones',
+  eleccionOrg: 'urna',
+  miembroOrg: 'apreton',
+  gastoUnion: 'presupuesto',
+  promesaDefensa: 'ejercito',
+  malUsoUnion: 'ayuda-exterior',
   tratado: 'tratado',
   votacion: 'urna',
   tribunales: 'ley',
@@ -100,6 +110,9 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   invitacion: 'reloj-arena',
   pacto: 'pacto',
   mediacion: 'mediacion',
+  reunionGrupo: 'mesa-redonda',
+  pactoGrupo: 'reloj-arena',
+  discurso: 'discurso',
   contrato: 'contrato',
   finContrato: 'contrato',
   concurso: 'concurso',
@@ -132,12 +145,14 @@ const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
   'problemaObra',
   'escandaloMarca',
   'cadena',
+  'malUsoUnion',
   'caso',
   'ajena',
   'aduana',
   'promesa',
   'peticion',
   'invitacion',
+  'pactoGrupo',
   'respuesta',
 ]);
 
@@ -150,7 +165,7 @@ const PESTANA_INVITA = {
   apoyo: 'pactos/pactos',
   extradita: 'pactos/pactos',
 } as const;
-function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
+function detalleDe(partida: Partida, x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
   const texto = (datos: Record<string, string | number> = {}, clase: string = x.clase): string =>
     t(`${a}.fechas.${clase}`, datos);
   switch (x.clase) {
@@ -181,6 +196,26 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         tono: 'cita',
         ir: 'diplomacia/acciones',
         mira: (partida) => mirarRelacion(partida, x.visita.con),
+      };
+    case 'reunionGrupo':
+      return {
+        texto: texto({ con: losDelGrupo(x.reunion.con) }),
+        tono: 'cita',
+        ir: 'sociedad/gestos',
+        mira: (partida) => mirarGrupo(partida, x.reunion.con),
+      };
+    case 'discurso':
+      return {
+        texto: texto({ tema: deQueSeHabla(x.discurso.sobre) }),
+        tono: 'cita',
+        ir: 'sociedad/hablar',
+        mira: (partida) => mirarPreocupacion(partida, x.discurso.sobre),
+      };
+    case 'pactoGrupo':
+      return {
+        texto: texto({ con: losDelGrupo(x.pacto.con), tema: nombreTema(x.pacto.tema) }),
+        ir: 'sociedad/gestos',
+        mira: (partida) => mirarGrupo(partida, x.pacto.con),
       };
     case 'cumbre':
       return {
@@ -298,6 +333,38 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
         tono: 'cita',
         mira: (partida) => mirarPropuesta(partida, x.propuesta.id),
       };
+    case 'eleccionOrg':
+      return {
+        texto: texto({ org: laOrg(x.eleccion.org), que: nombreEleccion(x.eleccion) }),
+        ir: 'organizaciones/cargos',
+        tono: 'cita',
+        mira: (partida) => mirarEleccion(partida, x.eleccion.org, x.eleccion.id),
+      };
+    case 'miembroOrg':
+      return {
+        texto: texto(
+          { org: laOrg(x.org) },
+          x.que === 'entra' ? 'miembroOrgEntra' : 'miembroOrgSale',
+        ),
+        ir: 'organizaciones/entrar',
+        tono: 'cita',
+        mira: (partida) => mirarOrg(partida, x.org),
+      };
+    case 'gastoUnion':
+    case 'malUsoUnion':
+      return {
+        texto: texto('dinero' in x ? { dinero: dolares(x.dinero) } : {}),
+        ir: 'organizaciones/obligaciones',
+        tono: 'cita',
+        mira: (partida) => mirarOrg(partida, 'ue'),
+      };
+    case 'promesaDefensa':
+      return {
+        texto: texto({ org: laOrg(x.org) }),
+        ir: 'organizaciones/obligaciones',
+        tono: 'cita',
+        mira: (partida) => mirarOrg(partida, x.org),
+      };
     case 'reunionOrg':
       return {
         texto: texto({ org: laOrg(x.org) }),
@@ -306,7 +373,10 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       };
     case 'omc': {
       const { queja } = x;
-      const suya = aduanaDe(queja.contra) === queja.contra ? queja.contra : aduanaDe(queja.contra);
+      const suya =
+        aduanaDe(partida, queja.contra) === queja.contra
+          ? queja.contra
+          : aduanaDe(partida, queja.contra);
       return {
         texto: texto(
           { contra: nombreAduana(suya), de: nombreAduana(queja.de) },
@@ -367,14 +437,14 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
   }
 }
 
-const deLaFecha = (x: FechaSenalada): Entrada => ({
+const deLaFecha = (partida: Partida, x: FechaSenalada): Entrada => ({
   id: `fecha-${x.id}`,
   desde: x.dia,
   dias: 1,
   icono: ICONOS[x.clase],
   corto: t(`${a}.cortas.${x.clase}`),
   tono: PLAZOS.has(x.clase) ? 'plazo' : 'fecha',
-  ...detalleDe(x),
+  ...detalleDe(partida, x),
 });
 
 /** Una votación o una firma de hace poco. */
@@ -393,7 +463,7 @@ const deLoPasado = (hecho: Acontecimiento): Entrada => ({
 export const entradasDe = (partida: Partida): Entrada[] =>
   [
     ...(propio(partida)?.reuniones?.citas ?? []).map(deLaCita),
-    ...fechasSenaladas(partida).map(deLaFecha),
+    ...fechasSenaladas(partida).map((x) => deLaFecha(partida, x)),
     ...fechasPasadas(partida, config.agenda.recuerda).map(deLoPasado),
   ].sort((x, y) => x.desde.localeCompare(y.desde));
 

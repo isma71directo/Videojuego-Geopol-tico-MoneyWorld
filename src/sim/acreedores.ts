@@ -16,6 +16,7 @@ import config from './config/deuda.json';
 import { RATINGS, UMBRAL_CIERRE, type MercadoDeuda } from './deuda';
 import { pibNominal, type EconomiaPais } from './economia';
 import type { Sistema } from './motor';
+import { esMiembro } from './organizaciones';
 import type { EstadoPais } from './partida';
 import { emitirA, saldo, vidaMediaRestante, type PresupuestoPais } from './presupuesto';
 import { anotarVenta, revalorar } from './tenedores';
@@ -349,6 +350,8 @@ export function ofertasDeAyuda(
   id: string,
   paises: Readonly<Record<string, Pick<EstadoPais, 'economia' | 'presupuesto' | 'mercado'>>>,
   fecha: string,
+  // ¿Es miembro del FMI? (Solo presta a los suyos: Fase 62.)
+  delFmi = true,
 ): OfertaAyuda[] {
   const estado = paises[id];
   const mercado = estado?.mercado;
@@ -367,7 +370,7 @@ export function ofertasDeAyuda(
   };
   const ofertas: OfertaAyuda[] = [];
   // La línea preventiva del FMI: con los mercados abiertos (antes de la crisis).
-  if (mercado.prima <= UMBRAL_CIERRE && !vetada('fmi')) {
+  if (delFmi && mercado.prima <= UMBRAL_CIERRE && !vetada('fmi')) {
     ofertas.push({
       fuente: 'fmi',
       prestamista: null,
@@ -521,7 +524,9 @@ export const sistemaAcreedores: Sistema = (pasos, partida) => {
     cerrarNegociacionDelMes(mercado);
     if (id === partida.jugador.paisId || mercado.programa) continue;
     if (mercado.prima >= ia.primaAyuda * UMBRAL_CIERRE && !ayudaActiva(mercado.ayuda)) {
-      const oferta = ayudaDeLaIa(ofertasDeAyuda(id, partida.paises, fecha));
+      const oferta = ayudaDeLaIa(
+        ofertasDeAyuda(id, partida.paises, fecha, esMiembro(partida, 'fmi', id)),
+      );
       if (oferta) pedirAyuda(oferta, mercado, economia, presupuesto, fecha);
     }
     const propuesta: Propuesta = { tipo: 'plazo', anios: ia.plazoNegociar };

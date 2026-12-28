@@ -57,6 +57,8 @@ import { decidirIndustria, type AccionIndustria } from './decidir-industria';
 import { decidirTiendas, type AccionTiendas } from './decidir-tiendas';
 import { decidirRamas, type AccionRamas } from './decidir-ramas';
 import { decidirRecursos, type AccionRecursos } from './decidir-recursos';
+import { decidirGrupos, type AccionGrupos } from './decidir-grupos';
+import { decidirOpinion, type AccionOpinion } from './decidir-opinion';
 import { decidirInfraestructuras, type AccionInfra } from './decidir-infraestructuras';
 import type { CambioEducacion, CambioPoliticaEducativa } from './educacion';
 import type { CambioPersonal, CambioSanidad } from './sanidad';
@@ -132,6 +134,10 @@ export type AccionGobierno =
   | { tipo: 'aranceles'; accion: AccionAranceles }
   /** Los tratados de libre comercio y las sanciones (Fase 57). */
   | { tipo: 'tratados'; accion: AccionTratados }
+  /** Reunirse o pactar con un grupo social, ayudarlo o hacer una campaña (Fase 63). */
+  | { tipo: 'grupos'; accion: AccionGrupos }
+  /** Dar un discurso sobre algo que preocupa a la población (Fase 64). */
+  | { tipo: 'opinion'; accion: AccionOpinion }
   | { tipo: 'politicaEducativa'; cambio: CambioPoliticaEducativa }
   | { tipo: 'personalSanitario'; cambio: CambioPersonal }
   /** Las medidas contra las epidemias (Fase 40): sin votación y cuando se quiera. */
@@ -240,6 +246,10 @@ export function decidirGobierno(partida: Partida, accion: AccionGobierno, azar: 
           : decidirSecretos(partida, pais, accion.accion);
     case 'imagen':
       return decidirImagen(partida, pais, accion.accion) !== null;
+    case 'grupos':
+      return decidirGrupos(partida, pais, accion.accion, azar);
+    case 'opinion':
+      return decidirOpinion(partida, pais, accion.accion);
     case 'rutas':
       return decidirRutas(partida, pais, accion.accion) !== null;
     case 'aranceles':

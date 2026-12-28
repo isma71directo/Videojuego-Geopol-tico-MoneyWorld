@@ -7,9 +7,11 @@
 import config from './config/tratados.json';
 import votos from './config/votos-organizaciones.json';
 import type { Convenio } from './decidir-propuestas';
+import type { Partida } from './partida';
 import type { Castigo } from './votos-organizaciones';
 import {
   aduanaDe,
+  losQueCambianDeUnion,
   decidePorSuCuenta,
   paisesDeLaAduana,
   sinAranceles,
@@ -57,6 +59,8 @@ export interface ConTratados {
   /** Los castigos y los acuerdos de las organizaciones internacionales (Fase 61). */
   castigos?: Castigo[];
   convenios?: Convenio[];
+  /** Quién está en cada unión (Fase 62). */
+  organizaciones?: Partida['organizaciones'];
 }
 
 const E = config.efectos;
@@ -92,21 +96,20 @@ export interface MapaTratos {
   entre(a: string, b: string): Trato;
   /** ¿Ha cambiado algo de un país desde 2010? */
   cambia(pais: string): boolean;
+  /** Quién decide sus aranceles. */
+  aduana(pais: string): string;
 }
-function hacerMapa({
-  tratados = [],
-  rotos = [],
-  sanciones = [],
-  castigos = [],
-  convenios = [],
-}: ConTratados): MapaTratos {
+function hacerMapa(partida: ConTratados): MapaTratos {
+  const { tratados = [], rotos = [], sanciones = [], castigos = [], convenios = [] } = partida;
   const nuevos = new Map(tratados.map((x) => [clave(...x.entre), x]));
   const sinEl = new Set(rotos.map((x) => clave(...x.entre)));
   const tocados = new Set([...tratados, ...rotos].flatMap((x) => x.entre));
+  // (Los que han entrado en una unión o han salido de ella.)
+  for (const id of losQueCambianDeUnion(partida)) tocados.add(id);
   const castigados = new Map<string, Pick<Sancion, 'nivel'>>();
   for (const s of sanciones) {
     tocados.add(s.de).add(s.a);
-    for (const de of paisesDeLaAduana(s.de)) {
+    for (const de of paisesDeLaAduana(partida, s.de)) {
       const k = clave(de, s.a);
       if ((castigados.get(k)?.nivel ?? 0) < s.nivel) castigados.set(k, s);
     }
@@ -125,7 +128,7 @@ function hacerMapa({
   const acercan = (a: string, b: string): number =>
     votos.acuerdos.comercio.acerca * cerca.filter((x) => x.has(a) && x.has(b)).length;
   const base = (a: string, b: string): Trato => {
-    const [x, y] = [aduanaDe(a), aduanaDe(b)];
+    const [x, y] = [aduanaDe(partida, a), aduanaDe(partida, b)];
     const k = clave(x, y);
     const nuevo = nuevos.get(k);
     if (nuevo) {
@@ -139,7 +142,7 @@ function hacerMapa({
         invierte: inversion / 2,
       };
     }
-    return sinAranceles(a, b) && !(sinEl.has(k) && x !== y) ? LIBRE : NORMAL;
+    return sinAranceles(partida, a, b) && !(sinEl.has(k) && x !== y) ? LIBRE : NORMAL;
   };
   return {
     entre(a, b) {
@@ -151,7 +154,8 @@ function hacerMapa({
         ? { ...trato, cierra: config.sanciones.cierra[s.nivel]!, embargo: s.nivel === 3 }
         : trato;
     },
-    cambia: (pais) => tocados.has(pais) || tocados.has(aduanaDe(pais)),
+    cambia: (pais) => tocados.has(pais) || tocados.has(aduanaDe(partida, pais)),
+    aduana: (pais) => aduanaDe(partida, pais),
   };
 }
 let visto: { de: ConTratados; mapa: MapaTratos } | null = null;
@@ -162,6 +166,7 @@ export function mapaDe({
   sanciones,
   castigos,
   convenios,
+  organizaciones,
 }: ConTratados): MapaTratos {
   if (
     visto &&
@@ -169,24 +174,29 @@ export function mapaDe({
     visto.de.rotos === rotos &&
     visto.de.sanciones === sanciones &&
     visto.de.castigos === castigos &&
-    visto.de.convenios === convenios
+    visto.de.convenios === convenios &&
+    visto.de.organizaciones === organizaciones
   ) {
     return visto.mapa;
   }
-  const de = { tratados, rotos, sanciones, castigos, convenios };
+  const de = { tratados, rotos, sanciones, castigos, convenios, organizaciones };
   visto = { de, mapa: hacerMapa(de) };
   return visto.mapa;
 }
 
 /** El tratado nuevo entre dos aduanas, si lo hay. */
-export const tratadoEntre = ({ tratados }: ConTratados, a: string, b: string): Tratado | null =>
-  tratados?.find((x) => clave(...x.entre) === clave(aduanaDe(a), aduanaDe(b))) ?? null;
+export const tratadoEntre = (partida: ConTratados, a: string, b: string): Tratado | null =>
+  partida.tratados?.find(
+    (x) => clave(...x.entre) === clave(aduanaDe(partida, a), aduanaDe(partida, b)),
+  ) ?? null;
 /** ¿Tienen hoy un tratado de libre comercio (o están en la misma unión)? */
 export function hayTratado(partida: ConTratados, a: string, b: string): boolean {
-  const [x, y] = [aduanaDe(a), aduanaDe(b)];
+  const [x, y] = [aduanaDe(partida, a), aduanaDe(partida, b)];
   if (x === y || tratadoEntre(partida, x, y)) return true;
   if (partida.rotos?.some((r) => clave(...r.entre) === clave(x, y))) return false;
-  return paisesDeLaAduana(x).some((i) => paisesDeLaAduana(y).some((j) => sinAranceles(i, j)));
+  return paisesDeLaAduana(partida, x).some((i) =>
+    paisesDeLaAduana(partida, y).some((j) => sinAranceles(partida, i, j)),
+  );
 }
 /** Con qué países y uniones tiene libre comercio una aduana (sin contar los territorios de otro país). */
 export const conQuienHayTratado = (
@@ -194,20 +204,20 @@ export const conQuienHayTratado = (
   aduana: string,
   paises: readonly string[],
 ): string[] =>
-  [...new Set(paises.map(aduanaDe))].filter(
+  [...new Set(paises.map((id) => aduanaDe(partida, id)))].filter(
     (otra) => otra !== aduana && decidePorSuCuenta(otra) && hayTratado(partida, aduana, otra),
   );
 /** ¿Era de los de 2010? */
-export const eraDe2010 = (a: string, b: string): boolean =>
-  paisesDeLaAduana(aduanaDe(a)).some((i) =>
-    paisesDeLaAduana(aduanaDe(b)).some((j) => teniaTratado(i, j)),
+export const eraDe2010 = (partida: ConTratados, a: string, b: string): boolean =>
+  paisesDeLaAduana(partida, aduanaDe(partida, a)).some((i) =>
+    paisesDeLaAduana(partida, aduanaDe(partida, b)).some((j) => teniaTratado(i, j)),
   );
 /** Las sanciones que hay entre un país (o su unión) y otro. */
-export const sancionesEntre = ({ sanciones = [] }: ConTratados, a: string, b: string): Sancion[] =>
-  sanciones.filter(
+export const sancionesEntre = (partida: ConTratados, a: string, b: string): Sancion[] =>
+  (partida.sanciones ?? []).filter(
     (s) =>
-      ((s.de === a || s.de === aduanaDe(a)) && s.a === b) ||
-      ((s.de === b || s.de === aduanaDe(b)) && s.a === a),
+      ((s.de === a || s.de === aduanaDe(partida, a)) && s.a === b) ||
+      ((s.de === b || s.de === aduanaDe(partida, b)) && s.a === a),
   );
 /** Todo cerrado: lo mismo en todos los capítulos. */
 export const todosA = (n: Apertura): Capitulos =>

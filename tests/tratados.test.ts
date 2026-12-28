@@ -100,7 +100,7 @@ describe('lo que hay entre los países', () => {
     const partida = nueva();
     expect(hayTratado(partida, 'USA', 'MEX')).toBe(true);
     expect(hayTratado(partida, 'USA', 'CHN')).toBe(false);
-    expect(eraDe2010('USA', 'CAN')).toBe(true);
+    expect(eraDe2010(partida, 'USA', 'CAN')).toBe(true);
     expect(conQuienHayTratado(partida, 'USA', Object.keys(partida.paises))).toContain('CAN');
     const mapa = mapaDe(partida);
     expect(mapa.entre('USA', 'MEX').industria).toBe(1);

@@ -1,0 +1,70 @@
+{
+  "$comentario": "La defensa común de las alianzas (Fase 62, tarea f62-t2). «alianzas»: lo que cada miembro tiene que gastar en defensa (parte de lo que produce), quién la encabeza y lo que protege (tanto por uno).",
+  "alianzas": {
+    "otan": { "minimo": 0.02, "guia": "USA", "protege": 0.55 },
+    "otsc": { "minimo": 0.015, "guia": "RUS", "protege": 0.4 }
+  },
+  "$comentarioCuenta": "Lo que suman los soldados enviados a una misión de la alianza, por nivel, y el máximo. Lo que protege va con lo que se cumple, desde «suelo».",
+  "mision": 0.05,
+  "misionMaximo": 0.15,
+  "suelo": 0.3,
+  "$comentarioRevisa": "Cada año, en «mes»: con menos de «bien», los puntos de relación con quien la encabeza por todo lo que falta, y con los demás grandes («otros», parte de eso); cumpliendo, lo que mejora. «meses» que se recuerda. Con menos de «critica», además, sale en las noticias.",
+  "revisa": {
+    "mes": 6,
+    "bien": 0.98,
+    "falta": -9,
+    "cumple": 2,
+    "otros": 0.4,
+    "meses": 14,
+    "critica": 0.8
+  },
+  "$comentarioPromete": "Comprometerse a llegar al mínimo: los meses de plazo, lo que mejoran las relaciones y la popularidad que cuesta. Si se cumple y si no: relación, imagen, y los meses en los que la alianza protege la mitad y no acepta otra promesa.",
+  "promete": {
+    "meses": 36,
+    "relacion": 4,
+    "popularidad": -0.8,
+    "cumple": { "relacion": 3, "imagen": 1.2 },
+    "falla": { "relacion": -8, "imagen": -1.8, "meses": 24, "protege": 0.5 }
+  },
+  "$comentarioMision2010": "La misión que la OTAN ya tenía en 2010, con los soldados de cada país. «niveles»: cuántos se pueden dejar, sobre los de entonces; «base», el nivel de 2010. Lo que ya costaba está en las cuentas del país. «bajas»: la probabilidad máxima al mes.",
+  "mision2010": {
+    "org": "otan",
+    "en": "AFG",
+    "nivel": 2,
+    "desde": "2003-08-11",
+    "hasta": "2014-12-31",
+    "niveles": [0, 0.4, 1, 1.5],
+    "base": 2,
+    "otros": 100,
+    "bajas": 0.1,
+    "retira": -3,
+    "retiraPopularidad": 0.7,
+    "soldados": {
+      "ALB": 250,
+      "BEL": 580,
+      "BGR": 530,
+      "CAN": 2830,
+      "CZE": 460,
+      "DEU": 4400,
+      "DNK": 750,
+      "ESP": 1500,
+      "EST": 150,
+      "FRA": 3750,
+      "GBR": 9500,
+      "GRC": 130,
+      "HRV": 280,
+      "HUN": 340,
+      "ITA": 3300,
+      "LTU": 220,
+      "LVA": 170,
+      "NLD": 1900,
+      "NOR": 500,
+      "POL": 2600,
+      "PRT": 250,
+      "ROU": 1500,
+      "SVK": 300,
+      "TUR": 1800,
+      "USA": 90000
+    }
+  }
+}

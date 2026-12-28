@@ -97,7 +97,14 @@ export interface Migracion {
 
 type EstadoConMigracion = Pick<
   EstadoPais,
-  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias' | 'reuniones'
+  | 'economia'
+  | 'presupuesto'
+  | 'demografia'
+  | 'migracion'
+  | 'acciones'
+  | 'familias'
+  | 'reuniones'
+  | 'grupos'
 >;
 /** De las personas de más, las que trabajan o buscan trabajo (tanto por uno). */
 export const PARTICIPAN = T.participa;
@@ -391,7 +398,14 @@ export function salidasDe(
     ((estado.migracion!.base.salidas * habitantes(estado.demografia!)) / 1000) *
     loQueEmpuja(estado, mundo) *
     mundo.seVan;
-  return Math.max(0, propias + entradas.expulsados - expulsadosEn2010(estado));
+  return Math.max(
+    0,
+    propias +
+      entradas.expulsados -
+      expulsadosEn2010(estado) +
+      // (Y los que se van porque están muy descontentos: tarea f63-t2.)
+      (estado.grupos?.hacen?.seVan ?? 0),
+  );
 }
 
 // ── Lo que cambia en el país ──

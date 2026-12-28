@@ -11,7 +11,9 @@ import type { Acuerdo } from './acuerdos';
 import { solicitudDe } from './agenda-reuniones';
 import { leToca } from './decidir-propuestas';
 import { sumarMeses } from './efectos';
-import { orgsDe, proximaReunionDe, type Org } from './organizaciones';
+import { grupoOnuDe, type EleccionOrg } from './elecciones-organizaciones';
+import { cuandoEntra, cuandoSale } from './miembros-organizaciones';
+import { esMiembro, ORGS, orgsDe, proximaReunionDe, type Org } from './organizaciones';
 import type { PropuestaOrg } from './votos-organizaciones';
 import type { Empresa } from './empresas';
 import type { Mision } from './comercio';
@@ -35,6 +37,8 @@ import type { CasoSecreto, OperacionSecreta } from './operaciones-secretas';
 import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
+import type { PactoGrupo, ReunionGrupo } from './grupos';
+import type { DiscursoPendiente } from './opinion';
 import type { TratoPacto } from './pactos-paises';
 import type { Cumbre, Invitacion, Mediacion, Visita } from './viajes';
 import type { Huelga } from './huelgas';
@@ -92,6 +96,11 @@ export type FechaSenalada = { id: string; dia: string } & (
   | { clase: 'visita'; visita: Visita }
   | { clase: 'cumbre'; cumbre: Cumbre }
   | { clase: 'invitacion'; invitacion: Invitacion }
+  /** Una reunión con un grupo social, o el fin del plazo de lo que se pactó con él (Fase 63). */
+  | { clase: 'reunionGrupo'; reunion: ReunionGrupo }
+  | { clase: 'pactoGrupo'; pacto: PactoGrupo }
+  /** Un discurso sobre algo que preocupa (Fase 64). */
+  | { clase: 'discurso'; discurso: DiscursoPendiente }
   /** Acaba la mediación entre dos países. */
   | { clase: 'mediacion'; mediacion: Mediacion }
   /** Contesta el otro país sobre un pacto, o se vota o se firma. */
@@ -99,6 +108,14 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Se vota algo que toca al país en una organización, o se reúne una de las suyas (Fase 61). */
   | { clase: 'votacionOrg'; propuesta: PropuestaOrg }
   | { clase: 'reunionOrg'; org: Org }
+  /** Se escoge quién dirige una de sus organizaciones, o el Consejo de Seguridad; o el país entra o sale de una. */
+  | { clase: 'eleccionOrg'; eleccion: EleccionOrg }
+  | { clase: 'miembroOrg'; org: Org; que: 'entra' | 'sale' }
+  /** Acaba el plazo de la Unión Europea para gastar menos, o el de responder por dinero mal usado (Fase 62). */
+  | { clase: 'gastoUnion' }
+  /** Acaba el plazo que se prometió a una alianza para gastar el mínimo en defensa. */
+  | { clase: 'promesaDefensa'; org: Org }
+  | { clase: 'malUsoUnion'; dinero: number }
   /** Se firma un acuerdo comercial o migratorio. */
   | { clase: 'firma'; firma: Firma }
   /** El banco central decide los tipos de interés, o se acaba el mandato de quien lo dirige. */
@@ -123,6 +140,11 @@ const ORDEN: readonly ClaseFecha[] = [
   'huelga',
   'votacion',
   'votacionOrg',
+  'eleccionOrg',
+  'miembroOrg',
+  'malUsoUnion',
+  'gastoUnion',
+  'promesaDefensa',
   'union',
   'omc',
   'propuesta',
@@ -135,6 +157,9 @@ const ORDEN: readonly ClaseFecha[] = [
   'pacto',
   'cumbre',
   'visita',
+  'reunionGrupo',
+  'discurso',
+  'pactoGrupo',
   'tribunales',
   'cambios',
   'tipos',
@@ -181,13 +206,41 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     const { id, fecha: dia } = propuesta;
     fechas.push({ id, dia, clase: 'votacionOrg', propuesta });
   }
+  // (Del Consejo de Seguridad, solo la de su zona del mundo.)
+  for (const eleccion of partida.eleccionesOrg ?? []) {
+    const { id, org, que, grupo, fecha: dia } = eleccion;
+    if (!esMiembro(partida, org, jugador.paisId)) continue;
+    if (que === 'consejo' && grupo !== grupoOnuDe(jugador.paisId)) continue;
+    fechas.push({ id, dia, clase: 'eleccionOrg', eleccion });
+  }
+  for (const org of ORGS)
+    for (const [que, dia] of [
+      ['entra', cuandoEntra(partida, org, jugador.paisId)],
+      ['sale', cuandoSale(partida, org, jugador.paisId)],
+    ] as const)
+      if (dia) fechas.push({ id: `${que}-${org}`, dia, clase: 'miembroOrg', org, que });
+  const { gasto, mal } = partida.paises[jugador.paisId]?.fondos ?? {};
+  const { reuniones, pactos: conGrupos } = partida.paises[jugador.paisId]?.grupos ?? {};
+  for (const reunion of reuniones ?? [])
+    fechas.push({ id: reunion.id, dia: reunion.desde, clase: 'reunionGrupo', reunion });
+  for (const pacto of conGrupos ?? [])
+    fechas.push({ id: pacto.id, dia: pacto.hasta, clase: 'pactoGrupo', pacto });
+  const discurso = partida.paises[jugador.paisId]?.opinion?.discurso;
+  if (discurso) fechas.push({ id: discurso.id, dia: discurso.desde, clase: 'discurso', discurso });
+  const promete = partida.paises[jugador.paisId]?.defensaComun?.promete;
+  if (promete) {
+    const { org, hasta: dia } = promete;
+    fechas.push({ id: 'promesa-defensa', dia, clase: 'promesaDefensa', org });
+  }
+  if (gasto?.hasta) fechas.push({ id: 'gasto-union', dia: gasto.hasta, clase: 'gastoUnion' });
+  if (mal) fechas.push({ id: 'mal-uso', dia: mal.hasta, clase: 'malUsoUnion', dinero: mal.dinero });
   // (La próxima reunión de cada organización del país.)
   for (const org of orgsDe(partida, jugador.paisId))
     fechas.push({
       ...{ id: `reunion-${org}`, clase: 'reunionOrg', org },
       dia: proximaReunionDe(org, hoy),
     });
-  const mia = aduanaDe(jugador.paisId);
+  const mia = aduanaDe(partida, jugador.paisId);
   for (const votacion of partida.votaciones ?? []) {
     if (votacion.union !== mia) continue;
     fechas.push({ id: `union-${votacion.id}`, dia: votacion.fecha, clase: 'union', votacion });

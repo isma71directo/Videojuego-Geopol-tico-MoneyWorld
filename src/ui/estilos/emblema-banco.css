@@ -37,3 +37,8 @@
   stroke-width: 2.6;
   stroke-linejoin: bevel;
 }
+
+/* El de una organización internacional (tarea f61-t4). */
+.emblema-org__oro {
+  fill: #f2c94c;
+}

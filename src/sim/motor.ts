@@ -220,6 +220,11 @@ const CAMBIA_AL_DECIDIR = {
   diplomacia: true,
   secretos: true,
   orgs: false,
+  fondos: true,
+  grupos: true,
+  opinion: true,
+  defensaComun: true,
+  bancoMundial: true,
   tiendas: true,
   alerta: true,
   deudaAjena: true,
@@ -281,6 +286,8 @@ const LLEGA_CADA_MES = {
   sanciones: true,
   organizaciones: true,
   consejo: true,
+  eleccionesOrg: true,
+  electos: true,
   propuestasOrg: true,
   votadas: true,
   castigos: true,
@@ -351,6 +358,8 @@ export interface GobiernoMotor {
     | 'restablecidas'
     | 'organizaciones'
     | 'consejo'
+    | 'eleccionesOrg'
+    | 'electos'
     | 'propuestasOrg'
     | 'votadas'
     | 'castigos'
@@ -378,6 +387,7 @@ export interface OrganizacionesMotor {
   mundo: Pick<Partida, (typeof DE_LAS_ORGANIZACIONES)[number]>;
 }
 const DE_LAS_ORGANIZACIONES = [
+  ...(['organizaciones', 'consejo', 'eleccionesOrg', 'electos'] as const),
   ...(['propuestasOrg', 'votadas', 'castigos', 'misionesPaz'] as const),
   ...(['convenios', 'opep', 'ceden', 'favores'] as const),
 ] as const;
@@ -516,7 +526,10 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   let votacionesContadas = '';
   const organizaciones = (): OrganizacionesMotor[] => {
     if (!partida) return [];
-    const ids = (partida.propuestasOrg ?? []).map((p) => p.id).join();
+    const ids = [
+      ...[...(partida.propuestasOrg ?? []), ...(partida.eleccionesOrg ?? [])].map((p) => p.id),
+      JSON.stringify(partida.organizaciones),
+    ].join();
     if (ids === votacionesContadas) return [];
     votacionesContadas = ids;
     const mundo = Object.fromEntries(DE_LAS_ORGANIZACIONES.map((c) => [c, partida![c]]));
@@ -570,6 +583,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
           sanciones: partida!.sanciones,
           organizaciones: partida!.organizaciones,
           consejo: partida!.consejo,
+          eleccionesOrg: partida!.eleccionesOrg,
+          electos: partida!.electos,
           propuestasOrg: partida!.propuestasOrg,
           votadas: partida!.votadas,
           castigos: partida!.castigos,

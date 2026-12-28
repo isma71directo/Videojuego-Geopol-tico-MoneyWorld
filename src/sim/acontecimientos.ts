@@ -59,6 +59,8 @@ import type { HechoBanco } from './politica-monetaria';
 import type { Peticion } from './quien-presta';
 import type { HechoRefugiados } from './refugiados';
 import type { HechoDiplomacia } from './decidir-diplomacia';
+import type { HechoGesto } from './decidir-grupos';
+import type { HechoDiscurso } from './decidir-opinion';
 import type { HechoSecretos } from './decidir-secretos';
 import type { HechoImagen } from './decidir-imagen';
 import type { ClaveRegulacion } from './regulacion';
@@ -208,6 +210,10 @@ export interface Acontecimiento {
   diplomacia?: HechoDiplomacia;
   /** Los servicios secretos (src/sim/decidir-secretos.ts). */
   secretos?: HechoSecretos;
+  /** Lo que se ha hecho por un grupo social (src/sim/decidir-grupos.ts). */
+  gesto?: HechoGesto;
+  /** Un discurso sobre algo que preocupa (src/sim/decidir-opinion.ts). */
+  discurso?: HechoDiscurso;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
@@ -324,7 +330,9 @@ export function malestar(estado: PaisConDatos): number {
       // (Y si el alquiler sube mucho: tarea f49-t1.)
       (estado.vivienda?.malestar ?? 0) +
       // (O si falta el agua: tarea f49-t2.)
-      (estado.agua?.malestar ?? 0) -
+      (estado.agua?.malestar ?? 0) +
+      // (Y si hay grupos muy descontentos: tarea f63-t2.)
+      (estado.grupos?.hacen?.malestar ?? 0) -
       // (Y menos, con una misión de paz: Fase 61.)
       (estado.orgs?.calma ?? 0),
     m.minimo,

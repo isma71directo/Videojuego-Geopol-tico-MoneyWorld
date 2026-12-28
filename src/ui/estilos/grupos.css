@@ -1,0 +1,363 @@
+/* Los grupos sociales (Fase 63). */
+.grupos__lista,
+.grupos__motivos,
+.grupos__quiere,
+.grupos__hace {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grupos__fila {
+  display: grid;
+  grid-template:
+    'icono quien queja n cambio' auto
+    'icono barra barra barra barra' auto / 26px minmax(0, 1.4fr) minmax(0, 1fr) 2.2rem 2.6rem;
+  gap: 0.4rem 0.7rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.grupos__fila:hover,
+.grupos__fila:focus-visible {
+  border-color: var(--acento);
+}
+
+.grupos__fila > .grupos__barra {
+  grid-area: barra;
+}
+
+.grupos__fila > svg {
+  grid-area: icono;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--acento);
+}
+
+.grupos__quien {
+  grid-area: quien;
+  display: grid;
+}
+
+.grupos__quien small,
+.grupos__queja,
+.grupos__tema small {
+  color: var(--texto-suave);
+}
+
+.grupos__queja {
+  grid-area: queja;
+  text-align: end;
+}
+
+.grupos__n {
+  grid-area: n;
+  font-size: 1.05rem;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos__cambio {
+  grid-area: cambio;
+  color: var(--texto-suave);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.grupos [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.grupos__barra {
+  display: block;
+  overflow: hidden;
+  block-size: 8px;
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+
+.grupos__barra > span {
+  display: block;
+  block-size: 100%;
+  border-radius: 4px;
+  background: var(--acento);
+  transition: inline-size 0.5s ease;
+}
+
+.grupos__barra[data-nivel='mal'] > span {
+  background: var(--peligro);
+}
+
+.grupos__barra[data-nivel='bien'] > span {
+  background: var(--hecha);
+}
+
+.grupos__cabecera {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.grupos__cabecera > svg {
+  inline-size: 56px;
+  block-size: 56px;
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: var(--superficie-2);
+  color: var(--acento);
+}
+
+.grupos__cabecera h3,
+.grupos__cabecera p {
+  margin: 0;
+}
+
+.grupos__nota {
+  display: grid;
+  justify-items: end;
+}
+
+.grupos__nota b {
+  font-size: 2rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos__nota small {
+  color: var(--texto-suave);
+}
+
+.grupos__ideologia {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.grupos__eje {
+  position: relative;
+  block-size: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--borde) calc(50% - 1px),
+    var(--texto-suave) calc(50% - 1px) calc(50% + 1px),
+    var(--borde) calc(50% + 1px)
+  );
+}
+
+.grupos__eje i {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 14px;
+  block-size: 14px;
+  border: 2px solid var(--panel-1);
+  border-radius: 50%;
+  background: var(--mando);
+  transform: translate(-50%, -50%);
+}
+
+.grupos__motivos > li {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(8rem, 1.1fr) 3.2rem;
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+}
+
+.grupos__motivos > li > b {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupos__tema {
+  display: grid;
+}
+
+.grupos__doble {
+  position: relative;
+  block-size: 12px;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 1px),
+    var(--texto-suave) calc(50% - 1px) 50%,
+    transparent 50%
+  );
+}
+
+.grupos__doble i {
+  position: absolute;
+  inset-block: 1px;
+  border-radius: 3px;
+}
+
+.grupos__doble i[data-tono='bien'] {
+  background: var(--hecha);
+}
+
+.grupos__doble i[data-tono='mal'] {
+  background: var(--peligro);
+}
+
+.grupos__quiere > li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.6rem;
+  border-inline-start: 3px solid var(--mando);
+  background: var(--superficie-2);
+}
+
+.grupos__hace > li {
+  padding: 0.35rem 0.6rem;
+  border-inline-start: 3px solid var(--borde);
+}
+
+.grupos__hace > [data-que='ahora'] {
+  border-color: var(--acento);
+  background: var(--superficie-2);
+}
+
+.grupos__hace > [data-que='mal'] {
+  border-color: var(--peligro);
+}
+
+.grupos__hace > [data-que='bien'] {
+  border-color: var(--hecha);
+}
+
+/* Quién gana y quién pierde, antes de decidir (tarea f63-t3). */
+.quien-gana {
+  margin: 0.6rem 0 0;
+}
+
+.quien-gana h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.quien-gana__lados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.5rem;
+}
+
+.quien-gana__lado {
+  padding: 0.45rem 0.6rem;
+  border-left: 3px solid var(--hecha);
+  border-radius: var(--radio-pequeno);
+  background: color-mix(in srgb, var(--hecha) 9%, transparent);
+  font-size: 0.82rem;
+}
+
+.quien-gana__lado[data-lado='pierden'] {
+  border-left-color: var(--peligro);
+  background: color-mix(in srgb, var(--peligro) 9%, transparent);
+}
+
+.quien-gana__lado ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quien-gana__lado li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.quien-gana__lado li svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--texto-suave);
+}
+
+.quien-gana__lado li b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.quien-gana__nadie,
+.quien-gana__mas,
+.quien-gana__media {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+.quien-gana__lado .quien-gana__nadie {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.quien-gana__media {
+  margin: 0.4rem 0 0;
+}
+
+/* Lo que se puede hacer por un grupo (tarea f63-t3). */
+.grupos__temas {
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+}
+
+.grupos__impide {
+  color: var(--en-curso);
+}
+
+.grupos__pactos {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.grupos__pactos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(4rem, 1fr) 3rem auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.grupos__pactos .grupos__barra {
+  background: var(--superficie-2);
+}
+
+.grupos__pactos small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.grupos__pactos b {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

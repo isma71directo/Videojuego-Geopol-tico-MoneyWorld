@@ -59,6 +59,7 @@ import {
   dinero,
   enDecimas,
   leyDePoblacion,
+  losGrupos,
   masDinero,
   tablaPrevision,
   type FilaPrevista,
@@ -593,6 +594,7 @@ export function vistaProfesores(opciones: OpcionesEducacion): VistaRefrescable {
           sin: t(`${v}.sin`),
           con: t(`${v}.con`),
         }),
+        ...(cambio ? losGrupos(partida, 'politicaEducativa', cambio) : []),
         ...(riesgo > 0 ? [elRiesgo(riesgo, `${v}.huelga`)] : []),
         ...(espera
           ? [nota(t(`${v}.espera`, { fecha: formatearFechaLarga(espera) }))]

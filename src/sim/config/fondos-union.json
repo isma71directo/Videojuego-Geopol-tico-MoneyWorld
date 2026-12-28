@@ -1,0 +1,92 @@
+{
+  "$comentario": "Los fondos de la Unión Europea (Fase 62, tarea f62-t1). Partes de lo que produce un país al año. «aporta»: lo que paga cada miembro. «recibe2010»: lo que recibía cada uno; vale hasta el primer reparto nuevo. «repartos»: los días en que se vuelve a repartir y cuánto cuentan entonces las reglas (lo demás, como antes).",
+  "aporta": 0.0095,
+  "recibe2010": {
+    "AUT": 0.0071,
+    "BEL": 0.0056,
+    "BGR": 0.035,
+    "CYP": 0.0101,
+    "CZE": 0.025,
+    "DEU": 0.0059,
+    "DNK": 0.007,
+    "ESP": 0.0134,
+    "EST": 0.058,
+    "FIN": 0.0078,
+    "FRA": 0.0067,
+    "GBR": 0.0062,
+    "GRC": 0.0249,
+    "HUN": 0.0393,
+    "IRL": 0.0155,
+    "ITA": 0.0065,
+    "LTU": 0.059,
+    "LUX": 0.0085,
+    "LVA": 0.0465,
+    "MLT": 0.0185,
+    "NLD": 0.0064,
+    "POL": 0.0335,
+    "PRT": 0.0245,
+    "ROU": 0.0195,
+    "SVK": 0.0301,
+    "SVN": 0.0215,
+    "SWE": 0.0061
+  },
+  "repartos": { "2014-01-01": 0.5, "2021-01-01": 0.85, "2028-01-01": 1 },
+  "$comentarioReglas": "«reglas»: lo que toca a cada uno (después se ajusta para no repartir más de lo que se paga): «fijo», para todos; «campo», según lo que pesa la agricultura frente a «media» y con el exponente «campoCurva»; «pobre», por cada vez que lo que produce por habitante queda por debajo de «techo» (parte de la media de la Unión), y el máximo.",
+  "reglas": {
+    "fijo": 0.0016,
+    "campo": 0.0045,
+    "media": 0.017,
+    "campoCurva": 0.6,
+    "pobre": 0.013,
+    "techo": 0.95,
+    "maximo": 0.045
+  },
+  "$comentarioPropia": "«propia»: los tres niveles de dinero propio: cuánto se pone por cada dólar que se recibe y qué parte de lo que toca se llega a usar. «reparto»: el de 2010 (%), lo mínimo y lo máximo de cada programa, de cuánto en cuánto se cambia y los meses hasta poder cambiarlo otra vez.",
+  "propia": { "pone": [0.12, 0.2, 0.27], "usa": [0.58, 0.78, 0.95] },
+  "reparto": {
+    "de2010": { "campo": 45, "regiones": 25, "obras": 20, "formacion": 10 },
+    "limites": {
+      "campo": [15, 70],
+      "regiones": [10, 60],
+      "obras": [5, 55],
+      "formacion": [5, 45]
+    },
+    "paso": 5,
+    "meses": 12
+  },
+  "$comentarioEfectos": "«efectos»: lo que se nota, con los años («tarda», en meses), por cada dólar de más al año de cada programa (partes de lo que produce el país): «obras», «regiones» y «formacion», lo que crece la economía; «campo», lo que crece la agricultura; «paro», lo que baja; «brecha», cuánto se acercan al año las regiones con menos renta. «gusta»: los puntos de popularidad por cada centésima que gana o pierde cada programa, de una vez, y el máximo.",
+  "efectos": {
+    "tarda": 54,
+    "obras": 1.7,
+    "regiones": 0.9,
+    "formacion": 0.5,
+    "campo": 0.32,
+    "paro": 0.9,
+    "brecha": 1.6
+  },
+  "gusta": { "campo": 1.6, "regiones": 1.1, "obras": 0.7, "formacion": 0.6, "maximo": 4 },
+  "$comentarioMal": "«mal»: dinero mal usado: la probabilidad al mes (con una justicia normal y el nivel medio de dinero propio), la parte de lo de un año que se reclama, lo que se retiene, los meses para decidir y los que se retiene si no se hace nada; «recurre»: la probabilidad de ganar (fija, por justicia y por relación) y lo que se paga si se pierde; la imagen al devolver, al perder y al no hacer nada.",
+  "mal": {
+    "probabilidad": 0.006,
+    "niveles": [0.6, 1, 1.5],
+    "parte": [0.05, 0.14],
+    "retiene": 0.35,
+    "meses": 3,
+    "castigo": 12,
+    "recurre": { "base": 0.3, "justicia": 0.006, "maximo": 0.75, "paga": 1.5 },
+    "imagen": { "devuelve": 0.4, "pierde": -1.4, "nada": -1.8 },
+    "popularidad": { "devuelve": -0.6, "gana": 0.6, "pierde": -1.4, "nada": -1 }
+  },
+  "$comentarioTrato": "«trato»: lo que se puede negociar el año antes de un reparto nuevo: recibir más o pagar menos (partes de lo suyo), la probabilidad (fija, por la relación con los demás, por lo que pesa y si ya tiene el gasto en orden) y lo que se enfadan los que más pagan.",
+  "trato": {
+    "recibe": 0.12,
+    "aporta": 0.14,
+    "base": 0.34,
+    "relacion": 0.006,
+    "peso": 0.9,
+    "gasto": -0.18,
+    "limites": [0.08, 0.85],
+    "enfada": -3,
+    "meses": 24
+  }
+}

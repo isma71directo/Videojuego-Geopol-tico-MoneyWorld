@@ -6,12 +6,14 @@
  */
 import { conDatos, malestar, type PaisConDatos } from './acontecimientos';
 import { parteDe } from './comercio';
+import deMiembros from './config/miembros-organizaciones.json';
 import config from './config/votos-organizaciones.json';
 import { ofensaDe } from './contraespionaje';
 import { reprime } from './decidir-sanciones';
 import { pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import { pesoEnElMundo } from './imagen';
+import { puntosDeEntrar, type MotivoEntrar } from './miembros-organizaciones';
 import {
   consejoDe,
   FICHAS_ORG,
@@ -58,7 +60,7 @@ export interface PropuestaOrg extends QueSePide {
   voto?: Voto;
   /** Los puntos que se han ganado (o perdido) con cada país. */
   convencidos?: Record<string, { medio: MedioConvencer; puntos: number }>;
-  /** Los puntos de los que tenían su propia idea (en lo que pasó de verdad). */
+  /** Los puntos de los que tenían su propia idea (en lo que pasó de verdad); «*», los de los demás. */
   otros?: Readonly<Record<string, number>>;
   /** Quien la propone pide que se le devuelva un favor. */
   favor?: true;
@@ -73,9 +75,11 @@ export interface Castigo {
   motivo?: MotivoGrave;
   quienes: string[];
 }
-export type MotivoGrave = 'represion' | 'libertades' | 'presiona' | 'espionaje' | 'nuclear';
+export type MotivoGrave =
+  'represion' | 'libertades' | 'presiona' | 'espionaje' | 'nuclear' | 'trampa';
 export type MotivoVoto =
   | MotivoGrave
+  | MotivoEntrar
   | 'con'
   | 'autor'
   | 'peso'
@@ -112,11 +116,16 @@ function disuelve(partida: Partida, a: string): boolean {
     (h) => h.fecha >= desde && h.emergencia?.opcion === 'reprimir',
   );
 }
-/** Por qué se le puede condenar o castigar, y cuánto pesa cada cosa. `ante`: quien lo propone. */
+/** Lo que se propone contra un país y lo que se propone para perdonarlo. */
+const EN_CONTRA: readonly TipoPropuesta[] = ['condena', 'sancion', 'suspende', 'expulsa'];
+const PERDONA: readonly TipoPropuesta[] = ['levanta', 'readmite'];
+export const esContra = (tipo: TipoPropuesta): boolean => EN_CONTRA.includes(tipo);
+/** Por qué se le puede condenar o castigar, y cuánto pesa cada cosa. `ante`: quien lo propone; `org`: dónde. */
 export function loQueHaHecho(
   partida: Partida,
   a: string,
   ante?: string,
+  org?: Org,
 ): { motivo: MotivoGrave; puntos: number }[] {
   const van: { motivo: MotivoGrave; puntos: number }[] = [];
   const cede = (motivo: MotivoGrave): boolean => partida.ceden?.[`${a} ${motivo}`] !== undefined;
@@ -133,6 +142,8 @@ export function loQueHaHecho(
   if (rotas.length)
     van.push({ motivo: 'presiona', puntos: Math.min(2, rotas.length) * M.presiona });
   if (ante && ofensaDe(partida, ante, a)) van.push({ motivo: 'espionaje', puntos: M.espionaje });
+  if (org === 'opep' && partida.opep?.trampa?.includes(a))
+    van.push({ motivo: 'trampa', puntos: deMiembros.trampa });
   return van;
 }
 const porHabitante = (estado: PaisConDatos): number =>
@@ -248,7 +259,7 @@ export function razonesDelVoto(partida: Partida, p: PropuestaOrg, pais: string):
     if (n) van.push({ motivo, puntos: n });
   };
   if (a === pais) {
-    const malo = tipo === 'condena' || tipo === 'sancion';
+    const malo = esContra(tipo);
     if (tipo === 'mision') sumar('ella', Q.ella);
     else sumar('propio', malo ? -P.propio : P.propio);
   } else if (a) {
@@ -261,10 +272,10 @@ export function razonesDelVoto(partida: Partida, p: PropuestaOrg, pais: string):
     sumar('peso', entre(por * Math.log10(1000 * pesoEnElMundo(partida, de) + 1e-9), 0, tope));
     if (quienDirige(partida, p.org).pais === de) sumar('dirige', P.dirige);
   }
-  if (tipo === 'condena' || tipo === 'sancion' || tipo === 'levanta') {
-    const veces = tipo === 'levanta' ? -1 : 1;
+  if (esContra(tipo) || PERDONA.includes(tipo)) {
+    const veces = esContra(tipo) ? 1 : -1;
     const libres = libertadesDe(pais);
-    const hechos = loQueHaHecho(partida, a!, de);
+    const hechos = loQueHaHecho(partida, a!, de, p.org);
     for (const { motivo, puntos } of hechos) {
       // (Un país con pocas libertades no juzga a otro por no tenerlas.)
       const importa =
@@ -285,7 +296,8 @@ export function razonesDelVoto(partida: Partida, p: PropuestaOrg, pais: string):
       );
     if (veces > 0 && pais !== a && pais !== de)
       sumar('prudencia', -(P.prudencia[0]! + P.prudencia[1]! * (100 - libres)));
-    if (tipo !== 'condena') {
+    if (tipo === 'expulsa') sumar('dura', P.dura);
+    if (tipo === 'sancion' || tipo === 'levanta') {
       const [cada, tope] = P.vende as [number, number];
       sumar('vende', -veces * Math.min(tope, cada * parteDe(pais, a!)));
       if (nivel === 2) sumar('dura', veces * P.dura);
@@ -306,13 +318,15 @@ export function razonesDelVoto(partida: Partida, p: PropuestaOrg, pais: string):
     );
     if (libertadesDe(pais) < 45) sumar('soberania', P.soberania * (1 - libertadesDe(pais) / 45));
   }
+  if (tipo === 'entra' && a !== pais)
+    for (const x of puntosDeEntrar(partida, p.org, pais, a!)) sumar(x.motivo, x.puntos);
   if (tipo === 'petroleo') sumar('precio', gustaElPetroleo(partida, pais, nivel));
   if (tipo === 'acuerdo') {
     sumar('economia', gustaElAcuerdo(partida, pais, p.acuerdo!));
     if (pais !== de) sumar('prudencia', G.base);
   }
   if (pais !== de) sumar('cansa', P.cansa * Math.max(0, propuestasDelAno(partida, de) - 1));
-  sumar('aparte', p.otros?.[pais] ?? 0);
+  sumar('aparte', p.otros?.[pais] ?? p.otros?.['*'] ?? 0);
   sumar('medio', p.convencidos?.[pais]?.puntos ?? 0);
   return van;
 }

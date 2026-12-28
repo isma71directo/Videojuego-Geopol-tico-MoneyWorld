@@ -1748,6 +1748,41 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **Protestas:** manifestaciones, huelgas, disturbios y revueltas, según la satisfacción y la movilización. Gestión: diálogo, concesiones, policía, represión (con consecuencias internas e internacionales).
 - **Estabilidad del régimen:** combina legitimidad, apoyo del ejército, satisfacción, economía y represión. Si es muy baja: golpe de Estado, revolución o guerra civil.
 
+**Cómo funcionan los grupos (v0.64.0), en Política › Sociedad.**
+
+- **Lo contentos que están (0–100):** se parte de 50 y cada tema que les importa suma o quita, por cómo va (la «nota» del tema, de −50 a
+  50) y por lo que ha cambiado hace poco. Los 34 temas se miden con lo que ya hay en el juego: paro, sueldos, precios, impuestos,
+  servicios, pensiones, vivienda, leyes, corrupción, cuentas del Estado… A lo que dura mucho, el grupo se acostumbra.
+- **Cuántos son:** salen de la población, el empleo, los estudios, la edad de jubilación, la inmigración, la desigualdad y la cohesión
+  entre regiones. Una persona puede estar en varios grupos.
+- **Lo que hacen:** por debajo de 42 puntos están descontentos y por encima de 60, contentos. Trabajan mejor o peor, consumen o invierten
+  más o menos, dan mejor o peor servicio, se van del país o suman malestar a las protestas y huelgas. Lo malo se nota más que lo bueno.
+- **Popularidad:** la media de los grupos, según cuántos son y su capacidad para movilizarse, mueve la popularidad hasta 14 puntos.
+- **Quién gana y quién pierde:** se ve antes de decidir en los impuestos, los presupuestos y las leyes de trabajo, pensiones, familias,
+  migración, sanidad y educación.
+- **Qué hacer por un grupo:** una **reunión** (ocupa un día y puede salir mal), un **pacto** (mejorar un tema antes de una fecha, con tres
+  niveles; no cuesta dinero, pero si no se cumple el grupo lo recuerda dos años), una **ayuda** en dinero (cuesta según cuántos son; gusta
+  enseguida y se olvida; repetida cuenta la mitad) o una **campaña** (barata, y con un grupo muy descontento puede sentar peor). A los
+  grupos de ideas contrarias les molesta. Los demás países también lo hacen, y no siempre cumplen.
+
+Los parámetros están en `src/sim/config/grupos.json` y `temas-sociales.json`.
+
+**Cómo funciona la opinión pública (v0.65.0), en Política › Sociedad.**
+
+- **Lo que preocupa:** 20 temas que juntan los 34 que miran los grupos. Cada persona nombra tres. Un tema se nombra más si va mal, si
+  empeora, si sale en las noticias (escándalos, epidemias, cierres de empresas, huelgas…) o si el Gobierno habla de él; lo que ya preocupa
+  a muchos se contagia.
+- **Para qué sirve:** lo que más preocupa pesa más en lo contentos que están los grupos (entre la mitad y algo más del doble que en 2010),
+  y lo demás, menos.
+- **El líder:** tiene su popularidad y su carisma. Si gusta más de lo normal frente a su Gobierno, tira de él (hasta 6 puntos); también
+  cambia la probabilidad de que salgan bien las reuniones, las campañas y los discursos.
+- **Los ministros:** la nota de 0 a 10 es su imagen. Cambia con lo que llevan, su preparación y los escándalos. La media, que cuenta más a
+  quien lleva lo que más preocupa, mueve la popularidad hasta 5 puntos.
+- **Hablar de un tema:** un discurso para destacarlo, defender lo hecho o quitarle importancia. Va en la agenda, ocupa un día y hay que
+  esperar dos meses para otro. Es más difícil cuanto peor va el tema. Se nota cinco meses.
+
+Los parámetros están en `src/sim/config/opinion.json`.
+
 ### 6.14 bis Población y migraciones (Fase 35)
 **Población (tarea f35-t1; motor en `src/sim/demografia.ts` y `poblacion.ts`, parámetros en `config/demografia.json`):**
 - Cada país tiene su población por sexo y grupos de cinco años (0–4 a 75–79, y 80 o más), con los datos de 2010 de la ONU: edades, hijos por mujer, nacimientos, muertes, esperanza de vida, migración y de dónde proceden los inmigrantes.
@@ -1924,7 +1959,7 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas (hechas: v0.59.0).
 - **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos (hechas: v0.60.0).
 - **Organizaciones (estado de 2010):** ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, Unión Africana, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial, OMC.
-  - Votaciones (resoluciones de la ONU, sanciones, adhesiones), requisitos de entrada y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…).
+  - Votaciones (resoluciones de la ONU, sanciones, adhesiones) y requisitos de entrada (hechos: v0.62.0), y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…; hechos: v0.63.0).
 - **Imagen internacional:** derechos humanos, democracia, fiabilidad. Afecta a la inversión, el turismo y los apoyos.
 
 **Relaciones e imagen (v0.59.0), en Mundo › Diplomacia.** La relación entre dos países es una suma, y cada punto tiene su motivo:
@@ -1979,6 +2014,54 @@ campaña. La capa «Relaciones» del mapa enseña cómo se lleva cada país con 
 
 Los demás países hacen lo mismo entre ellos, con poca frecuencia. Las visitas, las cumbres y las firmas tienen su escena, que se abre
 al pulsar la noticia. Los parámetros están en `src/sim/config/diplomacia.json`, `pactos-paises.json` y `tension.json`.
+
+**Organizaciones internacionales (v0.62.0), en Mundo › Organizaciones**
+
+- **Son 17,** con sus miembros de 2010, su sede, su cuota, sus reuniones (salen en la agenda) y quién las dirige.
+- **Propuestas:** según la organización, condenar, poner o quitar sanciones, enviar una misión de paz, dar ayuda, cambiar la producción
+  de petróleo, firmar un acuerdo económico, y dejar entrar, suspender, readmitir o expulsar a un país. Se votan en la siguiente reunión.
+- **Cómo se vota:** mayoría, dos tercios, unanimidad, según el peso de cada uno o en el Consejo de Seguridad (nueve de quince y ningún
+  veto). Cada país suma motivos: su relación con cada parte, lo que ha hecho el acusado, lo que le vende, sus libertades, quién lo
+  propone y quién dirige la organización. Se ven todos antes de votar, con la probabilidad de cada voto.
+- **Convencer a otros:** con la buena relación, con dinero o con un acuerdo; cada medio tiene su coste y puede fallar. Votar a favor o
+  en contra cambia la relación con quien propone y con el país del que se habla.
+- **Lo aprobado:** las sanciones, el petróleo y los acuerdos obligan. No cumplirlos baja la imagen y la relación con los demás, y puede
+  acabar en una suspensión. Proponer mucho en un año cansa a los demás.
+- **Consejo de Seguridad:** cinco países con veto y diez que se escogen por dos años, cinco cada año y por zonas.
+- **Entrar:** requisitos de lugar, libertades, cuentas, calma y otros; después votan los miembros y hay un plazo. Se mira otra vez al
+  acabar. **Salir** tiene un aviso previo, durante el que se puede dar marcha atrás.
+- **Suspender o expulsar:** por reprimir a la población, romper relaciones sin motivo o saltarse lo pactado en la OPEP (los golpes de
+  Estado se sumarán cuando existan en el juego). El país suspendido no vota ni propone.
+- **Quién dirige cada organización** se vota al acabar cada mandato. Se puede presentar un candidato y pagarle una campaña de tres
+  tamaños; si gana, las propuestas del país tienen más apoyo.
+
+Los demás países proponen, votan, entran, salen y se presentan con las mismas reglas. Cada organización tiene un emblema propio y las
+votaciones, una sala donde se encienden los votos uno a uno. Los parámetros están en `src/sim/config/organizaciones.json`,
+`votos-organizaciones.json`, `miembros-organizaciones.json` y `elecciones-organizaciones.json`.
+
+**Beneficios y obligaciones (v0.63.0), en Mundo › Organizaciones › Obligaciones.** Cada organización dice lo que da, lo que pide y si
+el país cumple. Además:
+
+- **Fondos de la Unión Europea:** cada miembro paga según lo que produce y recibe según su campo y lo que produce por habitante; el
+  reparto entre países se vuelve a hacer en 2014, 2021 y 2028, y el año antes se puede negociar. El país escoge cuánto va al campo, a
+  las regiones, a las obras y a la formación, y cuánto dinero propio pone (tres niveles): con menos, una parte se queda sin usar; con
+  más, sube el riesgo de que se use mal. Entonces la Unión reclama dinero, y se devuelve, se recurre o se dejan retener los fondos.
+- **Límite de gasto:** no se puede gastar más de un 10 % por encima de lo que se ingresa. Tras un año así, la Unión da un plazo; en 2010
+  ya lo tienen casi todos. Se puede pedir más tiempo (cuenta lo que ya se ha mejorado y el paro). Sin cumplir: multa y fondos retenidos.
+- **Defensa común (OTAN y OTSC):** cuenta lo que se gasta en defensa frente al mínimo de la alianza y los soldados en sus misiones. Lo
+  que se cumple baja la probabilidad de que otro país presione. Cada junio la relación con los aliados mejora o empeora. Se puede
+  prometer que se llegará al mínimo en tres años; si se falla, la alianza protege la mitad durante dos.
+- **Misión de Afganistán:** ya está en marcha en 2010, con los soldados de cada país. Solo se nota en las cuentas lo que se cambia.
+- **Banco Mundial:** los países con poca renta piden préstamos baratos a veinte años para obras, escuelas, salud o el campo. El dinero
+  llega en tres años; con mucha corrupción, una parte no se aprovecha. **FMI:** solo presta a sus miembros.
+- **Uniones aduaneras y alianzas:** siguen a los miembros. Al entrar en la Unión o en Mercosur se quitan los aranceles de dentro y se
+  aplican los comunes; al salir, vuelven, y se ve antes de decidir.
+- **En el mapa:** la capa «Alianzas» (una organización o los aliados de un país) y una animación cuando un país entra, sale o pierde el
+  voto.
+
+Los demás países siguen las mismas reglas en los fondos y el límite de gasto, y también piden préstamos; la revisión de la defensa se
+hace solo con el país del jugador. Los parámetros están en `src/sim/config/fondos-union.json`, `limite-gasto.json`,
+`defensa-comun.json` y `banco-mundial.json`.
 
 ### 6.20 Ejército y guerras
 
@@ -3165,7 +3248,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 1. ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010.
 2. Propuestas y votaciones, con lo que votaría cada país y cómo convencerlo; las reuniones salen en la agenda.
 3. Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización.
-4. **Audiovisual:** emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada.
+4. **Audiovisual:** un emblema propio para cada organización (ninguno es el oficial) y sala de votación animada.
 
 **Tests:** los miembros de cada organización coinciden con los de 2010.
 **Prueba en el PC:** proponer sanciones en el Consejo de Seguridad y ver el veto.
@@ -3174,12 +3257,13 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 62 — v0.63.0 · Organizaciones: beneficios y obligaciones
 **Objetivo:** pertenecer a una organización tiene consecuencias.
 **Tareas**
-1. Beneficios y obligaciones (fondos de la UE, defensa colectiva, cuotas de la OPEP y normas de la OMC).
-2. Capa de alianzas en el mapa.
-3. **Audiovisual:** animación de adhesiones y salidas en el mapa.
+1. Uniones aduaneras que siguen a los miembros, fondos de la Unión Europea y límite de gasto.
+2. Defensa común (gasto mínimo y misiones), préstamos del FMI y del Banco Mundial solo a sus miembros, y las obligaciones de cada organización.
+3. Capa de alianzas en el mapa.
+4. **Audiovisual:** animación de adhesiones y salidas en el mapa.
 
 **Tests:** solicitar la entrada en la UE comprueba los requisitos y requiere unanimidad.
-**Prueba en el PC:** ver la capa de alianzas y solicitar la entrada en una organización.
+**Prueba en el PC:** con un país de la Unión Europea, cambiar en qué se gastan los fondos y ver el límite de gasto; y mirar la capa de alianzas en el mapa.
 **Hecho cuando:** las organizaciones influyen en las decisiones de los países.
 
 > 🎮 **HITO ALFA 3:** el mundo está conectado por la economía, el comercio y la diplomacia.
@@ -3191,9 +3275,10 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 63 — v0.64.0 · Grupos sociales
 **Objetivo:** la población se divide en grupos con intereses (6.14).
 **Tareas**
-1. Grupos sociales con tamaño estimado por país, prioridades e ideología media.
-2. Satisfacción de cada grupo calculada a partir de todos los sistemas anteriores.
-3. **Audiovisual:** iconos de los 17 grupos sociales.
+1. Los 17 grupos sociales: tamaño por país, ideología, lo que les importa y lo contentos que están según todo el juego.
+2. Pantalla Política › Sociedad con un desplegable de grupos, y lo que hacen: popularidad, trabajo, inversión, emigración y protestas.
+3. Quién gana y quién pierde antes de decidir, y lo que se puede hacer por un grupo: reunirse, pactar, ayudar o hacer una campaña.
+4. **Audiovisual:** iconos de los 17 grupos sociales.
 
 **Tests:** una reforma impopular baja la satisfacción de los grupos afectados y no la de los demás.
 **Prueba en el PC:** subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran.
@@ -3202,10 +3287,10 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 64 — v0.65.0 · Opinión pública
 **Objetivo:** popularidad y temas de preocupación.
 **Tareas**
-1. Temas de preocupación con peso cambiante.
-2. Popularidad del gobierno y del líder; valoración de los ministros.
-3. Pantalla «Sociedad» con grupos y temas.
-4. **Audiovisual:** gráficos animados de satisfacción y de temas de preocupación.
+1. Lo que preocupa: cuántos nombran cada tema y lo que pesa en cada grupo.
+2. Popularidad del Gobierno y del líder, nota de los ministros y discursos sobre un tema.
+3. Pantallas «Opinión pública» y «Popularidad», y cada preocupación en la lista de Sociedad.
+4. **Audiovisual:** gráfico animado de lo que preocupa, mes a mes, e iconos de discurso y de opinión pública.
 
 **Tests:** si el paro sube, el paro gana peso entre los temas de preocupación.
 **Prueba en el PC:** ver cómo cambia la popularidad tras una medida impopular.
@@ -4149,6 +4234,36 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 27/12/2026 | Los agentes presos se pueden cambiar, soltar o traer pagando, y un ataque con autor conocido es motivo para presionar a ese país | Mecánica añadida: da una salida a los agentes perdidos y algo que ganar al detener a los de fuera. | 6.21, 6.19 |
 | 27/12/2026 | La ventana de una noticia lleva un botón a la pantalla donde se decide | Algunas noticias pedían una respuesta y no decían dónde; el jugador quiere tenerlo todo a un clic. | 8 |
 | 28/12/2026 | Desplegables en la lista del despacho: se escoge la organización, el país, la región, el sector… y las pestañas son las de lo escogido; lo común va en «General». Regla para todas las pantallas nuevas | Petición del jugador (27/12/2026): sin ellos no quedaba claro de qué se estaba viendo cada pestaña. | 7 |
+| 28/12/2026 | Las propuestas de una organización tienen fecha en la agenda; antes se ve qué votaría cada país y por qué, y se le puede convencer (pregunta 90) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 8 |
+| 28/12/2026 | Lo que se puede proponer depende de la organización: sanciones, condenas, misiones de paz, ayuda, petróleo, acuerdos y miembros (pregunta 91) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Consejo de Seguridad con cinco países con veto y diez que cambian cada dos años; se puede presentar la candidatura (pregunta 92) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Se puede entrar y salir de las organizaciones, con requisitos, votación y plazo; un país puede acabar suspendido o expulsado (pregunta 93) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | No cumplir lo votado es posible, pero baja la imagen y la relación con los demás (pregunta 94) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Se vota quién dirige cada organización, con candidato propio (pregunta 95) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Campañas de tres tamaños para las candidaturas, y marcha atrás antes de que acabe el plazo de una salida | Mecánicas añadidas: dan algo que decidir mientras se espera la votación. | 6.19 |
+| 28/12/2026 | Emblemas propios para todas las organizaciones, en lugar de los oficiales; la sala de votación se puede volver a ver desde las últimas votaciones y desde la noticia | Los oficiales no tienen una licencia clara; parte audiovisual de la fase. | 6.19, 7.1, 9 |
+| 28/12/2026 | Fondos de la Unión Europea: cada país paga y recibe, escoge en qué gasta y pone una parte propia (pregunta 96) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Límite de gasto en la Unión, con plazo, multa y más tiempo si se negocia; se mide sobre lo que se ingresa, no sobre lo que se produce (pregunta 97) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.2 |
+| 28/12/2026 | Las alianzas de defensa piden un gasto mínimo y soldados, y protegen más a quien cumple (pregunta 98) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 28/12/2026 | Al entrar o salir de una unión aduanera cambian los aranceles de verdad (pregunta 99) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.10 |
+| 28/12/2026 | Capa «Alianzas»: se escoge una organización, o los aliados de un país (pregunta 100) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 8 |
+| 28/12/2026 | El FMI y el Banco Mundial solo ayudan a sus miembros; los países con menos renta piden préstamos baratos (pregunta 101) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.2 |
+| 28/12/2026 | La misión de Afganistán ya está en marcha al empezar, con los soldados de cada país | Mecánica añadida: da algo que decidir desde 2010 a los miembros de la OTAN. | 6.19 |
+| 28/12/2026 | La animación de entradas y salidas va en el mapa y no en una pantalla aparte | Se ve dónde pasa sin cortar la partida. | 7.1, 9 |
+| 28/12/2026 | Los grupos se ven uno por uno, con lo contentos que están, sus motivos y sus puntos (pregunta 102) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Cada grupo mira lo que le importa de todo el juego: 34 temas (pregunta 103) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Quién gana y quién pierde, antes de decidir, en impuestos, presupuestos y leyes (pregunta 104) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14, 6.3, 6.4 |
+| 28/12/2026 | Reunirse con un grupo, pactar una mejora con fecha, darle una ayuda o hacer una campaña (pregunta 105) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | La popularidad depende en parte de los grupos, y los descontentos trabajan peor, se van o protestan (pregunta 106) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Los grupos cambian de tamaño (pregunta 107) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14, 6.14 bis |
+| 28/12/2026 | Los demás países también dan ayudas y firman pactos con sus grupos; no salen en las noticias | Las mismas reglas para todos sin llenar los avisos. | 6.14 |
+| 28/12/2026 | Lo que preocupa se ve como una lista de temas con la parte de la población que nombra cada uno (pregunta 108) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Preocupa más lo que va mal, lo que sale en las noticias y lo que dice el Gobierno (pregunta 109) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Lo que más preocupa pesa más en los grupos y en la popularidad (pregunta 110) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Dos popularidades, la del Gobierno y la del líder, y se ve qué las mueve (pregunta 111) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Los ministros tienen nota de 0 a 10; la suya es la imagen que ya tenían desde la Fase 29 (pregunta 112) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14, 6.4 |
+| 28/12/2026 | El líder puede hablar de un tema, en la agenda y con riesgo (pregunta 113) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Cada líder tiene un carisma inventado, siempre el mismo en cada país | Da personalidad hasta que lleguen los líderes de la Fase 68. | 6.14 |
 
 ---
 

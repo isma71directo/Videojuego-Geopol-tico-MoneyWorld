@@ -502,6 +502,12 @@
           "unidadViva": "De −100 (enemigos) a 100 (aliados)",
           "valor": "{valor} puntos",
           "opcion": "Relaciones con cada país"
+        },
+        "alianzas": {
+          "nombre": "Alianzas",
+          "unidad": "Miembros de cada organización",
+          "unidadViva": "Miembros de cada organización",
+          "opcion": "Alianzas y organizaciones"
         }
       },
       "menu": {
@@ -682,15 +688,35 @@
         "pestanas": {
           "grupos": {
             "titulo": "Grupos sociales",
-            "texto": "Los grupos sociales con su tamaño, sus prioridades y su satisfacción."
+            "texto": "Los diecisiete grupos sociales: cuántos son, lo contentos que están y por qué."
+          },
+          "grupo": {
+            "titulo": "Cómo está",
+            "texto": "Lo que piensa un grupo social, por qué, lo que quiere y lo que hace."
+          },
+          "gestos": {
+            "titulo": "Qué hacer",
+            "texto": "Reunirse con un grupo social, pactar una mejora con fecha, darle una ayuda o hacer una campaña."
           },
           "temas": {
             "titulo": "Opinión pública",
-            "texto": "Temas de preocupación, popularidad del gobierno y valoración de los ministros."
+            "texto": "Lo que más preocupa a la población, cuántos lo nombran y cómo ha cambiado."
+          },
+          "popularidad": {
+            "titulo": "Popularidad",
+            "texto": "La popularidad del Gobierno y del líder, qué la mueve y la nota de los ministros."
           },
           "medios": {
             "titulo": "Medios",
             "texto": "Libertad de prensa, medios públicos y privados y su efecto en la opinión pública."
+          },
+          "preocupa": {
+            "titulo": "Por qué preocupa",
+            "texto": "Cuántos lo nombran, de qué depende y a quién le preocupa más."
+          },
+          "hablar": {
+            "titulo": "Hablar de ello",
+            "texto": "Dar un discurso para destacar el tema, defender lo hecho o quitarle importancia."
           }
         }
       },
@@ -1029,7 +1055,15 @@
           },
           "obligaciones": {
             "titulo": "Obligaciones",
-            "texto": "Ventajas y compromisos de cada organización: adhesiones, salidas y expulsiones."
+            "texto": "Las ventajas y los compromisos de cada organización."
+          },
+          "cargos": {
+            "titulo": "Cargos",
+            "texto": "Quién dirige la organización, las elecciones abiertas y la candidatura del país."
+          },
+          "entrar": {
+            "titulo": "Entrar y salir",
+            "texto": "Lo que se pide para entrar, lo que pasaría al salir y los países que entran, se van o están suspendidos."
           }
         }
       },
@@ -1482,7 +1516,7 @@
       "tesoreria": "Tesorería",
       "tesoreriaAyuda": "Dinero disponible del Estado. Cada mes aumenta con la recaudación y disminuye con los gastos; si es inferior a un mes de gastos, el Estado emite deuda. Al inicio equivale a los ingresos de un mes.",
       "popularidad": "Popularidad",
-      "popularidadAyuda": "Popularidad del Gobierno: depende de la economía, de los años del dirigente en el cargo y del régimen. La opinión pública llegará en la Fase 64.",
+      "popularidadAyuda": "Popularidad del Gobierno: depende de lo contentos que están los grupos sociales, de los servicios, de los ministros, del líder y de las decisiones y noticias de los últimos meses. Se explica en Política › Sociedad › Popularidad.",
       "salir": {
         "titulo": "¿Salir al menú?",
         "texto": "No hay cambios sin guardar. Las partidas guardadas se pueden cargar más adelante.",
@@ -1879,7 +1913,7 @@
         "programas": "Programas y ayudas",
         "programasAyuda": "Ayudas, subvenciones y programas del ministerio, destinados a los hogares y a las empresas."
       },
-      "obras": "Las obras, con un presupuesto de construcción que se ejecuta según avanzan, llegarán en la Fase 43. Hasta entonces, la inversión es una partida que se puede aumentar o reducir.",
+      "obras": "Las obras nuevas se encargan en Política › Infraestructuras y se pagan según avanzan. La inversión es una partida más del ministerio: cuenta para la calidad de su servicio y se puede aumentar o reducir.",
       "total": "Con estos cambios: {dinero} al año ({cambio}).",
       "aplicar": "Aplicar los cambios",
       "ordenado": "Aprobado: {n} cambios, cada uno en su fecha (véase «Cambios pendientes»)."
@@ -5145,6 +5179,46 @@
           "nombre": "Un país cede ante las sanciones",
           "titular": "{orgTitular}",
           "texto": "{orgTexto}"
+        },
+        "miembroOrg": {
+          "nombre": "Entradas y salidas de una organización",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "eleccionOrg": {
+          "nombre": "Elecciones en una organización",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "fondosUnion": {
+          "nombre": "Fondos de la Unión Europea",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "gastoUnion": {
+          "nombre": "Límite de gasto de la Unión Europea",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "defensaComun": {
+          "nombre": "Defensa común",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "creditoMundial": {
+          "nombre": "Préstamos para países con menos renta",
+          "titular": "{orgTitular}",
+          "texto": "{orgTexto}"
+        },
+        "gestoGrupo": {
+          "nombre": "Grupos sociales",
+          "titular": "{gestoTitular}",
+          "texto": "{gestoTexto}"
+        },
+        "discursoTema": {
+          "nombre": "Discurso",
+          "titular": "{discursoTitular}",
+          "texto": "{discursoTexto}"
         }
       },
       "clases": {
@@ -8399,7 +8473,12 @@
         "ayudaOrg": "La ayuda que propuso en una organización",
         "misionOrg": "Los soldados de una misión de paz",
         "incumpleOrg": "No cumplió lo que se había votado",
-        "paraisos": "Un acuerdo contra los paraísos fiscales"
+        "paraisos": "Un acuerdo contra los paraísos fiscales",
+        "entraOrg": "La entrada en una organización",
+        "saleOrg": "La salida de una organización",
+        "apoyoOrg": "El voto en una elección",
+        "tratoUe": "El reparto de los fondos europeos",
+        "defensaComun": "El gasto en defensa"
       },
       "frecuencia": "{suceso}: frecuencia",
       "votos": "Votos en el Parlamento",
@@ -9043,7 +9122,16 @@
           "caso": "Fin del plazo para contestar al escándalo: {que}",
           "ajena": "Fin del plazo para decidir sobre los agentes de {pais}",
           "votacionOrg": "Votación en {org}: {que}",
-          "reunionOrg": "Reunión de {org}"
+          "reunionOrg": "Reunión de {org}",
+          "eleccionOrg": "Elección en {org}: {que}",
+          "miembroOrgEntra": "El país entra en {org}",
+          "miembroOrgSale": "El país deja {org}",
+          "gastoUnion": "Fin del plazo de la Unión Europea para gastar menos",
+          "malUsoUnion": "Fin del plazo para responder a la Unión Europea por {dinero} mal usados",
+          "promesaDefensa": "Fin del plazo prometido a {org} para gastar el mínimo en defensa",
+          "reunionGrupo": "Reunión con {con}",
+          "pactoGrupo": "Fin del plazo de lo pactado con {con}: {tema}",
+          "discurso": "Discurso del líder sobre {tema}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -9080,7 +9168,12 @@
           "problemaObra": "Obra parada",
           "finObra": "Fin de obra",
           "votacionOrg": "Votación",
-          "reunionOrg": "Reunión"
+          "reunionOrg": "Reunión",
+          "eleccionOrg": "Elección",
+          "miembroOrg": "Entrada",
+          "gastoUnion": "Límite de gasto",
+          "malUsoUnion": "Fondos europeos",
+          "promesaDefensa": "Gasto en defensa"
         },
         "verlo": "Ver",
         "anularFirma": "Anular la firma (−{puntos} de opinión)",
@@ -16908,7 +17001,7 @@
           "siglas": "Unión Africana",
           "la": "la Unión Africana",
           "nombre": "Unión Africana",
-          "que": "Los países de África. Puede sancionar, enviar misiones de paz y suspender a quien da un golpe de Estado."
+          "que": "Los países de África. Puede sancionar, enviar misiones de paz y suspender a quien reprime a su población."
         },
         "asean": {
           "siglas": "ASEAN",
@@ -17082,6 +17175,26 @@
             "paraisos": "Si se aprueba, los miembros recaudan más durante cinco años, y pierden los países donde se esconde el dinero.",
             "comercio": "Si se aprueba, durante cinco años es más barato venderse unos a otros."
           }
+        },
+        "entra": {
+          "nombre": "Dejar entrar a un país",
+          "frase": "dejar entrar a {pais}",
+          "pasa": "Si se aprueba, {a} será miembro cuando pase el plazo, si entonces sigue cumpliendo lo que se pide."
+        },
+        "suspende": {
+          "nombre": "Suspender a un miembro",
+          "frase": "suspender a {pais}",
+          "pasa": "Si se aprueba, {a} deja de votar y de proponer hasta que se vote su vuelta."
+        },
+        "readmite": {
+          "nombre": "Quitar una suspensión",
+          "frase": "que {pais} vuelva a votar",
+          "pasa": "Si se aprueba, {a} vuelve a votar y a proponer desde ese mismo día."
+        },
+        "expulsa": {
+          "nombre": "Expulsar a un miembro",
+          "frase": "expulsar a {pais}",
+          "pasa": "Si se aprueba, {a} deja de ser miembro ese mismo día."
         }
       },
       "reglas": {
@@ -17117,7 +17230,8 @@
         "libertades": "la falta de libertades",
         "presiona": "las relaciones rotas sin motivo con otros países",
         "espionaje": "un ataque secreto",
-        "nuclear": "su programa nuclear"
+        "nuclear": "su programa nuclear",
+        "trampa": "sacar más petróleo del pactado"
       },
       "verVotaciones": "Ver la votación",
       "verVigor": "Ver lo que está en vigor",
@@ -17224,7 +17338,14 @@
           "libertades": "En {a} casi no hay libertades",
           "presiona": "{a} ha roto relaciones sin motivo",
           "espionaje": "{a} ha atacado en secreto a {de}",
-          "nuclear": "El programa nuclear de {a}"
+          "nuclear": "El programa nuclear de {a}",
+          "cumple": "{a} cumple lo que se pide",
+          "cerrada": "Le cuesta abrir la organización a otro país",
+          "aporta": "Lo que pesa {a} en el mundo",
+          "pobre": "{a} es mucho más pobre: habría que ayudarlo",
+          "pocasLibertades": "En {a} hay pocas libertades",
+          "estado": "Si reconoce o no a {a} como Estado",
+          "trampa": "{a} saca más petróleo del pactado"
         },
         "nueva": {
           "titulo": "Proponer algo",
@@ -17247,7 +17368,8 @@
           "siPierde": "Si se pierde la votación: popularidad {popularidad}, imagen {imagen}.",
           "proponer": "Proponer",
           "fuera": "El país no puede proponer nada en {org}: para eso hay que ser miembro.",
-          "nada": "En {org} no se vota: solo se habla."
+          "nada": "En {org} no se vota: solo se habla.",
+          "requisitos": "No puede entrar todavía. Le falta: {faltan}."
         },
         "no": {
           "noMiembro": "El país no está en esta organización.",
@@ -17262,14 +17384,20 @@
           "muchas": "Ya hay {n} propuestas del país pendientes de votar.",
           "nadie": "Ningún país del Consejo de Seguridad quiere presentarla.",
           "rico": "Ese país no necesita esa ayuda.",
-          "tranquilo": "En ese país no hay tantas protestas como para enviar una misión."
+          "tranquilo": "En ese país no hay tantas protestas como para enviar una misión.",
+          "yaDentro": "Ese país ya es miembro.",
+          "noEstaDentro": "Ese país no es miembro.",
+          "requisitos": "Falta cumplir algún requisito.",
+          "yaSuspendido": "Ese país ya está suspendido.",
+          "noSuspendido": "Ese país no está suspendido."
         },
         "ultimas": {
           "titulo": "Las últimas votaciones",
           "de": "propuesta de {pais}",
           "mio": "voto propio: {voto}",
           "si": "Aprobada",
-          "no": "Rechazada"
+          "no": "Rechazada",
+          "ver": "Ver el recuento"
         }
       },
       "vigor": {
@@ -17319,7 +17447,8 @@
           "bajasQue": "De que mueran o resulten heridos soldados propios en un mes.",
           "enviar": "Soldados:",
           "ninguno": "Ninguno",
-          "que": "Con soldados, cada mes suben un poco la imagen y la relación con ese país. Retirarlos antes de tiempo se ve mal."
+          "que": "Con soldados, cada mes suben un poco la imagen y la relación con ese país. Retirarlos antes de tiempo se ve mal.",
+          "antes": "Es una misión de antes de 2010. Retirar soldados ahorra dinero y gusta a la población, pero molesta a los aliados; enviar más, al revés."
         },
         "petroleo": {
           "titulo": "Petróleo de la OPEP",
@@ -17365,7 +17494,15 @@
           "propia": "El país propone {que}",
           "texto": "Se vota en {org} el {fecha}.",
           "suyo": "Se habla del propio país: hay tiempo para convencer a otros.",
-          "favor": "{de} pide que se le devuelva el favor que se le debe."
+          "favor": "{de} pide que se le devuelva el favor que se le debe.",
+          "entra": {
+            "titular": "{de} pide entrar en {org}",
+            "propia": "El país pide entrar en {org}"
+          },
+          "readmite": {
+            "titular": "{de} pide volver a votar en {org}",
+            "propia": "El país pide volver a votar en {org}"
+          }
         },
         "vota": {
           "sale": "{Org} decide {que}",
@@ -17397,6 +17534,150 @@
           "presiona": "Vuelve a hablar con los países con los que había roto. Ahora se tiene que votar quitar las sanciones.",
           "espionaje": "Reconoce el ataque y pide disculpas. Ahora se tiene que votar quitar las sanciones.",
           "nuclear": "Deja entrar a los inspectores en sus centrales nucleares. Ahora se tiene que votar quitar las sanciones."
+        },
+        "miembro": {
+          "entra": {
+            "titular": "{pais} entra en {org}",
+            "texto": "Ya es miembro: puede votar y proponer."
+          },
+          "retrasa": {
+            "titular": "Se retrasa la entrada de {pais} en {org}",
+            "texto": "Ya no cumple todos los requisitos. Se revisará de nuevo el {fecha}."
+          },
+          "avisa": {
+            "titular": "{pais} avisa de que deja {org}",
+            "texto": "Será miembro hasta el {fecha}. Antes puede dar marcha atrás."
+          },
+          "seQueda": {
+            "titular": "{pais} se queda en {org}",
+            "texto": "Da marcha atrás y sigue siendo miembro."
+          },
+          "sale": {
+            "titular": "{pais} deja {org}",
+            "texto": "Ya no es miembro: no vota ni puede proponer nada."
+          }
+        },
+        "eleccion": {
+          "dirige": {
+            "abre": {
+              "titular": "Se escoge quién dirigirá {org}",
+              "texto": "Se presentan: {quienes}. Se vota el {fecha}. El país también se puede presentar."
+            },
+            "acaba": "{quienes} dirigirá {org}",
+            "gana": "El país dirigirá {org}",
+            "pierde": "El país no consigue dirigir {org}"
+          },
+          "consejo": {
+            "abre": {
+              "titular": "Se escogen miembros del Consejo de Seguridad",
+              "texto": "Por {grupo} se presentan: {quienes}. Se vota el {fecha}. El país también se puede presentar."
+            },
+            "acaba": "{quienes} entra en el Consejo de Seguridad",
+            "acabaVarios": "{quienes} entran en el Consejo de Seguridad",
+            "gana": "El país entra en el Consejo de Seguridad",
+            "pierde": "El país se queda fuera del Consejo de Seguridad"
+          },
+          "votos": "Votos: {votos}.",
+          "mios": "El país ha tenido {n}.",
+          "desde": "Estará dos años, desde el 1 de enero."
+        },
+        "fondos": {
+          "cambia": {
+            "titular": "Nuevo reparto de los fondos europeos",
+            "texto": "El país cambia en qué los gasta."
+          },
+          "mal": {
+            "titular": "La Unión Europea reclama fondos mal usados",
+            "texto": "Hay {dinero} sin justificar. Se puede devolver el dinero o recurrir hasta el {fecha}."
+          },
+          "devuelve": {
+            "titular": "El país devuelve fondos europeos",
+            "texto": "Se devuelven {dinero} que no se habían justificado. La Unión deja de retener el resto."
+          },
+          "gana": {
+            "titular": "El país gana el recurso por los fondos europeos",
+            "texto": "No tiene que devolver los {dinero} que se le reclamaban."
+          },
+          "pierde": {
+            "titular": "El país pierde el recurso por los fondos europeos",
+            "texto": "Tiene que pagar {dinero}, más de lo que se le reclamaba."
+          },
+          "nada": {
+            "titular": "La Unión Europea retiene fondos al país",
+            "texto": "No se ha respondido por los {dinero} mal usados. Parte de los fondos queda retenida hasta el {fecha}."
+          },
+          "reparto": {
+            "titular": "Entra en vigor el nuevo reparto de los fondos europeos",
+            "texto": "Entre lo que se paga y lo que se recibe, el resultado para el país es de {dinero} al año."
+          },
+          "tratoSi": {
+            "recibe": "El país recibirá más fondos europeos",
+            "aporta": "El país pagará menos a la Unión Europea",
+            "texto": "Son {dinero} al año desde el {fecha}."
+          },
+          "tratoNo": {
+            "recibe": "El país no consigue más fondos europeos",
+            "aporta": "El país no consigue pagar menos a la Unión Europea",
+            "texto": "Los demás miembros no lo han aceptado. El nuevo reparto empieza el {fecha}."
+          }
+        },
+        "gasto": {
+          "abre": {
+            "titular": "La Unión Europea da un plazo a {pais} para gastar menos",
+            "texto": "Gasta un {exceso} más de lo que ingresa. Tiene hasta el {fecha} para corregirlo."
+          },
+          "cumple": {
+            "titular": "{pais} vuelve a cumplir el límite de gasto",
+            "texto": "La Unión Europea cierra el plazo que le había dado."
+          },
+          "mas": {
+            "titular": "{pais} consigue más tiempo para gastar menos",
+            "texto": "La Unión Europea alarga el plazo hasta el {fecha}."
+          },
+          "niega": {
+            "titular": "La Unión Europea no da más tiempo a {pais}",
+            "texto": "El plazo para gastar menos acaba el {fecha}."
+          },
+          "perdona": {
+            "titular": "{pais} no cumple, pero evita la multa",
+            "texto": "Ha mejorado bastante y la Unión Europea le da hasta el {fecha}."
+          },
+          "multa": {
+            "titular": "La Unión Europea multa a {pais} por gastar demasiado",
+            "texto": "Paga {dinero} y pierde parte de los fondos durante un año. Tiene un plazo nuevo hasta el {fecha}."
+          }
+        },
+        "defensa": {
+          "critica": {
+            "titular": "Los aliados piden al país más gasto en defensa",
+            "texto": "Gasta {gasta} al año y se le piden {pide}. La relación con ellos empeora."
+          },
+          "promete": {
+            "titular": "El país promete gastar más en defensa",
+            "texto": "Ha dicho a {org} que llegará a {pide} al año antes del {fecha}."
+          },
+          "cumple": {
+            "titular": "El país cumple su promesa sobre el gasto en defensa",
+            "texto": "Gasta {gasta} al año. Los aliados lo agradecen."
+          },
+          "falla": {
+            "titular": "El país no cumple su promesa sobre el gasto en defensa",
+            "texto": "Gasta {gasta} al año y había prometido {pide}. La alianza lo protege menos durante dos años."
+          }
+        },
+        "credito": {
+          "si": {
+            "titular": "{Banco} presta {dinero} a {pais}",
+            "texto": "Es para {para}. El dinero llega durante tres años."
+          },
+          "no": {
+            "titular": "{Banco} no presta a {pais}",
+            "texto": "Había pedido {dinero} para {para}. Se puede volver a pedir dentro de un año."
+          },
+          "acaba": {
+            "titular": "{pais} acaba lo que pagó {banco}",
+            "texto": "Han sido {dinero} para {para}."
+          }
         }
       },
       "estado": {
@@ -17407,11 +17688,551 @@
       "desplegable": {
         "suyas": "Las del país",
         "demas": "Las demás",
-        "vota": "Falta el voto del país"
+        "vota": "Falta el voto del país",
+        "elecciones": "Falta decidir el voto del país en una elección",
+        "fondos": "Falta responder por los fondos mal usados"
       },
       "pendiente": {
         "titulo": "Próximas votaciones",
         "nada": "Ahora no hay ninguna votación pendiente."
+      },
+      "verPertenencia": "Ver quién entra y quién sale",
+      "verCargos": "Ver las elecciones",
+      "pertenencia": {
+        "yaPedido": "Ya se ha pedido. Se vota el {fecha}; hasta entonces se puede convencer a otros países.",
+        "pedir": {
+          "entra": "Pedir la entrada",
+          "readmite": "Pedir volver a votar"
+        },
+        "entrar": {
+          "titulo": "Entrar en la organización",
+          "nota": "Se pide la entrada y la votan los miembros. Si la aprueban, se entra cuando pasa el plazo.",
+          "entrara": "La entrada está aprobada: el país será miembro el {fecha}, si sigue cumpliendo los requisitos.",
+          "seRetrasa": "La entrada está aprobada para el {fecha}, pero falta algún requisito: si no se cumple ese día, se retrasa medio año.",
+          "requisitos": "Lo que se pide",
+          "votacion": "La votación",
+          "hacenFalta": "Para aprobarse",
+          "seVota": "Se votaría el",
+          "dentro": "Se entraría el",
+          "dentroQue": "Si se aprueba y ese día se siguen cumpliendo los requisitos."
+        },
+        "requisitos": {
+          "independiente": "Ser un Estado independiente",
+          "onu": "Ser miembro de la ONU",
+          "libertades": "Libertades",
+          "calma": "Protestas",
+          "cuentas": "Lo que gasta el Estado, de lo que ingresa",
+          "renta": "Riqueza por habitante, de la media de los miembros",
+          "tamano": "Tamaño de la economía, del total del mundo",
+          "petroleo": "Vender más petróleo del que se compra",
+          "aranceles": "Aranceles",
+          "paz": "Tener relaciones con todos los miembros",
+          "pazCon": "Volver a tener relaciones con {pais}",
+          "minimo": "Hoy: {hoy} · al menos: {pide}",
+          "maximo": "Hoy: {hoy} · como mucho: {pide}",
+          "deCien": "{n} de 100",
+          "si": "Se cumple",
+          "no": "No se cumple",
+          "lugares": {
+            "europa": "Estar en Europa",
+            "atlantico": "Estar en Europa o en Norteamérica",
+            "exsovietico": "Estar en la antigua Unión Soviética o cerca",
+            "africa": "Estar en África",
+            "sudeste": "Estar en el Sudeste Asiático",
+            "sudamerica": "Estar en Sudamérica",
+            "america": "Estar en América",
+            "arabe": "Ser un país árabe",
+            "asia": "Estar en Asia",
+            "emergente": "Ser una gran economía emergente"
+          }
+        },
+        "volver": {
+          "titulo": "Volver a votar",
+          "nota": "El país está suspendido. Para volver a votar en {org} lo tienen que aprobar los demás; cuesta menos si ya se ha corregido el motivo."
+        },
+        "salir": {
+          "titulo": "Salir de la organización",
+          "nota": "Hay que avisar con {meses} meses. Hasta entonces se sigue siendo miembro y se puede dar marcha atrás.",
+          "notaUno": "Hay que avisar con un mes. Hasta entonces se sigue siendo miembro y se puede dar marcha atrás.",
+          "seVa": "El país ha avisado de que se va: dejará de ser miembro el {fecha}.",
+          "dia": "Se saldría el",
+          "ahorra": "Se ahorra al mes",
+          "nada": "Nada",
+          "popularidad": "Popularidad",
+          "imagen": "Imagen",
+          "relacion": "Relación",
+          "relacionQue": "Con cada uno de los {n} miembros más grandes.",
+          "pierde": "Al salir se pierden el voto, los acuerdos de la organización y los cargos. Para volver hay que pedirlo de nuevo.",
+          "quedarse": "Dar marcha atrás",
+          "avisar": "Avisar de la salida"
+        },
+        "demas": {
+          "titulo": "Otros países",
+          "nadie": "Ahora no entra ni sale ningún otro país.",
+          "viene": "Entra el {fecha}",
+          "va": "Se va el {fecha}",
+          "entro": "Entró el {fecha}",
+          "salio": "Salió el {fecha}",
+          "suspendido": "Suspendido desde el {fecha}",
+          "suspendidoAntes": "Suspendido desde antes de 2010",
+          "vota": {
+            "entra": "Pide entrar: se vota el {fecha}",
+            "suspende": "Se vota suspenderlo el {fecha}",
+            "readmite": "Se vota su vuelta el {fecha}",
+            "expulsa": "Se vota expulsarlo el {fecha}"
+          }
+        },
+        "cambia": {
+          "titulo": "Lo que cambia en el comercio",
+          "ventas": "Ventas al exterior",
+          "ventasQue": "Los países de la unión compran el {n} de lo que el país vende fuera.",
+          "arancel": "Arancel medio propio",
+          "fondos": "Fondos europeos al año",
+          "fondosQue": "Se pagan {aporta} y se reciben {recibe}.",
+          "entra": "Dentro de la unión no se pagan aranceles y los de fuera pasan a ser los comunes: dejan de valer los tratados y los aranceles propios.",
+          "sale": "Vuelven los aranceles con los países de la unión, y se podrán decidir los propios y firmar tratados."
+        }
+      },
+      "cargos": {
+        "abiertas": "Elecciones abiertas",
+        "consejo": "Consejo de Seguridad: {grupo}",
+        "deDirigir": "Quién dirigirá la organización",
+        "grupos": {
+          "africa": "África",
+          "asia": "Asia y Pacífico",
+          "latina": "América Latina",
+          "occidente": "Europa occidental y otros",
+          "este": "Europa del Este"
+        },
+        "dirige": {
+          "titulo": "Quién la dirige",
+          "porTurno": "Los miembros se turnan: a cada uno le toca durante {dura}.",
+          "porVotos": "Se escoge por votación, para {dura}.",
+          "dura": {
+            "meses": "{n} meses",
+            "ano": "un año",
+            "anos": "{n} años"
+          },
+          "hoy": "La dirige",
+          "elegido": "La dirigirá después",
+          "sigue": "Le toca después",
+          "candidatos": "Se presentan candidatos el",
+          "consejo": "Candidatos al Consejo de Seguridad el",
+          "electos": "Entran en el Consejo de Seguridad el 1 de enero",
+          "propio": "La dirige el país: cada mes mejora un poco su imagen."
+        },
+        "eleccion": {
+          "nota": "Votan todos los miembros el {fecha}.",
+          "plaza": "Gana quien tenga más votos.",
+          "plazas": "Hay {n} plazas: ganan quienes tengan más votos.",
+          "porPeso": "Cada voto cuenta según la economía del país.",
+          "candidatos": "Los candidatos",
+          "aQuien": "Falta decidir el voto del país. Votar a un candidato mejora la relación con él y molesta un poco a los demás.",
+          "yaVota": "El voto del país ya está decidido. Se puede cambiar hasta el día de la votación.",
+          "votos": "{n} votos",
+          "peso": "{n} de los votos",
+          "gana": "Gana: {n}",
+          "ganaQue": "Probabilidad de que gane, con lo que piensa hoy cada país.",
+          "votar": "Votar",
+          "votado": "Voto del país",
+          "votarQue": "Relación con {pais}: {n}"
+        },
+        "candidatura": {
+          "titulo": "La candidatura del país",
+          "gana": "Si gana: popularidad {popularidad}, imagen {imagen}.",
+          "pierde": "Si pierde: popularidad {popularidad}, imagen {imagen}.",
+          "retira": "Si se retira ahora: popularidad {popularidad}, imagen {imagen}.",
+          "presentarse": "Presentar la candidatura",
+          "retirarse": "Retirar la candidatura",
+          "no": {
+            "noMiembro": "El país no es miembro: no se puede presentar.",
+            "suspendido": "El país está suspendido: no se puede presentar.",
+            "permanente": "El país está siempre en el Consejo de Seguridad: no le hace falta.",
+            "costumbre": "Por costumbre, los países más poderosos no la dirigen.",
+            "yaEsta": "El país ya está en el Consejo de Seguridad: no puede repetir seguido.",
+            "otraZona": "Estas plazas son para otra zona del mundo.",
+            "seVa": "El país ha avisado de que se va de la organización.",
+            "pronto": "El país se presentó hace menos de dos años: hay que esperar."
+          }
+        },
+        "campana": {
+          "titulo": "La campaña",
+          "nota": "Con más campaña, más países votan al país. Lo gastado no vuelve, se gane o se pierda.",
+          "niveles": {
+            "0": "Sin campaña",
+            "1": "Pequeña",
+            "2": "Mediana",
+            "3": "Grande"
+          },
+          "gana": "Probabilidad de ganar: {n}",
+          "pasada": "Ya hecha",
+          "esta": "En marcha: {dinero} gastados",
+          "gratis": "No cuesta nada",
+          "cuesta": "Cuesta {dinero}",
+          "sinDinero": "No hay dinero suficiente en la tesorería."
+        },
+        "votantes": {
+          "titulo": "Conseguir votos",
+          "nota": "Primero, los países que están más cerca de cambiar su voto.",
+          "nadie": "Todos los países prefieren ya al país.",
+          "otro": "Otro país:",
+          "aFavor": "{pais} votaría al país",
+          "prefiere": "{pais} prefiere a {otro}",
+          "faltan": "Puntos que faltan",
+          "ventaja": "Puntos de ventaja",
+          "faltanQue": "Lo que separa a sus dos candidatos preferidos. El día de la votación puede cambiar un poco.",
+          "suma": "Suma {n} puntos",
+          "motivos": {
+            "suyo": "Es candidato",
+            "con": "Su relación con el país",
+            "peso": "Lo que pesa el país en el mundo",
+            "imagen": "La imagen del país",
+            "grupo": "Son de la misma zona del mundo",
+            "repite": "El país ya la dirige",
+            "historia": "Los apoyos que ya tenía",
+            "campana": "La campaña",
+            "medio": "Lo que se ha hecho para convencerlo"
+          }
+        }
+      },
+      "verObligaciones": "Ver las obligaciones",
+      "obligaciones": {
+        "titulo": "Lo que da y lo que pide",
+        "nada": "Nada en especial.",
+        "fuera": "El país no pertenece a {org}. Esto es lo que tendría y lo que se le pediría dentro.",
+        "ue": {
+          "cuentas": {
+            "titulo": "Cuentas con la Unión Europea",
+            "nota": "Cada miembro paga su parte y recibe fondos. Para usarlos hay que poner también dinero propio.",
+            "aporta": "Se paga al año",
+            "recibe": "Se recibe al año",
+            "neto": "Diferencia",
+            "propio": "Dinero propio",
+            "pierde": "Sin usar",
+            "pierdeQue": "Lo que corresponde al país y se pierde por falta de dinero propio o porque está retenido.",
+            "retiene": "La Unión retiene el {parte} de los fondos hasta el {fecha}."
+          },
+          "reparto": {
+            "titulo": "En qué se gastan los fondos",
+            "nota": "El reparto se puede cambiar una vez al año. Lo que se nota llega poco a poco.",
+            "espera": "El reparto se podrá volver a cambiar el {fecha}. El dinero propio, cuando se quiera.",
+            "programas": {
+              "campo": {
+                "nombre": "Campo",
+                "que": "Ayudas a agricultores y ganaderos: crece la agricultura."
+              },
+              "regiones": {
+                "nombre": "Regiones con menos renta",
+                "que": "Empresas y servicios donde hay menos renta: se acercan a las demás."
+              },
+              "obras": {
+                "nombre": "Obras",
+                "que": "Carreteras, trenes, agua y energía: es lo que más hace crecer la economía."
+              },
+              "formacion": {
+                "nombre": "Formación y empleo",
+                "que": "Cursos y ayudas para contratar: baja el paro."
+              }
+            },
+            "sube": "Subir {programa}",
+            "baja": "Bajar {programa}",
+            "falta": "Falta por repartir un {n} %.",
+            "sobra": "Se ha repartido un {n} % de más.",
+            "propia": {
+              "titulo": "Dinero propio que se pone:",
+              "niveles": {
+                "0": "Lo justo (se usa el {usa})",
+                "1": "Lo normal (se usa el {usa})",
+                "2": "Todo lo necesario (se usa el {usa})"
+              },
+              "que": "Cuanto más dinero se mueve, más fácil es que una parte se use mal. Probabilidad en un año: {riesgo}. Baja con menos corrupción."
+            },
+            "cambia": {
+              "recibe": "Fondos al año",
+              "cuesta": "Gasto propio al año",
+              "produccion": "Economía",
+              "anios": "Cuando se note del todo, dentro de unos {n} años.",
+              "campo": "Agricultura",
+              "paro": "Paro",
+              "brecha": "Regiones con menos renta",
+              "acerca": "Se acercan más",
+              "aleja": "Se acercan menos",
+              "igual": "Igual",
+              "popularidad": "Popularidad",
+              "nota": "El efecto completo llega en unos {n} años y se mantiene mientras se siga gastando así."
+            },
+            "aplicar": "Aplicar",
+            "deshacer": "Dejarlo como estaba"
+          },
+          "mal": {
+            "titulo": "Dinero mal usado",
+            "nota": "La Unión ha encontrado gastos sin justificar por {dinero} y ha retenido parte de los fondos. Hay que responder antes del {fecha}.",
+            "devuelve": {
+              "nombre": "Devolver el dinero",
+              "cuesta": "Coste: {dinero}",
+              "imagen": "Imagen del país: {n}"
+            },
+            "recurre": {
+              "nombre": "Recurrir",
+              "gana": "Probabilidad de ganar y no pagar nada: {n}",
+              "pierde": "Si se pierde: {dinero} e imagen {imagen}"
+            },
+            "popularidad": "Popularidad: {n}",
+            "nada": "Si no se responde, la Unión retiene el {parte} de los fondos durante {meses} meses."
+          },
+          "limite": {
+            "titulo": "Límite de gasto",
+            "nota": "Un miembro no puede gastar más de un {n} por encima de lo que ingresa.",
+            "barra": "Se gasta un {n} más de lo que se ingresa; el límite es un {limite}.",
+            "tope": "Límite: {n}",
+            "ingresa": "Se ingresa al año",
+            "gasta": "Se gasta al año",
+            "exceso": "De más",
+            "nada": "Nada",
+            "sobra": "Hay que corregir",
+            "sobraQue": "Lo que habría que gastar de menos, o ingresar de más, cada año para cumplir.",
+            "plazo": "Plazo",
+            "mejora": "Corregido",
+            "mejoraQue": "Cuánto se ha avanzado desde que se dio el plazo. Con un 60 %, al acabar no hay multa.",
+            "multas": "Multas",
+            "como": {
+              "bien": "El país cumple.",
+              "encima": "El país se pasa del límite. Si sigue así {meses} meses más, la Unión le dará un plazo para corregirlo.",
+              "plazo": "Si al acabar el plazo no se ha corregido lo suficiente, hay una multa de {multa} y se retiene el {parte} de los fondos durante un año.",
+              "cumple": "El país ya cumple. Si sigue así {debajo} meses más, sale de la lista."
+            },
+            "pide": {
+              "nombre": "Pedir un año más",
+              "negado": "La Unión ya ha dicho que no a otro año.",
+              "pronto": "Se puede pedir desde el {fecha}.",
+              "probabilidad": "Probabilidad de que lo acepten: {n}",
+              "hasta": "El plazo acabaría el {fecha}.",
+              "porque": "Ayudan haber mejorado, tener mucho paro y llevarse bien con los países grandes."
+            }
+          },
+          "trato": {
+            "titulo": "Próximo reparto",
+            "nota": "El {fecha} se vuelve a decidir cuánto recibe cada país. Los más pobres reciben más; si la economía mejora, toca menos.",
+            "recibe": "Se recibirá al año",
+            "cambia": "Cambio",
+            "pide": {
+              "recibe": "Negociar para recibir más",
+              "aporta": "Negociar para pagar menos"
+            },
+            "gana": "Si sale bien: {dinero} al año",
+            "pronto": "Se puede negociar desde el {fecha}.",
+            "probabilidad": "Probabilidad: {n}",
+            "enfada": "Si sale bien, lo pagan los demás: relación {n} con los cinco más grandes.",
+            "si": {
+              "recibe": "Se ha conseguido recibir más en el próximo reparto.",
+              "aporta": "Se ha conseguido pagar menos en el próximo reparto."
+            },
+            "no": {
+              "recibe": "No se ha conseguido recibir más en el próximo reparto.",
+              "aporta": "No se ha conseguido pagar menos en el próximo reparto."
+            }
+          }
+        },
+        "nota": "Lo que gana el país por pertenecer a {org} y lo que tiene que cumplir.",
+        "ver": "Ver",
+        "da": {
+          "titulo": "Lo que da",
+          "no": "No la tiene",
+          "protege": {
+            "nombre": "Protección",
+            "que": "Los países con mala relación se atreven menos a presionar."
+          },
+          "mercado": {
+            "nombre": "Comercio sin aranceles",
+            "que": "Parte de las ventas al exterior que va a los demás miembros."
+          },
+          "fondos": {
+            "nombre": "Fondos",
+            "que": "Dinero para el campo, las regiones, las obras y la formación."
+          },
+          "creditos": {
+            "nombre": "Préstamos baratos",
+            "que": "Para obras, escuelas, salud o el campo. Solo para países con poca renta."
+          },
+          "ayuda": {
+            "nombre": "Préstamo de urgencia",
+            "que": "Cuando el Estado se queda sin dinero o la moneda se hunde."
+          },
+          "tribunal": {
+            "nombre": "Tribunal de comercio",
+            "que": "Se puede denunciar a quien ponga barreras injustas."
+          },
+          "precio": {
+            "nombre": "Precio del petróleo",
+            "que": "Entre todos se decide cuánto se produce, y eso cambia el precio."
+          },
+          "misiones": {
+            "nombre": "Misiones de paz",
+            "que": "Se pueden pedir para calmar un país con muchas protestas."
+          },
+          "acuerdos": {
+            "nombre": "Acuerdos económicos",
+            "que": "Se pueden proponer medidas entre todos."
+          },
+          "voto": {
+            "nombre": "Voz y voto",
+            "que": "El país vota lo que se decide y puede hacer propuestas."
+          }
+        },
+        "pide": {
+          "titulo": "Lo que pide",
+          "si": "Se cumple",
+          "no": "No se cumple",
+          "minimo": {
+            "nombre": "Gastar un mínimo en defensa",
+            "que": "Los aliados se enfadan si el país gasta menos."
+          },
+          "limite": {
+            "nombre": "No gastar demasiado",
+            "que": "Hay un límite para lo que se gasta por encima de lo que se ingresa."
+          },
+          "aduana": {
+            "nombre": "Aranceles comunes",
+            "que": "Los decide la unión, no cada país. Tampoco se firman tratados de comercio por separado."
+          },
+          "produccion": {
+            "nombre": "Producir lo pactado",
+            "que": "Sacar más petróleo de lo acordado da dinero, pero los demás lo recuerdan."
+          },
+          "barreras": {
+            "nombre": "No poner barreras injustas",
+            "que": "Los aranceles muy altos y las ayudas a las propias empresas se pueden denunciar."
+          },
+          "castigos": {
+            "nombre": "Aplicar las sanciones",
+            "que": "Las que aprueben los demás miembros contra otro país."
+          },
+          "normas": {
+            "nombre": "Respetar las normas",
+            "que": "Reprimir a la población o recortar las libertades puede costar el voto."
+          },
+          "recorte": {
+            "nombre": "Gastar menos si presta",
+            "que": "Con un préstamo de urgencia hay que reducir el gasto cada año."
+          },
+          "cuota": {
+            "nombre": "Cuota al año",
+            "que": "Según lo que produce cada país."
+          }
+        },
+        "defensa": {
+          "titulo": "Defensa común",
+          "nota": "{org} protege más a quien cumple: cuenta lo que se gasta en defensa y los soldados que se envían a sus misiones.",
+          "barra": "El país cumple el {n} de lo que se le pide.",
+          "minimo": "Mínimo: {dinero}",
+          "gasta": "Se gasta en defensa",
+          "falta": "Falta al año",
+          "nada": "Nada",
+          "misiones": "Por las misiones",
+          "misionesQue": "Lo que suman los soldados propios en las misiones de la alianza.",
+          "cumple": "Se cumple",
+          "protege": "Presión de otros países",
+          "protegeQue": "Lo que baja la probabilidad de que otro país presione al propio. Cumpliendo del todo, un {n}.",
+          "como": {
+            "bien": "El país cumple. Cada junio mejora la relación con los aliados: {n} con {guia}.",
+            "mal": "Si sigue así, cada junio empeora la relación con los aliados: {n} con {guia}.",
+            "promete": "Los aliados esperan que se llegue al mínimo antes del {fecha}."
+          },
+          "falla": "El país no cumplió su promesa: hasta el {fecha} la alianza lo protege la mitad.",
+          "promete": {
+            "nombre": "Prometer que se llegará al mínimo",
+            "hasta": "Plazo: {fecha}",
+            "gana": "Relación con {pais}: {n}",
+            "popularidad": "Popularidad: {n}",
+            "falla": "Si no se cumple: relación {n} e imagen {imagen}"
+          },
+          "presupuesto": {
+            "nombre": "Cambiar el gasto en defensa",
+            "que": "En el presupuesto del Ministerio de Defensa."
+          },
+          "mision": {
+            "nombre": "Cambiar los soldados de la misión",
+            "que": "Enviar más ayuda a cumplir; retirarlos ahorra dinero y evita bajas."
+          }
+        },
+        "credito": {
+          "titulo": "Préstamos baratos",
+          "nota": "El dinero llega durante {meses} meses y se devuelve en {anios} años. Lo que se construye se queda.",
+          "rico": "El país produce demasiado por habitante para pedirlos: son para los que tienen menos renta.",
+          "paraQue": "Para qué:",
+          "cuanto": "Cuánto:",
+          "para": {
+            "obras": {
+              "nombre": "Obras",
+              "para": "obras",
+              "que": "Carreteras, puertos, agua y electricidad: es lo que más hace crecer la economía."
+            },
+            "escuelas": {
+              "nombre": "Escuelas",
+              "para": "escuelas",
+              "que": "Más formación: la economía crece y baja el paro."
+            },
+            "salud": {
+              "nombre": "Salud",
+              "para": "hospitales y vacunas",
+              "que": "Hospitales y vacunas: es lo que más agradece la población."
+            },
+            "campo": {
+              "nombre": "Campo",
+              "para": "el campo",
+              "que": "Riego, caminos y maquinaria: crece la agricultura."
+            }
+          },
+          "probabilidad": "Lo aprueban",
+          "intereses": "Intereses al año",
+          "interesesQue": "Al {tipo}. Fuera se pagaría cerca del {mercado}.",
+          "aprovecha": "Se aprovecha",
+          "aprovechaQue": "Con mucha corrupción, una parte del dinero se pierde.",
+          "produccion": "Economía",
+          "campo": "Agricultura",
+          "paro": "Paro",
+          "popularidad": "Popularidad al acabar",
+          "no": {
+            "espera": "Se podrá pedir otro préstamo el {fecha}.",
+            "tope": "El país ya debe demasiado al banco para pedir tanto.",
+            "noMiembro": "El país no es miembro.",
+            "rico": "El país tiene demasiada renta."
+          },
+          "pedir": "Pedir el préstamo",
+          "tiene": "Préstamos en marcha",
+          "debe": "Se debe al banco",
+          "llega": "Faltan {meses} meses de entregas.",
+          "entregado": "Pedido el {fecha}. Ya ha llegado todo."
+        }
+      },
+      "enElMapa": {
+        "boton": "Ver en el mapa",
+        "quien": "Ver los aliados en el mapa",
+        "escoger": "Lo que se ve en el mapa",
+        "defensa": "Aliados de un país",
+        "verOrg": "Abrir la organización",
+        "verPactos": "Abrir los pactos",
+        "clases": {
+          "fuera": "No pertenece",
+          "entra": "Quiere entrar",
+          "sale": "Ha avisado de que se va",
+          "suspendido": "Suspendido, no vota",
+          "miembro": "Miembro",
+          "noAgresion": "Pacto de no agresión",
+          "pacto": "Pacto de defensa",
+          "alianza": "Misma alianza militar",
+          "nada": "Sin alianza"
+        },
+        "pie": {
+          "org": "{org} tiene {n} miembros.",
+          "defensa": "Con quién tiene {pais} una alianza o un pacto. Al pulsar otro país se ven los suyos."
+        },
+        "pasa": {
+          "entra": "Entra en {org}",
+          "sale": "Deja {org}",
+          "suspende": "{Org} le quita el voto",
+          "readmite": "{Org} le devuelve el voto"
+        }
       }
     },
     "desplegables": {
@@ -17431,6 +18252,599 @@
       "clientes": "Los que más compran",
       "proveedores": "Los que más venden",
       "escogido": "Escogido"
+    },
+    "grupos": {
+      "nombres": {
+        "trabajadores": "Trabajadores",
+        "claseMedia": "Clase media",
+        "empresarios": "Empresarios",
+        "funcionarios": "Funcionarios",
+        "jubilados": "Jubilados",
+        "jovenes": "Jóvenes",
+        "estudiantes": "Estudiantes",
+        "parados": "Parados",
+        "agricultores": "Agricultores",
+        "religiosos": "Religiosos",
+        "laicos": "Laicos",
+        "ecologistas": "Ecologistas",
+        "militares": "Militares y policías",
+        "inmigrantes": "Inmigrantes",
+        "minorias": "Minorías",
+        "regionalistas": "Regionalistas",
+        "claseAlta": "Clase alta"
+      },
+      "los": {
+        "trabajadores": "los trabajadores",
+        "claseMedia": "la clase media",
+        "empresarios": "los empresarios",
+        "funcionarios": "los funcionarios",
+        "jubilados": "los jubilados",
+        "jovenes": "los jóvenes",
+        "estudiantes": "los estudiantes",
+        "parados": "los parados",
+        "agricultores": "los agricultores",
+        "religiosos": "los religiosos",
+        "laicos": "los laicos",
+        "ecologistas": "los ecologistas",
+        "militares": "los militares y los policías",
+        "inmigrantes": "los inmigrantes",
+        "minorias": "las minorías",
+        "regionalistas": "los regionalistas",
+        "claseAlta": "la clase alta"
+      },
+      "quienes": {
+        "trabajadores": "Quienes trabajan para otros, fuera del campo. Miran el empleo, los sueldos y los derechos laborales.",
+        "claseMedia": "Los hogares que viven con cierta holgura. Miran los impuestos, la economía, los colegios y los hospitales.",
+        "empresarios": "Quienes tienen una empresa o trabajan por su cuenta. Miran lo que pagan, las ventas y las normas de despido.",
+        "funcionarios": "Quienes trabajan para el Estado. Miran su sueldo y cuántos puestos públicos hay.",
+        "jubilados": "Quienes ya han llegado a la edad de jubilación. Miran las pensiones, la sanidad y los precios.",
+        "jovenes": "De 16 a 29 años. Miran el empleo, el alquiler y los estudios.",
+        "estudiantes": "Quienes estudian secundaria o en la universidad. Miran, sobre todo, la educación.",
+        "parados": "Quienes buscan trabajo y no lo encuentran. Miran las prestaciones y el empleo.",
+        "agricultores": "Quienes viven del campo. Miran las cosechas, el agua, las ayudas y sus impuestos.",
+        "religiosos": "Quienes practican una religión. Miran la familia, los colegios concertados y las costumbres.",
+        "laicos": "Quienes quieren al Estado separado de la religión. Miran las libertades y la igualdad.",
+        "ecologistas": "Quienes ponen por delante el medio ambiente. Miran la energía, los bosques y la contaminación.",
+        "militares": "Las fuerzas armadas y de seguridad. Miran el gasto en Defensa y los medios de la policía.",
+        "inmigrantes": "Quienes han llegado de otros países. Miran cómo se les acoge, la convivencia y el empleo.",
+        "minorias": "Las minorías étnicas o lingüísticas. Miran la igualdad, las libertades y la convivencia.",
+        "regionalistas": "Quienes quieren más poder para su región. Miran el dinero que recibe y la unión del territorio.",
+        "claseAlta": "Los hogares con más dinero. Miran los impuestos a las rentas altas, la economía y las cuentas del Estado."
+      },
+      "temas": {
+        "empleo": {
+          "nombre": "Empleo",
+          "pide": "Que baje el paro"
+        },
+        "sueldos": {
+          "nombre": "Sueldos",
+          "pide": "Que suban los sueldos"
+        },
+        "derechos": {
+          "nombre": "Derechos laborales",
+          "pide": "Menos horas, más indemnización por despido y menos contratos temporales"
+        },
+        "despido": {
+          "nombre": "Normas de despido",
+          "pide": "Que contratar y despedir cueste menos"
+        },
+        "precios": {
+          "nombre": "Precios",
+          "pide": "Que los precios suban menos"
+        },
+        "impuestos": {
+          "nombre": "Impuestos de los hogares",
+          "pide": "Pagar menos impuestos"
+        },
+        "impuestosEmpresas": {
+          "nombre": "Impuestos de las empresas",
+          "pide": "Que las empresas paguen menos"
+        },
+        "impuestosAltos": {
+          "nombre": "Impuestos a las rentas altas",
+          "pide": "Que quien más gana pague menos"
+        },
+        "sanidad": {
+          "nombre": "Sanidad",
+          "pide": "Mejores hospitales"
+        },
+        "educacion": {
+          "nombre": "Educación",
+          "pide": "Mejores colegios y universidades"
+        },
+        "justicia": {
+          "nombre": "Justicia",
+          "pide": "Juzgados más rápidos"
+        },
+        "cultura": {
+          "nombre": "Cultura",
+          "pide": "Más cultura y deporte"
+        },
+        "igualdad": {
+          "nombre": "Igualdad",
+          "pide": "Más igualdad y más guarderías"
+        },
+        "pensiones": {
+          "nombre": "Pensiones",
+          "pide": "Mejores pensiones"
+        },
+        "prestaciones": {
+          "nombre": "Prestaciones por desempleo",
+          "pide": "Prestaciones más altas y durante más tiempo"
+        },
+        "vivienda": {
+          "nombre": "Vivienda",
+          "pide": "Que baje el alquiler"
+        },
+        "desigualdad": {
+          "nombre": "Desigualdad",
+          "pide": "Que haya menos diferencias de renta"
+        },
+        "transporte": {
+          "nombre": "Transporte",
+          "pide": "Mejores carreteras y trenes"
+        },
+        "economia": {
+          "nombre": "Economía",
+          "pide": "Que la economía crezca más"
+        },
+        "corrupcion": {
+          "nombre": "Corrupción",
+          "pide": "Menos corrupción"
+        },
+        "familias": {
+          "nombre": "Ayudas a las familias",
+          "pide": "Más ayudas por hijo y más guarderías"
+        },
+        "seguridad": {
+          "nombre": "Seguridad",
+          "pide": "Más seguridad en las calles"
+        },
+        "cuentas": {
+          "nombre": "Cuentas del Estado",
+          "pide": "Menos déficit y menos deuda"
+        },
+        "empresas": {
+          "nombre": "Marcha de las empresas",
+          "pide": "Que las empresas vendan más"
+        },
+        "luz": {
+          "nombre": "Precio de la luz",
+          "pide": "Que baje la luz"
+        },
+        "publico": {
+          "nombre": "Empleo público",
+          "pide": "Más puestos públicos y mejor pagados"
+        },
+        "libertades": {
+          "nombre": "Libertades",
+          "pide": "Más libertades"
+        },
+        "medioambiente": {
+          "nombre": "Medio ambiente",
+          "pide": "Energía limpia y naturaleza protegida",
+          "pideMenos": "Menos normas ambientales"
+        },
+        "campo": {
+          "nombre": "Campo",
+          "pide": "Más ayudas y agua para el campo"
+        },
+        "territorio": {
+          "nombre": "Regiones",
+          "pide": "Más dinero y más unión entre las regiones"
+        },
+        "religion": {
+          "nombre": "Religión y costumbres",
+          "pide": "Más colegios concertados y menos planificación familiar",
+          "pideMenos": "Que la religión pese menos en las leyes"
+        },
+        "defensa": {
+          "nombre": "Defensa",
+          "pide": "Más gasto en Defensa"
+        },
+        "acogida": {
+          "nombre": "Acogida",
+          "pide": "Una acogida mejor y menos expulsiones"
+        },
+        "convivencia": {
+          "nombre": "Convivencia",
+          "pide": "Una convivencia mejor"
+        }
+      },
+      "general": {
+        "titulo": "Lo que piensa la población",
+        "ayuda": "La media de todos los grupos, de 0 a 100. Cada uno cuenta según cuántos son y cuánto se hacen oír.",
+        "media": "Opinión media",
+        "popularidad": "Popularidad del Gobierno",
+        "suman": "Popularidad que suman los grupos",
+        "sumanAyuda": "Los puntos que han dado o quitado los grupos a la popularidad desde el principio.",
+        "protestas": "Riesgo de protestas por el descontento",
+        "protestasAyuda": "Lo que suben o bajan las protestas por los grupos descontentos.",
+        "desde": "{puntos} desde el principio",
+        "puntos": "{puntos} puntos",
+        "lista": "Los grupos, de más a menos peso",
+        "listaAyuda": "Junto a cada grupo, cuántas personas son y qué parte de la población. Una persona puede estar en varios.",
+        "personas": "{n} · {parte}",
+        "queja": "Le preocupa: {tema}",
+        "ver": "Ver el grupo {grupo}",
+        "igual": "Igual",
+        "contento": "{grupo}: {n} sobre 100"
+      },
+      "uno": {
+        "contento": "Satisfacción",
+        "cuantos": "Cuántos son",
+        "parte": "De la población",
+        "desde": "Desde el principio",
+        "peso": "Peso en la popularidad",
+        "pesoAyuda": "Cuánto cuenta este grupo en la opinión de todo el país.",
+        "moviliza": "Movilización",
+        "movilizaAyuda": "Su capacidad para organizarse y salir a la calle, de 0 a 100.",
+        "ideologia": "Ideología",
+        "izquierda": "Izquierda",
+        "derecha": "Derecha",
+        "centro": "Centro",
+        "ideologiaTexto": "Ideología media: {donde}",
+        "lados": {
+          "0": "muy a la izquierda",
+          "1": "a la izquierda",
+          "2": "en el centro",
+          "3": "a la derecha",
+          "4": "muy a la derecha"
+        },
+        "porque": "Por qué está así",
+        "porqueAyuda": "Se parte de 50 puntos. Cada tema suma o quita según cómo va y según lo que ha cambiado hace poco.",
+        "vaCambia": "Cómo va: {va} · Ha cambiado: {cambia}",
+        "pesa": "Le importa: {parte}",
+        "quiere": "Qué quiere",
+        "quiereNada": "Está conforme con todo lo que le importa.",
+        "ir": "Ir",
+        "hace": "Qué hace",
+        "haceAyuda": "Por debajo de {mal} puntos está descontento y, por encima de {bien}, contento. Solo cuenta lo que cambia desde el principio.",
+        "ahora": "Ahora: {que}",
+        "siMal": "Si está muy descontento: {que}",
+        "siBien": "Si está muy contento: {que}",
+        "nada": "nada fuera de lo normal",
+        "evolucion": "Cómo ha cambiado",
+        "evolucionEje": "Satisfacción"
+      },
+      "niveles": {
+        "mal": "Descontento",
+        "normal": "Ni contento ni descontento",
+        "bien": "Contento"
+      },
+      "hacen": {
+        "produce": "la producción del país cambia un {n}",
+        "campo": "la producción del campo cambia un {n}",
+        "consume": "la confianza de los consumidores cambia {n} puntos al año",
+        "invierte": "el dinero invertido en el país cambia un {n} al año",
+        "servicios": "los servicios públicos cambian {n} puntos",
+        "serviciosDe": "{ministerios} cambian {n} puntos",
+        "seVan": "se van del país {n} personas más al año",
+        "seQuedan": "se quedan en el país {n} personas más al año",
+        "protestas": "las protestas son un {n} más probables",
+        "protestasMenos": "las protestas son un {n} menos probables"
+      },
+      "desplegable": {
+        "mas": "Los que más pesan",
+        "menos": "Los demás",
+        "plazo": "Queda poco para cumplir lo pactado"
+      },
+      "prever": {
+        "titulo": "Quién gana y quién pierde",
+        "ganan": "Ganan",
+        "pierden": "Pierden",
+        "nadie": "Nadie lo nota",
+        "mas": "y {n} más",
+        "media": "Opinión media de la población: {puntos} puntos en los próximos meses",
+        "igual": "Ningún grupo social cambia de opinión.",
+        "ayuda": "Lo que cambia la opinión de cada grupo, de 0 a 100, si todo lo demás sigue igual",
+        "breve": "Ganan: {ganan}. Pierden: {pierden}.",
+        "ninguno": "ninguno"
+      },
+      "gestos": {
+        "probabilidad": "Probabilidad de que salga bien",
+        "gana": "Lo que gana",
+        "siBien": "Si sale bien",
+        "siMal": "Si sale mal",
+        "cuesta": "Cuesta",
+        "nadaDeDinero": "Un día de agenda",
+        "no": {
+          "descanso": "Hay que esperar hasta el {fecha} para repetirlo.",
+          "dinero": "No hay dinero en la tesorería: hacen falta {dinero}.",
+          "maximo": "Ya hay {n} pactos en marcha: hay que esperar a que acabe uno.",
+          "yaPactado": "Ya hay un pacto con este grupo sobre ese tema.",
+          "enAgenda": "Ya hay una reunión en la agenda."
+        },
+        "reunion": {
+          "titulo": "Reunirse con sus representantes",
+          "nota": "Escucharlos les gusta, si la reunión sale bien. Es más fácil si no están muy descontentos y el Gobierno es popular.",
+          "programar": "Poner en la agenda",
+          "sinDias": "No hay días libres",
+          "con": "Reunión con {con}",
+          "puesta": "En la agenda: {dia}",
+          "anular": "Anular",
+          "anularAyuda": "Anularla les sienta mal."
+        },
+        "pacto": {
+          "titulo": "Pactar una mejora con fecha",
+          "nota": "El Gobierno se compromete a mejorar un tema que le importa al grupo. No cuesta dinero al firmarlo, pero si no se cumple a tiempo el daño es mucho mayor.",
+          "tema": "Tema",
+          "opcion": "{tema} (ahora, {puntos})",
+          "nivel": "Compromiso",
+          "niveles": {
+            "modesto": "Modesto",
+            "importante": "Importante",
+            "grande": "Grande"
+          },
+          "pide": "Qué hay que lograr",
+          "sube": "Mejorar {n} puntos",
+          "baja": "Bajar {n} puntos",
+          "pideAyuda": "La nota del tema va de −50 a 50. Hoy es {nota}.",
+          "antes": "Antes del",
+          "alFirmar": "Al firmarlo",
+          "siCumple": "Si se cumple",
+          "siNo": "Si no se cumple",
+          "firmar": "Firmar el pacto"
+        },
+        "pactado": {
+          "titulo": "Pactos en marcha",
+          "que": "{grupo}: {tema}",
+          "hasta": "Hasta el {fecha}",
+          "avance": "Conseguido: {parte}",
+          "nota": "Se dan por cumplidos cuando se llega a la mejora pactada, a partir de la mitad del plazo."
+        },
+        "ayuda": {
+          "titulo": "Darle una ayuda en dinero",
+          "nota": "Un pago único a cada persona del grupo. Gusta enseguida y se va olvidando; repetirla cuenta la mitad.",
+          "tamano": "Cuánto",
+          "tamanos": {
+            "pequena": "Pequeña",
+            "media": "Mediana",
+            "grande": "Grande"
+          },
+          "dar": "Dar la ayuda"
+        },
+        "campana": {
+          "titulo": "Hacer una campaña para explicarse",
+          "nota": "Anuncios y entrevistas sobre lo que el Gobierno hace por el grupo. Si está muy descontento, es fácil que siente peor.",
+          "hacer": "Empezar la campaña"
+        },
+        "recuerda": {
+          "reunionBien": "Reunión con el Gobierno",
+          "reunionMal": "Una reunión que salió mal",
+          "pacto": "Pacto firmado",
+          "cumplido": "Un pacto cumplido",
+          "incumplido": "Un pacto sin cumplir",
+          "ayuda": "Ayuda en dinero",
+          "campanaBien": "Campaña del Gobierno",
+          "campanaMal": "Una campaña que no convenció",
+          "celos": "Lo que se ha hecho por otros grupos"
+        },
+        "recuerdaDesde": "{fecha}. Se va olvidando.",
+        "titular": {
+          "reunionBien": "Buena reunión del Gobierno con {los}",
+          "reunionMal": "El Gobierno y {los} no se entienden",
+          "pacto": "El Gobierno firma un pacto con {los}",
+          "cumplido": "El Gobierno cumple lo que pactó con {los}",
+          "incumplido": "El Gobierno no cumple lo que pactó con {los}",
+          "ayuda": "El Gobierno da una ayuda a {los}",
+          "campanaBien": "La campaña del Gobierno convence a {los}",
+          "campanaMal": "La campaña del Gobierno no convence a {los}"
+        },
+        "texto": {
+          "reunionBien": "Los representantes salen satisfechos: {puntos}.",
+          "reunionMal": "La reunión acaba sin acuerdo y el grupo está más descontento: {puntos}.",
+          "pacto": "El tema «{tema}» tiene que mejorar antes del {hasta}. Por ahora, el grupo está más contento: {puntos}.",
+          "cumplido": "El tema «{tema}» ha mejorado lo prometido y el grupo lo agradece: {puntos}.",
+          "incumplido": "El tema «{tema}» no ha mejorado lo prometido y el grupo se siente engañado: {puntos}.",
+          "ayuda": "Cada persona recibe un pago único. El grupo está más contento: {puntos}.",
+          "campanaBien": "El grupo entiende mejor lo que se hace: {puntos}.",
+          "campanaMal": "Los anuncios se ven como propaganda y el grupo está más descontento: {puntos}."
+        }
+      }
+    },
+    "opinion": {
+      "nombres": {
+        "paro": "Paro",
+        "economia": "Economía",
+        "corrupcion": "Corrupción",
+        "sanidad": "Sanidad",
+        "educacion": "Educación y cultura",
+        "precios": "Precios",
+        "impuestos": "Impuestos",
+        "sueldos": "Sueldos y condiciones de trabajo",
+        "pensiones": "Pensiones",
+        "vivienda": "Vivienda",
+        "seguridad": "Seguridad",
+        "inmigracion": "Inmigración",
+        "desigualdad": "Desigualdad",
+        "cuentas": "Cuentas del Estado",
+        "transporte": "Transporte",
+        "medioambiente": "Medio ambiente",
+        "campo": "Campo",
+        "familias": "Familias y valores",
+        "territorio": "Territorio",
+        "libertades": "Libertades"
+      },
+      "con": {
+        "paro": "el paro",
+        "economia": "la economía",
+        "corrupcion": "la corrupción",
+        "sanidad": "la sanidad",
+        "educacion": "la educación",
+        "precios": "los precios",
+        "impuestos": "los impuestos",
+        "sueldos": "los sueldos",
+        "pensiones": "las pensiones",
+        "vivienda": "la vivienda",
+        "seguridad": "la seguridad",
+        "inmigracion": "la inmigración",
+        "desigualdad": "la desigualdad",
+        "cuentas": "las cuentas del Estado",
+        "transporte": "el transporte",
+        "medioambiente": "el medio ambiente",
+        "campo": "el campo",
+        "familias": "las familias",
+        "territorio": "el territorio",
+        "libertades": "las libertades"
+      },
+      "que": {
+        "paro": "Que haya trabajo para quien lo busca.",
+        "economia": "Que el país crezca y las empresas vayan bien.",
+        "corrupcion": "Los casos de corrupción y cómo se persiguen.",
+        "sanidad": "La calidad de los hospitales y los centros de salud.",
+        "educacion": "Los colegios, las universidades y la cultura.",
+        "precios": "Lo que suben los precios y lo que cuesta la luz.",
+        "impuestos": "Lo que pagan las personas y las empresas.",
+        "sueldos": "El salario mínimo, los derechos de quien trabaja y las ayudas por paro.",
+        "pensiones": "Lo que cobran los jubilados y a qué edad se jubilan.",
+        "vivienda": "Lo que cuesta comprar o alquilar una casa.",
+        "seguridad": "La delincuencia, la justicia y la defensa.",
+        "inmigracion": "La acogida y la convivencia con quien llega de otros países.",
+        "desigualdad": "Las diferencias entre ricos y pobres, y entre mujeres y hombres.",
+        "cuentas": "El déficit, la deuda y los recortes.",
+        "transporte": "Las carreteras, los trenes y el transporte público.",
+        "medioambiente": "El aire, el agua, los bosques y los residuos.",
+        "campo": "La situación de la agricultura y la ganadería.",
+        "familias": "Las ayudas a las familias y el papel de la religión.",
+        "territorio": "La unión del país y las diferencias entre regiones.",
+        "libertades": "La libertad de expresión y de prensa, y los derechos de la población."
+      },
+      "temas": {
+        "titulo": "Lo que más preocupa",
+        "nota": "Qué parte de la población nombra cada tema entre los {n} que más le preocupan.",
+        "ver": "{tema}: lo nombra el {parte}. Ver por qué",
+        "pasar": "Ver cómo ha cambiado",
+        "cambioAyuda": "A la derecha, los puntos que ha subido o bajado desde el principio. Lo que más preocupa cuenta más en lo contento que está cada grupo."
+      },
+      "habla": {
+        "titulo": "Lo que ha dicho el Gobierno",
+        "pendiente": "{tema}: discurso en la agenda para el {fecha}",
+        "mas": "{tema}: se habla más de ello, cada vez menos, hasta el {fecha}",
+        "menos": "{tema}: se habla menos de ello hasta el {fecha}"
+      },
+      "una": {
+        "nombran": "de la población",
+        "puesto": "Puesto",
+        "puestoN": "{n} de {de}",
+        "desde": "Desde el principio",
+        "nota": "Cómo va",
+        "notaAyuda": "De 0 (muy mal) a 100 (muy bien). Se parte de 50.",
+        "cambia": "Últimamente",
+        "cambiaAyuda": "Lo que ha cambiado frente a lo que ya se daba por normal.",
+        "pesa": "Cuánto cuenta",
+        "pesaAyuda": "Lo que cuenta este tema en la opinión de los grupos, comparado con el principio.",
+        "veces": "×{n}",
+        "habla": "En las noticias",
+        "hablaAyuda": "Las noticias y los discursos hacen que se hable más o menos de un tema durante unos meses.",
+        "hablaMas": "Se habla más",
+        "hablaMenos": "Se habla menos",
+        "hablaIgual": "Como siempre",
+        "ministro": "Nota de quien lleva {ministerio}",
+        "depende": "De qué depende",
+        "va": "Cómo va: {n} / 100 · Últimamente: {cambia}",
+        "dependeAyuda": "«Ir» abre la pantalla en la que se decide.",
+        "quien": "A quién le preocupa más",
+        "evolucion": "Población que lo nombra (%)"
+      },
+      "popularidad": {
+        "titulo": "El Gobierno y el líder",
+        "gobierno": "Gobierno",
+        "lider": "Líder",
+        "liderAyuda": "La popularidad de quien dirige el Gobierno. Sube o baja con sus discursos, y facilita o complica las reuniones, las campañas y los discursos.",
+        "carisma": "Carisma",
+        "carismaAyuda": "Lo que gusta de más o de menos que su Gobierno.",
+        "media": "Nota media de los ministros",
+        "sobre10": "{n} / 10",
+        "evolucion": "Popularidad (%)",
+        "nota": "Si el líder gusta más de lo normal frente a su Gobierno, tira de él hacia arriba; si gusta menos, hacia abajo.",
+        "queLaMueve": "Qué la mueve",
+        "mueve": {
+          "grupos": "Grupos sociales",
+          "servicios": "Servicios públicos",
+          "ministros": "Ministros",
+          "lider": "Líder"
+        },
+        "mueveAyuda": {
+          "grupos": "Lo contentos que están, desde el principio",
+          "servicios": "Lo que han mejorado o empeorado",
+          "ministros": "Lo que han subido o bajado sus notas",
+          "lider": "Lo que tira de su Gobierno"
+        },
+        "recuerdan": "Decisiones y noticias que se recuerdan",
+        "recuerdanAyuda": "Los puntos que aún quedan de cada una. Se van olvidando en unos meses.",
+        "nada": "No hay nada reciente que la mueva."
+      },
+      "ministros": {
+        "titulo": "La nota de los ministros",
+        "quien": "{nombre} · cuenta {parte}",
+        "cambiar": "Ir al Consejo de Ministros",
+        "nota": "De 0 a 10. Depende de cómo va lo que llevan, de su preparación y de los escándalos. Cuentan más los que llevan lo que más preocupa. Una nota baja quita popularidad, y cambiar a quien la tiene puede ayudar."
+      },
+      "hablar": {
+        "titulo": "Discurso: {tema}",
+        "nota": "El líder habla a la población por televisión. Ocupa un día de la agenda y puede salir mal.",
+        "modo": "Para",
+        "modos": {
+          "destacar": "Destacar el tema",
+          "defender": "Defender lo hecho",
+          "restar": "Quitar importancia"
+        },
+        "sirve": {
+          "destacar": "Se hablará mucho más del tema. Conviene si va bien: los grupos lo tendrán más en cuenta.",
+          "defender": "Se explica lo que se ha hecho. Es lo que más ayuda al líder, y sale mejor si el tema ha mejorado hace poco.",
+          "restar": "Se hablará menos del tema. Conviene si va mal, pero la población puede tomarlo como una falta de respeto."
+        },
+        "probabilidad": "Probabilidad de que salga bien",
+        "probabilidadAyuda": "Depende de cómo va el tema, de lo que ha cambiado hace poco y de la popularidad del líder.",
+        "bien": "Si sale bien",
+        "mal": "Si sale mal",
+        "lider": "Líder",
+        "popularidad": "Gobierno",
+        "seHabla": "Se habla del tema",
+        "mas": "Un {n} más",
+        "menos": "Un {n} menos",
+        "programar": "Poner en la agenda",
+        "sinDias": "No hay días libres",
+        "no": {
+          "enAgenda": "Ya hay un discurso en la agenda.",
+          "descanso": "Hay que esperar hasta el {fecha} para dar otro discurso."
+        },
+        "pendiente": "Discurso en la agenda",
+        "puesto": "{modo}: {tema}. {dia}",
+        "anular": "Anular"
+      },
+      "desplegable": {
+        "temas": "Lo que preocupa"
+      },
+      "titular": {
+        "destacar": {
+          "bien": "El discurso sobre {tema} convence",
+          "mal": "El discurso sobre {tema} no convence"
+        },
+        "defender": {
+          "bien": "El líder defiende con éxito lo que se ha hecho sobre {tema}",
+          "mal": "Críticas al líder por su discurso sobre {tema}"
+        },
+        "restar": {
+          "bien": "El Gobierno consigue que se hable menos sobre {tema}",
+          "mal": "Enfado con el Gobierno por quitar importancia a un problema: {tema}"
+        }
+      },
+      "texto": {
+        "destacar": {
+          "bien": "Durante unos meses se hablará mucho más del tema. Popularidad del líder: {lider}.",
+          "mal": "Se habla más del tema, pero no como quería el Gobierno. Popularidad del líder: {lider}."
+        },
+        "defender": {
+          "bien": "La población valora las explicaciones. Popularidad del líder: {lider}.",
+          "mal": "Las explicaciones no se creen y se habla más del problema. Popularidad del líder: {lider}."
+        },
+        "restar": {
+          "bien": "Otros temas ocupan las noticias durante unos meses.",
+          "mal": "La población siente que no se le escucha y se habla el doble del tema. Popularidad del líder: {lider}."
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -17793,7 +19207,26 @@
       "mecha": "Sabotaje",
       "candado-roto": "Ataque por internet",
       "prismaticos": "Vigilancia",
-      "bulo": "Noticia falsa"
+      "bulo": "Noticia falsa",
+      "grupo-trabajadores": "Grupo: trabajadores",
+      "grupo-clase-media": "Grupo: clase media",
+      "grupo-empresarios": "Grupo: empresarios",
+      "grupo-funcionarios": "Grupo: funcionarios",
+      "grupo-jubilados": "Grupo: jubilados",
+      "grupo-jovenes": "Grupo: jóvenes",
+      "grupo-estudiantes": "Grupo: estudiantes",
+      "grupo-parados": "Grupo: parados",
+      "grupo-agricultores": "Grupo: agricultores",
+      "grupo-religiosos": "Grupo: religiosos",
+      "grupo-laicos": "Grupo: laicos",
+      "grupo-ecologistas": "Grupo: ecologistas",
+      "grupo-militares": "Grupo: militares y policías",
+      "grupo-inmigrantes": "Grupo: inmigrantes",
+      "grupo-minorias": "Grupo: minorías",
+      "grupo-regionalistas": "Grupo: regionalistas",
+      "grupo-clase-alta": "Grupo: clase alta",
+      "discurso": "Discurso",
+      "opinion": "Opinión pública"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",
@@ -17975,7 +19408,9 @@
       "informeSecreto": "Abrir un informe secreto",
       "operacionEnMarcha": "Una operación secreta en marcha",
       "operacionSale": "Fin de una operación secreta",
-      "sirenas": "Agentes descubiertos"
+      "sirenas": "Agentes descubiertos",
+      "entraMiembro": "Un país entra en una organización",
+      "saleMiembro": "Un país sale de una organización"
     },
     "economia": {
       "titulo": "Economía de un país",

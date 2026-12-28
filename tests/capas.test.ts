@@ -106,6 +106,8 @@ describe('capas del mapa (tarea f6-t1)', () => {
       'producto',
       // Cómo se lleva cada país con el que se mira (Fase 58).
       'relaciones',
+      // Los miembros de cada organización (Fase 62).
+      'alianzas',
       'crecimiento',
       'paro',
       'deuda',
@@ -251,7 +253,10 @@ describe('rampas accesibles (tarea f6-t1)', () => {
 
   it('en las capas secuenciales, más claro es siempre más', () => {
     for (const c of CAPAS.filter(
-      (capa) => !['crecimiento', 'inflacion', 'cambioPoblacion', 'relaciones'].includes(capa.id),
+      (capa) =>
+        !['crecimiento', 'inflacion', 'cambioPoblacion', 'relaciones', 'alianzas'].includes(
+          capa.id,
+        ),
     )) {
       const luz = c.colores.map((color) => oklabDeHex(color)[0]);
       for (let i = 1; i < luz.length; i++) expect(luz[i], c.id).toBeGreaterThan(luz[i - 1]!);

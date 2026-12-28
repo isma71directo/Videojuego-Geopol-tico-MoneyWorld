@@ -119,7 +119,7 @@ export function vistaAranceles(opciones: OpcionesGobierno): VistaRefrescable {
       const contexto: Contexto = {
         partida,
         pais,
-        aduana: aduanaDe(pais),
+        aduana: aduanaDe(partida, pais),
         estado,
         repintar,
         mandar: (accion) => {
@@ -368,7 +368,7 @@ function candidatos({ partida, pais, aduana }: Contexto, grupo: Grupo): string[]
   const vende = loQueVendePorGrupos(partida);
   const cuanto = new Map<string, number>();
   for (const s of sociosDe(partida, pais)?.lista ?? []) {
-    const suya = aduanaDe(s.pais);
+    const suya = aduanaDe(partida, s.pais);
     if (suya === aduana) continue;
     cuanto.set(suya, (cuanto.get(suya) ?? 0) + s.compra * vende(s.pais)[grupo]);
   }
@@ -403,10 +403,13 @@ function elCambio(contexto: Contexto): HTMLElement {
     return b;
   };
   const suyos = medio === 'contra' ? candidatos(contexto, grupo) : [];
-  const con = mirada.con && aduanaDe(mirada.con) !== aduana ? aduanaDe(mirada.con) : suyos[0];
+  const con =
+    mirada.con && aduanaDe(partida, mirada.con) !== aduana
+      ? aduanaDe(partida, mirada.con)
+      : suyos[0];
   const otros = Object.keys(partida.paises)
-    .filter((id) => conComercio(partida.paises[id]) && aduanaDe(id) !== aduana)
-    .map((id) => aduanaDe(id));
+    .filter((id) => conComercio(partida.paises[id]) && aduanaDe(partida, id) !== aduana)
+    .map((id) => aduanaDe(partida, id));
   const hijos: (HTMLElement | null)[] = [];
   if (medio === 'contra') {
     hijos.push(

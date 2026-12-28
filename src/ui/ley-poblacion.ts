@@ -11,6 +11,7 @@ import type { AccionGobierno } from '../sim/gobierno';
 import { diaDeVotacion, type TramiteDePalancas } from '../sim/medidas';
 import type { Camara, PrevisionVoto } from '../sim/parlamento';
 import type { Partida } from '../sim/partida';
+import { LEYES_CON_GRUPOS, preverGrupos, type LeyConGrupos } from '../sim/prever-grupos';
 import { crearDeslizador } from './componentes/deslizador';
 import { sonar } from './componentes/sonidos';
 import { el } from './dom';
@@ -18,6 +19,7 @@ import { nota, titulo } from './gobierno-piezas';
 import { conSigno } from './hechos-vista';
 import { previsionVoto } from './parlamento-vista';
 import { corto } from './poblacion-vista';
+import { quienGana } from './quien-gana';
 import { listaDeTramites } from './tramites-vista';
 
 // ── La tabla de lo que cambia ──
@@ -143,6 +145,12 @@ export interface OpcionesLey<C, K extends string & keyof C> {
   repintar: () => void;
 }
 
+/** Quién gana y quién pierde con una ley (Fase 63). */
+export const losGrupos = (partida: Partida, ley: string, cambio: object): HTMLElement[] =>
+  LEYES_CON_GRUPOS.includes(ley as LeyConGrupos)
+    ? quienGana(preverGrupos(partida, partida.jugador.paisId, { ley: ley as LeyConGrupos, cambio }))
+    : [];
+
 export function leyDePoblacion<C extends object, K extends string & keyof C>(
   opciones: OpcionesLey<C, K>,
 ): HTMLElement {
@@ -172,6 +180,7 @@ export function leyDePoblacion<C extends object, K extends string & keyof C>(
     const vota = formatearFechaLarga(diaDeVotacion(partida.fecha, opciones.dias));
     efecto.replaceChildren(
       ...opciones.efecto(valido),
+      ...(valido ? losGrupos(partida, via, valido) : []),
       ...(parada
         ? []
         : !valido

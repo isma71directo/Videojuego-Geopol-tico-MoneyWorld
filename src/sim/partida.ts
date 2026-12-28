@@ -53,9 +53,17 @@ import { ponerDiplomacia } from './decidir-diplomacia';
 import type { Embajadas } from './embajadas';
 import type { Pacto } from './pactos-paises';
 import type { Tension } from './tension';
+import type { ConElBancoMundial } from './banco-mundial';
+import type { DefensaComun } from './defensa-comun';
+import { ponerFondos, type FondosUe } from './fondos-union';
+import { ponerGrupos, type GruposPais } from './grupos';
+import { ponerOpinion, type OpinionPais } from './opinion';
+import { misionDe2010 } from './mision-2010';
 import { ponerImagen, type ImagenPais } from './imagen';
+import { ponerPlazos } from './limite-gasto';
 import { ponerAduanas } from './aduanas';
 import { ponerTiendas, type Tiendas } from './tiendas';
+import type { EleccionOrg } from './elecciones-organizaciones';
 import type { EstadoOrg, Org } from './organizaciones';
 import type { Convenio, MisionPaz, Votada } from './decidir-propuestas';
 import type { Castigo, PropuestaOrg } from './votos-organizaciones';
@@ -229,6 +237,9 @@ export interface Partida {
   /** Lo que ha cambiado en las organizaciones desde 2010 y los elegidos del Consejo de Seguridad: src/sim/organizaciones.ts (Fase 61). */
   organizaciones?: Partial<Record<Org, EstadoOrg>>;
   consejo?: Record<string, string>;
+  /** Las elecciones que hay abiertas en las organizaciones, y los que entrarán en el Consejo el 1 de enero: src/sim/elecciones-organizaciones.ts. */
+  eleccionesOrg?: EleccionOrg[];
+  electos?: string[];
   /** Lo que se vota en las organizaciones y lo que hay en vigor: src/sim/decidir-propuestas.ts. */
   propuestasOrg?: PropuestaOrg[];
   votadas?: Votada[];
@@ -311,6 +322,15 @@ export interface EstadoPais extends ValoresIniciales {
   secretos?: Secretos;
   /** Lo que nota de las organizaciones (Fase 61): la calma de una misión de paz y las normas de los bancos. */
   orgs?: { calma?: number; bancos?: number };
+  /** Los fondos de la Unión Europea y el límite de gasto (Fase 62); solo sus miembros. */
+  fondos?: FondosUe;
+  /** Los grupos sociales: lo contentos que están (src/sim/grupos.ts). */
+  grupos?: GruposPais;
+  /** Lo que preocupa a la población, la popularidad del líder y la de los ministros (Fase 64). */
+  opinion?: OpinionPais;
+  /** Lo que ha prometido a su alianza (solo el país del jugador) y sus préstamos del Banco Mundial (Fase 62). */
+  defensaComun?: DefensaComun;
+  bancoMundial?: ConElBancoMundial;
   /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
   alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
@@ -478,6 +498,7 @@ export function crearPartida(
   ponerRamas(partida);
   ponerEmpresas(partida);
   ponerInversores(partida);
+  partida.misionesPaz = [misionDe2010(partida)];
   ponerElMundo(partida);
   return partida;
 }
@@ -494,6 +515,10 @@ export function ponerElMundo(partida: Partida): void {
   ponerSecretos(partida);
   ponerTiendas(partida);
   ponerAduanas(partida);
+  ponerFondos(partida);
+  ponerPlazos(partida);
+  ponerGrupos(partida);
+  ponerOpinion(partida);
 }
 
 /**

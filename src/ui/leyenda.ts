@@ -9,6 +9,7 @@ import { entradasLeyenda, type CapaDatos, type EntradaLeyenda } from '../map/cap
 import { t } from '../i18n';
 import { nivelDeRelacion } from '../sim/relaciones';
 import { el, type Hijo } from './dom';
+import { seVeLaClase, textoDeClase } from './alianzas-mapa';
 import { recursoDelMapa } from './recursos-mapa';
 
 const formatoNumero = new Intl.NumberFormat('es-ES', {
@@ -31,8 +32,13 @@ const textoCero = ({ id, formato }: CapaDatos): string =>
     `juego.mapa.capas.${id === 'recursos' ? 'sinNada' : ({ cadaCienMil: 'sinContagios', porcentaje: 'sinCompras' }[formato as string] ?? 'sinReservas')}`,
   );
 
+/** En una capa de clases, el número de la entrada (el tramo que empieza en 1,5 es la clase 2). */
+const claseDeEntrada = ({ tipo, desde }: EntradaLeyenda): number =>
+  tipo === 'cero' ? 0 : Math.ceil(desde ?? 0.5);
+
 /** «Menos de 1.000 $», «1.000 a 2.500 $», «40.000 $ o más» o «Sin reservas». */
 export function textoEntrada(capa: CapaDatos, entrada: EntradaLeyenda): string {
+  if (capa.formato === 'clase') return textoDeClase(claseDeEntrada(entrada));
   if (entrada.tipo === 'cero') return textoCero(capa);
   const texto = tramo(capa, entrada);
   if (capa.formato !== 'puntos') return texto;
@@ -89,6 +95,8 @@ export function textoValorCapa(capa: CapaDatos, valor: number): string {
       return t(`juego.mapa.capas.${capa.id}.valor`, {
         valor: `${valor > 0.5 ? '+' : ''}${numero.format(Math.round(valor))}`,
       });
+    case 'clase':
+      return textoDeClase(valor);
     case 'nota':
       return t(`juego.mapa.capas.${capa.id}.valor`, { valor: enteros(valor) });
     case 'reservas':
@@ -112,9 +120,16 @@ export function contenidoLeyenda(
   /** La fecha de la partida, si sus datos son los de ahora (tarea f26-t3). */
   fecha?: string,
 ): Hijo[] {
-  const lineas = entradasLeyenda(capa).map((entrada) =>
-    el('li', { class: 'leyenda__linea' }, muestra('', entrada.color), textoEntrada(capa, entrada)),
-  );
+  const lineas = entradasLeyenda(capa)
+    .filter((entrada) => capa.formato !== 'clase' || seVeLaClase(claseDeEntrada(entrada)))
+    .map((entrada) =>
+      el(
+        'li',
+        { class: 'leyenda__linea' },
+        muestra('', entrada.color),
+        textoEntrada(capa, entrada),
+      ),
+    );
   const extras = [
     haySinDatos
       ? el(

@@ -1,0 +1,152 @@
+{
+  "$comentario": "La opinión pública (Fase 64; decisión del jugador pendiente, preguntas 108 a 113, opción A). «preocupaciones»: los temas de los grupos sociales que junta cada una (temas-sociales.json), el ministerio que la lleva y «nombra», cuánto se nombra de más o de menos que lo que pesa en los grupos.",
+  "preocupaciones": {
+    "paro": { "temas": ["empleo"], "ministerio": "trabajo", "nombra": 5 },
+    "economia": { "temas": ["economia", "empresas"], "ministerio": "economia", "nombra": 3.2 },
+    "corrupcion": { "temas": ["corrupcion"], "ministerio": "justicia", "nombra": 2.4 },
+    "sanidad": { "temas": ["sanidad"], "ministerio": "sanidad", "nombra": 1.1 },
+    "educacion": { "temas": ["educacion", "cultura"], "ministerio": "educacion", "nombra": 0.5 },
+    "precios": { "temas": ["precios", "luz"], "ministerio": "economia", "nombra": 1.2 },
+    "impuestos": {
+      "temas": ["impuestos", "impuestosEmpresas", "impuestosAltos"],
+      "ministerio": "economia",
+      "nombra": 0.6
+    },
+    "sueldos": {
+      "temas": ["sueldos", "derechos", "despido", "prestaciones"],
+      "ministerio": "trabajo",
+      "nombra": 0.9
+    },
+    "pensiones": { "temas": ["pensiones"], "ministerio": "trabajo", "nombra": 0.8 },
+    "vivienda": { "temas": ["vivienda"], "ministerio": "infraestructuras", "nombra": 0.9 },
+    "seguridad": {
+      "temas": ["seguridad", "justicia", "defensa"],
+      "ministerio": "interior",
+      "nombra": 1.9
+    },
+    "inmigracion": {
+      "temas": ["acogida", "convivencia"],
+      "ministerio": "interior",
+      "nombra": 1.8
+    },
+    "desigualdad": {
+      "temas": ["desigualdad", "igualdad"],
+      "ministerio": "igualdad",
+      "nombra": 0.8
+    },
+    "cuentas": { "temas": ["cuentas", "publico"], "ministerio": "economia", "nombra": 0.8 },
+    "transporte": { "temas": ["transporte"], "ministerio": "infraestructuras", "nombra": 0.6 },
+    "medioambiente": {
+      "temas": ["medioambiente"],
+      "ministerio": "medioambiente",
+      "nombra": 0.6
+    },
+    "campo": { "temas": ["campo"], "ministerio": "agricultura", "nombra": 0.6 },
+    "familias": { "temas": ["familias", "religion"], "ministerio": "igualdad", "nombra": 0.2 },
+    "territorio": { "temas": ["territorio"], "ministerio": "presidencia", "nombra": 0.8 },
+    "libertades": { "temas": ["libertades"], "ministerio": "justicia", "nombra": 0.28 }
+  },
+  "$comentarioAtencion": "Cuánto preocupa cada cosa: lo que pesa en cada grupo × «nombra» × e^(−nota / «porNota») × e^(−lo que ha cambiado / «porCambio») × (1 + las noticias + lo que dice el Gobierno). Cada persona nombra «respuestas». «comun»: la parte que depende de lo que preocupa a todos y no solo a su grupo; lo que ya preocupa a muchos se contagia («seContagia»). Cada mes recorre «ritmo» de lo que le falta.",
+  "atencion": {
+    "porNota": 26,
+    "porCambio": 14,
+    "limites": [0.12, 9],
+    "respuestas": 3,
+    "comun": 0.5,
+    "seContagia": 1.5,
+    "ritmo": 0.4
+  },
+  "$comentarioPesa": "Lo que preocupa más pesa más en lo contentos que están los grupos: (lo que se nombra hoy / lo que se nombraba en 2010) elevado a «exponente», entre los dos límites.",
+  "pesa": { "exponente": 0.7, "limites": [0.5, 2.2] },
+  "$comentarioNoticias": "Lo que calienta un tema cada suceso, por cada grado de intensidad, y la parte que se olvida cada mes.",
+  "noticias": {
+    "porGrado": 0.16,
+    "maximo": 2.2,
+    "olvido": 0.3,
+    "tipos": {
+      "corrupcion": "corrupcion",
+      "escandaloMinistro": "corrupcion",
+      "filtracion": "corrupcion",
+      "epidemia": "sanidad",
+      "crisisAlimentaria": "precios",
+      "apagon": "precios",
+      "accidenteTren": "transporte",
+      "accidenteAereo": "transporte",
+      "accidenteNuclear": "medioambiente",
+      "vertido": "medioambiente",
+      "accidenteIndustrial": "medioambiente",
+      "calor": "medioambiente",
+      "incendio": "medioambiente",
+      "sequia": "campo",
+      "plaga": "campo",
+      "ciberataque": "seguridad",
+      "disturbios": "seguridad",
+      "estallidoSocial": "desigualdad",
+      "llegadaRefugiados": "inmigracion",
+      "crisisVivienda": "vivienda",
+      "crisisBancaria": "economia",
+      "crisisMoneda": "economia",
+      "desplomeBolsa": "economia",
+      "impagoProveedores": "cuentas",
+      "impagoSueldos": "cuentas",
+      "presionAcreedor": "cuentas",
+      "austeridad": "cuentas",
+      "rescate": "cuentas",
+      "cierreEmpresas": "paro",
+      "traslado": "paro",
+      "huelga": "sueldos"
+    }
+  },
+  "$comentarioLider": "La popularidad del líder. «carisma»: lo que gusta de más o de menos, según la persona. Cada mes recorre «ritmo» de lo que le falta hasta la del Gobierno más su carisma; y tira de la del Gobierno: «tira» por cada punto que cambia esa diferencia desde el principio, hasta «maxima» puntos («alMes», la parte que se nota cada mes).",
+  "lider": {
+    "carisma": 9,
+    "ritmo": 0.12,
+    "tira": 0.35,
+    "maxima": 6,
+    "alMes": 0.2
+  },
+  "$comentarioMinistros": "Lo que quitan o dan los ministros a la popularidad: «porPunto» por cada punto que cambia su nota media (de 0 a 10) desde el principio; cuentan más los que llevan lo que más preocupa. Su imagen (de 0 a 100) cambia cada mes «porNota» por lo que ha cambiado lo que llevan, según cuántos lo nombran, hasta «imagenAlMes» puntos. «bien» y «mal»: desde qué nota.",
+  "ministros": {
+    "porNota": 0.12,
+    "imagenAlMes": 1.2,
+    "porPunto": 2.4,
+    "maxima": 5,
+    "alMes": 0.25,
+    "bien": 5.5,
+    "mal": 4
+  },
+  "$comentarioHablar": "Hablar a la población de un tema (tarea f64-t2). Los días de antelación y los meses de descanso. «modos»: la probabilidad de que salga bien es «base» + «porNota» × la nota del tema + «porCambio» × lo que ha cambiado hace poco + «porLider» × (la popularidad del líder − 40), entre los límites. Lo que da si sale bien o mal: al líder, a la popularidad y lo que se habla del tema («foco»: 1, el doble; se va olvidando en «dura» meses).",
+  "hablar": {
+    "antelacion": 2,
+    "maximo": 60,
+    "descanso": 2,
+    "dura": 5,
+    "limites": [0.08, 0.93],
+    "porLider": 0.005,
+    "modos": {
+      "destacar": {
+        "base": 0.62,
+        "porNota": 0.012,
+        "porCambio": 0.03,
+        "bien": { "lider": 2, "popularidad": 0.8, "foco": 1.4 },
+        "mal": { "lider": -2.5, "popularidad": -1, "foco": 0.8 }
+      },
+      "defender": {
+        "base": 0.5,
+        "porNota": 0.008,
+        "porCambio": 0.05,
+        "bien": { "lider": 4, "popularidad": 2, "foco": 0.3 },
+        "mal": { "lider": -4.5, "popularidad": -2.5, "foco": 0.7 }
+      },
+      "restar": {
+        "base": 0.52,
+        "porNota": 0.014,
+        "porCambio": 0.03,
+        "bien": { "lider": 0, "popularidad": 0, "foco": -0.55 },
+        "mal": { "lider": -3.5, "popularidad": -1.8, "foco": 1 }
+      }
+    },
+    "ia": 0.05
+  },
+  "mesesSerie": 60
+}

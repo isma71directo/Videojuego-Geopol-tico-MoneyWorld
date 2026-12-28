@@ -201,8 +201,9 @@ export type Impedimento =
 /** Por qué no se puede abrir la negociación de un tratado hablando con un líder. */
 function impideTratado(partida: Partida, pais: string): Impedimento | null {
   const yo = partida.jugador.paisId;
-  if (negociaLaUnion(yo) || aduanaDe(yo) === aduanaDe(pais)) return 'union';
-  const no = impideAbrir(partida, yo, aduanaDe(pais));
+  if (negociaLaUnion(partida, yo) || aduanaDe(partida, yo) === aduanaDe(partida, pais))
+    return 'union';
+  const no = impideAbrir(partida, yo, aduanaDe(partida, pais));
   // (Aunque haga poco que se intentó: hablarlo en persona permite volver a empezar.)
   if (!no || no === 'pronto') return null;
   return no === 'ya' ? 'negociando' : no === 'mismo' || no === 'depende' ? 'union' : no;

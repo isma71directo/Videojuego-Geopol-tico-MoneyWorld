@@ -156,8 +156,13 @@
     "sociedad": {
       "icono": "sociedad",
       "pestanas": {
-        "grupos": 64,
+        "grupos": 63,
+        "grupo": 63,
+        "gestos": 63,
         "temas": 64,
+        "popularidad": 64,
+        "preocupa": 64,
+        "hablar": 64,
         "medios": 65
       }
     },
@@ -310,6 +315,8 @@
         "resumen": 61,
         "miembros": 61,
         "votaciones": 61,
+        "cargos": 61,
+        "entrar": 61,
         "vigor": 61,
         "obligaciones": 62
       }
@@ -551,6 +558,7 @@
     "60": "Servicios secretos y juego sucio",
     "61": "Organizaciones internacionales",
     "62": "Organizaciones: beneficios y obligaciones",
+    "63": "Grupos sociales",
     "64": "Opinión pública",
     "65": "Medios de comunicación",
     "68": "Líderes y vida de los partidos",

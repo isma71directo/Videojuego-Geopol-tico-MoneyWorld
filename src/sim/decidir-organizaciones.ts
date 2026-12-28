@@ -4,8 +4,14 @@
  */
 import { conDatos } from './acontecimientos';
 import type { Azar } from './azar';
+import { cambiarOrg, miembrosCadaDia } from './decidir-miembros';
 import { propuestasCadaDia, propuestasCadaMes } from './decidir-propuestas';
 import { pibNominal } from './economia';
+import { eleccionesCadaDia, mesDeLosCargos } from './elecciones-organizaciones';
+import { mesDelBancoMundial } from './banco-mundial';
+import { mesDeLaDefensa } from './defensa-comun';
+import { mesDeLosFondos } from './fondos-union';
+import { mesDelLimite } from './limite-gasto';
 import type { Sistema } from './motor';
 import {
   cuandoAcaba,
@@ -16,19 +22,11 @@ import {
   quienDirige,
   siguienteTurno,
   votantesDe,
-  type EstadoOrg,
   type Org,
 } from './organizaciones';
 import type { Partida } from './partida';
 import { opinionEntre } from './relaciones';
 
-/** Cambia algo de una organización (siempre con un objeto nuevo: así se sabe que ha cambiado). */
-export function cambiarOrg(partida: Partida, org: Org, cambio: Partial<EstadoOrg>): void {
-  partida.organizaciones = {
-    ...partida.organizaciones,
-    [org]: { ...partida.organizaciones?.[org], ...cambio },
-  };
-}
 /** A quién elegirían los miembros para dirigirla, sin contar con el jugador. */
 export function aQuienElegirian(partida: Partida, org: Org, azar: Azar): string {
   const votan = votantesDe(partida, org).filter((id) => conDatos(partida.paises[id]));
@@ -54,10 +52,14 @@ function acabanLosMandatos(partida: Partida, fecha: string, azar: Azar): void {
   for (const org of ORGS) {
     const { hasta } = quienDirige(partida, org);
     if (hasta >= fecha) continue;
+    // (Lo normal es que ya se haya votado; si no, por venir de una partida anterior o por una salida, se escoge ahora.)
     const pais = FICHAS_ORG[org].dirige.turno.length
       ? (siguienteTurno(partida, org) ?? quienDirige(partida, org).pais)
-      : aQuienElegirian(partida, org, azar);
-    cambiarOrg(partida, org, { dirige: { pais, hasta: cuandoAcaba(org, hasta) } });
+      : (partida.organizaciones?.[org]?.sigue ?? aQuienElegirian(partida, org, azar));
+    cambiarOrg(partida, org, {
+      dirige: { pais, hasta: cuandoAcaba(org, hasta) },
+      sigue: undefined,
+    });
   }
 }
 /** Lo que paga un país al mes por todas en las que está (dólares). */
@@ -67,11 +69,18 @@ export const loQuePagaEnCuotas = (partida: Partida, pais: string): number =>
 export const sistemaOrganizaciones: Sistema = (pasos, partida, azar) => {
   for (const { ritmo, fecha } of pasos) {
     if (ritmo === 'diario') {
+      miembrosCadaDia(partida, fecha);
+      eleccionesCadaDia(partida, fecha, azar);
       acabanLosMandatos(partida, fecha, azar);
       propuestasCadaDia(partida, fecha, azar);
     }
     if (ritmo !== 'mensual') continue;
     propuestasCadaMes(partida, azar);
+    mesDeLosCargos(partida);
+    mesDeLosFondos(partida, azar);
+    mesDelLimite(partida, azar);
+    mesDeLaDefensa(partida);
+    mesDelBancoMundial(partida, azar);
     for (const [pais, estado] of Object.entries(partida.paises))
       if (conDatos(estado)) estado.tesoreria -= loQuePagaEnCuotas(partida, pais);
   }

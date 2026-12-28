@@ -5,6 +5,7 @@
 import { escenaFirma } from '../av/escena-firma';
 import { escenaMesa } from '../av/escena-mesa';
 import { escenaVisita } from '../av/escena-visita';
+import { DURA_RECUENTO, escenaVotacion } from '../av/escena-votacion';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { t } from '../i18n';
 import type { Acontecimiento } from '../sim/acontecimientos';
@@ -15,9 +16,11 @@ import { sonar } from './componentes/sonidos';
 import { abrirVentana } from './componentes/ventana';
 import { el } from './dom';
 import { entero } from './diplomacia-vista';
-import { nota, tonoDe } from './gobierno-piezas';
+import type { AccionAviso } from './alerta-economica';
+import { boton, nota, tonoDe } from './gobierno-piezas';
 import { cifrasDe, lineasDe, nombrePais, titularDe } from './hechos-vista';
 import { lineas, type Linea } from './reunion-piezas';
+import { salaDeLaVotacion } from './votaciones-vista';
 import './estilos/reuniones.css';
 
 const m = 'juego.diplomacia.momento';
@@ -49,11 +52,22 @@ export function escenaDe({
   return null;
 }
 /** Abre la ventana. Devuelve si la noticia tenía una. */
-export function mostrarMomento(partida: Partida, hecho: Acontecimiento): boolean {
-  const escena = escenaDe(hecho);
+export function mostrarMomento(
+  partida: Partida,
+  hecho: Acontecimiento,
+  ver?: Pick<AccionAviso, 'texto' | 'alPulsar'>,
+): boolean {
+  const votada = partida.votadas?.find((x) => x.id === hecho.diplomacia?.organizacion?.id);
+  const escena = votada ? escenaVotacion(salaDeLaVotacion(votada)) : escenaDe(hecho);
   if (!escena) return false;
   const suena = hecho.tipo === 'cumbre' ? 'flashes' : 'firmaTratado';
-  if (hecho.tipo !== 'visitaOficial' && hecho.diplomacia?.como !== 'mal') sonar(suena);
+  if (votada) {
+    sonar('votacionEmpieza');
+    // (Al caer el mazo, si la ventana sigue abierta.)
+    setTimeout(() => {
+      if (escena.isConnected) sonar(votada.sale ? 'votacionGanada' : 'votacionPerdida');
+    }, 1000 * DURA_RECUENTO);
+  } else if (hecho.tipo !== 'visitaOficial' && hecho.diplomacia?.como !== 'mal') sonar(suena);
   const con = hecho.tipo === 'mediaConflicto' ? undefined : hecho.diplomacia?.con;
   const relacion = con ? relacionEntre(partida, hecho.pais, con) : 0;
   const contenido = el(
@@ -85,6 +99,21 @@ export function mostrarMomento(partida: Partida, hecho: Acontecimiento): boolean
     ...{ ancho: 520, contenido: [contenido] },
   });
   // (Si ya había otra abierta, pasa a esta.)
+  if (ver)
+    contenido.append(
+      el(
+        'p',
+        { class: 'organizaciones__botones' },
+        boton(
+          ver.texto,
+          () => {
+            ventana.cerrar();
+            ver.alPulsar();
+          },
+          { class: 'boton boton--principal' },
+        ),
+      ),
+    );
   ventana.cuerpo.replaceChildren(contenido);
   return true;
 }

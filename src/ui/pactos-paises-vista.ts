@@ -66,6 +66,17 @@ export const vistaPactosEnVigor = (opciones: OpcionesDiplomacia): VistaRefrescab
     ...loQuePiden(contexto),
     ...losTratos(contexto),
     losQueHay(contexto),
+    ...(opciones.verAlianza
+      ? [
+          el(
+            'div',
+            { class: 'gob__acciones' },
+            boton(t('juego.organizaciones.enElMapa.quien'), () => opciones.verAlianza!('defensa'), {
+              'data-foco': 'defensa-mapa',
+            }),
+          ),
+        ]
+      : []),
   ]);
 function loQuePiden(contexto: Contexto, con?: string): HTMLElement[] {
   const pide = contexto.partida.paises[contexto.pais]!.diplomacia?.invitacion;

@@ -67,7 +67,18 @@ import { vistaContraespionaje } from './contraespionaje-vista';
 import { mirarOperacion, mirarDentro, vistaOperaciones, vistaEnMarcha } from './operaciones-vista';
 import type { HechoOrg } from '../sim/decidir-propuestas';
 import { vistaEnVigor } from './en-vigor-vista';
+import { vistaObligaciones } from './obligaciones-vista';
+import {
+  claseEnElMapa,
+  deDefensa,
+  elegirAlianza,
+  mirarAlianza,
+  pieDeAlianzas,
+  type LoQueSeMira,
+} from './alianzas-mapa';
 import { mirarOrg } from './nombres-organizaciones';
+import { mirarEleccion, vistaCargos } from './cargos-vista';
+import { vistaPertenencia } from './pertenencia-vista';
 import { orgsDeLaFicha, vistaMiembros, vistaOrganizacion } from './organizaciones-vista';
 import { mirarPropuesta, vistaVotaciones } from './votaciones-vista';
 import { vistaRedes, vistaDonde, vistaServicio } from './secretos-vista';
@@ -109,6 +120,7 @@ import { vistaSimulador } from './simulador-vista';
 import { mostrarVotacion, refrescarParlamento, vistaParlamento } from './parlamento-vista';
 import { ponerNombresDePaises } from './cambios-presupuesto';
 import { ofertasDeAyuda } from '../sim/acreedores';
+import { esMiembro } from '../sim/organizaciones';
 import { MINISTERIOS, type CambioPresupuesto } from '../sim/presupuesto';
 import { contenidoEfectosEnCurso } from './efectos-en-curso';
 import {
@@ -164,6 +176,7 @@ import {
   parteDelProducto,
   unidadDelProducto,
 } from './producto-mapa';
+import { crearAdhesiones } from './adhesiones-mapa';
 import { crearCambiosDeRelacion } from './relaciones-mapa';
 import { crearPasosMapa } from './rutas-mapa';
 import { mirarPaso, vistaRutas } from './rutas-vista';
@@ -206,6 +219,10 @@ import { vistaDueno, vistaEmpresas } from './empresas-recursos-vista';
 import { vistaPrecio, vistaPrecios } from './precios-vista';
 import { pensarPlan, vistaIndustria } from './industria-vista';
 import { vistaRed } from './red-sectores';
+import { vistaGestos } from './gestos-grupos-vista';
+import { vistaHablar } from './hablar-vista';
+import { vistaPopularidad, vistaPreocupa, vistaTemas } from './opinion-vista';
+import { vistaGrupo, vistaGrupos } from './grupos-vista';
 import { mirarSectores, sectoresDeLaFicha, vistaSector, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
 import { datosDePoblacion, vistaPoblacion } from './poblacion-vista';
@@ -259,6 +276,7 @@ import {
   vistaInforme,
 } from './informe-vista';
 import { informeDe, mesesConInforme } from '../sim/informe';
+import { preverGrupos } from '../sim/prever-grupos';
 import { configuracionAvisos, preferenciasAvisos, vistaNotificaciones } from './notificaciones';
 import {
   clasificar,
@@ -427,11 +445,14 @@ function datosCuadro(partida: Partida): DatosCuadro {
 /** Las capas que dependen de la partida y no son un dato de cada país por sí solo. */
 /** Las capas que enseñan lo que un país tiene con los demás: el elegido o, si no, el del jugador. */
 const DEL_MIRADO: ReadonlySet<string> = new Set(['comercio', 'relaciones']);
+const esDelMirado = ({ id }: CapaDatos): boolean =>
+  DEL_MIRADO.has(id) || (id === 'alianzas' && deDefensa());
 const DE_LA_PARTIDA: ReadonlySet<string> = new Set([
   'recursos',
   'comercio',
   'producto',
   'relaciones',
+  'alianzas',
 ]);
 /** Las noticias que se siguen en la pestaña del contraespionaje. */
 const DE_CONTRAESPIONAJE: ReadonlySet<string> = new Set([
@@ -986,6 +1007,8 @@ export function abrirPantallaMapa(
       if (mensaje.tipo === 'organizaciones') {
         // Se ha propuesto o se ha votado algo en una organización (Fase 61).
         Object.assign(partida, mensaje.mundo);
+        if (capa?.id === 'alianzas') pintarCapa();
+        mirarAdhesiones();
         refrescarResumenes();
         return;
       }
@@ -1597,6 +1620,38 @@ export function abrirPantallaMapa(
     }
     if (hecho?.imagen && partida) return verDiplomacia(hecho);
     if (hecho?.secretos && partida) return verSecretos(hecho.tipo, hecho.secretos);
+    if (hecho?.diplomacia?.miembro && partida) {
+      const { org } = hecho.diplomacia.miembro;
+      return {
+        texto: t('juego.organizaciones.verPertenencia'),
+        ir: 'organizaciones/entrar',
+        alPulsar: () => {
+          mirarOrg(partida!, org);
+          void abrirElemento('organizaciones', 'entrar');
+        },
+      };
+    }
+    const { fondos, gasto, defensa, credito } = hecho?.diplomacia ?? {};
+    if ((fondos || gasto || defensa || credito) && partida)
+      return {
+        texto: t('juego.organizaciones.verObligaciones'),
+        ir: 'organizaciones/obligaciones',
+        alPulsar: () => {
+          mirarOrg(partida!, defensa?.org ?? (credito ? 'bancoMundial' : 'ue'));
+          void abrirElemento('organizaciones', 'obligaciones');
+        },
+      };
+    if (hecho?.diplomacia?.eleccion && partida) {
+      const { org } = hecho.diplomacia.eleccion;
+      return {
+        texto: t('juego.organizaciones.verCargos'),
+        ir: 'organizaciones/cargos',
+        alPulsar: () => {
+          mirarEleccion(partida!, org);
+          void abrirElemento('organizaciones', 'cargos');
+        },
+      };
+    }
     if (hecho?.diplomacia?.organizacion && partida)
       return verOrganizacion(hecho.tipo, hecho.diplomacia.organizacion);
     if (hecho?.diplomacia && hecho.pais === partida?.jugador.paisId)
@@ -1823,6 +1878,8 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       banco: partida.bancos?.[bancoDelPais(id, partida)],
       cambio: cambioPara(partida, id),
       banca: partida.paises[id]?.banca,
+      quienGana: (cambios: readonly CambioPresupuesto[]) =>
+        partida && preverGrupos(partida, id, { cambios }),
     };
   };
   /** Manda al motor lo que se decide; en el lateral del despacho sale enseguida como pendiente. */
@@ -2181,6 +2238,20 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     };
     ponerContenidoPestana('sectores', 'sectores', () => vistaSectores(deSectores).elemento);
     ponerContenidoPestana('sectores', 'sector', () => vistaSector(deSectores).elemento);
+    // Los grupos sociales (Fase 63).
+    const deGrupos = { partida, verGrupo: () => void abrirElemento('sociedad', 'grupo') };
+    ponerContenidoPestana('sociedad', 'grupos', () => vistaGrupos(deGrupos).elemento);
+    ponerContenidoPestana('sociedad', 'grupo', () => vistaGrupo(deGrupos).elemento);
+    // La opinión pública (Fase 64).
+    const deOpinion = {
+      partida,
+      verPreocupacion: () => void abrirElemento('sociedad', 'preocupa'),
+    };
+    ponerContenidoPestana('sociedad', 'temas', () => vistaTemas(deOpinion).elemento);
+    ponerContenidoPestana('sociedad', 'popularidad', () => vistaPopularidad(deOpinion).elemento);
+    ponerContenidoPestana('sociedad', 'preocupa', () => vistaPreocupa(deOpinion).elemento);
+    ponerContenidoPestana('sociedad', 'hablar', () => vistaHablar(gobierno).elemento);
+    ponerContenidoPestana('sociedad', 'gestos', () => vistaGestos(gobierno).elemento);
     // Los planes industriales y las relaciones entre los sectores (Fase 53).
     ponerContenidoPestana(
       'sectores',
@@ -2354,6 +2425,14 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
         ponerCapa('relaciones');
         mapa.verMundo();
       },
+      verAlianza: (que: LoQueSeMira) => {
+        mirarAlianza(que);
+        cerrarDespacho(true);
+        mapa.seleccionar(null);
+        selector.marcar('alianzas');
+        ponerCapa('alianzas');
+        mapa.verMundo();
+      },
     };
     ponerContenidoPestana('diplomacia', 'relaciones', () => vistaRelaciones(deDiplomacia).elemento);
     ponerContenidoPestana('diplomacia', 'pais', () => vistaPais(deDiplomacia).elemento);
@@ -2383,7 +2462,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       'votaciones',
       () => vistaVotaciones(deDiplomacia).elemento,
     );
+    ponerContenidoPestana('organizaciones', 'cargos', () => vistaCargos(deDiplomacia).elemento);
+    ponerContenidoPestana(
+      'organizaciones',
+      'entrar',
+      () => vistaPertenencia(deDiplomacia).elemento,
+    );
     ponerContenidoPestana('organizaciones', 'vigor', () => vistaEnVigor(deDiplomacia).elemento);
+    ponerContenidoPestana(
+      'organizaciones',
+      'obligaciones',
+      () => vistaObligaciones(deDiplomacia).elemento,
+    );
     // El servicio secreto (Fase 60).
     ponerContenidoPestana('secretos', 'servicio', () => vistaServicio(deDiplomacia).elemento);
     ponerContenidoPestana('secretos', 'donde', () => vistaDonde(deDiplomacia).elemento);
@@ -2564,7 +2654,13 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
               motor?.enviar({ tipo: 'quiebra', medida });
               reproducir('presupuestoAprobado');
             }),
-          ofertas: () => ofertasDeAyuda(partida.jugador.paisId, partida.paises, partida.fecha),
+          ofertas: () =>
+            ofertasDeAyuda(
+              partida.jugador.paisId,
+              partida.paises,
+              partida.fecha,
+              esMiembro(partida, 'fmi', partida.jugador.paisId),
+            ),
         }).elemento,
     );
   }
@@ -2639,7 +2735,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   /** La ventana de una noticia. */
   function abrirNoticia(hecho: Acontecimiento): void {
     if (partida && esDeFirma(hecho)) mostrarFirma(partida, hecho);
-    else if (partida && mostrarMomento(partida, hecho)) return;
+    else if (partida && mostrarMomento(partida, hecho, accionDe({ hecho }))) return;
     else if (hecho.votacion) abrirVotacion(hecho);
     else abrirRespuesta(hecho.pais, hecho.id);
   }
@@ -2711,6 +2807,9 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   // Lo que cambia la relación con otros países, unos segundos (tarea f58-t4).
   const relaciones = partida ? crearCambiosDeRelacion(mapa, partida) : null;
   if (relaciones) lienzo.after(relaciones.elemento);
+  // Los países que entran en una organización, o salen (tarea f62-t4).
+  const adhesiones = partida ? crearAdhesiones(mapa, partida) : null;
+  if (adhesiones) lienzo.after(adhesiones.elemento);
   const apagones = partida
     ? crearApagonMapa(mapa, partida, () => abrirElemento('infraestructuras', 'energia'))
     : null;
@@ -2758,9 +2857,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       if (capa?.id === 'relaciones') pintarCapa();
     }
   }
+  /** Quién ha entrado en una organización o ha salido: se ve y, si es de las del país, suena. */
+  function mirarAdhesiones(): void {
+    // (Las noticias del propio país ya suenan solas.)
+    const suya = adhesiones
+      ?.refrescar()
+      .find(({ org, pais }) => pais !== miPais && esMiembro(partida!, org, miPais!));
+    if (suya)
+      reproducir(suya.que === 'entra' || suya.que === 'readmite' ? 'entraMiembro' : 'saleMiembro');
+  }
   function refrescarMarcas(): void {
     marcas?.refrescar();
     mirarRelaciones();
+    mirarAdhesiones();
     yacimientos?.refrescar();
     const nuevos = contagio?.refrescar() ?? [];
     if (nuevos.length > 0) {
@@ -2828,6 +2937,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     comercio?.colocar();
     pasos?.colocar();
     relaciones?.colocar();
+    adhesiones?.colocar();
     apagones?.colocar();
     cobertura?.colocar();
     sequias?.colocar();
@@ -2881,11 +2991,19 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       return partida.paises[pais.id]?.economia
         ? relacionEntre(partida, paisQueSeMira()!, pais.id)
         : null;
+    if (partida && campo === 'alianza') return claseEnElMapa(partida, paisQueSeMira()!, pais.id);
     if (partida && campo === 'parteDelComercio')
       return parteDelComercio(partida, paisQueSeMira()!, pais.id);
     return partida?.paises[pais.id]?.economia && esCampoVivo(campo)
       ? datoVivo(partida, pais.id, campo, pais.datos)
       : undefined;
+  };
+  /** De la leyenda de las alianzas a su pantalla. */
+  const abrirAlianza = (que: LoQueSeMira): void => {
+    if (que !== 'defensa') mirarOrg(partida!, que);
+    void (que === 'defensa'
+      ? abrirElemento('pactos', 'vigor')
+      : abrirElemento('organizaciones', 'miembros'));
   };
   const pintarCapa = (): void => {
     propagacion?.refrescar();
@@ -2901,7 +3019,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     if (capa.porRegion) cargarDatosRegiones();
     const coloreado = colorearCapa(capa, conjunto.paises, vivos);
     const deRecursos = partida && capa.id === 'recursos';
-    const mirado = DEL_MIRADO.has(capa.id) ? paisQueSeMira() : null;
+    const mirado = esDelMirado(capa) ? paisQueSeMira() : null;
     if (mirado) coloreado.colores.set(mirado, COLOR_DEL_MIRADO);
     if (deRecursos) coloreado.region = colorDeRegion(partida, capa);
     else if (datosRegiones) coloreado.region = colorearRegiones(capa, lasRegiones());
@@ -2929,7 +3047,18 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
       unidad?.before(elegirProducto(pintarCapa));
       if (unidad) unidad.textContent = unidadDelProducto();
     }
-    if (mirado)
+    if (partida && capa.id === 'alianzas') {
+      leyenda
+        .querySelector('.leyenda__unidad')
+        ?.replaceWith(elegirAlianza(pintarCapa, abrirAlianza));
+      leyenda.append(
+        el(
+          'p',
+          { class: 'leyenda__pie' },
+          pieDeAlianzas(partida, nombrePais(paisQueSeMira() ?? partida.jugador.paisId)),
+        ),
+      );
+    } else if (mirado)
       leyenda.append(
         capa.id === 'relaciones'
           ? el(
@@ -3161,7 +3290,7 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
   mapa.alSeleccionar = (objetivo) => {
     seleccion = objetivo;
     // (Los socios son los del país que se mira.)
-    if (capa && DEL_MIRADO.has(capa.id)) pintarCapa();
+    if (capa && esDelMirado(capa)) pintarCapa();
     if (objetivo === null || !pintarPanel(objetivo)) {
       if (!panel.hidden) reproducir('deseleccionar');
       panel.hidden = true;

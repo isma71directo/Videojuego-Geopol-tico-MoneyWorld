@@ -29,7 +29,7 @@ import type { EstadoPais, Partida } from './partida';
 import { basesDeIngresos } from './presupuesto';
 import { RAMAS, sitioDeRama, type Rama } from './ramas';
 import { mapaDe, type MapaTratos } from './libre-comercio';
-import { aduanaDe, paisesDeLaAduana, sinAranceles } from './tratados';
+import { aduanaDe, paisesDeLaAduana, sinArancelesEn2010 } from './tratados';
 
 const { efectos: E, limites: L } = config;
 export type Grupo = keyof typeof config.grupos;
@@ -178,14 +178,17 @@ export const medioCon = (
   valor: number,
 ): number => mediaDe({ ...arancelesDe(estado), [grupo]: valor });
 
-type ConAduanas = Pick<Partida, 'aduanas' | 'tratados' | 'rotos' | 'sanciones'>;
+type ConAduanas = Pick<
+  Partida,
+  'aduanas' | 'tratados' | 'rotos' | 'sanciones' | 'castigos' | 'convenios' | 'organizaciones'
+>;
 /** Los puntos de más que paga lo que vende `de` al entrar en `a` (%), aparte del arancel general. */
 export function especialDe(partida: ConAduanas, a: string, de: string, g: Grupo): number {
-  const contra = partida.aduanas?.[aduanaDe(a)]?.contra;
+  const contra = partida.aduanas?.[aduanaDe(partida, a)]?.contra;
   if (!contra) return 0;
   return (
     (contra[de]?.[g]?.valor ?? 0) +
-    (contra[aduanaDe(de)]?.[g]?.valor ?? 0) * (aduanaDe(de) === de ? 0 : 1)
+    (contra[aduanaDe(partida, de)]?.[g]?.valor ?? 0) * (aduanaDe(partida, de) === de ? 0 : 1)
   );
 }
 
@@ -201,7 +204,7 @@ export interface Politica {
   tratos: MapaTratos;
 }
 export function politicaDe(partida: ConAduanas, pais: string, estado: ConComercio): Politica {
-  const aduana = partida.aduanas?.[aduanaDe(pais)];
+  const aduana = partida.aduanas?.[aduanaDe(partida, pais)];
   return {
     generales: arancelesDe(estado),
     contra: Object.fromEntries(
@@ -288,11 +291,12 @@ export function medir(
   for (const de of provee(pais)) {
     const suyos = vende(de);
     const llega = (vendiaEn2010(de) * parteDe(de, pais)) / 100;
-    const sinPagar = sinAranceles(pais, de);
+    const sinPagar = sinArancelesEn2010(pais, de);
     const trato = tratos.entre(pais, de);
     let resto = 1;
     const mio = contra[de];
-    const suya = aduanaDe(de) === de ? undefined : contra[aduanaDe(de)];
+    const union = tratos.aduana(de);
+    const suya = union === de ? undefined : contra[union];
     let freno = 0;
     const dano: PorGrupo = {};
     for (const g of GRUPOS) {
@@ -433,5 +437,6 @@ export function loQueRecaudan(estado: ConComercio, medio = arancelMedio(estado))
   );
 }
 /** Los países a los que afecta lo que decide el de un país: los de su unión, o él solo. */
-export const conElla = (pais: string): readonly string[] => paisesDeLaAduana(aduanaDe(pais));
+export const conElla = (partida: Partida, pais: string): readonly string[] =>
+  paisesDeLaAduana(partida, aduanaDe(partida, pais));
 export const SECTORES_CON_ARANCEL: readonly Rama[] = RAMAS.filter((r) => DE_RAMA.has(r));

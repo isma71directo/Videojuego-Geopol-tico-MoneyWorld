@@ -6,7 +6,7 @@ import { mirarElMundo, sociosDe } from '../sim/comercio';
 import { solicitudDe } from '../sim/agenda-reuniones';
 import { prioritariosDe } from '../sim/decidir-imagen';
 import { EXPLOTABLES, type Explotable } from '../sim/explotacion';
-import { esMiembro, FICHAS_ORG, ORGS, type Org } from '../sim/organizaciones';
+import { esMiembro, ORGS, type Org } from '../sim/organizaciones';
 import { elOtro, pactosDe } from '../sim/pactos-paises';
 import type { Partida } from '../sim/partida';
 import { idDelLider, opinionDe, type IdPersonaje } from '../sim/personajes';
@@ -29,10 +29,19 @@ import {
 import { bandera, elMirado, entero, mirarRelacion } from './diplomacia-vista';
 import { mirarEmpresas } from './empresas-recursos-vista';
 import { nombreCorto } from './entradas-agenda';
-import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { mirarMinas } from './minas-vista';
-import { ICONO_CLASE_ORG, laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
+import type { Grupo } from '../sim/grupos';
+import { avanceDelPacto } from '../sim/decidir-grupos';
+import { sumarMeses } from '../sim/efectos';
+import { LUGAR_DE, type Preocupacion } from '../sim/preocupaciones';
+import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
+import { claseMirada } from './linea-sociedad';
+import { ICONO_PREOCUPACION, nombrePreocupacion } from './nombres-opinion';
+import { mirarPreocupacion, porPreocupa, preocupacionMirada } from './opinion-vista';
+import { grupoMirado, mirarGrupo, porPeso, tonoDelGrupo } from './grupos-vista';
+import { ICONO_GRUPO, nombreGrupo } from './nombres-grupos';
+import { laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
 import { ICONO_RAMA, nombreRama } from './nombres-ramas';
 import { ICONO_RECURSO, nombreRecurso, recursoMirado } from './nombres-recursos';
 import { mirarDentro, seMiraDentro } from './operaciones-vista';
@@ -42,6 +51,8 @@ import { mirarPrecios } from './precios-vista';
 import { GRUPOS } from './red-sectores';
 import { mirarRegion, regionMirada } from './regiones-vista';
 import { enPartes, mirarSectores, sectorMirado } from './sectores-vista';
+import { faltaElApoyo } from './cargos-vista';
+import { emblemaOrg } from './componentes/emblema-org';
 import { faltaElVoto } from './votaciones-vista';
 
 /** Mundo › Organizaciones: primero las del país. */
@@ -50,10 +61,16 @@ function lasOrganizaciones(partida: Partida): void {
   const { paisId } = partida.jugador;
   const linea = (org: Org): Linea => ({
     ...{ id: org, nombre: siglasDe(org), titulo: t(`juego.organizaciones.orgs.${org}.nombre`) },
-    dibujo: () => icono(ICONO_CLASE_ORG[FICHAS_ORG[org].clase]),
+    dibujo: () => emblemaOrg(org, 18),
     avisa: partida.propuestasOrg?.some((p) => p.org === org && faltaElVoto(partida, paisId, p))
       ? t(`${o}.vota`)
-      : undefined,
+      : partida.eleccionesOrg?.some(
+            (e) => e.org === org && e.que === 'dirige' && faltaElApoyo(partida, paisId, e),
+          )
+        ? t(`${o}.elecciones`)
+        : org === 'ue' && partida.paises[paisId]?.fondos?.mal
+          ? t(`${o}.fondos`)
+          : undefined,
   });
   const grupo = (id: 'suyas' | 'demas') => ({
     ...{ id, titulo: t(`${o}.${id}`), cerrado: id === 'demas' },
@@ -448,12 +465,77 @@ function losSociosDelPais(partida: Partida): void {
   );
 }
 
+/** ¿Queda poco para cumplir algo pactado con un grupo, y aún falta? */
+const acabaElPlazo = (partida: Partida, grupo: Grupo): boolean =>
+  (partida.paises[partida.jugador.paisId]?.grupos?.pactos ?? []).some(
+    (x) =>
+      x.con === grupo &&
+      x.hasta <= sumarMeses(partida.fecha, 2) &&
+      avanceDelPacto(partida, partida.jugador.paisId, x) < 1,
+  );
+/** Cómo empiezan las líneas de lo que preocupa, para no confundirlas con los grupos. */
+const TEMA = 'tema-';
+/** Política › Sociedad: lo que más preocupa y los grupos sociales, primero los que más pesan. */
+function losGrupos(partida: Partida): void {
+  const { paisId } = partida.jugador;
+  const linea = (grupo: Grupo): Linea => {
+    const n = partida.paises[paisId]?.grupos?.contento[grupo] ?? 50;
+    return {
+      ...{ id: grupo, nombre: nombreGrupo(grupo) },
+      dibujo: () => icono(ICONO_GRUPO[grupo]),
+      ...{ detalle: String(Math.round(n)), tono: tonoDelGrupo(n) },
+      avisa: acabaElPlazo(partida, grupo) ? t('juego.grupos.desplegable.plazo') : undefined,
+    };
+  };
+  const nombran = (p: Preocupacion): number =>
+    partida.paises[paisId]?.opinion?.nombran[LUGAR_DE[p]] ?? 0;
+  const deTema = (p: Preocupacion): Linea => ({
+    ...{ id: `${TEMA}${p}`, nombre: nombrePreocupacion(p) },
+    dibujo: () => icono(ICONO_PREOCUPACION[p]),
+    detalle: porCiento(nombran(p)),
+  });
+  /** Los seis primeros, y el que se está mirando. */
+  const losTemas = (): Preocupacion[] => {
+    const primeros = porPreocupa(partida).slice(0, 6);
+    const este = preocupacionMirada(partida);
+    return claseMirada() === 'grupo' || primeros.includes(este) ? primeros : [...primeros, este];
+  };
+  ponerDesplegable(
+    'sociedad',
+    conGeneral({
+      general: general(),
+      delGeneral: ['grupos', 'temas', 'popularidad', 'medios'],
+      deLaLinea: (id) => (id.startsWith(TEMA) ? ['preocupa', 'hablar'] : ['grupo', 'gestos']),
+      mirada: () =>
+        claseMirada() === 'tema' ? `${TEMA}${preocupacionMirada(partida)}` : grupoMirado(partida),
+      mirar: (id) =>
+        id.startsWith(TEMA)
+          ? mirarPreocupacion(partida, id.slice(TEMA.length) as Preocupacion)
+          : mirarGrupo(partida, id as Grupo),
+      grupos: () => {
+        const todos = porPeso(partida);
+        const d = 'juego.grupos.desplegable';
+        return [
+          {
+            id: 'temas',
+            titulo: t('juego.opinion.desplegable.temas'),
+            lineas: losTemas().map(deTema),
+          },
+          { id: 'mas', titulo: t(`${d}.mas`), lineas: todos.slice(0, 8).map(linea) },
+          { id: 'menos', titulo: t(`${d}.menos`), lineas: todos.slice(8).map(linea) },
+        ];
+      },
+    }),
+  );
+}
+
 /** Pone los de todas las secciones. */
 export function ponerDesplegables(partida: Partida): void {
   lasOrganizaciones(partida);
   losPaises(partida);
   lasRegiones(partida);
   losSectores(partida);
+  losGrupos(partida);
   losRecursos(partida);
   losPersonajes(partida);
   losSociosDelPais(partida);

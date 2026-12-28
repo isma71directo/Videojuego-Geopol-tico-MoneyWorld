@@ -1,0 +1,149 @@
+/* La sala de votación de una organización internacional (tarea f61-t4). */
+.escena-votacion {
+  --luz: #6d7a90;
+
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 5;
+  margin-block: 4px 10px;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-votacion__pared {
+  fill: #17233a;
+}
+
+.escena-votacion__paneles {
+  fill: none;
+  stroke: #1e2d49;
+  stroke-width: 3;
+}
+
+.escena-votacion__suelo {
+  fill: #101a2d;
+}
+
+.escena-votacion__pantalla {
+  fill: #0b1322;
+  stroke: #33466a;
+  stroke-width: 1.5;
+}
+
+.escena-votacion__numero {
+  fill: #dfe7f4;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.escena-votacion [data-voto='si'] {
+  --luz: var(--hecha);
+}
+
+.escena-votacion [data-voto='no'] {
+  --luz: var(--peligro);
+}
+
+.escena-votacion__luz,
+.escena-votacion__barra {
+  fill: var(--luz);
+}
+
+.escena-votacion__asiento[data-duda] .escena-votacion__luz {
+  animation: votacion-duda 2.2s ease-in-out var(--cuando) infinite;
+}
+
+.escena-votacion__asiento[data-veta] .escena-votacion__luz {
+  stroke: #f2c94c;
+  stroke-width: 1.6;
+}
+
+.escena-votacion__veto {
+  fill: none;
+  stroke: #ffe1de;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.escena-votacion__mesa {
+  fill: #6b4a30;
+}
+
+.escena-votacion__mango {
+  fill: none;
+  stroke: #d9b98a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.escena-votacion__maza {
+  fill: #a9794a;
+}
+
+/* El recuento: se encienden los votos y, al final, cae el mazo. */
+.escena-votacion[data-momento='resultado'] :is(.escena-votacion__luz, .escena-votacion__veto) {
+  animation: votacion-luz 0.35s ease-out var(--cuando) backwards;
+}
+
+.escena-votacion[data-momento='resultado'] .escena-votacion__barra {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: votacion-barra 2.4s linear backwards;
+}
+
+.escena-votacion[data-momento='resultado'] .escena-votacion__mazo {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: votacion-mazo 0.5s ease-in 2.5s 2 backwards;
+}
+
+.escena-votacion[data-sale='true'] .escena-votacion__emblema {
+  animation: votacion-brilla 0.9s ease-out 2.8s 2;
+}
+
+.escena-votacion[data-sale='false'] .escena-votacion__emblema {
+  animation: votacion-apaga 0.6s ease-out 2.8s forwards;
+}
+
+@keyframes votacion-duda {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes votacion-luz {
+  from {
+    fill: #3a475e;
+    opacity: 0.4;
+  }
+}
+
+@keyframes votacion-barra {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes votacion-mazo {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  50% {
+    transform: rotate(38deg);
+  }
+}
+
+@keyframes votacion-brilla {
+  50% {
+    filter: brightness(1.45);
+  }
+}
+
+@keyframes votacion-apaga {
+  to {
+    filter: grayscale(0.6) brightness(0.75);
+  }
+}

@@ -24,6 +24,8 @@ import { cifrasDeAgua, datosDeAgua } from './nombres-agua';
 import { cifrasDeComercio, datosDeComercio } from './nombres-comercio';
 import { cifrasDeImagen, datosDeDiplomacia, datosDeImagen } from './nombres-diplomacia';
 import { datosDeOrganizaciones } from './nombres-organizaciones';
+import { datosDeGestos } from './nombres-grupos';
+import { datosDeDiscurso } from './nombres-opinion';
 import { datosDeSecretos } from './nombres-secretos';
 import { cifrasDeEmpresas, datosDeEmpresas } from './nombres-empresas';
 import { cifrasDeIndustria, datosDeIndustria } from './nombres-industria';
@@ -146,6 +148,8 @@ export function titularDe(hecho: Acontecimiento): string {
     ...datosDeImagen(hecho),
     ...datosDeDiplomacia(hecho),
     ...datosDeSecretos(hecho),
+    ...datosDeGestos(hecho),
+    ...datosDeDiscurso(hecho),
     ...datosDeOrganizaciones(hecho),
     ...datosDelBanco(hecho),
     ...datosDeLaMoneda(hecho),
@@ -714,10 +718,18 @@ const ICONOS: Partial<Record<TipoHecho, NombreIcono>> = {
   mediaConflicto: 'mediacion',
   propuestaOrg: 'organizaciones',
   votacionOrg: 'urna',
+  miembroOrg: 'apreton',
+  fondosUnion: 'ayuda-exterior',
+  gastoUnion: 'presupuesto',
+  defensaComun: 'ejercito',
+  creditoMundial: 'banco',
+  eleccionOrg: 'urna',
   misionPaz: 'casco',
   cedeOrg: 'mediacion',
   agentesDetenidos: 'esposas',
   operacionHecha: 'espia',
+  gestoGrupo: 'mesa-redonda',
+  discursoTema: 'discurso',
   operacionDescubierta: 'advertencia',
   casoCerrado: 'espia',
   gobiernoCae: 'gobierno',
@@ -988,6 +1000,12 @@ export const SONIDO_TIPO: Partial<Record<TipoHecho, Efecto>> = {
   mediaConflicto: 'firmaTratado',
   propuestaOrg: 'propuesta',
   votacionOrg: 'votoCuenta',
+  miembroOrg: 'propuesta',
+  fondosUnion: 'propuesta',
+  gastoUnion: 'propuesta',
+  defensaComun: 'propuesta',
+  creditoMundial: 'propuesta',
+  eleccionOrg: 'votoCuenta',
   misionPaz: 'sirenas',
   cedeOrg: 'negociacionAcuerdo',
   agentesDetenidos: 'celda',
@@ -1053,6 +1071,8 @@ export function lineasDe(hecho: Acontecimiento): string[] {
             ...datosDeImagen(hecho),
             ...datosDeDiplomacia(hecho),
             ...datosDeSecretos(hecho),
+            ...datosDeGestos(hecho),
+            ...datosDeDiscurso(hecho),
             ...datosDeOrganizaciones(hecho),
             ...datosDeLaReunion(hecho, contexto.nombreDe),
             ...datosDeLosRefugiados(hecho),

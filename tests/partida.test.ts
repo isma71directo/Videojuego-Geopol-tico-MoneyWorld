@@ -59,9 +59,12 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
           ramas: partida.ramas,
           mercado: partida.mercado,
           rutas: partida.rutas,
+          // (La misión de Afganistán, que ya estaba en marcha en 2010: Fase 62.)
+          misionesPaz: partida.misionesPaz,
           efectos: [],
           agenda: [],
         });
+        expect(partida.misionesPaz?.map((m) => [m.id, m.en])).toEqual([['mision-2010', 'AFG']]);
         expect(partida.paises[id]).toBeDefined();
       }
       expect(FECHA_INICIO).toBe('2010-01-01');

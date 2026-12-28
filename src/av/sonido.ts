@@ -130,6 +130,8 @@ export type Efecto =
   | 'compraEmpresa'
   | 'relacionMejora'
   | 'relacionEmpeora'
+  | 'entraMiembro'
+  | 'saleMiembro'
   | 'sintoniaCampana'
   | 'agendaPuesta'
   | 'banderaSube'
@@ -696,6 +698,26 @@ export const EFECTOS: Record<Efecto, readonly Nota[]> = {
     { forma: 'triangle', inicio: 0, frecuencia: 220, duracion: 0.28, volumen: 0.05 },
     { forma: 'triangle', inicio: 0.34, frecuencia: 146, duracion: 0.54, volumen: 0.13 },
     { forma: 'triangle', inicio: 0.34, frecuencia: 220, duracion: 0.54, volumen: 0.055 },
+  ],
+  // Un país entra en una organización: tres notas que suben y una última que las sostiene.
+  entraMiembro: [
+    { forma: 'triangle', inicio: 0, duracion: 0.2, frecuencia: 349.2, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.14, duracion: 0.2, frecuencia: 440, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.28, duracion: 0.24, frecuencia: 523.3, volumen: 0.1 },
+    { forma: 'sine', inicio: 0.42, duracion: 0.46, frecuencia: 698.5, volumen: 0.09 },
+  ],
+  // Y si sale, las mismas bajan y se apagan.
+  saleMiembro: [
+    { forma: 'triangle', inicio: 0, duracion: 0.26, frecuencia: 440, volumen: 0.1 },
+    { forma: 'triangle', inicio: 0.18, duracion: 0.28, frecuencia: 349.2, volumen: 0.09 },
+    {
+      forma: 'sine',
+      inicio: 0.38,
+      duracion: 0.5,
+      frecuencia: 261.6,
+      frecuenciaFinal: 174.6,
+      volumen: 0.1,
+    },
   ],
   // La relación con otro país mejora: dos notas que se juntan en un acorde.
   relacionMejora: [

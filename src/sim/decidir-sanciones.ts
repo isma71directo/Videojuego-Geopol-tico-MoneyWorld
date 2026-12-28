@@ -40,7 +40,7 @@ export const sancionDe = (partida: ConTratados, de: string, a: string): Sancion 
   partida.sanciones?.find((s) => s.de === de && s.a === a);
 /** Lo que se le puede pedir a un país: que quite lo que ha puesto, o que deje de reprimir. */
 export function motivoContra(partida: Partida, de: string, a: string): MotivoSancion | null {
-  if (partida.aduanas?.[aduanaDe(a)]?.contra?.[de]) return 'aranceles';
+  if (partida.aduanas?.[aduanaDe(partida, a)]?.contra?.[de]) return 'aranceles';
   return reprime(partida, a) ? 'represion' : null;
 }
 /** ¿Ha reprimido hace poco un estallido social? (Donde no hay un Parlamento que vote.) */
@@ -66,22 +66,19 @@ export interface PrevisionSancion extends PrevisionTratado {
 }
 /** Las sanciones con una más, cambiada o sin ella. */
 const conOtra = (
-  { tratados, rotos, sanciones = [], castigos, convenios }: ConTratados,
+  { sanciones = [], ...resto }: ConTratados,
   de: string,
   a: string,
   nivel: 0 | NivelSancion,
 ): ConTratados => ({
-  tratados,
-  rotos,
-  castigos,
-  convenios,
+  ...resto,
   sanciones: [
     ...sanciones.filter((s) => s.de !== de || s.a !== a),
     ...(nivel ? [{ id: '', de, a, nivel, desde: '' }] : []),
   ],
 });
 const contratosEntre = (partida: Partida, de: string, a: string) => {
-  const suyos = paisesDeLaAduana(de);
+  const suyos = paisesDeLaAduana(partida, de);
   return (partida.contratos ?? []).filter(
     (c) =>
       (c.vende === a && suyos.includes(c.compra)) || (c.compra === a && suyos.includes(c.vende)),
@@ -100,7 +97,7 @@ export function preverSancion(
   a: string,
   nivel: 0 | NivelSancion,
 ): PrevisionSancion {
-  const de = aduanaDe(pais);
+  const de = aduanaDe(partida, pais);
   const ya = sancionDe(partida, de, a);
   const p = preverConLosDemas(partida, pais, a, conOtra(partida, de, a, nivel));
   const motivo = motivoContra(partida, de, a);
@@ -110,7 +107,7 @@ export function preverSancion(
   const no: NoSancion | null =
     !otro || !conComercio(otro) || !conComercio(estado) || (nivel && !S.cierra[nivel])
       ? 'sinDatos'
-      : a === pais || aduanaDe(a) === de
+      : a === pais || aduanaDe(partida, a) === de
         ? 'mismo'
         : !decidePorSuCuenta(de)
           ? 'depende'
@@ -168,7 +165,7 @@ function embargar(partida: Partida, de: string, a: string, si: boolean): void {
       if (!partida.contratos.length) delete partida.contratos;
     }
   }
-  for (const pais of paisesDeLaAduana(de)) {
+  for (const pais of paisesDeLaAduana(partida, de)) {
     const { comercio } = partida.paises[pais] ?? {};
     if (si && comercio?.ofertas) {
       comercio.ofertas = comercio.ofertas.filter((o) => o.con !== a);
@@ -213,7 +210,7 @@ export function sancionar(
     const contesta =
       sube &&
       !esMia(partida, a) &&
-      decidePorSuCuenta(aduanaDe(a)) &&
+      decidePorSuCuenta(aduanaDe(partida, a)) &&
       azar?.probabilidad(contestaria(nivel))
         ? sumarMeses(partida.fecha, azar.entero(S.responde.meses[0]!, S.responde.meses[1]!))
         : ya?.contesta;
@@ -240,22 +237,23 @@ export function sancionar(
 }
 /** Lo que cuenta la noticia de una sanción. */
 export const datosDeLaSancion = (
+  partida: Partida,
   { de, a, nivel, motivo }: Pick<Sancion, 'de' | 'a' | 'nivel' | 'motivo'>,
   visto: string,
 ): HechoComercio => ({
-  con: esLaDe(de, visto) ? a : de,
+  con: esLaDe(partida, de, visto) ? a : de,
   sancion: { de, a, nivel, ...(motivo ? { motivo } : {}) },
   ...(esUnionAduanera(de) ? { union: de } : {}),
 });
-const esLaDe = (aduana: string, pais: string): boolean =>
-  aduana === pais || aduanaDe(pais) === aduana;
+const esLaDe = (partida: Partida, aduana: string, pais: string): boolean =>
+  aduana === pais || aduanaDe(partida, pais) === aduana;
 
 // ── Cada mes ──
 
 /** El sancionado contesta: corta el petróleo o el gas que vende, o pone un arancel. */
 function contestar(partida: Partida, s: Sancion, azar: Azar): void {
   const otro = partida.paises[s.a];
-  const suyos = paisesDeLaAduana(s.de);
+  const suyos = paisesDeLaAduana(partida, s.de);
   const vendido = COMBUSTIBLES.filter((que) =>
     suyos.some((pais) => {
       const c = partida.paises[pais]?.energia?.combustibles?.[que];
@@ -293,7 +291,7 @@ function contestar(partida: Partida, s: Sancion, azar: Azar): void {
     }
     return;
   }
-  const de = aduanaDe(s.a);
+  const de = aduanaDe(partida, s.a);
   castigar(
     partida,
     de,
@@ -324,10 +322,10 @@ export function mesDeSanciones(partida: Partida, azar: Azar): void {
     if (hoy.motivo && !esMia(partida, hoy.a)) {
       const sigue =
         hoy.motivo === 'aranceles'
-          ? Boolean(partida.aduanas?.[aduanaDe(hoy.a)]?.contra?.[hoy.de])
+          ? Boolean(partida.aduanas?.[aduanaDe(partida, hoy.a)]?.contra?.[hoy.de])
           : true;
       if (sigue && azar.probabilidad(cedeAlMes(loQuePierde(partida, hoy.de, hoy.a)))) {
-        if (hoy.motivo === 'aranceles') quitarBarreras(partida, aduanaDe(hoy.a), hoy.de);
+        if (hoy.motivo === 'aranceles') quitarBarreras(partida, aduanaDe(partida, hoy.a), hoy.de);
         const { motivo, ...resto } = hoy;
         guardar(
           partida,
@@ -338,7 +336,7 @@ export function mesDeSanciones(partida: Partida, azar: Azar): void {
             partida,
             yoSoy(partida),
             'sancionCede',
-            { ...datosDeLaSancion(hoy, yoSoy(partida)), motivo },
+            { ...datosDeLaSancion(partida, hoy, yoSoy(partida)), motivo },
             { intensidad: 3, aviso: true, importante: true, popularidad: 1.2 },
           );
         }
@@ -353,11 +351,17 @@ export function mesDeSanciones(partida: Partida, azar: Azar): void {
     if (!azar.probabilidad(quedan.motivo ? 2 / (max - min) : 0.25)) continue;
     sancionar(partida, quedan.de, quedan.a, 0, null);
     if (esMia(partida, quedan.a)) {
-      anotar(partida, yoSoy(partida), 'sancionFuera', datosDeLaSancion(quedan, yoSoy(partida)), {
-        intensidad: 3,
-        aviso: true,
-        importante: true,
-      });
+      anotar(
+        partida,
+        yoSoy(partida),
+        'sancionFuera',
+        datosDeLaSancion(partida, quedan, yoSoy(partida)),
+        {
+          intensidad: 3,
+          aviso: true,
+          importante: true,
+        },
+      );
     }
   }
 }
@@ -371,7 +375,7 @@ export function aQuienSancionarian(
     if (!conDatos(estado) || !reprime(partida, a, 1)) continue;
     for (const de of ['USA', 'UE']) {
       // (El jugador decide las suyas; en su unión, se votan.)
-      if (de === aduanaDe(a) || de === yoSoy(partida)) continue;
+      if (de === aduanaDe(partida, a) || de === yoSoy(partida)) continue;
       if (sancionDe(partida, de, a)) continue;
       // (A un aliado casi nunca; a un rival, antes.)
       const relacion = relacionEntre(partida, cabezaDe(partida, de), a);

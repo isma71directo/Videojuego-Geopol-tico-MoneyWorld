@@ -65,6 +65,7 @@ import { mandosDeImpuesto } from './mandos-impuesto';
 import { cuandoSeVota, previsionVoto } from './parlamento-vista';
 import { pendientesDe, sellar, type FuenteEditor } from './presupuesto-editable';
 import './estilos/presupuesto.css';
+import { quienGana, quienGanaEnBreve } from './quien-gana';
 import './estilos/impuestos.css';
 
 /** El icono de cada impuesto (tarea f21-t4). */
@@ -489,7 +490,9 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
       aprobar.disabled = cambios.length === 0;
       simular.disabled = cambios.length === 0;
       const fichas = fichasDeConsecuencias(consecuenciasDe(presupuesto, economia, cambios));
-      traera.replaceChildren(...(fichas ? [fichas] : []));
+      // (Con uno solo, ya se ve en su fila.)
+      const gana = cambios.length > 1 ? quienGanaEnBreve(actual.quienGana?.(cambios) ?? null) : [];
+      traera.replaceChildren(...(fichas ? [fichas] : []), ...gana);
       const { camara, popularidad, gabinete, reuniones } = actual;
       const prevision =
         cambios.length > 0 && camara
@@ -559,7 +562,10 @@ export function vistaImpuestos(opciones: OpcionesImpuestos): VistaImpuestos {
         const fichas = cambia
           ? fichasDeConsecuencias(consecuenciasDe(presupuesto, economia, [cambio]))
           : null;
-        trae.replaceChildren(...(fichas ? [fichas] : []));
+        trae.replaceChildren(
+          ...(fichas ? [fichas] : []),
+          ...(cambia ? quienGana(actual.quienGana?.([cambio]) ?? null) : []),
+        );
         curva?.poner(valor);
         const parametros: ParametrosImpuestos =
           valor === null ? impuestos : conImpuesto(impuestos, k, valor);
