@@ -1,13 +1,14 @@
 /**
- * Una ley de población con palancas (Fase 35): la de migración y la de familias. Al mover una palanca se ve
+ * Una ley con palancas (fases 35 y 37): la de migración, la de familias y la laboral. Al mover una palanca se ve
  * al lado lo que cambiaría y cómo se votaría; se presenta con su fecha de votación o, donde no se vota, se
  * aprueba por decreto. Mientras está en trámite, o si se acaba de cambiar, las palancas no se mueven.
  */
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dolares } from '../compartido/formato';
+import type { NombreIcono } from '../av/iconos';
 import { t } from '../i18n';
 import type { AccionGobierno } from '../sim/gobierno';
-import { diaDeVotacion, type TramiteFamilias, type TramiteMigracion } from '../sim/medidas';
+import { diaDeVotacion, type TramiteDePalancas } from '../sim/medidas';
 import type { Camara, PrevisionVoto } from '../sim/parlamento';
 import type { Partida } from '../sim/partida';
 import { crearDeslizador } from './componentes/deslizador';
@@ -58,6 +59,8 @@ export function tablaPrevision<P>(
   filas: readonly FilaPrevista<P>[],
   sin: P,
   con: P | null,
+  /** Los nombres de las columnas (por defecto, los de una ley). */
+  columnas = { sin: t('juego.leyPoblacion.sin'), con: t('juego.leyPoblacion.con') },
 ): HTMLElement {
   return el(
     'table',
@@ -69,8 +72,8 @@ export function tablaPrevision<P>(
         'tr',
         {},
         el('th', { scope: 'col' }, ''),
-        el('th', { scope: 'col' }, t('juego.leyPoblacion.sin')),
-        el('th', { scope: 'col' }, con ? t('juego.leyPoblacion.con') : ''),
+        el('th', { scope: 'col' }, columnas.sin),
+        el('th', { scope: 'col' }, con ? columnas.con : ''),
         el('th', { scope: 'col' }, ''),
       ),
     ),
@@ -97,7 +100,10 @@ export function tablaPrevision<P>(
 
 export interface PalancaDeLey<K extends string> {
   id: K;
+  /** El título de su grupo, si es la primera de uno. */
+  grupo?: string;
   nombre: string;
+  icono?: NombreIcono;
   /** Se vuelve a pedir cuando se pinta: puede depender de lo que se está probando. */
   ayuda: string;
   limites: [number, number];
@@ -108,15 +114,17 @@ export interface PalancaDeLey<K extends string> {
 }
 
 export interface OpcionesLey<C, K extends string & keyof C> {
-  via: 'migracion' | 'familias';
+  via: TramiteDePalancas['via'];
   partida: Partida;
   camara: Camara | undefined;
   decidir: (accion: AccionGobierno) => void;
   /** Lo que se está probando: se guarda fuera, para no perderlo al volver a pintar. */
   borrador: { cambio: C };
-  enTramite: TramiteMigracion | TramiteFamilias | null;
+  enTramite: TramiteDePalancas | null;
   /** Hasta cuándo no se puede presentar otra. */
   espera: string | null;
+  /** Lo que se dice al principio (por defecto, que se comparan dos años). */
+  nota?: string;
   /** Los días que tarda en votarse. */
   dias: number;
   palancas: (cambio: C) => PalancaDeLey<K>[];
@@ -126,6 +134,8 @@ export interface OpcionesLey<C, K extends string & keyof C> {
   votos: (cambio: C) => PrevisionVoto | null;
   /** Lo que pasaría con la ley (null: sin cambios). */
   efecto: (cambio: C | null) => HTMLElement[];
+  /** Lo que se puede hacer antes de presentarla (negociarla). */
+  antesDelVoto?: (cambio: C) => HTMLElement[];
   /** Lo que se ve después de la votación (los efectos a largo plazo). */
   despues?: (cambio: C | null) => HTMLElement[];
   presentar: (cambio: C) => AccionGobierno;
@@ -167,6 +177,7 @@ export function leyDePoblacion<C extends object, K extends string & keyof C>(
         : !valido
           ? [nota(t(`${c}.sinCambios`))]
           : [
+              ...(opciones.antesDelVoto?.(valido) ?? []),
               ...(voto && camara ? [previsionVoto(voto, camara)] : []),
               el(
                 'div',
@@ -193,10 +204,11 @@ export function leyDePoblacion<C extends object, K extends string & keyof C>(
     );
   };
   const valores = cambio as Partial<Record<K, number>>;
-  const mandos = opciones.palancas(cambio).map(({ id, limites: [min, max], ...palanca }) => {
+  const mandos = opciones.palancas(cambio).flatMap(({ id, limites: [min, max], ...palanca }) => {
     const tope = Math.max(max, palanca.ahora);
     const mando = crearDeslizador({
       etiqueta: palanca.nombre,
+      icono: palanca.icono,
       ayuda: palanca.ayuda,
       min,
       max: tope,
@@ -216,7 +228,7 @@ export function leyDePoblacion<C extends object, K extends string & keyof C>(
     });
     mando.control.disabled = parada || tope <= min;
     mando.control.dataset.foco = `palanca-${id}`;
-    return mando.elemento;
+    return palanca.grupo ? [titulo(palanca.grupo), mando.elemento] : [mando.elemento];
   });
   probar();
   const tramites = enTramite && listaDeTramites({ partida, decidir }, { solo: enTramite.id });
@@ -229,7 +241,7 @@ export function leyDePoblacion<C extends object, K extends string & keyof C>(
         ? t(`${c}.enTramite`, { fecha: formatearFechaLarga(enTramite.vota) })
         : espera
           ? t(`${c}.espera`, { fecha: formatearFechaLarga(espera) })
-          : t(`${c}.nota`),
+          : (opciones.nota ?? t(`${c}.nota`)),
     ),
     ...(tramites ? [tramites.lista] : []),
     el(

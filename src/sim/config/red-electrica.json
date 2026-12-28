@@ -1,0 +1,40 @@
+{
+  "$comentario": "La red que lleva la electricidad de unas regiones a otras y a los países vecinos (Fase 46). Motor en src/sim/red-electrica.ts; las obras, en src/sim/obras-red.ts.",
+  "$comentarioLineas": "«punta»: lo que pasa por una línea en la hora de más consumo, frente a la media. En 2010, cada línea va entre «uso» de llena y caben al menos «minimo» de lo que gastan las regiones que une. «estado»: lo que pierde por cada punto que empeora. «renta»: cuánto más gasta en electricidad una región rica.",
+  "lineas": {
+    "punta": 1.5,
+    "uso": [0.35, 0.7],
+    "minimo": 0.8,
+    "estado": 0.009,
+    "limites": [0.45, 1.12],
+    "renta": 0.5
+  },
+  "$comentarioAtasco": "Si por una línea no cabe más, la región que recibe produce con lo suyo, aunque cueste más («vueltas»: las veces que se vuelve a repartir). Si no tiene con qué, falta.",
+  "atasco": { "vueltas": 10, "freno": 0.8 },
+  "$comentarioRefuerzo": "Con lo que invierte el ministerio, las líneas que van más llenas que «desde» crecen «alAnio» (con el doble de dinero, el doble, hasta «maximo»; sin dinero, nada).",
+  "refuerzo": { "desde": 0.93, "alAnio": 0.1, "maximo": 2.5 },
+  "$comentarioFuera": "Entre países: se compra más donde la electricidad se ha encarecido más desde 2010 («precio») o escasea («escasez», por debajo de «margen»). «llena»: lo más que se usa una línea de media. «meses»: lo que tarda en cambiar. «medida»: lo más que cambia, frente a lo que gasta el país menor. «presta»: el margen desde el que un vecino puede vender algo más.",
+  "fuera": {
+    "precio": 0.9,
+    "escasez": 1.6,
+    "margen": 1.1,
+    "llena": 0.85,
+    "meses": 5,
+    "medida": 0.3,
+    "presta": [1.02, 0.1],
+    "vende": 0.6
+  },
+  "$comentarioObra": "Una línea nueva: los megavatios de cada circuito (o esa parte de lo que gasta el país, si es menor), los que se pueden hacer a la vez, lo que cuesta de más cada circuito, una submarina y la parte que paga cada país en una entre dos. «meses»: base + km / «km».",
+  "obra": {
+    "mw": 1000,
+    "parte": 0.1,
+    "circuitos": 3,
+    "varios": 0.65,
+    "mar": 3.5,
+    "mitad": 0.5,
+    "meses": [0.6, 700],
+    "popularidad": [-0.2, 0.3, 1.2]
+  },
+  "$comentarioIa": "Los demás países, cada enero: hacen una línea si por ella no cabe lo que falta («lleno») y las cuentas no están mal. «fuera»: la probabilidad de unirse más a un vecino si escasea o hay mucha diferencia de precio.",
+  "ia": { "lleno": 1, "alAnio": 0.45, "fuera": 0.12, "saldo": -0.05 }
+}

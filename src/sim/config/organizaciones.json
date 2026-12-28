@@ -1,0 +1,251 @@
+{
+  "$comentario": "Las organizaciones internacionales (Fase 61), con sus miembros de 2010. «miembros»: los países, o «onu» (todos menos «fueraDeLaOnu»), «fmi» (los de la ONU con los cambios de «fmi») y «omc» (config/tratados-2010.json). «suspendidos»: miembros que no votan. «sede»: el país donde está. «cuota»: lo que paga cada miembro al año (parte de lo que produce). «peso»: lo que cuenta en el mundo (imagen al entrar o al salir).",
+  "$comentarioDirige": "«dirige»: el país de quien la dirige en 2010 y hasta cuándo, los años que dura y si le toca a uno distinto cada vez («turno»: en este orden, y luego por orden de lo que producen).",
+  "$comentarioReuniones": "«reuniones»: los meses en que se reúne y el día; «fijas»: las reuniones con fecha propia. «propone»: lo que se puede proponer y cómo se vota: «consejo» (el Consejo de Seguridad: nueve de quince y sin veto), «mayoria» (más votos a favor que en contra), «tercios» (dos de cada tres votos), «unanimidad» (ninguno en contra) o «peso» (cada uno cuenta según lo que produce).",
+  "fueraDeLaOnu": "VAT",
+  "fmi": { "fuera": "CUB PRK AND LIE MCO NRU", "ademas": "XKX" },
+  "consejo": {
+    "fijos": "USA GBR FRA RUS CHN",
+    "hasta": { "2010-12-31": "AUT JPN MEX TUR UGA", "2011-12-31": "BIH BRA GAB LBN NGA" }
+  },
+  "organizaciones": {
+    "onu": {
+      "miembros": "onu",
+      "sede": "USA",
+      "fundada": 1945,
+      "clase": "mundo",
+      "cuota": 0.00006,
+      "peso": 10,
+      "dirige": { "pais": "KOR", "hasta": "2011-12-31", "anos": 5 },
+      "reuniones": { "meses": [3, 6, 9, 12], "dia": 21 },
+      "propone": {
+        "condena": "mayoria",
+        "ayuda": "mayoria",
+        "sancion": "consejo",
+        "levanta": "consejo",
+        "mision": "consejo"
+      }
+    },
+    "ue": {
+      "miembros": "AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE",
+      "sede": "BEL",
+      "fundada": 1957,
+      "clase": "region",
+      "cuota": 0,
+      "peso": 8,
+      "dirige": { "pais": "PRT", "hasta": "2014-10-31", "anos": 5 },
+      "reuniones": { "meses": [3, 6, 10, 12], "dia": 17 },
+      "acuerdos": "estimulo banca paraisos",
+      "propone": { "condena": "unanimidad", "ayuda": "tercios", "acuerdo": "tercios" }
+    },
+    "otan": {
+      "miembros": "ALB BEL BGR CAN CZE DEU DNK ESP EST FRA GBR GRC HRV HUN ISL ITA LTU LUX LVA NLD NOR POL PRT ROU SVK SVN TUR USA",
+      "sede": "BEL",
+      "fundada": 1949,
+      "clase": "defensa",
+      "cuota": 0.00005,
+      "peso": 7,
+      "dirige": { "pais": "DNK", "hasta": "2014-09-30", "anos": 5 },
+      "reuniones": { "meses": [4, 10], "dia": 22, "fijas": ["2010-11-19", "2012-05-20"] },
+      "propone": { "condena": "unanimidad", "mision": "unanimidad" }
+    },
+    "otsc": {
+      "miembros": "ARM BLR KAZ KGZ RUS TJK UZB",
+      "sede": "RUS",
+      "fundada": 2002,
+      "clase": "defensa",
+      "cuota": 0.00004,
+      "peso": 4,
+      "dirige": { "pais": "RUS", "hasta": "2012-12-31", "anos": 3 },
+      "reuniones": { "meses": [6, 12], "dia": 10 },
+      "propone": { "condena": "unanimidad", "mision": "unanimidad" }
+    },
+    "unionAfricana": {
+      "miembros": "AGO BDI BEN BFA BWA CAF CIV CMR COD COG COM CPV DJI DZA EGY ERI ESH ETH GAB GHA GIN GMB GNB GNQ KEN LBR LBY LSO MDG MLI MOZ MRT MUS MWI NAM NER NGA RWA SDN SEN SLE SOM STP SWZ SYC TCD TGO TUN TZA UGA ZAF ZMB ZWE",
+      "suspendidos": "GIN MDG",
+      "sede": "ETH",
+      "fundada": 2002,
+      "clase": "region",
+      "cuota": 0.00008,
+      "peso": 5,
+      "dirige": { "pais": "GAB", "hasta": "2012-07-15", "anos": 4 },
+      "reuniones": { "meses": [1, 7], "dia": 27 },
+      "propone": {
+        "condena": "mayoria",
+        "ayuda": "mayoria",
+        "sancion": "tercios",
+        "levanta": "tercios",
+        "mision": "tercios"
+      }
+    },
+    "asean": {
+      "miembros": "BRN IDN KHM LAO MMR MYS PHL SGP THA VNM",
+      "sede": "IDN",
+      "fundada": 1967,
+      "clase": "region",
+      "cuota": 0.00003,
+      "peso": 5,
+      "dirige": { "pais": "THA", "hasta": "2012-12-31", "anos": 5 },
+      "reuniones": { "meses": [4, 10], "dia": 28 },
+      "acuerdos": "estimulo comercio",
+      "propone": { "ayuda": "mayoria", "acuerdo": "unanimidad" }
+    },
+    "mercosur": {
+      "miembros": "ARG BRA PRY URY",
+      "sede": "URY",
+      "fundada": 1991,
+      "clase": "region",
+      "cuota": 0.00003,
+      "peso": 5,
+      "dirige": {
+        "pais": "ARG",
+        "hasta": "2010-06-30",
+        "anos": 0.5,
+        "turno": "ARG BRA PRY URY"
+      },
+      "reuniones": { "meses": [6, 12], "dia": 16 },
+      "acuerdos": "comercio",
+      "propone": { "condena": "unanimidad", "ayuda": "tercios", "acuerdo": "unanimidad" }
+    },
+    "oea": {
+      "miembros": "ARG ATG BHS BLZ BOL BRA BRB CAN CHL COL CRI CUB DMA DOM ECU GRD GTM GUY HND HTI JAM KNA LCA MEX NIC PAN PER PRY SLV SUR TTO URY USA VCT VEN",
+      "suspendidos": "CUB HND",
+      "sede": "USA",
+      "fundada": 1948,
+      "clase": "region",
+      "cuota": 0.000005,
+      "peso": 4,
+      "dirige": { "pais": "CHL", "hasta": "2015-05-25", "anos": 5 },
+      "reuniones": { "meses": [6, 11], "dia": 7 },
+      "propone": { "condena": "tercios", "ayuda": "mayoria" }
+    },
+    "ligaArabe": {
+      "miembros": "ARE BHR COM DJI DZA EGY IRQ JOR KWT LBN LBY MAR MRT OMN PSE QAT SAU SDN SOM SYR TUN YEM",
+      "sede": "EGY",
+      "fundada": 1945,
+      "clase": "region",
+      "cuota": 0.00003,
+      "peso": 4,
+      "dirige": { "pais": "EGY", "hasta": "2011-05-15", "anos": 5 },
+      "reuniones": { "meses": [3, 9], "dia": 27 },
+      "propone": {
+        "condena": "mayoria",
+        "ayuda": "mayoria",
+        "sancion": "tercios",
+        "levanta": "tercios"
+      }
+    },
+    "opep": {
+      "miembros": "AGO ARE DZA ECU IRN IRQ KWT LBY NGA QAT SAU VEN",
+      "sede": "AUT",
+      "fundada": 1960,
+      "clase": "economia",
+      "cuota": 0.00001,
+      "peso": 4,
+      "dirige": { "pais": "LBY", "hasta": "2012-12-31", "anos": 3 },
+      "reuniones": { "meses": [6, 12], "dia": 11, "fijas": ["2010-03-17", "2010-10-14"] },
+      "propone": { "petroleo": "tercios" }
+    },
+    "ocs": {
+      "miembros": "CHN KAZ KGZ RUS TJK UZB",
+      "sede": "CHN",
+      "fundada": 2001,
+      "clase": "defensa",
+      "cuota": 0.000005,
+      "peso": 4,
+      "dirige": { "pais": "KGZ", "hasta": "2012-12-31", "anos": 3 },
+      "reuniones": { "meses": [6, 11], "dia": 11 },
+      "acuerdos": "comercio",
+      "propone": { "condena": "unanimidad", "acuerdo": "unanimidad" }
+    },
+    "g8": {
+      "miembros": "CAN DEU FRA GBR ITA JPN RUS USA",
+      "sede": null,
+      "fundada": 1975,
+      "clase": "economia",
+      "cuota": 0,
+      "peso": 5,
+      "dirige": {
+        "pais": "CAN",
+        "hasta": "2010-12-31",
+        "anos": 1,
+        "turno": "CAN FRA USA GBR RUS DEU JPN ITA"
+      },
+      "reuniones": { "meses": [5], "dia": 26, "fijas": ["2010-06-25"] },
+      "acuerdos": "estimulo paraisos",
+      "propone": { "condena": "unanimidad", "ayuda": "mayoria", "acuerdo": "unanimidad" }
+    },
+    "g20": {
+      "miembros": "ARG AUS BRA CAN CHN DEU FRA GBR IDN IND ITA JPN KOR MEX RUS SAU TUR USA ZAF",
+      "sede": null,
+      "fundada": 1999,
+      "clase": "economia",
+      "cuota": 0,
+      "peso": 6,
+      "dirige": {
+        "pais": "KOR",
+        "hasta": "2010-12-31",
+        "anos": 1,
+        "turno": "KOR FRA MEX RUS AUS TUR CHN DEU ARG JPN SAU ITA IDN IND BRA ZAF USA GBR CAN"
+      },
+      "reuniones": {
+        "meses": [6, 11],
+        "dia": 11,
+        "fijas": ["2010-06-26", "2010-11-11", "2011-11-03"]
+      },
+      "acuerdos": "estimulo banca paraisos comercio",
+      "propone": { "acuerdo": "tercios" }
+    },
+    "bric": {
+      "miembros": "BRA CHN IND RUS",
+      "sede": null,
+      "fundada": 2009,
+      "clase": "economia",
+      "cuota": 0,
+      "peso": 4,
+      "dirige": {
+        "pais": "BRA",
+        "hasta": "2010-12-31",
+        "anos": 1,
+        "turno": "BRA CHN IND RUS"
+      },
+      "reuniones": { "meses": [4, 11], "dia": 15 },
+      "acuerdos": "banca comercio",
+      "propone": { "condena": "unanimidad", "acuerdo": "unanimidad" }
+    },
+    "fmi": {
+      "miembros": "fmi",
+      "sede": "USA",
+      "fundada": 1945,
+      "clase": "economia",
+      "cuota": 0.00001,
+      "peso": 5,
+      "dirige": { "pais": "FRA", "hasta": "2012-10-31", "anos": 5 },
+      "reuniones": { "meses": [4, 10], "dia": 9 },
+      "propone": { "ayuda": "peso" }
+    },
+    "bancoMundial": {
+      "miembros": "fmi",
+      "sede": "USA",
+      "fundada": 1945,
+      "clase": "economia",
+      "cuota": 0.00001,
+      "peso": 4,
+      "dirige": { "pais": "USA", "hasta": "2012-06-30", "anos": 5 },
+      "reuniones": { "meses": [4, 10], "dia": 25 },
+      "propone": { "ayuda": "peso" }
+    },
+    "omc": {
+      "miembros": "omc",
+      "sede": "CHE",
+      "fundada": 1995,
+      "clase": "economia",
+      "cuota": 0.000003,
+      "peso": 5,
+      "dirige": { "pais": "FRA", "hasta": "2013-08-31", "anos": 4 },
+      "reuniones": { "meses": [7, 12], "dia": 14 },
+      "acuerdos": "comercio",
+      "propone": { "acuerdo": "tercios" }
+    }
+  }
+}

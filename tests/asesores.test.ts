@@ -209,6 +209,12 @@ describe('lo que ven', () => {
       }
       if (id === 'BRA') for (const m of Object.values(estado.gabinete.ministros)) m.lealtad = 25;
       if (id === 'SAU') for (const b of estado.banca!.bancos) b.capital *= 0.3;
+      // (Listas de espera el doble de largas: tarea f39-t1.)
+      if (id === 'BRA') estado.sanidad!.base.espera /= 2;
+      // (Y el abandono de los estudios, el doble: tarea f41-t1.)
+      if (id === 'CHE') estado.educacion!.base.abandono /= 2;
+      // (Y los edificios, en ruinas: tarea f42-t3.)
+      if (id === 'IRL') estado.infraestructuras!.redes.prisiones.estado.fill(15);
       if (id === 'IND') {
         estado.presupuesto.efectos!.gini += 4;
         estado.gabinete.ministros.economia.competencia = 15;
@@ -256,9 +262,11 @@ describe('lo que ven', () => {
     }
     expect([...vistos].sort()).toEqual([...PROBLEMAS].sort());
     expect([...tipos].sort()).toEqual(
-      ['campana', 'gasto', 'iva', 'medida', 'prioridades', 'recompra', 'recorte', 'regular'].concat(
-        ['sacar', 'sustituir'],
-      ),
+      ['campana', 'gasto', 'iva', 'medida', 'mision', 'prioridades', 'recompra', 'recorte'].concat([
+        'regular',
+        'sacar',
+        'sustituir',
+      ]),
     );
   });
 

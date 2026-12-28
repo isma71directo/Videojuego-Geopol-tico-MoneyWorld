@@ -1,0 +1,163 @@
+/* La fama de los productos del país (0.60.3). */
+.famosos__lista,
+.famosos__rivales {
+  display: grid;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.famosos__lista {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+.famosos__producto {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) minmax(70px, 130px) 2rem 2.4rem;
+  gap: 0.65rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.famosos__producto:hover,
+.famosos__producto:focus-visible {
+  border-color: var(--acento);
+}
+
+.famosos__producto[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: var(--superficie-2);
+}
+
+.famosos__producto svg {
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--acento);
+}
+
+.famosos__producto > span:not([class]) {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.famosos__producto small,
+.famosos__salida small {
+  color: var(--texto-suave);
+}
+
+.famosos__producto em,
+.famosos__producto b,
+.famosos__rivales strong {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.famosos__producto b[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.famosos__producto b[data-tono='mal'],
+.famosos__salida small[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.famosos__barra {
+  position: relative;
+  display: block;
+  block-size: 8px;
+  border-radius: 4px;
+  background: var(--superficie-2);
+}
+
+[aria-pressed='true'] > .famosos__barra {
+  background: var(--borde);
+}
+
+.famosos__barra i {
+  display: block;
+  inline-size: var(--fama);
+  block-size: 100%;
+  border-radius: 4px;
+  background: var(--acento);
+}
+
+.famosos__barra b {
+  position: absolute;
+  inset-block: -3px;
+  inset-inline-start: var(--antes);
+  inline-size: 2px;
+  background: var(--texto);
+}
+
+.famosos__fama {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 320px) 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  margin: 0;
+}
+
+.famosos__fama strong {
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.famosos__rivales {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.famosos__rivales li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(80px, 150px) 2rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.famosos__rivales [data-propio] {
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.famosos__escandalo {
+  border-color: var(--peligro);
+}
+
+.famosos__salidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 0.6rem;
+}
+
+.famosos__salida {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.famosos__salida:hover:not(:disabled),
+.famosos__salida:focus-visible {
+  border-color: var(--acento);
+}
+
+.famosos__salida:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

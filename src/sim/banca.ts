@@ -518,7 +518,7 @@ export function cortarCredito(economia: EconomiaPais, parte: number): void {
  * Un mes de los bancos y la vivienda de un país: también en las previsiones, sin sucesos. Devuelve lo que
  * recibe (o paga) el Estado por sus bancos, en dólares de 2010.
  */
-export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
+export function mesDeLaBanca(banca: Banca, economia: EconomiaPais, normas = 1): number {
   // (Bajar la exigencia vale desde ya; al subirla, los bancos tienen un tiempo para cumplirla.)
   banca.exigido = Math.min(
     banca.regulacion.capital,
@@ -526,7 +526,10 @@ export function mesDeLaBanca(banca: Banca, economia: EconomiaPais): number {
   );
   const c = config.crecimiento;
   const clima = climaDe(economia);
-  const impagos = impagosDe(economia, banca);
+  const suben = impagosDe(economia, banca);
+  // (Con las normas que acuerda una organización, una mala racha se nota menos: Fase 61.)
+  const suave = (n: number): number => (n > 1 ? 1 + normas * (n - 1) : n);
+  const impagos = { creditos: suave(suben.creditos), hipotecas: suave(suben.hipotecas) };
   const animo =
     (c.porEconomia * entre(clima.crecimiento, -c.maximoEconomia, c.maximoEconomia)) / 100;
   const justo = config.vivienda.porCrecimiento * crecimientoPotencial(economia);

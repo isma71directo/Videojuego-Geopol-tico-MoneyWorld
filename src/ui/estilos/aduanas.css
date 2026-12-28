@@ -1,0 +1,6 @@
+/* Las aduanas (0.60.3): usa las tarjetas de las tiendas y los botones de la industria. */
+.aduanas .industria__candidato small {
+  margin-inline-start: 0.35rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}

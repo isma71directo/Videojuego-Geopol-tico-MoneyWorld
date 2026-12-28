@@ -1,0 +1,67 @@
+/* Los movimientos entre las regiones de un país (tarea f36-t3). */
+svg.movimientos {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+g.movimientos {
+  pointer-events: none;
+}
+
+.movimientos [hidden] {
+  display: none;
+}
+
+.movimientos__linea,
+.movimientos__gente {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.movimientos__linea {
+  stroke: #ffd479;
+  opacity: 0.3;
+}
+
+.movimientos__gente {
+  stroke: #fff1cc;
+  stroke-dasharray: 0.001 0.1246;
+  opacity: 0.95;
+}
+
+.movimientos__punto {
+  fill: #ffd479;
+  stroke: #0b1322;
+  stroke-width: 1.5;
+}
+
+.movimientos__cifra {
+  fill: #fff1cc;
+  stroke: rgb(8 14 26 / 88%);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* (Un paso de la animación es justo lo que hay de un punto al siguiente.) */
+  .movimientos__gente {
+    animation: movimientos-andar 1.8s linear var(--fase, 0s) infinite;
+  }
+}
+
+@keyframes movimientos-andar {
+  from {
+    stroke-dashoffset: 0.1256;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

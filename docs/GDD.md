@@ -1027,6 +1027,89 @@ Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o 
 
 **Cola de construcción** por ministerio, con prioridades. Las obras pueden retrasarse por falta de presupuesto, corrupción o conflicto. Dentro de cada región se aplican **rendimientos decrecientes**: el décimo hospital aporta menos que el primero.
 
+### 6.5 bis Cómo funcionan las infraestructuras (Fase 42)
+
+**Qué hay.** Cinco tipos en cada región: hospitales (camas), colegios e institutos (plazas), universidades (plazas), prisiones (plazas) y comisarías (agentes). Cada uno lo lleva su ministerio. De cada región se guarda lo que cabe y el estado de conservación, de 0 a 100; de ahí salen los edificios (lo que cabe entre el tamaño de uno normal) y la ocupación.
+
+**En 2010.** Las camas son las de la sanidad del país; las plazas, las que hacen falta para sus alumnos, presos y habitantes. El estado depende de la calidad del ministerio, y unas regiones están mejor que otras.
+
+**Cada mes:**
+
+- **Envejecen.** El estado va, un 7 % al año, hacia el que da lo que se cuidan: lo que se decide para ese tipo × el mantenimiento y la inversión del ministerio por persona que las usa, sin los precios. Con lo mismo que en 2010 bajan unos pocos puntos en veinte años; a la mitad, en diez años quedan por debajo de 45.
+- **En mal estado, cierran.** Por debajo de 45 se cierran plantas y aulas: a 0, queda un tercio de la capacidad.
+- **Se llenan o se vacían.** Los usuarios siguen a la población de cada región. Con la inversión se hacen plazas donde faltan; las que sobran se dejan poco a poco.
+
+**Qué cambian.** El estado y la ocupación por encima del 100 %, frente a 2010, suman o quitan puntos a la calidad del ministerio (de −14 a +7). Las camas abiertas son las de la sanidad y mueven las listas de espera.
+
+**Qué se decide** (pestaña «Infraestructuras» del ministerio, sin votación):
+
+- **La conservación de cada tipo,** de nada al doble de la de 2010, con lo que se prevé a 5, 10 y 20 años.
+- **Reparar las de una región.** Cuesta dinero, tarda entre medio año y dos años y, mientras, se cierra un 10 %. Quedan en 93 y gana popularidad, más cuanto peor estaban. Como mucho, cinco obras a la vez en cada ministerio.
+
+**Si se dejan caer** (peor que 40 y diez puntos por debajo de 2010), hay cierres de urgencia: se pierden plazas y popularidad. El asesor de sociedad avisa antes.
+
+**Los demás países** conservan menos cuando les faltan ingresos y, si les sobran, reparan lo que está peor.
+
+Los parámetros están en `src/sim/config/infraestructuras.json`.
+
+### 6.5 ter Cómo funcionan las obras (Fase 43)
+
+**Qué se puede hacer** en cada región, desde la pestaña «Infraestructuras» de cada ministerio o desde Política › Infraestructuras › Situación: reparar, construir edificios nuevos, ampliar los que hay y cerrar. Solo cabe una obra de cada tipo en cada región.
+
+- **Construir** es lo más caro y lo más lento, y deja lo nuevo en perfecto estado. **Ampliar** cuesta menos y tarda menos, pero cierra un 5 % mientras dura.
+- **Cerrar** ahorra personal y conservación cada año. Los demás edificios se llenan más y se pierde popularidad. Lo cerrado hay que volver a construirlo.
+- **Sin concurso:** la obra se pide y empieza ese mismo mes. No se elige contrato. Se decide todo obra a obra; el ministro no hace ninguna por su cuenta.
+- **Ritmo.** Normal o acelerado: acaba antes, pero cuesta un 20 % más, falla más a menudo y el resultado envejece antes.
+
+**La cola.** Cada ministerio hace hasta cinco obras a la vez y guarda catorce. Las demás esperan su turno, en el orden que se decida. Una obra se puede parar, reanudar, acelerar o cancelar; al cancelarla se pierde lo gastado y algo de popularidad.
+
+**El dinero.** Se paga mes a mes, según avanza. Si el ministerio invierte menos que en 2010, las obras van más despacio, y en una quiebra casi se paran. Al terminar, lo nuevo cuesta dinero cada año.
+
+**Lo que puede salir mal.** Antes de empezar se ve el riesgo de cada cosa. Depende del ministro, del ritmo y de la calidad de la justicia:
+
+- **Retraso:** más meses, con su coste.
+- **Sobrecoste:** más dinero.
+- **Corrupción:** la obra se para. Se decide si continúa la misma empresa (se pierde popularidad) o se contrata otra (se recupera dinero, pero se tardan seis meses más). Sin decisión, a los cuatro meses continúa la misma.
+
+**Qué se gana.** La inauguración da popularidad, más cuanta más falta hacía y menos si llega tarde. Las obras dan empleo mientras duran y suben la renta de su región, y una región con mejores servicios que en 2010 atrae a más gente.
+
+**Dónde se ven.** En Política › Infraestructuras, con una maqueta de cada obra que crece por plantas, y en el mapa del mundo, con una grúa en cada región. La capa «Estado de las infraestructuras» compara los países.
+
+**Los demás países** construyen donde no caben, si sus cuentas lo permiten.
+
+Los parámetros están en `src/sim/config/obras-publicas.json`.
+
+### 6.5 quater Cómo funciona el transporte (Fase 44)
+
+**Qué hay en cada región.** Carreteras, autopistas, vías de tren, alta velocidad y metro (en kilómetros), puertos (en toneladas) y aeropuertos (en viajeros). Se conservan, envejecen, se reparan, se amplían y se cierran como las demás infraestructuras (6.5 bis y 6.5 ter), desde el Ministerio de Transportes.
+
+**Los enlaces.** Las autopistas, los trenes y la alta velocidad unen dos regiones vecinas. Se construyen entre las dos: cuestan según los kilómetros y tardan más cuanto más largos son. Las líneas que en 2010 ya estaban en obras continúan y no son un gasto nuevo.
+
+- **Quién los usa.** Antes de empezar se ve el uso previsto: depende de la gente y de la producción que une, de la distancia y de lo que ya llega a cada lado. El uso real se conoce al inaugurar y puede quedar por debajo. Una línea casi vacía cuesta lo mismo y une poco.
+- **Cerrar** uno ahorra su conservación, pero aísla y se pierde popularidad.
+
+**Quién paga.** El Estado, o una empresa que cobra peajes durante 25 años:
+
+- La empresa construye y conserva; al Estado no le cuesta nada. A cambio lo usa menos gente, conecta menos y gusta la mitad.
+- Solo lo hace si cuenta con usuarios suficientes.
+- El Estado puede rescatarlo cuando quiera: paga lo que a la empresa le falta por cobrar, quita los peajes y se queda con la conservación.
+- Si pasa muy poca gente, la empresa puede dejar de cubrir gastos. Se decide si se rescata (más barato) o se permite que cierre; sin decisión, cierra a los cuatro meses.
+- Al terminar el plazo pasa al Estado sin coste y sin peajes.
+
+**La conexión de cada región,** de 0 a 100. Suman sus enlaces (más si la vecina produce mucho), sus carreteras, su metro, sus puertos, sus aeropuertos y sus pasos de frontera, según el estado y la ocupación de cada uno. De ella dependen:
+
+- **La producción del país,** que se nota en unos dos años y medio, y las ventas al exterior.
+- **La renta de la región** frente a las demás.
+- **La gente que atrae** la región.
+
+Si las redes se dejan caer, todo eso baja.
+
+**Dónde se ve.** En Política › Infraestructuras › Transporte, con la red de cada país dibujada y el tráfico en movimiento, y en el mapa del mundo con la capa «Red de transporte».
+
+**Los demás países** hacen el enlace que más falta les hace, si sus cuentas lo permiten, y más a menudo cuanto más crecen.
+
+Los parámetros están en `src/sim/config/transporte.json` y las redes de 2010, en `src/sim/config/red-2010.json`.
+
 ### 6.6 Energía y electricidad
 
 **Generación por tipo:** carbón, gas, fuel, nuclear, hidráulica, eólica terrestre y marina, solar fotovoltaica y térmica, biomasa, geotérmica y, en el futuro, fusión y otras (según tecnología).
@@ -1043,12 +1126,170 @@ Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o 
 
 **Acciones:** construir o cerrar centrales, primas a las renovables, impuestos sobre la energía, precio regulado o libre, nacionalizar eléctricas, acuerdos de suministro, construir gasoductos o interconexiones, reservas estratégicas, plan de ahorro energético.
 
+### 6.6 bis Cómo funciona la electricidad (Fase 45)
+
+**Las centrales.** Cada región empieza con las suyas de 2010, de ocho tipos: carbón, gas, petróleo, nuclear, hidráulica, eólica, solar y biomasa. Cada tipo tiene su potencia, la parte del año que trabaja, lo que cuesta construirla y producir con ella, el CO₂ que emite, los años que dura y lo que gusta o disgusta.
+
+**El consumo** se reparte entre industria, comercios y oficinas, hogares, transporte y agricultura. Crece con la producción, la población y la renta, y baja algo si la electricidad se encarece.
+
+**Cada mes** se cubre el consumo con lo que produce lo renovable y lo nuclear, y después con las centrales que queman combustible. Si sobra, se vende algo a los vecinos; si falta, se compra; y si no basta, falta electricidad.
+
+- **La capacidad frente al consumo** dice si hay margen. Por debajo del 100 % hay que comprar fuera.
+- **El coste de producirla** cuenta el combustible y lo que se debe de las centrales. Si sube, el país produce menos; si baja, un poco más.
+- **Si falta,** baja la producción (cuatro décimas por cada punto que falta), empeora el servicio del Ministerio de Energía y se pierde popularidad.
+
+**Quién construye**
+
+- **Las empresas,** lo que les sale a cuenta: cuando falta margen, donde ya hay centrales de ese tipo y donde hay más viento, sol o ríos. Las centrales viejas cierran con los años.
+- **El Estado,** por regiones, como las demás obras. La electricidad de sus centrales se vende: pueden dar dinero o perderlo. Antes de empezar se ve lo que producirán, lo que dejarán al año y cómo queda el país.
+
+**Lo que se decide de cada tipo**
+
+- **Permitir o prohibir** las nuevas.
+- **Ayudas** en tres niveles, que se pagan durante 15 años por cada central nueva. Se puede dejar de pagar lo prometido, pero las empresas pierden confianza y la popularidad baja.
+- **Cerrar** todas en 5, 10 o 20 años. Cuanto menos plazo, más se paga a sus dueños.
+
+La pantalla enseña lo que se prevé a 5, 10 y 20 años con cada cambio, junto a lo que pasaría sin él.
+
+**La técnica.** La solar es muy cara en 2010 y se abarata cuanta más hay en el mundo; la eólica también, menos.
+
+**El riesgo nuclear.** Solo hay accidentes nucleares donde hay centrales nucleares, y el riesgo crece si son muchas o están en mal estado.
+
+**Los demás países** construyen o dan ayudas si les falta margen, apoyan la solar y la eólica si tienen dinero y recortan las ayudas si salen caras. Empiezan con sus normas de 2010.
+
+**Dónde se ve.** En Política › Infraestructuras › Energía y en el Ministerio de Energía: el mix eléctrico, su evolución con la previsión, el consumo y las centrales.
+
+Los parámetros están en `src/sim/config/energia.json` y las centrales de 2010, en `src/sim/config/energia-2010.json`.
+
+### 6.6 ter Cómo funcionan la red, el precio y los apagones (Fase 46)
+
+**La red eléctrica.** Las líneas de alta tensión unen las regiones de cada país y a unos países con otros. La electricidad va por ellas desde donde sobra hasta donde falta, y cada línea tiene un máximo.
+
+- **Si una línea va llena,** hay que producir en otro sitio con centrales más caras, o se pierde lo que no cabe. Por eso no basta con construir donde hay más sol o más viento: también hace falta línea.
+- **Con otros países** se compra y se vende lo que cabe por las líneas que cruzan la frontera, según el precio de cada uno. Un vecino sin margen no puede vender.
+- **Se construyen y se amplían** como las demás obras, entre dos regiones vecinas o con un país vecino. Las empresas refuerzan poco a poco las líneas que van llenas.
+
+**Quién fija el precio.** Los hogares y las empresas pagan producirla, llevarla y los impuestos que ya tiene. Cada país empieza con su precio de 2010.
+
+- **El mercado:** se paga lo que cuesta. Si se encarece, suben los precios y baja la popularidad; el Estado no paga nada.
+- **Una tarifa del Gobierno,** aparte para hogares y empresas. Si no cubre lo que cuesta, el Estado paga la diferencia todos los años, y con una tarifa baja se gasta más. Si lo supera, el Estado lo ingresa. Bajarla gusta menos de lo que disgusta volver a subirla.
+- **Un precio máximo para las centrales.** Al Estado no le cuesta nada, pero si queda por debajo de lo que cuesta producirla las empresas construyen menos y cierran antes las centrales viejas: en unos años falta margen.
+
+**Si falta electricidad** se elige a quién se corta antes: por turnos, a la industria (se produce menos) o a los hogares (se pierde más popularidad).
+
+**Los apagones.** El riesgo es mayor con las líneas mal conservadas o llenas, con poco margen y si falta electricidad; se ve en pantalla con sus motivos. Un apagón empieza en una de las regiones con las líneas peor conservadas y se extiende por las líneas a las vecinas: a una región sin línea con las demás no le llega. Los más graves dejan a oscuras el país varios días.
+
+**Los demás países** empiezan con su forma de fijar el precio. Suben la tarifa si les cuesta demasiado y tienen poco dinero, y ponen un precio máximo si se encarece mucho y el Gobierno tiene poco apoyo.
+
+**Dónde se ve.** En «Red eléctrica» y «Precio y cortes», dentro de la pestaña «Energía», y en el mapa del mundo con la capa «Electricidad»: las líneas, con puntos que van hacia donde se gasta y color según lo llenas que van. En un apagón, el mapa parpadea y las regiones sin electricidad quedan a oscuras hasta que vuelve.
+
+Los parámetros están en `src/sim/config/red-electrica.json` y `src/sim/config/precio-luz.json`.
+
+### 6.6 quater Cómo funcionan el petróleo, el gas y los residuos nucleares (Fase 47)
+
+**El petróleo y el gas.** Cada país gasta, saca, compra y vende. Lo que gasta crece con su producción y baja si se encarece; lo que saca sigue al precio y se acaba cuando se agotan sus yacimientos.
+
+- **Contratos con otros países:** se elige a quién se compra y qué parte. Es más barato que el mercado, pero si ese país corta el suministro, falta esa parte. Romper un contrato cuesta dinero.
+- **El mercado mundial:** lo que no se compra con contrato se paga al precio del momento, que sube si faltan vendedores y baja si sobran.
+- **El gas necesita camino:** gasoducto con un país vecino, o plantas que descarguen los barcos. Se construyen como las demás obras.
+- **La reserva de emergencia** se mide en días de consumo. Se llena y se vacía poco a poco, cuesta dinero al año y cubre lo que falta. También se puede vender para bajar el precio un tiempo.
+- **Sacar más o menos,** y **buscar yacimientos nuevos:** cuesta dinero, tarda dos años y puede no encontrarse nada.
+- **Quien vende también gana:** si sube el precio, ingresa más el Estado y crece el país; si baja, lo contrario.
+
+**Los residuos nucleares.** Las centrales nucleares producen residuos todos los años y los guardan en sus piscinas. Si se llenan y no hay otro sitio, tienen que parar. Hay cuatro salidas, y se pueden combinar:
+
+| Salida                         | A favor                                     | En contra                                              |
+| ------------------------------ | ------------------------------------------- | ------------------------------------------------------ |
+| Más sitio en las centrales     | Barato y en un año                          | Sube el riesgo de accidente                            |
+| Almacén en una región          | Las centrales quedan más libres             | La región protesta: menos, si vive poca gente en ella  |
+| Almacén profundo               | Es para siempre y baja el riesgo            | Muy caro y tarda ocho años                             |
+| Tratarlos en otro país (o en casa, si se sabe) | No hay que construir nada   | Se paga todos los años, y dejarlo tiene multa          |
+
+**Los accidentes nucleares** son raros. Cierran para siempre parte de las centrales de una región y paran las demás del país unos meses para revisarlas. Hay más riesgo con centrales en mal estado o con los residuos amontonados en ellas.
+
+**Los demás países** cambian de vendedor si les cortan, llenan su reserva, buscan yacimientos y hacen sitio para sus residuos. No siempre llegan a tiempo.
+
+**Dónde se ve.** En «Petróleo y gas» y en «Centrales › Nuclear», dentro de la pestaña «Energía», y en el mapa del mundo con la capa «Energía que compra fuera», que enseña de dónde viene.
+
+Los parámetros están en `src/sim/config/combustibles.json` y `src/sim/config/residuos.json`.
+
 ### 6.7 Red y telecomunicaciones
 
 - **Cobertura y velocidad:** banda ancha fija (cobre → fibra) y móvil (3G → 4G → 5G → futuras, según tecnología).
 - **Efectos:** productividad de los servicios, sector TIC, educación, satisfacción de los jóvenes.
 - **Ciberseguridad:** nivel de protección frente a ciberataques de otros países (relacionado con espionaje y guerra).
 - **Control de internet:** de libre a censurado (ley); afecta a libertades, estabilidad y opinión pública.
+
+### 6.7 bis Cómo funciona internet (Fase 48)
+
+**La red de cada región.** Cada región tiene hogares con fibra y población con la red móvil más nueva. Las empresas llegan primero a las ciudades y a las regiones con más renta; en el campo se quedan cortas. El Estado puede llevar la fibra o las antenas a una región hasta el 80, el 95 o el 100 %: se paga mientras dura el despliegue y después las empresas pagan un alquiler. Caben tres despliegues a la vez.
+
+**La conexión del país** va de 0 a 100 y reúne el internet fijo, el móvil y la parte de la población que lo usa. Lo que cuenta es la distancia con los países de renta parecida: quien se queda atrás pierde producción y calidad de la educación, y quien se adelanta las gana. En los servicios se nota más que en el campo.
+
+**De quién es la red:**
+
+| Propiedad           | A favor                                | En contra                                            |
+| ------------------- | -------------------------------------- | ---------------------------------------------------- |
+| Varias empresas     | Buen precio y ritmo rápido             | Al campo llegan tarde                                |
+| Una sola empresa    | El Estado ingresa dinero al concederla | Más cara y más lenta: menos personas usan internet   |
+| Empresa pública     | Llega a más sitios y cobra menos       | Comprarla es caro, va más despacio y se paga al año  |
+
+Entre un cambio y otro tienen que pasar dos años. Con empresas se pueden dar **ayudas** (el Estado paga del 20 al 60 % de la red) o exigir una **cobertura obligatoria** (no cuesta dinero, pero sube el precio).
+
+**Las redes móviles nuevas** (4G desde julio de 2011, 5G desde julio de 2019, 6G desde julio de 2030) no se instalan hasta que el Estado reparte las frecuencias: a la mejor oferta (más ingresos, más lento y más caro), a precio moderado o con cobertura obligatoria (pocos ingresos y llega al campo). No repartirlas deja atrás al país.
+
+**El control de internet** tiene cuatro niveles: libre, vigilado, censurado y cortado. Cuanto más control, menos protestas y menos efecto de las malas noticias, y también menos producción, popularidad, confianza y centros de datos. Donde hay elecciones, la justicia puede anular la censura o el corte.
+
+**La ciberseguridad.** Los ciberataques aumentan cada año: con el mismo gasto, el riesgo sube. Un ataque fuerte bloquea un servicio (hospitales, impuestos, transporte, energía, universidades o policía) y hay doce días para decidir:
+
+- **Pagar el rescate:** se resuelve antes, pero una de cada cinco veces no devuelven los datos y durante dos años hay más ataques.
+- **Recuperar los datos:** el servicio funciona peor de uno a cinco meses. Es lo que ocurre si no se decide nada.
+
+Atacar a otros países llega con los servicios secretos (Fase 60).
+
+**Los centros de datos** se instalan donde la electricidad es barata, la conexión es buena e internet es libre, o donde hay ayudas. Dan producción y empleo, y gastan mucha electricidad.
+
+**Los demás países** reparten las frecuencias a distinto ritmo, ayudan u obligan a las empresas si se quedan atrás, refuerzan la ciberseguridad después de un ataque y, si tienen poco apoyo, controlan más internet.
+
+**Dónde se ve.** En Política › Infraestructuras › Internet y en el Ministerio de Telecomunicaciones: cobertura, red y empresas, control y seguridad, y centros de datos. En el mapa del mundo, la capa «Conexión a internet» y una antena con ondas en cada región a la que el Estado está llevando la red.
+
+Los parámetros están en `src/sim/config/telecom.json` y lo de 2010, en `src/sim/config/telecom-2010.json`.
+
+### 6.7 ter Cómo funcionan la vivienda y el agua (Fase 49)
+
+**El alquiler de cada región** se mide como la parte de los ingresos que se va en él. Sube cuando llegan más hogares que viviendas nuevas, cuando sube el precio de compra y cuando aumenta el paro, que recorta los ingresos. Las empresas construyen más donde faltan viviendas y hay crédito. Si el alquiler pesa más que en 2010, baja la popularidad, nacen menos hijos, se compra menos y más personas se quedan sin hogar; si pesa menos, ocurre lo contrario.
+
+**Lo que se puede hacer:**
+
+| Medida                        | A favor                                        | En contra                                                              |
+| ----------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| Construir vivienda pública    | Baja el alquiler de la región y da techo       | Cuesta dinero y años, y las empresas construyen algo menos             |
+| Vender vivienda pública       | El dinero llega de una vez                     | Se vende barata y queda menos para el futuro                           |
+| Limitar el precio             | Baja enseguida y gusta                         | Con los años se retiran viviendas, se construye menos y baja la confianza |
+| Ayudar a los inquilinos       | Alivia a quien menos gana                      | Se paga cada año y los dueños suben el precio                          |
+| Limitar los pisos turísticos  | Vuelven viviendas al alquiler                  | El comercio y la hostelería venden menos                               |
+| Dar permisos más rápidos      | Se construye más                               | Empeora el medio ambiente                                              |
+
+**Las personas sin hogar** aumentan con el alquiler y el paro. Hay tres maneras de atenderlas: sin programa propio, con albergues (baratos, se nota pronto y pocos salen de esa situación) o con una vivienda para cada persona (más caro, y cada año una parte deja de estar sin hogar).
+
+**El agua de cada región.** La lluvia cambia cada mes y tiene rachas: hay años secos y años lluviosos, y donde es seco llueve algo menos cada año. Lo que sobra se guarda en los embalses; cuando no llega, se saca de ellos y, después, de los pozos. Si se saca más de lo que se recupera, el agua subterránea se agota. Si aun así falta, hay cortes.
+
+**A quién se corta primero:** al campo (menos cosechas y alimentos más caros), a la industria (menos producción), a los hogares (la popularidad se hunde y empeora la sanidad) o a todos por igual.
+
+**Lo que se puede hacer:**
+
+- **Embalses:** guardan el agua de los años lluviosos. No dan más agua.
+- **Desaladoras:** dan agua llueva o no, y cuestan mucho cada año.
+- **Depuradoras:** mejoran el medio ambiente y la sanidad, y una parte del agua se vuelve a usar.
+- **Trasvases** entre regiones vecinas: la que recibe el agua lo celebra y la que la da protesta. Se cierran solos si a la que da no le sobra.
+- **El campo:** modernizar el regadío (ahorra agua y se paga cada año) o cambiar la tierra que se riega (más cosechas y más gasto, o al revés).
+- **Los pozos:** sin límite, con control o limitados. Limitarlos recupera el agua subterránea y deja menos para los años secos.
+
+**Los demás países** limitan el alquiler, dan ayudas o abren albergues si la situación empeora, y hacen obras de agua, modernizan el regadío o limitan los pozos cuando les falta. No siempre aciertan.
+
+**Dónde se ve.** En Política › Infraestructuras › Vivienda y › Agua, y en los ministerios de Vivienda y de Medio Ambiente. En el mapa del mundo, las capas «Alquiler» y «Agua que se gasta», un depósito con lo que queda en las regiones a las que les falta agua y los trasvases.
+
+Los parámetros están en `src/sim/config/vivienda.json` y `src/sim/config/agua.json`, y lo de 2010, en `vivienda-2010.json` y `agua-2010.json`.
 
 ### 6.8 Recursos naturales
 
@@ -1061,6 +1302,47 @@ Las infraestructuras se ubican **por región** del mapa y tienen: tipo, nivel o 
 - **Acciones:** conceder licencias, nacionalizar, cambiar regalías, prohibir exportaciones, crear reservas estratégicas, explorar.
 - Los recursos son **insumos** de la industria (6.9), de la energía (6.6), de la investigación y de la fabricación militar.
 
+### 6.8 bis Cómo funcionan los recursos naturales (Fase 50)
+
+**Los dieciocho recursos** están en una sola lista (Economía › Recursos naturales): lo que se produce al año, lo que vale, la parte del mundo y los años que durará. El petróleo y el gas se deciden en Energía (6.6 quater) y el agua, en Infraestructuras (6.7 ter); los demás, aquí.
+
+**Los doce minerales** están en regiones concretas, con lo que se saca y lo que queda en cada una. Lo que se saca se resta de las reservas: cuando quedan pocas, la mina produce menos cada año hasta que se agota, y la región pierde los empleos.
+
+| Decisión | Qué pasa |
+| --- | --- |
+| Parar, reducir, dejar normal o forzar la producción de un mineral | Forzar da más empleo e ingresos ahora, se agota antes y hay más accidentes. Reducir alarga las reservas y ensucia menos. |
+| Abrir una mina (pequeña, mediana o grande) en una región con reservas | Las empresas pagan la mina y el Estado, las carreteras, la electricidad y los permisos. Tarda entre 20 y 42 meses. En los países ricos hay protestas que la retrasan. |
+| Buscar yacimientos en una región con poco, bastante o mucho dinero | Puede salir bien, regular o nada. Es más probable donde ya hay ese mineral, y menos cada vez que se repite en el mismo sitio. |
+| Cerrar las minas de una región | Se paga la limpieza y se pierden los empleos. Lo que queda bajo tierra se puede volver a explotar. |
+| Bosques: proteger, replantar, como en 2010, talar más o talar para cultivar | Talar da madera y tierra de cultivo ahora; después hay menos bosque, menos madera y peor medio ambiente. |
+| Pesca: proteger, reducir, como en 2010 o sin límites | Sin límites se pesca más unos años y luego se agotan los peces. Proteger cuesta empleos en los puertos hasta que se recuperan. |
+| Criaderos de pescado: sin ayuda, con ayuda o con mucha ayuda | Crecen según lo que paga el Estado. |
+
+**Se nota en** la minería y el campo de la economía, el paro de las regiones con minas, puertos o bosques, los ingresos del Estado, el medio ambiente y la popularidad. Nada mejora solo: con las normas de 2010 se pesca algo más de lo que se recupera y las minas se van agotando.
+
+**Los demás países** abren minas, buscan, talan o protegen según su situación, y a veces se equivocan.
+
+**En el mapa,** la capa «Recursos naturales» enseña la parte del mundo que tiene cada país (reservas o producción) del recurso que se elija y, de cerca, la de cada región con sus yacimientos. En una partida sustituye a las capas de petróleo, gas y carbón. Las minas en obras y las búsquedas del jugador se ven siempre. El precio mundial, las empresas y la venta a otros países, en 6.8 ter.
+
+### 6.8 ter Cómo funcionan los precios mundiales y las empresas (Fase 51)
+
+**El precio** de los doce minerales es uno para todo el mundo. Sube si se gasta más de lo que se saca y baja si sobra; además se mueve algo al azar, y más en los mercados pequeños (litio, cobalto, tierras raras). Las empresas tardan unos años en abrir o cerrar minas, así que un precio alto suele acabar en uno bajo. El petróleo y el gas ya tenían el suyo (6.6 quater).
+
+**Lo que gasta cada país** depende de su industria, sus centrales, sus obras y su campo. Con el precio alto ganan los países que venden y pierden los que compran; con el precio bajo, al contrario. Se nota en la producción, los ingresos del Estado y la inflación. El carbón y el uranio cambian también lo que cuesta la electricidad.
+
+| Decisión | Qué pasa |
+| --- | --- |
+| Que las empresas sean del país, de otros países o del Estado | Las de otros países sacan más cada año, pero se llevan parte de las ganancias. Las del Estado dan más ingresos, invierten menos y le pasan el riesgo del precio. |
+| Pasarlas al Estado pagando o sin pagar | Pagando, cuesta varios años de presupuesto. Sin pagar, sube la prima de riesgo, durante cuatro años cuesta vender lo que se saca y los países de los que eran las empresas compran menos de lo demás. |
+| Venderlas | Se cobra de una vez y se pierden los ingresos de cada año. No suele gustar a la población. |
+| La parte que cobra el Estado, de 5 en 5 puntos | Cobrar más da ingresos hoy y menos producción cada año. Cobrar menos atrae inversión. |
+| Prohibir la venta fuera de un mineral | Se pierden las ventas y empleos en las minas, y el precio sube en el mundo. Con los años se instalan fábricas en el país que lo usan. Los países que compraban se enfadan y buscan otros vendedores. |
+| Guardar una reserva de 3, 6, 12 o 24 meses | Cuesta llenarla y mantenerla. Si el mineral falta o se encarece de golpe, cubre parte del consumo. Al reducirla, se vende. |
+
+**Si falta un mineral** en el mundo, la industria de los países que lo compran produce menos. **Los demás países** también cambian de manos sus empresas, prohíben ventas y guardan reservas, y a veces se equivocan.
+
+**Dónde se ve:** Economía › Recursos naturales, pestañas «Empresas» y «Precios», con los precios en movimiento, el gráfico desde 2010 y los países que más venden y compran. Un yacimiento recién encontrado se señala en el mapa. Los contratos entre países llegan en la Fase 57.
+
 ### 6.9 Industria, sectores y empresas
 
 **Sectores económicos** (unos 28, versión simplificada de los ~130 de Power & Revolution):
@@ -1072,7 +1354,59 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Fase 1:** empresas agregadas por sector y país (públicas y privadas).
 - **Fase 2:** grandes empresas reales con nombre (2010) con sede, sector, facturación, beneficios, empleados y presencia internacional.
 - **Acciones:** nacionalizar o privatizar, subvencionar, rescatar, atraer inversión extranjera (incentivos fiscales), crear empresas públicas, autorizar o bloquear fusiones, sancionar a empresas extranjeras.
-- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); lo demás, con la Fase 55.
+- **Deslocalización:** las empresas se van si los costes (impuestos, salarios, energía) o el riesgo político suben demasiado. Por los impuestos, desde la Fase 25 (sección 6.3); por lo demás, desde la 55 (6.9 bis).
+
+### 6.9 bis Cómo funcionan los sectores (Fase 52)
+
+Están en **Economía › Sectores y empresas › Sectores**, para cualquier país; los seis más grandes salen también en la ficha de cada país.
+
+- **Veintiocho sectores** repartidos en los siete grupos de la economía. Siempre suman lo mismo que ella: lo que gana uno lo hace crecer a él y al país. De cada uno se ve lo que produce, su parte del total, los empleos, el sueldo medio, la producción por trabajador, la inversión, el cambio en un año y desde 2010, y el puesto en el mundo.
+- **Mosaico:** cada cuadro ocupa lo que produce el sector, en verde si crece y en rojo si cae. Los cuadros se mueven al cambiar de país.
+- **Se necesitan unos a otros:** cada sector gasta lo que hacen los demás, materias primas (6.8) y energía (6.6). Si se encarece la electricidad, el petróleo o el cobre, sube el coste de quien los usa y pierde peso frente a los demás países.
+- **Lo que necesita cada uno para crecer:** universidad e investigación, formación, electricidad barata y sin cortes, internet, transporte, sueldos bajos, materias primas propias, confianza, un país grande donde vender, agua o seguridad. Sale de los demás sistemas del juego: mejorar la enseñanza o la red eléctrica hace crecer los sectores que dependen de ellas, y descuidarlas los hunde.
+- **Por qué cambia:** la pantalla separa lo que se debe a esas necesidades, a los costes, a la moneda, a lo que se compra en el país, al precio mundial, a la ayuda del Estado y al conjunto de la economía.
+- **Ayudar a un sector o cobrarle un impuesto especial:** tres niveles de ayuda y dos de impuesto, en seis sectores como mucho y sin volver a cambiar el mismo en seis meses. Antes de aplicarlo se ve el coste, lo que producirá, los empleos y la popularidad.
+  - La ayuda tarda unos dos años en notarse. Se aprovecha si el país tiene lo que el sector necesita; si no, casi todo el dinero se pierde. Al quitarla queda menos de la mitad de lo ganado, y solo si duró varios años.
+  - El impuesto especial da dinero todos los años, pero el sector mengua, sobre todo si es fácil llevárselo a otro país.
+  - Los servicios públicos no entran aquí: dependen del presupuesto de cada ministerio.
+- **Fábricas paradas:** un accidente o una catástrofe puede parar durante meses una industria de un país. Si es un gran productor, falta en todo el mundo lo que hacía y lo notan los sectores que lo usan. Se puede pagar para que vuelva antes (en el país propio) o comprar a cualquier precio lo que falta.
+- **Los demás países** ayudan a sus sectores o les cobran una vez al año, con más o menos acierto; sin dinero, quitan antes las ayudas.
+
+**Los planes industriales (Fase 53)** están en la pestaña **Planes industriales**. Son dinero durante varios años para un sector, en la región que se elija; cuatro a la vez como mucho y uno por sector.
+
+- **Tres clases:** _modernizar_ un sector que ya existe, _crear_ casi desde cero uno que apenas hay (es lo que más veces fracasa) o _reconvertir_ uno sin futuro: cerrar poco a poco, con formación y jubilaciones anticipadas, para que sus trabajadores pasen a otros sectores.
+- **Tres tamaños:** pequeño (4 años), mediano (6) y grande (8). Los grandes necesitan el voto del Parlamento, con fecha y con lo que se prevé que voten; los demás los aprueba el Gobierno.
+- **Pueden salir bien, a medias o mal.** Depende de lo que el país tiene para ese sector, de la región (sus comunicaciones, su nivel y, si el sector ya existe, cuánto hay allí), del Ministerio de Industria y de quien lo dirige. Antes de aprobarlo se ve la probabilidad de cada resultado, lo que produciría el sector, los empleos y lo que ayuda o perjudica.
+- **Se sabe cómo va al cabo de un año.** Entonces se puede reforzar una vez (cuesta un 35 % más al año), seguir igual o cancelarlo: se pierde popularidad y más de la mitad de lo conseguido.
+- **Los empleos nuevos** aparecen en la región del plan: baja su paro y llega población. Lo que ha crecido el sector se mantiene si el país tiene lo que necesita; si no, se va perdiendo.
+- **Si un sector se hunde y no se hace nada,** cierran fábricas donde más hay: sube el paro de esas regiones y baja la popularidad. Con un plan o una ayuda en marcha, no.
+- **Reconvertir tampoco sale gratis:** si va mal, el país pierde lo que producían esas fábricas; y cerrar un sector con futuro no compensa.
+- **Los demás países** también lanzan planes, a veces equivocados, y los cancelan cuando les falta dinero o van mal.
+- **Pestaña «Relaciones»:** los veintiocho sectores en un círculo, unidos por líneas que dicen quién usa lo que hace otro y cuánto pesa en sus costes. Por las líneas van puntos; si algo no llega, la línea se corta, y si cuesta más, se ve en ámbar.
+
+**Las grandes empresas (Fase 54)** están en la pestaña **Empresas**: las mayores de cada país, de una a doce según el tamaño de su economía, con nombre y emblema inventados. Las demás van dentro de su sector. Las de petróleo, gas, minas, electricidad, bancos e internet se llevan en sus propias pantallas, enlazadas desde esta.
+
+- **De cada una se ve** lo que vende, lo que gana o pierde, sus empleos, lo que vale, la parte del Estado y cómo está: fuerte, estable, débil o sin dinero. Un gráfico enseña lo que ha ganado y unas barras dicen por qué: lo normal en su sector, lo que el país tiene para él, la marcha del sector, lo que cuesta producir, la orden del Gobierno, la gestión del Estado y los aciertos y errores propios.
+- **Comprar y vender.** El Estado puede tener el 25, el 51 o el 100 %. Se paga lo que vale (con una prima) durante dos años y se cobra cada año la parte de los beneficios. Al vender se cobra hoy un poco menos de lo que vale, se dejan de cobrar los beneficios y los nuevos dueños recortan plantilla.
+- **Pasarla al Estado sin pagar** no cuesta dinero, pero suben los intereses de la deuda, baja la confianza de las empresas y los dueños reclaman durante cuatro años, en los que la empresa gana menos.
+- **Órdenes.** Con el 51 % o más manda el Gobierno y puede pedirle que gane más, que dé más empleo, que baje los precios o que invierta. Cada una mejora algo y empeora otra cosa. Se puede cambiar cada seis meses.
+- **La gestión del Estado** depende del Ministerio de Industria y de quien lo dirige: si van mal, sus empresas ganan menos. Si una empresa es toda del Estado, no quiebra: paga él lo que pierde.
+- **Una gran empresa se puede quedar sin dinero.** Hay dos meses para elegir: prestarle dinero (lo devuelve si se salva), comprar una parte, buscarle comprador (puede que nadie la quiera) o dejar que cierre. Se ve la probabilidad de que se salve y los empleos que dependen de ello. Si no se decide nada, cierra; sus clientes pasan con los años a otras. Cada rescate de una privada anima a las demás a arriesgar más.
+- **Crear una empresa pública:** se eligen el sector, la región y el tamaño. Tarda de dos a cuatro años en abrir, pierde dinero los tres primeros y puede salir bien, a medias o mal, como un plan industrial. Dos a la vez como mucho.
+- **El Parlamento** vota, con fecha, las operaciones grandes, crear una empresa grande y quitar una a sus dueños sin pagar. Las demás las decide el Gobierno.
+- **Los demás países** también compran, venden, crean, rescatan y dejan caer empresas, más o menos según lo que pesa el Estado en su economía y el dinero que tienen.
+
+**La inversión de otros países (Fase 55)** está en la pestaña **Inversión**.
+
+- **El atractivo del país** va de 0 a 100, con 50 para un país normal. Suma o resta por nueve cosas: impuestos a las empresas, sueldos, energía, formación, comunicaciones, tamaño del mercado, orden, confianza y trato a las empresas (quitarlas sin pagar o cerrar sectores). Se ve punto a punto y se compara con cualquier otro país. Lo que ya había en 2010 no trae ni echa a nadie: solo cuentan los cambios.
+- **Si el atractivo baja,** llegan menos empresas, se cierran algunas de las pequeñas y las grandes amenazan más con irse. Si sube, al revés, pero más despacio.
+- **Una empresa de fuera busca dónde abrir.** Compara varios países y se ve la probabilidad de cada uno. Se le puede ofrecer suelo preparado, una rebaja de impuestos durante ocho años o dinero; cada empresa valora más una de las tres. Solo se paga si viene. También se puede rechazar. Si viene, tarda entre uno y dos años en abrir.
+- **Salir a buscarlas:** una campaña de un año para un sector y una región. Cuesta dinero, venga alguna o no.
+- **Una gran empresa que amenaza con irse** tiene nombre, un motivo y un país al que se iría. Si se le da lo que pide, promete quedarse cinco años. Si se va, cierra aquí, su sector pierde lo que hacía y abre allí.
+- **Fusiones y compras.** Dos empresas del país quieren unirse, o una de fuera quiere comprar una de aquí. Se puede autorizar (ganan más, pero sobran empleos y suben los precios), autorizar con condiciones (cuatro años sin despedir, sin subir precios y sin irse; puede que renuncien) o impedir (las empresas confían menos). Sin decisión en dos meses, queda autorizada.
+- **Cerrar un sector a los de fuera** gusta, sobre todo en defensa, agua, farmacia, transporte y aeronáutica, pero baja la confianza y el atractivo. No se puede cambiar hasta pasado un año.
+- **Los demás países** compiten por las mismas empresas, hacen ofertas y autorizan o impiden compras con las mismas reglas.
+- **En el mapa,** el emblema de la empresa viaja de un país a otro: en verde si llega, en rojo si se va, en gris si elige otro país. Si pasa al Estado sin pagar o la compra alguien de fuera, se cierra un anillo a su alrededor.
 
 ### 6.10 Comercio
 
@@ -1083,6 +1417,203 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **OMC:** pertenencia y litigios por aranceles abusivos.
 - **Indicadores:** balanza comercial, principales socios, dependencia de un proveedor (riesgo).
 
+### 6.10 bis Cómo funcionan los flujos comerciales (Fase 56)
+
+Está en **Economía › Comercio**, en dos pestañas; también se llega desde la ficha de cada país.
+
+- **Socios:** lo que se vende y lo que se compra fuera, y la lista de países, que se ordena por lo que se les vende, por lo que se les compra o por la diferencia. Al elegir un país se ve qué sectores le venden, cuáles se le compran y por qué han cambiado las ventas.
+- **De qué depende lo que se vende.** De lo que compran los clientes: si un país entra en crisis, compra menos a todos los que le venden, cada uno según lo que pesa en sus ventas. También de los precios, los costes y la moneda (6.1), y de lo que se haya hecho en cada mercado. Lo que ya es normal deja de contar con los años: solo mueven las cuentas los cambios.
+- **Depender de un solo país** (más del 30 % de las ventas) es un riesgo. Se avisa en la pantalla y, cuando un cliente importante compra menos, los asesores lo cuentan y proponen abrir otros mercados.
+- **Abrir mercados:** una misión comercial a un país para un sector. Dura un año y puede haber dos a la vez; al mismo país no se vuelve hasta pasados dos años. Se ve antes la probabilidad de que salga bien, a medias o mal, y de qué depende: lo bueno que es el sector propio, si allí hace falta, la distancia, la moneda, los acuerdos, los precios y si ese país está en crisis. Cuesta dinero, salga bien o mal.
+- **Lo que se gana en un mercado lo pierden los demás** que venden allí, y se va perdiendo si no se cuida (la mitad en unos ocho años).
+- **Seguro para los exportadores,** con tres niveles: ninguno, básico y amplio. El Estado paga una parte de lo que se pierde si los clientes compran menos. Cuesta dinero aunque no pase nada, y solo se cambia cada seis meses.
+- **Los demás países** envían misiones, ponen seguros y quitan clientes con las mismas reglas.
+- **En el mapa,** la capa «Comercio» une al país seleccionado con sus mayores clientes (azul) y proveedores (ámbar). La línea es más gruesa cuanto más dinero pasa por ella, y las marcas avanzan hacia quien compra. Los demás países se colorean por lo que pesan en su comercio.
+
+### 6.10 ter Contratos, aranceles, tratados y sanciones (Fase 57)
+
+Está en **Economía › Comercio**, en las pestañas «Contratos», «Aranceles» y «Tratados». En todas se ve, antes de decidir, lo que cambiará en las ventas, las compras, la recaudación, los precios, la economía, la popularidad y los sectores que ganan o pierden.
+
+**Contratos de exportación e importación**
+
+- Se elige **un producto, una cantidad al año, un precio fijo y los años que dura.** El otro país acepta, rechaza o hace una contraoferta; también propone los suyos.
+- **Solo se vende** lo que hay almacenado, lo que se produce o lo que se prevé producir con las obras y los planes en marcha.
+- **El precio queda fijo.** Si el del mundo sube, quien vende deja de ganar y quien compra ahorra; si baja, al revés.
+- **Si no hay bastante para cumplir,** se compra fuera lo que falta, más caro, o se paga una multa y baja la confianza de los demás países. Con poca confianza se consiguen menos contratos. Vender lo que hace falta en casa sube los precios.
+
+**Aranceles, cuotas y ayudas a la exportación**
+
+- Se deciden para **seis grupos de productos:** para todos los países, contra uno solo, con una cuota que limita lo que entra o con una ayuda a lo que se vende fuera.
+- **Nada es gratis:** un arancel protege a quien produce en casa y da ingresos, pero sube los precios, encarece lo que usan otros sectores y frena la economía con los años. Una cuota protege más y no recauda. Una ayuda cuesta dinero.
+- **Los demás responden** con sus propios aranceles, según lo que pierden y la opinión que tienen del país. También se puede denunciar una medida ante la **OMC**: el fallo tarda entre 9 y 15 meses, y quien pierde la retira o acepta un arancel sin poder responder.
+- **En una unión aduanera** (la Unión Europea, el Mercosur…) cobran todos lo mismo a los de fuera. Para cambiarlo hay que pedirlo, y se vota a los tres meses: hacen falta el 55 % de los países y el 65 % de la población. Los demás países también proponen.
+
+**Tratados de libre comercio**
+
+- La partida empieza con los que había en 2010. Para uno nuevo se propone **negociar** y se ve la probabilidad de que el otro acepte; también llegan propuestas de otros países, y se puede abrir desde una reunión con su líder.
+- **Cinco capítulos:** alimentos, industria, servicios, inversión y normas. Cada uno se abre del todo, en parte o nada, y cada país pide abrir lo que vende bien y cerrar lo que protege.
+- **Por rondas,** cada dos meses. Se cierra un capítulo cuando los dos piden lo mismo; si no, el otro puede ceder o no. Si pasan rondas sin avanzar baja su interés y puede levantarse. Aceptar lo que pide lo cierra todo antes, con menos ventajas.
+- **Lo vota el Parlamento** a los 45 días, en los países donde se vota; el del otro país también puede rechazarlo. En una unión, el país pide que se negocie y después vota si se firma.
+- **Un tratado también tiene perdedores:** los sectores que compiten con el otro país pierden ventas y se deja de recaudar. Romperlo se puede, pero cuesta comercio y opinión durante años.
+
+**Sanciones**
+
+- **Tres niveles:** limitadas (se comercia un 13 % menos), amplias (un 55 % menos) y embargo (casi nada). El embargo corta también el petróleo, el gas y los contratos.
+- **Cuestan a los dos.** Se pueden poner por un motivo (sus aranceles, la represión de las protestas) o sin él; sin motivo no se pide nada concreto y no son populares.
+- **El sancionado puede ceder,** con más probabilidad cuanto más pierde, o responder con aranceles o sin vender energía. Los demás países y las uniones también sancionan, y pueden sancionar al jugador.
+
+**De quién se depende.** En «Socios» se ve, para cada grupo de productos y para el petróleo y el gas, el país al que más se le compra y qué parte es.
+
+**Lo audiovisual:** iconos de los productos, de los tratados, de las sanciones y del embargo; el sello de la aduana; y la firma del tratado, con las banderas, lo que abre y los votos.
+
+### 6.10 quater El mercado mundial (mejora del comercio, 0.58.1 a 0.58.3)
+
+Está en **Economía › Comercio** (Resumen, Mercado, Contratos, Encargos, Reservas y Socios), **Economía › Política comercial** (Mercados,
+Marcas, Aranceles, Exportaciones y Tratados), **Economía › Comercio interior** y **Economía › Rutas y aduanas**.
+
+- **Productos:** 59, en ocho grupos (energía, minerales, alimentos y campo, materiales, industria, tecnología, transporte y
+  servicios). Cada sector reparte sus ventas entre sus productos, y cada país es fuerte en los suyos: Brasil en café y soja,
+  Francia en vino y aviones, Corea del Sur en barcos y chips.
+- **Precio de cada producto:** es el mismo en todo el mundo. Cambia con lo que cuesta producir en su sector, con lo que falta o
+  sobra y, un poco, por azar; siempre tiende a volver a lo normal. Se guardan diez años de precios para ver su historia.
+- **Cosechas:** una sequía, una ola de calor o de frío, una plaga, unas inundaciones, un huracán o una erupción quitan durante
+  meses una parte de la cosecha de un país. Si vende mucho, sube el precio en todo el mundo. En agosto de 2010, la sequía de
+  Rusia encarece los cereales.
+- **A quién beneficia:** si sube lo que un país vende, gana dinero; si sube lo que compra, paga más y los precios suben dentro. La
+  misma mala cosecha es buena para los demás productores.
+- **Mercado mundial:** cada producto con su precio, el cambio en un año, su historia, por qué cambia, quién lo vende, quién lo
+  compra, el puesto del país, lo que produce, gasta y guarda, y los contratos que tiene. Desde ahí se prepara un contrato.
+- **Resumen:** lo que se vende y se compra, los productos y países que más pesan y, como mucho, cuatro cosas que conviene mirar
+  (ofertas sin contestar, contratos que acaban o no se cumplen, lo que otro país compraría, lo que llega casi todo de un solo
+  país y lo que sube de precio), cada una con su botón. No manda avisos: solo se ve al abrirlo.
+
+**Contratos más completos (0.58.2).** Además del producto, la cantidad, el precio y los años, se acuerda:
+
+- **El tipo de precio:** fijo; el del mundo, con lo que se pacte por encima o por debajo; o con un mínimo y un máximo (10 %).
+  Antes de proponer se ve lo que se ganaría con cada uno si el precio del mundo baja o sube un 20 %. Un precio fijo es una
+  apuesta: si se equivoca, pierde.
+- **La cantidad** puede crecer cada año un 5, un 10 o un 20 %. Se cuenta lo que habrá que entregar el último año.
+- **La exclusividad:** mientras dura, ninguno de los dos puede contratar ese producto con otros. Se vende más, pero se depende de
+  uno solo.
+- **Renovar y cambiar:** desde los seis meses se pueden proponer otras condiciones; si el otro país dice que no, el contrato
+  sigue igual. Pesa cómo se ha cumplido hasta entonces. El otro país también ofrece renovar cuando se acerca el final, o pide
+  revisar el precio si pierde mucho; si se le dice que no, lo recuerda y puede romper el contrato.
+
+**Concursos (0.58.2).** Se publica lo que se quiere vender o comprar a varios países a la vez. Cuesta dinero y tarda un mes.
+Cuantos más se presentan, mejor es el precio; cada país puede ofrecer solo por una parte. Se comparan las ofertas y se escoge una,
+o ninguna. Los demás países también convocan los suyos: se ofrece un precio, se ve la probabilidad de ganar, y ganar obliga a
+cumplir. Las fechas salen en la agenda.
+
+**Límites a la exportación (0.58.2), en Política comercial › Exportaciones.** Cada producto, menos los servicios y lo que se saca del
+subsuelo, se puede vender fuera sin límite, a la mitad o nada.
+
+- A favor: lo que no sale se queda y baja de precio (sobre todo la comida), y gusta si la comida ha subido mucho.
+- En contra: se vende menos, el sector produce menos, los productores protestan y los países que más compran lo recuerdan dos
+  años; alguno puede responder con otro límite.
+- Si el país vende mucho de ese producto, sube en todo el mundo hasta que los demás producen lo que falta (cerca de dos años).
+- Los contratos firmados se respetan, y dentro de una unión aduanera se sigue vendiendo.
+- Los demás países lo hacen con la comida básica tras una mala cosecha o si sube mucho. En agosto de 2010, Rusia prohíbe vender
+  cereales.
+
+**Rutas por mar (0.58.3), en Rutas y aduanas › Rutas.** Lo que se vende y se compra lejos va en barco por el camino más corto; con los
+vecinos, casi todo va por tierra. Hay ocho pasos: Suez, Panamá, Ormuz, el golfo de Adén, Malaca, Gibraltar, el Bósforo y los
+estrechos daneses. De cada uno se ve qué parte del comercio del país pasa por él y si está abierto, es peligroso o está cortado.
+
+- **Por qué se cortan:** el accidente de un barco (días), la falta de agua en Panamá (meses, y solo en parte), disturbios serios
+  en el país dueño, o Irán, que amenaza con cerrar Ormuz si tiene muchas sanciones.
+- **Qué hacen los barcos del país:** seguir por ahí y esperar, o dar un rodeo, más largo y más caro. Se ve lo que cuesta y lo que
+  llega con cada opción. Si no se decide nada, lo hacen las empresas: rodean cuando el corte va para largo.
+- **Lo que se nota:** se vende menos, lo que se compra sube de precio, y lo de los contratos que pasa por ahí llega tarde, sin
+  multa. Con Ormuz cerrado falta petróleo y gas en todo el mundo.
+- **Peligro:** los piratas del golfo de Adén y los robos en Malaca encarecen el seguro. Los barcos de guerra lo bajan para todos,
+  y más para quien los envía; cuestan dinero cada mes. Si se retiran, el peligro vuelve.
+- **Ayudar a abrir un paso** cuesta dinero, lo adelanta y mejora la relación con su dueño.
+- **Egipto y Panamá** deciden el peaje de su canal, una vez cada seis meses, y si lo amplían. Un peaje más alto cobra más por
+  cada barco, pero algunos se van por otro camino y los países que más pasan lo recuerdan. Ampliar cuesta mucho mientras dura la
+  obra; después caben más barcos y hay menos accidentes. Panamá ya estaba en obras en 2010.
+- Solo se avisa si por el paso va una parte importante del comercio del país; si no, sale en las noticias.
+
+En el mapa, con la capa «Comercio», los barcos van por sus rutas, dan el rodeo o esperan delante del paso cortado. Los pasos cortados
+se ven con cualquier capa. La capa «Mercado de un producto» enseña qué países venden o compran más de cada uno.
+
+Los parámetros están en `src/sim/config/rutas.json`.
+
+### 6.10 quinquies Segunda ronda del comercio (0.60.1 a 0.60.3)
+
+**Reservas del Estado (0.60.1), en Comercio › Reservas.** El Estado puede comprar y guardar 17 productos: comida, materias primas para
+las fábricas, medicinas, carburantes y chips. El petróleo, el gas y los minerales tienen ya sus propias reservas.
+
+- **Guardar cuesta:** el almacén se paga todos los meses y una parte se estropea, más en lo que dura menos (carne, leche, medicinas).
+  Los intermediarios se quedan una parte al comprar y otra al vender, y comprar o vender mucho de una vez mueve el precio del mundo.
+- **Se gana** si se compra barato y se vende caro. Al revés, o si el precio no se mueve, se pierde dinero.
+- **Se puede sacar al país,** repartido en unos meses y más barato que en el mercado mundial: los precios suben menos mientras dura. Si
+  es comida y está cara, gusta; si no ha subido, molesta a quienes la producen.
+- **Sirve para cumplir contratos:** lo que falta sale de la reserva, sin quitárselo al país.
+- **Órdenes:** comprar si baja de un precio o vender si sube de otro. Se cumplen solas y se avisa.
+- Otros países con reservas también compran barato y venden caro.
+
+**Cómo se paga un contrato (0.60.1).** Además de al recibirlo:
+
+- **Por adelantado:** quien compra paga al firmar lo de un año, y lo recupera según llega. Quien vende tiene antes el dinero, pero le
+  piden un precio más bajo.
+- **A crédito:** quien vende espera un año y después lo cobra todo con intereses, más altos si quien compra va mal de dinero.
+- **Con otro producto:** no se mueve dinero. Son dos contratos que valen lo mismo y acaban a la vez. Interesa a los países que van mal
+  de dinero; los demás prefieren cobrar.
+- **Riesgo:** quien espera ve antes de decidir la probabilidad de que el otro no pague, según la prima de riesgo de ese país, y lo que
+  se perdería. Si se rompe el contrato, lo que se debe se paga entero.
+- Los demás países también ofrecen contratos de estas formas.
+
+**Grandes encargos (0.60.2), en Comercio › Encargos.** Otros países piden trenes, metros, aviones, barcos, presas, centrales, puertos,
+satélites o hospitales, y se presentan empresas de varios países.
+
+- **Quién se puede presentar:** cada país tiene una nota de 0 a 100 en cada tipo, según lo que ya sabían hacer sus empresas en 2010, el
+  tamaño de su sector y si tiene una gran empresa. Con 40 basta. Si el sector crece, la nota sube; si se hunde, baja.
+- **Quién gana:** cuenta lo que se sabe hacer, la relación entre los dos países, la distancia, el libre comercio, la fama y lo que ayuda
+  cada Gobierno. Antes de presentarse se ve la probabilidad de cada país.
+- **Lo que puede ofrecer el Gobierno:** una rebaja que paga el Estado, un crédito para el otro país (que puede no devolverse), enseñar
+  cómo se hace (gusta, pero crea un rival para siempre) y viajar a presentar la oferta.
+- **La obra** dura años. Da ventas y empleo, y mejora a la empresa que la hace. Pueden surgir problemas: los paga el Estado, los paga la
+  empresa (pierde solidez y se retrasa) o se pide al otro país que los pague, y puede negarse. Sin decidir a tiempo, sale peor.
+- **Fama:** sube al acabar bien y baja con los retrasos o al dejar una obra a medias. Pesa en los encargos siguientes.
+- Un embargo para la obra. Los demás países también ganan encargos y venden más con ellos. Con acontecimientos históricos salen algunos de
+  la época.
+
+**Marcas (0.60.3), en Política comercial › Marcas.** Cada país tiene una fama de 0 a 100 en los productos que pueden tenerla: vino, ropa,
+coches, relojes, turismo… El acero o el cemento no tienen marca.
+
+- **Con más fama** se vende más y más caro, y quien compra acepta mejor los contratos. La fama de 2010 es la de cada país.
+- **Se invierte** en tres productos como máximo, con tres niveles. La fama tarda años en subir y baja si se deja de pagar.
+- **Sello de calidad:** sube la fama y evita parte de los escándalos, pero encarece el producto.
+- **Escándalos:** una intoxicación, un fallo de seguridad o trabajo infantil hunden la fama. Hay que decidir en un plazo si se retira el
+  producto, se investiga o se niega. Negarlo es gratis, pero puede no creerlo nadie. Quien vende lo mismo en otro país gana ventas.
+
+**Comercio interior (0.60.3), en Economía › Comercio interior.** De cada 100 dólares que se compran, cuántos se gastan en tiendas de
+barrio, en grandes superficies y por internet, comparado con otros países.
+
+- **Si no se cambia nada,** internet crece cada año y quita clientes a las tiendas. Los efectos se miden frente a eso.
+- **Tres leyes,** que vota el Parlamento y solo se pueden cambiar una vez al año: horarios, permisos para grandes superficies y normas
+  de la venta por internet, con una tasa a los repartos. Abrir más baja los precios y hace crecer el sector, pero cierran tiendas de
+  barrio, hay personas que se quedan sin una cerca y sus dueños pueden protestar. Protegerlas hace lo contrario.
+- **Antes de votar** se ve dónde se comprará dentro de cinco años, los precios, el empleo y qué opinan quienes compran, las tiendas de
+  barrio y sus trabajadores.
+- **Ayudas** a las tiendas de barrio, en tres niveles que se pagan cada año.
+- **Cadenas de otros países** quieren abrir: se permite, se ponen condiciones (y puede irse) o no se permite, y molesta a su país.
+
+**Aduanas (0.60.3), en Rutas y aduanas › Aduanas.** Solo pasa por ellas lo que se compra fuera de la unión aduanera del país.
+
+- **Contrabando:** no paga impuestos, quita ventas a las fábricas del país y trae inseguridad. Crece con los aranceles y con unos malos
+  servicios de Interior.
+- **Cuánto se revisa,** en cuatro niveles: más control encuentra más contrabando, pero cuesta dinero, alarga la espera en la frontera y
+  se vende menos fuera. Con esperas muy largas hay quejas.
+- **Qué se busca más:** drogas (inseguridad), tabaco y alcohol (impuestos) o copias falsas (fábricas). Evita un daño y agrava los otros.
+- **Paso rápido** para empresas de confianza: menos espera y algo más de contrabando. **Escáneres:** tardan y cuestan, y mejoran las dos
+  cosas.
+- **Alijos:** contarlo a la prensa o seguir la pista, que puede perderse. **Sobornos:** investigar, cambiar a toda la plantilla o no
+  decir nada, con el riesgo de que se sepa.
+
+Los parámetros están en `src/sim/config/almacen.json`, `src/sim/config/contratos.json` («pagos»), `src/sim/config/encargos.json`,
+`src/sim/config/marcas.json`, `src/sim/config/tiendas.json` y `src/sim/config/aduanas.json`.
+
 ### 6.11 Sanidad
 
 - **Indicadores:** esperanza de vida, mortalidad infantil, médicos y enfermeros por cada 1.000 habitantes, camas por cada 1.000 habitantes, listas de espera, gasto sanitario (% PIB), cobertura (pública universal / mixta / privada).
@@ -1090,6 +1621,38 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Epidemias y pandemias:** brotes con contagio entre países según el comercio y los viajes. Medidas: vacunación, cuarentenas, cierre de fronteras.
 - **Leyes relacionadas:** modelo sanitario, copago, aborto, eutanasia, drogas, tabaco.
 - **Efectos:** productividad, población, satisfacción de jubilados y familias, gasto público.
+
+### 6.11 bis Cómo funciona la sanidad (Fase 39)
+
+Está en **Política › Sanidad**, en tres pestañas; también se llega desde el resumen del Ministerio de Sanidad.
+
+- **Situación:** la espera para una operación, la esperanza de vida, la mortalidad infantil, el personal, las camas, los puestos sin cubrir y lo que gastan las familias. Se ve qué alarga o acorta la espera frente a 2010 (calidad, vacantes, camas, cobertura, centros concertados, copago, plan de choque) y una previsión a 1, 5 y 10 años con más o menos dinero, sin tocar el presupuesto.
+- **Retrasos:** las listas de espera cambian en meses; el personal y las camas, en años; la esperanza de vida, en muchos años. Con el mismo dinero, la espera crece poco a poco porque la población envejece.
+- **Modelo sanitario (ley, con votación a los sesenta días):** qué parte de la población tiene sanidad pública y qué parte de esa atención dan centros concertados. Tres sistemas de partida: público, mixto y privado.
+  - Ampliar la cobertura cuesta dinero todos los años, ahorra gastos a las familias, baja la mortalidad y exige más médicos. Quitarla ahorra, empeora la salud y gusta mucho menos de lo que gustó darla.
+  - Los centros concertados acortan la espera. Hasta un 30 % ahorran algo; por encima, cuestan más y baja la calidad. Gustan a los empresarios y no a los sindicatos, que pueden convocar una huelga de la sanidad antes de la votación.
+  - El copago sigue siendo una tasa del ministerio: frena las visitas y empeora algo la salud.
+- **Personal (sin votación, cada tres meses como mucho):** plazas para estudiar, que tardan seis años en dar médicos; incentivo salarial, que evita que el personal se marche; y contratación en otros países, que se nota en meses. Si los sueldos bajan frente a los precios, el personal emigra y quedan puestos sin cubrir. Subir el gasto de golpe también deja puestos vacíos: no hay médicos suficientes.
+- **Avisos:** el asesor de sociedad avisa cuando la espera crece un 35 % (antes si es bueno) y propone el plan de choque.
+- **Los demás países** amplían la cobertura si les sobra dinero, recurren a los centros concertados o recortan cobertura si les falta, y toman medidas si tienen muchas vacantes.
+
+### 6.11 ter Cómo funcionan las epidemias (Fase 40)
+
+Están en **Política › Sanidad › Epidemias** y en la capa «Contagios» del mapa. El motor las calcula por semanas, por separado para cada país.
+
+- **Cinco enfermedades:** gripe nueva, neumonía vírica, cólera, fiebre hemorrágica y sarampión. Cada una tiene su facilidad de contagio, su letalidad, la gente a la que afecta más y el tiempo que tarda su vacuna (el cólera y el sarampión ya la tienen). Hay brotes pequeños casi todos los años y una pandemia cada bastantes años.
+- **Contagio entre países:** pasa antes a los vecinos y a los países que más viajan y comercian. Empieza con más facilidad donde hay más población, peor sanidad y menos prevención.
+- **En cada país:** los enfermos crecen mientras cada uno contagia a más de una persona. Quien la pasa o se vacuna queda protegido durante un tiempo. Si los hospitales se llenan, muere más gente y crecen las listas de espera. Los enfermos, el miedo y las restricciones reducen la producción, que se recupera al terminar.
+- **Medidas (sin votación, se cambian cuando convenga):**
+  - Frenar: restricciones en cuatro niveles (hasta el confinamiento), fronteras en tres, pruebas y rastreo, y campaña de información. Las fronteras cerradas retrasan la llegada, pero apenas sirven con la epidemia dentro; el rastreo solo funciona con pocos enfermos.
+  - Hospitales y economía: refuerzo de camas y personal, y ayudas a empresas y trabajadores.
+  - Vacunas: pagar la investigación (la adelanta y reserva dosis), parte de la población que se quiere vacunar, pagar más para recibirlas antes y a quién se vacuna primero: mayores (menos muertes), personal sanitario (más camas) o trabajadores (menos contagios).
+- **Nada es gratis:** las restricciones cuestan producción y popularidad, y cansan: con los meses se cumplen menos. Cerrar sin contagios molesta; no hacer nada, cuando la gente muere, molesta más.
+- **Al terminar** se compara el número de muertes por habitante con el de los demás países: hacerlo mejor que ellos da popularidad y hacerlo peor la quita. Queda en «Epidemias anteriores».
+- **Previsión:** antes de aplicar unas medidas se ve lo que cambiaría en un año: enfermos, muertes, hospitales, producción, coste, popularidad y vacunados.
+- **Los demás países** deciden según sus hospitales, su riqueza y su rigor, que es distinto en cada uno: unos cierran pronto y otros tarde o nunca.
+- **Otros ministerios:** los programas de salud pública, la vacunación, el comité de expertos, la cuarentena y los hospitales de campaña de la Fase 33 también cuentan.
+- **Prueba:** con `?prueba=epidemia` en la dirección, la partida empieza con una neumonía en otro continente.
 
 ### 6.12 Educación
 
@@ -1099,12 +1662,75 @@ Agricultura · Ganadería · Pesca · Silvicultura · Minería · Petróleo y ga
 - **Efectos (con retraso de años):** productividad, investigación, innovación, menor paro estructural, valores sociales y voto.
 - **Leyes:** educación obligatoria hasta X años, tasas universitarias, educación religiosa, idioma vehicular (relacionado con las regiones), educación privada y concertada.
 
+### 6.12 bis Cómo funciona la educación (Fase 41)
+
+Está en **Política › Educación**, con tres pestañas, y en la capa «Nivel de los alumnos» del mapa. El motor la calcula cada mes.
+
+- **Situación:** nota de los alumnos (500 es la media de los países ricos), abandono de los estudios, alumnos por profesor, estudios de los adultos e investigadores. Un gráfico enseña, de cada 100 jóvenes, cuántos pasan por cada nivel (infantil, primaria, secundaria, formación profesional y universidad), frente a 2010. Se ven las causas del abandono y lo que pasaría a 5, 10 y 20 años con más o menos dinero.
+- **Sistema educativo (ley, se vota a los 60 días):** edad obligatoria (de 10 a 18 años) y parte de los alumnos en centros concertados. Más años en clase bajan el abandono y el paro, pero cuestan dinero y, sin más medios, llenan las aulas. La concertada ahorra hasta un 40 %; por encima cuesta más, baja la calidad y sube la desigualdad. Puede haber huelga de profesores antes de la votación.
+- **Profesores y plazas (sin votación, cada tres meses):** profesores de más o de menos, su sueldo, plazas de formación profesional y plazas de universidad. Recortar ahorra dinero, empeora la enseñanza y puede traer una huelga.
+- **Tasas universitarias:** siguen siendo una tasa del Ministerio; si suben, menos jóvenes van a la universidad.
+- **Acciones del Ministerio:** becas, clases de refuerzo, comedores, contratación de profesores y matrículas congeladas reducen el abandono o llevan a más jóvenes a la universidad mientras están en marcha.
+- **Todo tarda.** El abandono cambia en unos tres años y la nota, en siete. Cada año se renueva solo una pequeña parte de los trabajadores (del 2 % al 5 %, según la edad de la población): por eso una reforma apenas se nota en la economía a los cinco años y se nota mucho a los veinte. Un recorte funciona igual: ahorra ahora y se paga después.
+- **Efectos a largo plazo:** los años de estudio de los trabajadores cambian la producción; los jóvenes sin secundaria, el paro y la desigualdad; los titulados y la calidad de la ciencia, los investigadores, que mejoran el servicio del Ministerio de Ciencia.
+- **Los demás países** recortan profesores o amplían la concertada con malas cuentas, y suben la edad obligatoria, abren plazas o contratan con buenas.
+
 ### 6.13 Trabajo, pensiones y Seguridad Social
 
 - **Mercado laboral:** salario mínimo, salario medio, jornada máxima, tipo de despido (indemnización), contratación temporal, convenios colectivos y poder sindical.
 - **Prestaciones:** desempleo (cuantía y duración), renta mínima, dependencia, maternidad y paternidad.
 - **Pensiones:** sistema de reparto o capitalización, edad de jubilación, cálculo de la pensión y fondo de reserva. Sostenibilidad según la pirámide de edad.
 - **Huelgas:** generales o sectoriales, convocadas por sindicatos según la satisfacción y las reformas; paralizan sectores durante días.
+
+### 6.13 bis Mercado laboral (Fase 37)
+Motor en `src/sim/laboral.ts` y `ley-laboral.ts`; parámetros en `config/laboral.json`.
+
+- **Cada país empieza con su ley de 2010:** nueve medidas, según su nivel de renta y con las suyas propias en unos cincuenta países. Solo cuenta lo que se cambia: con la ley de 2010 no pasa nada.
+- **Contratos y salarios:** salario mínimo (frente al medio), jornada máxima, indemnización por despido, contratos temporales permitidos y trabajadores con convenio.
+- **Prestaciones:** cuantía y duración de la prestación por desempleo, renta mínima y atención a la dependencia (las plazas se abren poco a poco).
+- **Nada es gratis:**
+  - **Salario mínimo:** sube los salarios bajos y baja la desigualdad. Hasta un 42 % del salario medio no destruye empleo; desde ahí, el paro sube cada vez más. Parte del coste pasa a los precios y parte la pagan las empresas.
+  - **Jornada más corta:** reparte algo de empleo y se produce menos.
+  - **Despido barato y contratos temporales:** baja el paro en épocas normales, pero una crisis lo sube más, se forma menos a los trabajadores y baja la fuerza de los sindicatos.
+  - **Convenios:** suben los salarios y la fuerza de los sindicatos; cuestan a las empresas y algo de empleo.
+  - **Prestaciones:** bajan la desigualdad y sostienen a los hogares; se pagan cada año y suben un poco el paro.
+  - Donde mucho empleo es informal, la ley llega a menos trabajadores y hace menos.
+- **La ley:** se preparan los cambios, se ve lo que harían en dos años y cómo se votaría, y se presenta: se vota a los 45 días (o se aprueba por decreto). Hay que esperar seis meses entre una y otra.
+- **Sindicatos y empresarios:** su opinión del Gobierno cambia mientras dura la ley, y casi nunca en el mismo sentido. Una reforma que molesta a los sindicatos puede acabar en huelga general.
+- **Pactarla (decisión del jugador):** la ley preparada se puede llevar a una reunión con los sindicatos o con los empresarios. Pactada, tiene más votos y más apoyo; con los sindicatos, además, no hay huelga por ella. El pacto vale seis meses; si se presenta otra ley que les gusta menos, se rompe, y cuesta su opinión y la palabra del Gobierno.
+- **Pantalla «Economía › Trabajo › Ley laboral»** (con acceso desde el Ministerio de Trabajo): salarios, parados y fuerza de los sindicatos; las nueve medidas; el efecto previsto en dos años, y, con una ley preparada, la opinión de los sindicatos y los empresarios, la probabilidad de pactarla y el riesgo de huelga.
+- **Audiovisual:** siete iconos de las medidas laborales y una escala con el salario mínimo, los bajos y el medio, con la zona en la que subir el mínimo destruye empleo; con una ley preparada, las marcas se mueven a donde llegarían.
+- **La IA** reforma según su situación (paro alto, cuentas malas, poca popularidad o cuentas sanas), rara vez presenta leyes sin votos y, con una mala Presidencia, a veces se equivoca.
+
+### 6.13 ter Pensiones y huelgas (Fase 38)
+**Pensiones (tarea f38-t1; motor en `src/sim/pensiones.ts` y `ley-pensiones.ts`, parámetros en `config/pensiones.json`):**
+
+- **Cada país empieza con su sistema de 2010:** edad de jubilación, pensión frente al último salario, mayores con pensión, parte de las cotizaciones que va a cuentas de los trabajadores y fondo de reserva. Sin reformas no cambia nada: el gasto sigue a la población y a lo que suban las pensiones cada enero.
+- **Una reforma con cinco medidas,** que se vota a los 60 días (o se aprueba por decreto; una al año):
+  - *edad de jubilación:* cambia unos cuatro meses cada año. Más tarde, hay menos pensionistas y más trabajadores, pero con mucho paro no todos encuentran empleo;
+  - *pensión al jubilarse:* solo para quienes se jubilen desde ahora, así que el ahorro o el gasto llegan despacio;
+  - *mayores con pensión:* la cobran más personas, baja la desigualdad y se paga cada año. Cuenta sobre todo en los países pobres;
+  - *cuentas de los trabajadores (capitalización):* esa parte de las cotizaciones deja de pagar las pensiones de hoy, y la pone el Estado. Con los años, el Estado paga menos y las empresas tienen más ahorro para invertir, pero la pensión depende de la bolsa;
+  - *fondo de reserva:* se llena con una parte de los ingresos y se saca hasta que se acaba. Rinde un 2 % al año por encima de los precios.
+- **Satisfacción de los mayores (de 0 a 100; 50 en 2010):** depende de lo que se puede comprar con la pensión, de la edad de jubilación, de cuántos la cobran y de la sanidad. Da o quita popularidad cada mes, según la parte de la población que son.
+- **Sindicatos y empresarios** no opinan lo mismo, y la reforma se puede pactar con ellos como la ley laboral (6.13 bis). Sin pacto, una que molesta a los sindicatos puede acabar en huelga general.
+- **Pantalla «Economía › Trabajo › Pensiones»:** pensionistas, pensión media, trabajadores por pensionista, satisfacción de los mayores, fondo y saldo; las cinco medidas, y los próximos veinte años con la reforma y sin ella (gráfico y tabla).
+- **La IA** retrasa la jubilación si las pensiones pesan mucho y las cuentas no salen, las sube si ha perdido el apoyo y ahorra si le sobra. Con las cuentas mal las congela un año; si ya lo hizo el anterior, suben la mitad que los precios.
+
+**Huelgas (tarea f38-t2; motor en `src/sim/huelgas.ts`, parámetros en `config/huelgas.json`):**
+
+- **Se convocan con fecha,** entre dos semanas y un mes antes, y salen en la agenda. Son generales o de un sector: transportes, sanidad, educación, industria, energía o campo. Como mucho hay dos convocadas a la vez y, entre dos que no son por una ley, pasan al menos dos meses y medio.
+- **Por qué:** una ley laboral, una reforma de las pensiones u otra medida que molesta a los sindicatos; sueldos que pierden frente a los precios; recortes en un servicio público; mucho paro, o una mala relación con el Gobierno. Las que son contra una ley se hacen antes de que se vote y, si la siguen muchos, le quitan votos.
+- **Seguimiento:** depende de la fuerza de los sindicatos, del malestar del país y del motivo. De quienes la siguen se descuentan los servicios mínimos, y lo que queda es la actividad que para: daña la economía, quita popularidad y empeora el servicio de ese sector.
+- **Antes del día se puede (decisiones del jugador, 25/12/2026):**
+  - *ceder:* retirar la ley, subir los sueldos del sector para siempre o dar ayudas una vez. Se desconvoca, y molesta a los empresarios;
+  - *reunirse con los sindicatos:* un acuerdo de paz social desconvoca todas; el pacto de una ley, la suya;
+  - *servicios mínimos:* con más, para menos el país y los sindicatos se molestan. Donde hay Parlamento, por encima del 50 % un tribunal los puede anular;
+  - *campaña de opinión:* cuesta dinero y puede salir bien o mal, sobre todo según la popularidad;
+  - *prohibirla:* cuesta popularidad (más donde hay Parlamento) y la relación con los sindicatos. A veces se hace igual, con menos seguimiento y riesgo de disturbios.
+- **El día de la huelga** se puede responder como a cualquier protesta (negociar, ceder, reprimir o esperar).
+- **Pantalla «Economía › Trabajo › Huelgas»:** fuerza y opinión de los sindicatos, riesgo de huelga en un año, las convocadas con lo que pararían y sus opciones, y las últimas.
+- En los demás países las huelgas ocurren sin convocatoria, según las mismas causas.
 
 ### 6.14 Sociedad, grupos sociales y opinión pública
 
@@ -1175,6 +1801,35 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **Pantalla:** en «Migración», los refugiados que se acogen, lo que cuestan y, de cada país con el que se puede acordar algo, lo que traería, la probabilidad sin nada a cambio y el botón para reunirse.
 
 **Audiovisual (tarea f35-t4):** «Ver cómo cambia» pasa la pirámide de edades por todos los años hasta 2050; los que huyen se ven en el mapa con una línea hacia cada país y la cifra; el puesto fronterizo de la ventana cambia con lo que se decide; iconos de refugiados, familia y nacimientos, y cuatro sonidos.
+
+### 6.14 ter Las regiones de cada país (Fase 36)
+
+Los 203 países con regiones reparten entre ellas su población. De cada región se sabe cuántos viven en ella, su renta frente a la media del país y la parte que vive en ciudades. **La suma de las regiones es siempre la población del país.**
+
+**Cada mes:**
+- Lo que nace y muere se reparte según los habitantes; los que llegan de otros países van más a las regiones con más renta.
+- La gente cambia de región hacia las que tienen más renta y más ciudad, más deprisa en los países con menos renta. Una región que ya ha crecido mucho atrae menos (vivienda, servicios llenos).
+- Las ciudades crecen, y más deprisa cuanto más crece la economía.
+- El paro de cada región depende de su renta; la media es la del país.
+
+**A dónde va la inversión pública.** Una palanca de −100 (concentrar en las grandes ciudades) a +100 (repartir por las regiones con menos renta). Cambia poco a poco, un 8 % al mes.
+- **Concentrar:** la economía crece algo más hasta que la diferencia entre regiones ha subido un tercio; a cambio, las regiones con menos renta se vacían, la vivienda se encarece, hay más desigualdad y baja la cohesión.
+- **Repartir:** las rentas se acercan, se va menos gente y sube la cohesión; a cambio, la economía crece algo menos.
+- Lo critican las regiones que salen perdiendo, según cuánta gente vive en ellas.
+
+**Plan para una región.** Empresas, ayudas y obras durante cuatro años, en tres tamaños (1,2 %, 2,5 % y 4,5 % al año de lo que produce la región), tres a la vez como mucho.
+- Da empleos mientras dura, sube la renta de la región y se va menos gente (o vuelve).
+- Lo que se aprovecha depende de la administración territorial: con una mala, dos tercios del dinero se pierden.
+- Gusta en la región y se critica en las demás, más si la región ya tiene una renta alta.
+- Al acabar se van los empleos que pagaba el Estado y queda lo que la región ha crecido. Retirarlo antes cuesta popularidad.
+
+**Cohesión territorial** (de 0 a 100; 50, como en 2010): sube si las rentas se acercan, si las regiones pierden menos gente, si se reparte la inversión y con los planes. Mueve la popularidad cada mes, la desigualdad y la opinión de los presidentes de las regiones.
+
+**Pantalla (Política › Regiones):** cifras del territorio; mapa de las regiones por población, renta o paro; la región elegida, con su plan y lo que cambiaría en cuatro años; la palanca de la inversión, con su efecto en ocho; y la tabla de todas. En el mapa del mundo hay una capa de cambio de población desde 2010, y las de riqueza, población y densidad usan los habitantes de ahora, también en la ficha de cada región.
+
+**Audiovisual (tarea f36-t3):** los movimientos entre regiones se ven en el mapa con líneas de puntos que van de la que pierde gente a la que la gana, más gruesas cuanta más gente se mueve: en el mapa pequeño de la pantalla y, con la capa de cambio de población, en el mapa del mundo, con lo que gana cada región al año. «Ver diez años» hace pasar los años en el mapa pequeño con la inversión como está en la palanca. Iconos del reparto, de los planes y del movimiento, y tres sonidos.
+
+**La IA** cambia el reparto si las regiones están descontentas o si la economía no crece, y ayuda a la región que más gente pierde si sus cuentas lo permiten.
 
 ### 6.15 Partidos, parlamento y elecciones
 
@@ -1266,11 +1921,64 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 
 ### 6.19 Diplomacia y organizaciones internacionales
 
-- **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas.
-- **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos.
+- **Relaciones bilaterales** de −100 a +100, según ideología, comercio, historia, alianzas, incidentes y ayudas (hechas: v0.59.0).
+- **Acciones:** abrir o cerrar embajadas, visitas oficiales, cumbres, tratados (comercio, defensa mutua, no agresión, cooperación tecnológica o energética, extradición), ayuda al desarrollo, préstamos, sanciones, expulsión de diplomáticos, reconocer o no a un Estado, mediar en conflictos (hechas: v0.60.0).
 - **Organizaciones (estado de 2010):** ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, Unión Africana, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial, OMC.
   - Votaciones (resoluciones de la ONU, sanciones, adhesiones), requisitos de entrada y beneficios u obligaciones (fondos de la UE, defensa colectiva de la OTAN, cuotas de la OPEP…).
 - **Imagen internacional:** derechos humanos, democracia, fiabilidad. Afecta a la inversión, el turismo y los apoyos.
+
+**Relaciones e imagen (v0.59.0), en Mundo › Diplomacia.** La relación entre dos países es una suma, y cada punto tiene su motivo:
+
+- **Lo de 2010:** lo que votan en las Naciones Unidas, las libertades de cada uno, sus alianzas, las amistades y los conflictos
+  conocidos, lo que comercian y si son de la misma región.
+- **Lo que pasa en la partida:** tratados, sanciones, ayuda en las emergencias, préstamos, la imagen de los dos y lo que cada uno
+  recuerda. Lo que se le hace a un país también lo notan sus aliados y sus rivales.
+- **Para qué sirve:** contratos, tratados, préstamos, inversión, ayuda en las emergencias y votos en la Unión.
+
+**Imagen internacional**, de 0 a 100. Empieza en la de 2010 (Canadá, 85; España, 77; Rusia, 47; Corea del Norte, 8) y se mueve
+despacio hacia lo que sale de sumar los motivos:
+
+- **La bajan** los impagos, la represión, los disturbios, la corrupción, quitar empresas sin pagar, romper contratos y tratados,
+  cerrar la frontera a quien huye y las sanciones de otros, sobre todo si pesan mucho en el mundo.
+- **La suben** ayudar a otros países, acoger refugiados, las leyes contra la corrupción, cumplir lo que se firma y los logros. Lo
+  que se repite mucho cuenta hasta un límite. Todo se va olvidando, y si no pasa nada no mejora sola.
+- **Para qué sirve:** frente a la de 2010, atrae o aleja a las empresas de fuera (hasta 7 puntos), cambia lo que se vende y los
+  turistas que llegan, y mejora o empeora la relación con todos, más con los países con más libertades.
+
+**Decisiones**
+
+- **Países prioritarios,** hasta tres: hasta 16 puntos más en dos años y medio. Cuestan dinero cada mes y bajan la relación con sus
+  rivales. Si se dejan, se pierde lo ganado y lo recuerdan.
+- **Pronunciarse** cuando pasa algo grave en otro país, una vez por asunto y en 50 días: 7 puntos más o menos con él, y algo con
+  sus aliados y sus rivales. Apoyar a quien reprime cuesta imagen; criticarlo da un poco. Se ve antes de decidir.
+- **Campañas de imagen** de un año, de tres tamaños. Con una mala situación, dan mucho menos.
+- Si el Gobierno del jugador reprime una protesta, los países con más peso y más libertades lo critican.
+
+Se avisa de la imagen solo si cambia 5 puntos en medio año. Los demás países se mueven por las mismas reglas y a veces pagan una
+campaña. La capa «Relaciones» del mapa enseña cómo se lleva cada país con el que se escoja. Los parámetros están en
+`src/sim/config/relaciones.json` e `imagen.json`.
+
+**Acciones diplomáticas (v0.60.0), en Mundo › Diplomacia y Mundo › Pactos y conflictos**
+
+- **Embajadas:** ninguna, pequeña, mediana o grande en cada país. Empiezan como en 2010. Cada tamaño de más suma 3,5 puntos a la
+  relación y un 1,8 % a las ventas, poco a poco; hacen falta diplomáticos y cuestan dinero cada mes. Cerrarlas se recuerda.
+- **Visitas oficiales:** en la agenda, con su día y un motivo: comercio (más ventas), seguridad (facilita un pacto), cultura (más
+  imagen) o acercarse (se olvidan problemas). Antes de proponerlas se ven la probabilidad de que acepten y la de que salga bien.
+  Viajar demasiado quita popularidad.
+- **Cumbres:** de 3 a 24 invitados y cuatro temas. Cada país va según su relación con quien invita y según si va un rival suyo. Con
+  un acuerdo, mejora la relación con todos y la imagen; si fracasa, baja.
+- **Pactos:** no agresión, defensa mutua, tecnología, energía y extradición. El otro país contesta en un mes; los importantes los
+  vota el Parlamento. La defensa molesta a los rivales del aliado y obliga a ayudarle; romper un pacto se recuerda y baja la imagen.
+- **Ayuda:** dinero o alimentos a países más pobres, y perdonarles deuda. Con mucho paro sienta peor, y donde hay pocas libertades
+  una parte se puede perder. Los países con menos dinero también la pueden pedir, a cambio de algo de imagen.
+- **Presión, en tres pasos:** llamar al embajador, expulsar diplomáticos y romper relaciones. El otro país puede hacer lo mismo o
+  ceder si hay un motivo. Sin relaciones se vende un 10 % menos y no se firma nada.
+- **Estados en disputa:** siete. Reconocer uno mejora la relación con él y con quienes lo apoyan, y el país que lo considera suyo
+  responde.
+- **Mediar** entre dos países enfrentados: tarda, cuesta dinero y puede fracasar. Si sale bien, baja la tensión y sube la imagen.
+
+Los demás países hacen lo mismo entre ellos, con poca frecuencia. Las visitas, las cumbres y las firmas tienen su escena, que se abre
+al pulsar la noticia. Los parámetros están en `src/sim/config/diplomacia.json`, `pactos-paises.json` y `tension.json`.
 
 ### 6.20 Ejército y guerras
 
@@ -1294,7 +2002,36 @@ El jugador también puede **apoyar movimientos independentistas en otros países
 - **Indicadores:** criminalidad, tasa de homicidios, terrorismo, población penitenciaria, corrupción (0–100), independencia judicial, confianza en la policía.
 - **Terrorismo:** grupos activos en 2010 con su capacidad y objetivos. Atentados con impacto en la opinión pública y la economía.
 - **Corrupción:** reduce la eficacia del gasto (una parte se pierde), provoca escándalos que afectan a ministros y partidos, y se combate con fiscalía, tribunales y transparencia.
-- **Servicios de inteligencia (lo básico, en la Fase 60; el resto, en la v1.3):** espionaje, contraespionaje, operaciones encubiertas, robo de tecnología, desestabilización y ciberataques.
+- **Servicios de inteligencia (hechos en la v0.61.0; el resto, en la v1.3):** espionaje, contraespionaje, operaciones encubiertas, robo de tecnología, desestabilización y ciberataques.
+
+**Servicios secretos (v0.61.0), en Ejército › Servicios secretos**
+
+- **El servicio:** un nivel de 0 a 100 que tiende poco a poco a lo que se gasta en él, con cinco escalones de medios y su coste al
+  mes. Tiene agentes: se forman en unos meses, cuestan dinero y se reparten entre proteger el país, trabajar en otros y las
+  operaciones. Cada país empieza con su servicio de 2010.
+- **En otros países:** los agentes consiguen contactos (0–100 %), poco a poco y más despacio donde es difícil. Con más contactos se
+  sabe más: su dinero, cómo está su Gobierno, lo que quiere al negociar (ayuda en contratos, pactos y tratados), lo que prepara
+  contra el país y su tecnología. También los pueden detener. El informe de cada país se abre como una carpeta, con tachado lo que
+  no se sabe.
+- **Operaciones en otro país:** sobornar a cargos, desacreditar a su Gobierno, dar dinero a sus protestas, copiar su tecnología,
+  sabotear y atacar por internet. **Dentro del país:** vigilar o desacreditar a la oposición y callar a la prensa, con más riesgo
+  cuanto más libre es el país. Antes de empezar se ven el coste, los meses, la probabilidad de que salga bien, la de que se
+  descubra y lo que pasaría; se puede ir con prisa o con cuidado. Cada una da algo que se nota: votos, contratos, clientes,
+  productividad, un Gobierno que cede antes u otro nuevo.
+- **Si se descubre:** un mes para negarlo (se cree o no), reconocerlo o cesar al jefe del servicio. Baja la relación, la imagen y la
+  popularidad, y el otro país puede aumentar la presión. Sin respuesta, es peor.
+- **Contraespionaje:** los demás también espían, más los rivales y los que tienen mejor servicio, y no se avisa de ello. Pueden
+  robar tecnología, desacreditar al Gobierno, pagar protestas, sabotear o atacar por internet. Con más agentes que protejan el
+  país se los descubre antes, sus ataques salen peor y se sabe quién ha sido. A los descubiertos se los expulsa, se los detiene o
+  se los vigila (dan contactos en su país, pero se pueden dar cuenta).
+- **Presos:** los agentes detenidos de los dos lados se pueden cambiar, soltar o traer pagando. Un ataque con autor conocido es un
+  motivo para presionar a ese país, que puede ceder y prometer que no volverá a espiar en tres años.
+- **Los demás países** también se espían entre ellos, con poca frecuencia. En junio de 2010 Estados Unidos detiene a diez agentes de
+  Rusia, y en septiembre Irán sufre un ataque por internet.
+
+Las noticias tienen su escena nocturna (una farola, una sala de ordenadores, las torres de la luz, una furgoneta que escucha o un
+puente) y un botón que lleva a donde se decide. Los parámetros están en `src/sim/config/secretos.json`,
+`operaciones-secretas.json` y `contraespionaje.json`.
 
 ### 6.21 bis Calidad de los servicios (v0.23.0)
 
@@ -1357,6 +2094,11 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
 - Cada sección se abre por la primera pestaña que ya tiene contenido y recuerda la última que se miró; las vacías se ven apagadas.
 - En la lista, cada ministerio lleva la calidad de su servicio. A la derecha: las cifras del país con su tendencia, lo decidido que aún no vale con su día y los accesos a Presupuesto, Impuestos, Deuda, Economía y Efectos.
 - La barra superior enseña las mismas cifras con el despacho cerrado.
+- **Desplegables (v0.61.1, petición del jugador, 27/12/2026):** cuando una sección trata de varias cosas iguales (organizaciones, países, regiones, sectores, recursos, personajes, socios…), se escogen en la lista de la izquierda, debajo de su sección, y las pestañas del centro son **solo las de lo escogido**. La cabecera lo dice («Organizaciones › Unión Europea»). Reglas para todas las pantallas que vengan:
+  - Primero va lo del país (sus organizaciones, sus regiones) o lo más útil; lo demás, en grupos recogidos o en una lista.
+  - Lo que es de todos a la vez va en la primera línea, «General», con sus propias pestañas.
+  - Cada línea lleva una cifra (la relación, lo que pesa, la opinión…) y un punto naranja si espera una decisión.
+  - Los enlaces de noticias, avisos, agenda y mapa abren directamente la línea y la pestaña que tocan.
 
 **Pantallas**
 1. **Inicio:** nueva partida, cargar, ajustes, enlace a la Hoja de ruta, versión del juego.
@@ -1366,7 +2108,7 @@ Las ventanas flotantes quedan para lo que no es gobernar (guardar, cargar, aviso
    - **Mapa vivo:** relieve sombreado y fondo oceánico, ríos y lagos, ciudades y, según avance el juego, infraestructuras, unidades, rutas comerciales y efectos (crisis, protestas, combates, desastres). Más detalle cuanto más se acerca el jugador.
    - **Modos de mapa:** el mismo mapa con distintas capas, cada una con su leyenda. Riqueza (de más rico a más pobre), población (total o densidad), crecimiento, paro, deuda, inflación y recursos llegan con el sistema de capas (Fase 6); la capa se elige en un desplegable que se abre con un clic o con la tecla C, y al acercarse, las de riqueza y población colorean también las regiones; relaciones, organizaciones y alianzas, comercio, energía, independentismo, conflictos, militar y elecciones llegan con su sistema.
    - Barra superior: fecha, controles de tiempo, tesorería, popularidad, alertas.
-   - Barra de menú: Gobierno · Economía · Política · Mundo · Ejército · Más, con atajo de teclado para cada sección. **Decisión del jugador (16/11/2026, ajuste f7-a4 de la v0.8.2, sustituye a la de la v0.8.1):** barra grande abajo, como en los simuladores geopolíticos de PC, con 8 apartados y sin «Más»: **Gobierno** (Presidencia, Consejo de Ministros, Presupuesto, Impuestos), **Ministerios** (los 19 ministerios de la sección 6.4; Presidencia va en Gobierno), **Política** (Parlamento, Leyes, Partidos y elecciones, Sociedad, Población, Regiones), **Economía** (Economía, Sectores y empresas, Comercio), **Mundo** (Diplomacia, Organizaciones), **Ejército** (Fuerzas armadas, Equipamiento, Bases, Guerras), **Investigación** e **Informes** (Noticias, Informe del mes, Historial de la partida, Comparador). Cada apartado abre una sub-barra encima con sus elementos y cada elemento abre su ventana (Investigación, directamente). Cada ministerio tiene su ventana con resumen, presupuesto, leyes del departamento, acciones e infraestructuras. Todo está vacío hasta su fase, con el aviso de en qué fase se llena cada pestaña. Atajos: la letra subrayada (G, I, P, E, U, J, V y N; la M sigue siendo silenciar y la C, elegir la capa).
+   - Barra de menú: Gobierno · Economía · Política · Mundo · Ejército · Más, con atajo de teclado para cada sección. **Decisión del jugador (16/11/2026, ajuste f7-a4 de la v0.8.2, sustituye a la de la v0.8.1):** barra grande abajo, como en los simuladores geopolíticos de PC, con 8 apartados y sin «Más»: **Gobierno** (Presidencia, Consejo de Ministros, Presupuesto, Impuestos), **Ministerios** (los 19 ministerios de la sección 6.4; Presidencia va en Gobierno), **Política** (Parlamento, Leyes, Partidos y elecciones, Sociedad, Población, Regiones), **Economía** (Economía, Sectores y empresas, Comercio), **Mundo** (Diplomacia, Organizaciones), **Ejército** (Servicios secretos —desde la v0.61.0—, Fuerzas armadas, Equipamiento, Bases, Guerras), **Investigación** e **Informes** (Noticias, Informe del mes, Historial de la partida, Comparador). Cada apartado abre una sub-barra encima con sus elementos y cada elemento abre su ventana (Investigación, directamente). Cada ministerio tiene su ventana con resumen, presupuesto, leyes del departamento, acciones e infraestructuras. Todo está vacío hasta su fase, con el aviso de en qué fase se llena cada pestaña. Atajos: la letra subrayada (G, I, P, E, U, J, V y N; la M sigue siendo silenciar y la C, elegir la capa).
    - **Capas del mapa:** político, alianzas, relaciones con mi país, PIB per cápita, crecimiento, paro, deuda, energía (mix y apagones), recursos, independentismo por región, conflictos, militar y elecciones.
    - Al pasar el ratón por un país se ve su nombre y sus datos clave; un clic abre su ficha y el clic derecho, un menú de acciones (diplomacia, comercio, ejército).
 4. **Consejo de Ministros** (Fase 29): el orden del día (propuestas, desacuerdos y lo que está pendiente de una votación), los ministros (retratos con su competencia, ocho candidatos y la previsión de los cambios) y la tabla de ministerios con su indicador principal y sus alertas. Las prioridades, las campañas y las uniones de ministerios están en Presidencia › Acciones.
@@ -2096,10 +2838,9 @@ La ficha y el panel del país pasan a los componentes nuevos en la Fase 8, que r
 
 **Firmas (f34-a3; `src/sim/firmas.ts`):**
 
-- **Con fecha:** un acuerdo comercial se acuerda en la reunión y se firma a los 30 días, en día laborable. Hasta entonces no cambia nada y no se puede pedir otro al mismo país. Los demás acuerdos valen desde la reunión.
+- **Con fecha:** un acuerdo migratorio se acuerda en la reunión y se firma a los 30 días, en día laborable. Hablar de comercio abre, desde la Fase 57, la negociación de un tratado (6.10 ter). Hasta entonces no cambia nada y no se puede pedir otro al mismo país. Los demás acuerdos valen desde la reunión.
 - **Puede no firmarse:** si la opinión de la otra parte baja más de 8 puntos antes de ese día (una amenaza, una promesa rota…), no firma y se pierden 0,8 puntos de popularidad. En «Compromisos» se ve la opinión de hoy y la mínima.
 - **Anularla** baja su opinión 6 puntos durante un año y la palabra del Gobierno, 4.
-- **Tiene un límite:** cada acuerdo comercial en vigor deja en el 80 % lo que aporta el siguiente, para que firmar con todos los países no sea crecer sin fin.
 - **El día de la firma** no para la partida: llega una tarjeta con «Ver la firma», que enseña el documento con las dos banderas, las dos firmas (cada persona tiene la suya) y lo que cambia en cada país. Dos sonidos propios: se firma y no se firma.
 
 **Fechas importantes (f34-a3; `src/sim/fechas-senaladas.ts`):** la agenda enseña también, cada una con su icono y un botón que lleva a donde se decide: votaciones, decisiones de los tribunales, firmas, reuniones del banco central sobre los tipos de interés (solo las que influyen en el país), fin del mandato de su gobernador, entrada en vigor de cambios del presupuesto y de los impuestos, vencimientos de deuda, fin de las medidas de los ministerios, plazos de las promesas, de las peticiones y de las respuestas a una emergencia, y fin de los acuerdos. Las votaciones y las firmas pasadas se quedan seis meses en el calendario. Al pasar el ratón por la fecha de la barra salen las tres próximas. Las reuniones de los demás organismos llegan con ellos (Fase 61).
@@ -2123,11 +2864,13 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Hecho cuando:** la demografía evoluciona de forma creíble.
 
 #### Fase 36 — v0.37.0 · Población por región
-**Objetivo:** la población se reparte y se mueve dentro de cada país.
+**Objetivo:** la población se reparte y se mueve dentro de cada país (6.14 ter).
 **Tareas**
-1. Población por región y urbanización.
-2. Pantalla de población y capa del mapa.
+1. Población por región y urbanización, con el reparto de la inversión y los planes para una región.
+2. Pantalla de las regiones, ficha de cada región y capa del mapa.
 3. **Audiovisual:** flujos migratorios animados en el mapa.
+
+**Decisiones del jugador (25/12/2026):** se puede ayudar a una región que pierde habitantes (cuesta dinero y las demás lo critican) y repartir la inversión pública entre las grandes ciudades y las regiones con menos renta.
 
 **Tests:** la suma de la población de las regiones es igual a la del país en todo momento.
 **Prueba en el PC:** ver en la capa de población cómo crecen las capitales en 5 años.
@@ -2249,7 +2992,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 3. **Audiovisual:** animación del flujo eléctrico en la red y efecto visual y sonoro de los apagones.
 
 **Tests:** cerrar centrales sin reponer capacidad provoca subida de precios y apagones.
-**Prueba en el PC:** cerrar todas las nucleares y observar el resultado en un año.
+**Prueba en el PC:** cerrar todas las nucleares y observar la previsión y el resultado con los años.
 **Hecho cuando:** la energía limita y encarece la economía de forma realista.
 
 #### Fase 47 — v0.48.0 · Combustibles y pantalla de Energía
@@ -2297,6 +3040,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 1. Reservas y producción por país y región (datos de 2010), completando la producción de hierro, níquel y tierras raras que faltó en la Fase 1.
 2. Agotamiento, exploración y descubrimientos.
 3. **Audiovisual:** iconos de los 18 recursos y capa de recursos en el mapa.
+4. Pantalla «Recursos»: minas, búsquedas, bosques y pesca.
 
 **Tests:** producir agota las reservas; ningún país produce un recurso del que no tiene reservas.
 **Prueba en el PC:** ver en la capa de recursos dónde están el petróleo y el litio.
@@ -2338,19 +3082,19 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 54 — v0.55.0 · Empresas
 **Objetivo:** empresas agregadas, públicas y privadas.
 **Tareas**
-1. Empresas agregadas por sector y país (públicas y privadas).
-2. Nacionalizar, privatizar, rescatar y crear empresas públicas.
+1. Las grandes empresas de cada país, públicas y privadas; las demás, agregadas en su sector.
+2. Nacionalizar, privatizar, dar órdenes, rescatar y crear empresas públicas.
 3. **Audiovisual:** emblemas genéricos de empresas por sector (sin logotipos reales).
 
 **Tests:** nacionalizar pasa los beneficios de la empresa al presupuesto.
-**Prueba en el PC:** nacionalizar el sector eléctrico y ver el impacto en el presupuesto y los precios.
+**Prueba en el PC:** comprar una empresa, pedirle que baje los precios y ver el impacto en el presupuesto y en lo que gana.
 **Hecho cuando:** el Estado puede ser empresario.
 
 #### Fase 55 — v0.56.0 · Inversión extranjera y fusiones
 **Objetivo:** las empresas responden al entorno.
 **Tareas**
-1. Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25).
-2. Autorizar o bloquear fusiones (básico).
+1. Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25). Ofertas a las que buscan sitio y campañas para traerlas.
+2. Autorizar, condicionar o bloquear fusiones y compras desde fuera, y cerrar sectores.
 3. **Audiovisual:** animación en el mapa de inversiones, nacionalizaciones y deslocalizaciones.
 
 **Tests:** con la energía cara o con riesgo político, se van más empresas.
@@ -2361,10 +3105,10 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Objetivo:** flujos comerciales entre países (6.10).
 **Tareas**
 1. Matriz de comercio bilateral inicial (datos de 2010 o modelo de gravedad).
-2. Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones.
+2. Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones. Misiones comerciales para abrir mercados y seguro para los exportadores (decisión de esta fase).
 3. **Audiovisual:** líneas animadas de los flujos comerciales en el mapa.
 
-**Tests:** el comercio inicial de cada país cuadra con su comercio de 2010 en % del PIB.
+**Tests:** el comercio inicial de cada país cuadra con su comercio de 2010 en % del PIB; si un gran cliente entra en crisis, bajan las ventas y la producción; una misión puede salir mal y se paga igual.
 **Prueba en el PC:** ver en el mapa los principales socios de España.
 **Hecho cuando:** el comercio conecta las economías del mundo.
 
@@ -2372,7 +3116,7 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Objetivo:** aranceles, tratados y sanciones.
 **Tareas**
 1. Contratos de exportación e importación, como en Power & Revolution (decisión del jugador, 24/12/2026): se negocia un producto, una cantidad, un precio y una duración, y solo se puede vender lo que se tiene almacenado, lo que se produce o lo que se prevé producir. Si después no se produce lo vendido, hay que comprarlo fuera o incumplir. Sustituyen al acuerdo comercial general de la Fase 34.
-2. Aranceles por categoría, cuotas y subvenciones a la exportación.
+2. Aranceles por categoría, cuotas y subvenciones a la exportación; respuestas de los demás y denuncias ante la OMC; en las uniones aduaneras, con votación.
 3. Tratados de libre comercio y uniones aduaneras, embargos y sanciones, y pantalla «Comercio» con los socios principales y las dependencias.
 4. **Audiovisual:** iconos de los bienes comerciados.
 
@@ -2419,8 +3163,9 @@ Parámetros en `src/sim/config/reuniones.json`.
 **Objetivo:** el orden internacional de 2010.
 **Tareas**
 1. ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010.
-2. Votaciones, adhesiones, salidas y expulsiones.
-3. **Audiovisual:** emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada.
+2. Propuestas y votaciones, con lo que votaría cada país y cómo convencerlo; las reuniones salen en la agenda.
+3. Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización.
+4. **Audiovisual:** emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada.
 
 **Tests:** los miembros de cada organización coinciden con los de 2010.
 **Prueba en el PC:** proponer sanciones en el Consejo de Seguridad y ver el veto.
@@ -3273,6 +4018,137 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 24/12/2026 | Demografía (Fase 35): política migratoria con palancas y acuerdos con otros países, cuatro medidas de población, decisión ante cada llegada grande de refugiados y ritmo real con proyección. | Respuestas del jugador al plan de la fase. |
 | 24/12/2026 | La migración cuadra en todo el mundo (quien cierra desvía llegadas a los demás) y hay un índice de convivencia que mueve la popularidad y las protestas (Fase 35). | Que cada palanca tenga ventajas y costes, y que lo que decide un país se note en los otros (pilar 9). |
 | 24/12/2026 | Los refugiados van sobre todo a los países vecinos, y lo que un país no acepta va a los demás. Se añade el acuerdo de enviar trabajadores, que solo sirve si hay empleos sin cubrir, y la promesa de dar más visados (Fase 35). | Que ninguna opción sea gratis y que también haya algo que ganar. |
+| 25/12/2026 | Regiones (Fase 36): planes para una región que pierde habitantes y palanca para repartir o concentrar la inversión, con un índice de cohesión territorial. | Respuestas del jugador al plan de la fase. |
+| 25/12/2026 | Mercado laboral (Fase 37): una ley con nueve medidas y sus consecuencias, que se puede pactar antes con los sindicatos o los empresarios para tener más votos y evitar huelgas. | Respuestas del jugador al plan de la fase. |
+| 25/12/2026 | Pensiones (Fase 38): una reforma con cinco medidas, votada y que se puede pactar, con la proyección a veinte años y la satisfacción de los mayores. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Huelgas (Fase 38): se convocan con fecha y, antes, se puede negociar o ceder, fijar los servicios mínimos, prohibirlas o hacer una campaña de opinión. | Respuestas del jugador al plan de la fase. |
+| 25/12/2026 | En las fases siguientes, las preguntas de diseño se escriben al terminar cada fase, pero el trabajo sigue con la opción recomendada; si el jugador responde otra cosa, se cambia. | Petición del jugador: «Lanzar estas preguntas pero sin parar». |
+| 25/12/2026 | Sanidad (Fase 39): el modelo sanitario se cambia con una ley de dos palancas (cobertura y centros concertados), con tres sistemas de partida; el copago sigue entre las tasas del ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Personal sanitario (Fase 39): plazas para estudiar, incentivo salarial y contratación en otros países, sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Listas de espera (Fase 39): dependen de la calidad, el personal, las camas y el modelo, y se acortan con el plan de choque que ya existía entre las acciones del ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Epidemias (Fase 40): se combaten con niveles de restricciones, fronteras y rastreo, que frenan los contagios, cuestan producción y cansan. Se aplican sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Vacunas (Fase 40): se paga la investigación, se compran dosis (al precio normal o pagando más) y se elige a quién se vacuna primero. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Frecuencia de las epidemias (Fase 40): brotes pequeños casi todos los años y una pandemia cada bastantes años. El suceso «Epidemia» de la Fase 23 pasa a llamarse «Brote infeccioso»: es una emergencia local. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Educación (Fase 41): la edad obligatoria y los centros concertados se cambian con una ley que se vota; los profesores, sus sueldos y las plazas, sin votación. Las tasas y las becas siguen en el Ministerio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Efectos de la educación (Fase 41): con tiempos reales. El gasto en educación deja de mejorar el crecimiento de un año para otro y pasa a hacerlo durante décadas, según se renuevan los trabajadores. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Infraestructuras (Fase 42): se decide cuánto se conserva cada tipo y qué se repara en cada región, desde la pestaña «Infraestructuras» de su ministerio y sin votación. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Falta de conservación (Fase 42): envejecen durante años, en mal estado se cierra una parte y, si se dejan caer, hay cierres de urgencia que quitan popularidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Encargo de las obras (Fase 43): no se elige contrato ni hay concurso; la obra se pide y empieza ese mismo mes. | Decisión del jugador. |
+| 25/12/2026 | Corrupción en una obra (Fase 43): la obra se para y se decide si continúa la misma empresa o se contrata otra. | Decisión del jugador. |
+| 25/12/2026 | Quién lleva las obras (Fase 43): el jugador, una a una; el ministro no las hace por su cuenta. | Decisión del jugador. |
+| 25/12/2026 | Transporte (Fase 44): se construyen conexiones entre dos regiones, que se ven en el mapa, y puertos, aeropuertos y metro en cada región. | Decisión del jugador. |
+| 25/12/2026 | Pago del transporte (Fase 44): lo paga el Estado o lo hace una empresa a cambio de cobrar peajes durante años. | Decisión del jugador. |
+| 25/12/2026 | Centrales eléctricas (Fase 45): el Estado construye las suyas y da permisos, ayudas o prohibiciones a las empresas. | Decisión del jugador. |
+| 25/12/2026 | Conexión de cada región (Fase 44): un índice de 0 a 100 con sus enlaces, carreteras, metro, puertos, aeropuertos y pasos de frontera. Cambia la producción, las ventas al exterior, la renta y la gente que atrae. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Uso de los enlaces (Fase 44): se ve el previsto antes de empezar, y el real se conoce al inaugurar. Un enlace que usa poca gente une poco y cuesta lo mismo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Peajes (Fase 44): 25 años; el Estado puede rescatarlos en cualquier momento, y la empresa puede quebrar si pasa poca gente. También valen para el metro, los puertos y los aeropuertos. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Obras heredadas (Fase 44): las líneas de alta velocidad que estaban en obras en 2010 continúan y no son un gasto nuevo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Maquetas de las obras (Fase 43): en perspectiva isométrica y en dos dimensiones, dibujadas con código, en lugar de 3D. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Sección nueva Política › Infraestructuras (Fase 43): junta las obras y los edificios de todos los ministerios. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Electricidad (Fase 45): si falta, primero se compra a los vecinos; lo que no se cubre baja la producción y quita popularidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Ayudas a las centrales (Fase 45): tres niveles que se pagan durante 15 años por cada central nueva. Dejar de pagar lo prometido ahorra dinero y quita confianza y popularidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Cierre de un tipo de central (Fase 45): en 5, 10 o 20 años, con una compensación mayor cuanto menor es el plazo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Pantalla de la electricidad (Fase 45): pestaña «Energía» en Política › Infraestructuras, la misma que en el Ministerio de Energía. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Accidentes nucleares (Fase 45): solo donde hay centrales nucleares, con más riesgo si son muchas o están en mal estado. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Precio de la electricidad (Fase 46): el Gobierno elige entre el mercado, una tarifa o un precio máximo. Con una tarifa por debajo de lo que cuesta, el Estado paga la diferencia. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Cortes de electricidad (Fase 46): si falta, se elige si se corta por turnos, primero a la industria o primero a los hogares. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Red eléctrica (Fase 46): las líneas entre regiones y con otros países tienen un máximo; se construyen y se amplían como las demás obras. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Apagones (Fase 46): dejan de ser solo mala suerte. Dependen del estado de las líneas, de lo llenas que van y del margen, y se extienden por las regiones unidas. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Petróleo y gas (Fase 47): cada país gasta, saca, compra y vende. Se elige a quién se compra; si un vendedor corta, falta su parte. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Reserva de emergencia (Fase 47): se mide en días de consumo, cuesta dinero al año, cubre lo que falta y se puede vender para bajar el precio. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Búsqueda de yacimientos (Fase 47): cuesta dinero, tarda dos años y puede no encontrarse nada. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Residuos nucleares (Fase 47): se acumulan. Si no caben, las centrales paran. Se guardan en las centrales, en un almacén, bajo tierra o se envían a tratar. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 25/12/2026 | Accidentes nucleares (Fase 47): raros. Cierran parte de las centrales de una región y paran las demás unos meses. Los residuos amontonados suben el riesgo. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Internet por regiones (Fase 48): las empresas llegan a las ciudades y el Estado puede llevar la fibra o las antenas a una región. Cuenta la distancia con los países de renta parecida. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Propiedad de la red (Fase 48): varias empresas, una sola o una empresa pública, con dos años entre un cambio y otro. Ayudas o cobertura obligatoria para las empresas. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Redes 4G, 5G y 6G (Fase 48): no se instalan hasta que el Estado reparte las frecuencias, de tres maneras. No repartirlas deja atrás al país. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Control de internet (Fase 48): cuatro niveles. Menos protestas a cambio de producción, popularidad y confianza. La justicia puede anularlo donde hay elecciones. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Ciberataques (Fase 48): aumentan cada año. Un ataque fuerte bloquea un servicio, y se paga el rescate o se recuperan los datos. Atacar a otros llega en la Fase 60. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Centros de datos (Fase 48): van donde hay electricidad barata, buena conexión, internet libre o ayudas. Dan producción y gastan electricidad. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Precio de la vivienda (Fase 49): cada región tiene su alquiler y su precio de compra, según los hogares que llegan, los ingresos y lo que se construye. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Contra el alquiler caro (Fase 49): vivienda pública por regiones, límite al precio, ayudas a los inquilinos, límite a los pisos turísticos y permisos para construir, cada uno con ventajas e inconvenientes. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Personas sin hogar (Fase 49): tres maneras de atenderlas, sin programa, con albergues o con una vivienda para cada persona. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | El agua (Fase 49): cada región tiene sus ríos, sus embalses, sus pozos y su gasto. Las sequías los vacían. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Si falta agua (Fase 49): se decide a quién se corta primero, y se construyen embalses, desaladoras y depuradoras. También se decide sobre el regadío y los pozos. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Trasvases (Fase 49): entre regiones vecinas del mismo país. La región que da el agua protesta. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Recursos naturales (Fase 50): los dieciocho del diseño, con los minerales en regiones concretas y reservas que se agotan. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Producir más (Fase 50): se decide el ritmo de cada mineral y se abren o se cierran minas en las regiones que lo tienen, con empleo, ingresos, contaminación y protestas. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Buscar yacimientos (Fase 50): se elige la región y cuánto gastar; puede salir bien, regular o nada. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Bosques y pesca (Fase 50): se recuperan si no se abusa; si se abusa, se agotan y hay paro en esas regiones. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Mapa (Fase 50): una capa para todos los recursos, con un selector; en una partida sustituye a las tres de petróleo, gas y carbón. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Quién explota los recursos (Fase 51): empresas del país, de otros países o del Estado, con la parte que cobra el Estado. Pasarlas al Estado se paga a plazos o, sin pagar, trae conflicto. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | El precio de cada recurso (Fase 51): uno mundial, que cambia con lo que sacan y gastan todos los países, y con algo de azar. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | Prohibir la venta fuera y guardar reservas (Fase 51): sí; los países que compraban se enfadan y compran menos de lo demás. | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. |
+| 26/12/2026 | La ficha de un país enseña el PIB y el PIB por habitante de ahora, no los de 2010. | Fallo encontrado al revisar las pantallas. |
+| 26/12/2026 | Los sectores (v0.53.0): 28 agrupados en los siete de la economía; cada uno gasta lo que hacen los demás, materias primas y energía, y crece si el país tiene lo que necesita | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Ayudar a un sector o cobrarle un impuesto especial se adelanta de la Fase 53 a la 52, para que la fase tenga su decisión (regla 21). La 53 añade los planes de varios años y la reconversión | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Si se para un gran productor, falta en todo el mundo lo que hacía: se avisa, y se puede comprar a cualquier precio o esperar | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Los planes industriales (v0.54.0): modernizar, crear o reconvertir un sector durante 4, 6 u 8 años, en la región que se elija. Pueden salir bien, a medias o mal; al cabo de un año se sabe y se pueden reforzar o cancelar | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Los planes grandes se votan en el Parlamento, con fecha; los pequeños y medianos los aprueba el Gobierno | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Si un sector se hunde y no tiene ayuda ni plan, cierran fábricas donde más hay: más paro en esas regiones y menos popularidad | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las relaciones entre sectores se ven en su propia pestaña, con un diagrama animado | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Quedan confirmadas las opciones recomendadas de energía, telecomunicaciones, vivienda, agua, recursos naturales, sectores y planes industriales (preguntas 7 a 38) | Decisión del jugador. | 6.6 a 6.9 bis |
+
+| 26/12/2026 | Las grandes empresas (v0.55.0): las mayores de cada país, con nombre y emblema inventados; las demás, dentro de su sector. Se ve lo que ganan y por qué | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | El Estado puede comprar o vender el 25, el 51 o el 100 % de una empresa, o quedársela sin pagar, con un conflicto. Desde el 51 % decide lo que hace: ganar más, dar empleo, bajar precios o invertir | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Una gran empresa sin dinero da dos meses para decidir: prestarle, comprar una parte, buscarle comprador o dejar que cierre. La que es toda del Estado no quiebra, pero cuesta dinero todos los años | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Se pueden crear empresas públicas en el sector y la región que se elijan. Las operaciones grandes se votan en el Parlamento, con fecha | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las empresas de otros países llegan como proyectos concretos: comparan varios países y se les puede ofrecer suelo, dinero o una rebaja de impuestos; se ve la probabilidad de cada país y solo se paga si vienen | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Se puede salir a buscarlas con una campaña de un año para un sector y una región | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | El atractivo del país (de 0 a 100, con nueve motivos) decide cuántas llegan y cuántas se van. Lo que había en 2010 no mueve nada por sí solo: solo los cambios | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las grandes empresas que amenazan con irse tienen nombre, motivo y destino; si se van, cierran aquí y abren en el otro país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | Las fusiones y las compras desde fuera se autorizan, se autorizan con condiciones o se impiden. Se pueden cerrar sectores a los de fuera, con un coste en confianza y atractivo | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.9 bis, 9 |
+| 26/12/2026 | El comercio se ve socio a socio: cuánto se le vende, cuánto se le compra, de qué sectores y qué parte del total es, con una capa del mapa que lo dibuja | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Ya en esta fase se abren mercados: misiones comerciales a un país para un sector y un seguro para los exportadores. Los contratos, los aranceles y los tratados llegan en la Fase 57 | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Vender casi todo a un solo país es un riesgo: si ese país compra menos, bajan las ventas, la producción y el empleo, y los asesores avisan | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Los clientes se ganan y se pierden: lo que un país gana en un mercado lo pierden los demás que venden allí, y otros países también lo intentan | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 bis, 9 |
+| 26/12/2026 | Los contratos de comercio se negocian: producto, cantidad, precio y años; el otro país acepta, rechaza o hace una contraoferta, y también propone. Solo se vende lo almacenado, lo que se produce o lo que se prevé producir | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Si no hay bastante para cumplir un contrato, se compra fuera lo que falta o se paga una multa y se pierde confianza | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Los aranceles se ponen por grupos de productos, para todos o para un país, con cuotas y ayudas a la exportación. Los demás pueden responder o denunciar ante la OMC | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | En una unión aduanera los aranceles, los tratados y las sanciones los decide la unión: cada país propone y vota; fuera de ella, decide cada país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Los tratados de libre comercio se negocian por capítulos y rondas y los vota el Parlamento. Las sanciones tienen tres niveles, hasta el embargo, y cuestan a los dos | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 ter, 9 |
+| 26/12/2026 | Hablar de comercio con el líder de otro país (Fase 34) abre la negociación de un tratado; ya no da una mejora fija de la producción | Lo sustituyen los contratos y los tratados. | 6.24, 6.10 ter |
+| 26/12/2026 | El comercio se cuenta por productos: de 28 a 59, y cada país vende los suyos (vino, café, chips, barcos, viajes de turistas…) | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Cada producto tiene su precio en el mundo, que cambia con las cosechas, con lo que cuesta hacerlo y con lo que falta; a cada país le conviene o le perjudica según lo que venda y compre | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Pantalla «Mercado mundial» con el precio de cada producto, quién lo vende, quién lo compra y el puesto del país, y resumen del comercio con lo que conviene mirar | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | El menú de Economía separa «Comercio» (resumen, mercado mundial, contratos y socios) de «Política comercial» (abrir mercados, aranceles y tratados) | Con todo junto no cabían las pestañas. | 6.10 bis, 6.10 ter, 6.10 quater, 7 |
+| 26/12/2026 | Contratos más completos: precio fijo, según el del mundo o con mínimo y máximo; cantidad que crece cada año; exclusividad; se pueden renovar y cambiar, y el otro país también lo pide | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 ter, 6.10 quater, 9 |
+| 26/12/2026 | Concursos: se publica lo que se quiere vender o comprar, llegan ofertas de varios países y se comparan; los demás países también los convocan y hay que competir en precio | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Se puede limitar o prohibir la exportación de un producto: baja el precio en el país, pero se vende menos, los productores pierden y los clientes lo recuerdan; los demás países también lo hacen | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Los límites de los demás países solo afectan a la comida básica y los ponen los países en los que comer pesa mucho en lo que gana cada familia | Así pasó con los cereales en 2010; un país rico no prohíbe vender vino por una mala cosecha. | 6.10 quater |
+| 26/12/2026 | El comercio lejano va en barco por ocho canales y estrechos que se pueden cortar (accidentes, falta de agua, disturbios en el país dueño o un país muy sancionado que amenaza con cerrar el suyo); se escoge seguir o dar un rodeo | Petición del jugador: mejorar el comercio y hacerlo lo más completo posible. | 6.10 quater, 9 |
+| 26/12/2026 | Las zonas peligrosas se protegen con barcos de guerra, que cuestan dinero cada mes; si nadie protege, el peligro crece. También se puede ayudar a abrir un paso cortado | Que las rutas tengan decisiones y no solo malas noticias. | 6.10 quater |
+| 26/12/2026 | Egipto y Panamá deciden el peaje y las obras de su canal: un peaje más alto cobra más por barco, pero pierde barcos y relaciones | Que también haya algo que ganar con las rutas. | 6.10 quater |
+| 26/12/2026 | Capa del mapa «Mercado de un producto» y barcos por las rutas en la capa del comercio, con los canales y estrechos marcados | Parte audiovisual de la mejora del comercio. | 6.10 quater, 7.1 |
+| 26/12/2026 | La relación entre dos países es una nota de −100 a 100 que se suma por partes, cada una con su motivo; lo que se le hace a un país también lo notan sus aliados y sus rivales, y sirve para contratos, tratados, préstamos, inversión y votos | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 9 |
+| 26/12/2026 | Imagen internacional de cada país, de 0 a 100: cambia con lo que se hace dentro y fuera, se va olvidando y atrae o aleja empresas, ventas y turistas. No sube sola | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Hasta tres países prioritarios: la relación mejora poco a poco, cuesta dinero cada mes y molesta a sus rivales; dejarlos se recuerda | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | El Gobierno puede apoyar o criticar al de otro país cuando pasa algo grave en él; apoyar a quien reprime cuesta imagen, y los países con más libertades critican al del jugador si reprime | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Campañas de imagen de un año, de tres tamaños, que convencen menos si lo que se hace las desmiente | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Pantalla Mundo › Diplomacia («Relaciones» e «Imagen»), capa del mapa con las relaciones del país que se escoja y una línea con los puntos cuando una relación cambia de golpe | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 7.1, 8 |
+| 26/12/2026 | Embajadas una por una, de tres tamaños: mejoran la relación y las ventas con ese país, y cuestan dinero y diplomáticos; cerrarlas se recuerda | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Visitas oficiales en la agenda, con su motivo; se ve antes la probabilidad, y pueden salir bien, regular o mal | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 8 |
+| 26/12/2026 | Cumbres con el tema y los invitados que se escojan; cada país decide si va, y pueden fracasar | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Cinco pactos entre países (no agresión, defensa mutua, tecnología, energía y extradición), cada uno con lo que da y lo que obliga; los importantes los vota el Parlamento | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.4 |
+| 26/12/2026 | Ayuda en dinero o alimentos, deuda perdonada y presión en tres pasos (embajador, diplomáticos y ruptura), a la que el otro país responde | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Se decide si se reconoce a siete Estados en disputa y se puede mediar entre dos países enfrentados | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19 |
+| 26/12/2026 | Nueva entrada del menú, Mundo › Pactos y conflictos, y ventanas con escena para visitas, cumbres y firmas | Las pestañas no cabían en Diplomacia a 1280 × 720; parte audiovisual de la fase. | 6.19, 7.1, 8 |
+| 27/12/2026 | El Estado puede guardar 17 productos: los compra, paga el almacén, los vende o los saca al país, y deja órdenes según el precio (pregunta 84) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Un contrato se puede pagar al recibirlo, por adelantado, a crédito o con otro producto; quien espera puede quedarse sin cobrar (pregunta 85) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Grandes encargos: otros países piden trenes, metros, barcos o presas y compiten las empresas del país; el Gobierno decide cuánto ayudar y qué hacer con los problemas de cada obra (pregunta 86) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Las rutas por mar pasan a un apartado propio, «Rutas y aduanas», para que todas las pestañas de Comercio se vean en pantallas pequeñas | Mejora de la interfaz. | 6.10 quater |
+| 27/12/2026 | Los productos tienen fama: se invierte en unos pocos, se exige un sello de calidad y se decide qué hacer con un escándalo; con más fama se venden más y más caros (pregunta 87) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Comercio interior: dónde se compra, leyes de horarios, grandes superficies y venta por internet que vota el Parlamento, ayudas a las tiendas de barrio y cadenas de otros países que quieren abrir (pregunta 88) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | Aduanas: cuánto se controla y qué se busca más, con menos contrabando a cambio de más espera; escáneres, alijos y sobornos (pregunta 89) | Petición repetida del jugador: mejorar el comercio, lo más completo y mejor posible. Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.10 quinquies |
+| 27/12/2026 | El servicio secreto tiene medios, un nivel y agentes, que se reparten entre proteger el país, otros países y las operaciones | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Los contactos en un país enseñan lo que esconde: su dinero, su Gobierno, lo que quiere al negociar, lo que prepara y su tecnología; varios ayudan en contratos, pactos y tratados | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21, 6.19 |
+| 27/12/2026 | Seis operaciones en otros países y tres dentro del propio, con más riesgo cuanto más libre es el país | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Antes de una operación se ven la probabilidad de que salga bien, la de que se descubra y lo que pasaría | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21, 8 |
+| 27/12/2026 | Una operación descubierta es un escándalo con un mes para negarlo, reconocerlo o cesar al jefe del servicio | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Los demás países también espían y atacan; los agentes que protegen el país los descubren, y se los expulsa, detiene o vigila | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.21 |
+| 27/12/2026 | Los agentes presos se pueden cambiar, soltar o traer pagando, y un ataque con autor conocido es motivo para presionar a ese país | Mecánica añadida: da una salida a los agentes perdidos y algo que ganar al detener a los de fuera. | 6.21, 6.19 |
+| 27/12/2026 | La ventana de una noticia lleva un botón a la pantalla donde se decide | Algunas noticias pedían una respuesta y no decían dónde; el jugador quiere tenerlo todo a un clic. | 8 |
+| 28/12/2026 | Desplegables en la lista del despacho: se escoge la organización, el país, la región, el sector… y las pestañas son las de lo escogido; lo común va en «General». Regla para todas las pantallas nuevas | Petición del jugador (27/12/2026): sin ellos no quedaba claro de qué se estaba viendo cada pestaña. | 7 |
 
 ---
 

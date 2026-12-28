@@ -285,6 +285,30 @@ export function resumenMinisterio(
           },
           t('juego.servicios.cambiar'),
         ),
+        // (La ley laboral está en Economía › Trabajo: tarea f37-t2.)
+        ministerio === 'trabajo'
+          ? el(
+              'button',
+              { class: 'boton', type: 'button', 'data-ir': 'trabajo/mercado' },
+              t('juego.laboral.ley.titulo'),
+            )
+          : null,
+        // (Las listas de espera, el modelo y el personal, en Política › Sanidad: tarea f39-t1.)
+        ministerio === 'sanidad'
+          ? el(
+              'button',
+              { class: 'boton', type: 'button', 'data-ir': 'sanidad/estado' },
+              t('juego.sanidad.abrir'),
+            )
+          : null,
+        // (Y los alumnos, la ley y los profesores, en Política › Educación: tarea f41-t2.)
+        ministerio === 'educacion'
+          ? el(
+              'button',
+              { class: 'boton', type: 'button', 'data-ir': 'educacion/estado' },
+              t('juego.educacion.abrir'),
+            )
+          : null,
       ),
       ...(pendientes ? [pendientes] : []),
     );

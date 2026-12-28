@@ -13,6 +13,7 @@ describe('formato de cifras', () => {
   it('dólares', () => {
     expect(dolares(1427990000000)).toBe('1,43 billones $');
     expect(dolares(98381300000)).toBe('98.381 M$');
+    expect(dolares(-98381300000)).toBe('−98.381 M$');
     expect(dolaresPorPersona(30658.7)).toBe('30.659 $');
   });
 

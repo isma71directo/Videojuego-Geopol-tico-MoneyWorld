@@ -103,8 +103,8 @@
       }
     },
     "lider": {
-      "base": 45,
-      "varia": 7,
+      "base": 48,
+      "varia": 6,
       "ideas": 0,
       "intereses": [],
       "caracteres": {
@@ -133,13 +133,7 @@
     "deficit": -0.5,
     "deficitDesde": 0.03,
     "escandalo": -5,
-    "dinero": 0.6,
-    "region": 7,
-    "moneda": 6,
-    "ayuda": 5,
-    "ayudaMaxima": 15,
-    "presion": -12,
-    "acreedor": 4
+    "dinero": 0.6
   },
   "$comentarioInfluye": "Lo que hace cada uno por su cuenta según lo que piense, sin reunirse, por cada 50 puntos menos de opinión que en 2010 (con más, lo contrario): cuántas veces más frecuentes son unos sucesos, los votos que se pierden y la popularidad de cada mes.",
   "influye": {

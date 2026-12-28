@@ -130,3 +130,14 @@ export function semillaNueva(): number {
   }
   return valores[0]! || 1;
 }
+
+/** La función de distribución de la campana de Gauss. */
+export function acumulada(x: number): number {
+  const z = 1 / (1 + 0.2316419 * Math.abs(x));
+  const cola =
+    0.3989423 *
+    Math.exp((-x * x) / 2) *
+    z *
+    (0.3193815 + z * (-0.3565638 + z * (1.781478 + z * (-1.821256 + z * 1.330274))));
+  return x > 0 ? 1 - cola : cola;
+}

@@ -1,13 +1,17 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.36.0",
-  "actualizado": "2026-12-24T16:37:00Z",
-  "faseActiva": "fase-36",
+  "versionActual": "0.61.1",
+  "actualizado": "2026-12-27T14:28:06Z",
+  "faseActiva": "fase-61",
   "ultimaSesion": {
-    "fecha": "2026-12-24",
-    "resumen": "Cerrada la Fase 35 (v0.36.0): población por edades, ley de migración, ley de familias, refugiados con decisión y acuerdos migratorios.",
-    "siguientePaso": "Preparar el plan de la Fase 36 (Población por región) y consultarlo con el jugador antes de empezar.",
-    "pendienteDelJugador": ["Revisar y fusionar el PR de la Fase 35"]
+    "fecha": "2026-12-28",
+    "resumen": "Versión 0.61.1 (petición del jugador): desplegables en la lista de la izquierda del despacho en Organizaciones, Diplomacia, Pactos y conflictos, Servicios secretos, Regiones, Sectores, Recursos, Reuniones y Comercio; las pestañas son las de lo escogido y lo común va en «General». De la Fase 61 están hechas las organizaciones con sus miembros y las propuestas y votaciones.",
+    "siguientePaso": "Fase 61, tarea f61-t3: entrar, salir, suspender y expulsar de las organizaciones, y elegir a los miembros del Consejo de Seguridad y a quien dirige cada una.",
+    "pendienteDelJugador": [
+      "Probar y fusionar la PR con las versiones 0.37.0 a 0.61.0 (fases 36 a 60 y la mejora del comercio). Mientras tanto se sigue con la Fase 61 en la misma rama.",
+      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89) y de la Fase 61 (desde la 90), escritas en el chat; sin respuesta se hace la opción A.",
+      "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
+    ]
   },
   "etapas": [
     {
@@ -2006,28 +2010,28 @@
       "dependeDe": ["fase-35"],
       "hechoCuando": "La población de cada región evoluciona",
       "pruebaJugador": "Ver en la capa de población cómo crecen las capitales en 5 años",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f36-t1",
           "titulo": "Población por región y urbanización",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f36-t2",
           "titulo": "Pantalla de población y capa del mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f36-t3",
           "titulo": "Audiovisual: flujos migratorios animados en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2040,28 +2044,28 @@
       "dependeDe": ["fase-36"],
       "hechoCuando": "El mercado laboral responde a las leyes y al salario mínimo",
       "pruebaJugador": "Subir el salario mínimo y ver el paro al cabo de un año",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f37-t1",
           "titulo": "Salario mínimo y medio, jornada, despido, temporalidad, convenios colectivos y poder sindical",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f37-t2",
           "titulo": "Prestación por desempleo, renta mínima y dependencia",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f37-t3",
           "titulo": "Audiovisual: iconos del mercado laboral y de las prestaciones",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2074,28 +2078,28 @@
       "dependeDe": ["fase-37"],
       "hechoCuando": "El sistema de pensiones responde a la demografía y a las reformas",
       "pruebaJugador": "Reformar las pensiones y ver la proyección a 20 años",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f38-t1",
           "titulo": "Pensiones: reparto o capitalización, edad de jubilación, fondo de reserva y sostenibilidad según la demografía",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f38-t2",
           "titulo": "Huelgas sectoriales y generales (versión básica; se amplía en la Fase 66) y acciones del Ministerio de Trabajo",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f38-t3",
           "titulo": "Audiovisual: gráfico de la proyección de las pensiones y animación y sonido de las huelgas",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2108,35 +2112,35 @@
       "dependeDe": ["fase-38"],
       "hechoCuando": "La sanidad responde al gasto con retrasos realistas",
       "pruebaJugador": "Recortar la sanidad un 20 % y observar los avisos del asesor",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f39-t1",
           "titulo": "Indicadores: esperanza de vida, mortalidad infantil, personal, camas y listas de espera",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f39-t2",
           "titulo": "Modelos público universal, mixto y privado; copago",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f39-t3",
           "titulo": "Personal sanitario: formación (se enlaza con la educación en la Fase 41) y emigración",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f39-t4",
           "titulo": "Audiovisual: iconos sanitarios",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2149,28 +2153,28 @@
       "dependeDe": ["fase-39"],
       "hechoCuando": "Las epidemias se propagan y se pueden contener",
       "pruebaJugador": "En una partida de prueba con una epidemia, seguirla en el mapa y vacunar",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f40-t1",
           "titulo": "Epidemias básicas con contagio entre países según el comercio y los viajes",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f40-t2",
           "titulo": "Acciones: contratar personal, vacunación, cuarentenas y campañas de prevención",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f40-t3",
           "titulo": "Audiovisual: animación de la propagación en el mapa y sonidos de alerta sanitaria",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2183,35 +2187,35 @@
       "dependeDe": ["fase-40"],
       "hechoCuando": "La educación alimenta la economía a largo plazo",
       "pruebaJugador": "Comparar la calidad educativa de varios países en una capa del mapa",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f41-t1",
           "titulo": "Niveles educativos, escolarización, abandono, calidad y universitarios",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f41-t2",
           "titulo": "Profesorado, becas, tasas y acciones del Ministerio de Educación",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f41-t3",
           "titulo": "Efectos con retraso en la productividad, el paro estructural y los investigadores",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f41-t4",
           "titulo": "Audiovisual: iconos de los niveles educativos y gráficos de los efectos con retraso",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2224,35 +2228,35 @@
       "dependeDe": ["fase-41"],
       "hechoCuando": "Cada región tiene sus infraestructuras de 2010",
       "pruebaJugador": "Ver los hospitales y colegios de varias regiones de España",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f42-t1",
           "titulo": "Modelo genérico de infraestructura: tipo, capacidad, estado, coste, plazo, mantenimiento y empleo",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f42-t2",
           "titulo": "Infraestructuras iniciales de 2010 estimadas por región (hospitales, colegios, universidades, prisiones y comisarías)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f42-t3",
           "titulo": "Degradación sin mantenimiento",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f42-t4",
           "titulo": "Audiovisual: iconos de cada tipo de infraestructura",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2265,28 +2269,28 @@
       "dependeDe": ["fase-42"],
       "hechoCuando": "Las obras se construyen, cuestan y afectan a los indicadores regionales",
       "pruebaJugador": "Construir un hospital en una región y seguirlo hasta su inauguración",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f43-t1",
           "titulo": "Cola de obras por ministerio, prioridades y retrasos por falta de presupuesto o corrupción",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f43-t2",
           "titulo": "Pantalla «Infraestructuras» y capa del mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f43-t3",
           "titulo": "Audiovisual: animación de la obra en curso y de la inauguración, sonidos de construcción y, si aporta al juego, maquetas 3D sencillas de los edificios en la ficha de región",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2299,28 +2303,28 @@
       "dependeDe": ["fase-43"],
       "hechoCuando": "El transporte influye en la economía regional",
       "pruebaJugador": "Ver la red de alta velocidad de España en 2010 en la capa de transporte",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f44-t1",
           "titulo": "Carreteras, autopistas, ferrocarril convencional y de alta velocidad, metro, puertos y aeropuertos por región",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f44-t2",
           "titulo": "Índice de conectividad regional (productividad, turismo y comercio) y conexiones entre regiones y con otros países",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f44-t3",
           "titulo": "Audiovisual: trazado de las redes en el mapa con tráfico animado, iconos de cada medio y capa de transporte",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2333,28 +2337,28 @@
       "dependeDe": ["fase-44"],
       "hechoCuando": "Cada país produce su electricidad de 2010",
       "pruebaJugador": "Ver el mix eléctrico de Francia y el de Polonia",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f45-t1",
           "titulo": "Centrales por tipo y región con su capacidad y su factor de carga (datos de 2010)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f45-t2",
           "titulo": "Demanda eléctrica por sectores y hogares",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f45-t3",
           "titulo": "Audiovisual: iconos de las centrales por tipo y gráfico del mix eléctrico",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2367,28 +2371,28 @@
       "dependeDe": ["fase-45"],
       "hechoCuando": "La energía limita y encarece la economía de forma realista",
       "pruebaJugador": "Cerrar todas las nucleares y observar el resultado en un año",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f46-t1",
           "titulo": "Red de transporte entre regiones e interconexiones internacionales",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f46-t2",
           "titulo": "Precios mayorista y minorista; apagones",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f46-t3",
           "titulo": "Audiovisual: animación del flujo eléctrico en la red y efecto visual y sonoro de los apagones",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2401,28 +2405,35 @@
       "dependeDe": ["fase-46"],
       "hechoCuando": "La energía se gestiona por completo desde su ministerio",
       "pruebaJugador": "Construir una central y ver el cambio en el mix y en el precio",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f47-t1",
           "titulo": "Combustibles: petróleo y gas producidos o importados, gasoductos, gas natural licuado y reservas estratégicas",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f47-t2",
           "titulo": "Pantalla «Energía» (mix, demanda, red y precios), capa del mapa y acciones del Ministerio de Energía",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f47-t4",
+          "titulo": "Residuos nucleares: se acumulan, hay que decidir dónde se guardan y cuentan en el riesgo de accidente",
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f47-t3",
           "titulo": "Audiovisual: gráficos animados de la pantalla de Energía y, si aporta al juego, maqueta 3D de cada tipo de central",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2435,28 +2446,35 @@
       "dependeDe": ["fase-47"],
       "hechoCuando": "Las telecomunicaciones influyen en la economía",
       "pruebaJugador": "Desplegar fibra en una región y comprobar el efecto",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f48-t1",
           "titulo": "Fibra, 3G/4G, centros de datos, ciberseguridad y control de internet",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f48-t2",
           "titulo": "Efectos en la productividad de los servicios, el sector TIC, la educación y los jóvenes",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-25",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f48-t3",
           "titulo": "Audiovisual: iconos de telecomunicaciones y animación del despliegue de cobertura en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f48-t4",
+          "titulo": "Pantalla «Internet»: cobertura por regiones, red y empresas, control y seguridad, y centros de datos",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2469,28 +2487,35 @@
       "dependeDe": ["fase-48"],
       "hechoCuando": "Todos los ministerios de servicios tienen contenido real",
       "pruebaJugador": "Construir vivienda pública y ver el precio del alquiler",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f49-t1",
           "titulo": "Vivienda: precio, vivienda pública, regulación del alquiler y sinhogarismo",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f49-t2",
           "titulo": "Agua: presas, depuradoras, desaladoras, regadíos y estrés hídrico",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f49-t4",
+          "titulo": "Pantallas «Vivienda» y «Agua» y sus capas del mapa",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f49-t3",
           "titulo": "Audiovisual: iconos de vivienda y agua",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2503,28 +2528,35 @@
       "dependeDe": ["fase-49"],
       "hechoCuando": "Cada país tiene sus recursos de 2010",
       "pruebaJugador": "Ver en la capa de recursos dónde están el petróleo y el litio",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f50-t1",
           "titulo": "Reservas y producción por país y región (datos de 2010), completando la producción de hierro, níquel y tierras raras que faltó en la Fase 1",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f50-t2",
           "titulo": "Agotamiento, exploración y descubrimientos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f50-t4",
+          "titulo": "Pantalla «Recursos»: minas, búsquedas, bosques y pesca",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f50-t3",
           "titulo": "Audiovisual: iconos de los 18 recursos y capa de recursos en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2537,28 +2569,28 @@
       "dependeDe": ["fase-50"],
       "hechoCuando": "Los recursos generan ingresos y dependencias reales",
       "pruebaJugador": "Como Arabia Saudí, reducir la producción de petróleo y ver el precio",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f51-t1",
           "titulo": "Precios mundiales por oferta y demanda, con volatilidad",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f51-t2",
           "titulo": "Acciones: licencias, regalías, nacionalización, prohibición de exportar y reservas estratégicas",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f51-t3",
           "titulo": "Audiovisual: gráfico de precios mundiales en movimiento y animación de los descubrimientos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2571,28 +2603,35 @@
       "dependeDe": ["fase-51"],
       "hechoCuando": "El PIB es la suma de sectores interconectados",
       "pruebaJugador": "Ver los sectores más grandes de Alemania y de Arabia Saudí",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f52-t1",
           "titulo": "Sectores con producción, empleo, salarios, productividad e inversión",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f52-t2",
           "titulo": "Insumos entre sectores (tabla simplificada), de recursos y de energía",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f52-t3",
           "titulo": "Audiovisual: iconos de los 28 sectores",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f52-t4",
+          "titulo": "Pantalla «Sectores»: los 28 de cualquier país, y ayudar a uno o cobrarle un impuesto especial",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2605,28 +2644,28 @@
       "dependeDe": ["fase-52"],
       "hechoCuando": "El jugador puede impulsar cualquier sector",
       "pruebaJugador": "Lanzar un plan para el sector automoción y seguir su empleo",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f53-t1",
           "titulo": "Subvenciones y planes industriales por sector",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f53-t2",
           "titulo": "Pantalla de sectores dentro de «Economía»",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f53-t3",
           "titulo": "Audiovisual: diagrama animado de los insumos entre sectores",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2639,28 +2678,28 @@
       "dependeDe": ["fase-53"],
       "hechoCuando": "El Estado puede ser empresario",
       "pruebaJugador": "Nacionalizar el sector eléctrico y ver el impacto en el presupuesto y los precios",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f54-t1",
           "titulo": "Empresas agregadas por sector y país (públicas y privadas)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f54-t2",
           "titulo": "Nacionalizar, privatizar, rescatar y crear empresas públicas",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f54-t3",
           "titulo": "Audiovisual: emblemas genéricos de empresas por sector (sin logotipos reales)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2673,28 +2712,28 @@
       "dependeDe": ["fase-54"],
       "hechoCuando": "Las empresas responden al entorno y al gobierno",
       "pruebaJugador": "Bajar el impuesto de sociedades y ver llegar inversión extranjera",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f55-t1",
           "titulo": "Inversión extranjera directa y más motivos para que las empresas se vayan: salarios, energía y riesgo político (por los impuestos ya se van desde la Fase 25)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f55-t2",
           "titulo": "Autorizar o bloquear fusiones (básico)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f55-t3",
           "titulo": "Audiovisual: animación en el mapa de inversiones, nacionalizaciones y deslocalizaciones",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2707,28 +2746,28 @@
       "dependeDe": ["fase-55"],
       "hechoCuando": "El comercio conecta las economías del mundo",
       "pruebaJugador": "Ver en el mapa los principales socios de España",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f56-t1",
           "titulo": "Matriz de comercio bilateral inicial (datos de 2010 o modelo de gravedad)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f56-t2",
           "titulo": "Evolución según la demanda, los precios, la distancia, los aranceles y las relaciones",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f56-t3",
           "titulo": "Audiovisual: líneas animadas de los flujos comerciales en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2741,35 +2780,109 @@
       "dependeDe": ["fase-56"],
       "hechoCuando": "La política comercial tiene efectos visibles",
       "pruebaJugador": "Poner aranceles a China y ver los precios, las exportaciones y su reacción",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f57-t1",
           "titulo": "Contratos de exportación e importación, como en Power & Revolution: se vende lo que se tiene, lo que se produce o lo que se prevé producir",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-t2",
           "titulo": "Aranceles por categoría, cuotas y subvenciones a la exportación",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-t3",
           "titulo": "Tratados de libre comercio y uniones aduaneras, embargos y sanciones, y pantalla «Comercio» con los socios principales y las dependencias",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f57-t4",
           "titulo": "Audiovisual: iconos de los bienes comerciados",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f57-a1",
+          "titulo": "Más productos (de 28 a unos 45, también servicios), y cada país con los suyos: vino, café, chips, barcos…",
+          "version": "0.58.1",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f57-a2",
+          "titulo": "Pantalla «Mercado mundial»: el precio de cada producto y su historia, quién lo vende, quién lo compra y el puesto del país",
+          "version": "0.58.1",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f57-a3",
+          "titulo": "Resumen del comercio, y dos secciones: «Comercio» y «Política comercial»",
+          "version": "0.58.1",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f57-a4",
+          "titulo": "Contratos más completos: precio fijo, según el mercado o con mínimo y máximo, entregas crecientes, exclusividad, renovar y renegociar",
+          "version": "0.58.2",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f57-a5",
+          "titulo": "Concursos: pedir oferta a varios países a la vez y compararlas",
+          "version": "0.58.2",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f57-a6",
+          "titulo": "Limitar o prohibir la exportación de un producto; los demás países también lo hacen",
+          "version": "0.58.2",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f57-a7",
+          "titulo": "Rutas comerciales por mar, con canales y estrechos que se pueden cortar, y qué hacer cuando pasa",
+          "version": "0.58.3",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f57-a8",
+          "titulo": "Audiovisual: rutas de los barcos en el mapa, capa por producto e iconos nuevos",
+          "version": "0.58.3",
+          "origen": "Mensaje del jugador, 26/12/2026: mejorar el comercio y hacerlo lo más completo posible",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2782,35 +2895,35 @@
       "dependeDe": ["fase-57"],
       "hechoCuando": "Las relaciones de 2010 son reconocibles",
       "pruebaJugador": "Ver en la capa de relaciones los aliados de EE. UU. y los de Rusia",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f58-t1",
           "titulo": "Relaciones bilaterales iniciales de 2010 (afinidad, alianzas y conflictos conocidos)",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f58-t2",
           "titulo": "Imagen internacional",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f58-t3",
           "titulo": "Pantalla «Diplomacia» y capa de relaciones en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f58-t4",
           "titulo": "Audiovisual: animación de los cambios de relación en el mapa",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2823,28 +2936,91 @@
       "dependeDe": ["fase-58"],
       "hechoCuando": "La diplomacia tiene consecuencias económicas y políticas",
       "pruebaJugador": "Mejorar las relaciones con un país mediante visitas y un tratado",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f59-t1",
           "titulo": "Embajadas, visitas oficiales y cumbres",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f59-t2",
-          "titulo": "Tratados, ayuda, préstamos, sanciones, expulsión de diplomáticos y reconocimiento de Estados",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "titulo": "Pactos entre países: no agresión, defensa mutua, tecnología, energía y extradición",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f59-t3",
+          "titulo": "Ayuda, deuda perdonada, presión y ruptura de relaciones, reconocimiento de Estados y mediación",
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f59-t4",
           "titulo": "Audiovisual: iconos de las acciones, escenas ilustradas de visitas y cumbres y sonidos de firma de tratados",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-26",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f59-a1",
+          "titulo": "Reservas del Estado: comprar un producto, guardarlo, venderlo o sacarlo al país si falta, con órdenes automáticas según el precio",
+          "version": "0.60.1",
+          "estado": "hecha",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f59-a2",
+          "titulo": "Cómo se paga un contrato: al recibirlo, por adelantado, a crédito o con otro producto",
+          "version": "0.60.1",
+          "estado": "hecha",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f59-a3",
+          "titulo": "Grandes encargos: obras, trenes, aviones o barcos para otros países, con las empresas del país, plazos y riesgos",
+          "version": "0.60.2",
+          "estado": "hecha",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f59-a4",
+          "titulo": "Productos con marca propia: calidad y fama en el mundo",
+          "version": "0.60.3",
+          "estado": "hecha",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f59-a5",
+          "titulo": "Comercio interior: tiendas, grandes superficies, horarios y ventas por internet",
+          "version": "0.60.3",
+          "estado": "hecha",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f59-a6",
+          "titulo": "Aduanas: control, contrabando y retrasos",
+          "version": "0.60.3",
+          "estado": "hecha",
+          "origen": "Mensaje del jugador, 27/12/2026: «mejora los comercios, lo más completo y mejor posible»",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2857,35 +3033,64 @@
       "dependeDe": ["fase-59"],
       "hechoCuando": "Una operación puede dar ventaja o acabar en un escándalo",
       "pruebaJugador": "Espiar a un país y tratar de desacreditar a un rival",
-      "estado": "pendiente",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f60-t1",
           "titulo": "Servicio secreto: presupuesto, agentes y espiar a otros países",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f60-t2",
           "titulo": "Operaciones: sobornar, desacreditar a un rival o financiar a la oposición de otro país, con su probabilidad y su riesgo de escándalo",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f60-t3",
           "titulo": "Contraespionaje, y la IA también lo hace",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f60-t4",
           "titulo": "Audiovisual: informes secretos, iconos y sonidos",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        }
+      ],
+      "ajustes": [
+        {
+          "id": "f60-a1",
+          "titulo": "Desplegables en la lista de la izquierda: en «Organizaciones» salen las del país y las pestañas son las de la escogida (resumen, miembros, votaciones y en vigor)",
+          "version": "0.61.1",
+          "origen": "Mensaje del jugador, 27/12/2026: desplegables con las organizaciones del país y dentro sus pestañas (miembros, votaciones…), y lo mismo en las demás pantallas donde tenga sentido",
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f60-a2",
+          "titulo": "Desplegables de países en Diplomacia, Pactos y conflictos y Servicios secretos",
+          "version": "0.61.1",
+          "origen": "Mensaje del jugador, 27/12/2026: desplegables con las organizaciones del país y dentro sus pestañas (miembros, votaciones…), y lo mismo en las demás pantallas donde tenga sentido",
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f60-a3",
+          "titulo": "Desplegables de regiones, sectores, recursos, personajes y socios comerciales en sus pantallas",
+          "version": "0.61.1",
+          "origen": "Mensaje del jugador, 27/12/2026: desplegables con las organizaciones del país y dentro sus pestañas (miembros, votaciones…), y lo mismo en las demás pantallas donde tenga sentido",
+          "estado": "hecha",
+          "fecha": "2026-12-28",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         }
       ]
     },
@@ -2898,24 +3103,31 @@
       "dependeDe": ["fase-60"],
       "hechoCuando": "Las organizaciones existen y votan",
       "pruebaJugador": "Proponer sanciones en el Consejo de Seguridad y ver el veto",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "tareas": [
         {
           "id": "f61-t1",
           "titulo": "ONU (Asamblea y Consejo de Seguridad con veto), UE, OTAN, OTSC, UA, ASEAN, Mercosur, OEA, Liga Árabe, OPEP, OCS, G8, G20, BRIC, FMI, Banco Mundial y OMC con sus miembros de 2010",
-          "estado": "pendiente",
-          "fecha": null,
-          "enlace": ""
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
         },
         {
           "id": "f61-t2",
-          "titulo": "Votaciones, adhesiones, salidas y expulsiones; sus reuniones salen en la agenda (petición del jugador)",
+          "titulo": "Propuestas y votaciones: sanciones, condenas, misiones de paz, ayuda, petróleo y acuerdos económicos, con lo que votaría cada país y cómo convencerlo; sus reuniones salen en la agenda (petición del jugador)",
+          "estado": "hecha",
+          "fecha": "2026-12-27",
+          "enlace": "https://github.com/isma71directo/Videojuego-Geopol-tico-MoneyWorld/commits/ccr-0a029fee-qbe2ii"
+        },
+        {
+          "id": "f61-t3",
+          "titulo": "Entrar, salir, suspender y expulsar; elección del Consejo de Seguridad y de quien dirige cada organización",
           "estado": "pendiente",
           "fecha": null,
           "enlace": ""
         },
         {
-          "id": "f61-t3",
+          "id": "f61-t4",
           "titulo": "Audiovisual: emblemas de las organizaciones (los oficiales cuando su licencia lo permita; si no, versiones propias) y sala de votación animada",
           "estado": "pendiente",
           "fecha": null,
@@ -5637,6 +5849,417 @@
         "Acuerdos migratorios con otros países: vigilar sus fronteras o enviar trabajadores",
         "La pirámide se puede ver cambiar año a año, y los que huyen se ven en el mapa",
         "Un aviso que pide una respuesta se retira cuando ya se ha decidido o acaba el plazo"
+      ]
+    },
+    {
+      "version": "0.37.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Población, renta y paro por regiones en 203 países: la gente se muda a donde hay más renta y empleo",
+        "Pantalla Política › Regiones, con el mapa, la ficha de cada región y la tabla de todas",
+        "La inversión pública se puede llevar a las grandes ciudades o repartir entre las regiones con menos renta, con el efecto previsto",
+        "Planes para las regiones que pierden habitantes, que cuestan dinero y las demás critican",
+        "Cohesión territorial: mueve la popularidad, la desigualdad y la opinión de los presidentes de las regiones",
+        "Capa del mapa con el cambio de población desde 2010, con los movimientos entre regiones animados",
+        "«Ver diez años»: el mapa de las regiones cambia año a año",
+        "Corregido el reparto de la población en unas 570 regiones de países con datos poco fiables"
+      ]
+    },
+    {
+      "version": "0.38.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Ley laboral con nueve medidas: salario mínimo, jornada, despido, contratos temporales, convenios, prestación por desempleo, renta mínima y dependencia",
+        "Cada medida tiene ventajas y costes: el salario mínimo sube los salarios bajos y, por encima de cierto nivel, también el paro",
+        "Pantalla Economía › Trabajo, con los salarios, el efecto previsto en dos años y la votación",
+        "La ley se puede pactar antes con los sindicatos o los empresarios: más votos, más apoyo y sin huelga",
+        "Una reforma que molesta a los sindicatos puede acabar en huelga general, y romper un pacto se recuerda",
+        "La fuerza de los sindicatos cambia con los convenios, los contratos temporales y el despido",
+        "Los demás países también reforman su mercado laboral según su situación",
+        "Iconos de las medidas laborales y escala de los salarios"
+      ]
+    },
+    {
+      "version": "0.39.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Reforma de las pensiones con cinco medidas: edad de jubilación, pensión al jubilarse, mayores con pensión, cuentas de los trabajadores y fondo de reserva",
+        "Proyección a veinte años de lo que se paga y lo que entra, con la reforma y sin ella",
+        "Satisfacción de los mayores, que da o quita popularidad según lo que pesan en la población",
+        "La reforma se puede pactar antes con los sindicatos o los empresarios",
+        "Las huelgas se convocan con fecha y salen en la agenda: generales o de un sector",
+        "Antes de una huelga se puede ceder, reunirse, fijar los servicios mínimos, hacer una campaña de opinión o prohibirla",
+        "Una huelga con mucho seguimiento quita votos a la ley que la ha provocado",
+        "Los demás países también reforman sus pensiones",
+        "Ilustración animada de cada huelga y dos sonidos nuevos"
+      ]
+    },
+    {
+      "version": "0.40.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Política › Sanidad: listas de espera, esperanza de vida, mortalidad infantil, médicos, enfermeros y camas",
+        "Lo que alarga o acorta la espera, y una previsión a 1, 5 y 10 años con más o menos dinero",
+        "Ley del modelo sanitario: público, mixto o privado, con la cobertura y los centros concertados que se quieran",
+        "Medidas para el personal: plazas para estudiar, incentivo salarial y contratación en otros países",
+        "El personal emigra si pierde sueldo, y los puestos sin cubrir alargan la espera",
+        "El asesor de sociedad avisa cuando crecen las listas de espera",
+        "Los demás países amplían, reforman o recortan su sanidad según sus cuentas",
+        "Ilustración animada de la sala de espera y tres iconos nuevos"
+      ]
+    },
+    {
+      "version": "0.41.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Epidemias que se extienden por el mundo: gripe nueva, neumonía vírica, cólera, fiebre hemorrágica y sarampión",
+        "Llegan antes a los países vecinos y a los que más viajan y comercian",
+        "Política › Sanidad › Epidemias: restricciones, fronteras, rastreo, hospitales, ayudas y campañas, sin votación",
+        "Vacunas: pagar la investigación, comprar dosis, pagar más por recibirlas antes y elegir a quién se vacuna primero",
+        "Previsión a un año de enfermos, muertes, hospitales, producción, coste y popularidad",
+        "Los demás países toman sus propias medidas, unos antes y otros tarde o nunca",
+        "Capa «Contagios» en el mapa, con la propagación animada, y cuatro sonidos nuevos",
+        "El suceso «Epidemia» pasa a llamarse «Brote infeccioso»: una emergencia local"
+      ]
+    },
+    {
+      "version": "0.42.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Política › Educación: situación, sistema educativo, y profesores y plazas",
+        "Alumnos de cada nivel, abandono, nota, alumnos por profesor, estudios de los adultos e investigadores de cada país",
+        "Ley de educación, con votación: edad obligatoria y centros concertados; puede traer una huelga de profesores",
+        "Medidas sin votación: profesores, sueldos, plazas de formación profesional y de universidad",
+        "Efectos con retraso: la producción, el paro y los investigadores cambian durante décadas, con un gráfico a veinte años",
+        "Las tasas universitarias, las becas y otras acciones del Ministerio cambian el abandono y los universitarios",
+        "Los demás países reforman su educación según sus cuentas",
+        "Capa «Nivel de los alumnos» en el mapa e iconos de cada nivel educativo",
+        "Corregido: si una reforma dejaba sin pensión a todos los mayores, las cuentas del Estado se rompían"
+      ]
+    },
+    {
+      "version": "0.43.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Hospitales, colegios, universidades, prisiones y comisarías en cada región de cada país",
+        "Pestaña «Infraestructuras» en Sanidad, Educación, Justicia e Interior: edificios, ocupación y estado por regiones",
+        "Conservación de cada tipo, de nada al doble de la de 2010, con previsión a 5, 10 y 20 años",
+        "Reparaciones por región: coste, duración, empleos y popularidad antes de empezar",
+        "Sin conservación envejecen: se cierran plantas y aulas y puede haber cierres de urgencia",
+        "Las camas abiertas cambian las listas de espera, y el estado de los edificios, la calidad de cada ministerio",
+        "Los demás países conservan y reparan según sus cuentas",
+        "Las infraestructuras de cada región, también en Política › Regiones; cinco iconos nuevos"
+      ]
+    },
+    {
+      "version": "0.44.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Obras en cada región: construir, ampliar, reparar y cerrar hospitales, colegios, universidades, prisiones y comisarías",
+        "Se piden y empiezan ese mismo mes, con coste, fecha de fin y riesgos a la vista",
+        "Cola de obras de cada ministerio: orden, ritmo, paradas y cancelaciones",
+        "Retrasos, sobrecostes y casos de corrupción, que paran la obra hasta que se decide",
+        "Las obras dan empleo y renta a su región; una región con mejores servicios atrae a más gente",
+        "Sección nueva Política › Infraestructuras, con las obras y la situación de todos los ministerios",
+        "Maquetas que crecen por plantas, grúas en el mapa del mundo y una capa con el estado de las infraestructuras"
+      ]
+    },
+    {
+      "version": "0.45.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Carreteras, autopistas, trenes, alta velocidad, metro, puertos y aeropuertos en cada región de cada país",
+        "Enlaces nuevos entre dos regiones vecinas, con coste, fecha de fin, uso previsto y lo que mejora la conexión de cada una",
+        "Los paga el Estado o los hace una empresa a cambio de peajes, que se puede rescatar y también puede quebrar",
+        "Conexión de cada región de 0 a 100: cambia la producción, las ventas al exterior, la renta y la gente que atrae",
+        "Pestaña Transporte en Política › Infraestructuras, con la red dibujada y el tráfico en movimiento",
+        "Capa «Red de transporte» en el mapa del mundo, siete maquetas nuevas de obras y seis iconos"
+      ]
+    },
+    {
+      "version": "0.46.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Centrales eléctricas de cada región en 2010, de ocho tipos, con su potencia, su producción y su CO₂",
+        "Consumo de electricidad de la industria, los comercios, los hogares, el transporte y la agricultura, que crece con el país",
+        "Normas para las empresas en cada tipo de central: permitir o prohibir, ayudas en tres niveles y cierre en 5, 10 o 20 años, con previsión",
+        "Centrales del Estado por regiones, que venden su electricidad y pueden dar dinero o perderlo",
+        "Si falta electricidad baja la producción; si se encarece, también",
+        "Pestaña Energía en Política › Infraestructuras y en el Ministerio de Energía, con el mix eléctrico y su evolución",
+        "Ocho maquetas animadas de centrales y ocho iconos"
+      ]
+    },
+    {
+      "version": "0.47.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Red eléctrica entre las regiones y con los países vecinos: la electricidad va de donde sobra a donde falta y cada línea tiene un máximo",
+        "Líneas de alta tensión que se construyen y se amplían entre regiones o con un país vecino",
+        "Precio de la electricidad fijado por el mercado, por una tarifa del Gobierno o por un precio máximo, con previsión a 2, 5 y 10 años",
+        "Si falta electricidad, se elige a quién se corta antes: por turnos, a la industria o a los hogares",
+        "Apagones que dependen del estado de las líneas, de lo llenas que van y del margen, y que se extienden por la red",
+        "Capa Electricidad en el mapa del mundo, con las líneas y la electricidad que pasa por ellas",
+        "Regiones a oscuras en el mapa durante un apagón, con su sonido y su icono"
+      ]
+    },
+    {
+      "version": "0.48.0",
+      "fecha": "2026-12-25",
+      "cambios": [
+        "Petróleo y gas: lo que cada país gasta, saca, compra y vende, con un precio mundial que sube y baja",
+        "Contratos con otros países, gasoductos y plantas para descargar gas; si un vendedor corta el suministro, falta su parte",
+        "Reserva de emergencia, ritmo de extracción y búsqueda de yacimientos nuevos",
+        "Parte «Petróleo y gas» en la pestaña Energía, con lo que cuesta cada decisión antes de tomarla",
+        "Capa «Energía que compra fuera» en el mapa, con los recorridos del petróleo y el gas en movimiento",
+        "Residuos nucleares que se acumulan: más sitio en las centrales, almacén en una región, almacén profundo o enviarlos a otro país",
+        "Accidentes nucleares que cierran parte de las centrales de una región y paran las demás para revisarlas"
+      ]
+    },
+    {
+      "version": "0.49.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Internet por regiones: hogares con fibra y población con la red móvil más nueva, con lo que ponen las empresas y lo que pone el Estado",
+        "Despliegues del Estado en una región, con su coste, su duración y lo que mejora la conexión",
+        "Propiedad de la red: varias empresas, una sola o una empresa pública; con ayudas o cobertura obligatoria",
+        "Redes 4G, 5G y 6G: el Estado reparte las frecuencias de tres maneras; no repartirlas deja atrás al país",
+        "Control de internet en cuatro niveles, con lo que frena y lo que cuesta",
+        "Ciberseguridad y ciberataques con rescate: pagar o recuperar los datos",
+        "Centros de datos que buscan electricidad barata, buena conexión e internet libre",
+        "Pestaña «Internet» en Infraestructuras y en el Ministerio de Telecomunicaciones, y capa «Conexión a internet» en el mapa"
+      ]
+    },
+    {
+      "version": "0.50.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Alquiler y precio de compra en cada región, según los hogares que llegan, los ingresos y lo que se construye",
+        "Vivienda pública por regiones: se construye, se repara y se vende",
+        "Límite al alquiler, ayudas a los inquilinos, límite a los pisos turísticos y permisos para construir, cada uno con ventajas e inconvenientes",
+        "Personas sin hogar: sin programa propio, con albergues o con una vivienda para cada persona",
+        "Agua por regiones: lluvia, embalses, pozos y lo que gastan el campo, la industria y los hogares; las sequías vacían los embalses",
+        "Embalses, desaladoras y depuradoras, y trasvases entre regiones vecinas",
+        "Cortes de agua: se decide a quién se corta primero; modernizar el regadío, cambiar la tierra que se riega y limitar los pozos",
+        "Pestañas «Vivienda» y «Agua» en Infraestructuras y en sus ministerios, y capas «Alquiler» y «Agua que se gasta» en el mapa",
+        "Corregido: las centrales de gas de los países productores ya no se quedan paradas para siempre después de una huelga en los pozos"
+      ]
+    },
+    {
+      "version": "0.51.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Los dieciocho recursos naturales de cada país, con su producción, su valor, la parte del mundo y los años que durarán",
+        "Doce minerales en regiones concretas, con reservas que se agotan",
+        "Se decide el ritmo de cada mineral, se abren y se cierran minas y se buscan yacimientos nuevos, con empleo, ingresos, contaminación, protestas y accidentes",
+        "Bosques, pesca, criaderos y tierra de cultivo: se recuperan si no se abusa, y se agotan si se abusa",
+        "Sección «Recursos naturales» en Economía, también en el Ministerio de Industria, con previsiones a 2, 5, 10 y 20 años",
+        "Capa «Recursos naturales» del mapa: se elige el recurso y se ven los países, las regiones y los yacimientos",
+        "Iconos de los recursos y sonidos de las minas, las búsquedas y el mar",
+        "Corregido: con el juego en pausa, lo que se decide en energía, internet, vivienda y agua se ve al momento",
+        "Corregido: las cantidades de dinero negativas se escriben también en millones"
+      ]
+    },
+    {
+      "version": "0.52.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "El precio de doce minerales es mundial y cambia con lo que sacan y gastan todos los países; ganan los que venden y pierden los que compran, o al revés",
+        "Pestaña «Empresas» en Recursos naturales: son del país, de otros países o del Estado, y se decide la parte que cobra el Estado",
+        "Pasar las empresas al Estado, pagando a plazos o sin pagar, y venderlas",
+        "Pestaña «Precios»: los precios en movimiento, el gráfico desde 2010 y los países que más venden y compran",
+        "Prohibir la venta de un mineral a otros países y guardar una reserva para cuando falte",
+        "Los demás países también cambian de manos sus empresas, prohíben ventas y guardan reservas",
+        "Un yacimiento recién encontrado se señala en el mapa, y hay sonidos nuevos del mercado",
+        "Corregido: el precio mundial del petróleo y del gas se pone al día en la pantalla cada mes",
+        "Corregido: la ficha de un país enseña el PIB y el PIB por habitante de ahora, no los de 2010"
+      ]
+    },
+    {
+      "version": "0.53.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "La economía de cada país se divide en 28 sectores, con lo que producen, sus empleos, sus sueldos y su inversión",
+        "Pestaña «Sectores» en Economía › Sectores y empresas: un mosaico con lo que produce cualquier país",
+        "Unos sectores necesitan a otros, y también materias primas y energía: si sube su precio, lo notan",
+        "Cada sector crece si el país tiene lo que necesita: formación, electricidad, transporte, seguridad…",
+        "Ayudar a un sector o cobrarle un impuesto especial, con lo que cuesta y lo que se gana antes de decidir",
+        "Una industria puede pararse por un accidente o una catástrofe, y faltar en todo el mundo lo que hacía",
+        "Los demás países también ayudan a sus sectores o les cobran impuestos especiales",
+        "La ficha de cada país enseña sus seis sectores más grandes",
+        "Once iconos nuevos y el sonido de un sector que se pone en marcha"
+      ]
+    },
+    {
+      "version": "0.54.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Planes industriales: modernizar un sector, crearlo casi desde cero o reconvertirlo, durante 4, 6 u 8 años",
+        "Se elige la región: allí aparecen los empleos, y sale mejor si está bien comunicada",
+        "Pueden salir bien, a medias o mal: antes de aprobarlos se ve la probabilidad, el coste y lo que producirían",
+        "Al cabo de un año se sabe cómo va un plan, y se puede reforzar, seguir igual o cancelarlo",
+        "Los planes grandes se votan en el Parlamento, con fecha",
+        "Si un sector se hunde sin ayuda ni plan, cierran fábricas y sube el paro en las regiones donde más hay",
+        "Pestaña «Relaciones»: un diagrama animado con lo que cada sector usa de los demás y dónde hay problemas",
+        "Los demás países también lanzan planes, y no siempre aciertan"
+      ]
+    },
+    {
+      "version": "0.55.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Las grandes empresas de cada país, con su nombre, su emblema, lo que ganan, sus empleos y por qué ganan o pierden",
+        "El Estado puede comprar o vender el 25, el 51 o el 100 % de una empresa, o quedársela sin pagar, con un conflicto",
+        "Órdenes a las empresas del Estado: ganar más, dar más empleo, bajar precios o invertir; cada una mejora algo y empeora otra cosa",
+        "Una gran empresa se puede quedar sin dinero: dos meses para prestarle, comprar una parte, buscarle comprador o dejar que cierre",
+        "Crear empresas públicas, eligiendo el sector, la región y el tamaño: tardan años en abrir y pueden salir mal",
+        "Las operaciones grandes se votan en el Parlamento, con fecha, y el plazo de una crisis sale en la agenda",
+        "Los demás países también compran, venden, rescatan y dejan caer empresas"
+      ]
+    },
+    {
+      "version": "0.56.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "El atractivo del país para las empresas, de 0 a 100, con lo que suma y lo que resta, y comparado con cualquier otro país",
+        "Empresas de otros países buscan dónde abrir: se ve la probabilidad de cada país y se les puede ofrecer suelo, dinero o una rebaja de impuestos",
+        "Campañas de un año para traer empresas de un sector a una región",
+        "Las grandes empresas que amenazan con irse tienen nombre, motivo y destino; si se van, cierran aquí y abren en el otro país",
+        "Fusiones y compras desde fuera: autorizar, poner condiciones o impedir",
+        "Se pueden cerrar sectores a las empresas de fuera, con un coste en confianza y atractivo",
+        "En el mapa, el emblema de la empresa viaja de un país a otro cuando llega o se va"
+      ]
+    },
+    {
+      "version": "0.57.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Economía › Comercio: con qué países se comercia, cuánto se les vende y se les compra y de qué sectores",
+        "Si un cliente importante entra en crisis, bajan las ventas, la producción y el empleo; depender de un solo país es un riesgo",
+        "Misiones comerciales para abrir mercados, con la probabilidad de que salgan bien y de qué depende",
+        "Un seguro para los exportadores: el Estado paga una parte de lo que se pierde si los clientes compran menos",
+        "Los demás países también buscan clientes y pueden quitarlos",
+        "Capa «Comercio» en el mapa: líneas en movimiento hacia los mayores clientes y proveedores del país seleccionado",
+        "En la ficha de cada país, lo que se comercia con él"
+      ]
+    },
+    {
+      "version": "0.58.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Contratos de exportación e importación: producto, cantidad, precio y años, con ofertas y contraofertas de otros países",
+        "Solo se vende lo almacenado, lo que se produce o lo que se prevé producir; si no se cumple, se compra fuera o se paga una multa",
+        "Aranceles por grupos de productos, para todos o para un país, cuotas y ayudas a la exportación, con la respuesta de los demás y denuncias ante la OMC",
+        "En la Unión Europea y otras uniones aduaneras, los cambios se piden y se votan entre todos",
+        "Tratados de libre comercio negociados por capítulos y por rondas, que vota el Parlamento",
+        "Sanciones de tres niveles, hasta el embargo, que cuestan a los dos países",
+        "En «Socios» se ve de qué país se depende para cada producto y para la energía"
+      ]
+    },
+    {
+      "version": "0.58.1",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "El comercio se cuenta por productos: 59 en lugar de 28, y cada país vende los suyos",
+        "Pantalla «Mercado mundial»: el precio de cada producto y su historia, por qué cambia, quién lo vende, quién lo compra y el puesto del país",
+        "Los precios cambian con las cosechas: una sequía en un gran productor encarece los cereales en todo el mundo, y beneficia a los demás productores",
+        "Resumen del comercio con los productos y países que más pesan y hasta cuatro cosas que conviene mirar, cada una con su botón",
+        "El menú de Economía separa «Comercio» de «Política comercial»"
+      ]
+    },
+    {
+      "version": "0.58.2",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Contratos más completos: precio fijo, según el del mundo o con mínimo y máximo, cantidad que crece cada año y exclusividad",
+        "Los contratos se pueden renovar y cambiar, y el otro país también lo pide",
+        "Concursos: se pide oferta a varios países a la vez y se comparan; también se puede competir en los de otros países",
+        "Límites a la exportación: cada producto se puede vender fuera sin límite, a la mitad o nada, con lo que se gana y se pierde antes de decidir",
+        "Los demás países limitan la venta de comida básica tras una mala cosecha: Rusia, los cereales en agosto de 2010"
+      ]
+    },
+    {
+      "version": "0.58.3",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Rutas por mar: ocho canales y estrechos que se pueden cortar, con la parte del comercio del país que pasa por cada uno",
+        "Con un paso cortado se escoge esperar o dar un rodeo, y se puede ayudar a abrirlo; las zonas peligrosas se protegen con barcos de guerra",
+        "Egipto y Panamá deciden el peaje y las obras de su canal",
+        "En el mapa, los barcos van por sus rutas y dan el rodeo si hace falta; los pasos cortados se ven siempre",
+        "Capa nueva del mapa: qué países venden o compran más de cada producto"
+      ]
+    },
+    {
+      "version": "0.59.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Relaciones entre todos los países, de −100 a 100, con el motivo de cada punto: alianzas, conflictos, comercio, tratados, sanciones y lo que se recuerda",
+        "Lo que se le hace a un país también lo notan sus aliados y sus rivales",
+        "Imagen internacional de cada país, que atrae o aleja empresas, ventas y turistas",
+        "Hasta tres países prioritarios, declaraciones a favor o en contra de otros Gobiernos y campañas de imagen",
+        "Pantalla Mundo › Diplomacia, con las pestañas «Relaciones» e «Imagen»",
+        "Capa del mapa con las relaciones del país que se escoja, y una línea con los puntos cuando una relación cambia"
+      ]
+    },
+    {
+      "version": "0.60.0",
+      "fecha": "2026-12-26",
+      "cambios": [
+        "Embajadas en cada país, de tres tamaños, que mejoran la relación y las ventas y cuestan dinero todos los meses",
+        "Visitas oficiales con su día y su motivo, que pueden salir bien o mal, y cumbres con el tema y los invitados que se escojan",
+        "Cinco pactos entre países: no agresión, defensa mutua, tecnología, energía y extradición",
+        "Ayuda a otros países, deuda perdonada, presión en tres pasos hasta romper relaciones, reconocimiento de Estados y mediación en conflictos",
+        "Pantallas Mundo › Diplomacia (acciones y cumbres) y Mundo › Pactos y conflictos",
+        "Escenas de las visitas, las cumbres y las firmas, con sus sonidos"
+      ]
+    },
+    {
+      "version": "0.60.1",
+      "fecha": "2026-12-27",
+      "cambios": [
+        "Reservas del Estado: comprar un producto barato, guardarlo y venderlo caro, sacarlo al país si falta o usarlo en un contrato",
+        "Órdenes que compran o venden solas cuando el precio llega",
+        "Los contratos se pueden pagar por adelantado, a crédito o con otro producto, con el riesgo de que el otro país no pague",
+        "Ejército › Servicios secretos: primera parte, con los medios, los agentes y lo que se sabe de cada país"
+      ]
+    },
+    {
+      "version": "0.60.2",
+      "fecha": "2026-12-27",
+      "cambios": [
+        "Grandes encargos de otros países: trenes, metros, barcos, presas o satélites que pueden hacer las empresas del país",
+        "Lo que ofrece el Gobierno para ganarlos: rebaja, crédito, enseñar cómo se hace y viajar a presentar la oferta, con la probabilidad a la vista",
+        "Obras que duran años, con problemas que decidir, fama y el riesgo de no cobrar",
+        "Apartado nuevo «Rutas y aduanas» en Economía"
+      ]
+    },
+    {
+      "version": "0.60.3",
+      "fecha": "2026-12-27",
+      "cambios": [
+        "Fama de los productos del país: invertir en unos pocos, sello de calidad y escándalos con plazo para decidir",
+        "Comercio interior: tiendas de barrio, grandes superficies e internet, con leyes que vota el Parlamento, ayudas y cadenas de otros países",
+        "Aduanas: cuánto se controla y qué se busca más, contrabando, espera en la frontera, escáneres, alijos y sobornos"
+      ]
+    },
+    {
+      "version": "0.61.0",
+      "fecha": "2026-12-27",
+      "cambios": [
+        "Servicio secreto con medios, nivel y agentes, que se reparten entre proteger el país, otros países y las operaciones",
+        "Informes de cada país: su dinero, su Gobierno, lo que quiere al negociar, lo que prepara y su tecnología",
+        "Seis operaciones secretas en otros países y tres dentro del propio, con su probabilidad y su riesgo antes de decidir",
+        "Escándalos con un mes para negarlo, reconocerlo o cesar al jefe del servicio",
+        "Contraespionaje: otros países también espían y atacan, y se decide qué hacer con sus agentes",
+        "Escenas nocturnas en las noticias, carpeta de cada país, iconos y sonidos"
+      ]
+    },
+    {
+      "version": "0.61.1",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Desplegables en la lista de la izquierda: se escoge la organización, el país, la región, el sector, el recurso, el personaje o el socio comercial, y las pestañas de la derecha son las de lo escogido",
+        "Lo que es de todos a la vez va en la primera línea, «General», con sus propias pestañas",
+        "Cada línea lleva su cifra (la relación, los contactos, lo que pesa…) y un punto naranja si espera una decisión"
       ]
     }
   ]

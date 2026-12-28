@@ -1,0 +1,218 @@
+/* Las relaciones con los demás países y la imagen del país (Fase 58). */
+.diplomacia__buscar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.diplomacia__dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.diplomacia__sub {
+  margin: 0.3rem 0 0.35rem;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.diplomacia__fila {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3.6rem 2.4rem;
+  gap: 0.5rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pequeno);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.diplomacia__fila > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diplomacia__fila:hover {
+  background: var(--superficie-2);
+}
+
+.diplomacia__fila[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+}
+
+.diplomacia strong[data-tono='bien'],
+.diplomacia em[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.diplomacia strong[data-tono='mal'],
+.diplomacia em[data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.diplomacia__fila > strong,
+.diplomacia__partes strong {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Sale del centro: a la derecha lo bueno y a la izquierda lo malo. */
+.diplomacia__barra {
+  position: relative;
+  display: block;
+  block-size: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(var(--texto-suave), var(--texto-suave)) no-repeat center / 1px 100%
+    var(--superficie-2);
+}
+
+.diplomacia__barra i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: calc(50% * var(--n));
+  border-radius: 0 999px 999px 0;
+  background: var(--hecha);
+  transition: inline-size 0.4s ease;
+}
+
+.diplomacia__barra[data-tono='mal'] i {
+  inset-inline: auto 50%;
+  border-radius: 999px 0 0 999px;
+  background: var(--peligro);
+}
+
+.diplomacia__cabeza {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.diplomacia__cabeza .inversores__bandera {
+  inline-size: 34px;
+  block-size: auto;
+}
+
+.diplomacia__cabeza > div {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.diplomacia__cabeza small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.diplomacia__cabeza .gob__titulo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.diplomacia__cabeza > strong {
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.diplomacia__nivel {
+  margin: 0.1rem 0 0;
+  color: var(--texto-suave);
+}
+
+.diplomacia__partes,
+.diplomacia__recuerdos {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.diplomacia__partes > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem 2.8rem;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.diplomacia__partes small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.diplomacia__recuerdos > li {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: space-between;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 3px solid var(--borde);
+}
+
+.diplomacia__recuerdos > li[data-tono='bien'] {
+  border-color: var(--hecha);
+}
+
+.diplomacia__recuerdos > li[data-tono='mal'] {
+  border-color: var(--peligro);
+}
+
+.diplomacia__recuerdos small {
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.diplomacia__otros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.diplomacia__otros > span {
+  min-inline-size: 7.6rem;
+  color: var(--texto-suave);
+}
+
+.diplomacia__otros em {
+  color: var(--texto-suave);
+  font-style: normal;
+}
+
+.diplomacia__bandera {
+  display: inline-grid;
+  padding: 0.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pequeno);
+  background: none;
+  cursor: pointer;
+}
+
+.diplomacia__bandera:hover {
+  border-color: var(--acento);
+}
+
+.diplomacia__prevision {
+  flex: 1 1 100%;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+.diplomacia .contratos__tipo.diplomacia__dice {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 1rem;
+}

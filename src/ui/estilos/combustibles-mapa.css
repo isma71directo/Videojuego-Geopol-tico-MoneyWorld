@@ -1,0 +1,54 @@
+/* El petróleo y el gas que van de un país a otro (Fase 47). */
+.flujos [data-combustible] {
+  --suyo: #ffb454;
+}
+
+.flujos [data-combustible='gas'] {
+  --suyo: #6fc6ff;
+}
+
+.flujos [data-cortado] {
+  --suyo: #ff6961;
+}
+
+.flujos [hidden] {
+  display: none;
+}
+
+.flujos__linea,
+.flujos__pasa {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.flujos__linea {
+  stroke: var(--suyo);
+  opacity: 0.55;
+}
+
+.flujos [data-cortado] .flujos__linea {
+  stroke-dasharray: 5px 7px;
+  opacity: 0.9;
+}
+
+.flujos__pasa {
+  stroke: color-mix(in srgb, var(--suyo) 25%, white);
+  stroke-dasharray: 2px 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* (Un paso de la animación es lo que hay de un punto al siguiente.) */
+  .flujos__pasa {
+    animation: flujos-andar 1.5s linear infinite;
+  }
+}
+
+@keyframes flujos-andar {
+  from {
+    stroke-dashoffset: 26px;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

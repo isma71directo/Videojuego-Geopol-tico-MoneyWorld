@@ -1,0 +1,190 @@
+/* La política comercial (Fase 57). */
+.aranceles__grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aranceles__grupo {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 0.3rem 0.6rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.aranceles__grupo:hover {
+  border-color: var(--texto-suave);
+}
+
+.aranceles__grupo[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 16%, var(--superficie-2));
+}
+
+.aranceles__grupo > svg {
+  grid-row: span 3;
+  inline-size: 28px;
+  block-size: 28px;
+  color: var(--acento);
+}
+
+.aranceles__grupo > em {
+  grid-column: 3;
+  grid-row: 1;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.aranceles__grupo > small {
+  grid-column: 2 / -1;
+  color: var(--texto-suave);
+}
+
+/* Lo que se paga, con una marca en lo que se pagaba en 2010. */
+.aranceles__barra {
+  position: relative;
+  grid-column: 2 / -1;
+  grid-row: 2;
+  block-size: 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--texto) 12%, transparent);
+}
+
+.aranceles__barra i {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--acento);
+  transition: inline-size 0.35s ease;
+}
+
+.aranceles__barra b {
+  position: absolute;
+  inset-block: -0.15rem;
+  inline-size: 2px;
+  background: var(--texto);
+}
+
+.aranceles__pendiente {
+  border-color: color-mix(in srgb, var(--acento) 55%, var(--borde));
+}
+
+/* Lo que se espera: quién gana, quién pierde y quién puede responder. */
+.aranceles__quienes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.6rem 1.2rem;
+}
+
+.aranceles__quienes ul,
+.aranceles__danados ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  font-size: 0.88rem;
+  list-style: none;
+}
+
+.aranceles__quienes li {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.aranceles__quienes svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--texto-suave);
+}
+
+.aranceles__sectores strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.aranceles__sectores[data-tono='bien'] strong {
+  color: var(--hecha);
+}
+
+.aranceles__sectores[data-tono='mal'] strong {
+  color: var(--peligro);
+}
+
+.aranceles__danados li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 0.05rem 0.6rem;
+  align-items: center;
+}
+
+.aranceles__danados li > :first-child {
+  grid-row: span 2;
+  max-inline-size: 26px;
+}
+
+.aranceles__danados strong {
+  font-weight: 600;
+  text-align: end;
+}
+
+.aranceles__danados small {
+  grid-column: 2 / -1;
+  color: var(--texto-suave);
+}
+
+.aranceles__danados small[data-responde='mucho'] {
+  color: var(--peligro);
+}
+
+.aranceles__danados small[data-responde='puede'] {
+  color: var(--en-curso);
+}
+
+.aranceles__voto {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
+  border-inline-start: 3px solid var(--peligro);
+  background: color-mix(in srgb, var(--peligro) 8%, transparent);
+}
+
+.aranceles__voto[data-tono='bien'] {
+  border-color: var(--hecha);
+  background: color-mix(in srgb, var(--hecha) 8%, transparent);
+}
+
+.aranceles__voto svg {
+  flex: none;
+  inline-size: 26px;
+  block-size: 26px;
+}
+
+.aranceles__voto p {
+  margin: 0;
+}
+
+.aranceles__voto small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aranceles__barra i {
+    transition: none;
+  }
+}

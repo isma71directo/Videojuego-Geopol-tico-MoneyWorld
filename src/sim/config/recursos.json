@@ -1,0 +1,99 @@
+{
+  "$comentario": "Los recursos naturales (Fase 50): doce minerales, los bosques, la pesca y la tierra de cultivo. Lo de 2010 está en config/recursos-2010.json; el motor, en src/sim/recursos.ts. Dólares de 2010.",
+  "$comentarioMinerales": "De cada uno: la unidad en que se cuenta, lo que vale una (dólares) y lo que ensucia sacarlo por cada dólar («sucio», 1 = lo normal).",
+  "minerales": {
+    "carbon": { "unidad": "Mt", "precio": 60000000, "sucio": 1.8 },
+    "uranio": { "unidad": "t", "precio": 120000, "sucio": 2 },
+    "hierro": { "unidad": "Mt", "precio": 100000000, "sucio": 0.8 },
+    "cobre": { "unidad": "kt", "precio": 7500000, "sucio": 1 },
+    "bauxita": { "unidad": "Mt", "precio": 30000000, "sucio": 1.6 },
+    "niquel": { "unidad": "kt", "precio": 21800000, "sucio": 1.1 },
+    "litio": { "unidad": "t", "precio": 27000, "sucio": 1 },
+    "cobalto": { "unidad": "t", "precio": 45000, "sucio": 1.3 },
+    "tierrasRaras": { "unidad": "kt", "precio": 20000000, "sucio": 2.2 },
+    "oro": { "unidad": "t", "precio": 39400000, "sucio": 1 },
+    "plata": { "unidad": "t", "precio": 650000, "sucio": 0.9 },
+    "fosfatos": { "unidad": "Mt", "precio": 110000000, "sucio": 1.1 }
+  },
+  "$comentarioAgota": "Las minas: cuando a un yacimiento le quedan menos de «anios» años, se saca cada vez menos (hasta «cae» al año); con menos de «cierra» años, se cierra. «repone»: la parte de lo que se saca que las empresas encuentran al lado de lo que ya explotan (con buenos precios, más, hasta «reponeMas»).",
+  "agota": { "anios": 9, "cae": 0.2, "cierra": 0.4, "repone": 0.45, "reponeMas": 0.9 },
+  "$comentarioRitmo": "Lo que se saca si el Gobierno manda parar, sacar menos, lo normal o sacar más, lo que se tarda en llegar (parte al mes), lo que gusta en un país que viva de ello, y la probabilidad de un accidente grave al año si se fuerza.",
+  "ritmo": {
+    "veces": [0, 0.8, 1, 1.2],
+    "alMes": 0.05,
+    "popularidad": [-3.5, -1, 0, 0.8],
+    "ecologistas": [1.2, 0.4, 0, -0.8],
+    "accidente": 0.16
+  },
+  "$comentarioMina": "Una mina nueva: los años que durará lo que se conoce en la región según su tamaño («dura»), lo más que puede sacar frente a lo que produce el país («pib») y al mundo («mundo», menos si el país tiene poco: «conPoco» y «porParte»), lo que cuesta por dólar que saca al año («coste») y la parte que paga el Estado: carreteras, puertos, luz y permisos. «protesta»: probabilidad al año, en un país rico; cada protesta la retrasa «retrasa» meses.",
+  "mina": {
+    "dura": [34, 20, 12],
+    "pib": [0.006, 0.013, 0.026],
+    "mundo": [0.01, 0.022, 0.045],
+    "conPoco": 0.15,
+    "porParte": 6,
+    "coste": 2.3,
+    "estado": 0.3,
+    "meses": [20, 30, 42],
+    "maximo": 5,
+    "gusta": 5,
+    "enfada": 2.2,
+    "protesta": 0.45,
+    "retrasa": 4,
+    "limpiar": 0.35
+  },
+  "$comentarioBusca": "Buscar yacimientos: lo que cuesta (millones de dólares, en una región de tamaño medio), los meses y lo que se acierta según lo que se gaste. «hay»: la posibilidad si la región ya tiene ese mineral, si lo tiene el país o si no lo tiene. «cansa»: lo que baja cada vez que se busca en el mismo sitio. «tamano»: lo que se encuentra, en años de lo que saca el país o en partes de lo que hay en el mundo.",
+  "busca": {
+    "coste": [12, 35, 90],
+    "meses": [9, 14, 20],
+    "acierta": [0.5, 0.8, 1],
+    "hay": [0.62, 0.34, 0.13],
+    "cansa": 0.62,
+    "tamano": { "anios": 4, "mundo": 0.0025, "veces": [0.6, 1, 1.6] },
+    "enorme": 3,
+    "maximo": 3
+  },
+  "$comentarioBosque": "Los bosques: protegerlos, replantar, como en 2010, talar más o talar para cultivar. «cambia»: lo que crecen o pierden de más al año (%); «madera»: la que se corta; «tierra»: la parte de lo talado que pasa a cultivarse; «coste»: dólares al año por km². La tierra de cultivo no crece más de «crece» al año ni pasa de «tope» veces la de 2010.",
+  "bosque": {
+    "cambia": [0.2, 0.55, 0, -0.35, -0.9],
+    "madera": [0.55, 0.92, 1, 1.4, 1.5],
+    "tierra": [0, 0, 0.3, 0.3, 0.75],
+    "coste": [700, 1600, 0, 0, 0],
+    "popularidad": [1, 0.9, 0, -1, -2],
+    "campo": [-1.4, -0.2, 0, 0.8, 1.6],
+    "meses": 10,
+    "precio": 45,
+    "crece": 0.02,
+    "tope": 1.5
+  },
+  "$comentarioPesca": "La pesca: proteger, pescar menos, como en 2010 o sin límites («esfuerzo»). Los peces crecen «crece» al año cuando hay sitio; en 2010 se pesca «sobra» más de lo que se recupera. Por debajo de «agotada», no hay casi nada que pescar. Los criaderos crecen según la ayuda (parte al año), hasta «tope» veces los de 2010.",
+  "pesca": {
+    "crece": 0.42,
+    "esfuerzo": [0.45, 0.78, 1, 1.4],
+    "sobra": 1.05,
+    "agotada": 0.14,
+    "vuelve": 0.24,
+    "popularidad": [-2.4, -0.9, 0, 0.6],
+    "ecologistas": [1, 0.6, 0, -0.9],
+    "precio": 1400,
+    "criaderos": {
+      "crece": [0.005, 0.05, 0.1],
+      "tope": [1.15, 1.9, 3],
+      "precio": 2300,
+      "ayuda": [0, 0.05, 0.13]
+    }
+  },
+  "$comentarioEfectos": "Lo que se nota. «mineria» y «campo»: la parte de lo que se saca de más o de menos que se añade a esos sectores, y sus límites; «tierra»: lo que rinde la tierra nueva; «empleo»: los puestos de trabajo por cada dólar, frente a lo que produce el país; «estado»: la parte que ingresa el Estado, y «crecido», lo que tienen que crecer para que ingrese de más si crece el país; «ambiente»: puntos de medio ambiente por las minas (por cada tanto por uno del PIB), los bosques y los peces, con sus límites.",
+  "efectos": {
+    "mineria": 0.75,
+    "campo": 0.7,
+    "limites": [-0.85, 4],
+    "tierra": 0.3,
+    "empleo": 0.4,
+    "estado": 0.14,
+    "crecido": 0.4,
+    "ambiente": { "minas": 90, "bosque": 40, "peces": 10, "limites": [-14, 8] }
+  },
+  "$comentarioIa": "Los demás países: la probabilidad al año de tomar cada decisión.",
+  "ia": { "mina": 0.22, "busca": 0.14, "ritmo": 0.12, "bosque": 0.1, "pesca": 0.12, "yerra": 0.2 }
+}

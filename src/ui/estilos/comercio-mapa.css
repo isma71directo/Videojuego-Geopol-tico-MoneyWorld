@@ -1,0 +1,36 @@
+/* El comercio entre países (Fase 56): en azul, lo que se vende; en ámbar, lo que se compra. */
+.flujos [data-comercio='vende'] {
+  --suyo: #5aa9ff;
+}
+
+.flujos [data-comercio='compra'] {
+  --suyo: #ffb454;
+}
+
+.leyenda__comercio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.leyenda__comercio li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.leyenda__comercio li::before {
+  inline-size: 1.3rem;
+  block-size: 0.25rem;
+  border-radius: 999px;
+  background: #5aa9ff;
+  content: '';
+}
+
+.leyenda__comercio [data-comercio='compra']::before {
+  background: #ffb454;
+}

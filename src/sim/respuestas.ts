@@ -17,6 +17,7 @@ import {
   type TipoAcontecimiento,
 } from './acontecimientos';
 import type { Azar } from './azar';
+import pactos from './config/pactos-paises.json';
 import config from './config/respuestas.json';
 import configHechos from './config/acontecimientos.json';
 import {
@@ -36,7 +37,9 @@ import { frenarDesplome, medidaDeLaIa, type MedidaBolsa } from './bolsa';
 import { anotarDecision } from './decisiones-ia';
 import { comprarParaElEstado } from './inversion';
 import { cambiarConfianza, golpear, pibNominal } from './economia';
-import { sumarDias } from './efectos';
+import { sumarDias, sumarMeses } from './efectos';
+import { relacionEntre } from './relaciones';
+import { pactoEntre } from './pactos-paises';
 import type { Partida } from './partida';
 import { perderHabitantes } from './demografia';
 import { habitantesDe, saldo, sueldoMedio, type Ministerio } from './presupuesto';
@@ -157,6 +160,18 @@ export function costeOpcion(
   return (efectoOpcion(hecho, opcion)?.coste ?? 0) * pibNominal(estado.economia) * pesoDe(hecho);
 }
 
+/** El riesgo de que acabe en algo peor (si es una gran empresa que se quiere ir, según lo que gana con irse). */
+const riesgoDe = (
+  { empresa }: Pick<Acontecimiento, 'empresa'>,
+  { riesgo = 0, deriva }: EfectoOpcion,
+): number =>
+  empresa && deriva !== 'traslado' ? entre(riesgo * (empresa.tienta ?? 1), 0, 0.97) : riesgo;
+/** Se queda: lo ha prometido, durante unos años (más, si ha cobrado por ello). */
+function prometer(estado: PaisConDatos, { empresa, fecha }: Acontecimiento, opcion: Opcion): void {
+  const suya = estado.empresas?.lista.find((e) => e.id === empresa?.id);
+  if (suya) suya.promete = sumarMeses(fecha, opcion === 'pagar' ? 60 : 36);
+}
+
 /** Lo que trae una respuesta (para enseñarlo antes de elegir). */
 export function preverOpcion(
   estado: Pick<PaisConDatos, 'economia'>,
@@ -174,7 +189,7 @@ export function preverOpcion(
   return {
     coste: costeOpcion(estado, hecho, opcion),
     popularidad: efecto.popularidad * Math.sqrt(pesoDe(hecho)),
-    riesgo: efecto.riesgo ?? 0,
+    riesgo: riesgoDe(hecho, efecto),
     deriva: efecto.deriva ?? null,
     servicio: efecto.servicio ?? {},
   };
@@ -374,12 +389,17 @@ function elegirOpcion(
   emergencia.opcion = opcion;
   emergencia.cerrada = true;
   // Puede acabar en algo peor unos días después.
-  if (efecto.deriva && azar.probabilidad(efecto.riesgo ?? 0)) {
+  const sale = !!efecto.deriva && azar.probabilidad(riesgoDe(hecho, efecto));
+  const { empresa } = hecho;
+  const seVa = sale && efecto.deriva !== 'traslado';
+  if (empresa && !seVa && opcion !== 'dejar') prometer(estado, hecho, opcion);
+  if (sale) {
     partida.previstos = [
       ...(partida.previstos ?? []),
       {
-        tipo: efecto.deriva,
+        tipo: efecto.deriva!,
         pais: hecho.pais,
+        ...(empresa && seVa ? { empresa } : {}),
         fecha: sumarDias(hecho.fecha, config.dias.elegir + azar.entero(2, 20)),
         lugar: hecho.lugar,
         intensidad: entre(hecho.intensidad + azar.entero(-1, 1), 1, 5),
@@ -421,7 +441,21 @@ export function pedirAyudaExterior(
     if (otro.mercado?.programa || otro.economia.nivelRenta === 'bajo') return [];
     const cerca = otro.mercado?.region === estado.mercado?.region ? a.region : 1;
     const gratitud = otro.ayudadoPor?.[pais] ? a.gratitud : 1;
-    return [{ id, otro, peso: Math.sqrt(pibNominal(otro.economia)) * cerca * gratitud, gratitud }];
+    const relacion = relacionEntre(partida, id, pais);
+    if (relacion < a.relacionMinima) return [];
+    return [
+      {
+        id,
+        otro,
+        peso:
+          Math.sqrt(pibNominal(otro.economia)) *
+          cerca *
+          gratitud *
+          (1 + relacion / 100) *
+          (pactoEntre(partida, id, pais, 'defensa') ? pactos.defensa.ayuda : 1),
+        gratitud,
+      },
+    ];
   });
   let queda = a.tope * emergencia.necesidad;
   for (let i = 0; i < a.donantes + hecho.intensidad && candidatos.length > 0; i++) {

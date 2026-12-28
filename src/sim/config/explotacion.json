@@ -1,0 +1,120 @@
+{
+  "$comentario": "Quién explota los recursos de cada país (Fase 51): empresas del país, de fuera o del Estado, y la parte que cobra el Estado. El motor, en src/sim/explotacion.ts; lo que se decide, en src/sim/decidir-explotacion.ts.",
+  "$comentarioEstado": "Los países donde en 2010 lo explota una empresa del Estado. En los demás, las empresas son del país si es rico («rico», dólares por habitante) o está en «propias», y si no, de fuera.",
+  "estado": {
+    "petroleo": "SAU IRN IRQ KWT ARE QAT OMN BHR VEN MEX DZA LBY CHN RUS NOR BRA MYS AGO NGA ECU BOL AZE TKM UZB SYR EGY IDN IND VNM SDN BRN TTO CUB PRK MMR YEM TUN BLR",
+    "gas": "SAU IRN IRQ KWT ARE QAT OMN BHR VEN MEX DZA LBY CHN RUS NOR BRA MYS NGA BOL AZE TKM UZB SYR EGY IDN IND VNM BRN CUB PRK MMR UKR POL",
+    "carbon": "CHN IND POL VNM PRK UKR SRB",
+    "uranio": "CHN IND KAZ RUS UZB UKR PAK IRN",
+    "hierro": "CHN VEN IRN DZA PRK EGY MRT",
+    "cobre": "CHN CHL POL UZB IRN SRB CUB",
+    "bauxita": "CHN VEN",
+    "niquel": "CHN CUB",
+    "litio": "CHN",
+    "cobalto": "CHN CUB",
+    "tierrasRaras": "CHN IND PRK",
+    "oro": "CHN UZB PRK",
+    "plata": "CHN UZB",
+    "fosfatos": "CHN MAR TUN DZA JOR SYR EGY VNM TGO"
+  },
+  "propias": "ZAF IND BRA RUS UKR MEX TUR CHN KAZ THA ARG CHL COL IRN MYS",
+  "rico": 11000,
+  "$comentarioNormal": "La parte de lo que vale que cobra el Estado en 2010 (sin contar los demás impuestos, «impuestos»): con ella, las empresas invierten lo normal. «pasos»: lo que se puede elegir.",
+  "normal": {
+    "mineral": { "pais": 0.1, "fuera": 0.1, "estado": 0.3 },
+    "combustible": { "pais": 0.3, "fuera": 0.4, "estado": 0.6 }
+  },
+  "impuestos": 0.05,
+  "maximo": 0.85,
+  "paso": 0.05,
+  "$comentarioEficacia": "Lo que cambia al año lo que sacan según de quién sean, y lo que se nota que el Estado cobre más o menos (por cada vez que se dobla lo que les queda).",
+  "eficacia": { "pais": 0, "fuera": 0.01, "estado": -0.014 },
+  "sensible": 0.14,
+  "limites": [-0.08, 0.05],
+  "$comentarioFuga": "La parte de lo que vale que se llevan las empresas de fuera, antes de lo que cobra el Estado.",
+  "fuga": { "mineral": 0.28, "combustible": 0.45 },
+  "$comentarioVale": "Lo que valen las empresas: lo que ganan (parte de lo que venden, antes de lo que cobra el Estado) durante «anios» años. Comprarlas se paga en «plazo» meses; al venderlas se cobra una parte, según a quién. Hay que esperar «espera» meses para volver a cambiar.",
+  "empresa": {
+    "gana": { "mineral": 0.34, "combustible": 0.75 },
+    "anios": 4.5,
+    "plazo": 72,
+    "vender": { "pais": 0.7, "fuera": 0.95 },
+    "espera": 24
+  },
+  "$comentarioConflicto": "Lo que pasa si se quitan sin pagar: lo que sube la prima de riesgo, los meses que dura el conflicto, la parte que se pierde al vender y lo que se vende menos de lo demás. «reservar»: lo que sube la prima si se obliga a las empresas de fuera a vender a las del país.",
+  "conflicto": {
+    "prima": 3,
+    "meses": 48,
+    "pierde": 0.25,
+    "enfado": 0.6,
+    "pagando": 0.25,
+    "reservar": 0.8
+  },
+  "$comentarioOpinion": "Los puntos de popularidad, según lo que pese el recurso en el país: que pase al Estado, que se venda, que entren empresas de fuera, que se reserve a las del país y por cada diez puntos que cobra el Estado de más.",
+  "opinion": {
+    "pesa": 0.04,
+    "estado": 3.2,
+    "vender": -2.6,
+    "fuera": -1.6,
+    "pais": 1.2,
+    "cobra": 0.5,
+    "veto": 0.8
+  },
+  "$comentarioVeto": "No dejar vender fuera: lo que se enfadan los que compraban (según la parte que se vendía al mundo), la prima, los meses, y las fábricas que se hacen en el país para gastarlo aquí: lo que crecen al año (parte de lo que se vendía), hasta dónde, lo que añaden por cada dólar y lo que se pierden al año cuando se vuelve a vender fuera.",
+  "veto": {
+    "enfado": 1.6,
+    "prima": 0.6,
+    "meses": 30,
+    "fabrica": 0.05,
+    "tope": 0.5,
+    "anade": 1.5,
+    "pierde": 0.15,
+    "espera": 6
+  },
+  "$comentarioEnfado": "Lo que baja la producción de un país si los demás están enfadados del todo y le compran menos.",
+  "enfado": 0.014,
+  "$comentarioFalta": "Lo que baja la producción si falta un mineral en el mundo, para un país con una industria media que lo compre todo fuera; hasta «margen» no se nota.",
+  "falta": {
+    "margen": 0.08,
+    "maximo": 0.8,
+    "pesa": {
+      "carbon": 0.035,
+      "uranio": 0.006,
+      "hierro": 0.05,
+      "cobre": 0.04,
+      "bauxita": 0.025,
+      "niquel": 0.018,
+      "litio": 0.008,
+      "cobalto": 0.012,
+      "tierrasRaras": 0.022,
+      "oro": 0,
+      "plata": 0.004,
+      "fosfatos": 0.02
+    },
+    "industria": 0.17
+  },
+  "$comentarioReserva": "La reserva del Estado, en meses de lo que gasta el país: las que se pueden elegir, lo que se compra y se vende al mes (en meses de gasto), lo que cuesta tenerla al año, cuándo se saca (el precio frente al de los últimos años) y la parte de lo que gasta el país que cubre mientras dura.",
+  "reserva": {
+    "meses": [0, 3, 6, 12, 24],
+    "llena": 0.6,
+    "vende": 2,
+    "tener": 0.025,
+    "sube": 1.35,
+    "cubre": 0.6
+  },
+  "$comentarioAvisos": "Cuándo se avisa: los meses entre dos avisos de lo mismo, lo que tiene que cambiar el precio en un año y lo que tiene que pesar en el país, y lo que tiene que quitar a la producción lo que falta.",
+  "avisos": { "cada": 24, "sube": 1.4, "pesa": 0.003, "quita": 0.0008 },
+  "$comentarioIa": "Los demás países: la probabilidad al año de cada decisión.",
+  "ia": {
+    "pesa": 0.008,
+    "nacionaliza": 0.03,
+    "vende": 0.05,
+    "cobra": 0.14,
+    "veto": 0.014,
+    "acaba": 0.3,
+    "guarda": 0.1,
+    "yerra": 0.2,
+    "caro": 1.35,
+    "barato": 0.85
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$comentario": "El agua (Fase 49, GDD 6.7 ter): la que llega por los ríos a cada región, la que se guarda, la que se gasta y lo que pasa cuando falta. Motor en src/sim/agua.ts; lo de 2010, en agua-2010.json.",
+  "$comentarioLluvia": "Lo que llueve frente a lo normal: cada mes se parece al anterior («sigue»), con «pais» de parte común a todo el país. «varia»: lo que cambia, más donde menos llueve ([fijo, de más, con cuántos mm se reduce a un tercio]). «limites», frente a lo normal. «menos»: lo que llueve de menos cada año donde es seco.",
+  "lluvia": {
+    "sigue": 0.93,
+    "pais": 0.6,
+    "varia": [0.13, 0.42, 550],
+    "limites": [0.25, 2],
+    "menos": 0.0025,
+    "seco": 600
+  },
+  "$comentarioGuarda": "Los embalses: «parte», cuánto de su reparto entre regiones sigue a los ríos (el resto, a lo que se gasta); «llenos», cómo están en 2010 (donde sobra agua y donde va justa); «pierde», lo que se evapora al año; «suelta», por encima de cuánto se suelta agua por si hay riadas, y cuánta al año; «reserva», por debajo de cuánto se dejan de vaciar del todo.",
+  "guarda": {
+    "parte": 0.6,
+    "llenos": [0.78, 0.55],
+    "pierde": 0.05,
+    "suelta": [0.6, 0.3],
+    "reserva": 0.12
+  },
+  "$comentarioPozos": "El agua de los pozos: en 2010 ya sacan lo que falta. «mas»: lo que pueden sacar de más en una sequía (parte de lo que se gasta), según el control: libre, controlados o limitados; «deja», la parte de lo de 2010 que se permite. «anios»: los años de gasto que caben en los acuíferos; «recarga», lo que se recuperan al año. Con menos de «bajo», sale menos.",
+  "pozos": {
+    "mas": [0.14, 0.06, 0.02],
+    "deja": [1, 0.8, 0.5],
+    "anios": 22,
+    "recarga": 0.012,
+    "bajo": 0.4,
+    "popularidad": [0, -0.4, -1.2]
+  },
+  "$comentarioGasto": "Lo que se gasta: los hogares, con los habitantes y algo con la renta («renta»); la industria, con lo que produce («industria»); el campo, con la tierra de regadío, y un poco más cada año por el calor («calor»).",
+  "gasto": { "renta": 0.15, "industria": 0.35, "calor": 0.002 },
+  "$comentarioRiego": "Modernizar el regadío: la parte del agua del campo que se ahorra con cada nivel, que se nota en «anios», y lo que cuesta al año (dólares por metro cúbico ahorrado). «popularidad», al ponerlo.",
+  "riego": {
+    "ahorra": [0, 0.08, 0.16, 0.26],
+    "anios": 6,
+    "cuesta": 0.28,
+    "popularidad": [0, 0.2, 0.4, 0.5]
+  },
+  "$comentarioTierra": "La tierra de regadío frente a 2010, según lo que se decida (menos, igual, más, mucho más): tarda «anios». «rinde»: lo que da de más frente a la de secano.",
+  "tierra": {
+    "veces": [0.82, 1, 1.12, 1.28],
+    "anios": 5,
+    "rinde": 0.55,
+    "popularidad": [-1.4, 0, 0.5, 0.9]
+  },
+  "$comentarioCorta": "A quién se le corta primero el agua si no hay para todos, lo más que se le quita (a los demás, lo que quede) y lo que gusta decidirlo. «turnos»: a todos por igual.",
+  "corta": {
+    "maximo": { "campo": 0.9, "industria": 0.75, "hogares": 0.5 },
+    "popularidad": { "campo": 0, "industria": -0.3, "hogares": -3, "turnos": -0.5 }
+  },
+  "$comentarioObras": "Las obras de agua: lo más que se construye de una vez en una región (parte de lo que gasta, y para los embalses, de lo que llevan sus ríos en un año). «puntos»: popularidad al empezar y al acabar.",
+  "obras": {
+    "deUna": { "embalses": 0.4, "desaladoras": 0.15, "depuradoras": 0.3 },
+    "cabe": 2.2,
+    "puntos": { "embalses": [-0.4, 2.2], "desaladoras": [0.3, 1.8], "depuradoras": [0.2, 1.2] }
+  },
+  "$comentarioTrasvases": "Llevar agua de una región a otra vecina: lo más que se lleva (parte de los ríos de la que la da), lo que cuesta la obra (años de renta de quien trabaja por hm³ al año), los meses y lo que gusta y enfada. Con los embalses de la que da por debajo de «cierra», no sale agua.",
+  "trasvases": {
+    "maximo": 0.2,
+    "coste": 48,
+    "meses": [18, 48],
+    "cierra": 0.22,
+    "abre": 0.3,
+    "cuantos": 8,
+    "gusta": 1.6,
+    "enfada": 3.2,
+    "alMes": 0.05
+  },
+  "$comentarioEfectos": "Lo que se nota cuando falta agua, por cada unidad: la agricultura («campo», según lo que es de regadío), la industria, el comercio, la popularidad al mes (hogares y campo, con un máximo), el precio de los alimentos, y los puntos de la sanidad y del medio ambiente. «sucia»: lo que cambia por cada unidad de más o de menos de agua depurada frente a 2010. «acuifero»: los puntos del medio ambiente que se pierden al vaciar los acuíferos. «presas»: lo que cambia la electricidad de las presas con la lluvia, y entre qué límites.",
+  "efectos": {
+    "campo": 0.75,
+    "industria": 0.3,
+    "comercio": 0.12,
+    "popularidad": [5, 0.8, 0.5],
+    "precios": 0.05,
+    "sanidad": 30,
+    "sucia": [18, 7],
+    "acuifero": 8,
+    "malestar": 1.5,
+    "presas": [0.09, 0.6, 1.08]
+  },
+  "$comentarioRiesgo": "Cuánto cambia el riesgo de una sequía y de una inundación según lo que llueve en el país, y lo que hacen ellas a la lluvia de su región. «media»: lo que saldría de media, para que con los años haya las mismas que sin contar la lluvia.",
+  "riesgo": {
+    "media": { "sequia": 1.9, "inundacion": 1.6 },
+    "sequia": [0.15, 4],
+    "inundacion": [0.2, 3.5],
+    "golpe": { "sequia": -1.6, "inundacion": 1.1 }
+  },
+  "$comentarioAviso": "Se avisa cuando falta en una región más de «desde» de lo que gastan los hogares o el campo, y cuando deja de faltar («hasta»), con «meses» entre avisos.",
+  "aviso": { "desde": 0.08, "hasta": 0.02, "meses": 8 },
+  "$comentarioIa": "Los demás países, cada mes: la probabilidad de hacer algo si una región va mal («mal»: embalses vacíos o acuíferos a medias), y de depurar más si van bien.",
+  "ia": { "hace": 0.04, "mal": { "llenos": 0.25, "acuifero": 0.6 }, "depura": 0.004 }
+}

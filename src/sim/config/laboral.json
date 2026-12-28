@@ -1,0 +1,600 @@
+{
+  "$comentario": "El mercado laboral (Fase 37). Se empieza con la ley de 2010 de cada país; solo cuenta lo que se cambia. Son parámetros de calibración, no datos.",
+  "$comentarioInicio": "La ley de 2010: «minimo», el salario mínimo frente al medio (0: no hay); «jornada», las horas a la semana como máximo; «despido», los días de indemnización por año trabajado; «temporales», la parte de los trabajadores que puede tener contrato temporal; «convenios», la parte cubierta por un convenio colectivo; «cuantia» y «duracion», la prestación por desempleo (parte del salario anterior y meses); «renta», la renta mínima frente al salario medio; «dependencia», la parte de las personas dependientes que atiende el Estado; «sindical», la fuerza de los sindicatos (0 a 100). Primero por nivel de renta y después, los países con los suyos (lo que no se dice, lo de su nivel).",
+  "inicio": {
+    "alto": {
+      "minimo": 0.33,
+      "jornada": 40,
+      "despido": 18,
+      "temporales": 0.14,
+      "convenios": 0.4,
+      "cuantia": 0.55,
+      "duracion": 12,
+      "renta": 0.08,
+      "dependencia": 0.4,
+      "sindical": 40
+    },
+    "medio-alto": {
+      "minimo": 0.32,
+      "jornada": 42,
+      "despido": 28,
+      "temporales": 0.15,
+      "convenios": 0.25,
+      "cuantia": 0.45,
+      "duracion": 6,
+      "renta": 0.03,
+      "dependencia": 0.12,
+      "sindical": 35
+    },
+    "medio-bajo": {
+      "minimo": 0.35,
+      "jornada": 45,
+      "despido": 30,
+      "temporales": 0.25,
+      "convenios": 0.12,
+      "cuantia": 0.3,
+      "duracion": 3,
+      "renta": 0.01,
+      "dependencia": 0.04,
+      "sindical": 25
+    },
+    "bajo": {
+      "minimo": 0.35,
+      "jornada": 46,
+      "despido": 25,
+      "temporales": 0.3,
+      "convenios": 0.06,
+      "cuantia": 0.2,
+      "duracion": 2,
+      "renta": 0,
+      "dependencia": 0.02,
+      "sindical": 15
+    },
+    "propios": {
+      "ESP": {
+        "minimo": 0.3,
+        "despido": 45,
+        "temporales": 0.25,
+        "convenios": 0.8,
+        "cuantia": 0.6,
+        "duracion": 24,
+        "renta": 0.05,
+        "dependencia": 0.45,
+        "sindical": 48
+      },
+      "FRA": {
+        "minimo": 0.42,
+        "jornada": 35,
+        "despido": 22,
+        "temporales": 0.15,
+        "convenios": 0.95,
+        "cuantia": 0.6,
+        "duracion": 24,
+        "renta": 0.11,
+        "dependencia": 0.6,
+        "sindical": 62
+      },
+      "DEU": {
+        "minimo": 0,
+        "despido": 15,
+        "temporales": 0.15,
+        "convenios": 0.6,
+        "cuantia": 0.62,
+        "duracion": 15,
+        "renta": 0.1,
+        "dependencia": 0.65,
+        "sindical": 48
+      },
+      "ITA": {
+        "minimo": 0,
+        "despido": 40,
+        "temporales": 0.13,
+        "convenios": 0.8,
+        "cuantia": 0.55,
+        "duracion": 10,
+        "renta": 0.02,
+        "dependencia": 0.4,
+        "sindical": 58
+      },
+      "GBR": {
+        "minimo": 0.42,
+        "jornada": 48,
+        "despido": 10,
+        "temporales": 0.06,
+        "convenios": 0.31,
+        "cuantia": 0.2,
+        "duracion": 6,
+        "renta": 0.09,
+        "dependencia": 0.5,
+        "sindical": 38
+      },
+      "USA": {
+        "minimo": 0.28,
+        "despido": 0,
+        "temporales": 0.05,
+        "convenios": 0.13,
+        "cuantia": 0.45,
+        "duracion": 22,
+        "renta": 0.05,
+        "dependencia": 0.3,
+        "sindical": 22
+      },
+      "CAN": {
+        "minimo": 0.4,
+        "despido": 8,
+        "temporales": 0.13,
+        "convenios": 0.3,
+        "duracion": 10,
+        "sindical": 40
+      },
+      "JPN": {
+        "minimo": 0.35,
+        "despido": 10,
+        "temporales": 0.14,
+        "convenios": 0.18,
+        "cuantia": 0.55,
+        "duracion": 8,
+        "dependencia": 0.65,
+        "sindical": 24
+      },
+      "KOR": {
+        "minimo": 0.39,
+        "despido": 30,
+        "temporales": 0.23,
+        "convenios": 0.12,
+        "duracion": 7,
+        "sindical": 38
+      },
+      "PRT": {
+        "minimo": 0.36,
+        "despido": 30,
+        "temporales": 0.23,
+        "convenios": 0.77,
+        "cuantia": 0.62,
+        "duracion": 24,
+        "sindical": 46
+      },
+      "GRC": {
+        "minimo": 0.4,
+        "despido": 24,
+        "temporales": 0.12,
+        "convenios": 0.85,
+        "cuantia": 0.35,
+        "duracion": 12,
+        "renta": 0,
+        "dependencia": 0.2,
+        "sindical": 62
+      },
+      "IRL": {
+        "minimo": 0.39,
+        "despido": 12,
+        "temporales": 0.09,
+        "convenios": 0.42,
+        "duracion": 12,
+        "renta": 0.12,
+        "sindical": 38
+      },
+      "NLD": {
+        "minimo": 0.44,
+        "jornada": 40,
+        "temporales": 0.18,
+        "convenios": 0.88,
+        "cuantia": 0.7,
+        "duracion": 24,
+        "renta": 0.13,
+        "dependencia": 0.75,
+        "sindical": 42
+      },
+      "BEL": {
+        "minimo": 0.41,
+        "jornada": 38,
+        "temporales": 0.08,
+        "convenios": 0.96,
+        "cuantia": 0.6,
+        "duracion": 36,
+        "renta": 0.11,
+        "dependencia": 0.6,
+        "sindical": 64
+      },
+      "AUT": {
+        "minimo": 0,
+        "despido": 5,
+        "temporales": 0.09,
+        "convenios": 0.98,
+        "duracion": 9,
+        "renta": 0.1,
+        "dependencia": 0.6,
+        "sindical": 48
+      },
+      "CHE": {
+        "minimo": 0,
+        "jornada": 45,
+        "despido": 5,
+        "convenios": 0.48,
+        "cuantia": 0.7,
+        "duracion": 18,
+        "renta": 0.1,
+        "dependencia": 0.55,
+        "sindical": 28
+      },
+      "SWE": {
+        "minimo": 0,
+        "despido": 15,
+        "temporales": 0.16,
+        "convenios": 0.88,
+        "cuantia": 0.65,
+        "duracion": 14,
+        "renta": 0.1,
+        "dependencia": 0.8,
+        "sindical": 66
+      },
+      "DNK": {
+        "minimo": 0,
+        "jornada": 37,
+        "despido": 5,
+        "temporales": 0.08,
+        "convenios": 0.83,
+        "cuantia": 0.7,
+        "duracion": 24,
+        "renta": 0.15,
+        "dependencia": 0.85,
+        "sindical": 66
+      },
+      "NOR": {
+        "minimo": 0,
+        "despido": 5,
+        "temporales": 0.08,
+        "convenios": 0.7,
+        "cuantia": 0.62,
+        "duracion": 24,
+        "renta": 0.12,
+        "dependencia": 0.85,
+        "sindical": 60
+      },
+      "FIN": {
+        "minimo": 0,
+        "despido": 5,
+        "temporales": 0.15,
+        "convenios": 0.9,
+        "cuantia": 0.6,
+        "duracion": 23,
+        "renta": 0.1,
+        "dependencia": 0.7,
+        "sindical": 64
+      },
+      "ISL": { "minimo": 0, "convenios": 0.88, "duracion": 36, "sindical": 66 },
+      "AUS": {
+        "minimo": 0.5,
+        "jornada": 38,
+        "despido": 14,
+        "temporales": 0.06,
+        "convenios": 0.45,
+        "cuantia": 0.25,
+        "duracion": 36,
+        "sindical": 38
+      },
+      "NZL": {
+        "minimo": 0.5,
+        "despido": 0,
+        "convenios": 0.15,
+        "cuantia": 0.25,
+        "duracion": 36,
+        "sindical": 32
+      },
+      "POL": {
+        "minimo": 0.34,
+        "despido": 20,
+        "temporales": 0.27,
+        "convenios": 0.2,
+        "cuantia": 0.25,
+        "duracion": 9,
+        "sindical": 32
+      },
+      "ROU": { "minimo": 0.23, "convenios": 0.7, "sindical": 38 },
+      "BRA": {
+        "minimo": 0.28,
+        "jornada": 44,
+        "despido": 40,
+        "convenios": 0.65,
+        "cuantia": 0.5,
+        "duracion": 5,
+        "renta": 0.05,
+        "sindical": 44
+      },
+      "ARG": {
+        "minimo": 0.4,
+        "jornada": 48,
+        "despido": 30,
+        "convenios": 0.7,
+        "cuantia": 0.3,
+        "duracion": 9,
+        "renta": 0.04,
+        "sindical": 62
+      },
+      "MEX": {
+        "minimo": 0.14,
+        "jornada": 48,
+        "despido": 40,
+        "convenios": 0.12,
+        "cuantia": 0,
+        "duracion": 0,
+        "renta": 0.03,
+        "sindical": 28
+      },
+      "CHL": {
+        "minimo": 0.26,
+        "jornada": 45,
+        "despido": 30,
+        "temporales": 0.3,
+        "convenios": 0.18,
+        "duracion": 5,
+        "sindical": 34
+      },
+      "COL": {
+        "minimo": 0.43,
+        "jornada": 48,
+        "temporales": 0.28,
+        "convenios": 0.05,
+        "sindical": 22
+      },
+      "VEN": { "minimo": 0.25, "jornada": 44, "despido": 45, "convenios": 0.25, "sindical": 42 },
+      "CUB": { "minimo": 0.3, "despido": 20, "temporales": 0.05, "convenios": 0.8, "sindical": 12 },
+      "CHN": {
+        "minimo": 0.32,
+        "jornada": 44,
+        "despido": 30,
+        "temporales": 0.3,
+        "convenios": 0.3,
+        "duracion": 12,
+        "cuantia": 0.2,
+        "renta": 0.02,
+        "sindical": 16
+      },
+      "PRK": {
+        "minimo": 0,
+        "jornada": 48,
+        "despido": 0,
+        "temporales": 0.02,
+        "convenios": 0,
+        "sindical": 2
+      },
+      "IND": {
+        "minimo": 0.38,
+        "jornada": 48,
+        "despido": 15,
+        "temporales": 0.35,
+        "convenios": 0.08,
+        "cuantia": 0.2,
+        "duracion": 3,
+        "renta": 0.02,
+        "sindical": 34
+      },
+      "IDN": { "minimo": 0.4, "jornada": 40, "despido": 45, "convenios": 0.1, "sindical": 28 },
+      "RUS": {
+        "minimo": 0.16,
+        "jornada": 40,
+        "despido": 25,
+        "temporales": 0.1,
+        "convenios": 0.3,
+        "cuantia": 0.2,
+        "duracion": 12,
+        "sindical": 24
+      },
+      "UKR": { "minimo": 0.32, "jornada": 40, "convenios": 0.55, "duracion": 12, "sindical": 34 },
+      "TUR": {
+        "minimo": 0.36,
+        "jornada": 45,
+        "despido": 30,
+        "temporales": 0.12,
+        "convenios": 0.07,
+        "duracion": 7,
+        "sindical": 26
+      },
+      "ISR": {
+        "minimo": 0.42,
+        "jornada": 43,
+        "despido": 30,
+        "convenios": 0.35,
+        "duracion": 5,
+        "sindical": 52
+      },
+      "ZAF": {
+        "minimo": 0,
+        "jornada": 45,
+        "despido": 7,
+        "convenios": 0.32,
+        "cuantia": 0.4,
+        "duracion": 8,
+        "renta": 0.04,
+        "sindical": 58
+      },
+      "EGY": { "minimo": 0.08, "jornada": 48, "convenios": 0.03, "sindical": 22 },
+      "NGA": { "minimo": 0.17, "jornada": 40, "cuantia": 0, "duracion": 0, "sindical": 36 },
+      "SAU": {
+        "minimo": 0,
+        "jornada": 48,
+        "convenios": 0,
+        "cuantia": 0,
+        "duracion": 0,
+        "sindical": 3
+      },
+      "ARE": {
+        "minimo": 0,
+        "jornada": 48,
+        "convenios": 0,
+        "cuantia": 0,
+        "duracion": 0,
+        "sindical": 3
+      },
+      "QAT": {
+        "minimo": 0,
+        "jornada": 48,
+        "convenios": 0,
+        "cuantia": 0,
+        "duracion": 0,
+        "sindical": 2
+      },
+      "KWT": {
+        "minimo": 0,
+        "jornada": 48,
+        "convenios": 0.05,
+        "cuantia": 0,
+        "duracion": 0,
+        "sindical": 10
+      },
+      "SGP": {
+        "minimo": 0,
+        "jornada": 44,
+        "despido": 10,
+        "convenios": 0.18,
+        "cuantia": 0,
+        "duracion": 0,
+        "sindical": 12
+      }
+    }
+  },
+  "$comentarioLimites": "Lo mínimo y lo máximo de cada medida.",
+  "limites": {
+    "minimo": [0, 0.7],
+    "jornada": [32, 52],
+    "despido": [0, 60],
+    "temporales": [0.02, 0.45],
+    "convenios": [0, 0.98],
+    "cuantia": [0, 0.9],
+    "duracion": [0, 48],
+    "renta": [0, 0.3],
+    "dependencia": [0, 1]
+  },
+  "$comentarioCumple": "La parte de los trabajadores a los que de verdad llega la ley: en los países con menos renta, mucho empleo es informal. «porMinimo»: lo que baja por cada punto que el salario mínimo pasa del «umbral» (se contrata sin declarar).",
+  "cumple": { "alto": 1, "medio-alto": 0.8, "medio-bajo": 0.45, "bajo": 0.3, "porMinimo": 0.8 },
+  "$comentarioParo": "Lo que sube el paro que no depende de la crisis (tanto por uno), por cada unidad: el salario mínimo no destruye empleo hasta «umbral» y desde ahí, cada vez más («minimo» × lo que pasa al cuadrado); cada hora de jornada menos reparte algo de empleo; cada día de despido, cada punto de convenios y cada punto de prestación o de renta mínima lo suben un poco; los contratos temporales lo bajan. Se nota a lo largo de unos meses («ritmo»: la parte que llega cada mes).",
+  "paro": {
+    "umbral": 0.42,
+    "minimo": 0.95,
+    "jornada": 0.002,
+    "despido": 0.0002,
+    "temporales": -0.06,
+    "convenios": 0.012,
+    "prestacion": 0.07,
+    "renta": 0.05,
+    "dependencia": -0.006,
+    "ritmo": 0.09
+  },
+  "$comentarioCrisis": "Lo que cambia la fuerza con la que una crisis sube el paro (y la recuperación lo baja), por cada día de despido y cada punto de temporales. Despedir barato y con contratos temporales, en una crisis se despide antes.",
+  "crisis": { "despido": -0.007, "temporales": 1.3, "minimo": 0.6, "maximo": 1.7 },
+  "$comentarioProduccion": "Lo que cambia lo que produce cada trabajador: una hora más de jornada, «jornada»; cada punto de contratos temporales, «temporales» al año (se forma menos a quien se va a ir), hasta «maximo» en total.",
+  "produccion": { "jornada": 0.007, "temporalesAlAnio": -0.01, "maximo": 0.04 },
+  "$comentarioSalarios": "Los salarios. «bajo»: lo que cobra el 20 % que menos gana frente al medio, según la desigualdad del país. Suben con el salario mínimo (los que cobran menos de «alcance» veces el mínimo) y con los convenios. «medio»: lo que sube el salario medio. «coste»: lo que pagan de más las empresas, en % del PIB por cada punto que sube el salario medio. «precios»: lo que se pasa a los precios, una vez.",
+  "salarios": {
+    "bajo": { "base": 0.78, "porGini": 0.009, "minimo": 0.22, "maximo": 0.6, "alcance": 1.12 },
+    "convenios": 0.12,
+    "medio": { "minimo": 0.12, "convenios": 0.05, "jornada": -0.002 },
+    "coste": 25,
+    "precios": 0.12
+  },
+  "$comentarioReparto": "Los puntos de desigualdad (Gini) que quita cada unidad: salario mínimo, convenios, renta mínima y contratos temporales (la suben).",
+  "desigualdad": { "minimo": -14, "convenios": -4, "renta": -22, "temporales": 5 },
+  "$comentarioPrestacion": "La parte de los parados que cobra según los meses que dura («mitad»: con esos meses, la mitad de los que tienen derecho), y la parte que tiene derecho donde no había prestación.",
+  "prestacion": {
+    "mitad": 9,
+    "derecho": { "alto": 0.6, "medio-alto": 0.4, "medio-bajo": 0.2, "bajo": 0.1 }
+  },
+  "$comentarioRenta": "Los hogares que cobran la renta mínima: una parte de la población en pobreza («base» más «porParo» y «porGini», por «nivel»), con «personas» por hogar; «llega»: la parte a la que alcanza.",
+  "renta": {
+    "base": 0.03,
+    "porParo": 0.5,
+    "porGini": 0.002,
+    "gini": 30,
+    "minimo": 0.02,
+    "maximo": 0.45,
+    "nivel": { "alto": 1, "medio-alto": 1.3, "medio-bajo": 1.8, "bajo": 2.4 },
+    "personas": 2.7,
+    "llega": 0.7
+  },
+  "$comentarioDependencia": "Las personas dependientes («mayores» de cada mayor de 65 y «resto» de los demás), lo que cuesta atender a cada una (en salarios medios al año) y lo que se amplía al mes.",
+  "dependencia": { "mayores": 0.16, "resto": 0.012, "coste": 0.22, "ritmo": 0.01 },
+  "$comentarioSindical": "La fuerza de los sindicatos (0 a 100): la de 2010 y lo que la cambian los convenios, los contratos temporales y el despido.",
+  "sindical": { "convenios": 30, "temporales": -45, "despido": 0.12, "ritmo": 0.05 },
+  "$comentarioLey": "La ley. «gusto»: los puntos de popularidad por cada unidad; quitar cuenta «quitar» veces, y un salario mínimo que ya destruye empleo deja de gustar («miedo»). «sindicatos» y «empresarios»: lo que cambia su opinión del Gobierno mientras dure, frente a la ley de 2010. «voto»: cómo pesa en el Parlamento, con lo que suma cada pacto. «meses»: lo que hay que esperar entre una ley y otra.",
+  "ley": {
+    "meses": 6,
+    "gusto": {
+      "quitar": 1.4,
+      "minimo": 24,
+      "miedo": 0.6,
+      "jornada": -0.45,
+      "despido": 0.07,
+      "temporales": -9,
+      "convenios": 4,
+      "cuantia": 6,
+      "duracion": 0.09,
+      "renta": 14,
+      "dependencia": 7,
+      "limites": [-9, 6]
+    },
+    "sindicatos": {
+      "minimo": 70,
+      "jornada": -1.6,
+      "despido": 0.35,
+      "temporales": -45,
+      "convenios": 30,
+      "cuantia": 20,
+      "duracion": 0.35,
+      "renta": 30,
+      "dependencia": 6,
+      "maximo": 35
+    },
+    "empresarios": {
+      "minimo": -65,
+      "jornada": 1.5,
+      "despido": -0.3,
+      "temporales": 32,
+      "convenios": -22,
+      "cuantia": -6,
+      "duracion": -0.1,
+      "renta": -12,
+      "dependencia": -1,
+      "maximo": 30
+    },
+    "voto": {
+      "base": -0.03,
+      "porPopularidad": 0.02,
+      "porCoste": 5,
+      "porDeficit": 3,
+      "pacto": 0.07
+    },
+    "confianza": { "empresas": 0.35, "consumidores": 0.25, "maxima": 6 },
+    "$comentarioProtesta": "Si a los sindicatos les molesta y no se ha pactado con ellos, la probabilidad de una huelga general: «porPunto» por cada punto de opinión que quita, por la fuerza que tienen.",
+    "protesta": { "desde": 3, "porPunto": 0.05, "maxima": 0.85 }
+  },
+  "$comentarioPacto": "Pactar la ley antes de presentarla: «base» de la probabilidad según lo que gusta a cada uno («porPunto»), «meses» que vale y lo que se ahorra. Si se presenta otra cosa que les gusta menos, se rompe el pacto y se pierden «roto» puntos de opinión y «palabra» de la palabra del Gobierno.",
+  "pacto": {
+    "porPunto": 0.022,
+    "minimo": -0.5,
+    "maximo": 0.3,
+    "meses": 6,
+    "margen": 1,
+    "roto": -14,
+    "palabra": -10,
+    "popularidad": 0.8
+  },
+  "$comentarioIa": "Los países de la IA: una ley cada muchos meses. Con el paro muy por encima del de 2010, abaratan el despido y permiten más contratos temporales; con las cuentas mal, recortan las prestaciones; con el Gobierno impopular, suben el salario mínimo, a veces de más; con las cuentas sanas, amplían las ayudas.",
+  "ia": {
+    "cadaMeses": 14,
+    "espera": 24,
+    "paroAlto": 0.03,
+    "despido": -8,
+    "temporales": 0.04,
+    "cuentasMalas": -0.05,
+    "duracion": 0.75,
+    "cuantia": 0.92,
+    "impopular": 35,
+    "minimo": 0.04,
+    "cuentasSanas": 0.005,
+    "renta": 0.01,
+    "dependencia": 0.06,
+    "alReves": 0.25,
+    "sinVotos": 0.35,
+    "desiste": 0.8
+  }
+}

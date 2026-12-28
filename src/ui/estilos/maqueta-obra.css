@@ -1,0 +1,530 @@
+/* La maqueta isométrica de una obra (tarea f43-t3). */
+.maqueta {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 260px;
+  overflow: hidden;
+}
+
+.maqueta__solar {
+  fill: #2c3b34;
+  stroke: #43564c;
+}
+
+.maqueta[data-momento='obras'] .maqueta__solar,
+.maqueta[data-momento='parada'] .maqueta__solar,
+.maqueta[data-momento='solar'] .maqueta__solar {
+  fill: #4a3f30;
+  stroke: #6b5a42;
+}
+
+.maqueta__canto {
+  fill: #1c2430;
+}
+
+.maqueta__cimiento {
+  fill: #6d6558;
+  stroke: #8d8470;
+  stroke-dasharray: 3 2;
+}
+
+.maqueta [data-tono='claro'] {
+  --cara: #c9d4e4;
+}
+
+.maqueta [data-tono='pared'] {
+  --cara: #93a5bf;
+}
+
+.maqueta [data-tono='ladrillo'] {
+  --cara: #b9785c;
+}
+
+.maqueta [data-tono='acento'] {
+  --cara: #4f9fe8;
+}
+
+.maqueta__techo {
+  fill: color-mix(in srgb, var(--cara) 88%, white);
+}
+
+.maqueta__izquierda {
+  fill: color-mix(in srgb, var(--cara) 82%, black);
+}
+
+.maqueta__derecha {
+  fill: color-mix(in srgb, var(--cara) 62%, black);
+}
+
+.maqueta__ventanas {
+  fill: #20304a;
+  opacity: 0.75;
+}
+
+.maqueta[data-momento='terminada'] .maqueta__ventanas {
+  fill: #ffe19a;
+  opacity: 0.9;
+}
+
+.maqueta__andamio {
+  fill: none;
+  stroke: #f0b429;
+  stroke-width: 0.7;
+  opacity: 0.85;
+}
+
+.maqueta__torre,
+.maqueta__pluma > path,
+.maqueta__gancho > path:first-child {
+  fill: none;
+  stroke: #f0b429;
+  stroke-width: 1;
+}
+
+.maqueta__pluma > .maqueta__contrapeso {
+  fill: #8d8470;
+  stroke: none;
+}
+
+.maqueta__carga {
+  fill: #c9d4e4;
+}
+
+.maqueta[data-momento='obras'] .maqueta__pluma {
+  animation: maqueta-pluma 9s ease-in-out infinite alternate;
+}
+
+.maqueta[data-momento='obras'] .maqueta__gancho {
+  animation: maqueta-gancho 4.5s ease-in-out infinite alternate;
+}
+
+.maqueta[data-momento='parada'] {
+  filter: saturate(0.45) brightness(0.8);
+}
+
+@keyframes maqueta-pluma {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes maqueta-gancho {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(16px);
+  }
+}
+
+.maqueta__sombra {
+  fill: rgb(0 0 0 / 0.22);
+}
+
+.maqueta__cupula {
+  fill: #d7dfeb;
+  stroke: #9fb0c8;
+  stroke-width: 0.6;
+}
+
+.maqueta__monton {
+  fill: #2b2d33;
+  stroke: #45484f;
+  stroke-width: 0.6;
+}
+
+.maqueta__monton[data-de='biomasa'] {
+  fill: #7a5b35;
+  stroke: #9c7a4d;
+}
+
+.maqueta__mastil,
+.maqueta__palas {
+  fill: #eef3fa;
+  stroke: #8fa0ba;
+  stroke-width: 0.4;
+}
+
+.maqueta[data-momento='terminada'] .maqueta__palas {
+  animation: maqueta-palas 4s linear infinite;
+}
+
+.maqueta__panel > path:first-child {
+  fill: #23508f;
+  stroke: #c4d2e8;
+  stroke-width: 0.6;
+}
+
+.maqueta__rejilla {
+  fill: none;
+  stroke: #6f9be0;
+  stroke-width: 0.5;
+}
+
+.maqueta__orilla {
+  fill: #1f5e8f;
+}
+
+.maqueta__salto {
+  fill: none;
+  stroke: #dff1ff;
+  stroke-width: 2.4;
+  stroke-dasharray: 5 3;
+  animation: maqueta-salto 0.7s linear infinite;
+}
+
+.maqueta__humo circle {
+  fill: #9aa3b2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: maqueta-humo 4.2s linear infinite;
+}
+
+.maqueta__humo[data-que='vapor'] circle {
+  fill: #e9eff8;
+}
+
+@keyframes maqueta-palas {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes maqueta-salto {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+@keyframes maqueta-humo {
+  from {
+    opacity: 0.7;
+    transform: translate(0, 0) scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(16px, -20px) scale(1.7);
+  }
+}
+
+.maqueta__arbol {
+  fill: #4b9a62;
+  stroke: #7a5a3a;
+}
+
+.maqueta__confeti {
+  opacity: 0;
+  animation: maqueta-confeti 3s linear infinite;
+}
+
+.maqueta__confeti[data-color='0'] {
+  fill: #ffd166;
+}
+
+.maqueta__confeti[data-color='1'] {
+  fill: #5aa9ff;
+}
+
+.maqueta__confeti[data-color='2'] {
+  fill: #ff7a6b;
+}
+
+.maqueta__confeti[data-color='3'] {
+  fill: #5fd39a;
+}
+
+.maqueta__confeti[data-color='4'] {
+  fill: #d99bff;
+}
+
+@keyframes maqueta-confeti {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(150px);
+  }
+}
+
+/* Las carreteras, las vías, los puertos y los aeropuertos (tarea f44-t3). */
+.maqueta__via {
+  --cara: #a9b0ba;
+}
+
+.maqueta__via[data-pasa='coches'] {
+  --cara: #59616d;
+}
+
+.maqueta__pilar {
+  fill: #7d8694;
+}
+
+.maqueta__raya {
+  fill: none;
+  stroke: #f2f4f7;
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.maqueta__railes {
+  fill: none;
+  stroke: #4a525e;
+  stroke-width: 1.1;
+}
+
+.maqueta__traviesas {
+  fill: none;
+  stroke: #7a6a58;
+  stroke-width: 7;
+  stroke-dasharray: 1.6 3;
+  opacity: 0.8;
+}
+
+.maqueta__mar {
+  fill: #2f6f9f;
+}
+
+.maqueta__toma {
+  fill: none;
+  stroke: #cfd8e3;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.maqueta__flujo.maqueta__flujo--agua {
+  stroke: #5db7ee;
+}
+
+/* Las balsas de una depuradora: el agua sale más limpia de cada una. */
+.maqueta__balsa {
+  fill: #6b7d52;
+}
+
+.maqueta__balsa[data-paso='1'] {
+  fill: #3f7d84;
+}
+
+.maqueta__balsa[data-paso='2'] {
+  fill: #3d8fc9;
+}
+
+.maqueta__brazo {
+  fill: none;
+  stroke: #e8eef5;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maqueta__brazo {
+    animation: maqueta-brazo 9s linear infinite;
+  }
+}
+
+@keyframes maqueta-brazo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.maqueta__casco {
+  fill: #b9483d;
+}
+
+.maqueta__pista {
+  fill: #4b525c;
+}
+
+.maqueta__avion path {
+  fill: #eef3fa;
+}
+
+.maqueta__pasa {
+  animation: maqueta-pasa 5s linear infinite;
+}
+
+.maqueta__pasa[data-pasa='tren'] {
+  animation-duration: 6.5s;
+}
+
+.maqueta__pasa[data-pasa='veloz'] {
+  animation-duration: 2.6s;
+}
+
+.maqueta__barco {
+  animation: maqueta-gancho 2.6s ease-in-out infinite alternate;
+  animation-name: maqueta-barco;
+}
+
+.maqueta__avion {
+  animation: maqueta-avion 5s ease-in infinite;
+}
+
+@keyframes maqueta-pasa {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * -0.1), calc(var(--dy) * -0.1));
+  }
+
+  10%,
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 0.9), calc(var(--dy) * 0.9));
+  }
+}
+
+@keyframes maqueta-barco {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes maqueta-avion {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, -3px);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  55% {
+    transform: translate(36px, 18px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(110px, 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maqueta * {
+    animation: none !important;
+  }
+}
+
+/* Los cables de una línea eléctrica (Fase 46). */
+.maqueta__cable,
+.maqueta__chispa {
+  fill: none;
+  stroke: color-mix(in srgb, var(--texto) 70%, transparent);
+  stroke-width: 0.9;
+}
+
+.maqueta__chispa {
+  stroke: #ffe27a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.02 0.23;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maqueta__chispa {
+    animation: maqueta-chispa 1.1s linear infinite;
+  }
+}
+
+@keyframes maqueta-chispa {
+  from {
+    stroke-dashoffset: 0.25;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Un gasoducto (Fase 47): la zanja, los apoyos y el tubo, con lo que pasa por él. */
+.maqueta__zanja {
+  fill: #6b563f;
+  opacity: 0.75;
+}
+
+.maqueta__apoyo,
+.maqueta__tubo,
+.maqueta__brillo,
+.maqueta__flujo {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.maqueta__apoyo {
+  stroke: #8a94a6;
+  stroke-width: 1.6;
+}
+
+.maqueta__tubo {
+  stroke: #c9d3e0;
+  stroke-width: 10;
+}
+
+.maqueta__brillo {
+  stroke: #f4f7fb;
+  stroke-width: 2;
+}
+
+.maqueta__flujo {
+  stroke: #e0912f;
+  stroke-width: 2.4;
+  stroke-dasharray: 5 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maqueta__flujo {
+    animation: maqueta-flujo 0.9s linear infinite;
+  }
+}
+
+@keyframes maqueta-flujo {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* Un almacén profundo de residuos (Fase 47): el pozo por escalones y la cabina que baja. */
+.maqueta__pozo {
+  fill: color-mix(in srgb, #7a6248, #1a1420 calc(28% * var(--hondo, 0)));
+  stroke: rgb(20 16 24 / 55%);
+  stroke-width: 0.8;
+}
+
+.maqueta__cabina {
+  fill: #ffc34d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maqueta__cabina {
+    animation: maqueta-cabina 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes maqueta-cabina {
+  to {
+    transform: translateY(26px);
+  }
+}

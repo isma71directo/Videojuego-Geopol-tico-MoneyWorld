@@ -1,0 +1,244 @@
+{
+  "$comentario": "Las votaciones de las organizaciones internacionales (Fase 61, tarea f61-t2). Cada país suma puntos por motivos (de −100 a 100). «umbral»: puntos para votar a favor (y en negativo, en contra); entre los dos, se abstiene. «veto»: los puntos en contra que hacen falta para que un miembro permanente vete. «azar»: lo que puede cambiar cada uno el día de la votación.",
+  "umbral": 9,
+  "veto": 20,
+  "azar": 14,
+  "$comentarioPuntos": "«con»: lo que cuenta la relación con el país del que se habla, y «autor», con quien lo propone (por cada punto). «lazo»: [lo que cuenta la relación con quien lo propone, lo que más suma]. «peso»: [por cada vez que pesa diez veces más quien lo propone, máximo]. «dirige»: si quien lo propone dirige la organización. «vende»: lo que resta cada 1 % de lo que vende al país castigado, y lo que más resta. «soberania»: lo que resta a los países con pocas libertades cuando se juzga a otro por reprimir. «sinMotivo»: si no ha hecho nada. «dura»: lo que resta un castigo más duro.",
+  "puntos": {
+    "con": {
+      "condena": -0.5,
+      "sancion": -0.55,
+      "levanta": 0.5,
+      "mision": 0.15,
+      "ayuda": 0.35
+    },
+    "autor": 0.28,
+    "peso": [4, 11],
+    "dirige": 5,
+    "vende": [2, 24],
+    "soberania": -16,
+    "sinMotivo": -26,
+    "soloLibertades": -14,
+    "dura": -10,
+    "$comentarioPrudencia": "«prudencia»: lo que resta a todos al juzgar a otro: fijo, y por cada punto de libertades que les falta para 100. «cansa»: lo que resta cada cosa que quien propone ha llevado a votar en el último año, a partir de la segunda.",
+    "prudencia": [5, 0.26],
+    "cansa": -6,
+    "propio": 60
+  },
+  "$comentarioMotivos": "Lo que ha hecho un país para que se le condene o se le castigue, en puntos. «represion»: ha reprimido un estallido social; «libertades»: casi no las hay; «presiona»: ha roto relaciones con otros sin motivo; «espionaje»: ha atacado en secreto a quien lo propone; «nuclear»: su programa nuclear, hasta el año indicado.",
+  "motivos": {
+    "represion": 34,
+    "libertades": [20, 12],
+    "presiona": 8,
+    "espionaje": 14,
+    "nuclear": 33,
+    "nuclearCondena": 0.6,
+    "nucleares": {
+      "IRN": 2016,
+      "PRK": 2040
+    },
+    "meses": 18
+  },
+  "$comentarioAyuda": "«necesita»: puntos por una catástrofe reciente (según el daño, parte de lo que produce), por no poder pagar y por ser pobre (producción por habitante de menos de). «parte»: lo que se da, de los ingresos al año de quien la recibe; «tope»: de lo que producen los que la pagan. «cuesta»: los puntos que pierde quien pone todo el dinero, por nivel (los demás, según su parte); «rica»: con más producción por habitante, solo la ayuda la organización de su región. «fondos»: las organizaciones que la pagan con su dinero.",
+  "ayuda": {
+    "catastrofe": [1600, 40, 0.002],
+    "quiebra": 26,
+    "pobre": [18, 2500],
+    "nada": -30,
+    "rico": -30,
+    "parte": [0.04, 0.1, 0.2],
+    "tope": 0.0003,
+    "cuesta": -60,
+    "rica": 12000,
+    "prudencia": -8,
+    "fondos": "fmi bancoMundial",
+    "relacion": [9, 40],
+    "popularidad": [0.5, 1.2, 2],
+    "descanso": 24
+  },
+  "$comentarioMision": "Las misiones de paz: «malestar» a partir del que hacen falta, los puntos por cada punto de más y el máximo; «calma»: lo que baja el malestar cada nivel; «meses» que duran; «cuesta»: dólares al mes por nivel, que pagan los miembros según lo que producen; «soldados» que se pueden enviar y lo que cuesta cada uno al mes; «bajas»: la probabilidad al mes por cada mil.",
+  "mision": {
+    "malestar": 1.35,
+    "porPunto": 34,
+    "maximo": 42,
+    "nada": -30,
+    "ella": -14,
+    "calma": [0.25, 0.5, 0.8],
+    "meses": 24,
+    "cuesta": 22000000,
+    "soldados": [0, 200, 700, 1800],
+    "porSoldado": 9000,
+    "bajas": 0.03,
+    "popularidad": [-0.3, -1.2, -1.5],
+    "imagen": [0.04, 4],
+    "relacion": 0.25
+  },
+  "$comentarioPetroleo": "Lo que decide la OPEP: cuánto saca cada miembro de lo que podría; el precio (1 = 2010) con el que están contentos; los puntos por cada punto de precio; y la probabilidad de que un miembro saque más de lo pactado.",
+  "petroleo": {
+    "saca": [0.92, 1, 1.06],
+    "precio": 1.1,
+    "falta": 0.5,
+    "puntos": 60,
+    "maximo": 34,
+    "igual": 18,
+    "trampa": 0.025,
+    "vuelve": 0.12,
+    "relacion": -5,
+    "imagen": -1.2
+  },
+  "$comentarioAcuerdos": "Los acuerdos económicos: cuántos meses duran y qué hacen. «estimulo»: cada país gasta una parte de lo que produce y crece más; «banca»: normas para los bancos, con menos crisis y algo menos de crecimiento; «paraisos»: se recauda más, y pierden los países donde se esconde el dinero; «comercio»: vender entre los miembros es más barato.",
+  "acuerdos": {
+    "gusta": {
+      "base": -12,
+      "paro": 4,
+      "deuda": 14,
+      "crisis": 34,
+      "banca": 14,
+      "centro": -30,
+      "centros": "GBR USA CHE LUX HKG SGP IRL CYP",
+      "paraisos": 24,
+      "paraiso": -60,
+      "compra": 90,
+      "abierto": 0.2
+    },
+    "estimulo": {
+      "meses": 24,
+      "gasta": 0.005,
+      "crece": 0.00045,
+      "vuelve": -0.0003,
+      "paro": 9,
+      "deuda": 2.5
+    },
+    "banca": {
+      "meses": 60,
+      "crisis": 0.6,
+      "crece": -5e-5
+    },
+    "paraisos": {
+      "meses": 60,
+      "recauda": 0.006,
+      "pierde": 0.012,
+      "relacion": -8,
+      "quienes": "CHE LUX PAN BHS CYM BMU LIE MCO AND SGP HKG CYP BRB BHR ARE"
+    },
+    "comercio": {
+      "meses": 60,
+      "acerca": 0.025
+    }
+  },
+  "$comentarioConvencer": "Cómo se gana un voto antes de que se vote. «dinero»: la parte de lo que ingresa el otro país en un año, con un mínimo y un máximo (dólares), los puntos que suma y la probabilidad de que se sepa. «favor»: los puntos, y los meses en que el otro puede pedir que se le devuelva. «presion»: los puntos, lo que baja la relación y la probabilidad de que se enfade y vote en contra (más, cuanto más pesa).",
+  "convencer": {
+    "dinero": {
+      "parte": 0.0025,
+      "minimo": 3000000,
+      "maximo": 1500000000,
+      "puntos": 26,
+      "seSabe": 0.08,
+      "imagen": -2.5
+    },
+    "favor": {
+      "puntos": 20,
+      "meses": 24,
+      "niega": [-9, -1.5],
+      "cumple": 5
+    },
+    "presion": {
+      "puntos": 24,
+      "relacion": -9,
+      "falla": 0.25,
+      "enfado": -16
+    },
+    "permanente": 0.6
+  },
+  "$comentarioPropone": "Proponer algo: los días que faltan para que se vote en el Consejo de Seguridad y en una reunión extraordinaria (si la siguiente está a más de «lejos» días); lo que pasa si se pierde (popularidad e imagen) y los meses antes de volver a pedir lo mismo; y la relación que hace falta para que un país del Consejo la presente.",
+  "propone": {
+    "consejo": 18,
+    "prepara": 15,
+    "lejos": 75,
+    "extraordinaria": 30,
+    "pierde": [-0.6, -0.8],
+    "gana": [0.8, 1.2],
+    "descanso": 9,
+    "presenta": 25,
+    "tope": 3
+  },
+  "$comentarioDeja": "Lo que queda en la memoria: los puntos de la relación entre quien propone y el país del que se habla, entre este y quien vota, y los meses; y los puntos de imagen del condenado y del castigado.",
+  "deja": {
+    "condena": {
+      "autor": -10,
+      "vota": [-4, 4],
+      "imagen": -5,
+      "popularidad": -0.8,
+      "meses": 30
+    },
+    "sancion": {
+      "autor": -16,
+      "vota": [-6, 6],
+      "imagen": -4,
+      "popularidad": -0.6,
+      "meses": 48
+    },
+    "levanta": {
+      "autor": 12,
+      "vota": [4, -4],
+      "imagen": 2,
+      "popularidad": 0.5,
+      "meses": 30
+    },
+    "veto": [-6, -0.8],
+    "incumple": {
+      "relacion": -4,
+      "imagen": -2,
+      "cuantos": 20
+    },
+    "ayuda": {
+      "vota": [5, -4],
+      "meses": 30
+    },
+    "mision": {
+      "vota": [3, -3],
+      "meses": 24
+    },
+    "autor": [3, -4],
+    "meses": 24
+  },
+  "cede": {
+    "represion": 0.012,
+    "nuclear": 0.006,
+    "popularidad": -3,
+    "imagen": 1.5
+  },
+  "$comentarioIa": "Lo que proponen los demás: la probabilidad al mes de cada cosa en cada organización, si hay motivo; y los días antes de una reunión en que se presentan.",
+  "ia": {
+    "antes": [20, 55],
+    "condena": 0.1,
+    "sancion": 0.1,
+    "levanta": 0.3,
+    "mision": 0.12,
+    "ayuda": 0.14,
+    "habitantes": [1000000, 60000000],
+    "amigos": 10,
+    "acuerdo": 0.3,
+    "enfrentados": 0.06,
+    "enemigos": -45,
+    "intenta": 0.2,
+    "necesita": 22,
+    "descanso": 18,
+    "malestar": 0.3,
+    "paro": 0.006,
+    "petroleo": [0.85, 1.35]
+  },
+  "historia": [
+    {
+      "desde": "2010-05-18",
+      "org": "onu",
+      "tipo": "sancion",
+      "de": "USA",
+      "a": "IRN",
+      "nivel": 1,
+      "fecha": "2010-06-09",
+      "otros": { "BRA": -80, "TUR": -80, "LBN": -14, "RUS": 25, "CHN": 45 }
+    }
+  ],
+  "guarda": 24
+}

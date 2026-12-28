@@ -1,0 +1,143 @@
+/* Los recursos naturales en el mapa del mundo (Fase 50): los yacimientos, las minas y las búsquedas en marcha, y lo que
+   se elige en la leyenda. */
+.leyenda__elegir {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.4rem 0.5rem;
+  align-items: center;
+  margin-block: 0.35rem 0.5rem;
+  pointer-events: auto;
+}
+
+.leyenda__icono svg {
+  display: block;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--acento);
+}
+
+.leyenda__recurso {
+  min-block-size: 34px;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+}
+
+.leyenda__mirar {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+}
+
+.leyenda__mirar .boton {
+  min-block-size: 32px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.82rem;
+}
+
+.leyenda__mirar .boton[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, transparent);
+}
+
+.yacimientos {
+  pointer-events: none;
+}
+
+.yacimientos__uno:not([hidden]) {
+  position: absolute;
+  inset-block-start: calc(var(--mide) / -2);
+  inset-inline-start: calc(var(--mide) / -2);
+  display: grid;
+  place-items: center;
+  inline-size: var(--mide);
+  block-size: var(--mide);
+  border: 1.5px solid #f2c14e;
+  border-radius: 50%;
+  background: rgb(20 16 8 / 82%);
+  color: #ffe2a0;
+
+  --mide: 20px;
+}
+
+.yacimientos__uno[data-grande='1'] {
+  --mide: 28px;
+}
+
+.yacimientos__uno[data-grande='2'] {
+  --mide: 38px;
+}
+
+.yacimientos__uno svg {
+  inline-size: 62%;
+  block-size: 62%;
+}
+
+.recursos-mapa__marca:not([hidden]) {
+  position: absolute;
+  inset-block-start: -17px;
+  inset-inline-start: -17px;
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(#17130b, #17130b) padding-box,
+    conic-gradient(#f2c14e var(--parte, 0%), rgb(242 193 78 / 28%) 0) border-box;
+  color: #ffe2a0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.recursos-mapa__marca svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.recursos-mapa__marca b {
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-end: -7px;
+  min-inline-size: 17px;
+  padding-inline: 3px;
+  border-radius: 9px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-size: 0.7rem;
+  line-height: 17px;
+}
+
+.recursos-mapa__marca:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yacimientos__uno {
+    animation: aparece-yacimiento 0.35s ease-out;
+  }
+
+  .recursos-mapa__marca[data-es='sondeo'] svg {
+    animation: sondea 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes aparece-yacimiento {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes sondea {
+  50% {
+    translate: 0 2px;
+  }
+}

@@ -60,7 +60,8 @@ export const sistemaBanca: Sistema = (pasos, partida, azar) => {
       ponerAlDiaElCentro(partida, pais);
       const acuerdos = banca.acuerdos?.filter((a) => a.meses > 0) ?? [];
       // (Lo que ganan o pierden los bancos públicos es del Estado.)
-      estado.tesoreria += mesDeLaBanca(banca, economia) * economia.nivelPrecios;
+      estado.tesoreria +=
+        mesDeLaBanca(banca, economia, estado.orgs?.bancos) * economia.nivelPrecios;
       for (const a of acuerdos) if (a.meses === 0) anotarFinal(partida, pais, paso.fecha, a);
       anotarHuida(partida, pais, paso.fecha);
       cobrarPrestamos(partida, pais, paso.fecha);

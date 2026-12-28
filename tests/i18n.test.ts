@@ -29,7 +29,9 @@ describe('textos de la interfaz (i18n)', () => {
     const textos = textosDe(es.juego, 'juego');
     const prohibido =
       /[Ee]stimad[oa]|[Ee]stimaci|dato real|datos reales|inventad|Banco Mundial|OCDE|Wikidata|Eurostat|no hay dato|\*/;
-    expect(textos.filter((texto) => prohibido.test(texto))).toEqual([]);
+    // (El Banco Mundial es también una de las organizaciones de la Fase 61: ahí se puede nombrar.)
+    const permitido = /^juego\.organizaciones\.orgs\.bancoMundial\./;
+    expect(textos.filter((x) => prohibido.test(x) && !permitido.test(x))).toEqual([]);
   });
 
   it('trato impersonal y sin expresiones coloquiales (ajuste f25-a1; guía en el GDD, 7.2)', () => {

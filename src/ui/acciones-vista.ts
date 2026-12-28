@@ -276,7 +276,9 @@ function opinion({ partida }: OpcionesAcciones, p: PrevisionAccion): HTMLElement
 
 /** Los sucesos ante los que se puede ordenar una acción de emergencia. */
 const sucesosDe = (tipo: TipoAccion): string =>
-  (ACCION[tipo].cuando ?? [])
+  [...(ACCION[tipo].cuando ?? [])]
+    // (Un brote propio o una epidemia que llega: Fase 40.)
+    .flatMap((suceso) => (suceso === 'epidemia' ? [suceso, 'epidemiaLlega' as const] : [suceso]))
     .map((suceso) => minuscula(t(`juego.hechos.tipos.${suceso}.nombre`)))
     .join(', ');
 const minuscula = (texto: string): string => texto.charAt(0).toLowerCase() + texto.slice(1);

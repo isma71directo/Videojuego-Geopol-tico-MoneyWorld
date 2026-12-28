@@ -9,12 +9,11 @@
  */
 import { conDatos, avisar, servicioDe, type PaisConDatos } from './acontecimientos';
 import { ayudaActiva } from './acreedores';
-import type { Azar } from './azar';
+import { acumulada, type Azar } from './azar';
 import config from './config/proyectos.json';
 import decisiones from './config/decisiones-ia.json';
 import { anotarDecision, tutelado, type ResultadoLey } from './decisiones-ia';
 import { pibNominal } from './economia';
-import { acumulada } from './medidas';
 import { notaDelMinistro } from './ministros';
 import type { Sistema } from './motor';
 import { enObras, FIN, FINES, type DefinicionFin, type Fin, type Proyecto } from './obras';

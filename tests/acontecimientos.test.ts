@@ -214,7 +214,8 @@ describe('en la partida (tarea f23-t1)', () => {
       const motor = crearMotor({
         sistemas: [sistemaAcontecimientos, sistemaEconomia, sistemaPresupuesto],
       });
-      motor.atender({ tipo: 'empezar', partida: nueva(), pausaAutomatica: false });
+      // (Una partida con varios sucesos en España.)
+      motor.atender({ tipo: 'empezar', partida: nueva('ESP', 7), pausaAutomatica: false });
       motor.atender({ tipo: 'velocidad', velocidad: 3 });
       const noticias: Acontecimiento[] = [];
       const sucesos: Suceso[] = [];

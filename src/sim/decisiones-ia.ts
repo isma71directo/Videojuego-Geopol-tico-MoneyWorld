@@ -28,6 +28,7 @@ import config from './config/decisiones-ia.json';
 import type { MercadoDeuda } from './deuda';
 import { pibNominal } from './economia';
 import { sumarDias, sumarMeses } from './efectos';
+import { convocar, type MotivoHuelga } from './huelgas';
 import { medidaComoIa } from './medidas';
 import { notaDelMinistro } from './ministros';
 import { loQueCuenta } from './presidencia';
@@ -165,6 +166,309 @@ export const DECISIONES_HACIENDA = {
   familiasAprobada: 'igualdad',
   familiasRecortada: 'igualdad',
   familiasRechazada: 'igualdad',
+  // La ley laboral (src/sim/ley-laboral.ts).
+  laboralAprobada: 'trabajo',
+  laboralRecortada: 'trabajo',
+  laboralRechazada: 'trabajo',
+  // La reforma de las pensiones (src/sim/ley-pensiones.ts).
+  pensionesMejora: 'trabajo',
+  pensionesReforma: 'trabajo',
+  pensionesRechazada: 'trabajo',
+  // El modelo sanitario y su personal (src/sim/ley-sanidad.ts).
+  sanidadAmplia: 'sanidad',
+  sanidadReforma: 'sanidad',
+  sanidadRechazada: 'sanidad',
+  personalSanitario: 'sanidad',
+  // La educación (src/sim/ley-educacion.ts).
+  leyEducacion: 'educacion',
+  educacionRechazada: 'educacion',
+  medidasEducacion: 'educacion',
+  // Las infraestructuras (src/sim/decidir-infraestructuras.ts).
+  conservacion: 'transportes',
+  reparacion: 'transportes',
+  reparacionAcaba: 'transportes',
+  cierreEdificios: 'transportes',
+  // Las obras (src/sim/obras-publicas.ts).
+  obraNueva: 'transportes',
+  inauguracion: 'transportes',
+  obraRetrasada: 'transportes',
+  obraEncarecida: 'transportes',
+  obraCorrupta: 'transportes',
+  obraCaso: 'transportes',
+  obraCancelada: 'transportes',
+  cierreDecidido: 'transportes',
+  // Lo que hacen las empresas a cambio de peajes (src/sim/transporte.ts).
+  empresaQuiebra: 'transportes',
+  peajesDecididos: 'transportes',
+  peajesFin: 'transportes',
+  // La electricidad (src/sim/decidir-energia.ts).
+  politicaEnergia: 'energia',
+  faltaLuz: 'energia',
+  precioLuz: 'energia',
+  combustible: 'energia',
+  cortaCombustible: 'energia',
+  vuelveCombustible: 'energia',
+  paroPozos: 'energia',
+  busquedaAcaba: 'energia',
+  residuos: 'energia',
+  residuosCasi: 'energia',
+  residuosLlenos: 'energia',
+  faltaCombustible: 'energia',
+  subeCombustible: 'energia',
+  bajaCombustible: 'energia',
+  subeLuz: 'energia',
+  bajaLuz: 'energia',
+  // Internet (src/sim/decidir-telecom.ts).
+  telecom: 'telecomunicaciones',
+  redMovil: 'telecomunicaciones',
+  redMovilLista: 'telecomunicaciones',
+  internetRegion: 'telecomunicaciones',
+  tribunalInternet: 'telecomunicaciones',
+  rescateDatos: 'telecomunicaciones',
+  // La vivienda (src/sim/decidir-vivienda.ts).
+  vivienda: 'vivienda',
+  ventaViviendas: 'vivienda',
+  // El agua (src/sim/decidir-agua.ts).
+  agua: 'medioambiente',
+  trasvase: 'medioambiente',
+  trasvaseListo: 'medioambiente',
+  trasvaseCerrado: 'medioambiente',
+  faltaAgua: 'medioambiente',
+  vuelveAgua: 'medioambiente',
+  // Los recursos naturales (src/sim/decidir-recursos.ts).
+  recursos: 'industria',
+  mina: 'industria',
+  minaLista: 'industria',
+  minaCerrada: 'industria',
+  minaAgotada: 'industria',
+  protestaMina: 'industria',
+  accidenteMina: 'industria',
+  busqueda: 'industria',
+  yacimientoNuevo: 'industria',
+  busquedaNada: 'industria',
+  // De quién son las empresas y lo que se vende fuera (src/sim/decidir-explotacion.ts).
+  explotacion: 'industria',
+  nacionaliza: 'industria',
+  privatiza: 'industria',
+  veto: 'industria',
+  finVeto: 'industria',
+  reservaMineral: 'industria',
+  precioMineral: 'industria',
+  faltaMineral: 'industria',
+  // Los sectores de la economía (src/sim/decidir-ramas.ts).
+  ayudaSector: 'industria',
+  aceleraSector: 'industria',
+  piezasSector: 'industria',
+  paronSector: 'industria',
+  faltanPiezas: 'industria',
+  sectorCae: 'industria',
+  sectorCrece: 'industria',
+  // Los planes industriales (src/sim/decidir-industria.ts).
+  planIndustrial: 'industria',
+  planIndustrialRechazado: 'industria',
+  planIndustrialAcaba: 'industria',
+  planIndustrialMal: 'industria',
+  planReforzado: 'industria',
+  planCancelado: 'industria',
+  // Las grandes empresas (src/sim/decidir-empresas.ts).
+  empresaComprada: 'industria',
+  empresaQuitada: 'industria',
+  empresaVendida: 'industria',
+  empresaRechazada: 'industria',
+  ordenEmpresa: 'industria',
+  empresaCreada: 'industria',
+  empresaAbre: 'industria',
+  empresaNace: 'industria',
+  empresaEnCrisis: 'industria',
+  empresaRescatada: 'industria',
+  empresaConComprador: 'industria',
+  empresaSinComprador: 'industria',
+  empresaCierra: 'industria',
+  // La inversión de otros países y las fusiones (src/sim/decidir-inversores.ts y traslados.ts).
+  proyectoLlega: 'industria',
+  proyectoOferta: 'industria',
+  proyectoRechazado: 'industria',
+  proyectoGanado: 'industria',
+  proyectoPerdido: 'industria',
+  inversionAbre: 'industria',
+  campanaInversion: 'industria',
+  sectorCerrado: 'industria',
+  sectorAbierto: 'industria',
+  fusionPedida: 'industria',
+  compraPedida: 'industria',
+  fusionHecha: 'industria',
+  compraDeFuera: 'industria',
+  fusionBloqueada: 'industria',
+  compraBloqueada: 'industria',
+  operacionRota: 'industria',
+  empresaSeVa: 'industria',
+  // El comercio con otros países (src/sim/decidir-comercio.ts).
+  misionComercial: 'exteriores',
+  misionLogra: 'exteriores',
+  misionFalla: 'exteriores',
+  seguroExportacion: 'exteriores',
+  clienteCae: 'exteriores',
+  rivalGana: 'exteriores',
+  // Los contratos con otros países (src/sim/decidir-contratos.ts).
+  contratoOferta: 'exteriores',
+  contratoAcordado: 'exteriores',
+  contratoNo: 'exteriores',
+  contratoFirmado: 'exteriores',
+  contratoFalla: 'exteriores',
+  contratoRoto: 'exteriores',
+  contratoImpago: 'exteriores',
+  contratoAcaba: 'exteriores',
+  contratoCambia: 'exteriores',
+  // Los concursos (src/sim/concursos.ts).
+  concursoLlegan: 'exteriores',
+  concursoNadie: 'exteriores',
+  concursoAjeno: 'exteriores',
+  concursoGana: 'exteriores',
+  concursoPierde: 'exteriores',
+  // Las tiendas del país (src/sim/decidir-tiendas.ts).
+  leyTiendas: 'industria',
+  leyTiendasRechazada: 'industria',
+  tiendasCierran: 'industria',
+  ayudaTiendas: 'industria',
+  cadenaPide: 'industria',
+  cadenaRespuesta: 'industria',
+  // Las aduanas (src/sim/decidir-aduanas.ts).
+  aduanaPlan: 'interior',
+  aduanaObras: 'interior',
+  aduanaLista: 'interior',
+  aduanaAlijo: 'interior',
+  aduanaSoborno: 'interior',
+  aduanaSalida: 'interior',
+  aduanaColas: 'interior',
+  // La fama de los productos (src/sim/marcas.ts).
+  marcaPlan: 'industria',
+  marcaEscandalo: 'industria',
+  marcaSalida: 'industria',
+  marcaAjena: 'exteriores',
+  // Los grandes encargos de otros países (src/sim/decidir-encargos.ts).
+  encargoAbre: 'exteriores',
+  encargoGana: 'exteriores',
+  encargoPierde: 'exteriores',
+  encargoProblema: 'exteriores',
+  encargoSalida: 'exteriores',
+  encargoAcaba: 'exteriores',
+  encargoDeja: 'exteriores',
+  encargoImpago: 'exteriores',
+  // Los límites a lo que se vende fuera (src/sim/limites.ts).
+  limiteExportar: 'exteriores',
+  limiteFuera: 'exteriores',
+  limiteResponde: 'exteriores',
+  rutaCorta: 'exteriores',
+  rutaAbre: 'exteriores',
+  rutaPeligro: 'exteriores',
+  rutaProtege: 'exteriores',
+  rutaAyuda: 'exteriores',
+  canalPeaje: 'exteriores',
+  canalObra: 'exteriores',
+  canalAmplia: 'exteriores',
+  // La imagen del país y sus relaciones (src/sim/decidir-imagen.ts).
+  paisPrioritario: 'exteriores',
+  pronunciamiento: 'exteriores',
+  campanaImagen: 'exteriores',
+  embajada: 'exteriores',
+  visitaOficial: 'exteriores',
+  visitaPedida: 'exteriores',
+  cumbre: 'exteriores',
+  cumbreInvitacion: 'exteriores',
+  pactoRespuesta: 'exteriores',
+  pactoFirmado: 'exteriores',
+  pactoRechazado: 'exteriores',
+  pactoRoto: 'exteriores',
+  pactoPide: 'exteriores',
+  pactoApoyo: 'exteriores',
+  pactoExtradita: 'exteriores',
+  ayudaPais: 'exteriores',
+  ayudaPedida: 'exteriores',
+  deudaPerdonada: 'exteriores',
+  tension: 'exteriores',
+  tensionCede: 'exteriores',
+  relacionesVuelven: 'exteriores',
+  reconoceEstado: 'exteriores',
+  mediaConflicto: 'exteriores',
+  // Los servicios secretos (src/sim/decidir-secretos.ts).
+  agentesDetenidos: 'defensa',
+  operacionHecha: 'defensa',
+  operacionDescubierta: 'defensa',
+  casoCerrado: 'defensa',
+  gobiernoCae: 'defensa',
+  espionajeResponde: 'exteriores',
+  redDescubierta: 'defensa',
+  redSalida: 'defensa',
+  redEscapa: 'defensa',
+  ataqueSecreto: 'defensa',
+  ataqueEvitado: 'defensa',
+  presosVuelven: 'exteriores',
+  espiasAjenos: 'exteriores',
+  propuestaOrg: 'exteriores',
+  votacionOrg: 'exteriores',
+  misionPaz: 'exteriores',
+  cedeOrg: 'exteriores',
+  ataqueAjeno: 'exteriores',
+  criticaFuera: 'exteriores',
+  imagenBaja: 'exteriores',
+  imagenSube: 'exteriores',
+  limiteAjeno: 'exteriores',
+  // Las reservas de productos del Estado (src/sim/almacen.ts).
+  reservaCompra: 'industria',
+  reservaVende: 'industria',
+  reservaSuelta: 'industria',
+  // Los aranceles, las uniones aduaneras y la OMC (src/sim/decidir-aranceles.ts).
+  arancelCambia: 'industria',
+  arancelRecibe: 'exteriores',
+  arancelFuera: 'exteriores',
+  primaExportar: 'industria',
+  unionPide: 'exteriores',
+  unionPropone: 'exteriores',
+  unionVoto: 'exteriores',
+  unionVota: 'exteriores',
+  omcDenuncia: 'exteriores',
+  omcFallo: 'exteriores',
+  omcCumple: 'exteriores',
+  // Los tratados de libre comercio y las sanciones (src/sim/decidir-tratados.ts y decidir-sanciones.ts).
+  tratadoAbre: 'exteriores',
+  tratadoNo: 'exteriores',
+  tratadoOferta: 'exteriores',
+  tratadoPide: 'exteriores',
+  tratadoRonda: 'exteriores',
+  tratadoListo: 'exteriores',
+  tratadoDejado: 'exteriores',
+  tratadoFracasa: 'exteriores',
+  tratadoFirmado: 'exteriores',
+  tratadoRechazado: 'exteriores',
+  tratadoSinVotos: 'exteriores',
+  tratadoRoto: 'exteriores',
+  propuestaPide: 'exteriores',
+  propuestaVoto: 'exteriores',
+  propuestaVota: 'exteriores',
+  sancionPuesta: 'exteriores',
+  sancionQuitada: 'exteriores',
+  sancionRecibe: 'exteriores',
+  sancionFuera: 'exteriores',
+  sancionCorta: 'exteriores',
+  sancionCede: 'exteriores',
+  bosques: 'medioambiente',
+  pesca: 'agricultura',
+  pescaAgotada: 'agricultura',
+  pescaVuelve: 'agricultura',
+  // Las epidemias (src/sim/alerta-sanitaria.ts).
+  epidemiaNueva: 'sanidad',
+  epidemiaLlega: 'sanidad',
+  epidemiaAcaba: 'sanidad',
+  vacunaLista: 'sanidad',
+  confinamiento: 'sanidad',
+  // Las huelgas del país del jugador (src/sim/huelgas.ts).
+  huelgaConvocada: 'trabajo',
+  huelgaDesconvocada: 'trabajo',
+  // Las regiones (src/sim/decidir-regiones.ts).
+  repartoInversion: 'territorial',
+  planRegional: 'territorial',
+  planRetirado: 'territorial',
+  planRegionalAcaba: 'territorial',
   pagoPublicado: 'presidencia',
 } as const satisfies Record<string, Ministerio>;
 export type TipoDecision = TipoLey | keyof typeof DECISIONES_HACIENDA;
@@ -280,6 +584,29 @@ export function anotarDecision(
     ley?: TipoLey;
     migracion?: Acontecimiento['migracion'];
     familias?: Acontecimiento['familias'];
+    laboral?: Acontecimiento['laboral'];
+    pensiones?: Acontecimiento['pensiones'];
+    sanidad?: Acontecimiento['sanidad'];
+    educacion?: Acontecimiento['educacion'];
+    infraestructuras?: Acontecimiento['infraestructuras'];
+    energia?: Acontecimiento['energia'];
+    telecom?: Acontecimiento['telecom'];
+    vivienda?: Acontecimiento['vivienda'];
+    agua?: Acontecimiento['agua'];
+    recursos?: Acontecimiento['recursos'];
+    ramas?: Acontecimiento['ramas'];
+    industria?: Acontecimiento['industria'];
+    tiendas?: Acontecimiento['tiendas'];
+    empresa?: Acontecimiento['empresa'];
+    comercio?: Acontecimiento['comercio'];
+    imagen?: Acontecimiento['imagen'];
+    diplomacia?: Acontecimiento['diplomacia'];
+    secretos?: Acontecimiento['secretos'];
+    medidasEducacion?: Acontecimiento['medidasEducacion'];
+    personalSanitario?: Acontecimiento['personalSanitario'];
+    epidemia?: Acontecimiento['epidemia'];
+    huelga?: Acontecimiento['huelga'];
+    territorio?: Acontecimiento['territorio'];
     tema?: Acontecimiento['tema'];
     como?: Acontecimiento['como'];
     fin?: Acontecimiento['fin'];
@@ -310,6 +637,29 @@ export function anotarDecision(
     ...(datos.ley ? { ley: datos.ley } : {}),
     ...(datos.migracion ? { migracion: datos.migracion } : {}),
     ...(datos.familias ? { familias: datos.familias } : {}),
+    ...(datos.laboral ? { laboral: datos.laboral } : {}),
+    ...(datos.pensiones ? { pensiones: datos.pensiones } : {}),
+    ...(datos.sanidad ? { sanidad: datos.sanidad } : {}),
+    ...(datos.educacion ? { educacion: datos.educacion } : {}),
+    ...(datos.infraestructuras ? { infraestructuras: datos.infraestructuras } : {}),
+    ...(datos.energia ? { energia: datos.energia } : {}),
+    ...(datos.telecom ? { telecom: datos.telecom } : {}),
+    ...(datos.vivienda ? { vivienda: datos.vivienda } : {}),
+    ...(datos.agua ? { agua: datos.agua } : {}),
+    ...(datos.recursos ? { recursos: datos.recursos } : {}),
+    ...(datos.ramas ? { ramas: datos.ramas } : {}),
+    ...(datos.industria ? { industria: datos.industria } : {}),
+    ...(datos.tiendas ? { tiendas: datos.tiendas } : {}),
+    ...(datos.empresa ? { empresa: datos.empresa } : {}),
+    ...(datos.comercio ? { comercio: datos.comercio } : {}),
+    ...(datos.imagen ? { imagen: datos.imagen } : {}),
+    ...(datos.diplomacia ? { diplomacia: datos.diplomacia } : {}),
+    ...(datos.secretos ? { secretos: datos.secretos } : {}),
+    ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
+    ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
+    ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),
+    ...(datos.huelga ? { huelga: datos.huelga } : {}),
+    ...(datos.territorio ? { territorio: datos.territorio } : {}),
     ...(datos.tema ? { tema: datos.tema } : {}),
     ...(datos.como ? { como: datos.como } : {}),
     ...(datos.fin ? { fin: datos.fin } : {}),
@@ -365,19 +715,33 @@ export function aprobarLey(
     },
   ];
   // Algunas acaban en una huelga unos días después.
-  if (azar.probabilidad(ley.protesta ?? 0)) {
-    const huelga: Previsto = {
-      tipo: 'huelga',
-      pais,
-      fecha: sumarDias(fecha, azar.entero(5, 25)),
-      lugar: 0,
-      intensidad: azar.entero(2, 4),
-    };
-    partida.previstos = [...(partida.previstos ?? []), huelga].sort((a, b) =>
-      a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0,
-    );
-  }
+  if (azar.probabilidad(ley.protesta ?? 0)) preverHuelga(partida, pais, fecha, azar);
   return id;
+}
+
+/** Unos días después de lo que se ha aprobado hay una huelga general. */
+export function preverHuelga(
+  partida: Partida,
+  pais: string,
+  fecha: string,
+  azar: Azar,
+  motivo: MotivoHuelga = 'medida',
+): void {
+  // (En el país del jugador se convoca, y hasta ese día se puede hacer algo: tarea f38-t2.)
+  if (pais === partida.jugador.paisId) {
+    convocar(partida, { motivo, alcance: 'general' }, azar, fecha);
+    return;
+  }
+  const huelga: Previsto = {
+    tipo: 'huelga',
+    pais,
+    fecha: sumarDias(fecha, azar.entero(5, 25)),
+    lugar: 0,
+    intensidad: azar.entero(2, 4),
+  };
+  partida.previstos = [...(partida.previstos ?? []), huelga].sort((a, b) =>
+    a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0,
+  );
 }
 
 /** Se ve cómo ha salido una ley: cambia la productividad, la popularidad y su ministerio. */

@@ -17,22 +17,50 @@ import type { Azar } from './azar';
 import type { MedidaQuiebra } from './quiebra';
 import type { TipoAccion } from './acciones-datos';
 import type { ResultadoLey, TipoDecision, TipoLey } from './decisiones-ia';
+import type { TipoEpidemia } from './epidemias';
 import config from './config/acontecimientos.json';
 import riesgos from './config/riesgos.json';
 import { cambiarConfianza, golpear, pibNominal, type EconomiaPais, type Sector } from './economia';
 import { sumarDias } from './efectos';
+import { pesanLasNoticias, protestasVigiladas } from './efectos-secretos';
 import { tentacion } from './efectos-impuestos';
 import type { Sistema } from './motor';
 import type { Fin } from './obras';
 import type { Votacion } from './parlamento';
 import type { TemaChoque } from './medidas';
+import type { HechoInfra } from './decidir-infraestructuras';
+import type { HechoEnergia } from './decidir-energia';
+import { trasElCiberataque, type HechoTelecom } from './decidir-telecom';
+import type { HechoVivienda } from './decidir-vivienda';
+import type { HechoAgua } from './decidir-agua';
+import type { HechoComercio } from './decidir-comercio';
+import type { HechoEmpresa } from './decidir-empresas';
+import { ganasDeIrse, irse, quienSeIria } from './traslados';
+import type { HechoIndustria } from './decidir-industria';
+import type { HechoTiendas } from './decidir-tiendas';
+import type { HechoRamas } from './decidir-ramas';
+import type { HechoRecursos } from './decidir-recursos';
+import { conEnergia, riesgoNuclear } from './energia';
+import { conAgua, notarElTiempo, riesgoPorLluvia } from './agua';
+import { conTelecom, frenaElControl } from './telecom';
+import { trasElAccidente } from './residuos';
+import { dondeSeVa, riesgoDeApagon } from './precio-luz';
+import type { HechoRegional } from './decidir-regiones';
 import type { CambioFamilias, PoliticaFamilias } from './familias';
+import type { CambioLaboral, PoliticaLaboral } from './laboral';
+import type { CambioPensiones, PoliticaPensiones } from './pensiones';
+import type { CambioEducacion, CambioPoliticaEducativa, SistemaEducativo } from './educacion';
+import type { CambioPersonal, CambioSanidad, ModeloSanitario } from './sanidad';
+import { convocarPorElPais, type HechoHuelga } from './huelgas';
 import { malestarPorConvivencia, type CambioMigracion, type PoliticaMigratoria } from './migracion';
 import type { CambioDeMinistro } from './ministros';
 import type { HechoMoneda } from './moneda';
 import type { HechoBanco } from './politica-monetaria';
 import type { Peticion } from './quien-presta';
 import type { HechoRefugiados } from './refugiados';
+import type { HechoDiplomacia } from './decidir-diplomacia';
+import type { HechoSecretos } from './decidir-secretos';
+import type { HechoImagen } from './decidir-imagen';
 import type { ClaveRegulacion } from './regulacion';
 import type { EstadoPais, Partida } from './partida';
 import { perderHabitantes } from './demografia';
@@ -144,6 +172,56 @@ export interface Acontecimiento {
   migracion?: { cambio: CambioMigracion; antes: PoliticaMigratoria; personas?: number };
   /** En una ley de familias: lo que cambia, cómo era antes y lo que cuesta de más al año (dólares). */
   familias?: { cambio: CambioFamilias; antes: PoliticaFamilias; coste: number };
+  /** Lo mismo, en una ley laboral (Fase 37). */
+  laboral?: { cambio: CambioLaboral; antes: PoliticaLaboral; coste: number };
+  /** Y en una reforma de las pensiones (Fase 38). */
+  pensiones?: { cambio: CambioPensiones; antes: PoliticaPensiones; coste: number };
+  /** En una ley del modelo sanitario, y en las medidas para el personal (Fase 39). */
+  sanidad?: { cambio: CambioSanidad; antes: ModeloSanitario; coste: number };
+  personalSanitario?: { cambio: CambioPersonal; coste: number };
+  /** En una ley de educación, y en las medidas que no se votan (Fase 41). */
+  /** En una decisión sobre las infraestructuras, o en lo que pasa con ellas (Fase 42). */
+  infraestructuras?: HechoInfra;
+  /** En una decisión sobre las centrales, o si falta electricidad (Fase 45). */
+  energia?: HechoEnergia;
+  /** Una decisión sobre internet, o un ciberataque (Fase 48). */
+  telecom?: HechoTelecom;
+  /** Una decisión sobre la vivienda (Fase 49). */
+  vivienda?: HechoVivienda;
+  /** Una decisión sobre el agua, o si falta (Fase 49). */
+  agua?: HechoAgua;
+  /** Una decisión sobre las minas, los bosques o la pesca, o lo que pasa con ellos (Fase 50). */
+  recursos?: HechoRecursos;
+  /** Una decisión sobre un sector, o lo que pasa con él (Fase 52). */
+  ramas?: HechoRamas;
+  /** Un plan industrial (src/sim/decidir-industria.ts). */
+  industria?: HechoIndustria;
+  /** Las tiendas del país (src/sim/decidir-tiendas.ts). */
+  tiendas?: HechoTiendas;
+  /** Una gran empresa (src/sim/decidir-empresas.ts). */
+  empresa?: HechoEmpresa;
+  /** El comercio con otro país (src/sim/decidir-comercio.ts). */
+  comercio?: HechoComercio;
+  /** La imagen del país y lo que se dice de otros (src/sim/decidir-imagen.ts). */
+  imagen?: HechoImagen;
+  /** Las embajadas, las visitas y las cumbres (src/sim/decidir-diplomacia.ts). */
+  diplomacia?: HechoDiplomacia;
+  /** Los servicios secretos (src/sim/decidir-secretos.ts). */
+  secretos?: HechoSecretos;
+  educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
+  medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
+  /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */
+  epidemia?: {
+    id: string;
+    tipo: TipoEpidemia;
+    muertes?: number;
+    porMillon?: number;
+    demas?: number;
+  };
+  /** En una huelga del país del jugador (src/sim/huelgas.ts): quién para, por qué y cuánto. */
+  huelga?: HechoHuelga;
+  /** En una decisión sobre las regiones: cuál, y qué cambia (src/sim/decidir-regiones.ts). */
+  territorio?: HechoRegional;
   /** Cuando sale o llega gente que huye: cuántos, de dónde y a dónde (src/sim/refugiados.ts). */
   refugiados?: HechoRefugiados;
   /** En un acuerdo de crédito: el sector y, al terminar, los empleos que ha creado. */
@@ -170,6 +248,10 @@ export interface Previsto {
   fecha: string;
   lugar: number;
   intensidad: number;
+  /** Su fuerza exacta, de 1 a 5, si no es la de su intensidad (una huelga, según lo que para). */
+  exacta?: number;
+  /** Si es una gran empresa que se va a otro país (Fase 55): cuál, a dónde y por qué. */
+  empresa?: HechoEmpresa;
 }
 
 /** Algo que sigue haciendo efecto durante unos meses. */
@@ -238,7 +320,13 @@ export function malestar(estado: PaisConDatos): number {
       m.porPopularidad * (m.popularidad - popularidad) +
       m.porRecortes * Math.max(0, recortes) * (estado.reuniones?.recortes ?? 1) +
       m.porDesigualdad * (efectos ? efectos.gini - efectos.base.gini : 0) +
-      (estado.migracion ? malestarPorConvivencia(estado.migracion.convivencia) : 0),
+      (estado.migracion ? malestarPorConvivencia(estado.migracion.convivencia) : 0) +
+      // (Y si el alquiler sube mucho: tarea f49-t1.)
+      (estado.vivienda?.malestar ?? 0) +
+      // (O si falta el agua: tarea f49-t2.)
+      (estado.agua?.malestar ?? 0) -
+      // (Y menos, con una misión de paz: Fase 61.)
+      (estado.orgs?.calma ?? 0),
     m.minimo,
     m.maximo,
   );
@@ -251,7 +339,21 @@ export function probabilidadAlMes(
   estado: PaisConDatos,
 ): number {
   const definicion = DEFINICION[tipo];
-  const riesgo = riesgoDe(tipo, id);
+  // (Un accidente nuclear, solo donde hay centrales nucleares.)
+  const riesgo =
+    tipo === 'accidenteNuclear' && estado.energia
+      ? riesgoNuclear(estado, riesgoDe(tipo, id))
+      : tipo === 'apagon' && conEnergia(estado)
+        ? // (Y un apagón, según cómo está la red eléctrica: tarea f46-t2.)
+          riesgoDeApagon(estado, riesgoDe(tipo, id))
+        : // (Los ciberataques crecen cada año, más si el país no se protege: tarea f48-t2.)
+          // (Y las sequías y las inundaciones dependen de lo que ha llovido: tarea f49-t2.)
+          riesgoDe(tipo, id) *
+          (tipo === 'ciberataque'
+            ? (estado.telecom?.amenaza ?? 1)
+            : tipo === 'sequia' || tipo === 'inundacion'
+              ? riesgoPorLluvia(estado, tipo)
+              : 1);
   if (riesgo <= 0) return 0;
   const servicio = servicioDe(estado, definicion.ministerio);
   const alAnio =
@@ -262,9 +364,15 @@ export function probabilidadAlMes(
       ? tamanoDe(habitantesDe(estado))
       : 1) *
     Math.exp(((definicion.prevencion ?? 0) * (50 - servicio)) / 30) *
-    (definicion.clase === 'protesta' ? malestar(estado) : 1) *
+    // (Con internet vigilado o cortado, cuesta más organizarse.)
+    // (Y si se vigila a la oposición: Fase 60.)
+    (definicion.clase === 'protesta'
+      ? malestar(estado) * frenaElControl(estado, 'protestas') * protestasVigiladas(estado)
+      : 1) *
     // (Las empresas se van o llegan según lo que pagan: tarea f25-t1.)
     tentacion(tipo, estado.presupuesto) *
+    // (Y según lo demás que atrae o aleja: sueldos, energía, orden, trato… Fase 55.)
+    (tipo === 'traslado' ? ganasDeIrse(estado) : 1) *
     // (Y lo que se hace para evitarlo: tarea f33-t1.)
     (estado.prevencion?.[tipo] ?? 1) *
     // (Y lo que hacen los sindicatos, las empresas o las regiones: tarea f34-t1.)
@@ -310,15 +418,23 @@ export function sortearMes(partida: Partida, fecha: string, azar: Azar): Previst
   return previstos.sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
 }
 
+/** El valor de una lista de cinco (de 1 a 5), también entre dos de ellos. */
+function entreDos(lista: readonly number[], n: number): number {
+  const abajo = Math.floor(n);
+  const uno = lista[abajo - 1]!;
+  return uno + (n - abajo) * ((lista[abajo] ?? uno) - uno);
+}
+
 /** Lo que destruye, para, cuesta y a cuántos mata algo así en un país con los servicios de ahora. */
 export function impactoDe(
-  previsto: Pick<Previsto, 'tipo' | 'intensidad'>,
+  previsto: Pick<Previsto, 'tipo' | 'intensidad' | 'exacta'>,
   estado: PaisConDatos,
 ): { capital: number; golpe: number; fallecidos: number; popularidad: number; confianza: number } {
   const d = DEFINICION[previsto.tipo];
   const { fuerza, peso } = config.intensidad;
-  const f = fuerza[previsto.intensidad - 1]!;
-  const p = peso[previsto.intensidad - 1]!;
+  const exacta = previsto.exacta ?? previsto.intensidad;
+  const f = entreDos(fuerza, exacta);
+  const p = entreDos(peso, exacta);
   const s = config.servicio;
   const servicio = servicioDe(estado, d.ministerio);
   const buena = d.clase === 'oportunidad';
@@ -365,9 +481,15 @@ export function anotar(partida: Partida, hecho: Acontecimiento): void {
 export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | null {
   const estado = partida.paises[previsto.pais];
   if (!conDatos(estado)) return null;
+  // (Una gran empresa que ya había avisado se va: Fase 55.)
+  if (previsto.empresa && previsto.tipo !== 'traslado') return irse(partida, previsto);
   const { economia, presupuesto } = estado;
   const d = DEFINICION[previsto.tipo];
   const impacto = impactoDe(previsto, estado);
+  // (Con internet censurado, las malas noticias se conocen menos.)
+  // (Y si se presiona a la prensa: Fase 60.)
+  if (impacto.popularidad < 0)
+    impacto.popularidad *= frenaElControl(estado, 'noticias') * pesanLasNoticias(estado);
   const pibAntes = economia.pib;
   const habitantes = habitantesDe(estado);
   const muertos = habitantes > 0 ? impacto.fallecidos / habitantes : 0;
@@ -384,8 +506,13 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
     Math.max(0, danos) * config.publico +
     (d.costePib ?? 0) * pibNominal(economia) * config.intensidad.peso[previsto.intensidad - 1]!;
   estado.tesoreria -= coste;
+  const { tipo, pais, fecha, lugar, intensidad } = previsto;
   const hecho: Acontecimiento = {
-    ...previsto,
+    tipo,
+    pais,
+    fecha,
+    lugar,
+    intensidad,
     id: `h${(partida.contadorHechos = (partida.contadorHechos ?? 0) + 1)}`,
     fallecidos: impacto.fallecidos,
     danos: Math.round(danos),
@@ -393,6 +520,31 @@ export function ocurrir(partida: Partida, previsto: Previsto): Acontecimiento | 
     pib: economia.pib / pibAntes - 1,
     popularidad: impacto.popularidad,
   };
+  if (tipo === 'traslado') {
+    const empresa = quienSeIria(partida, pais, lugar, fecha);
+    if (empresa) hecho.empresa = empresa;
+  }
+  if (tipo === 'apagon' && conEnergia(estado)) {
+    const apagon = dondeSeVa(estado, intensidad, lugar);
+    hecho.energia = { apagon };
+    if (pais === partida.jugador.paisId) {
+      estado.energia.apagon = {
+        regiones: apagon.regiones,
+        hasta: sumarDias(fecha, apagon.dias),
+      };
+    }
+  }
+  if (tipo === 'accidenteNuclear' && conEnergia(estado)) {
+    const accidente = trasElAccidente(estado, intensidad, lugar, fecha);
+    if (accidente) hecho.energia = { accidente };
+  }
+  if (tipo === 'ciberataque' && conTelecom(estado)) {
+    const decide = pais === partida.jugador.paisId;
+    hecho.telecom = trasElCiberataque(estado, intensidad, lugar, fecha, decide);
+  }
+  if ((tipo === 'sequia' || tipo === 'inundacion') && conAgua(estado)) {
+    notarElTiempo(estado, tipo, intensidad, lugar);
+  }
   // Lo que se va recuperando: la producción, parte de lo destruido y el enfado (o la alegría).
   const meses = d.meses ?? 6;
   const servicio = servicioDe(estado, d.ministerio) / 100;
@@ -459,7 +611,12 @@ export const sistemaAcontecimientos: Sistema = (pasos, partida, azar) => {
   for (const paso of pasos) {
     if (paso.ritmo === 'mensual') {
       for (const estado of Object.values(partida.paises)) avanzarEnCurso(estado);
-      partida.previstos = [...(partida.previstos ?? []), ...sortearMes(partida, paso.fecha, azar)];
+      // (En el país del jugador, las huelgas no ocurren sin más: se convocan, tarea f38-t2.)
+      const suya = ({ tipo, pais }: Previsto): boolean =>
+        tipo === 'huelga' && pais === partida.jugador.paisId;
+      const nuevos = sortearMes(partida, paso.fecha, azar);
+      if (nuevos.some(suya)) convocarPorElPais(partida, paso.fecha, azar);
+      partida.previstos = [...(partida.previstos ?? []), ...nuevos.filter((x) => !suya(x))];
     }
     if (paso.ritmo !== 'diario') continue;
     cerrarVencidas(partida, paso.fecha, azar);

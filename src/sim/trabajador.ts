@@ -17,6 +17,42 @@ import { sistemaMoneda } from './sistema-moneda';
 import { sistemaBanca } from './sistema-banca';
 import { sistemaEconomia } from './economia';
 import { sistemaPoblacion } from './poblacion';
+import { sistemaRegiones } from './decidir-regiones';
+import { sistemaHuelgas } from './huelgas';
+import { sistemaLaboral } from './ley-laboral';
+import { sistemaPensiones } from './ley-pensiones';
+import { sistemaEducacion } from './ley-educacion';
+import { sistemaInfraestructuras } from './decidir-infraestructuras';
+import { sistemaEnergia } from './decidir-energia';
+import { sistemaTelecom } from './decidir-telecom';
+import { sistemaVivienda } from './decidir-vivienda';
+import { sistemaAgua } from './decidir-agua';
+import { sistemaEmpresas } from './decidir-empresas';
+import { sistemaComercio } from './decidir-comercio';
+import { sistemaAranceles } from './decidir-aranceles';
+import { sistemaTratados } from './decidir-tratados';
+import { sistemaRelaciones } from './relaciones';
+import { sistemaMercadoMundial } from './mercado-mundial';
+import { sistemaConcursos } from './concursos';
+import { sistemaEncargos } from './decidir-encargos';
+import { sistemaContratos } from './decidir-contratos';
+import { sistemaAlmacen } from './almacen';
+import { sistemaMarcas } from './marcas';
+import { sistemaTiendas } from './decidir-tiendas';
+import { sistemaLimites } from './limites';
+import { sistemaDiplomacia } from './decidir-diplomacia';
+import { sistemaContraespionaje } from './decidir-contraespionaje';
+import { sistemaOrganizaciones } from './decidir-organizaciones';
+import { sistemaOperaciones } from './decidir-operaciones';
+import { sistemaSecretos } from './decidir-secretos';
+import { sistemaImagen } from './decidir-imagen';
+import { sistemaRutas } from './decidir-rutas';
+import { sistemaAduanas } from './decidir-aduanas';
+import { sistemaInversores } from './decidir-inversores';
+import { sistemaRamas } from './decidir-ramas';
+import { sistemaRecursos } from './decidir-recursos';
+import { sistemaSanidad } from './ley-sanidad';
+import { sistemaEpidemias } from './alerta-sanitaria';
 import { sistemaDecisiones } from './decisiones-ia';
 import { sistemaPresupuesto } from './presupuesto';
 import { sistemaMercado } from './deuda';
@@ -41,6 +77,7 @@ const ambito = self as unknown as {
 const sistemas = [
   sistemaDecisiones,
   sistemaAcontecimientos,
+  sistemaHuelgas,
   sistemaMinistros,
   sistemaMedidas,
   sistemaAcciones,
@@ -49,6 +86,41 @@ const sistemas = [
   sistemaMoneda,
   sistemaBanca,
   sistemaPoblacion,
+  sistemaRegiones,
+  sistemaLaboral,
+  sistemaPensiones,
+  sistemaInfraestructuras,
+  sistemaAgua,
+  sistemaRecursos,
+  sistemaEnergia,
+  sistemaTelecom,
+  sistemaVivienda,
+  sistemaSanidad,
+  sistemaEducacion,
+  sistemaEpidemias,
+  sistemaRamas,
+  sistemaEmpresas,
+  sistemaInversores,
+  sistemaRelaciones,
+  sistemaImagen,
+  sistemaDiplomacia,
+  sistemaSecretos,
+  sistemaOperaciones,
+  sistemaContraespionaje,
+  sistemaOrganizaciones,
+  sistemaTratados,
+  sistemaAranceles,
+  sistemaRutas,
+  sistemaAduanas,
+  sistemaMercadoMundial,
+  sistemaLimites,
+  sistemaAlmacen,
+  sistemaEncargos,
+  sistemaMarcas,
+  sistemaTiendas,
+  sistemaContratos,
+  sistemaConcursos,
+  sistemaComercio,
   sistemaEconomia,
   sistemaPresupuesto,
   sistemaMercado,

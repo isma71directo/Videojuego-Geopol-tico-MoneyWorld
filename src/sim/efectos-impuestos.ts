@@ -85,6 +85,21 @@ export interface EfectosImpuestos {
   };
   /** Cada mes desde que empezó (para los gráficos). */
   serie: { gini: number[]; empresas: number[] };
+  /** Los puntos de Gini que pone o quita lo que se separan las rentas de las regiones (Fase 36). */
+  territorio?: number;
+  /** Los que pone o quita la ley laboral, y lo que pagan de más las empresas por ella (% del PIB; Fase 37). */
+  laboral?: number;
+  costeLaboral?: number;
+  /** Las que llegan o se van por lo demás que atrae o aleja: sueldos, energía, orden… (tanto por uno; Fase 55). */
+  entorno?: number;
+  /** Los que pone o quita el sistema de pensiones (Fase 38). */
+  pensiones?: number;
+  /** Los que pone o quita la cobertura de la sanidad pública (Fase 39). */
+  sanidad?: number;
+  /** Y los que pone o quita la educación con los años (Fase 41). */
+  educacion?: number;
+  /** Y los que pone o quita lo que cuesta el alquiler (Fase 49). */
+  vivienda?: number;
   /** Lo previsto con los últimos impuestos aprobados (tarea f25-t2; solo el jugador). */
   prevista?: PrevisionRecordada;
 }
@@ -160,7 +175,9 @@ export function efectosIniciales(
 /** Lo que pagan de más las empresas que al empezar (% del PIB; negativo, de menos). */
 export function presionEmpresas(presupuesto: PresupuestoPais): number {
   const { efectos, impuestos } = presupuesto;
-  return efectos ? pesoDeLosImpuestos(impuestos).empresas - efectos.base.empresas : 0;
+  return efectos
+    ? pesoDeLosImpuestos(impuestos).empresas - efectos.base.empresas + (efectos.costeLaboral ?? 0)
+    : 0;
 }
 
 /** El Gini al que lleva lo que hay ahora. */
@@ -173,7 +190,13 @@ export function giniObjetivo(presupuesto: PresupuestoPais, economia: EconomiaPai
     base.gini +
       (pesoDeLosImpuestos(impuestos).reparto - base.reparto) +
       d.porParo * (economia.paro * 100 - base.paro) +
-      d.porAyudas * (ayudasDe(presupuesto, economia) - base.ayudas),
+      d.porAyudas * (ayudasDe(presupuesto, economia) - base.ayudas) +
+      (efectos.territorio ?? 0) +
+      (efectos.laboral ?? 0) +
+      (efectos.pensiones ?? 0) +
+      (efectos.sanidad ?? 0) +
+      (efectos.educacion ?? 0) +
+      (efectos.vivienda ?? 0),
     Math.min(d.minimo, base.gini),
     Math.max(d.maximo, base.gini),
   );
@@ -184,7 +207,8 @@ export function empresasObjetivo(presupuesto: PresupuestoPais): number {
   const e = config.empresas;
   const deMas = presionEmpresas(presupuesto);
   return entre(
-    deMas > 0 ? 1 - e.salida * Math.max(0, deMas - e.tolerancia) : 1 - e.llegada * deMas,
+    (deMas > 0 ? 1 - e.salida * Math.max(0, deMas - e.tolerancia) : 1 - e.llegada * deMas) +
+      (presupuesto.efectos?.entorno ?? 0),
     e.minimo,
     e.maximo,
   );
@@ -233,7 +257,7 @@ export function consecuenciasDe(
 }
 
 /** Lo que cambian los precios (tanto por uno) si los impuestos ponen en ellos `puntos` del PIB más. */
-function loQueSubenLosPrecios(puntos: number, economia: EconomiaPais): number {
+export function loQueSubenLosPrecios(puntos: number, economia: EconomiaPais): number {
   const p = config.precios;
   const consumo = Math.max(p.consumoMinimo, economia.demandaBase.consumo);
   return (puntos / 100 / consumo) * (puntos < 0 ? p.bajada : 1);

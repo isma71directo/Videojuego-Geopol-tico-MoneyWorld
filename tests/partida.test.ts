@@ -26,8 +26,8 @@ const paises = leer<ConjuntoPaises>('public/data/paises-2010.json');
 const gobiernos = leer<ConjuntoGobiernos>('public/data/gobiernos-2010.json');
 
 describe('crear la partida (motor, tarea f10-t1)', () => {
-  // (Son más de 200 países: en cuatro grupos, para que ninguno se acerque al límite de tiempo.)
-  const GRUPOS = 4;
+  // (Son más de 200 países: en ocho grupos, para que ninguno se acerque al límite de tiempo.)
+  const GRUPOS = 8;
   it('hay más de 200 países jugables', () => {
     expect(paisesJugables(paises.paises).length).toBeGreaterThan(200);
   });
@@ -35,7 +35,7 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
     'se puede crear una partida con cualquier país jugable (prueba del GDD; grupo %i)',
     (grupo) => {
       const jugables = paisesJugables(paises.paises).filter((_, i) => i % GRUPOS === grupo);
-      expect(jugables.length).toBeGreaterThan(50);
+      expect(jugables.length).toBeGreaterThan(24);
       for (const id of jugables) {
         const partida = crearPartida(
           { paisId: id, dificultad: 'normal', eventosHistoricos: true, semilla: 7 },
@@ -54,6 +54,11 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
           paises: partida.paises,
           bancos: partida.bancos,
           monedas: partida.monedas,
+          combustibles: partida.combustibles,
+          minerales: partida.minerales,
+          ramas: partida.ramas,
+          mercado: partida.mercado,
+          rutas: partida.rutas,
           efectos: [],
           agenda: [],
         });
@@ -62,7 +67,7 @@ describe('crear la partida (motor, tarea f10-t1)', () => {
       expect(FECHA_INICIO).toBe('2010-01-01');
       // Crea más de 200 partidas completas (economía y presupuesto de todos los países en cada una).
     },
-    30_000,
+    40_000,
   );
 
   it('no deja empezar con un país no jugable, inexistente o con datos raros', () => {

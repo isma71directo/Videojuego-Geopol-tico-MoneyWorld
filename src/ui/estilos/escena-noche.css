@@ -1,0 +1,346 @@
+/* Una noche de los servicios secretos (tarea f60-t4). */
+.escena-noche {
+  display: block;
+  inline-size: 100%;
+  block-size: 150px;
+  border-radius: var(--radio-pequeno);
+}
+
+.escena-noche__luna-llena {
+  fill: #e6e2cf;
+  opacity: 0.85;
+}
+
+.escena-noche__ciudad {
+  fill: #131b2d;
+}
+
+.escena-noche__luces-ciudad,
+.escena-noche__ventana,
+.escena-noche__foco {
+  fill: #e9c877;
+}
+
+.escena-noche__luces-ciudad {
+  opacity: 0.6;
+}
+
+.escena-noche__suelo,
+.escena-noche__puerta {
+  fill: #0d1320;
+}
+
+.escena-noche__muro {
+  fill: #212b40;
+}
+
+.escena-noche__ventana-apagada {
+  fill: #141c2d;
+}
+
+.escena-noche__cono {
+  fill: #ffe6a3;
+  opacity: 0.16;
+}
+
+.escena-noche__charco {
+  fill: #ffe6a3;
+  opacity: 0.22;
+}
+
+.escena-noche__poste {
+  fill: #4b5870;
+}
+
+.escena-noche__bombilla {
+  fill: #ffefc2;
+}
+
+.escena-noche__figura {
+  fill: #05080f;
+}
+
+.escena-noche__sombrero {
+  fill: #1a2233;
+}
+
+.escena-noche__piel {
+  fill: #8a5a32;
+}
+
+.escena-noche__cierre {
+  fill: #d9b26a;
+}
+
+/* La sala de los ordenadores. */
+.escena-noche__sala {
+  fill: #0c1220;
+}
+
+.escena-noche__estante {
+  fill: #172136;
+}
+
+.escena-noche__luces {
+  fill: #53c48e;
+}
+
+.escena-noche__marco {
+  fill: #2a3650;
+}
+
+.escena-noche__cristal {
+  fill: #08182a;
+}
+
+.escena-noche__codigo {
+  fill: none;
+  stroke: #5fd7a5;
+  stroke-width: 2.6;
+  stroke-dasharray: 9 3 16 4;
+}
+
+.escena-noche__aviso {
+  fill: #ff7a68;
+  fill-rule: evenodd;
+}
+
+.escena-noche[data-descubierta='true'] .escena-noche__cristal {
+  fill: #35131a;
+}
+
+.escena-noche[data-descubierta='true'] .escena-noche__luces {
+  fill: #ff7a68;
+}
+
+.escena-noche__mesa {
+  fill: #1d2840;
+}
+
+.escena-noche__teclado {
+  fill: #3a4866;
+}
+
+.escena-noche__cascos {
+  fill: #54648a;
+}
+
+.escena-noche__cinta {
+  fill: none;
+  stroke: #54648a;
+  stroke-width: 4;
+}
+
+.escena-noche__rendija {
+  fill: #ffe2a0;
+  opacity: 0.75;
+}
+
+/* Las torres de la luz. */
+.escena-noche__hierro {
+  fill: none;
+  stroke: #5b6a87;
+  stroke-width: 2.4;
+}
+
+.escena-noche__cable {
+  fill: none;
+  stroke: #3d4a66;
+  stroke-width: 1.4;
+}
+
+.escena-noche__chispa {
+  fill: #ffd860;
+  stroke: #ffd860;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.escena-noche__caseta {
+  fill: #26324a;
+}
+
+.escena-noche__valla {
+  fill: none;
+  stroke: #46546f;
+  stroke-width: 1.4;
+}
+
+.escena-noche__mochila {
+  fill: #29364f;
+}
+
+/* La furgoneta que escucha. */
+.escena-noche__balcon,
+.escena-noche__plato {
+  fill: #7d8ba6;
+}
+
+.escena-noche__plato {
+  stroke: #7d8ba6;
+  stroke-width: 1.6;
+}
+
+.escena-noche__onda {
+  fill: none;
+  stroke: #79b8ff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.escena-noche__furgoneta {
+  fill: #41506e;
+}
+
+.escena-noche__franja {
+  fill: #2c3850;
+}
+
+.escena-noche__luna {
+  fill: #101828;
+}
+
+.escena-noche__rueda {
+  fill: #070a12;
+}
+
+/* El puente. */
+.escena-noche__agua {
+  fill: #101a2f;
+}
+
+.escena-noche__reflejo {
+  fill: none;
+  stroke: #ffe6a3;
+  stroke-width: 1.6;
+  opacity: 0.25;
+}
+
+.escena-noche__arco,
+.escena-noche__baranda {
+  fill: #3b465c;
+}
+
+.escena-noche__pilar {
+  fill: #2c3549;
+}
+
+.escena-noche__raya {
+  stroke: #f2f2f2;
+  stroke-width: 3;
+}
+
+.escena-noche__niebla {
+  fill: #b9c4d6;
+  opacity: 0.14;
+}
+
+/* Los focos y la policía. */
+.escena-noche__haz {
+  fill: #fff4cf;
+  opacity: 0.2;
+}
+
+.escena-noche__coche {
+  fill: #d8deea;
+}
+
+.escena-noche__sirena-roja {
+  fill: #ff4d4d;
+}
+
+.escena-noche__sirena-azul {
+  fill: #4d8dff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .escena-noche__maletin {
+    animation: escena-noche-pasa 3.6s ease-in-out infinite alternate;
+  }
+
+  .escena-noche__codigo {
+    animation: escena-noche-escribe 6s linear infinite;
+  }
+
+  .escena-noche__aviso,
+  .escena-noche__sirena-roja {
+    animation: escena-noche-parpadea 0.9s steps(2, jump-none) infinite;
+  }
+
+  .escena-noche__sirena-azul {
+    animation: escena-noche-parpadea 0.9s steps(2, jump-none) 0.45s infinite;
+  }
+
+  .escena-noche__chispa {
+    animation: escena-noche-parpadea 0.5s steps(2, jump-none) infinite;
+  }
+
+  .escena-noche__onda {
+    animation: escena-noche-onda 2.1s ease-in-out infinite;
+  }
+
+  .escena-noche__cruza--uno {
+    animation: escena-noche-cruza 5s ease-out both;
+  }
+
+  .escena-noche__cruza--otro {
+    animation: escena-noche-cruza-otro 5s ease-out both;
+  }
+
+  .escena-noche__niebla {
+    animation: escena-noche-niebla 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes escena-noche-pasa {
+  0%,
+  30% {
+    transform: translateX(-4px);
+  }
+
+  70%,
+  100% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes escena-noche-escribe {
+  to {
+    stroke-dashoffset: -128;
+  }
+}
+
+@keyframes escena-noche-parpadea {
+  to {
+    opacity: 0.2;
+  }
+}
+
+@keyframes escena-noche-onda {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes escena-noche-cruza {
+  from {
+    transform: translateX(-110px);
+  }
+}
+
+@keyframes escena-noche-cruza-otro {
+  from {
+    transform: translateX(110px);
+  }
+}
+
+@keyframes escena-noche-niebla {
+  to {
+    transform: translateX(26px);
+  }
+}

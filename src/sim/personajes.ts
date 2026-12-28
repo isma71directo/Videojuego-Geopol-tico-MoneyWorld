@@ -12,7 +12,12 @@
  */
 import { conDatos, type PaisConDatos, type TipoAcontecimiento } from './acontecimientos';
 import { crearAzar } from './azar';
+import { opinionLaboral } from './laboral';
+import { opinionEducacion } from './ley-educacion';
+import { opinionSanidad } from './ley-sanidad';
+import { opinionPensiones } from './pensiones';
 import config from './config/personajes.json';
+import territorio from './config/regiones.json';
 import { crecimientoInteranual, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
 import {
@@ -26,9 +31,12 @@ import { vacante } from './ministros';
 import type { EstadoPais, Partida } from './partida';
 import { numeroDe, personaDe } from './personas';
 import { dependeDe } from './presidencia';
-import { gastoMinisterio, MINISTERIOS, saldo, totalIngresos, type Ministerio } from './presupuesto';
-import { loQueTiene } from './tenedores';
+import { gastoMinisterio, MINISTERIOS, saldo, type Ministerio } from './presupuesto';
+import { puntosDelRecuerdo, type Recuerdo } from './recuerdos';
+import { partesDeLaRelacion, type MotivoRelacion } from './relaciones';
 import { bancoDelPais } from './uniones';
+
+export { puntosDelRecuerdo, type Recuerdo };
 
 export type Caracter = keyof typeof config.caracteres;
 export const CARACTERES = Object.keys(config.caracteres) as Caracter[];
@@ -69,14 +77,6 @@ export interface Personaje {
   intereses: Ministerio[];
 }
 
-/** Lo que alguien recuerda del Gobierno: los puntos se van olvidando hasta `hasta`. */
-export interface Recuerdo {
-  tipo: string;
-  fecha: string;
-  puntos: number;
-  hasta: string;
-}
-
 /** Cómo estaba el país al empezar, para comparar. */
 export interface Referencia2010 {
   paro: number;
@@ -99,11 +99,13 @@ export type MotivoOpinion =
   | 'deficit'
   | 'escandalo'
   | 'dinero'
-  | 'cercania'
-  | 'ayuda'
-  | 'presion'
-  | 'acreedor'
+  | 'cohesion'
+  | 'laboral'
+  | 'pensiones'
+  | 'sanidad'
+  | 'educacion'
   | 'lealtad'
+  | MotivoRelacion
   | 'recuerdos';
 
 const { opinion: o, clases, influye } = config;
@@ -163,7 +165,9 @@ export function personajeDe(
   }
   const pais = clase === 'lider' ? id.slice('lider-'.length) : propio;
   if (clase === 'lider' && (pais === propio || !conDatos(partida.paises[pais]))) return null;
-  const semilla = numeroDe(`reunion-${pais}-${clase}`);
+  // (Si ha caído el Gobierno, hay otra persona al frente: Fase 60.)
+  const van = clase === 'lider' ? (partida.paises[propio]?.secretos?.caidos?.[pais] ?? 0) : 0;
+  const semilla = numeroDe(`reunion-${pais}-${clase}${van ? `-${van}` : ''}`);
   const suya = personaDe(pais, semilla).ideologia;
   // (La oposición piensa distinto que el Gobierno; los sindicatos y la patronal, como los suyos.)
   const { ideas } = clases[clase];
@@ -243,23 +247,17 @@ export const referenciaDe = (estado: PaisConDatos): Referencia2010 => ({
   regiones: parteDeLasRegiones(estado),
 });
 
-/** Lo que queda de un recuerdo: se va borrando poco a poco. */
-export function puntosDelRecuerdo({ fecha, hasta, puntos }: Recuerdo, hoy: string): number {
-  const total = Date.parse(hasta) - Date.parse(fecha);
-  const queda = Date.parse(hasta) - Date.parse(hoy);
-  return total > 0 ? puntos * entre(queda / total, 0, 1) : 0;
-}
-
 /** Por qué piensa lo que piensa: los puntos de cada cosa (suman su opinión). */
 export function motivosDeOpinion(
-  partida: Pick<Partida, 'paises' | 'jugador' | 'fecha' | 'monedasPropias'>,
+  partida: Parameters<typeof partesDeLaRelacion>[0],
   personaje: Personaje,
 ): { motivo: MotivoOpinion; puntos: number }[] {
   const propio = partida.jugador.paisId;
   const estado = partida.paises[propio];
   if (!conDatos(estado)) return [];
   const { clase, id, semilla, intereses } = personaje;
-  const { economia, presupuesto, popularidad, reuniones } = estado;
+  const { economia, presupuesto, popularidad, reuniones, laboral, pensiones, sanidad, educacion } =
+    estado;
   const motivos: { motivo: MotivoOpinion; puntos: number }[] = [];
   const sumar = (motivo: MotivoOpinion, puntos: number, maximo: number = o.maximo): void => {
     const n = redondo(entre(puntos, -maximo, maximo));
@@ -271,6 +269,14 @@ export function motivosDeOpinion(
   );
   if (clase === 'ministro') {
     sumar('lealtad', estado.gabinete!.ministros[personaje.ministerio!].lealtad, 100);
+    return motivos;
+  }
+  if (clase === 'lider') {
+    // La relación entre los dos países (−100 a 100) y cómo es quien gobierna.
+    const { base, varia } = clases.lider;
+    sumar('base', base + varia * (2 * crearAzar(semilla + 1).siguiente() - 1), 100);
+    for (const { motivo, puntos } of partesDeLaRelacion(partida, propio, personaje.pais))
+      sumar(motivo, puntos / 2, 100);
     return motivos;
   }
   const { base, varia } = clases[clase];
@@ -287,11 +293,28 @@ export function motivosDeOpinion(
       sumar('paro', o.paro * 100 * (economia.paro - de2010.paro));
       sumar('precios', o.precios * 100 * Math.max(0, economia.inflacion - o.preciosDesde));
       sumar('impuestos', o.impuestos * 100 * (impuestos.personas - de2010.impuestos.personas));
+      if (laboral)
+        sumar('laboral', opinionLaboral('sindicatos', laboral.politica, laboral.base), 40);
+
+      if (pensiones)
+        sumar('pensiones', opinionPensiones('sindicatos', pensiones.politica, pensiones.base), 40);
+      if (sanidad) sumar('sanidad', opinionSanidad('sindicatos', sanidad.modelo, sanidad.base), 40);
+      if (educacion)
+        sumar('educacion', opinionEducacion('sindicatos', educacion.modelo, educacion.base), 40);
       break;
     case 'empresarios': {
       const crece = crecimientoInteranual(economia);
       if (crece !== null) sumar('crecimiento', o.crecimiento * 100 * (crece - o.crecimientoNormal));
       sumar('impuestos', o.impuestos * 100 * (impuestos.empresas - de2010.impuestos.empresas));
+      if (laboral)
+        sumar('laboral', opinionLaboral('empresarios', laboral.politica, laboral.base), 40);
+
+      if (pensiones)
+        sumar('pensiones', opinionPensiones('empresarios', pensiones.politica, pensiones.base), 40);
+      if (sanidad)
+        sumar('sanidad', opinionSanidad('empresarios', sanidad.modelo, sanidad.base), 40);
+      if (educacion)
+        sumar('educacion', opinionEducacion('empresarios', educacion.modelo, educacion.base), 40);
       break;
     }
     case 'oposicion': {
@@ -311,22 +334,10 @@ export function motivosDeOpinion(
     }
     case 'regiones':
       sumar('dinero', o.dinero * 100 * (parteDeLasRegiones(estado) / de2010.regiones - 1));
-      break;
-    case 'lider': {
-      const otro = partida.paises[personaje.pais] as PaisConDatos;
-      const cerca =
-        (otro.mercado?.region === estado.mercado?.region ? o.region : 0) +
-        (bancoDelPais(personaje.pais, partida) === bancoDelPais(propio, partida) ? o.moneda : 0);
-      sumar('cercania', cerca);
-      sumar('ayuda', o.ayuda * (otro.ayudadoPor?.[propio] ?? 0), o.ayudaMaxima);
-      // (A nadie le gusta que le pidan algo a cambio de no vender su deuda.)
-      if ((estado.pedido?.[personaje.pais]?.hasta ?? '') > partida.fecha)
-        sumar('presion', o.presion);
-      if (loQueTiene(otro.presupuesto.tenedores, propio) > 0.01 * totalIngresos(otro.presupuesto)) {
-        sumar('acreedor', o.acreedor);
+      if (estado.territorio) {
+        sumar('cohesion', territorio.cohesion.opinion * (estado.territorio.cohesion - 50));
       }
       break;
-    }
   }
   sumar('recuerdos', recuerdos, 60);
   return motivos;
@@ -356,13 +367,19 @@ export interface Influencia {
 }
 
 /** Lo que cambia por lo que piensa uno de los del país, frente a lo que pensaba en 2010. */
-export function influenciaDe(clase: DelPais, opinion: number, en2010: number): Influencia {
+export function influenciaDe(
+  clase: DelPais,
+  opinion: number,
+  en2010: number,
+  /** La fuerza que tiene, frente a la de 2010 (los sindicatos, según la ley laboral). */
+  fuerza = 1,
+): Influencia {
   const d = influye[clase] as {
     sucesos?: Partial<Record<TipoAcontecimiento, number>>;
     votos?: number;
     alMes?: number;
   };
-  const disgusto = entre((en2010 - opinion) / 50, -1, 1);
+  const disgusto = entre((en2010 - opinion) / 50, -1, 1) * fuerza;
   return {
     ...(d.sucesos
       ? {

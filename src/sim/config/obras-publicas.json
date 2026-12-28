@@ -1,0 +1,46 @@
+{
+  "$comentario": "Las obras (Fase 43; decisiones del jugador, 25/12/2026: se piden y empiezan ya, una a una, y un caso de corrupción las para hasta que se decide): construir, ampliar, reparar y cerrar infraestructuras en cada región. Motor en src/sim/obras-publicas.ts e infraestructuras.ts.",
+  "$comentarioCola": "Cada ministerio tiene como mucho «aLaVez» obras en marcha y «maximo» entre esas y las que esperan. Avanzan las primeras de la cola.",
+  "cola": { "aLaVez": 5, "maximo": 14 },
+  "$comentarioClases": "«coste»: lo que cuesta cada plaza, frente a construirla nueva. «meses»: lo que se tarda, frente a construir un edificio. «deja»: el estado de lo nuevo. «cierra»: la parte de las plazas de la región que se cierra mientras duran. «maximo»: lo más que se puede añadir de una vez, frente a lo que hay en la región.",
+  "clases": {
+    "construir": { "coste": 1, "meses": 1, "deja": 98, "cierra": 0, "maximo": 0.3 },
+    "ampliar": { "coste": 0.78, "meses": 0.6, "deja": 92, "cierra": 0.05, "maximo": 0.25 }
+  },
+  "$comentarioVarios": "Con más edificios se tarda más: × (1 + «varios» × log2 de los edificios).",
+  "varios": 0.08,
+  "$comentarioRitmos": "«avanza»: los meses de obra que se hacen en un mes. «coste»: lo que cuesta de más lo que falta. «deja»: lo que baja el estado de lo nuevo por las prisas.",
+  "ritmos": {
+    "normal": { "avanza": 1, "coste": 1, "riesgo": 1, "deja": 0 },
+    "rapida": { "avanza": 1.45, "coste": 1.2, "riesgo": 1.35, "deja": -8 },
+    "parada": { "avanza": 0, "coste": 1, "riesgo": 0, "deja": 0 }
+  },
+  "$comentarioFondos": "Si el ministerio invierte menos que en 2010 (por persona que usa el servicio), las obras van más despacio: lo que invierte ^ «inversion», entre «limites». Con el país en quiebra o rescatado, × «quiebra» o × «rescate».",
+  "fondos": { "inversion": 0.6, "limites": [0.25, 1.1], "quiebra": 0.2, "rescate": 0.6 },
+  "$comentarioProblemas": "Cada mes, cada obra en marcha puede tener un problema: «alMes» × lo que falla el ministerio (según quién lo lleva: competencia y «neutra»). «peso»: cuánto toca cada uno. «mas»: lo que se alarga (frente a lo que dura la obra) o lo que se encarece. Los casos de corrupción dependen de la justicia (de 0 a 100): por debajo de «justicia» hay más.",
+  "problemas": {
+    "alMes": 0.038,
+    "neutra": 60,
+    "porCompetencia": 0.018,
+    "peso": { "retraso": 5, "sobrecoste": 4, "corrupcion": 2 },
+    "mas": { "retraso": [0.04, 0.16], "sobrecoste": [0.05, 0.16], "corrupcion": [0.1, 0.24] },
+    "justicia": 75,
+    "maximo": 4
+  },
+  "$comentarioCorrupcion": "Un caso de corrupción para la obra hasta que se decide: seguir con la misma empresa (cuesta popularidad) o contratar otra (se recupera «recupera» de lo pagado de más y se tarda «tramite» meses). Sin decidir, a los «espera» meses sigue sola. «popularidad»: puntos al conocerse (según la región), al seguir y al cambiar de empresa.",
+  "corrupcion": { "espera": 4, "tramite": 6, "recupera": 0.8, "popularidad": [-1.2, -0.8, 0.6] },
+  "$comentarioGusta": "Puntos de popularidad al empezar y al inaugurar, para una obra que añade «plazas» de lo que hay en una región con todo el país; más, si hacían falta.",
+  "gusta": { "puntos": [1, 4], "plazas": 0.08, "limites": [0.4, 1.5], "falta": [0.35, 1.6] },
+  "$comentarioMantener": "Lo que cuesta al año el servicio de las plazas nuevas (o lo que se ahorra con las cerradas), frente a construirlas, además de conservarlas.",
+  "mantener": 0.06,
+  "$comentarioCerrar": "Cerrar edificios de una región: como mucho «maximo» de los que hay. «popularidad»: puntos que se pierden al cerrar el 10 % en una región con todo el país.",
+  "cerrar": { "maximo": 0.4, "popularidad": 2.2 },
+  "$comentarioCentral": "Las centrales eléctricas: de una vez se pueden pedir «cuantas» como mucho, hasta «maximo» de lo que gasta el país. «nuclear»: la renta por habitante ($ de 2010) desde la que un país sin centrales nucleares puede hacer una; con menos, hace falta dar ayudas antes.",
+  "central": { "maximo": 0.3, "cuantas": 6, "nuclear": 9000 },
+  "$comentarioCancelar": "Dejar una obra a medias quita estos puntos (según la parte hecha); lo gastado se pierde.",
+  "cancelar": 1.5,
+  "$comentarioRegion": "Lo que nota la región: «empleo», los puestos de trabajo por unidad de lo que produce el país; «renta», lo que crece al año por cada unidad gastada de lo que produce la región; «estado» y «plazas», cuánto atrae tener mejores servicios que en 2010 frente a las demás.",
+  "region": { "empleo": 0.7, "renta": 0.3, "estado": 0.01, "plazas": 0.6 },
+  "$comentarioIa": "Los demás países, cada enero y con las cuentas sanas: si en una región se usan por encima de «llenas», construyen.",
+  "ia": { "llenas": 1.12 }
+}

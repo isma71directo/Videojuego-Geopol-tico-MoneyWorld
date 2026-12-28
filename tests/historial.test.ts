@@ -102,7 +102,7 @@ describe('capas del mapa al día (tarea f26-t3)', () => {
   const vivos =
     (p: Partida): DatosVivos =>
     (campo, pais) =>
-      datoVivo(p, pais.id, campo as never, pais.datos.crecimientoPib ?? 0);
+      datoVivo(p, pais.id, campo as never, pais.datos);
 
   it('cada dato es el de la partida', () => {
     const { economia, presupuesto } = partida.paises.VEN!;
@@ -120,10 +120,10 @@ describe('capas del mapa al día (tarea f26-t3)', () => {
 
   it('el crecimiento empieza en el de 2010 y pasa poco a poco al de la partida', () => {
     const nueva = jugada('2010-01-01');
-    expect(datoVivo(nueva, 'ESP', 'crecimientoPib', 3)).toBeCloseTo(3, 9);
+    expect(datoVivo(nueva, 'ESP', 'crecimientoPib', { crecimientoPib: 3 })).toBeCloseTo(3, 9);
     nueva.paises.ESP!.economia!.serie = [100, 100, 100, 100, 100, 100, 100];
     // Seis meses sin crecer y medio año al 3 %.
-    expect(datoVivo(nueva, 'ESP', 'crecimientoPib', 3)).toBeCloseTo(1.489, 2);
+    expect(datoVivo(nueva, 'ESP', 'crecimientoPib', { crecimientoPib: 3 })).toBeCloseTo(1.489, 2);
   });
 
   it('el mapa se colorea con ellos y lo que no cambia sigue con los de 2010', () => {

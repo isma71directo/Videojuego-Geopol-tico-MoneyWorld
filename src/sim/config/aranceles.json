@@ -1,0 +1,112 @@
+{
+  "$comentario": "La política comercial (Fase 57). «grupos»: los productos que pagan arancel, con los sectores que los hacen, lo que pesan en lo que se compra fuera («pesa») y cuánto se graba cada uno frente al arancel medio del país («perfil»; se ajusta para que la media salga). La energía y los servicios no pagan.",
+  "grupos": {
+    "alimentos": {
+      "ramas": ["agricultura", "ganaderia", "pesca", "alimentacion"],
+      "pesa": 0.08,
+      "perfil": 3.5
+    },
+    "textil": { "ramas": ["textil"], "pesa": 0.06, "perfil": 3.2 },
+    "materias": { "ramas": ["silvicultura", "mineria", "metalurgia"], "pesa": 0.14, "perfil": 0.4 },
+    "quimica": { "ramas": ["quimica", "farmaceutica"], "pesa": 0.13, "perfil": 0.9 },
+    "vehiculos": { "ramas": ["automocion"], "pesa": 0.1, "perfil": 3 },
+    "maquinas": {
+      "ramas": ["electronica", "maquinaria", "aeroespacial", "defensa"],
+      "pesa": 0.3,
+      "perfil": 0.5
+    }
+  },
+  "$comentarioLimites": "«limites»: el mayor arancel (%), lo menos que deja entrar una cuota (parte de lo de ahora) y lo que paga cada nivel de ayuda a la exportación (parte de lo que se vende).",
+  "limites": { "arancel": 100, "cupos": [1, 0.75, 0.5, 0.25], "primas": [0, 0.03, 0.07, 0.12] },
+  "$comentarioEfectos": "«efectos»: con todo en logaritmos. «total»: cuánto menos se compra fuera por cada punto de barrera; «entre»: cuánto se cambia de vendedor cuando uno paga más que otros; «protege»: lo que gana el sector de casa (más, si vende dentro); «encarece»: lo que pierden los que usan esos productos; «fuera»: lo que pierde el sector al que ponen un arancel; «prima»: lo que gana el sector al que se ayuda; «precios»: la parte de un arancel especial o de una cuota que llega a los precios; «lastre»: lo que se produce de menos, con los años, por comprar más caro («tarda», en meses).",
+  "efectos": {
+    "total": 0.75,
+    "entre": 2,
+    "protege": 1.5,
+    "encarece": 1.1,
+    "fuera": 1.6,
+    "prima": 1.3,
+    "precios": 0.55,
+    "lastre": 0.34,
+    "tarda": 24,
+    "minimo": 0.002
+  },
+  "$comentarioResponde": "«responde»: lo que hacen los demás países cuando se les pone una barrera. «desde»: la parte de lo que venden fuera que tienen que perder para moverse; «base», «porDano» y «maximo»: la probabilidad de responder; «opinion»: lo que cuenta llevarse mal; «teme»: lo que frena depender mucho del otro; «omc»: de los que se mueven, cuántos van antes a la Organización Mundial del Comercio; «meses»: lo que tardan; «tipos»: el menor y el mayor arancel con el que responden; «quita»: por debajo de qué parte del daño lo retiran; «duele»: qué productos eligen (más, los que más ruido hacen); «cansa»: probabilidad de retirarlo cada mes pasados «dura» meses.",
+  "responde": {
+    "desde": 0.0012,
+    "base": 0.3,
+    "porDano": 28,
+    "maximo": 0.95,
+    "opinion": 0.004,
+    "tratado": 0.2,
+    "teme": 1.1,
+    "omc": 0.4,
+    "meses": [1, 4],
+    "tipos": [8, 60],
+    "quita": 0.4,
+    "duele": {
+      "alimentos": 2.2,
+      "textil": 1.5,
+      "materias": 0.6,
+      "quimica": 0.9,
+      "vehiculos": 1.8,
+      "maquinas": 0.6
+    },
+    "cansa": 0.03,
+    "dura": 48
+  },
+  "$comentarioOmc": "«omc»: una denuncia. «meses»: lo que tarda el fallo; «pierde»: la probabilidad de que se dé la razón a quien denuncia, por el tipo de barrera; «plazo»: meses para cumplir; «cumple»: la probabilidad de que cumplan los demás países; «castigo»: el arancel que puede poner quien gana si no se cumple; «general»: puntos de subida desde los que se puede denunciar un arancel general.",
+  "omc": {
+    "meses": [9, 15],
+    "pierde": { "contra": 0.85, "general": 0.6, "cupo": 0.8, "prima": 0.75 },
+    "plazo": 3,
+    "cumple": 0.7,
+    "castigo": 1.4,
+    "general": 8
+  },
+  "$comentarioIa": "«ia»: los demás países suben un arancel por su cuenta con esta probabilidad al año, más si tienen mucho paro («paro», por punto de más); «puntos»: cuánto; «contra»: qué parte va contra un solo país; «baja»: meses que dura, y la probabilidad de quitarlo después cada mes; «llega»: solo se avisa al jugador si allí se vende al menos esa parte de lo que vende fuera; «enLaUnion»: cuántas veces más se pide algo en la unión del jugador.",
+  "ia": {
+    "anio": 0.018,
+    "paro": 0.009,
+    "puntos": [6, 18],
+    "contra": 0.45,
+    "baja": [30, 0.04],
+    "llega": 0.01,
+    "enLaUnion": 5
+  },
+  "$comentarioUniones": "«uniones»: los países que comparten los aranceles: no los pagan entre ellos y los de fuera pagan lo mismo en todos: «comun2010», el arancel medio que tenían (%). «voto»: meses que tarda la votación, y la parte de los países y de la población que hace falta; «descanso»: meses hasta poder pedir otra cosa. «gustos»: lo que inclina el voto de cada país: su parte en el sector («sector»), el paro («paro», por punto de más), lo que vende al país castigado («vende»), lo que gusta proteger lo de casa («protege») y lo que quita cada punto de más («cuanto»): lo que se pasa de la raya no lo quiere casi nadie.",
+  "uniones": {
+    "UE": "AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE",
+    "MERCOSUR": "ARG BRA PRY URY",
+    "EURASIA": "BLR KAZ RUS",
+    "GOLFO": "ARE BHR KWT OMN QAT SAU",
+    "SACU": "BWA LSO NAM SWZ ZAF",
+    "UEMOA": "BEN BFA CIV GNB MLI NER SEN TGO",
+    "CEMAC": "CAF CMR COG GAB GNQ TCD",
+    "EAC": "BDI KEN RWA TZA UGA"
+  },
+  "comun2010": {
+    "UE": 2.5,
+    "MERCOSUR": 9,
+    "EURASIA": 7,
+    "GOLFO": 4,
+    "SACU": 7,
+    "UEMOA": 11,
+    "CEMAC": 12,
+    "EAC": 11
+  },
+  "voto": { "meses": 3, "paises": 0.55, "poblacion": 0.65, "descanso": 9 },
+  "gustos": {
+    "sector": 0.8,
+    "paro": 0.05,
+    "vende": 4,
+    "protege": 0.42,
+    "cuanto": 0.02,
+    "azar": 0.45
+  },
+  "recuerdos": {
+    "arancel": { "puntos": -8, "meses": 36 },
+    "arancelFuera": { "puntos": 5, "meses": 24 },
+    "omcIncumple": { "puntos": -6, "meses": 36 }
+  }
+}

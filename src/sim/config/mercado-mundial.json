@@ -1,0 +1,47 @@
+{
+  "$comentario": "El precio en el mundo de cada producto (mejora del comercio, 0.58.1). «sensible»: lo que sube el precio (logaritmo) si falta todo lo que se vende; «tarda»: en cuántos meses llega; «vuelve»: la parte de lo que se ha movido solo que se queda cada mes; «mira»: los meses con los que se compara para saber si sube; «limites»: el menor y el mayor precio, frente al que tendría.",
+  "precio": { "sensible": 2.6, "tarda": 2.5, "vuelve": 0.93, "mira": 9, "limites": [0.4, 3] },
+  "$comentarioCosechas": "Lo que se pierde (o se gana) de la cosecha por cada punto de intensidad de lo que pasa en un país, y los meses que se nota. «productos»: a cuáles; «parte»: la de los productos del país que toca cada vez.",
+  "cosechas": {
+    "productos": ["cereales", "fruta", "cafe", "soja", "azucar", "aceites", "leche", "vino"],
+    "meses": 10,
+    "parte": 0.75,
+    "sucesos": {
+      "sequia": -0.06,
+      "calor": -0.02,
+      "frio": -0.045,
+      "plaga": -0.06,
+      "inundacion": -0.03,
+      "huracan": -0.03,
+      "volcan": -0.02,
+      "cosecha": 0.05
+    }
+  },
+  "$comentarioRusia": "La sequía de Rusia y sus vecinos en el verano de 2010, si hay sucesos históricos.",
+  "historicas": [
+    { "fecha": "2010-08", "pais": "RUS", "bien": "cereales", "parte": -0.35, "meses": 11 },
+    { "fecha": "2010-08", "pais": "UKR", "bien": "cereales", "parte": -0.2, "meses": 11 },
+    { "fecha": "2010-08", "pais": "KAZ", "bien": "cereales", "parte": -0.3, "meses": 11 },
+    { "fecha": "2011-03", "pais": "BRA", "bien": "azucar", "parte": -0.14, "meses": 9 }
+  ],
+  "$comentarioNota": "Lo que gana o pierde un país porque el precio de lo que vende y compra no es el de siempre. «renta»: la parte que se nota en lo que se produce; «limites»: como mucho (parte de la producción); «cesta»: lo que sube los precios de casa lo que se trae más caro para comer y moverse; «meses»: lo que tarda.",
+  "nota": {
+    "renta": 0.45,
+    "limites": [-0.02, 0.02],
+    "cesta": 0.35,
+    "come": [
+      "cereales",
+      "fruta",
+      "cafe",
+      "soja",
+      "carne",
+      "leche",
+      "azucar",
+      "aceites",
+      "carburantes"
+    ],
+    "maximo": 0.012,
+    "meses": 6
+  },
+  "guarda": 360
+}

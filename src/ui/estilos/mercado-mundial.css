@@ -1,0 +1,195 @@
+/* El mercado mundial: cada producto en una línea, y todo lo demás al abrirla. */
+.mercado-mundial > .banco__panel:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.mercado-mundial__lista,
+.mercado-mundial__quienes,
+.mercado-mundial__suyo,
+.mercado-mundial__motivos {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mercado-mundial__lista > li {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.mercado-mundial__lista > li[data-abierto] {
+  border-color: color-mix(in srgb, var(--acento) 55%, var(--borde));
+}
+
+.mercado-mundial__fila {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 56px 4.7rem 5.9rem;
+  gap: 0.5rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mercado-mundial__fila > svg:first-child {
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--acento);
+}
+
+.mercado-mundial__fila:hover strong {
+  color: var(--acento);
+}
+
+.mercado-mundial__nombre strong,
+.mercado-mundial__nombre small {
+  display: block;
+}
+
+.mercado-mundial__nombre strong {
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.mercado-mundial__nombre small,
+.mercado-mundial__saldo small {
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+  font-weight: 400;
+}
+
+.mercado-mundial__fila em {
+  color: var(--texto-suave);
+  font-size: 0.84rem;
+  font-style: normal;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Que suba no es bueno ni malo: depende de si se vende o se compra. */
+.mercado-mundial__fila em[data-sube] {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.mercado-mundial__fila em[data-sube='true']::before {
+  content: '▲ ';
+  color: var(--en-curso);
+  font-size: 0.7em;
+}
+
+.mercado-mundial__fila em[data-sube='false']::before {
+  content: '▼ ';
+  color: var(--acento);
+  font-size: 0.7em;
+}
+
+.mercado-mundial__saldo {
+  display: grid;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.mercado-mundial__saldo[data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.mercado-mundial__detalle {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.3rem 0.75rem 0.8rem;
+  border-block-start: 1px solid var(--borde);
+  animation: mercado-mundial-abre 0.25s ease both;
+}
+
+@keyframes mercado-mundial-abre {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mercado-mundial__detalle {
+    animation: none;
+  }
+}
+
+.mercado-mundial__detalle h5 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 0.85rem;
+}
+
+.mercado-mundial__quienes > li {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr) auto;
+  gap: 0.15rem 0.3rem;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.mercado-mundial__quienes > li[data-suyo] {
+  color: var(--acento);
+}
+
+.mercado-mundial__quienes .comercio__barra {
+  grid-column: 2 / -1;
+  background: color-mix(in srgb, var(--texto) 12%, transparent);
+}
+
+.mercado-mundial__puesto {
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mercado-mundial__pais {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  min-inline-size: 0;
+  line-height: 1.15;
+}
+
+.mercado-mundial__suyo {
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem 0.9rem;
+}
+
+.mercado-mundial__suyo > li {
+  display: grid;
+  align-content: start;
+  font-size: 0.88rem;
+}
+
+.mercado-mundial__suyo span,
+.mercado-mundial__suyo small {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+.mercado-mundial__motivos > li {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 3px solid var(--borde);
+  font-size: 0.85rem;
+}
+
+.mercado-mundial__motivos > li[data-tono='mal'] {
+  border-color: var(--en-curso);
+}
+
+.mercado-mundial__motivos > li[data-tono='bien'] {
+  border-color: var(--acento);
+}

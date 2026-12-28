@@ -187,32 +187,200 @@ export interface BancaMotor {
   otro?: { pais: string } & Pick<EstadoPais, 'banca' | 'bolsa'>;
 }
 
+/**
+ * Lo que cambia (o no) al decidir algo sobre el Gobierno. Están todos los campos del país: si se añade un sistema y no
+ * se dice aquí, el programa no compila (en pausa, lo decidido no se vería hasta el mes siguiente).
+ */
+const CAMBIA_AL_DECIDIR = {
+  popularidad: true,
+  tesoreria: true,
+  economia: true,
+  presupuesto: true,
+  mercado: true,
+  demografia: true,
+  migracion: true,
+  familias: true,
+  territorio: true,
+  laboral: true,
+  huelgas: true,
+  pensiones: true,
+  sanidad: true,
+  educacion: true,
+  infraestructuras: true,
+  energia: true,
+  telecom: true,
+  vivienda: true,
+  agua: true,
+  recursos: true,
+  ramas: true,
+  empresas: true,
+  inversores: true,
+  comercio: true,
+  imagen: true,
+  diplomacia: true,
+  secretos: true,
+  orgs: false,
+  tiendas: true,
+  alerta: true,
+  deudaAjena: true,
+  pedido: true,
+  leyes: true,
+  acciones: true,
+  prevencion: true,
+  camara: true,
+  gabinete: true,
+  reuniones: true,
+  enCurso: true,
+  // (Los bancos tienen su propio mensaje, y lo demás no se decide.)
+  banca: false,
+  ayudadoPor: false,
+  prestamos: false,
+  bolsa: false,
+  cartera: false,
+  postura: false,
+  cierres: false,
+  historial: false,
+} as const satisfies Record<keyof EstadoPais, boolean>;
+export const CAMPOS_AL_DECIDIR = (
+  Object.keys(CAMBIA_AL_DECIDIR) as (keyof typeof CAMBIA_AL_DECIDIR)[]
+).filter((campo) => CAMBIA_AL_DECIDIR[campo]);
+
+/**
+ * Lo que la pantalla copia del motor al empezar cada mes. También están todos los campos de la partida: si se añade uno
+ * y no se dice aquí, el programa no compila (el precio del petróleo se quedaba en el de la primera vez).
+ */
+const LLEGA_CADA_MES = {
+  paises: true,
+  bancos: true,
+  monedas: true,
+  monedasPropias: true,
+  salidas: true,
+  politicaMonetaria: true,
+  combustibles: true,
+  minerales: true,
+  mercado: true,
+  rutas: true,
+  ramas: true,
+  contratos: true,
+  aduanas: true,
+  quejas: true,
+  votaciones: true,
+  // (Lo que van a responder los demás no se sabe hasta que lo hacen.)
+  responden: false,
+  tratados: true,
+  rotos: true,
+  negociaciones: true,
+  propuestas: true,
+  sinTrato: true,
+  relaciones: true,
+  embajadas: true,
+  pactos: true,
+  tension: true,
+  reconocen: true,
+  restablecidas: true,
+  sanciones: true,
+  organizaciones: true,
+  consejo: true,
+  propuestasOrg: true,
+  votadas: true,
+  castigos: true,
+  misionesPaz: true,
+  convenios: true,
+  opep: true,
+  ceden: true,
+  favores: true,
+  pedidas: false,
+  // Su fecha es la del mes nuevo (el estado con la hora llega justo después).
+  fecha: true,
+  // Llegan en cuanto cambian, con su propio mensaje.
+  hora: false,
+  efectos: false,
+  noticias: false,
+  emergencias: false,
+  epidemias: false,
+  epidemiasPasadas: false,
+  fin: false,
+  // Los lleva la pantalla.
+  avisos: false,
+  informeVisto: false,
+  // No cambian, o son cosas del motor que no se ven.
+  formato: false,
+  id: false,
+  semilla: false,
+  huso: false,
+  jugador: false,
+  opciones: false,
+  agenda: false,
+  previstos: false,
+  contadorEpidemias: false,
+  contadorHechos: false,
+  decisiones: false,
+  presupuestoDecidido: false,
+  cambiosPresupuesto: false,
+} as const satisfies Record<keyof Partida, boolean>;
+/** Pone al día la partida de la pantalla con la copia del mes nuevo. */
+export function ponerElMes(partida: Partida, copia: Partida): void {
+  for (const campo of Object.keys(LLEGA_CADA_MES) as (keyof typeof LLEGA_CADA_MES)[]) {
+    if (LLEGA_CADA_MES[campo]) Object.assign(partida, { [campo]: copia[campo] });
+  }
+}
+
 /** Cómo queda el Gobierno del jugador después de decidir algo sobre él (Fase 29). */
 export interface GobiernoMotor {
   tipo: 'gobierno';
-  propio: Pick<
-    EstadoPais,
-    | 'tesoreria'
-    | 'popularidad'
-    | 'economia'
-    | 'presupuesto'
-    | 'mercado'
-    | 'camara'
-    | 'leyes'
-    | 'gabinete'
-    | 'deudaAjena'
-    | 'pedido'
-    | 'acciones'
-    | 'prevencion'
-    | 'reuniones'
-    | 'enCurso'
-    | 'demografia'
-    | 'migracion'
-    | 'familias'
+  propio: Partial<EstadoPais>;
+  /** Los contratos entre países, los aranceles, las denuncias y lo que se vota en las uniones aduaneras (Fase 57). */
+  exterior?: Pick<
+    Partida,
+    | 'contratos'
+    | 'rutas'
+    | 'aduanas'
+    | 'quejas'
+    | 'votaciones'
+    | 'tratados'
+    | 'rotos'
+    | 'negociaciones'
+    | 'propuestas'
+    | 'sinTrato'
+    | 'relaciones'
+    | 'sanciones'
+    | 'embajadas'
+    | 'pactos'
+    | 'tension'
+    | 'reconocen'
+    | 'restablecidas'
+    | 'organizaciones'
+    | 'consejo'
+    | 'propuestasOrg'
+    | 'votadas'
+    | 'castigos'
+    | 'misionesPaz'
+    | 'convenios'
+    | 'opep'
+    | 'ceden'
+    | 'favores'
   >;
   /** El otro país al que afecta (al comprar o vender su deuda, o al presionarlo). */
   otro?: { pais: string; estado: Pick<EstadoPais, 'popularidad' | 'presupuesto' | 'mercado'> };
 }
+
+/** Una semana de epidemias (Fase 40): cómo van en el mundo y cómo está el país del jugador. */
+export interface EpidemiasMotor {
+  tipo: 'epidemias';
+  epidemias: Partida['epidemias'];
+  pasadas: Partida['epidemiasPasadas'];
+  propio: Pick<EstadoPais, 'alerta' | 'popularidad'>;
+}
+
+/** Lo que se va a votar en las organizaciones y lo que hay en vigor, el día que cambia (Fase 61). */
+export interface OrganizacionesMotor {
+  tipo: 'organizaciones';
+  mundo: Pick<Partida, (typeof DE_LAS_ORGANIZACIONES)[number]>;
+}
+const DE_LAS_ORGANIZACIONES = [
+  ...(['propuestasOrg', 'votadas', 'castigos', 'misionesPaz'] as const),
+  ...(['convenios', 'opep', 'ceden', 'favores'] as const),
+] as const;
 
 /** La partida ha acabado (tarea f31-t2): el tiempo ya no avanza. */
 export interface FinMotor {
@@ -229,6 +397,8 @@ export type MensajeMotor =
   | BancoMotor
   | BancaMotor
   | GobiernoMotor
+  | EpidemiasMotor
+  | OrganizacionesMotor
   | FinMotor;
 
 /** Horas que faltan para que empiece el mes siguiente (el día 1 a las 00:00). */
@@ -324,6 +494,35 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
     ]);
   };
 
+  /** Las epidemias, si ha pasado una semana desde la última vez que se contaron. */
+  let semanaContada = '';
+  const epidemias = (): EpidemiasMotor[] => {
+    if (!partida) return [];
+    const semana = (partida.epidemias ?? []).map((e) => `${e.id}:${e.semanas}`).join();
+    if (semana === semanaContada) return [];
+    semanaContada = semana;
+    const { alerta, popularidad } = partida.paises[partida.jugador.paisId]!;
+    return structuredClone([
+      {
+        tipo: 'epidemias' as const,
+        epidemias: partida.epidemias,
+        pasadas: partida.epidemiasPasadas,
+        propio: { alerta, popularidad },
+      },
+    ]);
+  };
+
+  /** Las organizaciones, si se ha propuesto o votado algo desde la última vez que se contaron. */
+  let votacionesContadas = '';
+  const organizaciones = (): OrganizacionesMotor[] => {
+    if (!partida) return [];
+    const ids = (partida.propuestasOrg ?? []).map((p) => p.id).join();
+    if (ids === votacionesContadas) return [];
+    votacionesContadas = ids;
+    const mundo = Object.fromEntries(DE_LAS_ORGANIZACIONES.map((c) => [c, partida![c]]));
+    return structuredClone([{ tipo: 'organizaciones' as const, mundo }]);
+  };
+
   /** Los bancos del país del jugador, para la pantalla. */
   const banca = (otro?: string): BancaMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
@@ -344,32 +543,41 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
   const gobierno = (otro?: string): GobiernoMotor[] => {
     const propio = partida?.paises[partida.jugador.paisId];
     if (!propio?.gabinete) return [];
-    const { tesoreria, popularidad, economia, presupuesto, mercado, camara, leyes, gabinete } =
-      propio;
-    const { deudaAjena, pedido, acciones, prevencion, reuniones, enCurso } = propio;
-    const { demografia, migracion, familias } = propio;
     const suyo = otro ? partida!.paises[otro] : undefined;
     return structuredClone([
       {
         tipo: 'gobierno' as const,
-        propio: {
-          tesoreria,
-          popularidad,
-          economia,
-          presupuesto,
-          mercado,
-          camara,
-          leyes,
-          gabinete,
-          deudaAjena,
-          pedido,
-          acciones,
-          prevencion,
-          reuniones,
-          enCurso,
-          demografia,
-          migracion,
-          familias,
+        propio: Object.fromEntries(
+          CAMPOS_AL_DECIDIR.map((campo) => [campo, propio[campo]]),
+        ) as Partial<EstadoPais>,
+        exterior: {
+          contratos: partida!.contratos,
+          rutas: partida!.rutas,
+          aduanas: partida!.aduanas,
+          quejas: partida!.quejas,
+          votaciones: partida!.votaciones,
+          tratados: partida!.tratados,
+          rotos: partida!.rotos,
+          negociaciones: partida!.negociaciones,
+          propuestas: partida!.propuestas,
+          sinTrato: partida!.sinTrato,
+          relaciones: partida!.relaciones,
+          embajadas: partida!.embajadas,
+          pactos: partida!.pactos,
+          tension: partida!.tension,
+          reconocen: partida!.reconocen,
+          restablecidas: partida!.restablecidas,
+          sanciones: partida!.sanciones,
+          organizaciones: partida!.organizaciones,
+          consejo: partida!.consejo,
+          propuestasOrg: partida!.propuestasOrg,
+          votadas: partida!.votadas,
+          castigos: partida!.castigos,
+          misionesPaz: partida!.misionesPaz,
+          convenios: partida!.convenios,
+          opep: partida!.opep,
+          ceden: partida!.ceden,
+          favores: partida!.favores,
         },
         ...(suyo
           ? {
@@ -634,6 +842,8 @@ export function crearMotor(opciones: OpcionesMotor = {}): Motor {
         );
         mensajes.push(
           ...(cambiaLaMoneda ? banco() : []),
+          ...epidemias(),
+          ...organizaciones(),
           ...(cambiaElGobierno ? gobierno() : []),
           ...nuevas,
         );

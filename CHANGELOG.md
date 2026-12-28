@@ -7,6 +7,631 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.61.1 - 2026-12-28
+
+Desplegables en la lista de la izquierda, a petición del jugador.
+
+### Añadido
+
+- **Escoger en la lista:** al abrir una sección se despliegan debajo las organizaciones, los países, las regiones, los sectores, los recursos, los personajes o los socios comerciales. Las pestañas de la derecha son las de lo escogido, y la cabecera lo dice: «Organizaciones › Unión Europea».
+- **Mundo › Organizaciones:** primero las del país, y recogidas las demás. Cada una tiene su resumen, sus miembros, sus votaciones y lo que está en vigor.
+- **Diplomacia, Pactos y conflictos y Servicios secretos:** los países prioritarios, los más cercanos, los más alejados, los que tienen pactos o tensión y los que tienen agentes. Los demás se escogen en una lista.
+- **Regiones, Sectores, Recursos, Reuniones y Comercio:** lo mismo, con la cifra más útil de cada uno.
+- **«General»:** la primera línea reúne lo que es de todos a la vez.
+- Un punto naranja señala la línea que espera una decisión: un voto, una respuesta o una operación descubierta.
+
+### Cambiado
+
+- El plan de cada región tiene su propia pestaña.
+- Las visitas, los pactos en vigor, los países con agentes y las operaciones en marcha tienen su propia pestaña en «General».
+
+## 0.61.0 - 2026-12-27
+
+Fase 60: servicios secretos y juego sucio.
+
+### Añadido
+
+- **Ejército › Servicios secretos:** nueva entrada del menú con cuatro pestañas.
+- **El servicio:** se escogen sus medios y cuántos agentes tiene, y se reparten. Con más dinero es mejor, poco a poco.
+- **Agentes en otros países:** consiguen contactos, y con ellos se sabe lo que el otro país esconde. Ayuda a negociar contratos, pactos y tratados.
+- **Informe secreto:** una carpeta de cada país, con tachado lo que todavía no se sabe.
+- **Operaciones:** sobornar, desacreditar, pagar protestas, copiar tecnología, sabotear y atacar por internet. Dentro del país: vigilar o desacreditar a la oposición y callar a la prensa. Antes de empezar se ven el coste, la probabilidad y el riesgo.
+- **Escándalos:** si se descubre una operación, hay un mes para negarlo, reconocerlo o cesar al jefe del servicio.
+- **Contraespionaje:** otros países espían y atacan. A los agentes descubiertos se los expulsa, se los detiene o se los vigila.
+- **Presos:** los agentes de los dos lados se pueden cambiar, soltar o traer pagando.
+- **Audiovisual:** cinco escenas nocturnas en las noticias, la carpeta secreta, iconos y sonidos nuevos.
+
+### Cambiado
+
+- Las noticias que tienen su propia pantalla llevan un botón que va directo a ella.
+- Un ataque con autor conocido es un motivo para presionar a ese país.
+
+## 0.60.3 - 2026-12-27
+
+Segunda ronda de mejora del comercio, última parte.
+
+### Añadido
+
+- **Economía › Política comercial, pestaña «Marcas»:** la fama de los productos del país frente a la de otros. Se invierte en unos pocos, se exige un sello de calidad y se decide qué hacer con un escándalo.
+- **Economía › Comercio interior:** cuánto se compra en tiendas de barrio, en grandes superficies y por internet. Leyes de horarios, permisos y venta por internet que vota el Parlamento, con lo que cambiará en cinco años y qué opina cada grupo.
+- **Ayudas a las tiendas de barrio** y **cadenas de otros países** que quieren abrir: permitirlo, poner condiciones o negarse.
+- **Economía › Rutas y aduanas, pestaña «Aduanas»:** cuánto se controla y qué se busca más. Con más control entra menos contrabando, pero se espera más y se vende menos fuera.
+- **Escáneres, paso rápido, alijos y sobornos** en las aduanas, con el riesgo de cada salida a la vista.
+- Los plazos nuevos están en la agenda y en «Qué conviene mirar».
+
+## 0.60.2 - 2026-12-27
+
+Segunda ronda de mejora del comercio, segunda parte.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Encargos»:** otros países piden trenes, metros, aviones, barcos, presas, puertos o satélites, y las empresas del país compiten con las de otros. Se ve la probabilidad de cada uno y de dónde sale.
+- **Lo que ofrece el Gobierno:** una rebaja, un crédito, enseñar cómo se hace o un viaje para presentar la oferta. Cada cosa sube la probabilidad y tiene su precio.
+- **Las obras:** duran años, dan ventas y empleo, y a veces surgen problemas que decide el Gobierno. Acabarlas bien da fama; dejarlas a medias la quita.
+- **Lo que saben hacer las empresas del país,** en trece tipos de encargo.
+- Los encargos y los plazos están en la agenda y en «Qué conviene mirar».
+
+### Cambiado
+
+- «Rutas» pasa a un apartado propio de Economía, «Rutas y aduanas».
+
+## 0.60.1 - 2026-12-27
+
+Segunda ronda de mejora del comercio, primera parte.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Reservas»:** el Estado compra un producto cuando está barato, lo guarda pagando el almacén y lo vende cuando está caro, lo saca al país si falta o lo usa para cumplir un contrato.
+- **Órdenes:** comprar si baja de un precio o vender si sube de otro. Se cumplen solas.
+- **Cómo se paga un contrato:** al recibirlo, por adelantado, a crédito o con otro producto. Antes de firmar se ve lo que se cobra, cuándo, los intereses y la probabilidad de que el otro país no pague.
+- **Consejos nuevos** en el resumen del comercio: un producto barato que conviene guardar, y lo guardado que ya vale más.
+- **Ejército › Servicios secretos:** primera parte de la Fase 60, con los medios del servicio, los agentes en otros países y lo que se sabe de cada uno.
+
+### Cambiado
+
+- El arancel se puede ajustar con un decimal, y se lee igual en el control y en el botón.
+
+### Corregido
+
+- La popularidad de las visitas, las cumbres y los pactos se contaba dos veces.
+
+## 0.60.0 - 2026-12-26
+
+Fase 59: acciones diplomáticas.
+
+### Añadido
+
+- **Embajadas:** se abren, se amplían o se cierran una por una. Mejoran la relación y las ventas, y cuestan dinero todos los meses.
+- **Visitas oficiales:** van en la agenda, con su día y su motivo (comercio, seguridad, cultura o acercarse a un país). Pueden salir bien, regular o mal, y también se reciben.
+- **Cumbres:** se escogen el tema y los invitados, y cada país decide si va. Otros países también invitan.
+- **Pactos entre países:** no agresión, defensa mutua, tecnología, energía y extradición. Cada uno da algo y obliga a algo; los importantes los vota el Parlamento.
+- **Ayudar y perdonar deuda:** en dinero o en alimentos. Los países con menos dinero también pueden pedir ayuda.
+- **Presionar:** llamar al embajador, expulsar diplomáticos o romper relaciones. El otro país puede hacer lo mismo o ceder.
+- **Reconocer Estados en disputa y mediar** entre dos países enfrentados.
+- **Mundo › Pactos y conflictos:** nueva entrada del menú con los pactos, la presión y los conflictos.
+- **Audiovisual:** escenas del recibimiento en el aeropuerto, de la mesa de una cumbre y de la firma de un pacto, que se abren al pulsar la noticia; iconos y sonidos nuevos.
+
+### Cambiado
+
+- Dos países que no se reconocen no pueden tener embajadas, visitas ni pactos.
+- Sin relaciones diplomáticas se vende menos y no se firma nada.
+
+## 0.59.0 - 2026-12-26
+
+Fase 58: relaciones internacionales.
+
+### Añadido
+
+- **Mundo › Diplomacia, pestaña «Relaciones»:** los países más cercanos y los más alejados, y de dónde sale cada punto de la relación con cualquiera. Se ve también con quién se lleva bien y mal cada uno.
+- **Países prioritarios:** hasta tres. La relación mejora poco a poco, cuesta dinero todos los meses y molesta a sus rivales.
+- **Lo que pasa en el mundo:** cuando ocurre algo grave en otro país, se puede apoyar o criticar a su Gobierno, viendo antes lo que cambia.
+- **Pestaña «Imagen»:** cómo se ve al país en el mundo, de 0 a 100, por qué cambia y para qué sirve. Atrae o aleja empresas de fuera, ventas y turistas, y cambia la relación con todos.
+- **Campañas de imagen** de un año, que convencen menos si lo que se hace las desmiente.
+- **Capa del mapa «Relaciones»:** cómo se lleva cada país con el que se escoja.
+- **Audiovisual:** una línea une a los dos países en el mapa cuando su relación cambia de golpe, con los puntos y su sonido; iconos nuevos y sintonía de las campañas.
+- En la ficha de cada país, un botón lleva a su relación con el propio.
+
+### Cambiado
+
+- Lo que se le hace a un país lo notan también sus aliados y sus rivales.
+- Si el Gobierno reprime una protesta, los países con más libertades lo critican.
+
+### Corregido
+
+- Las partidas guardadas antes de la 0.58.1 reciben al cargarse los precios del mercado mundial y las rutas por mar.
+
+## 0.58.3 - 2026-12-26
+
+Mejora del comercio, tercera y última parte.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Rutas»:** los ocho canales y estrechos por los que va el comercio, la parte del país que pasa por cada uno y si está abierto, es peligroso o está cortado.
+- **Con un paso cortado** se escoge esperar o dar un rodeo, con lo que cuesta y lo que llega de cada forma, y se puede ayudar a abrirlo.
+- **Barcos de guerra** para proteger las zonas peligrosas. Si nadie las protege, el peligro crece y sube el seguro.
+- **Egipto y Panamá** deciden el peaje de su canal y si lo amplían.
+- **En el mapa,** los barcos van por sus rutas, dan el rodeo o esperan delante del paso cortado, que se ve con cualquier capa.
+- **Capa «Mercado de un producto»:** qué países venden o compran más de cada uno. Se abre también desde «Mercado mundial».
+
+### Cambiado
+
+- Lo de un contrato que se queda parado en un paso llega tarde, sin multa ni pérdida de confianza.
+- Estados Unidos, Brasil, Australia, Italia y España venden más de lo que mejor hacen (cereales, soja, carne y vino), y quien hace mucho de un producto compra menos fuera.
+
+## 0.58.2 - 2026-12-26
+
+Mejora del comercio, segunda parte.
+
+### Añadido
+
+- **Condiciones de los contratos:** tipo de precio (fijo, el del mundo, o con mínimo y máximo), cantidad que crece cada año y exclusividad. Antes de proponer se ve lo que se ganaría con cada tipo de precio si el del mundo baja o sube un 20 %.
+- **Renovar y cambiar contratos:** se proponen otras condiciones con el contrato en marcha. El otro país también ofrece renovar, o pide revisar el precio si pierde mucho.
+- **Concursos:** se pide oferta a varios países a la vez, se comparan y se escoge una. También se puede competir en los concursos de otros países, con la probabilidad de ganar a la vista.
+- **Economía › Política comercial, pestaña «Exportaciones»:** vender fuera un producto sin límite, a la mitad o nada, con lo que se gana y se pierde antes de decidir. Los demás países también limitan la comida básica tras una mala cosecha.
+- Las fechas de los concursos en la agenda, y dos iconos nuevos.
+
+### Cambiado
+
+- Egipto, Argelia, Arabia Saudí y otros países compran fuera los cereales que gastan, y Rusia y Ucrania venden más.
+- En «Mercado mundial» se puede limitar la exportación de un producto desde su ficha, y se ve qué países la limitan.
+
+## 0.58.1 - 2026-12-26
+
+Mejora del comercio, primera parte.
+
+### Añadido
+
+- **59 productos** en lugar de 28, en ocho grupos, y cada país vende los suyos: vino, café, chips, barcos, viajes de turistas…
+- **Economía › Comercio, pestaña «Mercado mundial»:** el precio de cada producto y su historia, por qué cambia, quién lo vende, quién lo compra, el puesto del país y lo que produce, gasta y guarda. Desde ahí se prepara un contrato.
+- **Precios que cambian con las cosechas:** una sequía, una plaga o unas inundaciones en un gran productor encarecen el producto en todo el mundo. Los demás productores salen ganando.
+- **Pestaña «Resumen»:** lo que se vende y se compra, los productos y países que más pesan y hasta cuatro cosas que conviene mirar, cada una con su botón.
+- Iconos de los productos nuevos.
+
+### Cambiado
+
+- El menú de Economía separa «Comercio» (Resumen, Mercado mundial, Contratos y Socios) de «Política comercial» (Abrir mercados, Aranceles y Tratados).
+- En «Socios», lo que se vende y se compra a cada país se ve por productos.
+
+## 0.58.0 - 2026-12-26
+
+Fase 57: política comercial.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Contratos»:** se vende o se compra un producto, una cantidad, a un precio y durante unos años. El otro país acepta, rechaza o hace una contraoferta, y también propone los suyos. Solo se vende lo que hay almacenado, lo que se produce o lo que se prevé producir; si después falta, se compra fuera o se paga una multa y se pierde confianza.
+- **Pestaña «Aranceles»:** por grupos de productos, para todos los países o contra uno, con cuotas y ayudas a la exportación. Antes de decidir se ve el efecto en los precios, la recaudación, los sectores y la economía. Los demás países pueden responder, y se puede denunciar ante la OMC.
+- **Pestaña «Tratados»:** se negocia el libre comercio por capítulos (alimentos, industria, servicios, inversión y normas), por rondas, y lo vota el Parlamento. También se pueden romper los que hay.
+- **Sanciones** de tres niveles, hasta el embargo. Cuestan a los dos países; el sancionado puede ceder o responder, también sin vender petróleo o gas.
+- **Uniones aduaneras:** en la Unión Europea, los aranceles, los tratados y las sanciones se piden y se votan entre todos.
+- **Pestaña «Socios»:** de qué país se depende para cada grupo de productos, el petróleo y el gas.
+- **Agenda:** las rondas, las votaciones, los plazos y el fin de los contratos.
+- **Audiovisual:** iconos de los productos, los tratados y las sanciones, el sello de la aduana y la firma de los tratados.
+
+### Cambiado
+
+- Hablar de comercio con el líder de otro país abre la negociación de un tratado. Antes daba una mejora fija de la producción; los acuerdos ya firmados en partidas guardadas se mantienen hasta que terminan.
+- Los demás países también firman contratos, suben aranceles, negocian tratados y ponen sanciones.
+
+## 0.57.0 - 2026-12-26
+
+Fase 56: flujos de comercio entre países.
+
+### Añadido
+
+- **Economía › Comercio, pestaña «Socios»:** lo que se vende y se compra a cada país, de qué sectores, qué parte del total es y por qué cambia.
+- **Los clientes cuentan:** si un país entra en crisis, compra menos a todos los que le venden, y se nota en la producción y en el empleo. Vender casi todo a un solo país es un riesgo, y los asesores avisan.
+- **Pestaña «Abrir mercados»:** misiones comerciales a un país para un sector, con la probabilidad de que salgan bien, a medias o mal, y de qué depende. Cuestan dinero aunque salgan mal.
+- **Seguro para los exportadores,** con tres niveles.
+- **Los demás países** también envían misiones, ponen seguros y quitan clientes.
+- **Mapa:** capa «Comercio», con líneas en movimiento hacia los mayores clientes y proveedores del país seleccionado.
+- **Ficha de cada país:** lo que se comercia con él.
+- **Un icono y un sonido nuevos.**
+
+### Corregido
+
+- Tres pruebas automáticas tardaban demasiado en el servidor de GitHub y daban error sin que fallara nada: ahora tardan menos.
+
+## 0.56.0 - 2026-12-26
+
+Fase 55: inversión extranjera y fusiones.
+
+### Añadido
+
+- **Pestaña «Inversión»** en Economía › Sectores y empresas: el atractivo del país (de 0 a 100), con nueve motivos que suman o restan, comparado con el de cualquier otro país.
+- **Empresas de fuera que buscan dónde abrir:** se ve la probabilidad de cada país que comparan y se les puede ofrecer suelo preparado, una rebaja de impuestos o dinero. Solo se paga si vienen.
+- **Campañas** de un año para traer empresas de un sector a una región.
+- **Más motivos para irse:** energía cara, sueldos, desorden, falta de formación, malas comunicaciones o empresas quitadas a sus dueños sin pagar. La que amenaza con irse tiene nombre y destino.
+- **Fusiones y compras desde fuera:** autorizarlas, poner condiciones o impedirlas.
+- **Cerrar sectores** a las empresas de fuera.
+- **Mapa:** el emblema de la empresa viaja de un país a otro cuando llega, se va o elige otro sitio, y un anillo la rodea si cambia de dueños.
+- **Tres iconos y dos sonidos nuevos.**
+
+## 0.55.0 - 2026-12-26
+
+Fase 54: empresas.
+
+### Añadido
+
+- **Pestaña «Empresas»** en Economía › Sectores y empresas: las mayores empresas del país, con un nombre y un emblema inventados, lo que ganan, sus empleos, cómo están y la parte del Estado.
+- **Por qué gana o pierde cada una:** el sector, lo que tiene el país, los costes, la orden del Gobierno, la gestión del Estado y sus propios aciertos y errores.
+- **Comprar y vender** el 25, el 51 o el 100 %, o pasarla al Estado sin pagar, con más intereses de la deuda y menos confianza de las empresas.
+- **Órdenes** a las empresas del Estado: ganar más, dar más empleo, bajar precios o invertir.
+- **Empresas sin dinero:** dos meses para prestarle, comprar una parte, buscarle comprador o dejar que cierre.
+- **Crear empresas públicas** en el sector y la región que se elijan.
+- **El Parlamento** vota las operaciones grandes, con fecha.
+- **Los demás países** también compran, venden, rescatan y dejan caer empresas.
+- **Tres iconos y cuatro sonidos nuevos:** una empresa que abre, que cierra, que se queda sin dinero o que cambia de dueño.
+
+## 0.54.0 - 2026-12-26
+
+Fase 53: política industrial.
+
+### Añadido
+
+- **Planes industriales** en Economía › Sectores y empresas: modernizar un sector, crearlo casi desde cero o reconvertirlo, durante 4, 6 u 8 años y en la región que se elija.
+- **Lo que se prevé antes de aprobarlo:** el coste, la probabilidad de que salga bien, a medias o mal, lo que produciría el sector, los empleos y lo que ayuda o perjudica.
+- **Seguimiento:** al cabo de un año se sabe cómo va, y se puede reforzar una vez, seguir igual o cancelarlo.
+- **Los planes grandes** se votan en el Parlamento, con fecha.
+- **Cierre de fábricas:** si un sector se hunde sin ayuda ni plan, sube el paro donde más hay.
+- **Pestaña «Relaciones»:** los 28 sectores en un diagrama animado, con lo que usa cada uno de los demás y dónde hay problemas.
+- **Los demás países** también lanzan planes, y no siempre aciertan.
+- **Dos iconos nuevos** y el sonido de una fábrica que abre.
+
+## 0.53.0 - 2026-12-26
+
+Fase 52: sectores productivos.
+
+### Añadido
+
+- **Los 28 sectores de cada país,** con lo que producen, sus empleos, el sueldo medio, la producción por trabajador, la inversión y su puesto en el mundo.
+- **Pestaña «Sectores»** en Economía › Sectores y empresas: un mosaico con lo que produce cualquier país, y todo lo de cada sector.
+- **Unos sectores necesitan a otros,** además de materias primas y energía. Si se encarece lo que gastan, pierden peso.
+- **Qué necesita cada sector para crecer** y por qué ha cambiado desde 2010.
+- **Ayudar a un sector o cobrarle un impuesto especial,** con el coste, los empleos y la producción antes de decidir.
+- **Fábricas paradas** por un accidente o una catástrofe: si es un gran productor, falta en todo el mundo lo que hacía. Se puede pagar para que vuelva antes o comprar a cualquier precio.
+- **Los demás países** también deciden sobre sus sectores.
+- **Los seis sectores más grandes** en la ficha de cada país.
+
+## 0.52.0 - 2026-12-26
+
+Fase 51: precios mundiales de los recursos.
+
+### Añadido
+
+- **Un precio mundial para cada uno de los doce minerales,** que cambia con lo que sacan y gastan todos los países. Ganan los que venden y pierden los que compran, o al revés.
+- **Pestaña «Empresas»** en Recursos naturales: de quién son las empresas de cada recurso y la parte que cobra el Estado, con lo que se ingresa y lo que se deja de sacar.
+- **Pasar empresas al Estado,** pagando a plazos o sin pagar, y venderlas a empresas del país o de otros países.
+- **Pestaña «Precios»:** los precios en movimiento, el gráfico desde 2010 y los países que más venden y compran.
+- **Prohibir la venta a otros países** de un mineral y **guardar una reserva** para cuando falte o se encarezca.
+- **Los demás países** también toman estas decisiones, y se nota en el precio.
+- **Yacimientos nuevos** señalados en el mapa, y sonidos del mercado.
+
+### Corregido
+
+- El precio mundial del petróleo y del gas no se ponía al día en la pantalla.
+- La ficha de un país enseñaba el PIB y el PIB por habitante de 2010 aunque pasaran los años.
+
+## 0.51.0 - 2026-12-26
+
+Fase 50: recursos naturales.
+
+### Añadido
+
+- **Los dieciocho recursos de cada país,** en una lista con lo que se produce, lo que vale, la parte del mundo y los años que durará.
+- **Doce minerales en regiones concretas.** Las reservas se agotan: al final la mina produce menos cada año y la región pierde los empleos.
+- **Ritmo de cada mineral:** parar, reducir, normal o forzar.
+- **Minas nuevas** en las regiones con reservas, con su coste, su empleo y sus protestas, y cierre de las que hay.
+- **Búsqueda de yacimientos:** se elige la región y cuánto gastar; puede salir bien, regular o nada.
+- **Bosques, pesca, criaderos y tierra de cultivo,** con normas que se notan a los años.
+- **Sección «Recursos naturales»** en Economía y en el Ministerio de Industria.
+- **Capa «Recursos naturales»** en el mapa, con un selector y los yacimientos de cada región.
+
+### Cambiado
+
+- En una partida, las capas de petróleo, gas y carbón están dentro de «Recursos naturales».
+
+### Corregido
+
+- Con el juego en pausa, lo que se decidía en energía, internet, vivienda y agua no se veía en su pantalla hasta el mes siguiente.
+- Las cantidades de dinero negativas de algunas previsiones se escribían sin abreviar.
+
+## 0.50.0 - 2026-12-26
+
+Fase 49: vivienda y agua.
+
+### Añadido
+
+- **El alquiler de cada región,** según los hogares que llegan, los ingresos y lo que se construye. Si pesa más, baja la popularidad, nacen menos hijos y más personas se quedan sin hogar.
+- **Vivienda pública por regiones:** se construye, se repara y se vende.
+- **Medidas sobre el alquiler:** límite al precio, ayudas, pisos turísticos y permisos para construir, con su previsión a 2, 5, 10 y 20 años.
+- **Personas sin hogar:** sin programa propio, albergues o una vivienda para cada persona.
+- **El agua de cada región:** lluvia, embalses, pozos y gasto. Hay años secos y años lluviosos.
+- **Obras de agua:** embalses, desaladoras y depuradoras, y trasvases entre regiones vecinas.
+- **Cortes de agua,** que empiezan por el campo, la industria, los hogares o todos por igual.
+- **Regadío y pozos:** modernizarlo, cambiar la tierra que se riega y limitar los pozos.
+- **Pestañas «Vivienda» y «Agua»** y capas **«Alquiler»** y **«Agua que se gasta»** en el mapa, con los embalses de las regiones secas y los trasvases.
+
+### Cambiado
+
+- Las sequías salen de la lluvia de cada región, y las presas producen menos electricidad cuando se vacían.
+
+### Corregido
+
+- Después de una huelga en los pozos, las centrales de gas de los países productores se quedaban paradas para siempre.
+
+## 0.49.0 - 2026-12-26
+
+Fase 48: telecomunicaciones.
+
+### Añadido
+
+- **Internet por regiones:** hogares con fibra y población con la red móvil más nueva. Las empresas llegan antes a las ciudades.
+- **Despliegues del Estado:** fibra o antenas en una región, hasta el 80, el 95 o el 100 %.
+- **Propiedad de la red:** varias empresas, una sola o una empresa pública, con ayudas o cobertura obligatoria.
+- **Redes 4G, 5G y 6G:** se instalan cuando el Estado reparte las frecuencias. Hay tres maneras de hacerlo.
+- **Control de internet:** libre, vigilado, censurado o cortado.
+- **Ciberseguridad y rescates:** un ciberataque fuerte bloquea un servicio, y se paga o se recuperan los datos.
+- **Centros de datos,** con las ayudas y lo que los atrae.
+- **Pestaña «Internet»** y capa **«Conexión a internet»** en el mapa, con antenas en las regiones a las que llega la red.
+
+### Cambiado
+
+- La producción y la educación notan la conexión del país frente a otros de renta parecida.
+- Los ciberataques aumentan cada año y dependen de la ciberseguridad.
+- La electricidad que se gasta incluye los centros de datos.
+
+## 0.48.0 - 2026-12-25
+
+Fase 47: combustibles y pantalla de Energía.
+
+### Añadido
+
+- **Petróleo y gas:** cada país gasta, saca, compra y vende. El precio mundial sube si faltan vendedores.
+- **Contratos con otros países:** se elige a quién se compra y qué parte. Si un vendedor corta, falta esa parte.
+- **Gasoductos** con los países vecinos y **plantas para descargar gas** de los barcos.
+- **Reserva de emergencia** en días de consumo, que cubre lo que falta o se vende para bajar el precio.
+- **Sacar más o menos** petróleo y gas, y **buscar yacimientos nuevos.**
+- **Residuos nucleares:** se acumulan y, si no caben, las centrales paran. Hay cuatro maneras de guardarlos.
+- **Almacenes de residuos** por regiones, con sus maquetas de obra.
+- **Capa «Energía que compra fuera»** en el mapa, con los recorridos en movimiento.
+
+### Cambiado
+
+- Las centrales de gas y de petróleo dependen de lo que llega de combustible y de su precio.
+- Un accidente nuclear cierra parte de las centrales de una región y para las demás unos meses.
+- Donde no hay nada construido, la ficha de obras ofrece solo «Construir».
+
+## 0.47.0 - 2026-12-25
+
+Fase 46: red eléctrica, precios y apagones.
+
+### Añadido
+
+- **Red eléctrica** entre regiones y con los países vecinos. Si una línea va llena, hay que producir en otro sitio más
+  caro o se pierde lo que no cabe.
+- **Líneas de alta tensión** que se construyen y se amplían entre dos regiones o con otro país.
+- **Precio de la electricidad:** el mercado, una tarifa del Gobierno (el Estado paga lo que falta) o un precio máximo
+  (las empresas construyen menos). Antes de aplicarlo se ve el coste y la previsión a 2, 5 y 10 años.
+- **Cortes** si falta electricidad: por turnos, primero a la industria o primero a los hogares.
+- **Riesgo de apagón,** con sus motivos a la vista.
+- **Capa «Electricidad»** en el mapa del mundo, con las líneas en movimiento.
+- **Apagones** que oscurecen el mapa, con su sonido.
+
+### Cambiado
+
+- Los apagones ya no son solo mala suerte: dependen de las líneas y del margen, y se extienden por las regiones unidas.
+- Las compras y ventas de electricidad con otros países dependen de las líneas que cruzan la frontera.
+
+## 0.46.0 - 2026-12-25
+
+Fase 45: energía, centrales y demanda.
+
+### Añadido
+
+- **Centrales eléctricas** de cada región en 2010: carbón, gas, petróleo, nuclear, hidráulica, eólica, solar y biomasa.
+- **Consumo** por usos, que crece con la producción, la población y la renta.
+- **Normas para las empresas** en cada tipo de central: permitir o prohibir las nuevas, ayudas en tres niveles y cierre en
+  5, 10 o 20 años. Antes de aplicarlas se ve lo que cuestan y la previsión a 5, 10 y 20 años.
+- **Centrales del Estado,** por regiones, con el viento, el sol o los ríos de cada una. Su electricidad se vende.
+- **Consecuencias:** si falta electricidad o se encarece, el país produce menos.
+- **La solar y la eólica se abaratan** cuanta más hay en el mundo.
+- **Pestaña «Energía»** en Política › Infraestructuras y en el Ministerio de Energía, con el mix eléctrico por años.
+
+### Cambiado
+
+- Los accidentes nucleares solo ocurren donde hay centrales nucleares.
+- Los cálculos de las infraestructuras son un tercio más rápidos.
+
+## 0.45.0 - 2026-12-25
+
+Fase 44: transporte.
+
+### Añadido
+
+- **Redes de transporte** de cada región: carreteras, autopistas, trenes, alta velocidad, metro, puertos y aeropuertos.
+  Se conservan, se reparan, se amplían y se cierran como los demás edificios.
+- **Enlaces entre regiones vecinas,** con el uso previsto antes de empezar. El real se conoce al inaugurar.
+- **Peajes:** una empresa construye y conserva a cambio de cobrar durante 25 años. Se puede rescatar; si pasa poca
+  gente, puede quebrar.
+- **Conexión de cada región,** de 0 a 100, con efecto en la producción, las ventas al exterior, la renta y la población.
+- **Pestaña «Transporte»** en Política › Infraestructuras y capa «Red de transporte» en el mapa, con tráfico animado.
+- Las líneas de alta velocidad que estaban en obras en 2010 continúan.
+
+## 0.44.0 - 2026-12-25
+
+Fase 43: construcción y gestión de obras.
+
+### Añadido
+
+- **Construir, ampliar y cerrar** hospitales, colegios, universidades, prisiones y comisarías en cada región, además de
+  repararlos. La obra se pide y empieza ese mismo mes.
+- **Cola de obras** de cada ministerio: cinco a la vez y el resto en espera. Se cambia el orden, se aceleran, se paran o se
+  cancelan.
+- **Retrasos, sobrecostes y corrupción,** según el ministro, el ritmo y la justicia. Un caso de corrupción para la obra
+  hasta decidir si continúa la misma empresa o se contrata otra.
+- **Política › Infraestructuras,** con las obras de todos los ministerios y la situación de los edificios en el mapa de las
+  regiones.
+- Maquetas de las obras que crecen por plantas, grúas en el mapa del mundo y la capa «Estado de las infraestructuras».
+
+### Cambiado
+
+- Las obras dan empleo mientras duran y suben la renta de su región.
+- Las regiones con mejores servicios que en 2010 atraen a más gente.
+- Los demás países construyen donde no caben, si sus cuentas lo permiten.
+
+## 0.43.0 - 2026-12-25
+
+Fase 42: infraestructuras.
+
+### Añadido
+
+- **Hospitales, colegios, universidades, prisiones y comisarías** en cada región de cada país, con lo que cabe en ellos, su
+  ocupación y su estado de conservación.
+- **Pestaña «Infraestructuras»** en los ministerios de Sanidad, Educación, Justicia e Interior.
+- **Conservación:** de nada al doble de la de 2010 para cada tipo, con lo que se prevé a 5, 10 y 20 años.
+- **Reparaciones por región,** con su coste, su duración, los empleos y la popularidad. Un botón repara las que están peor.
+- **Envejecen:** por debajo de 45 se cierran plantas y aulas y, si se dejan caer, hay cierres de urgencia. El asesor de
+  sociedad avisa antes.
+- Las infraestructuras de cada región se ven también en Política › Regiones.
+- Iconos de colegio, prisión, comisaría, grúa y edificio en mal estado.
+
+### Cambiado
+
+- Las camas de la sanidad son las de los hospitales de cada región. Cerrarlas alarga las listas de espera.
+- El estado de los edificios y la ocupación por encima del 100 % cambian la calidad de cada ministerio.
+
+## 0.42.0 - 2026-12-25
+
+Fase 41: educación.
+
+### Añadido
+
+- **Política › Educación › Situación:** de cada 100 jóvenes, cuántos pasan por cada nivel; abandono, nota, alumnos por
+  profesor e investigadores; las causas del abandono y lo que pasaría a 5, 10 y 20 años con más o menos dinero.
+- **Ley de educación:** edad obligatoria y centros concertados. Se vota a los 60 días y puede traer una huelga de
+  profesores.
+- **Profesores y plazas,** sin votación: profesores, sueldos, plazas de formación profesional y de universidad.
+- **Efectos con retraso:** los trabajadores se renuevan poco a poco, y la producción, el paro y los investigadores tardan
+  décadas en notar del todo una reforma o un recorte.
+- El asesor de sociedad avisa cuando crece el abandono.
+- **Capa «Nivel de los alumnos» del mapa** e iconos de cada nivel educativo.
+
+### Cambiado
+
+- El gasto en educación ya no mejora el crecimiento de un año para otro: lo hace con los años, al llegar los jóvenes al
+  trabajo.
+- Las tasas universitarias y las acciones del Ministerio (becas, refuerzo, comedores, profesores y matrículas) cambian el
+  abandono y los universitarios.
+
+### Corregido
+
+- Si una reforma dejaba sin pensión a todos los mayores, las cuentas del Estado se rompían.
+
+## 0.41.0 - 2026-12-25
+
+Fase 40: epidemias.
+
+### Añadido
+
+- **Epidemias que se extienden entre países:** cinco enfermedades distintas que pasan antes a los vecinos y a los países
+  que más viajan y comercian. Llenan los hospitales, paran parte de la producción y se acaban con el tiempo, las medidas
+  o las vacunas.
+- **Política › Sanidad › Epidemias:** restricciones en cuatro niveles, fronteras, pruebas y rastreo, campaña, refuerzo de
+  los hospitales y ayudas. Se aplican sin votación y se ve antes lo que cambiarían en un año.
+- **Vacunas:** pagar la investigación, decidir a cuánta gente se vacuna, pagar más para recibirlas antes y elegir a quién
+  primero.
+- Al terminar, el país se compara con los demás, y queda en «Epidemias anteriores».
+- Los demás países toman sus propias medidas, cada uno con su rigor.
+- **Capa «Contagios» del mapa,** con la propagación animada, y cuatro sonidos nuevos.
+- Una partida de prueba con una epidemia: `?prueba=epidemia` en la dirección.
+
+### Cambiado
+
+- Los hospitales llenos por una epidemia alargan las listas de espera.
+- El suceso «Epidemia» se llama ahora «Brote infeccioso»: es una emergencia local.
+
+## 0.40.0 - 2026-12-25
+
+Fase 39: sanidad.
+
+### Añadido
+
+- **Política › Sanidad,** con tres pestañas. «Situación» enseña la espera para una operación, la esperanza de vida, la
+  mortalidad infantil, el personal, las camas y lo que gastan las familias, con las causas de la espera y una previsión
+  a 1, 5 y 10 años según el dinero.
+- **Ley del modelo sanitario:** qué parte de la población tiene sanidad pública y cuánta atención dan los centros
+  concertados. Hay tres sistemas de partida (público, mixto y privado).
+- **Medidas para el personal,** sin votación: plazas para estudiar (tardan seis años), incentivo salarial y
+  contratación en otros países.
+- El asesor de sociedad avisa cuando la espera crece un tercio.
+- Los demás países cambian su sanidad según sus cuentas.
+- Una ilustración animada de la sala de espera y tres iconos nuevos.
+
+### Cambiado
+
+- La calidad de la sanidad depende también del personal, del modelo y del copago, no solo del dinero.
+- El plan de choque contra las listas de espera las acorta mientras dura.
+
+## 0.39.0 - 2026-12-25
+
+Fase 38: pensiones y huelgas.
+
+### Añadido
+
+- **Reforma de las pensiones,** en «Economía › Trabajo › Pensiones», con cinco medidas: edad de jubilación, pensión al
+  jubilarse, mayores con pensión, cuentas de los trabajadores (capitalización) y fondo de reserva. Cada país empieza con
+  su sistema.
+- **Proyección a veinte años** de pensionistas, gasto, cotizaciones y fondo, con la reforma y sin ella.
+- **Satisfacción de los mayores:** depende de lo que se compra con la pensión, de la edad de jubilación, de cuántos la
+  cobran y de la sanidad, y mueve la popularidad.
+- **Huelgas convocadas con fecha,** generales o de un sector, en «Economía › Trabajo › Huelgas» y en la agenda. Antes de
+  ese día se puede ceder, reunirse con los sindicatos, fijar los servicios mínimos, hacer una campaña de opinión o
+  prohibirla.
+- **Pacto de las pensiones** con los sindicatos o los empresarios, como el de la ley laboral.
+- Una ilustración animada para cada huelga y dos sonidos nuevos.
+
+### Cambiado
+
+- En el país del jugador las huelgas ya no ocurren sin aviso: se convocan entre dos semanas y un mes antes.
+- Una ley que molesta a los sindicatos provoca la huelga antes de la votación, y una huelga muy seguida le quita votos.
+- Con las cuentas mal, los demás países congelan las pensiones un año, no muchos seguidos.
+
+## 0.38.0 - 2026-12-25
+
+Fase 37: mercado laboral.
+
+### Añadido
+
+- **Ley laboral** con nueve medidas: salario mínimo, jornada, indemnización por despido, contratos temporales, convenios,
+  cuantía y duración de la prestación por desempleo, renta mínima y atención a la dependencia. Cada país empieza con la suya.
+- **Pantalla «Economía › Trabajo»,** también desde el Ministerio de Trabajo: salarios, parados, fuerza de los sindicatos,
+  efecto previsto en dos años y votación.
+- **Pacto previo:** la ley preparada se lleva a una reunión con los sindicatos o los empresarios. Pactada, tiene más votos
+  y más apoyo; con los sindicatos, además, no hay huelga. Si después se presenta otra peor para ellos, el pacto se rompe.
+- **Huelga general** si se aprueba sin pactar una reforma que molesta a los sindicatos.
+- **Los demás países** cambian su ley según su situación, y a veces se equivocan.
+- Siete iconos nuevos y una escala con el salario mínimo, los salarios bajos y el medio.
+
+## 0.37.0 - 2026-12-25
+
+Fase 36: población por región.
+
+### Añadido
+
+- **Población, renta y paro por regiones** en 203 países. La gente se muda dentro del país a donde hay más renta y empleo,
+  y las ciudades crecen.
+- **Pantalla «Política › Regiones»:** mapa por población, renta o paro, la ficha de cada región y la tabla de todas.
+- **Destino de la inversión:** llevarla a las grandes ciudades hace crecer más la economía, pero aumenta las diferencias;
+  repartirla sube la cohesión y frena un poco el crecimiento.
+- **Planes para una región:** dan empleo y frenan la salida de gente. Cuestan dinero, y las demás regiones los critican.
+- **Cohesión territorial:** mueve la popularidad, la desigualdad y la opinión de los presidentes de las regiones.
+- **Capa «Cambio de población»** en el mapa, por regiones. Las de riqueza, población y densidad usan los datos de ahora.
+- Los movimientos entre regiones, animados en el mapa; «Ver diez años», que hace pasar los años; e iconos y sonidos nuevos.
+
+### Corregido
+
+- El reparto de la población en unas 570 regiones de países con datos poco fiables, como Nepal, Fiyi, Guinea o Kosovo.
+
 ## 0.36.0 - 2026-12-24
 
 Fase 35: demografía.

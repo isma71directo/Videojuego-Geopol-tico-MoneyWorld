@@ -1,0 +1,159 @@
+/* Las empresas que cambian de país o de dueños, en el mapa (Fase 55). */
+.mudanzas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mudanzas__lineas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mudanzas [hidden] {
+  display: none;
+}
+
+.mudanzas [data-clase] {
+  --suyo: #58c98b;
+}
+
+.mudanzas [data-clase='seVa'] {
+  --suyo: #ff6f61;
+}
+
+.mudanzas [data-clase='pasaDeLargo'] {
+  --suyo: #9fb0c8;
+}
+
+.mudanzas [data-clase='alEstado'] {
+  --suyo: #5aa9ff;
+}
+
+.mudanzas [data-clase='deFuera'] {
+  --suyo: #ffb454;
+}
+
+.mudanzas__linea,
+.mudanzas__pasa {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.mudanzas__linea {
+  stroke: var(--suyo);
+  stroke-width: 3;
+  opacity: 0.55;
+}
+
+.mudanzas__pasa {
+  stroke: color-mix(in srgb, var(--suyo) 30%, white);
+  stroke-dasharray: 0.02 0.11;
+  stroke-width: 2.4;
+}
+
+.mudanzas__empresa {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(8 14 26 / 82%);
+  box-shadow: 0 0 0 2px var(--suyo);
+  translate: calc(var(--x, 0px) - 50%) calc(var(--y, 0px) - 50%);
+}
+
+/* (La que viaja va por la línea; al acabar, se queda donde llega.) */
+.mudanzas__empresa[data-viaja] {
+  offset-path: var(--camino);
+  offset-distance: 100%;
+  offset-rotate: 0deg;
+  translate: none;
+}
+
+/* La que cambia de dueños: un anillo que se cierra a su alrededor. */
+.mudanzas__empresa:not([data-viaja])::after {
+  position: absolute;
+  inset: -9px;
+  border: 3px solid var(--suyo);
+  border-radius: 50%;
+  content: '';
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mudanzas__linea {
+    stroke-dasharray: 1;
+    animation: mudanzas-traza 2.4s ease-out both;
+  }
+
+  .mudanzas__pasa {
+    animation:
+      mudanzas-aparece 0.6s 2.2s ease-out both,
+      mudanzas-anda 3s linear infinite;
+  }
+
+  .mudanzas__empresa[data-viaja] {
+    animation: mudanzas-viaja 2.4s ease-in-out both;
+  }
+
+  .mudanzas__empresa:not([data-viaja])::after {
+    animation: mudanzas-cierra 1.3s ease-in 3 both;
+  }
+}
+
+@keyframes mudanzas-traza {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mudanzas-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mudanzas-anda {
+  from {
+    stroke-dashoffset: 0.13;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mudanzas-viaja {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes mudanzas-cierra {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}

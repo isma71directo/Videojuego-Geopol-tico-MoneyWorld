@@ -1,0 +1,104 @@
+{
+  "$comentario": "La inversión de otros países y las fusiones (Fase 55, src/sim/atractivo.ts, inversores.ts y decidir-inversores.ts).",
+  "$comentarioAtractivo": "Lo que mira una empresa de un país antes de ir, con lo que pesa cada cosa. La nota final va de 0 a 100: «centro» es la nota media (de 0 a 1) que da un 50 y «ancho», lo que sube de 0 a 100. «impuestos»: lo que pagan las empresas (% de lo que produce el país) con lo que se llega a la mitad, y la forma de la curva. «costeLaboral»: lo que resta cada punto que suben los costes de contratar por ley.",
+  "atractivo": {
+    "peso": {
+      "impuestos": 0.2,
+      "sueldos": 0.13,
+      "energia": 0.09,
+      "formacion": 0.14,
+      "comunicaciones": 0.13,
+      "mercado": 0.13,
+      "orden": 0.09,
+      "confianza": 0.09
+    },
+    "centro": 0.5,
+    "ancho": 0.62,
+    "impuestos": [9, 1.7],
+    "costeLaboral": 0.05,
+    "conflicto": 3,
+    "protege": 0.7,
+    "limites": [2, 98]
+  },
+  "$comentarioEntorno": "Lo que cambia el atractivo desde 2010, sin contar los impuestos (de esos se ocupa efectos-impuestos.json), acaba moviendo a las empresas de todo tipo: por cada punto por encima de «tolerancia», llega la parte «llega» o se va la parte «seVa», hasta «maximo».",
+  "entorno": { "tolerancia": 3, "llega": 0.0012, "seVa": 0.002, "maximo": [-0.08, 0.05] },
+  "$comentarioDinero": "Lo que invierten al año las empresas de fuera: «base» (parte de lo que produce el país) con un atractivo de 50, y lo que hay que subir para que se multiplique por 2,7.",
+  "dinero": { "base": 0.017, "por": 16 },
+  "$comentarioProyecto": "Una empresa de fuera que busca dónde abrir. «alAnio»: cuántas llegan al país del jugador con un atractivo de 50 («por»: puntos para multiplicarlo por 2,7; «maximo»). «descanso»: meses entre una y otra. «dias»: los que hay para hacer una oferta. «valor»: lo que produciría al año (parte de lo que produce el país). «inversion»: lo que invierte por cada dólar que producirá. «rivales»: con cuántos países compara, de cuántos mirados, y lo que tiene que producir al menos un país para que lo miren («minimo», en dólares). «ancho»: los puntos de ventaja que cambian mucho la probabilidad. «encaje» y «region»: puntos que da lo que el país y la región tienen para el sector.",
+  "proyecto": {
+    "alAnio": 0.75,
+    "por": 14,
+    "maximo": 1.6,
+    "descanso": 6,
+    "dias": 75,
+    "valor": [0.0004, 0.0013],
+    "inversion": 1.7,
+    "rivales": 2,
+    "mirados": 6,
+    "minimo": 15000000000,
+    "ancho": 7,
+    "encaje": 34,
+    "region": 9,
+    "meses": [14, 26],
+    "enLista": 40
+  },
+  "$comentarioOfertas": "Lo que se le puede ofrecer. «puntos»: lo que mejora la nota del país para esa empresa. «coste»: lo que cuesta de una vez (parte de lo que invierte). «alAnio»: lo que se deja de cobrar en impuestos cada año (parte de lo que producirá) y durante cuántos años. «gusta»: puntos de popularidad de los demás por el trato especial. «prefiere»: lo que se multiplican los puntos de lo que más le importa.",
+  "ofertas": {
+    "nada": { "puntos": 0, "coste": 0, "alAnio": 0, "gusta": 0 },
+    "suelo": { "puntos": 4, "coste": 0.05, "alAnio": 0, "gusta": -0.1 },
+    "impuestos": { "puntos": 8, "coste": 0, "alAnio": 0.035, "gusta": -0.4 },
+    "dinero": { "puntos": 9, "coste": 0.2, "alAnio": 0, "gusta": -0.3 }
+  },
+  "aniosTrato": 8,
+  "prefiere": 1.6,
+  "gustaAbrir": 1.1,
+  "$comentarioCampana": "Salir a buscar empresas de un sector. «coste»: parte de lo que produce el país, de una vez. «meses»: lo que dura. «alMes»: la probabilidad de que llegue una cada mes, con un atractivo de 50 y un sector que encaja bien. «puntos»: lo que mejora la nota para ella.",
+  "campana": { "coste": 0.00006, "meses": 12, "alMes": 0.06, "puntos": 5, "descanso": 3 },
+  "$comentarioTraslado": "Una gran empresa amenaza con irse (suceso «traslado»). «por»: puntos que baja el atractivo para que pase el triple. «limites»: lo que se multiplica la probabilidad. «mirados»: los países que mira. «gana»: los puntos que tiene que ganar para irse. «deFuera» y «sinTrato»: lo que se multiplica si es de otro país y si se le ha acabado el trato especial. «tienta»: por cada punto de diferencia, lo que sube el riesgo de que se vaya. «lleva»: la parte de lo que hacía que abre en el otro país. «abre»: lo que tiene que producir allí para ser una gran empresa (dólares) y, como mucho, la parte de lo que produce ese país.",
+  "traslado": {
+    "por": 12,
+    "limites": [0.35, 3.5],
+    "mirados": 20,
+    "gana": 2,
+    "deFuera": 1.7,
+    "sinTrato": 2.2,
+    "tienta": 0.03,
+    "tientaLimites": [0.6, 1.5],
+    "lleva": 0.85,
+    "abre": [200000000, 0.015]
+  },
+  "$comentarioOperaciones": "Dos empresas que se quieren fusionar o una de fuera que quiere comprar una del país. «alAnio»: cuántas al año en el país del jugador. «dias»: los que hay para decidir; si no se decide, se autoriza. «renuncia»: la probabilidad de que lo dejen si se les ponen condiciones.",
+  "operacion": {
+    "alAnio": 0.45,
+    "descanso": 10,
+    "dias": 60,
+    "renuncia": 0.3,
+    "fusion": {
+      "margen": 0.022,
+      "plantilla": -0.12,
+      "precios": -0.035,
+      "solidez": 8,
+      "popularidad": -0.6,
+      "confianza": 0.5
+    },
+    "deFuera": {
+      "margen": 0.018,
+      "plantilla": -0.07,
+      "solidez": 16,
+      "popularidad": -0.4,
+      "delicados": -1.2,
+      "confianza": 0.8
+    },
+    "condiciones": { "margen": 0.3, "popularidad": 0.5, "confianza": -0.2 },
+    "bloquear": { "popularidad": 0.5, "confianza": -0.9, "ajuste": -0.015 }
+  },
+  "$comentarioProtege": "Los sectores donde nadie de fuera puede comprar ni abrir: puntos de popularidad y de confianza de las empresas al ponerlo, y los meses que hay que esperar para cambiarlo. «delicados»: los que más importan a la población.",
+  "protege": {
+    "popularidad": 0.4,
+    "confianza": -0.6,
+    "espera": 12,
+    "delicados": ["defensa", "aeroespacial", "agua", "farmaceutica", "transporte"]
+  },
+  "$comentarioIa": "Los demás países, al año: probabilidad de que llegue una empresa (con un atractivo de 50), de que se fusionen dos, de que una de fuera compre una suya y de que su Gobierno lo permita.",
+  "ia": { "llega": 0.09, "fusion": 0.02, "compra": 0.035, "permite": 0.75 }
+}

@@ -98,7 +98,9 @@
 }
 
 .carril__apartado:focus-visible,
-.despacho__elemento:focus-visible {
+.despacho__elemento:focus-visible,
+.despacho__linea:focus-visible,
+.despacho__grupo:focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: -2px;
 }
@@ -237,6 +239,147 @@
   color: var(--mando);
 }
 
+/* Los desplegables: lo que se escoge dentro de una sección (organizaciones, países…). */
+.despacho__elemento[aria-expanded] {
+  grid-template-columns: 18px minmax(0, 1fr) auto auto;
+}
+
+.despacho__elemento[aria-expanded]::after,
+.despacho__grupo::before {
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg;
+  transition: rotate 120ms ease-out;
+  content: '';
+}
+
+.despacho__elemento[aria-expanded='true']::after,
+.despacho__grupo[aria-expanded='true']::before {
+  rotate: 45deg;
+}
+
+.despacho__lineas {
+  margin: 0;
+  padding: 2px 0 6px;
+  border-bottom: 1px solid var(--linea);
+  background: rgb(0 0 0 / 18%);
+  list-style: none;
+}
+
+.despacho__linea,
+.despacho__grupo {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.despacho__grupo {
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  padding: 7px 10px 4px 15px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.despacho__linea {
+  position: relative;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  min-height: 26px;
+  padding: 4px 10px 4px 22px;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+.despacho__linea > span {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.despacho__linea small,
+.despacho__grupo small {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.despacho__linea:not(:has(> :is(svg, img))) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.despacho__linea [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.despacho__linea [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.despacho__linea :is(svg, img) {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.despacho__linea img {
+  width: 18px;
+  height: 12px;
+  border-radius: 1px;
+  object-fit: cover;
+}
+
+.despacho__linea[data-avisa]::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mando);
+  content: '';
+}
+
+.despacho__linea:hover,
+.despacho__grupo:hover {
+  background: rgb(120 170 255 / 9%);
+  color: var(--texto);
+}
+
+.despacho__linea[aria-current] {
+  background: rgb(120 170 255 / 16%);
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.despacho__linea[aria-current]::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--acento);
+  content: '';
+}
+
+.despacho__otras {
+  width: calc(100% - 26px);
+  height: 28px;
+  margin: 6px 10px 2px 16px;
+  padding: 0 6px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pequeno);
+  background: var(--panel-2);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 12px;
+}
+
+.despacho__escogido {
+  color: var(--mando);
+}
+
 .despacho__centro {
   display: flex;
   flex-direction: column;
@@ -304,6 +447,13 @@
 @media (max-height: 800px) {
   .despacho .pestanas .impuestos__filtros {
     position: static;
+  }
+}
+
+/* Con muchas pestañas y poco sitio, van más juntas para que se vean todas. */
+@container (max-width: 500px) {
+  .despacho .pestanas__pestana {
+    padding-inline: 9px;
   }
 }
 

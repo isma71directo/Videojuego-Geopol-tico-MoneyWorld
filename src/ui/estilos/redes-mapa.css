@@ -1,0 +1,181 @@
+/* Las redes de transporte en los mapas (tarea f44-t3). */
+svg.redes {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+g.redes {
+  pointer-events: none;
+}
+
+.redes [hidden] {
+  display: none;
+}
+
+.redes [data-tipo='autopistas'],
+.redes-leyenda [data-tipo='autopistas'] {
+  --suyo: #ffc34d;
+}
+
+.redes [data-tipo='trenes'],
+.redes-leyenda [data-tipo='trenes'] {
+  --suyo: #d4dcea;
+}
+
+.redes [data-tipo='altaVelocidad'],
+.redes-leyenda [data-tipo='altaVelocidad'] {
+  --suyo: #ff6f91;
+}
+
+.redes__linea,
+.redes__pasa {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.redes__linea {
+  stroke: var(--suyo);
+  opacity: 0.7;
+}
+
+.redes [data-como='obras'] .redes__linea {
+  stroke-dasharray: 0.03 0.05;
+  opacity: 0.95;
+}
+
+.redes__pasa {
+  stroke: color-mix(in srgb, var(--suyo) 25%, white);
+  stroke-dasharray: 0.05 0.45;
+}
+
+.redes__nudo {
+  fill: #0b1322;
+  stroke: #f2f6fd;
+  stroke-width: 0.25;
+}
+
+/* (Con la red encima, los colores de las regiones se apagan para que se vea.) */
+.regiones__dibujo[data-red] .lugar__region {
+  fill-opacity: 0.45;
+}
+
+.redes-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+  list-style: none;
+}
+
+.redes-leyenda li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.redes-leyenda i {
+  inline-size: 22px;
+  border-block-start: 3px solid var(--suyo, var(--texto-suave));
+}
+
+.redes-leyenda [data-como='obras'] i {
+  border-block-start-style: dashed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* (Un paso de la animación es lo que hay de un punto al siguiente.) */
+  .redes__pasa {
+    animation: redes-pasa 5s linear infinite;
+  }
+
+  .redes [data-tipo='autopistas'] .redes__pasa {
+    animation-duration: 4s;
+  }
+
+  .redes [data-tipo='altaVelocidad'] .redes__pasa {
+    animation-duration: 1.9s;
+  }
+}
+
+@keyframes redes-pasa {
+  from {
+    stroke-dashoffset: 0.5;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* La pestaña Transporte: los enlaces de una región. */
+.transporte__tabla td .boton {
+  min-block-size: 28px;
+  padding: 2px 10px;
+  font-size: 12.5px;
+}
+
+.transporte__tabla td .boton[data-hay] {
+  border-color: color-mix(in srgb, var(--hecha) 55%, var(--borde));
+  color: var(--hecha);
+}
+
+.transporte__tabla td .boton[data-obras] {
+  border-color: color-mix(in srgb, var(--en-curso) 55%, var(--borde));
+  color: var(--en-curso);
+}
+
+.transporte__tabla td .boton[aria-pressed='true'] {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 22%, transparent);
+}
+
+.transporte__empresas {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transporte__empresas > li {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.transporte__empresas > li[data-crisis] {
+  border-color: var(--peligro);
+}
+
+.transporte__empresas h4 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+
+.transporte__empresas svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.transporte .regiones__dibujo {
+  block-size: auto;
+  max-block-size: 270px;
+}
+
+@media (min-width: 1600px) {
+  .transporte .regiones__dibujo {
+    max-block-size: 380px;
+  }
+}

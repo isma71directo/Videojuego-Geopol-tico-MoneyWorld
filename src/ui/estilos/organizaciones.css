@@ -1,0 +1,471 @@
+/* Las organizaciones internacionales (Fase 61). */
+.organizaciones__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px;
+  margin-block-end: 10px;
+}
+
+.organizaciones__una {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 9px;
+  align-items: center;
+  padding: 7px 9px;
+  font: inherit;
+  color: var(--texto);
+  text-align: start;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  cursor: pointer;
+}
+
+.organizaciones__una > svg {
+  grid-row: 1 / span 2;
+  inline-size: 34px;
+  block-size: 34px;
+}
+
+.organizaciones__una strong {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.organizaciones__una small {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--texto-suave);
+}
+
+.organizaciones__una[data-dentro='true'] small {
+  color: var(--hecha);
+}
+
+.organizaciones__una[data-dentro='false'] > svg {
+  opacity: 0.6;
+}
+
+.organizaciones__una:hover,
+.organizaciones__una[aria-pressed='true'] {
+  border-color: var(--acento);
+}
+
+.organizaciones__una[aria-pressed='true'] {
+  background: var(--superficie-2);
+}
+
+.organizaciones__estado {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.organizaciones__estado > svg {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.organizaciones__estado[data-estado='dentro'] {
+  color: var(--hecha);
+}
+
+.organizaciones__estado[data-estado='suspendido'] {
+  color: var(--en-curso);
+}
+
+.organizaciones__datos {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.6fr) minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.organizaciones__datos dt {
+  color: var(--texto-suave);
+}
+
+.organizaciones__datos dd {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+
+.organizaciones__sillas,
+.organizaciones__miembros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.organizaciones__sillas > li,
+.organizaciones__miembros > li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.organizaciones__sillas span,
+.organizaciones__miembros span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.organizaciones__sillas small {
+  margin-inline-start: auto;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.organizaciones__sillas > li[data-veto] {
+  border-color: var(--en-curso);
+}
+
+.organizaciones__sillas > li[data-veto] small {
+  color: var(--en-curso);
+}
+
+.organizaciones__sillas > li[data-yo],
+.organizaciones__miembros > li[data-tono='yo'] {
+  border-color: var(--acento);
+}
+
+/* Muchos miembros: solo las banderas, con el nombre al pasar el ratón. */
+.organizaciones__miembros[data-muchos='true'] {
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+}
+
+.organizaciones__miembros[data-muchos='true'] > li {
+  justify-content: center;
+  padding: 5px 3px;
+}
+
+.organizaciones__miembros > li {
+  border-block-end-width: 3px;
+}
+
+.organizaciones__miembros > li[data-tono='bien'] {
+  border-block-end-color: var(--hecha);
+}
+
+.organizaciones__miembros > li[data-tono='mal'] {
+  border-block-end-color: var(--peligro);
+}
+
+.organizaciones__miembros > li[data-suspendido] {
+  opacity: 0.45;
+}
+
+/* En la ficha de un país. */
+.organizaciones__ficha dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.organizaciones__ficha .boton {
+  padding: 2px 7px;
+  font-size: 11.5px;
+}
+
+/* Las votaciones y lo que está en vigor. */
+.organizaciones__lista--ancha {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+
+.organizaciones__una[data-falta] {
+  border-inline-start: 4px solid var(--en-curso);
+}
+
+.organizaciones h5 {
+  margin: 12px 0 4px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.organizaciones h5 + .gob__nota {
+  margin-block-end: 8px;
+}
+
+.organizaciones__fila {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  margin-block-end: 8px;
+}
+
+.organizaciones__fila h5 {
+  margin: 0;
+}
+
+.organizaciones__fila .industria__candidatos .inversores__bandera {
+  inline-size: 20px;
+  block-size: auto;
+}
+
+.organizaciones__reparto {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.organizaciones__columna {
+  --voto: var(--texto-suave);
+
+  padding: 8px;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-block-start: 3px solid var(--voto);
+  border-radius: var(--radio-pequeno);
+}
+
+.organizaciones__columna[data-voto='si'] {
+  --voto: var(--hecha);
+}
+
+.organizaciones__columna[data-voto='no'] {
+  --voto: var(--peligro);
+}
+
+.organizaciones__columna h5 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 6px;
+}
+
+.organizaciones__columna h5 strong {
+  color: var(--texto);
+}
+
+.organizaciones__columna ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 4px;
+  max-block-size: 250px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.organizaciones__columna ul[data-muchos='true'] {
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+}
+
+.organizaciones__columna button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: flex-start;
+  inline-size: 100%;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--texto);
+  text-align: start;
+  background: var(--superficie-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  cursor: pointer;
+}
+
+.organizaciones__columna [data-muchos='true'] button {
+  justify-content: center;
+  padding: 4px 2px;
+}
+
+.organizaciones__columna button > span:not(.oculto-visual) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.organizaciones__columna button small {
+  margin-inline-start: auto;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* (En la pantalla pequeña, el nombre; la probabilidad sale al pasar el ratón.) */
+@media (max-width: 1500px) {
+  .organizaciones__columna button small {
+    display: none;
+  }
+
+  .organizaciones--votaciones .tiendas__salidas {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  }
+}
+
+.organizaciones__columna button[data-veto] {
+  border-color: var(--en-curso);
+}
+
+.organizaciones__columna button[data-yo],
+.organizaciones__columna button:hover,
+.organizaciones__columna button[aria-pressed='true'] {
+  border-color: var(--acento);
+}
+
+.organizaciones__columna button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--acento) 18%, var(--superficie-2));
+}
+
+.organizaciones .tiendas__salida[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--acento) 18%, var(--superficie-2));
+  border-color: var(--acento);
+  opacity: 1;
+}
+
+.organizaciones [data-parte='votante'] {
+  margin-block-start: 12px;
+}
+
+.organizaciones h5.organizaciones__votante {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+
+.organizaciones__razones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 3px 22px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.organizaciones__razones li {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.organizaciones__razones li[data-tono='bien'] strong {
+  color: var(--hecha);
+}
+
+.organizaciones__razones li[data-tono='mal'] strong {
+  color: var(--peligro);
+}
+
+.organizaciones__razones .organizaciones__total {
+  grid-column: 1 / -1;
+  padding-block-start: 4px;
+  border-block-start: 1px solid var(--borde);
+}
+
+.organizaciones__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin: 8px 0 0;
+}
+
+.organizaciones__no {
+  font-size: 0.85rem;
+  color: var(--en-curso);
+}
+
+.organizaciones__ultimas,
+.organizaciones__vigor {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.organizaciones__ultimas > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 9px;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid var(--peligro);
+  border-radius: var(--radio-pequeno);
+}
+
+.organizaciones__ultimas > li[data-sale='true'] {
+  border-inline-start-color: var(--hecha);
+}
+
+.organizaciones__ultimas > li > span {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.organizaciones__ultimas small,
+.organizaciones__vigor > li > small {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.organizaciones__ultimas svg,
+.organizaciones__cabeza svg {
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--acento);
+}
+
+.organizaciones__resultado {
+  text-align: end;
+}
+
+.organizaciones__resultado [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.organizaciones__resultado [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.organizaciones__vigor {
+  gap: 10px;
+}
+
+.organizaciones__vigor > li {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--panel-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.organizaciones__cabeza {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}

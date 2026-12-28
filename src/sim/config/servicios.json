@@ -44,7 +44,7 @@
       "interior": [2, 0.7],
       "justicia": [1, 0.8],
       "sanidad": [3.5, 1],
-      "educacion": [2.5, 2.5],
+      "educacion": [2.5, 0.6],
       "ciencia": [0.4, 2],
       "trabajo": [1.8, 1],
       "industria": [0.6, 1.6],

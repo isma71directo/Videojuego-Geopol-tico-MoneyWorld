@@ -9,12 +9,14 @@ import { crearAzar } from '../src/sim/azar';
 import config from '../src/sim/config/reuniones.json';
 import { preverTono, temasPosibles, TURNOS } from '../src/sim/conversacion';
 import { sumarMeses } from '../src/sim/efectos';
+import { firmar } from '../src/sim/acuerdos';
 import { cambiarImpuesto } from '../src/sim/impuestos';
 import { crearMotor } from '../src/sim/motor';
 import {
   contraoferta,
   dineroMaximo,
   escalaDe,
+  impedimentoPeticion,
   peticionesPara,
   preverPropuesta,
   propuestaValida,
@@ -40,7 +42,6 @@ import {
   reunidoCon,
   sistemaReuniones,
   type AccionReunion,
-  elDiaDeLaFirma,
 } from '../src/sim/reuniones';
 import { calidadObjetivo } from '../src/sim/servicios';
 import { reunirYa } from './ayudas/reunir';
@@ -221,21 +222,18 @@ describe('la mesa', () => {
     expect(partida.paises.DEU!.tesoreria).toBeCloseTo(suya - prestado, -3);
   });
 
-  it('un acuerdo de comercio favorece a los dos, y se pierde al acabar', () => {
+  it('hablar de comercio con otro líder abre la negociación de un tratado', () => {
     const partida = nueva();
-    const suma = (id: string): number =>
-      (partida.paises[id]!.enCurso ?? []).reduce((t, x) => t + x.productividad * x.meses, 0);
-    acordar(partida, idDelLider('FRA'), { pide: 'comercio', dinero: 0 });
-    // (Cuenta desde que se firma: tarea f34-a3.)
-    expect(suma('ESP')).toBe(0);
-    const [firma] = reuniones(partida).firmas!;
-    partida.fecha = firma!.dia;
-    elDiaDeLaFirma(partida, firma!.id, BIEN);
-    expect(suma('ESP')).toBeGreaterThan(0.002);
-    expect(suma('FRA')).toBeGreaterThan(0.001);
-    pasar(partida, 25);
-    expect(suma('ESP')).toBeCloseTo(0, 6);
-    expect(suma('FRA')).toBeCloseTo(0, 6);
+    // (Con un país de la Unión no hay aranceles, y los tratados los negocia ella.)
+    expect(impedimentoPeticion(partida, personajeDe(partida, idDelLider('FRA'))!, 'comercio')).toBe(
+      'union',
+    );
+    const otra = nueva('NZL');
+    const lider = personajeDe(otra, idDelLider('ARG'))!;
+    expect(impedimentoPeticion(otra, lider, 'comercio')).toBeNull();
+    firmar(otra, lider, { pide: 'comercio', dinero: 0 }, BIEN);
+    expect(otra.negociaciones).toMatchObject([{ entre: ['NZL', 'MERCOSUR'], ronda: 0 }]);
+    expect(impedimentoPeticion(otra, lider, 'comercio')).toBe('negociando');
   });
 
   it('si le falta poco, dice lo que quiere, y aceptarlo es seguro', () => {
@@ -440,7 +438,10 @@ describe('las promesas', () => {
 describe('las amenazas', () => {
   const amenazar = (partida: Partida, con: IdPersonaje, azar: Azar): void => {
     reunirYa(partida, con, BIEN);
-    const pide = peticionesPara(personajeDe(partida, con)!)[0]!;
+    const personaje = personajeDe(partida, con)!;
+    const pide = peticionesPara(personaje).find(
+      (x) => !impedimentoPeticion(partida, personaje, x),
+    )!;
     for (let i = 0; i < 3; i++) {
       orden(partida, { tipo: 'proponer', propuesta: { pide, dinero: 0, amenaza: true } }, azar);
     }

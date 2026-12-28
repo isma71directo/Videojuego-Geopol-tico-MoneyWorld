@@ -39,8 +39,8 @@ export interface Ministerio {
   icono: NombreIcono;
   /** Fase en la que llegan sus acciones (null: todavía sin fase en la hoja de ruta). */
   faseAcciones: number | null;
-  /** Si tiene infraestructuras propias (GDD 6.5). */
-  infraestructuras: boolean;
+  /** En qué fase llegan sus infraestructuras; null si no tiene (GDD 6.5). */
+  infraestructuras: number | null;
   /** Sus pestañas propias, detrás de «Presupuesto», con su fase (Economía: «Deuda y Tesoro»). */
   pestanasExtra: Readonly<Record<string, number>>;
 }
@@ -133,9 +133,17 @@ export function pestanasDe(elemento: string): readonly PestanaSeccion[] {
   const ministerio = ministerioDe(elemento);
   if (!ministerio) return SECCIONES.get(elemento)?.pestanas ?? [];
   return Object.entries(config.pestanasMinisterio)
-    .filter(([id]) => id !== 'infraestructuras' || ministerio.infraestructuras)
+    .filter(([id]) => id !== 'infraestructuras' || ministerio.infraestructuras !== null)
     .flatMap(([id, fase]): PestanaSeccion[] => [
-      { id, fase: id === 'acciones' ? ministerio.faseAcciones : fase },
+      {
+        id,
+        fase:
+          id === 'acciones'
+            ? ministerio.faseAcciones
+            : id === 'infraestructuras'
+              ? ministerio.infraestructuras
+              : fase,
+      },
       // Las propias del ministerio, detrás de su presupuesto (tarea f20-t2).
       ...(id === 'presupuesto'
         ? Object.entries(ministerio.pestanasExtra).map(([extra, faseExtra]) => ({

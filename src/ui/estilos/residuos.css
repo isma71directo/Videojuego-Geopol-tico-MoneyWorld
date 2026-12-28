@@ -1,0 +1,14 @@
+/* Los residuos nucleares (Fase 47). */
+.residuos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.8rem;
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid #ffb454;
+  border-radius: var(--radio-pequeno);
+}
+
+.residuos h4 {
+  margin: 0.2rem 0 0;
+}

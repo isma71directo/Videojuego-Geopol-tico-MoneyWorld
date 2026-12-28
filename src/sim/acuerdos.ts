@@ -13,12 +13,17 @@ import {
 import type { Azar } from './azar';
 import config from './config/reuniones.json';
 import { anotarDecision } from './decisiones-ia';
+import { abrirPorAcuerdo } from './decidir-tratados';
 import { cambiarConfianza, cambiarEmpleo, pibNominal } from './economia';
 import { sumarMeses } from './efectos';
+import { desconvocarPorPacto } from './huelgas';
+import type { Agente } from './laboral';
+import { pactar } from './pactos';
 import { cesarMinistro, ponerRendimientos } from './ministros';
 import {
   dineroQueDa,
   duraderos,
+  leyQuePacta,
   escalaDe,
   fuerzaDe,
   inmediatos,
@@ -58,7 +63,7 @@ export interface Acuerdo {
   efectos: EfectosDuraderos;
   /** Con quién se firmó: si es un ministro y se va, se acaba. */
   semilla?: number;
-  /** Lo que ha subido la producción: se pierde al acabar un acuerdo de comercio. */
+  /** Lo que subió la producción con un acuerdo comercial de los de antes (hasta la Fase 57): se pierde al acabar. */
   produccion?: { propia: number; otra: number };
   /** Lo que se pagó, y cuándo se publica, si se publica. */
   dinero?: number;
@@ -190,7 +195,7 @@ export function firmar(
   const { id } = personaje;
   const { fecha } = partida;
   const d = pide ? PETICION[pide] : null;
-  const fuerza = pide ? fuerzaDe(partida, personaje, pide, { pendientes: false }) : 1;
+  const fuerza = pide ? fuerzaDe(partida, personaje, pide) : 1;
   const deUnaVez = d ? inmediatos(d, fuerza) : {};
   const recibe = pide ? dineroQueDa(partida, personaje, pide) : 0;
   const riesgo = riesgoDePublicarse(partida, personaje, dinero);
@@ -199,11 +204,7 @@ export function firmar(
   const otro = personaje.clase === 'lider' ? partida.paises[personaje.pais]! : null;
   if (otro) otro.tesoreria += dinero;
   const tipo =
-    pide === 'comercio'
-      ? 'firmaComercial'
-      : pide === 'frenarSalidas' || pide === 'trabajadores'
-        ? 'firmaMigratoria'
-        : 'acuerdoReunion';
+    pide === 'frenarSalidas' || pide === 'trabajadores' ? 'firmaMigratoria' : 'acuerdoReunion';
   const hecho = contar(partida, tipo, personaje, {
     popularidad: deUnaVez.popularidad ?? 0,
     coste: dinero,
@@ -212,6 +213,12 @@ export function firmar(
     ...(pide ? { pide } : {}),
   });
   aplicar(partida, personaje, deUnaVez, hecho.id);
+  // (Un tratado de libre comercio: se abre la negociación, con más ganas.)
+  if (pide === 'comercio') abrirPorAcuerdo(partida, personaje.pais);
+  // (El pacto de una ley: vale para la que se ha llevado a la reunión.)
+  const ley = leyQuePacta(pide);
+  if (ley) pactar(estado, ley, id as Agente, fecha);
+  if (id === 'sindicatos') desconvocarPorPacto(partida, pide);
   if (recibe > 0 && otro) {
     if (d!.prestamo) {
       const { presupuesto } = estado;
@@ -232,14 +239,6 @@ export function firmar(
         hasta: sumarMeses(fecha, d.meses),
         efectos: duraderos(d, personaje, fuerza),
         ...(personaje.clase === 'ministro' ? { semilla: personaje.semilla } : {}),
-        ...(pide === 'comercio'
-          ? {
-              produccion: {
-                propia: deUnaVez.produccion ?? 0,
-                otra: deUnaVez.produccionOtro ?? 0,
-              },
-            }
-          : {}),
         ...(dinero > 0 ? { dinero } : {}),
         ...(riesgo > 0 && azar.probabilidad(riesgo)
           ? { sale: sumarMeses(fecha, azar.entero(min, max)) }

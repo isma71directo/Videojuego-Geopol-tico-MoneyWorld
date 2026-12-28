@@ -167,6 +167,8 @@ const FUENTES_ELECTRICAS: readonly [string[], string][] = [
 const twh = (valor: number): string => `${decimal1.format(valor)} TWh`;
 
 export interface OpcionesFicha {
+  /** En una partida, los datos del resumen que ya no son los de 2010 (el PIB y el PIB por habitante). */
+  deAhora?: Readonly<Record<string, number>>;
   /** Lo que piensa quien lo gobierna y el botón para reunirse (tarea f34-t3). */
   reunirse?: () => HTMLElement | null;
   gobiernos?: ConjuntoGobiernos | null;
@@ -179,6 +181,10 @@ export interface OpcionesFicha {
   economiaEnVivo?: FuenteEconomia;
   /** Y su presupuesto (tarea f17-t4), debajo de la economía. */
   presupuestoEnVivo?: FuentePresupuesto;
+  /** Las organizaciones en las que está (Fase 61), al final del resumen. */
+  organizaciones?: () => HTMLElement[];
+  /** Y sus sectores más grandes (Fase 52), entre la economía y el presupuesto. */
+  sectores?: () => HTMLElement[];
   /** Para compararlo con el propio (cómo se llama y qué hacer): tarea f26-t3. */
   comparar?: { con: string; alPulsar: () => void };
   /** Y lo que le pasa y decide (tarea f23-t4), en su pestaña. */
@@ -324,6 +330,7 @@ function pestanaResumen(
   conjunto: ConjuntoPaises,
   gobiernos: ConjuntoGobiernos | null | undefined,
   fondo: string,
+  organizaciones: HTMLElement[] = [],
 ): Hijo[] {
   return [
     ...bloqueGobierno(pais, conjunto, gobiernos, fondo),
@@ -334,6 +341,7 @@ function pestanaResumen(
       filaTexto(t('juego.mapa.pais.region'), pais.regionNombre),
       filaTexto(t('juego.mapa.pais.nivelRenta'), t('juego.mapa.pais.renta.' + pais.nivelRenta)),
       ...CAMPOS_RESUMEN.map((campo) => filaDato(pais, conjunto, campo)),
+      ...organizaciones,
     ),
   ];
 }
@@ -409,7 +417,13 @@ export function contenidoPanel(
         id: 'resumen',
         titulo: t('juego.mapa.pais.pestanas.resumen'),
         contenido: () =>
-          pestanaResumen(pais, conjunto, opciones.gobiernos, opciones.colorPais ?? '#3a4a66'),
+          pestanaResumen(
+            { ...pais, datos: { ...pais.datos, ...opciones.deAhora } },
+            conjunto,
+            opciones.gobiernos,
+            opciones.colorPais ?? '#3a4a66',
+            opciones.organizaciones?.(),
+          ),
       },
       {
         id: 'economia',
@@ -420,6 +434,7 @@ export function contenidoPanel(
                 // En la ficha, estrecha, el gráfico se dibuja más estrecho para que se lea.
                 opciones.comparar ? botonComparar(opciones.comparar) : null,
                 bloqueEconomia(opciones.economiaEnVivo, { anchoGrafico: 340 }).elemento,
+                ...(opciones.sectores?.() ?? []),
                 ...(opciones.presupuestoEnVivo
                   ? [bloquePresupuesto(opciones.presupuestoEnVivo, { anchoGrafico: 340 }).elemento]
                   : []),

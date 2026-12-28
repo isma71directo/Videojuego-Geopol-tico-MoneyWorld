@@ -11,6 +11,7 @@
  *
  * Motor puro, sin interfaz; parámetros en src/sim/config/impuestos.json.
  */
+import { arancelComun2010 } from './tratados';
 import config from './config/impuestos.json';
 import type { NivelRenta } from './economia';
 import type { Ingreso, Ministerio } from './presupuesto';
@@ -305,6 +306,14 @@ export function efectoEnServicio(i: ImpuestosPais, ministerio: Ministerio): numb
 const serviciosDeAhora = (i: ImpuestosPais): Partial<Record<Ministerio, number>> =>
   Object.fromEntries([...conServicio.keys()].map((m) => [m, sumaServicio(i, m)]));
 
+/** Lo que paga cada enfermo de lo que cuesta su atención (%); 0 si no hay copago sanitario. */
+export const tipoDelCopago = (i: ImpuestosPais): number =>
+  i.activos.copagoSanitario ? (i.simples.copagoSanitario ?? 0) : 0;
+
+/** Lo que paga cada universitario de lo que cuesta su plaza (%); 0 si no hay tasas. */
+export const tasaUniversitaria = (i: ImpuestosPais): number =>
+  i.activos.tasasUniversitarias ? (i.simples.tasasUniversitarias ?? 0) : 0;
+
 /** El tipo efectivo de cada categoría de ingresos, con los impuestos de ahora. */
 export function tiposDeLosImpuestos(i: ImpuestosPais): Record<Ingreso, number> {
   return Object.fromEntries(
@@ -377,7 +386,7 @@ export function parametrosDe2010(id: string, nivel: NivelRenta): ParametrosImpue
       lujo: 0,
       carbono: tiene('carbono'),
       residuos: base.residuos,
-      aranceles: base.aranceles,
+      aranceles: arancelComun2010(id) ?? base.aranceles,
       turistica: tiene('turistica'),
       financiera: 0,
       ...suyas,
@@ -472,6 +481,19 @@ export function ampliarImpuestos(
 }
 
 /**
+ * Los de una partida anterior a la v0.58: los países de una unión aduanera pasan a cobrar el arancel
+ * de su unión, y siguen recaudando lo mismo.
+ */
+export function igualarArancel(i: ImpuestosPais, id: string): void {
+  const comun = arancelComun2010(id);
+  const deNivel = config.tiposPorNivel[i.nivel].aranceles;
+  if (comun === undefined || comun === deNivel || i.simples.aranceles !== deNivel) return;
+  const recauda = tiposDeLosImpuestos(i).aranceles - i.resto.aranceles;
+  i.simples.aranceles = comun;
+  if (i.activos.aranceles) estrenar2010(i, 'aranceles', recauda);
+}
+
+/**
  * Sube (o baja) todos los tipos por igual: lo que hace el ajuste de un rescate y la IA. Con `tope`,
  * no sube los que ya pasan de esa parte de su pico (subirlos apenas daría dinero).
  */
@@ -488,7 +510,8 @@ export function multiplicarTipos(i: ImpuestosPais, factor: number, tope = Infini
     for (const k of Object.keys(tipos)) tipos[k] = por(tipos[k]!, DEFINICIONES[grupo].maximo);
   }
   for (const k of Object.keys(i.simples) as ImpuestoSimple[]) {
-    if (cabe(k)) i.simples[k] = por(i.simples[k]!, DEFINICIONES[k].maximo);
+    // (Los aranceles son cosa de la política comercial: Fase 57.)
+    if (k !== 'aranceles' && cabe(k)) i.simples[k] = por(i.simples[k]!, DEFINICIONES[k].maximo);
   }
 }
 
@@ -593,6 +616,8 @@ export function avanzarEstrenos(i: ImpuestosPais): void {
   }
 }
 
+/** Los que se deciden en otra pantalla: los aranceles, con el comercio (Fase 57). */
+export const DECIDIDOS_APARTE: ReadonlySet<Impuesto> = new Set(['aranceles']);
 /** Meses que tarda en ponerse en marcha un impuesto nuevo. */
 export const MESES_CREAR = config.mesesCrear;
 

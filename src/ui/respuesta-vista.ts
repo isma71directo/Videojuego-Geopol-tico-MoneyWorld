@@ -4,9 +4,11 @@
  * pide ayuda a otros países o se decide qué hacer con una protesta; en las de otros países se
  * mandan dinero y efectivos. Antes de decidir se ve qué se consigue: lo calcula el motor.
  */
+import { escenaHuelga } from '../av/escena-huelga';
 import { icono } from '../av/iconos';
 import { formatearFechaLarga } from '../compartido/fechas';
 import { dineroConSigno, dolares, enteros, textoTipo } from '../compartido/formato';
+import { maquetaObra } from '../av/maqueta-obra';
 import { t } from '../i18n';
 import type { Acontecimiento, PaisConDatos } from '../sim/acontecimientos';
 import {
@@ -63,6 +65,8 @@ import {
   titularDe,
 } from './hechos-vista';
 import { ICONO_ACCION } from './iconos-acciones';
+import { mudanzaDe } from './mudanzas-mapa';
+import { escenaSecreta } from './momento-secreto';
 import { nombreMinisterio } from './nombres-gobierno';
 import { elementoDeMinisterio, nombreElemento } from './secciones';
 import './estilos/ministerio.css';
@@ -76,6 +80,8 @@ export interface FuenteRespuestas {
   verEnElMapa?: (hecho: Acontecimiento) => void;
   /** Dibuja en el mapa el contagio de una crisis. */
   verContagio?: (hecho: Acontecimiento) => void;
+  /** La pantalla donde se decide o se ve más de esto, si la tiene (tarea f60-t4). */
+  verMas?: (hecho: Acontecimiento) => { texto: string; alPulsar: () => void } | undefined;
   /** Abre una acción de un ministerio (tarea f33-t2). */
   verAccion?: (accion: TipoAccion) => void;
 }
@@ -284,7 +290,7 @@ function eleccionPropia(hecho: Acontecimiento, estado: PaisConDatos): Hijo[] {
                 ...(previsto.deriva && previsto.riesgo > 0
                   ? [
                       t(
-                        `juego.respuesta.protesta.${previsto.deriva === hecho.tipo ? 'repite' : 'riesgo'}`,
+                        `juego.respuesta.protesta.${previsto.deriva === hecho.tipo ? 'repite' : hecho.empresa ? 'seVa' : 'riesgo'}`,
                         {
                           parte: redondo(previsto.riesgo * 100),
                           tipo: t(`juego.hechos.tipos.${previsto.deriva}.nombre`).toLowerCase(),
@@ -543,10 +549,25 @@ function verEnElMapa(hecho: Acontecimiento): HTMLElement | null {
     icono('mundo'),
     t('juego.noticias.verMapa'),
   );
-  boton.addEventListener('click', () => ir(hecho));
+  boton.addEventListener('click', () => {
+    // (El viaje de una empresa cruza el mapa: la ventana lo taparía.)
+    if (mudanzaDe(hecho)?.de) abierta?.ventana.cerrar(true);
+    ir(hecho);
+  });
   return boton;
 }
 
+/** El botón que lleva a la pantalla de lo que se cuenta. */
+function verMas(hecho: Acontecimiento): HTMLElement | null {
+  const mas = fuente!.verMas?.(hecho);
+  if (!mas) return null;
+  const boton = el('button', { class: 'boton respuesta__mas', type: 'button' }, mas.texto);
+  boton.addEventListener('click', () => {
+    abierta?.ventana.cerrar(true);
+    mas.alPulsar();
+  });
+  return boton;
+}
 /** Dibuja el contagio en el mapa y cierra la ventana, que lo taparía. */
 function verContagio(hecho: Acontecimiento): void {
   abierta?.ventana.cerrar(true);
@@ -598,6 +619,18 @@ function accionesAnte(hecho: Acontecimiento): HTMLElement | null {
   );
 }
 
+/** La maqueta de la obra de la que se habla. */
+function maquetaDelHecho({ tipo, infraestructuras: i }: Acontecimiento): HTMLElement[] {
+  if (!i?.que || (tipo !== 'inauguracion' && tipo !== 'obraCorrupta')) return [];
+  return [
+    el(
+      'div',
+      { class: 'respuesta__maqueta' },
+      maquetaObra(i.que, 0.6, tipo === 'inauguracion' ? 'terminada' : 'parada'),
+    ),
+  ];
+}
+
 /** El contenido de la ventana de un hecho. */
 export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   const estado = fuente!.partida.paises[hecho.pais] as PaisConDatos;
@@ -606,6 +639,18 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
   return el(
     'div',
     { class: 'respuesta', 'data-hecho': hecho.id },
+    // (Una huelga, con la calle ese día: tarea f38-t3.)
+    hecho.tipo === 'huelga'
+      ? escenaHuelga({
+          pais: hecho.pais,
+          alcance: hecho.huelga?.alcance ?? 'general',
+          apoyo: hecho.huelga?.apoyo ?? 0.17 * hecho.intensidad,
+        })
+      : null,
+    // (Lo que hacen los servicios secretos, de noche: tarea f60-t4.)
+    escenaSecreta(hecho),
+    // (Una obra que se inaugura, o con un caso de corrupción, con su maqueta: tarea f43-t3.)
+    ...maquetaDelHecho(hecho),
     el(
       'div',
       { class: 'respuesta__cabecera' },
@@ -661,6 +706,7 @@ export function contenidoRespuesta(hecho: Acontecimiento): HTMLElement {
               ? crisisAjena(hecho)
               : []),
     accionesAnte(hecho),
+    verMas(hecho),
     listaDeContagio(hecho, fuente!.verContagio && verContagio),
     aDondeHuyen(hecho, fuente!.verContagio && (() => verContagio(hecho))),
     verEnElMapa(hecho),

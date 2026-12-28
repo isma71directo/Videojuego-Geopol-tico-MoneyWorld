@@ -44,6 +44,10 @@ const GENERAL = GRUPOS.get('GBR')!;
 /** ¿Hay nombres propios de este país? */
 export const tieneNombres = (pais: string): boolean => GRUPOS.has(pais);
 
+/** Los apellidos de un país. */
+export const apellidosDe = (pais: string): readonly string[] =>
+  (GRUPOS.get(pais) ?? GENERAL).apellidos;
+
 /** Un número a partir de un texto (siempre el mismo), para sembrar el azar. */
 export function numeroDe(texto: string): number {
   let n = 2166136261;

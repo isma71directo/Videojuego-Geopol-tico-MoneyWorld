@@ -24,6 +24,7 @@ import {
   conImpuesto,
   DEFINICIONES,
   GRUPOS,
+  DECIDIDOS_APARTE,
   IMPUESTOS,
   picoDe,
   propuestaDe,
@@ -34,6 +35,7 @@ import {
   type Impuesto,
   type ImpuestosPais,
 } from './impuestos';
+import { votosPorVigilar } from './efectos-secretos';
 import { votosDelGobierno } from './ministros';
 import type { EstadoPais, Partida } from './partida';
 import {
@@ -78,7 +80,21 @@ export interface Votacion {
 export type LeyBanco = 'bancoIndependiente' | 'bancoIntervenido';
 /** Las leyes que no son de impuestos. */
 export type LeyVotada =
-  LeyBanco | 'salidaUnion' | 'fusionMinisterios' | 'migracion' | 'familias' | TipoLey;
+  | LeyBanco
+  | 'salidaUnion'
+  | 'fusionMinisterios'
+  | 'migracion'
+  | 'familias'
+  | 'laboral'
+  | 'pensiones'
+  | 'sanidad'
+  | 'educacion'
+  | 'industria'
+  | 'tiendas'
+  | 'empresas'
+  | 'tratado'
+  | 'pacto'
+  | TipoLey;
 
 export type FactorVoto =
   | 'base'
@@ -95,11 +111,14 @@ export type FactorVoto =
   | 'gobierno'
   | 'oposicion'
   | 'acuerdos'
+  | 'vigilada'
   | 'medida'
   | 'ministro'
   | 'urgencia'
   | 'campana'
   | 'coste'
+  | 'pacto'
+  | 'huelga'
   | 'crisis';
 
 /** Lo que se sabe antes de votar. */
@@ -178,7 +197,7 @@ export function cambiosValidos(
   return cambios.filter((cambio): cambio is CambioImpuesto => {
     if (!('impuesto' in cambio)) return false;
     const k = cambio.impuesto;
-    if (!IMPUESTOS.includes(k) || vistos.has(k)) return false;
+    if (!IMPUESTOS.includes(k) || DECIDIDOS_APARTE.has(k) || vistos.has(k)) return false;
     const vale =
       cambio.tipo === 'crearImpuesto'
         ? !impuestos.activos[k] && sePuedeCrear(impuestos, k)
@@ -245,7 +264,7 @@ function reaccionALosCambios(
 
 /** Cuántos votarían a favor, y por qué. */
 function apoyoA(
-  estado: Pick<EstadoPais, 'popularidad' | 'gabinete' | 'reuniones'>,
+  estado: Pick<EstadoPais, 'popularidad' | 'gabinete' | 'reuniones' | 'secretos'>,
   camara: Camara,
   cuentas: { deficit: number; pib: number },
   reaccion: Reaccion & { dinero: number },
@@ -276,6 +295,8 @@ function apoyoA(
     // (Lo que piensa la oposición: tarea f34-t1.)
     { factor: 'oposicion', valor: estado.reuniones?.votos?.oposicion ?? 0 },
     { factor: 'acuerdos', valor: estado.reuniones?.votos?.acuerdos ?? 0 },
+    // (Y lo que se sabe de ella, si se la vigila: Fase 60.)
+    { factor: 'vigilada', valor: votosPorVigilar(estado) },
     { factor: 'cansancio', valor: -camara.cansancio },
     ...propios,
   ];
@@ -514,6 +535,7 @@ export function impuestoNuevoDeLaIa(
   const posibles = IMPUESTOS.filter(
     (k) =>
       !impuestos.activos[k] &&
+      !DECIDIDOS_APARTE.has(k) &&
       sePuedeCrear(impuestos, k) &&
       typeof valorDelImpuesto(impuestos, k) === 'number' &&
       votoDe(k) <= votoMaximo,

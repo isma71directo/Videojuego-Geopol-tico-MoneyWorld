@@ -1,0 +1,311 @@
+/* Los grandes encargos de otros países (0.60.2). */
+.encargos__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+}
+
+.encargos__cabecera > div:not([class]) {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 0.15rem;
+}
+
+.encargos__cabecera strong {
+  font-size: 1.15rem;
+}
+
+.encargos__icono {
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--acento);
+}
+
+.encargos__icono svg {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.encargos__dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+.encargos__apoyo,
+.encargos__previsto {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.encargos h5 {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.encargos__marca small {
+  color: var(--texto-suave);
+}
+
+.encargos__rivales,
+.encargos__obras,
+.encargos__saben,
+.encargos__porque ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.encargos__rivales li {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(0, 1.6fr) 3.2rem;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.encargos__rivales strong {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.encargos__rivales [data-propio] {
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.encargos__barra {
+  display: block;
+  block-size: 8px;
+  border-radius: 4px;
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+
+.encargos__barra i {
+  display: block;
+  inline-size: calc(100% * var(--n, 0));
+  block-size: 100%;
+  border-radius: 4px;
+  background: var(--texto-suave);
+  transition: inline-size 0.25s ease;
+}
+
+.encargos__rivales [data-propio] .encargos__barra i,
+.encargos__obra .encargos__barra i,
+.encargos__saben [data-puede] .encargos__barra i {
+  background: var(--acento);
+}
+
+.encargos__porque summary {
+  cursor: pointer;
+  color: var(--texto-suave);
+}
+
+.encargos__porque ul {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.3rem 1.5rem;
+  margin-block-start: 0.5rem;
+}
+
+.encargos__porque li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.encargos [data-tono='bien'] {
+  color: var(--hecha);
+}
+
+.encargos [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.encargos__enviada {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.encargos__enviada svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--hecha);
+}
+
+/* El dibujo de cada obra se va llenando de abajo arriba. */
+.encargos__obras > li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.encargos__obras > li[data-estado='problema'] {
+  border-color: var(--en-curso);
+}
+
+.encargos__obras .encargos__barra {
+  background: var(--panel-1);
+}
+
+.encargos__dibujo {
+  position: relative;
+  display: block;
+  inline-size: 52px;
+  block-size: 52px;
+  color: var(--borde);
+}
+
+.encargos__dibujo svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.encargos__dibujo svg:last-child {
+  color: var(--acento);
+  clip-path: inset(var(--hecho, 100%) 0 0 0);
+}
+
+[data-estado='hecha'] .encargos__dibujo svg:last-child {
+  color: var(--hecha);
+}
+
+.encargos__obra {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.encargos__obra small {
+  color: var(--texto-suave);
+}
+
+.encargos__obras .gob__cifras {
+  grid-column: 2 / -1;
+  order: 4;
+}
+
+.encargos__dejar {
+  justify-self: end;
+}
+
+.encargos__problema {
+  display: grid;
+  gap: 0.6rem;
+  grid-column: 1 / -1;
+  order: 5;
+}
+
+.encargos__problema p {
+  margin: 0;
+}
+
+.encargos__problema p svg {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-inline-end: 0.4rem;
+  vertical-align: -3px;
+  color: var(--en-curso);
+}
+
+.encargos__problema em {
+  color: var(--texto-suave);
+}
+
+.encargos__salidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.encargos__salida {
+  display: grid;
+  flex: 1 1 170px;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0.25rem 0.6rem;
+  align-content: start;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--panel-1);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.encargos__salida:hover:not(:disabled) {
+  border-color: var(--acento);
+}
+
+.encargos__salida:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.encargos__salida svg {
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--acento);
+}
+
+.encargos__salida small {
+  grid-column: 2;
+}
+
+.encargos__saben {
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 0.45rem 1.5rem;
+}
+
+.encargos__saben li {
+  display: grid;
+  grid-template-columns: 22px minmax(130px, 1fr) minmax(60px, 1fr) 2rem;
+  gap: 0.15rem 0.6rem;
+  align-items: center;
+}
+
+.encargos__saben li svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+.encargos__saben li:not([data-puede]) {
+  color: var(--texto-suave);
+}
+
+.encargos__saben li:not([data-puede]) svg {
+  color: var(--texto-suave);
+}
+
+.encargos__saben strong {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.encargos__saben small {
+  grid-column: 2 / -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .encargos__barra i {
+    transition: none;
+  }
+}

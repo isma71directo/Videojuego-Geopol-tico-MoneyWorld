@@ -1,0 +1,67 @@
+{
+  "$comentario": "El contraespionaje (Fase 60): los agentes de otros países en el del jugador, lo que hacen, cómo se descubren y qué se hace con ellos.",
+  "$comentarioAjenas": "Las redes de otros países. «cuantas»: una parte fija y otra que crece con la raíz de lo que pesa el país en el mundo, y el máximo. «nueva»: la probabilidad al mes de que llegue otra si faltan. «agentes»: cuántos son. «nivel»: desde qué nivel del servicio espía un país a otro. «interes»: lo que cuenta llevarse mal (desde qué relación), ser vecinos y pesar en el mundo.",
+  "ajenas": {
+    "cuantas": [1, 5.5, 4],
+    "nueva": 0.045,
+    "agentes": [2, 6],
+    "nivel": 42,
+    "interes": { "fijo": 0.05, "desde": 25, "mal": 1.4, "vecino": 0.35, "peso": 0.9 }
+  },
+  "$comentarioBusca": "La probabilidad al mes de descubrir una red: una parte fija y otra que crece con los agentes que protegen el país («por» agentes, la mitad de lo que falta hasta «tope») y con lo bueno que es el servicio frente al otro.",
+  "busca": { "fija": 0.006, "tope": 0.1, "por": 9, "maximo": 0.18 },
+  "$comentarioAtaca": "La probabilidad al mes de que una red intente algo, y cuántas veces más si se llevan muy mal (por debajo de «mal»). «frena»: lo que baja la probabilidad de que salga bien con muchos agentes que protegen el país. «autor»: la probabilidad de saber quién ha sido (una parte fija, y otra por los agentes que protegen el país), y cuántas veces más si sale mal. «tipos»: lo que intenta según la relación (de menos a más): cuánto pesa cada cosa.",
+  "ataca": {
+    "mes": 0.017,
+    "mal": -20,
+    "veces": 1.9,
+    "frena": 0.35,
+    "autor": [0.14, 0.45, 1.5],
+    "tipos": {
+      "robarTecnologia": [1, 1.5, 3],
+      "desacreditar": [2, 1, 0],
+      "financiarOposicion": [1.4, 0.5, 0],
+      "sabotear": [1, 0.15, 0],
+      "ciberatacar": [2, 0.8, 0.1]
+    }
+  },
+  "$comentarioPierde": "Lo que se pierde si sale bien. «robarTecnologia»: la parte de la producción del país que se pierde porque sus empresas venden menos. «desacreditar»: la popularidad (de menos a más) y la imagen (puntos y meses). «financiarOposicion»: la popularidad y la fuerza de las protestas. «sabotear» y «ciberatacar»: la fuerza. «evita»: la popularidad que se gana al evitar un ataque sabiendo quién ha sido.",
+  "pierde": {
+    "robarTecnologia": 0.0006,
+    "desacreditar": { "popularidad": [-2, -4.5], "imagen": [-1.5, 18] },
+    "financiarOposicion": { "popularidad": -2, "protesta": [2, 3] },
+    "sabotear": [2, 3],
+    "ciberatacar": [2, 4],
+    "evita": 0.6
+  },
+  "$comentarioHallazgo": "Una red descubierta: los días para decidir. «expulsar»: sin ruido; el otro país también quita agentes propios (parte de los contactos). «detener»: se cuenta y quedan presos; sube la popularidad, empeora la relación y puede subir la presión. «vigilar»: no se dice nada; ocupa agentes, se saben cosas de ese país como si hubiera contactos («contactos») y lo que intente sale mal, pero cada mes pueden darse cuenta («fuga»).",
+  "hallazgo": {
+    "dias": 15,
+    "expulsar": { "relacion": -2, "meses": 18, "popularidad": 0.4, "contactos": 0.15 },
+    "detener": {
+      "relacion": -8,
+      "meses": 36,
+      "popularidad": 1.6,
+      "imagen": [0.6, 18],
+      "suya": [-1.5, 24],
+      "responde": 0.3
+    },
+    "vigilar": { "agentes": 2, "contactos": 42, "fuga": 0.035 }
+  },
+  "$comentarioOfensa": "Los meses que un ataque o una red descubierta sirven de motivo para presionar a ese país; y los meses que no vuelve a espiar si cede.",
+  "ofensa": { "meses": 12, "promete": 36 },
+  "$comentarioPresos": "Los agentes presos: los meses hasta que los sueltan. «canje»: lo que mejora la relación al cambiarlos (puntos y meses). «soltar»: lo mismo al soltarlos sin nada a cambio, y la popularidad. «traer»: pagar para que vuelvan los propios: dólares por agente (en un país que produce un billón) y desde qué relación aceptan.",
+  "presos": {
+    "meses": 48,
+    "canje": [4, 30],
+    "soltar": [5, 30, -0.7],
+    "traer": { "cuesta": 45000000, "desde": -35, "popularidad": 0.5 }
+  },
+  "$comentarioIa": "Lo que se hacen los demás entre sí: la probabilidad al mes, la de que sean agentes detenidos (si no, una operación), lo que empeora la relación (puntos y meses) y la probabilidad de que suba la presión. «desde»: solo entre los que se llevan por debajo de esa relación.",
+  "ia": { "mes": 0.07, "detenidos": 0.6, "relacion": [-7, 36], "presion": 0.3, "desde": 5 },
+  "$comentarioHistoria": "Lo que pasó de verdad, si la partida sigue la historia.",
+  "historia": [
+    { "fecha": "2010-06-28", "de": "RUS", "a": "USA", "que": "detenidos", "agentes": 10 },
+    { "fecha": "2010-09-26", "a": "IRN", "que": "ciberatacar" }
+  ]
+}

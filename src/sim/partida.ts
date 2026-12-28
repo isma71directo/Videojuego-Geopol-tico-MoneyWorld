@@ -30,8 +30,52 @@ import { ponerAsesores } from './asesores';
 import type { DemografiaPais } from '../datos/paises';
 import type { Demografia } from './demografia';
 import type { Familias } from './familias';
+import { ponerLaboral, type Laboral } from './laboral';
+import type { Huelgas } from './huelgas';
 import type { Migracion } from './migracion';
+import { ponerPensiones, type Pensiones } from './pensiones';
 import { estrenarMigracion, estrenarPoblacion } from './poblacion';
+import { ponerRegiones, type Territorio } from './regiones';
+import { ponerEducacion, type Educacion } from './educacion';
+import { ponerConexion } from './transporte';
+import { ponerResiduos } from './residuos';
+import { ponerTelecom, type Telecom } from './telecom';
+import { ponerVivienda, type Vivienda } from './vivienda';
+import { ponerAgua, type Agua } from './agua';
+import { ponerMinerales, type MercadoDeMinerales } from './mercado-recursos';
+import { ponerEmpresas, type Empresas } from './empresas';
+import { ponerComercio, type ComercioPais } from './comercio';
+import type { Aduana } from './aranceles';
+import type { Contrato } from './contratos';
+import { ponerMercado, type MercadoMundial } from './mercado-mundial';
+import { ponerRutas, type Rutas } from './rutas';
+import { ponerDiplomacia } from './decidir-diplomacia';
+import type { Embajadas } from './embajadas';
+import type { Pacto } from './pactos-paises';
+import type { Tension } from './tension';
+import { ponerImagen, type ImagenPais } from './imagen';
+import { ponerAduanas } from './aduanas';
+import { ponerTiendas, type Tiendas } from './tiendas';
+import type { EstadoOrg, Org } from './organizaciones';
+import type { Convenio, MisionPaz, Votada } from './decidir-propuestas';
+import type { Castigo, PropuestaOrg } from './votos-organizaciones';
+import { ponerSecretos, type Secretos } from './secretos';
+import type { DiplomaciaPais } from './viajes';
+import { libertadesDe } from './relaciones';
+import type { Queja, Respuesta, Votacion } from './decidir-aranceles';
+import type { Sancion, Tratado, TratadoRoto } from './libre-comercio';
+import type { Propuesta } from './decidir-tratados';
+import type { Recuerdo } from './recuerdos';
+import type { Negociacion } from './negociar-tratados';
+import { ponerInversores, type Inversores } from './inversores';
+import { ponerRamas, type MundoRamas, type Ramas } from './ramas';
+import { ponerRecursos, type Recursos } from './recursos';
+import { ponerCombustibles, type MercadoDelMundo } from './combustibles';
+import { ponerEnergia, type Energia } from './energia';
+import { ponerInfraestructuras, type Infraestructuras } from './infraestructuras';
+import { ponerSanidad, type Sanidad } from './sanidad';
+import type { AlertaSanitaria } from './alerta-sanitaria';
+import type { Epidemia, EpidemiaPasada } from './epidemias';
 import type { DeudaAjena, PeticionHecha } from './deuda-ajena';
 import { ponerTenedores } from './quien-presta';
 import { ponerGabinetes, type Gabinete } from './ministros';
@@ -145,6 +189,62 @@ export interface Partida {
   informeVisto?: string;
   /** Lo que aún se puede atender, con su plazo. */
   emergencias?: { pais: string; hecho: string; limite: string }[];
+  /** El mercado del petróleo y del gas (Fase 47). */
+  combustibles?: MercadoDelMundo;
+  /** El precio de cada mineral en el mundo (Fase 51). */
+  minerales?: MercadoDeMinerales;
+  /** Lo que hacen todos los países en cada sector, lo que falta y lo que cuesta (Fase 52). */
+  ramas?: MundoRamas;
+  /** El precio en el mundo de cada producto que hace un sector, y las cosechas que lo cambian. */
+  mercado?: MercadoMundial;
+  /** Los canales y estrechos por los que van los barcos: su peligro, los cortes y los peajes. */
+  rutas?: Rutas;
+  /** Los contratos para vender un producto entre dos países (Fase 57). */
+  contratos?: Contrato[];
+  /** La política comercial de cada país o unión aduanera que ha cambiado algo (Fase 57). */
+  aduanas?: Record<string, Aduana>;
+  /** Las denuncias ante la Organización Mundial del Comercio, lo que se vota en cada unión y lo que van a responder los demás. */
+  quejas?: Queja[];
+  votaciones?: Votacion[];
+  responden?: Respuesta[];
+  /** Los tratados de libre comercio nuevos, los rotos, los que se negocian y las sanciones. */
+  tratados?: Tratado[];
+  rotos?: TratadoRoto[];
+  negociaciones?: Negociacion[];
+  /** Lo que se vota en una unión sobre tratados y sanciones. */
+  propuestas?: Propuesta[];
+  /** Con quién no se puede volver a negociar un tratado, y hasta cuándo. */
+  sinTrato?: Record<string, string>;
+  sanciones?: Sancion[];
+  /** Lo que recuerdan entre sí los demás países, por pares («FRA ITA»); lo del jugador, en sus reuniones (Fase 58). */
+  relaciones?: Record<string, Recuerdo[]>;
+  /** Las embajadas que han cambiado desde 2010 («ESP>FRA»): src/sim/embajadas.ts (Fase 59). */
+  embajadas?: Embajadas;
+  /** Los pactos entre países que hay en vigor: src/sim/pactos-paises.ts (Fase 59). */
+  pactos?: Pacto[];
+  /** Quién presiona a quién («FRA>IRN»), qué Estados en disputa reconoce cada uno desde 2010 («ESP>XKX») y qué relaciones rotas en 2010 se han recuperado («CUB USA»): src/sim/tension.ts. */
+  tension?: Record<string, Tension>;
+  reconocen?: Record<string, boolean>;
+  restablecidas?: string[];
+  /** Lo que ha cambiado en las organizaciones desde 2010 y los elegidos del Consejo de Seguridad: src/sim/organizaciones.ts (Fase 61). */
+  organizaciones?: Partial<Record<Org, EstadoOrg>>;
+  consejo?: Record<string, string>;
+  /** Lo que se vota en las organizaciones y lo que hay en vigor: src/sim/decidir-propuestas.ts. */
+  propuestasOrg?: PropuestaOrg[];
+  votadas?: Votada[];
+  castigos?: Castigo[];
+  misionesPaz?: MisionPaz[];
+  convenios?: Convenio[];
+  /** Lo que ha decidido la OPEP y quién saca más de lo pactado. */
+  opep?: { ritmo: -1 | 0 | 1; desde: string; trampa?: string[] };
+  /** Los castigados que han hecho lo que se les pedía («IRN nuclear»), los favores que debe el jugador y hasta cuándo, y lo que no se vuelve a proponer todavía. */
+  ceden?: Record<string, string>;
+  favores?: Record<string, string>;
+  pedidas?: Record<string, string>;
+  /** Las epidemias que hay en el mundo y las que ya han acabado (Fase 40). */
+  epidemias?: Epidemia[];
+  epidemiasPasadas?: EpidemiaPasada[];
+  contadorEpidemias?: number;
   /** Para dar a cada acontecimiento su identificador. */
   contadorHechos?: number;
   /** Lo que ha decidido el jugador y aún no ha usado ningún sistema (tarea f18-t3). */
@@ -169,6 +269,50 @@ export interface EstadoPais extends ValoresIniciales {
   migracion?: Migracion;
   /** Las medidas de población: ayudas por hijo, permisos, guarderías… (src/sim/familias.ts). */
   familias?: Familias;
+  /** Sus regiones, a dónde va la inversión y los planes en marcha (Fase 36). */
+  territorio?: Territorio;
+  /** La ley laboral y lo que ya ha cambiado (Fase 37). */
+  laboral?: Laboral;
+  /** Las huelgas convocadas en el país del jugador (Fase 38). */
+  huelgas?: Huelgas;
+  /** Su sistema de pensiones y el fondo de reserva (Fase 38). */
+  pensiones?: Pensiones;
+  /** El personal, las listas de espera y el modelo de su sanidad (Fase 39). */
+  sanidad?: Sanidad;
+  /** Los alumnos, los profesores y lo que se nota con los años (Fase 41). */
+  educacion?: Educacion;
+  /** Sus hospitales, colegios, universidades, prisiones y comisarías, por regiones (Fase 42). */
+  infraestructuras?: Infraestructuras;
+  /** La electricidad: lo que se gasta, lo que se produce y lo que se decide para las centrales (Fase 45). */
+  energia?: Energia;
+  /** Internet y las telecomunicaciones (Fase 48). */
+  telecom?: Telecom;
+  /** Las viviendas, los alquileres y las personas sin hogar (Fase 49). */
+  vivienda?: Vivienda;
+  /** La lluvia, los embalses, los acuíferos y el agua que falta (Fase 49). */
+  agua?: Agua;
+  /** Las minas, los bosques, la pesca y la tierra de cultivo (Fase 50). */
+  recursos?: Recursos;
+  /** Sus veintiocho sectores (Fase 52). */
+  ramas?: Ramas;
+  /** Sus grandes empresas (Fase 54). */
+  empresas?: Empresas;
+  /** Lo que atrae a las empresas de otros países y lo que se decide sobre ellas (Fase 55). */
+  inversores?: Inversores;
+  /** A quién vende y a quién compra, y lo que hace para vender más fuera (Fase 56). */
+  comercio?: ComercioPais;
+  /** Cómo se le ve en el mundo, y lo que se decide sobre ello (Fase 58). */
+  imagen?: ImagenPais;
+  /** Sus diplomáticos, sus visitas y sus cumbres (Fase 59); solo el país del jugador. */
+  diplomacia?: DiplomaciaPais;
+  /** Dónde se compra y con qué leyes (0.60.3); solo el país del jugador. */
+  tiendas?: Tiendas;
+  /** El servicio secreto del país del jugador (Fase 60). */
+  secretos?: Secretos;
+  /** Lo que nota de las organizaciones (Fase 61): la calma de una misión de paz y las normas de los bancos. */
+  orgs?: { calma?: number; bancos?: number };
+  /** Las medidas contra las epidemias y cómo están sus hospitales (Fase 40), mientras las hay. */
+  alerta?: AlertaSanitaria;
   /** Sus bancos, su regulación y el precio de su vivienda (Fase 28). */
   banca?: Banca;
   /** Los países que le han ayudado, y cuántas veces. */
@@ -307,15 +451,49 @@ export function crearPartida(
     paises: estados,
   };
   estrenarMigracion(partida, paises);
+  ponerRegiones(partida);
+  ponerLaboral(partida);
+  ponerPensiones(partida);
+  ponerSanidad(partida);
+  ponerEducacion(partida);
+  ponerInfraestructuras(partida);
+  ponerConexion(partida);
+  ponerEnergia(partida);
+  ponerCombustibles(partida);
+  ponerResiduos(partida.paises);
+  ponerTelecom(partida);
+  ponerAgua(partida);
+  ponerRecursos(partida);
+  ponerMinerales(partida);
   ponerBancos(partida, gobiernos);
   ponerMonedas(partida, paises);
   ponerBanca(partida, paises);
+  // (Con el precio de compra de cada país, que está en sus bancos.)
+  ponerVivienda(partida);
   ponerBolsas(partida, paises);
   ponerTenedores(partida);
   ponerGabinetes(partida, gobiernos);
   ponerAsesores(partida);
   ponerReuniones(partida);
+  ponerRamas(partida);
+  ponerEmpresas(partida);
+  ponerInversores(partida);
+  ponerElMundo(partida);
   return partida;
+}
+/**
+ * Lo que un país tiene con los demás: su comercio, los precios del mundo, las rutas por mar y su imagen. También completa las
+ * partidas guardadas antes de que existiera cada cosa.
+ */
+export function ponerElMundo(partida: Partida): void {
+  ponerComercio(partida);
+  ponerMercado(partida);
+  ponerRutas(partida);
+  ponerImagen(partida, libertadesDe);
+  ponerDiplomacia(partida);
+  ponerSecretos(partida);
+  ponerTiendas(partida);
+  ponerAduanas(partida);
 }
 
 /**

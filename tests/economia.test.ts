@@ -1,6 +1,23 @@
 /** Economía de cada país: producción por sector y demanda, mes a mes (tarea f15-t2). */
 import { readFileSync } from 'node:fs';
 import { ponerPoblacion } from '../src/sim/poblacion';
+import { ponerLaboral } from '../src/sim/laboral';
+import { ponerPensiones } from '../src/sim/pensiones';
+import { ponerRegiones } from '../src/sim/regiones';
+import { ponerEducacion } from '../src/sim/educacion';
+import { ponerCombustibles } from '../src/sim/combustibles';
+import { ponerResiduos } from '../src/sim/residuos';
+import { ponerTelecom } from '../src/sim/telecom';
+import { ponerAgua } from '../src/sim/agua';
+import { ponerEmpresas } from '../src/sim/empresas';
+import { ponerInversores } from '../src/sim/inversores';
+import { ponerRamas } from '../src/sim/ramas';
+import { ponerRecursos } from '../src/sim/recursos';
+import { ponerVivienda } from '../src/sim/vivienda';
+import { ponerEnergia } from '../src/sim/energia';
+import { ponerInfraestructuras } from '../src/sim/infraestructuras';
+import { ponerConexion } from '../src/sim/transporte';
+import { ponerSanidad } from '../src/sim/sanidad';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ConjuntoPaises } from '../src/datos/paises';
@@ -34,7 +51,7 @@ import {
 } from '../src/sim/presupuesto';
 import { completarMercado, sistemaMercado } from '../src/sim/deuda';
 import { paisCompleto } from './ayudas/pais-completo';
-import { crearPartida, FORMATO_PARTIDA } from '../src/sim/partida';
+import { crearPartida, FORMATO_PARTIDA, ponerElMundo } from '../src/sim/partida';
 import { ponerAsesores } from '../src/sim/asesores';
 import { ponerReuniones } from '../src/sim/reuniones';
 import { faltanGabinetes, ponerGabinetes } from '../src/sim/ministros';
@@ -363,6 +380,36 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerTenedores(cargada);
     // (Y los personajes con los que se reúne el jugador, Fase 34.)
     ponerReuniones(cargada);
+    // (Y sus regiones, Fase 36.)
+    ponerRegiones(cargada);
+    // (Y su ley laboral, Fase 37.)
+    ponerLaboral(cargada);
+    // (Y su sistema de pensiones, Fase 38.)
+    ponerPensiones(cargada);
+    // (Y su sanidad, Fase 39, y su educación, Fase 41.)
+    ponerSanidad(cargada);
+    ponerEducacion(cargada);
+    ponerInfraestructuras(cargada);
+    // (Y su electricidad, Fase 45.)
+    ponerEnergia(cargada);
+    // (Y su petróleo y su gas, Fase 47.)
+    ponerCombustibles(cargada);
+    ponerResiduos(cargada.paises);
+    // (E internet, Fase 48.)
+    ponerTelecom(cargada);
+    ponerConexion(cargada);
+    // (Y su vivienda, Fase 49.)
+    ponerVivienda(cargada);
+    ponerAgua(cargada);
+    ponerRecursos(cargada);
+    // (Y sus sectores, Fase 52.)
+    ponerRamas(cargada);
+    // (Y sus grandes empresas, Fase 54.)
+    ponerEmpresas(cargada);
+    // (Y lo que atraen a las de fuera, Fase 55.)
+    ponerInversores(cargada);
+    // (Y su comercio, Fase 56, y su imagen en el mundo, Fase 58.)
+    ponerElMundo(cargada);
     expect(cargada).toEqual(partida);
   });
 
@@ -430,6 +477,17 @@ describe('en la partida (tarea f15-t2)', () => {
     ponerTenedores(cargada);
     // (Y los personajes con los que se reúne el jugador, Fase 34.)
     ponerReuniones(cargada);
+    // (Y sus regiones, Fase 36.)
+    ponerRegiones(cargada);
+    // (Y su ley laboral, Fase 37.)
+    ponerLaboral(cargada);
+    // (Y su sistema de pensiones, Fase 38.)
+    ponerPensiones(cargada);
+    // (Y su sanidad, Fase 39, y su educación, Fase 41.)
+    ponerSanidad(cargada);
+    ponerEducacion(cargada);
+    ponerInfraestructuras(cargada);
+    ponerConexion(cargada);
     expect(cargada).toEqual(partida);
   });
 });

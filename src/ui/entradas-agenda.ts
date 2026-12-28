@@ -14,18 +14,31 @@ import {
   type FechaSenalada,
 } from '../sim/fechas-senaladas';
 import type { Firma } from '../sim/firmas';
+import { nombreDeHuelga } from './nombres-huelgas';
 import type { Partida } from '../sim/partida';
 import type { IdPersonaje } from '../sim/personajes';
 import type { Ministerio } from '../sim/presupuesto';
+import { aduanaDe } from '../sim/tratados';
 import { describirCambio, ES_DE_IMPUESTOS } from './cambios-presupuesto';
 import type { MarcaDia } from './componentes/calendario';
 import { propio } from './consejo-vista';
+import { mirarRelacion } from './diplomacia-vista';
 import { nombreDeLaAccion, nombrePais, titularDe } from './hechos-vista';
+import { describirArancel, nombreAduana } from './nombres-aranceles';
+import { describirPropuesta } from './nombres-tratados';
 import { elBancoInicial } from './nombres-banco';
+import { nombreSuceso } from './nombres-aduanas';
+import { nombreOperacion } from './nombres-secretos';
+import { bienEnFrase } from './nombres-bienes';
+import { encargoEnFrase } from './nombres-encargos';
+import { nombrePacto, temaDeCumbre } from './nombres-diplomacia';
+import { laOrg, mirarOrg, propuestaEnFrase } from './nombres-organizaciones';
+import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { elementoDeMinisterio } from './secciones';
 import { nombreDelTramite } from './tramites-vista';
+import { mirarPropuesta } from './votaciones-vista';
 
 const a = 'juego.reuniones.agenda';
 
@@ -43,6 +56,8 @@ export interface Entrada {
   firma?: Firma;
   /** Dónde se ve (o se decide) todo lo de esa fecha: «parlamento/hemiciclo». */
   ir?: string;
+  /** Lo que se deja a la vista antes de ir. */
+  mira?: (partida: Partida) => void;
   /** Lo que pasó, para abrirlo. */
   hecho?: Acontecimiento;
 }
@@ -67,8 +82,37 @@ const deLaCita = (cita: Cita): Entrada => ({
 });
 
 const ICONOS: Record<ClaseFecha, NombreIcono> = {
+  union: 'urna',
+  omc: 'ley',
+  propuesta: 'urna',
+  votacionOrg: 'urna',
+  reunionOrg: 'organizaciones',
+  tratado: 'tratado',
   votacion: 'urna',
   tribunales: 'ley',
+  huelga: 'megafono',
+  empresa: 'persiana',
+  proyecto: 'fabrica-fuera',
+  operacion: 'fusion',
+  mision: 'maletin',
+  visita: 'visita-oficial',
+  cumbre: 'cumbre',
+  invitacion: 'reloj-arena',
+  pacto: 'pacto',
+  mediacion: 'mediacion',
+  contrato: 'contrato',
+  finContrato: 'contrato',
+  concurso: 'concurso',
+  encargo: 'grua',
+  escandaloMarca: 'advertencia',
+  cadena: 'tienda',
+  secreta: 'espia',
+  caso: 'advertencia',
+  ajena: 'espia',
+  aduana: 'aduana',
+  problemaObra: 'advertencia',
+  finObra: 'grua',
+  oferta: 'reloj-arena',
   firma: 'contrato',
   tipos: 'banco',
   gobernador: 'banco',
@@ -81,9 +125,31 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   finAccion: 'ministros',
 };
 /** Las que son un plazo que se acaba. */
-const PLAZOS: ReadonlySet<ClaseFecha> = new Set(['promesa', 'peticion', 'respuesta']);
+const PLAZOS: ReadonlySet<ClaseFecha> = new Set([
+  'empresa',
+  'operacion',
+  'oferta',
+  'problemaObra',
+  'escandaloMarca',
+  'cadena',
+  'caso',
+  'ajena',
+  'aduana',
+  'promesa',
+  'peticion',
+  'invitacion',
+  'respuesta',
+]);
 
 /** Lo que cambia de una clase a otra: cómo se dice y a dónde lleva. */
+/** Dónde se contesta a cada cosa que piden. */
+const PESTANA_INVITA = {
+  visita: 'diplomacia/acciones',
+  cumbre: 'diplomacia/cumbres',
+  pacto: 'pactos/pactos',
+  apoyo: 'pactos/pactos',
+  extradita: 'pactos/pactos',
+} as const;
 function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> {
   const texto = (datos: Record<string, string | number> = {}, clase: string = x.clase): string =>
     t(`${a}.fechas.${clase}`, datos);
@@ -92,6 +158,163 @@ function detalleDe(x: FechaSenalada): Pick<Entrada, 'texto'> & Partial<Entrada> 
       return { texto: texto({ ley: nombreDelTramite(x.tramite) }), ir: 'parlamento/hemiciclo' };
     case 'tribunales':
       return { texto: texto({ ley: nombreDelTramite(x.tramite) }), ir: 'consejo/orden' };
+    case 'huelga':
+      return {
+        texto: texto({ huelga: nombreDeHuelga(x.huelga.alcance) }),
+        ir: 'trabajo/huelgas',
+      };
+    case 'empresa':
+      return { texto: texto({ empresa: nombreEmpresa(x.empresa) }), ir: 'sectores/empresas' };
+    case 'proyecto':
+      return { texto: texto({ empresa: nombreEmpresa(x.proyecto) }), ir: 'sectores/inversion' };
+    case 'operacion':
+      return { texto: texto({ empresa: nombreEmpresa(x.empresa) }), ir: 'sectores/inversion' };
+    case 'mision':
+      return {
+        texto: texto({ pais: nombrePais(x.mision.con) }),
+        ir: 'politicaComercial/mercados',
+      };
+    case 'visita':
+      return {
+        texto: texto({ pais: nombrePais(x.visita.con) }, `visita_${x.visita.sentido}`),
+        dias: x.visita.dias,
+        tono: 'cita',
+        ir: 'diplomacia/acciones',
+        mira: (partida) => mirarRelacion(partida, x.visita.con),
+      };
+    case 'cumbre':
+      return {
+        texto: texto({ pais: nombrePais(x.cumbre.sede), tema: temaDeCumbre(x.cumbre.tema) }),
+        dias: x.cumbre.dias,
+        tono: 'cita',
+        ir: 'diplomacia/cumbres',
+      };
+    case 'invitacion':
+      return {
+        texto: texto({ pais: nombrePais(x.invitacion.de) }),
+        ir: PESTANA_INVITA[x.invitacion.clase],
+        mira: (partida) => mirarRelacion(partida, x.invitacion.de),
+      };
+    case 'mediacion': {
+      const [uno, otro] = x.mediacion.entre;
+      return {
+        texto: texto({ a: nombrePais(uno), b: nombrePais(otro) }),
+        ...{ tono: 'cita' as const, ir: 'pactos/conflictos' },
+      };
+    }
+    case 'pacto': {
+      const { con, tipo } = x.trato;
+      return {
+        texto: texto({ pais: nombrePais(con), pacto: nombrePacto(tipo) }, `pacto_${x.que}`),
+        ...(x.que === 'contesta' ? {} : { tono: 'cita' as const }),
+        ir: 'pactos/pactos',
+        mira: (partida) => mirarRelacion(partida, con),
+      };
+    }
+    case 'contrato':
+    case 'finContrato': {
+      const { vende, compra, bien } = x.contrato;
+      const pais = nombrePais(vende === x.pais ? compra : vende);
+      return { texto: texto({ pais, bien: bienEnFrase(bien) }), ir: 'comercio/contratos' };
+    }
+    case 'oferta': {
+      const { con: quien, bien, concurso } = x.oferta;
+      return {
+        texto: texto(
+          { pais: nombrePais(quien), bien: bienEnFrase(bien) },
+          concurso ? 'ofertaConcurso' : undefined,
+        ),
+        ir: 'comercio/contratos',
+      };
+    }
+    case 'concurso': {
+      const { concurso } = x;
+      const { bien } = concurso;
+      const ajeno = 'con' in concurso;
+      return {
+        texto: texto(
+          { bien: bienEnFrase(bien), ...(ajeno ? { pais: nombrePais(concurso.con) } : {}) },
+          ajeno ? 'concursoAjeno' : 'concurso',
+        ),
+        ir: 'comercio/contratos',
+      };
+    }
+    case 'cadena':
+      return { texto: texto({ pais: nombrePais(x.cadena.de) }), ir: 'tiendas/tiendas' };
+    case 'ajena':
+      return { texto: texto({ pais: nombrePais(x.ajena.de) }), ir: 'secretos/contra' };
+    case 'secreta':
+    case 'caso': {
+      const { tipo } = x.clase === 'caso' ? x.caso : x.secreta;
+      return { texto: texto({ que: nombreOperacion(tipo) }), ir: 'secretos/marcha' };
+    }
+    case 'aduana':
+      return { texto: texto({ que: nombreSuceso(x.suceso) }), ir: 'rutas/aduanas' };
+    case 'escandaloMarca':
+      return { texto: texto({ bien: bienEnFrase(x.bien) }), ir: 'politicaComercial/marcas' };
+    case 'encargo':
+      return {
+        texto: texto({
+          pais: nombrePais(x.encargo.de),
+          encargo: encargoEnFrase(x.encargo.tipo),
+        }),
+        ir: 'comercio/encargos',
+      };
+    case 'problemaObra':
+    case 'finObra':
+      return {
+        texto: texto({ pais: nombrePais(x.obra.de), encargo: encargoEnFrase(x.obra.tipo) }),
+        ir: 'comercio/encargos',
+      };
+    case 'union':
+      return {
+        texto: texto({
+          union: nombreAduana(x.votacion.union),
+          cambio: describirArancel(x.votacion.cambio),
+        }),
+        ir: 'politicaComercial/politica',
+      };
+    case 'propuesta':
+      return {
+        texto: texto(
+          { union: nombreAduana(x.propuesta.union), cambio: describirPropuesta(x.propuesta.que) },
+          'union',
+        ),
+        ir: 'politicaComercial/tratados',
+      };
+    case 'tratado': {
+      const { entre, espera, hasta } = x.negociacion;
+      const clase = espera ? 'tratadoResponder' : hasta ? 'tratadoFirmar' : 'tratado';
+      return {
+        texto: texto({ con: nombreAduana(entre[1]) }, clase),
+        ir: 'politicaComercial/tratados',
+        ...(espera || hasta ? { tono: 'plazo' as const } : {}),
+      };
+    }
+    case 'votacionOrg':
+      return {
+        texto: texto({ org: laOrg(x.propuesta.org), que: propuestaEnFrase(x.propuesta) }),
+        ir: 'organizaciones/votaciones',
+        tono: 'cita',
+        mira: (partida) => mirarPropuesta(partida, x.propuesta.id),
+      };
+    case 'reunionOrg':
+      return {
+        texto: texto({ org: laOrg(x.org) }),
+        ir: 'organizaciones/resumen',
+        mira: (partida) => mirarOrg(partida, x.org),
+      };
+    case 'omc': {
+      const { queja } = x;
+      const suya = aduanaDe(queja.contra) === queja.contra ? queja.contra : aduanaDe(queja.contra);
+      return {
+        texto: texto(
+          { contra: nombreAduana(suya), de: nombreAduana(queja.de) },
+          queja.hasta ? 'omcPlazo' : 'omc',
+        ),
+        ir: 'politicaComercial/politica',
+      };
+    }
     case 'firma':
       return {
         texto: texto({

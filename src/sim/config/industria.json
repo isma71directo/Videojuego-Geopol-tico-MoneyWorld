@@ -1,0 +1,70 @@
+{
+  "sinPlan": [
+    "publicos",
+    "inmobiliario",
+    "comercio",
+    "mineria",
+    "petroleoGas",
+    "electricidad",
+    "agua",
+    "pesca",
+    "silvicultura"
+  ],
+  "clases": {
+    "moderniza": { "base": 0.1, "encaje": 0.72, "desde": 0.0015, "hasta": 1 },
+    "crea": { "base": -0.02, "encaje": 0.84, "desde": 0, "hasta": 0.006 },
+    "reconvierte": { "base": 0.4, "encaje": 0.24, "desde": 0.003, "hasta": 1 }
+  },
+  "tamanos": {
+    "pequeno": {
+      "anios": 4,
+      "moderniza": [0.03, 0.07],
+      "crea": [0.0008, 2.6],
+      "reconvierte": [0.014, 0.1]
+    },
+    "mediano": {
+      "anios": 6,
+      "moderniza": [0.048, 0.17],
+      "crea": [0.0022, 2.9],
+      "reconvierte": [0.022, 0.2]
+    },
+    "grande": {
+      "anios": 8,
+      "moderniza": [0.075, 0.32],
+      "crea": [0.005, 3.3],
+      "reconvierte": [0.034, 0.34]
+    }
+  },
+  "nota": {
+    "region": 0.2,
+    "arraigo": 0.12,
+    "servicio": 0.16,
+    "ministro": 0.6,
+    "refuerzo": 0.12,
+    "azar": 0.11,
+    "limites": [0.03, 0.97]
+  },
+  "region": { "conexion": 0.7, "renta": 0.22 },
+  "resultado": { "bien": 0.6, "regular": 0.42 },
+  "rinde": { "desde": 0.28, "ancho": 0.36, "limites": [0.08, 1.25] },
+  "vuelve": [0.35, 0.72, 0.8],
+  "curva": 1.5,
+  "seSabe": 12,
+  "refuerzo": 0.35,
+  "cancela": { "queda": 0.4, "popularidad": 1.2 },
+  "pierde": { "mal": 0.42, "regular": 0.56, "meses": [90, 300, 1200] },
+  "maximo": 4,
+  "recuerda": 120,
+  "espera": 24,
+  "popularidad": {
+    "region": 0.7,
+    "empleo": 45,
+    "reconvierte": 38,
+    "maxima": 2.5,
+    "alAcabar": { "bien": 1.6, "regular": 0.2, "mal": -1.8 }
+  },
+  "voto": { "base": 0.045, "porPopularidad": 0.035, "porCoste": 1.6, "porDeficit": 1.4 },
+  "empleo": { "dura": 60 },
+  "cierre": { "paro": 0.22, "maximo": 0.004, "popularidad": 0.7, "dura": 36 },
+  "ia": { "plan": 0.12, "yerra": 0.3, "saldo": -0.055, "maximo": 2, "cancela": 0.06 }
+}

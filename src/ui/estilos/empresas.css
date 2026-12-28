@@ -1,0 +1,296 @@
+/* Las grandes empresas (Fase 54). */
+.empresas .banco__panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* El emblema: la forma de color, el dibujo del sector y, alrededor, la parte del Estado. */
+.emblema {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--lado, 44px);
+  block-size: var(--lado, 44px);
+}
+
+.emblema > * {
+  grid-area: 1 / 1;
+}
+
+.emblema__anillo,
+.emblema__estado {
+  fill: none;
+  stroke: var(--borde);
+  stroke-width: 2;
+}
+
+.emblema__estado {
+  stroke: var(--acento);
+  stroke-width: 3.2;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.emblema__filo {
+  fill: none;
+  opacity: 0.65;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+
+.emblema > svg:first-child {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.emblema > svg:last-child {
+  inline-size: 44%;
+  block-size: 44%;
+  color: #fff;
+}
+
+.empresas__lista {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empresas__lista > li {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+.empresas__lista > li:has([aria-expanded='true']) {
+  border-color: var(--acento);
+}
+
+.empresas__fila {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: var(--radio-pequeno);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.empresas__fila:hover {
+  background: color-mix(in srgb, var(--acento) 10%, transparent);
+}
+
+.empresas__quien,
+.empresas__como {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.empresas__quien strong,
+.empresas__quien small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empresas__fila small {
+  color: var(--texto-suave);
+}
+
+.empresas__como {
+  justify-items: end;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.empresas__como [data-tono='mal'] {
+  color: var(--peligro);
+}
+
+.empresas__como small {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.empresas__salud {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.empresas__salud::before {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: 50%;
+  background: var(--texto-suave);
+  content: '';
+}
+
+.empresas__salud[data-salud='fuerte']::before {
+  background: var(--hecha);
+}
+
+.empresas__salud[data-salud='debil']::before {
+  background: var(--en-curso);
+}
+
+.empresas__salud[data-salud='crisis']::before {
+  background: var(--peligro);
+}
+
+.empresas__ficha,
+.empresas__bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.empresas__ficha {
+  padding: 0.4rem 0.75rem 0.85rem;
+}
+
+.empresas__bloque {
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid var(--borde);
+}
+
+.empresas__ficha h5 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.empresas__ficha .gob__nota,
+.empresas__salidas .gob__nota {
+  margin: 0;
+}
+
+/* Lo que suma y lo que resta: una barra a cada lado del centro. */
+.empresas__factores {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.86rem;
+  list-style: none;
+}
+
+.empresas__factores li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 3rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.empresas__factores strong {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.empresas__barra {
+  position: relative;
+  block-size: 0.6rem;
+  border-radius: 2px;
+  background: linear-gradient(var(--texto-suave), var(--texto-suave)) center / 1px 100% no-repeat
+    var(--superficie-2);
+}
+
+.empresas__barra i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: calc(50% * var(--n));
+  border-radius: 0 3px 3px 0;
+  background: var(--hecha);
+  transition: inline-size 0.5s ease;
+}
+
+.empresas__factores [data-tono='mal'] .empresas__barra i {
+  inset-inline: auto 50%;
+  border-radius: 3px 0 0 3px;
+  background: var(--peligro);
+}
+
+/* Una empresa sin dinero. */
+.empresas__crisis {
+  border-color: var(--peligro);
+}
+
+.empresas__cabeza {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.empresas__cabeza .gob__nota {
+  margin-block: 0.25rem 0;
+}
+
+.empresas__plazo {
+  overflow: hidden;
+  block-size: 0.45rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+}
+
+.empresas__plazo i {
+  display: block;
+  inline-size: calc(100% * var(--queda));
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--peligro);
+}
+
+.empresas__salidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empresas__salidas > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+}
+
+/* (Las cifras de cada salida, una por línea.) */
+.empresas__salidas > li .gob__cifras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem;
+  align-content: start;
+  font-size: 0.84rem;
+}
+
+.empresas__salidas > li .gob__cifras li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.empresas__salidas > li .gob__cifras strong {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblema__estado,
+  .empresas__barra i {
+    transition: none;
+  }
+}

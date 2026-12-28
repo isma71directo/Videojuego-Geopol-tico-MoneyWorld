@@ -18,8 +18,9 @@ export function personas(valor: number): string {
   return entero.format(valor);
 }
 
-/** 1427990000000 → «1,43 billones $»; 98381300000 → «98.381 M$». */
+/** 1427990000000 → «1,43 billones $»; 98381300000 → «98.381 M$»; −98381300000 → «−98.381 M$». */
 export function dolares(valor: number): string {
+  if (valor < 0) return `−${dolares(-valor)}`;
   if (valor >= 1e12) {
     return `${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(valor / 1e12)} billones $`;
   }
@@ -29,7 +30,7 @@ export function dolares(valor: number): string {
 
 /** Dinero con signo: −98381300000 → «−98.381 M$». */
 export function dineroConSigno(valor: number): string {
-  return `${valor < 0 ? '−' : ''}${dolares(Math.abs(valor))}`;
+  return dolares(valor);
 }
 
 /** 30658.7 → «30.659 $». */

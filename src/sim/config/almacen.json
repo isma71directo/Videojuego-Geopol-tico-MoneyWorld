@@ -1,0 +1,52 @@
+{
+  "$comentario": "Las reservas de productos del Estado (segunda mejora del comercio, 0.60.1): comprar, guardar, vender o sacar al país. «productos»: lo que se estropea cada mes (parte) y lo que cuesta guardarlo al año (parte de su precio).",
+  "productos": {
+    "cereales": [0.0006, 0.01],
+    "soja": [0.0006, 0.01],
+    "azucar": [0.0005, 0.01],
+    "aceites": [0.001, 0.012],
+    "cafe": [0.0008, 0.008],
+    "alimentos": [0.006, 0.03],
+    "carne": [0.006, 0.04],
+    "leche": [0.005, 0.03],
+    "fertilizantes": [0.0005, 0.012],
+    "medicinas": [0.01, 0.015],
+    "carburantes": [0.0005, 0.015],
+    "acero": [0.0002, 0.01],
+    "aluminio": [0.0001, 0.008],
+    "papel": [0.0006, 0.015],
+    "tejidos": [0.001, 0.02],
+    "plasticos": [0.0005, 0.02],
+    "chips": [0.012, 0.005]
+  },
+  "$comentarioLimites": "«meses»: los de consumo del país que caben, como mucho; «minimo»: lo que cabe en un país que gasta poco (dólares); «deUnaVez»: la parte de lo que se vende en el mundo en un año que se puede mover en una operación; «pequena»: lo que tiene que valer, como poco (dólares); «ordenes»: cuántas puede haber a la vez.",
+  "limites": {
+    "meses": 12,
+    "minimo": 60000000,
+    "deUnaVez": 0.02,
+    "pequena": 100000,
+    "ordenes": 8
+  },
+  "$comentarioPrecio": "«margen»: lo que se quedan los intermediarios al comprar y al vender; «empuja»: lo que mueve el precio del mundo comprar todo lo que se vende en un año (logaritmo).",
+  "precio": { "margen": 0.005, "empuja": 1 },
+  "$comentarioSuelta": "Sacar al país lo guardado. «meses»: en cuántos se reparte; «rebaja»: lo que se cobra de menos que en el mundo; «cesta»: lo que bajan los precios por cada parte de la producción que se saca al año, si se come, y lo demás; «maximo» y «tarda» (meses): hasta cuánto, y lo que tarda en notarse.",
+  "suelta": {
+    "meses": [3, 6, 12],
+    "rebaja": 0.15,
+    "cesta": [0.5, 0.15],
+    "maximo": 0.015,
+    "tarda": 3
+  },
+  "$comentarioGusto": "La popularidad al sacarlo: «desde»: lo que tiene que haber subido el precio en un año; «sube»: por cada 10 % y con un 10 % o más de lo que gasta el país; «maximo»; «productores»: lo que molesta a quienes lo producen si no está caro, por cada 10 % de lo que gasta el país; «espera»: los meses hasta que vuelve a contar.",
+  "gusto": { "desde": 0.05, "sube": 0.7, "maximo": 2.5, "productores": 0.4, "espera": 9 },
+  "$comentarioIa": "Los demás países con reservas: la probabilidad cada mes de que uno se mueva, desde cuánto más barato (o más caro) de lo normal, los meses de consumo que compra y los productos.",
+  "ia": {
+    "mes": 0.1,
+    "barato": -0.09,
+    "caro": 0.14,
+    "compra": [1, 3],
+    "tesoro": 8,
+    "paises": "CHN IND JPN KOR EGY SAU IDN RUS USA BRA TUR IRN DZA MEX PAK BGD",
+    "productos": ["cereales", "soja", "azucar", "aceites", "acero", "aluminio", "fertilizantes"]
+  }
+}

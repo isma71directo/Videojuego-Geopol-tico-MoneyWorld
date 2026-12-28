@@ -38,6 +38,7 @@ import {
 } from './migracion';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
+import { trabajoDelMes } from './pensiones';
 import { habitantesDe } from './presupuesto';
 import {
   conMigracionYDatos,
@@ -49,7 +50,14 @@ import {
 
 type EstadoConPoblacion = Pick<
   EstadoPais,
-  'economia' | 'presupuesto' | 'demografia' | 'migracion' | 'acciones' | 'familias' | 'reuniones'
+  | 'economia'
+  | 'presupuesto'
+  | 'demografia'
+  | 'migracion'
+  | 'acciones'
+  | 'familias'
+  | 'reuniones'
+  | 'pensiones'
 >;
 
 /** Lo que hace nacer y morir más o menos en un país ahora mismo. */
@@ -101,7 +109,8 @@ export function avanzarPoblacion(
     mundo && migracion
       ? mesDeMigracion(estado, mundo, costeDeAcoger(estado as EstadoPais))
       : migracionDelMes(demografia);
-  const porMedidas = mesDeFamilias(estado) + porRefugiados;
+  const porMedidas =
+    mesDeFamilias(estado) + porRefugiados + trabajoDelMes(estado.pensiones, demografia);
   if (mundo && migracion) notarElParo(estado, movimiento, porMedidas);
   pasarMeses(demografia, entornoDe(estado), movimiento);
   llevar(estado, antes, demografia, demografia, porMedidas);

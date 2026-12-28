@@ -35,6 +35,18 @@ export interface ServiciosPais {
   acciones?: Partial<Record<Ministerio, number>>;
   /** Y los acuerdos con los personajes (src/sim/reuniones.ts). */
   acuerdos?: Partial<Record<Ministerio, number>>;
+  /** Y lo propio de cada sistema: en la sanidad, el modelo y el personal que falta (src/sim/sanidad.ts). */
+  sistema?: Partial<Record<Ministerio, number>>;
+  /** Los puntos que suman o quitan la conexión a internet y los ciberataques (Fase 48). */
+  internet?: Partial<Record<Ministerio, number>>;
+  /** Y los que suma o quita lo que cuesta el alquiler, y los permisos para construir (Fase 49). */
+  casas?: Partial<Record<Ministerio, number>>;
+  /** Y la falta de agua y los ríos sucios (Fase 49). */
+  agua?: Partial<Record<Ministerio, number>>;
+  /** Y las minas, los bosques y los peces (Fase 50). */
+  recursos?: Partial<Record<Ministerio, number>>;
+  /** Y sus edificios: su estado y si caben los que los usan (src/sim/infraestructuras.ts). */
+  edificios?: Partial<Record<Ministerio, number>>;
   /** La popularidad que han quitado (o dado) hasta ahora, en puntos (src/sim/peso-servicios.ts). */
   notada?: number;
 }
@@ -131,7 +143,13 @@ export function calidadObjetivo(
   const tasas =
     (presupuesto.impuestos ? efectoEnServicio(presupuesto.impuestos, ministerio) : 0) +
     (servicios.acciones?.[ministerio] ?? 0) +
-    (servicios.acuerdos?.[ministerio] ?? 0);
+    (servicios.acuerdos?.[ministerio] ?? 0) +
+    (servicios.sistema?.[ministerio] ?? 0) +
+    (servicios.edificios?.[ministerio] ?? 0) +
+    (servicios.internet?.[ministerio] ?? 0) +
+    (servicios.casas?.[ministerio] ?? 0) +
+    (servicios.agua?.[ministerio] ?? 0) +
+    (servicios.recursos?.[ministerio] ?? 0);
   if (antes <= 0) return acotar(servicios.base[ministerio] + tasas);
   const exigencia = Math.pow(
     Math.max(1, rentaDe(presupuesto, economia) / servicios.renta),

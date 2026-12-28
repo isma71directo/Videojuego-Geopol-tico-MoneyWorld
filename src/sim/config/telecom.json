@@ -1,0 +1,204 @@
+{
+  "$comentario": "Internet y las telecomunicaciones (Fase 48). Las partes, en tanto por uno; el dinero, en dólares de 2010 o en parte de la producción del país (PIB).",
+  "$comentarioNota": "La conexión de un país (0 a 100): lo que pesa el internet fijo, el móvil y la gente que lo usa. «cobre»: lo que vale una línea de teléfono de las de siempre frente a la fibra.",
+  "nota": { "fijo": 0.4, "movil": 0.35, "usan": 0.25, "cobre": 0.35 },
+  "$comentarioGeneraciones": "Las redes móviles: desde cuándo se pueden montar y lo que valen frente al 5G.",
+  "generaciones": {
+    "3": { "desde": "2001-01-01", "vale": 0.4 },
+    "4": { "desde": "2011-07-01", "vale": 0.75 },
+    "5": { "desde": "2019-07-01", "vale": 1 },
+    "6": { "desde": "2030-07-01", "vale": 1.2 }
+  },
+  "$comentarioFibra": "La fibra: lo que ponen las empresas al año de lo que les falta para lo que les sale a cuenta («alAnio»), cuándo se abarata (el año a mitad de camino y lo que tarda) y lo que les sale a cuenta en cada región: un punto de partida, más donde hay ciudad y donde hay dinero.",
+  "fibra": { "alAnio": 0.38, "tecnica": [2014.5, 1.3], "techo": [-1.9, 4.6, 1.1], "maximo": 0.98 },
+  "$comentarioMovil": "Las antenas, igual.",
+  "movil": { "alAnio": 0.55, "techo": [0.3, 3.2, 0.6], "maximo": 0.995 },
+  "$comentarioCoste": "Lo que cuesta dar fibra a un hogar y cobertura a una persona, los que viven en un hogar, lo que se encarece en el campo y lo que baja con la renta del país.",
+  "cuesta": {
+    "fibra": 430,
+    "movil": 45,
+    "hogar": 2.7,
+    "campo": 1.4,
+    "renta": 30000,
+    "local": 0.4,
+    "limites": [0.3, 1.25],
+    "barata": [1.6, 0.8]
+  },
+  "$comentarioDuenos": "De quién es la red: lo que sale a cuenta, el ritmo y el precio al mes frente a que haya competencia; y lo que pone el Estado al año si es suya (parte del PIB).",
+  "duenos": {
+    "competencia": { "techo": 0, "ritmo": 1, "precio": 1 },
+    "privada": { "techo": -0.6, "ritmo": 0.6, "precio": 1.35 },
+    "publica": { "techo": 2.2, "ritmo": 0.75, "precio": 0.85, "pone": 0.0009 }
+  },
+  "$comentarioCambioDueno": "Cambiar de dueño: lo que vale la red (parte del PIB) y, en cada cambio, lo que paga el Estado (negativo, lo que cobra) frente a ese valor, la popularidad y la confianza de las empresas. «espera»: los meses que tienen que pasar hasta otro cambio.",
+  "cambioDueno": {
+    "valor": 0.011,
+    "espera": 24,
+    "publica": { "competencia": [1.1, -0.5, -4], "privada": [1, 1.5, -3] },
+    "competencia": { "publica": [-0.8, -1.5, 1.5], "privada": [0.15, 1.2, -0.5] },
+    "privada": { "publica": [-1.25, -3, 0.5], "competencia": [-0.35, -3, -1.5] }
+  },
+  "$comentarioAyudas": "Las ayudas a las empresas para llegar donde no les sale a cuenta: en cada nivel, la parte de lo que cuesta que paga el Estado; lo que suma cada uno a lo que sale a cuenta y al ritmo.",
+  "ayudas": { "paga": [0, 0.2, 0.4, 0.6], "techo": 0.6, "ritmo": 0.15, "popularidad": 0.3 },
+  "$comentarioObliga": "Obligarlas a llegar a casi todos: en cada nivel, la cobertura mínima de fibra y de móvil, el ritmo, el precio y la confianza.",
+  "obliga": {
+    "fibra": [0, 0.6, 0.9],
+    "movil": [0, 0.92, 0.99],
+    "ritmo": [1, 0.97, 0.92],
+    "precio": [1, 1.05, 1.14],
+    "popularidad": [0, 0.8, 1.4],
+    "confianza": [0, -0.8, -2]
+  },
+  "$comentarioSubasta": "Dar las frecuencias de una red móvil nueva: lo que ingresa el Estado (parte del PIB), el ritmo de las antenas y el precio, y la cobertura mínima en cada región. Si la red es pública no se cobra nada.",
+  "subasta": {
+    "vale": 0.0018,
+    "privada": 0.6,
+    "caras": { "ingreso": 1, "ritmo": 0.7, "precio": 1.07, "minimo": 0, "popularidad": 0 },
+    "medias": { "ingreso": 0.55, "ritmo": 1, "precio": 1.03, "minimo": 0, "popularidad": 0 },
+    "cobertura": {
+      "ingreso": 0.15,
+      "ritmo": 1.15,
+      "precio": 1,
+      "minimo": 0.95,
+      "popularidad": 0.6
+    }
+  },
+  "$comentarioUsan": "La gente que usa internet: los que pueden pagarlo (según la renta y el precio), lo que se acerca cada año y lo que tarda en moverse el precio (meses).",
+  "usan": { "puede": [3.1, 0.9], "alAnio": 0.2, "precio": 14, "maximo": 0.98 },
+  "$comentarioDespliegues": "Las redes que pone el Estado en una región: hasta qué cobertura, los meses (y los que suma por lo que falta), lo que ingresa al año por alquilarlas (parte de lo que costaron), las que se pueden hacer a la vez y la popularidad.",
+  "despliegues": {
+    "metas": [0.8, 0.95, 1],
+    "ultimos": 1.6,
+    "meses": [8, 26],
+    "alquila": 0.03,
+    "maximo": 3,
+    "popularidad": [0.2, 1.4],
+    "minimo": 0.02
+  },
+  "$comentarioControl": "El control de internet: la gente que lo usa, lo que baja la producción, lo que quedan los centros de datos, el ritmo al que crece la red («red»), las protestas y los ciberataques, lo que se nota de las malas noticias, y la popularidad y la confianza de llegar a ese nivel desde el anterior (en un país sin elecciones, «cerrado» veces eso). «tribunal»: la probabilidad al mes de que un juez lo anule donde hay elecciones. «alMes»: la popularidad que quita cada mes cortarlo. «abre»: lo que se gana al abrirlo, frente a lo que se pierde al cerrarlo.",
+  "control": {
+    "niveles": {
+      "libre": {
+        "usan": 1,
+        "produccion": 0,
+        "centros": 1,
+        "protestas": 1,
+        "ataques": 1,
+        "noticias": 1,
+        "popularidad": 0,
+        "confianza": 0
+      },
+      "vigilada": {
+        "usan": 0.99,
+        "produccion": -0.001,
+        "centros": 0.85,
+        "protestas": 0.85,
+        "ataques": 0.8,
+        "noticias": 0.97,
+        "popularidad": -1.5,
+        "confianza": -0.5
+      },
+      "censurada": {
+        "usan": 0.9,
+        "produccion": -0.007,
+        "centros": 0.4,
+        "protestas": 0.65,
+        "ataques": 0.75,
+        "noticias": 0.8,
+        "popularidad": -4,
+        "confianza": -2.5
+      },
+      "cortada": {
+        "usan": 0.8,
+        "red": 0.15,
+        "produccion": -0.035,
+        "centros": 0.02,
+        "protestas": 0.35,
+        "ataques": 0.1,
+        "noticias": 0.7,
+        "popularidad": -5,
+        "confianza": -5
+      }
+    },
+    "cerrado": 0.4,
+    "alMes": -1.2,
+    "tribunal": 0.05,
+    "vuelve": 0.6,
+    "abre": 0.3
+  },
+  "$comentarioCiber": "La ciberseguridad: lo que se gasta en cada nivel (parte del PIB), la protección a la que llega (0 a 100), los meses que tarda, lo que baja el riesgo cada tantos puntos, lo que crecen los ataques al año y lo que quita que no se mejore.",
+  "ciber": {
+    "gasto": [0.00002, 0.0001, 0.0003, 0.0007],
+    "llega": [18, 42, 63, 82],
+    "meses": 14,
+    "riesgo": 28,
+    "crecen": 0.2,
+    "maximo": 8,
+    "popularidad": 0.2
+  },
+  "$comentarioAtaque": "Un ciberataque: a quién (con su peso), desde qué intensidad hay que decidir, los días que se dan, el rescate (parte del PIB, por la fuerza del ataque), la probabilidad de que no devuelvan los datos y lo que sube el riesgo después de pagar; si no se paga, los meses que se tarda en recuperarlos y lo que cuesta. Cada objetivo quita calidad a un ministerio.",
+  "ataque": {
+    "objetivos": {
+      "hospitales": { "peso": 3, "ministerio": "sanidad", "servicio": -7 },
+      "hacienda": { "peso": 2, "ministerio": "economia", "servicio": -6, "ingresos": 0.012 },
+      "transporte": { "peso": 2, "ministerio": "transportes", "servicio": -6 },
+      "energia": { "peso": 1.5, "ministerio": "energia", "servicio": -5 },
+      "universidades": { "peso": 1.5, "ministerio": "educacion", "servicio": -5 },
+      "policia": { "peso": 1.5, "ministerio": "interior", "servicio": -6 }
+    },
+    "desde": 2,
+    "dias": 12,
+    "rescate": 0.0000045,
+    "fallan": 0.2,
+    "repiten": [1.7, 24],
+    "meses": [1, 5],
+    "recuperar": 0.0000025,
+    "popularidad": [-1.2, -0.5]
+  },
+  "$comentarioCentros": "Los centros de datos, en megavatios: los que necesita un país por cada mil millones de dólares, lo que crece al año, la parte que tiene que estar cerca y la que va donde más interesa; lo que atrae la electricidad barata frente a un precio (dólares por MWh), la conexión y las ayudas de cada nivel; lo que se acerca al año, al abrir y al cerrar; lo que gastan de media, lo que da cada uno al año (dólares) y la ayuda por megavatio en cada nivel.",
+  "centros": {
+    "porMil": 0.28,
+    "crece": 0.07,
+    "casa": 0.5,
+    "luz": [95, 1.2],
+    "conexion": 1.3,
+    "sinLuz": 0.5,
+    "ayudas": [1, 1.6, 2.5],
+    "paga": [0, 130000, 330000],
+    "alAnio": [0.22, 0.1],
+    "trabajan": 0.65,
+    "da": 4500000,
+    "limites": [-0.012, 0.03],
+    "empleos": 6,
+    "popularidad": 0.2
+  },
+  "$comentarioEfectos": "Lo que nota el país por cada punto de conexión que gana o pierde frente a los países con una renta parecida: la producción (repartida por sectores), los meses que tarda, sus límites, y la calidad del ministerio y de la educación.",
+  "efectos": {
+    "produccion": 0.0013,
+    "sectores": {
+      "agricultura": 0.3,
+      "mineriaEnergia": 0.4,
+      "manufactura": 0.8,
+      "construccion": 0.3,
+      "comercio": 1.2,
+      "transporte": 0.9,
+      "otrosServicios": 1.4
+    },
+    "meses": 18,
+    "limites": [-0.05, 0.05],
+    "servicio": [0.5, 12],
+    "educacion": [0.12, 3]
+  },
+  "$comentarioIa": "Los demás países: la probabilidad al mes de dar las frecuencias nuevas según su renta, de ayudar a llegar al campo si van por detrás, de gastar más en ciberseguridad después de un ataque o porque toca, de cambiar el control (sin elecciones, si se protesta; con ellas, casi nunca) y de vender la red si falta dinero.",
+  "ia": {
+    "subasta": { "alto": 0.09, "medio-alto": 0.05, "medio-bajo": 0.032, "bajo": 0.014 },
+    "detras": 4,
+    "ayuda": 0.02,
+    "ciber": [0.35, 0.006],
+    "controla": [0.012, 0.0004],
+    "afloja": 0.002,
+    "poca": 33,
+    "vende": 0.002,
+    "centros": 0.003
+  }
+}
