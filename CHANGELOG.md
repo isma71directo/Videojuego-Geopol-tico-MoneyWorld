@@ -7,6 +7,26 @@ Aquí se anota lo nuevo de cada versión del juego. El formato sigue
 La versión tiene una sola fuente, `package.json`. `roadmap.json` (`versionActual` e `historial`)
 y este archivo deben coincidir con ella; los tests lo comprueban.
 
+## 0.64.0 - 2026-12-28
+
+Fase 63: grupos sociales.
+
+### Añadido
+
+- **Política › Sociedad:** los 17 grupos sociales del país (trabajadores, jubilados, jóvenes, agricultores…). En la lista se ve lo contento que está cada uno, de 0 a 100, y en su ficha, cuántos son, por qué está así, qué quiere y dónde se decide.
+- **Lo que hacen:** si están muy descontentos, los trabajadores producen menos, los empresarios invierten menos, los jóvenes se van del país y suben las protestas. Si están muy contentos, pasa lo contrario, aunque se nota menos.
+- **Popularidad:** una parte sale de lo que piensan los grupos. Cuenta cuántos son y su capacidad para movilizarse.
+- **Cambian de tamaño:** con el paro, los estudios, la edad de jubilación, la inmigración o la desigualdad.
+- **Quién gana y quién pierde:** en los impuestos, en el presupuesto y en las leyes de trabajo, pensiones, familias, migración, sanidad y educación se ve qué grupos ganan y cuáles pierden antes de decidir.
+- **Qué hacer por un grupo:** reunirse con sus representantes (va en la agenda y puede salir mal), pactar una mejora con fecha, darle una ayuda en dinero o hacer una campaña. Los grupos de ideas contrarias se molestan, y un pacto sin cumplir hace más daño que no haberlo firmado.
+- **Los demás países** también dan ayudas, hacen campañas y firman pactos con sus grupos más descontentos, y no siempre los cumplen.
+- **Agenda y noticias:** las reuniones con los grupos y el fin de plazo de cada pacto.
+- **17 iconos**, uno para cada grupo.
+
+### Corregido
+
+- La ayuda del presupuesto de cada ministerio todavía anunciaba las obras como algo futuro.
+
 ## 0.63.0 - 2026-12-28
 
 Fase 62: beneficios y obligaciones de las organizaciones.

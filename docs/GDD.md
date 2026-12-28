@@ -1748,6 +1748,25 @@ Trabajadores · Clase media · Empresarios · Funcionarios · Jubilados · Jóve
 - **Protestas:** manifestaciones, huelgas, disturbios y revueltas, según la satisfacción y la movilización. Gestión: diálogo, concesiones, policía, represión (con consecuencias internas e internacionales).
 - **Estabilidad del régimen:** combina legitimidad, apoyo del ejército, satisfacción, economía y represión. Si es muy baja: golpe de Estado, revolución o guerra civil.
 
+**Cómo funcionan los grupos (v0.64.0), en Política › Sociedad.**
+
+- **Lo contentos que están (0–100):** se parte de 50 y cada tema que les importa suma o quita, por cómo va (la «nota» del tema, de −50 a
+  50) y por lo que ha cambiado hace poco. Los 34 temas se miden con lo que ya hay en el juego: paro, sueldos, precios, impuestos,
+  servicios, pensiones, vivienda, leyes, corrupción, cuentas del Estado… A lo que dura mucho, el grupo se acostumbra.
+- **Cuántos son:** salen de la población, el empleo, los estudios, la edad de jubilación, la inmigración, la desigualdad y la cohesión
+  entre regiones. Una persona puede estar en varios grupos.
+- **Lo que hacen:** por debajo de 42 puntos están descontentos y por encima de 60, contentos. Trabajan mejor o peor, consumen o invierten
+  más o menos, dan mejor o peor servicio, se van del país o suman malestar a las protestas y huelgas. Lo malo se nota más que lo bueno.
+- **Popularidad:** la media de los grupos, según cuántos son y su capacidad para movilizarse, mueve la popularidad hasta 14 puntos.
+- **Quién gana y quién pierde:** se ve antes de decidir en los impuestos, los presupuestos y las leyes de trabajo, pensiones, familias,
+  migración, sanidad y educación.
+- **Qué hacer por un grupo:** una **reunión** (ocupa un día y puede salir mal), un **pacto** (mejorar un tema antes de una fecha, con tres
+  niveles; no cuesta dinero, pero si no se cumple el grupo lo recuerda dos años), una **ayuda** en dinero (cuesta según cuántos son; gusta
+  enseguida y se olvida; repetida cuenta la mitad) o una **campaña** (barata, y con un grupo muy descontento puede sentar peor). A los
+  grupos de ideas contrarias les molesta. Los demás países también lo hacen, y no siempre cumplen.
+
+Los parámetros están en `src/sim/config/grupos.json` y `temas-sociales.json`.
+
 ### 6.14 bis Población y migraciones (Fase 35)
 **Población (tarea f35-t1; motor en `src/sim/demografia.ts` y `poblacion.ts`, parámetros en `config/demografia.json`):**
 - Cada país tiene su población por sexo y grupos de cinco años (0–4 a 75–79, y 80 o más), con los datos de 2010 de la ONU: edades, hijos por mujer, nacimientos, muertes, esperanza de vida, migración y de dónde proceden los inmigrantes.
@@ -3240,9 +3259,10 @@ Parámetros en `src/sim/config/reuniones.json`.
 #### Fase 63 — v0.64.0 · Grupos sociales
 **Objetivo:** la población se divide en grupos con intereses (6.14).
 **Tareas**
-1. Grupos sociales con tamaño estimado por país, prioridades e ideología media.
-2. Satisfacción de cada grupo calculada a partir de todos los sistemas anteriores.
-3. **Audiovisual:** iconos de los 17 grupos sociales.
+1. Los 17 grupos sociales: tamaño por país, ideología, lo que les importa y lo contentos que están según todo el juego.
+2. Pantalla Política › Sociedad con un desplegable de grupos, y lo que hacen: popularidad, trabajo, inversión, emigración y protestas.
+3. Quién gana y quién pierde antes de decidir, y lo que se puede hacer por un grupo: reunirse, pactar, ayudar o hacer una campaña.
+4. **Audiovisual:** iconos de los 17 grupos sociales.
 
 **Tests:** una reforma impopular baja la satisfacción de los grupos afectados y no la de los demás.
 **Prueba en el PC:** subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran.
@@ -4214,6 +4234,13 @@ El GDD es un **documento vivo**: el jugador puede añadir, quitar o corregir cua
 | 28/12/2026 | El FMI y el Banco Mundial solo ayudan a sus miembros; los países con menos renta piden préstamos baratos (pregunta 101) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.19, 6.2 |
 | 28/12/2026 | La misión de Afganistán ya está en marcha al empezar, con los soldados de cada país | Mecánica añadida: da algo que decidir desde 2010 a los miembros de la OTAN. | 6.19 |
 | 28/12/2026 | La animación de entradas y salidas va en el mapa y no en una pantalla aparte | Se ve dónde pasa sin cortar la partida. | 7.1, 9 |
+| 28/12/2026 | Los grupos se ven uno por uno, con lo contentos que están, sus motivos y sus puntos (pregunta 102) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Cada grupo mira lo que le importa de todo el juego: 34 temas (pregunta 103) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Quién gana y quién pierde, antes de decidir, en impuestos, presupuestos y leyes (pregunta 104) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14, 6.3, 6.4 |
+| 28/12/2026 | Reunirse con un grupo, pactar una mejora con fecha, darle una ayuda o hacer una campaña (pregunta 105) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | La popularidad depende en parte de los grupos, y los descontentos trabajan peor, se van o protestan (pregunta 106) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14 |
+| 28/12/2026 | Los grupos cambian de tamaño (pregunta 107) | Propuesta con la opción recomendada; el jugador pidió seguir sin parar. | 6.14, 6.14 bis |
+| 28/12/2026 | Los demás países también dan ayudas y firman pactos con sus grupos; no salen en las noticias | Las mismas reglas para todos sin llenar los avisos. | 6.14 |
 
 ---
 

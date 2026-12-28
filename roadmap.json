@@ -1,15 +1,15 @@
 {
   "$schema": "./roadmap.schema.json",
-  "versionActual": "0.63.0",
-  "actualizado": "2026-12-28T11:34:58Z",
-  "faseActiva": "fase-63",
+  "versionActual": "0.64.0",
+  "actualizado": "2026-12-28T11:41:09Z",
+  "faseActiva": "fase-64",
   "ultimaSesion": {
     "fecha": "2026-12-28",
-    "resumen": "Fase 63: los 17 grupos sociales, quién gana y quién pierde antes de decidir, y lo que se puede hacer por un grupo: reunirse, pactar una mejora con fecha, darle una ayuda o hacer una campaña.",
-    "siguientePaso": "Cerrar la Fase 63 (v0.64.0) y empezar la 64 (opinión pública)",
+    "resumen": "Fase 63 cerrada (v0.64.0): grupos sociales, quién gana y quién pierde antes de decidir, y lo que se puede hacer por cada grupo.",
+    "siguientePaso": "Fase 64 (v0.65.0): opinión pública",
     "pendienteDelJugador": [
-      "Probar y fusionar la PR 60 con las fases 61 y 62 (v0.63.0). Mientras tanto se sigue con la Fase 63 en la misma rama.",
-      "Preguntas de las fases 54 (39 a 44), 55 (45 a 49), 56 (50 a 53), 57 (54 a 58), 58 (59 a 64), de la mejora del comercio (65 a 70), de la Fase 59 (71 a 76), de la Fase 60 (77 a 83), de la segunda ronda del comercio (84 a 89), de la Fase 61 (90 a 95), de la Fase 62 (96 a 101) y de la Fase 63 (desde la 102), escritas en el chat; sin respuesta se hace la opción A.",
+      "Probar y fusionar la PR 60 con las fases 61, 62 y 63 (v0.64.0). Mientras tanto se sigue con la Fase 64 en la misma rama.",
+      "Preguntas 39 a 107 (fases 54 a 63), escritas en el chat, y las de la Fase 64 (desde la 108); sin respuesta se hace la opción A.",
       "Sin responder, y sigue como está: ¿cambiaría algo de Sanidad (Fase 39), Epidemias (Fase 40), Educación (Fase 41) o Infraestructuras (Fase 42)?"
     ]
   },
@@ -3185,7 +3185,7 @@
       "dependeDe": ["fase-62"],
       "hechoCuando": "Cada decisión tiene ganadores y perdedores visibles",
       "pruebaJugador": "Subir el salario mínimo y ver qué grupos mejoran y cuáles empeoran",
-      "estado": "en-curso",
+      "estado": "hecha",
       "tareas": [
         {
           "id": "f63-t1",
@@ -6300,6 +6300,17 @@
         "Las uniones aduaneras y las alianzas siguen a los miembros: al entrar o salir cambian los aranceles y los aliados",
         "Pestaña «Obligaciones»: lo que da y lo que pide cada organización, y si el país cumple",
         "Capa «Alianzas» en el mapa y animación de las entradas y salidas"
+      ]
+    },
+    {
+      "version": "0.64.0",
+      "fecha": "2026-12-28",
+      "cambios": [
+        "Los 17 grupos sociales: cuántos son en cada país, lo contentos que están, por qué y qué quieren",
+        "Lo que hacen: trabajan mejor o peor, invierten más o menos, se van del país o protestan, y mueven la popularidad",
+        "Quién gana y quién pierde, antes de decidir, en los impuestos, los presupuestos y las leyes de cada ministerio",
+        "Reuniones con sus representantes, pactos con fecha, ayudas en dinero y campañas para cada grupo",
+        "Pantalla Política › Sociedad con una lista de grupos y un icono para cada uno"
       ]
     }
   ]
