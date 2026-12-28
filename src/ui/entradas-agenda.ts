@@ -38,6 +38,8 @@ import { laOrg, mirarOrg, nombreEleccion, propuestaEnFrase } from './nombres-org
 import { nombreEmpresa } from './nombres-empresas';
 import { nombreMinisterio } from './nombres-gobierno';
 import { losDelGrupo, nombreTema } from './nombres-grupos';
+import { deQueSeHabla } from './nombres-opinion';
+import { mirarPreocupacion } from './opinion-vista';
 import { claseDelId, conQuien, nombrePeticion, textoPromesa } from './nombres-reunion';
 import { elementoDeMinisterio } from './secciones';
 import { nombreDelTramite } from './tramites-vista';
@@ -110,6 +112,7 @@ const ICONOS: Record<ClaseFecha, NombreIcono> = {
   mediacion: 'mediacion',
   reunionGrupo: 'mesa-redonda',
   pactoGrupo: 'reloj-arena',
+  discurso: 'discurso',
   contrato: 'contrato',
   finContrato: 'contrato',
   concurso: 'concurso',
@@ -200,6 +203,13 @@ function detalleDe(partida: Partida, x: FechaSenalada): Pick<Entrada, 'texto'> &
         tono: 'cita',
         ir: 'sociedad/gestos',
         mira: (partida) => mirarGrupo(partida, x.reunion.con),
+      };
+    case 'discurso':
+      return {
+        texto: texto({ tema: deQueSeHabla(x.discurso.sobre) }),
+        tono: 'cita',
+        ir: 'sociedad/hablar',
+        mira: (partida) => mirarPreocupacion(partida, x.discurso.sobre),
       };
     case 'pactoGrupo':
       return {

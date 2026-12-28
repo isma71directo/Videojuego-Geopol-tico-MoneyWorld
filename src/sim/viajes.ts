@@ -5,6 +5,7 @@
 import type { TipoHecho } from './acontecimientos';
 import config from './config/diplomacia.json';
 import configGrupos from './config/grupos.json';
+import configOpinion from './config/opinion.json';
 import { sumarDias } from './efectos';
 import type { TipoPacto, TratoPacto } from './pactos-paises';
 import type { Partida } from './partida';
@@ -90,24 +91,26 @@ export interface Tramo {
   desde: string;
   dias: number;
 }
-/** Las visitas, las cumbres y las reuniones con los grupos sociales que hay en la agenda. */
-export const viajesDe = (partida: Pick<Partida, 'paises' | 'jugador'>): Tramo[] => [
-  ...(suya(partida)?.visitas ?? []),
-  ...(suya(partida)?.cumbres ?? []),
-  ...(partida.paises[partida.jugador.paisId]?.grupos?.reuniones ?? []).map((x) => ({
-    ...x,
-    dias: 1,
-  })),
-];
+/** Las visitas, las cumbres, las reuniones con los grupos sociales y el discurso que hay en la agenda. */
+export const viajesDe = (partida: Pick<Partida, 'paises' | 'jugador'>): Tramo[] => {
+  const { grupos, opinion } = partida.paises[partida.jugador.paisId] ?? {};
+  const deUnDia = [...(grupos?.reuniones ?? []), ...(opinion?.discurso ? [opinion.discurso] : [])];
+  return [
+    ...(suya(partida)?.visitas ?? []),
+    ...(suya(partida)?.cumbres ?? []),
+    ...deUnDia.map(({ id, desde }) => ({ id, desde, dias: 1 })),
+  ];
+};
 export const coinciden = (a: Omit<Tramo, 'id'>, b: Omit<Tramo, 'id'>): boolean =>
   a.desde < sumarDias(b.desde, b.dias) && b.desde < sumarDias(a.desde, a.dias);
 
-type ClaseViaje = 'visita' | 'cumbre' | 'grupo';
+type ClaseViaje = 'visita' | 'cumbre' | 'grupo' | 'discurso';
 /** Con cuántos días de antelación, como mínimo y como máximo. */
 const PLAZOS: Readonly<Record<ClaseViaje, readonly [number, number]>> = {
   visita: [config.visitas.antelacion, config.visitas.maximo],
   cumbre: [config.cumbres.antelacion, config.cumbres.maximoDias],
   grupo: [configGrupos.gestos.reunion.antelacion, configGrupos.gestos.reunion.maximo],
+  discurso: [configOpinion.hablar.antelacion, configOpinion.hablar.maximo],
 };
 export type ImpedimentoViaje = 'pasado' | 'antelacion' | 'lejos' | 'ocupado';
 /** Por qué no puede empezar un día una visita o una cumbre, o null si puede. */

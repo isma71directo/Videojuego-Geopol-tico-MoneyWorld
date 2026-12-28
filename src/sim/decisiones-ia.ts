@@ -417,6 +417,7 @@ export const DECISIONES_HACIENDA = {
   ataqueAjeno: 'exteriores',
   // Lo que se hace por un grupo social (src/sim/decidir-grupos.ts).
   gestoGrupo: 'igualdad',
+  discursoTema: 'presidencia',
   criticaFuera: 'exteriores',
   imagenBaja: 'exteriores',
   imagenSube: 'exteriores',
@@ -611,6 +612,7 @@ export function anotarDecision(
     diplomacia?: Acontecimiento['diplomacia'];
     secretos?: Acontecimiento['secretos'];
     gesto?: Acontecimiento['gesto'];
+    discurso?: Acontecimiento['discurso'];
     medidasEducacion?: Acontecimiento['medidasEducacion'];
     personalSanitario?: Acontecimiento['personalSanitario'];
     epidemia?: Acontecimiento['epidemia'];
@@ -665,6 +667,7 @@ export function anotarDecision(
     ...(datos.diplomacia ? { diplomacia: datos.diplomacia } : {}),
     ...(datos.secretos ? { secretos: datos.secretos } : {}),
     ...(datos.gesto ? { gesto: datos.gesto } : {}),
+    ...(datos.discurso ? { discurso: datos.discurso } : {}),
     ...(datos.medidasEducacion ? { medidasEducacion: datos.medidasEducacion } : {}),
     ...(datos.personalSanitario ? { personalSanitario: datos.personalSanitario } : {}),
     ...(datos.epidemia ? { epidemia: datos.epidemia } : {}),

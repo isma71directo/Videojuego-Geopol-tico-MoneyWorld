@@ -27,6 +27,7 @@ import type { Partida } from '../sim/partida';
 import { graficoLineas } from './componentes/graficos';
 import { sonar } from './componentes/sonidos';
 import { avisarLineas } from './desplegables';
+import { ponerClaseMirada } from './linea-sociedad';
 import { el } from './dom';
 import { panel } from './fondos-vista';
 import { cambioPorCiento, cifra, cifras, nota, porCiento, titulo, tonoDe } from './gobierno-piezas';
@@ -51,6 +52,7 @@ const conGrupos = (estado: unknown): estado is ConGrupos =>
 let mirado: { partida: string; grupo?: Grupo } = { partida: '' };
 export function mirarGrupo(partida: Partida, grupo: Grupo): void {
   mirado = { partida: partida.id, grupo };
+  ponerClaseMirada('grupo');
 }
 /** Los grupos del país del jugador, de más a menos peso. */
 export function porPeso(partida: Partida): Grupo[] {

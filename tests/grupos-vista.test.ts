@@ -54,7 +54,8 @@ describe('la lista de los grupos', () => {
   it('están en la lista de la izquierda, con su cifra', () => {
     ponerDesplegables(partida);
     const lista = desplegableDe('sociedad')!;
-    const lineas = lineasDe(lista);
+    // (Lo que preocupa, de la Fase 64, va en su propio grupo de líneas.)
+    const lineas = lineasDe(lista).filter((l) => !l.id.startsWith('tema-'));
     expect(lineas[0]!.id).toBe(GENERAL);
     expect(lineas.slice(1).map((l) => l.id)).toEqual(porPeso(partida));
     expect(lineas.every((l) => l.id === GENERAL || Number(l.detalle) > 0)).toBe(true);

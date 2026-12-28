@@ -57,6 +57,7 @@ import type { ConElBancoMundial } from './banco-mundial';
 import type { DefensaComun } from './defensa-comun';
 import { ponerFondos, type FondosUe } from './fondos-union';
 import { ponerGrupos, type GruposPais } from './grupos';
+import { ponerOpinion, type OpinionPais } from './opinion';
 import { misionDe2010 } from './mision-2010';
 import { ponerImagen, type ImagenPais } from './imagen';
 import { ponerPlazos } from './limite-gasto';
@@ -325,6 +326,8 @@ export interface EstadoPais extends ValoresIniciales {
   fondos?: FondosUe;
   /** Los grupos sociales: lo contentos que están (src/sim/grupos.ts). */
   grupos?: GruposPais;
+  /** Lo que preocupa a la población, la popularidad del líder y la de los ministros (Fase 64). */
+  opinion?: OpinionPais;
   /** Lo que ha prometido a su alianza (solo el país del jugador) y sus préstamos del Banco Mundial (Fase 62). */
   defensaComun?: DefensaComun;
   bancoMundial?: ConElBancoMundial;
@@ -515,6 +518,7 @@ export function ponerElMundo(partida: Partida): void {
   ponerFondos(partida);
   ponerPlazos(partida);
   ponerGrupos(partida);
+  ponerOpinion(partida);
 }
 
 /**

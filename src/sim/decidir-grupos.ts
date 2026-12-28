@@ -123,11 +123,13 @@ export function gestoDesde(
 
 const saldra = (
   k: { base: number; porContento: number; porPopularidad: number; limites: number[] },
-  { popularidad, grupos }: ConGrupos,
+  { popularidad, grupos, opinion }: ConGrupos,
   con: Grupo,
 ): number =>
   entre(
-    k.base + k.porContento * (grupos.contento[con] - 50) + k.porPopularidad * (popularidad - 40),
+    k.base +
+      k.porContento * (grupos.contento[con] - 50) +
+      k.porPopularidad * ((opinion?.lider ?? popularidad) - 40),
     k.limites[0]!,
     k.limites[1]!,
   );

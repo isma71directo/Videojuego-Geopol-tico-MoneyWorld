@@ -256,6 +256,7 @@ describe('valores iniciales con los datos reales (tarea f10-t2)', () => {
       tiendas: partida.paises.ESP!.tiendas,
       // (Y sus grupos sociales, Fase 63.)
       grupos: partida.paises.ESP!.grupos,
+      opinion: partida.paises.ESP!.opinion,
       // Los fondos de la Unión Europea y su límite de gasto (tarea f62-t1).
       fondos: partida.paises.ESP!.fondos,
       // Y sus regiones (Fase 36).

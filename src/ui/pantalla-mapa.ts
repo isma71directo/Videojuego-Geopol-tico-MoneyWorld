@@ -220,6 +220,8 @@ import { vistaPrecio, vistaPrecios } from './precios-vista';
 import { pensarPlan, vistaIndustria } from './industria-vista';
 import { vistaRed } from './red-sectores';
 import { vistaGestos } from './gestos-grupos-vista';
+import { vistaHablar } from './hablar-vista';
+import { vistaPopularidad, vistaPreocupa, vistaTemas } from './opinion-vista';
 import { vistaGrupo, vistaGrupos } from './grupos-vista';
 import { mirarSectores, sectoresDeLaFicha, vistaSector, vistaSectores } from './sectores-vista';
 import { vistaMigracion } from './migracion-vista';
@@ -2240,6 +2242,15 @@ ${t(`juego.decisiones.${decision.clave}.pregunta`)}`,
     const deGrupos = { partida, verGrupo: () => void abrirElemento('sociedad', 'grupo') };
     ponerContenidoPestana('sociedad', 'grupos', () => vistaGrupos(deGrupos).elemento);
     ponerContenidoPestana('sociedad', 'grupo', () => vistaGrupo(deGrupos).elemento);
+    // La opinión pública (Fase 64).
+    const deOpinion = {
+      partida,
+      verPreocupacion: () => void abrirElemento('sociedad', 'preocupa'),
+    };
+    ponerContenidoPestana('sociedad', 'temas', () => vistaTemas(deOpinion).elemento);
+    ponerContenidoPestana('sociedad', 'popularidad', () => vistaPopularidad(deOpinion).elemento);
+    ponerContenidoPestana('sociedad', 'preocupa', () => vistaPreocupa(deOpinion).elemento);
+    ponerContenidoPestana('sociedad', 'hablar', () => vistaHablar(gobierno).elemento);
     ponerContenidoPestana('sociedad', 'gestos', () => vistaGestos(gobierno).elemento);
     // Los planes industriales y las relaciones entre los sectores (Fase 53).
     ponerContenidoPestana(

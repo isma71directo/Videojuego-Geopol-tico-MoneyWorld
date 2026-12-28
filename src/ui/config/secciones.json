@@ -160,6 +160,9 @@
         "grupo": 63,
         "gestos": 63,
         "temas": 64,
+        "popularidad": 64,
+        "preocupa": 64,
+        "hablar": 64,
         "medios": 65
       }
     },

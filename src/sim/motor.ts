@@ -222,6 +222,7 @@ const CAMBIA_AL_DECIDIR = {
   orgs: false,
   fondos: true,
   grupos: true,
+  opinion: true,
   defensaComun: true,
   bancoMundial: true,
   tiendas: true,

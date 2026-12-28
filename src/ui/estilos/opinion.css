@@ -1,0 +1,121 @@
+/* La opinión pública (Fase 64). */
+.opinion__lista,
+.opinion__focos {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opinion__fila {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1.1fr) minmax(4rem, 1.6fr) 3.2rem 2.6rem;
+  gap: 0.7rem;
+  align-items: center;
+  inline-size: 100%;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: start;
+}
+
+li.opinion__fila {
+  grid-template-columns: 22px minmax(0, 1.1fr) minmax(4rem, 1.6fr) 3.2rem;
+}
+
+li.opinion__fila--ministro {
+  grid-template-columns: minmax(0, 1.6fr) minmax(4rem, 1fr) 2.4rem;
+}
+
+button.opinion__fila {
+  cursor: pointer;
+}
+
+button.opinion__fila:hover,
+button.opinion__fila:focus-visible {
+  border-color: var(--acento);
+}
+
+.opinion .opinion__fila > * {
+  grid-area: auto;
+}
+
+.opinion__fila > svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--acento);
+}
+
+.opinion__fila strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.opinion .opinion__fila .grupos__barra > span {
+  transform-origin: left center;
+  animation: opinion-crece 0.7s ease-out both;
+}
+
+.opinion__lista > li:nth-child(n + 4) .grupos__barra > span {
+  animation-delay: 0.08s;
+}
+
+.opinion__lista > li:nth-child(n + 8) .grupos__barra > span {
+  animation-delay: 0.16s;
+}
+
+/* Mientras pasan los meses, cada barra va de lo de un mes a lo del siguiente. */
+.opinion .opinion__lista--pasa .grupos__barra > span {
+  transition: inline-size 0.2s linear;
+  animation: none;
+}
+
+@keyframes opinion-crece {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.opinion__mes {
+  color: var(--mando);
+  font-variant-numeric: tabular-nums;
+}
+
+.opinion__depende li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.opinion__depende small {
+  display: block;
+}
+
+.opinion__suertes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-block: 0.6rem;
+}
+
+.opinion__suertes > div {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-inline-start: 3px solid var(--hecha);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie-2);
+}
+
+.opinion__suertes > [data-suerte='mal'] {
+  border-inline-start-color: var(--peligro);
+}
+
+.opinion__suertes h4 {
+  margin: 0 0 0.3rem;
+}

@@ -38,6 +38,7 @@ import { aduanaDe } from './tratados';
 import type { Operacion, Proyecto } from './inversores';
 import type { Firma } from './firmas';
 import type { PactoGrupo, ReunionGrupo } from './grupos';
+import type { DiscursoPendiente } from './opinion';
 import type { TratoPacto } from './pactos-paises';
 import type { Cumbre, Invitacion, Mediacion, Visita } from './viajes';
 import type { Huelga } from './huelgas';
@@ -98,6 +99,8 @@ export type FechaSenalada = { id: string; dia: string } & (
   /** Una reunión con un grupo social, o el fin del plazo de lo que se pactó con él (Fase 63). */
   | { clase: 'reunionGrupo'; reunion: ReunionGrupo }
   | { clase: 'pactoGrupo'; pacto: PactoGrupo }
+  /** Un discurso sobre algo que preocupa (Fase 64). */
+  | { clase: 'discurso'; discurso: DiscursoPendiente }
   /** Acaba la mediación entre dos países. */
   | { clase: 'mediacion'; mediacion: Mediacion }
   /** Contesta el otro país sobre un pacto, o se vota o se firma. */
@@ -155,6 +158,7 @@ const ORDEN: readonly ClaseFecha[] = [
   'cumbre',
   'visita',
   'reunionGrupo',
+  'discurso',
   'pactoGrupo',
   'tribunales',
   'cambios',
@@ -221,6 +225,8 @@ export function fechasSenaladas(partida: Partida): FechaSenalada[] {
     fechas.push({ id: reunion.id, dia: reunion.desde, clase: 'reunionGrupo', reunion });
   for (const pacto of conGrupos ?? [])
     fechas.push({ id: pacto.id, dia: pacto.hasta, clase: 'pactoGrupo', pacto });
+  const discurso = partida.paises[jugador.paisId]?.opinion?.discurso;
+  if (discurso) fechas.push({ id: discurso.id, dia: discurso.desde, clase: 'discurso', discurso });
   const promete = partida.paises[jugador.paisId]?.defensaComun?.promete;
   if (promete) {
     const { org, hasta: dia } = promete;

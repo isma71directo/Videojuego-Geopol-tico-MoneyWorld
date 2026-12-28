@@ -700,11 +700,23 @@
           },
           "temas": {
             "titulo": "Opinión pública",
-            "texto": "Temas de preocupación, popularidad del gobierno y valoración de los ministros."
+            "texto": "Lo que más preocupa a la población, cuántos lo nombran y cómo ha cambiado."
+          },
+          "popularidad": {
+            "titulo": "Popularidad",
+            "texto": "La popularidad del Gobierno y del líder, qué la mueve y la nota de los ministros."
           },
           "medios": {
             "titulo": "Medios",
             "texto": "Libertad de prensa, medios públicos y privados y su efecto en la opinión pública."
+          },
+          "preocupa": {
+            "titulo": "Por qué preocupa",
+            "texto": "Cuántos lo nombran, de qué depende y a quién le preocupa más."
+          },
+          "hablar": {
+            "titulo": "Hablar de ello",
+            "texto": "Dar un discurso para destacar el tema, defender lo hecho o quitarle importancia."
           }
         }
       },
@@ -1504,7 +1516,7 @@
       "tesoreria": "Tesorería",
       "tesoreriaAyuda": "Dinero disponible del Estado. Cada mes aumenta con la recaudación y disminuye con los gastos; si es inferior a un mes de gastos, el Estado emite deuda. Al inicio equivale a los ingresos de un mes.",
       "popularidad": "Popularidad",
-      "popularidadAyuda": "Popularidad del Gobierno: depende de la economía, de los años del dirigente en el cargo y del régimen. La opinión pública llegará en la Fase 64.",
+      "popularidadAyuda": "Popularidad del Gobierno: depende de lo contentos que están los grupos sociales, de los servicios, de los ministros, del líder y de las decisiones y noticias de los últimos meses. Se explica en Política › Sociedad › Popularidad.",
       "salir": {
         "titulo": "¿Salir al menú?",
         "texto": "No hay cambios sin guardar. Las partidas guardadas se pueden cargar más adelante.",
@@ -5202,6 +5214,11 @@
           "nombre": "Grupos sociales",
           "titular": "{gestoTitular}",
           "texto": "{gestoTexto}"
+        },
+        "discursoTema": {
+          "nombre": "Discurso",
+          "titular": "{discursoTitular}",
+          "texto": "{discursoTexto}"
         }
       },
       "clases": {
@@ -9113,7 +9130,8 @@
           "malUsoUnion": "Fin del plazo para responder a la Unión Europea por {dinero} mal usados",
           "promesaDefensa": "Fin del plazo prometido a {org} para gastar el mínimo en defensa",
           "reunionGrupo": "Reunión con {con}",
-          "pactoGrupo": "Fin del plazo de lo pactado con {con}: {tema}"
+          "pactoGrupo": "Fin del plazo de lo pactado con {con}: {tema}",
+          "discurso": "Discurso del líder sobre {tema}"
         },
         "cortas": {
           "votacion": "Votación",
@@ -18624,6 +18642,209 @@
           "campanaMal": "Los anuncios se ven como propaganda y el grupo está más descontento: {puntos}."
         }
       }
+    },
+    "opinion": {
+      "nombres": {
+        "paro": "Paro",
+        "economia": "Economía",
+        "corrupcion": "Corrupción",
+        "sanidad": "Sanidad",
+        "educacion": "Educación y cultura",
+        "precios": "Precios",
+        "impuestos": "Impuestos",
+        "sueldos": "Sueldos y condiciones de trabajo",
+        "pensiones": "Pensiones",
+        "vivienda": "Vivienda",
+        "seguridad": "Seguridad",
+        "inmigracion": "Inmigración",
+        "desigualdad": "Desigualdad",
+        "cuentas": "Cuentas del Estado",
+        "transporte": "Transporte",
+        "medioambiente": "Medio ambiente",
+        "campo": "Campo",
+        "familias": "Familias y valores",
+        "territorio": "Territorio",
+        "libertades": "Libertades"
+      },
+      "con": {
+        "paro": "el paro",
+        "economia": "la economía",
+        "corrupcion": "la corrupción",
+        "sanidad": "la sanidad",
+        "educacion": "la educación",
+        "precios": "los precios",
+        "impuestos": "los impuestos",
+        "sueldos": "los sueldos",
+        "pensiones": "las pensiones",
+        "vivienda": "la vivienda",
+        "seguridad": "la seguridad",
+        "inmigracion": "la inmigración",
+        "desigualdad": "la desigualdad",
+        "cuentas": "las cuentas del Estado",
+        "transporte": "el transporte",
+        "medioambiente": "el medio ambiente",
+        "campo": "el campo",
+        "familias": "las familias",
+        "territorio": "el territorio",
+        "libertades": "las libertades"
+      },
+      "que": {
+        "paro": "Que haya trabajo para quien lo busca.",
+        "economia": "Que el país crezca y las empresas vayan bien.",
+        "corrupcion": "Los casos de corrupción y cómo se persiguen.",
+        "sanidad": "La calidad de los hospitales y los centros de salud.",
+        "educacion": "Los colegios, las universidades y la cultura.",
+        "precios": "Lo que suben los precios y lo que cuesta la luz.",
+        "impuestos": "Lo que pagan las personas y las empresas.",
+        "sueldos": "El salario mínimo, los derechos de quien trabaja y las ayudas por paro.",
+        "pensiones": "Lo que cobran los jubilados y a qué edad se jubilan.",
+        "vivienda": "Lo que cuesta comprar o alquilar una casa.",
+        "seguridad": "La delincuencia, la justicia y la defensa.",
+        "inmigracion": "La acogida y la convivencia con quien llega de otros países.",
+        "desigualdad": "Las diferencias entre ricos y pobres, y entre mujeres y hombres.",
+        "cuentas": "El déficit, la deuda y los recortes.",
+        "transporte": "Las carreteras, los trenes y el transporte público.",
+        "medioambiente": "El aire, el agua, los bosques y los residuos.",
+        "campo": "La situación de la agricultura y la ganadería.",
+        "familias": "Las ayudas a las familias y el papel de la religión.",
+        "territorio": "La unión del país y las diferencias entre regiones.",
+        "libertades": "La libertad de expresión y de prensa, y los derechos de la población."
+      },
+      "temas": {
+        "titulo": "Lo que más preocupa",
+        "nota": "Qué parte de la población nombra cada tema entre los {n} que más le preocupan.",
+        "ver": "{tema}: lo nombra el {parte}. Ver por qué",
+        "pasar": "Ver cómo ha cambiado",
+        "cambioAyuda": "A la derecha, los puntos que ha subido o bajado desde el principio. Lo que más preocupa cuenta más en lo contento que está cada grupo."
+      },
+      "habla": {
+        "titulo": "Lo que ha dicho el Gobierno",
+        "pendiente": "{tema}: discurso en la agenda para el {fecha}",
+        "mas": "{tema}: se habla más de ello, cada vez menos, hasta el {fecha}",
+        "menos": "{tema}: se habla menos de ello hasta el {fecha}"
+      },
+      "una": {
+        "nombran": "de la población",
+        "puesto": "Puesto",
+        "puestoN": "{n} de {de}",
+        "desde": "Desde el principio",
+        "nota": "Cómo va",
+        "notaAyuda": "De 0 (muy mal) a 100 (muy bien). Se parte de 50.",
+        "cambia": "Últimamente",
+        "cambiaAyuda": "Lo que ha cambiado frente a lo que ya se daba por normal.",
+        "pesa": "Cuánto cuenta",
+        "pesaAyuda": "Lo que cuenta este tema en la opinión de los grupos, comparado con el principio.",
+        "veces": "×{n}",
+        "habla": "En las noticias",
+        "hablaAyuda": "Las noticias y los discursos hacen que se hable más o menos de un tema durante unos meses.",
+        "hablaMas": "Se habla más",
+        "hablaMenos": "Se habla menos",
+        "hablaIgual": "Como siempre",
+        "ministro": "Nota de quien lleva {ministerio}",
+        "depende": "De qué depende",
+        "va": "Cómo va: {n} / 100 · Últimamente: {cambia}",
+        "dependeAyuda": "«Ir» abre la pantalla en la que se decide.",
+        "quien": "A quién le preocupa más",
+        "evolucion": "Población que lo nombra (%)"
+      },
+      "popularidad": {
+        "titulo": "El Gobierno y el líder",
+        "gobierno": "Gobierno",
+        "lider": "Líder",
+        "liderAyuda": "La popularidad de quien dirige el Gobierno. Sube o baja con sus discursos, y facilita o complica las reuniones, las campañas y los discursos.",
+        "carisma": "Carisma",
+        "carismaAyuda": "Lo que gusta de más o de menos que su Gobierno.",
+        "media": "Nota media de los ministros",
+        "sobre10": "{n} / 10",
+        "evolucion": "Popularidad (%)",
+        "nota": "Si el líder gusta más de lo normal frente a su Gobierno, tira de él hacia arriba; si gusta menos, hacia abajo.",
+        "queLaMueve": "Qué la mueve",
+        "mueve": {
+          "grupos": "Grupos sociales",
+          "servicios": "Servicios públicos",
+          "ministros": "Ministros",
+          "lider": "Líder"
+        },
+        "mueveAyuda": {
+          "grupos": "Lo contentos que están, desde el principio",
+          "servicios": "Lo que han mejorado o empeorado",
+          "ministros": "Lo que han subido o bajado sus notas",
+          "lider": "Lo que tira de su Gobierno"
+        },
+        "recuerdan": "Decisiones y noticias que se recuerdan",
+        "recuerdanAyuda": "Los puntos que aún quedan de cada una. Se van olvidando en unos meses.",
+        "nada": "No hay nada reciente que la mueva."
+      },
+      "ministros": {
+        "titulo": "La nota de los ministros",
+        "quien": "{nombre} · cuenta {parte}",
+        "cambiar": "Ir al Consejo de Ministros",
+        "nota": "De 0 a 10. Depende de cómo va lo que llevan, de su preparación y de los escándalos. Cuentan más los que llevan lo que más preocupa. Una nota baja quita popularidad, y cambiar a quien la tiene puede ayudar."
+      },
+      "hablar": {
+        "titulo": "Discurso: {tema}",
+        "nota": "El líder habla a la población por televisión. Ocupa un día de la agenda y puede salir mal.",
+        "modo": "Para",
+        "modos": {
+          "destacar": "Destacar el tema",
+          "defender": "Defender lo hecho",
+          "restar": "Quitar importancia"
+        },
+        "sirve": {
+          "destacar": "Se hablará mucho más del tema. Conviene si va bien: los grupos lo tendrán más en cuenta.",
+          "defender": "Se explica lo que se ha hecho. Es lo que más ayuda al líder, y sale mejor si el tema ha mejorado hace poco.",
+          "restar": "Se hablará menos del tema. Conviene si va mal, pero la población puede tomarlo como una falta de respeto."
+        },
+        "probabilidad": "Probabilidad de que salga bien",
+        "probabilidadAyuda": "Depende de cómo va el tema, de lo que ha cambiado hace poco y de la popularidad del líder.",
+        "bien": "Si sale bien",
+        "mal": "Si sale mal",
+        "lider": "Líder",
+        "popularidad": "Gobierno",
+        "seHabla": "Se habla del tema",
+        "mas": "Un {n} más",
+        "menos": "Un {n} menos",
+        "programar": "Poner en la agenda",
+        "sinDias": "No hay días libres",
+        "no": {
+          "enAgenda": "Ya hay un discurso en la agenda.",
+          "descanso": "Hay que esperar hasta el {fecha} para dar otro discurso."
+        },
+        "pendiente": "Discurso en la agenda",
+        "puesto": "{modo}: {tema}. {dia}",
+        "anular": "Anular"
+      },
+      "desplegable": {
+        "temas": "Lo que preocupa"
+      },
+      "titular": {
+        "destacar": {
+          "bien": "El discurso sobre {tema} convence",
+          "mal": "El discurso sobre {tema} no convence"
+        },
+        "defender": {
+          "bien": "El líder defiende con éxito lo que se ha hecho sobre {tema}",
+          "mal": "Críticas al líder por su discurso sobre {tema}"
+        },
+        "restar": {
+          "bien": "El Gobierno consigue que se hable menos sobre {tema}",
+          "mal": "Enfado con el Gobierno por quitar importancia a un problema: {tema}"
+        }
+      },
+      "texto": {
+        "destacar": {
+          "bien": "Durante unos meses se hablará mucho más del tema. Popularidad del líder: {lider}.",
+          "mal": "Se habla más del tema, pero no como quería el Gobierno. Popularidad del líder: {lider}."
+        },
+        "defender": {
+          "bien": "La población valora las explicaciones. Popularidad del líder: {lider}.",
+          "mal": "Las explicaciones no se creen y se habla más del problema. Popularidad del líder: {lider}."
+        },
+        "restar": {
+          "bien": "Otros temas ocupan las noticias durante unos meses.",
+          "mal": "La población siente que no se le escucha y se habla el doble del tema. Popularidad del líder: {lider}."
+        }
+      }
     }
   },
   "hojaDeRuta": {
@@ -19003,7 +19224,9 @@
       "grupo-inmigrantes": "Grupo: inmigrantes",
       "grupo-minorias": "Grupo: minorías",
       "grupo-regionalistas": "Grupo: regionalistas",
-      "grupo-clase-alta": "Grupo: clase alta"
+      "grupo-clase-alta": "Grupo: clase alta",
+      "discurso": "Discurso",
+      "opinion": "Opinión pública"
     },
     "banderas": {
       "titulo": "Banderas de los {n} Estados",

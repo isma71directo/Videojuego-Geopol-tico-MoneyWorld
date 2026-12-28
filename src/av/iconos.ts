@@ -8,6 +8,8 @@ import grupoEmpresarios from './iconos/grupo-empresarios.svg?raw';
 import grupoFuncionarios from './iconos/grupo-funcionarios.svg?raw';
 import grupoJubilados from './iconos/grupo-jubilados.svg?raw';
 import grupoJovenes from './iconos/grupo-jovenes.svg?raw';
+import discurso from './iconos/discurso.svg?raw';
+import opinion from './iconos/opinion.svg?raw';
 import grupoEstudiantes from './iconos/grupo-estudiantes.svg?raw';
 import grupoParados from './iconos/grupo-parados.svg?raw';
 import grupoAgricultores from './iconos/grupo-agricultores.svg?raw';
@@ -738,6 +740,8 @@ const ICONOS = {
   'grupo-funcionarios': grupoFuncionarios,
   'grupo-jubilados': grupoJubilados,
   'grupo-jovenes': grupoJovenes,
+  discurso,
+  opinion,
   'grupo-estudiantes': grupoEstudiantes,
   'grupo-parados': grupoParados,
   'grupo-agricultores': grupoAgricultores,

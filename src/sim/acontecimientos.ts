@@ -60,6 +60,7 @@ import type { Peticion } from './quien-presta';
 import type { HechoRefugiados } from './refugiados';
 import type { HechoDiplomacia } from './decidir-diplomacia';
 import type { HechoGesto } from './decidir-grupos';
+import type { HechoDiscurso } from './decidir-opinion';
 import type { HechoSecretos } from './decidir-secretos';
 import type { HechoImagen } from './decidir-imagen';
 import type { ClaveRegulacion } from './regulacion';
@@ -211,6 +212,8 @@ export interface Acontecimiento {
   secretos?: HechoSecretos;
   /** Lo que se ha hecho por un grupo social (src/sim/decidir-grupos.ts). */
   gesto?: HechoGesto;
+  /** Un discurso sobre algo que preocupa (src/sim/decidir-opinion.ts). */
+  discurso?: HechoDiscurso;
   educacion?: { cambio: CambioEducacion; antes: SistemaEducativo; coste: number };
   medidasEducacion?: { cambio: CambioPoliticaEducativa; coste: number };
   /** En las noticias de una epidemia (Fase 40): cuál y, al acabar, las muertes propias y las de los demás. */

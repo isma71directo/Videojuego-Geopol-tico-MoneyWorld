@@ -209,9 +209,10 @@ export function preverGrupos(
   const dureza = durezaDe(partida.opciones.dificultad);
   const [eran, seran] = [estado, copia].map((x) => {
     const notas = notasDeLosTemas(x, grupos.base, pais, partida.fecha);
-    return GRUPOS_SOCIALES.map((g) =>
-      haciaDonde(g, notas, grupos.normal, dureza, puntosDeGestos(grupos, g, partida.fecha)),
-    );
+    return GRUPOS_SOCIALES.map((g) => {
+      const gestos = puntosDeGestos(grupos, g, partida.fecha);
+      return haciaDonde(g, notas, grupos.normal, dureza, gestos, estado.opinion?.pesan);
+    });
   });
   const pesos = pesosDe(estado, pais);
   const cambios = GRUPOS_SOCIALES.map((grupo, i) => ({ grupo, puntos: seran![i]! - eran![i]! }));

@@ -29,12 +29,16 @@ import {
 import { bandera, elMirado, entero, mirarRelacion } from './diplomacia-vista';
 import { mirarEmpresas } from './empresas-recursos-vista';
 import { nombreCorto } from './entradas-agenda';
-import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
 import { nombrePais } from './hechos-vista';
 import { mirarMinas } from './minas-vista';
 import type { Grupo } from '../sim/grupos';
 import { avanceDelPacto } from '../sim/decidir-grupos';
 import { sumarMeses } from '../sim/efectos';
+import { LUGAR_DE, type Preocupacion } from '../sim/preocupaciones';
+import { cambioPorCiento, porCiento, tonoDe } from './gobierno-piezas';
+import { claseMirada } from './linea-sociedad';
+import { ICONO_PREOCUPACION, nombrePreocupacion } from './nombres-opinion';
+import { mirarPreocupacion, porPreocupa, preocupacionMirada } from './opinion-vista';
 import { grupoMirado, mirarGrupo, porPeso, tonoDelGrupo } from './grupos-vista';
 import { ICONO_GRUPO, nombreGrupo } from './nombres-grupos';
 import { laMirada, mirarOrg, siglasDe } from './nombres-organizaciones';
@@ -469,7 +473,9 @@ const acabaElPlazo = (partida: Partida, grupo: Grupo): boolean =>
       x.hasta <= sumarMeses(partida.fecha, 2) &&
       avanceDelPacto(partida, partida.jugador.paisId, x) < 1,
   );
-/** Política › Sociedad: los grupos sociales, primero los que más pesan. */
+/** Cómo empiezan las líneas de lo que preocupa, para no confundirlas con los grupos. */
+const TEMA = 'tema-';
+/** Política › Sociedad: lo que más preocupa y los grupos sociales, primero los que más pesan. */
 function losGrupos(partida: Partida): void {
   const { paisId } = partida.jugador;
   const linea = (grupo: Grupo): Linea => {
@@ -481,18 +487,40 @@ function losGrupos(partida: Partida): void {
       avisa: acabaElPlazo(partida, grupo) ? t('juego.grupos.desplegable.plazo') : undefined,
     };
   };
+  const nombran = (p: Preocupacion): number =>
+    partida.paises[paisId]?.opinion?.nombran[LUGAR_DE[p]] ?? 0;
+  const deTema = (p: Preocupacion): Linea => ({
+    ...{ id: `${TEMA}${p}`, nombre: nombrePreocupacion(p) },
+    dibujo: () => icono(ICONO_PREOCUPACION[p]),
+    detalle: porCiento(nombran(p)),
+  });
+  /** Los seis primeros, y el que se está mirando. */
+  const losTemas = (): Preocupacion[] => {
+    const primeros = porPreocupa(partida).slice(0, 6);
+    const este = preocupacionMirada(partida);
+    return claseMirada() === 'grupo' || primeros.includes(este) ? primeros : [...primeros, este];
+  };
   ponerDesplegable(
     'sociedad',
     conGeneral({
       general: general(),
-      delGeneral: ['grupos', 'temas', 'medios'],
-      deLaLinea: ['grupo', 'gestos'],
-      mirada: () => grupoMirado(partida),
-      mirar: (id) => mirarGrupo(partida, id as Grupo),
+      delGeneral: ['grupos', 'temas', 'popularidad', 'medios'],
+      deLaLinea: (id) => (id.startsWith(TEMA) ? ['preocupa', 'hablar'] : ['grupo', 'gestos']),
+      mirada: () =>
+        claseMirada() === 'tema' ? `${TEMA}${preocupacionMirada(partida)}` : grupoMirado(partida),
+      mirar: (id) =>
+        id.startsWith(TEMA)
+          ? mirarPreocupacion(partida, id.slice(TEMA.length) as Preocupacion)
+          : mirarGrupo(partida, id as Grupo),
       grupos: () => {
         const todos = porPeso(partida);
         const d = 'juego.grupos.desplegable';
         return [
+          {
+            id: 'temas',
+            titulo: t('juego.opinion.desplegable.temas'),
+            lineas: losTemas().map(deTema),
+          },
           { id: 'mas', titulo: t(`${d}.mas`), lineas: todos.slice(0, 8).map(linea) },
           { id: 'menos', titulo: t(`${d}.menos`), lineas: todos.slice(8).map(linea) },
         ];

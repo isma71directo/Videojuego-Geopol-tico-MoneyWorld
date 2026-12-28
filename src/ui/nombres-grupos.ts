@@ -76,13 +76,17 @@ const DONDE: Readonly<Record<Tema, string>> = {
 };
 export const dondeSeDecide = (tema: Tema): string => DONDE[tema];
 
+const signo = new Intl.NumberFormat('es', { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+/** Con su signo y, como mucho, un decimal. */
+export const conSigno = (n: number): string =>
+  signo.format(Math.round(n * 10) / 10 + 0).replace('-', '−');
 /** Lo que se dice en las noticias de lo que se hace por un grupo. */
 export function datosDeGestos({ gesto }: Pick<Acontecimiento, 'gesto'>): Record<string, string> {
   if (!gesto) return {};
   const { con, que, puntos, tema, hasta } = gesto;
   const datos = {
     los: losDelGrupo(con),
-    puntos: t(`${g}.general.puntos`, { puntos: conSigno.format(puntos).replace('-', '−') }),
+    puntos: t(`${g}.general.puntos`, { puntos: conSigno(puntos) }),
     tema: tema ? nombreTema(tema) : '',
     hasta: hasta ? formatearFechaLarga(hasta) : '',
   };
@@ -91,7 +95,3 @@ export function datosDeGestos({ gesto }: Pick<Acontecimiento, 'gesto'>): Record<
     gestoTexto: t(`${g}.gestos.texto.${que}`, datos),
   };
 }
-const conSigno = new Intl.NumberFormat('es', {
-  maximumFractionDigits: 1,
-  signDisplay: 'exceptZero',
-});

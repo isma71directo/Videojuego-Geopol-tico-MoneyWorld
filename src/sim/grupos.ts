@@ -20,6 +20,7 @@ import { hacerNotar, type LoQueHacen } from './efectos-grupos';
 import type { Sistema } from './motor';
 import type { EstadoPais, Partida } from './partida';
 import { MINISTERIOS } from './presupuesto';
+import { pesaHoy } from './preocupaciones';
 import { baseDeLosTemas, notasDeLosTemas, TEMAS, type Base2010, type Tema } from './temas-sociales';
 
 export type Grupo = keyof typeof config.grupos;
@@ -210,6 +211,20 @@ export function pesosDe(estado: PaisConDatos, pais: string): Record<Grupo, numbe
 
 // ── Lo contentos que están ──
 
+/** Lo que le importa hoy a un grupo: lo que más preocupa a la población (Fase 64) pesa más. Suma 1. */
+export function loQueLeImporta(
+  grupo: Grupo,
+  pesan?: readonly number[],
+): readonly (readonly [Tema, number])[] {
+  if (!pesan) return IMPORTA[grupo];
+  const lista = IMPORTA[grupo].map(([tema, peso]): readonly [Tema, number] => [
+    tema,
+    peso * pesaHoy(pesan, LUGAR[tema]),
+  ]);
+  const total = lista.reduce((t, [, n]) => t + Math.abs(n), 0);
+  return lista.map(([tema, n]) => [tema, n / total]);
+}
+
 /** Lo que suma o quita un tema a un grupo, en puntos: lo bien que va y lo que ha cambiado. */
 export interface PuntosDeTema {
   tema: Tema;
@@ -237,7 +252,7 @@ export function motivosDelGrupo(
   const { grupos } = estado;
   const notas = notasDeLosTemas(estado, grupos.base, pais, partida.fecha);
   const dureza = durezaDe(partida.opciones.dificultad);
-  return IMPORTA[grupo].map(([tema, peso]) => {
+  return loQueLeImporta(grupo, estado.opinion?.pesan).map(([tema, peso]) => {
     const i = LUGAR[tema];
     const [va, cambia] = loQueSuma(peso, notas[i]!, grupos.normal[i] ?? notas[i]!, dureza);
     return { tema, va: redondo(va), cambia: redondo(cambia) };
@@ -261,9 +276,10 @@ export function haciaDonde(
   normal: number[],
   dureza: number,
   gestos = 0,
+  pesan?: readonly number[],
 ): number {
   let suma = 50 + gestos;
-  for (const [tema, peso] of IMPORTA[grupo]) {
+  for (const [tema, peso] of loQueLeImporta(grupo, pesan)) {
     const i = LUGAR[tema];
     const [va, cambia] = loQueSuma(peso, notas[i]!, normal[i] ?? notas[i]!, dureza);
     suma += va + cambia;
@@ -318,7 +334,8 @@ export function avanzarGrupos(
   const notas = notasDeLosTemas(estado, grupos.base, pais, fecha);
   for (const g of GRUPOS_SOCIALES) {
     const antes = grupos.contento[g];
-    const va = haciaDonde(g, notas, grupos.normal, dureza, puntosDeGestos(grupos, g, fecha));
+    const gestos = puntosDeGestos(grupos, g, fecha);
+    const va = haciaDonde(g, notas, grupos.normal, dureza, gestos, estado.opinion?.pesan);
     grupos.contento[g] = Math.round(100 * (antes + K.ritmo * (va - antes))) / 100;
   }
   grupos.normal = notas.map((n, i) => {
